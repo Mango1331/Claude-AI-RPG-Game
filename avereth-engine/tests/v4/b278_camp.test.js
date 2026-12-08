@@ -84,7 +84,9 @@ test('B1 1C (U7, D5-A): kind, tags and the story\'s own mark before words: the v
     assert.deepEqual([VERGE, square, shop, HALL, lantern].map((id) => sceneFrame(s, content, id)), ['street', 'street', 'inside', 'inside', 'inside']);
     // the safety of a rest: only a marked building, room or granted lodging is safe; an unknown place is not
     assert.deepEqual([VERGE, square, shop, HALL, lantern, hut, room].map((id) => pauseSafety(s, content, id)), ['street', 'street', 'safe', 'safe', 'street', 'safe', 'safe']);
+    // Arch-Paket 2 (§13.3.3): a granted lodging is a status at its place (the fold of service.granted)
     s.services = [{ service: 'lodging', at: lantern, minute: s.clock.minute, turn: s.turn }];
+    s.lodging = { at: lantern, until: s.clock.minute + 1440, by: null };
     assert.equal(pauseSafety(s, content, lantern), 'safe', 'a lodging granted there');
 });
 

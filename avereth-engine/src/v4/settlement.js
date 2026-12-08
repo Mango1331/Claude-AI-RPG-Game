@@ -9,7 +9,7 @@
 //   bystanders    the people of the crowd a fight among them needs as targets, made people only then (an attack on
 //                 "the fishmonger", an area attack in the press of the market)
 import { normText, slug, formatClock } from '../util.js';
-import { settlementOf, placeName } from './domain.js';
+import { settlementOf, placeName, lodgedAt } from './domain.js';
 import { truth } from '../knowledge.js';
 import { rulesetOf } from '../content.js';
 import { mixedIndex } from '../rng.js';
@@ -66,7 +66,7 @@ export function townExposure(state, content, at = state.scene?.at) {
     const tags = p.tags || [];
     if (tags.includes('guild_hall')) return 'inside';
     if (tags.includes('open')) return 'open';
-    if ((state.services || []).some((x) => x.service === 'lodging' && x.at === at && (state.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440)) return 'inside';
+    if (lodgedAt(state, at)) return 'inside';
     if (p.open === true) return 'open';
     if (p.open === false) return 'inside';
     // .280 (Fable F6): last, the name's head noun (a building's word wins only as what the place is)

@@ -166,7 +166,9 @@ test('patch 6 (5, 6): the identical search again is no new roll; another focus i
     });
 });
 
-test('patch 6 (8, 14): a cellar the story only mentions is no place he has been; going down makes it one, the same one when he comes back', async () => {
+// Arch-Paket 2 (§13.3.3, replaces the cellar room of Patch 6): outside a Dungeon a cellar is no place of its own, whether the
+// story mentions it or he goes down into it; he is at the watchtower, and so when he climbs back up and goes down again
+test('patch 6 (8, 14), Arch-Paket 2: a cellar the story mentions or he goes down into is the watchtower itself; no cellar place, no move away', async () => {
     const { g, at } = await tower();
     const places = Object.keys(g.state().places).length;
     await say(g, '*I look around*');
@@ -177,14 +179,12 @@ test('patch 6 (8, 14): a cellar the story only mentions is no place he has been;
     await say(g, '*I go down the stair into the cellar*', { type: 'go', to: { new: 'the cellar' }, quote: 'I go down the stair into the cellar' });
     await g.reply('A low cellar of old barrels.', { expected: { 1: { arrived: true, at: { new: { name: 'Watchtower cellar', kind: 'interior', parent: at } }, with: null } }, deltas: [] });
     s = g.state();
-    const cellar = s.scene.at;
-    assert.equal(s.places[cellar].parent, at);
+    assert.equal(s.scene.at, at, 'the cellar is the watchtower');
+    assert.equal(Object.keys(s.places).length, places, 'no cellar place');
     await say(g, '*I climb back up*', { type: 'go', to: at, quote: 'I climb back up' });
     await g.reply('Up again.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-    await say(g, '*I go down into the cellar again*', { type: 'go', to: cellar, quote: 'I go down into the cellar again' });
-    await g.reply('The cellar again.', { expected: { 1: { arrived: true, at: cellar, with: null } }, deltas: [] });
-    assert.equal(g.state().scene.at, cellar);
-    assert.equal(Object.values(g.state().places).filter((p) => /cellar/i.test(p.name)).length, 1);
+    assert.equal(g.state().scene.at, at);
+    assert.equal(Object.values(g.state().places).filter((p) => /cellar/i.test(p.name)).length, 0);
 });
 
 // ------------------------------------------------------------------------------------------------ B. hazards (9-18)

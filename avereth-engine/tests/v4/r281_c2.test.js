@@ -24,6 +24,7 @@ import * as K from '../../src/knowledge.js';
 import * as T from '../../src/threads.js';
 import * as H from '../../src/v4/hint_slot.js';
 import * as C from '../../src/context.js';
+import * as CAT from '../../src/v4/catalog.js';
 
 const content = await loadProductContent();
 const planned = (await campaign(content)).state();
@@ -249,30 +250,32 @@ test('C-2 X-02 (§8.3 Nr. 4): a concrete plan for this place and window prefers 
     assert.equal(persons(s, content, { ...q, minute: 12 * 60 }).length, 3);
 });
 
-// ------------------------------------------------------------------------------------------------ the arrival card
-test('C-2 Ankunftskarte (P-05; §4.6 (1)): going where people said they would be now, their card names the plan; NOT YET SHOWN, one person a plan', () => {
+// ------------------------------------------------------------------------------------------------ the arrival (PEOPLE OF)
+test('C-2 Ankunft (P-05; §4.6 (1); Arch-Paket 2: a PEOPLE OF line in place of the card): going where people said they would be now, their line names the plan; one person a plan; never presence', () => {
     const { s: booked } = withPlan({ minute: EVENING - 10 });
     const s = clone(booked);
     s.scene.present = ['pc'];
     s.clock.minute = EVENING;
-    const outcome = { kind: 'v4', actions: ['1. GOES — to the Two Stools'], extra: [], resolutions: [{ seq: 1, type: 'go', status: 'authorized' }], auth: { gos: [{ seq: 1, to: STOOLS, name: 'the Two Stools' }] } };
+    const lines = CAT.peopleOf(s, content, STOOLS);
+    const dann = lines.find((x) => x.id === 'npc.dann');
+    assert.ok(dann?.protected, 'a plan for this place now is a protected entry');
+    assert.match(dann.line, /^npc\.dann — Dann, [^\n]*; said they would be here \(Day 1, evening\): Dann and Sera plan to be at the Two Stools this evening; [^\n]*may or may not be here now$/);
+    assert.ok(!lines.some((x) => x.id !== 'npc.dann' && x.line.includes('said they would be here')), 'one person a plan (Dann, not also Sera)');
+    const outcome = { kind: 'v4', actions: ['1. GOES — to the Two Stools'], extra: [CAT.peopleOfText('the Two Stools', lines)], resolutions: [{ seq: 1, type: 'go', status: 'authorized' }], auth: { gos: [{ seq: 1, to: STOOLS, name: 'the Two Stools' }] }, known_at: { 1: lines.map((x) => x.id) } };
     const a = C.arrivalPeople(s, outcome, '*I walk over to the Two Stools*');
-    assert.deepEqual([a.ids, Object.keys(a.plans)], [['npc.dann'], ['npc.dann']], 'Dann, not also Sera (one person a plan); neither is in KNOWN AT');
+    assert.deepEqual(Object.keys(a.plans), ['npc.dann']);
     const ctx = buildContext(s, content, { input: '*I walk over to the Two Stools*', outcome, budget: 2400 });
     const text = ctx.text;
-    assert.deepEqual(ctx.diagnostics.arrivalPlans, ['npc.dann'], 'T-04: the diagnosis names the card with a plan');
-    const card = text.split('\n');
-    const at = card.findIndex((l) => l.startsWith('ARRIVING AT the Two Stools'));
-    assert.ok(at >= 0 && /NOT YET SHOWN: present only if the story shows them there/.test(card[at]));
-    assert.match(card[at + 1], /^• Dann \[npc\.dann\] — person.*NOT YET SHOWN$/);
-    assert.ok(card.slice(at + 1, at + 6).some((l) => l === '  plan (Day 1, evening): Dann and Sera plan to be at the Two Stools this evening'), card.slice(at, at + 6).join('\n'));
+    assert.deepEqual(ctx.diagnostics.arrivalPlans, ['npc.dann'], 'T-04: the diagnosis names the arrival with a plan');
+    assert.ok(text.includes(outcome.extra[0]) && !text.includes('ARRIVING AT') && !text.includes('NOT YET SHOWN'), 'the narrator reads the line, no card');
     // the narrator's other line of it is an intention, not presence
     assert.match(text, /Said intention \(plan; Day 1, evening; not presence\): Dann and Sera plan to be at the Two Stools this evening/);
     assert.deepEqual(s.scene.present, ['pc']);
-    // too early: no card from the plan (it holds only in its window)
+    // too early: no plan in the lines (it holds only in its window)
     const early = clone(s);
     early.clock.minute = 12 * 60;
-    assert.equal(C.arrivalPeople(early, outcome, ''), null);
+    assert.ok(!CAT.peopleOf(early, content, STOOLS).some((x) => x.line.includes('said they would be here')));
+    assert.equal(C.arrivalPeople(early, { ...outcome, known_at: undefined }, ''), null);
 });
 
 // ------------------------------------------------------------------------------------------------ the host path and revision

@@ -68,14 +68,17 @@ test('A1a User25 M21/M22 as chosen (original P and X): one reality at the end of
     assert.equal(o.state.encounter, null);
 });
 
-test('A1a target: the den mouth is booked as the shown anchor\'s place with its slab, overhang and way in', async () => { // .284 red, E1 green
+test('A1a target: the den mouth is booked as the shown anchor\'s place with its slab and overhang (Arch-Paket 2: no way in to a room)', async () => { // .284 red, E1 green
     const { o } = await den(1);
     const at = o.state.places[o.state.scene.at];
     assert.match(at.name, /den mouth/i);
     assert.equal(at.parent, HABITAT);
     assert.equal(at.realizes, DEN_SIGN);
     assert.deepEqual(rejectedRules(o).filter((r) => /^(?:arrive|time|feature|passage|thread):/.test(r)), []);
-    assert.ok(Object.values(o.state.links || {}).some((l) => l.a === at.id || l.b === at.id), 'the way into the den is known');
+    // .286: the way into the den's interior was known (a link). Arch-Paket 2 (Fachplan §13.3.3, §13.8): the den is one
+    // persistent place with a told inside; the slab (obstacle) and the overhang (hazard) are its features with their checks
+    assert.deepEqual(Object.values(o.state.features || {}).filter((f) => f.at === at.id).map((f) => [f.kind, f.stat, f.status]), [['obstacle', 'AGI', 'active'], ['hazard', 'AGI', 'active']]);
+    assert.ok(!Object.values(o.state.places).some((p) => p.parent === at.id), 'no room of the den');
 });
 
 test('A2a User25 M22 first version: he stays in the hunting ground with his standpoint, no line contradicts it', async () => { // .284 red, E1 green
@@ -241,18 +244,17 @@ test('A5 User22 M7/M8 the counter: a standpoint in the guild hall, the registrat
     assert.ok(o.state.offers?.['offer.registration'], 'the registration runs');
 });
 
-test('A5 a back room the story took him into from the counter: .286 he is in it, the limit kept as diagnosis (synthetic X)', async () => {
+test('A5 a back room the story took him into from the counter: Arch-Paket 2 the hall itself, no room of its own (synthetic X)', async () => {
     const before = foldChat(U22, 7).state;
     const report = archivedReport(U22[8]);
     report.deltas.unshift({ scene: null, seq: 7, type: 'arrive', at: { new: { name: 'the records room behind the counter', kind: 'interior', parent: before.scene.at } }, evidence: 'Ink first' });
     report.deltas.push({ scene: null, seq: 8, type: 'person.new', id: null, name: 'Archivist Pell', role: 'archivist', evidence: 'Ink first' });
     const { o } = await counter(report);
-    // .285: not entered, the archivist not with him; .286: his step to the counter ends where the story has him – one room
-    // further, the records room inside the hall, made once; the registration still runs (the synthetic archivist's
-    // person.new lacks its ref and is refused as schema under either rule)
-    assert.equal(o.state.places[o.state.scene.at].name, 'the records room behind the counter');
-    assert.equal(o.state.places[o.state.scene.at].parent, before.scene.at);
-    opened(o, 'limit');
+    // .285: not entered; .286: the records room made once inside the hall. Arch-Paket 2 (Fachplan §13.3.3, §13.8): a room
+    // of an ordinary building is the story's, not a place: he is in the guild hall, no place is made, the registration
+    // still runs (the synthetic archivist's person.new lacks its ref and is refused as schema under either rule)
+    assert.equal(o.state.scene.at, before.scene.at);
+    assert.equal(Object.keys(o.state.places).length, Object.keys(before.places).length, 'no place for the records room');
     assert.ok(o.state.offers?.['offer.registration'], 'the registration runs');
     hard(o, report);
 });
@@ -412,7 +414,7 @@ test('A13 the A1a turn with its anchor binding survives the save round trip; a c
     assert.ok(t.chat.length);
 });
 
-test('T2 the outside actually reached; .286 an inside reported against its parent only is reached with that parent made once (synthetic X)', async () => {
+test('T2 the outside actually reached; an inside reported against its parent only – Arch-Paket 2: that parent, made once (synthetic X)', async () => {
     const mouth = { new: { name: 'the den mouth', kind: 'site', parent: HABITAT } };
     // reached: the reply reports him at the mouth – it is booked as the sign's place, out in the open
     const at = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: mouth, open: true, evidence: 'The prints led him upslope' }] };
@@ -422,12 +424,13 @@ test('T2 the outside actually reached; .286 an inside reported against its paren
     // parent only: the reply reports only the room inside, the mouth as its parent – no outside place is made up
     const inside = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the den\'s inner chamber', kind: 'interior', parent: mouth } }, evidence: 'The prints led him upslope' }] };
     const b = await den(1, { extract: [EXTRACT(inside)] });
-    // .285: neither the room nor its parent was made, he stayed on the road; .286 ("i walk into the den"): his own step ends
-    // where the report puts him – in the inner chamber, its mouth made once as its parent (the sign's place)
-    assert.match(b.o.state.places[b.o.state.scene.at].name, /inner chamber/);
-    assert.match(b.o.state.places[b.o.state.places[b.o.state.scene.at].parent].name, /den mouth/);
+    // .285: neither the room nor its parent was made, he stayed on the road; .286 ("i walk into the den"): his own step ended
+    // in the inner chamber, its mouth made once as its parent. Arch-Paket 2 (Fachplan §13.3.3): the chamber is the den's told
+    // inside – he is at the den mouth, made once, the sign's place
+    assert.match(b.o.state.places[b.o.state.scene.at].name, /den mouth/);
+    assert.equal(b.o.state.places[b.o.state.scene.at].realizes, DEN_SIGN);
     assert.equal(Object.values(b.o.state.places).filter((p) => /den mouth/.test(p.name)).length, 1, 'one den mouth');
-    opened(b.o, 'limit');
+    assert.ok(!Object.values(b.o.state.places).some((p) => /inner chamber/.test(p.name)), 'no room of the den');
     hard(b.o, inside);
 });
 test('T5 several anchors: back to the old den mouth by his words while newer signs are open; no second den mouth (synthetic P/X)', async () => {
@@ -633,14 +636,15 @@ test('E1 review: a journey still underway is no deviation – the card names the
     assert.ok(!o.where.some((l) => /did not get to/.test(l)));
 });
 
-test('E1 review: R4 counts no later arrival that could not end the step (.285: the cave stands, its inner chamber refused) – .286 the inner chamber stands inside the one cave mouth, kept as diagnosis', async () => {
+test('E1 review: R4 counts no later arrival that could not end the step (.285: the cave stands, its inner chamber refused) – Arch-Paket 2 the inner chamber is the cave itself', async () => {
     const report = { scene: null, expected: { 1: { minutes: 20, done: true } }, deltas: [CAVE(HABITAT, 'a cave mouth under the ridge'),
         { seq: 3, type: 'arrive', at: { new: { name: 'the inner chamber', kind: 'interior', parent: { new: { name: 'a cave mouth under the ridge', kind: 'site', parent: HABITAT } } } }, evidence: 'went deeper into the inner chamber' }] };
     const { o } = await search(report, 'The tracks ran up the ridge. Alaric came to a shallow cave under the ridge and went deeper into the inner chamber.');
-    assert.match(o.state.places[o.state.scene.at].name, /inner chamber/);
-    assert.match(o.state.places[o.state.places[o.state.scene.at].parent].name, /cave mouth/);
+    // .286 booked the inner chamber inside the cave mouth (diagnosis "chosen"). Arch-Paket 2 (Fachplan §13.3.3: a cave
+    // without Dungeon status is a persistent place with a told inside): he is in the one cave, no chamber of its own
+    assert.match(o.state.places[o.state.scene.at].name, /cave mouth/);
     assert.equal(Object.values(o.state.places).filter((p) => /cave mouth/.test(p.name)).length, 1, 'one cave mouth');
-    opened(o, 'chosen');
+    assert.ok(!Object.values(o.state.places).some((p) => /inner chamber/.test(p.name)), 'no place for the chamber');
     hard(o, report);
 });
 
@@ -676,9 +680,11 @@ test('E1 review: V7 – a failed attempt another step needs is told as failed fo
     const den1 = await den(1);
     const { scores } = { scores: async (fn) => { const was = { ...content.rules.checks.difficulty_scores }; content.rules.checks.difficulty_scores.moderate = 1e9; try { return await fn(); } finally { Object.assign(content.rules.checks.difficulty_scores, was); } } };
     await scores(async () => {
+        // Arch-Paket 2 (Fachplan §13.3.3): the den has no interior place to go into; the step that needs the slab passed is
+        // his search of the den behind it (.286: a go into the interior)
         const plan = [PLAN([{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab' },
-            { seq: 2, type: 'go', to: Object.keys(den1.o.state.places).find((id) => /interior/.test(id)), needs: 1, quote: 'into the den' }])];
-        const t = await playTurn(den1.t.chat, '*i squeeze past the slab into the den*', 'He tried to squeeze past the slab.', { plan, extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
+            { seq: 2, type: 'activity', kind: 'search', what: 'the den behind the slab for the cubs', minutes: null, until: null, needs: 1, quote: 'and search the den for the cubs' }])];
+        const t = await playTurn(den1.t.chat, '*i squeeze past the slab and search the den for the cubs*', 'He tried to squeeze past the slab.', { plan, extract: [EXTRACT({ scene: null, expected: {}, deltas: [] })] });
         const lines = t.chat[t.u].extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome.actions;
         assert.ok(lines.some((l) => /^1\. FAILS .*he does not get past it in this reply/.test(l)), lines.join(' | '));
         assert.ok(lines.some((l) => /^2\. NOT DONE .*which failed/.test(l)), lines.join(' | '));
@@ -714,46 +720,47 @@ test('T4 two goals, two places: each step its own arrival, time and companion �
     }
 });
 
-test('T4 protection: a step behind a barred threshold and its creature are not booked; nothing of the inside is with him (synthetic X)', async () => {
+test('T4 protection: Arch-Paket 2 – the den\'s inside is the den: a told way past the slab passes no obstacle and makes no room (synthetic X)', async () => {
+    // .285/.286: the slab barred the way into the den's interior (a room of its own), the cub told in there was not with
+    // him. Arch-Paket 2 (Fachplan §13.3.3, §13.8): a cave without Dungeon status is a persistent place with a told inside;
+    // the slab stays an obstacle with a check at the den, passed only by his attempt (T9/A1c)
     const first = await den(1);
-    const IN = `${first.o.state.scene.at}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const CUB = { seq: 3, type: 'creature.new', ref: 'the cub', name: null, species: 'wolf', anchor: 'wolf', desc: ['a half-grown cub'], count: 1, present: true, band: 'SHORT', evidence: 'A half-grown cub cowered at the back' };
-    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' },
-        { seq: 2, type: 'arrive', at: { new: { name: 'the inner chamber', kind: 'interior', parent: IN } }, evidence: 'crawled on into the inner chamber' }, CUB] };
-    const before = first.o.state;
-    const { o } = await ways(first.t.chat, '*i go into the den and on into its inner chamber*', 'He squeezed past the slab into the dark of the den and crawled on into the inner chamber. A half-grown cub cowered at the back.',
-        [{ seq: 1, type: 'go', to: IN, quote: 'i go into the den' }, { seq: 2, type: 'go', to: { new: 'the inner chamber' }, quote: 'on into its inner chamber' }], report);
-    assert.equal(o.state.scene.at, first.o.state.scene.at, 'at the den mouth: the slab bars the way in');
-    assert.equal(o.state.features['feat.1'].status, 'active');
-    assert.deepEqual(o.record.end.missed.map((m) => m.cls), ['blocked', 'blocked']);
-    assert.ok(!Object.values(o.state.places).some((p) => /inner chamber/.test(p.name)));
-    hard(o, report, { notWithPc: [newCreatures(before)] });
+    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: MOUTH } }, evidence: 'squeezed past the slab into the dark of the den' },
+        { seq: 2, type: 'arrive', at: { new: { name: 'the inner chamber', kind: 'interior', parent: MOUTH } }, evidence: 'crawled on into the inner chamber' }, CUB] };
+    const { o } = await ways(first.t.chat, '*i go into the den and on into its inner chamber*', 'He squeezed past the slab into the dark of the den and crawled on into the inner chamber. A half-grown cub cowered at the back.', [], report);
+    assert.equal(o.state.scene.at, MOUTH, 'in the den');
+    assert.equal(o.state.features['feat.1'].status, 'active', 'the told way passes no obstacle');
+    assert.deepEqual(o.record.end.missed, []);
+    assert.equal(Object.keys(o.state.places).length, Object.keys(first.o.state.places).length, 'no room of the den');
+    hard(o, report);
 });
 
-test('T9/A1c an obstacle and the entry in one message: past the slab → inside; failed → NOT DONE, no arrival, no double time (synthetic X)', async () => {
+test('T9/A1c an obstacle and the entry in one message: Arch-Paket 2 – his attempt decides the slab; past it or not, he is in the den (synthetic X)', async () => {
+    // .285/.286: attempt + go into the den's interior with needs; failed → NOT DONE, no arrival. Arch-Paket 2 (Fachplan
+    // §13.3.3, §13.8): the interior is the den itself (a told inside), the slab stays an obstacle with a check at the den:
+    // his attempt rolls it and books its state and time; a failure is told as failed, the slab stays active
     const first = await den(1);
-    const MOUTH = first.o.state.scene.at, IN = `${MOUTH}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const scores = content.rules.checks.difficulty_scores; const was = { ...scores };
-    const CUB = { seq: 3, type: 'creature.new', ref: 'the cub', name: null, species: 'wolf', anchor: 'wolf', desc: ['a half-grown cub'], count: 1, present: true, band: 'SHORT', evidence: 'A half-grown cub cowered at the back' };
-    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'time', minutes: 2, evidence: 'He squeezed past the slab' }, { seq: 2, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }, CUB] };
-    const cmds = [{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab' }, { seq: 2, type: 'go', to: IN, needs: 1, quote: 'into the den' }];
-    const prose = 'He squeezed past the slab into the dark of the den. A half-grown cub cowered at the back.';
+    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'time', minutes: 2, evidence: 'He squeezed past the slab' }, { seq: 2, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: MOUTH } }, evidence: 'squeezed past the slab into the dark of the den' }] };
+    const cmds = [{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab into the den' }];
+    const prose = 'He squeezed past the slab into the dark of the den.';
     try {
         scores.moderate = -2; // sure to succeed
         const ok = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, report);
-        assert.equal(ok.o.state.scene.at, IN);
+        assert.equal(ok.o.state.scene.at, MOUTH);
         assert.equal(ok.o.state.features['feat.1'].status, 'passed');
-        assert.equal(ok.o.state.clock.minute - first.o.state.clock.minute, 15, 'the told minutes within the way\'s standard, once');
+        assert.equal(ok.o.state.clock.minute - first.o.state.clock.minute, 2, 'the told minutes once');
+        assert.deepEqual(ok.o.record.end.missed, []);
         hard(ok.o, report);
         scores.moderate = 1e9; // sure to fail
-        const no = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, report);
+        const no = await ways(first.t.chat, '*i squeeze past the slab into the den*', 'He tried to squeeze past the slab.', cmds, { scene: null, expected: {}, deltas: [{ seq: 1, type: 'time', minutes: 2, evidence: 'He tried to squeeze past the slab' }] });
         assert.equal(no.o.state.scene.at, MOUTH);
-        assert.ok(outcomeOf(no.t).actions.some((l) => /^2\. NOT DONE .*which failed/.test(l)));
-        assert.deepEqual(outcomeOf(no.t).auth.gos, []);
-        assert.deepEqual(no.o.record.end.missed.map((m) => [m.to, m.cls]), [[IN, 'blocked']]);
-        assert.ok(no.o.card.some((i) => /^Nicht angekommen: wolf den interior \(versperrt\)/.test(i.text)));
+        assert.ok(outcomeOf(no.t).actions.some((l) => /^1\. FAILS — fallen slab .*→ FAILURE\..*It stays as it was/.test(l)), outcomeOf(no.t).actions.join(' | '));
+        assert.equal(no.o.state.features['feat.1'].status, 'active');
         assert.equal(no.o.state.clock.minute - first.o.state.clock.minute, 2);
-        hard(no.o, report, { notWithPc: [newCreatures(first.o.state)] });
     } finally { Object.assign(scores, was); }
 });
 
@@ -820,18 +827,22 @@ test('A12 two legs: what happened at the origin and on the way stands; .286 leg 
     hard(o, report);
 });
 
-test('V6 a way the reply takes past a barred threshold is cut short at it: he is at the den mouth, not back where he was (synthetic X)', async () => {
+test('V6 a way into the den from the road: Arch-Paket 2 – it ends in the den, its told inside is the den, the slab untouched (synthetic X)', async () => {
+    // .285/.286: the way past the barred threshold was cut short at it (blocked, "he did not go in"). Arch-Paket 2 (Fachplan
+    // §13.3.3, §13.8): the den has no interior place behind a passage; his way ends at the den, the slab stays an obstacle
+    // with a check that only his attempt passes
     const first = await den(1);
-    const MOUTH = first.o.state.scene.at, IN = `${MOUTH}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const down = await ways(first.t.chat, '*i climb back down to the road*', 'He climbed back down to the road.', [{ seq: 1, type: 'go', to: HABITAT, quote: 'i climb back down to the road' }],
         { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: HABITAT, evidence: 'He climbed back down' }] });
     assert.equal(down.o.state.scene.at, HABITAT);
-    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed toward the dark of the den' }] };
+    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: MOUTH } }, evidence: 'squeezed toward the dark of the den' }] };
     const prose = 'He climbed up to the den mouth and squeezed toward the dark of the den.';
-    const go = await ways(down.t.chat, '*i go into the den*', prose, [{ seq: 1, type: 'go', to: IN, quote: 'i go into the den' }], report);
+    const go = await ways(down.t.chat, '*i go into the den*', prose, [{ seq: 1, type: 'go', to: MOUTH, quote: 'i go into the den' }], report);
     assert.equal(go.o.state.scene.at, MOUTH);
-    assert.ok((go.o.record.corrections || []).some((l) => /^Alaric is at wolf den mouth in the hillside: .*he did not go in\.$/.test(l)));
-    assert.deepEqual(go.o.record.end.missed.map((m) => [m.to, m.cls]), [[IN, 'blocked']]);
+    assert.equal(go.o.state.features['feat.1'].status, 'active');
+    assert.deepEqual(go.o.record.end.missed, []);
+    assert.equal(Object.keys(go.o.state.places).length, Object.keys(first.o.state.places).length, 'no room of the den');
     hard(go.o, report);
 });
 
@@ -856,20 +867,24 @@ const OUT = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1
 const outInGlassmere = () => ways(pre24(), '*i step out into Glassmere*', 'He stepped out of the bathhouse into the streets of Glassmere.', [{ seq: 1, type: 'go', to: GLASSMERE, quote: 'i step out into Glassmere' }], OUT);
 const SHOP = { scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "He pushed open the physiker's door and stepped inside" }] };
 
-test('E2 review: behind a V6 cut what the reply told inside falls – the barred threshold and the door he went up to (§3.5/4, §5.3)', async () => {
+test('E2 review: behind a V6 cut what the reply told inside falls – Arch-Paket 2: the den\'s told inside is the den, what is told there is with him (§13.3.3)', async () => {
+    // .285/.286: cut at the barred threshold, the cub and the hermit told inside dropped. Arch-Paket 2 (Fachplan §13.3.3,
+    // §13.8): the den is one persistent place with a told inside; whom the story has in it is with him there (S), the slab
+    // stays an obstacle with a check (T9/A1c)
     const first = await den(1);
-    const MOUTH = first.o.state.scene.at, IN = `${MOUTH}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const down = await backDown(first);
     const prose = 'He climbed up to the den mouth and squeezed past the slab into the dark of the den. A half-grown cub cowered at the back, and a ragged hermit with a lantern sat by the wall.';
     for (const [player, cmd, expected] of [
-        ['*i go into the den*', { seq: 1, type: 'go', to: IN, quote: 'i go into the den' }, {}],
+        ['*i go into the den*', { seq: 1, type: 'go', to: MOUTH, quote: 'i go into the den' }, {}],
         ['*i walk up to the den mouth*', { seq: 1, type: 'go', to: { scene: 'the wolf den mouth' }, quote: 'i walk up to the den mouth' }, { 1: { standpoint: null } }]]) {
-        const report = { scene: null, expected, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }, CUB2(2), HERMIT(3)] };
+        const report = { scene: null, expected, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: MOUTH } }, evidence: 'squeezed past the slab into the dark of the den' }, CUB2(2), HERMIT(3)] };
         const { o } = await ways(down.t.chat, player, prose, [cmd], report);
         assert.equal(o.state.scene.at, MOUTH, player);
-        assert.deepEqual(o.state.scene.present, ['pc'], player);
-        assert.deepEqual(o.record.end.dropped, { 'creature.new': 1, 'person.new': 1 }, player);
-        hard(o, report, { notWithPc: [bornHere(down.o.state)] });
+        assert.equal(o.state.scene.present.filter((id) => bornHere(down.o.state)(o.state.entities[id], id)).length, 2, player);
+        assert.equal(o.record.end.dropped, undefined, player);
+        assert.equal(o.state.features['feat.1'].status, 'active', player);
+        hard(o, report);
     }
 });
 
@@ -993,43 +1008,42 @@ test('E2 review: a companion who stayed behind is named to the next narrator and
     }
 });
 
-test('E2 review: an active obstacle on the threshold bars his way out as well – inside the den the slab holds him (B16)', async () => {
+test('E2 review: a fall into the den and the crawl back out – Arch-Paket 2: one place throughout, the slab untouched (B16)', async () => {
+    // .285/.286: the fall put him in the den's interior, the active slab barred his way back out (blocked). Arch-Paket 2
+    // (Fachplan §13.3.3, §13.8): the den has a told inside, no interior place and no threshold between them; the slab stays
+    // an obstacle with a check (T9/A1c), a fall and a crawl inside the den move him nowhere
     const first = await den(1);
-    const MOUTH = first.o.state.scene.at, IN = `${MOUTH}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const fell = await ways(first.t.chat, '*i lean in to look into the den*', 'He leaned in to look. The worn earth of the path crumbled under his boot, and Alaric slid feet first down into the wolf den interior, landing hard on old bones.', [],
-        { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, forced_by: 'the path crumbled under his boot', evidence: 'Alaric slid feet first down into the wolf den interior' }] });
-    assert.equal(fell.o.state.scene.at, IN);
+        { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'wolf den interior', kind: 'interior', parent: MOUTH } }, forced_by: 'the path crumbled under his boot', evidence: 'Alaric slid feet first down into the wolf den interior' }] });
+    assert.equal(fell.o.state.scene.at, MOUTH);
+    assert.deepEqual(fell.o.record.end.missed, []);
     const report = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: MOUTH, evidence: 'He crawled back out to the den mouth' }] };
     const { o } = await ways(fell.t.chat, '*i crawl back out to the den mouth*', 'He crawled back out to the den mouth and stood in the daylight again.', [{ seq: 1, type: 'go', to: MOUTH, quote: 'i crawl back out to the den mouth' }], report);
-    assert.equal(o.state.scene.at, IN);
+    assert.equal(o.state.scene.at, MOUTH);
     assert.equal(o.state.features['feat.1'].status, 'active');
-    assert.deepEqual(o.record.end.missed.map((m) => [m.to, m.cls]), [[MOUTH, 'blocked']]);
+    assert.deepEqual(o.record.end.missed, []);
+    assert.equal(Object.keys(o.state.places).length, Object.keys(first.o.state.places).length, 'no room of the den');
     hard(o, report);
 });
 
-test('E2 review: a blocked inner passage bars only the room behind it – from the road the side niche of the den is reached (§3.5)', async () => {
+test('E2 review: a rockfall told at the back of the den – Arch-Paket 2: an obstacle with its check at the den; inner chamber and side niche are its told inside (§13.3.3)', async () => {
+    // .285/.286: the rockfall blocked a passage to an inner chamber (a room of its own), the side niche was a room reached
+    // past it. Arch-Paket 2 (Fachplan §13.3.3, §13.8): a real obstacle with a check stays at the persistent place; no
+    // passage and no room outside a Dungeon
     const first = await den(1);
-    const IN = `${first.o.state.scene.at}.wolf_den_interior`;
-    const scores = content.rules.checks.difficulty_scores; const was = { ...scores };
-    let inside;
-    try {
-        scores.moderate = -2; // sure to get past the slab
-        inside = await ways(first.t.chat, '*i squeeze past the slab into the den*', 'He squeezed past the slab into the dark of the den.',
-            [{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab' }, { seq: 2, type: 'go', to: IN, needs: 1, quote: 'into the den' }],
-            { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }] });
-    } finally { Object.assign(scores, was); }
-    const rock = await ways(inside.t.chat, '*i look around the den*', 'The den ran back into the hill. At the back a rockfall choked the low passage into an inner chamber.', [], { scene: null, expected: {}, deltas: [
+    const MOUTH = first.o.state.scene.at;
+    const rock = await ways(first.t.chat, '*i look around the den*', 'The den ran back into the hill. At the back a rockfall choked the low passage into an inner chamber.', [], { scene: null, expected: {}, deltas: [
         { seq: 1, type: 'feature', feature: 'rockfall', name: 'rockfall choking the inner passage', kind: 'obstacle', hidden: false, status: null, trigger: null, on: null, stat: 'STR', difficulty: 'hard', harm: null, evidence: 'a rockfall choked the low passage' },
         { seq: 2, type: 'passage', from: null, to: { new: { name: 'the inner chamber', kind: 'interior', parent: null } }, name: 'low passage', hidden: false, one_way: null, dir: null, feature: 'rockfall', evidence: 'the low passage into an inner chamber' }] });
-    const niche = await ways(rock.t.chat, '*i crawl into the side niche*', 'He crawled into a side niche of the den, a dry hollow in the rock.', [{ seq: 1, type: 'go', to: { new: 'the side niche' }, quote: 'i crawl into the side niche' }],
-        { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the side niche', kind: 'interior', parent: IN } }, evidence: 'He crawled into a side niche of the den' }] });
-    const NICHE = niche.o.state.scene.at;
-    const road = await ways(niche.t.chat, '*i climb back down to the road*', 'He climbed back out of the den and down to the road.', [{ seq: 1, type: 'go', to: HABITAT, quote: 'i climb back down to the road' }],
-        { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: HABITAT, evidence: 'He climbed back out of the den and down to the road' }] });
-    assert.ok(Object.values(road.o.state.links).some((l) => /inner_chamber/.test(l.b) && road.o.state.features[l.feature]?.status === 'active'), 'the inner passage is blocked');
-    const report = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: NICHE, evidence: 'crawled into the side niche' }] };
-    const { o } = await ways(road.t.chat, '*crawl into the side niche of the den*', 'He climbed up to the den, squeezed past the slab and crawled into the side niche.', [{ seq: 1, type: 'go', to: NICHE, quote: 'crawl into the side niche of the den' }], report);
-    assert.equal(o.state.scene.at, NICHE);
+    const rockfall = Object.values(rock.o.state.features).find((f) => /rockfall/.test(f.name));
+    assert.deepEqual([rockfall?.at, rockfall?.kind, rockfall?.stat, rockfall?.difficulty, rockfall?.status], [MOUTH, 'obstacle', 'STR', 'hard', 'active'], 'an obstacle with its check at the den');
+    assert.equal(Object.keys(rock.o.state.links || {}).length, Object.keys(first.o.state.links || {}).length, 'no passage');
+    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the side niche', kind: 'interior', parent: MOUTH } }, evidence: 'He crawled into a side niche of the den' }] };
+    const { o } = await ways(rock.t.chat, '*i crawl into the side niche*', 'He crawled into a side niche of the den, a dry hollow in the rock.', [], report);
+    assert.equal(o.state.scene.at, MOUTH);
+    assert.equal(Object.keys(o.state.places).length, Object.keys(first.o.state.places).length, 'no chamber, no niche of its own');
+    assert.deepEqual(o.record.end.missed, []);
     hard(o, report);
 });
 
@@ -1059,7 +1073,9 @@ test('A1b contract: P reach + mark, X realizes / arrived:false / at – the den 
     assert.equal(at.parent, HABITAT);
     assert.equal(at.realizes, DEN_SIGN);
     assert.deepEqual(rejectedRules(o), []);
-    assert.ok(Object.values(o.state.links || {}).some((l) => (l.a === at.id || l.b === at.id) && o.state.features?.[l.feature]?.status === 'active'), 'the way in, barred by the slab');
+    // Arch-Paket 2 (Fachplan §13.3.3): no way in to a room of the den (.286: a link barred by the slab); the slab and the
+    // overhang stay the den's obstacle and hazard
+    assert.deepEqual(Object.values(o.state.features || {}).filter((f) => f.at === at.id).map((f) => [f.kind, f.status]), [['obstacle', 'active'], ['hazard', 'active']], 'the slab and the overhang at the den');
     const out = outcomeOf(t);
     assert.deepEqual(out.auth.local.map((x) => [x.relation, x.mark]), [['reach', DEN_SIGN]]);
     assert.deepEqual(out.auth.gos, [], 'a way to something shown in the area is a local step');
@@ -1068,50 +1084,42 @@ test('A1b contract: P reach + mark, X realizes / arrived:false / at – the den 
     assert.equal(o.state.encounter, null);
 });
 
-test('A1b protection (i): only an inside reported, the den mouth only as its parent and the start of the way in – no outside arrival is made up from it: his approach (his limit) stays in the hunting ground; his way in (reach + mark) is the inside behind it, as in (ii) (GPT-ORT-02, E3 review B10, synthetic P/X)', async () => {
-    // the report names the way into the den (its passage makes the den mouth and the room as places of the report) and an
-    // arrival inside only: the den mouth is no arrival of his, so it is never a cut point (§3.5/2-3: a parent alone never is)
+test('A1b protection (i): only an inside reported, the den mouth only as its parent – Arch-Paket 2: the den\'s told inside is the den, his approach and his way in end there alike (GPT-ORT-02, E3 review B10, synthetic P/X)', async () => {
+    // .286: the report's passage made the den mouth and the room as places of the report; his approach (his limit) stayed in
+    // the hunting ground, his way in reached the room behind the den mouth. Arch-Paket 2 (Fachplan §13.3.3, §13.8): the den
+    // is one persistent place with a told inside, the passage outside a Dungeon is told, not kept, and makes no place: the
+    // inside reported is the den, which is up to the anchor (approach) and the anchor itself (reach); it realizes the sign
     const IN = { new: { name: 'wolf den interior', kind: 'interior', parent: DEN_MOUTH } };
     const report = (expected) => ({ scene: null, expected, deltas: [
         { seq: 1, type: 'passage', from: DEN_MOUTH, to: IN, name: 'low arch of tumbled rock', hidden: false, one_way: false, dir: null, feature: null },
         { seq: 2, type: 'arrive', at: IN, evidence: 'The dark inside breathed cool against his face' }] });
-    const { visited } = await import('../../src/v4/dungeon.js');
-    // up to the anchor only (approach): the inside is past his limit, and nothing out in the open is made up for it
-    const limit = report({ 1: { standpoint: null } });
-    const a = await den(1, { plan: REACH_DEN({ relation: 'approach' }), extract: [EXTRACT(limit)] });
-    assert.deepEqual(a.t.asked, ONE_CALL);
-    assert.equal(a.o.state.scene.at, HABITAT, 'no outside arrival is made up from a parent');
-    const mouth = Object.values(a.o.state.places).find((p) => /den mouth/.test(p.name));
-    assert.ok(!mouth || (!visited(a.o.state, mouth.id) && !mouth.realizes), 'the den mouth is at most a place of the report: not reached, bound to nothing');
-    assert.ok(!(a.o.record.events || []).some((e) => e.t === 'scene.moved' && e.d?.at), 'he was moved nowhere');
-    assert.deepEqual(a.o.record.end.missed.map((m) => [m.name, m.cls]), [['wolf den interior', 'limit']]);
-    hard(a.o, limit);
-    // his way in to the anchor (reach + mark) with its way told first, open: the form of the report is no reason (L10) – the
-    // same end as (ii), the den mouth made as the unvisited place the sign became (until the review: refused, 'chosen')
-    const b = await den(1, { plan: REACH_DEN(), extract: [EXTRACT(report({ 1: { arrived: true } }))] });
-    assert.deepEqual(b.t.asked, ONE_CALL);
-    const at = b.o.state.places[b.o.state.scene.at];
-    assert.match(at.name, /den interior/);
-    assert.equal(b.o.state.places[at.parent].realizes, DEN_SIGN);
-    assert.ok(!visited(b.o.state, at.parent), 'the den mouth is made, not visited');
-    assert.deepEqual(b.o.record.end.missed, []);
-    hard(b.o, report({ 1: { arrived: true } }));
+    for (const [relation, expected] of [['approach', { 1: { standpoint: null } }], [undefined, { 1: { arrived: true } }]]) {
+        const { t, o } = await den(1, { plan: REACH_DEN(relation ? { relation } : {}), extract: [EXTRACT(report(expected))] });
+        assert.deepEqual(t.asked, ONE_CALL);
+        const at = o.state.places[o.state.scene.at];
+        assert.match(at.name, /den mouth/, String(relation));
+        assert.equal(at.parent, HABITAT);
+        assert.equal(at.realizes, DEN_SIGN, String(relation));
+        assert.ok(!Object.values(o.state.places).some((p) => /den interior/.test(p.name)), 'no room of the den');
+        assert.deepEqual(Object.keys(o.state.links || {}), Object.keys(foldChat(U25, 21).state.links || {}), 'the passage is not kept');
+        assert.deepEqual(o.record.end.missed, []);
+        hard(o, report(expected));
+    }
 });
 
-test('A1b protection (ii): the inside behind the anchor\'s place with an open way is reached; the den mouth is made as its unvisited parent and realizes the sign (synthetic P/X)', async () => {
+test('A1b protection (ii): the inside behind the anchor\'s place with an open way – Arch-Paket 2: the den is reached and realizes the sign, no room behind it (synthetic P/X)', async () => {
     const report = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'wolf den interior', kind: 'interior', parent: DEN_MOUTH } }, open: false, evidence: 'He ducked under the arch and went into the den' }] };
     const prose = 'The prints led him upslope through the bracken to the den mouth, a low arch of tumbled rock. He ducked under the arch and went into the den. The dark inside smelled of musk and old blood.';
     const t = await playTurn(U25.slice(0, 21), U25[21], prose, { plan: REACH_DEN(), extract: [EXTRACT(report)] });
     const o = await observe(t.chat, t.x);
     assert.deepEqual(t.asked, ONE_CALL);
+    // .286: the room behind the den mouth reached, the den mouth made as its unvisited parent. Arch-Paket 2 (§13.3.3): the
+    // den mouth is the place he reached, and the sign is that place
     const at = o.state.places[o.state.scene.at];
-    assert.match(at.name, /den interior/);
-    const mouth = o.state.places[at.parent];
-    assert.match(mouth.name, /den mouth/);
-    assert.equal(mouth.parent, HABITAT);
-    assert.equal(mouth.realizes, DEN_SIGN, 'the sign is the place out in the open, not the room behind it');
-    const { visited } = await import('../../src/v4/dungeon.js');
-    assert.ok(!visited(o.state, mouth.id), 'the den mouth is made, not visited');
+    assert.match(at.name, /den mouth/);
+    assert.equal(at.parent, HABITAT);
+    assert.equal(at.realizes, DEN_SIGN);
+    assert.ok(!Object.values(o.state.places).some((p) => /den interior/.test(p.name)), 'no room of the den');
     assert.deepEqual(o.record.end.missed, []);
     hard(o, report);
 });
@@ -1231,20 +1239,27 @@ test('A16 contract P – leave a shop (U08 M63): exit out into the town, the mer
     hard(no.o, shop, { notWithPc: ['npc.physiker_tanners_row'] });
 });
 
-test('A16 contract P – the room he paid for (D3): the planner\'s step into it is booked; the original form without it keeps no_go (synthetic P/X)', async () => {
+test('A16 contract P – the room he paid for (D3): Arch-Paket 2 – the bathhouse\'s told inside, with the planner\'s step and in the original form alike (synthetic P/X)', async () => {
+    // .286: the planner's step into the paid room was booked as a room of its own, the original form (acceptance alone) kept
+    // no_go. Arch-Paket 2 (Fachplan §13.3.3, §13.8: lodging as status, no room of an ordinary building): the private bath
+    // room is the bathhouse he is in – no place, no refusal, nothing missed; the paid service stands
     const accept = JSON.parse(U24[59].extra.avereth.plan.raw[1]).commands[0];
     const room = { new: { name: 'private bath room at the back', kind: 'interior', parent: BATH } };
     const report = { scene: null, expected: { 2: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: room, evidence: "Last door. There's a bell-rope if you want more hot water.", with: [WORKER] }] };
+    const places = Object.keys(foldChat(U24, 59).state.places).length;
     const t = await playTurn(U24.slice(0, 59), U24[59], U24[60].mes, { plan: [PLAN([accept, { seq: 2, type: 'go', to: { new: 'the private bath room' }, relation: 'enter', needs: 1, quote: 'ill take the private one then' }])], extract: [EXTRACT(report)] });
     const o = await observe(t.chat, t.x);
     assert.deepEqual(t.asked, ONE_CALL);
-    assert.match(o.state.places[o.state.scene.at].name, /private bath room/);
+    assert.equal(o.state.scene.at, BATH);
+    assert.equal(Object.keys(o.state.places).length, places, 'no room of its own');
+    assert.deepEqual(o.record.end.missed, []);
     hard(o, report);
-    // the original form (the acceptance alone) stays as A4 M59/M60 has it: no step, no room
+    // the original form (the acceptance alone): the same end, the told room no refused arrival
     const orig = await playTurn(U24.slice(0, 59), U24[59], U24[60].mes, { extract: archivedAnswers(U24[60]) });
     const oo = await observe(orig.chat, orig.x);
     assert.equal(oo.state.scene.at, BATH);
-    assert.ok(rejectedRules(oo).includes('arrive:no_go'));
+    assert.equal(Object.keys(oo.state.places).length, places);
+    assert.ok(!rejectedRules(oo).includes('arrive:no_go'));
 });
 
 test('A16 protection: a question and an NPC\'s consent are no step – the told walk is not his, said in the same turn (synthetic P/X)', async () => {
@@ -1483,39 +1498,37 @@ test('A5 contract P – the counter as a way he chose (reach {scene}): reached w
     hard(o, report);
 });
 
-test('A1c contract P – "I squeeze past the slab into the den": attempt (pass) + the planner\'s go into the inside by its place id (enter, reach) with needs: past the slab → inside; failed → NOT DONE, no arrival, no double time; the told passage books no inside (B16, synthetic P/X)', async () => {
+test('A1c contract P – "I squeeze past the slab into the den": Arch-Paket 2 – attempt (pass) + a step that needs it: past the slab → the step runs; failed → NOT DONE, the slab stays, no double time; the told passage books nothing (B16, synthetic P/X)', async () => {
+    // .286: attempt + the planner's go into the den's interior by its place id (enter, reach) with needs. Arch-Paket 2
+    // (Fachplan §13.3.3, §13.8): the den has no interior place to go into; the step that needs the slab passed is his search
+    // of the den behind it. The protection is the same: only his attempt passes the slab, a step that needs it waits for it
     const first = await den(1);
-    const MOUTH = first.o.state.scene.at, IN = `${MOUTH}.wolf_den_interior`;
+    const MOUTH = first.o.state.scene.at;
     const scores = content.rules.checks.difficulty_scores; const was = { ...scores };
     const CUB = { seq: 3, type: 'creature.new', ref: 'the cub', name: null, species: 'wolf', anchor: 'wolf', desc: ['a half-grown cub'], count: 1, present: true, band: 'SHORT', evidence: 'A half-grown cub cowered at the back' };
-    const deltas = [{ seq: 1, type: 'time', minutes: 2, evidence: 'He squeezed past the slab' }, { seq: 2, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }, CUB];
+    const deltas = [{ seq: 1, type: 'time', minutes: 2, evidence: 'He squeezed past the slab' }, { seq: 2, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: MOUTH } }, evidence: 'squeezed past the slab into the dark of the den' }, CUB];
     const prose = 'He squeezed past the slab into the dark of the den. A half-grown cub cowered at the back.';
+    const cmds = [{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab' },
+        { seq: 2, type: 'activity', kind: 'search', what: 'the den behind the slab', minutes: null, until: null, needs: 1, quote: 'into the den' }];
     try {
-        for (const relation of ['enter', 'reach']) {
-            const cmds = [{ seq: 1, type: 'attempt', aim: 'pass', feature: 'feat.1', quote: 'squeeze past the slab' }, { seq: 2, type: 'go', to: IN, relation, needs: 1, quote: 'into the den' }];
-            scores.moderate = -2; // sure to succeed
-            const passed = { scene: null, expected: { 2: { arrived: true } }, deltas };
-            const ok = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, passed);
-            assert.deepEqual(ok.t.asked, ONE_CALL, `${relation}: AK5, no repeat call`);
-            assert.deepEqual(outcomeOf(ok.t).auth.gos.map((g) => [g.to, g.relation]), [[IN, relation]]);
-            assert.equal(ok.o.state.scene.at, IN, relation);
-            assert.equal(ok.o.state.features['feat.1'].status, 'passed');
-            assert.equal(ok.o.state.clock.minute - first.o.state.clock.minute, 15, `${relation}: the told minutes within the way's standard, once`);
-            assert.deepEqual(ok.o.record.end?.missed ?? [], []);
-            hard(ok.o, passed);
-            scores.moderate = 1e9; // sure to fail: the reply still tells the passage (B16)
-            const failed = { scene: null, expected: {}, deltas };
-            const no = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, failed);
-            assert.deepEqual(no.t.asked, ONE_CALL, `${relation}: AK5, no repeat call`);
-            assert.equal(no.o.state.scene.at, MOUTH, relation);
-            assert.equal(no.o.state.features['feat.1'].status, 'active');
-            assert.ok(outcomeOf(no.t).actions.some((l) => /^2\. NOT DONE .*which failed/.test(l)), outcomeOf(no.t).actions.join(' | '));
-            assert.deepEqual(outcomeOf(no.t).auth.gos, []);
-            assert.deepEqual(no.o.record.end.missed.map((m) => [m.to, m.cls]), [[IN, 'blocked']]);
-            assert.ok(no.o.card.some((i) => /^Nicht angekommen: wolf den interior \(versperrt\)/.test(i.text)));
-            assert.equal(no.o.state.clock.minute - first.o.state.clock.minute, 2, `${relation}: no double time`);
-            hard(no.o, failed, { notWithPc: [newCreatures(first.o.state)] });
-        }
+        scores.moderate = -2; // sure to succeed
+        const passed = { scene: null, expected: { 2: { minutes: 10, done: true } }, deltas };
+        const ok = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, passed);
+        assert.deepEqual(ok.t.asked, ONE_CALL, 'AK5, no repeat call');
+        assert.equal(ok.o.state.scene.at, MOUTH);
+        assert.equal(ok.o.state.features['feat.1'].status, 'passed');
+        assert.ok(!outcomeOf(ok.t).actions.some((l) => /NOT DONE/.test(l)), outcomeOf(ok.t).actions.join(' | '));
+        assert.deepEqual(ok.o.record.end?.missed ?? [], []);
+        hard(ok.o, passed);
+        scores.moderate = 1e9; // sure to fail: the reply still tells the passage (B16)
+        const failed = { scene: null, expected: {}, deltas };
+        const no = await ways(first.t.chat, '*i squeeze past the slab into the den*', prose, cmds, failed);
+        assert.deepEqual(no.t.asked, ONE_CALL, 'AK5, no repeat call');
+        assert.equal(no.o.state.scene.at, MOUTH);
+        assert.equal(no.o.state.features['feat.1'].status, 'active', 'the told passage passes no obstacle');
+        assert.ok(outcomeOf(no.t).actions.some((l) => /^2\. NOT DONE .*which failed/.test(l)), outcomeOf(no.t).actions.join(' | '));
+        assert.equal(no.o.state.clock.minute - first.o.state.clock.minute, 2, 'no double time');
+        hard(no.o, failed);
     } finally { Object.assign(scores, was); }
 });
 
@@ -1762,7 +1775,7 @@ test('E3 review B9: his reach to a focus where he stands is his standpoint as an
     hard(op, board);
 });
 
-test('E3 review B10: his way into the den (reach + mark) told in two stops – the den mouth, then the inside behind it – is booked to its end: the anchor realized in the same report leads in (synthetic P/X)', async () => {
+test('E3 review B10: his way into the den (reach + mark) told in two stops – the den mouth, then the inside behind it – is booked to its end: Arch-Paket 2 the den mouth, its told inside (synthetic P/X)', async () => {
     const IN = { new: { name: 'wolf den interior', kind: 'interior', parent: DEN_MOUTH } };
     const report = { scene: null, expected: { 1: { arrived: true } }, deltas: [
         { seq: 1, type: 'arrive', at: DEN_MOUTH, realizes: DEN_SIGN, open: true, evidence: 'The prints led him upslope through the bracken to the den mouth' },
@@ -1772,9 +1785,12 @@ test('E3 review B10: his way into the den (reach + mark) told in two stops – t
         const t = await playTurn(U25.slice(0, 21), U25[21], prose, { plan: REACH_DEN({ relation }), extract: [EXTRACT(report)] });
         const o = await observe(t.chat, t.x);
         assert.deepEqual(t.asked, ONE_CALL);
+        // until the review: refused at the mouth ("not the place he chose"); .286: booked into the interior behind it.
+        // Arch-Paket 2 (Fachplan §13.3.3): the inside is the den's told inside – his way ends at the den mouth, the anchor
         const at = o.state.places[o.state.scene.at];
-        assert.match(at.name, /den interior/, 'until the review: refused at the mouth ("not the place he chose")');
-        assert.equal(o.state.places[at.parent].realizes, DEN_SIGN);
+        assert.match(at.name, /den mouth/);
+        assert.equal(at.realizes, DEN_SIGN);
+        assert.ok(!Object.values(o.state.places).some((p) => /den interior/.test(p.name)), 'no room of the den');
         assert.deepEqual([rejectedRules(o), o.record.end.missed], [[], []]);
         hard(o, report);
     }
@@ -2135,15 +2151,15 @@ test('E3 review round 2 (C2, C5): the place the report says realizes the sign of
     assert.ok(apothecary(ob));
     assert.deepEqual([rejectedRules(ob), ob.record.end.missed], [[], []]);
     hard(ob, two);
-    const IN = { new: { name: 'wolf den interior', kind: 'interior', parent: DEN_MOUTH } };
-    const limit = { scene: null, expected: { 1: { standpoint: null } }, deltas: [
-        { seq: 1, type: 'passage', from: DEN_MOUTH, to: IN, name: 'low arch of tumbled rock', hidden: false, one_way: false, dir: null, feature: null },
-        { seq: 2, type: 'arrive', at: IN, evidence: 'The dark inside breathed cool against his face' }] };
-    const first = await den(1, { plan: REACH_DEN({ relation: 'approach' }), extract: [EXTRACT(limit)] });
-    const mouth = Object.values(first.o.state.places).find((p) => /den mouth/.test(p.name));
-    assert.ok(mouth && !mouth.realizes, 'the A1b protection (i): the den mouth made, bound to nothing');
+    // the den mouth an earlier report made and left bound to nothing: until Arch-Paket 2 the A1b protection (i) report (its
+    // passage made it); since Arch-Paket 2 that report reaches the den and binds it (A1b protection (i)), so the unbound
+    // den mouth is made here as such
+    const mouth = { id: 'loc.wolf_den_mouth_in_the_hillside', name: 'wolf den mouth in the hillside', kind: 'site', parent: HABITAT, realm: 'realm.valedorn_crown', tags: [], by: 'reply' };
+    const prefix = structuredClone(U25.slice(0, 21));
+    prefix.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: mouth } });
+    assert.ok(!foldChat(prefix).state.places[mouth.id].realizes, 'the den mouth made, bound to nothing');
     const up = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: mouth.id, realizes: DEN_SIGN, evidence: 'He climbed the last of the slope to the den mouth' }] };
-    const t2 = await playTurn(first.t.chat, '*i walk up to the den mouth*', 'Alaric climbed through the bracken. He climbed the last of the slope to the den mouth and stood under the low arch of tumbled rock.',
+    const t2 = await playTurn(prefix, '*i walk up to the den mouth*', 'Alaric climbed through the bracken. He climbed the last of the slope to the den mouth and stood under the low arch of tumbled rock.',
         { plan: [PLAN([{ seq: 1, type: 'go', to: null, relation: 'reach', mark: DEN_SIGN, quote: 'i walk up to the den mouth' }])], extract: [EXTRACT(up)] });
     const o2 = await observe(t2.chat, t2.x);
     assert.deepEqual(t2.asked, ONE_CALL);
@@ -2509,12 +2525,21 @@ test('E4a records of before (review removal-3/continuity-1): an approach stored 
     hard(c.o, bank);
 });
 
-test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0): a new interior the report has him arrive at, named as his step\'s focus, is a room he went into, not his standpoint – the cellar he went up to by the approach the planner chose (his own limit) is refused and named at the turn end, the rats told in there not with him; .286 in the form of before (limit), the records room he slipped into (enter: chosen) and the counter of the archived P (limit) are the diagnosis of an end that stands: the standpoint alias is the adapter\'s furniture frame only (synthetic P/X)', async () => {
+test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0) – Arch-Paket 2: a new interior the report has him arrive at inside the hall (the cellar by his approach or by the form of before, the records room he slipped into, the counter of the archived P) is the hall\'s told inside: he is in the hall, no room is made, nothing is missed, whom the story has there is with him (synthetic P/X)', async () => {
+    // .285/.286: the cellar by the approach the planner chose was refused (limit, the rats not with him); the form of before,
+    // the records room and the counter were booked as rooms of their own (diagnosis). Arch-Paket 2 (Fachplan §13.3.3, §13.8:
+    // no rooms of an ordinary building): all of them are the hall
     const before = foldChat(U22, 7).state;
     const HALL = before.scene.at;
+    const places = Object.keys(before.places).length;
     const room = async (go, prose, report) => {
         const t = await playTurn(U22.slice(0, 7), `*${go.quote}*`, prose, { plan: [PLAN([go])], extract: [EXTRACT(report)] });
         return observe(t.chat, t.x);
+    };
+    const inTheHall = (o, what) => {
+        assert.equal(o.state.scene.at, HALL, what);
+        assert.equal(Object.keys(o.state.places).length, places, `${what}: no room of its own`);
+        assert.deepEqual(o.record.end?.missed ?? [], [], what);
     };
     const CELLAR = { new: { name: 'the cellar', kind: 'interior', parent: HALL } };
     const cellar = { scene: null, expected: { 1: { standpoint: null } }, deltas: [
@@ -2523,18 +2548,8 @@ test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0): a
     for (const relation of ['approach', null]) {
         const o = await room({ seq: 1, type: 'go', to: { scene: 'the cellar' }, quote: 'i head down to the cellar', ...(relation ? { relation } : {}) },
             'Alaric crossed the hall and went down the narrow steps into the cellar. Two big rats, fat as cats, scuttled out from behind a barrel and bared their teeth at him.', cellar);
-        if (relation) {
-            // the approach the planner chose is his own limit (binding under the open authority)
-            assert.equal(o.state.scene.at, HALL, String(relation));
-            assert.deepEqual(o.record.end.missed.map((m) => [m.name, m.cls]), [['the cellar', 'limit']], 'until the review: folded into his standpoint, the rats with him in the hall');
-            assert.ok(!o.state.scene.present.some((id) => o.state.entities[id]?.kind === 'creature'), 'the rats are not with him');
-            hard(o, cellar, { notWithPc: [newCreatures(before)] });
-            continue;
-        }
-        // .286: the approach of the form of before (no relation) ends where the story has him – in the cellar with the rats
-        assert.equal(o.state.places[o.state.scene.at].name, 'the cellar');
-        assert.ok(o.state.scene.present.some((id) => o.state.entities[id]?.kind === 'creature'), 'the rats are with him in the cellar');
-        opened(o, 'limit');
+        inTheHall(o, `cellar ${relation}`);
+        assert.ok(o.state.scene.present.some((id) => o.state.entities[id]?.kind === 'creature'), `${relation}: the rats are with him`);
         hard(o, cellar);
     }
     const ROOM = { new: { name: 'the records room', kind: 'interior', parent: HALL } };
@@ -2543,23 +2558,16 @@ test('E4a room protection (§3.2, X rule §3.6/1, §5.3; review continuity-0): a
         { seq: 2, type: 'person.new', scene: null, ref: 'Pell', name: 'Pell', role: 'archivist', desc: ['a stooped archivist in grey'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', at: null, evidence: 'A stooped archivist in grey, Pell, turned from the shelves' }] };
     const r = await room({ seq: 1, type: 'go', to: { scene: 'the records room' }, relation: 'enter', quote: 'i slip into the records room' },
         'Alaric slipped past the counter and through the narrow door into the records room. A stooped archivist in grey, Pell, turned from the shelves and frowned.', records);
-    // .285: refused ('chosen'); .286: his own way in ends where the story has him, in the records room with Pell
-    assert.equal(r.state.places[r.state.scene.at].name, 'the records room');
+    inTheHall(r, 'records room');
     assert.ok(r.state.scene.present.some((id) => /pell/i.test(r.state.entities[id]?.name || '')));
-    opened(r, 'chosen');
     hard(r, records);
-    // the counter of the archived P (the form of before) reads alike: an interior he is inside (limit), the clerk told there not
-    // with him – as in E3; the standpoint alias E4a gave it is withdrawn (it cannot be told from a room he went into)
     const report = archivedReport(U22[8]);
     const COUNTER = { new: { name: 'the counter', kind: 'interior', parent: HALL } };
     report.deltas.unshift({ scene: null, seq: 7, type: 'arrive', at: COUNTER, evidence: 'Ink first' });
     report.deltas.push({ scene: COUNTER, seq: 8, type: 'person.new', ref: 'Clerk Hobb', name: 'Clerk Hobb', role: 'clerk', desc: ['a young clerk'], present: true, relevant: true, threat: false, armed: null, band: 'SHORT', at: null });
     const c = await counter(report);
-    // .285: refused ('limit'), the clerk not with him; .286: the counter of the form of before, which X made an interior, is
-    // where his step ends (the report's furniture-as-room is the extractor's, kept as one place), the clerk with him
-    assert.equal(c.o.state.places[c.o.state.scene.at].name, 'the counter');
+    inTheHall(c.o, 'counter');
     assert.ok(c.o.state.scene.present.some((id) => /hobb/i.test(c.o.state.entities[id]?.name || '')));
-    opened(c.o, 'limit');
     hard(c.o, report);
 });
 
@@ -2649,7 +2657,10 @@ test('E4a gate binding (§3.5, I3, §6.2 Rückbauregel; review parity-0): withou
         { seq: 3, type: 'passage', from: { new: 'the watchtower cellar' }, to: { new: { name: 'a burial vault', kind: 'interior', parent: CATACOMBS } }, name: 'a crack in the flagstones', dir: 'down', hidden: null, one_way: null, feature: null }] };
     const a = await gateTurn(side, { prose });
     assert.deepEqual(a.t.asked, ONE_CALL);
-    assert.match(a.o.state.places[a.o.state.scene.at].name, /watchtower cellar/, 'until the review: the tower and its cellar bound as the catacombs\' gate (moves.gate_alias)');
+    // until the review: the tower and its cellar bound as the catacombs' gate (moves.gate_alias); .286: in the cellar.
+    // Arch-Paket 2 (Fachplan §13.3.3): the cellar is the tower's told inside – he is at the tower, no cellar place
+    assert.match(a.o.state.places[a.o.state.scene.at].name, /old watchtower on the ridge/);
+    assert.ok(!Object.values(a.o.state.places).some((p) => /watchtower cellar/.test(p.name)), 'no cellar of its own');
     assert.equal(a.o.state.scene.approaching, CATACOMBS, 'his way to the catacombs goes on');
     assert.equal(movesOf(a.o), null, 'no access bound');
     assert.ok(rejectedRules(a.o).includes('passage:dungeon_way'), 'the side way into the Dungeon is refused (its ways are the topology\'s)');
@@ -2692,9 +2703,12 @@ test('E4a approachOf (§3.1): on the planner path of Ruleset 2 the approach is o
             // .286: on the planner path his approach of the form of before is a step of his own – its end is where the story has him
             // (the walk to the mill); its limit is the diagnosis. Ruleset 1 keeps no authority for it (no_go, below)
             assert.equal(o.state.places[o.state.scene.at].name, 'the Drowned Mill', label);
-            // (the report gives the mill no parent: it is hung where he stood, as for any new place without one)
+            // (the report gives the mill no parent: it is hung where he stood, as for any new place without one – Arch-Paket 2
+            // (Fachplan §13.3.1): in the one settlement of the hall, so the end check's diagnosis is the area of his step,
+            // no longer his limit inside the hall; the end check goes with Paket 3)
+            assert.equal(o.state.places[o.state.scene.at].parent, 'loc.ashbridge', label);
             assert.deepEqual(rejectedRules(o), [], label);
-            opened(o, 'limit');
+            opened(o, 'area');
             hard(o, report);
             continue;
         }

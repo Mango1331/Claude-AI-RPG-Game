@@ -497,9 +497,11 @@ export const V4_OUTPUT_LINE = 'OUTPUT: write only the story. No <avereth> block,
  * .281 Etappe 10 (Fachplan B 2B, 2E): content gives the window's cue its play kind and place motif (rules.pulse.cues,
  * place_motifs); talk: he is in a conversation here (buildContext), so the window's event keeps to the edge of the scene.
  */
-export function playerActionsBlock(outcome, { carded = null, content = null, talk = false } = {}) {
+export function playerActionsBlock(outcome, { content = null, talk = false } = {}) {
     const lines = ['PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):', ...(outcome.actions || [])];
-    for (const x of outcome.extra || []) lines.push(carded ? knownAtUncarded(x, carded) : x);
+    // Arch-Paket 2 (§13.5): the PEOPLE OF lines of a GO are read whole, by the narrator as by the extractor (no arrival
+    // cards any more, so no line is trimmed for them: NPC E2-B's knownAtUncarded is gone)
+    for (const x of outcome.extra || []) lines.push(x);
     const cue = eventCue(outcome.auth?.pulse, { content, talk });
     if (cue) lines.push(cue);
     if ((outcome.resolutions || []).some((r) => (r.type === 'buy' || r.type === 'pay') && r.status === 'pending')) {
@@ -566,21 +568,9 @@ function outcomeBlock(state, content, outcome, opts = {}) {
     return [outcome?.party_answer, block, ...classOffered, ...classBooked, ...notes, ...learned, ...inert, ...offers, ...gained, ...notYet, ...skillOffered, ...skillBooked].filter(Boolean).join('\n');
 }
 
-/**
- * NPC E2-B (R6): the KNOWN AT line of the narrator lists only the people without an arrival card (the extractor reads
- * the whole line from outcome.extra); with every one carded it points to the cards.
- */
-function knownAtUncarded(line, { name, ids }) {
-    const mark = 'establishes otherwise): ';
-    if (!line.startsWith(`KNOWN AT ${name} (`) || !line.includes(mark)) return line;
-    const at = line.indexOf(mark) + mark.length;
-    const rest = line.slice(at).split(' · ').filter((x) => !ids.some((id) => x.endsWith(`(${id})`)));
-    return `${line.slice(0, at)}${rest.length ? rest.join(' · ') : 'the people carded under ARRIVING AT'}`;
-}
-
-function outcomeLines(state, content, outcome, { v4 = false, carded = null, hudSpeech = false, talk = false } = {}) {
+function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, talk = false } = {}) {
     if (!outcome) return '';
-    if (outcome.kind === 'v4') return playerActionsBlock(outcome, { carded, content, talk });
+    if (outcome.kind === 'v4') return playerActionsBlock(outcome, { content, talk });
     const lines = [];
     const report = (text) => (v4 ? '' : text); // V4 campaigns: no fact report, the extractor reads the reply
     if (outcome.kind === 'combat') {
@@ -1069,17 +1059,19 @@ export function buildContext(state, content, opts = {}) {
     const presentHead = v4 ? 'ACTIVE SCENE — canonical handles (use these exact handles to distinguish or target actors; card knowledge is authoritative relevant recall, not an exhaustive mind dump):' : 'PRESENT (each NPC knows ONLY what its card lists):';
     const scored = v4 && !state.encounter ? interlocutorScores(state, input, lastReply, opts.outcome || state.last?.outcome) : [];
     let focusNpcIds = scored.slice(0, 2).map((x) => x.id);
-    // NPC E2-B (R6): the people known where an authorized GO of this turn goes: their cards fill the slots nobody he
-    // addressed or acts with before leaving holds (interlocutor score >= 400), two in all; a slot no arrival card takes
-    // stays with the next interlocutor here. NOT YET SHOWN, never present
+    // NPC E2-B (R6): the people known where an authorized GO of this turn goes take the slots nobody he addressed or
+    // acts with before leaving holds (interlocutor score >= 400), two in all. Arch-Paket 2 (§13.5): they are no cards
+    // any more but the PEOPLE OF lines of his GO (PLAYER ACTIONS, catalog.js peopleOf); their ids keep each of them
+    // out of the other person channels (NOT HERE above all: they may be where he goes). Never present
     const arrival = v4 && !state.encounter && state.mode !== 'creation' && !opts.systemQuery ? arrivalPeople(state, opts.outcome, input) : null;
     let arrivalIds = [];
     if (arrival) {
         const keep = scored.filter((x) => x.score >= 400).slice(0, 2).map((x) => x.id);
-        arrivalIds = arrival.ids.slice(0, 2 - keep.length);
-        if (arrivalIds.length) focusNpcIds = [...keep, ...scored.map((x) => x.id).filter((id) => !keep.includes(id))].slice(0, 2 - arrivalIds.length);
+        arrivalIds = arrival.ids;
+        const slots = Math.min(arrivalIds.length, 2 - keep.length);
+        if (slots) focusNpcIds = [...keep, ...scored.map((x) => x.id).filter((id) => !keep.includes(id))].slice(0, 2 - slots);
     }
-    // .281 Etappe 11 (C-2): the arrival cards that carry a plan (diagnosis, T-04)
+    // .281 Etappe 11 (C-2): the people of the arrival a plan names (diagnosis, T-04)
     const arrivalPlans = arrivalIds.filter((id) => arrival?.plans?.[id]);
     // The signed line and its resolved actions already identify the party. Reserve social dossiers for dialogue.
     if (groupResolution) focusNpcIds = [];
@@ -1091,7 +1083,6 @@ export function buildContext(state, content, opts = {}) {
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
-    if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true, plan: arrival.plans?.[id] || null })).join('\n')}`, 0);
     // .278 C-0 (Fachplan C §4.9, C-F5-C, C11/C12): one line per companion here with what the engine needs of them (class,
     // weapon, mode, readiness, distance, awareness) and, for one without a card of their own, a short line of their own
     // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
@@ -1390,7 +1381,7 @@ export function buildContext(state, content, opts = {}) {
         const talk = !!pw?.open && pw.exposure === 'scene' && !state.encounter && !(state.scene.threats || []).length
             && !state.scene.present.some((id) => state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead' && state.entities[id].threat !== false)
             && scored.some((x) => x.score >= 50);
-        add('resolved', [o ? (o.kind === 'v4' ? outcomeBlock(state, content, o, { carded: arrivalIds.length ? { name: arrival.name, ids: arrivalIds } : null, talk }) : `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, o, { v4: true, hudSpeech:opts.hudSpeech })}`) : '', ...access].filter(Boolean).join('\n'), 0);
+        add('resolved', [o ? (o.kind === 'v4' ? outcomeBlock(state, content, o, { talk }) : `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, o, { v4: true, hudSpeech:opts.hudSpeech })}`) : '', ...access].filter(Boolean).join('\n'), 0);
         // .281 Etappe 10 (Fachplan B 2F; ENT-324): the turn's optional occasion lines (the hint slot), continuity after the
         // booked PULSE fact above; switch settings.hintSlot off: no hint line (src/v4/hint_slot.js occasionLines).
         // Gegenreview 2 (Nr. 15): the settlement character line above takes one of the two; the motif line gives way first

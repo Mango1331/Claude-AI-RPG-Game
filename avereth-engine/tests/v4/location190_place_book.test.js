@@ -45,8 +45,10 @@ test('.190 place book .188 Rogue #81/#82 (original plan and report): "the tanner
     const g = chatAt(rogue, 81);
     await say(g, rogue.chat[81].mes, JSON.parse(rogue.answers.n123_plan).commands[0]);
     const outcome = JSON.stringify(g.chat.at(-1).extra.avereth.events.find((e) => e.t === 'outcome.recorded'));
-    assert.match(outcome, /KNOWN AT the Tannery Rows behind the Ashbridge tanneries/);
-    assert.match(outcome, /Meister Ostrek[^·]*usually in rendering shed \(npc\.meister_ostrek\)/, 'a person of a known part: named, not present');
+    // Arch-Paket 2 (§13.5): PEOPLE OF in place of KNOWN AT; a person of a legacy part (no home: where he last saw them)
+    const people = JSON.parse(outcome).d.outcome.extra.find((l) => l.startsWith('PEOPLE OF'));
+    assert.match(people, /^PEOPLE OF the Tannery Rows behind the Ashbridge tanneries \(/);
+    assert.match(people, /\n- npc\.meister_ostrek — Meister Ostrek, [^\n]*; usually in rendering shed; [^\n]*may or may not be here now/, 'a person of a known part: named, not present');
     const before = Object.keys(g.state().places).length;
     const r = await g.reply(rogue.chat[82].mes, JSON.parse(rogue.answers.n126));
     const s = g.state();

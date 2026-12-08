@@ -6,6 +6,7 @@
 // are the report's (not world facts), and the place is "visited" only when he arrives. A report the story shows wrong
 // marks the place "false"; the world's facts stay untouched. Arriving at it, under whatever new words, is the same id.
 import { normText } from '../util.js';
+import { settlementOf, umlandOf } from './domain.js';
 
 /** Statuses of a known place: by report, seen (he has been there), the report proved wrong, or (.277, E1-B) a place of the
  * world he has not learned of yet. */
@@ -93,7 +94,10 @@ function reportedUp(s, id) {
 
 /** Arriving at id: it, and a reported place it lies in, are seen now. */
 export function visitEvents(s, id) {
-    return reportedUp(s, id).map((p) => ({ t: 'place.updated', d: { id: p, set: { known: KNOWN.visited, visited: { turn: s.turn, minute: s.clock.minute } } } }));
+    // Arch-Paket 2 (§13.3.4): arriving in a settlement, he knows its Umland, the country around it
+    const u = umlandOf(s, settlementOf(s, id));
+    const up = [...reportedUp(s, id), ...(u && s.places[u].known === KNOWN.unknown ? [u] : [])];
+    return up.map((p) => ({ t: 'place.updated', d: { id: p, set: { known: KNOWN.visited, visited: { turn: s.turn, minute: s.clock.minute } } } }));
 }
 
 /** "the old Dungeon (reported by the chartmaker: two days into the Weald)" for the catalog, the context and the HUD. */

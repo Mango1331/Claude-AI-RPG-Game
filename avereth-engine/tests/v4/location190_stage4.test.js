@@ -33,7 +33,8 @@ test('.190 4B: an ineffective move outside a fight costs one repair at most, nev
     assert.deepEqual(lastUser(g).plan.llm.map((c) => c.purpose), ['plan', 'plan_repair'], 'two planner calls, no third');
 });
 
-test('.190 4C (D3, after the control review G3): without his go nothing moves him into a room – not bread, not a paid bed, not a booked sleep; with his go he reaches the room he names', async () => {
+// Arch-Paket 2 (§13.3.3): the rooms of the inn are the inn; with or without his go he stays there, his bed a lodging status
+test('.190 4C (D3, after the control review G3), Arch-Paket 2: bread, a paid bed, a booked sleep and his own go up to his room all leave him at the inn; no room place', async () => {
     const g = await mage();
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.' });
     await walk(g, { new: 'the Sow\'s Rest' }, { text: '*I go into the Sow\'s Rest*', at: { new: { name: 'the Sow\'s Rest', kind: 'site', parent: 'loc.ashbridge' } }, prose: 'The inn.' });
@@ -42,9 +43,8 @@ test('.190 4C (D3, after the control review G3): without his go nothing moves hi
     const told = (at) => ({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at, forced_by: null, with: null }] });
     const upstairs = { new: { name: 'small room upstairs', kind: 'interior', parent: null } };
     await say(g, '*I buy a loaf of bread*');
-    let r = await g.reply('He goes into the back room.', told({ new: { name: 'back room', kind: 'interior', parent: null } }));
+    await g.reply('He goes into the back room.', told({ new: { name: 'back room', kind: 'interior', parent: null } }));
     assert.equal(g.state().scene.at, inn);
-    assert.ok(r.record.rejected.some((x) => x.rule === 'no_go'));
     await say(g, '*I pay for a bed*');
     await g.reply('He goes up.', told(upstairs));
     assert.equal(g.state().scene.at, inn, 'paid, not gone');
@@ -53,8 +53,9 @@ test('.190 4C (D3, after the control review G3): without his go nothing moves hi
     assert.equal(g.state().scene.at, inn, 'a booked sleep is no go (G3)');
     await say(g, '*I go up to my paid room*', { type: 'go', to: { new: 'my paid room upstairs' }, quote: 'I go up to my paid room' });
     await g.reply('He goes up.', { expected: { 1: { arrived: true, at: upstairs, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
-    assert.equal(g.state().places[g.state().scene.at].name, 'small room upstairs');
-    assert.equal(g.state().places[g.state().scene.at].parent, inn);
+    assert.equal(g.state().scene.at, inn, 'his room is the inn');
+    assert.equal(g.state().lodging?.at, inn, 'his bed: a lodging status there');
+    assert.ok(!Object.values(g.state().places).some((p) => p.parent === inn), 'no room place');
 });
 
 test('.190 4D (N1): after a refused arrival the engine block opens with WHERE, the place not reached and the travel of this turn; a person he speaks of who is elsewhere is NOT HERE; the location sentences are not repeated as corrections', async () => {

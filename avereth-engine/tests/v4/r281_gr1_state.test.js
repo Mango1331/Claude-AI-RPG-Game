@@ -180,7 +180,10 @@ test('ENT-347 an expired individual is brought into no scene: enter or aware nam
         assert.equal(s.scene.at, S1);
         assert.ok(!s.scene.present.includes(survivor), 'until GR1: the expired individual entered the scene again');
         assert.deepEqual(r.record.events.filter((e) => e.t === 'scene.entered' && e.d.id === survivor), []);
-        assert.ok(rejectedOf(r).includes('world_rule#2') && rejectedOf(r).includes('world_rule#3'));
+        // Arch-Paket 2 (§13.4.6, contract revision): aware describes someone present; for the absent expired individual it
+        // books nothing and needs no refusal of its own (until then world_rule#3 refused the entry it implied)
+        assert.ok(rejectedOf(r).includes('world_rule#2') && !rejectedOf(r).includes('world_rule#3'));
+        assert.equal(s.scene.awareness[survivor], undefined);
         assert.deepEqual(s.entities[survivor].profile, hp, 'its history stays as it was');
         whole(g, 'gr1_expired');
     });

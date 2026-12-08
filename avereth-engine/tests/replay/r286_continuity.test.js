@@ -88,14 +88,16 @@ test('the JSON balancer drops a stray closer of the other kind (live C2-s285 T48
 });
 
 // ------------------------------------------------------------------------------------------------ G1
-test('G1: open country the report hangs in a place of the town is an open site there; hung in the town itself or in the realm it stays wilderness of the realm (Run16 T35)', async () => {
+test('G1: open country the report hangs in a place of the town is an open site of the town (Arch-Paket 2: in the town itself); hung in the town itself or in the realm it stays wilderness of the realm (Run16 T35)', async () => {
     const go = [{ seq: 1, type: 'go', to: { new: 'the mud flats behind the hall' }, quote: 'i walk out to the mud flats behind the hall' }];
     const told = 'Alaric went round the back of the hall and down the slope to the mud flats behind the hall, where the reeds began.';
     const play = (parent) => turn(U22.slice(0, 7), '*i walk out to the mud flats behind the hall*', told, go,
         { scene: null, expected: {}, deltas: [arrive({ new: { name: 'mud flats behind the hall', kind: 'wilderness', parent } }, 'down the slope to the mud flats behind the hall')] });
     const inHall = await play(HALL);
     const p = created(inHall.o).find((x) => /mud flats/.test(x.name));
-    assert.deepEqual([p.kind, p.parent], ['site', HALL]);
+    // Arch-Paket 2 (Fachplan §13.3.1): a persistent place hangs in exactly one settlement – hung in a place of the town, the
+    // open site lies in the town itself (.286: in the hall)
+    assert.deepEqual([p.kind, p.parent], ['site', 'loc.ashbridge']);
     assert.equal(inHall.o.state.scene.at, p.id);
     for (const parent of ['loc.ashbridge', 'realm.duskreach']) {
         const x = await play(parent);
@@ -164,8 +166,10 @@ const lampMarket = (chat) => turn(chat, '*i walk out to the lamp market*', 'Alar
 test('A1 (narrow): a known person booked at the building he is in, reported as new, is entered – her return, not a second person; out at another place of the town the refusal stays (ENT-323, protect107)', async () => {
     const chat0 = U22.slice(0, 15); // Maren present at the hall counter
     const room = await recordsRoom(chat0);
-    assert.equal(room.o.state.scene.at, `${HALL}.records_room`);
-    assert.ok(!room.o.state.scene.present.includes('npc.maren'));
+    // Arch-Paket 2 (Fachplan §13.3.3): the records room is the hall's told inside – he is in the hall (.286: a room of its own,
+    // Maren not with him there); Maren, reported as new, is still the one Maren
+    assert.equal(room.o.state.scene.at, HALL);
+    assert.ok(!Object.values(room.o.state.places).some((p) => /records room/.test(p.name)), 'no room of its own');
     const back = await turn(room.t.chat, '*i read the ledgers*', 'Maren came in after him with a candle and set it on the shelf beside the ledgers.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
     assert.ok(back.o.state.scene.present.includes('npc.maren'));
     assert.ok(!rejected(back.o).includes('person.new:npc_continuity'));
@@ -174,10 +178,12 @@ test('A1 (narrow): a known person booked at the building he is in, reported as n
     const far = await turn(out.t.chat, '*i wait at the stall*', 'Maren came out of the hall after him, a sheet of paper in her hand, and stopped at the stall beside him.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
     assert.ok(!far.o.state.scene.present.includes('npc.maren'));
     assert.ok(rejected(far.o).includes('person.new:npc_continuity'));
-    // the dead do not come back that way either
+    // the dead do not come back that way either (Arch-Paket 2: she died in the hall he is in, so her body is there – she stays
+    // dead and no second Maren is made; .286 checked her absence from the records room)
     const dead = withEvents(room.t.chat, { t: 'entity.status', d: { id: 'npc.maren', status: 'dead' } });
     const ghost = await turn(dead, '*i read the ledgers*', 'Maren came in after him with a candle.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
-    assert.ok(!ghost.o.state.scene.present.includes('npc.maren'));
+    assert.equal(ghost.o.state.entities['npc.maren'].status, 'dead');
+    assert.equal(Object.values(ghost.o.state.entities).filter((e) => e.name === 'Maren').length, 1, 'no second Maren');
 });
 
 test('A3: someone the report has "with" him whose recorded place is the destination is there when he arrives; the dead, one waiting elsewhere in his party, one bound to another place stay as they are (GPT-OPT-03)', async () => {

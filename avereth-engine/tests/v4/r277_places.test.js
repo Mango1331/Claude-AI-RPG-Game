@@ -24,7 +24,9 @@ const destinations = (s) => travelOptions(s, content).options.filter((o) => o.ki
 test('E1-B start: his spot, Alderwatch with its Guild hall and his realm; the world\'s other places exist, unknown to him', async () => {
     const g = await organic();
     const s = g.state();
-    assert.deepEqual(knownPlaceIds(s).sort(), ['loc.alderwatch', 'loc.alderwatch.guild_hall', 'loc.alderwatch.verge', 'realm.valedorn_crown']);
+    // Arch-Paket 2 (§13.3.4): and the Umland of his city, the country around it
+    assert.deepEqual(knownPlaceIds(s).sort(), ['loc.alderwatch', 'loc.alderwatch.guild_hall', 'loc.alderwatch.umland', 'loc.alderwatch.verge', 'realm.valedorn_crown']);
+    assert.equal(s.places['loc.crownheart.umland'].known, 'unknown', 'another city\'s Umland is not known before the city');
     for (const id of ['loc.crownheart', 'loc.glassmere', 'loc.asterhall', CATA, 'loc.crownheart.guild_hall', 'realm.caelreth']) {
         assert.ok(s.places[id], `${id} exists`);
         assert.equal(knownPlace(s, id), false, id);

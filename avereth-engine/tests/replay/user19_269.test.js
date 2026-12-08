@@ -81,16 +81,22 @@ test('User19 M18 red/green: a standpoint joined from two narrated clauses is tak
     assert.deepEqual(rejected(bad.events), ['expected:standpoint_evidence']);
 });
 
-test('User19 M20: the told way into Mossback stays refused, the next narration hears it is no established way; the den is a detour without threshold', async () => {
+test('User19 M20: the told way into Mossback stays refused, the next narration hears it is no established way; the den is a detour without threshold (Arch-Paket 2: the fork\'s told inside)', async () => {
     const {state, record, events} = await reply(20);
     assert.ok(rejected(events).includes('passage:dungeon_way'));
     assert.ok(record.corrections.some((c) => /not an established way into Mossback Warrens; where it leads is not yet known\./.test(c)));
     assert.ok(!record.corrections.some((c) => /locked|shut|impassable|barred/i.test(c)));
-    assert.equal(state.scene.at, DEN);
+    // Arch-Paket 2 (Fachplan §13.3.3): the den under the brambles is the fork's told inside – he is at the fork, the den no
+    // place of its own (.286: the room DEN inside the fork)
+    assert.equal(state.scene.at, FORK);
+    assert.ok(!state.places[DEN], 'no den of its own');
     assert.equal(state.scene.approaching, 'loc.mossback_warrens', 'the journey can still be resumed');
     assert.equal(state.scene.approaching_at, FORK);
-    assert.equal(approachingHere(state), null);
-    assert.equal(thresholdSlot(state), null, 'no Mossback threshold encounter in the den');
+    // at the fork itself his interrupted way to Mossback is the one here (.286: null from the den beside it); the reserved
+    // scouts across its threshold are the extractor's hint there, as at M18 at the fork, and no encounter is started
+    assert.equal(approachingHere(state), 'loc.mossback_warrens');
+    assert.equal(thresholdSlot(state)?.id, 'scouts');
+    assert.equal(state.encounter ?? null, null, 'no Mossback threshold encounter');
 });
 
 test('User19 M12 red/green: no free fact makes the just generated Millpond contract taken; it stays listed, its story is a note under its status; the serpent note stays', async () => {

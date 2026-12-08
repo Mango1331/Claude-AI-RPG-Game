@@ -423,7 +423,9 @@ test('PULSE C3: out in the land a roof is a safe lodging (a millhouse, a hearth 
     assert.equal(pauseSafety(s, content, site('loc.dark', 'the dark', 'interior')), 'safe', 'a place the story made an interior');
     const camp = site('loc.camp', 'a clearing');
     assert.equal(pauseSafety(s, content, camp), 'exposed');
+    // Arch-Paket 2 (§13.3.3): a lodging granted is a status at its place (the fold of service.granted), not the service list
     s.services = [...(s.services || []), { service: 'lodging', at: camp, minute: s.clock.minute, turn: s.turn }];
+    s.lodging = { at: camp, until: s.clock.minute + 1440, by: null };
     assert.equal(pauseSafety(s, content, camp), 'safe', 'a lodging he was granted here');
     await withForce(DANGER, () => {
         const t = turn(s, [ACT('sleep', 480)], { at: site('loc.mill', 'the Millrace millhouse') });

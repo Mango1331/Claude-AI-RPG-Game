@@ -83,7 +83,8 @@ test('150 no GO or unconfirmed arrival grants no Dungeon return scope', () => {
     }
 });
 
-test('150 independent explicit cave parent is preserved; ordinary inn rooms stay possible', () => {
+// Arch-Paket 2 (§13.3.3): an ordinary inn's room is the inn itself (no room place), and the inn is no dungeon
+test('150 independent explicit cave parent is preserved; an ordinary inn room is the inn (Arch-Paket 2)', () => {
     const s = state('warrior');
     const at = { new: { name: 'A new crystal cave', kind: 'site', parent: 'realm.duskreach' } };
     command(s, [{ seq: 1, type: 'go', to: { new: 'A new crystal cave' }, quote: 'I travel to a new crystal cave.' }], 'I travel to a new crystal cave.');
@@ -95,7 +96,7 @@ test('150 independent explicit cave parent is preserved; ordinary inn rooms stay
     const inn = state('warrior');
     command(inn, [{ seq: 1, type: 'go', to: { new: 'The upstairs guest room' }, quote: 'I go upstairs to my room.' }], 'I go upstairs to my room.');
     const room = apply(inn, { expected: { 1: { arrived: true, at: bed } }, deltas: [{ seq: 1, type: 'arrive', at: bed }] }, 'Alaric reaches his guest room.');
-    assert.equal(room.state.places[room.state.scene.at].parent, INN);
+    assert.equal(room.state.scene.at, INN);
     assert.equal(room.state.places[INN].dungeon, undefined);
 });
 

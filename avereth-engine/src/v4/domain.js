@@ -289,6 +289,8 @@ export function applyDomainEvent(state, e) {
             // (lastingClaim); a paid service is not lost because others came after it
             const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}) }];
             state.services = all.filter((x, i) => i >= all.length - 10 || lastingClaim(x));
+            // Arch-Paket 2 (§13.3.3): a room paid for is a status at the place he took it, for a day; no room place
+            if (d.service === 'lodging' && d.at) state.lodging = { at: d.at, until: state.clock.minute + LODGING_MINUTES, by: d.by ?? null };
             break;
         }
         case 'quest.created': {
@@ -575,6 +577,21 @@ export function placePath(state, id) {
     return names.length ? names.join(' › ') : String(id || 'unknown');
 }
 
+/**
+ * Arch-Paket 2 (§13.5): where a person belongs. A person of a place-bound role (SERVICE_ROLE: the innkeeper, the clerk, the
+ * smith) gets a home at creation, the persistent place or settlement they were met at; it serves identity and context
+ * (keptHere, PEOPLE OF), never presence. entity.at stays where Alaric last saw them; an older record's person without a home
+ * belongs, for these readers, where he last saw them.
+ */
+export const belongsAt = (e) => e?.home ?? e?.at ?? null;
+/** Arch-Paket 2 (§13.5): a reported absence (entity.away {where?, since}) that names another place than these. */
+export const awayElsewhere = (e, here = []) => !!e?.away?.where && !here.includes(e.away.where);
+/** Arch-Paket 2 (§13.3.3): lodging is a status at its place for a day (state.lodging {at, until}), read here alone. */
+export const LODGING_MINUTES = 1440;
+export const lodgedAt = (state, at) => !!state?.lodging && !!at && state.lodging.at === at && (state.clock?.minute ?? 0) <= state.lodging.until;
+/** Arch-Paket 2 (§13.3.4): the Umland of a settlement (a campaign started before it has none). */
+export const umlandId = (town) => `${town}.umland`;
+export const umlandOf = (state, town) => (town && state.places?.[umlandId(town)]?.umland_of === town ? umlandId(town) : null);
 export const settlementOf = (state, id) => lineage(state, id).find((x) => state.places[x].kind === 'settlement') || null;
 export const realmOf = (state, id) => lineage(state, id).find((x) => state.places[x].kind === 'realm') || null;
 /** The Guild hall node that contains a place (the hall itself or anything below it), or null. */
@@ -808,6 +825,9 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
     }
     for (const l of content.locations.values()) {
         places.push({ id: l.id, name: l.name, kind: 'settlement', sub: l.kind, parent: l.realm || null, realm: l.realm || null, tags: [], by: 'content' });
+        // Arch-Paket 2 (§13.3.4): each settlement's Umland, the area its outlying places hang in; its danger window is
+        // the existing rule for settled road, farm and town outskirts (monsters.json level_selection "settled")
+        places.push({ id: umlandId(l.id), name: `${l.name} countryside`, kind: 'region', parent: l.realm || null, realm: l.realm || null, tags: ['open'], by: 'content', umland_of: l.id, danger: 'settled' });
         if (branch.includes(l.kind)) places.push({ id: `${l.id}.guild_hall`, name: HALL_NAME, kind: 'site', parent: l.id, realm: l.realm || null, tags: ['guild_hall'], by: 'engine' });
     }
     // review of Patch 7: the content's known Dungeons, out in the land near their settlement: explored room by room, and
@@ -824,7 +844,7 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
     // .278 B1 (1C, D5-A): the verge outside the town is open ground, marked as such (older campaigns: by its name)
     places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: ['open'], by: 'content' });
     if (organic) {
-        const known = new Set([loc.id, `${loc.id}.guild_hall`, loc.realm, at].filter(Boolean));
+        const known = new Set([loc.id, `${loc.id}.guild_hall`, umlandId(loc.id), loc.realm, at].filter(Boolean));
         for (const p of places) if (!known.has(p.id)) p.known = 'unknown';
     }
     return { places, at };

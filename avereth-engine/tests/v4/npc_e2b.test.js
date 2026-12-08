@@ -1,5 +1,5 @@
-// NPC package E2-B (patch_plans_10b/NPC_E2_E3_FACHPLAN.md §2 R6–R9, §12 B1–B5; decisions D1/D4/D6 of §13): arrival
-// cards for the people known where an authorized GO goes (NOT YET SHOWN, never presence), personal agreements bound to
+// NPC package E2-B (patch_plans_10b/NPC_E2_E3_FACHPLAN.md §2 R6–R9, §12 B1–B5; decisions D1/D4/D6 of §13): the people
+// known where an authorized GO goes (never presence; Arch-Paket 2: PEOPLE OF lines in place of arrival cards), personal agreements bound to
 // their parties through the whole thread path, the compact card keeping knows beside an agreement, the social part of
 // a memory surviving the engine's part, and #npc showing only Alaric's own open agreements.
 // Original chats: User01 (tests/v4/fixtures/user01_e2b172.json.gz, Brenna), User02 (user02_157, Tam). Player turns are
@@ -48,57 +48,59 @@ const compactOf = (ctx, id) => {
 };
 
 // ----------------------------------------------------------------------------------------------------- R6: B1–B1b
-test('E2-B B1: User01 I61 – the GO back to the Guild hall (authorized) brings Brenna\'s card NOT YET SHOWN before the reply; no entry; full KNOWN AT for the extractor', () => {
+// Arch-Paket 2 (§13.5): the arrival cards are replaced by the PEOPLE OF lines of the GO (PLAYER ACTIONS, the same lines
+// for narrator and extractor): id, the name he knows, role, look, one shared memory, "may or may not be here now"
+const peopleOfLine = (o) => o.extra.find((l) => l.startsWith('PEOPLE OF'));
+test('E2-B B1: User01 I61 – the GO back to the Guild hall (authorized) brings PEOPLE OF with Brenna and Doran before the reply; no card, no entry; the same lines for the extractor', () => {
     const p = play(u1, 61);
     const o = p.state.last.outcome;
     assert.equal(o.resolutions.find((r) => r.type === 'go').status, 'authorized');
     assert.deepEqual(o.known_at['2'].sort(), [BRENNA, DORAN].sort());
     const ctx = hostContext(u1, 61, p);
-    const arrival = section(ctx, 'npc_arrival');
-    assert.ok(arrival && arrival.npcIds.includes(BRENNA), 'E0 names the arrival card ids');
-    assert.match(ctx.text, /ARRIVING AT Adventurers' Guild hall, Glassmere — people known there \(names Alaric knows: Brenna, Doran\); NOT YET SHOWN/);
-    const card = compactOf(ctx, BRENNA);
-    assert.ok(card[0].includes('NOT YET SHOWN') && !card[0].includes('NOT PRESENT'));
-    assert.ok(card.some((l) => /knows him by name/.test(l)), 'her identity level');
-    // .278 C-0 (Fachplan C §4.2): her latest personal moment with him now stands as "last personal"
-    assert.ok(card.some((l) => /last (?:meaningful|personal):/.test(l)), 'their shared history');
+    assert.ok(!section(ctx, 'npc_arrival') && !ctx.text.includes('ARRIVING AT'), 'no arrival card');
+    const people = peopleOfLine(o);
+    assert.match(people, /^PEOPLE OF Adventurers' Guild hall, Glassmere \(known there; /);
+    assert.match(people, new RegExp(`\\n- ${BRENNA.replace('.', '\\.')} — Brenna, Guild clerk, [^\\n]*shared: "[^"\\n]+"; may or may not be here now`));
+    assert.match(people, new RegExp(`\\n- ${DORAN.replace('.', '\\.')} — Doran, [^\\n]*shared: "Doran advised Alaric[^"\\n]*"; may or may not be here now`));
+    assert.ok(ctx.text.includes(people), 'the narrator reads the lines whole');
+    assert.deepEqual(ctx.diagnostics.arrivalNpcIds.sort(), [BRENNA, DORAN].sort());
     assert.ok(!section(ctx, 'npc_compact')?.npcIds.includes(MARDA), 'Marda, not addressed, keeps no compact slot');
-    assert.ok(o.extra.some((l) => l.startsWith('KNOWN AT') && l.includes(BRENNA) && l.includes(DORAN)), 'the extractor keeps the whole KNOWN AT list');
-    assert.ok(!p.events.some((e) => e.t === 'scene.entered'), 'no entry from the card');
+    assert.ok(!p.events.some((e) => e.t === 'scene.entered'), 'no entry from the list');
     // the reply that does not show her: she stays out
     const r = reply(p.state, { scene: HALL, expected: { 2: { arrived: true, at: HALL, with: null, met: null }, 1: { minutes: 480, done: true } }, deltas: [{ scene: null, seq: 1, type: 'arrive', at: HALL, forced_by: null, with: null }] },
         'He slept and walked back to the Guild hall in the morning.', 62);
     assert.ok(!r.state.scene.present.includes(BRENNA));
 });
 
-test('E2-B B1a: a person addressed before leaving keeps a slot (Marda named), the arrival card fills the other', () => {
+test('E2-B B1a: a person addressed before leaving keeps a slot (Marda named); the people of the hall are PEOPLE OF lines', () => {
     const text = '*I thank Marda for the room. the next morning i go back to the guild hall*';
     const p = play(u1, 61, { text });
     const ctx = hostContext(u1, 61, p, text);
     assert.ok(section(ctx, 'npc_compact').npcIds.includes(MARDA));
-    const arrival = section(ctx, 'npc_arrival');
-    assert.equal(arrival.npcIds.filter((id) => [BRENNA, DORAN].includes(id)).length, 1, 'two slots in all');
+    assert.deepEqual(ctx.diagnostics.focusNpcIds, [MARDA], 'two slots in all: hers and the arrival\'s');
+    assert.ok([BRENNA, DORAN].every((id) => peopleOfLine(p.state.last.outcome).includes(id)));
 });
 
-test('E2-B B1a2: one arrival card leaves the other slot to the person here (Marda, not addressed)', () => {
+test('E2-B B1a2: one person of the hall leaves the other slot to the person here (Marda, not addressed)', () => {
     const p = play(u1, 61);
     const one = structuredClone(p);
     one.events.find((e) => e.t === 'outcome.recorded').d.outcome.known_at['2'] = [BRENNA];
     const ctx = hostContext(u1, 61, one);
-    assert.deepEqual(section(ctx, 'npc_arrival').npcIds.filter((id) => [BRENNA, DORAN].includes(id)), [BRENNA]);
+    assert.deepEqual(ctx.diagnostics.arrivalNpcIds, [BRENNA]);
     assert.ok(section(ctx, 'npc_compact').npcIds.includes(MARDA), 'the free slot stays with her');
     assert.deepEqual(ctx.diagnostics.focusNpcIds, [MARDA]);
 });
 
-test('E2-B B1b: no arrival card for a GO with a stop on the way, a GO on elsewhere after it, a refused GO, or a place nobody is known at', () => {
+test('E2-B B1b: no arrival for a GO with a stop on the way, a GO on elsewhere after it, a refused GO, or a place nobody is known at', () => {
     const p = play(u1, 61);
     const stop = structuredClone(p); stop.state.last.outcome.auth.gos[0].stop = 'loc.glassmere';
     stop.events.find((e) => e.t === 'outcome.recorded').d.outcome.auth.gos[0].stop = 'loc.glassmere';
-    assert.ok(!section(hostContext(u1, 61, stop), 'npc_arrival'));
+    assert.ok(!hostContext(u1, 61, stop).diagnostics.arrivalNpcIds);
     const on = play(u1, 61, { commands: [...cmds(u1, 61), { seq: 3, type: 'go', to: 'loc.glassmere.the_drowned_lantern', quote: 'and back to the inn', within: null }], text: `${u1[61].mes} and back to the inn` });
-    assert.ok(!section(hostContext(u1, 61, on, `${u1[61].mes} and back to the inn`), 'npc_arrival'), 'the last GO is not the hall');
+    assert.ok(!(hostContext(u1, 61, on, `${u1[61].mes} and back to the inn`).diagnostics.arrivalNpcIds || []).includes(BRENNA), 'the last GO is not the hall');
     const nowhere = play(u1, 61, { commands: [{ seq: 1, type: 'go', to: 'loc.nowhere_known', quote: 'i go to nowhere', within: null }], text: '*i go to nowhere*' });
-    assert.ok(!section(hostContext(u1, 61, nowhere, '*i go to nowhere*'), 'npc_arrival'));
+    assert.ok(!hostContext(u1, 61, nowhere, '*i go to nowhere*').diagnostics.arrivalNpcIds);
+    assert.ok(!peopleOfLine(nowhere.state.last.outcome));
 });
 
 // --------------------------------------------------------------------------------------------- R7: B2–B2e, D4, D6

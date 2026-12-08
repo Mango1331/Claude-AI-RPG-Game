@@ -278,11 +278,11 @@ test('C-0 X-03: the person lines use the history with its real side: a foe of a 
     assert.ok(!K.sharedHistory(s, DORAN).fights.fled.includes('npc.c0_bandit'), 'a foe who fled is no comrade who fled');
     const line = K.npcContinuity(s, content, { input: 'Varro', limit: 5 }).find((x) => x.id === 'npc.c0_bandit');
     if (line) assert.doesNotMatch(line.text, /at his side|shared with Alaric: .*fight/);
-    // the GO back to the Guild hall: the clerk's arrival card carries the history (met, nothing worked)
+    // the GO back to the Guild hall: until Arch-Paket 2 the clerk's arrival card carried the history (met, nothing
+    // worked); now no arrival card is built (the people of the place are PEOPLE OF lines of a GO, §13.5)
     const out = at(43);
     const ctx = turnContext(structuredClone(at(42)), content, { input: archived[41].mes, lastReply: '', outcome: rec(archived[42])?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome, budget: 2600 });
-    const arrival = ctx.text.split('\n').find((l) => l.startsWith('ARRIVING AT'));
-    if (arrival) assert.match(cardOf(ctx.text, CLERK), /shared with Alaric: met D1, 09:15/);
+    assert.ok(!ctx.text.split('\n').some((l) => l.startsWith('ARRIVING AT')));
     assert.ok(out);
 });
 

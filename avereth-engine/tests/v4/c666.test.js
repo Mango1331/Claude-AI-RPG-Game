@@ -61,34 +61,33 @@ function inject(g, events) {
 const burstOf = (g) => outcomeOf(g).records.find((r) => r.actor === 'pc' && r.kind === 'attack' && r.skill === 'mage.arcane_burst');
 
 // ------------------------------------------------------------------------------------------------ P0 presence
-test('c.6.6.6 presence (test 1): stepping into the den toward the pups keeps the four pups in his scene; the dead hounds and whoever he did not go to stay behind', async () => {
+// Arch-Paket 2 (§13.3.3, §13.4.3, §13.4.6; replaces the den as a room of the alleys): the hound den under the lean-to is
+// the alleys themselves, told by the story; a step within a place books no arrival, nobody is left behind or moved, and
+// how near the pups are is the reply's own position line for those present (the flat world's report)
+const NEAR_PUPS = { ...LIVE_DEN, deltas: [...LIVE_DEN.deltas, ...PUPS.map((who, i) => ({ seq: 3 + i, type: 'position', who, band: 'SHORT', cover: 'none', cluster: null, scope: null, evidence: null }))] };
+test('c.6.6.6 presence (test 1), Arch-Paket 2: stepping into the den toward the pups keeps him in the alleys with the pups; their nearness is the reply\'s position', async () => {
     const g = live(117);
     const before = g.state();
     assert.deepEqual(PUPS.filter((id) => before.scene.present.includes(id)), PUPS, 'the four pups in the alley scene');
     await say(g, fx.messages[117].mes, { type: 'go', to: { new: 'into the dark toward the pups' }, quote: 'i walk into the dark looking for the pups' });
-    await g.reply(fx.messages[118].mes, LIVE_DEN);
+    await g.reply(fx.messages[118].mes, NEAR_PUPS);
     const s = g.state();
-    assert.equal(s.scene.at, DEN);
-    assert.equal(s.places[DEN].parent, 'loc.ashbridge.tannery_row_alleys');
-    assert.deepEqual(PUPS.filter((id) => s.scene.present.includes(id)), PUPS, 'live: "PRESENT: nobody besides Alaric"');
+    assert.equal(s.scene.at, 'loc.ashbridge.tannery_row_alleys', 'the den is the alleys');
+    assert.equal(s.places[DEN], undefined, 'no den place');
+    assert.deepEqual(PUPS.filter((id) => s.scene.present.includes(id)), PUPS);
     for (const id of PUPS) assert.equal(s.scene.positions[id].band, 'SHORT');
-    assert.ok(![A, C].some((id) => s.scene.present.includes(id)), 'the dead hounds lie in the lane');
-    // nobody is moved into the den wholesale: a step into the lean-to that does not go to them leaves them where they were
+    // a step under the lean-to that says nothing of them moves nobody: the pups stay where the scene has them
     const h = live(117);
     await say(h, '*i duck into the lean-to to get out of the wind*', { type: 'go', to: { new: 'the lean-to' }, quote: 'i duck into the lean-to' });
     await h.reply('He ducked under the lean-to.', LIVE_DEN);
-    assert.ok(!PUPS.some((id) => h.state().scene.present.includes(id)));
-    // the story says they are there with him (arrive.with, the extractor rule): they are, whatever his words
-    const w = live(117);
-    await say(w, '*i duck into the lean-to to get out of the wind*', { type: 'go', to: { new: 'the lean-to' }, quote: 'i duck into the lean-to' });
-    await w.reply('He ducked under the lean-to; the pups were there.', { ...LIVE_DEN, deltas: [{ ...LIVE_DEN.deltas[0], with: PUPS }] });
-    assert.deepEqual(PUPS.filter((id) => w.state().scene.present.includes(id)), PUPS);
+    assert.deepEqual(PUPS.filter((id) => h.state().scene.present.includes(id)), PUPS);
+    assert.ok(PUPS.every((id) => h.state().scene.positions[id].band === before.scene.positions[id].band), 'and as far off as before');
 });
 
 test('c.6.6.6 presence + AoE (tests 1, 3, 4): in the den, "I walk in front of them and then Arcane Burst" steps in and strikes the four pups with one cast; without the step nobody is ENGAGED and nothing is spent', async () => {
     const g = live(117);
     await say(g, fx.messages[117].mes, { type: 'go', to: { new: 'into the dark toward the pups' }, quote: 'i walk into the dark looking for the pups' });
-    await g.reply(fx.messages[118].mes, LIVE_DEN);
+    await g.reply(fx.messages[118].mes, NEAR_PUPS);
     const mp = g.state().entities.pc.sheet.mp;
     // the live planner's answer (no step): the pups are at SHORT, the burst reaches ENGAGED only
     const r0 = await say(g, fx.messages[119].mes, { ...BURST, target: PUPS[0], targets: PUPS });
@@ -99,7 +98,7 @@ test('c.6.6.6 presence + AoE (tests 1, 3, 4): in the den, "I walk in front of th
     // with the step he said he takes
     const h = live(117);
     await say(h, fx.messages[117].mes, { type: 'go', to: { new: 'into the dark toward the pups' }, quote: 'i walk into the dark looking for the pups' });
-    await h.reply(fx.messages[118].mes, LIVE_DEN);
+    await h.reply(fx.messages[118].mes, NEAR_PUPS);
     // .148: this test intentionally attacks all four neutral pups, rather than incidental bystanders.
     await say(h, 'I walk in front of them and cast Arcane Burst at all four pups.', { type: 'move', dir: 'closer', target: null, quote: 'I walk in front of them' }, { ...BURST, target: PUPS[0], targets: PUPS, quote: 'cast Arcane Burst at all four pups' });
     const burst = burstOf(h);
@@ -112,7 +111,7 @@ test('c.6.6.6 presence + AoE (tests 1, 3, 4): in the den, "I walk in front of th
     // they are awake (no Ambush opening) in a fight that has no foe yet; nobody is a foe for being caught
     const w = live(117);
     await say(w, fx.messages[117].mes, { type: 'go', to: { new: 'into the dark toward the pups' }, quote: 'i walk into the dark looking for the pups' });
-    await w.reply(fx.messages[118].mes, LIVE_DEN);
+    await w.reply(fx.messages[118].mes, NEAR_PUPS);
     inject(w, PUPS.map((id) => ({ t: 'scene.awareness', d: { id, level: 'aware' } })));
     await say(w, 'I walk in front of them and cast Arcane Burst at all four pups.', { type: 'move', dir: 'closer', target: null, quote: 'I walk in front of them' }, { ...BURST, target: PUPS[0], targets: PUPS, quote: 'cast Arcane Burst at all four pups' });
     const open = lastUser(w).events.find((e) => e.t === 'encounter.started')?.d.encounter;

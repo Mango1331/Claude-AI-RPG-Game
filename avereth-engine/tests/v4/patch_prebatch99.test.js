@@ -519,7 +519,8 @@ test('99 original Run22 T73 through the real pending-reply runtime preserves ind
         assert.equal(foldChat(base).state.scene.at, f.wait.state.scene.at);
         assert.equal(rec(base[id]).events.filter(e => e.t === 'extract.applied').length, 1);
     });
-test('99 a normal explicitly authorized room arrival still succeeds', () => {
+// Arch-Paket 2 (§13.3.3): the room is the hall itself; the authorized arrival is no refusal and makes no room place
+test('99 a normal explicitly authorized room arrival still succeeds (Arch-Paket 2: at the place that holds the room)', () => {
     const s = copy(f.wait.state),
         to = {
             new: {
@@ -562,8 +563,9 @@ test('99 a normal explicitly authorized room arrival still succeeds', () => {
         msg: 502,
         prose: 'Alaric enters the guest room he chose.'
     });
-    assert.notEqual(r.state.scene.at, s.scene.at);
-    assert.equal(r.state.places[r.state.scene.at].parent, s.scene.at);
+    assert.equal(r.state.scene.at, s.scene.at, 'the guest room is the hall');
+    assert.ok(!(r.rejected || []).some((x) => x.type === 'arrive'), JSON.stringify(r.rejected));
+    assert.equal(Object.keys(r.state.places).length, Object.keys(s.places).length, 'no room place');
 });
 test('99 hard malformed deltas do not throw and missing lines never partially buy', () => {
     for (const deltas of [

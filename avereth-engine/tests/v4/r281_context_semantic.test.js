@@ -16,7 +16,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { foldChat, turnBlock } from '../../src/host.js';
+import { foldChat, turnBlock, rec } from '../../src/host.js';
+import { playerTurnV4 } from '../../src/v4/turn.js';
 import { turnContext } from '../../src/engine.js';
 import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
@@ -40,6 +41,13 @@ const optsOf = (st) => ({ contextPlan: st.contextPlan, budget: st.contextPlan ==
 
 /** A recorded corpus turn, as the host builds it (its outcome, corrections and settings). */
 const turn = (label, u) => (st) => turnBlock(chatOf(label), u, content, st);
+/** Arch-Paket 2: the player turn u run again on this build with its recorded commands, then its narrator block. */
+const replayed = (label, u) => (st) => {
+    const chat = structuredClone(chatOf(label)).slice(0, u + 1);
+    const commands = rec(chat[u]).events.find((e) => e.t === 'cmd.interpreted').d.commands;
+    chat[u].extra.avereth.events = playerTurnV4(foldChat(structuredClone(chat), u).state, content, chat[u].mes, { msg: u, c: true, commands }).events;
+    return turnBlock(chat, u, content, st);
+};
 /** A state and a new message, the last booked outcome kept (as the stage's other tests build a scene). */
 const scene = (make, input) => { let base; return (st) => { base ??= make(); return { state: base, context: turnContext(structuredClone(base), content, { input, lastReply: '', ...optsOf(st) }) }; }; };
 /** A trade state of the finance fixture, built as a trade turn (tests/v4/r281_context_people.test.js). */
@@ -106,9 +114,11 @@ const LAGEN = [
         applyEvent(s, { t: 'object.created', d: { object: { id: 'obj.r281.arrows', name: 'standard arrow', template: 'standard_arrow', qty: 12, holder: { entity: 'pc' } } } });
         return s;
     }, 'I count my arrows.'), situations: ['possession'], facts: [['P', 'the arrows he carries, each once (until .280 only the sheet\'s)', () => `Arrows ${arrowsHeld}`]] },
-    { id: 'ankunft_halle', art: 'Ankunft', run: turn('user21', 75), situations: ['possession'], facts: [
-        ['P', 'where he goes', 'TRAVEL THIS TURN — GOES — to Adventurers\' Guild hall, Glassmere'], ['S', 'the people known there', 'ARRIVING AT Adventurers\' Guild hall, Glassmere'],
-        ['S', 'the clerk\'s card', 'Clerk [npc.clerk]'], ['S', 'the clerk knows him', 'knows him by name (Alaric Red)'], ['P', 'his contract', 'Thin the Barrow Ghouls']] },
+    // Arch-Paket 2 (§13.5): the player turn run again on this build (its recorded commands): PEOPLE OF in place of the
+    // arrival card (until then: ARRIVING AT, the clerk's card and its "knows him by name (Alaric Red)")
+    { id: 'ankunft_halle', art: 'Ankunft', run: replayed('user21', 75), situations: ['possession'], facts: [
+        ['P', 'where he goes', 'TRAVEL THIS TURN — GOES — to Adventurers\' Guild hall, Glassmere'], ['S', 'the people known there', 'PEOPLE OF Adventurers\' Guild hall, Glassmere'],
+        ['S', 'the clerk\'s line', '\n- npc.clerk — '], ['S', 'the clerk knows him', 'knows his name'], ['P', 'his contract', 'Thin the Barrow Ghouls']] },
     { id: 'reise_zur_gilde', art: 'Reise', run: turn('b16-rogue-sale', 5), situations: ['possession'], facts: [
         ['P', 'where he is', 'WHERE — public roadside verge outside Glassmere'], ['P', 'where he goes', 'GOES — to Adventurers\' Guild hall, Glassmere'],
         ['P', 'the contract he came for, listed', 'quest.thin_the_stranglewillow_sprouts: Thin the Stranglewillow Sprouts [listed]']] },

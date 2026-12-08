@@ -149,7 +149,8 @@ export const SOURCES = Object.freeze([
     // the person's own record, the narrator's view; the mechanics stay the player's
     { id: 'companions', klasse: 'P', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 320, entries: 6 }, wachstum: 'Begleiter', rolle: 'companion mechanics, their own short social part (≤ 80 characters), AWAY' },
     { id: 'roster', klasse: 'S', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 250, entries: 12 }, wachstum: 'Szenengröße', situationen: ALWAYS, rolle: 'HERE NOW handles, bands, awareness' },
-    { id: 'npc_arrival', klasse: 'S', kanal: 'person', stufe: 'compact', perspektive: 'erzaehler', kappe: { tokens: 450, entries: 2 }, wachstum: 'Ankunftskarten (≤ 2)', situationen: ALWAYS, rolle: 'people known at the destination' },
+    // Arch-Paket 2 (§13.5): no arrival cards (npc_arrival) any more: the people of the place a GO goes to are the PEOPLE OF
+    // lines of PLAYER ACTIONS (resolved; catalog.js peopleOf), the same lines the extractor reads
     { id: 'present', klasse: 'S', kanal: 'person', stufe: 'card', perspektive: 'erzaehler', kappe: { tokens: 1300, entries: 12 }, wachstum: 'Szenengröße', situationen: w({ default: 2 }), rolle: 'ACTIVE SCENE cards' },
     { id: 'settlement', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 220 }, wachstum: 'Siedlungsgröße', situationen: w({ default: 1, scene: 2, travel: 2 }), rolle: 'settlement life' },
     // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, §15; Fachplan I §5.4; Beleg 04 §3): the character of the settlement he
@@ -305,7 +306,7 @@ export const PERSON_SOURCES = Object.freeze(SOURCES.filter((s) => s.kanal === 'p
  * .281 Teil B (§3.3.4): the levels of representation of the person selection and the sources that render them (the HERE
  * NOW line of a present person goes with their card; party agreements are no person's level). 'name': NOT HERE in where.
  */
-export const PERSON_LEVELS = Object.freeze({ compact: ['npc_compact', 'npc_arrival'], card: ['present', 'named'], short: ['companions', 'npc_continuity'], name: ['where'] });
+export const PERSON_LEVELS = Object.freeze({ compact: ['npc_compact'], card: ['present', 'named'], short: ['companions', 'npc_continuity'], name: ['where'] });
 /** The old packing's output order: the register's section names in register order (no second list). */
 export const LEGACY_ORDER = Object.freeze([...new Set(SOURCES.filter((s) => !s.v2).map((s) => s.name || s.id))]);
 

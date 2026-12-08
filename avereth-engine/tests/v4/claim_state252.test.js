@@ -29,10 +29,16 @@ for(const row of fixture.presence){
     test('archived presence claim '+[row.arm,row.i,row.who,row.label].join(' '),()=>{
         const s=campaign();
         s.entities[row.who]={...row.entity,at:'loc.elsewhere'};
-        for(const type of ['enter','position','aware']){
-            const r=encounter(s,row,type);
-            assert.ok(r.state.scene.present.includes(row.who),type+' '+JSON.stringify(r.rejected));
-            assert.equal(r.state.entities[row.who].at,r.state.scene.at);
+        const r=encounter(s,row,'enter');
+        assert.ok(r.state.scene.present.includes(row.who),'enter '+JSON.stringify(r.rejected));
+        assert.equal(r.state.entities[row.who].at,r.state.scene.at);
+        // Arch-Paket 2 (§13.4.6, contract revision): position and aware describe someone present; they bring nobody in and
+        // move nobody (since .252 they admitted the known person; Codex-Gegenprobe 3: a glance through a door moved him)
+        for(const type of ['position','aware']){
+            const x=encounter(s,row,type);
+            assert.ok(!x.state.scene.present.includes(row.who),type);
+            assert.equal(x.state.entities[row.who].at,'loc.elsewhere',type);
+            assert.deepEqual(x.rejected.map(d=>d.rule),[],type+': no refusal of its own (§13.8)');
         }
     });
 }

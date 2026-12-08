@@ -260,6 +260,8 @@ export function applyEvent(state, e) {
             }
             if (d.band) state.scene.positions[d.id] = { band: d.band, cover: d.cover || 'none' };
             if (state.entities[d.id]) state.entities[d.id].location = state.scene.location;
+            // Arch-Paket 2 (§13.5): a reported absence lasts until the story shows the person again
+            if (state.entities[d.id]?.away) delete state.entities[d.id].away;
             break;
         case 'scene.left':
             rememberMember(state,d.id,state.scene.at);

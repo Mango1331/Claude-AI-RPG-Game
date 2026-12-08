@@ -73,7 +73,7 @@ test('.286 identity: where .285 books every arrival, .286 is the same world – 
     assert.equal(JSON.stringify(r.open.places), JSON.stringify(r.strict.places), 'U17: the same place book (no second chapel)');
 });
 
-test('.286 open: an arrival .285 refuses for its end is booked where the report puts him, the check kept as diagnosis – the lamp market for "the inn", the cellar he went into with its rats (form of before), the rat warren he went out to; the approach the planner chose stops at its limit', async () => {
+test('.286 open: an arrival .285 refuses for its end is booked where the report puts him, the check kept as diagnosis – the lamp market for "the inn", the rat warren he went out to; Arch-Paket 2: the cellar he went into is the hall under both rules', async () => {
     const lamp = { scene: null, expected: { 1: { standpoint: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, open: true, evidence: 'stood at the lamp market' }] };
     const a = await both(() => turn(U22.slice(0, 7), '*i walk over to the inn*', 'Alaric walked out of the hall and stood at the lamp market.', [{ seq: 1, type: 'go', to: { scene: 'the inn' }, quote: 'i walk over to the inn' }], lamp));
     assert.equal(a.strict.o.state.scene.at, HALL);
@@ -86,17 +86,21 @@ test('.286 open: an arrival .285 refuses for its end is booked where the report 
         { seq: 2, type: 'creature.new', scene: null, ref: 'the rats', species: 'rat', anchor: 'rat', desc: ['two big rats'], count: 2, present: true, band: 'SHORT', life_stage: 'adult', population: 'independent', threat: true, evidence: 'Two big rats scuttled out from behind a barrel' }] };
     const down = (relation) => both(() => turn(U22.slice(0, 7), '*i head down to the cellar*', 'Alaric crossed the hall and went down the narrow steps into the cellar. Two big rats scuttled out from behind a barrel.',
         [{ seq: 1, type: 'go', to: { scene: 'the cellar' }, ...(relation ? { relation } : {}), quote: 'i head down to the cellar' }], cellar));
-    const b = await down(null);
-    assert.equal(b.strict.o.state.scene.at, HALL);
-    assert.equal(b.open.o.state.places[b.open.o.state.scene.at]?.name, 'the cellar');
-    assert.ok(b.open.o.state.scene.present.some((id) => b.open.o.state.entities[id]?.kind === 'creature'), 'the rats are with him in the cellar, where the story has them');
-    assert.deepEqual(applied(b.open.o).c_open.map((x) => x.cls), ['limit']);
-    hard(b.open.o, cellar);
-    // the approach the planner chose for his words is his own limit: up to it, not into it – the same under both rules
-    const own = await down('approach');
-    for (const x of Object.values(own)) assert.equal(x.o.state.scene.at, HALL, 'his own limit');
-    assert.equal(world(own.open.o), world(own.strict.o));
-    assert.deepEqual(own.open.o.record.end.missed.map((m) => m.cls), ['limit']);
+    // .286: the cellar (form of before) booked under the open authority with the rats, its limit the diagnosis; the approach the
+    // planner chose stopped at its limit under both rules. Arch-Paket 2 (Fachplan §13.3.3, §13.8): the cellar is the hall's
+    // told inside – under both rules and both forms he is in the hall with the rats, no room is made, nothing is missed
+    for (const relation of [null, 'approach']) {
+        const b = await down(relation);
+        for (const [policy, x] of Object.entries(b)) {
+            assert.equal(x.o.state.scene.at, HALL, `${policy} ${relation}`);
+            assert.ok(!Object.values(x.o.state.places).some((p) => p.name === 'the cellar'), `${policy} ${relation}: no cellar of its own`);
+            assert.deepEqual(x.o.record.end?.missed ?? [], [], `${policy} ${relation}`);
+        }
+        assert.ok(b.open.o.state.scene.present.some((id) => b.open.o.state.entities[id]?.kind === 'creature'), `${relation}: the rats are with him, where the story has them`);
+        assert.equal(applied(b.open.o).c_open?.length ?? 0, 0, `${relation}: nothing to diagnose`);
+        assert.equal(world(b.open.o), world(b.strict.o), String(relation));
+        hard(b.open.o, cellar);
+    }
     const RATS = { id: 'loc.glassmere.the_rat_warren_under_tanners_row', name: "the rat warren under Tanner's Row", kind: 'site', parent: GLASSMERE, realm: 'realm.caelreth', tags: [], by: 'reply', population: { anchor: 'rat', species: 'rat', levels: [1, 1] } };
     const chat = () => { const c = structuredClone(U24.slice(0, 61)); c.at(-1).extra.avereth.events.push({ t: 'place.created', d: { place: RATS } }); return c; };
     const warren = { scene: null, expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'arrive', at: RATS.id, evidence: `He went down into ${RATS.name}` }] };
@@ -123,15 +127,19 @@ test('.286 revisit: a place he knows, reported again by its id or by its own nam
     }
 });
 
-test('.286 keeps the mechanics: a barred threshold, a closed business, a Dungeon side way, the PULSE road halt – the same refusal and the same world under both policies', async () => {
-    // the slab of the den (User25): the way in is barred (T4)
+test('.286 keeps the mechanics: an obstacle\'s state (Arch-Paket 2: the den\'s slab, no barred room), a closed business, a Dungeon side way, the PULSE road halt – the same refusal and the same world under both policies', async () => {
+    // the slab of the den (User25): .286 the way into the den's interior was barred (T4, blocked). Arch-Paket 2 (Fachplan
+    // §13.3.3, §13.8): the den has a told inside and no interior place; the slab stays an obstacle with a check that only his
+    // attempt passes (movement_chain T9/A1c) – a told squeeze past it changes nothing, under both rules
     const den = await turn(U25.slice(0, 21), U25[21], proseOf(U25[22], 1), null, archivedReport(U25[22], 1));
-    const IN = `${den.o.state.scene.at}.wolf_den_interior`;
-    const inside = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: IN, evidence: 'squeezed past the slab into the dark of the den' }] };
-    const a = await both(() => turn(den.t.chat, '*i go into the den*', 'He squeezed past the slab into the dark of the den.', [{ seq: 1, type: 'go', to: IN, quote: 'i go into the den' }], inside));
-    for (const x of Object.values(a)) assert.equal(x.o.state.scene.at, den.o.state.scene.at, 'the slab bars the way in');
+    const inside = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the dark of the den', kind: 'interior', parent: den.o.state.scene.at } }, evidence: 'squeezed past the slab into the dark of the den' }] };
+    const a = await both(() => turn(den.t.chat, '*i go into the den*', 'He squeezed past the slab into the dark of the den.', [], inside));
+    for (const x of Object.values(a)) {
+        assert.equal(x.o.state.scene.at, den.o.state.scene.at, 'in the den');
+        assert.equal(x.o.state.features['feat.1'].status, 'active', 'the slab stays as it was');
+    }
     assert.equal(world(a.open.o), world(a.strict.o));
-    assert.deepEqual(a.open.o.record.end.missed.map((m) => m.cls), ['blocked']);
+    assert.deepEqual(a.open.o.record.end?.missed ?? [], []);
     // the physiker's shop is closed in the evening: his search for a trade does not end in it
     const late = structuredClone(U24.slice(0, 61));
     late.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: 600, why: 'test' } });

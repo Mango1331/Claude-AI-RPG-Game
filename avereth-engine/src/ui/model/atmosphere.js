@@ -9,7 +9,7 @@
 // events move the scene (scene.moved with reset_present or a place) is one opportunity, the last stay of the message
 // counts; its place is classified on the state at the end of that message. Kept per projection head (no fold on a HUD
 // refresh), continued on appended messages, rebuilt from the first changed message after a revision.
-import { lineage, settlementOf } from '../../v4/domain.js';
+import { lineage, settlementOf, lodgedAt } from '../../v4/domain.js';
 import { trueDungeonOf, dungeonOf } from '../../v4/dungeon.js';
 import { settlementSize, dayPart, placeTrade, headNoun } from '../../v4/settlement.js';
 import { sceneFrame, insideDungeon } from '../../v4/pulse.js';
@@ -32,7 +32,7 @@ function headWord(name) {
 const isWord = (list, w) => !!w && (list.includes(w) || list.includes(singular(w)));
 
 function lodgingHere(s, at) {
-    return (s.services || []).some((x) => x.service === 'lodging' && x.at === at && (s.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440);
+    return lodgedAt(s, at);
 }
 // pulse.js roofed (not exported): the same content lists and the same plural rule (rules.pulse.pause)
 function roofedName(content, name) {

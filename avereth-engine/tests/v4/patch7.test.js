@@ -92,9 +92,13 @@ async function watchtower(g = null) {
     await walk(g, { new: 'the old watchtower' }, {
         text: '*I walk up to the old watchtower*',
         at: { new: { name: 'Old watchtower', kind: 'site', parent: REALM } },
-        prose: 'The old watchtower: broken doors, an entrance hall beyond.',
-        deltas: [way(room('Entrance hall'), { name: 'broken doors' })],
+        prose: 'The old watchtower: broken doors.',
     });
+    // Arch-Paket 2 (§13.3.3): outside a place explored room by room no room is made; the older save's building was one
+    // before the story showed its first room
+    legacyRooms(g, g.state().scene.at);
+    await say(g, '*I look at the broken doors*');
+    await g.reply('Broken doors, an entrance hall beyond.', { deltas: [way(room('Entrance hall'), { name: 'broken doors' })] });
     legacyRooms(g, g.state().scene.at);
     return g;
 }
@@ -374,9 +378,13 @@ test('patch 7 (3, 21): two ruins, a guard room in each: two rooms; the other rui
     const guardA = idOf(s, 'Guard room');
     // out, to another ruin
     await say(g, '*I leave and walk to the ruined keep*', GO(REALM, 'I leave and walk to the ruined keep'));
-    await g.reply('Out, along the road, to a ruined keep.', { expected: { 1: { arrived: true, at: { new: { name: 'Ruined keep', kind: 'site', parent: REALM } }, with: null } }, deltas: [way(room('Gatehouse'), { name: 'gate arch' })] });
+    await g.reply('Out, along the road, to a ruined keep.', { expected: { 1: { arrived: true, at: { new: { name: 'Ruined keep', kind: 'site', parent: REALM } }, with: null } }, deltas: [] });
     s = g.state();
     const keep = s.scene.at;
+    // Arch-Paket 2 (§13.3.3): the older save's keep was explored room by room before its first room (watchtower above)
+    legacyRooms(g, keep);
+    await say(g, '*I look at the gate arch*');
+    await g.reply('A gate arch, a gatehouse beyond.', { deltas: [way(room('Gatehouse'), { name: 'gate arch' })] });
     legacyRooms(g, keep);
     s = g.state();
     assert.notEqual(keep, tower);
@@ -401,7 +409,9 @@ test('patch 7 (3, 21): two ruins, a guard room in each: two rooms; the other rui
     assert.equal(s.places[guardB].level, 2 - 1);
 });
 
-test('patch 7 (21): in towns and on the road nothing changes: a room of an inn named again is the same, no dungeon is made of a town, Patch 5 travel needs no way', async () => {
+// Arch-Paket 2 (§13.3.3, replaces the room identity of .190): outside a Dungeon the world keeps no rooms; the common room
+// and the back room of an inn are the inn itself, told by the story, named again or not
+test('patch 7 (21), Arch-Paket 2: in towns and on the road nothing changes: a room of an inn is the inn, no room place, no dungeon is made of a town, Patch 5 travel needs no way', async () => {
     const g = await campaign();
     await say(g, '*I walk into Ashbridge*', GO('loc.ashbridge', 'I walk into Ashbridge'));
     await g.reply('Ashbridge.', { expected: { 1: { arrived: true, at: 'loc.ashbridge', with: null } }, deltas: [] });
@@ -415,10 +425,9 @@ test('patch 7 (21): in towns and on the road nothing changes: a room of an inn n
     let s = g.state();
     assert.equal(s.places[inn].rooms, undefined, 'an inn in a town is no dungeon');
     assert.equal(Object.keys(s.links || {}).length, 0, 'and has no ways to keep');
-    await say(g, '*I go back to the common room*', GO(idOf(s, 'Common room'), 'I go back to the common room'));
-    await g.reply('The common room again.', { expected: { 1: { arrived: true, at: { new: { name: 'Common room', kind: 'interior', parent: inn } }, with: null } }, deltas: [] });
-    s = g.state();
-    assert.equal(byName(s, 'Common room').length, 1);
+    assert.equal(s.scene.at, inn, 'its rooms are the inn');
+    assert.equal(byName(s, 'Common room').length + byName(s, 'Back room').length, 0, 'no room places');
+    assert.ok(!Object.values(s.places).some((p) => p.parent === inn), 'nothing below the inn');
     // to Blackgate: a journey as before
     await say(g, '*I set out for Blackgate*', GO('loc.blackgate', 'I set out for Blackgate'));
     assert.doesNotMatch(actions(g), /BLOCKED|NO KNOWN WAY/);

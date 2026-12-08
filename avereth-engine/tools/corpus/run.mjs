@@ -117,6 +117,21 @@ function narratorShare(packed) {
     return { tokens, geo_tokens: geo.reduce((n, p) => n + p.tokens, 0), geo_sections: geo.map((p) => p.name), packed };
 }
 
+// Arch-Paket 2 (§13.5): the people of the place a GO goes to, as each role reads them: the PEOPLE OF block (its head
+// and its "- npc…" lines), until Paket 2 the KNOWN AT line and the narrator's arrival cards (ARRIVING AT, npc_arrival).
+// Characters of those lines; the narrator's also in tokens (estimated as the packer does: chars / 4, rounded up)
+const ARRIVAL_HEAD = /^(?:PEOPLE OF |KNOWN AT |ARRIVING AT )/;
+function peopleShare(text) {
+    const lines = String(text || '').split('\n');
+    let on = false, chars = 0, heads = 0;
+    for (const l of lines) {
+        if (ARRIVAL_HEAD.test(l)) { on = true; heads++; chars += l.length + 1; continue; }
+        if (on && (/^- npc\./.test(l) || /^(?:• |  )/.test(l))) { chars += l.length + 1; continue; }
+        on = false;
+    }
+    return { chars, blocks: heads };
+}
+
 // ---------------------------------------------------------------------------------------- assessment (§13.10.1)
 // a case's machine check (cases.json `check`), written from its `expect` only where that expectation is unambiguous:
 //   coin: his coin's exact change in the turn · membership: Guild membership after it · keeps: an object of his whose
@@ -230,7 +245,8 @@ for (const kase of manifest.cases) {
             planner: plan ? geoShare(plan.messages.filter((m) => m.role === 'user')[0]?.content) : null,
             narrator: t.out.sections ? narratorShare(t.out.sections) : null,
             extractor: extract ? geoShare(extract.messages.filter((m) => m.role === 'user')[0]?.content) : null,
-            planner_rules: plan ? ruleShare(plan.messages[0]?.content) : null, extractor_rules: extract ? ruleShare(extract.messages[0]?.content) : null });
+            planner_rules: plan ? ruleShare(plan.messages[0]?.content) : null, extractor_rules: extract ? ruleShare(extract.messages[0]?.content) : null,
+            people: { narrator: t.out.context ? peopleShare(t.out.context) : null, extractor: extract ? peopleShare(extract.messages.filter((m) => m.role === 'user').map((m) => m.content).join('\n')) : null } });
         if (kase.follow) {
             const f = users[kase.follow - 1];
             if (f !== undefined) {
@@ -265,6 +281,14 @@ const rules = (role) => {
     return { states: rows.length, mean_chars: rows.length ? Math.round(all / rows.length) : null, heuristic_geo_share: all ? Math.round((g / all) * 1000) / 10 : null };
 };
 summary.rules = { planner: rules('planner_rules'), extractor: rules('extractor_rules') };
+// Arch-Paket 2: the people of a GO's place per role (states with such a block, their characters in all)
+const people = (role) => {
+    const rows = prompts.map((p) => p.people?.[role]).filter(Boolean);
+    const withBlock = rows.filter((r) => r.blocks);
+    const chars = withBlock.reduce((n, r) => n + r.chars, 0);
+    return { states: rows.length, with_block: withBlock.length, chars, mean_chars_with_block: withBlock.length ? Math.round(chars / withBlock.length) : null, est_tokens: Math.ceil(chars / 4) };
+};
+summary.people_of_place = { narrator: people('narrator'), extractor: people('extractor') };
 {
     // §13.10.1 counts: each with the cases it counts; a measured count beside its measured denominator, never a rate of
     // cases nobody could judge

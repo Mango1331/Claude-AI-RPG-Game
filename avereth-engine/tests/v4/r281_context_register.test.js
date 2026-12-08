@@ -63,7 +63,8 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     // source, 'settlement_character' (the character line of the settlement he arrives in, class K), right after
     // 'settlement' (SETTLEMENT LIFE: Beleg 04 §3 places the line there). It is content, not packing, so the old packing
     // writes it too; only a turn with such an occasion has the section (one corpus turn below: b16-rogue-sale#5)
-    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'settlement_character', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'contract_scene', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'occasions', 'report']);
+    // Arch-Paket 2 (§13.5): no npc_arrival (the people of a GO's place are PEOPLE OF lines of PLAYER ACTIONS)
+    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'present', 'settlement', 'settlement_character', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'contract_scene', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'occasions', 'report']);
     // budgets of F-P4 A+ and the provider assumption of ENT-343 (unverified, no request made)
     assert.deepEqual([BASE_FLEX_BUDGET, DEFAULT_FLEX_BUDGET, HIGH_FLEX_BUDGET, MANDATORY_GUIDE], [1400, 2400, 3200, 900]);
     assert.deepEqual({ ...PROVIDER }, { assumedWindow: 32768, narratorOutputCap: 4096, inputGuide: 24000, verified: false });
@@ -71,7 +72,7 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     // Teil B interfaces: the mandatory fields per situation name registered sources of class P; the person channels
     for (const p of Object.keys(PROFILES)) for (const f of mandatoryFields(p)) assert.equal(klasseOf(REGISTER.get(f.source), p), 'P', `${p}: ${f.id}`);
     assert.ok(Object.keys(MANDATORY_FIELDS).every((p) => p === 'all' || PROFILES[p]));
-    assert.deepEqual(SOURCES.filter((s) => s.kanal === 'person').map((s) => s.id).sort(), ['companions', 'named', 'npc_arrival', 'npc_compact', 'npc_continuity', 'party', 'present', 'roster']);
+    assert.deepEqual(SOURCES.filter((s) => s.kanal === 'person').map((s) => s.id).sort(), ['companions', 'named', 'npc_compact', 'npc_continuity', 'party', 'present', 'roster']);
 });
 
 test('F5a register: on representative turns of every profile no section is unregistered and every kept list source stays under its cap', () => {

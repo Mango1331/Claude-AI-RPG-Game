@@ -196,7 +196,9 @@ test('c.6.6.4 give: "here to deliver this crate" says why he came, no hand-over;
 });
 
 // ------------------------------------------------------------------------------------------------ 16 lodging
-test('c.6.6.4 lodging: going up to the room he just paid for is part of the booking; another room without a go is not', async () => {
+// Arch-Paket 2 (§13.3.3): the room he paid for is no place of its own; going up to it leaves him at the tavern, his lodging
+// a status there; a room elsewhere hung in the town is a place of its own, and going there still needs his go
+test('c.6.6.4 lodging, Arch-Paket 2: going up to the room he just paid for keeps him at the tavern with his lodging; another place without a go is not reached', async () => {
     const g = live();
     await say(g, '*i go find the nearest inn*', { type: 'go', to: { new: 'the nearest inn' }, quote: 'i go find the nearest inn' });
     // Build .142 (§3): the keeper's reply now says the price it reports (it once named "prices" and no amount)
@@ -210,8 +212,9 @@ test('c.6.6.4 lodging: going up to the room he just paid for is part of the book
     const x = await g.reply('The keeper shows him up the stairs to a small room above the stable.', { expected: {}, deltas: [
         { seq: 1, type: 'arrive', at: { new: { name: 'Room above the stable', kind: 'interior', parent: tavern } }, with: [], forced_by: null }] });
     assert.ok(!(x.record.rejected || []).some((r) => r.rule === 'no_go'), JSON.stringify(x.record.rejected));
-    assert.notEqual(g.state().scene.at, tavern);
-    assert.equal(g.state().places[g.state().scene.at].parent, tavern);
+    assert.equal(g.state().scene.at, tavern, 'his room is the tavern itself');
+    assert.equal(g.state().lodging?.at, tavern, 'his lodging is a status at the tavern');
+    assert.ok(!Object.values(g.state().places).some((p) => p.parent === tavern), 'no room place below the tavern');
     // the next morning, a room elsewhere without a go is still no_go
     const y = await g.reply('He wanders into the keeper\'s private office.', { expected: {}, deltas: [
         { seq: 1, type: 'arrive', at: { new: { name: 'Keeper\'s office', kind: 'interior', parent: 'loc.ashbridge' } }, with: [], forced_by: null }] });

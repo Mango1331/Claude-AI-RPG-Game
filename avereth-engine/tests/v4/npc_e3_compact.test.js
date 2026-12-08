@@ -191,9 +191,16 @@ test('B07: punctuation and terminal negations remain intact, never half an ancho
         }
     }
 });
+// Arch-Paket 2 (§13.5): no arrival cards any more (PEOPLE OF lines of the GO instead): a captured card NOT YET SHOWN is
+// gone, its person an arrival id; every other captured card stays byte-identical
+const arrivalCards = (c) => Object.keys(c).filter((id) => c[id].rows[0].endsWith('; NOT YET SHOWN'));
+const withoutArrivals = (c) => Object.fromEntries(Object.entries(c).filter(([id]) => !arrivalCards(c).includes(id)));
 test('B08: no/none anchors and naturally fitting single anchors remain byte-identical', () => {
-    for (const key of ['no_anchors', 'wat_original', 'marren_original', 'clerk_original'])
-        assert.deepEqual(measure(cases[key]).cards, base[key].cards, key);
+    for (const key of ['no_anchors', 'wat_original', 'marren_original', 'clerk_original']) {
+        const now = measure(cases[key]);
+        assert.deepEqual(now.cards, withoutArrivals(base[key].cards), key);
+        for (const id of arrivalCards(base[key].cards)) assert.ok(now.arrival.includes(id), `${key}: ${id} is an arrival id`);
+    }
     // .278 C-0 (C10-B): a creature's death a person saw is the fight's, not their card's knowledge: Hedwin's card leaves
     // the wolf's "status dead" row out, and the next recall row takes its place; all else as captured
     const hedwin = measure(cases.hedwin_original).cards, was = base.hedwin_original.cards;
@@ -211,17 +218,17 @@ test('B09: current functional value replaces history without reactivating it', (
     whole('replaced', 'interest', 'likes wooden boats, never birds');
     assert.ok(!head('replaced').includes(INTEREST));
 });
-test('B10: arrival reserves NOT YET SHOWN and identity; card never enters the NPC', () => {
-    whole('arrival', 'interest', INTEREST);
-    assert.match(head('arrival'), /^• Wat \[npc.wat\] — person, keeper of the millpond gates/);
-    assert.ok(head('arrival').endsWith('; NOT YET SHOWN'));
+test('B10: an arrival has no card (Arch-Paket 2: a PEOPLE OF line of the GO); it never enters the NPC', () => {
+    const m = measure(cases.arrival);
+    assert.deepEqual([m.arrival, Object.keys(m.cards)], [[WAT], []]);
+    assert.ok(!render(cases.arrival).text.includes('ARRIVING AT'));
     assert.ok(!cases.arrival.state.scene.present.includes(WAT));
 });
-test('B11: current plus arrival and two current interlocutors keep exactly the old slots', () => {
+test('B11: current plus arrival and two current interlocutors keep exactly the old slots (the arrival\'s without a card)', () => {
     for (const key of ['mixed_slots', 'two_current']) {
         const m = measure(cases[key]);
         assert.deepEqual(m.focus, base[key].focus); assert.deepEqual(m.arrival, base[key].arrival);
-        assert.equal(Object.keys(m.cards).length, 2);
+        assert.deepEqual(Object.keys(m.cards).sort(), [...m.focus].sort());
     }
 });
 test('B12: Brenna and original Clerk preserve agreements, knowledge, real memory and detail fallback', () => {
@@ -315,7 +322,7 @@ test('B03/B07 boundary: distinct lexical hits, not word frequency; exact-fit anc
     assert.ok(cards(buildContext(exact, content, { input: 'Wat' }))[WAT][0].endsWith('; voice: never speaks'));
 });
 
-test('B10/B17 offline host: current/arrival E3 choice survives save, swipe and regenerate without extra calls', async () => {
+test('B10/B17 offline host: current/arrival (Arch-Paket 2: the NAMED card of the person sought) E3 choice survives save, swipe and regenerate without extra calls', async () => {
     for (const arriving of [false, true]) {
         const id = arriving ? BRENNA : WAT;
         const chat = structuredClone(arriving ? u1.slice(0, 61) : run191('w191').chat.slice(0, 93));
@@ -336,9 +343,11 @@ test('B10/B17 offline host: current/arrival E3 choice survives save, swipe and r
         const llm = async ({ purpose }) => { calls.push(purpose); if (purpose === 'board') return null; assert.match(purpose, /^plan/); return JSON.stringify({ commands }); };
         const opts = { type: 'normal', settings: { planner: true }, llm };
         const first = await prepareGenerationAsync(chat, content, opts);
-        const head = cards(first.context)[id]?.[0];
+        // Arch-Paket 2 (§13.5): the person he goes to see (named in his message) has her full NAMED card beside her PEOPLE OF
+        // line, no arrival card; the E3 choice of its head is the same
+        const head = arriving ? first.context.text.split('\n').find((l) => l.startsWith(`• Brenna [${id}]`)) : cards(first.context)[id]?.[0];
         assert.ok(head?.includes(`; interest: ${INTEREST}`), head);
-        if (arriving) assert.ok(head.endsWith('; NOT YET SHOWN'));
+        if (arriving) assert.ok(!first.context.text.includes('NOT YET SHOWN') && first.context.diagnostics.arrivalNpcIds.includes(id) && first.context.text.includes(`\n- ${id} — Brenna, `));
         const saved = JSON.parse(JSON.stringify(chat)), before = foldChat(saved).state, count = calls.length;
         assert.deepEqual(calls, arriving ? ['plan', 'board'] : ['plan'], 'one scripted planner call (arriving: and the day\'s board), no extractor/narrator/provider');
         for (const type of ['swipe', 'regenerate']) {

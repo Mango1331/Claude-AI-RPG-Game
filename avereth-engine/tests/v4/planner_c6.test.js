@@ -348,26 +348,43 @@ test('10. directions to the den are no journey: "follow the directions" is a wal
 });
 
 // ------------------------------------------------------------------------------------------------ 11, 13. people
-test('11. back at the Guild desk: the clerks he met there are named to narrator and extractor, and the desk clerk stays the same person', async () => {
+test('11. back at the Guild desk: PEOPLE OF names the clerks he met there to narrator and extractor; an unnamed clerk binds only where one clerk is (Arch-Paket 2, §13.5)', async () => {
     const g = live(28);
     await say(g, fx.turnin.player, fx.turnin.plan);
-    const known = outcomeOf(g).extra.find((x) => x.startsWith('KNOWN AT'));
-    assert.match(known, /^KNOWN AT Adventurers' Guild hall, Alderwatch \(met there before; .*\): .*older Guild clerk.*\(npc\.personguildclerk_old\) · .*Guild clerk.*\(npc\.personguildclerk_grey\)/);
-    assert.ok(block(g).includes(known), 'the narrator reads it');
-    // the live answer introduced a "Guild desk clerk" with spectacles: the older clerk with spectacles, not a third clerk
+    // Arch-Paket 2 (§13.5): PEOPLE OF in place of KNOWN AT and the arrival cards: id, the name he knows, role, look, "may or may not be here now"
+    const people = outcomeOf(g).extra.find((x) => x.startsWith('PEOPLE OF'));
+    assert.match(people, /^PEOPLE OF Adventurers' Guild hall, Alderwatch \(known there; .*\):\n- /);
+    assert.match(people, /\n- npc\.personguildclerk_old — [^\n]*older Guild clerk[^\n]*; may or may not be here now/);
+    assert.match(people, /\n- npc\.personguildclerk_grey — [^\n]*Guild clerk[^\n]*; may or may not be here now/);
+    assert.ok(!outcomeOf(g).extra.some((x) => x.startsWith('KNOWN AT')), 'no KNOWN AT line');
+    assert.ok(block(g).includes(people), 'the narrator reads it');
+    assert.ok(!block(g).includes('ARRIVING AT'), 'no arrival card');
     const x = await g.reply(fx.turnin.reply, fx.turnin.extract);
-    assert.ok(g.calls.findLast((c) => c.purpose.startsWith('extract')).messages.at(-1).content.includes(known), 'the extractor reads it');
-    assert.ok(!x.record.events.some((e) => e.t === 'entity.created' && /clerk/.test(e.d.entity.id)), 'no new clerk');
-    assert.ok(g.state().scene.present.includes('npc.personguildclerk_old'));
-    const clerks = Object.values(g.state().entities).filter((e) => e.kind === 'npc' && /clerk/.test(e.descriptors.join(' ')));
-    assert.equal(clerks.length, 2);
-    // the one clerk at a desk: a later "the clerk" is that clerk
+    assert.ok(g.calls.findLast((c) => c.purpose.startsWith('extract')).messages.at(-1).content.includes(people), 'the extractor reads the same lines');
+    // §13.5 identity protection: two clerks met there, so the reply's unnamed "Guild desk clerk" (a broad woman, a
+    // spectacles-line on her nose) binds to neither (until Paket 2, c.6 bound her to the older clerk by "spectacles"):
+    // in doubt a person of her own; both clerks stay who and where they were
+    const made = x.record.events.filter((e) => e.t === 'entity.created' && /clerk/.test(e.d.entity.id));
+    assert.equal(made.length, 1);
+    for (const id of ['npc.personguildclerk_old', 'npc.personguildclerk_grey']) assert.ok(!g.state().scene.present.includes(id) && g.state().entities[id].status !== 'dead', id);
+    // the same reply naming the older clerk by her PEOPLE OF id: she is here, nobody new
+    const h = live(28);
+    await say(h, fx.turnin.player, fx.turnin.plan);
+    const byId = { ...fx.turnin.extract, deltas: fx.turnin.extract.deltas.map((d) => (d.type === 'person.new' && /clerk/.test(d.role) ? { seq: d.seq, type: 'enter', who: 'npc.personguildclerk_old', evidence: null } : d)) };
+    const y = await h.reply(fx.turnin.reply, byId);
+    assert.ok(!y.record.events.some((e) => e.t === 'entity.created' && /clerk/.test(e.d.entity.id)), 'no new clerk');
+    assert.ok(h.state().scene.present.includes('npc.personguildclerk_old'));
+    // the one clerk at a desk: a later unnamed "Guild clerk" is that clerk
     const one = live(28).state();
-    one.entities['npc.personguildclerk_grey'].at = null;
+    Object.assign(one.entities['npc.personguildclerk_grey'], { at: null, home: null }); // Arch-Paket 2: home is the place a person belongs to
     one.last = { input: 'x', outcome: { kind: 'v4', actions: [], extra: [], resolutions: [], expected_keys: { 1: 'go' }, conditionals: [], booked: { registration: false, grants: [], turnIns: [], accepted: [], sellers: [] }, auth: { go: { seq: 1, to: AW_HALL }, gos: [{ seq: 1, to: AW_HALL, name: 'hall', hall: true }], roam: false, take: [], gather: false, rest: false, timeCap: 120, c: true } } };
     const w = applyWorld(one, content, { expected: { 1: { arrived: true, at: AW_HALL, with: null } }, deltas: [{ seq: 1, type: 'person.new', ref: 'person.desk', name: null, role: 'Guild clerk', desc: ['a young clerk with ink-stained cuffs'], present: true, at: AW_HALL, band: 'ENGAGED' }] }, { msg: 99 });
     assert.ok(!w.events.some((e) => e.t === 'entity.created'));
     assert.ok(w.state.scene.present.includes('npc.personguildclerk_old'));
+    // a different name is a second person (§13.5), never the established one
+    const named = applyWorld(one, content, { expected: { 1: { arrived: true, at: AW_HALL, with: null } }, deltas: [{ seq: 1, type: 'person.new', ref: 'person.desk', name: 'Wenna Holt', role: 'Guild clerk', desc: ['a young clerk with ink-stained cuffs'], present: true, at: AW_HALL, band: 'ENGAGED' }] }, { msg: 99 });
+    assert.equal(named.events.filter((e) => e.t === 'entity.created').length, 1);
+    assert.ok(!named.state.scene.present.includes('npc.personguildclerk_old'));
 });
 
 test('13. scene colour is not stored: the gate guard nobody spoke to is no entity, the Guild clerks are', async () => {

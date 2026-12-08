@@ -17,6 +17,7 @@ import { persistView } from '../../src/v4/persist_view.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
 import { travelOptions } from '../../src/v4/travel_options.js';
 import { placeName, lineage } from '../../src/v4/domain.js';
+import { narratedInside, holderOf, placeIdentity } from '../../src/v4/place_refs.js';
 import { actionPrefix } from '../../src/action_input.js';
 
 export const content = await loadProductContent();
@@ -134,6 +135,12 @@ export function placeBooked(state, told, moved = null) {
     const line = moved && !moved.length ? [state.scene.at] : lineage(state, state.scene.at) || [state.scene.at];
     const ids = [...line, ...(moved || [])];
     if (typeof told === 'string') return ids.includes(told);
+    // Arch-Paket 2 (Fachplan §13.3.3): an inside told in a persistent place outside a Dungeon is that place, by the
+    // engine's own rule (place_refs.js narratedInside/holderOf)
+    const p0 = told?.new?.parent;
+    const parent = typeof p0?.new === 'string' ? Object.keys(state.places || {}).find((id) => norm(state.places[id].name) === norm(p0.new))
+        : p0 && typeof p0 === 'object' ? placeIdentity(state, p0, content) : p0;
+    if (typeof parent === 'string' && narratedInside(state, told.new.kind, parent, true)) return ids.includes(holderOf(state, parent));
     const name = norm(told?.new?.name || told?.name);
     return !!name && ids.some((id) => norm(state.places?.[id]?.name) === name);
 }

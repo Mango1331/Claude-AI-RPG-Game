@@ -42,7 +42,7 @@ import {
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
 import { shopSearch, findTrades } from './settlement.js';
-import { journeyReady, knownAt, personLabel } from './catalog.js';
+import { journeyReady, peopleOf, peopleOfText, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
@@ -95,7 +95,7 @@ export function newTurnContext(content) {
     return {
         auth: { go: null, gos: [], local: [], roam: false, take: [], gather: false, rest: false, timeCap: content.rules.time.default_cap_min, journey: null },
         conditionals: [], expectedKeys: {}, actions: [], extra: [], resolutions: [],
-        // NPC E2-A (docs/NPC_E2A_INTEGRITY.md): the people KNOWN AT offered for a GO step, and the Guild desk steps whose
+        // NPC E2-A (docs/NPC_E2A_INTEGRITY.md): the people of PEOPLE OF (Arch-Paket 2; before: KNOWN AT) offered for a GO step, and the Guild desk steps whose
         // actual handler the extractor may name (expected.<seq>.handled_by); both only on the planner path
         knownAt: {}, desk: {},
         booked: { registration: false, grants: [], turnIns: [], accepted: [], sellers: [], goods: [] },
@@ -1430,10 +1430,12 @@ const HANDLERS = {
         // Patch 2: a destination beyond his settlement, or a place he knows by report, is his goal until he reaches it
         // (src/v4/intents.js); a quest's journey is that quest's own
         if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
-        // Prototype C (4.3.0-c.6): the people he met there before are that place's people, not new ones
-        const there = envx?.c && known && !ctx.extra.some((x) => x.startsWith(`KNOWN AT ${name} (`)) ? knownAt(s, content, c.to) : [];
+        // Prototype C (4.3.0-c.6): the people he met there before are that place's people, not new ones. Arch-Paket 2
+        // (§13.5): PEOPLE OF <place> (catalog.js peopleOf) in place of KNOWN AT and the arrival cards; known_at keeps
+        // the ids offered (record field unchanged), the narrator and the extractor read the same lines
+        const there = envx?.c && known && !ctx.extra.some((x) => x.startsWith(`PEOPLE OF ${name} (`)) ? peopleOf(s, content, c.to, { input: ctx.env?.text || '' }) : [];
         if (there.length && rulesetOf(s) >= 2) ctx.knownAt[String(c.seq)] = there.map((p) => p.id);
-        if (there.length) ctx.extra.push(`KNOWN AT ${name} (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): ${there.map((p) => `${p.label} (${p.id})`).join(' · ')}`);
+        if (there.length) ctx.extra.push(peopleOfText(name, there));
         // Patch 8 (pacing): a way he chose is carried to its end, never stopped for what changes nothing
         if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.${only}` };
         // R3a (UI-1): once the stop of this step is fixed, no line of it has him reach the destination in this reply

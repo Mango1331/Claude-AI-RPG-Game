@@ -29,7 +29,7 @@
 // of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
 // way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
 import { hash32, normText, formatClock } from '../util.js';
-import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
+import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION, lodgedAt } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -173,7 +173,7 @@ export function watchersOf(s, content, command) {
 function roofed(s, content, at) {
     const p = s.places[at];
     if (!p) return false;
-    if ((s.services || []).some((x) => x.service === 'lodging' && x.at === at && s.clock.minute - (x.minute ?? 0) <= 1440)) return true;
+    if (lodgedAt(s, at)) return true;
     if (p.kind === 'interior') return true;
     const R = content.rules.pulse.pause || {};
     const exact = new Set(R.roofed_words || []);

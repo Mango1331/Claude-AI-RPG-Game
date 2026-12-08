@@ -124,14 +124,18 @@ test('same unmodified arrive protocol, local room reached without a positive P m
     }
 });
 
-test('reconstructed helper 5 T40: an explicit request to be carried establishes an actual ordinary arrival', () => {
+// Arch-Paket 2 (§13.3.3): the bunk in the drying shed is the steading itself; being carried there moves him nowhere else and
+// makes no room place; Dann is with him
+test('reconstructed helper 5 T40, Arch-Paket 2: an explicit request to be carried to the bunk keeps him at the steading, with Dann', () => {
     const from = b3.start.scene.at;
     for (const [input, name] of [['Would you carry me to the drying shed bunk?', 'drying shed bunk'], ['Trag mich bitte zur Liege.', 'Liege']]) {
         const room = {new:{name,kind:'interior',parent:from}};
         const turn = {input, frame:'stay', commands:[], i:23, prose:`Dann carried Alaric to the ${name}.`,
             report:{scene:room,expected:{},deltas:[{seq:1,type:'arrive',at:room,with:[dann],forced_by:null}]}};
         const reached = play(b3.start,turn).state;
-        assert.equal(reached.places[reached.scene.at].name,name);
+        // the older campaign's kitchen keeps its node; the bunk reported in it is the steading that holds it
+        assert.equal(reached.scene.at,b3.start.places[from].parent,'the bunk is the steading');
+        assert.ok(!Object.values(reached.places).some(p=>p.name===name),'no room place');
         assert.ok(reached.scene.present.includes(dann));
         for (const prose of [`Dann said, "I can carry Alaric to the ${name}."`, `Dann went to the ${name} alone.`])
             assert.equal(play(b3.start,{...turn,prose}).state.scene.at,from);

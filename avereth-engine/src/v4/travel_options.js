@@ -109,6 +109,8 @@ export function travelOptions(s, content) {
     // a place he may name as a destination: known, no land, no room of another Dungeon, a room only of his own and known
     const fits = (id) => {
         if (!id || id === at || !s.places[id] || s.places[id].kind === 'realm' || !knownPlace(s, id)) return false;
+        // Arch-Paket 2 (§13.3.4): an Umland is the area places hang in, not a destination of its own (open travel: Paket 3)
+        if (s.places[id].umland_of) return false;
         const d = dungeonOf(s, id);
         return !d || d === id || (d === sit.complex && roomKnown(s, id));
     };

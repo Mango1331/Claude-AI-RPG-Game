@@ -147,7 +147,9 @@ test('.190 B5 other adventurers: an encounter a company took leaves its section 
     assert.equal(trackOf(living(g), 1).positions[1], trackOf(x, 1).positions[1], 'the next encounter stays in its own section');
 });
 
-test('.190 D1b: a building out in the land is no longer made a place explored room by room; its rooms stay rooms, a locked way keeps him out, an unknown way is no refusal', async () => {
+// Arch-Paket 2 (§13.3.3, replaces .190 D1b): an ordinary building out in the land is not explored room by room and keeps no
+// rooms at all: the grain loft and the back room are the mill, told by the story; its lock stays an obstacle of the mill
+test('.190 D1b, Arch-Paket 2: a building out in the land is no place explored room by room and keeps no rooms; its lock stays an obstacle of the place', async () => {
     const g = await campaign(content);
     await walk(g, { new: 'the old mill' }, { text: '*I walk to the old mill*', at: { new: { name: 'Old mill', kind: 'site', parent: 'realm.valedorn_crown' } }, prose: 'The old mill: a door to the grain loft, locked; a back room.',
         deltas: [{ seq: 1, type: 'feature', feature: 'locked loft door', name: 'locked loft door', kind: 'obstacle', hidden: null, status: null, trigger: null, on: null, stat: 'STR', difficulty: 'hard', harm: null },
@@ -155,14 +157,9 @@ test('.190 D1b: a building out in the land is no longer made a place explored ro
     const s = g.state();
     const mill = s.scene.at;
     assert.equal(s.places[mill].rooms, undefined, 'not made a place explored room by room');
-    const loft = placesNamed(g, 'Grain loft')[0].id;
-    const back = placesNamed(g, 'Back room')[0].id;
-    // the locked loft: he does not get in
-    await say(g, '*I go up into the grain loft*', GO(loft, 'I go up into the grain loft'));
-    const r = await g.reply('He climbs into the grain loft.', { expected: { 1: { arrived: true, at: loft, with: null } }, deltas: [] });
-    assert.equal(g.state().scene.at, mill);
-    assert.ok(r.record.rejected.some((x) => x.rule === 'passage' && /barred by/.test(x.why)));
-    // the back room: no way check beyond what blocks it
-    await walk(g, back, { text: '*I go into the back room*', prose: 'The back room.' });
-    assert.equal(g.state().scene.at, back);
+    assert.equal(placesNamed(g, 'Grain loft').length + placesNamed(g, 'Back room').length, 0, 'no room places');
+    assert.equal(Object.keys(s.links || {}).length, 0, 'no ways inside it');
+    assert.equal(Object.values(s.features || {}).find((f) => f.name === 'locked loft door')?.at, mill, 'the lock is an obstacle of the mill');
+    await walk(g, { new: 'the back room' }, { text: '*I go into the back room*', at: room('Back room'), prose: 'The back room.' });
+    assert.equal(g.state().scene.at, mill, 'the back room is the mill');
 });

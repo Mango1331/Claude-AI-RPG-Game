@@ -20,9 +20,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b17-rogue#26": {
-   "fingerprint": "sha256:3900bda8bec11295d16bb0435d84c39af6db6dd4ee2db49a52c1d7e5a13fd9d9",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:18bfbea7dd29b9aa8086064454c275493c12679f4da4cb42208a3174858586e9",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.3, flat world): the brokerage desk inside the Glassmere Guild hall is no place of its own any more; the GO to it stays at the hall (no scene.moved, no 15 travel minutes and no travel MP regeneration for crossing the hall); first sight and memories are at the hall; Marta's home is the hall (§13.5). The sale outcome is as accepted in Paket 1."
   },
   "b17-rogue#246": {
    "fingerprint": "sha256:b62384b697b25078f34921397a06b55bd79d20992239c48e4ef0b426f57eed7e",
@@ -80,9 +80,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b18-warrior#260": {
-   "fingerprint": "sha256:dd74a2fd907fdd92907bdd06c3838b3b177170e16ea23c4334c7bf2f797231d3",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:e9b715d947698b957756f1c49b4cd0995054d330c735f08f340abd1a20ed8fcc",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.5): npc.npctapped_barrel_innkeeper is a person of a place-bound role met at loc.alderwatch.the_tapped_barrel; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b18-warrior#320": {
    "fingerprint": "sha256:e85e6a3a61dcd72777535c298fa46716e905ceb77ecedd9c396d1c0765e95b6b",
@@ -90,9 +90,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b19-mage#132": {
-   "fingerprint": "sha256:a64389a00d41501273afb67ff06c9b15a462c471b0d8296ba4544dc11fce9744",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:3a3873edc42ba46de4d7b3810207fb686fd86c4fea8659dde8bb477087f7f652",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.5): npc.npcmira_apothecary is a person of a place-bound role met at loc.blackgate.miras_apothecary; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-mage#141": {
    "fingerprint": "sha256:c76ba14339489f46fbc54a2252cb71bef4382b0b6ecd22a33232f2f67bdfae4f",
@@ -100,9 +100,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b19-mage#146": {
-   "fingerprint": "sha256:f5603eb2e6a32074e6f88fbff24ca5a6556921b786e7a36ea26aa9a10a973cb5",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:7c1999439effa6b777fa042bb8c4b21485ba6991e2623a3360438297abfb70f0",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.5): npc.npcbroker_blackgate is a person of a place-bound role met at loc.blackgate.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-mage#152": {
    "fingerprint": "sha256:c6183fd18228cf099709ee3a29174f2c0c2cec4799e55175092eab60fc7ceabe",
@@ -115,9 +115,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b19-warrior#162": {
-   "fingerprint": "sha256:1660d4b7eb34cb7c544b17513e387c1c9c03acbab83094d6892f957474b253fa",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:300f43903dc045a1150574ca951102e454e5ecb6ce8600b31734e9f6acb68e99",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.5): npc.npcwaymeet_innkeeper is a person of a place-bound role met at loc.alderwatch.the_waymeet_inn; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-warrior#202": {
    "fingerprint": "sha256:a951e06156ea6d7d22309139b3c0271c2bcdf0a94d6e479022f5fa1570f44436",
@@ -125,9 +125,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
   },
   "b19-warrior#244": {
-   "fingerprint": "sha256:33e098110850c43efa9b63967c80d616f7222ba6b430bf5fc07bdac52b25763f",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state."
+   "fingerprint": "sha256:5fb16ce742634ba2548584161ba6b89f5843a4a447154b46683ef72953b62a56",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the coin example of a correction or outcome line is the product's value-equal wording (\"four gold\", \"fifty-six gold\" for A0's \"four copper\", \"fifty-six copper\"); the adapted reference has the converter's digits (\"4 gold\", \"56 gold\"). Equal once that example is read alike; same rule, same state. Paket 2 on top: (Fachplan §13.5): npc.npcwaymeet_innkeeper_2 is a person of a place-bound role met at loc.thornhollow.the_waymeet_hearth_room; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-warrior#332": {
    "fingerprint": "sha256:33060d8f27fe918ad6ea3c7d0a54eb77ac13bee06d261a8c90914085137749e4",
@@ -150,9 +150,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
   },
   "b17-warrior#295": {
-   "fingerprint": "sha256:af71bec62a91c687321e847e7ad6e9dda2c9bf5f738c2196ab129aa83bad2c30",
+   "fingerprint": "sha256:53d801118a7cfb69051a3ee7248fbddfec47d98176bc1433e860d6d7a0358b81",
    "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs. Paket 2 on top: (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
   },
   "b18-rogue#266": {
    "fingerprint": "sha256:1804f1133405ac4216674ed5e057dcfa8be1b1738b0e06178ab5aa98b19ed5c9",
@@ -175,9 +175,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
   },
   "b19-rogue#46": {
-   "fingerprint": "sha256:69f21bb401b51db9ebf56eb26b8950a6f4153ec5d46e1ada7d1c609613e1d2a9",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
+   "fingerprint": "sha256:963829da1977e3e9911c1dd6cf2f82a2f080844e1bb5367af2231211194aa138",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs. Paket 2 on top: (Fachplan §13.5): npc.npciron_scale_buyer is a person of a place-bound role met at loc.ashbridge.iron_scale; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-warrior#92": {
    "fingerprint": "sha256:7bd68b3362f9f131cdc6abd5286f503b1d6707513cb416fe8939bae1609ea7a0",
@@ -235,9 +235,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): a text the engine cuts at a fixed length (memory, place note, outcome fact, turn text, correction) was cut in A0 at the length of the old coin words; the reference keeps that cut, the gold text has another length and is cut elsewhere. Same words up to the cut, nothing else differs."
   },
   "b17-warrior#258": {
-   "fingerprint": "sha256:e063c6ea926be9312ab0ba4916bee83bc7fc4a38269e1d043bef9eadb21b1dad",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
+   "fingerprint": "sha256:2261c4771038bf7f73828c80372b6f525d8e0f8d9d01bcaafaabc60ca1202e86",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal. Paket 2 on top: (Fachplan §13.5): npc.npcsmith_market_lane is a person of a place-bound role met at loc.alderwatch.smithy_off_the_market_square; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b18-warrior#170": {
    "fingerprint": "sha256:3b50a407882eff38a3d4fddd57a795d6ac4deee1c3cb5d308fe387c550196f9c",
@@ -245,19 +245,19 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
   },
   "b19-mage#38": {
-   "fingerprint": "sha256:f85afdc43043bce33256e6658400dcd5b5bbd0be804d6836a5ec6804852c20d0",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal."
+   "fingerprint": "sha256:d10f41ffea65e0f22b98eaca0c9ef0ae9a991d8d5999571863ce048c450dedca",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): an engine-priced line's evidence range ends one character earlier: the reference's range on the old coin words is moved onto the adapted text by token alignment and keeps a trailing character; the engine's own range covers exactly \"<n> gold\". Price, lines, profile and terms are equal. Paket 2 on top: (§13.3.3): the broker counter of the Ashbridge Guild hall is no place of its own; the bid is made at the hall (same lines, price and evidence), no scene.moved, no travel minutes or MP regeneration for crossing the hall."
   },
   "b17-warrior#184": {
-   "fingerprint": "sha256:c88ae1243715b95e9f55f31d5a1151ef664bdd7458ddb1581496b2c2c1d9af43",
+   "fingerprint": "sha256:0c8a9ae5000b5454f6eeb2f5ce9476747281c296d35ff633d24f60d16cdc8ec8",
    "category": "mechanical",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on."
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on. Paket 2 on top: (Fachplan §13.5): npc.pimm walks off: on the planner path the place he last saw them stays (entity.at loc.the_hollow_boom_log, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared; npc.npclandlady_crossed_oar is a person of a place-bound role met at loc.crownheart.crossed_oar_and_tankard_lodging_house; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b18-rogue#260": {
-   "fingerprint": "sha256:20b83f658891d524ea879893701a38d3dc4954c327f574b19f714bf93e113ae9",
+   "fingerprint": "sha256:064fc45f313e1ec49276708c253d61a09f9e741ae7012f1bbb1c406e0333b3ad",
    "category": "mechanical",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on."
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): intended (no conversion of coin words with one coin): a reported number that differs from its price words is no price, A0's rule for a plain sum. The recorded extractor answer keeps an old-system conversion slip (400 for \"four silver\", 25 for \"two silver, ten copper\", 110 for \"one gold ten silver\"); A0 corrected it to the words (amount.corrected), the gold engine records no offer line or bid and says so in a correction. A gold reply has no such conversion to slip on. Paket 2 on top: (Fachplan §13.5): npc.harlow is a person of a place-bound role met at loc.alderwatch.harlows_hide_shop; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b19-warrior#340": {
    "fingerprint": "sha256:b4612632a525a8a03aaf9af5d94537b35f46c580c9e8cf95e0b889c1bafb71d0",
@@ -275,9 +275,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): the found coins \"the spilled copper coins from the den hoard\" are \"the spilled gold coins …\" in the adapted extraction; the engine derives the object id from that name, the reference keeps the id of the old name (obj.t138.the_spilled_copper_coins_…). Same object, name, holder and quantity."
   },
   "b18-rogue#130": {
-   "fingerprint": "sha256:4d1bff7c99ccc51faf8c726dc86165189772c79a4e0cb87af13e3e838f9e2455",
-   "category": "protocol",
-   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0 read the inverted \"a copper six\" from the sentence (reason coin_from_sentence); the adapted \"6 gold\" is read literally (reason literal, its range). Same price 6, same offer."
+   "fingerprint": "sha256:b532c4e07542c3241502b0fb37a98d3b7608f5fa9554cc2b36515158ce4395d1",
+   "category": "mechanical",
+   "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0 read the inverted \"a copper six\" from the sentence (reason coin_from_sentence); the adapted \"6 gold\" is read literally (reason literal, its range). Same price 6, same offer. Paket 2 on top: (Fachplan §13.5): npc.npccounterwoman is a person of a place-bound role met at loc.dunmarrows_ford_guildhall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.master_hult is a person of a place-bound role met at loc.dunmarrows_ford_guildhall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
   },
   "b18-rogue#131": {
    "fingerprint": "sha256:a42b0004aeb7416d2aadcf1b4f4549f8fb840ada27e25e70c574ae38b280dd9d",
@@ -298,6 +298,866 @@
    "fingerprint": "sha256:0f7926a68ba6cdf38976fb1b025b4057d8c32c519bcf75af18981d13e87369ac",
    "category": "semantic",
    "reason": "Arch P2, GPT-P1-01 (Fachplan §13.2.2 a, review of Paket 1): the first planner answer sold only the pelts; its repair added a second sale of the nine fangs. A trade step the first reading did not have is no choice of his first reading: it is asked (interpret.narrowConsent marks it unclear, commands.js CLARIFY), never booked from the repair alone. Before, both sales were refused because the Guild clerk is not here; now the pelts are refused for the same reason and the fang sale asks. Nothing is sold in either; no state differs."
+  },
+  "b16-rogue-sale#6": {
+   "fingerprint": "sha256:f112e7a48e5e800e4ccf3ac1518b94bb1505923bd242d8acba684574a3b9e535",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcglassmere_guild_clerk is a person of a place-bound role met at loc.glassmere.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b16-rogue-sale#21": {
+   "fingerprint": "sha256:8a904aa34269cb1b4ed2ca7c3d059bb8fb50cd400c16ea2e7609e8375a091dc8",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b16-rogue-sale#67": {
+   "fingerprint": "sha256:5e89066f61577f302f23492ce5a7e52120d6c06e4536b3b7498d6c06e2d773f2",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#6": {
+   "fingerprint": "sha256:63fee4569724a562b2fbb4c8680d1fcca4a19982cf2985e96f58f8a5b5efd05b",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk_ashbridge is a person of a place-bound role met at loc.ashbridge.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-mage#17": {
+   "fingerprint": "sha256:18b5587e90f8af5d1b7ab1faadd7d92b9383d7b7f8ddfca671764e41798d0c81",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#51": {
+   "fingerprint": "sha256:7267e11705f5cb3ced69051d64088c2b0499891525f141cf4a500e39dd9447de",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#53": {
+   "fingerprint": "sha256:d076873eee45406de8a8e61bdcbf06eb3a94691b7d13fbcb2772fe96b1c5b77f",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#67": {
+   "fingerprint": "sha256:2646216454724aa932bbd56e692bc84e70b95b468be9f8383b84922f7f310a52",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#75": {
+   "fingerprint": "sha256:cf95cfcb64380cb0c6f3af0b6feda7d447cfe6e6846a5d5e4715de90c383e7fd",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#81": {
+   "fingerprint": "sha256:a13979d3769b387055c40971913ae677d2ffe46f269b48cf1fe5a5bb00d42b70",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#88": {
+   "fingerprint": "sha256:5890d3d69132eefdab1cc60d58d8be1ec5085c8856dead4f529a04e58599b175",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcmarket_broker is a person of a place-bound role met at loc.ashbridge.ashbridge_market_square; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-mage#137": {
+   "fingerprint": "sha256:841f33c1af668b36160bdf62cfa9175751ef4d3389e675bac4b8280f06c27cf0",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#173": {
+   "fingerprint": "sha256:3c0f3fd70409054699780c8c64d64b4244dbc1b350db9146a319caec5fa484a6",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#176": {
+   "fingerprint": "sha256:a4f292c98b5345265d32ab373186b4aec2d71fbaebe2f9857983ccf806c1f388",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcsurgeons_boy is a person of a place-bound role met at loc.ashbridge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-mage#180": {
+   "fingerprint": "sha256:74b44b69632bfdba52550cb912cca500a7fc8e986278156cac9915e87c0eecb0",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcox_innkeeper is a person of a place-bound role met at loc.ashbridge.the_drowned_ox; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-mage#199": {
+   "fingerprint": "sha256:81030efc98a3973e88a273f7ab62a6712b548e1a83e601a6f4c61f07c433fba3",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-mage#200": {
+   "fingerprint": "sha256:2eb97ed06f7ccbd984554eecaa5a112f34c00a902eaf781eeef6ed20ac179f7f",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.4.6, Codex-Gegenprobe 3; contract revision of .252): aware describes only someone present. The gate woman's nod as he passed the south gate on his way to the Guild hall no longer brings her into the hall (the glance admitted her there). Intended: perception never changes where anyone is."
+  },
+  "b17-mage#211": {
+   "fingerprint": "sha256:2f2da2872dadd4e605147024f42489e292e2a90cba416f4be6ace278463c56a7",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#6": {
+   "fingerprint": "sha256:0ed568c7c61070c9a317978c41c46829a945a50521064e83b683780c094b920c",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npccounter_woman is a person of a place-bound role met at loc.glassmere.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-rogue#21": {
+   "fingerprint": "sha256:b272630ed8eefba023725dea46a7cf32a2455001ec8a09b81c99d642239d8a5b",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#89": {
+   "fingerprint": "sha256:c7190d340f44c69ad04f44e32ae194abbba179a770b2291c2c58c1786f8542c7",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#91": {
+   "fingerprint": "sha256:4bd35e2f801f14d4fd2012e54601be855342ee673e76d26430bebad433d8aa4c",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#101": {
+   "fingerprint": "sha256:3f754fd25bac2ef18de74562c65c8d0a03c3beb527feb847d4dd9e19dc64e59e",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#115": {
+   "fingerprint": "sha256:e3263274a57135141087087d94aad4fa86a878cdf3eac63546da801f856351e3",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#121": {
+   "fingerprint": "sha256:e9754d130b6a3b0d84f8682e2b93c609e4b50c8cdd9497c37a3385836bbc7da7",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#122": {
+   "fingerprint": "sha256:4c40c29ef8d6a6b1de597d8ba193c0832b170fbaaca49a54094e7216cb9871ce",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): position and aware describe only someone present. At the eel weirs the reply shows the fisher at the far weir; the extractor reported only position LONG and aware unaware, no enter, so the fisher is not admitted (until .252 the position admitted him). Known cost of the plan's rule until the presence line of Paket 4 (§13.7); recorded in the Paket 2 report."
+  },
+  "b17-rogue#132": {
+   "fingerprint": "sha256:fbb78c472eee5dd843cd746ec0292cefdaf9bdea5395f5cc4d4e7dd1e3244463",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.3): the strider den chamber is a narrated interior of the trampled hollow, no place of its own, so neither the chamber nor its den-tunnel link is created. Intended: outside a Dungeon the world keeps no rooms; ruins and caves have narrated interiors."
+  },
+  "b17-rogue#155": {
+   "fingerprint": "sha256:a0e9fcee30bc2605acc8fb18050f9b696e805ecb81cbe447321cce71f52ed634",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#162": {
+   "fingerprint": "sha256:ccb61219ba04fab533a979c658b4dfc7a09a7b67cb1d2d4834a92c361dee38ec",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.doss is a person of a place-bound role met at loc.glassmere.dosss_broker_shed; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-rogue#168": {
+   "fingerprint": "sha256:2cd4e1407005bb202aa152b3040d9b550b1838e5867895f21bf8104ac20176cd",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.doss walks off: on the planner path the place he last saw them stays (entity.at loc.glassmere.dosss_broker_shed, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-rogue#170": {
+   "fingerprint": "sha256:42414088f4fc743d0e04be099b8a6df1511161c27fbaac52a16d274ee78993de",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npceel_pitcher_innkeeper is a person of a place-bound role met at loc.glassmere.the_eel_pitcher; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-rogue#217": {
+   "fingerprint": "sha256:febcee751482b1eee60d422bb0e0bd6c4e5252662d3b0f2ff8c702b53ad6a66a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#221": {
+   "fingerprint": "sha256:728f833ed25d0ada30b330d9e4461ddc29c7d500b286ea15b836d2581cb63bdb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#227": {
+   "fingerprint": "sha256:dd80bfe23c57580e3f3867d738be90071ef4c48a136577ea1106e10fcbeaa4d9",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#229": {
+   "fingerprint": "sha256:18ec9a52a1c7308e885c7fe15a83cc63ec11c5c413cb9773b352951d915c3da1",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#245": {
+   "fingerprint": "sha256:46146df87e5085fa5de9d19a883b93c88cac665518ee45e2d578ad17ccc60da9",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#271": {
+   "fingerprint": "sha256:3a681dc81925232efde465830cc4d3207d67d979911a548748ad51c832938a1a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-rogue#275": {
+   "fingerprint": "sha256:a2e7a5207321e61e86f3186d9c4b7fae57e576921f4004249742714ff42a0dd1",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#6": {
+   "fingerprint": "sha256:d2f800e0c259b92ced00d868e900f18d5b129a48c6060de3d5dd1e1565902e14",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcalderwatch_clerk is a person of a place-bound role met at loc.alderwatch.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#14": {
+   "fingerprint": "sha256:f99c35eb37cfaa970cf51e096118eeb0a171ad379afc9d014d7960318fb97c27",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.ellwin is a person of a place-bound role met at loc.alderwatch.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#16": {
+   "fingerprint": "sha256:8415158d7a3129d073ef60b01dc4793a7a7019a47ead12c4cbd1348257c367c5",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.tomas walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared; npc.ellwin walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-warrior#18": {
+   "fingerprint": "sha256:0922b45d580707bf4bbd07684b43dcab49dd0af0471a51599943c8589c4f1298",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.ellwin walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared; npc.tomas walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-warrior#20": {
+   "fingerprint": "sha256:36b4a045c313042817cb334764503799d847f4723e7c812f8d5af8c0f0dcffb7",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcforge_smith is a person of a place-bound role met at loc.alderwatch.forge_with_the_horseshoe_and_hammer_sign; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.npcforge_armourer is a person of a place-bound role met at loc.alderwatch.forge_with_the_horseshoe_and_hammer_sign; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#25": {
+   "fingerprint": "sha256:ec0f7246ece524597e3afaa6535be4c95e5d6efc3fec19441211a91441cf6650",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#63": {
+   "fingerprint": "sha256:a5d2484c2f3e36c02ec6078b5850e62c83f3f7a51869b02727a4c3105d331747",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#64": {
+   "fingerprint": "sha256:19521e68000c65b925f71ffeadfa80d1822792bde3b04ec8d41eea162168b896",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcinnkeeper_ewe is a person of a place-bound role met at loc.alderwatch.the_wethered_ewe; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#113": {
+   "fingerprint": "sha256:b3c831ecd268eaae9199241cca4d6017916eb0e0847068d983ca020675934713",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#117": {
+   "fingerprint": "sha256:651fa4dce0405fdbd4459696101d58ac771c94fbeea5d69c8d806c31ec22c3ea",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#123": {
+   "fingerprint": "sha256:2990f009c3fa55ef1564f6f1380055f77fdaeb6ad1afc533498c18875a561b13",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#140": {
+   "fingerprint": "sha256:668bbb6316a882226ed3884b7adf40bcb54669fdc687ef2d7cc6856a52307cc1",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.1): the three reported smithies on Forge Row hang directly in Alderwatch (a place has exactly one settlement or area parent; a street or quarter is no parent). Same names, same reports; only their parent and ids differ."
+  },
+  "b17-warrior#142": {
+   "fingerprint": "sha256:756bff7885c796b93119f633b63d92e5b799c9d38447d4bde573165adc0da6ea",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcferro_smith is a person of a place-bound role met at loc.alderwatch.forge_row.the_ferro_place; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#145": {
+   "fingerprint": "sha256:4d1d1cda12ace53f936da9eaed73bfebbb3a5021e763ba5d3366a0fd3d83cd67",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#188": {
+   "fingerprint": "sha256:383b9d22855ff4d77757bf4c448c8bfdf8d86447de469f2c57e60d928fa8e1e6",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.3, §13.3.5 lodging as status): the lodging room upstairs is no place of its own; going up stays at the lodging house (no scene.moved, the landlady's last-seen place unchanged). The extractor's 60 minutes (supper and going up) were booked before only as travel of the move into the room; with no travelled leg they are refused by the existing travel_time rule. Transition recorded in the Paket 2 report (in-place travel time is no longer booked)."
+  },
+  "b17-warrior#190": {
+   "fingerprint": "sha256:cf6c697fd91390fc879cc75fcc48731b565307d3868347d109dd1fb1cdad9994",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.5 identity protection): the reply's unnamed landlady of the Crossed Oar and Tankard binds to the one established landlady there (npc.npclandlady_crossed_oar) instead of creating a second person npc.npclandlady; her fact and memories go to the established person. Intended: an unnamed newcomer of the role binds only to the single established person of that role at the place."
+  },
+  "b17-warrior#204": {
+   "fingerprint": "sha256:6638f9e13296a20198885e1b5f106a32a60517e8e70fdef79c85dfe203f2b7b0",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.1): the second warm hole is a new site of the timber wharves area, not a child of the hollow boom log site; he still goes there (scene.moved). Only its parent and id differ."
+  },
+  "b17-warrior#208": {
+   "fingerprint": "sha256:f6048954ded2aa87bd88f0beeb6b6d309b4af3ff4851050464c2c64585cf428b",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcwharf_clerk is a person of a place-bound role met at loc.the_hollow_boom_log.the_second_warm_hole; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#210": {
+   "fingerprint": "sha256:44c2c129781dd72ea54d74623a0c4387e97b382855a2548154a1b41fdbf43f7d",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.pimm walks off: on the planner path the place he last saw them stays (entity.at loc.the_hollow_boom_log.the_second_warm_hole, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-warrior#218": {
+   "fingerprint": "sha256:5dfeea681fa178212ea948ac8da03b02f33980346083e1f682f6eef7baa517b2",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npccrownheart_clerk is a person of a place-bound role met at loc.crownheart.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#222": {
+   "fingerprint": "sha256:f3ca2370478c359818a328f0ca8ad530c18e24c54679e19bca86b4087ec0fd36",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npccrownheart_smith is a person of a place-bound role met at loc.crownheart.smithy_on_the_smiths_row; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#237": {
+   "fingerprint": "sha256:09ca1f83e564c8e7593e938d561e448b99e64d048fcbf8ddadf1622aa8d12313",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#253": {
+   "fingerprint": "sha256:315b2ecf915e466114dbd65c482df193e138c22dec5e64060380ab39e1007542",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#261": {
+   "fingerprint": "sha256:2ccc4f77635db33c21527310c2355a2591d991daac6c2824b56184e4ba56c428",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#270": {
+   "fingerprint": "sha256:716218f946e6f23828a27df6f8bfddfbe6d5af67dfa15994ed63e9b50d4d5475",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.3, lodging as status): the smaller back room under the eaves is no place of its own; he arrives at the Wethered Ewe and stays there (the scene is the inn, not the room); the correction naming the room as an unbooked scene falls away."
+  },
+  "b17-warrior#291": {
+   "fingerprint": "sha256:a5fdd9b164cab392416eca06aad891f7db19b8bdba7bdb8c0c0ac079fe00558a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#293": {
+   "fingerprint": "sha256:c84c21b43ef88e195d22052df45fd59445b2b8b4e921f0338e879f7fc1439884",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b17-warrior#300": {
+   "fingerprint": "sha256:03458195d7b7afd8b2577ce43ca5d6f0e23e9d69f44cc7b8c4b36f4aa4923a7d",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npchalloran_smith is a person of a place-bound role met at loc.alderwatch.forge_row.hallorans_smithy; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.npcforge_boy is a person of a place-bound role met at loc.alderwatch.forge_row.hallorans_smithy; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b17-warrior#312": {
+   "fingerprint": "sha256:9a1be39568076b381f6b4222cc8a2b4161ff3b8e90dcd7d0fda5c61c956cad84",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npceelman_pole walks off: on the planner path the place he last saw them stays (entity.at loc.the_third_weir, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-warrior#328": {
+   "fingerprint": "sha256:fe6582ef9421d21784a1f43d3f7919f997b0a7951c5076aa2e092766507b4d5c",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npceel_man_trestle walks off: on the planner path the place he last saw them stays (entity.at loc.the_third_weir, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b17-warrior#335": {
+   "fingerprint": "sha256:bb61767a81624749e0d78978aa20bf16daa0d04b1884c3c0910c7b8ee373e9ed",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-mage#8": {
+   "fingerprint": "sha256:1be3f03c25c8df24f897c5afa8974cc66cb180febe7b5dcc1b8c6ecb64d856e9",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk is a person of a place-bound role met at loc.ashbridge.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-mage#19": {
+   "fingerprint": "sha256:234ef7162325cb91fe28bb5cc5fc36fa1786d75c24fd4ba83fe90efa67d509f7",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b18-mage#24": {
+   "fingerprint": "sha256:58089ae545269c6ff79f4a71401a3b7b9cca59dc822e3053727333eeff3467cf",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcwoodcutter walks off: on the planner path the place he last saw them stays (entity.at loc.ashbridge.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b18-rogue#6": {
+   "fingerprint": "sha256:ac205e76b528e33f556fc9327e33a24fa1b70bafd6296bca8afe30616820625d",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk is a person of a place-bound role met at loc.alderwatch.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#25": {
+   "fingerprint": "sha256:e1cda67aaafe5c9e25f0d008b72690ffd7e6a7a3a00c805805fff2322275042a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#34": {
+   "fingerprint": "sha256:63fd5f928ea725f7685eeba85111ef6a33b6c455c6d77eeb4176178c2976df86",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.1): Halloran's and Wend's forge on Cobb's Row hang directly in Alderwatch (exactly one settlement or area parent). Same names and reports; only parent and ids differ."
+  },
+  "b18-rogue#36": {
+   "fingerprint": "sha256:993efee8969bb3ccd1a0ed9051b682c56543dda64c4f7c05b77c8a9927ff3717",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.halloran is a person of a place-bound role met at loc.alderwatch.cobbs_row.hallorans_forge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#86": {
+   "fingerprint": "sha256:6553a9cc3fffed2abe3d5907e0fec733aa15accf1117768d34e0607388d97293",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcgristbeck_innkeep is a person of a place-bound role met at loc.gristbeck.gristbeck_inn_common_room; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#94": {
+   "fingerprint": "sha256:f026708ec556063a2ef4032f83137212d20847cbb9de58739e9f87f2f47d2845",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.tam_weldon is a person of a place-bound role met at loc.gristbeck.tam_weldons_forge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#124": {
+   "fingerprint": "sha256:44d75526602037fd2646357500c8f306cd757dad10234ec08a2d4598ccf1e958",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcgristbeck_clerk is a person of a place-bound role met at loc.gristbeck.gristbeck_guildhall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#161": {
+   "fingerprint": "sha256:720ec5294737d2d4baa9246cd530c4560c415f32aebdf40a27389a1a159b429e",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#168": {
+   "fingerprint": "sha256:11cebe85ac7ae0b13d6c286cd7c72626f4b6e172635aeda61f10be2fe63a11f5",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.3): the records room of the Dunmarrow's Ford Guildhall is no place of its own; the scene stays at the Guildhall (no scene.moved, no 15 travel minutes, Master Hult's last-seen place unchanged); the memories are at the Guildhall."
+  },
+  "b18-rogue#185": {
+   "fingerprint": "sha256:acbadaca53db07559631e54159633364131687b4a11cd2c9d0d1bca4ebbc0571",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#198": {
+   "fingerprint": "sha256:8e5209f2db8945e9d17ef3c9f718663855d166c7d6b43d99d0abbab2e39fb6de",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcsmith_woman is a person of a place-bound role met at loc.gristbeck.the_smithy_behind_the_market_square; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#212": {
+   "fingerprint": "sha256:31759e31fd11ab9a1369cb8268da0bac9c0cd7c9e207f78c39983930a7e6792a",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): position describes only someone present. His step back onto the gravel margin is still a local GO to a micro place (scene.moved resets presence; local movement is Paket 3); the two turtles the reply shows in the pond were re-admitted only by their position LONG. Now they stay out until an enter. Known transition cost; recorded in the Paket 2 report."
+  },
+  "b18-rogue#255": {
+   "fingerprint": "sha256:dc83c8eeb4fc016d45b81f23358b3a6364e937980ae3a29040c580529f12dadc",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#269": {
+   "fingerprint": "sha256:a7adf06a07eedf03c3fcf25b6bfca4b51d9e77761b6635f93dbc595a7ac356f4",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#308": {
+   "fingerprint": "sha256:6f4c1034e3b5d5116dbe4f2d0a5b00b5473fbb539fb9f6eec871b39b72a9d8c8",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): position and aware describe only someone present. The swim toward the turtle at the gate bars is still a local GO to a micro place (scene.moved; Paket 3); the turtle was re-admitted only by position SHORT and aware unaware. Now it stays out until an enter. A chained replay of #308-#312 shows the same encounters either way (none started); recorded in the Paket 2 report."
+  },
+  "b18-rogue#311": {
+   "fingerprint": "sha256:8db21483cf0cfb70838c7bf9c3efc1a992fea1bb1421523b6d31ece3bd98d50f",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#316": {
+   "fingerprint": "sha256:4fec495b9ce0caef4db1a006d2d343160a11cd2242b5a9390c910537df642c68",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcinnkeepers_wife is a person of a place-bound role met at loc.alderwatch.timbered_inn_with_the_painted_bush; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-rogue#319": {
+   "fingerprint": "sha256:7fd62dc05b70972a8d5aa087e843c69280657c2af5a7d5bfb6c355de4694a916",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#324": {
+   "fingerprint": "sha256:43e0e25e25b156a75fce116e083ab9bed5358ad3b036c303f10b1c3471f12910",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_runner walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b18-rogue#327": {
+   "fingerprint": "sha256:35e338239c39a77f9bbd2c76db396111bf844654d6f506285f35ba7d72d6b21b",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#357": {
+   "fingerprint": "sha256:0eccea92bf46894eef78532ade4b9fb78aa0594e29f5dbdbf7e57f9870f1e197",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#374": {
+   "fingerprint": "sha256:2dc56cabb3868d1a42adcc140b670d333387a415102e362ecd2b382ba05851e7",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.odo is created with home loc.alderwatch.guild_hall (a person of a place-bound role belongs to the place they are met at; identity and context, never presence). Nothing else differs."
+  },
+  "b18-rogue#380": {
+   "fingerprint": "sha256:89d607f297074b3cc4837ee5e59e077f6e24a1e885a1ddb77eceb1b5c770e82d",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.odo walks off: on the planner path the place he last saw them stays (entity.at loc.alderwatch.guild_hall, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b18-rogue#390": {
+   "fingerprint": "sha256:578730a5414d51c6065eeeec3b9449863fc5ba534ebaf38c79a47d4b794588f0",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): position and aware describe only someone present. The walk along the shore to the sunken punt is still a local GO to a micro place (scene.moved; Paket 3); the turtle was re-admitted only by position SHORT and aware unaware. Now it stays out until an enter. Recorded in the Paket 2 report."
+  },
+  "b18-warrior#6": {
+   "fingerprint": "sha256:e1f9c4eb3f5464a8a3cbb5b5356db56a1deb648e5e4794c0a7991ba9501a4431",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk is a person of a place-bound role met at loc.alderwatch.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-warrior#31": {
+   "fingerprint": "sha256:b43c371663fc989c62bc16c6f1a7fddbb1703239f69c7a8f7760c47a70f4d26d",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#36": {
+   "fingerprint": "sha256:c3e9c207d63fd0c5c583f4c02f50972e47ba4b2383df7e502c9dcaa55f1a773e",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.harl_bexley is a person of a place-bound role met at loc.alderwatch.harl_bexleys_smithy; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.npcsmithy_boy is a person of a place-bound role met at loc.alderwatch.harl_bexleys_smithy; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-warrior#59": {
+   "fingerprint": "sha256:ed789df54e3fb7c486006cdbe4bcab7d68b9fcd33550d873638e4c21a6dc44eb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#157": {
+   "fingerprint": "sha256:eaa884def943a170a15a7bf72c4ad2c0fbf0682739a50530e60e657b6595541d",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#169": {
+   "fingerprint": "sha256:6434196284f196e70abed20a45bb2e30f9dfdd2941c6ee4ef9d4d95418f0b596",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#179": {
+   "fingerprint": "sha256:247d1865e8eccb4c9121df64b1e0b801d8315962e6a7035e1990a2ca048292d6",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#191": {
+   "fingerprint": "sha256:4f1b9680621373903fe56bc30e88172fddca894bc2df4f87251be7c020f20fad",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#212": {
+   "fingerprint": "sha256:f831f0e9c3403d5e98225dde9b8abe92a158044ce90fefa495ac53a85079fb14",
+   "category": "protocol",
+   "reason": "Arch P2 (§13.4.6, §13.8): aware and position for a ref that names nobody present (the unknown group ref \"creature.sounder\") book nothing and are no longer refused as the entry of an unknown person (no rejection rule of its own for a V snapshot). The world is the same."
+  },
+  "b18-warrior#214": {
+   "fingerprint": "sha256:f831f0e9c3403d5e98225dde9b8abe92a158044ce90fefa495ac53a85079fb14",
+   "category": "protocol",
+   "reason": "Arch P2 (§13.4.6, §13.8): as #212, position and aware for the unknown group ref \"creature.sounder\" book nothing and are not refused. The world is the same."
+  },
+  "b18-warrior#216": {
+   "fingerprint": "sha256:b97ca2bf380fc03f4cd8b367d883c12cc85caffb0bc681a43429531f02c0b0f3",
+   "category": "protocol",
+   "reason": "Arch P2 (§13.4.6, §13.8): as #212, position for the unknown group ref \"creature.sounder\" books nothing and is not refused. The world is the same."
+  },
+  "b18-warrior#221": {
+   "fingerprint": "sha256:8d6696f810ed5accf0241d5827576880c12bca2ac4b3e5a6bb10272c7bfd09bb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#226": {
+   "fingerprint": "sha256:9660e197d37b5615b9bcc431de9006e8c5d1fa170851cf2676e8732ed6a1c2b5",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npchealer is a person of a place-bound role met at loc.alderwatch.healers_bench_past_the_temple_wardens_house; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b18-warrior#229": {
+   "fingerprint": "sha256:49108f7ef378dfe892e57b3bd5f4e5d3be3acc1e4a0674b477ebd725ea0d30c4",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#235": {
+   "fingerprint": "sha256:f810e2fad4f2fad0f223238daa0aa8dfbad1434bc8eb8165c5c8102dbf78f8de",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#242": {
+   "fingerprint": "sha256:8043b2cce7350144538ca2521b685d694d27a2d18bc635777919644b2f01978f",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.hollis walks off: on the planner path the place he last saw them stays (entity.at realm.valedorn_crown.the_millrace_grist_mill_sluice_east_of_alderwatch, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b18-warrior#251": {
+   "fingerprint": "sha256:7b59ead6d17695e5a0fd80ba94a08fa06302799b7966f1c87dbf04d843c03ee3",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#253": {
+   "fingerprint": "sha256:a47e8eee199af11bc71ada59a3a100ce6a5724d1e64d95ee0bfa9d4280ccadfa",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#255": {
+   "fingerprint": "sha256:37f82dcd398c08d40ff4a6210b27aad2e6d7ad14ec2ecf71df79991109565577",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#279": {
+   "fingerprint": "sha256:737bf00c0e8a0a2f6077d25cd546277ec3719df66b22212cac40d981dff9503d",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#313": {
+   "fingerprint": "sha256:065b1cb7a8023f784ac3dd80c5b8567a299da647c1d9d5311f14f55bbe5aa8ff",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#315": {
+   "fingerprint": "sha256:321f65382a690041fff2071a77e6c51d454e2cec9465a8cad3ff9e678324dfac",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-warrior#325": {
+   "fingerprint": "sha256:8512eda612674da8504d6789b8cd7e266608b46835a4f1f74ef8f63a65bb0e9e",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#8": {
+   "fingerprint": "sha256:d3caeee4fe27b49a726364170b8f551b9b7ba0736e02652620ceef8de864a135",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_counter_man is a person of a place-bound role met at loc.ashbridge.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#16": {
+   "fingerprint": "sha256:d8068e8fad2fd5aaf471fb097a63223e80746c771029b92693c250667512244f",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcink_girl is a person of a place-bound role met at loc.ashbridge.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#25": {
+   "fingerprint": "sha256:55d056dce550c008e4afa1f17f05b4b293a003b2fa8bbfa89e65f82e8ddf93ce",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#35": {
+   "fingerprint": "sha256:7abe12159b197260172e2aa3da06d94eb30653f82feb6175cd49888458dbb703",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#44": {
+   "fingerprint": "sha256:00294b298dcb94e877c4543ba627cdf51531416b39256c37e468e33529691dab",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.hessel is a person of a place-bound role met at loc.ashbridge.hessels_staffmaker; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#47": {
+   "fingerprint": "sha256:0d21549eafdc89d9badc4f826b19c523a032b05417255af31a1dd2553075ebed",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#98": {
+   "fingerprint": "sha256:743f21918ce55eb8731ab7e33ddbbac87ca2ea09d863ee16125a9478e3d04692",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6, Codex-Gegenprobe 3; contract revision of .252): aware describes only someone present. The old man at the weir gate he passed on the flats on his way back to Blackgate is no longer brought to where he arrives. Intended."
+  },
+  "b19-mage#104": {
+   "fingerprint": "sha256:5bf7df7522dc953b83d13186513a380ce5ed4db214bec52b01974089c7857620",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npccopperspell_shopkeeper is a person of a place-bound role met at loc.blackgate.copperspells; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#108": {
+   "fingerprint": "sha256:2d467e9f0b441d3323832721d83565b21ffdde861713c7ecadcaabc40f892575",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.harrow is a person of a place-bound role met at loc.blackgate.harrows; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#113": {
+   "fingerprint": "sha256:2be2e38dcea9953bdcd3c8d48b58af318243231c7c24738f93cd99be93e324d8",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#127": {
+   "fingerprint": "sha256:28a570729808e07bdf7ed2bbd64457fc463630ea8084fab41d92e3a2a994217a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-mage#142": {
+   "fingerprint": "sha256:b2494d9aab2dcca78981f1ead3979544b133827bc3b096e80b0169afb5ba48e5",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk_blackgate is a person of a place-bound role met at loc.blackgate.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-mage#177": {
+   "fingerprint": "sha256:e7f863278e3754d6efdfea971c051ed578632a65a6c689aae6286b95b4d373af",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-rogue#31": {
+   "fingerprint": "sha256:d2d9449ed21e29aa4579e3214fbeeee158f50425b6d0b033ce9587ec2a6ef2eb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-rogue#36": {
+   "fingerprint": "sha256:c5af41bd5ccb4a0ac7099a30fe8937bdaf3fc88cc33f5ca33a6a077a42047aa8",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk is a person of a place-bound role met at loc.ashbridge.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-rogue#38": {
+   "fingerprint": "sha256:635a776b5f994bc7b544b8afa77b73dc67a1b2805b27d6a94571935a48d1d052",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.harrow is a person of a place-bound role met at loc.ashbridge.harrows_forge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.npcharrow_boy is a person of a place-bound role met at loc.ashbridge.harrows_forge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-rogue#51": {
+   "fingerprint": "sha256:4f5650fffe365918cd55afc1cf623de96610695d5ad94bc67d104e0e3264ba83",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#6": {
+   "fingerprint": "sha256:40cae8a9add13113395ca7ebf3ce8229bea5a0d1b608421dee68f95e6da1d607",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npccounter_woman is a person of a place-bound role met at loc.alderwatch.guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#22": {
+   "fingerprint": "sha256:da966b2c656bc697ce5fe5fcb1c7299f3aba7bb5e6ee5b0a84b6c292e77189b6",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): position describes only someone present. The step onto the plank walk by the sluice is still a local GO to a micro place (scene.moved; Paket 3); the harrier was re-admitted only by position MEDIUM. Now it stays out until an enter. Recorded in the Paket 2 report."
+  },
+  "b19-warrior#37": {
+   "fingerprint": "sha256:4473705742f7cbb602ba5ba7363ef15471602473428adf02124316aa084597cb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#46": {
+   "fingerprint": "sha256:671e20b305c4516ffcdb128a96bc82470892021bb6245923dbb878f6c707b8c3",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcalderwatchsmith is a person of a place-bound role met at loc.alderwatch.smithy_off_the_market_square; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#76": {
+   "fingerprint": "sha256:ed67dd7e046402ed216e466b6e30fce5d7868af743fabc31a0c1b0823f34020f",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcboardinghouse_keeper is a person of a place-bound role met at loc.thornhollow.a_boarding_house; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#84": {
+   "fingerprint": "sha256:892a90101d9abe1bdbe2e706a134f9171a8c7b7c0d21c5bf13fccabd953100ab",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcsmith is a person of a place-bound role met at loc.thornhollow.the_village_forge; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#87": {
+   "fingerprint": "sha256:d5e8baf088938a603a5fd88a1f9634ef5396b5ecba1ac70db5e41228ea322db3",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#91": {
+   "fingerprint": "sha256:34f25c9dcfcca6125fe1c6d09cab5a0a4ea88d724719e115699c9bf7a91c83fa",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#107": {
+   "fingerprint": "sha256:d64c3756d134111c603ee03343f28c1d07527ccf9c1ceac50fd28eb6303fcceb",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#108": {
+   "fingerprint": "sha256:1585c9b0179f301eefa23f36d2f8b510fda6995c2b4c5b3de7d88b83cac4fc45",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6, Codex-Gegenprobe 3; contract revision of .252): aware describes only someone present. The woman at the village pump he passed on the way to the hide buyer's house is no longer brought into that house; the hide buyer's home is recorded (§13.5). Intended."
+  },
+  "b19-warrior#111": {
+   "fingerprint": "sha256:4551c3799ba948f16719dbc98bebe79438247a64af21a2ba203c1a6902fefe86",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#115": {
+   "fingerprint": "sha256:6309e822940e2bb8074ea88632acfbb0a7067b677bfd56c4d9e55ca94b8cf34b",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#153": {
+   "fingerprint": "sha256:ee82aa9b9b57ad680d073d8b467350650d524a6cf19193226cec8377855a105f",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#156": {
+   "fingerprint": "sha256:d04e3448fdb8cd8518d10f8440678f19bada8c809c41c80ded4a87f632e159ee",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.hessa is a person of a place-bound role met at loc.thornhollow.bram_and_hessas_house; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence; npc.bram is a person of a place-bound role met at loc.thornhollow.bram_and_hessas_house; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#157": {
+   "fingerprint": "sha256:e1519a54bddfda62ad87558569549659c642dda43adcaa35c526fc963b6b4fe2",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#171": {
+   "fingerprint": "sha256:0363338a0e3a969dd4a9b7b45dbc282c515cea4a80f99344f1815a872055b01a",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#175": {
+   "fingerprint": "sha256:269c4ee7d37c1546f2f36aac175b762feaad61863510dd0c00723436c364fc53",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#199": {
+   "fingerprint": "sha256:6173d4edbeab0239a13d94059844e5942d0dd0522bcbf9d16cdc3cd2495648ca",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#239": {
+   "fingerprint": "sha256:09037e4792b752c623a3e527b31e3e33798eb8b789740d748e4c4b02eeffe8fc",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#248": {
+   "fingerprint": "sha256:b4eb096ca27d901eabc12f67ed12724b559fb489ebf7c56706b611d13ad4639e",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.3.3, lodging as status): the Waymeet room upstairs is no place of its own; he stays at the Waymeet hearth room, the room key lies there, no travel minutes for the stair."
+  },
+  "b19-warrior#252": {
+   "fingerprint": "sha256:253e65c10c594f50f1a3cf9ab005ba0ec3c8346fa17fadab332c306cf63b85c3",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcguild_clerk_thornhollow is a person of a place-bound role met at loc.thornhollow.the_guild_hall; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#255": {
+   "fingerprint": "sha256:e376b84674fcdd969e6a52757460cb0487f9af803d05ab33825908e9cca5bcd7",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#256": {
+   "fingerprint": "sha256:3e36be84c549abed1ad4713306a4527934894bb8948bf78d771abb2a75488d7f",
+   "category": "mechanical",
+   "reason": "Arch P2 (§13.4.6; contract revision of .252): aware describes only someone present. At the orchard terraces the reply shows the known picker at work; the extractor reported only aware, no enter, so he is not admitted. Known cost of the plan's rule until the presence line of Paket 4; recorded in the Paket 2 report."
+  },
+  "b19-warrior#258": {
+   "fingerprint": "sha256:a53895476c70e0f3dab3a2199a206778fd2639ab58d493fae3560eeba556f8e7",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npcthornhollow_picker walks off: on the planner path the place he last saw them stays (entity.at realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow, last seen) and the absence is reported (away {where: null, since}) until the story shows them again; before, entity.at was cleared. Nothing else differs."
+  },
+  "b19-warrior#309": {
+   "fingerprint": "sha256:0ae522a9a41c8fa61a9293aae6686fa9ba8fe61e30e8dd59f35fdb02d9eadf07",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#319": {
+   "fingerprint": "sha256:991cb8011f18d5b6a8621d7b80ea5804414beee44f170549d416b2f8704ab4b0",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#328": {
+   "fingerprint": "sha256:b3d085ef0247126020f94f83f935ee68f640025ea1a5dbdd26b5a65db019dc21",
+   "category": "mechanical",
+   "reason": "Arch P2 (Fachplan §13.5): npc.npclandlady is a person of a place-bound role met at loc.thornhollow.the_sow_and_stickle; home records that they belong there (identity and context: PEOPLE OF, the one-established-person binding), never presence. Nothing else differs."
+  },
+  "b19-warrior#331": {
+   "fingerprint": "sha256:0fdc1600ead83fafed8e1e0adcc33c7c5c7fb96aff88a94a39266321343b6827",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#333": {
+   "fingerprint": "sha256:1f99a6a87f810c1baaedfe9fadb40f84b07f5ca30d1df694e1f4131749783bfa",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#351": {
+   "fingerprint": "sha256:80667e279b2aa7580172662ff3692785713a12c35bd5308df97b880eb7f51ea2",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#355": {
+   "fingerprint": "sha256:8df63ae4f3895cd1f14ef6dc1e3b9b0291fc3f80b1eb4af87b2df0b90b067bcd",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT; known_at lists the ids of that block (people of the place by home, not every person last seen in its parent). Only last.outcome differs; the world is the same."
+  },
+  "b19-warrior#399": {
+   "fingerprint": "sha256:e44916351dc01c8a029de92865329fd4456bd7b2cb931557da4173a27b31beac",
+   "category": "protocol",
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+  },
+  "b18-rogue#90": {
+   "fingerprint": "sha256:c4162f362991f0dfd23bef84c3511ab802af0782b6a9a4bbcb7fedcbb1ad3721",
+   "category": "mechanical",
+   "reason": "Arch-Paket 2 (Fachplan §13.3.3, §13.4.3; world.js insideHere): the paid small room upstairs of the Gristbeck inn is the inn itself (lodging is a status, no room of its own). The told arrival there is no arrival and nothing to refuse: no no_go, and the rest of the report is no longer refused as \"ambiguous local scene after an unconfirmed arrival\". The mystery thread (the night voices below) is set at the inn; the reported recover is refused as engine_recovery (the engine booked the rest), so no double recovery."
+  },
+  "b18-warrior#30": {
+   "fingerprint": "sha256:10e72a7ba8a279cf31a5d2f371538f34e5c426879b3fc8821889bac4ba964f4e",
+   "category": "mechanical",
+   "reason": "Arch-Paket 2 (Fachplan §13.3.3, §13.4.3; world.js insideHere): the millhouse kitchen Maren invites him into is the millhouse yard place itself. The told arrival is no arrival and nothing to refuse; the report's other deltas, refused before only as \"ambiguous local scene after an unconfirmed arrival\", now apply at the yard: Maren enters, the meal she offered and he accepted (his own input) is made in her hands and handed to him, her facts, her memory and the resolved promise thread. The reported 20 minutes stay refused (time_authority), as before."
+  },
+  "b19-warrior#80": {
+   "fingerprint": "sha256:103531f5954101c4197c76f9a4aa825f8b42d638f2ab250e9d2e41dffe0baea5",
+   "category": "protocol",
+   "reason": "Arch-Paket 2 (Fachplan §13.3.3, §13.4.3; world.js insideHere): the paid boarding-house room upstairs is the boarding house itself (lodging is a status). The told arrival there is no arrival: the no_go refusal is gone. Same world otherwise (the time refusal, the fourth stair at the boarding house and the episode memory as before)."
+  },
+  "b19-warrior#208": {
+   "fingerprint": "sha256:3fba0651c2d8fee07d549454caefa3227a16dab3ea8184b5c4d1d4646a2cd7f4",
+   "category": "mechanical",
+   "reason": "Arch-Paket 2 (Fachplan §13.3.3, §13.4.3; world.js insideHere): the paid hearth room of the orchard house is the orchard house itself (lodging is a status). The told arrival there is no arrival and nothing to refuse; Hedwin's and Lessa's facts and their memory of him taking the room, refused before only as \"ambiguous local scene after an unconfirmed arrival\", now apply at the orchard house."
   }
  },
  "engine": "4.3.0-c.6.6.287"

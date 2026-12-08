@@ -50,8 +50,11 @@ test('158 E0 diagnostics and E1 interlocutor survive severe budget pressure',()=
  assert.match(r.text,/knows him by name|has seen him/);
  assert.ok(r.diagnostics.focusNpcIds.length<=2);
 });
-test('158 original unaccepted I56/I68 scene switches remain rejected',()=>{
- for(const i of [56,68]){const s=before(i),r=replyTurnV4(s,content,rec(chat[i]).extraction.raw,{msg:i,prose:chat[i].mes});assert.equal(r.state.scene.at,s.scene.at);assert.ok(r.rejected.some(x=>x.rule==='no_go'));}
+// Arch-Paket 2 (Fachplan §13.3.3, §13.8): the unchosen Guild back rooms of I56/I68 are the hall itself (place_refs.js
+// narratedInside, world.js insideHere): the scene stays, no room is made, and there is no move left to refuse as no_go
+test('158 original unaccepted I56/I68 back-room scene switches move nothing (Arch-Paket 2: the back room is the hall)',()=>{
+ for(const i of [56,68]){const s=before(i),r=replyTurnV4(s,content,rec(chat[i]).extraction.raw,{msg:i,prose:chat[i].mes});assert.equal(r.state.scene.at,s.scene.at);
+  assert.deepEqual(Object.keys(r.state.places).filter(id=>!s.places[id]),[]);assert.ok(!r.events.some(e=>e.t==='scene.moved'));}
 });
 
 import { runExtraction, processReplyAny } from '../../src/v4/runtime.js';
@@ -82,11 +85,12 @@ test('158 E0 belongs to received assistant and survives extraction/save without 
  assert.deepEqual(JSON.parse(JSON.stringify(rec(c[56]))).narration.context,context);
  assert.ok(!rec(c[56]).events.some(e=>e.t==='fact.asserted'));
 });
-test('158 actual accepted following uses existing arrival+companion path, without buying drink',()=>{
+// Arch-Paket 2 (§13.3.3): the Guild's back room is the hall itself; following Tam keeps him with Tam at the hall
+test('158 actual accepted following uses existing arrival+companion path, without buying drink (Arch-Paket 2: the back room is the hall)',()=>{
  const s=before(56),text='I follow Tam into the back room';
  const go=playerTurnV4(s,content,text,{c:true,commands:[{seq:1,type:'go',to:{new:'Guild back room'},quote:text}]});
  const r=replyTurnV4(go.state,content,rec(chat[56]).extraction.raw,{msg:56,prose:chat[56].mes});
- assert.match(r.state.scene.at,/guild_back_room$/);assert.ok(r.state.scene.present.some(id=>r.state.entities[id]?.name==='Tam Ostler'));
+ assert.equal(r.state.scene.at,s.scene.at);assert.ok(!Object.keys(r.state.places).some(id=>/guild_back_room$/.test(id)));assert.ok(r.state.scene.present.some(id=>r.state.entities[id]?.name==='Tam Ostler'));
  assert.equal(r.state.entities.pc.sheet.gold,s.entities.pc.sheet.gold);assert.deepEqual(validateState(r.state,content),[]);
 });
 test('158 real multifloor, canonical root, seals and ordinary caves retain their separate rules',()=>{

@@ -33,9 +33,11 @@ test('User12 E4a: the way back out reaches the gate under any name its receipt g
     }
 });
 
-test('User12 reaches the explicitly selected, paid loft without buying it again', () => {
+// Arch-Paket 2 (§13.3.3): the paid loft is the inn itself; going up to it neither moves him elsewhere nor makes a room place
+test('User12 reaches the explicitly selected, paid loft without buying it again (Arch-Paket 2: the loft is the inn)', () => {
     const {state,events} = play(cases.loft);
-    assert.match(state.places[state.scene.at].name,/loft/i);
+    assert.equal(state.scene.at,cases.loft.state.scene.at);
+    assert.ok(!events.some(e=>e.t==='place.created'));
     assert.ok(!events.some(e=>e.t==='coin.changed'||e.t==='resource.changed'));
     for (const input of ['I only want to pay. I stay here.','I equip my robe.','Where is the loft?']) {
         const copy = structuredClone(cases.loft);

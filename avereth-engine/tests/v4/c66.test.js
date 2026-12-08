@@ -92,9 +92,10 @@ test('c.6.6 places: after this reply took him out of Ashbridge to Thornwick, the
     const x = await replay(g, fx.thornwick);
     assert.ok(!(x.record.rejected || []).some((r) => r.rule === 'place'), JSON.stringify(x.record.rejected));
     const s = g.state();
-    const infirmary = s.places[s.scene.at];
-    const chapel = s.places[infirmary.parent];
-    assert.deepEqual([infirmary.name, chapel.name, chapel.parent], ['Thornwick chapel infirmary', 'Thornwick chapel', 'loc.thornwick']);
+    // Arch-Paket 2 (§13.3.3): the chapel's infirmary is the chapel itself, told by the story
+    const chapel = s.places[s.scene.at];
+    assert.deepEqual([chapel.name, chapel.parent], ['Thornwick chapel', 'loc.thornwick']);
+    assert.ok(!Object.values(s.places).some((p) => p.name === 'Thornwick chapel infirmary'), 'no room place');
     assert.equal(settlementOf(s, s.scene.at), 'loc.thornwick');
     assert.equal(s.scene.location, 'loc.thornwick');
     assert.equal(s.places['loc.thornwick'].parent, 'realm.duskreach');

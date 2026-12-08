@@ -80,34 +80,31 @@ test('G1 "up" with no way up here moves him nowhere (never on); "out" alone is n
     for (const w of ['out of the warrens', 'leave the dungeon', 'back to the gate', 'out to the surface']) assert.equal(sectionStep(s, w)?.to, WARRENS, w);
 });
 
-test('G2 a building: the locked door from the hall keeps him out of the chamber, though the chamber has an open way to a storeroom he cannot reach; an open way round from here still goes', async () => {
+// Arch-Paket 2 (§13.3.3, replaces G2 of .190): an ordinary building out in the land keeps no rooms and no ways between
+// them; its rooms are the place itself, told by the story. Its real obstacles stay features of the place, with their checks
+test('G2, Arch-Paket 2: a building out in the land: its rooms are the mill itself, no room places and no ways; its locked doors stay obstacles of the mill', async () => {
     const g = await campaign(content);
     await walk(g, { new: 'the old mill' }, { text: '*I walk to the old mill*', at: { new: { name: 'Old mill', kind: 'site', parent: 'realm.valedorn_crown' } }, prose: 'The mill hall: a locked door to the miller\'s chamber, a barred storeroom.',
         deltas: [lock('locked chamber door'), way(room('Miller\'s chamber'), { name: 'chamber door', feature: 'locked chamber door' }, 2),
             lock('barred storeroom door', 3), way(room('Storeroom'), { name: 'storeroom door', feature: 'barred storeroom door' }, 4)] });
-    const hall = g.state().scene.at;
-    const chamber = named(g, 'Miller\'s chamber');
-    const store = named(g, 'Storeroom');
-    // the chamber's other way, open, leads to the storeroom he cannot get into
-    inject(g, [{ t: 'link.set', d: { link: { id: 'link.test_inner', a: store, b: chamber, name: 'inner hatch', both: true, hidden: false, feature: null, dir: null, since: { turn: 1, minute: 0 }, found: { turn: 1, minute: 0, how: 'seen' }, by: 'reply' } } }]);
-    await say(g, '*I go into the miller\'s chamber*', GO(chamber, 'I go into the miller\'s chamber'));
-    let r = await g.reply('He goes into the chamber.', { expected: { 1: { arrived: true, at: chamber, with: null } }, deltas: [] });
-    assert.equal(g.state().scene.at, hall, 'the locked door holds');
-    assert.ok(r.record.rejected.some((x) => x.rule === 'passage' && /barred by locked chamber door/.test(x.why)));
-    // an open way round from where he is: hall → side passage → chamber
-    inject(g, [{ t: 'link.set', d: { link: { id: 'link.test_round_a', a: hall, b: store, name: 'x', both: true, hidden: false, feature: null, dir: null, since: { turn: 1, minute: 0 }, found: { turn: 1, minute: 0, how: 'seen' }, by: 'reply' } } }]);
-    // (still barred: the storeroom door is locked) – a real open way round:
     const s = g.state();
-    const side = 'loc.test_side_passage';
-    inject(g, [{ t: 'place.created', d: { place: { id: side, name: 'side passage', kind: 'interior', parent: hall, realm: s.places[hall].realm, tags: [], by: 'reply' } } },
-        { t: 'link.set', d: { link: { id: 'link.test_side_a', a: hall, b: side, name: 'archway', both: true, hidden: false, feature: null, dir: null, since: { turn: 1, minute: 0 }, found: { turn: 1, minute: 0, how: 'seen' }, by: 'reply' } } },
-        { t: 'link.set', d: { link: { id: 'link.test_side_b', a: side, b: chamber, name: 'back door', both: true, hidden: false, feature: null, dir: null, since: { turn: 1, minute: 0 }, found: { turn: 1, minute: 0, how: 'seen' }, by: 'reply' } } }]);
-    await say(g, '*I go round into the miller\'s chamber*', GO(chamber, 'I go round into the miller\'s chamber'));
-    r = await g.reply('He goes round by the side passage into the chamber.', { expected: { 1: { arrived: true, at: chamber, with: null } }, deltas: [] });
-    assert.equal(g.state().scene.at, chamber, 'an open way from here goes');
+    const mill = s.scene.at;
+    assert.equal(s.places[mill].name, 'Old mill');
+    assert.equal(named(g, 'Miller\'s chamber'), undefined, 'no room place');
+    assert.equal(named(g, 'Storeroom'), undefined, 'no room place');
+    assert.equal(Object.keys(s.links || {}).length, 0, 'no ways inside an ordinary building');
+    const locks = Object.values(s.features || {}).filter((f) => /locked chamber door|barred storeroom door/.test(f.name));
+    assert.equal(locks.length, 2, 'both obstacles are kept');
+    assert.ok(locks.every((f) => f.at === mill && f.kind === 'obstacle'), 'at the mill itself');
+    // going into the chamber: the mill, no jump anywhere
+    await say(g, '*I go into the miller\'s chamber*', GO({ new: 'the miller\'s chamber' }, 'I go into the miller\'s chamber'));
+    await g.reply('He tries the chamber door.', { expected: { 1: { arrived: true, at: room('Miller\'s chamber'), with: null } }, deltas: [] });
+    assert.equal(g.state().scene.at, mill, 'he is at the mill');
 });
 
-test('G3 D3: a rest booked where he stays, and a room he holds, do not take him into the room; going there is his go', async () => {
+// Arch-Paket 2 (§13.3.3): a room he holds is a status at the inn, never a place of its own; no story arrival and no go of his
+// takes him anywhere from the inn, and nothing is paid again
+test('G3 D3, Arch-Paket 2: a rest booked where he stays and a room he holds keep him at the inn; his room is the inn with his lodging', async () => {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.' });
     await walk(g, { new: 'the Sow\'s Rest' }, { text: '*I go into the Sow\'s Rest*', at: { new: { name: 'the Sow\'s Rest', kind: 'site', parent: 'loc.ashbridge' } }, prose: 'The inn.' });
@@ -116,17 +113,18 @@ test('G3 D3: a rest booked where he stays, and a room he holds, do not take him 
     inject(g, [{ t: 'service.granted', d: { service: 'lodging', by: null, at: inn, turn: g.state().turn } }]);
     // "I rest downstairs; I stay here": the story takes him up anyway
     await say(g, '*I rest at the downstairs table for an hour; I stay here*', { type: 'activity', kind: 'rest', minutes: 60, quote: 'I rest at the downstairs table for an hour; I stay here' });
-    let r = await g.reply('He climbs to his small room upstairs and rests.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
-    assert.equal(g.state().scene.at, inn, 'he stays downstairs');
-    assert.ok(r.record.rejected.some((x) => x.type === 'arrive' && x.rule === 'no_go'));
+    await g.reply('He climbs to his small room upstairs and rests.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
+    assert.equal(g.state().scene.at, inn, 'he stays at the inn');
+    assert.equal(g.state().lodging?.at, inn, 'his lodging, a status at the inn');
     // booking a room only: no move
     await say(g, '*I pay for a room*');
-    r = await g.reply('She hands him the key; he goes up.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
+    await g.reply('She hands him the key; he goes up.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
     assert.equal(g.state().scene.at, inn);
     // "I go upstairs to my paid room and sleep": his go and his sleep
     await say(g, '*I go upstairs to my paid room and sleep for eight hours*', { type: 'go', to: { new: 'my paid room upstairs' }, quote: 'I go upstairs to my paid room' }, { type: 'activity', kind: 'sleep', minutes: 480, quote: 'sleep for eight hours' });
-    r = await g.reply('He goes up to the small room and sleeps.', { expected: { 1: { arrived: true, at: upstairs, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
-    assert.equal(g.state().places[g.state().scene.at].name, 'small room upstairs');
+    await g.reply('He goes up to the small room and sleeps.', { expected: { 1: { arrived: true, at: upstairs, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: upstairs, forced_by: null, with: null }] });
+    assert.equal(g.state().scene.at, inn, 'his room is the inn');
+    assert.equal(named(g, 'small room upstairs'), undefined, 'no room place');
 });
 
 test('G3 a locked private room stays shut also on a go: the lock keeps him out', async () => {

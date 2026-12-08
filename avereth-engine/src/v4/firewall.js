@@ -431,6 +431,8 @@ export function firewall(deltas, ctx = {}) {
             }
             case 'arrive': {
                 if (ctx.lodgedHere && ctx.roomOfHere?.(d.at)) break;
+                // Arch-Paket 2 (§13.3.3): an inside of the place he stands in is no arrival (world.js insideHere)
+                if (ctx.insideHere?.(d.at)) break;
                 // Prototype C (4.3.0-c.6.6.4): going up to the room he has just paid for here is part of that booking
                 // (live 15.10.2026: "a proper room" bought, the reply took him up, no_go kept him in the taproom)
                 // Build .107: a forced_by the reply does not narrate as a happening relocation is no cause (world.js)

@@ -162,11 +162,13 @@ test('7: arrival names the reported Dungeon id despite different prose; the goal
     assert.ok(!Object.values(s.places).some((p) => /dark cleft/i.test(p.name)), 'no second identity');
     assert.equal(s.places[d.id].known, 'visited');
     assert.equal(goals(s)[0].status, 'done');
-    // later the story names the cleft inside it: a place in the Dungeon, not a second Dungeon
+    // later the story names the cleft inside it: not a second Dungeon. Arch-Paket 2 (§13.3.3): the place, not explored room by
+    // room, is not given rooms; the cleft is told inside it
     await say(g, '*i walk into the dungeon staff ready*', { type: 'go', to: { new: 'the dark cleft' }, quote: 'i walk into the dungeon' });
     await g.reply('The cleft swallows the light.', { expected: { 1: { arrived: true, at: { new: { name: 'The dark cleft', kind: 'interior', parent: d.id } }, with: null } }, deltas: [] });
     const s2 = g.state();
-    assert.equal(s2.places[s2.scene.at].parent, d.id);
+    assert.equal(s2.scene.at, d.id);
+    assert.ok(!Object.values(s2.places).some((p) => /dark cleft/i.test(p.name)), 'no second identity');
 });
 
 test('6: a new destination pauses the old goal; giving it up drops it; a vague "continue" with two goals asks', async () => {

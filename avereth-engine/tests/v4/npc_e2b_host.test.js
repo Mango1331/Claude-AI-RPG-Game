@@ -1,6 +1,6 @@
 // NPC E2-B on the host path (planner turn → narrator context → reply → extractor answer through the parser): an
-// agreement bound to its parties through the real extraction call, the arrival card on the GO back (NOT YET SHOWN, its
-// agreement on the attitude row, KNOWN AT trimmed for the narrator only), swipe/regenerate/edit with the same context,
+// agreement bound to its parties through the real extraction call, the GO back naming her in PEOPLE OF with the
+// agreement (Arch-Paket 2: in place of the arrival card and KNOWN AT), swipe/regenerate/edit with the same context,
 // the settlement without who keeping the parties, save/reload and a regenerated reply folding to the same state.
 // The extractor answers are scripted (they test the host path, never how a free model fills the fields).
 import test from 'node:test';
@@ -40,29 +40,27 @@ async function promisedThenBack() {
     return { g, id, r, extracts };
 }
 
-test('E2-B host: the agreement is bound to {pc, clerk} through the parser; the GO back cards her NOT YET SHOWN with it, KNOWN AT trimmed for the narrator only', async () => {
+test('E2-B host: the agreement is bound to {pc, clerk} through the parser; the GO back names her in PEOPLE OF with it (Arch-Paket 2: no card), the same lines for the extractor', async () => {
     const { g, id, r, extracts } = await promisedThenBack();
     const [t] = threads(g.state());
     assert.deepEqual(t.who, ['pc', id]);
     assert.deepEqual(outcomeOf(g).known_at, { 1: [id] });
     const text = r.context.text;
-    assert.match(text, /ARRIVING AT [^\n]* — people known there \(names Alaric knows: none\); NOT YET SHOWN: present only if the story shows them there/);
-    const lines = text.split('\n');
-    const head = lines.findIndex((l) => l.startsWith('• ') && l.includes(`[${id}]`) && l.endsWith('; NOT YET SHOWN'));
-    assert.ok(head >= 0, 'her card is marked NOT YET SHOWN');
-    assert.match(lines[head + 1], /^ {2}toward Alaric: .*; between you: The clerk promised to keep a copy of the Alderwatch road map/, 'the agreement rides on the attitude row (shortened first)');
+    assert.ok(!text.includes('ARRIVING AT') && !text.includes('NOT YET SHOWN'), 'no arrival card');
+    const people = outcomeOf(g).extra.find((l) => l.startsWith('PEOPLE OF'));
+    const line = people.split('\n').find((l) => l.startsWith(`- ${id} — `));
+    assert.match(line, /; between you: The clerk promised to keep a copy of the Alderwatch road map[^;]*; .*may or may not be here now$/, 'the open agreement rides on her line');
+    assert.ok(text.includes(people), 'the narrator reads the lines whole');
     assert.deepEqual(r.context.diagnostics.arrivalNpcIds, [id]);
-    const known = lines.find((l) => l.startsWith('KNOWN AT '));
-    assert.ok(known && !known.includes(id) && /the people carded under ARRIVING AT$/.test(known), 'the narrator reads her once, on her card');
-    assert.ok(!g.state().scene.present.includes(id), 'the card makes nobody present');
-    // the extractor of the reply reads the whole KNOWN AT line from the outcome
+    assert.ok(!g.state().scene.present.includes(id), 'the list makes nobody present');
+    // the extractor of the reply reads the same lines from the outcome
     await g.reply(PROSE, { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null, met: null } }, deltas: [arriveAt(HALL)] });
-    assert.ok(extracts.at(-1).includes(`(${id})`) && extracts.at(-1).includes('KNOWN AT'));
+    assert.ok(extracts.at(-1).includes(line));
     assert.ok(!g.state().scene.present.includes(id), 'a reply without met and without enter leaves her out');
     assert.deepEqual(validateState(g.state(), content), []);
 });
 
-test('E2-B host: swipe, regenerate and an edit build the same arrival card; settlement without who keeps the parties; save/reload and a regenerated reply fold the same', async () => {
+test('E2-B host: swipe, regenerate and an edit build the same context (PEOPLE OF); settlement without who keeps the parties; save/reload and a regenerated reply fold the same', async () => {
     const { g, id, r } = await promisedThenBack();
     const first = r.context.text;
     for (const type of ['swipe', 'regenerate']) {

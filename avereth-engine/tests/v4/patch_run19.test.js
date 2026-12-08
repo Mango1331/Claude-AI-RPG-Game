@@ -96,11 +96,12 @@ test('Run19 a trade conflict cannot conceal another invalid command',async()=>{
  const p=structuredClone(f.cases[89].plans[0]);p.commands.push({seq:4,type:'made.up'});
  const r=await act([p]);assert.equal(r.result.action,'not_executed');assert.equal(r.record.plan.failed,true);
 });
-test('Run19 true Guild interiors keep their Hall ancestor and anonymous return still works',()=>{
+// Arch-Paket 2 (§13.3.3, §13.8 K2: the hall a place with its function): a room of the hall is the hall itself
+test('Run19 a room of the Guild hall is the hall (Arch-Paket 2) and anonymous return still works',()=>{
  const s=before(177);const r=run(s,[{seq:1,type:'go',to:{new:'the Guild hall'},quote:'I go to the Guild hall'}]);assert.equal(r.auth.gos[0].to,'loc.asterhall.guild_hall');
  s.scene.at='loc.asterhall.guild_hall';
  const w=applyWorld(s,content,{scene:'here',expected:{},deltas:[{seq:1,type:'arrive',at:{new:{name:'clerk archive',kind:'interior',parent:s.scene.at}},forced_by:null,with:null}]},{msg:200});
- const room=Object.values(w.state.places).find(p=>p.name==='clerk archive');assert.ok(room);assert.equal(hallOf(w.state,room.id),'loc.asterhall.guild_hall');
+ assert.ok(!Object.values(w.state.places).some(p=>p.name==='clerk archive'),'no room place');assert.equal(w.state.scene.at,'loc.asterhall.guild_hall');assert.equal(hallOf(w.state,w.state.scene.at),'loc.asterhall.guild_hall');
 });
 test('Run19 positional evidence respects quantities and counterparty',()=>{
  const o=before(163).offers['offer.t162.7'];

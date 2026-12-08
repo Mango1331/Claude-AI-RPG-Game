@@ -423,7 +423,7 @@ export function materialise(s, content, dice, emit, id) {
         // level's, else the Dungeon's own), drawn once; its own level, an ordinary ruin or the open land as before.
         // Never Alaric's level
         const at = e.met_at || e.left?.at || e.at || s.scene.at;
-        const local = lineage(s, at).map(p => truth(s, p, 'danger')[0]?.o).find(Boolean);
+        const local = lineage(s, at).map(p => truth(s, p, 'danger')[0]?.o || s.places[p]?.danger).find(Boolean);
         const area = local || truth(s, s.scene.location, 'danger')[0]?.o
             || (lineage(s, at).some(p => s.places[p].kind === 'wilderness') ? 'wilderness' : 'unknown');
         // Package C (.132): a creature of the planner path carries its validated membership (population_at) and life

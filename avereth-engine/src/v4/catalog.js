@@ -8,7 +8,8 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // decisions. It has the shape of tests/eval/scenes.json, the scenes P0/S1 measured the interpreter on, and it lists
 // only ids: every reference in an answer is one of them or {new: …}. guardContext() gives the agency guard
 // (src/v4/agency.js) the same view.
-import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, mentioned, REGARD_FACETS } from '../knowledge.js';
+import { truth, entityLabel, statusOf, npcContinuity, sharedBefore, mentioned, REGARD_FACETS, memoriesOf, memoryText, pcIdentityFor, isMeaningful, plansAt, planWhen, knownLabel, salience } from '../knowledge.js';
+import { holderOf } from './place_refs.js';
 import { DIRECTORY_CAPS } from '../context_sources.js';
 import { gearTradeTurn } from './settlement.js';
 import { deriveCharacter } from '../derived.js';
@@ -17,7 +18,7 @@ import { sceneHandle } from './scene_handles.js';
 import {
     placePath, placeName, settlementOf, realmOf, hallOf, hallOfSettlement, childrenOf, heldBy, lyingAt, openOffers,
     membership, listingsOf, today, contracts, listedToday, guildJourney,
-    approachingHere, lineage,
+    approachingHere, lineage, belongsAt,
 } from './domain.js';
 import { catalogText } from './interpret.js';
 import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText } from './guild.js';
@@ -38,7 +39,7 @@ import { skillOffers, developmentText } from './skill_growth.js';
 import { classOffer, classText } from './class_growth.js';
 
 /** A person or creature as the catalog labels it: name, role, look ("Marta, Guild receptionist"). */
-export function personLabel(state, content, id) {
+export function personLabel(state, content, id, { perspective = false } = {}) {
     const e = state.entities[id];
     if (!e) return String(id);
     // Patch 4 (review): a creature of a group shows the group's ref, so a reply about one of two packs can name it
@@ -46,26 +47,74 @@ export function personLabel(state, content, id) {
     if (e.kind === 'creature') return [e.species || e.descriptors?.[0] || 'creature', ...(e.sight_at && e.traits ? [e.traits] : (e.descriptors || []).filter((d) => d !== e.species && !/_/.test(d)).slice(0, 2)), ...(e.group ? [`group ${e.group}`] : [])].join(', ');
     const role = truth(state, id, 'occupation')[0]?.o || (e.template && e.template !== 'commoner' ? content.templates.get(e.template)?.label?.toLowerCase() : null) || e.role || null;
     const look = e.traits ? String(e.traits).split(/[;,.]/)[0].trim() : (e.descriptors || []).find((d) => normText(d) !== normText(role || ''));
-    return [e.name, role, look].filter(Boolean).filter((x, i, a) => a.findIndex((y) => normText(y) === normText(x)) === i).join(', ') || entityLabel(state, id);
+    // Arch-Paket 2 (PEOPLE OF): from his perspective only the name he knows (known_name '' = none)
+    return [perspective ? knownLabel(e) : e.name, role, look].filter(Boolean).filter((x, i, a) => a.findIndex((y) => normText(y) === normText(x)) === i).join(', ') || entityLabel(state, id);
 }
 
 /**
- * Prototype C (4.3.0-c.6): the people Alaric met at a place and left there (entity.at, src/v4/world.js arrive), for a
- * GO back to it: when the story shows that place's people, they are these, not new ones (live 04.10.2026 16:35: back
- * at the Guild desk, a new "Guild desk clerk" was invented and stored beside the two clerks he had met there)
+ * Arch-Paket 2 (Fachplan §13.5, ENT-409–417): PEOPLE OF <place> in place of KNOWN AT and the arrival cards (Prototype C
+ * c.6, NPC E2-B): the people who belong to the place a GO goes back to (home, else where he last saw them: belongsAt),
+ * one short line each with id, the name Alaric knows, role, look, one shared memory and "may or may not be here now".
+ * Never presence: the story decides who is there; who is shown there is one of these, not a new person. A reported
+ * absence is carried ("away; last seen at …"). Up to four ordinary lines, by shared history and latest meeting; uncapped
+ * the protected ones: named in his words, a plan for this place now, an open agreement or offer with him, a quest he
+ * took from them, a companion waiting there. Old campaigns (no home) keep their legacy parts (Meister Ostrek in the
+ * rendering shed of the Tannery Rows) as the place's people.
+ * @returns {Array<{id: string, line: string, protected: boolean}>}
  */
-export function knownAt(state, content, place) {
-    // .190 (place book, .188 Rogue #82): the people of the place and of its known parts (Meister Ostrek in the rendering
-    // shed of the Tannery Rows) – continuity of who they are, never their presence: a part's person is named with it
-    const parts = new Set(Object.values(state.places || {}).filter((p) => p.parent === place && knownPlace(state, p.id)).map((p) => p.id));
-    const people = Object.values(state.entities).filter((e) => e.kind === 'npc' && (e.at === place || parts.has(e.at)) && !state.scene.present.includes(e.id) && statusOf(state, e.id) !== 'dead');
-    // the place's own people first (as before: its four latest), then the named people of its parts
-    const own = people.filter((e) => e.at === place).slice(-4);
-    // of the parts' people, those Alaric shared a moment with come first (the Tannery Rows' Meister Ostrek before
-    // two rope-walk hands only seen once), at most three
-    const parted = people.filter((e) => e.at !== place && e.name);
-    const theirs = [...parted.filter((e) => sharedBefore(state, e.id)), ...parted.filter((e) => !sharedBefore(state, e.id))].slice(0, 3);
-    return [...own, ...theirs].map((e) => ({ id: e.id, label: e.at === place ? personLabel(state, content, e.id) : `${personLabel(state, content, e.id)}, usually in ${state.places[e.at]?.name || e.at}` }));
+export const PEOPLE_OF_CAP = 4;
+export function peopleOf(state, content, place, { input = '', minute = state.clock?.minute ?? 0 } = {}) {
+    if (!place || !state.places?.[place]) return [];
+    const mine = (at) => !!at && (at === place || holderOf(state, at) === place || (state.places[at]?.parent === place && !state.places[at]?.umland_of && knownPlace(state, at)));
+    const party = new Map(Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => [m.who, m]));
+    const plans = new Map();
+    // .281 Etappe 11 (C-2): a plan for this place now names ONE of its people, the first not here and not of his party
+    for (const p of plansAt(state, place, minute)) {
+        const one = p.who.find((x) => !state.scene.present.includes(x) && !party.has(x) && !plans.has(x));
+        if (one) plans.set(one, p.thread);
+    }
+    const words = normText(input);
+    const people = Object.values(state.entities).filter((e) => e.kind === 'npc' && !state.scene.present.includes(e.id) && statusOf(state, e.id) !== 'dead'
+        && (mine(belongsAt(e)) || mine(e.away?.where) || plans.has(e.id) || (party.has(e.id) && mine(party.get(e.id).at ?? e.at))));
+    const shared = (id) => memoriesOf(state, id).filter((m) => isMeaningful(m) && ((m.who || []).includes('pc') || (m.witnesses || []).includes('pc')));
+    // an open agreement of his with them (NPC E2-B: promise/debt threads of both), the newest
+    const agreement = (id) => Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id))
+        .sort((a, b) => (b.updated?.turn ?? 0) - (a.updated?.turn ?? 0) || String(a.id).localeCompare(String(b.id)))[0] || null;
+    const agreed = (id) => !!agreement(id);
+    const offered = (id) => Object.values(state.offers || {}).some((o) => o.status === 'open' && o.seller === id);
+    const gave = (id) => Object.values(state.quests || {}).some((q) => q.giver === id && ['active', 'offered'].includes(q.status));
+    const why = (e) => [knownLabel(e) && mentioned(knownLabel(e), words) ? 'named' : null, plans.has(e.id) ? 'plan' : null, agreed(e.id) ? 'agreement' : null,
+        offered(e.id) ? 'offer' : null, gave(e.id) ? 'quest' : null, party.has(e.id) ? 'companion' : null].filter(Boolean);
+    const lastMet = (id) => memoriesOf(state, id).filter((m) => (m.who || []).includes('pc') || (m.witnesses || []).includes('pc')).at(-1)?.minute ?? -1;
+    const ranked = people.map((e) => ({ e, why: why(e), r: [salience(state, e.id), shared(e.id).length ? 1 : 0, lastMet(e.id)] }))
+        .sort((a, b) => a.r.reduce((d, x, i) => d || b.r[i] - x, 0) || a.e.id.localeCompare(b.e.id));
+    const kept = [...ranked.filter((x) => x.why.length), ...ranked.filter((x) => !x.why.length).slice(0, PEOPLE_OF_CAP)];
+    return kept.map(({ e, why: w }) => {
+        const label = personLabel(state, content, e.id, { perspective: true });
+        const m = shared(e.id).at(-1);
+        const memory = m ? memoryText(state, m) : null;
+        const plan = plans.get(e.id);
+        const waits = party.get(e.id)?.mode === 'wait' && mine(party.get(e.id).at);
+        const elsewhere = waits ? null : e.away ? `away${e.away.where && state.places[e.away.where] ? ` at ${placeName(state, e.away.where)}` : ''}; last seen at ${placeName(state, e.at) || 'another place'}`
+            : e.at && !mine(e.at) ? `last seen at ${placeName(state, e.at)}` : null;
+        const home = belongsAt(e);
+        const usual = home && home !== place && state.places[home] && holderOf(state, home) !== place && mine(home) ? `usually in ${placeName(state, home)}` : null;
+        const deal = agreement(e.id);
+        // what they know of his name (the card's first row until Arch-Paket 2), so a returning person does not ask it again
+        const ident = pcIdentityFor(state, e.id);
+        const knows = ident.partial === 'surname' ? `knows him only as "${ident.label}"` : ident.level === 'name' ? 'knows his name' : null;
+        const parts = [`${e.id} — ${label}`, knows, usual, deal ? `between you: ${clip(deal.text, 110)}` : null, memory ? `shared: "${clip(memory, 90)}"` : null, plan ? `said they would be here (${planWhen(plan)}): ${clip(plan.text, 90)}` : null,
+            party.has(e.id) ? `his companion, ${waits ? 'waiting for him' : 'apart from him'}` : null, elsewhere, 'may or may not be here now'];
+        return { id: e.id, line: parts.filter(Boolean).join('; '), protected: w.length > 0 };
+    });
+}
+
+/** At most n characters, cut at a word with "…". */
+const clip = (text, n) => { const x = String(text || '').trim(); if (x.length <= n) return x; const cut = x.slice(0, n - 1); return `${cut.slice(0, cut.lastIndexOf(' ') > n / 2 ? cut.lastIndexOf(' ') : cut.length).replace(/[\s,;:.]+$/, '')}…`; };
+
+/** The PEOPLE OF block of a GO's player actions (narrator and extractor read the same lines). */
+export function peopleOfText(name, entries) {
+    return `PEOPLE OF ${name} (known there; when the story shows people of that place, these are they, by these ids, not new persons; presence only as the story shows it):\n${entries.map((x) => `- ${x.line}`).join('\n')}`;
 }
 
 function settlementName(state, id) {

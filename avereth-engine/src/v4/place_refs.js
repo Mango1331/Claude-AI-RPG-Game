@@ -14,17 +14,55 @@ import { resolvePlaceRef } from './place_book.js';
  */
 export function localKind(s, kind, parent, c = false) {
     if (!c || kind !== 'wilderness' || !parent || !s.places?.[parent]) return kind;
+    // Arch-Paket 2 (§13.3.4): open country hung in a settlement's surroundings (its Umland or a place of it) is a place there
+    if (lineage(s, parent).some((id) => s.places[id]?.umland_of)) return 'site';
     return ['site', 'district', 'interior'].includes(s.places[parent].kind) && settlementOf(s, parent) ? 'site' : kind;
 }
 
-export function placeParent(s, kind, id, c = false) {
+/**
+ * Arch-Paket 2 (§13.3.1, flat world): where a new place of the planner path hangs. The scaffold is realm, area (an Umland,
+ * a named landscape) and settlement; a persistent place (a local, a landmark, a quest site, a Dungeon) has exactly one
+ * settlement or one area as its parent, never another place; an area or a settlement lies in its realm. A local reported
+ * as an inside (the bookshop, an interior hung in the town) is such a place. A place that carries a population (a Guild
+ * hunting ground) counts as an area here until Paket 3 makes it one. A site out on the road, beyond any area, stays in
+ * the realm as before (open travel, Paket 3). Rooms of a Dungeon are not decided here.
+ */
+const FLAT_PARENTS = {
+    region: ['realm'],
+    wilderness: ['realm'],
+    settlement: ['realm', 'region', 'wilderness'],
+    district: ['settlement'],
+    site: ['settlement', 'region', 'wilderness', 'realm'],
+    interior: ['settlement', 'region', 'wilderness'],
+};
+export function placeParent(s, kind, id, c = false, flatWorld = c) {
     // A named part of an established habitat keeps that population's ancestry.
     if (c && kind === 'wilderness' && s.places[id]?.kind === 'site'
         && lineage(s, id).some(p => s.places[p].population)) return id;
-    const allowed = [...(PLACE_PARENTS[kind] || []), ...(c && kind === 'interior' ? ['wilderness'] : []), ...(c && kind === 'site' ? ['realm'] : [])];
-    for (let i = 0; i < 6 && id && !allowed.includes(s.places[id]?.kind); i++) id = s.places[id]?.parent;
+    const flat = c && flatWorld && FLAT_PARENTS[kind];
+    const allowed = flat || [...(PLACE_PARENTS[kind] || []), ...(c && kind === 'interior' ? ['wilderness'] : []), ...(c && kind === 'site' ? ['realm'] : [])];
+    for (let i = 0; i < 8 && id && !allowed.includes(s.places[id]?.kind) && !(flat && ['site', 'interior'].includes(kind) && s.places[id]?.population); i++) id = s.places[id]?.parent;
     return id;
 }
+
+/**
+ * The scaffold as an inside reads it: a realm, an area, a settlement or a quarter of it, or a hunting ground with its
+ * population (an area until Paket 3); an inside hung there is a local, not a room.
+ */
+const SCAFFOLD = new Set(['realm', 'region', 'wilderness', 'settlement', 'district']);
+const scaffold = (s, id) => SCAFFOLD.has(s.places[id]?.kind) || !!s.places[id]?.population;
+/**
+ * Arch-Paket 2 (§13.3.3): outside a Dungeon the world keeps no rooms. The place a narrated inside belongs to (the back
+ * room, the cellar, his room at the inn, a chamber of a cave): the first place of the chain that is no room, or the local
+ * that hangs in the scaffold itself. An older campaign's room keeps its node; a new report about an inside lands on the
+ * place that holds it.
+ */
+export function holderOf(s, id) {
+    for (let i = 0; i < 16 && id && s.places[id]?.kind === 'interior' && s.places[id].parent && !scaffold(s, s.places[id].parent); i++) id = s.places[id].parent;
+    return id;
+}
+/** A new inside the planner path reports in a persistent place outside a Dungeon: no place of its own (holderOf). */
+export const narratedInside = (s, kind, parent, c) => !!c && kind === 'interior' && !!s.places[parent] && !scaffold(s, parent) && !dungeonOf(s, parent);
 
 export function placeIdentity(s, ref, content, { c = true, reported = false, depth = 0 } = {}) {
     if (ref === 'here') return s.scene.at;
@@ -38,7 +76,8 @@ export function placeIdentity(s, ref, content, { c = true, reported = false, dep
     const gate = c && content ? entranceOf(s, content, ref) : null;
     if (gate) return gate;
     const kind = localKind(s, n.kind, rawParent, c);
-    const parent = placeParent(s, kind, rawParent, c);
+    if (narratedInside(s, kind, rawParent, c)) return holderOf(s, rawParent);
+    const parent = ['interior', 'site'].includes(kind) && dungeonOf(s, rawParent) ? placeParent(s, kind, rawParent, c, false) : placeParent(s, kind, rawParent, c);
     if (!parent || !s.places[parent]) return null;
     const dun = ['interior', 'site'].includes(kind) ? dungeonOf(s, parent) : null;
     if (dun) {
@@ -69,7 +108,8 @@ export function placeKey(s, ref, content) {
     if (!n || typeof n !== 'object') return ref;
     const raw = n.parent == null ? s?.scene.at ?? null : placeKey(s, n.parent, content);
     const kind = s?.places[raw] ? localKind(s, n.kind, raw, true) : n.kind;
-    const parent = s?.places[raw] ? placeParent(s, kind, raw, true) : raw;
+    if (s?.places[raw] && narratedInside(s, kind, raw, true)) return holderOf(s, raw);
+    const parent = s?.places[raw] ? (['interior', 'site'].includes(kind) && dungeonOf(s, raw) ? placeParent(s, kind, raw, true, false) : placeParent(s, kind, raw, true)) : raw;
     return JSON.stringify([normText(n.name || ''), kind, parent]);
 }
 export const samePlace = (s, a, b, content) => placeKey(s, a, content) === placeKey(s, b, content);

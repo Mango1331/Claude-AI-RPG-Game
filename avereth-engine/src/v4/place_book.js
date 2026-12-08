@@ -11,7 +11,7 @@
 // behind Brannic Vell's smokehouse") is another place (probe over the 65 natural GO {new} of .186/.188). A prefix is a
 // closer name of the same place only inside one settlement (or out in the realm), never a settlement for its own site.
 import { normText } from '../util.js';
-import { settlementOf } from './domain.js';
+import { settlementOf, belongsAt } from './domain.js';
 import { isRoom, roomKnown, trueDungeonOf, dungeonOf } from './dungeon.js';
 
 const label = (t) => normText(t || '').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:the|a|an) /, '');
@@ -169,7 +169,7 @@ export function usualPersonNamed(s, name, at) {
     const words = normText(name || '').replace(/^(?:the|a|an) /, '').split(' ').filter(Boolean);
     if (!words.length || words.join(' ').length < 4 || !at || !s.places?.[at]) return null;
     const inPlace = (id) => { for (let cur = id, i = 0; cur && i < 16; cur = s.places[cur]?.parent, i++) if (cur === at) return true; return false; };
-    const hits = Object.values(s.entities || {}).filter((e) => e.kind === 'npc' && e.name && e.status !== 'dead' && e.at && inPlace(e.at)).filter((e) => {
+    const hits = Object.values(s.entities || {}).filter((e) => e.kind === 'npc' && e.name && e.status !== 'dead' && belongsAt(e) && inPlace(belongsAt(e))).filter((e) => {
         const own = normText(e.name).split(' ');
         return own.length > words.length && own.slice(-words.length).join(' ') === words.join(' ');
     });

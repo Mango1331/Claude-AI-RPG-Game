@@ -4,7 +4,7 @@ import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
-import { placeParent, placeIdentity, placeKey, samePlace, localKind } from './place_refs.js';
+import { placeParent, placeIdentity, placeKey, samePlace, localKind, holderOf as placeHolder, narratedInside } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
 import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, stepEvidence, reportPlaces, gateAlias, approachOf, storedAuth, localEnd, localStepFor, settlementArea, marksOf, boundMark, scopeOf, inScope, placeSide, stepCondition, approachEnd, atApproachEnd, thresholdBar, sceneRelation, standsAtMark } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
@@ -43,7 +43,7 @@ import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
 import { soughtMatch, CAUSE_SHORT, motifOf, huntSearch } from './pulse.js';
 import { hintUsed } from './hint_slot.js';
 import {
-    PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
+    PLACE_PARENTS, HALL_NAME, lodgedAt, belongsAt, awayElsewhere, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
@@ -158,7 +158,7 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         // Historical Rule-1 lodging semantics only; current campaigns require an authorized room move.
         // .190 (D3): a step within the same building is his go; paying for a bed is not going to it, buying bread is no
         // way into the back room, nearness never moves him. Ruleset 1 keeps its room exception as it was
-        lodgedHere: rulesetOf(s) < 2 ? (s.services || []).some(x => x.service === 'lodging' && x.at === s.scene.at && s.clock.minute - (x.minute ?? 0) <= 1440)
+        lodgedHere: rulesetOf(s) < 2 ? lodgedAt(s, s.scene.at)
             // review of .190 (G3): a rest booked and a room held do not say he goes there ("I rest downstairs; I stay
             // here"); the engine cannot tell it from his words without a word list, so under ruleset 2 going to his room
             // is his go (planner rule 7e), never an exception of the firewall
@@ -172,6 +172,13 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
             const parent = ref?.new ? (ref.new.parent == null ? s.scene.at : typeof ref.new.parent === 'string' ? ref.new.parent : null) : null;
             if (ref?.new) return ref.new.kind === 'interior' && LODGING_WORDS.test(normText(ref.new.name || '')) && !!parent && !!s.places[parent] && complexOf(s, parent) === home;
             return typeof ref === 'string' && s.places[ref]?.kind === 'interior' && LODGING_WORDS.test(normText(s.places[ref].name || '')) && complexOf(s, ref) === home && !dungeonOf(s, ref);
+        },
+        // Arch-Paket 2 (Fachplan §13.3.3, §13.4.3): an inside the story tells in the persistent place he stands in, outside
+        // a Dungeon, is that place (place_refs.js narratedInside): no arrival, nothing to refuse
+        insideHere: (ref) => {
+            if (!(auth.c || o.c) || !ref?.new || typeof ref.new !== 'object') return false;
+            const parent = ref.new.parent == null || ref.new.parent === 'here' ? s.scene.at : typeof ref.new.parent === 'string' ? ref.new.parent : null;
+            return !!parent && !!s.places[parent] && narratedInside(s, localKind(s, ref.new.kind, parent, true), parent, true) && placeHolder(s, parent) === s.scene.at;
         },
         handingOver: (ref) => (o.conditionals || []).some((k) => k.kind === 'give' && (k.object === ref || normText(s.objects?.[k.object]?.name || '') === normText(ref))),
         isGuildContractRef: (ref) => {
@@ -245,11 +252,16 @@ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } =
     // .286 (OPT G1, place_refs.js localKind): open country hung in a place of a settlement is an open site there
     const kind0 = localKind(s, n.kind, pid, c);
     if (kind0 !== n.kind) n = { ...n, kind: kind0 };
+    // Arch-Paket 2 (§13.3.3): a room, cellar or chamber outside a Dungeon is the place that holds it, told by the story
+    if (narratedInside(s, n.kind, pid, c)) return { id: placeHolder(s, pid) };
+    // Arch-Paket 2 (§13.3.1): a new place hangs in exactly one settlement or area (place_refs.js placeParent); the rooms of
+    // a Dungeon keep their own rule below
+    const inDungeon = ['interior', 'site'].includes(n.kind) && !!dungeonOf(s, pid);
     // a kind that cannot lie in its parent climbs to the first ancestor where it can (a hamlet named inside a site of
     // the town lies in the realm or region, not in the site). Prototype C (4.3.0-c.6): the wild has insides too, a den,
     // a cave, a chamber (live 04.10.2026 16:35: "Boar den chamber" refused in the Root-Hollow)
     // (4.3.0-c.6.6) and a site out in the open (a waystation on the road, a ford) lies in the realm itself
-    pid = placeParent(s, n.kind, pid, c);
+    pid = placeParent(s, n.kind, pid, c, !inDungeon);
     if (!pid) return { error: `a ${n.kind} cannot lie in ${placeName(s, parent.id)}` };
     // Patch 7: a room of a dungeon lies in the dungeon, not in the room he stood in when the story named it, and is
     // known there by its name (and level): the same name in another dungeon is another room; two rooms of that name
@@ -422,6 +434,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // realm above it: the town is no meeting point) may be met here again. .287 (GPT-U26-05): the one place relation of World
     // (movement.js sceneRelation), here in every direction
     const nearHere = (at) => !!sceneRelation(s, content, at);
+    // Arch-Paket 2 (§13.5): the place he is at as a person's home reads it (an older campaign's room: the place that holds it)
+    // Arch-Paket 2 (§13.4.6): present in the current scene now (a position or awareness is only about them)
+    const presentHere = (who) => s.scene.present.includes(who);
+    const hereIds = () => [...new Set([s.scene.at, placeHolder(s, s.scene.at)])].filter(Boolean);
+    /** Arch-Paket 2 (§13.5): the home of a new person of a place-bound role met at this place: the persistent place or the
+     * settlement; none in a Dungeon, out in an area or on the road. */
+    const homeFor = (role, at) => {
+        if (!SERVICE_ROLE.test(String(role || '')) || !at || !s.places[at]) return null;
+        const h = placeHolder(s, at);
+        return s.places[h] && !trueDungeonOf(s, h) && ['settlement', 'district', 'site', 'interior'].includes(s.places[h].kind) && !s.places[h].population ? h : null;
+    };
     // .287 (GPT-U26-05): the scene a report gives a step lies where he is when it is his place or the open ground around it
     // (movement.js sceneRelation `scene`): the creature at the pool of the verge he searches is met at his culvert, at its
     // band; no one moves. Only where no arrival of this reply is unconfirmed at that step (caller): after a refused or
@@ -1330,6 +1353,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (joins) joinedByNew.add(normText(d.ref));
         const created = r.events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id).filter((id) => !before.has(id));
         if (d.present !== false) for (const id of created) bornHere.add(id);
+        // Arch-Paket 2 (§13.5): a person of a place-bound role belongs to the place they were met at
+        const home = kind === 'npc' && d.present !== false ? homeFor(d.role, s.scene.at) : null;
+        if (home) for (const id of created) emit({ t: 'entity.updated', d: { id, set: { home } } });
         if (d.present !== false) comesUnseen(d, created);
         const known = r.accepted.map((a) => /^known (\S+) \(not duplicated\)$/.exec(a)?.[1]).filter(Boolean);
         const ids = [...again, ...created, ...known];
@@ -2279,7 +2305,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         }
                         refs.set(normText(d.ref), known.id);
                         if (d.present !== false && !s.scene.present.includes(known.id)) {
-                            if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
+                            // Arch-Paket 2 (§13.5): never one the story reported elsewhere (away with a place)
+                            if (awayElsewhere(known, hereIds())) refusePerson('npc_continuity', `${known.id} was reported elsewhere, not a new introduction`, [known.id]);
+                            else if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
                                 v3({ enter: [known.id] }, d);
                             // .286 (OPT A1, narrow; CM-s285 T103/T104: the barmaid of the inn reported as new in its tap room): a known
                             // person the reply shows here again, reported with their known id or name, has come back – their return,
@@ -2288,7 +2316,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                             // description is taken over. Only where the world keeps them: booked at this place or a place above or
                             // within it. Elsewhere the refusal stays: a reported "return" from another place of the town or farther is
                             // the reintroduction the product refuses (ENT-323, protect107, Run 13/14, npc209); their typed return is enter
-                            else if (statusOf(s, known.id) !== 'dead' && nearHere(known.at)) admitPresence(known.id, d);
+                            // Arch-Paket 2 (§13.5): or where they belong (home): the story showing them there is their return, the recorded
+                            // state still deciding (admitPresence); their home alone never makes them present
+                            else if (statusOf(s, known.id) !== 'dead' && (nearHere(known.at) || (cPath && hereIds().includes(known.home)))) admitPresence(known.id, d);
                             else refusePerson('npc_continuity', `${known.id} is a known absent person, not a new introduction`, [known.id]);
                         }
                         break;
@@ -2326,12 +2356,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (d.present === false) {
                     // someone the reply mentions who is elsewhere: exists, not here, not met (P0/S3 E3, Ossler)
                     const known = newcomer ? null : idOf(d.name || d.ref);
-                    if (known && s.entities[known]) { refs.set(normText(d.ref), known); break; }
                     let where = null;
-                    if (d.at) {
+                    const whereOf = () => {
+                        if (!d.at) return null;
                         const p = stopAlias && JSON.stringify(d.at) === stopAlias.key ? { id: stopAlias.id } : place(d.at);
-                        if (!p.error) where = p.id;
+                        return p.error ? null : p.id;
+                    };
+                    if (known && s.entities[known]) {
+                        refs.set(normText(d.ref), known);
+                        // Arch-Paket 2 (§13.5): a known person the story says is elsewhere (person … away): their reported absence
+                        const there = cPath && s.entities[known].kind === 'npc' && !s.scene.present.includes(known) && statusOf(s, known) !== 'dead' ? whereOf() : null;
+                        if (there && there !== s.scene.at && s.entities[known].away?.where !== there) emit({ t: 'entity.updated', d: { id: known, set: { away: { where: there, since: s.clock.minute } } } });
+                        break;
                     }
+                    where = whereOf();
                     // .190 place book: the known person of that place by a shorter name stays who he is
                     const usual = cPath && d.name && where && !newcomer ? usualPersonNamed(s, String(d.name), where) : null;
                     if (usual) { refs.set(normText(d.ref), usual); refs.set(normText(d.name), usual); break; }
@@ -2342,7 +2380,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // Patch 9A review: under ruleset 2 a person established elsewhere gets the template of their role as
                     // anyone met here does (a bandit, a hedge mage), fixed now; a legacy campaign keeps 'commoner'
                     const template = rulesetOf(s) >= 2 ? templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner' : 'commoner';
-                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, at: where, created: { turn: s.turn, minute: s.clock.minute }, source: { kind: 'narration', msg }, card: {}, template, ...(d.individual_rank === 'E' && rulesetOf(s) >= 2 ? experiencedPerson(id) : {}) } } });
+                    const home = cPath && where ? homeFor(d.role, where) : null;
+                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), at: where, created: { turn: s.turn, minute: s.clock.minute }, source: { kind: 'narration', msg }, card: {}, template, ...(d.individual_rank === 'E' && rulesetOf(s) >= 2 ? experiencedPerson(id) : {}) } } });
                     refs.set(normText(d.ref), id);
                     if (d.name) refs.set(normText(d.name), id);
                     if (d.role) occupation(id, d.role);
@@ -2422,8 +2461,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const who = mapRef(d.who);
                 perceive();
                 v3({ leave: [who] }, d);
-                // who walks off is not waiting at this place when Alaric comes back
-                if (s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
+                // who walks off is not waiting at this place when Alaric comes back. Arch-Paket 2 (§13.5): on the planner path the
+                // place stays where he last saw them (entity.at) and the absence is reported (away) until the story shows them again
+                if (cPath && s.entities[who]?.kind === 'npc' && !s.scene.present.includes(who) && !s.entities[who].away)
+                    emit({ t: 'entity.updated', d: { id: who, set: { at: s.scene.at, away: { where: null, since: s.clock.minute } } } });
+                else if (!cPath && s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
                 // Patch 5: a creature that goes off stays in the area it left for a while (newEntity: the same one again)
                 if (s.entities[who]?.kind === 'creature' && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { left: { at: s.entities[who].sight_at || s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
                 break;
@@ -2434,7 +2476,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 7.2B: a group's ref moves all of it only with scope all
                 const r = whoOf(d, d.who);
                 if (r.kind === 'unclear') break;
-                const ids = r.ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d));
+                // Arch-Paket 2 (§13.4.6): band and cover are the snapshot of someone present here; a position brings nobody
+                // into the scene and moves nobody (until then it admitted an absent person, and the V3 rules let it enter
+                // anyone: the thief seen through the door was moved by it). Without it the defaults hold (MEDIUM, none)
+                const ids = cPath ? r.ids.filter(presentHere) : r.ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d));
                 if (!ids.length) break;
                 v3({ position: ids.map((who) => ({ who, band: d.band, cover: d.cover || undefined, ...(d.cluster ? { cluster: d.cluster } : {}) })) }, d);
                 break;
@@ -2444,7 +2489,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // unaware reached only the first of the two small kobolds); its own Ambush awareness, not perception's
                 // Patch 4: one that fought him (or watched his fight) a short while ago has not lost track of him because the
                 // story says so: no Ambush from it (rules.combat.wary_min); his own stealth check is the engine's way
-                const whos = whoOf(d, d.who).ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
+                // Arch-Paket 2 (§13.4.6): the awareness of someone present here; perception never changes where anyone is
+                const whos = whoOf(d, d.who).ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
                 if (!whos.length) break;
                 const wary = d.level === 'unaware' ? whos.filter((who) => { const w = s.entities[who]?.wary; return !!w && s.clock.minute - (w.minute ?? 0) < (content.rules.combat?.wary_min ?? 360); }) : [];
                 if (wary.length) {
@@ -3774,8 +3820,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /**
-     * Prototype C (4.3.0-c.6): the person in this role Alaric met at this place and left there (entity.at): the only one,
-     * or of several the one the newcomer's description alone matches (the clerk "with spectacles"); else nobody
+     * Prototype C (4.3.0-c.6): the person in this role Alaric met at this place (keptHere above). Arch-Paket 2 (§13.5): the
+     * only one whose home is here; of several, nobody (no longer the one a description matches)
      */
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
@@ -3869,16 +3915,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const want = headOf(d.role);
         if (!want) return null;
         // NPC E2-A (R4): never the person the answer says this one is not, never a historical group entity
-        const kept = Object.values(s.entities).filter((e) => e.kind === 'npc' && e.at === s.scene.at && !s.scene.present.includes(e.id) && statusOf(s, e.id) !== 'dead'
+        // Arch-Paket 2 (§13.5, identity protection): the established person of this role whose home is this place (an older
+        // record's: where Alaric last saw them), never one reported elsewhere; bound only when exactly one such person lives
+        // here. With several, an unnamed newcomer of the role is nobody of them (several people may share a role)
+        const here = hereIds();
+        const kept = Object.values(s.entities).filter((e) => e.kind === 'npc' && here.includes(belongsAt(e)) && !s.scene.present.includes(e.id) && statusOf(s, e.id) !== 'dead'
+            && !awayElsewhere(e, here)
             && !(cPath && rulesetOf(s) >= 2 && (excludedBy(d).includes(e.id) || isGroupPerson(e)))
             && [truth(s, e.id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter(Boolean).some((x) => headOf(x) === want));
-        if (kept.length < 2) return kept[0]?.id || null;
-        const roleWords = new Set(normText(d.role).split(' '));
-        const words = (x) => new Set(normText(x).split(/[^a-z]+/).filter((w) => w.length > 3 && !roleWords.has(w)));
-        const told = words((d.desc || []).join(' '));
-        const score = kept.map((e) => [...words([e.traits, ...(e.descriptors || [])].join(' '))].filter((w) => told.has(w)).length);
-        const best = Math.max(...score);
-        return best > 0 && score.filter((x) => x === best).length === 1 ? kept[score.indexOf(best)].id : null;
+        return kept.length === 1 ? kept[0].id : null;
     }
 
     function occupation(id, role) {
@@ -4340,6 +4385,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         // Patch 8: a way into the room this reply already brought him to (the stair he went down) starts where he was
         const made = (id) => events.some((e) => e.t === 'place.created' && e.d.place.id === id);
+        // Arch-Paket 2: the places only this passage's ends would make (outside a Dungeon it is not kept, below)
+        const pmark = events.length;
         const into = arrived && made(arrived) && (d.to === arrived || normText(d.to?.new?.name || d.to?.new || '') === normText(s.places[arrived]?.name || ''));
         const a0 = d.from === null || d.from === undefined ? { id: into ? s.scene.history?.at(-1) || startAt : s.scene.at } : place(d.from);
         if (a0.error) { reject(d, 'place', a0.error); return; }
@@ -4355,6 +4402,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const b0 = place(Number.isInteger(lv) && d.to?.new && typeof d.to.new === 'object' ? { new: { ...d.to.new, level: lv } } : d.to);
         if (b0.error) { reject(d, 'place', b0.error); return; }
         const dun = dungeonOf(s, a0.id) || dungeonOf(s, b0.id);
+        // Arch-Paket 2 (§13.3.3): outside a Dungeon the ways between the rooms of a building, cave or ruin are told, not
+        // kept (its rooms are the place itself); an obstacle there stays a feature of the place. A place only its ends
+        // would have made is not made by it (an arrival there later in the report makes it as its own)
+        if (!dun && cPath) {
+            const made = events.slice(pmark).filter((e) => e.t === 'place.created');
+            events.splice(pmark, events.length - pmark, ...events.slice(pmark).filter((e) => !made.includes(e)));
+            for (const e of made) delete s.places[e.d.place.id];
+            return;
+        }
         const building = !dun && complexOf(s, a0.id) && complexOf(s, a0.id) === complexOf(s, b0.id) && !settlementOf(s, complexOf(s, a0.id)) ? complexOf(s, a0.id) : null;
         if (!dun && !building) { reject(d, 'world_rule', 'a passage joins the rooms of a building, cave or ruin'); return; }
         // from outside, a way in starts at the dungeon itself

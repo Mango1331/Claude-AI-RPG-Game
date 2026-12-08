@@ -100,9 +100,12 @@ test('protect107: position and aware describe present people only; they bring no
         { seq: 2, type: 'aware', who: GUARD, level: 'aware', scope: null, evidence: null },
         { seq: 3, type: 'position', who: 'npc.corr', band: 'ENGAGED', cover: null, cluster: null, scope: null, evidence: null },
     ], prose);
-    assert.deepEqual(entered(r), [GUARD]);
+    // Arch-Paket 2 (§13.4.6, contract revision): since .252 a position or awareness of a known person the reply shows
+    // admitted him; now only enter brings a known person back, and nothing is refused for it (§13.8)
+    assert.deepEqual(entered(r), []);
     assert.deepEqual(rules(r), []);
     assert.ok(r.events.some((e) => e.t === 'scene.positioned' || JSON.stringify(e).includes('"npc.corr"')), 'a present person is still placed');
+    assert.ok(!r.state.scene.positions[GUARD] && !r.state.scene.awareness[GUARD]);
 });
 
 test('protect107: creatures keep their presence rules (a returning beast is no person continuity case)', () => {

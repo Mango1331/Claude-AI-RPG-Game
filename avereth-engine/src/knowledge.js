@@ -1292,11 +1292,11 @@ export function npcContinuity(state, scan = '', { limit = 3, exclude = null, ind
  * or the last reply, a history at this place, salience. Only then the few texts (continuity lines) are built.
  *
  * Each person has ONE level of representation:
- *   compact  the card of an addressed or acting person here (npc_compact) or of an arrival (npc_arrival)
+ *   compact  the card of an addressed or acting person here (npc_compact)
  *   card     the full card of another person here (present; HERE NOW names them too) or of one named while elsewhere
  *            (named)
- *   short    a companion's line (companions: here, or AWAY when his words or the last reply speak of them) or a known
- *            person's continuity line (npc_continuity, KNOWN PEOPLE)
+ *   short    a companion's line (companions: here, or AWAY when his words or the last reply speak of them), a known
+ *            person's continuity line (npc_continuity, KNOWN PEOPLE) or an arrival's PEOPLE OF line (resolved; Arch-Paket 2)
  *   name     the NOT HERE line (where, mandatory): a person he speaks of by a word of their name who is elsewhere
  * NOT HERE is the mandatory guard of location (class P): a person named while elsewhere keeps it beside their card;
  * a companion has the AWAY line instead and an arrival their card (both never displaced).
@@ -1321,7 +1321,10 @@ export function selectPeople(state, { input = '', lastReply = '', focus = [], ar
         else put(id, 'card', 'present', rank.has(id) ? ['present', 'interlocutor score'] : ['present']);
     }
     const taken = new Set(here);
-    for (const id of arrival) { put(id, 'compact', 'npc_arrival', ['known at the destination of his GO']); taken.add(id); }
+    // Arch-Paket 2 (§13.5): an arrival is a PEOPLE OF line of his GO (PLAYER ACTIONS: resolved), no card; the one he
+    // names in his message (whom he goes to see) has their full card besides (NAMED, below; §12.4.2)
+    const sought = new Set(arrival.filter((id) => state.entities[id] && knownLabel(state.entities[id]) && mentioned(knownLabel(state.entities[id]), normText(input))).slice(0, 2));
+    for (const id of arrival) { if (!sought.has(id)) put(id, 'short', 'resolved', ['PEOPLE OF the place of his GO']); taken.add(id); }
     // his party elsewhere: one AWAY line when his words or the last reply speak of them or of his party (as until .280),
     // or his message names them by a word of their name (the NOT HERE rule, which they no longer get besides)
     const party = PARTY_WORDS.test(scan);
@@ -1342,8 +1345,8 @@ export function selectPeople(state, { input = '', lastReply = '', focus = [], ar
     }
     // perspective first: the people he knows by a name, matched by that name
     const known = Object.values(state.entities).filter((e) => e.kind === 'npc' && e.name && e.known_name !== '' && !taken.has(e.id));
-    const named = known.filter((e) => mentioned(knownLabel(e), words)).slice(0, 3).map((e) => e.id);
-    for (const id of named) { put(id, 'card', 'named', ['named while elsewhere']); taken.add(id); }
+    const named = [...sought, ...known.filter((e) => mentioned(knownLabel(e), words)).map((e) => e.id)].slice(0, 3);
+    for (const id of named) { put(id, 'card', 'named', [sought.has(id) ? 'named; of the place of his GO (PEOPLE OF)' : 'named while elsewhere']); taken.add(id); }
     const continuity = npcContinuity(state, scan, { limit, exclude: taken, index });
     for (const x of continuity) { put(x.id, 'short', 'npc_continuity', [['', 'history here', 'call name', 'named in full'][x.score]]); taken.add(x.id); }
     // NOT HERE (mandatory): a person he speaks of by a word of the name he knows who is elsewhere and alive

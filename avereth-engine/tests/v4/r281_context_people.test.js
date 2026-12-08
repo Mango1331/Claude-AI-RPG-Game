@@ -68,10 +68,11 @@ test('KONTEXT_PERSONENAUSWAHL: one selection, one representation per person: nam
     for (const p of people) assert.deepEqual(Object.keys(p).filter((k) => !['id', 'level', 'source', 'why', 'notHere'].includes(k)), []);
     // the old packing (switch off) as until .280: Doran in three channels
     assert.ok(blockOf(old.text, 'KNOWN PEOPLE').includes(`[${DORAN}]`) && blockOf(old.text, 'NAMED, NOT PRESENT').includes(`[${DORAN}]`) && lineOf(old.text, 'NOT HERE — ').includes('Doran'));
-    // an arrival has its card only (user21 #75: the clerk known at the hall he goes to)
+    // an arrival has its line only (user21 #75: the clerk known at the hall he goes to; Arch-Paket 2: the PEOPLE OF line of
+    // PLAYER ACTIONS, until then the arrival card)
     const arrival = turnBlock(user21, 75, content, {}).context.diagnostics;
     assert.deepEqual(arrival.arrivalNpcIds, ['npc.clerk']);
-    assert.deepEqual(arrival.people.filter((p) => p.id === 'npc.clerk').map((p) => p.source), ['npc_arrival']);
+    assert.deepEqual(arrival.people.filter((p) => p.id === 'npc.clerk').map((p) => p.source), ['resolved']);
 });
 
 test('KONTEXT_PERSONENAUSWAHL: a companion who waits elsewhere has the AWAY line and no NOT HERE besides; a word of their name in his message is enough for it', () => {

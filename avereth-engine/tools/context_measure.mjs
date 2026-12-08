@@ -47,7 +47,8 @@ const MUST = ['header', 'where', 'pc', 'resolved', 'report'];
 // C-F2-B: none in a fight, so fights are counted apart). M-E: a turn with a RELEVANT candidate delivers one. M-P: no
 // section of class P (v2) or of the old must-haves dropped. M-T: tokens, overflow of the (flexible) budget, and whether
 // a mandatory-field warning (the P guide of v2, ENT-331) goes with it.
-const SCENE_CORE = ['npc_compact', 'npc_arrival', 'companions'];
+// Arch-Paket 2 (§13.5): no arrival cards any more (npc_arrival; PEOPLE OF lines of the GO in PLAYER ACTIONS instead)
+const SCENE_CORE = ['npc_compact', 'companions'];
 function measureTurn(t, kind) {
     const c = t.context, d = c.diagnostics || {}, s = t.state;
     const delivered = d.delivered || [], dropped = d.dropped || [];

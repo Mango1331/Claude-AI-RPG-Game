@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**08.12.2026 · Neue Architekturrichtung beschlossen, Fachplanung/Vertiefung offen, keine Produktimplementierung freigegeben.** Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
+**08.12.2026 · Architekturfachplan §13 mit Nutzerentscheidungen freigegeben; keine Produktimplementierung freigegeben.** Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
 
 [Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) · [User26 Originale und Reviews](testrun_10b/user-20261207-020724-286/README.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
@@ -8,11 +8,11 @@
 
 **Mechanik = Engine + erzählerische Details des Narrators. Szenen = Narrator + Engine als Speicher und Wiederaufruf.** Die Engine soll eine dauerhaft wiedererkennbare Welt mit wiederbesuchbaren Orten und etablierten NPCs ermöglichen, nicht die Micro-Geografie jeder Szene simulieren. Gewöhnliche Unterorte, Wegbiegungen oder Tierbauten werden nicht mechanisch benötigt; Zeit und tatsächliche mechanische Folgen bleiben. Möglichst unkomplizierte Narrationsübernahme und zuverlässige Fortsetzung nach einem gelegentlichen Modellfehler sind das Ziel.
 
-Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · [ENT-409](ideenregister/REGISTER.md#ent-409) · [ENT-410](ideenregister/REGISTER.md#ent-410). [Erste Claude-Untersuchung](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md) liegt vor. Die vertiefte Fachplanung (u. a. dauerhafte Orte/NPCs, Rückbau, größerer fester/hybrider Weltbestand, selektiver Kontext, Wiederherstellung und Abnahme) ist der nächste Schritt; die konkreten technischen Varianten sind noch nicht beschlossen. Keine Implementierung bis zur gesonderten Freigabe.
+Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · ENT-409/410 · [§13 Abschlussfachplan](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) · [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) · ENT-411–416. Alle zehn Wahlentscheidungen dokumentiert; Fachplanung abgeschlossen. Der bestehende Gegenangebotsschutz ist beschlossen, die grundsätzliche Vereinfachung von Währung, Handelsangeboten und Zahlungen bleibt ausdrücklich offen. Keine Implementierung bis zur gesonderten Freigabe.
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `99020a98` (Claude-Architekturuntersuchung), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 `experiment/287-codex-step-bound-world-effects` auf `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `c9733165` (Claude-Abschlussfassung §13), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
@@ -41,12 +41,12 @@ Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `99020a98` (Claude-A
 
 ## Nächste Schritte
 
-1. **Vertiefte Fachplanung der neuen Architektur** auf Basis der bestehenden Untersuchung und des Nutzerziels ENT-409/410. Konkrete Zuständigkeiten, Rückbau der Micro-Orte, dauerhafte Orts-/NPC-Identitäten, Reisezeit, offene Szenen, Fehlertoleranz, Weltgerüst und Kontextselektion. Keine erneute allgemeine Forschungsschleife, kein bezahlter Lauf; noch keine Produktimplementierung.
-2. **Nutzerentscheidung und Freigabe** erst nach der Fachplanung. Reguläre .287 als bevorzugte Ausgangsreferenz; K0–K3/B3 bleiben Forschungsbelege. Technische Auswahl, gegebenenfalls temporärer Experimentbranch, Abnahmeplan, Budget und Implementierungsumfang gesondert beschließen. Kein neuer Branch durch diese Dokumentationspflege.
-3. **Späterer persönlicher Test** nur nach ausdrücklicher Freigabe eines festen Kandidaten. .287-Installationshinweise bleiben in der [Abnahme §14](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md#14-commit-verträge-installation); Lorebook v0.15 ist Basis von .287, User26 spielte v0.14. IMM-Medienprüfung, Wartezeiten und andere noch offene Beobachtungen bleiben erhalten. E4b bleibt gesperrt.
-4. Bei späterem Upload der Testdaten: Originale und Feedback sichern, GPT- und unabhängigen Gegenreview nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf); Nutzer entscheidet über weitere Arbeit.
+1. **Offene Wirtschaftsdiskussion:** auf Nutzerwunsch einfachere, auch videogame-typische Währungs-, Handelsangebots- und Zahlungsmodelle erörtern. Keine Änderung der Währung, Preise, Balance oder Produktmechanik ohne eigene Entscheidung. Der Gegenangebotsschutz und die vereinfachten institutionellen Gebühren sind im freigegebenen Fachplan bereits beschlossen.
+2. **Gesonderte Implementierungsfreigabe** nach Nutzerentscheidung und verfügbarer Arbeitskapazität. §13 mit §14 ist die maßgebliche technische Grundlage; fünf Pakete aus §13.9 ab A0 `851f6278`, eigener Experimentbranch erst auf Auftrag, keine K3-Gesamtübernahme. Keine weitere allgemeine Architekturforschung.
+3. **Abnahme:** gezielte Originale und Schutzfälle, eine zusammenhängende technische Abnahme, danach Testmodell/Budget ausdrücklich freigeben. Maximal zwei Korrekturrunden nach §13.10; persönlicher Test nur nach ausdrücklicher Freigabe. Kanon erst nach erfolgreicher Annahme konsolidieren; Atlas und größere Welterweiterung später.
+4. .287-Installationshinweise bleiben in der [Abnahme §14](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md#14-commit-verträge-installation); Lorebook v0.15 ist Basis von .287, User26 spielte v0.14. IMM-Medienprüfung, Wartezeiten und andere noch offene Beobachtungen bleiben erhalten. E4b bleibt gesperrt. Spätere Testuploads nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) behandeln.
 
-Keine Save-Migration vor Beta. Keine neue kostenpflichtige Modellserie oder weitere Produktarbeit aus historischen Aufträgen ableiten.
+Keine Save-Migration vor Beta. Keine neuen Providerkosten, Branchoperationen oder Produktarbeit durch diese Dokumentationspflege.
 
 <a id="maßgebliche-quellen"></a>
 

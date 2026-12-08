@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-08:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 410 Entscheidungen.
+**Stand 2026-12-08:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 416 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -653,6 +653,12 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-408](ideenregister/REGISTER.md#ent-408) | Jagdsuche: ab dem ersten Versuch nur das Gesuchte, mit eigener Zeit, nach vergangener Zeit wiederholbar; statische Suche bleibt gesperrt (Patch 6) | festgelegt | Nutzer (Auftrag .287, GPT-Gegenreview GPT-U26-06 statt Claude-Vorschlag S2, 07.12.2026; GPT-Restreview GPT-287-02/03) | gilt |
 | [ENT-409](ideenregister/REGISTER.md#ent-409) | Neue Architektur: Engine für Mechanik, Narrator für Szenen; Weltgedächtnis und fehlertoleranter Spielfluss | festgelegt | Nutzer (Architekturdiskussion und ausdrückliche Dokumentationsentscheidung, 08.12.2026) | gilt |
 | [ENT-410](ideenregister/REGISTER.md#ent-410) | Dauerhafte Orte und etablierte NPCs; gewöhnliche lokale Standpunkte bleiben Narration | festgelegt | Nutzer (Konkretisierung des Weltgedächtnisses und gewöhnlicher Jagd, 08.12.2026) | gilt |
+| [ENT-411](ideenregister/REGISTER.md#ent-411) | Architekturfachplan §13 als Grundlage der Umstrukturierung freigegeben | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
+| [ENT-412](ideenregister/REGISTER.md#ent-412) | Offene und gekoppelte Reisen im Hybridmodell | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
+| [ENT-413](ideenregister/REGISTER.md#ent-413) | Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen; Währungsdiskussion offen | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
+| [ENT-414](ideenregister/REGISTER.md#ent-414) | Kreaturen standardmäßig ausgewachsen; ausdrücklich erzählte Jungtiere erhalten | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
+| [ENT-415](ideenregister/REGISTER.md#ent-415) | Gezielter Test-Rückbau und Kanonbereinigung erst nach erfolgreicher Umsetzung | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
+| [ENT-416](ideenregister/REGISTER.md#ent-416) | Testmodell und Budget später; großer Atlas nach Architekturabnahme | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
 
 ## Historische Quellen
 

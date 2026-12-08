@@ -1379,3 +1379,28 @@ ENT-409/410 und die von GPT bestätigten Grundsätze (P/D/V/S, flaches Ortsmodel
 | 10 | **Spätere Aufträge, außerhalb dieses Umbaus:** Atlas-Overlay mit Namensindex und eine größere Welterweiterung | **zurückstellen**, nach der Abnahme gesondert entscheiden |
 
 Die Implementierung beginnt erst nach dem Zurücksetzen des Kontingents und einer gesonderten Freigabe.
+
+---
+
+<a id="14--nutzerentscheidungen-zur-abschlussfassung"></a>
+
+## 14 · Nutzerentscheidungen zur Abschlussfassung
+
+**08.12.2026 · Fachplan freigegeben, keine Produktimplementierung freigegeben.** Nutzerentscheidungen 1–10 nach der GPT-Abschlussprüfung von §13 (Commit `c9733165`); Optionen A/B/C beziehen sich auf die dem Nutzer erläuterten Wahlmöglichkeiten. §13 bleibt die einzige technische Planfassung; dieser Abschnitt dokumentiert die Freigabe und verbindliche Präzisierungen. ENT-409/410 bleiben Grundlage, ENT-411–416 führen die Entscheidungen fort.
+
+| Nr. | Wahl | Entscheidung und Abgrenzung |
+|---|---|---|
+| 1 | A | §13 einschließlich der letzten GPT-Leitplanken als maßgeblichen Fachplan freigeben; keine weitere allgemeine Architekturforschung. Keine Freigabe zur Implementierung, zum Branchanlegen, Merge oder Spieltest. |
+| 2 | B | Hybrid nach Claude: offene Reise mit Standardankunft und erzähltem Halt; gekoppelte, ausdrücklich gewählte Handlungsfolge mechanisch vorab, PULSE und echte Voraussetzungen bleiben verbindlich. Keine Umgehung erforderlicher NPC-Zustimmung, Begleitung, Zugang oder anderer Bedingungen. |
+| 3 | A | Im bisherigen Geldsystem: nicht darstellbares Gebot führt zum Gegenangebot, keine Rundung oder Buchung; Planner-Reparatur erweitert nie den Preiswillen. **Grundsätzliche Währungs-, Angebots- und Zahlungsvereinfachung bleibt ausdrücklich zur Diskussion offen**, auch videogame-typische Abstraktionen. Dies ist keine Freigabe für eine neue Währung oder einen Wirtschaftsumbau. |
+| 4 | A | Institutionelle Gebühren als Leistungen der Einrichtung vereinfachen; persönliche Zahlungen bleiben an eindeutige Empfänger gebunden, ausdrücklich gewählte Empfängerbedingungen gelten auch bei institutionellen Leistungen. |
+| 5 | A | Ausgewachsen als Standard bei fehlender Lebensphasenangabe; ausdrücklich erzählte Jungtiere entsprechend behandeln. Questbedingungen, anrechenbare Kampfleistung und Schutz vor Doppelzählung erhalten. |
+| 6 | A | Überholte technische Restriktionstests gezielt entfernen bzw. ersetzen, fachliche Schutztests beibehalten; erwartete D/V/S-Replayabweichungen begründet kategorienweise, geschützte mechanische Abweichungen einzeln prüfen. |
+| 7 | C | Featherless-Spielmodell erst vor der natürlichen Abnahme festlegen. Kein zusätzlicher allgemeiner Modellvergleich. |
+| 8 | B | Testbudget erst nach bestandener technischer Abnahme entscheiden; derzeit keine neue Providerfreigabe. 1 USD bleibt Empfehlung des Fachplans, kein genehmigter Betrag. |
+| 9 | B | Aktiven Kanon nach erfolgreicher Umsetzung und Annahme konsolidieren; historische Entscheidungen und Belege erhalten. Bis dahin bestehender Produktkanon plus neue Entwicklungsrichtung. |
+| 10 | B | Schlankes hybrides Gerüst im Architekturumbau, großer Atlas/Namensindex und umfangreiche Welterweiterung erst nach Architekturabnahme gesondert entscheiden. |
+
+**Leitplanken aus der GPT-Abschlussprüfung:** Wiederherstellung gilt auch bei bekannter ID und fehlender Anwesenheit; keine ausdrücklich anderswo befindliche Person oder wartenden Begleiter versetzen. Jagdfortschritt aus tatsächlich anrechenbaren Kampfereignissen, nicht bloß Todesstatus; Reise- und erzählte Zeit nicht doppelt buchen. Fachliche Zustimmung und tatsächliche Voraussetzungen bleiben bei gekoppelten Reisen und institutionellen Gebühren wirksam. Diese Leitplanken konkretisieren §13, kein Auftrag für zusätzliche allgemeine Validatoren.
+
+**Noch offen:** Diskussion einer einfacheren Währung, Preis-/Angebotsdarstellung und Zahlungsabwicklung (Punkt 3), tatsächliches Featherless-Testmodell und spätere Budgetfreigabe, Implementierungsfreigabe. Der derzeitige Gegenangebotsschutz bleibt die Basis, sofern keine spätere Nutzerentscheidung ihn ersetzt. Die fünf Pakete aus §13.9 und begrenzte Abnahme aus §13.10 sind die freigegebene Planungsgrundlage. Keine weitere Architekturplanungsrunde notwendig; kein Beginn der Implementierung aus diesem Dokument allein.

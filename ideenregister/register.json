@@ -25692,6 +25692,155 @@
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md"
     ]
    ]
+  },
+  {
+   "id": "ENT-411",
+   "titel": "Architekturfachplan §13 als Grundlage der Umstrukturierung freigegeben",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahl 1 A: §13 in c9733165 mit §14 und GPT-Abschlussleitplanken ist allein maßgeblich; ältere Planfassungen historische Begründung. P/D/V/S, flaches Ortsmodell, NPC-Heimat, Gebietsjagd, vereinfachter Extractor, Wiederherstellung und fünf Arbeitspakete beschlossen. Ausgangsreferenz A0 851f6278; K3/B3 keine Gesamtübernahme. Keine weitere allgemeine Architekturforschung, keine Implementierungs-, Branch-, Merge- oder Testfreigabe.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-409",
+    "ENT-410",
+    "PLAN-06",
+    "ENT-412",
+    "ENT-413",
+    "ENT-414",
+    "ENT-415",
+    "ENT-416"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-412",
+   "titel": "Offene und gekoppelte Reisen im Hybridmodell",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahl 2 B: offene Reise mit Standardankunft und erzähltem Halt; gekoppelte ausdrücklich gewählte Handlungsfolge mechanisch vorab, PULSE kann unterbrechen. Tatsächliche Voraussetzungen, NPC-Zustimmung, Begleitung, Zugang, Spielerhoheit und Reihenfolge bleiben geschützt; keine doppelte Reise-/Erzählzeit. Keine neue allgemeine Ankunftsbeweisführung. Noch nicht umgesetzt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-402",
+    "ENT-410",
+    "WELT-09"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-413",
+   "titel": "Gegenangebot bei nicht darstellbarem Gebot; institutionelle Gebühren vereinfachen; Währungsdiskussion offen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahlen 3 A und 4 A: im bisherigen Geldsystem Gegenangebot statt Rundung oder Buchung bei nicht darstellbarem Gebot, Planner-Reparatur erweitert nie den Preiswillen. Institutionelle Gebühren als Leistungen der Einrichtung; persönliche Zahlungen und ausdrücklich gewählte Empfängerbedingungen bleiben bindend. Der Nutzer möchte einfachere videogame-typische Währungs-, Angebots- und Zahlungsmodelle diskutieren. Keine neue Währung, Preis-/Balanceänderung oder weitere Wirtschaftsimplementierung beschlossen; bisherige Regel kann nach gesonderter Nutzerentscheidung ersetzt werden.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "HANDEL-01",
+    "HANDEL-03",
+    "HANDEL-04",
+    "HANDEL-05",
+    "HANDEL-07"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-414",
+   "titel": "Kreaturen standardmäßig ausgewachsen; ausdrücklich erzählte Jungtiere erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahl 5 A: Bei fehlender Lebensphasenangabe adult als Standard. Ausdrücklich erzählte Jungtiere entsprechend behandeln. Questart, Lebensphase, Stufenfenster, Gebiet, tatsächliche anrechenbare Kampfleistung und Schutz vor Doppelzählung erhalten; bloßer Todesstatus ist kein Killcredit. Kein Pflichtfeld für jede gewöhnliche Kreatur.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-408",
+    "WELT-08"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-415",
+   "titel": "Gezielter Test-Rückbau und Kanonbereinigung erst nach erfolgreicher Umsetzung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahlen 6 A und 9 B: Tests für bewusst aufgegebene technische Restriktionen gezielt entfernen/ersetzen; fachliche Schutztests beibehalten, erwartete D/V/S-Replayabweichungen begründet kategorienweise, geschützte mechanische Abweichungen einzeln. Eine zusammenhängende technische Abnahme und maximal zwei Korrekturrunden nach §13.10. Kanon erst nach erfolgreicher Annahme konsolidieren; historische Entscheidungen und Belege erhalten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-409",
+    "ENT-410"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-416",
+   "titel": "Testmodell und Budget später; großer Atlas nach Architekturabnahme",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wahlen 7 C, 8 B und 10 B: Featherless-Spielmodell erst vor natürlicher Abnahme festlegen; Budget nach bestandener technischer Abnahme ausdrücklich entscheiden (1 USD Empfehlung, nicht freigegeben). Schlankes hybrides Gerüst im Umbau, großer Atlas/Namensindex und umfangreiche Welterweiterung erst nach Architekturabnahme gesondert entscheiden. Keine Providerkosten oder Contentarbeit autorisiert.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-410",
+    "WELT-13",
+    "WELT-23",
+    "WELT-28"
+   ],
+   "belege": [
+    [
+     "Nutzerentscheidungen §14",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
   }
  ]
 }

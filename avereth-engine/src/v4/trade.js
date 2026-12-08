@@ -140,7 +140,7 @@ export function acceptanceWhy(c, offer, party, currency = null, units = null) {
     if (discount && !(Number.isInteger(c.agreed_cp) && c.agreed_cp === total)) return 'a requested discount needs an agreed new price; the old offer is not accepted';
     if (Number.isInteger(c.agreed_cp) && Number.isInteger(total) && c.agreed_cp !== total)
         return `agreed price ${c.agreed_cp} cp differs from this offer's ${total} cp`;
-    if (Number.isInteger(c.max_cp) && total > c.max_cp && !c.any_price) return 'the offer is above his price limit';
+    if (Number.isInteger(c.max_cp) && total > c.max_cp) return 'the offer is above his price limit';
     if (Number.isInteger(c.min_cp) && total < c.min_cp) return 'the bid is below his price limit';
     return null;
 }

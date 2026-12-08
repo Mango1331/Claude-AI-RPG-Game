@@ -474,6 +474,21 @@ const PART_ONLY = /\b(?:only|just|except|but not|apart from|keep(?:ing)? (?:the|
 const BUYING = /\b(?:buy\w*|bought|purchas\w*|pay(?:s|ing)?|paid)\b/i;
 const independentPayment = c => /\b(?:as an? |extra )(?:tip|donation|gift)\b/i.test(c.quote || '')
     || /^(?:an? )?(?:tip|donation|gift)(?: for .*)?$/i.test(c.for || '');
+// Paket 1B (b): recipient words he chose for an institution's fee name its desk – a pronoun, its clerk, registrar or
+// scribe, the one at its desk or counter, the Guild – or the payee by own name or label, and no other present person.
+// Someone of the desk ("the clerk's assistant", "the assistant of the clerk") or another person ("the porter") is not it.
+const DESK_TAKER = /^(?:him|her|them|you|(?:the\s+)?(?:[a-z-]+\s+){0,2}(?:clerk|registrar|scribe|desk|counter|guild)|.+\s(?:at|behind)\s+the\s+(?:desk|counter))$/;
+function deskTaker(s, c, text) {
+    const plain = (t) => String(t || '').toLowerCase().replace(/[‘’]/g, "'").replace(/^the\s+/, '').split(',')[0].trim();
+    const words = String(c.recipient_quote || '').toLowerCase().replace(/[‘’]/g, "'").replace(/\bguild's\b/g, 'guild').trim();
+    // words that are not his (the planner's own) name no recipient of his: who takes the fee stays a detail of the story
+    if (!words || !String(text || '').toLowerCase().replace(/[‘’]/g, "'").replace(/\bguild's\b/g, 'guild').includes(words)) return true;
+    const names = (id) => (s.entities[id] ? [entityLabel(s, id), s.entities[id].name, s.entities[id].known_name] : []).map(plain).filter(Boolean);
+    const others = presentNames(s).filter((p) => p.id !== c.to).flatMap((p) => p.names.map(plain));
+    if (others.includes(plain(words))) return false;
+    if (names(c.to).includes(plain(words))) return true;
+    return !/'s\b|\bof\s+(?:the|his|her)\b/.test(words) && DESK_TAKER.test(words);
+}
 // A missing optional `for` must not erase an explicit purpose in the player's own payment clause.
 function registrationPaymentWords(c, text = '') {
     let quote = String(c.quote || '').trim();
@@ -1869,14 +1884,6 @@ const HANDLERS = {
         return useItem(s, content, o, { qty: c.qty, seq: c.seq, ctx, emit, c: !!envx?.c });
     },
     pay(s, content, c, ctx, emit) {
-        // Build .142 (finance consolidation §5): what his words prove of this payment – the coin of the act, its amount,
-        // the payee – read once by the pure check; the type pay alone is no proof of outgoing coin.
-        const ev = payArgument(env(ctx).text || c.quote || '', c, { content, present: presentNames(s) });
-        if (c.money && ['incomplete', 'contradicted'].includes(ev.state)) return { status: 'clarify', line: 'NOT PAID — the full money argument is incomplete or contradictory; nothing changed hands.' };
-        if (ev.act === 'claim') return { status: 'refused', reason: 'asks for his own money', line: `NOT PAID — his words ask for money owed to Alaric; asking for or taking his own money pays nobody. His coin stays ${cpText(s.entities.pc.sheet.coin_cp, content)}.` };
-        // a known obligation (the Guild fee, an offer, a purchase) gives the amount, never the will to pay: that is his
-        // own act of paying, proven or at least a plain "I pay …" of his
-        const will = ev.act === 'outgoing' || ev.act === 'will';
         // Resolve canonical purposes before considering any free-payment proposal.
         const reg = s.offers[REGISTRATION_OFFER];
         const fee = feeOf(content);
@@ -1889,10 +1896,24 @@ const HANDLERS = {
         const feePurpose = !c.for || /^(?:the )?fee$/i.test(c.for);
         const registrationFee = !independentPayment(c) && (/\b(?:regist\w*|membership|guild fee)\b/i.test(c.for || '')
             || (asksRegistration && feePurpose) || (reg?.status === 'open' && theFee && feePurpose));
+        // Paket 1B (b; K0-24042 E4: "I pay the clerk two silver to register" – the engine knew the clerk as "the guard", the
+        // payment read as one to someone else, registration and fee refused each other): the Guild's fee is paid to the
+        // Guild. Who at its desk takes the coin is a detail of the story and no condition of the payment; only recipient
+        // words he chose himself bind it (deskTaker). Personal payments keep their payee check.
+        const desk = registrationFee && !!hallOf(s, s.scene.at);
+        // Build .142 (finance consolidation §5): what his words prove of this payment – the coin of the act, its amount,
+        // the payee – read once by the pure check; the type pay alone is no proof of outgoing coin.
+        const ev = payArgument(env(ctx).text || c.quote || '', desk ? { ...c, recipient_quote: null } : c, { content, present: presentNames(s) });
+        if (c.money && ['incomplete', 'contradicted'].includes(ev.state)) return { status: 'clarify', line: 'NOT PAID — the full money argument is incomplete or contradictory; nothing changed hands.' };
+        if (ev.act === 'claim') return { status: 'refused', reason: 'asks for his own money', line: `NOT PAID — his words ask for money owed to Alaric; asking for or taking his own money pays nobody. His coin stays ${cpText(s.entities.pc.sheet.coin_cp, content)}.` };
+        // a known obligation (the Guild fee, an offer, a purchase) gives the amount, never the will to pay: that is his
+        // own act of paying, proven or at least a plain "I pay …" of his
+        const will = ev.act === 'outgoing' || ev.act === 'will';
         if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee) {
             if (membership(s)) return { status: 'refused', reason: 'already a member', line: 'NOT PAID — already registered; no second registration fee.' };
             if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'NOT PAID — registration requires arrival inside a Guild hall; the registration fee stays with Alaric.' };
         }
+        if (desk && !deskTaker(s, c, env(ctx).text || c.quote)) return { status: 'clarify', reason: 'fee to someone else', line: `NOT PAID — the Guild's registration fee is paid at its desk; his words hand it to "${String(c.recipient_quote).slice(0, 60)}", who does not take it for the Guild. Nothing changed hands and he is not registered.` };
         if (will && reg?.status === 'open' && hallOf(s, s.scene.at) && theFee && !independentPayment(c) && (!c.for || registrationFee)) {
             return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
         }
@@ -1966,7 +1987,9 @@ const HANDLERS = {
         const proven = provenNumber(c, 'max_cp', content, ctx, c.qty || 1);
         const limit = Number.isInteger(proven.cp);
         const max = limit ? proven.cp : null;
-        const anyPrice = !!c.any_price && !proven.unproven;
+        // Paket 1B: "at any price" never stands beside a price of his own words ("for a half-copper"): that price is what
+        // he offers, not consent to any other
+        const anyPrice = !!c.any_price && !proven.unproven && !c.price_evidence;
         emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what, seller: c.from || null, at: s.scene.at, turn: s.turn, max_cp: max, any_price: anyPrice, qty: c.qty || null, priced: false, seq: c.seq } } });
         ctx.expectedKeys[String(c.seq)] = 'buy';
         if (proven.unproven) return { ...limitAsk('Let the seller name the price, then stop.', c.what, c.max_cp),
@@ -2700,11 +2723,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const need = envx.c && Number.isInteger(required) && !happened.has(required) ? required : null;
         const redundantRegistration = (envx.dropped || []).some((x) => x.rule === 'redundant'
             && x.command?.seq === need && x.command.type === 'guild.register');
-        // Paying the already-open canonical fee replaces only its redundant registration request.
-        // The offer handler still validates location, price, selection, funds and existing membership.
-        const registrationPayment = redundantRegistration && c.type === 'offer.accept' && c.offer === REGISTRATION_OFFER
-            && s.offers[c.offer]?.status === 'open' && s.offers[c.offer]?.canon === true
-            && s.offers[c.offer]?.lines?.some((l) => l.service === 'guild_registration');
+        // The registration waits for its fee; the payment of that fee does not wait for the registration (Paket 1B,
+        // K3-24042 E4: "I register with the Guild and pay the two silver" blocked each other), nor for a registration the
+        // guard dropped as redundant. The pay and offer handlers still check place, amount, purpose, funds and membership.
+        const feeStep = (c.type === 'offer.accept' && c.offer === REGISTRATION_OFFER)
+            || (c.type === 'pay' && !independentPayment(c) && (c.amount_cp == null || c.amount_cp === feeOf(content)));
+        const registrationPayment = feeStep && (redundantRegistration
+            || ctx.resolutions.some((x) => x.seq === need && x.type === 'guild.register' && x.status === 'pending' && x.reason === 'fee'));
         const alreadyRegistered = membership(s) && (redundantRegistration
             || ctx.resolutions.some((x) => x.seq === need && x.type === 'guild.register' && x.status === 'resolved'));
         const unmet = need !== null && !registrationPayment && !alreadyRegistered;
@@ -2716,6 +2741,9 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const rooms = envx.c && c.type === 'activity' && RESTING.has(c.kind) ? roomSteps(s, ordered, c) : [];
         const room = rooms.length && !rooms.some((x) => lodged.has(x.seq)) ? rooms.at(-1) : null;
         const quoted = c.quote ? `"${String(c.quote).slice(0, 80)}"` : c.type;
+        // Paket 1B: money is counted in whole coins; a price, limit or amount of a fraction (a half-copper) is no consent
+        // and no payment, never rounded and never read as any price
+        const fraction = ['max_cp', 'min_cp', 'agreed_cp', 'amount_cp'].map((k) => c[k]).find((v) => typeof v === 'number' && !(Number.isInteger(v) && v >= 0)) ?? null;
         const booking = (e) => {
             if (e.t === 'object.created' && e.d.object?.source?.how === 'bought' && e.d.object.holder?.entity === 'pc') (ctx.boughtObjects ||= []).push(e.d.object.id);
             if (trade && e.t === 'transaction.completed' && (e.d.offer === trade.offer.id || (trade.sale && e.d.from === trade.offer.seller && e.d.to === 'pc'))) trade.bought = true;
@@ -2796,12 +2824,13 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             if (unitOnly(c, 'max_cp', content, ctx, c.qty || 1)) destinationBuy = unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
             else if (proven.unproven) destinationBuy = limitAsk('After a confirmed arrival, let the seller name the price, then stop.', c.what, c.max_cp);
             // Existing destination or its explicit new name, never a portable unlimited permission.
-            else if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || c.any_price)) {
+            else if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || (c.any_price && !c.price_evidence))) {
+                const anyPrice = !Number.isInteger(c.max_cp);
                 emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what,
                     seller: c.from || null, at: go.to || null, destination: { to: go.to || null, name: go.newName || null },
-                    turn: s.turn, max_cp: c.max_cp ?? null, any_price: !!c.any_price, qty: c.qty || null, seq: c.seq } } });
+                    turn: s.turn, max_cp: c.max_cp ?? null, any_price: anyPrice, qty: c.qty || null, seq: c.seq } } });
                 ctx.expectedKeys[String(c.seq)] = 'buy';
-                destinationBuy = { status: 'conditional', condition: 'arrive_and_price', line: `BUYS AT DESTINATION — ${c.what}, only after confirmed arrival and an unambiguous seller/offer within ${c.any_price ? 'his agreed price' : `${c.max_cp} cp`}. Otherwise only show the offer.` };
+                destinationBuy = { status: 'conditional', condition: 'arrive_and_price', line: `BUYS AT DESTINATION — ${c.what}, only after confirmed arrival and an unambiguous seller/offer within ${anyPrice ? 'his agreed price' : `${c.max_cp} cp`}. Otherwise only show the offer.` };
             }
         }
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
@@ -2811,6 +2840,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }
             : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which ${failed.has(need) ? 'failed' : 'did not happen'}; it does not happen in this reply (someone else's help does not do it for him).` }
+            : fraction != null ? { status: 'refused', reason: 'no whole amount', line: `NOT DONE — ${quoted}: ${fraction} is no whole number of coins (the smallest coin is one copper). Nothing changes hands and he has agreed to no price; the other side may name its own price.` }
             : trades.has(c) && !trade ? { status: 'clarify', reason: 'ambiguous trade payment', line: 'NOT PAID — this payment could belong to several trades. Clarify which; no additional coin was booked.' }
             : overdrawn.has(c) && !trades.has(c) ? {status:'refused',reason:'insufficient whole units',line:`NOT ALLOCATED — these actions together require more ${s.objects[c.object].name} than he holds. None of those portions changed hands or were used; the rest of his turn may proceed.` }
             : trade?.bought ? { status: 'resolved', done: true, line: 'TRADE — the payment and goods above already complete this same transaction; nothing is booked again.' }

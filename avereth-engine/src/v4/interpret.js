@@ -328,6 +328,42 @@ export function financeHints(commands, currency, message = null) {
     return hints;
 }
 
+/**
+ * Architekturtransformation Paket 1B (P-Fehler a; K3-24042 E26: "two small loaves for a half-copper" became "at any
+ * price" in the repair and was booked): a repair answers the engine's errors about form; it never widens what he agreed
+ * to. Each trade or payment step of the repaired plan is held to the same step of the first answer (same seq and type,
+ * else the one step of that type in both): no consent at any price he did not give there, no higher price limit or paid
+ * amount, no lower sale floor, no other agreed price, no more units, no further offer lines. A number of the first answer
+ * that the repair dropped stays (a dropped limit or agreed price would be consent at the offer's price). A step the first
+ * answer does not have gets no consent at any price. A first answer with no readable command list gives nothing to hold
+ * to. Nothing is widened, so a plan that repeats the first answer passes unchanged.
+ */
+const CEILING = { buy: 'max_cp', pay: 'amount_cp' };
+export function narrowConsent(commands, firstAnswer) {
+    const { value } = extractJsonObject(String(firstAnswer ?? ''));
+    const before = Array.isArray(value?.commands) ? value.commands.filter((c) => c && typeof c === 'object' && !Array.isArray(c)) : null;
+    if (!before || !Array.isArray(commands)) return commands;
+    const num = (v) => typeof v === 'number' && Number.isFinite(v);
+    return commands.map((c) => {
+        if (!c || !['buy', 'sell', 'pay', 'offer.accept'].includes(c.type)) return c;
+        const same = before.filter((b) => b.type === c.type);
+        const was = same.find((b) => b.seq === c.seq) || (same.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? same[0] : null);
+        const out = { ...c };
+        if (out.any_price && !was?.any_price) out.any_price = false;
+        if (!was) return out;
+        const up = CEILING[c.type];
+        if (up && num(was[up]) && !(num(out[up]) && out[up] <= was[up])) out[up] = was[up];
+        if (c.type === 'sell' && num(was.min_cp) && !(num(out.min_cp) && out.min_cp >= was.min_cp)) out.min_cp = was.min_cp;
+        if (c.type === 'offer.accept' && num(was.agreed_cp) && out.agreed_cp !== was.agreed_cp) out.agreed_cp = was.agreed_cp;
+        if (num(was.qty) && !(num(out.qty) && out.qty <= was.qty)) out.qty = was.qty;
+        if (Array.isArray(was.lines) && was.lines.length) {
+            const kept = Array.isArray(out.lines) ? out.lines.filter((l) => was.lines.includes(l)) : [];
+            out.lines = kept.length ? kept : [...was.lines];
+        }
+        return out;
+    });
+}
+
 export function parseInterpretation(answer, vocab, catalog, { currency = null, text = null } = {}) {
     const { value, error, raw } = extractJsonObject(answer);
     if (!value) return { commands: null, errors: [error || 'no JSON object'], raw: false };

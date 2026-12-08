@@ -44,7 +44,7 @@ import { hash32, clone, swapWords, stripTrackerBlocks } from '../util.js';
 import { playerTurnV4, storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
 import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
-import { interpreterRequest, parseInterpretation, INTERPRETER_VERSION } from './interpret.js';
+import { interpreterRequest, parseInterpretation, narrowConsent, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
@@ -224,6 +224,7 @@ export async function interpretMessage(llm, content, catalog, text) {
         repaired = true;
         if (second.ok) {
             const q = parseInterpretation(second.content, vocab, catalog, { currency: content.rules.currency, text });
+            if (q.commands) q.commands = narrowConsent(q.commands, first.content);
             if (q.commands || !p.commands) p = q;
         }
     }
@@ -277,6 +278,8 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         if (second.ok) {
             raw.push(String(second.content).slice(0, 2000));
             p = parsePlan(second.content, vocab, ctx, text);
+            // Paket 1B: the repair corrects the form of his steps, never widens his consent (interpret.js narrowConsent)
+            if (p.commands) p = { ...p, commands: narrowConsent(p.commands, first.content) };
             consentClarify ||= !!p.tradeConflict;
             if (p.tradeConflict && p.tradeNote) tradeNote = p.tradeNote;
         }
@@ -295,6 +298,7 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
             if (third.ok) {
                 raw.push(String(third.content).slice(0, 2000));
                 p = parsePlan(third.content, vocab, ctx, text);
+                if (p.commands) p = { ...p, commands: narrowConsent(p.commands, first.content) };
             }
         }
     }
@@ -312,7 +316,7 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         if (second.ok) {
             raw.push(String(second.content).slice(0, 2000));
             const q = parsePlan(second.content, vocab, ctx, text);
-            if (q.commands) p = q;
+            if (q.commands) p = { ...q, commands: narrowConsent(q.commands, first.content) };
         }
     }
     // Build .144 (S2): the engine reads no second price out of his words. A price conflict of the first answer is not

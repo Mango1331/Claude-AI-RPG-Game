@@ -92,7 +92,7 @@ test('C03 protection: the direct turn-in keeps its line; an absent member\'s sha
     assert.match(cat, /For an actual payment toward Thin the Downs Wolves use party act=pay, who=npc\.corren/);
 });
 
-test('A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote, a wrong amount or an unnamed recipient pays nothing', () => {
+test('A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote or a wrong amount pays nothing', () => {
     for (const k of ['a7', 'b27']) { // "I sign the ledger and pay the two silver registration fee." / "Here is the two-silver registration fee." I hand the clerk …
         const s = at(k); const t = player(s, R[k].msg, R[k].mes, R[k].commands);
         assert.equal(coin(t.state) - coin(s), -20, `${k} until 6699fb75: 0 cp, consent asked again (${lines(t)})`);
@@ -107,8 +107,14 @@ test('A01/B01: his own canonical registration fee is paid once from his words; a
     none(at('a7'), 7, f, [{ ...reg, quote: 'I sign the ledger.' }, { ...pay, quote: 'That will be two silver for the registration fee.' }]);
     const w = 'I sign the ledger and pay one silver for the registration fee.';
     none(at('a7'), 7, w, [{ ...reg, quote: 'I sign the ledger' }, { ...pay, amount_cp: 10, quote: w, money: { quote: 'one silver', currency_quote: null } }]);
+    // Architekturtransformation Paket 1B (Fachplan §13.2.2 b, ENT-413): until then "an unnamed recipient pays nothing" –
+    // the planner's recipient words "the clerk", not in his message, made his handover a payment to somebody else. The
+    // Guild's fee is the Guild's: naming nobody, he pays it at the desk once; a recipient he names himself binds
+    // (tests/v4/arch1_p_errors.test.js)
     const n = '"Here is the two-silver registration fee." I set the signed form on the counter.';
-    none(at('b27'), 27, n, [{ ...bpay, quote: 'Here is the two-silver registration fee.' }, { ...B.commands.find((c) => c.type === 'guild.register'), quote: 'I set the signed form on the counter' }]);
+    const u = player(at('b27'), 27, n, [{ ...bpay, quote: 'Here is the two-silver registration fee.' }, { ...B.commands.find((c) => c.type === 'guild.register'), quote: 'I set the signed form on the counter' }]);
+    assert.equal(coin(u.state) - coin(at('b27')), -20, lines(u));
+    assert.ok(u.state.guild?.membership);
 });
 
 // ------------------------------------------------------------------------------------------------ Bewegung

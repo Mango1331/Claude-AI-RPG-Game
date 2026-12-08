@@ -1,0 +1,175 @@
+// Architekturtransformation Paket 1B: the two P errors of the bisheriges Geldsystem, on their originals
+// (tests/corpus/target/originals, unchanged recordings of main) and their counter-cases.
+//  (a) a repair or normalisation never widens his consent: K3-24042 E26 "I buy the two small loaves for a half-copper"
+//      – first plan max_cp 0.5, the repair "at any price" – booked bread the reply left on the shelf; E27 bought it again.
+//  (b) the Guild's fee is paid to the Guild: K0-24042 E4 "I pay the clerk two silver to register" failed because the
+//      engine knew the clerk as "the guard"; K3-24042 E4 "I register with the Guild and pay the two silver" had the
+//      registration wait for the fee and the fee (needs 1) for the registration.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { content, playTurn, PLAN, EXTRACT } from '../helpers/movement_chain.js';
+import { foldChat, rec } from '../../src/host.js';
+import { persistView } from '../../src/v4/persist_view.js';
+import { membership } from '../../src/v4/domain.js';
+import * as interpret from '../../src/v4/interpret.js';
+import { payArgument } from '../../src/v4/finance_evidence.js';
+
+const original = (run) => {
+    const d = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`../corpus/target/originals/${run}.json.gz`, import.meta.url))));
+    const chat = d.chat.filter((m) => !m.chat_metadata);
+    const users = chat.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
+    const answers = (n, role) => d.calls.filter((c) => c.turn === n && c.role === role).map((c) => ({ purpose: role, content: c.response.choices[0].message.content }));
+    // input n (1-based) on a chat: its recorded planner and extractor answers, its recorded reply
+    const play = (base, n, { plan = answers(n, 'plan'), extract = answers(n, 'extract') } = {}) => playTurn(base, chat[users[n - 1]], chat[users[n - 1] + 1], { plan, extract });
+    return { chat, users, answers, play, before: (n) => chat.slice(0, users[n - 1]) };
+};
+const state = (chat) => foldChat(chat).state;
+const coin = (chat) => state(chat).entities.pc.sheet.coin_cp;
+const resolutions = (t) => rec(t.chat[t.u]).events.filter((e) => e.t === 'cmd.resolved').map((e) => e.d);
+const held = (chat, word) => Object.values(state(chat).objects || {}).filter((o) => o.holder?.entity === 'pc' && new RegExp(word, 'i').test(o.name)).reduce((n, o) => n + (o.qty ?? 1), 0);
+const quiet = EXTRACT({ expected: {}, deltas: [] });
+const reloads = (chat) => {
+    const again = foldChat(JSON.parse(JSON.stringify(persistView(chat))));
+    assert.deepEqual(again.errors, []);
+    assert.deepEqual(again.state, state(chat));
+};
+
+// ------------------------------------------------------------------------------------------------ (a) consent
+const K3 = original('K3-24042');
+
+test('K3-24042 E26 original: a half-copper bid repaired to "any price" books nothing; the seller names his price', async () => {
+    const base = K3.before(26);
+    const t = await K3.play(base, 26);
+    assert.equal(coin(t.chat), coin(base), 'no coin for the bread');
+    assert.equal(held(t.chat, 'loaves'), held(base, 'loaves'), 'no bread');
+    const buy = resolutions(t).find((r) => r.type === 'buy');
+    assert.ok(['refused', 'pending'].includes(buy.status), JSON.stringify(buy));
+    assert.ok(!(state(t.chat).decisions || []).some((d) => d.kind === 'purchase' && d.any_price), 'no consent at any price');
+    // the price the reply named stands as the seller's offer
+    assert.ok(Object.values(state(t.chat).offers).some((o) => o.status === 'open' && o.lines.some((l) => /loaves/.test(l.what) && l.price_cp === 1)));
+    reloads(t.chat);
+});
+
+test('K3-24042 E27 original after E26: the named copper buys the two loaves exactly once', async () => {
+    const base = K3.before(26);
+    const a = await K3.play(base, 26);
+    const b = await K3.play(a.chat, 27);
+    assert.equal(coin(base) - coin(b.chat), 1);
+    assert.equal(held(b.chat, 'loaves') - held(base, 'loaves'), 2, 'one pair of loaves');
+    reloads(b.chat);
+});
+
+test('a half-copper bid for a stored offer accepts nothing, also when the repair drops the number', async () => {
+    const a = await K3.play(K3.before(26), 26);
+    const offer = Object.values(state(a.chat).offers).find((o) => o.status === 'open' && o.lines.some((l) => /loaves/.test(l.what)));
+    const text = 'I buy the two small loaves for a half-copper.';
+    const step = { seq: 1, type: 'buy', what: 'two small loaves of bread', from: offer.seller, qty: null, quote: text.slice(0, -1) };
+    const first = PLAN([{ ...step, max_cp: 0.5, any_price: false, price_evidence: { basis: 'total', quote: 'a half-copper', currency_quote: 'half-copper' } }]);
+    const repair = { purpose: 'plan', content: JSON.stringify({ commands: [{ ...step, max_cp: null, any_price: false, price_evidence: null }] }) };
+    const t = await playTurn(a.chat, text, 'The innkeeper shakes his head: a copper the pair.', { plan: [first, repair], extract: [quiet] });
+    assert.equal(coin(t.chat), coin(a.chat));
+    assert.equal(held(t.chat, 'loaves'), held(a.chat, 'loaves'));
+    assert.equal(state(t.chat).offers[offer.id].status, 'open');
+    assert.equal(resolutions(t)[0].reason, 'no whole amount');
+});
+
+test('narrowConsent: a repair may narrow his consent, never widen it', () => {
+    const first = (commands) => JSON.stringify({ commands });
+    const buy = { seq: 1, type: 'buy', what: 'bread', from: null, qty: 2, max_cp: 5, any_price: false, price_evidence: null, quote: 'q' };
+    const n = (repaired, before) => interpret.narrowConsent([repaired], first([before]))[0];
+    assert.equal(n({ ...buy, max_cp: 8 }, buy).max_cp, 5, 'no higher limit');
+    assert.equal(n({ ...buy, max_cp: 3 }, buy).max_cp, 3, 'a lower limit stands');
+    assert.equal(n({ ...buy, max_cp: null }, buy).max_cp, 5, 'a dropped limit stays');
+    assert.equal(n({ ...buy, max_cp: null, any_price: true }, { ...buy, max_cp: null }).any_price, false, 'no consent at any price');
+    assert.equal(n({ ...buy, max_cp: null, any_price: true }, { ...buy, max_cp: 0.5 }).max_cp, 0.5, 'a fraction stays a fraction');
+    assert.equal(n({ ...buy, qty: 3 }, buy).qty, 2, 'no more units');
+    assert.equal(n({ ...buy, any_price: true, max_cp: null }, { ...buy, any_price: true, max_cp: null }).any_price, true, 'his own any price stays');
+    const sell = { seq: 1, type: 'sell', object: 'obj.skin', to: null, qty: null, min_cp: 10, quote: 'q' };
+    assert.equal(n({ ...sell, min_cp: 6 }, sell).min_cp, 10, 'no lower floor');
+    assert.equal(n({ ...sell, min_cp: 12 }, sell).min_cp, 12);
+    const accept = { seq: 1, type: 'offer.accept', offer: 'offer.a', lines: ['l1'], qty: null, agreed_cp: 12, quote: 'q' };
+    assert.equal(n({ ...accept, agreed_cp: null }, accept).agreed_cp, 12, 'no acceptance at the stored price instead of his');
+    assert.deepEqual(n({ ...accept, lines: ['l1', 'l2'] }, accept).lines, ['l1'], 'no further lines');
+    const pay = { seq: 1, type: 'pay', to: 'npc.a', amount_cp: 10, for: 'x', money: null, recipient_quote: null, quote: 'q' };
+    assert.equal(n({ ...pay, amount_cp: 20 }, pay).amount_cp, 10, 'no higher payment');
+    assert.equal(n({ ...pay, amount_cp: null }, pay).amount_cp, 10);
+    // a step the first answer lacks gets no consent at any price; an unreadable first answer holds nothing
+    assert.equal(interpret.narrowConsent([{ ...buy, seq: 2, what: 'cheese', any_price: true, max_cp: null }], first([buy, { ...buy, seq: 3 }]))[0].any_price, false);
+    assert.equal(interpret.narrowConsent([{ ...buy, max_cp: 8 }], 'no json')[0].max_cp, 8);
+    // nothing else is touched
+    const go = { seq: 2, type: 'go', to: { scene: 'a table' }, quote: 'q' };
+    assert.equal(interpret.narrowConsent([go], first([go]))[0], go);
+});
+
+// ------------------------------------------------------------------------------------------------ (b) fees
+const K0 = original('K0-24042');
+const CLERK = 'npc.glassmere_guild_clerk';
+const REGISTER = { seq: 1, type: 'guild.register', quote: 'register with the Guild' };
+const PAY = (amount, money, recipient, quote) => ({ seq: 2, type: 'pay', to: CLERK, amount_cp: amount, for: 'Guild registration',
+    money: { quote: money, currency_quote: 'silver' }, recipient_quote: recipient, quote });
+
+test('K0-24042 E4 original: "I pay the clerk two silver to register" registers him with one fee, whoever the engine thinks the clerk is', async () => {
+    const base = K0.before(4);
+    assert.equal(state(base).entities[CLERK].template, 'guard');
+    assert.equal(membership(state(base)), null);
+    const t = await K0.play(base, 4);
+    assert.ok(membership(state(t.chat)), JSON.stringify(resolutions(t)));
+    assert.equal(coin(base) - coin(t.chat), content.rules.guild.registration_fee_cp ?? 20);
+    assert.deepEqual(resolutions(t).map((r) => r.status), ['resolved', 'resolved']);
+    assert.ok(!(state(t.chat).decisions || []).some((d) => d.kind === 'registration'), 'no open registration left');
+    reloads(t.chat);
+    // E5 on that state: the contract he takes as a member
+    const f = await K0.play(t.chat, 5);
+    assert.equal(resolutions(f)[0].status !== 'refused' || resolutions(f)[0].reason !== 'not a Guild member', true, JSON.stringify(resolutions(f)));
+});
+
+test('K3-24042 E4 original: "I register with the Guild and pay the two silver" – the fee does not wait for the registration it completes', async () => {
+    const base = K3.before(4);
+    const t = await K3.play(base, 4);
+    assert.ok(membership(state(t.chat)), JSON.stringify(resolutions(t)));
+    assert.equal(coin(base) - coin(t.chat), content.rules.guild.registration_fee_cp ?? 20);
+    reloads(t.chat);
+    // E5 ("I hand the clerk two silver and sign my name") pays no second fee
+    const f = await K3.play(t.chat, 5);
+    assert.equal(coin(f.chat), coin(t.chat));
+});
+
+test('a recipient he chose binds the fee: the clerk\'s assistant or the porter takes no Guild fee; asking or another amount pays nothing', async () => {
+    const base = K0.before(4);
+    const cases = [
+        ['I pay two silver to the clerk\'s assistant to register with the Guild.', 'the clerk\'s assistant'],
+        ['I pay two silver to the assistant of the clerk to register with the Guild.', 'the assistant of the clerk'],
+        ['I pay the porter two silver to register with the Guild.', 'the porter'],
+    ];
+    for (const [text, recipient] of cases) {
+        const t = await playTurn(base, text, 'Nobody takes the coin.', { plan: [PLAN([REGISTER, PAY(20, 'two silver', recipient, text.slice(0, -1))])], extract: [quiet] });
+        assert.equal(membership(state(t.chat)), null, text);
+        assert.equal(coin(t.chat), coin(base), text);
+    }
+    const ask = 'Should I pay the clerk two silver to register with the Guild?';
+    const q = await playTurn(base, ask, 'The clerk shrugs.', { plan: [PLAN([REGISTER, PAY(20, 'two silver', 'the clerk', ask.slice(0, -1))])], extract: [quiet] });
+    assert.equal(membership(state(q.chat)), null);
+    assert.equal(coin(q.chat), coin(base));
+    const one = 'I pay the clerk one silver to register with the Guild.';
+    const o = await playTurn(base, one, 'He slides the coin back.', { plan: [PLAN([REGISTER, PAY(10, 'one silver', 'the clerk', one.slice(0, -1))])], extract: [quiet] });
+    assert.equal(membership(state(o.chat)), null);
+    assert.equal(coin(o.chat), coin(base));
+    // the desk by a pronoun or as the one behind the counter takes it
+    const her = 'I pay him two silver to register with the Guild.';
+    const h = await playTurn(base, her, 'He takes the coin and writes.', { plan: [PLAN([REGISTER, PAY(20, 'two silver', 'him', her.slice(0, -1))])], extract: [quiet] });
+    assert.ok(membership(state(h.chat)));
+    assert.equal(coin(base) - coin(h.chat), 20);
+});
+
+test('a personal payment needs its payee as the head of his words, never as the owner of someone else', () => {
+    const currency = { rules: { currency: content.rules.currency } };
+    const petch = [{ id: 'npc.petch', names: ['Petch'] }];
+    const act = (message, recipient) => payArgument(message, { seq: 1, type: 'pay', to: 'npc.petch', amount_cp: 1, for: null,
+        money: { quote: 'one copper', currency_quote: null }, recipient_quote: recipient, quote: message }, { content: currency, present: petch }).act;
+    assert.equal(act('I pay Petch one copper.', 'Petch'), 'outgoing');
+    assert.equal(act('I pay the old Petch one copper.', 'the old Petch'), 'outgoing');
+    assert.equal(act('I pay Petch\'s sister one copper.', 'Petch\'s sister'), 'other');
+    assert.equal(act('I pay the sister of Petch one copper.', 'the sister of Petch'), 'other');
+});

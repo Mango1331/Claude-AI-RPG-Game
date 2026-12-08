@@ -362,6 +362,12 @@ export const claimsMoney = (text) => CLAIM.test(String(text || '').replace(/[‘
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const label = (n) => String(n || '').toLowerCase().split(',')[0].replace(/^the\s+/, '').trim();
+// Paket 1B: recipient words name the payee only where the payee's name stands as their own head, never as the owner of
+// someone else ("petch's sister", "the assistant of the clerk": somebody else; "old petch": him)
+const namesHead = (words, n) => {
+    const at = words.indexOf(n);
+    return at >= 0 && !/^['’]s?\b/.test(words.slice(at + n.length)) && !/\bof\s+(?:the\s+)?$/.test(words.slice(0, at));
+};
 
 /**
  * Is `money.quote` the coin Alaric hands over in this act, to this payee, and for how much (§5)?
@@ -437,7 +443,7 @@ export function payArgument(message, c, { content, present = [] } = {}) {
             const inSentence = findQuote(raw, c.recipient_quote, sentence);
             const r = inSentence.state === 'found' ? inSentence : findQuote(raw, c.recipient_quote);
             const words = r.state === 'found' ? label(raw.slice(r.start, r.end)) : null;
-            if (!words || (payee.length && !payee.some((n) => words.includes(n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
+            if (!words || (payee.length && !payee.some((n) => namesHead(words, n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
         }
         // the act pays someone else who is present and named, not the payee
         const actLow = act.toLowerCase();

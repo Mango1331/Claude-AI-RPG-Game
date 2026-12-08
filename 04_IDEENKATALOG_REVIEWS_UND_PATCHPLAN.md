@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-07:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 408 Entscheidungen.
+**Stand 2026-12-08:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 410 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -651,6 +651,8 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-406](ideenregister/REGISTER.md#ent-406) | Gildenbrett beim gewährten Weg zur Halle als Weltbestand; ehrlicher Brettzustand für den Erzähler (QUEST-06) | festgelegt | Nutzer (Auftrag .287 nach User26-Review, Claude-Gegenreview §8.5 Fragen 1–3 und GPT-Gegenreview GPT-U26-01–04, 07.12.2026; GPT-Restreview GPT-287-01) | gilt |
 | [ENT-407](ideenregister/REGISTER.md#ent-407) | Eine Ortsbeziehung „wo er ist“: offener Grund um ihn ist seine Szene; Weg zu einem Zeichen der eigenen Szene ohne arrive | festgelegt | Nutzer (Auftrag .287, Claude-Gegenreview §8.5 Fragen 4 und 6, GPT-Gegenreview GPT-U26-05/07, 07.12.2026) | gilt |
 | [ENT-408](ideenregister/REGISTER.md#ent-408) | Jagdsuche: ab dem ersten Versuch nur das Gesuchte, mit eigener Zeit, nach vergangener Zeit wiederholbar; statische Suche bleibt gesperrt (Patch 6) | festgelegt | Nutzer (Auftrag .287, GPT-Gegenreview GPT-U26-06 statt Claude-Vorschlag S2, 07.12.2026; GPT-Restreview GPT-287-02/03) | gilt |
+| [ENT-409](ideenregister/REGISTER.md#ent-409) | Neue Architektur: Engine für Mechanik, Narrator für Szenen; Weltgedächtnis und fehlertoleranter Spielfluss | festgelegt | Nutzer (Architekturdiskussion und ausdrückliche Dokumentationsentscheidung, 08.12.2026) | gilt |
+| [ENT-410](ideenregister/REGISTER.md#ent-410) | Dauerhafte Orte und etablierte NPCs; gewöhnliche lokale Standpunkte bleiben Narration | festgelegt | Nutzer (Konkretisierung des Weltgedächtnisses und gewöhnlicher Jagd, 08.12.2026) | gilt |
 
 ## Historische Quellen
 

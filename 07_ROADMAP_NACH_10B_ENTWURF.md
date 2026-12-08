@@ -4,7 +4,9 @@
 
 | Richtung | Entscheidung erst nach / Restvorrat |
 |---|---|
-| Spielkontinuität | Persönlicher Test User26; E4b erst nach eigenem Gate. Keine neue Bewegungsforschung ohne neuen belegten Bedarf. WELT-09, ENT-402–405. |
+| **Aktueller Schwerpunkt: neue Architektur und Weltgedächtnis** | ENT-409/410: mechanische Engine, freie Szenen des Narrators, dauerhaft wiederbesuchbare Orte und etablierte NPCs, keine gewöhnliche Micro-Geografie; robuste Fortsetzung statt weiterer allgemeiner Reisepatches. [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · [Fachplanung](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md). Umsetzung erst nach Freigabe. |
+| Größerer Weltbestand | Feste Makrowelt, dynamische Ergänzungen oder Hybrid prüfen; Umfang nicht entschieden. Relevanzbasierter Abruf vorhandener Orts-/NPC-Daten, WELT-13/23/25/28, NPC-02. Kein Contentauftrag. |
+| Spielkontinuität | Letzter persönlicher Test User26 archiviert; E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
 | E-Spielgefühl und Wirtschaft | Natürliche Spieltests und E-Erfahrung; E2 obere F-Dungeons, E-Kalibrierung, Klassen/Ausrüstung/Wirtschaft. PROG-01/02, HANDEL-*. [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md). |
 | D–S | E-Erfahrung, gesonderte Rangfreigabe, qualitative Rang- und Fähigkeitsentwicklung (Forschung J). D+ nicht freigegeben. |
 | Abenteuerfamilien und Entdeckungen | Ankerkern/D1a Besitzstand; D1b–D3, Schutz/Rettung, Lieferung/Eskorte und weitere G-/I-Pakete nur gesondert. QUEST-*, WELT-*, PLAN-*. |

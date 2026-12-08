@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-07",
+  "stand": "2026-12-08",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -25618,6 +25618,78 @@
     [
      "Abnahme .287 §17 (GPT-287-02/03)",
      "recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md#17-gpt-restkorrekturen-gpt-287-0104"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-409",
+   "titel": "Neue Architektur: Engine für Mechanik, Narrator für Szenen; Weltgedächtnis und fehlertoleranter Spielfluss",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Architekturdiskussion und ausdrückliche Dokumentationsentscheidung, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Verbindliche Entwicklungsrichtung, noch nicht implementiert: Engine besitzt Rechenmechanik, Regeln, geschützte Spielerentscheidungen und dauerhafte mechanische Folgen (Zeit, Kampf, Ressourcen, Geld, Besitz, XP, Progression, Queststatus, relevante Dungeon-/Zugangsregeln). Narrator gestaltet die Details und gewöhnlichen Weltfolgen, Szenen, Begegnungen und NPC-Initiative frei; die Engine übernimmt plausible Narration als Weltgedächtnis, speichert und ruft relevante Identitäten und Tatsachen wieder ab. Kein Ziel vollständiger narrativer Simulation oder perfekter Rekonstruktion jeder Bewegung. Günstige Spielmodelle, hohe praktische Erfolgsquote, gelegentliche zusätzliche Nachricht oder Reswipe akzeptabel; wiederkehrende Blockadeketten und produktbedingte Kampagnenabbrüche sind nicht akzeptabel. Technische Umsetzung, Modellvertrag, Wiederherstellung und Abnahmeschwellen bleiben zu planen. A0 .287 unverändert, K0–K3/B3 Forschungsreferenzen, keine Gesamtübernahme oder Implementierungsfreigabe. Frühere technische Reise- und Belegregeln gelten für den vorhandenen Build, sind für die neue Architektur nicht unverändert vorgeschrieben.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Entwicklungsrichtung, nicht Produktstand)",
+   "reaktivierung": "",
+   "siehe": [
+    "PLAN-06",
+    "WELT-09",
+    "NPC-02",
+    "ENT-410",
+    "ENT-402",
+    "ENT-403",
+    "ENT-404",
+    "ENT-405",
+    "ENT-407",
+    "ENT-408"
+   ],
+   "belege": [
+    [
+     "Kanon – neue Architekturrichtung",
+     "02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis"
+    ],
+    [
+     "Architekturuntersuchung Claude (Planungsgrundlage, technische Vorschläge nicht beschlossen)",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md"
+    ],
+    [
+     "Konsolidierungsbericht und unabhängige Gegenreviews",
+     "recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-410",
+   "titel": "Dauerhafte Orte und etablierte NPCs; gewöhnliche lokale Standpunkte bleiben Narration",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Konkretisierung des Weltgedächtnisses und gewöhnlicher Jagd, 08.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Wiedererkennbare Welt: relevante feste oder vom Narrator eingeführte Orte dauerhaft speichern, erneut auffindbar machen und bei Rückkehr mit den etablierten NPCs, ihrer Identität, Zugehörigkeit, Eigenschaften und relevanten Erinnerungen in den Kontext holen. Zugehörigkeit ist keine garantierte aktuelle Anwesenheit; NPC-Autonomie bleibt. Gewöhnliche Unterräume, Tische, Tresen, Wegbiegungen, Felsen, Lichtungen und Tierbauten benötigen grundsätzlich keine eigene mechanische Orts-ID, Elternbeziehung oder Ankunftsbuchung. Bei lokaler Jagd ist unerheblich, ob sie am Weg oder am Bau stattfindet; vergangene Zeit und tatsächliche mechanische Folgen bleiben gebucht. Benannte wiederbesuchbare Orte und wirklich relevante Ausnahmen (z. B. Dungeons, mechanisch wirksame Hindernisse) behalten ihre Funktion. Ziel ist Rückbau statt immer neuer Micro-Ort-Validatoren. Größerer fest definierter Weltbestand oder Hybrid mit dynamischen Ergänzungen ist zu untersuchen; Umfang, Geografie-/Populationsmodell, Kontextbudget und Implementierung sind nicht entschieden. Weltbestand, Spielerwissen, Modellkontext und Erreichbarkeit weiterhin sinnvoll trennen; relevante Informationen selektiv bereitstellen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "08.12.2026 (Entwicklungsrichtung, nicht Produktstand)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-409",
+    "WELT-09",
+    "WELT-13",
+    "WELT-23",
+    "WELT-25",
+    "WELT-28",
+    "NPC-02",
+    "NPC-03",
+    "ENT-407",
+    "ENT-408"
+   ],
+   "belege": [
+    [
+     "Kanon – neue Architekturrichtung",
+     "02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis"
+    ],
+    [
+     "Architekturuntersuchung Claude",
+     "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md"
     ]
    ]
   }

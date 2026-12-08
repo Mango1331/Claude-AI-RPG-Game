@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle Phase:** .287 mit GPT-Restkorrekturen GPT-287-01–04 technisch abgenommen (Produkt [`b4abc8ab`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/b4abc8abb76923c8e0ed48a9bd0db388770a26eb), Abschlusscommit [`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c)), abschließender gezielter GPT-Restreview ausstehend, keine persönliche Spielfreigabe. [Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md). Letzter archivierter Run: [User26 .286](testrun_10b/user-20261207-020724-286/README.md) auf `bcfd7a58`.
+**Aktuelle Phase (08.12.2026):** Neuorientierung beschlossen: **Engine = Mechanik und dauerhaftes Weltgedächtnis; Narrator = freie Szenen und erzählerische Details.** Keine kleinteilige Verwaltung gewöhnlicher Unterorte. [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · [Fachplanung](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md). Reguläre .287 `851f6278` technisch abgenommen und GPT-seitig für einen möglichen nächsten Test bewertet, keine ausdrücklich belegte persönliche Spielfreigabe. K0–K3/B3 abgeschlossene Experimente, keine Produktübernahme. Letzter archivierter persönlicher Run: [User26 .286](testrun_10b/user-20261207-020724-286/README.md).
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
@@ -48,7 +48,7 @@ Keine allgemeine Neuinventur von Kanon, Ideen, Altberichten oder Code.
 
 4. Unsere Zusammenarbeit und Arbeitsregeln
 
-Avereth ist ein frei spielbares Progression-Fantasy-RPG als SillyTavern-Erweiterung. Die Engine besitzt die mechanische Autorität und einen deterministischen Event-/Fold-Zustand. Planner interpretiert Handlungen, Narrator erzählt, Extractor erfasst zulässige Weltfolgen. UI ergänzt freie Texteingaben, ersetzt sie nicht.
+Avereth ist ein frei spielbares Progression-Fantasy-RPG als SillyTavern-Erweiterung. Für die beschlossene neue Entwicklungsrichtung lies zuerst 02_DESIGN_KANON.md, Abschnitt „Neue Architekturrichtung – Mechanik und Weltgedächtnis“ (ENT-409/410). Die Engine besitzt Rechenmechanik, geschützte Folgen und dauerhaften Event-/Fold-Zustand; der Narrator gestaltet gewöhnliche Szenen und Details frei. Die Engine speichert wiederbesuchbare Orte, etablierte NPCs und relevante Weltfolgen und ruft sie bei Bedarf wieder ab. Gewöhnliche lokale Standpunkte brauchen keine eigene mechanische Orts-ID. Die technische Umsetzung ist noch zu planen, nicht mit dem vorhandenen .287-Code gleichzusetzen. UI ergänzt freie Texteingaben, ersetzt sie nicht.
 
 Ich entscheide über Spielgefühl, Prioritäten, Kanon, Budget und Freigaben. Du bist mein unabhängiger GPT-Fach-, Code- und Run-Gegenprüfer und Diskussionspartner für Spielgestaltung und Architektur. Claude und Codex übernehmen ausdrücklich beauftragte Analysen, Fachpläne, Implementierungen und technische Gegenprüfungen. Widerspreche ihren Aussagen bei Gegenbelegen; unterscheide eigene statische Prüfung, selbst ausgeführte Tests und nur berichtete Ergebnisse.
 

@@ -2,15 +2,15 @@
 
 Aktuelle Quellen zuerst. Dieser Index enthält keine zweite Aufgabenliste. Abgeschlossene Etappen und überholte Planfassungen sind im [Forschungsarchiv](archiv/README.md) bzw. [Fachplanarchiv](../patch_plans_10b/README.md) erschlossen; Originale bleiben für Registerbelege, Links und Reproduktion am bisherigen Pfad. Aktueller Stand in [03](../03_AKTUELLER_PROJEKTSTAND.md).
 
-## Aktuelle Testvorbereitung
+## Aktuelle Architekturplanung und letzte Teststände
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| Architekturvereinfachung · ergebnisoffene Untersuchung nach K0–K3: geschützter Kern, offene Welt, Vorabbuchung, Materialisieren bei Bedarf; Empfehlung mit Plan und Endbedingung, keine Implementierung | [Bericht und Entscheidungsvorlage](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md) |
+| **Architekturvereinfachung und Weltgedächtnis · 08.12.2026**: Nutzerentscheidung ENT-409/410, erste Untersuchung abgeschlossen, Vertiefung und Umsetzung offen | [Verbindliche Entwicklungsrichtung](../02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · [Claude-Bericht und Entscheidungsvorlage](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md) |
 | .287 · Reguläre Architektur konsolidiert (K0); Claude-Fortsetzung K1–K3 technisch abgenommen, natürlicher Vergleich mit 22 Läufen abgeschlossen, keine Übernahme | [Konsolidierungsbericht](AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) · [Gesicherter Stand und Übergabe](../testrun_10b/openrouter-20261207-codex-konsolidierung/auswertung/abschluss/UEBERGABE.md) · [Claude-Fortsetzung K1–K3](AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md#claude-fortsetzung-k1k3-technische-abnahme-und-natürlicher-abschlussvergleich) · [Originale K1–K3](../testrun_10b/openrouter-20261207-claude-k1-abschluss/README.md) |
 | .287 · Natürlicher OpenRouter-Vergleich mit experimentellen Korrekturen an A und B, Originalreplays und Kosten | [Architekturvergleich und Entscheidung](AVERETH_CODEX_AB_ARCHITEKTURVERGLEICH.md) · [Originalkampagnen und Auswertung](../testrun_10b/openrouter-20261207-codex-ab-architektur/README.md) |
 | .287 · Entwicklung und technische Abnahme des Experimentbranches vor dem natürlichen Vergleich | [Entwicklungs- und Abnahmebericht](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS.md) · [Daten und Reproduktion](AVERETH_REISE_SZENE_CODEX_EXPERIMENT_ABSCHLUSS/README.md) |
-| .287 · User26-Korrekturen: Gildenbrett, lokale Szene, Jagdsuche; GPT-Restkorrekturen GPT-287-01–04 (§17); technisch abgenommen, GPT-Restreview ausstehend | [Umsetzung, Abnahme und Installation](AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) |
+| .287 · User26-Korrekturen: Gildenbrett, lokale Szene, Jagdsuche; GPT-Restkorrekturen GPT-287-01–04 (§17); technisch abgenommen, GPT-Restreview in der Zusammenarbeit abgeschlossen, keine persönliche Freigabe | [Umsetzung, Abnahme und Installation](AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) |
 | .286 · Abschluss der Reisekonsolidierung; GPT-GO User26 auf `bcfd7a58` | [Umsetzung, Abnahme, GPT-Gegenreviews und Installation](AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md) |
 | Lorebook v0.15 · Endkandidat auf `experiment/211…` `d847e975` nach GPT-Gegenreview, nicht installiert (erst nach User26 und abschließendem GPT-Gegenreview) | [Abschlussbericht Weltlore v0.15](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06.md) (§11 Endfassung) · [Belege](AVERETH_LOREBOOK_V015_ABSCHLUSSBERICHT_2026-12-06/README.md) |
 | Persönliche Spielbeobachtung | [Letzter Originalrun User26](../testrun_10b/user-20261207-020724-286/README.md) · [Runindex](../testrun_10b/README.md) |

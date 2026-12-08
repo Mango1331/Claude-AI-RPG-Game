@@ -18,6 +18,8 @@ Keine neuen aktiven Entwicklungsbranches. Die nach der Bereinigung ausdrücklich
 |---|---|
 | `experiment/285c-open-arrival` | historischer C-Pilot `a22d03a5`; nicht weiterentwickeln |
 | `experiment/abc2-reise` | ABC2/OPT, letzter Experimentcommit `337acff1`; nicht als Produktdownload verwenden |
+| `experiment/287-codex-step-bound-world-effects` | B3 `e4215721`, abgeschlossener Vergleich, nicht weiterentwickeln ohne Auftrag |
+| `experiment/287-codex-ab-control-optimisation` | K0–K3, Abschluss K3 `ac67d8aa`, technisch geprüft, keine Gesamtübernahme. [Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | `claude/ecstatic-tesla-y7f14h` | vorhandener Claude-Arbeits-/Dokumentationsbranch, beim Abgleich auf `383a19d4` (damaliger main); kein Produktbranch |
 
 Diese Dokumentationspflege löscht, bewegt oder erzeugt keine weiteren Branches oder Tags. Künftige Löschungen ausschließlich nach gesondertem Auftrag, geprüfter Sicherung und SHA-gebundener Löschung.

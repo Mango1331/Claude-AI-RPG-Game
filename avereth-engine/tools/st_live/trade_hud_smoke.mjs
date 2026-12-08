@@ -4,20 +4,28 @@ import {gunzipSync} from 'node:zlib';
 import {watchInput,inputTiming} from './safe_input_timing.mjs';
 
 const f = JSON.parse(gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user08_205_trade.json.gz',import.meta.url))));
-const bid = 'offer.t60.3', seller = 'npc.npchide_buyer', fixed = 'offer.smoke.fixed';
+const bid = 'offer.t60.3', seller = 'npc.npchide_buyer', fixed = 'offer.smoke.fixed', service = 'offer.smoke.service';
 export const tradeTurns = [
     {key:'hud207sale',player:'I sell 3 × F-Rank Risen Bones Bone',reply:f.reply,answer:f.report},
     {key:'hud207ask',player:'Who buys Skill Stones nearby?',reply:'The buyer studies the materials. She has not paid Alaric, and he keeps hold of the Skill Stone.',answer:{expected:{1:{sold:false,price_gold:null},2:{sold:false,price_gold:null}},deltas:[]}},
     {key:'hud207buy',player:'I buy 2 × Rations, 3 × Bandages',reply:'The merchant counts the rations and bandages into Alaric’s bag and receives the agreed payment.'},
+    {key:'arch1service',player:'I buy 1 × guiding him to the north gate',reply:'The buyer pockets the fee and sets off through the market with Alaric, toward the north gate.'},
 ];
 import {openPane} from './hub_helpers.mjs';
-export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out}) {
-    const checks={},timings=[];
+export async function tradeHudSmoke(args) {
+    const checks={};
+    try { return await tradeHudChecks(args,checks); }
+    catch (e) { console.log('[trade_hud] checks before the failure: '+JSON.stringify(checks)); throw e; }
+}
+async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks) {
+    const timings=[];
     const panel=page.locator('#avereth-trade'),source=panel.getByRole('combobox',{name:'Waren und Gebote'});
     const seed=async(length=f.chat.length, campaign=f.chat)=>{
         const chat=structuredClone(campaign.slice(0,length)),m=chat.at(-1);
         if(campaign===f.chat && length===f.chat.length) m.extra.avereth.events.push({t:'offer.created',d:{offer:{id:fixed,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
             {id:'ration',kind:'goods',what:'Rations',qty:5,price_gold:15},{id:'bandage',kind:'goods',what:'Bandages',qty:5,price_gold:25},
+        ]}}},{t:'offer.created',d:{offer:{id:service,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
+            {id:'guide',kind:'service',service:'other',what:'guiding him to the north gate',qty:1,price_gold:5,terms:'firm'},
         ]}}});
         await page.evaluate(async msgs=>{
             const c=SillyTavern.getContext();
@@ -46,6 +54,19 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         timings.push({roles,timing,reloaded:JSON.stringify(before)===JSON.stringify(after)});
         return {s:after,roles};
     }
+    // Arch P1D (Fachplan §13.2.3, GPT-W-01/02): a paid service is a row of the one offer system; the click (a double click
+    // too) books it once in the engine, grants the service and leaves the delivery (the walk itself) to the story. First,
+    // on its own seed, so a later step cannot hide it (the run log carries the checks of a failed run)
+    await seed();
+    const hired=await world();
+    await source.selectOption(service);
+    checks.serviceRow=await panel.locator('[data-row="guide"]').count()===1;
+    await panel.locator('[data-row="guide"]').fill('1');
+    const guided=await turn(panel.getByRole('button',{name:'Kaufen · 5 gold',exact:true}),true);
+    checks.serviceOnce=guided.roles.join(',')==='narrator,extract' && guided.s.coin===hired.coin-5
+        && guided.s.events.filter(e=>e.t==='transaction.completed').length===1
+        && guided.s.events.filter(e=>e.t==='service.granted').map(e=>e.d.service).join(',')==='other'
+        && guided.s.offers[service].status==='accepted' && guided.s.clock===hired.clock;
     await seed();
     const start=await world(),n=calls.length;
     await source.selectOption(fixed);
@@ -84,6 +105,9 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     checks.freeDraft=freeText.includes('21 gold') && freeText.endsWith('Only if the bandages are clean.') && calls.length===n;
     await page.fill('#send_textarea','');
     const bought=await turn(buy,true);
+    checks.onePurchase=bought.roles.join(',')==='narrator,extract' && bought.s.coin===99
+        && bought.s.events.filter(e=>e.t==='transaction.completed').length===1 && bought.s.offers[fixed].status==='accepted'
+        && ['Rations','Bandages'].every((name,i)=>Object.values(bought.s.objects).some(o=>o.name===name && o.holder?.entity==='pc' && o.qty===i+2));
     const sheet = page.locator('#chat details.avereth-hud, #chat details.custom-avereth-hud');
     checks.persistedSkillOverview = (await sheet.allTextContents()).some(text =>
         /P[1-5] \(\d+\/\d+ PP\).*Rank F.*Raw Power/.test(text));
@@ -123,9 +147,6 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         && calls.length===readCount && JSON.stringify(await world())===JSON.stringify(bought.s);
     await page.fill('#send_textarea','');
     await page.locator('#rank263-clarification').evaluate(el=>el.remove());
-    checks.onePurchase=bought.roles.join(',')==='narrator,extract' && bought.s.coin===99
-        && bought.s.events.filter(e=>e.t==='transaction.completed').length===1 && bought.s.offers[fixed].status==='accepted'
-        && ['Rations','Bandages'].every((name,i)=>Object.values(bought.s.objects).some(o=>o.name===name && o.holder?.entity==='pc' && o.qty===i+2));
     await seed();await source.selectOption('inventory');
     const lot=start.offers[bid].lines;
     await panel.locator('[data-row="'+lot[0].object+'"]').fill('2');
@@ -141,7 +162,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         && sold.s.events.filter(e=>e.t==='object.moved').length===5 && sold.s.offers[bid].status==='accepted'
         && Object.values(sold.s.objects).some(o=>/skill stone/i.test(o.name) && o.holder?.entity==='pc');
     checks.savedAndReloaded=timings.every(t=>t.timing.verified && t.reloaded)
-        && [asked,bought,sold].every(t=>t.s.errors.length===0 && t.s.applied==='applied');
+        && [asked,bought,sold,guided].every(t=>t.s.errors.length===0 && t.s.applied==='applied');
     const afterTrade=calls.length;
     await seed(13);
     const primers=panel.locator('input[data-row]');

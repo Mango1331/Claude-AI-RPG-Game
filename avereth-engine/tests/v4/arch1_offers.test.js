@@ -6,7 +6,8 @@
 //   (2) Kreative Ware: frei erzählt, einmal gespeichert, gekauft zum gespeicherten Preis; Werte unabhängig vom Preis
 //       (GPT-W-01).
 //   (3) HUD und Freitext buchen dasselbe; (4) Kombination und Mengen; (5) Feilschen; (6) Preisgrenze und Guthaben;
-//   (7) Dienste im selben HUD, Zahlung getrennt von der Erbringung; (8) keine Doppelzahlung; (9) Fold.
+//   (7) Dienste im selben HUD, Zahlung getrennt von der Erbringung; (8) keine Doppelzahlung; (9) Fold;
+//   (10) Werte bei Rabatt, Wiederverkauf und Geschenk unverändert (GPT-W-01, Abnahme §13.2.3).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -181,4 +182,32 @@ test('(9) Fold: Angebot, Teilkauf und Leistung stehen nach erneutem Anwenden der
     for (const e of r.events) applyEvent(again, e);
     for (const k of ['offers', 'services', 'objects']) assert.deepEqual(again[k], r.state[k], k);
     assert.equal(again.entities.pc.sheet.gold, r.state.entities.pc.sheet.gold);
+});
+
+test('(10) Werte bleiben bei Rabatt, Wiederverkauf und Geschenk (GPT-W-01)', () => {
+    const bought = (l, price, quote) => {
+        const w = offered([{ ...l, price_gold: price, said: `${price} gold`, pricing: { basis: 'total', quote: `${price} gold` } }], `Tam sets it down. "${price} gold."`, 2000);
+        const before = new Set(Object.keys(w.state.objects));
+        const r = accept(w.state, tamOffer(w.state), quote);
+        const [o] = Object.values(r.state.objects).filter((x) => !before.has(x.id));
+        assert.ok(o && o.holder?.entity === 'pc' && o.profile, quote);
+        return { s: r.state, o };
+    };
+    const tonic = L('bitter herbal tonic', 0, '', 1, { effect: 'heal' });
+    const cheap = bought(tonic, 9, 'I buy the tonic.'), dear = bought(tonic, 900, 'I buy the tonic.');
+    assert.deepEqual(cheap.o.profile, dear.o.profile, 'a bargain lowers no value, a dear price adds none');
+    // resale far above what it cost: the sale moves the thing with its values
+    const s = next(clone(cheap.s));
+    applyEvent(s, { t: 'offer.created', d: { offer: { id: 'offer.arch1.bid', seller: TAM, at: s.scene.at, status: 'open', canon: false, bid: true, turn: s.turn, price_gold: 300, terms: 'firm',
+        lines: [{ id: 'l1', what: cheap.o.name, kind: 'goods', object: cheap.o.id, qty: 1, price_gold: 300 }] } } });
+    const sold = turn(s, 'Deal, the tonic is yours.', [{ seq: 1, type: 'offer.accept', offer: 'offer.arch1.bid', lines: ['l1'], qty: null, quote: 'Deal, the tonic is yours.' }]);
+    assert.deepEqual(paid(sold), [300]);
+    assert.equal(sold.state.objects[cheap.o.id].holder.entity, TAM);
+    assert.deepEqual(sold.state.objects[cheap.o.id].profile, dear.o.profile);
+    // a gift: the knife keeps its engine profile in the new hands
+    const knife = bought(L('star-iron hunting knife', 0, '', 1, { equipment: true, base: 'dagger', quality: 'fine' }), 9, 'I buy the knife.');
+    const given = turn(next(clone(knife.s)), 'I give Tam the knife as a gift.', [{ seq: 1, type: 'give', object: knife.o.id, to: TAM, quote: 'I give Tam the knife as a gift.' }]);
+    assert.deepEqual([status(given), paid(given)], [['resolved'], []]);
+    assert.equal(given.state.objects[knife.o.id].holder.entity, TAM);
+    assert.deepEqual(given.state.objects[knife.o.id].profile, knife.o.profile);
 });

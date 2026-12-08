@@ -139,7 +139,7 @@ function rulesetTwoSheet(template, overrides, content) {
     const skills = {};
     if (cls) skills[cls.basic_attack] = { prof: 1, pp: 0 };
     for (const sid of starters) skills[sid] = { prof: 1, pp: 0 };
-    const sheet = { level, class: cls ? cls.id : null, training: trained ? 'trained' : 'untrained', stats, skills, equipment, inventory: { ...(template.inventory || {}) }, coin_cp: 0, xp: 0, free_points: 0 };
+    const sheet = { level, class: cls ? cls.id : null, training: trained ? 'trained' : 'untrained', stats, skills, equipment, inventory: { ...(template.inventory || {}) }, gold: 0, xp: 0, free_points: 0 };
     const dv = deriveCharacter(sheet, content);
     sheet.hp = dv.maxHp; sheet.mp = dv.maxMp; sheet.sta = dv.maxSta;
     sheet.template = template.id;
@@ -179,7 +179,7 @@ export function humanSheet(template, overrides, content) {
     const basicId = (classFamily === family || (family === 'melee' && classFamily === 'heavy_melee')) ? classBasic.id : familyBasicId;
     const skills = { [basicId]: { prof: 1, pp: 0 } };
     for (const sid of template.skills || []) if (content.skills.has(sid)) skills[sid] = { prof: 1, pp: 0 };
-    const sheet = { level, class: cls.id, stats, skills, equipment, inventory: {}, coin_cp: 0, xp: 0, free_points: 0 };
+    const sheet = { level, class: cls.id, stats, skills, equipment, inventory: {}, gold: 0, xp: 0, free_points: 0 };
     const dv = deriveCharacter(sheet, content);
     sheet.hp = dv.maxHp; sheet.mp = dv.maxMp; sheet.sta = dv.maxSta;
     sheet.template = template.id;

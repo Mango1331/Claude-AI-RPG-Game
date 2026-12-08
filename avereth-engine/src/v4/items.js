@@ -171,8 +171,8 @@ export function offerCard(state, content, offer) {
         const compare = p?.kind === 'gear' ? equipmentComparison(state, content, p) : '';
         const info = gearText(p) || sourceText(p) || (p?.kind === 'restore' ? `${p.amount} ${p.resource.toUpperCase()}` : 'ordinary merchandise');
         // Build .142: a price that does not bind is shown as information, not as something to buy
-        if ((l.terms ?? 'firm') !== 'firm') return clean(`NOT BINDING — ${seller}: ${l.what} · ${Number.isInteger(l.price_cp) ? `${l.qty ?? 1} for ${l.price_cp} cp` : 'no confirmed price'} · ${l.terms === 'conditional' ? `conditional${l.condition ? `: ${l.condition}` : ''}` : 'price not confirmed'} · cannot be bought yet`);
-        return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_cp} cp${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_cp && p.value_cp * (l.qty ?? 1) !== l.price_cp ? ` · value guide ~${p.value_cp} cp each (not the asking price)` : ''}`);
+        if ((l.terms ?? 'firm') !== 'firm') return clean(`NOT BINDING — ${seller}: ${l.what} · ${Number.isInteger(l.price_gold) ? `${l.qty ?? 1} for ${l.price_gold} gold` : 'no confirmed price'} · ${l.terms === 'conditional' ? `conditional${l.condition ? `: ${l.condition}` : ''}` : 'price not confirmed'} · cannot be bought yet`);
+        return clean(`SHOP — ${seller}: ${l.what} · ${l.qty ?? 1} for ${l.price_gold} gold${l.kind === 'service' ? ` · ${l.service || 'service'}` : ` · ${info}`}${compare ? ` · vs ${compare}` : ''}${p?.value_gold && p.value_gold * (l.qty ?? 1) !== l.price_gold ? ` · value guide ~${p.value_gold} gold each (not the asking price)` : ''}`);
     });
 }
 
@@ -186,7 +186,7 @@ export function gearMarketText(content, balance = false, audience = 'narrator') 
     const marketRank = content.gear.instances.market_rank;
     const staff = ['common', 'fine', 'superior', 'exceptional'].map(q => `${q} ${itemProfile(content, { name: `${q} ${marketRank}-Rank staff`, balance })?.matk ?? '?'}`).join(', ');
     const mixed = 'Specialists and connected suppliers may actually stock E equipment alongside F. Establish their wares and access from the place, trade and history. Wealth, occupation or PC level alone establish no equipment rank. State an E article’s rank in its offer. E weapon guides by quality, crude through exceptional: ' +
-        tiersForRank(content, 'E').join('/') + ' cp. E manuals ~240 cp; rare Skill Stones ~800 cp or more; stock is individual.';
+        tiersForRank(content, 'E').join('/') + ' gold. E manuals ~240 gold; rare Skill Stones ~800 gold or more; stock is individual.';
     const categories = `${kinds.map(k => `${k.words.slice(0, 2).join('/')} (${k.slot})`).join('; ')}`;
     const bases = gearBases(content).map(({ id, name }) =>
         audience === 'catalog' && id === name ? id : `${id}=${name}`
@@ -202,7 +202,7 @@ export function gearMarketText(content, balance = false, audience = 'narrator') 
         if (!prices.has(schedule)) prices.set(schedule, []);
         prices.get(schedule).push(id);
     }
-    const retail = `Regular ${marketRank} retail (cp per unit in quality order ${quality}): ${[...prices].map(([schedule,bases]) => `${bases.join(', ')} ${schedule}`).join('; ')}. Use these prices for new regular stock and the recorded price for existing offers.`;
+    const retail = `Regular ${marketRank} retail (gold per unit in quality order ${quality}): ${[...prices].map(([schedule,bases]) => `${bases.join(', ')} ${schedule}`).join('; ')}. Use these prices for new regular stock and the recorded price for existing offers.`;
     return `GEAR MARKET — Mechanical equipment uses only these supported categories: ${categories}. Every regular ${marketRank} equipment offer needs base and quality; names are appearance only. BASES: ${bases}. QUALITY: ${quality}. One base per line; packages need separate lines. Only the engine fixes its values. No extra head, leg, hand or jewelry slots or bonuses. Separate armor parts are not whole armor. Ordinary tools, clothes and decoration remain available, explicitly without combat stats. ${marketRank} weapon/focus values by actual quality: ${staff}; starter staff MATK 10. For requested upgrades, a suitable specialist may offer genuinely finer/superior/exceptional supported ware; do not keep offering common gear under expensive material names. If no upgrade is available, say so. Copper/silver cores and higher prices alone grant no stats. ${retail} Keep the named quality and price stable; armour/offhand, consumables and supported Skill manuals are other voluntary improvements. ${mixed}`;
 }
 
@@ -247,7 +247,7 @@ export function skillSource(content, { name, kind = 'item', teaches = null, bala
     // only tags and aspects the technique supports; an unsupported one is not taken (nor replaced)
     const tags = fn ? [...new Set((Array.isArray(teaches.tags) ? teaches.tags : []).filter((t) => !composeTags(content, fn, [t]).error))].slice(0, 2) : [];
     const aspects = [...new Set((Array.isArray(teaches.aspects) ? teaches.aspects : []).filter((a) => !composeAspects(content, [a]).error))].slice(0, 2);
-    return { kind: 'skill_source', source: teaches.source, title: teaches.source === 'stone' ? 'Skill Stone' : 'manual', rank: rankInName(name) || 'F', fn, tags, aspects, value_cp: (r.rank_values?.[rankInName(name)] || r.value_cp)?.[teaches.source] ?? 0 };
+    return { kind: 'skill_source', source: teaches.source, title: teaches.source === 'stone' ? 'Skill Stone' : 'manual', rank: rankInName(name) || 'F', fn, tags, aspects, value_gold: (r.rank_values?.[rankInName(name)] || r.value_gold)?.[teaches.source] ?? 0 };
 }
 
 /**
@@ -287,7 +287,7 @@ export function itemProfile(content, { name, kind = 'item', effect = null, teach
             amount: Math.max(1, Math.round(fx.restore.amount * q.power * rankFactor(content, r) / rankFactor(content, fx.rank || 'F'))),
             uses: fx.uses ?? 1, ...(fx.requires_rank ? { requires_rank: fx.requires_rank } : {}),
         };
-        return { ...p, value_cp: valueOf(content, p) };
+        return { ...p, value_gold: valueOf(content, p) };
     }
     if (fx?.attack) {
         const r = rank || fx.rank || 'F';
@@ -298,7 +298,7 @@ export function itemProfile(content, { name, kind = 'item', effect = null, teach
             area: (fx.effects || []).find((e) => e.kind === 'area') ? { shape: fx.effects.find((e) => e.kind === 'area').shape, size: fx.effects.find((e) => e.kind === 'area').size || null } : null,
             uses: fx.uses ?? 1, ...(fx.requires_rank ? { requires_rank: fx.requires_rank } : {}),
         };
-        return { ...p, value_cp: valueOf(content, p) };
+        return { ...p, value_gold: valueOf(content, p) };
     }
     const tpl = templateProfile(content, gearOf(content, name)?.id);
     if (tpl) return tpl;
@@ -323,7 +323,7 @@ export function itemProfile(content, { name, kind = 'item', effect = null, teach
     if (r === 'F' && g.id === 'shield' && q.tier === 'fine') vals.def = content.gear.instances.f_shield_fine_def ?? vals.def;
     const family = g.family === 'by_words' ? weaponFamily(content, name) || 'melee' : g.family;
     const p = { kind: 'gear', base: g.id, title: null, rank: r, quality: q.tier, ...(balance && r === 'F' && g.slot === 'weapon' ? { balance: 114 } : {}), slot: g.slot, family, atk: vals.atk || 0, matk: vals.matk || 0, def: vals.def || 0, mdef: vals.mdef || 0 };
-    return { ...p, value_cp: valueOf(content, p) };
+    return { ...p, value_gold: valueOf(content, p) };
 }
 
 /**
@@ -335,9 +335,9 @@ export function valueOf(content, p) {
         return gearRetailPrice(content, p);
     const v = content.gear?.instances?.value || {};
     const f = rankFactor(content, p.rank) ** 2;
-    if (p.kind === 'attack') return Math.max(1, Math.round(p.power * (v.attack_cp_per_power ?? 0.6) * (p.area ? v.area_factor ?? 1.5 : 1) * (p.uses ?? 1) * f / rankFactor(content, p.rank)));
-    if (p.kind === 'restore') return Math.max(1, Math.round(p.amount * (v.restore_cp_per_point?.[p.resource] ?? 0.8) * (p.uses ?? 1) * f / rankFactor(content, p.rank)));
-    if (p.kind === 'gear') return Math.max(1, Math.round(((p.atk || 0) + (p.matk || 0) + (p.def || 0) + (p.mdef || 0)) * (v.gear_cp_per_point ?? 8) * (p.balance === 114 && p.rank === 'F' && p.slot === 'weapon' ? (v.gear_quality_factor?.[p.quality] ?? 1) : 1) * f / rankFactor(content, p.rank)));
+    if (p.kind === 'attack') return Math.max(1, Math.round(p.power * (v.attack_gold_per_power ?? 0.6) * (p.area ? v.area_factor ?? 1.5 : 1) * (p.uses ?? 1) * f / rankFactor(content, p.rank)));
+    if (p.kind === 'restore') return Math.max(1, Math.round(p.amount * (v.restore_gold_per_point?.[p.resource] ?? 0.8) * (p.uses ?? 1) * f / rankFactor(content, p.rank)));
+    if (p.kind === 'gear') return Math.max(1, Math.round(((p.atk || 0) + (p.matk || 0) + (p.def || 0) + (p.mdef || 0)) * (v.gear_gold_per_point ?? 8) * (p.balance === 114 && p.rank === 'F' && p.slot === 'weapon' ? (v.gear_quality_factor?.[p.quality] ?? 1) : 1) * f / rankFactor(content, p.rank)));
     return null;
 }
 
@@ -349,24 +349,24 @@ export function gearRetailPrice(content, profile) {
         const listed = pack.weapon_prices?.[profile.rank]?.[profile.quality];
         if (listed != null) return listed;
         if (profile.rank === 'E') {
-            const base = pack.weapon_prices.F[profile.quality] ?? pack.f_weapon_values[profile.quality] * pack.value.gear_cp_per_point;
+            const base = pack.weapon_prices.F[profile.quality] ?? pack.f_weapon_values[profile.quality] * pack.value.gear_gold_per_point;
             return Math.round(base * pack.market_factors.E);
         }
     }
-    return profile.value_cp;
+    return profile.value_gold;
 }
 
 /**
  * The plausibility of a price for a profile: null when it lies within the guideline's span (content gear
  * instances.value.plausible, per unit), else a note for the audit. Merchants differ; nothing is refused for it.
  */
-export function priceAudit(content, p, price_cp, qty = 1) {
-    if (!p?.value_cp || !Number.isInteger(price_cp)) return null;
+export function priceAudit(content, p, price_gold, qty = 1) {
+    if (!p?.value_gold || !Number.isInteger(price_gold)) return null;
     const [lo, hi] = content.gear?.instances?.value?.plausible || [0.5, 2];
-    const each = price_cp / Math.max(1, qty || 1);
-    if (each >= p.value_cp * lo && each <= p.value_cp * hi) return null;
-    if (p.kind === 'skill_source') return `${each} cp for a ${p.rank}-Rank ${p.title} is ${each < p.value_cp * lo ? 'far below' : 'far above'} the guideline of about ${p.value_cp} cp`;
-    return `${each} cp for a ${p.quality} ${p.rank}-Rank ${p.kind === 'attack' ? `${p.title} (power ${p.power})` : p.kind === 'restore' ? `${p.title} (${p.amount} ${p.resource.toUpperCase()})` : `${p.slot} (${['atk', 'matk', 'def', 'mdef'].filter((k) => p[k]).map((k) => `${k.toUpperCase()} ${p[k]}`).join(', ')})`} is ${each < p.value_cp * lo ? 'far below' : 'far above'} the guideline of about ${p.value_cp} cp`;
+    const each = price_gold / Math.max(1, qty || 1);
+    if (each >= p.value_gold * lo && each <= p.value_gold * hi) return null;
+    if (p.kind === 'skill_source') return `${each} gold for a ${p.rank}-Rank ${p.title} is ${each < p.value_gold * lo ? 'far below' : 'far above'} the guideline of about ${p.value_gold} gold`;
+    return `${each} gold for a ${p.quality} ${p.rank}-Rank ${p.kind === 'attack' ? `${p.title} (power ${p.power})` : p.kind === 'restore' ? `${p.title} (${p.amount} ${p.resource.toUpperCase()})` : `${p.slot} (${['atk', 'matk', 'def', 'mdef'].filter((k) => p[k]).map((k) => `${k.toUpperCase()} ${p[k]}`).join(', ')})`} is ${each < p.value_gold * lo ? 'far below' : 'far above'} the guideline of about ${p.value_gold} gold`;
 }
 
 /**
@@ -397,7 +397,7 @@ export function templateProfile(content, id) {
     const tpl = typeof id === 'string' ? content.items.get(id) : null;
     if (!tpl?.slot || NO_PROFILE_SLOTS.includes(tpl.slot)) return null;
     const p = { kind: 'gear', base: tpl.id, title: tpl.name, rank: tpl.rank || 'F', quality: 'common', slot: tpl.slot, family: tpl.family || null, atk: tpl.atk || 0, matk: tpl.matk || 0, def: tpl.def || 0, mdef: tpl.mdef || 0 };
-    return { ...p, value_cp: valueOf(content, p) };
+    return { ...p, value_gold: valueOf(content, p) };
 }
 
 /**
@@ -417,7 +417,7 @@ export function gearProfile(content, thing) {
     const p = { kind: 'gear', base: thing.base ?? null, title: thing.title ?? null, rank: thing.rank || rankInName(thing.name) || 'F', quality: thing.quality || 'common',
         slot: g.slot, family: g.family || (g.slot === 'weapon' ? weaponFamily(content, thing.name) || 'melee' : null),
         atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0, ...(thing.requires_rank ? { requires_rank: thing.requires_rank } : {}) };
-    return { ...p, value_cp: valueOf(content, p) };
+    return { ...p, value_gold: valueOf(content, p) };
 }
 
 /** Profile → the piece worn (sheet.equipment[slot]): its flat values and the whole snapshot. */
@@ -566,7 +566,7 @@ export function openEquipmentStock(s, content, emit) {
             const profile = gearOfferProfile(content, {base, quality});
             const what = gearOfferName(profile);
             emit({ t: 'offer.created', d: { offer: { id: key, seller: id, at: s.scene.at, status: 'open', canon: false, stock: 'f_gear', turn: s.turn,
-                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_cp: gearRetailPrice(content, profile), profile }] } } });
+                lines: [{ id: 'l1', what, base, quality, kind: 'goods', equipment: true, qty: 1, price_gold: gearRetailPrice(content, profile), profile }] } } });
         }
     }
 }

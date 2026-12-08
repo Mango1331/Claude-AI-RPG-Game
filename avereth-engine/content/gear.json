@@ -245,9 +245,9 @@
       "simple_travelers_clothes",
       "small_pouch"
     ],
-    "coin_cp": 50
+    "gold": 50
   },
-  "kits_text": "TRANSMIGRATION STARTER KITS — ONE-TIME CAMPAIGN INITIALIZATION\n\nWhen System Character Creation is completed by selecting one Base Class and exactly 2 Base Skills, the System grants exactly one matching F-rank starter kit.\nThis is a one-time bootstrap benefit, not a repeatable Shop or Skill.\n\nAll listed values are fixed item-instance values.\n\nWARRIOR:\n- Starter Longsword [F]: ATK 6\n- Starter Heavy Armor [F]: DEF 6, MDEF 2\n\nMAGE:\n- Starter Arcane Staff [F]: MATK 6\n- Starter Light Robes [F]: DEF 2, MDEF 3\n\nGUARDIAN:\n- Starter Mace [F]: ATK 5\n- Starter Heavy Armor [F]: DEF 6, MDEF 2\n- Starter Shield [F]: DEF 3, MDEF 2\n\nDUELIST:\n- Starter Rapier [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n\nRANGER:\n- Starter Shortbow [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n- Starter Quiver [unranked]: contains 20 Standard Arrows\n- Standard Arrows are ordinary physical ammunition and grant no bonus damage or other modifier.\n\nROGUE (Patch 9A):\n- Starter Dagger [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n\nA new campaign (Patch 9A) offers Warrior, Mage and Rogue; Guardian, Duelist and Ranger kits stay for the campaigns that started with them.\nA new campaign (4.3.0-c.6.6.53, provisional until balancing) gives a stronger starting weapon: Starter Longsword [F]: ATK 10, Starter Arcane Staff [F]: MATK 10, Starter Dagger [F]: ATK 10; its armor as above.\n\nCOMMON BOOTSTRAP ITEMS:\nBefore Class selection, the player has:\n- Simple Traveler's Clothes [unranked; no combat values]\n- Small Pouch [unranked]\n- 5 Silver\n\nCREATION-COMPLETION EFFECT:\nAfter the Class is chosen and exactly 2 Base Skills from that Class are chosen:\n1. apply the Class's one-time Level-1 Favored-Stat growth if not already applied;\n2. grant/preserve the selected Class's Basic Attack at Proficiency 1, Progress 0, plus the 2 selected Base Skills at Proficiency 1, Progress 0;\n3. materialize and equip the matching starter kit;\n4. preserve Simple Traveler's Clothes as ordinary clothing unless the player later discards/replaces them;\n5. mark the one-time starter kit as claimed.\n\nNo later Class Evolution or Class change grants another starter kit unless an explicit future rule says so.\n",
+  "kits_text": "TRANSMIGRATION STARTER KITS — ONE-TIME CAMPAIGN INITIALIZATION\n\nWhen System Character Creation is completed by selecting one Base Class and exactly 2 Base Skills, the System grants exactly one matching F-rank starter kit.\nThis is a one-time bootstrap benefit, not a repeatable Shop or Skill.\n\nAll listed values are fixed item-instance values.\n\nWARRIOR:\n- Starter Longsword [F]: ATK 6\n- Starter Heavy Armor [F]: DEF 6, MDEF 2\n\nMAGE:\n- Starter Arcane Staff [F]: MATK 6\n- Starter Light Robes [F]: DEF 2, MDEF 3\n\nGUARDIAN:\n- Starter Mace [F]: ATK 5\n- Starter Heavy Armor [F]: DEF 6, MDEF 2\n- Starter Shield [F]: DEF 3, MDEF 2\n\nDUELIST:\n- Starter Rapier [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n\nRANGER:\n- Starter Shortbow [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n- Starter Quiver [unranked]: contains 20 Standard Arrows\n- Standard Arrows are ordinary physical ammunition and grant no bonus damage or other modifier.\n\nROGUE (Patch 9A):\n- Starter Dagger [F]: ATK 6\n- Starter Light Armor [F]: DEF 2, MDEF 3\n\nA new campaign (Patch 9A) offers Warrior, Mage and Rogue; Guardian, Duelist and Ranger kits stay for the campaigns that started with them.\nA new campaign (4.3.0-c.6.6.53, provisional until balancing) gives a stronger starting weapon: Starter Longsword [F]: ATK 10, Starter Arcane Staff [F]: MATK 10, Starter Dagger [F]: ATK 10; its armor as above.\n\nCOMMON BOOTSTRAP ITEMS:\nBefore Class selection, the player has:\n- Simple Traveler's Clothes [unranked; no combat values]\n- Small Pouch [unranked]\n- 50 Gold\n\nCREATION-COMPLETION EFFECT:\nAfter the Class is chosen and exactly 2 Base Skills from that Class are chosen:\n1. apply the Class's one-time Level-1 Favored-Stat growth if not already applied;\n2. grant/preserve the selected Class's Basic Attack at Proficiency 1, Progress 0, plus the 2 selected Base Skills at Proficiency 1, Progress 0;\n3. materialize and equip the matching starter kit;\n4. preserve Simple Traveler's Clothes as ordinary clothing unless the player later discards/replaces them;\n5. mark the one-time starter kit as claimed.\n\nNo later Class Evolution or Class change grants another starter kit unless an explicit future rule says so.\n",
   "item_effects": {
     "_note": "Patch 7.1 (4.3.0-c.6.6.19): offensive consumables the engine resolves (a scroll thrown is an attack through the combat pipeline, never a story effect). Each entry is the standard profile of its kind, shaped like a skill (src/combat.js attackAction) with item: true; match names the words (all of them) of a thing's name that make it this kind. A concrete scroll keeps its own snapshot (object.profile, fixed when it is offered, bought, looted or established): its power is the standard power times its quality, never its user's stats, level or Power-Rank nor the foe's. requires_rank (optional) lowers or raises the Power-Rank needed to use it; without it, the item's own Rank.",
     "effects": [
@@ -647,20 +647,20 @@
       }
     ],
     "value": {
-      "_note": "Price guidelines in copper for the plausibility check of offers (an audit, never a fixed price: merchants differ, a rare or useful thing may cost more). value = points x cp per point x Rank factor (1 + 0.75R)^2, area attacks x area_factor, x uses; a stronger variant of the same kind is worth more.",
-      "gear_cp_per_point": 8,
-      "attack_cp_per_power": 0.6,
+      "_note": "Price guidelines in gold for the plausibility check of offers (an audit, never a fixed price: merchants differ, a rare or useful thing may cost more). value = points x gold per point x Rank factor (1 + 0.75R)^2, area attacks x area_factor, x uses; a stronger variant of the same kind is worth more.",
+      "gear_gold_per_point": 8,
+      "attack_gold_per_power": 0.6,
       "area_factor": 1.5,
       "plausible": [
         0.5,
         2.0
       ],
-      "restore_cp_per_point": {
+      "restore_gold_per_point": {
         "hp": 0.8,
         "mp": 0.8,
         "sta": 0.5
       },
-      "_restore_note": "Patch 7.2: a restorative's guideline is the points it restores × the rate of its resource × the Rank factor (a common F Healing potion, 30 HP: 24 cp; Mana potion, 25 MP: 20 cp; Stamina tonic, 30 STA: 15 cp). A first guideline, not the balance of potions, which a later patch sets.",
+      "_restore_note": "Patch 7.2: a restorative's guideline is the points it restores × the rate of its resource × the Rank factor (a common F Healing potion, 30 HP: 24 gold; Mana potion, 25 MP: 20 gold; Stamina tonic, 30 STA: 15 gold). A first guideline, not the balance of potions, which a later patch sets.",
       "gear_quality_factor": {
         "crude": 1,
         "common": 1,

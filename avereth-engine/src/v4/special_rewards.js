@@ -41,7 +41,7 @@ export function rewardDescription(s, content, o, carrier='pc') {
     }
     if (p?.kind === 'skill_source') info += ' · use outside combat to learn; no reroll if known';
     const refusal = p?.kind !== 'restore' && rankRefusal(content, s.entities[carrier].sheet.level, p);
-    return `${o.name}${o.qty > 1 ? ` ×${o.qty}` : ''} · ${info}${refusal ? ` · ${refusal}` : ''} · value guide ~${o.value_cp ?? p?.value_cp} cp each (not a guaranteed sale price)`;
+    return `${o.name}${o.qty > 1 ? ` ×${o.qty}` : ''} · ${info}${refusal ? ` · ${refusal}` : ''} · value guide ~${o.value_gold ?? p?.value_gold} gold each (not a guaranteed sale price)`;
 }
 
 export function specialReward(s, content, enc, e, seen, carrier='pc') {
@@ -55,13 +55,13 @@ export function specialReward(s, content, enc, e, seen, carrier='pc') {
     const identity = e.slot ? JSON.stringify([e.slot.dungeon, e.slot.cycle, e.slot.floor, e.slot.id, e.id]) : `${enc.id}|${e.id}`;
     const key = `${s.rng?.seed}|${identity}|special_reward`;
     const chosen = [];
-    const object = (name, kind = 'item', teaches = null, qty = 1, value_cp = null) => {
+    const object = (name, kind = 'item', teaches = null, qty = 1, value_gold = null) => {
         const profile = itemProfile(content, {name, kind, teaches, balance: true});
         const id = `obj.reward.${slug(enc.id)}.${slug(e.id)}.${chosen.length + 1}`;
         chosen.push({ id, name, kind, qty, stack: qty > 1, unit: null, holder: {entity: carrier}, marks: [], for_quests: [],
             source: {turn: s.turn, how: 'special_reward', encounter: enc.id, foe: e.id}, rank,
             ...itemTraits(content, {name, kind, teaches, balance: true}, s.clock?.minute, profile),
-            ...(value_cp !== null ? {value_cp, use: 'tool'} : {}) });
+            ...(value_gold !== null ? {value_gold, use: 'tool'} : {}) });
     };
     if (roll(`${key}|chance`) < rule.chance) {
         if (roll(`${key}|stone`) < rule.stone) {
@@ -84,10 +84,10 @@ export function specialReward(s, content, enc, e, seen, carrier='pc') {
                     const pool = String(s.entities[carrier].sheet.class).endsWith('mage') ? cfg.potions.mage : cfg.potions.other;
                     object(`${quality} ${rank}-Rank ${pick(`${key}|potion|${i}`, pool)}`);
                 }
-            } else object(`${rank}-Rank ${e.name || e.species} Trophy`, 'resource', null, 1, cfg.material_cp * 3 ** ['F','E','D','C','B','A','S'].indexOf(rank));
+            } else object(`${rank}-Rank ${e.name || e.species} Trophy`, 'resource', null, 1, cfg.material_gold * 3 ** ['F','E','D','C','B','A','S'].indexOf(rank));
         }
     }
-    if (tier === 'boss' && first) object(`${rank}-Rank ${e.name || e.species} Trophy`, 'resource', null, 1, cfg.boss_trophy_cp * 3 ** ['F','E','D','C','B','A','S'].indexOf(rank));
+    if (tier === 'boss' && first) object(`${rank}-Rank ${e.name || e.species} Trophy`, 'resource', null, 1, cfg.boss_trophy_gold * 3 ** ['F','E','D','C','B','A','S'].indexOf(rank));
     if (e.slot) seen.add(roleKey(e));
     const objects = chosen.filter(o => !s.objects?.[o.id]);
     // U10: historical participation, not prose or survivors only. Neutral bystanders are not allies.

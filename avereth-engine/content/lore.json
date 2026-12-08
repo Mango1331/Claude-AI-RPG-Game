@@ -562,7 +562,7 @@
           ],
           "text": "the palisaded mouth of the warrens in the hillside",
           "requires": "guild",
-          "fee_cp": 0,
+          "fee_gold": 0,
           "keeper": "the Guild's ledger-keeper at the palisade"
         },
         "capacity": 8,
@@ -664,7 +664,7 @@
           ],
           "text": "the cleft where the stream runs out of the rock, under the academy's watch",
           "requires": "guild",
-          "fee_cp": 10,
+          "fee_gold": 10,
           "keeper": "the academy's gate-warden",
           "contract_free": true
         },
@@ -718,7 +718,7 @@
             "name": "glimmer crystal vein",
             "item": "Glimmer Crystal Shard",
             "qty": 3,
-            "value_cp": 4
+            "value_gold": 4
           }
         ]
       }
@@ -755,7 +755,7 @@
           ],
           "text": "the stair beneath the ruined chapel, watched by the temple wardens",
           "requires": null,
-          "fee_cp": 0,
+          "fee_gold": 0,
           "keeper": "the temple wardens"
         },
         "capacity": 6,

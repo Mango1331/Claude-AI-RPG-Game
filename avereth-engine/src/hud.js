@@ -18,7 +18,7 @@ import { effectiveStats, passiveTotals, skillCostAmount, statsText, passivesOf, 
 import { passiveOffers } from './v4/passive_growth.js';
 import { currentThreads, threadHere, LOCAL_KINDS } from './threads.js';
 import { goalLines } from './v4/intents.js';
-import { formatCoin } from './economy.js';
+import { formatGold } from './economy.js';
 import { playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
 import { targetLabel } from './combat.js';
 import { combatLine, bandRank } from './ui/model/combat_line.js';
@@ -62,7 +62,7 @@ export function renderBoardCards(state, content, board) {
     return `<section class="avereth-board" data-board-lines="${quests.length + 1}" aria-label="Official Guild board"><h4>Guild board · ${esc(board.rank)}</h4>${quests.map(q => {
         const duplicate = quests.some(other => other.id !== q.id && normText(other.title) === normText(q.title));
         const details = [q.task || q.desired_end_state, q.client ? `Client: ${q.client}` : '', duplicate ? `Contract: ${q.id}` : ''].filter(Boolean);
-        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Annehmen</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatCoin(q.payout_cp || 0, content))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}${q.clear && state.dungeons?.[q.clear.dungeon]?.run.floors[q.clear.floor]?.cleared ? ' · Level already cleared this cycle; a new contract needs a new qualifying clear after renewal (see Dungeon cycle).' : ''}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
+        return `<article class="avereth-board-card"><header><strong>${esc(q.title)}</strong><button type="button" data-avereth-quest="${attr(q.id)}">Annehmen</button></header><div class="avereth-board-meta">${esc(q.rank || board.rank)} · quest level ${esc(q.level)} · reward: ${esc(formatGold(q.payout_gold || 0))}</div><p>${esc(goalText(state, content, q, { board: true, danger: true }).replace(/^ — /, ''))}${q.clear && state.dungeons?.[q.clear.dungeon]?.run.floors[q.clear.floor]?.cleared ? ' · Level already cleared this cycle; a new contract needs a new qualifying clear after renewal (see Dungeon cycle).' : ''}</p>${details.length ? `<details><summary>Contract details</summary><div>${details.map(esc).join('<br>')}</div></details>` : ''}</article>`;
     }).join('')}</section>`;
 }
 
@@ -131,7 +131,7 @@ export function characterRows(state, content, {showFreePoints=false} = {}) {
             ? [['Passives', `${passivesOf(s).length}/${passiveSlots(content)}${passivesOf(s).length ? ` · ${passivesOf(s).map((p) => `${p.name}${p.quality ? ` (${QUALITY_TEXT[p.quality]})` : ''}`).join(' · ')}` : ''}${passiveOffers(state).length ? ` · offered: ${passiveOffers(state).map((d) => d.passive.name).join(', ')} (#passives)` : ''}`]] : []),
         ['Equipped', list(equip)],
         ['Carried', brief(inv, 8, '#bag')],
-        ['Coin', formatCoin(s.coin_cp, content)],
+        ['Coin', formatGold(s.gold)],
         ['Quests', brief(quests, 3, '#quests')],
         ['Effects', list(fx.map((x) => x.name))],
     ];
@@ -378,7 +378,7 @@ export function renderHud(state, content, mode = 'closed', options = {}) {
     const cls = s.class ? className(s, content) : 'no Class';
     const location = locationLabels(state, content);
     const others = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead').length;
-    const charSummary = `L${s.level} ${cls} · HP ${s.hp}/${dv.maxHp} · MP ${s.mp}/${dv.maxMp} · STA ${s.sta}/${dv.maxSta} · ${formatCoin(s.coin_cp, content)}`;
+    const charSummary = `L${s.level} ${cls} · HP ${s.hp}/${dv.maxHp} · MP ${s.mp}/${dv.maxMp} · STA ${s.sta}/${dv.maxSta} · ${formatGold(s.gold)}`;
     const rows = characterRows(state, content, options);
     const previews = rows.find(([label]) => label === 'Skills')[1].split('\n');
     const worldSummary = `${formatClock(state.clock.minute).split(' (')[0]} · ${location.brief}${dungeonLevel(state) ? ` · ${dungeonLevel(state)}` : ''}${others ? ` · ${others} present` : ''}`;

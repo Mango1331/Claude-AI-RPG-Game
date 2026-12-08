@@ -10,7 +10,7 @@ import { chronicleLine } from './v4/combat_truth.js';
 // packed under a token budget; the most important section (RESOLVED) is placed last, closest to generation
 // (Lost-in-the-Middle). NPC cards contain ONLY that NPC's own knowledge -> knowledge boundaries by construction.
 import { deriveCharacter, weaponAttackOf } from './derived.js';
-import { formatCoin } from './economy.js';
+import { formatGold } from './economy.js';
 import { rulesetOf, rulesTextFor, skillOf } from './content.js';
 import { passivesOf, passiveText, statsText } from './passives.js';
 import { passiveOffers } from './v4/passive_growth.js';
@@ -165,7 +165,7 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     // 9C completion: nor is a Skill offered to him
     const skillsOffered = skillOffers(state);
     if (skillsOffered.length) lines.push(`Skills offered to him, NOT his (he decides; he cannot use them): ${skillsOffered.map((d) => `${d.skill.name}${d.replaces ? ` (would replace ${d.replaces_name})` : ''}`).join('; ')}`);
-    if (items) lines.push(`Carried: ${joinList(inv)} | Coin ${formatCoin(s.coin_cp, content)}`);
+    if (items) lines.push(`Carried: ${joinList(inv)} | Coin ${formatGold(s.gold)}`);
     return lines.join('\n');
 }
 
@@ -626,7 +626,7 @@ function outcomeLines(state, content, outcome, { v4 = false, carded = null, hudS
     } else if (outcome.kind === 'creation.complete') {
         const s = state.entities.pc.sheet;
         const dv = deriveCharacter(s, content);
-        lines.push(`SKILLS SELECTED: ${outcome.skills.map((id) => content.skills.get(id).name).join(', ')} (P1/PP0). Starter kit equipped: ${outcome.kit.map((id) => content.items.get(id).name).join(', ')}${s.inventory.standard_arrow ? ` (${s.inventory.standard_arrow} Standard Arrows)` : ''}. Possessions kept: Simple Traveler's Clothes, Small Pouch, ${formatCoin(s.coin_cp, content)}.`);
+        lines.push(`SKILLS SELECTED: ${outcome.skills.map((id) => content.skills.get(id).name).join(', ')} (P1/PP0). Starter kit equipped: ${outcome.kit.map((id) => content.items.get(id).name).join(', ')}${s.inventory.standard_arrow ? ` (${s.inventory.standard_arrow} Standard Arrows)` : ''}. Possessions kept: Simple Traveler's Clothes, Small Pouch, ${formatGold(s.gold)}.`);
         lines.push(`Derived: ATK ${dv.atk} MATK ${dv.matk} DEF ${dv.def} MDEF ${dv.mdef}; MaxHP ${dv.maxHp} MaxMP ${dv.maxMp} MaxSTA ${dv.maxSta}; Init ${dv.init}; XP 0/100.`);
         lines.push('Output CHARACTER CREATION COMPLETE. This reply stays System-only with ZERO world narration; story time resumes with the next player message.');
     } else if (outcome.kind === 'creation.invalid') {
@@ -926,10 +926,10 @@ function tradeHere(state, content) {
         if (o.bid) {
             const lines = (o.lines || []).filter(his);
             if (!lines.length) continue; // a bid for things he no longer holds is no bid here
-            const each = lines.every((l) => Number.isInteger(l.price_cp));
+            const each = lines.every((l) => Number.isInteger(l.price_gold));
             const whole = lines.length === (o.lines || []).length;
-            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_cp} cp`).join(', ')
-                : Number.isInteger(o.price_cp) && whole ? `${o.price_cp} cp for all of it, one package` : 'no price named';
+            const price = each ? lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what} ${l.price_gold} gold`).join(', ')
+                : Number.isInteger(o.price_gold) && whole ? `${o.price_gold} gold for all of it, one package` : 'no price named';
             bids.push(`${lines.map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${price}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
             continue;
         }
@@ -949,8 +949,8 @@ function tradeHere(state, content) {
     for (const d of state.decisions || []) {
         if (!['purchase', 'sale'].includes(d.kind) || (d.at && d.at !== state.scene.at)) continue;
         // .282 K6 (GPT-281-E8-02): a limit he named bounds "any price" (the booking boundary reads it first, too)
-        if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${Number.isInteger(d.max_cp) ? `at most ${d.max_cp} cp (his own words)` : d.any_price ? 'at any price (his own words)' : 'no price agreed'}`);
-        else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_cp) ? `at least ${d.min_cp} cp (his own words)` : 'no price agreed'}`);
+        if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${Number.isInteger(d.max_gold) ? `at most ${d.max_gold} gold (his own words)` : d.any_price ? 'at any price (his own words)' : 'no price agreed'}`);
+        else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_gold) ? `at least ${d.min_gold} gold (his own words)` : 'no price agreed'}`);
     }
     return [
         ...goods.map((t) => `RECORDED GOODS: ${t}`),
@@ -1033,7 +1033,7 @@ export function buildContext(state, content, opts = {}) {
     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
     if (!npcFight && !privateQuestsOf(state)) {
         const helpRule = 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money.';
-        const handovers = (state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.cp} cp (${x.gift.why})`);
+        const handovers = (state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.gold} gold (${x.gift.why})`);
         // .281 F5a (§3.3.2): the rule text once in the rules allowance, the engine's recorded handovers as mandatory data
         if (plan2) { add('help', helpRule, 0); add('help_gifts', `RECORDED HANDOVERS (engine): ${handovers.join('; ') || 'none'}`, 0); }
         else add('help', helpRule + ' Already recorded handovers: ' + (handovers.join('; ') || 'none'), 0);
@@ -1163,7 +1163,7 @@ export function buildContext(state, content, opts = {}) {
     // allowance, like the situational rules: it displaces no scene section)
     const trading = (opts.situations || []).includes('trade') || Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.canon && o.at === state.scene.at)
         || (state.decisions || []).some((d) => (d.kind === 'purchase' || d.kind === 'sale') && (!d.at || d.at === state.scene.at));
-    if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six copper for these fourteen plates", "two silver for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty copper it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
+    if (v4 && trading && !npcFight && state.mode !== 'creation') add('price_contract', 'PRICES — a price binds only as ONE total in coin for exactly the goods or service named ("fifty-six gold for these fourteen plates", "twenty gold for the room tonight"). A price per piece, several part prices or a usual rate are talk until the trader states that total. Whoever agrees to a price says the total again, also when Alaric proposed it ("Sixty copper it is, for all fourteen plates."); a bare "Done." binds nothing. An appraisal, approval or later delivery keeps a price open until a new total is stated.', 0, true);
 
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
@@ -1171,10 +1171,10 @@ export function buildContext(state, content, opts = {}) {
     const lastReward=state.credits?.findLast(c=>c.quest && c.at===state.scene.at && state.turn-c.turn<=3 && c.turn<state.turn);
     if (lastReward) {
         const claims=Object.values(state.party?.claims || {}).filter(a=>a.source===lastReward.quest);
-        const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatCoin(a.paid,content)} paid to date${a.amount>a.paid?', '+formatCoin(a.amount-a.paid,content)+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
-        add('settled_reward',`RECENT GUILD SETTLEMENT: ${lastReward.for}, ${formatCoin(lastReward.cp,content)} already received.${history.length?' '+history.join(' · '):''}`,0);
+        const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatGold(a.paid)} paid to date${a.amount>a.paid?', '+formatGold(a.amount-a.paid)+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
+        add('settled_reward',`RECENT GUILD SETTLEMENT: ${lastReward.for}, ${formatGold(lastReward.gold)} already received.${history.length?' '+history.join(' · '):''}`,0);
     }
-    if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.cp !== null ? `, ${p.cp} cp` : ''} to ${anyLabel(state, content, p.by)}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
+    if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${anyLabel(state, content, p.by)}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
 
     // Prototype C (4.3.0-c.6.6.5): the settlement around Alaric lives (crowd by time of day, everyday trades by size)
     if (v4 && !state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)) add('settlement', settlementLife(state, content), 1);
@@ -1241,7 +1241,7 @@ export function buildContext(state, content, opts = {}) {
     if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content, (id) => perspectiveLabel(state, content, id))} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
 
     const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active'
-        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_cp !== 0 && !q.payment)) : [];
+        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_gold !== 0 && !q.payment)) : [];
     // Prototype C (4.3.0-c.6): a hunt is proven by its contract slip, goods by the goods (src/v4/guild.js proofMemory)
     const cTurn = !!(opts.outcome?.auth?.c || opts.outcome?.c);
     // .269 (User19 T9-T11): on a detour from a journey that stopped short of its Dungeon, the contracts of that Dungeon
@@ -1258,8 +1258,8 @@ export function buildContext(state, content, opts = {}) {
             if (q.kind === 'guild_contract' && isV2(q)) return contractShortLine(state, content, q);
             const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
             const req = q.kind === 'guild_contract'
-                ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_cp ?? 0} cp (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
-                : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''}${rulesetOf(state) >= 2 ? ` | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.cp} cp already paid` : `${q.payout_cp ?? 'unagreed'} cp not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.` : ''}`;
+                ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_gold ?? 0} gold (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
+                : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''}${rulesetOf(state) >= 2 ? ` | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.gold} gold already paid` : `${q.payout_gold ?? 'unagreed'} gold not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.` : ''}`;
             const destination=state.places[q.clear?.dungeon || q.dungeon];
             const route=destination?.where && (opts.outcome?.booked?.accepted?.includes(q.id) || opts.outcome?.resolutions?.some(r=>r.type==='quest.accept') || mentioned(destination.name,scan) || opts.outcome?.auth?.gos?.some(g=>g.to===destination.id)) ? ` | known destination: ${destination.name} — ${destination.where} (existing geography; do not replace with an invented direction)` : '';
             return `- ${q.title}${req}${route}`;

@@ -1,7 +1,7 @@
 import { claim, payClaim } from '../party_rewards.js';
 // Runtime V4: the quantities and prices of trade, one model for buying and selling (docs/INTEGRATION_4_1.md §7):
 //
-//   offer line   a lot: `qty` units (1 when the price is per piece) for `price_cp` ("three flasks for nine copper")
+//   offer line   a lot: `qty` units (1 when the price is per piece) for `price_gold` ("three flasks for nine gold")
 //   purchase     how many units Alaric takes of one line (null: the line as offered); he pays exactly their price
 //   sale         how many units of what he holds leave him; he gets exactly the price the buyer agreed to
 //   bid          (4.3.0-c.6.6.5) a buyer's price for things he holds: lines name his objects and units, one price for
@@ -16,7 +16,7 @@ import { normText } from '../util.js';
 import { hallOf } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { trainingOfferWhy } from './growth.js';
-import { numbersIn, formatCoin } from '../economy.js';
+import { numbersIn, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
 
 const flat = text => normText(text || '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -46,7 +46,7 @@ export function saleOfferLines(state, seller, lines) {
  * Use distinguishing words from this actual offer, not a dictionary of room/product special cases.
  */
 function selectionWhy(quote, offer, selected) {
-    const ignored = new Set(['the', 'for', 'and', 'with', 'night', 'one', 'per', 'pair', 'copper', 'cp', 'silver', 'gold']);
+    const ignored = new Set(['the', 'for', 'and', 'with', 'night', 'one', 'per', 'pair', 'copper', 'silver', 'gold']);
     const tokens = text => flat(String(text).replace(/\b[a-z][ -]rank\b/gi, '')).split(' ').map(w => w.replace(/s$/, ''));
     // Catalog identities, never price/dialogue prose. A compound is one name component: "hand-axe" may be
     // written "hand axe", but its fragment "hand" is not an article. Prefer a longer actual name at the same
@@ -102,7 +102,7 @@ function selectionWhy(quote, offer, selected) {
 export function wordsChoose(quote, offer, selected) {
     if (!selected?.length || selected.length < 2) return true;
     const open = offer.lines || [];
-    if (Number.isInteger(offer.price_cp) && selected.length === open.length) return true;
+    if (Number.isInteger(offer.price_gold) && selected.length === open.length) return true;
     const text = String(quote || '');
     if (selected.length === open.length && /\b(?:both|all|everything|the lot|each of them)\b/i.test(text)) return true;
     const words = new Set(requestWords(text));
@@ -110,7 +110,7 @@ export function wordsChoose(quote, offer, selected) {
 }
 
 /** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
-export function acceptanceWhy(c, offer, party, currency = null, units = null) {
+export function acceptanceWhy(c, offer, party, units = null) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
     const terms = tradeTermsWhy(offer, c.lines);
     if (terms) return terms;
@@ -131,17 +131,17 @@ export function acceptanceWhy(c, offer, party, currency = null, units = null) {
     // Build .144 (S2): the quantity check stays – one number for several positions is a selection to clarify, never a
     // price guessed from his words (an unknown or unsplittable position is the handler's own refusal)
     if (!offer.bid && picked.clarify) return 'one quantity for several positions; clarify which position and how many';
-    const total = offer.bid ? (lines.length === offer.lines.length && Number.isInteger(offer.price_cp) ? offer.price_cp : lines.reduce((n, l) => n + (l.price_cp || 0), 0)) : picked.cp;
+    const total = offer.bid ? (lines.length === offer.lines.length && Number.isInteger(offer.price_gold) ? offer.price_gold : lines.reduce((n, l) => n + (l.price_gold || 0), 0)) : picked.gold;
     // Build .144 (S2, plan §4.2): the stored price is the price he accepts. His message is not read for a second price
-    // (a purse he mentions, a side price, a comment: "I have 300 copper. I buy the superior longsword." for 260 cp is
-    // an acceptance); only an explicit agreed price or limit of his command (agreed_cp/max_cp/min_cp, checked against
+    // (a purse he mentions, a side price, a comment: "I have 300 gold. I buy the superior longsword." for 260 gold is
+    // an acceptance); only an explicit agreed price or limit of his command (agreed_gold/max_gold/min_gold, checked against
     // his own words by the planner) can stop it. A discount request is no acceptance of the old price.
     const discount = /\bdiscount\b|\b\w*(?:pence|copper|silver|gold|percent)\s+off\b|\b(?:knock|take)\b[^.;]{0,25}\boff\b|\bfor less\b/i.test(quote);
-    if (discount && !(Number.isInteger(c.agreed_cp) && c.agreed_cp === total)) return 'a requested discount needs an agreed new price; the old offer is not accepted';
-    if (Number.isInteger(c.agreed_cp) && Number.isInteger(total) && c.agreed_cp !== total)
-        return `agreed price ${c.agreed_cp} cp differs from this offer's ${total} cp`;
-    if (Number.isInteger(c.max_cp) && total > c.max_cp) return 'the offer is above his price limit';
-    if (Number.isInteger(c.min_cp) && total < c.min_cp) return 'the bid is below his price limit';
+    if (discount && !(Number.isInteger(c.agreed_gold) && c.agreed_gold === total)) return 'a requested discount needs an agreed new price; the old offer is not accepted';
+    if (Number.isInteger(c.agreed_gold) && Number.isInteger(total) && c.agreed_gold !== total)
+        return `agreed price ${c.agreed_gold} gold differs from this offer's ${total} gold`;
+    if (Number.isInteger(c.max_gold) && total > c.max_gold) return 'the offer is above his price limit';
+    if (Number.isInteger(c.min_gold) && total < c.min_gold) return 'the bid is below his price limit';
     return null;
 }
 
@@ -197,11 +197,11 @@ export function offerAdvice(what, said, party, places, here, prose = '') {
 /** The price of `units` of an offer line (null: the line as offered), or why it is not sold in that amount. */
 export function linePrice(line, units = null) {
     const lot = Math.max(1, Number(line.qty) || 1);
-    const price = Math.max(0, Number(line.price_cp) || 0);
-    if (units === null || units === undefined || units === lot) return { units: lot, cp: price };
-    if (units % lot === 0) return { units, cp: price * (units / lot) };
-    if (price % lot === 0) return { units, cp: (price / lot) * units };
-    return { error: `${line.what} is sold ${lot} for ${price} cp` };
+    const price = Math.max(0, Number(line.price_gold) || 0);
+    if (units === null || units === undefined || units === lot) return { units: lot, gold: price };
+    if (units % lot === 0) return { units, gold: price * (units / lot) };
+    if (price % lot === 0) return { units, gold: (price / lot) * units };
+    return { error: `${line.what} is sold ${lot} for ${price} gold` };
 }
 
 /**
@@ -221,30 +221,30 @@ export function pickLines(offer, lineIds = null, units = null) {
         if (left === 0) return { error: `nothing of ${line.what} is left on offer` };
         const p = linePrice(line, units ?? left);
         if (p.error) return { error: p.error };
-        picks.push({ line, units: p.units, cp: p.cp });
+        picks.push({ line, units: p.units, gold: p.gold });
     }
-    return { picks, cp: picks.reduce((n, p) => n + p.cp, 0) };
+    return { picks, gold: picks.reduce((n, p) => n + p.gold, 0) };
 }
 
 /** Price exactly these units of these stored lines. Used at preview and again before any event. */
 export function pricePositions(offer, positions) {
     if (!Array.isArray(positions) || !positions.length) return { error: 'empty selection' };
     const seen = new Set(), picks = [];
-    let cp = 0;
+    let gold = 0;
     for (const row of positions) {
         const line = row && offer.lines.find(l => l.id === row.id);
         if (!line || seen.has(line.id) || !Number.isSafeInteger(row.units) || row.units <= 0)
             return { error: 'invalid or duplicate position' };
-        if (!Number.isSafeInteger(line.price_cp) || line.price_cp < 0 || !Number.isSafeInteger(line.qty ?? 1) || (line.qty ?? 1) < 1)
+        if (!Number.isSafeInteger(line.price_gold) || line.price_gold < 0 || !Number.isSafeInteger(line.qty ?? 1) || (line.qty ?? 1) < 1)
             return { error: 'no valid price for this lot' };
         const cost = linePrice(line, row.units);
         if (cost.error) return cost;
-        cp += cost.cp;
-        if (!Number.isSafeInteger(cp)) return { error: 'total outside currency range' };
+        gold += cost.gold;
+        if (!Number.isSafeInteger(gold)) return { error: 'total outside currency range' };
         picks.push({ line, ...cost });
         seen.add(line.id);
     }
-    return { picks, cp };
+    return { picks, gold };
 }
 
 /** "water flask", "3 water flask": what a purchase or sale is of, for the lines and the coin's reason. */
@@ -386,19 +386,19 @@ export function leftText(state, o, l, noPrice = 'no price named') {
     if (limit <= 0) return null;
     const lot = l.qty ?? 1;
     const left = o.stock === 'manuals' ? lot : limit;
-    if (!Number.isInteger(l.price_cp)) return left === lot ? (noPrice === null ? `${lot} for ? cp` : noPrice) : `${left} left${noPrice === null ? ', ? cp' : `, ${noPrice}`}`;
-    if (left === lot) return `${lot} for ${l.price_cp} cp`;
+    if (!Number.isInteger(l.price_gold)) return left === lot ? (noPrice === null ? `${lot} for ? gold` : noPrice) : `${left} left${noPrice === null ? ', ? gold' : `, ${noPrice}`}`;
+    if (left === lot) return `${lot} for ${l.price_gold} gold`;
     const p = linePrice(l, left);
-    return p.error ? `${left} left of a lot of ${lot} for ${l.price_cp} cp` : `${left} left, ${p.cp} cp for them`;
+    return p.error ? `${left} left of a lot of ${lot} for ${l.price_gold} gold` : `${left} left, ${p.gold} gold for them`;
 }
 
 /**
- * .281 Etappe 5 (Wirtschaftsreview I2; ENT-355): the purse of a companion (a person of his party: their own coin_cp, the
+ * .281 Etappe 5 (Wirtschaftsreview I2; ENT-355): the purse of a companion (a person of his party: their own gold, the
  * purse a coin gift of theirs is refused for, world.js party_custody), or null for anyone else, whose coin the story
  * keeps. Trade with a companion books both purses at the one boundary of each purchase and sale.
  */
 export function companionPurse(s, id) {
-    return id && id !== 'pc' && s.party?.members?.[id] && Number.isSafeInteger(s.entities?.[id]?.sheet?.coin_cp) ? s.entities[id].sheet.coin_cp : null;
+    return id && id !== 'pc' && s.party?.members?.[id] && Number.isSafeInteger(s.entities?.[id]?.sheet?.gold) ? s.entities[id].sheet.gold : null;
 }
 /**
  * .281 GR1 (ENT-355): a companion whose purse is not booked (a member without a sheet of their own, e.g. one who joined
@@ -487,14 +487,11 @@ export function wareOnSale(s, o) {
 
 /**
  * K7 (pilot 01 B9, .176): what a purchase he cannot pay for tells the story: the price, his purse, what is missing, and
- * the coin canon (rules.currency: one purse, 10 copper = 1 silver): no changing of coin is needed, and none makes up the
- * difference (T27: the narrator invented "I don't break silver here" and a changer's rate of 97 copper to the silver).
+ * the coin canon (Paket 1C: gold, the one coin): no changing of coin is needed, and none makes up the difference (T27: the
+ * narrator invented "I don't break silver here" and a changer's rate).
  */
-export function shortfallText(price, coin, content = null) {
-    const c = (cp) => `${cp} cp${cp >= 10 && content ? ` (${formatCoin(cp, content)})` : ''}`;
-    const u = content?.rules?.currency;
-    const canon = u ? ` (1 silver = ${u.copper_per_silver} copper, 1 gold = ${u.copper_per_silver * u.silver_per_gold} copper)` : '';
-    return `${c(price)} needed; he has ${c(coin)}, ${c(Math.max(0, price - coin))} short. Silver and copper are one purse${canon}: no coin needs changing, and changing coin makes up nothing`;
+export function shortfallText(price, coin) {
+    return `${price} gold needed; he has ${coin} gold, ${Math.max(0, price - coin)} gold short. Gold is the one coin: nothing needs changing, and changing coin makes up nothing`;
 }
 
 const LODGING_WORDS = /\b(?:rooms?|beds?|bunks?|cots?|berths?|lodgings?|quarters)\b/;
@@ -513,7 +510,7 @@ export function paidLodging(s, at = s.scene?.at) {
         // without it the bed is named as paid, with no price and no words of its own
         // .281: the position may since be settled (bought up), its words and price stay with the offer
         const line = x.offer && x.line ? offerLine(s.offers?.[x.offer], x.line) : null;
-        return { by: x.by, what: line?.what ?? null, cp: Number.isInteger(line?.price_cp) ? line.price_cp : null, minute: x.minute ?? null, offer: line ? x.offer : null, line: line ? x.line : null };
+        return { by: x.by, what: line?.what ?? null, gold: Number.isInteger(line?.price_gold) ? line.price_gold : null, minute: x.minute ?? null, offer: line ? x.offer : null, line: line ? x.line : null };
     });
 }
 
@@ -531,22 +528,22 @@ export function paidAgainWhy(s, offer, picks) {
     const several = picks.length > 1 || /\b(?:and|with|plus)\b|,|&/.test(normText(bed.line.what || ''));
     if (!several) return null;
     const was = paid.at(-1);
-    return `${was.what || 'a bed here'} is paid already (${was.cp !== null ? `${was.cp} cp, ` : ''}booked by the engine): this purchase of ${picksText(picks)} takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid`;
+    return `${was.what || 'a bed here'} is paid already (${was.gold !== null ? `${was.gold} gold, ` : ''}booked by the engine): this purchase of ${picksText(picks)} takes it in again, so nothing was booked and nothing was taken off; the seller names one total in coin for what is still unpaid`;
 }
 
-export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = null, consent = null }) {
+export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null }) {
     const live = s.offers[offer.id];
     const unavailable = offerAvailability(s, live);
     if (unavailable) return { error: unavailable };
     const selection = pricePositions(live, picks.map(p => ({ id: p.line.id, units: p.units })));
-    if (selection.error || selection.cp !== cp || selection.picks.some((p,i) => p.cp !== picks[i].cp))
+    if (selection.error || selection.gold !== gold || selection.picks.some((p,i) => p.gold !== picks[i].gold))
         return { error: selection.error || 'selection or price changed' };
     offer = live; picks = selection.picks;
     // Build .142 (§6.2): the last boundary checks the binding of exactly these positions, whoever called
     const terms = tradeTermsWhy(offer, picks.map((p) => p.line.id));
     if (terms) return { error: terms };
     if (consent?.kind === 'purchase' && rulesetOf(s) >= 2 && (consent.turn !== s.turn || !purchaseDecisionMatches(consent, offer, picks))) return { error: 'purchase consent is stale or mismatched' };
-    if (consent && Number.isInteger(consent.max_cp) && cp > consent.max_cp) return { error: 'above his price limit' };
+    if (consent && Number.isInteger(consent.max_gold) && gold > consent.max_gold) return { error: 'above his price limit' };
     // .281 Etappe 5 (Wirtschaftsreview B16; ENT-360): the confirmed supply binds every path here (his words, the HUD,
     // his consent in advance): never more units than are left of the lot or of the thing shown
     const supply = picks.map((p) => purchaseQuantityLimit(s, offer, p.line));
@@ -559,8 +556,8 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     }
     const again = paidAgainWhy(s, offer, picks);
     if (again) return { error: again, clarify: true };
-    const coin = s.entities.pc.sheet.coin_cp;
-    if (!Number.isInteger(cp) || cp < 0 || coin < cp) return { error: 'not enough coin' };
+    const coin = s.entities.pc.sheet.gold;
+    if (!Number.isInteger(gold) || gold < 0 || coin < gold) return { error: 'not enough coin' };
     // A line that promised an actual object cannot fall back to minting goods from its name.
     const shownIds = new Set();
     for (const {line, units} of picks) {
@@ -592,9 +589,9 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
         if (units > has) return { error: `${s.entities[offer.seller]?.name || offer.seller} carries only ${has} of ${content?.items?.get(template)?.name || template}, not ${units}` };
     }
     const counted = picks.some((p) => p.units !== (Number(p.line.qty) || 1));
-    emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), cp, seller: offer.seller } });
-    emit({ t: 'coin.changed', d: { id: 'pc', value: coin - cp, delta: -cp, why: picksText(picks) } });
-    if (purse !== null && cp > 0) emit({ t: 'coin.changed', d: { id: offer.seller, value: purse + cp, delta: cp, why: `sold ${picksText(picks)}` } });
+    emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), gold, seller: offer.seller } });
+    emit({ t: 'coin.changed', d: { id: 'pc', value: coin - gold, delta: -gold, why: picksText(picks) } });
+    if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: offer.seller, value: purse + gold, delta: gold, why: `sold ${picksText(picks)}` } });
     for (const p of picks.filter((x) => x.line.kind === 'goods')) {
         // K2: the thing shown is the thing sold (all of it, or the bought units split off its stack); nothing is created
         const shown = p.line.object ? s.objects[p.line.object] : null;
@@ -633,7 +630,7 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     // .281 Etappe 5 (B5, S4; ENT-354): a position closes when nothing of it is left on offer; the other positions, and
     // the rest of a lot, stay open. The offer closes with its last open position (one event, as before .281).
     closeLines(s, emit, offer.id, picks.filter((p, i) => supply[i] - p.units <= 0).map((p) => p.line.id), 'accepted');
-    return { picks, cp };
+    return { picks, gold };
 }
 
 // Equipped dynamic gear is catalogued as item.obj.<id>. It is still the same physical object,
@@ -746,16 +743,16 @@ export function saleUnits(s, ref, qty = null) {
  * one thing. The coin is the engine's credit to him (transaction.completed to "pc"): coin the story shows him pick up
  * there afterwards is this coin, not new coin (src/v4/world.js coin.gift).
  */
-export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, splitId, offer = null, floor = null }) {
+export function bookSale(s, emit, { items = null, ref, units, buyer, gold, what, splitId, offer = null, floor = null }) {
     if (!buyer || buyer === 'pc' || !s.scene.present.includes(buyer) || s.entities[buyer]?.status === 'dead') return { error: 'the buyer is not present' };
-    if (!Number.isInteger(cp) || cp < 0) return { error: 'invalid sale price' };
+    if (!Number.isInteger(gold) || gold < 0) return { error: 'invalid sale price' };
     // .281 Etappe 5 (ENT-360/361): his lowest price binds at this one boundary of every sale, whoever called
-    if (Number.isInteger(floor) && cp < floor) return { error: 'below his price limit' };
+    if (Number.isInteger(floor) && gold < floor) return { error: 'below his price limit' };
     // .281 Etappe 5 (I2; ENT-355): a companion pays from their own purse, never beyond it
     const purse = companionPurse(s, buyer);
     const unbooked = unbookedCompanion(s, buyer);
     if (unbooked) return { error: unbooked };
-    if (purse !== null && purse < cp) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} cp, not the ${cp} cp of the price` };
+    if (purse !== null && purse < gold) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} gold, not the ${gold} gold of the price` };
     const lot = (items || [{ ref, units, splitId }]).map(it => ({ ...it, ref: objectRef(s, it.ref) }));
     if (!lot.length || new Set(lot.map(it => it.ref)).size !== lot.length) return { error: 'empty or duplicate sale lines' };
     for (const it of lot) {
@@ -773,7 +770,7 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, s
             id: live.lines.find(l => objectRef(s, l.object) === it.ref)?.id, units: it.units,
         }));
         const selection = bidSale(s, live, null, positions);
-        if (selection.error || selection.cp !== cp) return { error: selection.error || 'the lot or price differs from the bid' };
+        if (selection.error || selection.gold !== gold) return { error: selection.error || 'the lot or price differs from the bid' };
     }
     // A mixed lot needs an actual price for the pledged lines or one common beneficiary.
     const splits = new Map();
@@ -781,13 +778,13 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, s
     for (const aid of new Set(sources.filter(Boolean))) {
         const a = s.party?.agreements[aid];
         if (!a) return {error:'The proceeds agreement is missing.'};
-        let price = cp;
+        let price = gold;
         if (!sources.every(id => id === aid)) {
             const priced = lot.map(it => {
                 const line = offer?.lines?.find(l => objectRef(s,l.object) === it.ref);
-                return line && pricePositions(offer,[{id:line.id,units:it.units}]).cp;
+                return line && pricePositions(offer,[{id:line.id,units:it.units}]).gold;
             });
-            if (!priced.every(Number.isSafeInteger) || priced.reduce((n,x)=>n+x,0)!==cp)
+            if (!priced.every(Number.isSafeInteger) || priced.reduce((n,x)=>n+x,0)!==gold)
                 return {error:'Agree separate prices for the pledged goods in this mixed lot.'};
             price = priced.reduce((n,v,i)=>n+(sources[i]===aid?v:0),0);
         }
@@ -804,9 +801,9 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, s
             if (purse !== null) emit({ t: 'item.changed', d: { id: buyer, item: String(it.ref).slice(5), qty: it.units, why: 'bought' } });
         }
     }
-    emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.coin_cp + cp, delta: cp, why: `sold ${what}` } });
-    if (purse !== null && cp > 0) emit({ t: 'coin.changed', d: { id: buyer, value: purse - cp, delta: -cp, why: `bought ${what}` } });
-    emit({ t: 'transaction.completed', d: { to: 'pc', from: buyer, cp, for: what, at: s.scene.at, ...(offer ? { offer: offer.id } : {}) } });
+    emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.gold + gold, delta: gold, why: `sold ${what}` } });
+    if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: buyer, value: purse - gold, delta: -gold, why: `bought ${what}` } });
+    emit({ t: 'transaction.completed', d: { to: 'pc', from: buyer, gold, for: what, at: s.scene.at, ...(offer ? { offer: offer.id } : {}) } });
     for (const [a,amount] of splits) if (amount) {
         const serial = Object.values(s.party.claims).filter(r=>r.agreement===a.id && r.source.startsWith('sale/')).length + 1;
         const source='sale/'+serial+'/'+s.credits.at(-1).id+'/'+lot.map(it=>it.ref+'×'+it.units).join('+');
@@ -838,23 +835,23 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
             whole &&= l.qty === units;
             lines.push({ ...l, qty: units });
         }
-        if (whole && Number.isSafeInteger(offer.price_cp) && offer.price_cp >= 0) return { lines, cp: offer.price_cp };
+        if (whole && Number.isSafeInteger(offer.price_gold) && offer.price_gold >= 0) return { lines, gold: offer.price_gold };
         const priced = pricePositions(offer, positions);
         if (priced.error) return { error: 'the buyer has named no price for this selection' };
-        return { lines, cp: priced.cp };
+        return { lines, gold: priced.gold };
     }
     const lines = Array.isArray(lineIds) && lineIds.length ? all.filter((l) => lineIds.includes(l.id)) : all;
     if (!lines.length) return { error: 'the bid has no such thing' };
-    const priced = lines.every((l) => Number.isInteger(l.price_cp));
-    if (lines.length < all.length && !priced) return { error: `the ${offer.price_cp} cp are for the whole lot (${all.map((l) => unitsText(l.what, l.qty)).join(', ')}); for part of it the buyer has named no price` };
+    const priced = lines.every((l) => Number.isInteger(l.price_gold));
+    if (lines.length < all.length && !priced) return { error: `the ${offer.price_gold} gold are for the whole lot (${all.map((l) => unitsText(l.what, l.qty)).join(', ')}); for part of it the buyer has named no price` };
     // .281 GR1 (ENT-354): what is left of a bid once a position of it is settled is sold only at prices of its own
-    if ((offer.settled || []).length && !priced) return { error: `for ${lines.filter((l) => !Number.isInteger(l.price_cp)).map((l) => unitsText(l.what, l.qty)).join(', ')} the buyer has named no price of its own` };
+    if ((offer.settled || []).length && !priced) return { error: `for ${lines.filter((l) => !Number.isInteger(l.price_gold)).map((l) => unitsText(l.what, l.qty)).join(', ')} the buyer has named no price of its own` };
     for (const l of lines) {
         const held = heldUnits(s, l.object);
         if (held < l.qty) return { error: `he ${held ? `holds only ${held}` : 'no longer holds any'} of ${l.what} (the bid was for ${l.qty})`, stale: true };
     }
-    const cp = lines.length === all.length && !(offer.settled || []).length && Number.isInteger(offer.price_cp) ? offer.price_cp : lines.reduce((n, l) => n + (l.price_cp || 0), 0);
-    return { lines, cp };
+    const gold = lines.length === all.length && !(offer.settled || []).length && Number.isInteger(offer.price_gold) ? offer.price_gold : lines.reduce((n, l) => n + (l.price_gold || 0), 0);
+    return { lines, gold };
 }
 
 /** "F-Rank Mudwyrm Skin ×2, F-Rank Mudwyrm Fang ×2": the things of a bid. */

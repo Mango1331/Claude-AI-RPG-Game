@@ -234,9 +234,9 @@
       "effect_scale": 1.5
     }
   },
-  "f_balance": {"promotion_progress": {"1": 50, "2": 75, "3": 100}, "lp_day_cap": {"teacher": 60, "self": 40}, "guild_manual_cp": 80},
+  "f_balance": {"promotion_progress": {"1": 50, "2": 75, "3": 100}, "lp_day_cap": {"teacher": 60, "self": 40}, "guild_manual_gold": 80},
   "growth": {
-    "guild_manual_cp": 120,
+    "guild_manual_gold": 120,
     "src": "Patch 9C-1 (docs/PATCH9C1_SKILL_ACQUISITION_TRAINING.md): provisional numbers of Skill acquisition and training under ruleset 2 (src/v4/growth.js); Learning Progress needed is proficiency.learning_progress by Complexity",
     "max_active": 3,
     "lp_per_hour": {
@@ -249,14 +249,14 @@
     },
     "lp_note": "per learning target and game day: the day's teacher minutes at the teacher rate plus the day's own-practice minutes at the self rate (each capped), the sum capped at the teacher cap, times his single highest Class Affinity for the target's tags, rounded down; what the day already gave is subtracted, so sessions split over a day never add more than the day's claim",
     "sources": {
-    "src": "Patch 9C-2b (docs/PATCH9C2B_STONES_MATERIALS.md): what makes a thing a source of a technique (src/v4/items.js skillSource). A thing is one only when its words name the kind (stone_words, manual_words; a manual also as a document) AND the story or the offer established what it teaches (the extractor's teaches); its profile is fixed then. value_cp: the guideline price an audit compares offers with (never a refusal)",
+    "src": "Patch 9C-2b (docs/PATCH9C2B_STONES_MATERIALS.md): what makes a thing a source of a technique (src/v4/items.js skillSource). A thing is one only when its words name the kind (stone_words, manual_words; a manual also as a document) AND the story or the offer established what it teaches (the extractor's teaches); its profile is fixed then. value_gold: the guideline price an audit compares offers with (never a refusal)",
     "stone_words": ["skill stone", "skill-stone", "skillstone", "technique stone"],
     "stone_objects": ["stone", "stones"],
     "passive_stone_words": ["passive stone", "passive skill stone", "passive-stone", "passive stones"],
     "passive_stone_note": "Patch 9C-2c: a Passive Stone is a legendary treasure whose power only the engine establishes (src/v4/passive_growth.js engineEvidence); a thing the story or an offer calls one is never a source of a technique, and using it gives nothing",
     "stone_objects_note": "4.3.0-c.6.6.48 (live 23.10.2026: the offered \"Lesser Spark Stone\" with its established teaches was no source): a stone the story or the offer established as teaching a technique (teaches.source stone) is a Skill Stone by any name that calls it a stone; without teaches no stone is one, whatever its name",
     "manual_words": ["manual", "primer", "treatise", "grimoire", "spellbook", "spell book", "handbook", "codex", "training book", "technique book", "lesson book", "instruction book"],
-    "value_cp": {"stone": 400, "manual": 120},
+    "value_gold": {"stone": 400, "manual": 120},
     "rank_values": {"E":{"stone":800,"manual":240}}
   },
   "fight_lp": 12,
@@ -524,38 +524,33 @@
       "src": "Core #8"
     }
   },
-  "currency": {
-    "src": "Core #22, Lore #15",
-    "copper_per_silver": 10,
-    "silver_per_gold": 10
-  },
   "guild": {
     "outdoor_boards": {
       "Proven": {
         "legacy_required_levels": [],
         "open": "- Offer locally plausible E hunts. Where supported, include an approachable individual for a new Proven adventurer. Warn of groups and exceptional individuals.",
-        "payout": "- E hunt payout guidance in copper by recommended level: 15–17: 100–200; 18–21: 200–350; 22–25: 350–550; 26–29: 550–800. Adjust for actual group, body plan, route and work; these are guides."
+        "payout": "- E hunt payout guidance in gold by recommended level: 15–17: 100–200; 18–21: 200–350; 22–25: 350–550; 26–29: 550–800. Adjust for actual group, body plan, route and work; these are guides."
       },
       "Novice": {
         "legacy_required_levels": [[4, 7], [8, 14]],
         "open": "- Choose locally plausible hunts across F (levels 1–14), independent of the reader. Where the region supports it, include an accessible low-risk single-foe job and some more demanding choices. Vary objective, route and nearby terrain. Warn about actual danger, including groups. The existing quest families still apply.",
         "legacy": "- F WORLD PROGRESSION: The full board offers voluntary choices across F, never scaled to the player: one weak introductory level-1 hunt, at least one hunt at levels 4-7, and one at 8-14. Prefer separate 8-11 and 12-14 hunts when four outdoor notices fit. Keep the 4-hunt/1-clearance or 5-hunt distribution. Do not inflate group sizes for high levels.",
         "introduction": "- At least one hunt is an introductory single-foe job: qty 1, level 1, qtype minor, one weak ordinary F-rank animal or Monster, no elite/boss or concealed required group. This is an available choice, not a compulsory fight.",
-        "payout": "- F hunt payout guidance by actual challenge: levels 1–3: 30–80 cp; 4–7: 90–180 cp; 8–11: 200–350 cp; 12–14: 350–600 cp. Consider actual quantity, elite/boss risk, supplies and travel; a level label alone does not justify a high price. These are guidelines, not validation limits."
+        "payout": "- F hunt payout guidance by actual challenge: levels 1–3: 30–80 gold; 4–7: 90–180 gold; 8–11: 200–350 gold; 12–14: 350–600 gold. Consider actual quantity, elite/boss risk, supplies and travel; a level label alone does not justify a high price. These are guidelines, not validation limits."
       }
     },
     "src": "Lorebook v0.12 GUILD — Contract lifecycle (live run 27.09.2026 04:11)",
     "contract": "A Guild contract (a quest with a Guild Quest Rank) is taken at the Guild and completed only when the player turns it in (his message says so: by name, or unnamed when it is the one active contract) in a city or capital with a Guild branch; the Guild accepts a turn-in once the story has credibly achieved the contract's desired outcome; posted proof is expected verification/world guidance, not an exclusive token checklist. The engine then pays the posted reward, one fixed payout, and Quest XP. Local clients inform, give access and confirm proof; they neither complete nor pay it. Work without a Quest Rank is private and settles directly (Quest XP, no Guild credit). The Guild registration is a procedure, not a contract.",
     "branch_kinds": ["city", "capital"],
-    "registration_fee_cp": 20,
-    "registration_fee_src": "Canon decision 27.09.2026: 2 silver = 20 cp at every branch (docs/RUNTIME_V4_PLAN.md §6.4)",
+    "registration_fee_gold": 20,
+    "registration_fee_src": "Canon decision 27.09.2026 (2 silver = 20 copper), Einheitswährung Gold (ENT-417, Paket 1C): 20 gold at every branch (docs/RUNTIME_V4_PLAN.md §6.4)",
     "ranks": ["Novice", "Proven", "Veteran", "Elite", "Master", "Grandmaster", "Legend"],
     "rank_levels": { "Novice": [1, 14], "Proven": [15, 29], "Veteran": [30, 44], "Elite": [45, 59], "Master": [60, 74], "Grandmaster": [75, 89], "Legend": [90, 104] },
     "rank_power": { "Novice": "F", "Proven": "E", "Veteran": "D", "Elite": "C", "Master": "B", "Grandmaster": "A", "Legend": "S" },
     "promotion_contracts": 5,
     "drive_off": { "_doc": "Prototype C (4.3.0-c.6.6.6): a contract whose desired outcome or title allows the targets to be driven off (one of the verbs with off/away/out after it, or one of the words alone) counts each one the engine saw flee a fight with Alaric (escaped) as driven off; one the story only lets walk out of the scene is not (src/v4/guild.js defeatTally).", "verbs": "drive|driven|drove|driving|chase|chased|chasing|scare|scared|frighten|frightened|run|ran|send|sent", "after": "off|away|out", "alone": "clear|cleared|clearing|rout|routed|disperse|dispersed|banish|banished" },
     "supported_ranks": { "_status": "proposed (plan D10): runtime defaults for branches without their own list", "city": ["Novice", "Proven", "Veteran"], "capital": ["Novice", "Proven", "Veteran", "Elite"] },
-    "board": { "_status": "proposed (plan §6.4, D9, D11)", "size": 5, "taken_by_others_pct_per_day": 0, "payout_guide_cp": { "Novice": [30, 600], "Proven": [100, 800], "Veteran": [300, 1500], "Elite": [800, 4000] }, "variable": {"_status": ".281 Etappe 12 (D1a): calibration values [X] of Fachplan E §D2 (R-A, E-B1-A): the orientation of a variable contract's payout, the hunt payout guidance of its level band times this factor; a guideline in the board prompt, no validation limit, no extra pay per objective", "families": {"reach": {"payout_factor": [0.6, 0.8]}, "recover": {"payout_factor": [0.7, 1.0]}}} }
+    "board": { "_status": "proposed (plan §6.4, D9, D11)", "size": 5, "taken_by_others_pct_per_day": 0, "payout_guide_gold": { "Novice": [30, 600], "Proven": [100, 800], "Veteran": [300, 1500], "Elite": [800, 4000] }, "variable": {"_status": ".281 Etappe 12 (D1a): calibration values [X] of Fachplan E §D2 (R-A, E-B1-A): the orientation of a variable contract's payout, the hunt payout guidance of its level band times this factor; a guideline in the board prompt, no validation limit, no extra pay per objective", "families": {"reach": {"payout_factor": [0.6, 0.8]}, "recover": {"payout_factor": [0.7, 1.0]}}} }
   },
   "time": {
     "src": "Runtime V4 time caps per reply (docs/RUNTIME_V4_PLAN.md §6.7); runtime defaults, no world law",
@@ -739,7 +734,7 @@
     "party_names": ["the Grey Pennants", "Kettle's Company", "the Lantern Five", "the Low Road Brothers", "the Three Oaks Company", "the Ashen Hands", "the Millward Blades", "the Wren Company"],
     "leader_names": ["Brannoc", "Ysolde Marr", "Tamsin Reed", "Old Harl", "Mira Fenwick", "Corvin Ash", "Edda Lusk", "Rook Tallow"],
     "affiliations": ["a Guild-registered company", "a Guild-registered company", "hired blades of a local house", "a crew of independent delvers"],
-    "return_stone": { "name": "Return Stone", "value_cp": 60, "guard": 0.25, "boss": 0.6, "text": "a palm-sized grey stone etched with a gate rune; crushed in the hand inside a Dungeon, it carries its holder back to that Dungeon's gate" },
+    "return_stone": { "name": "Return Stone", "value_gold": 60, "guard": 0.25, "boss": 0.6, "text": "a palm-sized grey stone etched with a gate rune; crushed in the hand inside a Dungeon, it carries its holder back to that Dungeon's gate" },
     "boss_titles": ["Warden", "Matriarch", "Old One", "Tyrant", "Overseer", "Hollow King"],
     "guard_titles": ["Warden", "Sentinel", "Brute", "Chief"],
     "pace": [0, 1],

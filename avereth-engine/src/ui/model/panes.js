@@ -18,7 +18,7 @@ import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
 import { skillDetails } from '../../commands.js';
 import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
-import { formatCoin } from '../../economy.js';
+import { formatGold } from '../../economy.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
 
@@ -49,13 +49,13 @@ export function questsModel(s, content) {
         // where the full goal can no longer be met: Gegenreview 2)
         const g = guild && active && isV2(q) ? goalState(s, content, q) : null;
         const goals = g ? (q.objectives || []).map((o) => ({ text: `${o.block === 'REACH' ? 'Aufsuchen' : o.block === 'RECOVER' ? 'Bergen' : o.block}: ${o.what || o.id}${o.where ? ` (Suchgebiet: ${o.where})` : ''}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
-        const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_cp ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
+        const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,
             goal: guild ? goalText(s, content, q, { danger: true }).replace(/^ — /, '') : (q.desired_end_state || ''),
-            reward: Number.isInteger(q.payout_cp) ? q.payout_cp : null, target: target && s.places[target] ? target : null,
+            reward: Number.isInteger(q.payout_gold) ? q.payout_gold : null, target: target && s.places[target] ? target : null,
             targetName: target && s.places[target] ? placeName(s, target) : null,
-            turnIn: guild && active ? (here ? (can ? { ok: true, ...(settles ? { pay: settles.amounts.pay_cp ?? 0 } : {}) } : { ok: false, reason: 'Noch nicht abgabebereit.' }) : { ok: false, reason: 'Abgeben nur in einer Gildenhalle.' }) : null,
+            turnIn: guild && active ? (here ? (can ? { ok: true, ...(settles ? { pay: settles.amounts.pay_gold ?? 0 } : {}) } : { ok: false, reason: 'Noch nicht abgabebereit.' }) : { ok: false, reason: 'Abgeben nur in einer Gildenhalle.' }) : null,
             hall: hall && s.places[hall] ? hall : null, hallName: hall && s.places[hall] ? placeName(s, hall) : null,
             abandon: active ? { desk: !!here, guild } : null });
     }
@@ -66,11 +66,11 @@ export function questsModel(s, content) {
  * confirmation, this turn, this place): amount, payee, purpose and the wallet after it. Paying is exactly #pay <id>.
  */
 export function paymentsModel(s, content) {
-    const coin = s.entities?.pc?.sheet?.coin_cp ?? 0;
+    const coin = s.entities?.pc?.sheet?.gold ?? 0;
     return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
-        && Number.isInteger(d.amount_cp) && d.amount_cp > 0 && d.turn === s.turn && d.at === s.scene?.at)
-        .map((d) => ({ id: d.id, amount: d.amount_cp, amountText: formatCoin(d.amount_cp, content), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
-            what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: coin >= d.amount_cp, afterText: formatCoin(Math.max(0, coin - d.amount_cp), content) }));
+        && Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.turn === s.turn && d.at === s.scene?.at)
+        .map((d) => ({ id: d.id, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
+            what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: coin >= d.amount_gold, afterText: formatGold(Math.max(0, coin - d.amount_gold)) }));
 }
 
 /** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */
@@ -136,7 +136,7 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
     }).filter((x) => x.units > 0);
     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
         .filter((g) => g.items.length);
-    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm, foes };
+    return { worn, groups, gold: sh.gold, count: items.length, people, calm, foes };
 }
 
 const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };

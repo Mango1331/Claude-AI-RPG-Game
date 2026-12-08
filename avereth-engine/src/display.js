@@ -11,7 +11,7 @@ export const NOT_ARRIVED_RULES = new Set(['no_go', 'passage', 'place', 'combat']
 // history would invite it to write its own).
 import { playerLabel, truth } from './knowledge.js';
 import { deriveCharacter } from './derived.js';
-import { formatCoin } from './economy.js';
+import { formatGold } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
 import { damagePreview, combatTargets, targetLabel } from './combat.js';
 import { sceneHandle, tacticalHere, sideOf } from './v4/scene_handles.js';
@@ -112,7 +112,7 @@ export function targetQuestion(state, content, intent) {
 
 /**
  * Coin, items, rest, quests and Quest XP the reply's fact report changed for Alaric, one line each, like a game's
- * loot log: "COIN +30 Copper → 7 Silver 8 Copper · ear bounty".
+ * loot log: "COIN +30 gold → 78 gold · ear bounty".
  */
 function changeLines(before, after, content, events) {
     const out = [];
@@ -129,7 +129,7 @@ function changeLines(before, after, content, events) {
     const QUEST = { offered: 'OFFERED', active: 'ACCEPTED', completed: 'COMPLETED', failed: 'FAILED', abandoned: 'GIVEN UP' };
     for (const [i, e] of events.entries()) {
         const d = e.d || {};
-        if (e.t === 'coin.changed' && d.id === 'pc') out.push(sys(`COIN ${d.delta < 0 ? '-' : '+'}${formatCoin(Math.abs(d.delta), content)} → ${formatCoin(d.value, content)}${why(d)}`));
+        if (e.t === 'coin.changed' && d.id === 'pc') out.push(sys(`COIN ${d.delta < 0 ? '-' : '+'}${formatGold(Math.abs(d.delta))} → ${formatGold(d.value)}${why(d)}`));
         else if (e.t === 'item.changed' && d.id === 'pc') {
             inv[d.item] = (inv[d.item] || 0) + d.qty;
             out.push(sys(`ITEM ${d.qty < 0 ? '-' : '+'}${Math.abs(d.qty)} ${d.name || itemLabel(after, content, d.item)} → ${Math.max(0, inv[d.item])} carried${why(d)}`));
@@ -218,11 +218,11 @@ function commandLines(o) {
     }
     // 4.3.0-c.6.6.5: a SEARCH the engine rolled, with its result (live 15.10.2026: the failed hour in the market showed none)
     for (const k of o.search_checks || []) out.push(sys(`SEARCH — ${String(k.what).replace(/[<>`]/g, '')} (${k.stat} ${k.actor} vs ${k.opposition}): ${k.chance}% · d100 ${k.roll} → ${k.success ? 'SUCCESS' : 'FAILURE'}`));
-    // 4.3.0-c.6.6.6: coin the engine booked this turn, as the loot and the XP are shown (live 18.10.2026: a sale of 280 cp
+    // 4.3.0-c.6.6.6: coin the engine booked this turn, as the loot and the XP are shown (live 18.10.2026: a sale of 280
     // left no trace in the System block); from its coin events only, never from an offer
     for (const k of o.coin || []) {
-        out.push(sys(`${COIN_KIND[k.kind] || 'COIN'} · ${k.delta < 0 ? '-' : '+'}${Math.abs(k.delta)} copper${k.why ? ` · ${String(k.why).replace(/[<>`]/g, '').slice(0, 160)}` : ''}`));
-        out.push(sys(`COIN: ${k.before} → ${k.after} copper`));
+        out.push(sys(`${COIN_KIND[k.kind] || 'COIN'} · ${k.delta < 0 ? '-' : '+'}${Math.abs(k.delta)} gold${k.why ? ` · ${String(k.why).replace(/[<>`]/g, '').slice(0, 160)}` : ''}`));
+        out.push(sys(`COIN: ${k.before} → ${k.after} gold`));
     }
     for (const x of o.dropped || []) out.push(sys(`NOT A DECISION — ${x.quote ? `"${String(x.quote).replace(/[<>`]/g, '').slice(0, 70)}" ` : ''}(${x.type}: ${x.rule})`));
     // prototype C: the time and recovery the engine booked for this turn
@@ -238,13 +238,13 @@ function commandLines(o) {
  */
 function paymentCardLines(s, content) {
     const t = (x) => String(x).replace(/[<>`]/g, '');
-    const coin = s.entities?.pc?.sheet?.coin_cp ?? 0;
+    const coin = s.entities?.pc?.sheet?.gold ?? 0;
     return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
-        && Number.isInteger(d.amount_cp) && d.amount_cp > 0 && d.turn === s.turn && d.at === s.scene?.at)
+        && Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.turn === s.turn && d.at === s.scene?.at)
         .map((d) => {
-            const after = coin - d.amount_cp;
+            const after = coin - d.amount_gold;
             const payee = s.entities[d.seller] ? playerLabel(s, d.seller) : d.seller;
-            return sys(`PAYMENT CARD — NOT PAID: ${d.amount_cp} cp${d.amount_cp >= 10 ? ` (${formatCoin(d.amount_cp, content)})` : ''} to ${t(payee)}${d.what && d.what !== 'a payment' ? ` for ${t(d.what).slice(0, 80)}` : ''} · wallet ${coin} cp → ${after < 0 ? 'not enough coin' : `${after} cp`} · to pay exactly this, send on its own: #pay ${t(d.id)}`);
+            return sys(`PAYMENT CARD — NOT PAID: ${d.amount_gold} gold to ${t(payee)}${d.what && d.what !== 'a payment' ? ` for ${t(d.what).slice(0, 80)}` : ''} · wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`} · to pay exactly this, send on its own: #pay ${t(d.id)}`);
         });
 }
 

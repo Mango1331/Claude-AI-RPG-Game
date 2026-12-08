@@ -4,7 +4,7 @@
 import { deriveCharacter } from '../../derived.js';
 import { className } from '../../v4/class_growth.js';
 import { guildRankOf } from '../../hud.js';
-import { formatCoin } from '../../economy.js';
+import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { dayPart } from '../../v4/settlement.js';
 import { placeName, settlementOf } from '../../v4/domain.js';
@@ -29,7 +29,7 @@ export function statusModel(s, content) {
     return {
         name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'ohne Klasse', power: dv.rank, guild: guildRankOf(s),
         hp: { v: sh.hp, max: dv.maxHp }, mp: { v: sh.mp, max: dv.maxMp }, sta: { v: sh.sta, max: dv.maxSta }, xp: { v: sh.xp, max: sh.level * per },
-        coin: formatCoin(sh.coin_cp, content), coin_cp: sh.coin_cp,
+        coin: formatGold(sh.gold), gold: sh.gold,
         place: at && s.places[at] ? placeName(s, at) : '—', town: town && town !== at ? s.places[town]?.name || null : null,
         clock: clock.split(' (')[0], dayPart: PART[dayPart(s)] || '',
         freePoints: sh.free_points || 0, offers, party, combat: !!s.encounter, dead: pc.status === 'dead', creation: s.mode === 'creation',

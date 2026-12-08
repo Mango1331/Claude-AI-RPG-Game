@@ -19,7 +19,7 @@
 // in src/v4/world.js; this module only knows authority.
 import { normText } from '../util.js';
 import { statusCorrection } from './guild.js';
-import { claimedStatus, engineClause, amountsCp, detailRevisesMechanics, wrongClaim } from './ownership.js';
+import { claimedStatus, engineClause, amountsGold, detailRevisesMechanics, wrongClaim } from './ownership.js';
 
 export { detailRevisesMechanics };
 
@@ -138,7 +138,7 @@ export const pcWound = (d) => isPc(d?.s) && WOUND.test(`${words(d.p)} ${words(d.
  * @typedef {object} FirewallContext
  * @property {(ref: string) => boolean} [isGuildPerson]  a known Guild official (clerk, registrar …) by id or name
  * @property {boolean} [inGuildHall]  Alaric is in a Guild hall (there a clerk or a desk is the Guild's)
- * @property {{id: string, title: string, payout_cp: number|null, client: string|null, status: string}[]} [contracts]
+ * @property {{id: string, title: string, payout_gold: number|null, client: string|null, status: string}[]} [contracts]
  *           the Guild's contracts (listed, active, completed)
  * @property {{registration?: boolean, grants?: string[], turnIns?: string[], accepted?: string[]}} [booked]  what the
  *           engine resolved this turn: registration paid, names of what it handed Alaric (the Guild plate, a contract
@@ -233,7 +233,7 @@ export function firewall(deltas, ctx = {}) {
                     continue;
                 }
                 const reward = PAYOUT_WHY.test(text(d.why)) && contracts.some(live);
-                const sameSum = contracts.some((q) => live(q) && q.payout_cp && d.cp === q.payout_cp);
+                const sameSum = contracts.some((q) => live(q) && q.payout_gold && d.gold === q.payout_gold);
                 const byClient = contracts.some((q) => q.client && words(d.from).includes(words(q.client)));
                 if ((reward && (sameSum || byClient || namesContract(text(d.why)))) || (sameSum && byClient)) {
                     no(d, 'guild_payout', 'a Guild contract\'s reward is the Guild\'s to pay, at a Guild hall', `The reward of a Guild contract is paid only by the Guild when Alaric turns it in at a Guild hall; the payment by ${text(d.from)} in the last reply was not booked.`);
@@ -421,9 +421,9 @@ export function firewall(deltas, ctx = {}) {
                     const rt = `${rankText(d.p)} ${rankText(d.o)}`;
                     const wrongRank = mechanic !== 'money' && (POWER_LABEL.test(rt) || (RANK_START.test(rt) && !rt.includes(g[0].toLowerCase())));
                     const rankFix = wrongRank ? `The Guild's ranks are the engine's: a new member starts at Guild Rank ${g[0]} (${g.join(', ')}); Power Rank (${pr[0]} to ${pr.at(-1)}) is a person's measured strength, a separate scale the Guild never grants.` : null;
-                    const fee = canon.feeCp;
-                    const wrongFee = mechanic === 'money' && fee && REGISTRATION_TOPIC.test(words(`${text(d.s)} ${text(d.p)} ${text(d.o)}`)) && amountsCp(`${text(d.p)} ${text(d.o)}`).some((cp) => cp !== fee);
-                    const feeFix = wrongFee ? `The Guild's registration fee is ${fee % 10 === 0 ? `${fee / 10} silver (${fee} cp)` : `${fee} cp`}, one-time, the same at every branch.` : null;
+                    const fee = canon.feeGold;
+                    const wrongFee = mechanic === 'money' && fee && REGISTRATION_TOPIC.test(words(`${text(d.s)} ${text(d.p)} ${text(d.o)}`)) && amountsGold(`${text(d.p)} ${text(d.o)}`).some((gold) => gold !== fee);
+                    const feeFix = wrongFee ? `The Guild's registration fee is ${fee} gold, one-time, the same at every branch.` : null;
                     no(d, 'guild_canon', `the Guild's ${mechanic === 'money' ? 'fees and payouts' : mechanic === 'promotion' ? 'promotion' : 'ranks'} are the engine's canon, not a fact of the story`, rankFix || feeFix);
                     continue;
                 }

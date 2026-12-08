@@ -20,7 +20,7 @@
     "skills": {},
     "equipment": {"clothing": "simple_travelers_clothes"},
     "inventory": {"small_pouch": 1},
-    "coin_cp": 50,
+    "gold": 50,
     "xp": 0,
     "free_points": 0,
     "descriptors": ["Alaric", "stranger", "traveler"],

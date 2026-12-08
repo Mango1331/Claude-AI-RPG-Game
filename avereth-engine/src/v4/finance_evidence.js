@@ -1,18 +1,19 @@
 // Build .142 – finance consolidation (patch_plans_10b/PATCH_PAYMENT_CONSOLIDATION.md §3, §5.2): the one pure check of
 // money claims against the text they come from. No state, no provider, no hidden chat history. It finds the words a
-// claim quotes, reads their complete money group (economy.coinEvidence), and does only the calculation the claim
+// claim quotes, reads their complete money group (economy.goldEvidence), and does only the calculation the claim
 // names (since .144 S2 only one total; a unit price only for one unit). Every result says what it is:
 //   verified      the amount is complete and carried by the named calculation;
-//   missing       no source, no unique place of the words, or no amount in them (never "0 cp");
-//   incomplete    the money continues ("and the silver", "then a fourth") or cannot be finished;
+//   missing       no source, no unique place of the words, or no amount in them (never "0 gold");
+//   incomplete    the money continues ("and the gold", "then a fourth"), cannot be finished, or is named in a coin
+//                 Avereth does not have (silver, copper: other_coin; never converted, GPT-W-03);
 //   contradicted  the assigned figures disagree, so no single amount is left.
 // Only verified can move money; the caller decides the rest (repair, clarification, nothing). Meaning – who pays whom,
 // whether an offer binds – is the model's; this file only says whether its words carry its numbers. A weaker or
 // missing result never falls back to a looser search of the whole text.
-import { coinEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
+import { goldEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
 
 export const EVIDENCE = Object.freeze({ VERIFIED: 'verified', MISSING: 'missing', INCOMPLETE: 'incomplete', CONTRADICTED: 'contradicted' });
-const result = (state, extra = {}) => ({ state, cp: null, reported_cp: null, reported_mismatch: false, reason: null, source: null, calculation: null, ...extra });
+const result = (state, extra = {}) => ({ state, gold: null, reported_gold: null, reported_mismatch: false, reason: null, source: null, calculation: null, ...extra });
 
 /** Letters and digits kept (lowercase, accents dropped), every other run one space; each kept place knows its raw offset. */
 function view(text) {
@@ -114,9 +115,9 @@ export function commercialAnchor(source, said, pricing, bid = null) {
         if (bid) {
             // Each monetary fragment must repeat the same single price, even if the quote supplied to us matches
             // only one of them. The selected fragment also needs its own connection to the goods and buyer.
-            const prices = coinEvidence(part, bid.content).sums || [];
-            recoveredPrice ??= prices[0]?.cp;
-            if (prices.some(price => price.cp !== recoveredPrice)) return conflict;
+            const prices = goldEvidence(part).sums || [];
+            recoveredPrice ??= prices[0]?.gold;
+            if (prices.some(price => price.gold !== recoveredPrice)) return conflict;
             const text = raw.slice(at.start, at.end);
             const goodsHere = goodsMentioned(text, bid.goods) || (passage && /\b(?:it|them|my bid)\b/i.test(text)
                 && goodsMentioned(passage.before, bid.goods));
@@ -154,6 +155,7 @@ export function clauseOf(source, start, end = start) {
     return { start: a, end: b };
 }
 
+// the coin words a text names: gold, the one coin; silver and copper as the words of a coin Avereth does not have
 const KIND = { copper: 'copper', coppers: 'copper', cp: 'copper', silver: 'silver', silvers: 'silver', gold: 'gold', golds: 'gold' };
 const kindsIn = (text) => new Set([...String(text).toLowerCase().matchAll(/\b(copper|coppers|cp|silver|silvers|gold|golds)\b/g)].map((m) => KIND[m[1]]));
 // the money goes on right after the quoted words: "three copper and the silver", "…, then a fourth added"
@@ -164,33 +166,33 @@ const RANGE_BEFORE = new RegExp(String.raw`(?:\b${NUMBER_WORD}\s+(?:or|to)\s+|\d
 const CONTINUES = /^\s*,?\s*(?:and|plus|with|then)\s+(?:(?:the|some|a|an|his|her|my|your|that|this|those|these|few|couple|another|more)\s+)*(?:gold|silver|copper|coins?|coppers|silvers|golds|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|more)\b/i;
 
 /**
- * The complete money group a claim quotes. `currencyQuote` may name the coin of a bare number ("two") when the same
- * sentence names exactly one coin ("I have three silver—I'll give two"): the coin is inherited, never the number.
+ * The complete money group a claim quotes. A bare number ("two") is gold when its sentence (or the `scope` of its offer)
+ * names gold and no other coin ("I have three gold—I'll give two"): the coin is inherited, never the number.
  */
-export function moneyLiteral(source, quote, { content, currencyQuote = null, within = null, scope = null } = {}) {
+export function moneyLiteral(source, quote, { within = null, scope = null } = {}) {
     if (typeof quote !== 'string' || !quote.trim()) return result(EVIDENCE.MISSING, { reason: 'no_money_quote' });
     const q = findQuote(source, quote, within);
     // the same money words said more than once ("Seventeen copper for everything. … Seventeen copper, four pelts, nine
     // fangs. Done?") are that amount only if every place reads it alike; each place is kept for the later checks
     if (q.state === 'ambiguous') {
-        const each = q.hits.map((h) => moneyLiteral(source, quote, { content, currencyQuote, within: h, scope: scope || within }));
-        if (each.every((r) => r.state === EVIDENCE.VERIFIED && r.cp === each[0].cp))
-            return result(EVIDENCE.VERIFIED, { cp: each[0].cp, reason: each[0].reason, source: { ranges: each.flatMap((r) => r.source?.ranges || []), money: each.flatMap((r) => moneyRanges(r)) }, calculation: each[0].calculation });
+        const each = q.hits.map((h) => moneyLiteral(source, quote, { within: h, scope: scope || within }));
+        if (each.every((r) => r.state === EVIDENCE.VERIFIED && r.gold === each[0].gold))
+            return result(EVIDENCE.VERIFIED, { gold: each[0].gold, reason: each[0].reason, source: { ranges: each.flatMap((r) => r.source?.ranges || []), money: each.flatMap((r) => moneyRanges(r)) }, calculation: each[0].calculation });
         return result(EVIDENCE.MISSING, { reason: 'quote_ambiguous' });
     }
     if (q.state !== 'found') return result(EVIDENCE.MISSING, { reason: 'quote_not_found' });
     const raw = String(source);
-    // A quoted prefix/suffix of one mixed-currency group is never a complete handover.
+    // A quoted part of one money group is never a complete handover.
     const sen = sentenceOf(raw, q.start, q.end);
-    for (const sum of coinEvidence(raw.slice(sen.start, sen.end), content).sums || []) {
+    for (const sum of goldEvidence(raw.slice(sen.start, sen.end)).sums || []) {
         let start = sen.start + sum.raw_start;
         let end = Math.min(sen.end, sen.start + sum.raw_end);
         while (end > start && /[^a-z0-9]/i.test(raw[end - 1])) end--;
-        // Build .281 (ENT-359): money of no exact whole-Copper amount ("three quarters of a silver", "half the forty
-        // copper") is no amount in any part of it
-        if (sum.cp === null && start < q.end && q.start < end)
-            return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [{ start, end }] } });
-        // A preceding goods count ("a fine one, forty copper") is not a coin constituent; a fraction is ("half a silver")
+        // Build .281 (ENT-359): money of no exact whole amount ("half a gold", "half the forty gold") is no amount in any
+        // part of it; Paket 1C (GPT-W-03): nor is a sum in silver or copper
+        if (sum.gold === null && start < q.end && q.start < end)
+            return result(EVIDENCE.INCOMPLETE, { reason: sum.other ? 'other_coin' : 'money_incomplete', source: { ranges: [{ start, end }] } });
+        // A preceding goods count ("a fine one, forty gold") is not a coin constituent; a fraction is ("half a dozen gold")
         if (start < q.start && !sum.fraction && !kindsIn(raw.slice(start, q.start)).size) start = q.start;
         if (start < q.end && q.start < end && (start < q.start || end > q.end))
             return result(EVIDENCE.INCOMPLETE, { reason: 'partial_money_group', source: { ranges: [{ start, end }] } });
@@ -199,51 +201,44 @@ export function moneyLiteral(source, quote, { content, currencyQuote = null, wit
     const range = { start: q.start, end: q.end };
     const sentence = sentenceOf(raw, q.start, q.end);
     if (CONTINUES.test(raw.slice(q.end, sentence.end))) return result(EVIDENCE.INCOMPLETE, { reason: 'money_continues', source: { ranges: [range] } });
-    // a range or an estimate is no single amount: "a copper or two per plate", "two to three silver", "five or so"
+    // a range or an estimate is no single amount: "a gold or two per plate", "two to three gold", "five or so"
     if (RANGE_AFTER.test(raw.slice(q.end, sentence.end)) || RANGE_BEFORE.test(raw.slice(sentence.start, q.start)))
         return result(EVIDENCE.CONTRADICTED, { reason: 'price_range', source: { ranges: [range] } });
-    const ev = coinEvidence(text, content);
+    const ev = goldEvidence(text);
     if (!ev.complete) return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [range] } });
     const sums = ev.sums || [];
     if (!sums.length) {
         const numbers = numberRuns(text);
         if (numbers.length !== 1) return result(EVIDENCE.MISSING, { reason: numbers.length ? 'several_numbers' : 'no_amount', source: { ranges: [range] } });
-        if (typeof currencyQuote !== 'string' || !currencyQuote.trim()) return result(EVIDENCE.MISSING, { reason: 'currency_missing', source: { ranges: [range] } });
-        // the coin of a bare number comes from its own sentence, or from the delta's own commercial words around it (its
-        // said: "Plates at four copper each … Gland at six. Gel at four."), and only where exactly one coin kind stands
+        // the coin of a bare number comes from its own sentence, or from the offer's own words around it (its said:
+        // "Plates at four gold each … Gland at six. Gel at four."), and only where gold is the one coin named there
         const around = scope || within;
         const zone = around && around.start <= q.start && q.end <= around.end
             ? around : sentence;
-        // the coin word may stand more than once there ("four copper … another copper"): it is the same coin
-        const cq = findQuote(raw, currencyQuote, zone);
-        const c = cq.state === 'ambiguous' ? cq.hits[0] : cq;
-        const kinds = cq.state !== 'missing' ? kindsIn(raw.slice(c.start, c.end)) : new Set();
-        if (kinds.size !== 1 || kindsIn(raw.slice(zone.start, zone.end)).size !== 1) return result(EVIDENCE.MISSING, { reason: 'currency_not_unique', source: { ranges: [range] } });
-        // Build .281 (ENT-359): a fraction with the bare number ("two and a half", "three quarters") is read by the coin
-        // reader with that coin: exact whole Copper ("two and a half" silver = 25 cp) or incomplete, never the bare 2 or 3
-        const bare = coinEvidence(`${text} ${[...kinds][0]}`, content);
+        const kinds = kindsIn(raw.slice(zone.start, zone.end));
+        if (!kinds.has('gold')) return result(EVIDENCE.MISSING, { reason: 'currency_missing', source: { ranges: [range] } });
+        if (kinds.size !== 1) return result(EVIDENCE.INCOMPLETE, { reason: 'other_coin', source: { ranges: [range] } });
+        const c = [...raw.slice(zone.start, zone.end).toLowerCase().matchAll(/\bgolds?\b/g)][0];
+        // Build .281 (ENT-359): a fraction with the bare number ("two and a half", "three quarters") is read with the
+        // coin: exact whole gold or incomplete, never the bare 2 or 3
+        const bare = goldEvidence(`${text} gold`);
         const fraction = bare.sums.find((x) => x.fraction);
-        if (fraction && (bare.sums.length !== 1 || !bare.complete || fraction.cp === null))
+        if (fraction && (bare.sums.length !== 1 || !bare.complete || fraction.gold === null))
             return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [range] } });
-        const cp = fraction ? fraction.cp : coinEvidence(`${numbers[0]} ${[...kinds][0]}`, content).cp;
-        return result(EVIDENCE.VERIFIED, { cp, reason: 'coin_from_sentence', source: { ranges: [range, { start: c.start, end: c.end }], money: [range] }, calculation: { basis: 'literal', amounts: [cp] } });
+        const gold = fraction ? fraction.gold : numbers[0];
+        if (!Number.isSafeInteger(gold)) return result(EVIDENCE.INCOMPLETE, { reason: 'money_incomplete', source: { ranges: [range] } });
+        return result(EVIDENCE.VERIFIED, { gold, reason: 'coin_from_sentence', source: { ranges: [range, { start: zone.start + c.index, end: zone.start + c.index + c[0].length }], money: [range] }, calculation: { basis: 'literal', amounts: [gold] } });
     }
-    const values = [...new Set(sums.map((x) => x.cp))];
+    const values = [...new Set(sums.map((x) => x.gold))];
     // Quote spans may include "the pair, the fang ...". Rate checks start at the actual money, never at quote end.
     const sourceRanges = { ranges: [range], money: sums.map(x => ({ start: q.start + x.raw_start, end: q.start + x.raw_end })) };
-    // the same sum said twice ("eighty-four copper—eight silver and four") is that sum
-    // coins of different kinds joined only by "and"/"plus" are one handful ("eight copper and a single silver piece" =
-    // 18); anything else between them (a comma, a dash, "or", "that is") may be an equivalent, an alternative or
-    // another price
+    // the same sum said twice ("eighty gold — eighty") is that sum; "five gold and five gold" is no single reading (ten,
+    // or the same five twice): never the partial five
     const gaps = sums.slice(1).map((x, i) => text.slice(sums[i].raw_end, x.raw_start));
-    const units = sums.flatMap((x) => [...kindsIn(text.slice(x.raw_start, x.raw_end))]);
     const joined = sums.length > 1 && gaps.every((g) => /^\s+(?:and|plus)\s+$/i.test(g));
-    if (joined && values.length > 1 && new Set(units).size === units.length && units.length === sums.length && ev.cp === sums.reduce((a, x) => a + x.cp, 0))
-        return result(EVIDENCE.VERIFIED, { cp: ev.cp, reason: 'literal_handful', source: sourceRanges, calculation: { basis: 'literal', amounts: sums.map((x) => x.cp) } });
-    // "five copper and five copper" is no single reading (ten, or the same five twice): never the partial five
-    if (joined && new Set(units).size !== units.length) return result(EVIDENCE.CONTRADICTED, { reason: 'several_amounts', source: { ranges: [range] }, calculation: { basis: 'literal', amounts: sums.map((x) => x.cp) } });
+    if (joined) return result(EVIDENCE.CONTRADICTED, { reason: 'several_amounts', source: { ranges: [range] }, calculation: { basis: 'literal', amounts: sums.map((x) => x.gold) } });
     if (values.length > 1) return result(EVIDENCE.CONTRADICTED, { reason: 'several_amounts', source: { ranges: [range] }, calculation: { basis: 'literal', amounts: values } });
-    return result(EVIDENCE.VERIFIED, { cp: values[0], reason: 'literal', source: sourceRanges, calculation: { basis: 'literal', amounts: values } });
+    return result(EVIDENCE.VERIFIED, { gold: values[0], reason: 'literal', source: sourceRanges, calculation: { basis: 'literal', amounts: values } });
 }
 
 /**
@@ -252,10 +247,9 @@ export function moneyLiteral(source, quote, { content, currencyQuote = null, wit
  * lot are no price any more (Build .144 S2, total_required). `within`: the
  * place of the delta's own commercial words (`said`), searched first. The reported number is kept beside the result.
  */
-// a rate right after the money ("four copper a plate", "two silver each", "one silver five a night", "per pelt"): those
-// words make the literal a unit price, never the total of more than one unit (gate 2; §3.3 "14 × 4 cp = 56, a lot total
-// of 4 is not proven by the unit price 4"). "a <noun>" counts only with a word of the goods themselves ("a fair deal" is
-// no rate).
+// a rate right after the money ("four gold a plate", "two gold each", "per pelt"): those words make the literal a unit
+// price, never the total of more than one unit (gate 2; §3.3 "14 × 4 gold = 56, a lot total of 4 is not proven by the
+// unit price 4"). "a <noun>" counts only with a word of the goods themselves ("a fair deal" is no rate).
 const RATE = /^\s*,?\s*(?:each|apiece|a\s+piece|per\s+[a-z'-]+|a\s+(?:head|night|day|week|hour|month)|(?:a|an|the|for\s+each|for\s+every)\s+([a-z'-]+))\b/i;
 const stem = (w) => String(w).toLowerCase().replace(/(?:es|s)$/, '');
 // the places of the money words themselves (not of the coin word a bare number takes from its sentence)
@@ -268,16 +262,14 @@ function rateAfter(source, end, goods = []) {
     return words.has(stem(m[1])) || ['piece', 'unit', 'item'].includes(stem(m[1])) ? m[0].trim() : null;
 }
 
-export function priceEvidence(pricing, { source, content, units = 1, lines = null, reported = null, within = null, goods = [], ownCurrency = false } = {}) {
-    const done = (r) => ({ ...r, reported_cp: Number.isInteger(reported) ? reported : null, reported_mismatch: r.state === EVIDENCE.VERIFIED && Number.isInteger(reported) && r.cp !== reported });
+export function priceEvidence(pricing, { source, units = 1, reported = null, within = null, goods = [], ownCurrency = false } = {}) {
+    const done = (r) => ({ ...r, reported_gold: Number.isInteger(reported) ? reported : null, reported_mismatch: r.state === EVIDENCE.VERIFIED && Number.isInteger(reported) && r.gold !== reported });
     if (!pricing || typeof pricing !== 'object' || !pricing.basis || pricing.basis === 'unknown') return done(result(EVIDENCE.MISSING, { reason: 'pricing_unknown' }));
     const literal = (p) => {
-        // Build .144 (S2, plan §7.1): a new NPC price carries its own coin word (ownCurrency); a bare number with a coin
-        // word taken from its sentence is no binding total
-        // The amount belongs to this line. Its currency may come from another sentence of
-        // the same offer. Use the existing speech boundary so a second speaker cannot price it.
-        const scope = ownCurrency && p.currency_quote && within ? passageAt(speechPassages(source),within) : null;
-        const near = within ? moneyLiteral(source,p.quote,{content,currencyQuote:p.currency_quote,within,scope}) : null;
+        // Build .144 (S2, plan §7.1): the amount belongs to this line. With ownCurrency its coin word may come from
+        // another sentence of the same offer, inside its speech, so that a second speaker cannot price it.
+        const scope = ownCurrency && within ? passageAt(speechPassages(source),within) : null;
+        const near = within ? moneyLiteral(source,p.quote,{within,scope}) : null;
         return near || result(EVIDENCE.MISSING, { reason: 'no_action_anchor' });
     };
     // Build .144 (finance simplification S2): a new price binds only as ONE total in its own words for exactly these
@@ -290,8 +282,8 @@ export function priceEvidence(pricing, { source, content, units = 1, lines = nul
         const m = literal(pricing);
         if (m.state !== EVIDENCE.VERIFIED) return done(m);
         const rate = units !== 1 ? moneyRanges(m).map((r) => rateAfter(source, r.end, goods)).find(Boolean) ?? null : null;
-        if (rate) return done(result(EVIDENCE.CONTRADICTED, { reason: 'unit_price_as_total', source: m.source, calculation: { basis: 'total', amounts: [m.cp], rate } }));
-        return done({ ...m, calculation: { basis: 'total', amounts: [m.cp], quantities: [] } });
+        if (rate) return done(result(EVIDENCE.CONTRADICTED, { reason: 'unit_price_as_total', source: m.source, calculation: { basis: 'total', amounts: [m.gold], rate } }));
+        return done({ ...m, calculation: { basis: 'total', amounts: [m.gold], quantities: [] } });
     }
     return done(result(EVIDENCE.MISSING, { reason: 'pricing_unknown' }));
 }
@@ -348,14 +340,13 @@ export function openConditionNear(source, start, end, within = null) {
 
 // --------------------------------------------------------------------------------------------------- outgoing coin
 // §5.2: the narrow core of an act in which Alaric himself hands over coin, its money argument directly after the
-// verb (and a recipient): "I pay Tam five copper", "give two to Bree", "here are the two silver", "tip the boy a
-// copper". Anything else is not proven here and stays unclear for the handler (a concrete clarification), never a
+// verb (and a recipient): "I pay Tam five gold", "give two to Bree", "here are the two gold", "tip the boy a gold". Anything else is not proven here and stays unclear for the handler (a concrete clarification), never a
 // payment because some verb and some number stand somewhere in the message.
 const GIVING = String.raw`(?:pay|pays|paying|paid|repay|repays|repaying|repaid|tip|tips|tipping|tipped|give|gives|giving|hand|hands|handing|toss|tosses|tossing|slide|slides|sliding|press|presses|pressing)`;
 const LEAD = String.raw`(?:(?:^|[^a-z'])(?:i|we)\s+)?(?:(?:'ll|will|now|then|just|quickly|gladly|also|simply)\s+)*`;
 const DET = String.raw`(?:(?:the|my|these|those|this|that|your|his|her|their)\s+)?`;
 const HANDING = new RegExp(String.raw`(?:^|["“\s])(?:here(?:'s|\s+is|\s+are)|take\s+(?:this|these|them|it))\s*,?\s*${DET}$`, 'i');
-// money a sentence claims for Alaric: "pay me", "I'll take that fifty copper", "collect my wages", "you owe me"
+// money a sentence claims for Alaric: "pay me", "I'll take that fifty gold", "collect my wages", "you owe me"
 const CLAIM = /\b(?:pay|give|hand)\s+(?:me|us)\b|\bpay\s+up\b|\bowe[sd]?\s+(?:me|us)\b|\b(?:take|takes|taking|collect|collects|collecting|get|gets|getting|receive|receives|receiving|claim|claims|claiming|want|wants|need|needs|expect|expects)\b[^.;!?]{0,30}\b(?:coins?|coppers?|silvers?|golds?|cp|wages?|pay|payment|fee|money|reward|share|cut|due)\b/i;
 const IMPERATIVE_TAKE = /(?:^|["“,.;!?:]\s*)take\s+(?:this|these|it|them|the|my)\b/gi;
 export const claimsMoney = (text) => CLAIM.test(String(text || '').replace(/[‘’]/g, "'").replace(IMPERATIVE_TAKE, ' '));
@@ -372,12 +363,12 @@ const namesHead = (words, n) => {
 /**
  * Is `money.quote` the coin Alaric hands over in this act, to this payee, and for how much (§5)?
  * names: [{id, names[]}] of present people; payee: the command's `to`. Returns
- *   { state: verified|missing|incomplete|contradicted, act: outgoing|claim|other|unclear, cp, reason }.
+ *   { state: verified|missing|incomplete|contradicted, act: outgoing|claim|other|unclear, gold, reason }.
  * `act: outgoing` only for the narrow core; `claim` when the act asks for his own money; `other` when it pays
  * someone else or another amount. A payment verb alone without money ("I pay for the room") is `act: will` with
  * state missing: a known obligation may give its price, never an invented one.
  */
-export function payArgument(message, c, { content, present = [] } = {}) {
+export function payArgument(message, c, { present = [] } = {}) {
     const raw = String(message ?? '');
     const quoteAt = typeof c?.quote === 'string' ? findQuote(raw, c.quote) : { state: 'missing' };
     const within = quoteAt.state === 'found' ? quoteAt : null;
@@ -388,10 +379,10 @@ export function payArgument(message, c, { content, present = [] } = {}) {
     const CORE = new RegExp(String.raw`${LEAD}${GIVING}\s+(?:(?:back|over)\s+)?(?:${recipientWords}\s+)?(?:(?:back|over)\s+)?${DET}$`, 'i');
     const money = c?.money && typeof c.money === 'object' ? c.money : null;
     const actText = within ? raw.slice(within.start, within.end) : String(c?.quote || '');
-    if (!within) return { state: EVIDENCE.MISSING, act: 'unclear', cp: null, reason: 'no_action_anchor' };
+    if (!within) return { state: EVIDENCE.MISSING, act: 'unclear', gold: null, reason: 'no_action_anchor' };
     if (!money) {
         const will = new RegExp(String.raw`(?:^|[^a-z'])(?:pay|pays|paying|repay|repays|settle\s+up|settle\s+(?:the|my)\s+(?:bill|debt|tab|account))\b(?!\s+(?:me|us|up|attention|heed|a\s+visit|respects?|mind|homage|no\s+mind)\b)`, 'i').test(actText);
-        return { state: EVIDENCE.MISSING, act: claimsMoney(actText) ? 'claim' : will ? 'will' : 'unclear', cp: null, reason: 'no_money_argument' };
+        return { state: EVIDENCE.MISSING, act: claimsMoney(actText) ? 'claim' : will ? 'will' : 'unclear', gold: null, reason: 'no_money_argument' };
     }
     // Build .180 (P2-1, batch 12./13.11.2026 Warrior T5): the same money words more than once inside the act this
     // command quotes ("I slide two silver across the counter. "Here's the two silver …"") are that coin only if every
@@ -402,16 +393,16 @@ export function payArgument(message, c, { content, present = [] } = {}) {
     if (m.state === 'found') return moneyAct(m);
     if (m.state === 'ambiguous') {
         const each = m.hits.map(moneyAct);
-        const one = each.every((r) => Number.isInteger(r.cp) && r.cp === each[0].cp && r.state === each[0].state);
+        const one = each.every((r) => Number.isInteger(r.gold) && r.gold === each[0].gold && r.state === each[0].state);
         if (one && each[0].state === EVIDENCE.CONTRADICTED) return each.find((r) => r.act === 'other') || each[0];
         if (one && each[0].state === EVIDENCE.VERIFIED && !each.some((r) => r.act === 'claim' || r.act === 'other'))
             return { ...each[0], act: each.some((r) => r.act === 'outgoing') ? 'outgoing' : 'unclear', places: each.map((r) => r.source) };
     }
-    return { state: EVIDENCE.MISSING, act: claimsMoney(actText) ? 'claim' : 'unclear', cp: null, reason: m.state === 'ambiguous' ? 'money_ambiguous' : 'money_not_found' };
+    return { state: EVIDENCE.MISSING, act: claimsMoney(actText) ? 'claim' : 'unclear', gold: null, reason: m.state === 'ambiguous' ? 'money_ambiguous' : 'money_not_found' };
 
     function moneyAct(at) {
         const sentence = sentenceOf(raw, at.start, at.end);
-        const lit = moneyLiteral(raw, money.quote, { content, currencyQuote: money.currency_quote ?? null, within: sentence });
+        const lit = moneyLiteral(raw, money.quote, { within: sentence });
         // the act around the money: from the clause start (last , ; — before the verb is allowed) to the clause end
         const before = raw.slice(sentence.start, at.start).toLowerCase().replace(/[‘’]/g, "'");
         const after = raw.slice(at.end, sentence.end).toLowerCase();
@@ -448,14 +439,14 @@ export function payArgument(message, c, { content, present = [] } = {}) {
         // the act pays someone else who is present and named, not the payee
         const actLow = act.toLowerCase();
         if (kind === 'outgoing' && others.some((n) => new RegExp(`\\b${escape(n)}\\b`).test(actLow)) && !payee.some((n) => new RegExp(`\\b${escape(n)}\\b`).test(actLow))) kind = 'other';
-        if (lit.state !== EVIDENCE.VERIFIED) return { state: lit.state, act: kind, cp: null, reason: lit.reason };
-        if (Number.isInteger(c?.amount_cp) && lit.cp !== c.amount_cp) return { state: EVIDENCE.CONTRADICTED, act: kind === 'outgoing' ? 'other' : kind, cp: lit.cp, reason: 'amount_differs' };
-        return { state: EVIDENCE.VERIFIED, act: kind, cp: lit.cp, reason: lit.reason, source: { start: at.start, end: at.end } };
+        if (lit.state !== EVIDENCE.VERIFIED) return { state: lit.state, act: kind, gold: null, reason: lit.reason };
+        if (Number.isInteger(c?.amount_gold) && lit.gold !== c.amount_gold) return { state: EVIDENCE.CONTRADICTED, act: kind === 'outgoing' ? 'other' : kind, gold: lit.gold, reason: 'amount_differs' };
+        return { state: EVIDENCE.VERIFIED, act: kind, gold: lit.gold, reason: lit.reason, source: { start: at.start, end: at.end } };
     }
 }
 
 /** A player's own price words for a limit or an agreed price (§4.1): total or unit × the selected units. */
-export function playerPrice(message, evidence, { content, units = 1, goods = [], anchor = null } = {}) {
+export function playerPrice(message, evidence, { units = 1, goods = [], anchor = null } = {}) {
     if (!evidence || typeof evidence !== 'object') return result(EVIDENCE.MISSING, { reason: 'no_price_evidence' });
     // .281 Etappe 5 (Wirtschaftsreview U4; ENT-361): words that stand more than once in his message ("Five copper? Fine. I
     // buy it for at most five copper.") are read where the command's own quote (anchor: his exact words of this step,
@@ -465,5 +456,5 @@ export function playerPrice(message, evidence, { content, units = 1, goods = [],
         const clause = findQuote(message, anchor);
         if (clause.state === 'found') within = findQuote(message, evidence.quote, clause);
     }
-    return priceEvidence({ basis: evidence.basis, quote: evidence.quote, currency_quote: evidence.currency_quote ?? null }, { source: message, content, units, goods, within });
+    return priceEvidence({ basis: evidence.basis, quote: evidence.quote }, { source: message, units, goods, within });
 }

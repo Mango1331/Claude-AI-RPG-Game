@@ -20,7 +20,7 @@
         "stats",
         "equipment",
         "inventory",
-        "coin_cp",
+        "gold",
         "xp",
         "free_points",
         "descriptors",
@@ -48,7 +48,7 @@
             "minimum": 1
           }
         },
-        "coin_cp": {
+        "gold": {
           "type": "integer",
           "minimum": 0
         }

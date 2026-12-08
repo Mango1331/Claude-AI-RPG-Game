@@ -71,7 +71,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (!offer()) confirm.textContent = source.value === 'catalog' ? 'Sortiment erfragen' : 'Gebot erfragen';
         else {
             const verb = offer().bid ? 'Verkaufen' : 'Kaufen';
-            confirm.textContent = result.ok ? verb + ' · ' + result.selection.total_cp + ' cp' : verb;
+            confirm.textContent = result.ok ? verb + ' · ' + result.selection.total_gold + ' gold' : verb;
         }
         ask.hidden = !offer();
         companionLabel.hidden = !offer();
@@ -90,10 +90,10 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         } else if (o) {
             const cards = !o.bid && offerCard(s,content,o);
             for (const [i,l] of o.lines.entries()) {
-                const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_cp) ? ' · ' + l.price_cp + ' cp' : '') : cards[i];
+                const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
                 const row = choosable.rows.find(r => r.line === l);
                 if (!row) rows.append(element('div', label));
-                else numberField(rows,l.id,label,row.max,l.price_cp % (l.qty ?? 1) === 0 ? 1 : l.qty);
+                else numberField(rows,l.id,label,row.max,l.price_gold % (l.qty ?? 1) === 0 ? 1 : l.qty);
             }
             if (selectedLot) rows.append(element('div','Paketgebot · gilt für das gesamte Los.'));
             if (o.bid && (o.terms ?? 'firm') !== 'firm') rows.append(element('div',o.condition || 'Kein verbindliches Gebot.'));
@@ -121,7 +121,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
             party.replaceChildren();
             for (const id of tradePartnerOrder(s)) party.add(new Option(personLabel(s,content,id),id));
             if ([...party.options].some(o=>o.value===prev)) party.value = prev;
-            purse.textContent = 'Guthaben ' + s.entities.pc.sheet.coin_cp + ' cp';
+            purse.textContent = 'Guthaben ' + s.entities.pc.sheet.gold + ' gold';
             drawSources();
         }
     }

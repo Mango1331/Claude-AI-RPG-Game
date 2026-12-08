@@ -31,7 +31,7 @@ import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
 import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcNameRecipients } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
-import { parseCoin } from './economy.js';
+import { goldFromWords } from './economy.js';
 import { clone, hash32, normText, uniq, hasTrackerBlocks, stripTrackerBlocks, roundHalfUp, ENGINE_VERSION, bandIndex, bandName } from './util.js';
 import { seedPlaces, lineage, populationAt, encounterArea, namesYoung } from './v4/domain.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
@@ -58,7 +58,7 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
     const p = st.pc;
     const sheet = {
         level: p.level, class: p.class, stats: { ...p.stats }, skills: {}, equipment: { ...p.equipment },
-        inventory: { ...p.inventory }, coin_cp: p.coin_cp, xp: p.xp, free_points: p.free_points,
+        inventory: { ...p.inventory }, gold: p.gold, xp: p.xp, free_points: p.free_points,
     };
     const dv = deriveCharacter(sheet, content);
     Object.assign(sheet, { hp: dv.maxHp, mp: dv.maxMp, sta: dv.maxSta });
@@ -1311,8 +1311,8 @@ export function trackerDrift(s, content, text) {
         if ((m = /\bXP\s*[:=]?\s*(\d+)\s*\/\s*(\d+)/i.exec(l))) flag('XP', m[1], sh.xp);
         if (sh.inventory.standard_arrow !== undefined && ((m = /\b(\d+)\s+(?:Standard\s+)?Arrows?\b/i.exec(l)) || (m = /\bArrows?\s*[:=(]\s*(\d+)/i.exec(l)))) flag('Arrows', m[1], sh.inventory.standard_arrow);
         if ((m = /\bCoin\s*[:=]\s*([^|\n]+)/i.exec(l))) {
-            const cp = parseCoin(m[1], content);
-            if (cp !== null && cp !== sh.coin_cp) flag('Coin (Copper)', cp, sh.coin_cp);
+            const gold = goldFromWords(m[1]);
+            if (gold !== null && gold !== sh.gold) flag('Gold', gold, sh.gold);
         }
     }
     return out;

@@ -4,7 +4,7 @@ import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlemen
 import { deriveCharacter, fullMana } from './derived.js';
 import { hash32, normText } from './util.js';
 import { regardTurn, ownConcern } from './knowledge.js';
-import { coinEvidence, numberRuns } from './economy.js';
+import { goldEvidence, numberRuns } from './economy.js';
 import { narratedEvent } from './v4/narration_evidence.js';
 import { findQuote, moneyLiteral, sentenceOf, speechPassages, SPEECH_TAG } from './v4/finance_evidence.js';
 
@@ -284,8 +284,8 @@ function unchangedAnswer(s,content,agreement,words,statement,actor) {
     if (!(yes.test(statement) || decisionOf(statement)==='accept' || restated) || statement.includes('?') ||
         words.split(/[.!?;\n]/).some(part=>decisionOf(part)==='refuse') || no.test(words) || negated.test(words) || qualified.test(words)) return false;
     const fee=terms.installment ?? (s.quests[terms.quest] ? questFee(s.quests[terms.quest],terms) : null);
-    const money=coinEvidence(words,content);
-    if (!money.complete || money.sums.some(sum=>sum.cp!==fee)) return false;
+    const money=goldEvidence(words);
+    if (!money.complete || money.sums.some(sum=>sum.gold!==fee)) return false;
     if (/\bhalf\b/i.test(words) && !terms.half && terms.loot?.kind!=='proceeds') return false;
     // A changed fraction, an extra asset or a new obligation is a fresh offer.
     if (/\b(?:third|quarter|percent|thirds|quarters|instead|extra|additional|also give|only)\b|\d\s*[%/]/i.test(words)) return false;
@@ -296,7 +296,7 @@ function unchangedAnswer(s,content,agreement,words,statement,actor) {
     for (const clause of words.split(/[.!?;\n]/)) {
         if (!/\b(?:give|keep|owe|hand over|throw in|include|want)\b/i.test(clause)) continue;
         if (goods && clause.toLowerCase().includes(goods)) continue;
-        if (fee && coinEvidence(clause,content).sums.length && targetsPerson(s,clause,agreement.who,actor)) continue;
+        if (fee && goldEvidence(clause).sums.length && targetsPerson(s,clause,agreement.who,actor)) continue;
         return false;
     }
     return true;
@@ -325,14 +325,14 @@ function performed(s,source,c,actor,words) {
 
 // In an equal division the explicitly named pot can be the whole quest reward.
 function splitPot(text, sum, payout) {
-    if (sum.cp !== payout) return false;
+    if (sum.gold !== payout) return false;
     const before = text.slice(0,sum.raw_start), after = text.slice(sum.raw_end);
     return /\b(?:split|divide|share)\s+(?:(?:the|our)\s+)?(?:guild['’]s\s+)?$/i.test(before)
         && /^\s+(?:evenly|equally|in half|half each)\b/i.test(after);
 }
 // A simple invitation may mention the adventure. The planner cannot import a fee from earlier dialogue.
 export function hasPartyTerms(words,content,command) {
-    return shareOf(words).half || coinEvidence(words,content).sums.length>0 ||
+    return shareOf(words).half || goldEvidence(words).sums.length>0 ||
         (command.goods && words.toLowerCase().includes(command.goods.toLowerCase())) ||
         /\b(?:payment|advance|fee|loot|proceeds)\b/i.test(words);
 }
@@ -341,23 +341,23 @@ function termsFrom(s, content, c, words, actor) {
     if (c.quest && s.quests[c.quest]?.status !== 'active') return null;
     const terms = { quest:c.quest || null, combat:c.combat === true, text:c.quote };
     if (terms.combat && !together.test(words) && !/\b(?:fight|battle|guard|protect|defend)\b/i.test(words)) return null;
-    const amounts=coinEvidence(words,content);
-    const payout=s.quests[c.quest]?.payout_cp;
+    const amounts=goldEvidence(words);
+    const payout=s.quests[c.quest]?.payout_gold;
     const pot=amounts.sums.find(sum=>splitPot(words,sum,payout));
-    const quotedHalf=shareOf(c.quote).half || coinEvidence(c.quote,content).sums.some(sum=>splitPot(c.quote,sum,payout));
+    const quotedHalf=shareOf(c.quote).half || goldEvidence(c.quote).sums.some(sum=>splitPot(c.quote,sum,payout));
     const half = shareOf(words).half || !!pot;
     if (c.share === 'half' && (!half || !terms.quest)) return null;
     if (half && c.share !== 'half' && !c.loot || c.share==='half' && !quotedHalf) return null;
-    const fee=c.share==='half' ? Math.floor(s.quests[c.quest].payout_cp/2) : c.amount;
-    if (!amounts.complete || amounts.sums.some(sum=>sum.cp!==fee && !(sum===pot && c.share==='half')) || (c.amount && wrongFeeRecipient(s,words,c.who,actor))) return null;
+    const fee=c.share==='half' ? Math.floor(s.quests[c.quest].payout_gold/2) : c.amount;
+    if (!amounts.complete || amounts.sums.some(sum=>sum.gold!==fee && !(sum===pot && c.share==='half')) || (c.amount && wrongFeeRecipient(s,words,c.who,actor))) return null;
     if (fee && /\b(?:additional|extra|on top of)\b/i.test(words)) return null;
     if (terms.combat && (actor==='pc' ? /\b(?:follow my (?:lead|orders)|I (?:choose|call) (?:our|the) targets)\b/i :
         /\b(?:follow your (?:lead|orders)|you (?:choose|call) (?:our|the) targets)\b/i).test(words)) terms.tactics=true;
     if (c.share === 'half') terms.half = true;
     if (c.amount != null) {
         const m = moneyLiteral(words, c.money || '', { content, within:findQuote(words,c.quote) });
-        if (!c.quest || m.cp !== c.amount || !Number.isSafeInteger(c.amount) || c.amount <= 0 || terms.half) return null;
-        terms.cp = c.amount;
+        if (!c.quest || m.gold !== c.amount || !Number.isSafeInteger(c.amount) || c.amount <= 0 || terms.half) return null;
+        terms.gold = c.amount;
     }
     if (c.loot != null) {
         if (!['item','proceeds'].includes(c.loot) || !c.goods?.trim() ||
@@ -370,7 +370,7 @@ function termsFrom(s, content, c, words, actor) {
         terms.loot = {kind:c.loot, goods:c.goods.trim().toLowerCase()};
     }
     if (c.due != null) {
-        if (!terms.cp || !['advance','partial'].includes(c.due) ||
+        if (!terms.gold || !['advance','partial'].includes(c.due) ||
             !(c.due === 'advance' ? /\b(?:advance|up front|upfront)\b/i : /\b(?:partial|even if|part of the work)\b/i).test(words)) return null;
         terms.due = c.due;
     }
@@ -415,14 +415,14 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         if (s.party?.agreements?.[id]) return failure('Offer already recorded.');
         const priorAgreement=workAgreement(s,who,terms.quest) || s.party?.agreements?.[member?.agreement];
         const amends=c.agreement && c.agreement===priorAgreement?.id && terms.quest &&
-            terms.quest===priorAgreement.terms.quest && (terms.half || terms.cp) && /\b(?:revise|amend|change|replace)\b/i.test(statement);
+            terms.quest===priorAgreement.terms.quest && (terms.half || terms.gold) && /\b(?:revise|amend|change|replace)\b/i.test(statement);
         if ((c.agreement || priorAgreement && /\b(?:amend|revise|replace)\b/i.test(statement)) && !amends && agreement?.phase!=='open') return failure('Identify the current agreement being changed.');
         let installmentOn=null;
         if (terms.due && !amends && priorAgreement?.terms.quest===terms.quest &&
-            (priorAgreement.terms.half || priorAgreement.terms.cp && (!priorAgreement.terms.due || priorAgreement.terms.installment))) {
-            if (terms.cp>questFee(s.quests[terms.quest],priorAgreement.terms)) return failure('An installment exceeds the agreed fee.');
+            (priorAgreement.terms.half || priorAgreement.terms.gold && (!priorAgreement.terms.due || priorAgreement.terms.installment))) {
+            if (terms.gold>questFee(s.quests[terms.quest],priorAgreement.terms)) return failure('An installment exceeds the agreed fee.');
             installmentOn=priorAgreement.id;
-            terms={...priorAgreement.terms,installment:terms.cp,due:terms.due,text:terms.text};
+            terms={...priorAgreement.terms,installment:terms.gold,due:terms.due,text:terms.text};
         }
         for (const prior of open.filter(a=>a.terms.quest===terms.quest))
             emit({t:'party.agreement',d:{...prior,phase:'superseded',previous:prior.revision}});
@@ -452,7 +452,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
             }
             if (agreement.amends) reserved.set(who,vested.filter(r=>r.who===who).reduce((n,r)=>n+r.paid,0));
             reserve(who,cost(agreement));
-            if ([...reserved.values()].reduce((n,cp)=>n+cp,0) > q.payout_cp) return failure('The promised shares exceed this reward.');
+            if ([...reserved.values()].reduce((n,gold)=>n+gold,0) > q.payout_gold) return failure('The promised shares exceed this reward.');
         }
         if (accepts && agreement.terms.loot && membersOf(s).some(m => m.who !== who && m.mode !== 'left' &&
             s.party.agreements[m.agreement]?.terms.loot?.goods === agreement.terms.loot.goods))
@@ -469,7 +469,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
                 if (amount!=null) claim(s,emit,agreement,agreement.terms.quest,amount,{amend:true});
             }
             if (agreement.terms.due === 'advance') {
-                const advance=agreement.terms.installment ?? agreement.terms.cp;
+                const advance=agreement.terms.installment ?? agreement.terms.gold;
                 const row=claim(s,emit,agreement,agreement.terms.quest,advance);
                 payClaim(s,emit,row,Math.min(advance,row.amount)-row.paid);
             }
@@ -528,7 +528,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         const row = s.party?.claims?.[c.claim];
         const deed=performed(s,source,c,actor,words);
         if (actor !== 'pc' || !row || who !== row.who || !recipientOf(s,deed,who,actor) ||
-            moneyLiteral(deed,c.money,{content}).cp !== c.amount ||
+            moneyLiteral(deed,c.money,{content}).gold !== c.amount ||
             !payClaim(s,emit,row,c.amount)) return failure('Identify the due claim, recipient and actual amount to pay.');
     } else if (c.act==='coordinate') {
         if (!member || (!member.combat && !['watch','rest'].includes(c.priority)) || member.mode!=='follow') return failure('Only a present combat partner can coordinate.');
@@ -607,8 +607,8 @@ export function partySummary(s) {
     });
     for (const a of agreementsOf(s).filter(a=>a.phase==='open' || (s.party.members[a.who]?.mode!=='left' && s.party.members[a.who]?.agreement===a.id)))
         lines.push(a.id+' · '+a.phase+' · '+a.proposer+' / '+a.who+' · '+a.terms.text+
-            (a.installmentOn?' · '+a.terms.installment+' cp on account of '+questFee(s.quests[a.terms.quest],a.terms)+' cp total':''));
-    for (const r of claimsOf(s).filter(r=>r.amount>r.paid)) lines.push(r.id+' · '+(r.amount-r.paid)+' cp owed to '+r.who);
+            (a.installmentOn?' · '+a.terms.installment+' gold on account of '+questFee(s.quests[a.terms.quest],a.terms)+' gold total':''));
+    for (const r of claimsOf(s).filter(r=>r.amount>r.paid)) lines.push(r.id+' · '+(r.amount-r.paid)+' gold owed to '+r.who);
     return lines;
 }
 
@@ -647,13 +647,13 @@ export function partyView(s,content,compact=false,who=null) {
                     const worn=new Set(Object.values(sheet.equipment || {}).map(g=>g?.object).filter(Boolean));
                     pack.push(...Object.values(s.objects || {}).filter(o=>o.holder?.entity===m.who && !worn.has(o.id)).map(o=>o.name+' ×'+(o.qty || 1)));
                 }
-                lines.push([sheet.coin_cp+' cp',...pack].join(' · '));
+                lines.push([sheet.gold+' gold',...pack].join(' · '));
             }
         }
     }
     if (!compact) {
         for (const a of agreementsOf(s).filter(a=>!who || a.who===who)) lines.push(a.phase+' · '+(s.entities[a.who]?.name || a.who)+' · '+a.terms.text);
-        for (const r of claimsOf(s).filter(r=>!who || r.who===who)) lines.push(r.id+' · '+r.paid+'/'+r.amount+' cp paid'+(r.paid<r.amount?' · #party pay '+r.id+' <cp>':'')+
+        for (const r of claimsOf(s).filter(r=>!who || r.who===who)) lines.push(r.id+' · '+r.paid+'/'+r.amount+' gold paid'+(r.paid<r.amount?' · #party pay '+r.id+' <gold>':'')+
             (s.entities[r.who]?.status==='dead'?' · payment blocked':''));
     }
     return lines.filter(Boolean);

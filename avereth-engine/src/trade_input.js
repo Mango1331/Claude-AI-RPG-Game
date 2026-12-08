@@ -39,7 +39,7 @@ export function selectableLine(offer, line) {
  * else each line selectableLine admits, with the most he can take (purchase) or give (bid) of it. Display only.
  */
 export function offerRows(s, o) {
-    const lot = !!o?.bid && !o.lines.every(l => Number.isSafeInteger(l.price_cp));
+    const lot = !!o?.bid && !o.lines.every(l => Number.isSafeInteger(l.price_gold));
     return { lot, rows: !o || lot ? [] : o.lines.filter(l => selectableLine(o, l))
         .map(line => ({ line, max: o.bid ? Math.min(line.qty, heldUnits(s, line.object)) : purchaseQuantityLimit(s, o, line) })) };
 }
@@ -105,16 +105,16 @@ export function tradeDraft(s, content, {kind, party, offer = null, rows = []}) {
         if (!selectableLine(o, line)) return fail('Dienste und Gebühren werden im Gespräch vereinbart.');
         if (o.bid ? !stock.some(item => item.id === line.object) : p.units > purchaseQuantityLimit(s,o,line))
             return fail('Die ausgewählte Ware ist in dieser Menge nicht verfügbar.');
-        const cp = o.bid ? (Number.isSafeInteger(line.price_cp) ? pricePositions(o,[p]).picks?.[0]?.cp ?? null : null)
-            : picked.picks.find(x=>x.line.id === p.id).cp;
-        details.push({name:line.what, units:p.units, cp, object:line.object ?? null, ...(line.kind === 'service' ? {service:line.service} : {})});
+        const gold = o.bid ? (Number.isSafeInteger(line.price_gold) ? pricePositions(o,[p]).picks?.[0]?.gold ?? null : null)
+            : picked.picks.find(x=>x.line.id === p.id).gold;
+        details.push({name:line.what, units:p.units, gold, object:line.object ?? null, ...(line.kind === 'service' ? {service:line.service} : {})});
     }
-    if (!Number.isSafeInteger(picked.cp) || picked.cp < 0) return fail('Kein verbindlicher Gesamtpreis.');
-    if (!o.bid && s.entities.pc.sheet.coin_cp < picked.cp) return fail('Gesamtpreis ' + picked.cp + ' cp übersteigt dein Guthaben.');
+    if (!Number.isSafeInteger(picked.gold) || picked.gold < 0) return fail('Kein verbindlicher Gesamtpreis.');
+    if (!o.bid && s.entities.pc.sheet.gold < picked.gold) return fail('Gesamtpreis ' + picked.gold + ' gold übersteigt dein Guthaben.');
     selection.direction = o.bid ? 'sell' : 'buy';
-    selection.total_cp = picked.cp;
+    selection.total_gold = picked.gold;
     selection.terms = details;
-    const label = (o.bid ? 'I sell ' : 'I buy ') + describe(details) + (o.bid ? ' to ' : ' from ') + who + ' for ' + picked.cp + ' cp in total.';
+    const label = (o.bid ? 'I sell ' : 'I buy ') + describe(details) + (o.bid ? ' to ' : ' from ') + who + ' for ' + picked.gold + ' gold in total.';
     return {ok:true, selection, label};
 }
 

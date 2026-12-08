@@ -152,9 +152,9 @@ export function absoluteMismatch(state, e) {
     // .281 F4a (M6, as above): an assignment spends points the sheet has (its level-up deleted, the points went negative)
     if (e.t === 'stat.assigned' && Number.isInteger(d.amount) && Number.isInteger(sheet.free_points) && d.amount > sheet.free_points)
         return `${d.amount} points assigned of ${sheet.free_points} free: an earlier booking is missing`;
-    if (e.t === 'coin.changed' && Number.isInteger(d.delta) && Number.isInteger(d.value) && Number.isInteger(sheet.coin_cp)
-        && sheet.coin_cp + d.delta !== d.value)
-        return `purse ${sheet.coin_cp} cp ${d.delta < 0 ? '-' : '+'} ${Math.abs(d.delta)} cp is not the recorded ${d.value} cp: an earlier booking is missing`;
+    if (e.t === 'coin.changed' && Number.isInteger(d.delta) && Number.isInteger(d.value) && Number.isInteger(sheet.gold)
+        && sheet.gold + d.delta !== d.value)
+        return `purse ${sheet.gold} gold ${d.delta < 0 ? '-' : '+'} ${Math.abs(d.delta)} gold is not the recorded ${d.value} gold: an earlier booking is missing`;
     if (e.t === 'xp.changed' && Number.isInteger(d.amount) && Number.isInteger(d.xp) && Number.isInteger(sheet.xp)
         && sheet.xp + d.amount !== d.xp)
         return `XP ${sheet.xp} + ${d.amount} is not the recorded ${d.xp}: an earlier booking is missing`;

@@ -277,10 +277,10 @@
       "items": {
         "type": "object",
         "required": [
-          "cp"
+          "gold"
         ],
         "properties": {
-          "cp": {
+          "gold": {
             "type": "integer"
           },
           "taken_by": {

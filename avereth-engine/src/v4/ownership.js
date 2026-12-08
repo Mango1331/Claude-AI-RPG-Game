@@ -7,6 +7,7 @@
 // The same table serves three purposes: the authority comment that used to live in firewall.js is data here; a test
 // replays every recorded live run and checks each delta's events against what its type may write; and free text (a
 // quest note, a memory) never keeps the engine's state as a second truth: one clause rule for every such store.
+import { goldEvidence } from '../economy.js';
 export const OWNERSHIP_VERSION = 'ownership-2';
 
 /** Kinds of canonical state and their one owner domain; engine: decided only by the engine (or through a gate). */
@@ -176,7 +177,7 @@ export function stateRegions(s) {
     const contracts = quests.filter((q) => q.kind === 'guild_contract');
     return {
         party: j(s.party && {...s.party,members:Object.values(s.party.members).map(({lastSeen,...member})=>member)}),
-        'pc.coin': j(sh.coin_cp),
+        'pc.coin': j(sh.gold),
         'pc.inventory': j([sh.inventory, sh.equipment, held]),
         'pc.vitals': j([sh.hp, sh.mp, sh.sta, status]),
         'pc.progress': j([sh.level, sh.class, sh.stats, sh.skills, sh.skill_history ?? null, sh.evolution ?? null, sh.class_history ?? null, s.career ?? null, sh.passives, sh.passive_history ?? null, sh.xp, sh.free_points, s.creation, s.pp_keys, s.growth ?? null]),
@@ -352,18 +353,9 @@ export function claimedStatus(x) {
 /** A claimed state that is not the contract's (it keeps the engine's): "active" holds for an active or completed one. */
 export const wrongClaim = (claim, q) => !!claim && !!q && !(claim === 'active' ? ['active', 'completed'] : [claim]).includes(q.status);
 
-const NUMBER_WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twenty: 20 };
-const COIN_CP = { copper: 1, coppers: 1, cp: 1, silver: 10, silvers: 10, gold: 100, golds: 100 };
-
-/** Amounts in copper a text names ("2 silver (20 cp)" → [20, 20]; "a silver" → [10]). */
-export function amountsCp(t) {
-    const out = [];
-    for (const m of String(t).toLowerCase().matchAll(/\b(\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten|twenty)\s*(coppers?|cp|silvers?|golds?)\b/g)) {
-        const n = /^\d+$/.test(m[1]) ? Number(m[1]) : NUMBER_WORDS[m[1]];
-        out.push(n * COIN_CP[m[2]]);
-    }
-    return out;
-}
+/** The amounts of gold a text names ("20 gold" → [20]); a sum that is no whole gold (in silver or copper, a fraction) is
+ * NaN: it is no amount the engine's canon could match (Paket 1C, GPT-W-03). */
+export const amountsGold = (t) => goldEvidence(String(t)).sums.map((x) => x.gold ?? NaN);
 
 const REWARD_WORD = /\b(?:payouts?|rewards?|bount(?:y|ies)|pay(?:s|ing|ment)?|paid)\b/;
 const NEGATION = /\b(?:not|no|never|won't|wont|don't|doesn't|without|unpaid|forfeit\w*)\b/;
@@ -381,11 +373,11 @@ const CLIENT_BONUS = /\b(?:bonus|own purse|from (?:his|her|their) own)\b/;
 export function detailRevisesMechanics(detail, q) {
     const lower = String(detail).toLowerCase();
     if (INSTITUTION_RULE.test(lower)) return true;
-    const posted = Number(q.payout_cp);
+    const posted = Number(q.payout_gold);
     for (const clause of lower.split(/[.;]/)) {
         if (!REWARD_WORD.test(clause) || CLIENT_BONUS.test(clause)) continue;
         if (REWARD_REVISION.test(clause) || NEGATION.test(clause)) return true;
-        const amounts = amountsCp(clause);
+        const amounts = amountsGold(clause);
         if (amounts.length && !amounts.every((a) => a === posted) && amounts.reduce((sum, a) => sum + a, 0) !== posted) return true;
     }
     return false;

@@ -109,8 +109,8 @@ export function partyControls(s, content = null) {
     }
     for (const row of Object.values(s.party?.claims || {})) {
         const due = row.amount - row.paid;
-        if (due > 0 && available(s, row.who) && s.entities.pc.sheet.coin_cp >= due)
-            actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' cp · '+(s.quests[row.source]?.title || row.source)});
+        if (due > 0 && available(s, row.who) && s.entities.pc.sheet.gold >= due)
+            actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' gold · '+(s.quests[row.source]?.title || row.source)});
     }
     const members=membersOf(s).filter(m=>m.mode!=='left');
     for(const m of members) actions.push({act:'remove',ref:m.who,label:'Entfernen · '+label(m.who)});
@@ -130,8 +130,8 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         const payment = /^(\S+)\s+([1-9]\d*)$/u.exec(ref);
         const row = payment && s.party?.claims?.[payment[1]];
         if (!row || !payClaim(s, emit, row, Number(payment[2])))
-            return result('Select an outstanding claim and an affordable amount in copper for its present recipient.');
-        return result((s.entities[row.who].name || row.who)+' received '+payment[2]+' cp. Outstanding: '+(row.amount-row.paid-Number(payment[2]))+' cp.');
+            return result('Select an outstanding claim and an affordable amount in gold for its present recipient.');
+        return result((s.entities[row.who].name || row.who)+' received '+payment[2]+' gold. Outstanding: '+(row.amount-row.paid-Number(payment[2]))+' gold.');
     }
     const active=membersOf(s).filter(m=>m.mode!=='left');
     const memberEvent=(who,mode,extra={})=>{
@@ -224,20 +224,20 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         offered=agreementsOf(s).find(a=>a.who===who && a.phase==='open');
     }
     const id=offered?.id || 'party.'+who+'.'+hash32(revision+'|'+source);
-    const quests=Object.values(s.quests).filter(q=>q.status==='active' && q.payout_cp>0).map(q=>({id:q.id,title:q.title,cp:q.payout_cp}));
+    const quests=Object.values(s.quests).filter(q=>q.status==='active' && q.payout_gold>0).map(q=>({id:q.id,title:q.title,gold:q.payout_gold}));
     // .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.1; ENT-98): the same one call knows what this person lived through with
     // him, how they regard him, their anchors, their own concern and how they answered his last invitation (theirs alone,
     // nothing of a third person); it may weigh either way and forces no answer. Terms, counter, pay, XP, gear unchanged
-    const messages=[{role:'system',content:'Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and cp (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any condition outside the supplied terms, decline. The choice of whether to join is always yours. Past experience with him may weigh either way; it never forces an answer.'},
+    const messages=[{role:'system',content:'Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and gold (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any condition outside the supplied terms, decline. The choice of whether to join is always yours. Past experience with him may weigh either way; it never forces an answer.'},
         {role:'user',content:JSON.stringify({invitation:id,who,name:person.name,traits:person.descriptors,occupation:truth(s,who,'occupation').map(f=>f.o),role:person.sheet?.class || person.role,temperament:person.sheet?.generated?.temperament,place:s.places[s.scene.at]?.name,terms:offered?.terms || standard,source,quests,...invitationContext(s,who,offered?.terms || standard)})}];
     const answer=await ask(messages);call=answer.call;
     const d=readDecision(answer);
     if(!d || d.invitation!==id || d.who!==who || !['accept','decline','counter'].includes(d.decision) ||
-        Object.keys(d).some(k=>!['invitation','who','decision',...(d.decision==='counter'?['quest','cp']:[])].includes(k)))
+        Object.keys(d).some(k=>!['invitation','who','decision',...(d.decision==='counter'?['quest','gold']:[])].includes(k)))
         {events.length=0;return result('The partner’s decision could not be recorded. The invitation can be tried again.');}
     const counter=d.decision==='counter';
     const quest=counter && quests.find(q=>q.id===d.quest);
-    if(counter && (!quest || !Number.isSafeInteger(d.cp) || d.cp<1 || d.cp>quest.cp))
+    if(counter && (!quest || !Number.isSafeInteger(d.gold) || d.gold<1 || d.gold>quest.gold))
         {events.length=0;return result('The proposed condition could not be booked.');}
     if(offered && d.decision==='accept'){
         const resultOfAnswer=partyDecision(s,content,{act:'accept',who,agreement:id,quote:offered.terms.text},
@@ -246,7 +246,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         equip();
         return result(person.name+' joined the party. '+offered.terms.text);
     }
-    const terms=counter ? {combat:true,quest:quest.id,cp:d.cp,text:person.name+' requests '+d.cp+' cp from '+quest.title+'.'} :
+    const terms=counter ? {combat:true,quest:quest.id,gold:d.gold,text:person.name+' requests '+d.gold+' gold from '+quest.title+'.'} :
         offered?.terms || {combat:true,quest:null,text:standard};
     emit({t:'party.agreement',d:{id,who,phase:counter?'open':d.decision==='accept'?'accepted':'declined',
         standard:true,terms,situation,proposer:counter?who:'pc',source:{actor:'pc',quote:source,at:s.scene.at,turn:s.turn},

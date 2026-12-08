@@ -16,7 +16,6 @@
     "xp",
     "range",
     "checks",
-    "currency",
     "combat"
   ],
   "properties": {
@@ -131,7 +130,7 @@
             ]
           }
         },
-        "registration_fee_cp": { "type": "integer", "minimum": 0 },
+        "registration_fee_gold": { "type": "integer", "minimum": 0 },
         "registration_fee_src": { "type": "string" },
         "ranks": { "type": "array", "items": { "type": "string" } },
         "outdoor_boards": {
@@ -161,7 +160,7 @@
             "_status": { "type": "string" },
             "size": { "type": "integer", "minimum": 1 },
             "taken_by_others_pct_per_day": { "type": "integer", "minimum": 0, "maximum": 100 },
-            "payout_guide_cp": { "type": "object" }
+            "payout_guide_gold": { "type": "object" }
           }
         }
       }

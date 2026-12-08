@@ -75,8 +75,8 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         // §5.4: the head and the state before the last player turn, no more (review of .275: every checkpoint was kept). The
         // one before the last player message, not merely the last two: a reply adds a head after the head of its player
         // message, and the turn card of that turn folds from the state before it
-        const beforeTurn = checkpoints.filter((c) => c.index <= last).at(-1), headCp = checkpoints.at(-1);
-        checkpoints = [beforeTurn, headCp].filter((c, i, all) => c && all.indexOf(c) === i);
+        const beforeTurn = checkpoints.filter((c) => c.index <= last).at(-1), headGold = checkpoints.at(-1);
+        checkpoints = [beforeTurn, headGold].filter((c, i, all) => c && all.indexOf(c) === i);
         // one private copy per change for every reader (the fold shares a few arrays with the records)
         head = { state: structuredClone(result.state), errors: result.errors, failures: result.failures, end: chat.length };
         chatRef = chat;
@@ -109,8 +109,8 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
     /** The state as it was before message `index` (a fold of the prefix; cached checkpoints where they prove it). */
     function before(chat, index) {
         current(chat);
-        const cp = checkpoints.filter((c) => c.index <= index).at(-1) || null;
-        const r = fold(chat, index, cp ? { state: cp.state, index: cp.index } : null);
+        const gold = checkpoints.filter((c) => c.index <= index).at(-1) || null;
+        const r = fold(chat, index, gold ? { state: gold.state, index: gold.index } : null);
         return { state: r.state, errors: r.errors, failures: r.failures };
     }
 
@@ -149,8 +149,8 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         todo.sort((x, y) => x[0] - y[0]);
         let at = null;
         for (const [u, r] of todo) {
-            const cp = checkpoints.filter((c) => c.index <= u).at(-1) || null;
-            const startAt = at && at.index <= u && (!cp || cp.index <= at.index) ? at : cp ? { state: cp.state, index: cp.index } : null;
+            const gold = checkpoints.filter((c) => c.index <= u).at(-1) || null;
+            const startAt = at && at.index <= u && (!gold || gold.index <= at.index) ? at : gold ? { state: gold.state, index: gold.index } : null;
             const pre = fold(chat, u, startAt);
             const post = fold(chat, r + 1, { state: pre.state, index: u });
             const ok = !pre.failures.length && !post.failures.length && !pre.errors.length && !post.errors.length;

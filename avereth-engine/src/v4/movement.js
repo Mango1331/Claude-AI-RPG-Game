@@ -114,7 +114,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
         if (!gate || go.section || go.to !== root || root === state.scene.at) continue;
         const group = entryGroup(state, { c: !!(outcome.auth?.c || outcome.c), extra: go.with || [], alone: !!go.solo });
         const terms = gateCheck(state,content,root,{group});
-        if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} cp.`);
+        if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} gold.`);
         else if (!narrator && journeySection(state,go)) {
             lines.push(`If the reply ends just inside, report ${firstSection(state,root)} for the first section.`);
         } else if (narrator && !go.enter.gate && !(outcome.auth.pulse?.halt ?? outcome.auth.pulse?.open)) {

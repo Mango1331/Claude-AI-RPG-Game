@@ -398,7 +398,7 @@ export function guardCommands(message, commands, context = {}, { language = true
         // money ("I'll take that fifty copper now"). Whether a pay is a proven outgoing payment, a known obligation or
         // needs a concrete clarification is the pay handler's (commands.pay with finance_evidence.payArgument); no
         // payment is made or invented here.
-        if (type === 'pay' && payArgument(message, c, { content: { rules: { currency: context.currency } }, present: context.present || [] }).act === 'claim') { drop(c, 'not_paying', 'the evidence asks for money owed to him; asking for or taking his own money pays nobody'); continue; }
+        if (type === 'pay' && payArgument(message, c, { present: context.present || [] }).act === 'claim') { drop(c, 'not_paying', 'the evidence asks for money owed to him; asking for or taking his own money pays nobody'); continue; }
         const goesToHall = kept.some((k) => k.type === 'go' && (halls.has(idOf(k.to)) || /guild/i.test(String(k.to?.new ?? '')) || context.guildJourney?.(k)));
         if (GUILD_ACTS.has(type) && PURPOSE.test(text) && !context.inGuildHall && !goesToHall) { drop(c, 'purpose', 'the evidence names the purpose of a later visit to a Guild hall, not an act here'); continue; }
         if (stateCheck(c, text)) continue;

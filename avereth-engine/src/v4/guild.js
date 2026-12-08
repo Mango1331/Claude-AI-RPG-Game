@@ -10,7 +10,7 @@ import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNa
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
-import { formatCoin } from '../economy.js';
+import { formatGold } from '../economy.js';
 import { settleQuest } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf } from './population.js';
@@ -51,7 +51,7 @@ const counted = (profile) => profile === COUNT_BOARD_PROFILE || profile === VARI
 const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
 const VERBS = ['GO', 'FIND', 'TALK', 'GET', 'GATHER', 'GIVE', 'DELIVER', 'USE', 'REPAIR', 'DEFEND', 'ESCORT', 'ATTACK', 'DEFEAT'];
 
-export const feeOf = (content) => content.rules.guild.registration_fee_cp ?? 20;
+export const feeOf = (content) => content.rules.guild.registration_fee_gold ?? 20;
 export const ranksOf = (content) => content.rules.guild.ranks;
 
 /**
@@ -90,9 +90,9 @@ export function rankCanon(content) {
 export function openRegistration(s, content, emit, at = s.scene.at) {
     const fee = feeOf(content);
     if (s.offers[REGISTRATION_OFFER]?.status !== 'open') {
-        emit({ t: 'offer.created', d: { offer: { id: REGISTRATION_OFFER, seller: 'guild', at, status: 'open', canon: true, turn: s.turn, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_cp: fee }] } } });
+        emit({ t: 'offer.created', d: { offer: { id: REGISTRATION_OFFER, seller: 'guild', at, status: 'open', canon: true, turn: s.turn, lines: [{ id: 'l1', what: 'Guild registration fee', kind: 'service', service: 'guild_registration', qty: 1, price_gold: fee }] } } });
     }
-    if (!s.decisions.some((d) => d.id === 'dec.registration')) emit({ t: 'decision.opened', d: { decision: { id: 'dec.registration', kind: 'registration', what: 'Guild registration', offer: REGISTRATION_OFFER, at, turn: s.turn, price_cp: fee } } });
+    if (!s.decisions.some((d) => d.id === 'dec.registration')) emit({ t: 'decision.opened', d: { decision: { id: 'dec.registration', kind: 'registration', what: 'Guild registration', offer: REGISTRATION_OFFER, at, turn: s.turn, price_gold: fee } } });
     return fee;
 }
 
@@ -378,7 +378,7 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
         const st = g?.objectives || null;
         const taken = q.status === 'listed' && activeObjectiveConflict(s, q) ? ' — ALREADY ACTIVE under another contract for the same thing; cannot take a second one' : '';
         // .281 Teil C (§8.2): once taken, the partial tier says whether it is reached and what settling it pays (his choice)
-        const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_cp ?? 0} cp if he chooses` : ''})` : '';
+        const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_gold ?? 0} gold if he chooses` : ''})` : '';
         return ` — ${(q.objectives || []).map((o) => `${objectiveLine(o)}${st ? `: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : ''}`).join('; ')}${part}${taken}`;
     }
     const clear = clearOf(s, q);
@@ -610,7 +610,7 @@ export function contractShortLine(s, content, q) {
     const part = q.tiers?.partial;
     const goal = (q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'} (${progressText(s, content, q, o, g.objectives[o.id])})`).join('; ');
     const mark = g.ready ? ' | READY for turn-in' : g.impossible ? ` | UNFULFILLABLE: ${Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met'}` : '';
-    return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_cp ?? 0} cp for the full goal${part ? `, ${q.settle?.partial?.pay_cp ?? 0} cp for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}`;
+    return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_gold ?? 0} gold for the full goal${part ? `, ${q.settle?.partial?.pay_gold ?? 0} gold for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}`;
 }
 /**
  * The data of a contract v2 the scene pursues (Fachplan D §7.2): the outcome its client wants, the objectives' progress,
@@ -771,12 +771,12 @@ export function contractSettlement(s, content, q, { partial = false } = {}) {
         .map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
     if (g.ready) {
         const alt = (q.tiers?.full || []).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
-        return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_cp: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };
+        return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_gold: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };
     }
     const reason = Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).filter(Boolean).join('; ') || 'the goal is not met';
     if (g.partial && tier && (partial || g.impossible))
-        return { ok: true, mode: 'v2_partial', result: 'partial', tier: tier.name, amounts: q.settle?.partial || { pay_cp: 0, xp: 0 }, consume: taken(tier.needs), perf: g.perf, reason: null, chosen: !!partial };
-    const option = g.partial && tier ? { name: tier.name, pay_cp: q.settle?.partial?.pay_cp ?? 0, xp: q.settle?.partial?.xp ?? 0 } : null;
+        return { ok: true, mode: 'v2_partial', result: 'partial', tier: tier.name, amounts: q.settle?.partial || { pay_gold: 0, xp: 0 }, consume: taken(tier.needs), perf: g.perf, reason: null, chosen: !!partial };
+    const option = g.partial && tier ? { name: tier.name, pay_gold: q.settle?.partial?.pay_gold ?? 0, xp: q.settle?.partial?.xp ?? 0 } : null;
     return { ok: false, mode: g.impossible ? 'v2_impossible' : 'v2_open', result: null, reason, option, consume: [] };
 }
 
@@ -833,11 +833,11 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     // publication (settle.full; Teil C: settle.partial for its partial tier); its Quest XP only for a performance no
     // completed contract was paid for already (the same arrival or the same thing again is no new performance: two
     // clients may both pay for it, the XP comes once)
-    const pay = v2 ? check.amounts.pay_cp ?? 0 : q.payout_cp || 0;
+    const pay = v2 ? check.amounts.pay_gold ?? 0 : q.payout_gold || 0;
     if (pay) {
-        emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.coin_cp + pay, delta: pay, why: `Guild payout: ${q.title}` } });
+        emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.gold + pay, delta: pay, why: `Guild payout: ${q.title}` } });
         // the engine's credit, by place: the payout the clerk counts out on the counter is this coin (src/v4/world.js)
-        emit({ t: 'transaction.completed', d: { to: 'pc', from: 'guild', cp: pay, for: q.title, quest: q.id, at: s.scene.at } });
+        emit({ t: 'transaction.completed', d: { to: 'pc', from: 'guild', gold: pay, for: q.title, quest: q.id, at: s.scene.at } });
     }
     const paidBefore = v2 ? new Set(Object.values(s.quests).filter((x) => x.id !== q.id && x.status === 'completed').flatMap((x) => x.perf || []).map(perfBase)) : null;
     const fresh = v2 ? (check.perf || []).filter((k) => !paidBefore.has(perfBase(k))) : null;
@@ -861,7 +861,6 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, ...(v2 ? { result: check.result, tier: check.tier } : {}) };
 }
 
-const coinText = (cp, content) => `${cp} cp${cp >= 10 ? ` (${formatCoin(cp, content)})` : ''}`;
 /**
  * The split of one settled payout (completeContract's result): what was paid to whom now, what Alaric keeps, his wallet,
  * what is still owed. One text for the turn-in at the desk and the turn-in on arrival (OR282-C03: until then only the
@@ -869,12 +868,12 @@ const coinText = (cp, content) => `${cp} cp${cp >= 10 ? ` (${formatCoin(cp, cont
  */
 export function settlementSplit(s, content, q, r) {
     const label = (id) => (id === 'guild' ? 'the Guild' : entityLabel(s, id));
-    const shared = (r.transfers || []).map((t) => `${label(t.to)} ${coinText(t.cp, content)}`);
+    const shared = (r.transfers || []).map((t) => `${label(t.to)} ${formatGold(t.gold)}`);
     const unpaid = Object.values(s.party?.claims || {}).filter((a) => a.source === q.id && a.paid < a.amount);
-    if (!shared.length && !unpaid.length) return ` Wallet ${coinText(s.entities.pc.sheet.coin_cp, content)}.`;
-    const net = r.pay - (r.transfers || []).reduce((sum, t) => sum + t.cp, 0);
-    const retained = net < 0 ? `Alaric contributes ${coinText(-net, content)} from his own funds` : `Alaric retains ${coinText(net, content)} from the payout`;
-    return ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${coinText(s.entities.pc.sheet.coin_cp, content)}. ${unpaid.length ? 'Outstanding: ' + unpaid.map((a) => label(a.who) + ' ' + coinText(a.amount - a.paid, content) + (s.entities[a.who]?.status === 'dead' ? ' (payment blocked: deceased)' : '')).join(', ') + '.' : 'No outstanding shares.'}`;
+    if (!shared.length && !unpaid.length) return ` Wallet ${formatGold(s.entities.pc.sheet.gold)}.`;
+    const net = r.pay - (r.transfers || []).reduce((sum, t) => sum + t.gold, 0);
+    const retained = net < 0 ? `Alaric contributes ${formatGold(-net)} from his own funds` : `Alaric retains ${formatGold(net)} from the payout`;
+    return ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${formatGold(s.entities.pc.sheet.gold)}. ${unpaid.length ? 'Outstanding: ' + unpaid.map((a) => label(a.who) + ' ' + formatGold(a.amount - a.paid) + (s.entities[a.who]?.status === 'dead' ? ' (payment blocked: deceased)' : '')).join(', ') + '.' : 'No outstanding shares.'}`;
 }
 
 /**
@@ -927,7 +926,7 @@ const PROOF = O({ kind: E(['object', 'mark']), what: S(), qty: N(I(1)), unit: N(
 export function listingSchema(content) {
     return O({
         listings: A(O({
-            title: S(), client: S(), rank: E(ranksOf(content)), level: I(1, 104), qtype: E(QTYPES), payout_cp: I(0),
+            title: S(), client: S(), rank: E(ranksOf(content)), level: I(1, 104), qtype: E(QTYPES), payout_gold: I(0),
             task: N(S()), desired_end_state: S(), objectives: A(OBJECTIVE, 1), proof: A(PROOF),
             habitat: N(O({ species: S(), anchor: E([...content.anchors.keys()]), min_level: I(1, content.outdoorMax), max_level: I(1, content.outdoorMax), life_stage: N(E(['adult', 'young'])) })),
         })),
@@ -1040,7 +1039,7 @@ export function openGuildManuals(s, content, emit, hall) {
     const lines = ['strike', 'bolt', 'guard', 'ward', 'mend'].map(fn => {
         const what = `Primer of ${fn[0].toUpperCase() + fn.slice(1)}`;
         const profile = itemProfile(content, { name: what, kind: 'document', teaches: { source: 'manual', fn, tags: null, aspects: null } });
-        return { id: fn, what, kind: 'goods', qty: 1, price_cp: content.rules.f_balance.guild_manual_cp ?? 120, profile };
+        return { id: fn, what, kind: 'goods', qty: 1, price_gold: content.rules.f_balance.guild_manual_gold ?? 120, profile };
     });
     emit({ t: 'offer.created', d: { offer: { id, seller, at: hall, status: 'open', canon: true, stock: 'manuals', turn: s.turn, lines } } });
 }
@@ -1117,7 +1116,7 @@ function retainedListings(s, need) {
 }
 
 // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2, §5.4, §13.1, §13.4; Fachplan E §D2): the variable contract's shape
-const VARIABLE_SHAPE = '{"family": "reach"|"recover", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_cp": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}, {"key": "a2", "kind": "object", "name": "...", "desc": "...", "parent": null, "scope": ["a1"]}], "objectives": [{"id": "o1", "block": "REACH"|"RECOVER", "anchor": "a1"}], "partial": null|{"name": "...", "needs": ["o1"]}} or null';
+const VARIABLE_SHAPE = '{"family": "reach"|"recover", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_gold": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}, {"key": "a2", "kind": "object", "name": "...", "desc": "...", "parent": null, "scope": ["a1"]}], "objectives": [{"id": "o1", "block": "REACH"|"RECOVER", "anchor": "a1"}], "partial": null|{"name": "...", "needs": ["o1"]}} or null';
 /** The known places of the branch's land a variable contract's site may be or lie in (no Dungeon, not the land itself). */
 function landPlaces(s, need) {
     const realm = realmOf(s, need.branch);
@@ -1131,7 +1130,7 @@ function variableRules(content, need) {
         '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of one of two families. reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. recover: a client\'s own thing lost or left at a named place is to be found there and brought back to the Guild (a survey seal in a collapsed hut, an heirloom at a ruin). What happened and in what state things are is not predetermined and emerges in play.',
         '- Its anchors name what the contract is about, no more: a site {key, kind:"site", name, parent, desc:null, scope:null} is a place: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. A thing {key, kind:"object", name, desc (what it looks like), parent:null, scope:[the key of the site it may be found at]} is the client\'s thing; never where exactly it lies, in what state, or who has it. No creature, no person, no monster, nothing anyone sees before it is found.',
         '- Its objectives are {id:"o1", block, anchor}: reach has exactly one REACH of its site; recover has exactly one RECOVER of its thing and at most one REACH of the site. partial is null unless a part of the goal is valuable on its own (the place reached although the thing cannot be recovered): {name, needs:[the ids of that part]}; never a mere first leg. Write no ids of the world, no XP, no partial amount: the engine fixes the amounts at publication.',
-        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_cp follows the hunt payout guidance of its level band × ${band('reach')} for reach and × ${band('recover')} for recover (guidelines, no limits; no extra pay per objective).`,
+        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_gold follows the hunt payout guidance of its level band × ${band('reach')} for reach and × ${band('recover')} for recover (guidelines, no limits; no extra pay per objective).`,
         '- "fallback_hunt" is one more hunt as the other hunts of this board (one numeric DEFEAT objective, its habitat): the Guild posts it in the variable slot only when the variable contract is not valid. It must not duplicate the other notices\' targets.',
         '- If no plausible variable contract fits this branch today, write "variable": null; the fallback hunt takes its slot.',
     ];
@@ -1140,7 +1139,7 @@ function variableRules(content, need) {
 export function boardRequest(s, content, need, repair = null) {
     const outdoorBoard = content.rules.guild.outdoor_boards[need.rank];
     const [lo, hi] = content.rules.guild.rank_levels[need.rank];
-    const guide = content.rules.guild.board?.payout_guide_cp?.[need.rank];
+    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank];
     const town = s.places[need.branch];
     const realm = town?.realm && s.places[town.realm] ? s.places[town.realm].name : null;
     const profile = boardProfile(s, content, need);
@@ -1202,7 +1201,7 @@ export function boardRequest(s, content, need, repair = null) {
         ] : []),
         `- rank is "${need.rank}"; level is the quest level, an integer from ${lo} to ${hi}; qtype is minor, standard, dangerous or major.`,
         ...(outdoorBoard ? [outdoorBoard.payout] : []),
-        `- payout_cp is the Guild's one fixed payout in copper (1 silver = 10 copper)${guide ? `; for ${need.rank} work ${guide[0]}–${guide[1]} cp is usual (a guide, not a limit)` : ''}.`,
+        `- payout_gold is the Guild's one fixed payout in gold${guide ? `; for ${need.rank} work ${guide[0]}–${guide[1]} gold is usual (a guide, not a limit)` : ''}.`,
         `- A cull names how many its notice asks for: the DEFEAT objective's qty (4 wolves; 1 for a single beast). A clearance of a Dungeon level names the level ("level 1") and no number: the level is cleared when its threats are. One listing is one of the two, never both${lean ? '' : ": a cull's desired_end_state is that number of them dealt with, not a cleared level or place; a clearance's is the level cleared, with no number"}. Its title says the same: a clearance is titled by what is cleared ("Clear …", "Purge …", "Secure …"), never "Cull" or "Thin", which promise a number.`,
         '- 1 to 4 objectives: {verb, what, qty, unit, where, delivery}; verb is one of GO, FIND, TALK, GET, GATHER, GIVE, DELIVER, USE, REPAIR, DEFEND, ESCORT, ATTACK, DEFEAT. These are continuity memories for play, not a rigid checklist the narrator must force in order.',
         '- proof contains 0–2 optional verification examples the Guild could recognize. Prefer [] when return, witnesses or a credible report can establish the outcome naturally. If used, EVERY entry must be an object with all fields present: {"kind":"object"|"mark","what":"...","qty":integer>=1|null,"unit":string|null,"on":string|null,"consume":true|false|null}. These are story guidance, NOT exclusive completion tokens.',
@@ -1210,7 +1209,7 @@ export function boardRequest(s, content, need, repair = null) {
         '- client is who posted the work (a person, a trade, a hamlet); titles differ from the listings already on the board.',
         ...(profile?.countOnly ? ['- Each numbered hunt has EXACTLY ONE DEFEAT objective with integer qty and destination in where, delivery:null. No GO/FIND objectives or additional duties. Engine-recorded kills of that population count; flight and narrative alternatives do not. Task and end state are generated from this objective.'] : profile?.noDelivery ? ['- Only GO/FIND guidance and one DEFEAT objective; delivery:null on these objectives. No delivery, retrieval, repair, escort or service duties.'] : []),
         '',
-        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_cp": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']}'}. Every field is required; null where a field allows it and does not apply.`,
+        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_gold": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']'}'}. Every field is required; null where a field allows it and does not apply.`,
     ].join('\n');
     // review of Patch 7: the known Dungeons near this branch, by their names (the same places on every board); work
     // there is clearance of a part whose Rank this board's work fits (a Novice board: the F-Rank part), one listing
@@ -1536,7 +1535,7 @@ export function startBoard(s, need) {
  * refused by its quota, never filled with a contract that breaks a rule).
  */
 function introSubstitute(s, content, need, { listings, answers, check, ok, quotaHunts, beside = [] }) {
-    const guide = content.rules.guild.board?.payout_guide_cp?.[need.rank]?.[0] ?? 30;
+    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank]?.[0] ?? 30;
     // the body plans of the content's weak level-1 individuals (rats and bones last: not the standard low-rank answer)
     const plans = introAnchors(content).map((id) => ({ id, species: String(content.anchors.get(id)?.name || id).split('/')[0].trim().toLowerCase() }))
         .sort((a, b) => (['rat', 'skeleton'].includes(a.id) ? 1 : 0) - (['rat', 'skeleton'].includes(b.id) ? 1 : 0));
@@ -1559,7 +1558,7 @@ function introSubstitute(s, content, need, { listings, answers, check, ok, quota
         for (const plan of [...plans.filter((x) => x.id === site.own), ...plans.filter((x) => x.id !== site.own)]) {
             if (known && (known.anchor !== plan.id || known.levels[0] !== 1 || known.levels[1] !== 1)) continue;
             const species = known?.species || plan.species;
-            const l = { title: `Cull one ${species} at ${site.where}`, client: String(site.client || 'the Guild').slice(0, 80), rank: need.rank, level: 1, qtype: 'minor', payout_cp: guide,
+            const l = { title: `Cull one ${species} at ${site.where}`, client: String(site.client || 'the Guild').slice(0, 80), rank: need.rank, level: 1, qtype: 'minor', payout_gold: guide,
                 task: `Cull one ${species} at ${site.where}.`, desired_end_state: `The ${species} at ${site.where} is defeated.`,
                 objectives: [{ verb: 'DEFEAT', what: species, qty: 1, unit: null, where: site.where }], proof: [], habitat: { species, anchor: plan.id, min_level: 1, max_level: 1, life_stage: null } };
             normalizeListing(l);
@@ -1751,10 +1750,10 @@ function bookVariable(s, content, need, listing, id, emit, guide) {
     const r = variableListingWhy(s, content, need, l, boardProfile(s, content, need));
     if (r.why) { emit({ t: 'board.failed', d: { branch: need.branch, rank: need.rank, error: `variable contract "${String(l.title).slice(0, 60)}" not booked: ${r.why}` } }); return false; }
     const terms = bookTerms(s, content, need, l, r.plan, id, emit);
-    const audit = [...r.plan.audit, ...(guide && (l.payout_cp < guide[0] || l.payout_cp > guide[1]) ? [`payout ${l.payout_cp} cp outside the guide ${guide[0]}–${guide[1]} cp`] : [])];
+    const audit = [...r.plan.audit, ...(guide && (l.payout_gold < guide[0] || l.payout_gold > guide[1]) ? [`payout ${l.payout_gold} gold outside the guide ${guide[0]}–${guide[1]} gold`] : [])];
     const quest = {
         id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
-        rank: need.rank, level: r.plan.level, qtype: r.plan.qtype, payout_cp: l.payout_cp, reward: `${l.payout_cp} cp`,
+        rank: need.rank, level: r.plan.level, qtype: r.plan.qtype, payout_gold: l.payout_gold, reward: `${l.payout_gold} gold`,
         task: l.task ? String(l.task).slice(0, 240) : null, desired_end_state: String(l.desired_end_state).slice(0, 240), ...terms, proof: [],
         source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day }, profile: VARIABLE_BOARD_PROFILE },
         schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
@@ -1767,7 +1766,7 @@ function bookVariable(s, content, need, listing, id, emit, guide) {
 /** Book validated listings: quest.created (listed) for each, and the board. The payout is fixed from here on. */
 export function bookBoard(s, content, need, listings, emit) {
     const ids = [];
-    const guide = content.rules.guild.board?.payout_guide_cp?.[need.rank];
+    const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank];
     for (const l of listings) {
         // the generator never names ids (its schema has none); a fixture's own id (tests) is kept when it is free
         let id = typeof l.id === 'string' && /^quest\.[a-z0-9_]+$/.test(l.id) && !s.quests[l.id] ? l.id : `quest.${slug(l.title) || 'contract'}`;
@@ -1778,12 +1777,12 @@ export function bookBoard(s, content, need, listings, emit) {
         }
         const quest = {
             id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
-            rank: need.rank, level: l.level, qtype: l.qtype, payout_cp: l.payout_cp, reward: `${l.payout_cp} cp`,
+            rank: need.rank, level: l.level, qtype: l.qtype, payout_gold: l.payout_gold, reward: `${l.payout_gold} gold`,
             task: l.task ? String(l.task).slice(0, 240) : null, desired_end_state: l.desired_end_state, objectives: cullNumbers(s, content, l, need).map((o, i) => ({ id: `o${i + 1}`, ...o, status: 'open' })),
             proof: l.proof.map((p, i) => ({ id: `p${i + 1}`, ...p, consume: p.kind === 'object' ? p.consume !== false : undefined })),
             source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day } },
             schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
-            details: [], notes: [], ...(guide && (l.payout_cp < guide[0] || l.payout_cp > guide[1]) ? { audit: [`payout ${l.payout_cp} cp outside the guide ${guide[0]}–${guide[1]} cp`] } : {}),
+            details: [], notes: [], ...(guide && (l.payout_gold < guide[0] || l.payout_gold > guide[1]) ? { audit: [`payout ${l.payout_gold} gold outside the guide ${guide[0]}–${guide[1]} gold`] } : {}),
         };
         if (progressive(content, need) && l.habitat) {
             const h = l.habitat;

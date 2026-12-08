@@ -212,7 +212,7 @@ export async function interpretMessage(llm, content, catalog, text) {
     let ms = first.ms;
     const calls = [first.call];
     if (!first.ok) return { commands: null, failed: true, error: first.error, ms, repaired: false, calls };
-    let p = parseInterpretation(first.content, vocab, catalog, { currency: content.rules.currency, text });
+    let p = parseInterpretation(first.content, vocab, catalog, { text });
     let repaired = false;
     // Build .142 (§4.4): an answer that is valid but leaves a named price or coin without its evidence gets the same one
     // repair as a hint; its first commands stand if the repair brings no valid answer
@@ -223,7 +223,7 @@ export async function interpretMessage(llm, content, catalog, text) {
         calls.push(second.call);
         repaired = true;
         if (second.ok) {
-            const q = parseInterpretation(second.content, vocab, catalog, { currency: content.rules.currency, text });
+            const q = parseInterpretation(second.content, vocab, catalog, { text });
             if (q.commands) q.commands = narrowConsent(q.commands, first.content, text);
             if (q.commands || !p.commands) p = q;
         }
@@ -320,7 +320,7 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         }
     }
     // Build .144 (S2): the engine reads no second price out of his words. A price conflict of the first answer is not
-    // resolved by a repair that only drops agreed_cp while his acceptance still names money: the conflict stands
+    // resolved by a repair that only drops agreed_gold while his acceptance still names money: the conflict stands
     if (p.commands && consentClarify && (p.hints || []).some((h) => /^offer\.accept seq \d+: his acceptance names money/.test(h))) p = { ...p, commands: null };
     // Only schema-valid plans whose sole remaining errors concern trade consent may ask back.
     // Nothing from either rejected plan is executed, including dependent travel and sleep.

@@ -11,7 +11,7 @@ import { featLines } from './v4/feats.js';
 import { effectsNow, masteryChange } from './proficiency_display.js';
 import { carriedObjects } from './v4/trade.js';
 import { profileOf, sourceText, equipmentComparison } from './v4/items.js';
-import { formatCoin } from './economy.js';
+import { formatGold } from './economy.js';
 import { findSkill, rulesetOf, startClasses, skillOf, kitOf } from './content.js';
 import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats, statsText, passiveSlots } from './passives.js';
 import { passiveLines, passiveOffers } from './v4/passive_growth.js';
@@ -113,7 +113,7 @@ export function creationPanel(state, content, outcome) {
             `SKILLS SELECTED: ${outcome.skills.map((id) => `${content.skills.get(id).name} (P1)`).join(', ')}`,
             `STARTER GEAR EQUIPPED: ${outcome.kit.map((id) => gearText(content.items.get(id))).join(', ')}`,
             ...st,
-            `Carried: ${Object.entries(s.inventory).map(([k, q]) => `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}`).join(', ') || 'nothing'} | Coin ${formatCoin(s.coin_cp, content)}`,
+            `Carried: ${Object.entries(s.inventory).map(([k, q]) => `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}`).join(', ') || 'nothing'} | Coin ${formatGold(s.gold)}`,
             'The story begins with your next message: write what Alaric does.',
         ].join('\n');
     }
@@ -250,7 +250,7 @@ function bag(state, content) {
             + (o.template === 'standard_arrow' && s.equipment.quiver ? ' (in quiver)' : '') + (source ? ' · ' + source : ''));
     }
     if (lines.length === 1) lines.push('empty');
-    lines.push(`Coin: ${formatCoin(s.coin_cp, content)} (${s.coin_cp} Copper)`);
+    lines.push(`Coin: ${formatGold(s.gold)}`);
     return lines.join('\n');
 }
 

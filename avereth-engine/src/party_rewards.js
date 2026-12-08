@@ -11,8 +11,8 @@ export function workAgreement(s,who,quest) {
  * D1a; Fachplan D §10.2, ENT-121 O5-C: a half share is half of what was actually paid, also of a partial settlement T1);
  * the notice's payout where no settlement is meant (an agreement's terms, its display).
  */
-export function questFee(quest, terms, pool = quest?.payout_cp || 0) {
-    return terms.half ? Math.floor((pool || 0)/2) : terms.cp || 0;
+export function questFee(quest, terms, pool = quest?.payout_gold || 0) {
+    return terms.half ? Math.floor((pool || 0)/2) : terms.gold || 0;
 }
 /**
  * .277 (User21 R2-01, canon "Dauerhafte Party"): the one classification of a worker's coin for this quest. Only an
@@ -23,7 +23,7 @@ export function questFee(quest, terms, pool = quest?.payout_cp || 0) {
  */
 export function feeAgreement(s, who, quest) {
     const a = workAgreement(s, who, quest);
-    return a?.phase === 'accepted' && a.terms.quest === quest && (a.terms.half || a.terms.cp > 0 || a.terms.installment > 0) ? a : null;
+    return a?.phase === 'accepted' && a.terms.quest === quest && (a.terms.half || a.terms.gold > 0 || a.terms.installment > 0) ? a : null;
 }
 
 export function recordWork(s, emit, quest, source, members) {
@@ -34,11 +34,11 @@ export function recordWork(s, emit, quest, source, members) {
     for (const who of workers) {
         const a = workAgreement(s,who,quest.id);
         if (a?.phase === 'accepted' && a.terms.quest === quest.id && a.terms.due === 'partial')
-            claim(s,emit,a,quest.id,a.terms.installment ?? a.terms.cp);
+            claim(s,emit,a,quest.id,a.terms.installment ?? a.terms.gold);
     }
 }
 
-export function vestQuest(s, emit, quest, pool = quest?.payout_cp || 0) {
+export function vestQuest(s, emit, quest, pool = quest?.payout_gold || 0) {
     if (!quest?.party_work) return;
     const worked = new Set(Object.values(quest.party_work).flat());
     for (const m of Object.values(s.party?.members || {})) {
@@ -100,17 +100,17 @@ export function claim(s, emit, agreement, source, amount, {amend=false}={}) {
     return s.party.claims[id];
 }
 
-export function payClaim(s, emit, row, cp) {
-    if (!row || row.revision !== s.party?.claims[row.id]?.revision || !Number.isSafeInteger(cp) || cp <= 0 || cp > row.amount - row.paid ||
+export function payClaim(s, emit, row, gold) {
+    if (!row || row.revision !== s.party?.claims[row.id]?.revision || !Number.isSafeInteger(gold) || gold <= 0 || gold > row.amount - row.paid ||
         !s.scene.present.includes(row.who) || s.entities[row.who]?.status === 'dead' ||
-        !s.entities[row.who]?.sheet || s.entities.pc.sheet.coin_cp < cp) return false;
+        !s.entities[row.who]?.sheet || s.entities.pc.sheet.gold < gold) return false;
     const same=s.quests[row.source] ? Object.values(s.party.claims).filter(r=>r.source===row.source && r.who===row.who) : [];
-    if (same.length && same.reduce((n,r)=>n+r.paid,cp)>questEntitlement(same)) return false;
+    if (same.length && same.reduce((n,r)=>n+r.paid,gold)>questEntitlement(same)) return false;
     const why = row.agreement ? 'Party agreement ' + row.agreement : 'Shared quest reward '+row.source;
-    for (const [id,delta] of [['pc',-cp],[row.who,cp]])
-        emit({t:'coin.changed',d:{id,value:s.entities[id].sheet.coin_cp + delta,delta,why}});
-    emit({t:'transaction.completed',d:{from:'pc',to:row.who,cp,for:why,at:s.scene.at,claim:row.id}});
-    emit({t:'party.claim',d:{...row,paid:row.paid + cp,previous:row.revision}});
+    for (const [id,delta] of [['pc',-gold],[row.who,gold]])
+        emit({t:'coin.changed',d:{id,value:s.entities[id].sheet.gold + delta,delta,why}});
+    emit({t:'transaction.completed',d:{from:'pc',to:row.who,gold,for:why,at:s.scene.at,claim:row.id}});
+    emit({t:'party.claim',d:{...row,paid:row.paid + gold,previous:row.revision}});
     if (same.length>1) claim(s,emit,s.party.agreements[row.agreement],row.source,questEntitlement(same));
     return true;
 }
@@ -120,7 +120,7 @@ export function payClaim(s, emit, row, cp) {
  * Guild actually paid (.281 Etappe 12 Teil C, D1a; Fachplan D §3.4, §10.2: a partial settlement T1 shares its partial
  * amount, never the notice's full payout; a fixed fee stays as agreed, ENT-121 O5-C); the notice's payout by default.
  */
-export function settleQuest(s, emit, q, pool = q.payout_cp || 0) {
+export function settleQuest(s, emit, q, pool = q.payout_gold || 0) {
     // .281 Gegenreview 2 (Fachplan D §10.2, ENT-121 O5-C): of a contract v2 a half agreement is half of what the Guild
     // actually paid, also where it vested before the settlement at the notice's payout (a member who left while its full
     // goal was met, vestOnLeave; the full goal can be lost again: RECOVER is read at the turn-in). Fixed here once the

@@ -101,7 +101,7 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
         const out = [];
         // .281 Gegenreview 2: what this turn-in pays (a contract v2's partial tier T1 its own amount), else the notice's payout
         const pay = Number.isInteger(q.turnIn?.pay) ? q.turnIn.pay : q.reward;
-        if (q.turnIn) out.push(q.turnIn.ok ? button(`Abgeben${Number.isInteger(pay) ? ` (${pay} cp)` : ''}`, { kind: 'primary', data: { 'av-turnin': q.id } })
+        if (q.turnIn) out.push(q.turnIn.ok ? button(`Abgeben${Number.isInteger(pay) ? ` (${pay} gold)` : ''}`, { kind: 'primary', data: { 'av-turnin': q.id } })
             : button('Abgeben', { kind: 'small', disabled: q.turnIn.reason }));
         if (q.hall && travelTo(q.hall)) out.push(button(`Zur Halle: ${q.hallName}`, { kind: 'small', data: { 'av-travel-to': q.hall } }));
         if (q.target && travelTo(q.target)) out.push(button(`Zum Ziel: ${q.targetName}`, { kind: 'small', data: { 'av-travel-to': q.target } }));
@@ -113,9 +113,9 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
     };
     return head + `<div class="av-cards">${list.map((q) => card({ title: q.title, cls: q.ready ? 'av-card-ready' : '',
         badges: [q.ready ? badge('bereit', 'gold') : badge(q.status === 'active' ? 'aktiv' : 'angeboten', q.status === 'active' ? 'good' : 'dim')],
-        meta: [q.rank, Number.isInteger(q.reward) ? `${q.reward} cp` : null].filter(Boolean).join(' · '),
+        meta: [q.rank, Number.isInteger(q.reward) ? `${q.reward} gold` : null].filter(Boolean).join(' · '),
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines with ✓ and its partial tier
-        body: `${q.goals ? `<ul class="av-goals">${q.goals.map((x) => `<li>${x.done ? '✓' : x.impossible ? '✗' : '○'} ${esc(x.text)}</li>`).join('')}</ul>${q.partial ? `<p class="av-dim">Teilstufe: ${esc(q.partial.name)} — ${q.partial.reached ? `erreicht; ${q.partial.impossible ? 'Vollziel unerfüllbar, bei der Abgabe abgerechnet' : 'auf ausdrücklichen Wunsch abrechenbar'} (${q.partial.pay} cp)` : 'nicht erreicht'}</p>` : ''}` : q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
+        body: `${q.goals ? `<ul class="av-goals">${q.goals.map((x) => `<li>${x.done ? '✓' : x.impossible ? '✗' : '○'} ${esc(x.text)}</li>`).join('')}</ul>${q.partial ? `<p class="av-dim">Teilstufe: ${esc(q.partial.name)} — ${q.partial.reached ? `erreicht; ${q.partial.impossible ? 'Vollziel unerfüllbar, bei der Abgabe abgerechnet' : 'auf ausdrücklichen Wunsch abrechenbar'} (${q.partial.pay} gold)` : 'nicht erreicht'}</p>` : ''}` : q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
         actions: actions(q) })).join('')}</div>`
         + note('Abgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut.');
 }

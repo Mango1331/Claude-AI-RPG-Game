@@ -91,7 +91,7 @@
       "type": "object",
       "required": [
         "items",
-        "coin_cp"
+        "gold"
       ],
       "properties": {
         "items": {
@@ -100,7 +100,7 @@
             "type": "string"
           }
         },
-        "coin_cp": {
+        "gold": {
           "type": "integer",
           "minimum": 0
         }

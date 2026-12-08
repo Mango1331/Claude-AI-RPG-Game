@@ -111,10 +111,10 @@ export function lootEvents(s, content, enc) {
                 if (m.unless && new RegExp(`\\b(?:${m.unless})\\b`, 'i').test(traits)) continue;
                 if (m.only_if && !new RegExp(`\\b(?:${m.only_if})\\b`, 'i').test(traits)) continue;
                 const name = `${rank}-Rank ${m.name.replace('{species}', species)}`;
-                add(`${slug(species)}.${slug(m.key)}`, { name, rank, level, material: m.key, species, anchor: anchorId, value_cp: valueOf(m.value_cp, rank, factor) }, draw(`${seed}|${m.key}`, m.qty));
+                add(`${slug(species)}.${slug(m.key)}`, { name, rank, level, material: m.key, species, anchor: anchorId, value_gold: valueOf(m.value_gold, rank, factor) }, draw(`${seed}|${m.key}`, m.qty));
             }
             if (spec && !Array.isArray(spec) && spec.humanoid) {
-                if (spec.purse_cp) coin += draw(`${seed}|purse`, spec.purse_cp);
+                if (spec.purse_gold) coin += draw(`${seed}|purse`, spec.purse_gold);
                 // Monster A2 (.186, plan §2.3, K6/D5): a profile fixed with its weapon (profile.gear) leaves that weapon when it
                 // is still worth taking (salvage, D4), else a broken one and no object; whether it was used does not matter.
                 // A profile fixed before A2 (no gear) keeps the old chance of its anchor's gear table
@@ -153,7 +153,7 @@ export function lootEvents(s, content, enc) {
             for (const [item, qty] of Object.entries(e.sheet.inventory || {})) {
                 if (qty > 0 && content.items.get(item)) events.push({ t: 'item.changed', d: { id: carrier, item, qty, why: `loot: ${e.name || 'the fallen'}` } });
             }
-            const purse = e.sheet.coin_cp > 0 ? [e.sheet.coin_cp, e.sheet.coin_cp] : table.purse_cp_by_template?.[e.template] || [0, 5];
+            const purse = e.sheet.gold > 0 ? [e.sheet.gold, e.sheet.gold] : table.purse_cp_by_template?.[e.template] || [0, 5];
             coin += draw(`${seed}|purse`, purse);
         }
         // Patch 8: a Dungeon's guardian or boss may leave a Return Stone (src/v4/living.js), by its role's chance
@@ -163,7 +163,7 @@ export function lootEvents(s, content, enc) {
             const id = `obj.loot.return_stone.${slug(enc.id.replace(/\./g, '_'))}.${slug(c.id.replace(/\./g, '_'))}`;
             if (!s.objects?.[id]) {
                 events.push({ t: 'object.created', d: { object: { id, name: stone.name, kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: carrier }, marks: [], for_quests: [], source: { turn: s.turn, how: 'loot', encounter: enc.id },
-                    return_stone: true, use: 'consumable', value_cp: stone.value_cp, text: stone.text } } });
+                    return_stone: true, use: 'consumable', value_gold: stone.value_gold, text: stone.text } } });
                 lines.push(stone.name);
             }
         }
@@ -185,7 +185,7 @@ export function lootEvents(s, content, enc) {
         else {
             const id = held ? `${base}.${slug(enc.id.replace(/\./g, '_'))}` : base;
             events.push({ t: 'object.created', d: { object: { id, name: m.name, kind: 'resource', stack: true, qty: m.qty, unit: null, holder: { entity: carrier }, marks: [], for_quests: [], source,
-                rank: m.rank, level: m.level, material: m.material, species: m.species, anchor: m.anchor, value_cp: m.value_cp } } });
+                rank: m.rank, level: m.level, material: m.material, species: m.species, anchor: m.anchor, value_gold: m.value_gold } } });
         }
         lines.push(`${m.name} ×${m.qty}`);
     }
@@ -206,8 +206,8 @@ export function lootEvents(s, content, enc) {
         });
         const recipients=present.some(id=>s.party?.members[id]?.standard) && present.includes(carrier) ? present : [carrier];
         for(const [id,amount] of Object.entries(splitPool(coin,recipients))) if(amount) {
-            events.push({t:'coin.changed',d:{id,value:(s.entities[id].sheet.coin_cp || 0)+amount,delta:amount,why:'loot'}});
-            lines.push(recipients.length===1 ? amount+' cp' : amount+' cp → '+s.entities[id].name);
+            events.push({t:'coin.changed',d:{id,value:(s.entities[id].sheet.gold || 0)+amount,delta:amount,why:'loot'}});
+            lines.push(recipients.length===1 ? amount+' gold' : amount+' gold → '+s.entities[id].name);
         }
     }
     for (const e of events) {

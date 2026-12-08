@@ -28,7 +28,7 @@ export function worldVocab(vocab, state) {
     return { ...vocab, version: vocab.version,
         rules: [...vocab.rules.filter(r => !r.startsWith('Paid work FOR an NPC')),
             'FREE HELP: NPC requests, help, agreements and offered wages are ordinary facts, promises, threads and memories. Never create private quests or job ids. Formal quest deltas concern only existing Guild contracts. Helping earns no automatic Quest XP or payout.',
-            'coin.gift is an ACTUAL new handover now, including voluntary thanks, wages, advance or reward from any present NPC. No job or acceptance is required. Promises and conditional/future payments are facts/threads, not coin.gift. In said quote the exact current handover clause INCLUDING the FULL amount and every currency; an unquantified remainder ("and the silver", "a handful of silver") is not a complete sum. Never invent an amount or report only the quantified part. For a recount of a RECENT COIN HANDOVER (including an engine-paid sale or Guild payout) set repeat_of to its existing id; picking up those proceeds never pays again. A distinct new gift uses repeat_of:null even for the same giver/amount. Set phase "transferred" only for coin handed over now, relation "independent" for a gift/thanks/wage/reward of its own, "trade_settlement" for proceeds or change of a purchase or sale (report its bid instead; they are paid by the trade), "recount" with repeat_of, and money with the exact words of the full amount.'],
+            'coin.gift is an ACTUAL new handover now, including voluntary thanks, wages, advance or reward from any present NPC. No job or acceptance is required. Promises and conditional/future payments are facts/threads, not coin.gift. In said quote the exact current handover clause INCLUDING the FULL amount and every currency; an unquantified remainder ("and the gold", "a handful of coins") is not a complete sum; gold is the only coin, and a sum in silver or copper is never reported as gold. Never invent an amount or report only the quantified part. For a recount of a RECENT COIN HANDOVER (including an engine-paid sale or Guild payout) set repeat_of to its existing id; picking up those proceeds never pays again. A distinct new gift uses repeat_of:null even for the same giver/amount. Set phase "transferred" only for coin handed over now, relation "independent" for a gift/thanks/wage/reward of its own, "trade_settlement" for proceeds or change of a purchase or sale (report its bid instead; they are paid by the trade), "recount" with repeat_of, and money with the exact words of the full amount.'],
         deltas: vocab.deltas.filter(d => d.type !== 'quest.offer').map(d => {
             if (d.type !== 'coin.gift') return d;
             const { job, ...fields } = d.fields;
@@ -98,17 +98,17 @@ const EFFECTS = ['heal', 'restore_mp', 'restore_sta'];
 // techniques it can compose, src/v4/items.js skillSource); every field left out is null
 const TEACHES = O({ source: E(['stone', 'manual']), fn: N(S()), tags: N(A(S())), aspects: N(A(S())) });
 // Build .142 (finance consolidation §3.3, §4.2, §4.3): which words carry a price (one total or unit literal, or the
-// positions of a bid) and the exact words of handed-over coin; a left-out currency_quote is null (normalizeSoftFields)
-const MONEY_WORDS = O({ quote: S(), currency_quote: N(S()) });
+// positions of a bid) and the exact words of handed-over coin
+const MONEY_WORDS = O({ quote: S() });
 // Build .144 (S2, delta-1.14): a new price is ONE total in the reply's words, or unknown; no unit rate times units and
 // no positions summed from prose (an older answer's "unit" for exactly one unit is that total, everything else of the
 // kind is read as unknown: no binding price, the engine asks for the total – normalizeSoftFields)
 const PRICING = { anyOf: [
-    O({ basis: E(['total']), quote: S(), currency_quote: N(S()) }),
+    O({ basis: E(['total']), quote: S() }),
     O({ basis: E(['unknown']) }),
 ] };
 const PHASE = E(['firm', 'conditional', 'unclear']);
-const OFFER_LINE = O({ what: S(), kind: E(['goods', 'service']), service: N(E(SERVICES)), qty: I(1), price_cp: I(0), said: N(S()), effect: N(E(EFFECTS)), teaches: N(TEACHES), equipment: N(B()), base: N(S()), quality: N(S()),
+const OFFER_LINE = O({ what: S(), kind: E(['goods', 'service']), service: N(E(SERVICES)), qty: I(1), price_gold: I(0), said: N(S()), effect: N(E(EFFECTS)), teaches: N(TEACHES), equipment: N(B()), base: N(S()), quality: N(S()),
     phase: N(PHASE), condition: N(S()), pricing: N(PRICING) });
 // 4.3.0-c.6.6.5: a bid's line is one of Alaric's things and how many of it the buyer would take
 const bidLine = (refs) => A(O({ object: refs.object, qty: I(1) }), 1);
@@ -148,7 +148,7 @@ const EXPECTED_SHAPES = {
     take: () => O({ taken: B() }),
     buy: () => O({ priced: B(), taken_anyway: B() }),
     pay: () => O({ priced: B(), taken_anyway: B() }),
-    sell: () => O({ sold: B(), price_cp: N(I(0)) }),
+    sell: () => O({ sold: B(), price_gold: N(I(0)) }),
 };
 
 /**
@@ -215,10 +215,10 @@ const FORMAT_RULES = [
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
     'In a multi-place reply use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:"bread"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric.',
     'person-ref is a person id from PRESENT or the CATALOG, or the ref of a person.new/creature.new earlier in the same answer.',
-    'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_cp":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
-    'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six copper", "one hundred fifty copper", "eight silver and four"); currency_quote is null. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
+    'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_gold":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
+    'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six gold", "one hundred fifty gold"); gold is the only coin: a sum in silver or copper is no price (unknown), never converted. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
     'phase of a bid or offer line: "firm" only when that side offers this price NOW and only Alaric\'s acceptance is missing (a choice he makes by accepting – "if you want it", "coin or credit" – is no condition); "conditional" when something must still happen first (someone\'s approval or appraisal, an inspection, a delivery, a later time, the goods passing a test), and condition says what; "unclear" when the reply does not settle it. Never firm for a promise, a guess or a price someone else would pay.',
-    'money is {"quote":"the exact words of the coin handed over, with the full amount","currency_quote":null|"the coin word of the same sentence for a bare number"}.',
+    'money is {"quote":"the exact words of the gold handed over, with the full amount"}.',
     'Regular {marketRank} gear offers require base and quality from GEAR MARKET; use separate lines for separate articles, never a package in one base. Missing/unknown bases do not grant equipment. For offer_line.equipment use true for intended combat equipment, false for ordinary/cosmetic merchandise, null if unspecified. This intent supplies no slot or numbers. Use supported categories from GEAR MARKET; separate armor parts have no combat slot. Do not sell ordinary decoration as a combat upgrade.',
     'teaches is {"source":"stone"|"manual","fn":"strike"|"bolt"|"guard"|"ward"|"mend"|null,"tags":string[]|null,"aspects":string[]|null} or null: only for a Skill Stone, or a manual, primer or treatise, that the reply establishes as teaching a technique. fn: strike (a close weapon or body technique), bolt (a ranged spell), guard (a defensive stance), ward (a magical barrier), mend (a healing); tags (Martial, Precision, Mobility, Defense, Arcane, Control) and aspects (Fire, Ice, Lightning, Water, Earth, Wind, Shadow, Light, Poison, Nature, Blood, Sound) only as the reply states them; null for anything the reply does not say. Never for an ordinary stone, a return stone, a storybook or a letter.',
     'A mechanical training service requires an established qualified teacher. A Skill Stone/manual is goods, never silently included in a training service: report separately priced goods and lessons only when the reply actually supplies those separate prices. An indivisible bundle with no split price remains information, not an executable training offer. Ordinary nonmechanical lessons may be service other; none grant automatic skills or progress.',
@@ -356,19 +356,12 @@ const softTeaches = (t) => (t && typeof t === 'object' && !Array.isArray(t) ? { 
  */
 function totalOnly(p, oneUnit, owner) {
     if (!p || typeof p !== 'object') return p;
-    if (p.basis === 'unit' && oneUnit) return { basis: 'total', quote: p.quote, currency_quote: p.currency_quote ?? null };
+    if (p.basis === 'unit' && oneUnit) return { basis: 'total', quote: p.quote };
     if (p.basis === 'unit' || p.basis === 'positions') {
         if (owner && owner.phase === 'firm') owner.phase = 'unclear';
         return { basis: 'unknown' };
     }
     return p;
-}
-function softWords(w) {
-    if (!w || typeof w !== 'object' || Array.isArray(w)) return w;
-    const out = { ...w };
-    if (out.quote !== undefined && out.currency_quote === undefined) out.currency_quote = null;
-    if (Array.isArray(out.positions)) out.positions = out.positions.map((p) => (p && typeof p === 'object' && p.currency_quote === undefined ? { ...p, currency_quote: null } : p));
-    return out;
 }
 
 /**
@@ -447,12 +440,11 @@ function normalizeSoftFields(value, vocab) {
         if (d.type === 'attitude' && !Object.hasOwn(spec.fields || {}, 'delta')) delete x.delta;
         // Build .142: a left-out currency_quote of pricing/money is null; an offer line's phase, condition and pricing
         // left out are null (unclear/unknown – never firm)
-        if (x.pricing && typeof x.pricing === 'object') x.pricing = totalOnly(softWords(x.pricing), d.type === 'bid' && (d.lines || []).length === 1 && d.lines[0]?.qty === 1, x);
-        if (x.money && typeof x.money === 'object') x.money = softWords(x.money);
+        if (x.pricing && typeof x.pricing === 'object') x.pricing = totalOnly(x.pricing, d.type === 'bid' && (d.lines || []).length === 1 && d.lines[0]?.qty === 1, x);
         if (d.type === 'offer' && Array.isArray(x.lines)) x.lines = x.lines.map((l) => {
             if (!l || typeof l !== 'object') return l;
             const y = { ...l, phase: l.phase === undefined ? null : l.phase, condition: l.condition === undefined ? null : l.condition };
-            y.pricing = l.pricing === undefined ? null : (l.pricing && typeof l.pricing === 'object' ? totalOnly(softWords(l.pricing), l.qty === 1, y) : l.pricing);
+            y.pricing = l.pricing === undefined ? null : (l.pricing && typeof l.pricing === 'object' ? totalOnly(l.pricing, l.qty === 1, y) : l.pricing);
             return y;
         });
         // Patch 3: an offer line's words for its price may be left out like a |null field
@@ -751,7 +743,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
             const ref = exp[k]?.handled_by;
             exp[k] = {handled_by: typeof ref === 'string' ? ref : typeof ref?.who === 'string' ? ref.who : null};
         }
-        // .281 F0: an "or null" field of the step's answer left out (approach standpoint, sell price_cp) is null
+        // .281 F0: an "or null" field of the step's answer left out (approach standpoint, sell price_gold) is null
         softExpected(exp[k], t, exp[k]);
     }
     // A new dungeon section already has an engine ID in the authorized step. Its
@@ -904,7 +896,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
             if (t !== 'buy' || value.expected?.[k]?.priced !== true) continue;
             const dec = (state.decisions || []).find((x) => x.kind === 'purchase' && String(x.seq) === String(k) && x.turn === state.turn);
             if (!dec || Object.values(state.offers || {}).some((o) => o.status === 'open' && !o.bid && o.at === state.scene?.at && purchaseLines(dec.what, o.lines || []).length)) continue;
-            semanticIssues.push({ index: -1, seq: Number(k), why: `expected.${k}.priced is true, but no offer reports that price: if this reply has the seller name one binding total in coin for ${String(dec.what).slice(0, 60)}, report that offer (seller, lines with price_cp, said and pricing in the reply's own words); otherwise priced is false. Never make up an offer or a price` });
+            semanticIssues.push({ index: -1, seq: Number(k), why: `expected.${k}.priced is true, but no offer reports that price: if this reply has the seller name one binding total in coin for ${String(dec.what).slice(0, 60)}, report that offer (seller, lines with price_gold, said and pricing in the reply's own words); otherwise priced is false. Never make up an offer or a price` });
         }
     }
     return {value, discardedRoot:parsed.discardedRoot, rejected:[...invalid.values()], issues:semanticIssues, valid:!errors.length, complete:!missing.length,

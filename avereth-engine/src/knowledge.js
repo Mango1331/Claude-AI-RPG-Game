@@ -896,7 +896,7 @@ export function historyText(state, id, h = sharedHistory(state, id), { form = 'c
         parts.push(t);
     }
     const contracts = short ? h.contracts.slice(-1) : h.contracts.slice(-2);
-    for (const c of contracts) parts.push(`${c.title}: ${c.worked ? 'worked' : 'saw his turn-in'}${c.worked && c.sawTurnIn && !short ? ', saw his turn-in' : ''}${!short && c.ownShare ? `, own share ${c.ownShare} cp` : ''}`);
+    for (const c of contracts) parts.push(`${c.title}: ${c.worked ? 'worked' : 'saw his turn-in'}${c.worked && c.sawTurnIn && !short ? ', saw his turn-in' : ''}${!short && c.ownShare ? `, own share ${c.ownShare} gold` : ''}`);
     // a person's wounds are on the narrator's card (their own); the player sees what Alaric knows of them elsewhere
     if (!short && form !== 'player' && h.wounds.length) parts.push(`own wounds: ${h.wounds.slice(-2).join('; ')}`);
     const line = parts.filter(Boolean).join('; ');

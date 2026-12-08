@@ -78,7 +78,7 @@ function gateTerms(s, content, root) {
     if (g.refuse) return { sub: g.full ? 'voll' : 'nur für Gildenmitglieder', disabled: g.full ? `${placeName(s, root)} ist voll` : 'nur für registrierte Gildenmitglieder' };
     if (g.pass) return { sub: 'Pass bezahlt', disabled: null };
     if (g.waived) return { sub: 'Gebühr erlassen (Auftrag)', disabled: null };
-    if (g.fee) return { sub: `Gebühr ${g.fee} cp fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)`, disabled: null };
+    if (g.fee) return { sub: `Gebühr ${g.fee} gold fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)`, disabled: null };
     return { sub: 'freier Zugang', disabled: null };
 }
 

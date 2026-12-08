@@ -50,7 +50,7 @@ export function variableSchema(content) {
     const V_OBJECTIVE = O({ id: S(), block: E(['REACH', 'RECOVER']), anchor: S() });
     return O({
         family: E(Object.keys(FAMILIES)), title: S(), client: S(), rank: E(content.rules.guild.ranks), level: I(1, 104), qtype: E(VARIABLE_QTYPES),
-        payout_cp: I(0), task: N(S()), desired_end_state: S(), anchors: A(ANCHOR_SPEC, 1), objectives: A(V_OBJECTIVE, 1),
+        payout_gold: I(0), task: N(S()), desired_end_state: S(), anchors: A(ANCHOR_SPEC, 1), objectives: A(V_OBJECTIVE, 1),
         partial: N(O({ name: S(), needs: A(S(), 1) })),
     });
 }
@@ -220,11 +220,11 @@ export function variableListingWhy(s, content, need, v, profile = null) {
 
 // ------------------------------------------------------------------------------------------------ the terms
 /** The amounts of a contract v2, fixed at its publication (Fachplan D §3.4, E-B2 T1): floor, never recomputed. */
-export function settleOf(content, { payout_cp, level, qtype }, partial) {
-    const full = { pay_cp: payout_cp || 0, xp: level ? questXp(level, qtype || 'standard', content) : 0 };
+export function settleOf(content, { payout_gold, level, qtype }, partial) {
+    const full = { pay_gold: payout_gold || 0, xp: level ? questXp(level, qtype || 'standard', content) : 0 };
     return {
         full,
-        partial: partial ? { pay_cp: Math.floor((full.pay_cp * PARTIAL_SHARE) / 100), xp: Math.floor((full.xp * PARTIAL_SHARE) / 100) } : null,
+        partial: partial ? { pay_gold: Math.floor((full.pay_gold * PARTIAL_SHARE) / 100), xp: Math.floor((full.xp * PARTIAL_SHARE) / 100) } : null,
         promotion: 'full_only',
     };
 }
@@ -275,7 +275,7 @@ export function bookTerms(s, content, need, v, plan, questId, emit) {
     return {
         terms_v: TERMS_V, family: v.family, anchors, anchor_terms, objectives,
         tiers: { full: [objectives.map((o) => o.id)], partial },
-        settle: settleOf(content, { payout_cp: v.payout_cp, level: plan.level, qtype: plan.qtype }, partial),
+        settle: settleOf(content, { payout_gold: v.payout_gold, level: plan.level, qtype: plan.qtype }, partial),
     };
 }
 
@@ -330,8 +330,8 @@ export function termsProblems(state, content = null) {
         // (never computed again from the content of a later build), the partial tier's exactly half of both, rounded down
         const st = q.settle;
         const half = (n) => Math.floor((n * PARTIAL_SHARE) / 100);
-        if (!st || st.promotion !== 'full_only' || st.full?.pay_cp !== (q.payout_cp || 0) || !Number.isSafeInteger(st.full?.xp) || st.full.xp < 0
-            || JSON.stringify(st.partial ?? null) !== JSON.stringify(part ? { pay_cp: half(st.full.pay_cp), xp: half(st.full.xp) } : null)) p.push(`quest ${q.id}: settle is not the formula's (T1, fixed at publication)`);
+        if (!st || st.promotion !== 'full_only' || st.full?.pay_gold !== (q.payout_gold || 0) || !Number.isSafeInteger(st.full?.xp) || st.full.xp < 0
+            || JSON.stringify(st.partial ?? null) !== JSON.stringify(part ? { pay_gold: half(st.full.pay_gold), xp: half(st.full.xp) } : null)) p.push(`quest ${q.id}: settle is not the formula's (T1, fixed at publication)`);
         const active = (q.history || []).find((h) => h.status === 'active');
         for (const [oid, l] of Object.entries(q.latched || {})) {
             const o = (q.objectives || []).find((x) => x.id === oid);

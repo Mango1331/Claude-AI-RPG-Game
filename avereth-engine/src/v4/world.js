@@ -1,4 +1,4 @@
-import { formatCoin } from '../economy.js';
+import { formatGold } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
@@ -28,7 +28,7 @@ import { transferCargo, deliveryStatus, deliveryObjectives, confirmDelivery, add
 import { Dice } from '../rng.js';
 import { applyEvent } from '../state.js';
 import { clone, normText, slug, hash32, formatClock } from '../util.js';
-import { coinFromWords, coinMentions, numbersIn } from '../economy.js';
+import { goldFromWords, goldMentions, numbersIn } from '../economy.js';
 import { trainingOfferWhy } from './growth.js';
 import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
@@ -147,7 +147,7 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         isGuildPlace: ref => typeof ref === 'string' && !!s.places[ref] && !!hallOf(s, ref),
         establishedBoardFact: d => truth(s, d.s, normPredicate(d.p)).some(f=>normText(String(f.o)) === normText(String(d.o))),
         // .281 Etappe 12 Teil C (D1a): a contract v2 is known as such (the firewall leaves its failure to the engine, N12)
-        contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_cp: q.payout_cp ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
+        contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_gold: q.payout_gold ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
         booked: o.booked || { registration: false, grants: [], turnIns: [], accepted: [] },
         // Fachplan Reise/Ort/Szene §6.1 B (E1): the authority to arrive anywhere is a step of his own, a way (gos) or a local
         // step (local); where it may end is the step's (the arrive case below), a search alone is no longer a free pass
@@ -190,7 +190,7 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
             return (o.for_quests || []).map((id) => s.quests?.[id]).find((q) => q?.kind === 'guild_contract') || null;
         },
         // the Guild's canon for the corrections of refused Guild facts (guild_canon)
-        canon: { feeCp: content.rules.guild.registration_fee_cp, guildRanks: content.rules.guild.ranks, powerRanks: content.rules.ranks.order },
+        canon: { feeGold: content.rules.guild.registration_fee_gold, guildRanks: content.rules.guild.ranks, powerRanks: content.rules.ranks.order },
     };
 }
 
@@ -738,7 +738,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
     const awaitsPurchase = (name, from, units, seq) => cPath
-        && s.decisions.some((x) => x.kind === 'purchase' && (x.max_cp !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === from) && sameWant(x.what, name))
+        && s.decisions.some((x) => x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === from) && sameWant(x.what, name))
         && fw.accept.some((y) => y.type === 'offer' && (y.seq ?? 0) > (seq ?? 0) && idOf(y.seller) === from
             && (y.lines || []).some((l) => (l.kind ?? 'goods') === 'goods' && sameGoods(name, l.what) && (Number(l.qty) || 1) === units));
     const handedBought = (d, g) => {
@@ -2890,22 +2890,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const refusal = coinRefusal(d, from);
                 if (refusal) {
                     reject(d, refusal.rule, refusal.why);
-                    const correction = `Alaric's purse did not change: the ${d.cp} cp from ${String(d.from).slice(0, 60)} in the last reply were not booked (${refusal.fix}).`;
+                    const correction = `Alaric's purse did not change: the ${d.gold} gold from ${String(d.from).slice(0, 60)} in the last reply were not booked (${refusal.fix}).`;
                     if (!corrections.includes(correction)) corrections.push(correction);
                     break;
                 }
-                const coin = s.entities.pc.sheet.coin_cp;
-                const cp = evidenced(d.cp, d.said, d);
-                if (cp === null) {
-                    reject(d, 'coin', `${d.cp} cp is no sum the reply names`);
-                    const correction = `Alaric's purse did not change: the ${d.cp} cp from ${String(d.from).slice(0, 60)} in the last reply were not booked (the reply names no such sum).`;
+                const coin = s.entities.pc.sheet.gold;
+                const gold = evidenced(d.gold, d.said, d);
+                if (gold === null) {
+                    reject(d, 'coin', `${d.gold} gold is no sum the reply names`);
+                    const correction = `Alaric's purse did not change: the ${d.gold} gold from ${String(d.from).slice(0, 60)} in the last reply were not booked (the reply names no such sum).`;
                     if (!corrections.includes(correction)) corrections.push(correction);
                     break;
                 }
                 const wage = privateMode ? paymentJob(s, d, from, fw.accept.filter(x => x.type === 'quest.close' && x.status === 'completed').map(x => x.quest)) : null;
-                if (wage) { deferSettlement(d, () => finishPayment(d, wage, from, cp), wage.job?.id); break; }
+                if (wage) { deferSettlement(d, () => finishPayment(d, wage, from, gold), wage.job?.id); break; }
                 grant('envelope.give');
-                emit({ t: 'coin.changed', d: { id: 'pc', value: coin + cp, delta: cp, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
+                emit({ t: 'coin.changed', d: { id: 'pc', value: coin + gold, delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
                 break;
             }
             case 'coerce':
@@ -3347,7 +3347,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         k.done = true;
         if (r.ok) deskVisits.set(String(k.seq),sceneEpoch);
         // OR282-C03: the settlement on his arrival tells what the desk at once tells: the payout and its split
-        if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} cp.${settlementSplit(s, content, q, r)}`);
+        if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} gold.${settlementSplit(s, content, q, r)}`);
         emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
         if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
     }
@@ -3666,15 +3666,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
     }
 
-    function finishPayment(d, { job: q, error }, from, cp) {
+    function finishPayment(d, { job: q, error }, from, gold) {
         const why = error || (!q.work || q.status !== 'completed' || blockedJobs.has(q.id) ? 'job is not completed through authorized work'
             : q.payment ? 'the agreed wages were already paid'
             : q.giver && from !== q.giver ? 'only this job\'s giver pays its wages'
-            : q.payout_cp != null && q.payout_cp !== cp ? 'payment differs from the agreed job reward' : null);
+            : q.payout_gold != null && q.payout_gold !== gold ? 'payment differs from the agreed job reward' : null);
         if (why) { reject(d, 'private_payment', why); corrections.push(`No private-job wages were booked: ${why}. Independent genuine gifts remain possible; never rename unpaid wages as a gift.`); return; }
         grant('envelope.give');
-        emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.coin_cp + cp, delta: cp, why: `Private job: ${q.title}` } });
-        emit({ t: 'transaction.completed', d: { to: 'pc', from, cp, job: q.id, for: q.title, at: s.scene.at } });
+        emit({ t: 'coin.changed', d: { id: 'pc', value: s.entities.pc.sheet.gold + gold, delta: gold, why: `Private job: ${q.title}` } });
+        emit({ t: 'transaction.completed', d: { to: 'pc', from, gold, job: q.id, for: q.title, at: s.scene.at } });
     }
 
     // All READY paths converge here after delayed acquisitions.
@@ -3973,7 +3973,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // bid or offer line: "three silver" told twice for two handovers is each one's own
         const saidAt = typeof d.said === 'string' ? findQuote(prose, d.said) : { state: 'missing' };
         const within = saidAt.state === 'found' ? saidAt : null;
-        const literal = (w) => moneyLiteral(prose, money.quote, { content, currencyQuote: money.currency_quote ?? null, within: w });
+        const literal = (w) => moneyLiteral(prose, money.quote, { within: w });
         const near = money && within ? literal(within) : null;
         const ev = near || { state: 'missing', reason: 'no_action_anchor', source: null };
         const at = ev.source?.ranges?.[0] || null;
@@ -3982,7 +3982,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const giftId = `gift.${tag}.${hash32(`${from || d.from}|${normText(d.said || money?.quote || '').replace(/[^a-z0-9]+/g, ' ').trim()}`)}`;
         const refuse = (rule, why, fix) => {
             reject(d, rule, why);
-            const correction = `Alaric's purse did not change: the ${d.cp} cp from ${String(d.from).slice(0, 60)} in the last reply were not booked (${fix}).`;
+            const correction = `Alaric's purse did not change: the ${d.gold} gold from ${String(d.from).slice(0, 60)} in the last reply were not booked (${fix}).`;
             if (!corrections.includes(correction)) corrections.push(correction);
         };
         if (d.repeat_of != null || d.relation === 'recount' || (s.credits || []).some(c => c.gift?.id === giftId))
@@ -4014,13 +4014,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (at && giftRanges.some(r => r.start < at.end && at.start < r.end)) return refuse('coin_already_received', 'the same handover is reported twice in this reply', 'it is the same handover as another report');
         const refusal = coinRefusal(d, from);
         if (refusal) return refuse(refusal.rule, refusal.why, refusal.fix);
-        const cp = ev.cp;
-        if (cp !== d.cp) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq, type: d.type, reported_cp: d.cp, said: String(money.quote).slice(0, 60), cp } });
+        const gold = ev.gold;
+        if (gold !== d.gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq, type: d.type, reported_gold: d.gold, said: String(money.quote).slice(0, 60), gold } });
         if (at) giftRanges.push(at);
         grant('envelope.give');
-        const coin = s.entities.pc.sheet.coin_cp;
-        emit({ t: 'coin.changed', d: { id: 'pc', value: coin + cp, delta: cp, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
-        emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), cp, at: s.scene.at, gift: { id: giftId, said: String(money.quote).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
+        const coin = s.entities.pc.sheet.gold;
+        emit({ t: 'coin.changed', d: { id: 'pc', value: coin + gold, delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
+        emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), gold, at: s.scene.at, gift: { id: giftId, said: String(money.quote).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
     }
 
     function coinRefusal(d, from) {
@@ -4039,7 +4039,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 && keyWords(c.for).filter(w => purpose.includes(w)).length >= Math.min(2, keyWords(c.for).length));
         // Build .138 (batch 20 T32: "these sale proceeds are already in his purse" for a shard that was never sold): the
         // refusal names the sale the engine actually credited, and claims no payment for anything else
-        if (paidSale) return { rule: 'engine_booked', why: `sale proceeds come only through an accepted bid; the sale credited here (${String(paidSale.for).slice(0, 80)}, ${paidSale.cp} cp) is not paid again`, fix: `only the sale of ${String(paidSale.for).slice(0, 80)} was credited (${paidSale.cp} cp); a recount is not another handover, and anything else is not sold until its bid is accepted` };
+        if (paidSale) return { rule: 'engine_booked', why: `sale proceeds come only through an accepted bid; the sale credited here (${String(paidSale.for).slice(0, 80)}, ${paidSale.gold} gold) is not paid again`, fix: `only the sale of ${String(paidSale.for).slice(0, 80)} was credited (${paidSale.gold} gold); a recount is not another handover, and anything else is not sold until its bid is accepted` };
         // Build .142 (§4.3 "Quell-, Transaktions-… prüfungen bleiben nötig"; batch 20 T26): coin whose own why names it the
         // payment for goods Alaric still holds is the price of a sale that did not happen – whatever relation the report
         // gives it; the sale pays only through its accepted bid, the goods stay his.
@@ -4303,7 +4303,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .281 (Kanon R2-04): the step that goes in alone (go.solo) is checked for him only, as its arrival takes nobody in
         const alone = (auth.gos || []).some((g) => g.solo && (g.to === to || g.section?.id === to));
         const g = gateCheck(s, content, root, { group: entryGroup(s, { c: !!auth.c, extra: (auth.gos || []).flatMap(g=>g.along ? g.with || [] : []), alone }) });
-        return g?.refuse || (g?.fee ? `${g.keeper} has not let him past the gate: the entry fee (${g.fee} cp) is not paid` : null);
+        return g?.refuse || (g?.fee ? `${g.keeper} has not let him past the gate: the entry fee (${g.fee} gold) is not paid` : null);
     }
 
     /** Patch 7: the feature a way, a hazard or a thing names (its id or its name), at these places. */
@@ -4658,7 +4658,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const r = q && q.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
                 if (r.ok) { deskVisits.set(String(k.seq),sceneEpoch); settledAt.push({ quest: q.id, hall: s.scene.at }); }
                 // OR282-C03: the settlement on his arrival tells what the desk at once tells: the payout and its split
-                if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} cp.${settlementSplit(s, content, q, r)}`);
+                if (r.ok) system.push(`TURNED IN — ${q.title}: the Guild paid ${r.pay} gold.${settlementSplit(s, content, q, r)}`);
                 emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
                 if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
             }
@@ -4988,38 +4988,32 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /**
-     * Patch 3: the amount the story says is the amount (live 18.10.2026: "two silver" reported as 200 cp). The engine
-     * reads the words the extractor copied from the reply (said) itself; where they name another sum than the number,
-     * the words win and the audit keeps both. Words that are not in the reply are no evidence: then, as without words,
-     * the reply's own sums decide (review of c.6.6.11: "nine gold" that the reply never said legitimised 7 cp):
+     * Patch 3: the amount the story says is the amount (live 18.10.2026: "two silver" reported as 200). The engine reads
+     * the words the extractor copied from the reply (said) itself; where they name another sum than the number, the words
+     * win and the audit keeps both. Words that are not in the reply are no evidence: then, as without words, the reply's
+     * own sums decide (review of c.6.6.11: "nine gold" that the reply never said legitimised 7):
      * - the number is one the reply says (as coin or as a bare number: "two for the bath") -> it stands;
-     * - it is exactly one coin unit off the only such sum (200 for "two silver") -> that sum;
-     * - the reply names sums, none of them this one -> no evidence: null, nothing is booked or offered at it;
+     * - the reply names sums, none of them this one -> no evidence: null, nothing is booked or offered at it (Paket 1C:
+     *   with one coin there is no sum one coin unit off it);
      * - the reply names no sum at all ("presses a few coins into his hand") -> the extractor's number stands: the story
      *   left the amount to the engine's reading, and the booking event keeps it.
      */
     // Legacy paths only (Build .142): private-quest campaigns (wages, rewards) and the pre-planner path. On the planner
     // path trade prices and gifts are read by finance_evidence against the model's assigned words, never by this ladder.
-    function evidenced(cp, said, d) {
+    function evidenced(gold, said, d) {
         if (typeof said === 'string' && said.trim()) {
             const flatSaid = normText(said).replace(/[^a-z0-9]+/g, ' ').trim();
             const inReply = !prose || normText(prose).replace(/[^a-z0-9]+/g, ' ').includes(flatSaid);
-            const v = inReply ? coinFromWords(said, content) : null;
+            const v = inReply ? goldFromWords(said) : null;
             if (v !== null) {
-                if (v !== cp) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d?.seq ?? 0, type: d?.type ?? null, reported_cp: cp, said: String(said).slice(0, 60), cp: v } });
+                if (v !== gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d?.seq ?? 0, type: d?.type ?? null, reported_gold: gold, said: String(said).slice(0, 60), gold: v } });
                 return v;
             }
-            if (!inReply) emit({ t: 'note', d: { kind: 'amount.unproven', seq: d?.seq ?? 0, type: d?.type ?? null, reported_cp: cp, said: String(said).slice(0, 60), why: 'the words are not in the reply' } });
+            if (!inReply) emit({ t: 'note', d: { kind: 'amount.unproven', seq: d?.seq ?? 0, type: d?.type ?? null, reported_gold: gold, said: String(said).slice(0, 60), why: 'the words are not in the reply' } });
         }
-        if (!prose || !Number.isInteger(cp)) return cp;
-        const stated = coinMentions(prose, content);
-        if (stated.includes(cp) || numbersIn(prose).has(cp) || !stated.length) return cp;
-        const u = content.rules.currency;
-        const factors = [u.copper_per_silver, u.copper_per_silver * u.silver_per_gold];
-        const near = [...new Set(stated.filter((v) => factors.some((f) => v * f === cp || cp * f === v)))];
-        if (near.length !== 1) return null;
-        emit({ t: 'note', d: { kind: 'amount.corrected', seq: d?.seq ?? 0, type: d?.type ?? null, reported_cp: cp, said: null, cp: near[0], why: 'one coin unit off the amount the reply states' } });
-        return near[0];
+        if (!prose || !Number.isInteger(gold)) return gold;
+        const stated = goldMentions(prose);
+        return stated.includes(gold) || numbersIn(prose).has(gold) || !stated.length ? gold : null;
     }
 
     /** Fulfil current consent against known stock at the chronological shop visit, not from priced:true. */
@@ -5030,7 +5024,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         step = { kind: 'conditional' };
         try {
             for (const dec of s.decisions.filter(x => x.kind === 'purchase' && x.turn === s.turn)) {
-                if (!Number.isInteger(dec.max_cp) && !dec.any_price) {
+                if (!Number.isInteger(dec.max_gold) && !dec.any_price) {
                     missing.push({ dec, why: 'no agreed price or price limit' }); continue;
                 }
                 const matches = Object.values(s.offers).filter(o => o.canon && o.stock === 'manuals'
@@ -5043,13 +5037,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const refusedOffer = rejected.find(x => x.type === 'offer');
                 let why = match ? offerAvailability(s, match.o) : shop ? 'no single valid canonical offer at the reached shop'
                     : refusedOffer ? `the seller's price was not recorded (${String(refusedOffer.why).slice(0, 100)})`
-                        : 'the seller named no binding total for it in this reply (one total with its coin word, such as "four copper")';
+                        : 'the seller named no binding total for it in this reply (one total with its coin word, such as "four gold")';
                 const pick = match && !why ? pickLines(match.o, match.lines.map(l => l.id), dec.qty ?? null) : null;
                 if (pick) why = pick.error || (pick.clarify ? 'the quantity or goods need clarification' : null);
                 if (pick && !why) {
-                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, cp: pick.cp, content, consent: dec,
+                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, gold: pick.gold, content, consent: dec,
                         objectId: name => uniqueObjectId(s, tag, name) }).error || null;
-                    if (why === 'not enough coin') why = shortfallText(pick.cp, s.entities.pc.sheet.coin_cp, content);
+                    if (why === 'not enough coin') why = shortfallText(pick.gold, s.entities.pc.sheet.gold);
                     if (!why) {
                         for (const p of pick.picks) bought.push({ what: p.line.what, units: p.units, seller: match.o.seller, left: p.units });
                         counterparts.add(match.o.seller);
@@ -5092,7 +5086,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (entry.length) {
             reject({ ...d, lines: entry }, 'gate_fee', `entry to ${placeName(s, gateRoot)} is the gate's own (the engine's), never an offer of the story`);
             const g = gateState(s, content, gateRoot) || {};
-            const terms = g.fee ? `its fee is ${g.fee} cp, the gate's own offer (${gateOfferId(gateRoot)})` : g.waived ? `its fee is waived for his contract "${g.waived.title}"` : g.pass ? 'he has paid it already' : 'it asks no fee';
+            const terms = g.fee ? `its fee is ${g.fee} gold, the gate's own offer (${gateOfferId(gateRoot)})` : g.waived ? `its fee is waived for his contract "${g.waived.title}"` : g.pass ? 'he has paid it already' : 'it asks no fee';
             const correction = `Entry to ${placeName(s, gateRoot)} is fixed by the engine at its gate: ${terms}. No one sells another entry or names another price for it; the entry offered in the last reply was not recorded.`;
             if (!corrections.includes(correction)) corrections.push(correction);
             if (entry.length === d.lines.length) return;
@@ -5114,7 +5108,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (const l of privateQuestsOf(s) ? work : []) {
             const title = String(l.what).slice(0, 80);
             if (!Object.values(s.quests).some(q => q.kind === 'private' && q.giver === seller && q.title === title && ['offered','active'].includes(q.status))) {
-                questOffer({ giver: seller, title, reward_cp: evidenced(l.price_cp, l.said, d), objectives: [l.what], proof: [] });
+                questOffer({ giver: seller, title, reward_gold: evidenced(l.price_gold, l.said, d), objectives: [l.what], proof: [] });
             }
         }
         d = { ...d, lines: d.lines.filter(l => !work.includes(l)) };
@@ -5145,7 +5139,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // lot he asked this seller to price. A reported line that is that lot (trade.js purchaseLines), where a standing
         // position is not, answers his order: it neither reprices that position nor falls under its price ("loft, stew
         // and bread for two" against the loft alone). Any other report of the same position keeps S13 as before
-        const orders = s.decisions.filter((x) => x.kind === 'purchase' && (x.max_cp !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller));
+        const orders = s.decisions.filter((x) => x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller));
         const ordered = (a, b) => orders.some((x) => purchaseLines(x.what, [a]).length > 0 && purchaseLines(x.what, [b]).length === 0);
         // the position a newly reported line (a) is of a standing one (b)
         const sameArticle = (a,b) => a.profile?.kind === 'gear' || b.profile?.kind === 'gear'
@@ -5157,33 +5151,33 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // not bind (conditional, or unconfirmed) is recorded as information that cannot be bought.
         // Build .281 (Wirtschaftsreview S1): the constant switch "terms = true" and its three dead branches are gone.
         const quoted = (l) => { const at = typeof l.said === 'string' ? findQuote(prose, l.said) : { state: 'missing' };
-            const q = priceEvidence(l.pricing, { source: prose, content, units: l.qty ?? 1, reported: l.price_cp, within: at.state === 'found' ? at : null, goods: [l.what], ownCurrency: true });
-            return q.state === 'verified' ? q.cp : null; };
+            const q = priceEvidence(l.pricing, { source: prose, content, units: l.qty ?? 1, reported: l.price_gold, within: at.state === 'found' ? at : null, goods: [l.what], ownCurrency: true });
+            return q.state === 'verified' ? q.gold : null; };
         const priced = d.lines.map(l => {
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
             const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || (named?.kind === 'gear' && content.gear.instances.market_factors[named.rank])) && (!named?.rank || content.gear.instances.market_factors[named.rank]);
             if (regular && !(named?.rank === 'E' && named.kind === 'gear' && !l.base && !l.quality)) {
                 const said = quoted(l);
-                const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_cp===said);
+                const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_gold===said);
                 if(existing) return {...existing,engine_price:true};
                 const profile = gearOfferProfile(content,l);
                 if (!profile) { reject({...d,lines:[l]}, 'gear_offer', 'regular equipment requires a supported base and quality'); return null; }
                 if (profile.rank === 'E') {
-                    const terms = dealTerms(l, {units:l.qty ?? 1, reported:l.price_cp});
-                    return {...l, profile, raw_line:l, raw_price:l.price_cp, price_cp:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
+                    const terms = dealTerms(l, {units:l.qty ?? 1, reported:l.price_gold});
+                    return {...l, profile, raw_line:l, raw_price:l.price_gold, price_gold:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
                 }
-                const price_cp = gearRetailPrice(content,profile) * (l.qty ?? 1);
+                const price_gold = gearRetailPrice(content,profile) * (l.qty ?? 1);
                 // the engine's price needs no words; whether the seller offers it now still does
-                const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_cp, enginePrice: price_cp });
-                return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_cp, engine_price:true, price_changed: said !== price_cp,
+                const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold, enginePrice: price_gold });
+                return {...l, what:gearOfferName(profile), appearance:l.what, profile, price_gold, engine_price:true, price_changed: said !== price_gold,
                     terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why};
             }
-            const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_cp, note: { seq: d.seq, type: d.type } });
-            if (t.contradicted) return { ...l, raw_line: l, raw_price: l.price_cp, price_cp: null, why: t.why };
-            return { ...l, raw_line: l, raw_price: l.price_cp, price_cp: t.price, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
+            const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold });
+            if (t.contradicted) return { ...l, raw_line: l, raw_price: l.price_gold, price_gold: null, why: t.why };
+            return { ...l, raw_line: l, raw_price: l.price_gold, price_gold: t.price, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
         }).filter(Boolean);
         // a price the reply does not carry is not offered (review of c.6.6.11); the seller's other lines stand
-        const unproven = priced.filter(l => l.price_cp === null && Number.isInteger(l.raw_price));
+        const unproven = priced.filter(l => l.price_gold === null && Number.isInteger(l.raw_price));
         if (unproven.length) {
             reject({ ...d, lines: unproven.map(l=>l.raw_line) }, 'offer', 'a price the reply does not name');
             const correction = `No price was recorded for ${unproven.map((l) => `${String(l.what).slice(0, 40)}${l.why ? ` (${l.why})` : ''}`).join(', ')}: the last reply does not carry such a price. A price stands only as the story names it.`;
@@ -5192,7 +5186,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             priceOpen(entityLabel(s, seller), unproven.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), 'sell');
         }
         for (const l of priced.filter(l => !unproven.includes(l) && l.terms && l.terms !== 'firm')) {
-            system.push(`NOT A BINDING OFFER — ${l.what}${Number.isInteger(l.price_cp) ? ` (${l.price_cp} cp)` : ''}: ${l.why}. It cannot be bought yet.`);
+            system.push(`NOT A BINDING OFFER — ${l.what}${Number.isInteger(l.price_gold) ? ` (${l.price_gold} gold)` : ''}: ${l.why}. It cannot be bought yet.`);
             const correction = `${entityLabel(s, seller)}'s price for ${String(l.what).slice(0, 60)} is not binding: ${l.why}. Nothing was bought; a purchase needs a binding offer and Alaric's acceptance.`;
             if (!corrections.includes(correction)) corrections.push(correction);
         }
@@ -5201,8 +5195,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // historical and other goods keep flexible prices with an advisory audit.
         const correctedPrices = new Set();
         let lines = priced.filter((l) => !unproven.includes(l)).map((l, i) => {
-            const line = { id: `l${i + 1}`, what: l.what, ...(l.engine_price ? {base:l.base,quality:l.quality,appearance:l.appearance} : {}), kind: l.kind, service: l.service ?? null, qty: l.qty ?? 1, price_cp: l.price_cp, ...(l.said !== undefined ? { said: l.said } : {}),
-                ...(l.terms ? { terms: l.terms, condition: l.condition ?? null, evidence: l.evidence, ...(Number.isInteger(l.raw_price) && l.raw_price !== l.price_cp ? { reported_cp: l.raw_price } : {}) } : {}) };
+            const line = { id: `l${i + 1}`, what: l.what, ...(l.engine_price ? {base:l.base,quality:l.quality,appearance:l.appearance} : {}), kind: l.kind, service: l.service ?? null, qty: l.qty ?? 1, price_gold: l.price_gold, ...(l.said !== undefined ? { said: l.said } : {}),
+                ...(l.terms ? { terms: l.terms, condition: l.condition ?? null, evidence: l.evidence, ...(Number.isInteger(l.raw_price) && l.raw_price !== l.price_gold ? { reported_gold: l.raw_price } : {}) } : {}) };
             // Patch 7.2: a restorative's kind as the extractor gave it (effect), checked by itemProfile (a consumable at all)
             // Patch 9C-2b: a Skill Stone or a manual by what the reply says it teaches (fixed with the line)
             let profile = l.profile || (line.kind === 'goods' ? itemProfile(content, { name: line.what, balance: true, effect: l.effect ?? null, teaches: l.teaches ?? null }) : null);
@@ -5223,13 +5217,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
                 .find(x => sameArticle(line,x)
-                    && x.price_cp === line.price_cp && (x.qty ?? 1) === line.qty);
-            if (l.price_changed || (Number.isInteger(retail) && !existing && line.price_cp !== retail * line.qty)) {
+                    && x.price_gold === line.price_gold && (x.qty ?? 1) === line.qty);
+            if (l.price_changed || (Number.isInteger(retail) && !existing && line.price_gold !== retail * line.qty)) {
                 correctedPrices.add(line.id);
-                line.price_cp = retail * line.qty;
-                system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_cp} cp for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
+                line.price_gold = retail * line.qty;
+                system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_gold} gold for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
             }
-            const audit = priceAudit(content, profile, line.price_cp, line.qty);
+            const audit = priceAudit(content, profile, line.price_gold, line.qty);
             return { ...line, profile, ...(audit ? { audit } : {}) };
         }).filter(Boolean);
         if (!lines.length) return;
@@ -5248,7 +5242,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // time, as for a buyer's bid); an unchanged one stays and is not offered twice
         // Build .142: the same terms are part of "the same price"; an unconfirmed new report never closes a standing offer
         const same = openOffers(s).filter((o) => !o.bid && !o.canon && o.seller === seller && o.lines.some((x) => lines.some((l) => sameArticle(l,x))));
-        const twin = (l, x) => normText(l.what) === normText(x.what) && x.price_cp === l.price_cp && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm');
+        const twin = (l, x) => normText(l.what) === normText(x.what) && x.price_gold === l.price_gold && (x.qty ?? 1) === (l.qty ?? 1) && (x.terms ?? 'firm') === (l.terms ?? 'firm');
         const unchanged = (l) => same.some((o) => o.lines.some((x) => twin(l, x)));
         if (same.length && lines.every(unchanged)) return;
         // the standing positions a line reported again unchanged is: they stay, whatever other line of this report shares a word
@@ -5268,12 +5262,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const presence = s.scene.since?.[seller];
         const binding = (o) => (span != null ? (o.turn ?? -1) >= span || (presence != null && (o.turn ?? -1) >= presence) : s.scene.present.includes(seller) && o.at === s.scene.at);
         const raised = lines.filter((l) => same.some((o) => binding(o) && o.lines.some((x) => sameArticle(l, x) && (l.terms ?? 'firm') !== 'unverified'
-            && Number.isInteger(x.price_cp) && Number.isInteger(l.price_cp) && l.price_cp / (l.qty ?? 1) > x.price_cp / (x.qty ?? 1))));
+            && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1))));
         if (raised.length) {
             for (const l of raised) {
                 const was = same.flatMap((o) => o.lines).find((x) => sameArticle(l, x));
-                system.push(`PRICE STANDS — ${l.what}: ${was.price_cp} cp for ${was.qty ?? 1}, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).`);
-                corrections.push(`${entityLabel(s, seller)} offered ${l.what} at ${was.price_cp} cp in this encounter: that offer stands until they meet again later; the higher price was not booked.`);
+                system.push(`PRICE STANDS — ${l.what}: ${was.price_gold} gold for ${was.qty ?? 1}, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).`);
+                corrections.push(`${entityLabel(s, seller)} offered ${l.what} at ${was.price_gold} gold in this encounter: that offer stands until they meet again later; the higher price was not booked.`);
             }
             lines = lines.filter((l) => !raised.includes(l));
             if (!lines.length) return;
@@ -5286,8 +5280,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (const l of lines) { const shown = displayedWare(s, l, { seller, at: s.scene.at, taken }); if (shown) { l.object = shown; taken.add(shown); } }
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
         emit({ t: 'offer.created', d: { offer: { id, seller, at: s.scene.at, status: 'open', canon: false, turn: s.turn, lines } } });
-        // a purchase Alaric agreed to in advance, within his limit (buy with max_cp or any_price), in the number he named
-        const requests = s.decisions.filter((x) => (!explicitTravel || x.turn === s.turn) && x.kind === 'purchase' && (x.max_cp !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller)).sort((a, b) => b.turn - a.turn || (b.seq || 0) - (a.seq || 0));
+        // a purchase Alaric agreed to in advance, within his limit (buy with max_gold or any_price), in the number he named
+        const requests = s.decisions.filter((x) => (!explicitTravel || x.turn === s.turn) && x.kind === 'purchase' && (x.max_gold !== null || x.any_price) && x.at === s.scene.at && (!x.seller || x.seller === seller)).sort((a, b) => b.turn - a.turn || (b.seq || 0) - (a.seq || 0));
         const handled = [];
         for (const dec of requests) {
             if (handled.some(d => samePurchaseRequest(dec, d, seller))) {
@@ -5307,20 +5301,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!lines.length) continue;
             const pick = pickLines(o, lines.map((l) => l.id), dec.qty ?? null);
             if (pick.clarify || pick.error) { system.push(`NOT BOUGHT — ${pick.error || `which of ${pick.clarify.join(' or ')} he wants ${dec.qty} of is open`}`); continue; }
-            if (pick.picks.some(p => correctedPrices.has(p.line.id)) && !Number.isInteger(dec.max_cp)) {
+            if (pick.picks.some(p => correctedPrices.has(p.line.id)) && !Number.isInteger(dec.max_gold)) {
                 system.push('NOT BOUGHT — the gear price was corrected. Review the displayed offer and accept it explicitly.');
                 emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
                 continue;
             }
-            const price = pick.cp;
+            const price = pick.gold;
             const what = pick.picks.map((p) => unitsText(p.line.what, p.units)).join(', ');
-            const coin = s.entities.pc.sheet.coin_cp;
-            if ((!dec.any_price && !Number.isInteger(dec.max_cp)) || (Number.isInteger(dec.max_cp) && price > dec.max_cp)) { system.push(`NOT BOUGHT — ${what}: ${price} cp is above his limit of ${dec.max_cp} cp`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'too_expensive' } }); continue; }
-            if (coin < price) { system.push(`NOT BOUGHT — ${what}: ${shortfallText(price, coin, content)}`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'no_coin' } }); continue; }
+            const coin = s.entities.pc.sheet.gold;
+            if ((!dec.any_price && !Number.isInteger(dec.max_gold)) || (Number.isInteger(dec.max_gold) && price > dec.max_gold)) { system.push(`NOT BOUGHT — ${what}: ${price} gold is above his limit of ${dec.max_gold} gold`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'too_expensive' } }); continue; }
+            if (coin < price) { system.push(`NOT BOUGHT — ${what}: ${shortfallText(price, coin)}`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'no_coin' } }); continue; }
             grant('player.buy');
-            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, cp: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec });
+            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, gold: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec });
             if (booked.error) {
-                system.push(`NOT BOUGHT — ${booked.error === 'not enough coin' ? `${what}: ${shortfallText(price, s.entities.pc.sheet.coin_cp, content)}` : booked.error}`);
+                system.push(`NOT BOUGHT — ${booked.error === 'not enough coin' ? `${what}: ${shortfallText(price, s.entities.pc.sheet.gold)}` : booked.error}`);
                 if (booked.clarify && !corrections.includes(`NOT BOUGHT — ${booked.error}.`)) corrections.push(`NOT BOUGHT — ${booked.error}.`);
                 continue;
             }
@@ -5335,8 +5329,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .185 (Z2; GPT E-1): a purchase he agreed to in advance is booked here, after the reply; the player sees it at once,
     // the next reply knows it is done (the narrator showed no hand-over in this one)
     function boughtAfter(what, price, seller) {
-        system.push(`BOUGHT — ${what} for ${price} cp from ${entityLabel(s, seller)} (booked after the reply, within the price he had agreed to)`);
-        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} cp${price >= 10 ? ' ('+formatCoin(price,content)+')' : ''} for ${what} (the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
+        system.push(`BOUGHT — ${what} for ${price} gold from ${entityLabel(s, seller)} (booked after the reply, within the price he had agreed to)`);
+        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} gold for ${what} (the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
         if (!corrections.includes(fact)) corrections.push(fact);
     }
 
@@ -5363,32 +5357,28 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function priceOpen(party, goods, side) {
         const line = `PRICE OPEN — ${party} for ${goods}: no binding total was named. Nothing was ${side === 'buy' ? 'sold' : 'bought'}; ask for the total price of exactly these goods.`;
         if (!system.includes(line)) system.push(line);
-        const correction = `PRICE CONTRACT: ${party} named no binding total for ${goods}. If ${party} means to ${side} them, ${party} says one total in coin for exactly these goods (for example "fifty-six copper for the fourteen plates"); a price per piece, part prices or agreeing without saying the sum bind nothing.`;
+        const correction = `PRICE CONTRACT: ${party} named no binding total for ${goods}. If ${party} means to ${side} them, ${party} says one total in coin for exactly these goods (for example "fifty-six gold for the fourteen plates"); a price per piece, part prices or agreeing without saying the sum bind nothing.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     }
-    function dealTerms(x, { units = 1, lines = null, reported = null, enginePrice = null, goods = [], note = null,
+    function dealTerms(x, { units = 1, reported = null, enginePrice = null, goods = [],
         saidAt = commercialAnchor(prose, x.said, x.pricing) } = {}) {
         const phase = ['firm', 'conditional', 'unclear'].includes(x.phase) ? x.phase : 'unclear';
         const condition = typeof x.condition === 'string' && x.condition.trim() ? x.condition.trim().slice(0, 160) : null;
         const within = saidAt.state === 'found' ? saidAt : null;
         const ev = Number.isInteger(enginePrice)
-            ? { state: 'verified', cp: enginePrice, reason: 'engine_price', source: null }
-            : priceEvidence(x.pricing, { source: prose, content, units, lines, reported, within, goods: [...goods, x.what].filter(Boolean), ownCurrency: true });
+            ? { state: 'verified', gold: enginePrice, reason: 'engine_price', source: null }
+            : priceEvidence(x.pricing, { source: prose, units, reported, within, goods: [...goods, x.what].filter(Boolean), ownCurrency: true });
         const anchor = ev.source?.money?.[0] || ev.source?.ranges?.[0] || within;
         const marker = anchor ? openConditionNear(prose, anchor.start, anchor.end, within) : null;
         const evidence = { source_reference: { message: msg, text_hash: hash32(prose) }, ranges: [...(within ? [{ start: within.start, end: within.end }] : []), ...(ev.source?.ranges || [])].slice(0, 4),
-            basis: Number.isInteger(enginePrice) ? 'engine' : x.pricing?.basis ?? 'unknown', derived_cp: ev.state === 'verified' ? ev.cp : null, reason: saidAt.reason ?? ev.reason ?? null };
+            basis: Number.isInteger(enginePrice) ? 'engine' : x.pricing?.basis ?? 'unknown', derived_gold: ev.state === 'verified' ? ev.gold : null, reason: saidAt.reason ?? ev.reason ?? null };
         if (saidAt.state === 'contradicted') return { contradicted: true, why: 'its evidence mixes speakers or conflicting prices', evidence };
         if (ev.state === 'contradicted') return { contradicted: true, why: `the price words do not add up (${ev.reason})`, evidence };
-        // §3.1/§3.3: a report that converted its own coin words wrongly ("two silver, ten copper" reported as 25; "2 silver"
-        // as 200) is corrected to the words as before (amount.corrected); a plain copper sum that differs from the number is
-        // no conversion – the words were given another role (his till, another article): no price
-        const converts = (q) => /\b(?:silver|silvers|gold|golds)\b/i.test(String(q ?? '')) || (x.pricing?.positions || []).some((p) => /\b(?:silver|gold)/i.test(String(p?.quote ?? '')));
-        if (ev.state === 'verified' && ev.reported_mismatch && Number.isInteger(reported) && ![10, 100].some((k) => ev.cp * k === reported || reported * k === ev.cp) && !converts(x.pricing?.quote))
-            return { contradicted: true, why: `the reported ${reported} cp is not what its price words carry (${ev.cp} cp)`, evidence };
-        if (ev.state === 'verified' && ev.reported_mismatch && note)
-            emit({ t: 'note', d: { kind: 'amount.corrected', seq: note.seq ?? 0, type: note.type ?? null, reported_cp: reported, said: String(x.pricing?.quote ?? '').slice(0, 60), cp: ev.cp } });
-        const price = ev.state === 'verified' ? ev.cp : null;
+        // §3.1/§3.3: a reported number that differs from its price words is no price: the words were given another role
+        // (his till, another article). Paket 1C: with one coin there is no conversion of coin words to correct
+        if (ev.state === 'verified' && ev.reported_mismatch)
+            return { contradicted: true, why: `the reported ${reported} gold is not what its price words carry (${ev.gold} gold)`, evidence };
+        const price = ev.state === 'verified' ? ev.gold : null;
         if (phase === 'conditional' || condition) return { terms: 'conditional', price, condition: condition || 'a condition the reply names', evidence, why: `it is conditional: ${condition || 'an open condition'}` };
         if (phase === 'firm' && price !== null && !marker) return { terms: 'firm', price, condition: null, evidence, why: null };
         const why = phase !== 'firm' ? 'the report does not say that this offer binds now'
@@ -5421,49 +5411,49 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!explicitTravel) qty = Math.min(qty, o.qty ?? 1);
             if (qty > (o.qty ?? 1)) { reject(d, 'offer', 'the bid exceeds the held quantity'); return; }
             if (have) have.qty = qty;
-            else lines.push({ id: `l${lines.length + 1}`, what: o.name, kind: 'goods', service: null, object: o.id, qty, price_cp: null });
+            else lines.push({ id: `l${lines.length + 1}`, what: o.name, kind: 'goods', service: null, object: o.id, qty, price_gold: null });
         }
-        if (!lines.length || !Number.isInteger(d.price_cp)) { reject(d, 'offer', 'a bid names his things and one price'); return; }
+        if (!lines.length || !Number.isInteger(d.price_gold)) { reject(d, 'offer', 'a bid names his things and one price'); return; }
         // Build .138: stacks of the same goods share the unit rate; each line keeps its own object and units
         const names = lines.map(l => l.what);
         const saidAt = bidAnchor(prose, d, s, content, { buyer, goods: names });
-        const t = dealTerms(d, { units: rateUnits(lines, (id) => tradeObject(s, content, id)), lines: given, reported: d.price_cp, goods: names, saidAt });
+        const t = dealTerms(d, { units: rateUnits(lines, (id) => tradeObject(s, content, id)), reported: d.price_gold, goods: names, saidAt });
         const goods = lines.map(l => unitsText(l.what, l.qty)).join(', ');
         if (t.contradicted) {
-            reject(d, 'offer', `the bid of ${d.price_cp} cp is not recorded: ${t.why}`);
+            reject(d, 'offer', `the bid of ${d.price_gold} gold is not recorded: ${t.why}`);
             corrections.push(`No bid was recorded for ${goods}: ${t.why}. Nothing was sold; Alaric still holds them and his coin is unchanged.`);
             return;
         }
         if (t.price === null) {
-            reject(d, 'offer', `${d.price_cp} cp is no sum the reply carries (${t.evidence.reason})`);
-            corrections.push(`No bid was recorded for ${goods}: the last reply's words do not carry the price ${d.price_cp} cp. Nothing was sold; Alaric still holds them and his coin is unchanged.`);
+            reject(d, 'offer', `${d.price_gold} gold is no sum the reply carries (${t.evidence.reason})`);
+            corrections.push(`No bid was recorded for ${goods}: the last reply's words do not carry the price ${d.price_gold} gold. Nothing was sold; Alaric still holds them and his coin is unchanged.`);
             priceOpen(entityLabel(s, buyer), goods, 'buy');
             return;
         }
-        if (t.price !== d.price_cp) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq ?? 0, type: 'bid', reported_cp: d.price_cp, said: String(d.said ?? '').slice(0, 60), cp: t.price } });
+        if (t.price !== d.price_gold) emit({ t: 'note', d: { kind: 'amount.corrected', seq: d.seq ?? 0, type: 'bid', reported_gold: d.price_gold, said: String(d.said ?? '').slice(0, 60), gold: t.price } });
         // A changed binding price replaces the entire overlapping lot, never an unrelated bid.
         if (t.terms !== 'unverified') for (const old of openOffers(s).filter(x => x.bid && x.seller === buyer
             && x.lines.some(l => lines.some(n => n.object === l.object)))) emit({ t: 'offer.closed', d: { id: old.id, status: 'expired' } });
         const id = `offer.t${tag}.${Object.keys(s.offers).length + 1}`;
-        emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_cp: t.price, lines,
-            terms: t.terms, condition: t.condition, ...(t.price !== d.price_cp ? { reported_cp: d.price_cp } : {}), evidence: t.evidence } } });
+        emit({ t: 'offer.created', d: { offer: { id, seller: buyer, bid: true, at: s.scene.at, status: 'open', canon: false, turn: s.turn, price_gold: t.price, lines,
+            terms: t.terms, condition: t.condition, ...(t.price !== d.price_gold ? { reported_gold: d.price_gold } : {}), evidence: t.evidence } } });
         counterparts.add(buyer);
         if (t.terms !== 'firm') {
-            system.push(`NOT A BINDING BID — ${entityLabel(s, buyer)} for ${goods} (${t.price} cp): ${t.why}. Nothing was sold.`);
+            system.push(`NOT A BINDING BID — ${entityLabel(s, buyer)} for ${goods} (${t.price} gold): ${t.why}. Nothing was sold.`);
             corrections.push(`${entityLabel(s, buyer)}'s bid for ${goods} is not binding: ${t.why}. Nothing was sold; Alaric still holds the goods and his coin is unchanged. A sale needs a binding price from the buyer and Alaric's acceptance.`);
             return;
         }
         if (explicitTravel) {
             const price = t.price;
             const consents = lines.map(l => s.decisions.find(x => x.kind === 'sale' && x.turn === s.turn && x.at === s.scene.at
-                && (!x.seller || x.seller === buyer) && x.object === l.object && x.qty === l.qty && Number.isInteger(x.min_cp)));
+                && (!x.seller || x.seller === buyer) && x.object === l.object && x.qty === l.qty && Number.isInteger(x.min_gold)));
             const ambiguous = fw.accept.filter(x => x.type === 'bid' && x.lines?.some(l => lines.some(y => y.object === l.object)));
             if (consents.some(x => !x) || (consents.some(x => !x.seller) && new Set(ambiguous.map(x => String(x.buyer))).size > 1)
-                || price < consents.reduce((sum, x) => sum + x.min_cp, 0)) return;
+                || price < consents.reduce((sum, x) => sum + x.min_gold, 0)) return;
             grant('player.sell');
-            const result = bookSale(s, emit, { offer: s.offers[id], buyer, cp: price, what: goods,
+            const result = bookSale(s, emit, { offer: s.offers[id], buyer, gold: price, what: goods,
                 items: lines.map(l => ({ ref: l.object, units: l.qty, splitId: `${l.object}_${tag}_${d.seq}` })),
-                floor: consents.reduce((sum, x) => sum + x.min_cp, 0) });
+                floor: consents.reduce((sum, x) => sum + x.min_gold, 0) });
             if (result.error) { reject(d, 'sale', result.error); return; }
             emit({ t: 'offer.closed', d: { id, status: 'accepted' } });
             for (const dec of consents) {
@@ -5479,8 +5469,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'coerce', 'the one who takes it is not here');
             // 4.3.0-c.6.6.5 (live 15.10.2026: "the south gate took its usual toll of one copper", booked by nobody): the
             // story must not go on as if it was paid
-            if (d.coin_cp) {
-                const correction = `Alaric's purse did not change: the ${d.coin_cp} cp ${d.kind} of ${String(d.by).slice(0, 60)} in the last reply was not paid (nobody who could take it was there). Do not refer to it as paid; a toll or fee is paid only when the engine books it.`;
+            if (d.gold) {
+                const correction = `Alaric's purse did not change: the ${d.gold} gold ${d.kind} of ${String(d.by).slice(0, 60)} in the last reply was not paid (nobody who could take it was there). Do not refer to it as paid; a toll or fee is paid only when the engine books it.`;
                 if (!corrections.includes(correction)) corrections.push(correction);
             }
             return;
@@ -5502,9 +5492,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!may.ok) { reject(d, 'coerce', may.why); return; }
         grant('envelope.take');
         const sheet = s.entities.pc.sheet;
-        if (d.coin_cp) {
-            const cp = Math.min(d.coin_cp, sheet.coin_cp);
-            if (cp > 0) emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.coin_cp - cp, delta: -cp, why: `${d.kind} by ${entityLabel(s, by)}: ${String(d.because).slice(0, 80)}` } });
+        if (d.gold) {
+            const gold = Math.min(d.gold, sheet.gold);
+            if (gold > 0) emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.gold - gold, delta: -gold, why: `${d.kind} by ${entityLabel(s, by)}: ${String(d.because).slice(0, 80)}` } });
         }
         if (d.object) {
             const o = objectRef(d.object) || heldBy(s, 'pc').find((x) => normText(x.name).includes(normText(d.object)));
@@ -5531,7 +5521,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (let k = 2; s.quests[id]; k++) id = `quest.${slug(d.title)}_${k}`;
         emit({ t: 'quest.created', d: { quest: {
             id, title: String(d.title).slice(0, 80), kind: 'private', giver: giver && giver !== 'pc' ? giver : null, client: null, rank: null,
-            payout_cp: d.reward_cp ?? null, reward: d.reward_cp !== null && d.reward_cp !== undefined ? `${d.reward_cp} cp` : null,
+            payout_gold: d.reward_gold ?? null, reward: d.reward_gold !== null && d.reward_gold !== undefined ? `${d.reward_gold} gold` : null,
             objectives: (d.objectives || []).map((o, i) => ({ id: `o${i + 1}`, what: String(o).slice(0, 160), status: 'open' })),
             proof: (d.proof || []).map((p, i) => ({ id: `p${i + 1}`, kind: 'note', what: String(p).slice(0, 120) })),
             status: 'offered', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'offered' }], details: [], notes: [], schedule: { starts_at: null, deadline: null },
@@ -5552,9 +5542,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const dec = s.decisions.find((x) => x.kind === 'sale' && String(x.seq) === String(k) && x.turn === s.turn);
         if (!dec) return;
         if (e.sold !== true) return;
-        const price = Number.isInteger(e.price_cp) ? e.price_cp : null;
-        if (dec.min_cp === null || dec.min_cp === undefined || price === null || price < dec.min_cp) {
-            overreach('other', `the reply sold ${dec.what}${price !== null ? ` for ${price} cp` : ''} although Alaric had not agreed to that price`);
+        const price = Number.isInteger(e.price_gold) ? e.price_gold : null;
+        if (dec.min_gold === null || dec.min_gold === undefined || price === null || price < dec.min_gold) {
+            overreach('other', `the reply sold ${dec.what}${price !== null ? ` for ${price} gold` : ''} although Alaric had not agreed to that price`);
             return;
         }
         const buyer = dec.seller || null;
@@ -5565,7 +5555,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             emit({ t: 'decision.closed', d: { id: dec.id, status: 'not_held' } });
             return;
         }
-        const booked = bookSale(s, emit, { ref: dec.object, units: n.units, buyer, cp: price, what: unitsText(dec.what, n.units), splitId: `${dec.object}_${tag}`, floor: dec.min_cp });
+        const booked = bookSale(s, emit, { ref: dec.object, units: n.units, buyer, gold: price, what: unitsText(dec.what, n.units), splitId: `${dec.object}_${tag}`, floor: dec.min_gold });
         if (booked.error) { system.push(`NOT SOLD — ${dec.what}: ${booked.error}`); return; }
         emit({ t: 'decision.closed', d: { id: dec.id, status: 'sold' } });
         emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });

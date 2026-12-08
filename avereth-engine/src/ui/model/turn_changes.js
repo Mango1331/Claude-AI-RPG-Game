@@ -5,7 +5,7 @@
 // Plain text and the important numbers are shown at once (place, time, damage, recovery, XP, coin); the dice of done
 // checks and the technical refusals are details (F6). No card when nothing changed and nothing needs telling (D5).
 import { placeName, lineage } from '../../v4/domain.js';
-import { formatCoin } from '../../economy.js';
+import { formatGold } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { deriveCharacter } from '../../derived.js';
 import { sceneHandle } from '../../v4/scene_handles.js';
@@ -139,8 +139,8 @@ export function turnChanges(before, after, player, answer, content) {
         if (gained) add('xp', 'gold', `XP +${gained}`);
     }
     if (a.level !== b.level) add('xp', 'gold', `Stufe ${a.level} erreicht${a.free_points > (b.free_points || 0) ? ` · ${a.free_points - (b.free_points || 0)} freie Attributpunkte` : ''}`);
-    const dc = (a.coin_cp ?? 0) - (b.coin_cp ?? 0);
-    if (dc) add('coin', dc > 0 ? 'good' : 'dim', `Münzen ${dc > 0 ? '+' : '−'}${formatCoin(Math.abs(dc), content)}`);
+    const dc = (a.gold ?? 0) - (b.gold ?? 0);
+    if (dc) add('coin', dc > 0 ? 'good' : 'dim', `Münzen ${dc > 0 ? '+' : '−'}${formatGold(Math.abs(dc))}`);
     // things carried, worn, learned
     const was = carried(before, content), now = carried(after, content);
     for (const [id, x] of now) { const d = x.units - (was.get(id)?.units || 0); if (d > 0) add('items', 'good', `+ ${x.name}${d > 1 ? ` ×${d}` : ''}`); }

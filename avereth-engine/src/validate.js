@@ -49,7 +49,7 @@ export function validateState(state, content) {
         }
         if (!isInt(s.xp) || s.xp < 0 || s.xp >= s.level * content.rules.progression.xp_to_next_per_level) p.push(`${where}: XP ${s.xp} invalid for Level ${s.level}`);
         if (!isInt(s.free_points) || s.free_points < 0) p.push(`${where}: free points ${s.free_points}`);
-        if (!isInt(s.coin_cp) || s.coin_cp < 0) p.push(`${where}: coin ${s.coin_cp}`);
+        if (!isInt(s.gold) || s.gold < 0) p.push(`${where}: coin ${s.gold}`);
         for (const [item, q] of Object.entries(s.inventory)) if (!isInt(q) || q <= 0) p.push(`${where}: inventory ${item} ×${q}`);
         for (const [sid, v] of Object.entries(s.skills)) {
             const sk = skillOf(content, sid, state); // Patch 9B-1: the campaign's own Skills too
@@ -177,9 +177,9 @@ export function validateState(state, content) {
         for (const o of Object.values(state.offers || {})) {
             if (o.terms !== undefined && !TERMS.includes(o.terms)) p.push(`offer ${o.id} terms ${o.terms}`);
             for (const l of o.lines || []) if (l.terms !== undefined && !TERMS.includes(l.terms)) p.push(`offer ${o.id} line ${l.id} terms ${l.terms}`);
-            if (o.bid && (o.terms ?? 'firm') === 'firm' && !Number.isInteger(o.price_cp)) p.push(`binding bid ${o.id} without a price`);
+            if (o.bid && (o.terms ?? 'firm') === 'firm' && !Number.isInteger(o.price_gold)) p.push(`binding bid ${o.id} without a price`);
         }
-        for (const d of state.decisions || []) if (d.kind === 'payment' && d.state === 'needs_confirmation' && !(Number.isInteger(d.amount_cp) && d.amount_cp > 0 && d.seller)) p.push(`payment proposal ${d.id} without payee or amount`);
+        for (const d of state.decisions || []) if (d.kind === 'payment' && d.state === 'needs_confirmation' && !(Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.seller)) p.push(`payment proposal ${d.id} without payee or amount`);
         for (const place of Object.values(state.places)) if (place.encounter_levels && !validEncounterLevels(content, place.encounter_levels)) p.push(`invalid ${content.outdoorRanks} area levels at ${place.id}`);
         for (const place of Object.values(state.places)) if (place.population) {
             const pop = place.population;
@@ -259,7 +259,7 @@ export const STATE_REGIONS = {
             if (m.mode === 'wait' && m.at && m.at !== state.scene.at && state.scene.present.includes(who)) p.push(`party member ${who} waits at ${m.at} and is present at ${state.scene.at}`);
         }
         for (const [id, r] of Object.entries(state.party?.claims || {}))
-            if (!isInt(r.amount) || !isInt(r.paid) || r.paid < 0 || r.paid > r.amount) p.push(`party claim ${id}: paid ${r.paid} of ${r.amount} cp`);
+            if (!isInt(r.amount) || !isInt(r.paid) || r.paid < 0 || r.paid > r.amount) p.push(`party claim ${id}: paid ${r.paid} of ${r.amount} gold`);
     },
     // S6: a fighter's band is one of the bands; on a fight's line (.279 K4) every fighter has a whole position within its
     // edges and every position belongs to a person or creature of the world (present bystanders stand on it too)
@@ -352,10 +352,10 @@ export const STATE_REGIONS = {
     // open position is a whole number of units short of its lot (a lot bought up is settled; the Guild's manuals are no lot)
     offers(state, content, p) {
         for (const o of Object.values(state.offers || {})) {
-            if (o.price_cp != null && !(isInt(o.price_cp) && o.price_cp >= 0)) p.push(`offer ${o.id} price ${o.price_cp}`);
+            if (o.price_gold != null && !(isInt(o.price_gold) && o.price_gold >= 0)) p.push(`offer ${o.id} price ${o.price_gold}`);
             for (const l of o.lines || []) {
                 if (l.qty != null && !(isInt(l.qty) && l.qty >= 1)) p.push(`offer ${o.id} line ${l.id} quantity ${l.qty}`);
-                if (l.price_cp != null && !(isInt(l.price_cp) && l.price_cp >= 0)) p.push(`offer ${o.id} line ${l.id} price ${l.price_cp}`);
+                if (l.price_gold != null && !(isInt(l.price_gold) && l.price_gold >= 0)) p.push(`offer ${o.id} line ${l.id} price ${l.price_gold}`);
             }
             const ids = [...(o.lines || []), ...(o.settled || [])].map((l) => l.id);
             if (new Set(ids).size !== ids.length) p.push(`offer ${o.id} names a position twice`);
@@ -471,7 +471,7 @@ export function createLogScan() {
                     turn = d.turn;
                 }
                 if (e?.t === 'time.advanced' && !(d.minutes >= 0)) problems.push(`${where}: time runs backwards (${d.minutes} minutes)`);
-                if (e?.t === 'party.claim' && !(isInt(d.paid) && isInt(d.amount) && d.paid >= 0 && d.paid <= d.amount)) problems.push(`${where}: party claim ${d.id} paid ${d.paid} of ${d.amount} cp`);
+                if (e?.t === 'party.claim' && !(isInt(d.paid) && isInt(d.amount) && d.paid >= 0 && d.paid <= d.amount)) problems.push(`${where}: party claim ${d.id} paid ${d.paid} of ${d.amount} gold`);
                 if (e?.t === 'pulse.rolled') windows++;
                 if (e?.t === 'pulse.outcome') {
                     outcomes++;

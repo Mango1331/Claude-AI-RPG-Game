@@ -306,7 +306,7 @@ function objectiveText(q) {
 function questInfo(state, content, q, { c = false } = {}) {
     if (q.kind === 'guild_contract') {
         const progress = (q.progress || []).slice(-3).map((p) => `${p.objective}: ${p.status}`).join('; ');
-        return ['Guild contract', q.status, q.rank, q.payout_cp !== null && q.payout_cp !== undefined ? `${q.payout_cp} cp` : null,
+        return ['Guild contract', q.status, q.rank, q.payout_gold !== null && q.payout_gold !== undefined ? `${q.payout_gold} gold` : null,
             q.hunt && state.places[q.hunt.at]?.population ? `target population: ${state.places[q.hunt.at].population.species} at ${q.hunt.at} (${state.places[q.hunt.at].name}), body-plan ${state.places[q.hunt.at].population.anchor}, levels ${state.places[q.hunt.at].population.levels.join('-')}; kills elsewhere are not this contract` : null,
             c && goalText(state, content, q, { danger: true }) ? `goal${goalText(state, content, q, { danger: true }).replace(/^ — | \(/, ': ').replace(/\)$/, '')}` : null,
             q.count_rule ? `fixed count rule: ${q.count_rule}; no narrative second condition or substitute; turn in explicitly at the Guild` : null,
@@ -319,8 +319,8 @@ function questInfo(state, content, q, { c = false } = {}) {
             c ? proofMemory(state, content, q) : (q.proof || []).length ? `verification example: ${proofText(q)}` : null].filter(Boolean).join(' · ');
     }
     const giver = q.giver && state.entities[q.giver] ? personLabel(state, content, q.giver) : q.giver;
-    return ['private', q.status, giver ? `from ${giver}` : null, q.payout_cp ? `reward ${q.payout_cp} cp` : null,
-        ...(rulesetOf(state) >= 2 ? [q.work ? `engine-recorded job action: ${q.work.quote}` : 'no engine-recorded work', q.payment ? `wages already paid: ${q.payment.cp} cp` : 'wages not paid'] : [])].filter(Boolean).join(' · ');
+    return ['private', q.status, giver ? `from ${giver}` : null, q.payout_gold ? `reward ${q.payout_gold} gold` : null,
+        ...(rulesetOf(state) >= 2 ? [q.work ? `engine-recorded job action: ${q.work.quote}` : 'no engine-recorded work', q.payment ? `wages already paid: ${q.payment.gold} gold` : 'wages not paid'] : [])].filter(Boolean).join(' · ');
 }
 
 /** "Guild member, Novice · 30 cp" and HP when hurt. */
@@ -329,7 +329,7 @@ export function alaricLine(state, content) {
     const s = state.entities.pc?.sheet;
     if (!s) return m ? `Guild member, ${m.rank}` : 'not a Guild member';
     const dv = deriveCharacter(s, content);
-    return [m ? `Guild member, ${m.rank}` : 'not a Guild member', `${s.coin_cp} cp`, s.hp < dv.maxHp ? `HP ${s.hp}/${dv.maxHp}` : null].filter(Boolean).join(' · ');
+    return [m ? `Guild member, ${m.rank}` : 'not a Guild member', `${s.gold} gold`, s.hp < dv.maxHp ? `HP ${s.hp}/${dv.maxHp}` : null].filter(Boolean).join(' · ');
 }
 
 /** Sheet items and equipped gear. item.obj.<id> is an alias of the physical object, not a template. */
@@ -359,11 +359,11 @@ export function openDecisionTexts(state) {
     // Patch 9C-2c: an offered Passive is no decision of a place: the catalog lists it as POSSIBLE PASSIVE
     // 9C completion: nor an offered Skill (POSSIBLE SKILL)
     return (state.decisions || []).filter((d) => d.kind !== 'passive' && d.kind !== 'skill' && d.kind !== 'class' && (!d.at || d.at === state.scene.at)).map((d) => {
-        if (d.kind === 'registration') return `registration: the Guild's fee ${d.price_cp} cp is due (${d.offer}); he has not paid yet`;
-        if (d.kind === 'purchase') return `purchase: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.max_cp !== null && d.max_cp !== undefined ? ` (at most ${d.max_cp} cp)` : d.any_price ? ' (any price)' : ''}; ${d.priced ? 'priced, not agreed' : 'no price known yet'}`;
-        if (d.kind === 'sale') return `sale: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.min_cp ? ` (at least ${d.min_cp} cp)` : ''}; no price agreed yet`;
+        if (d.kind === 'registration') return `registration: the Guild's fee ${d.price_gold} gold is due (${d.offer}); he has not paid yet`;
+        if (d.kind === 'purchase') return `purchase: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.max_gold !== null && d.max_gold !== undefined ? ` (at most ${d.max_gold} gold)` : d.any_price ? ' (any price)' : ''}; ${d.priced ? 'priced, not agreed' : 'no price known yet'}`;
+        if (d.kind === 'sale') return `sale: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.min_gold ? ` (at least ${d.min_gold} gold)` : ''}; no price agreed yet`;
         // Build .144 (S1): a payment card carries its id; only the player's own message "#pay <id>" pays it, no command
-        if (d.kind === 'payment' && d.state === 'needs_confirmation') return `PAYMENT CARD ${d.id}: pay ${d.seller} ${d.amount_cp} cp for ${d.what}; NOT paid – only the player's own message "#pay ${d.id}" pays it; no command pays or confirms it`;
+        if (d.kind === 'payment' && d.state === 'needs_confirmation') return `PAYMENT CARD ${d.id}: pay ${d.seller} ${d.amount_gold} gold for ${d.what}; NOT paid – only the player's own message "#pay ${d.id}" pays it; no command pays or confirms it`;
         if (d.kind === 'payment') return `payment: ${d.what}; the amount is not known yet`;
         return `${d.kind}: ${d.what}`;
     });
@@ -371,7 +371,7 @@ export function openDecisionTexts(state) {
 
 /** .185 (Z1.2; Rogue T40–T42: nobody knew the room was paid; the innkeeper asked for it four times, the planner bought it again). */
 export function paidHereTexts(state, content) {
-    return paidLodging(state).map((p) => `${p.what || 'a bed here'}${p.cp !== null ? `, ${p.cp} cp` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; not owed, quoted or charged again`);
+    return paidLodging(state).map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; not owed, quoted or charged again`);
 }
 
 const TRAVEL_WORDS = /\b(?:escort|journey|travel|road|cart|wagon|caravan|ship|boat|ferry|ride|guide|lead|depart|leave|deliver|destination|route|waystation)\b/i;
@@ -452,7 +452,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
     const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'
-        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_cp !== 0 && !q.payment));
+        || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_gold !== 0 && !q.payment));
     const quests = activeRaw.map((q) => ({ id: q.id, title: q.title, info: questInfo(state, content, q, { c }) }));
     // Patch 2: his own goals with a place, and a quest journey; more than one: the engine asks which "I continue" means
     const options = continueOptions(state, { c });
@@ -477,7 +477,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     // .281 Etappe 12 (R1, ENT-351): only notices a confirmed reading showed him (q.shown, the fold of board.shown); a board
     // booked for a hall the reply never reached is no knowledge of his
     const seen = known ? contracts(state).filter((q) => q.shown && (c ? listedToday(state, q) : q.status === 'listed') && !board.some((b) => b.id === q.id))
-        .map((q) => ({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · ${q.payout_cp} cp · on the board of ${placeName(state, q.source?.board)}` })) : [];
+        .map((q) => ({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · ${q.payout_gold} gold · on the board of ${placeName(state, q.source?.board)}` })) : [];
     if (known && c) {
         for (const q of contracts(state).filter((x) => x.shown && (x.status === 'expired' || (x.status === 'listed' && !listedToday(state, x))) && (x.source?.listed?.day ?? 0) >= today(state) - 1)) {
             seen.push({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · no longer on the board (posted on day ${q.source?.listed?.day}; the Guild renews its board every day)` });
@@ -487,8 +487,8 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         .map((o) => (o.bid
             // 4.3.0-c.6.6.5: a buyer's bid for his things (he would be paid), by the ids of his things
             // .282 K6 (GPT-281-E8-02): a line for a thing he no longer holds is marked gone; its lot is no package any more
-            ? { id: o.id, seller: personLabel(state, content, o.seller), bid: true, price_cp: o.price_cp, lines: o.lines.map((l) => ({ id: l.id, what: l.what, object: l.object, qty: l.qty, ...(Number.isInteger(l.price_cp) ? { price_cp: l.price_cp } : {}), ...(l.object && state.objects?.[l.object]?.holder?.entity !== 'pc' ? { gone: 'he no longer holds it' } : {}) })) }
-            : { id: o.id, seller: o.gate ? 'the gate' : o.canon ? 'Guild' : personLabel(state, content, o.seller), lines: o.lines.map((l) => ({ id: l.id, what: l.what, price_cp: l.price_cp, ...(gearText(l.profile) ? { equipment: gearText(l.profile) } : {}), ...(sourceText(l.profile) ? { source: sourceText(l.profile) } : {}), ...(l.qty > 1 ? { qty: l.qty } : {}),
+            ? { id: o.id, seller: personLabel(state, content, o.seller), bid: true, price_gold: o.price_gold, lines: o.lines.map((l) => ({ id: l.id, what: l.what, object: l.object, qty: l.qty, ...(Number.isInteger(l.price_gold) ? { price_gold: l.price_gold } : {}), ...(l.object && state.objects?.[l.object]?.holder?.entity !== 'pc' ? { gone: 'he no longer holds it' } : {}) })) }
+            : { id: o.id, seller: o.gate ? 'the gate' : o.canon ? 'Guild' : personLabel(state, content, o.seller), lines: o.lines.map((l) => ({ id: l.id, what: l.what, price_gold: l.price_gold, ...(gearText(l.profile) ? { equipment: gearText(l.profile) } : {}), ...(sourceText(l.profile) ? { source: sourceText(l.profile) } : {}), ...(l.qty > 1 ? { qty: l.qty } : {}),
                 // .281 Gegenreview 2 Nr. 19 (ENT-354/360; Etappe 5): part of a lot bought before (line.sold; the Guild's
                 // stock of manuals is no lot) – the units bought, so that the planner's check of his acceptance prices
                 // the rest as the booking boundary does (trade.js pickLines, acceptanceWhy), and what is left with its
@@ -506,11 +506,11 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const party = partySummary(state);
     // OR282-C03: the shares a recent payout already paid (party_rewards.js settledShares): no payment is due for them
     for (const x of settledShares(state).filter((x) => state.scene.present.includes(x.who)))
-        party.push(`Already settled: ${x.who}'s share of ${x.title} (${x.paid} cp) was paid by the engine at its turn-in; nothing of it is due. A payment to them now is a new, separate payment of his own.`);
+        party.push(`Already settled: ${x.who}'s share of ${x.title} (${x.paid} gold) was paid by the engine at its turn-in; nothing of it is due. A payment to them now is a new, separate payment of his own.`);
     for (const row of Object.values(state.party?.claims || {})) {
         if (row.paid < row.amount && state.scene.present.includes(row.who))
             party.push('For an actual payment toward '+(state.quests[row.source]?.title || row.source)+
-                ' use party act=pay, who='+row.who+', claim='+row.id+', amount in copper, money as the literal coin words (string). A general pay card does not settle this debt.');
+                ' use party act=pay, who='+row.who+', claim='+row.id+', amount in gold, money as the literal coin words (string). A general pay card does not settle this debt.');
     }
     const directory = tiered ? directoryOf(state, { places: placeTiers, present, quests, objects, scan }) : null;
     return { ...(party.length ? {party} : {}), privateQuests: privateQuestsOf(state),
@@ -637,7 +637,7 @@ export function extractorCatalog(state, content, opts = {}) {
     const anchorText = things.length ? `\nANCHORS HERE (a contract's thing that may be found here, not found yet): ${things.map((a) => `${a.reserved} = ${a.name}`).join(' · ')}. Only when the reply shows Alaric finding this very thing here: object.new with anchor:<that id>; a thing merely like it is an ordinary thing (anchor:null).` : '';
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     return {
-        text: catalogText(c) + laterText + historyText + anchorText + `\nPLACE ANCESTRY: ${(c.directory ? ancestryIds(state, c, opts.extraPlaces || []) : [c.here, ...c.places].map((x) => x.id)).map(id => state.places[id]).filter(Boolean).map(p => `${p.id} [${p.kind}, parent:${p.parent || 'none'}${p.encounter_levels ? `, area levels ${p.encounter_levels.join('–')}` : ''}${p.population ? `, population:${JSON.stringify(p.id)}, species:${p.population.species}, body-plan:${p.population.anchor}, levels ${p.population.levels.join('-')}` : ''}]`).join(' · ')}` + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.cp} cp, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
+        text: catalogText(c) + laterText + historyText + anchorText + `\nPLACE ANCESTRY: ${(c.directory ? ancestryIds(state, c, opts.extraPlaces || []) : [c.here, ...c.places].map((x) => x.id)).map(id => state.places[id]).filter(Boolean).map(p => `${p.id} [${p.kind}, parent:${p.parent || 'none'}${p.encounter_levels ? `, area levels ${p.encounter_levels.join('–')}` : ''}${p.population ? `, population:${JSON.stringify(p.id)}, species:${p.population.species}, body-plan:${p.population.anchor}, levels ${p.population.levels.join('-')}` : ''}]`).join(' · ')}` + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],
@@ -662,7 +662,5 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         registrationPending: !!reg,
         registrationOffer: reg ? reg.id : null,
         member: !!membership(state),
-        // Build .138: the payment guard reads the amount of each act (src/v4/agency.js)
-        currency: content.rules?.currency || null,
     };
 }

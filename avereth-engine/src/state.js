@@ -98,7 +98,7 @@ function socialRest(state, minutes) {
 /** Fold events onto a base state (the base is cloned once; events are applied in place for speed). */
 export function negotiationRevision(s) {
     const sheet=s.entities.pc.sheet;
-    const parts=[s.encounter,s.scene.at,s.scene.present,sheet.coin_cp,sheet.equipment,sheet.inventory,s.objects];
+    const parts=[s.encounter,s.scene.at,s.scene.present,sheet.gold,sheet.equipment,sheet.inventory,s.objects];
     if(s.encounter?.line) parts.push(s.party,Object.keys(s.encounter.participation).map(id=>s.entities[id]?.sheet));
     return hash32(JSON.stringify(parts));
 }
@@ -348,7 +348,7 @@ export function applyEvent(state, e) {
             break;
         }
         case 'coin.changed':
-            sheetOf(state, d.id).coin_cp = d.value;
+            sheetOf(state, d.id).gold = d.value;
             break;
         case 'stat.assigned': {
             const s = sheetOf(state, d.id);

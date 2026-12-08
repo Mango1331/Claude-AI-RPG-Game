@@ -12,12 +12,12 @@
 //              holder: {entity: id} | {loc: place id} | {consumed: by}; what Alaric holds is mirrored into his sheet's
 //              inventory (a derived view, so the V3 views and commands show it)
 //   offers     id -> {id, seller, at, status: open|accepted|declined|expired, canon, lines[{id, what, kind, service, qty,
-//              price_cp, sold?}], settled?[{...line, status, turn}], turn}
+//              price_gold, sold?}], settled?[{...line, status, turn}], turn}
 //              .281 Etappe 5 (ENT-354/360): lines are the positions still open; a position bought up or priced anew
 //              leaves them for settled (offer.closed with lines). sold: the units of a line bought so far.
 //   quests     the shared quest map; V4 quests carry kind guild_contract|private and the fields of plan §6.3
 //   guild      {membership: {rank, since, branch} | null, boards: {"<branch>|<rank>": {branch, rank, day, listings[]}}}
-//   decisions  [{id, kind: registration|purchase|payment|sale, what, offer, seller, at, turn, max_cp, any_price, priced}]
+//   decisions  [{id, kind: registration|purchase|payment|sale, what, offer, seller, at, turn, max_gold, any_price, priced}]
 //   credits    [{id, cp, at, day, turn, from, for, offer, quest, gift?}] last six receipts; derived from transactions
 //   features   id -> an obstacle or hazard of a place (Patch 6, src/v4/features.js)
 //   links      id -> a way between two rooms of a dungeon (Patch 7, src/v4/dungeon.js)
@@ -459,13 +459,13 @@ export function applyDomainEvent(state, e) {
                 if (l) l.sold = (l.sold ?? 0) + (Array.isArray(d.units) && Number.isSafeInteger(d.units[i]) ? d.units[i] : (l.qty ?? 1));
             });
             if (d.job && state.quests[d.job]?.kind === 'private' && !state.quests[d.job].payment) {
-                state.quests[d.job].payment = { cp: d.cp, by: d.from, turn: state.turn, minute: state.clock.minute };
+                state.quests[d.job].payment = { gold: d.gold, by: d.from, turn: state.turn, minute: state.clock.minute };
             }
             // the engine's own credits to Alaric (a Guild payout, a sale), by place and day: coin the story then shows
             // him pick up there that day is this coin, not new coin (src/v4/world.js coin.gift). His payments are audit.
             if (d.to === 'pc') state.credits = [...(state.credits || []), {
                 id: d.gift?.id || `credit.${state.turn}.${hash32(JSON.stringify(d))}`,
-                cp: d.cp, at: d.at ?? state.scene?.at ?? null, day: today(state), turn: state.turn,
+                gold: d.gold, at: d.at ?? state.scene?.at ?? null, day: today(state), turn: state.turn,
                 from: d.from ?? null, for: d.for ?? null, offer: d.offer ?? null, quest: d.quest ?? null,
                 ...(d.gift ? { gift: { ...clone(d.gift), from: d.from } } : {}),
             }].slice(-6);
@@ -622,12 +622,12 @@ export function placeName(state, id) {
     return p.name;
 }
 
-const COIN_WORDS = new Set(['coin', 'coins', 'copper', 'coppers', 'silver', 'silvers', 'gold', 'golds', 'cp', 'piece', 'pieces', 'money', 'reward', 'payout', 'payment', 'quest', 'guild']);
+const COIN_WORDS = new Set(['coin', 'coins', 'copper', 'coppers', 'silver', 'silvers', 'gold', 'golds', 'piece', 'pieces', 'money', 'reward', 'payout', 'payment', 'quest', 'guild']);
 const COIN_AMOUNT = /^(?:the|my|his|her|their|our|some|a|an|of|handful|few|several|pile|stack|\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)$/;
 
 /**
  * Loose coin ("the copper", "90 copper", "a pile of coins", "the reward"), not a thing that holds coin ("a coin
- * purse"): coin is his purse's number (sheet.coin_cp), never an inventory object (live 30.09.2026: "take the copper"
+ * purse"): coin is his purse's number (sheet.gold), never an inventory object (live 30.09.2026: "take the copper"
  * after the Guild payout became a second, phantom "copper" in his inventory).
  */
 export function isLooseCoin(name) {
@@ -823,6 +823,6 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
 
 // Build .144 (S1): the snapshot of a payment card that "#pay" stores and the fold compares (src/v4/native_pay.js)
 export function cardSnapshot(d) {
-    return { route: d.route ?? null, seller: d.seller ?? null, amount_cp: d.amount_cp ?? null, at: d.at ?? null, what: d.what ?? null,
+    return { route: d.route ?? null, seller: d.seller ?? null, amount_gold: d.amount_gold ?? null, at: d.at ?? null, what: d.what ?? null,
         source: d.source ? { message: d.source.message ?? null, seq: d.source.seq ?? null, input_hash: d.source.input_hash ?? null } : null };
 }

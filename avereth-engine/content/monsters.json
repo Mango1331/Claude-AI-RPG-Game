@@ -782,10 +782,10 @@
           "Stamina Tonic": 1
         }
       },
-      "material_cp": 25,
-      "boss_trophy_cp": 60
+      "material_gold": 25,
+      "boss_trophy_gold": 60
     },
-    "_rule": "Prototype C (4.3.0-c.6.6.4): what the engine credits Alaric at the end of a fight he won, from each foe killed in it (never one that fled, surrendered or survived). Materials follow the body plan (anchor) and carry the creature's Power Rank as data; {species} is the creature's own in-world kind. qty [min, max] is drawn deterministically per fight and foe; min 0 means it may yield none. value_cp is the F-Rank guide value per piece; each Rank above F multiplies it by rank_value_factor. Ordinary creatures carry no coin; humanoid ones (purse_cp) carry a little, and people what their sheet and station say. 4.3.0-c.6.6.5: a material with only_if comes only from a creature whose own kind, description or attack shows it (venom from a venomous one, live 15.10.2026: venom sacs from mudwyrms the story never showed as venomous). 4.3.0-c.6.6.184 (Monster A1): a special organ (antler, horn, tusk, venom, slime core) comes only from a creature whose own kind, name or description shows it (only_if), and never from one whose own words deny it (unless: \"hornless goat\", \"doe without antlers\", \"non-venomous snake\"); its anchor's attack is no evidence (\"Bite/Sting\" is no venom, \"Kick/Antler\" no antler). A kind no word fits gives the base yield of its body plan only. 4.3.0-c.6.6.186 (Monster A2): a humanoid creature's weapon is fixed once, with its profile (profile.gear): the weapon its creation report states (armed), else one of its anchor's loadout, drawn by weight from its own key (its Dungeon slot place, else its id); 'unarmed' is none. A melee weapon names its attack; a focus or bow changes no attack (D2). Its values are the anchor's (D3), whatever the words. At its death the weapon is loot when the salvage draw succeeds, else it is broken. gear stays the chance of a profile fixed before A2 (no profile.gear, D5/K6). Guardians and bosses take the same loadout (D7). Before its death the weapon is no object nobody gives or takes (K5).",
+    "_rule": "Prototype C (4.3.0-c.6.6.4): what the engine credits Alaric at the end of a fight he won, from each foe killed in it (never one that fled, surrendered or survived). Materials follow the body plan (anchor) and carry the creature's Power Rank as data; {species} is the creature's own in-world kind. qty [min, max] is drawn deterministically per fight and foe; min 0 means it may yield none. value_gold is the F-Rank guide value per piece; each Rank above F multiplies it by rank_value_factor. Ordinary creatures carry no coin; humanoid ones (purse_gold) carry a little, and people what their sheet and station say. 4.3.0-c.6.6.5: a material with only_if comes only from a creature whose own kind, description or attack shows it (venom from a venomous one, live 15.10.2026: venom sacs from mudwyrms the story never showed as venomous). 4.3.0-c.6.6.184 (Monster A1): a special organ (antler, horn, tusk, venom, slime core) comes only from a creature whose own kind, name or description shows it (only_if), and never from one whose own words deny it (unless: \"hornless goat\", \"doe without antlers\", \"non-venomous snake\"); its anchor's attack is no evidence (\"Bite/Sting\" is no venom, \"Kick/Antler\" no antler). A kind no word fits gives the base yield of its body plan only. 4.3.0-c.6.6.186 (Monster A2): a humanoid creature's weapon is fixed once, with its profile (profile.gear): the weapon its creation report states (armed), else one of its anchor's loadout, drawn by weight from its own key (its Dungeon slot place, else its id); 'unarmed' is none. A melee weapon names its attack; a focus or bow changes no attack (D2). Its values are the anchor's (D3), whatever the words. At its death the weapon is loot when the salvage draw succeeds, else it is broken. gear stays the chance of a profile fixed before A2 (no profile.gear, D5/K6). Guardians and bosses take the same loadout (D7). Before its death the weapon is no object nobody gives or takes (K5).",
     "rank_value_factor": 3,
     "anchors": {
       "rat": [
@@ -796,7 +796,7 @@
             0,
             1
           ],
-          "value_cp": 1
+          "value_gold": 1
         },
         {
           "key": "tail",
@@ -805,7 +805,7 @@
             1,
             1
           ],
-          "value_cp": 1
+          "value_gold": 1
         }
       ],
       "wolf": [
@@ -816,7 +816,7 @@
             1,
             1
           ],
-          "value_cp": 8
+          "value_gold": 8
         },
         {
           "key": "fang",
@@ -825,7 +825,7 @@
             1,
             3
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "boar": [
@@ -836,7 +836,7 @@
             1,
             1
           ],
-          "value_cp": 8
+          "value_gold": 8
         },
         {
           "key": "tusk",
@@ -845,7 +845,7 @@
             1,
             2
           ],
-          "value_cp": 3
+          "value_gold": 3
         }
       ],
       "deer": [
@@ -856,7 +856,7 @@
             1,
             1
           ],
-          "value_cp": 6
+          "value_gold": 6
         },
         {
           "key": "antler",
@@ -867,7 +867,7 @@
             0,
             2
           ],
-          "value_cp": 3
+          "value_gold": 3
         },
         {
           "key": "horn",
@@ -878,7 +878,7 @@
             0,
             2
           ],
-          "value_cp": 3
+          "value_gold": 3
         }
       ],
       "horse": [
@@ -889,7 +889,7 @@
             1,
             1
           ],
-          "value_cp": 6
+          "value_gold": 6
         },
         {
           "key": "horn",
@@ -900,7 +900,7 @@
             0,
             2
           ],
-          "value_cp": 3
+          "value_gold": 3
         }
       ],
       "bear": [
@@ -911,7 +911,7 @@
             1,
             1
           ],
-          "value_cp": 15
+          "value_gold": 15
         },
         {
           "key": "claw",
@@ -920,7 +920,7 @@
             2,
             4
           ],
-          "value_cp": 3
+          "value_gold": 3
         }
       ],
       "feline": [
@@ -931,7 +931,7 @@
             1,
             1
           ],
-          "value_cp": 12
+          "value_gold": 12
         },
         {
           "key": "claw",
@@ -940,7 +940,7 @@
             1,
             3
           ],
-          "value_cp": 2
+          "value_gold": 2
         },
         {
           "key": "fang",
@@ -949,7 +949,7 @@
             0,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "serpent": [
@@ -960,7 +960,7 @@
             1,
             1
           ],
-          "value_cp": 6
+          "value_gold": 6
         },
         {
           "key": "fang",
@@ -969,7 +969,7 @@
             1,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         },
         {
           "key": "venom",
@@ -980,7 +980,7 @@
             0,
             1
           ],
-          "value_cp": 5
+          "value_gold": 5
         }
       ],
       "raptor": [
@@ -991,7 +991,7 @@
             2,
             5
           ],
-          "value_cp": 1
+          "value_gold": 1
         },
         {
           "key": "talon",
@@ -1000,7 +1000,7 @@
             1,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "arthropod": [
@@ -1011,7 +1011,7 @@
             1,
             3
           ],
-          "value_cp": 3
+          "value_gold": 3
         },
         {
           "key": "venom",
@@ -1022,7 +1022,7 @@
             0,
             1
           ],
-          "value_cp": 5
+          "value_gold": 5
         }
       ],
       "aquatic": [
@@ -1033,7 +1033,7 @@
             2,
             5
           ],
-          "value_cp": 1
+          "value_gold": 1
         },
         {
           "key": "tooth",
@@ -1042,7 +1042,7 @@
             1,
             3
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "armored_beast": [
@@ -1053,7 +1053,7 @@
             1,
             3
           ],
-          "value_cp": 4
+          "value_gold": 4
         },
         {
           "key": "claw",
@@ -1062,7 +1062,7 @@
             0,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "spirit": [
@@ -1073,7 +1073,7 @@
             0,
             1
           ],
-          "value_cp": 10
+          "value_gold": 10
         }
       ],
       "skeleton": [
@@ -1084,7 +1084,7 @@
             1,
             2
           ],
-          "value_cp": 1
+          "value_gold": 1
         },
         {
           "key": "dust",
@@ -1093,7 +1093,7 @@
             0,
             1
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "ghoul": [
@@ -1104,7 +1104,7 @@
             0,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         },
         {
           "key": "dust",
@@ -1113,7 +1113,7 @@
             0,
             1
           ],
-          "value_cp": 2
+          "value_gold": 2
         }
       ],
       "slime": [
@@ -1124,7 +1124,7 @@
             1,
             2
           ],
-          "value_cp": 2
+          "value_gold": 2
         },
         {
           "key": "core",
@@ -1135,12 +1135,12 @@
             0,
             1
           ],
-          "value_cp": 6
+          "value_gold": 6
         }
       ],
       "goblin_shaman": {
         "humanoid": true,
-        "purse_cp": [
+        "purse_gold": [
           1,
           6
         ],
@@ -1156,7 +1156,7 @@
       },
       "goblin": {
         "humanoid": true,
-        "purse_cp": [
+        "purse_gold": [
           0,
           4
         ],
@@ -1172,7 +1172,7 @@
       },
       "ogre": {
         "humanoid": true,
-        "purse_cp": [
+        "purse_gold": [
           0,
           12
         ],
@@ -1186,7 +1186,7 @@
               0,
               2
             ],
-            "value_cp": 6
+            "value_gold": 6
           }
         ],
         "gear": [

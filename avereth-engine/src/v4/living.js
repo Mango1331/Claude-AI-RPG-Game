@@ -7,7 +7,7 @@ import { following } from '../party.js';
 // Canonical state (one owner per fact, never two copies of it):
 //   places[root].dungeon   the classification (theme, Rank, level Ranks, control): dungeon.js, unchanged
 //   dungeons[root]         the living structure, fixed when the Dungeon is first established in play (dungeon.established):
-//     gate {names, text, requires, fee_cp, keeper, contract_free}, capacity, reset_min, seed, parties [the companies
+//     gate {names, text, requires, fee_gold, keeper, contract_free}, capacity, reset_min, seed, parties [the companies
 //                          that delve it]; contract_free (Patch 8.1): an active Guild contract for work in it waives the fee
 //     floors {n: {rank, spans {minion, guard, boss}: [lo, hi], slots [spec], manifest, sealed}}  per level, fixed
 //     cycle, cycle_start   the reset calendar (game minutes, never real time): when the next renewal falls due
@@ -210,7 +210,7 @@ export function establishEvents(s, content, root) {
     const requires = spec.gate?.requires !== undefined ? spec.gate.requires : /\b(?:guild|registered)\b/i.test(c.control || '') ? 'guild' : null;
     const dungeon = {
         id: root, name: p.name, since: { turn: s.turn, minute: s.clock.minute }, seed: key,
-        gate: { names: spec.gate?.names || [], text: spec.gate?.text || `the way into ${p.name}`, requires, fee_cp: spec.gate?.fee_cp || 0, keeper: spec.gate?.keeper || null, ...(spec.gate?.contract_free ? { contract_free: true } : {}) },
+        gate: { names: spec.gate?.names || [], text: spec.gate?.text || `the way into ${p.name}`, requires, fee_gold: spec.gate?.fee_gold || 0, keeper: spec.gate?.keeper || null, ...(spec.gate?.contract_free ? { contract_free: true } : {}) },
         capacity: spec.capacity || L.capacity_by_rank[rootRank.min] || 8,
         reset_min: (spec.reset_days || L.reset_days_by_rank[rootRank.min] || 3) * DAY,
         floors, parties: partiesFor(content, root, levels.length, spec.parties ?? L.parties, key),
@@ -721,11 +721,11 @@ export function gateState(s, content, root, { group = 1 } = {}) {
     if (x.gate.requires === 'guild' && !s.guild?.membership) return { refuse: `${x.gate.keeper || 'the gate'} lets only registered Guild members into ${x.name}; he is not registered`, keeper, occupancy: o };
     const waiting = !insideOf(s,root) ? o.pc : 0;
     if (o.parties + waiting + group > x.capacity) return { refuse: `${x.name} is full: ${o.parties + waiting} adventurers are inside and it holds at most ${x.capacity} at once; he has to wait until some come out`, full: true, keeper, occupancy: o };
-    if (!(x.gate.fee_cp > 0)) return { keeper, occupancy: o };
+    if (!(x.gate.fee_gold > 0)) return { keeper, occupancy: o };
     if (x.pass) return { keeper, pass: x.pass, occupancy: o };
     const waived = waiverOf(s, content, root);
     if (waived) return { keeper, waived, occupancy: o };
-    return { fee: x.gate.fee_cp, keeper, occupancy: o };
+    return { fee: x.gate.fee_gold, keeper, occupancy: o };
 }
 
 /**
@@ -757,8 +757,8 @@ export function gateOfferEvents(s, content, root, fee = null) {
     const open = s.offers?.[id]?.status === 'open';
     const due = fee ?? (insideOf(s, root) ? null : gateCheck(s, content, root, { group: entryGroup(s) })?.fee ?? null);
     if (due && !open) return [
-        { t: 'offer.created', d: { offer: { id, seller: 'gate', at: root, status: 'open', canon: true, gate: root, turn: s.turn, lines: [{ id: 'l1', what: `Entry to ${x.name}`, kind: 'service', service: 'dungeon_entry', qty: 1, price_cp: due }] } } },
-        { t: 'decision.opened', d: { decision: { id: `dec.gate.${root.replace(/^loc\./, '')}`, kind: 'payment', what: `the entry fee of ${x.name}`, offer: id, at: root, turn: s.turn, price_cp: due } } },
+        { t: 'offer.created', d: { offer: { id, seller: 'gate', at: root, status: 'open', canon: true, gate: root, turn: s.turn, lines: [{ id: 'l1', what: `Entry to ${x.name}`, kind: 'service', service: 'dungeon_entry', qty: 1, price_gold: due }] } } },
+        { t: 'decision.opened', d: { decision: { id: `dec.gate.${root.replace(/^loc\./, '')}`, kind: 'payment', what: `the entry fee of ${x.name}`, offer: id, at: root, turn: s.turn, price_gold: due } } },
     ];
     if (!due && open && !insideOf(s, root)) return [
         { t: 'offer.closed', d: { id, status: 'expired' } },
@@ -1154,7 +1154,7 @@ export function gatherEvents(s, root, what = '') {
     const id = `obj.res.${slug(root.replace(/^loc\./, ''))}.${node.id}`;
     const held = s.objects?.[id]?.holder?.entity === 'pc';
     const events = [
-        held ? { t: 'object.added', d: { id, qty: left } } : { t: 'object.created', d: { object: { id: s.objects?.[id] ? `${id}.c${x.cycle}` : id, name: node.item, kind: 'resource', stack: true, qty: left, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'gathered', at: s.scene.at }, rank: x.floors[floor]?.rank?.min || 'F', value_cp: node.value_cp || 1 } } },
+        held ? { t: 'object.added', d: { id, qty: left } } : { t: 'object.created', d: { object: { id: s.objects?.[id] ? `${id}.c${x.cycle}` : id, name: node.item, kind: 'resource', stack: true, qty: left, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'gathered', at: s.scene.at }, rank: x.floors[floor]?.rank?.min || 'F', value_gold: node.value_gold || 1 } } },
         { t: 'dungeon.resource', d: { id: root, node: node.id, left: 0 } },
     ];
     return { events, item: node.item, line: `GATHERS — ${left} ${node.item} from the ${node.name} (the engine's: booked into his pack); the ${node.name} is spent until the Dungeon renews.` };
@@ -1272,7 +1272,7 @@ export function gateCard(s, content, root, { group = entryGroup(s) } = {}) {
     const been = new Set(Object.values(s.places).filter((q) => q.visited && Number.isInteger(q.level) && trueDungeonOf(s, q.id) === root).map((q) => q.level));
     const levels = Object.keys(x.floors).map(Number).filter((n) => !(c.hidden || []).includes(`level:${n}`) && (record.includes(`level:${n}`) || been.has(n)));
     const ranks = levels.map((n) => `level ${n}: Rank ${rankText(c.levels?.[n] || x.floors[n].rank)}`);
-    const fee = !(x.gate.fee_cp > 0) ? 'none' : g.pass ? `${x.gate.fee_cp} cp, paid (valid until he comes out)` : g.waived ? `Waived — authorized contract ("${g.waived.title}")` : `${x.gate.fee_cp} cp (the gate's own offer; paid only when he agrees)`;
+    const fee = !(x.gate.fee_gold > 0) ? 'none' : g.pass ? `${x.gate.fee_gold} gold, paid (valid until he comes out)` : g.waived ? `Waived — authorized contract ("${g.waived.title}")` : `${x.gate.fee_gold} gold (the gate's own offer; paid only when he agrees)`;
     return [
         `SYSTEM — DUNGEON GATE · ${x.name}`,
         `Status: ${g.full ? 'FULL' : g.refuse ? 'CLOSED to him' : 'OPEN'} · Inside: ${g.occupancy.total}/${x.capacity} · His party: ${group}${group > 1 ? ` (Alaric + ${group - 1})` : ''} · Cycle ${x.cycle}: ${renewText(s, x)}`,
@@ -1298,7 +1298,7 @@ export function contextLines(s, content = null) {
     if (mine === 0) {
         const g = gateState(s, content, root, { group: entryGroup(s) });
         // Patch 8.1: the fee is the gate's own, fixed by the engine (one offer); nobody asks another or a second time
-        const fee = !x.gate.fee_cp ? '' : g.pass ? 'his entry fee is paid; ' : g.waived ? `no fee for him: his Guild contract "${g.waived.title}" is work the gate lets in; ` : `entry fee ${x.gate.fee_cp} cp, the engine's one fixed price (only when he agrees; nobody asks it twice or sells entry); `;
+        const fee = !x.gate.fee_gold ? '' : g.pass ? 'his entry fee is paid; ' : g.waived ? `no fee for him: his Guild contract "${g.waived.title}" is work the gate lets in; ` : `entry fee ${x.gate.fee_gold} gold, the engine's one fixed price (only when he agrees; nobody asks it twice or sells entry); `;
         L.push(`GATE — ${titled(x.gate.text)}${x.gate.keeper ? `, kept by ${x.gate.keeper}` : ''}: ${x.gate.requires === 'guild' ? 'registered Guild members only; ' : ''}${fee}at most ${x.capacity} inside at once, ${g.occupancy.parties} inside now.`);
     }
     const here = companiesOn(s, x, mine).filter((p) => p.npc);

@@ -20,7 +20,7 @@ import { jobAction } from './private_jobs.js';
 // reused unchanged; the planner adds eight types: use_skill, ability_world, move, flee, stealth, attempt, other, clarify.
 // Pure module: the host makes the call (src/v4/runtime.js), the same state and answer give the same result.
 import { normText } from '../util.js';
-import { formatCoin } from '../economy.js';
+import { formatGold } from '../economy.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { mentionedSkills } from '../intent.js';
 import { activeHostiles } from '../combat.js';
@@ -34,7 +34,7 @@ import { dungeonOf, roomKnown } from './dungeon.js';
 import { settlementArea } from './movement.js';
 import { extractJsonObject } from './json.js';
 import { validate } from './schema.js';
-import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints, optionalArgs } from './interpret.js';
+import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, financeHints, optionalArgs } from './interpret.js';
 import { travelFrame } from './travel_continuation.js';
 import { anchorQuote } from './agency.js';
 import { openGoals, goalText, inFight } from './growth.js';
@@ -80,7 +80,9 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // adds that every message in which he himself changes where he is has its go (in, out, over to something shown, along with
 // a guide), an exit then a go for "out of X and across to Y", and that after is never a time limit. No field, schema or
 // answer format changed.
-export const PLANNER_VERSION = 'plan-c0.6';
+// plan-c0.7-exp-arch1 (EXPERIMENTELL, Architekturtransformation Paket 1C, ENT-417): the examples name gold, the only
+// coin; the commands' money fields are in whole gold without currency_quote (cmd-1.12-exp-arch1). Nothing else changed.
+export const PLANNER_VERSION = 'plan-c0.7-exp-arch1';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -109,7 +111,7 @@ export const MECH_RULES = [
     '7c. In a dungeon (EXITS listed): going through a way is go with the id of the room it leads to, also when he names the door, stair or passage ("I take the stair down"); "back" or "the previous room" is the room he came from (RECENT ROUTE); a known room further on is go with its id (the engine checks the way). Going on into a part nobody has shown yet, or down where an EXITS line offers it, is go {"new": "<his words>"}. Opening or forcing what blocks a way is attempt on its FEATURES id; looking for another way is activity search.',
     '7d. Setting off now is go: an announcement of his own movement in the present ("I\'m heading back to the Guild hall", "I head out"), a call to set off together now ("Let\'s go to …", "We head out to …"; "Let\'s walk the lines" is go plus the activity), a deed at another place he names ("I go check the traps" is go plus the activity), following someone to a place he names ("I follow her to the hall" is go there), once something happens first ("whenever she is ready": go with after). No movement (travel_frame: "stay"): a question ("Shall we go ask him now?"), a proposal ending in a question mark, a refusal, "later", a wish or a plan, someone else\'s offer or agreement alone. Before a fight, stepping toward or back from someone here is move; getting away from a fight is flee; once he is out of it, going somewhere is go.',
     '7e. Going to a room or bed of the place he is in is go there, also when he sleeps or rests there after it ("I go up to my room and sleep" is go {"new": "my room"} plus activity sleep). Resting, sleeping or waiting where he is ("I rest downstairs by the fire; I stay here") is the activity alone, no go; paying for a room is no go.',
-    '8-trade. buy.max_cp and sell.min_cp are TOTAL limits for the selected quantity. Convert an explicit unit rate times qty; quote that item’s exact original price clause separately. Never sum prices of unrelated items. Select only positions bought and paid for now. A bed paid now and breakfast taken/paid tomorrow are separate transactions: accept only the bed now. Copy the payment clause as its quote. For separate current item prices, keep each price with its item; do not replace them with an invented total. A later meal is not prepaid merely because he mentions it.',
+    '8-trade. buy.max_gold and sell.min_gold are TOTAL limits for the selected quantity. Convert an explicit unit rate times qty; quote that item’s exact original price clause separately. Never sum prices of unrelated items. Select only positions bought and paid for now. A bed paid now and breakfast taken/paid tomorrow are separate transactions: accept only the bed now. Copy the payment clause as its quote. For separate current item prices, keep each price with its item; do not replace them with an invented total. A later meal is not prepaid merely because he mentions it.',
     '8. Several actions in one message: one command each, in his order. One trade is one buy/sell/offer.accept, including payment and goods: do not add a pay or give for it. Appraisal (check it and pay what it is worth) is sell with no agreed price, not a free give or acceptance of a provisional bid. A requested discount is a counteroffer, not acceptance of the old price. For an explicit sale followed by an independent question about other goods, use just the sale clause as its exact quote and leave the question to narration. Never substitute an open offer of another party. Something he does that no command fits: other.',
     '8a. A present decision to turn in for the night, spend the night sleeping, or go to bed is activity sleep (until morning when he means overnight). Distinguish a choice to rest now (rest), sleep (sleep), and deliberately let time pass (wait). Discussing or intending a later rest books none. Buying a room is separate and does not itself book sleep. Merely finding/asking for a bed, mentioning a purpose to rest, or saying "I wake at dawn" is not an unperformed sleep action. Never infer sleep from narrator prose; the engine checks lodging and recovery.',
     // .281 (Fable review .279 V1, ENT-130/131/309, cmd-1.10): the watch and the shelter of his camp are typed fields; the
@@ -188,11 +190,11 @@ export const HANDOVER_RULES = [
     // on the counter" became four gives; the parts were hers before any price was named
     '- Taking things out, laying them out, putting them on a counter or table, or showing them for someone to look at, weigh, appraise or price is no give, even when that person asked to see them or to have them on the counter: they stay his until he sells, trades or gives them.',
     '- Equipping a replacement returns the previously worn item to his bag automatically. Identify which item will be worn from the direction of the swap and current equipment. A later request for a bid on the old item is an appraisal, not consent to hand it over or sell. Do not add an unequip for the replaced item.',
-    '- Selling (story commands): when a BID in the catalog covers what he agrees to sell ("deal", "I accept and sell them to her"), that is offer.accept with the bid\'s id. Something no bid covers is sell {object, to, qty, min_cp}. Selling his own things is never buy, and never offer.accept of an OFFER.',
+    '- Selling (story commands): when a BID in the catalog covers what he agrees to sell ("deal", "I accept and sell them to her"), that is offer.accept with the bid\'s id. Something no bid covers is sell {object, to, qty, min_gold}. Selling his own things is never buy, and never offer.accept of an OFFER.',
     'Examples (another town): RECENT: …"Put it on the counter, let\'s see what you have," the furrier says. · OBJECTS: obj.loot.wolf.pelt.f (F-Rank Grey Wolf Pelt, 3, held by Alaric), obj.loot.wolf.fang.f (F-Rank Grey Wolf Fang, 2, held by Alaric) · PRESENT: npc.furrier',
     '- "*i take out my pelts and fangs and lay them on the counter*" → {"commands":[]}',
     '- "*i give her one fang as a gift*" → {"commands":[{"seq":1,"type":"give","object":"obj.loot.wolf.fang.f","qty":1,"to":"npc.furrier","quote":"i give her one fang as a gift"}]}',
-    '- (CATALOG: BIDS: offer.t9.2 (furrier pays 40 cp for: l1 obj.loot.wolf.pelt.f ×3, l2 obj.loot.wolf.fang.f ×2)) "*i nod* deal, they\'re yours" → {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.t9.2","lines":null,"qty":null,"quote":"deal, they\'re yours"}]}',
+    '- (CATALOG: BIDS: offer.t9.2 (furrier pays 40 gold for: l1 obj.loot.wolf.pelt.f ×3, l2 obj.loot.wolf.fang.f ×2)) "*i nod* deal, they\'re yours" → {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.t9.2","lines":null,"qty":null,"quote":"deal, they\'re yours"}]}',
 ].join('\n');
 
 // Steps that build on each other (live run 04.10.2026: "go back to the guild and take the Cull the Bog Striders quest
@@ -204,9 +206,9 @@ export const ORDER_RULES = [
     'Steps that build on each other (story commands):',
     '- A step that only makes sense once an earlier step of the same message has happened carries "needs": <that step\'s seq>. He takes a contract and then sets off to do it: the go needs the quest.accept. He pays the ferryman and then crosses: the go needs the pay. He takes a room or a bed and then sleeps or rests in it: the sleep needs the step that takes it (offer.accept, buy or pay). If that step does not happen, the engine does not take this one either; a room whose price is still to be named, or that he takes only if it costs no more than a sum, is not his yet, and he does not sleep in it in this reply.',
     '- A step that stands on its own carries no "needs": "I drop the broken cup and walk home" — the walk happens whether or not the drop does. Training, study and sleep stand on their own: no "needs" between them, and none from a training or a study to a purchase.',
-    'Example (another town): CATALOG: PLACES: loc.kf.guild_hall (Guild office, Kestrel Ford) · KNOWN CONTRACTS: quest.ferry_job (Ferry Job · Guild contract · Novice · 40 cp · on the board of Guild office, Kestrel Ford)',
+    'Example (another town): CATALOG: PLACES: loc.kf.guild_hall (Guild office, Kestrel Ford) · KNOWN CONTRACTS: quest.ferry_job (Ferry Job · Guild contract · Novice · 40 gold · on the board of Guild office, Kestrel Ford)',
     '- "*i head to the guild office, take the ferry job and go down to the ferry*" → {"commands":[{"seq":1,"type":"go","to":"loc.kf.guild_hall","quote":"i head to the guild office"},{"seq":2,"type":"quest.accept","quest":"quest.ferry_job","quote":"take the ferry job"},{"seq":3,"type":"go","to":{"new":"the ferry"},"needs":2,"quote":"go down to the ferry"}]}',
-    'Example (another town): CATALOG: PRESENT: npc.innkeeper (innkeeper) · OFFERS: offer.inn (innkeeper: l1 a room for the night 5 cp)',
+    'Example (another town): CATALOG: PRESENT: npc.innkeeper (innkeeper) · OFFERS: offer.inn (innkeeper: l1 a room for the night 5 gold)',
     '- "*i spend two hours drilling my footwork in the yard, then pay for the room and sleep till morning*" → {"commands":[{"seq":1,"type":"activity","kind":"train","what":"footwork drills","minutes":120,"until":null,"learn":"AGI","teacher":null,"tags":null,"aspects":null,"material":null,"quote":"i spend two hours drilling my footwork in the yard"},{"seq":2,"type":"offer.accept","offer":"offer.inn","lines":["l1"],"qty":null,"quote":"pay for the room"},{"seq":3,"type":"activity","kind":"sleep","what":null,"minutes":null,"until":"morning","needs":2,"quote":"sleep till morning"}]}',
 ].join('\n');
 
@@ -569,8 +571,8 @@ function learningErrors(c, ctx, at) {
 }
 
 /** Build .138: what the player is told when his stated price differs from the standing offer or bid; nothing moved. */
-export function priceConflictNote(offer, standing, named, currency) {
-    const coin = (cp) => currency ? formatCoin(cp, { rules: { currency } }) : `${cp} cp`;
+export function priceConflictNote(offer, standing, named) {
+    const coin = formatGold;
     const goods = (offer.lines || []).map((l) => `${Number.isInteger(l.qty) && l.qty > 1 ? `${l.qty} × ` : ''}${l.what}`).join(', ');
     const kind = offer.bid ? 'bid' : 'offer';
     return `${offer.seller ? `${String(offer.seller).split(',')[0]}'s` : 'The'} standing ${kind} is ${coin(standing)}${goods ? ` for ${goods}` : ''}; you named ${coin(named)}. Nothing changed hands. Accept the standing ${kind} at its price, have it corrected, or deal with someone else?`;
@@ -713,7 +715,6 @@ export function parsePlan(answer, vocab, ctx, message) {
             // Build .144 (S1): words never confirm a payment card (cmd-1.9 dropped the field); an older answer still
             // carrying it is read as the plain pay it also is
             if (type === 'pay') delete c.confirmation;
-            softMoney(c);
             if (c.seq === undefined) c.seq = i + 1;
             // "needs" (ORDER_RULES) is the planner's own field, checked here: an earlier step of this answer, or nothing
             const needs = c.needs ?? null;
@@ -751,11 +752,11 @@ export function parsePlan(answer, vocab, ctx, message) {
                     errors.push(why); tradeErrors.push(why);
                 }
                 if (offer) {
-                    const why = acceptanceWhy(c, offer, offer.seller, ctx.currency, ctx.bidUnits?.[offer.id] ?? null);
-                    // Build .138 (batch 20 T59–T77: a stored 4 cp bid against his 56 cp showed only "Do you buy or sell
+                    const why = acceptanceWhy(c, offer, offer.seller, ctx.bidUnits?.[offer.id] ?? null);
+                    // Build .138 (batch 20 T59–T77: a stored 4 gold bid against his 56 gold showed only "Do you buy or sell
                     // …?"): the mechanical facts of a known price conflict, for the safe clarification
-                    const differs = why?.match(/^agreed price (\d+) cp differs from this offer's (\d+) cp$/);
-                    if (differs && !tradeNote) tradeNote = priceConflictNote(offer, Number(differs[2]), Number(differs[1]), ctx.currency);
+                    const differs = why?.match(/^agreed price (\d+) gold differs from this offer's (\d+) gold$/);
+                    if (differs && !tradeNote) tradeNote = priceConflictNote(offer, Number(differs[2]), Number(differs[1]));
                     if (why) {
                         const error = `${at}: ${why}; clarify instead of substituting an offer`;
                         errors.push(error);
@@ -814,7 +815,7 @@ export function parsePlan(answer, vocab, ctx, message) {
         }
     }
     if (conversation.size) value.commands = value.commands.filter(c => !conversation.has(c));
-    errors.push(...amountErrors(value.commands, ctx.currency, ctx.catalog, message));
+    errors.push(...amountErrors(value.commands, ctx.catalog, message));
     for (const [c, job] of jobs) c.job = job;
     for (const [c, manner] of manners) c.manner = manner;
     if (manners.size && value.commands.some(c => ['use_skill', 'ability_world', 'flee'].includes(c?.type)))
@@ -827,7 +828,7 @@ export function parsePlan(answer, vocab, ctx, message) {
     // Fachplan Reise/Ort/Szene §6.2 (E3): the prompt no longer asks for travel_frame (its stay is no go, its {choice, to,
     // with, after} a go with guide and after); a recorded answer that carries one is read as before until E4b
     const frame = ctx.fight ? null : travelFrame(value.travel_frame,message,ctx.presentIds || []);
-    return { ...(frame ? {travel_frame:frame} : {}), ...(hud ? {hud_binding:value.hud_binding,hud_normalized:form.normalized} : {}), commands: [...value.commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)), errors: [], hints: financeHints(value.commands, ctx.currency, message) };
+    return { ...(frame ? {travel_frame:frame} : {}), ...(hud ? {hud_binding:value.hud_binding,hud_normalized:form.normalized} : {}), commands: [...value.commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0)), errors: [], hints: financeHints(value.commands, message) };
 }
 
 // --------------------------------------------------------------------------------------------- safety catch
@@ -1269,5 +1270,5 @@ function itemRestore(c, content, state) {
 /** The planner's view of the content: every skill id (for the validator's "is this a skill at all"), Patch 9B-1 the campaign's own too. */
 export function withContentSkills(ctx, content, state = null) {
     const ids = [...content.skills.keys(), ...Object.keys(state?.skill_defs || {})];
-    return { ...ctx, contentSkills: new Set(ids), areaSkills: new Set(ids.filter(id => area(skillOf(content, id, state)))), currency: content.rules.currency };
+    return { ...ctx, contentSkills: new Set(ids), areaSkills: new Set(ids.filter(id => area(skillOf(content, id, state)))) };
 }

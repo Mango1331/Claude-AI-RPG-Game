@@ -1,5 +1,5 @@
 // One material line per physical source. Equipped slots and bag copies are separate choices.
-import { coinEvidence, numbersIn } from '../economy.js';
+import { goldEvidence, numbersIn } from '../economy.js';
 import { findQuote, speechPassages, SPEECH_TAG } from './finance_evidence.js';
 import { narratedEvent } from './narration_evidence.js';
 import { heldUnits, tradeObject } from './trade.js';
@@ -26,7 +26,7 @@ export function identifiesRecipient(state,id,text) {
 
 export function surrenderAssets(state, content) {
     const sheet = state.entities.pc.sheet;
-    const assets = [{object:'coin', name:'Coin (cp)', qty:sheet.coin_cp}];
+    const assets = [{object:'coin', name:'Coin (gold)', qty:sheet.gold}];
     for (const [slot,item] of Object.entries(sheet.equipment || {})) {
         if (!item) continue;
         const template = typeof item === 'string' ? item : item.object;
@@ -68,9 +68,9 @@ export function checkTerms(state,content,lines,{text=null,credit=[],counter=fals
         const before=text.slice(0,text.indexOf(q));
         if (!counter && (noCommit.test(q) || /\b(?:not|never|might|would|won't|don't|wouldn't)\s*$/i.test(before) || line.mode!=='offer' && (!releaseWords[line.mode].test(q) || /\b(?:if|offer|promise|would)\b/i.test(q)))) return 'An offer or condition cannot release property.';
         if (line.object==='coin') {
-            const money=coinEvidence(q,content);
+            const money=goldEvidence(q);
             const agreed=counter && additionalPrice(q) ? line.qty-(prior?.qty || 0) : line.qty;
-            if (!(money.complete && money.cp===agreed) && !(currencyWords.test(q) && line.qty===(asset.qty+(prior?.qty || 0)))) return 'Coin amount is not established.';
+            if (!(money.complete && money.gold===agreed) && !(currencyWords.test(q) && line.qty===(asset.qty+(prior?.qty || 0)))) return 'Coin amount is not established.';
         } else {
             const words=(asset?.name || prior.name).toLowerCase().match(/[\p{L}\d]+/gu) || [];
             // A source container in “silver out of my pouch” is never the object delivered.
@@ -86,7 +86,7 @@ export function checkTerms(state,content,lines,{text=null,credit=[],counter=fals
         for (const clause of clauses) {
             if (noCommit.test(clause) || /\b(?:if|unless)\b/i.test(clause)) continue;
             const mode=releaseWords.drop.test(clause) ? 'drop' : releaseWords.give.test(clause) ? 'give' : null;
-            if (!mode || !coinEvidence(clause,content).complete || !/\b(?:silver|copper|gold|silber|kupfer|coins?)\b/i.test(clause)) continue;
+            if (!mode || !goldEvidence(clause).complete || !/\b(?:silver|copper|gold|silber|kupfer|coins?)\b/i.test(clause)) continue;
             if (!lines.some(l=>l.object==='coin' && l.mode===mode && clause.includes(l.quote)))
                 return 'The explicit coin release is missing from this offer.';
         }
@@ -118,8 +118,8 @@ export function counterConsentError(state,content,text,{selected=false}={}) {
     const offer=state.encounter?.negotiation;
     if (!offer?.reply) return 'Keine offene Gegenforderung.';
     const demands=offer.reply.terms, price=demands.find(l=>l.object==='coin');
-    const money=coinEvidence(text,content);
-    if (money.sums.some(sum=>sum.cp!==price?.qty))
+    const money=goldEvidence(text);
+    if (money.sums.some(sum=>sum.gold!==price?.qty))
         return 'Der genannte Betrag weicht von der Gegenforderung ab.';
     const clauses=text.split(/[.!*;\n]/).map(s=>s.trim()).filter(Boolean);
     const decisions=clauses.map(decisionOf);
@@ -148,7 +148,7 @@ export function counterConsentError(state,content,text,{selected=false}={}) {
 }
 
 export function describeTerms(lines) {
-    return lines?.length ? lines.map(l=>l.object==='coin' ? l.qty+' cp' : l.qty+' × '+(l.name || l.object)).join(' + ') : 'no material consideration';
+    return lines?.length ? lines.map(l=>l.object==='coin' ? l.qty+' gold' : l.qty+' × '+(l.name || l.object)).join(' + ') : 'no material consideration';
 }
 
 export function negotiationPrompt(state) {
@@ -168,7 +168,7 @@ export function negotiationPlanText(state,content) {
     const assets=surrenderAssets(state,content).map(a=>a.object+'='+a.name+' ×'+a.qty).join(', ');
     return (n ? 'OPEN NEGOTIATION '+n.stage+' '+n.id+': '+(n.reply?.evidence || '')+'. Answer a definite counteroffer with negotiation_answer {accept:true|false,quote}. True only for unconditional agreement to its complete terms NOW. Any new price, refusal or incompatible action declines. If still awaiting a decision he can explicitly withdraw. ' : '')+
         'SURRENDER is a Major: surrender {target:eligible id or null for the group,terms:[{object,qty,mode,quote}],quote}. Asking mercy or offering things to end combat qualifies. Eligible: '+people.map(c=>c.id).join(', ')+'. Assets: '+assets+
-        '. Coin qty is total copper. Each quote is literal words for that item or amount; include the verb for give/drop. offer keeps it, give hands it directly to target now, drop throws or lays it at the current place now. Empty terms for mercy alone. Coins in a pouch are not the pouch object. No unspecified inventory. Encode a selected HUD minor as its own bound command even when his words only supply the compatible Major. Negation or replacement is a conflict.';
+        '. Coin qty is total gold. Each quote is literal words for that item or amount; include the verb for give/drop. offer keeps it, give hands it directly to target now, drop throws or lays it at the current place now. Empty terms for mercy alone. Coins in a pouch are not the pouch object. No unspecified inventory. Encode a selected HUD minor as its own bound command even when his words only supply the compatible Major. Negation or replacement is a conflict.';
 }
 
 export function negotiationExtraction(state,content,prose) {
@@ -277,7 +277,7 @@ export function reactionError(state,content,r,prose) {
                     !/^I (?:give|hand over|offer) (?:my |the )?/i.test(spoken.predicate) || noCommit.test(spoken.predicate) ||
                     !spoken.predicate.toLowerCase().includes(p.quote.toLowerCase()) || /\b(?:if|unless|but)\b|\?/i.test(spoken.predicate))
                     return 'Missing voluntary handover by the owner of the pledged property.';
-                if(item.object==='coin' ? coinEvidence(p.quote,content).cp!==p.qty :
+                if(item.object==='coin' ? goldEvidence(p.quote).gold!==p.qty :
                    !p.quote.toLowerCase().includes(item.name.toLowerCase()) || p.qty!==1 && !numbersIn(p.quote).has(p.qty))
                     return 'The source or quantity of the ally pledge differs from their words.';
             }
@@ -322,8 +322,8 @@ export function reactionError(state,content,r,prose) {
             if(!pledge || matching.length!==1) return 'The named partner must independently pledge the exact demanded item.';
             demand=demand.slice(0,start)+demand.slice(start+marker.length+mention.length);
         }
-        const price=coinEvidence(demand,content);
-        if (price.complete && price.cp>0 && !r.terms.some(t=>t.object==='coin' && t.qty===price.cp+(additionalPrice(demand)?n.released.find(l=>l.object==='coin')?.qty || 0:0)))
+        const price=goldEvidence(demand);
+        if (price.complete && price.gold>0 && !r.terms.some(t=>t.object==='coin' && t.qty===price.gold+(additionalPrice(demand)?n.released.find(l=>l.object==='coin')?.qty || 0:0)))
             return 'Include the exact demanded coin amount.';
         for (const good of goods) {
             const noun=good.name.toLowerCase().trim().split(/\s+/).at(-1);
@@ -353,7 +353,7 @@ export function reactionError(state,content,r,prose) {
 export function allyAssets(s,content,who) {
     const sh=s.entities[who]?.sheet;
     if(!sh) return [];
-    const list=[{object:'coin',name:'coin',qty:sh.coin_cp}];
+    const list=[{object:'coin',name:'coin',qty:sh.gold}];
     for(const [slot,item] of Object.entries(sh.equipment || {})) {
         const obj=s.objects[item?.object];
         if (item?.object && (!obj || obj.holder?.entity!==who && obj.holder?.consumed!=='equipped')) continue;
@@ -374,9 +374,9 @@ export function allyReceiptEvents(s,content,reply) {
         if(!a || p.instance && p.instance!==(a.ref || a.wornTemplate || a.template) || a.qty<p.qty || !Number.isSafeInteger(p.qty) || p.qty<1) throw Error('Pledged property is no longer available.');
         const recipient={entity:reply.speaker};
         if(a.object==='coin') {
-            events.push({t:'coin.changed',d:{id:m.id,value:s.entities[m.id].sheet.coin_cp-p.qty,delta:-p.qty,why:'agreed surrender'}});
-            events.push({t:'object.created',d:{object:{id:'obj.'+s.encounter.negotiation.id+'.'+m.id+'.coin',name:'Loose coin',kind:'item',qty:p.qty,unit:'cp',holder:recipient,source:{surrender_cp:1}}}});
-            events.push({t:'transaction.completed',d:{from:m.id,to:reply.speaker,cp:p.qty,for:'combat surrender'}});
+            events.push({t:'coin.changed',d:{id:m.id,value:s.entities[m.id].sheet.gold-p.qty,delta:-p.qty,why:'agreed surrender'}});
+            events.push({t:'object.created',d:{object:{id:'obj.'+s.encounter.negotiation.id+'.'+m.id+'.coin',name:'Loose coin',kind:'item',qty:p.qty,unit:'gold',holder:recipient,source:{surrender_gold:1}}}});
+            events.push({t:'transaction.completed',d:{from:m.id,to:reply.speaker,gold:p.qty,for:'combat surrender'}});
         } else {
             if(a.slot) events.push({t:'item.equipped',d:{id:m.id,slot:a.slot,item:null}});
             if(a.ref) events.push({t:'object.moved',d:{id:a.ref,to:recipient,...p.qty<a.qty?{qty:p.qty,split:a.ref+'.'+s.encounter.negotiation.id}:{}}});

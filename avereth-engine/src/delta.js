@@ -6,7 +6,7 @@ import { privateQuestsOf } from './content.js';
 import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
 import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy, NAME_PREDICATE, NAMED_AS, writtenAsName, pcNameParts } from './knowledge.js';
 import { awardXp, questXp } from './progression.js';
-import { applyCoin, parseCoin, formatCoin } from './economy.js';
+import { applyGold, goldEvidence, formatGold } from './economy.js';
 import { deriveCharacter } from './derived.js';
 import { checkChance } from './checks.js';
 import { authorization, takesQuest, turnsInQuest, namesQuest, titleWords } from './intent.js';
@@ -750,7 +750,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg, ...(regard ? { regard } : {}) } } });
         accepted.push(`memory: ${String(m.text).slice(0, 60)}`);
     }
-    // items and coin (Core #20: only real hand-overs; Core #22: exact whole-Copper arithmetic)
+    // items and coin (Core #20: only real hand-overs; Core #22: exact whole-gold arithmetic)
     for (const it of arr(report.items)) {
         const to = resolve(it && it.to);
         const from = it && it.from ? resolve(it.from) : null;
@@ -759,7 +759,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         if (!to && !from) { reject(it, 'items need "to" (receiver) and/or "from" (giver)'); continue; }
         if (inCombat('pc') && (to === 'pc' || from === 'pc')) { reject(it, 'item changes during ACTIVE combat are resolved by the engine'); continue; }
         // money is Coin, never an item (Testrun 4: Fennick's three silver came both as an item and as coin)
-        if (MONEY_RE.test(normText(it.item))) { reject(it, 'money is not an item: report it once in "coin" (Copper; + received, - paid)'); continue; }
+        if (MONEY_RE.test(normText(it.item))) { reject(it, 'money is not an item: report it once in "coin" (gold; + received, - paid)'); continue; }
         // an item the content pack does not know keeps the narrator's name, without its parenthesised description
         const label = String(it.item).replace(/\s*\([^)]*\)/g, '').trim().slice(0, 60) || String(it.item).slice(0, 60);
         const itemId = content.items.has(it.item) ? it.item : findItemId(content, label);
@@ -795,10 +795,10 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     const turnsIn = (cur) => (namedNow.length ? namedNow.includes(cur.id) : unnamed && activeContracts.length === 1);
     for (const c of arr(report.coin)) {
         const who = resolve((c && c.who) || 'pc');
-        const cp = Number(c && c.cp);
-        const contract = who === 'pc' && cp > 0 ? contracts.find((q) => namesQuest(plain(c.why), q.title)) || closing : null;
+        const gold = Number(c && c.gold);
+        const contract = who === 'pc' && gold > 0 ? contracts.find((q) => namesQuest(plain(c.why), q.title)) || closing : null;
         if (contract) {
-            const amount = formatCoin(postedCoin(contract.reward, content), content);
+            const amount = formatGold(postedCoin(contract.reward, content));
             reject(c, contract.status === 'completed' ? `the Guild paid the posted ${amount} of the Guild contract "${contract.title}" when it was turned in, and the engine booked it: no coin is reported for it`
                 : contract === closing && guildDesk && turnsIn(contract) ? `the Guild pays the posted ${amount} of the Guild contract "${contract.title}" with this turn-in, and the engine books it: no coin is reported for it`
                 : `the reward of the Guild contract "${contract.title}" is paid by the Guild when ${pcName} turns it in at a Guild front desk: the engine books the posted ${amount} then, so no coin is reported for it`);
@@ -806,16 +806,16 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         }
         if (!who || !state.entities[who]?.sheet) {
             // Testrun 3: the narrator booked Alaric's payment to Hesta on her side, so it never left his purse
-            const other = person(who) && Number.isInteger(cp) && cp !== 0;
-            reject(c, other ? `coin: only ${pcName}'s purse is tracked; report his side of it ({"who":"pc","cp":${-cp}} if the coin went between him and ${entityName(who)})` : "coin: unknown character (only Alaric's purse is tracked)");
+            const other = person(who) && Number.isInteger(gold) && gold !== 0;
+            reject(c, other ? `coin: only ${pcName}'s purse is tracked; report his side of it ({"who":"pc","gold":${-gold}} if the coin went between him and ${entityName(who)})` : "coin: unknown character (only Alaric's purse is tracked)");
             continue;
         }
-        if (who === 'pc' && cp < 0 && !auth.pay && !forcedBy(c.taken_by)) { reject(c, owner('spending coin') + ' (a theft names the taker in "taken_by")'); continue; }
-        const res = applyCoin(purse.has(who) ? purse.get(who) : state.entities[who].sheet.coin_cp, cp);
+        if (who === 'pc' && gold < 0 && !auth.pay && !forcedBy(c.taken_by)) { reject(c, owner('spending coin') + ' (a theft names the taker in "taken_by")'); continue; }
+        const res = applyGold(purse.has(who) ? purse.get(who) : state.entities[who].sheet.gold, gold);
         if (!res.ok) { reject(c, res.error); continue; }
         purse.set(who, res.value);
-        events.push({ t: 'coin.changed', d: { id: who, value: res.value, delta: cp, why: String(c.why || '').slice(0, 120) } });
-        accepted.push(`coin ${who} ${cp >= 0 ? '+' : ''}${cp} cp`);
+        events.push({ t: 'coin.changed', d: { id: who, value: res.value, delta: gold, why: String(c.why || '').slice(0, 120) } });
+        accepted.push(`coin ${who} ${gold >= 0 ? '+' : ''}${gold} gold`);
     }
     // rest / healing outside combat (Core #14: the narrator decides the amount; never in combat, never above max)
     for (const rc of arr(report.recover)) {
@@ -920,10 +920,10 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // client's purse, is the client's own)
         const reward = quest.status === 'completed' && cur?.status !== 'completed' && quest.rank ? postedCoin(quest.reward, content) : null;
         if (reward) {
-            const value = (purse.has('pc') ? purse.get('pc') : state.entities.pc.sheet.coin_cp) + reward;
+            const value = (purse.has('pc') ? purse.get('pc') : state.entities.pc.sheet.gold) + reward;
             purse.set('pc', value);
             events.push({ t: 'coin.changed', d: { id: 'pc', value, delta: reward, why: `Guild reward: ${quest.title}`.slice(0, 120) } });
-            accepted.push(`Guild reward +${reward} cp`);
+            accepted.push(`Guild reward +${reward} gold`);
         }
         if (quest.status === 'completed' && cur?.status !== 'completed' && pcXp) {
             if (quest.rec_level && quest.qtype) {
@@ -1094,12 +1094,12 @@ function questId(state, title) {
 const plain = (text) => String(text ?? '').replace(/[^\p{L}\p{N}']+/gu, ' ');
 
 /**
- * The coin a Guild contract pays: the first amount its posted reward names ("8 silver on proof of at least two wolves" ->
- * 80 Copper, "6 silver plus a meal" -> 60, "8 silver (+2 silver farmer's purse)" -> 80); null when it names none.
+ * The gold a Guild contract pays: the first amount its posted reward names ("80 gold on proof of at least two wolves" ->
+ * 80, "60 gold plus a meal" -> 60, "80 gold (+20 gold farmer's purse)" -> 80); null when it names none, or names it in
+ * another coin.
  */
-function postedCoin(reward, content) {
-    const m = /\d+\s*(?:gold|g|silver|s|copper|c|cp)\b(?:[\s,]+(?:and\s+)?\d+\s*(?:gold|g|silver|s|copper|c|cp)\b)*/i.exec(String(reward ?? ''));
-    return m ? parseCoin(m[0], content) : null;
+function postedCoin(reward) {
+    return goldEvidence(String(reward ?? '')).sums[0]?.gold ?? null;
 }
 
 /** A location with a Guild branch and its front desk: a city or capital of the content (rules.json guild.branch_kinds). */

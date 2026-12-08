@@ -722,6 +722,8 @@ Das Herstellungsereignis hängt am Spielerzug. Es ist damit swipe-, edit- und re
 
 **Empfehlung: JSON Lines.** Jede Zeile ist eine unabhängige Weltfolge. Was mechanisch zusammengehört, steht in **einer** Zeile: ein Angebot mit seinen Positionen, ein Questangebot mit Bedingungen, eine Geldübergabe mit ganzzahligem Betrag und eindeutiger Referenz (§13.2.3). Damit gilt die Anforderung „unabhängig getrennt, abhängig gemeinsam“ ohne Abhängigkeitslogik in der Engine. Zeilen, die auf eine in derselben Antwort neu eingeführte Person verweisen, nutzen deren `ref`; ist die Person-Zeile defekt, wird der Verweis auf eine neue namenlose Person der Szene eingerastet statt verworfen.
 
+> *Historisch, nicht maßgeblich.* Für die Umsetzung gelten §13.7 und §13.2.3. Insbesondere wird eine Referenz für Zahlung, Handel, Zustimmung, Besitzübergabe oder Vertrag **nie** eingerastet; die Buchung bleibt offen (§13.2.1 Regel 4, §13.7.3).
+
 #### 12.9.2 · Zeilentypen
 
 | Heute (38) | Künftig | Begründung |
@@ -973,8 +975,11 @@ Codeangaben beruhen auf eigener statischer Lektüre von `851f6278`. Aussagen üb
 | §12.7 Jagd | präzisiert | §13.4.5 (Questbedingungen unverändert) |
 | §12.10 „`position`/`aware` entfernen“ | **zurückgenommen** | §13.4.6 (Kampfausgangslage bleibt) |
 | §12.11 Atlas-Overlay, Namensindex | **ausgegliedert** | §13.3.4: eigener späterer Auftrag, kein Teil des Umbaus |
+| §13.11 offene Entscheidungen | **entschieden** am 08.12.2026 | §14 (ENT-411–417); die verbindlichen Präzisierungen daraus sind in §13 eingearbeitet (Nachpflege, siehe unten) |
 
 **Verbindliche Grundlage** ist ENT-409/410 im [Design-Kanon](../02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis): Mechanik = Engine plus Narrator für erzählerische Details; Szenen = Narrator plus Engine als dauerhafter Speicher und Wiederaufruf. Diese Fassung setzt ENT-409/410 technisch um und stellt sie nicht erneut zur Entscheidung.
+
+**Nachpflege nach den Nutzerentscheidungen (§14, ENT-411–417).** Damit §13 die einzige technische Planfassung bleibt, sind die Präzisierungen aus §14 und die Ergänzungen zu ENT-417 hier eingearbeitet: Empfängerbedingung bei institutionellen Leistungen (§13.2.2 b), Einheitswährung mit Regeln für andere Münzwörter, Preis-Wert-Kopplung kreativer Waren und Vorrang des Enginepreises (§13.2.3), keine doppelte Zeitbuchung (§13.4.4), Wiederherstellung bei bekannter ID (§13.6) und die Reihenfolge innerhalb von Paket 1 (§13.9). §14 dokumentiert die Freigabe; bei Abweichungen gilt der Text in §13.
 
 ### 13.1 · Zuständigkeiten im gemeinsamen Spielzustand
 
@@ -1002,7 +1007,7 @@ Alle Klassen liegen im **selben** Eventlog und Fold. Es gibt keine parallele Dat
 
 **(b) Ein Rollenwort autorisiert den falschen Empfänger** (Gegenprobe „the clerk's assistant“). **K1 `personWords` wird nicht übernommen.** Stattdessen gibt es zwei einfache Wege:
 
-- **Institutionelle Leistungen ohne Personenempfänger.** Registrierung, Gildengebühr, engine-bepreiste Unterkunft und andere Dienste, deren Gegenpartei die Einrichtung ist, verlangen nur: Leistung gewählt, Preis bekannt, Personal der Einrichtung anwesend. Wer genau kassiert, ist Erzähldetail. Der Original-Fall K0-24042 E4 („I pay the clerk two silver to register“) wird so ohne Wortauflösung gebucht. Zugleich wird die bekannte gegenseitige Wartelage aufgelöst (K3-24042 E4: Zahlung wartet per `needs` auf die Registrierung, die auf die Gebühr wartet). Eine ausdrücklich gewählte Gebühr wird nicht durch den Schritt blockiert, der genau auf diese Gebühr wartet. Ohne gewählte Zahlung gibt es weiterhin keine automatische Zahlung.
+- **Institutionelle Leistungen ohne Personenempfänger.** Registrierung, Gildengebühr, engine-bepreiste Unterkunft und andere Dienste, deren Gegenpartei die Einrichtung ist, verlangen nur: Leistung gewählt, Preis bekannt, Personal der Einrichtung anwesend. Nennt der Spieler **keinen** bestimmten Empfänger („I pay the fee“, „I pay the clerk“ bei genau einem anwesenden Schreiber), ist die Person, die kassiert, Erzähldetail. **Nennt er ausdrücklich einen bestimmten Empfänger oder eine Empfängerbedingung** („to the clerk's assistant“, „only to the guildmaster himself“), gilt diese Bedingung auch hier: Die genannte Person muss eindeutig aufgelöst werden, anwesend sein und zur Einrichtung gehören, sonst folgt eine Rückfrage ohne Buchung (ENT-413). Der Codex-Gegenfall „the clerk's assistant“ ohne anwesenden Assistenten bucht damit nichts. Der Original-Fall K0-24042 E4 („I pay the clerk two silver to register“) wird so ohne Wortauflösung gebucht. Zugleich wird die bekannte gegenseitige Wartelage aufgelöst (K3-24042 E4: Zahlung wartet per `needs` auf die Registrierung, die auf die Gebühr wartet). Eine ausdrücklich gewählte Gebühr wird nicht durch den Schritt blockiert, der genau auf diese Gebühr wartet. Ohne gewählte Zahlung gibt es weiterhin keine automatische Zahlung.
 - **Zahlungen an eine Person.** Der Empfänger ist die vom Planner gewählte anwesende Personen-ID. Die Engine bucht nur, wenn das Spielerzitat diese Person **eindeutig** bezeichnet: über ihren Namen, oder über ihre vollständige Katalogbezeichnung als eigenes Bezugswort und nicht als Besitzer bzw. Bestimmungswort („clerk's …“, „… of the clerk“). Zudem darf keine weitere anwesende Person dieselbe Bezeichnung tragen. Andernfalls folgt eine Rückfrage. Freie Zahlungen bleiben wie im Kanon über Karte bzw. `#pay <ID>` eindeutig. Das ist eine einzelne, eng begrenzte Prüfung im bestehenden Zahlungspfad (`finance_evidence.js`, `native_pay.js`) und kein allgemeiner Sprachvalidator.
 
 Beide Originale und ihre Gegenfälle gehören in den Schutzkorpus (§13.10).
@@ -1017,6 +1022,9 @@ Beide Originale und ihre Gegenfälle gehören in den Schutzkorpus (§13.10).
 - **Ein gemeinsamer Kaufpfad:** Standard- und kreative Angebote erscheinen im vorhandenen Handels-HUD; native Auswahl per Angebots-/Positions-ID und Freitext sind gleichwertig. Freitext bleibt frei, der Planner identifiziert gewählte Positionen und Mengen, nicht erneut deren Preis. Engine berechnet die Summe aus dem verbindlich gespeicherten Angebot und bucht Geld und Besitz atomar bei eindeutigem Kaufwillen, ausreichendem Guthaben und tatsächlich verfügbaren Waren. Keine stillen Teilkäufe, keine zusätzliche unbestellte Ware, keine doppelte Zahlung; vereinbarte Pakete bleiben atomar. Bei fehlender eindeutiger Auswahl Rückfrage, bei nicht darstellbarem Gebot Gegenangebot ohne Rundung. Bereits gespeicherte Angebote werden nicht erneut erzeugt, nur weil der Spieler kauft. Preise bleiben gemäß bestehender Begegnungs-/Angebotsregeln verbindlich; Feilschen darf einen neuen vereinbarten Preis erzeugen, die Auswahl eines alten Preises darf nicht heimlich teurer werden. Ausdrückliche Preisgrenzen werden nie durch Reparatur erweitert.
 - **Individuelle Dienstleistungen:** Der Narrator darf z. B. Maßanfertigungen, Führung, Information oder Unterricht anbieten. Dasselbe Angebots-HUD unterstützt solche Leistungen. Engine speichert Leistungsidentität, Preis, Zustimmung und Zahlung; Erbringung bleibt gesonderte Weltfolge, mechanische Vorteile nur nach geltender Mechanik. Bezahlte Führung ist keine automatische Ankunft, Unterricht kein automatischer Skillgewinn. Vorhandene bezahlte Leistungsansprüche schützen gegen erneute Abbuchung; eine tatsächlich neu gewählte Leistung bleibt möglich. Institutionelle Gebühren nach §13.2.2 (b), persönliche freie Zahlungen weiterhin eindeutig an Empfänger gebunden.
 - **Rückbau:** vorhandene Angebots-, Handels-, Inventar- und HUD-Pfade nutzen. Münzumrechnungen, doppelte Preisinterpretationen und überholte Münzfelder/Tests im betroffenen Umfang entfernen/ersetzen. Keine zusätzliche feste Engine-Shop-Architektur, simulierte Lagerwirtschaft, Nachlieferung oder neue Preisbalance (HANDEL-01/06 bleiben zurückgestellt). Relevante Angebotsidentitäten bleiben im gemeinsamen Event-/Fold-Zustand samt Save/Reload/Revision erhalten.
+- **Andere Münzwörter** (Nachpflege, Claude): „Keine Umrechnung“ gilt in beide Richtungen. Kupfer, Silber oder andere Münznamen in der **Erzählung** sind Färbung und werden nicht gebucht; maßgeblich ist der ganzzahlige Betrag der Angebots- bzw. Zahlungszeile. Nennt der **Spieler** bei Zahlung, Gebot oder Preisgrenze ein anderes Münzwort („two silver“), rechnet weder Planner noch Engine still um: Es folgt eine Rückfrage mit dem Betrag in Gold, ohne Buchung. Narrator-, Regel- und Befehlstexte (`content/narrator.json`, `rules.json`, `rules_text.json`, `commands.json`, `deltas.json`, `lore.json`) nennen im Experimentbranch nur noch Gold; die Produktkanonstellen Core #22 und Lore #15 werden nach ENT-415 erst mit der Annahme angepasst.
+- **Preis und Wert kreativer Waren** (Nachpflege, Claude): Der vereinbarte Preis und das mechanische Profil sind gekoppelt, damit erzählte Eigenschaften keinen willkürlichen Vorteil erzeugen. Eine kreative Ware erhält das **Standardprofil ihres Grundtyps** auf ihrem Rang. Bessere Werte erhält sie nur, soweit der vereinbarte Preis den Enginewert dieser zusätzlichen Punkte deckt (vorhandene Wertskala `gear.json` `instances.value`, heute 8 Einheiten je Ausrüstungspunkt) und die Rangobergrenzen eingehalten sind. Was der Preis nicht deckt, bleibt rein beschreibend. Ein höherer Preis allein erzeugt keinen Rang, der nicht verfügbar ist.
+- **Vorrang des Enginepreises bei Standardwaren** (Nachpflege, Claude): Für Standardwaren und engine-bepreiste Leistungen ist der Enginepreis verbindlich. Eine abweichend erzählte Zahl gilt nur als Ergebnis eines tatsächlich gewählten Feilschens im Rahmen der bestehenden Verhandlungsregeln; sonst bucht die Engine ihren Preis, und die Abweichung erhält den Überreach-Hinweis (§13.7.5).
 - **Abnahme:** einheitliche Beträge durch alle Preis-, Geld-, Belohnungs- und Zahlungspfade; Standard- und frei erfundene Ware im HUD und Freitext, kombinierte Bestellung, verhandelter Preis, individueller Dienst, bestehende Gebühr, persönliche Zahlung, fehlende Referenz, unzureichendes Guthaben, Preisgrenze, doppelte Zahlung und Revision. Keine zusätzlichen regelmäßigen Modellaufrufe und keine separate allgemeine Testserie. Beabsichtigte Änderung der Münzdarstellung von tatsächlichen Wert-/Besitzabweichungen trennen.
 
 ### 13.3 · Weltmodell und Orte
@@ -1096,7 +1104,13 @@ Die Reihenfolge mehrerer gewählter abhängiger Handlungen bleibt damit über `s
 
 #### 13.4.4 · Zeit
 
-Die Engine bucht Reisezeit je Kante und Handlungszeit je Typ (unverändert). Eine erzählte Zeitspanne (`time`) bleibt gedeckelt wie heute.
+Die Engine bucht Reisezeit je Kante und Handlungszeit je Typ (unverändert). **Reise- und erzählte Zeit werden nie doppelt gebucht:**
+
+- Eine erzählte Zeitspanne (`time`) wird zuerst auf die in diesem Zug bereits gebuchte Reise- und Handlungszeit angerechnet. Das entspricht der heutigen Anrechnung (`world.js`, `bookedLeft`). Nur ein darüber hinausgehender Rest kommt hinzu, gedeckelt wie heute.
+- In einem Reisezug ersetzt die Engine-Reisezeit die erzählte Wegzeit. Zusätzlich gebucht wird nur ein ausdrücklich gesondertes Ereignis unterwegs (Rast, Lager, Kampf) innerhalb der Deckelung.
+- Bei einem Halt gilt nur die anteilige Reisezeit bis zum Haltpunkt, höchstens die gebuchte Strecke. Erzählte Wegzeit kommt nicht noch einmal hinzu.
+- Die Wiederaufnahme der Extraktion (§13.7.4) bucht keine Zeit; Zeit stammt aus dem Spielerzug.
+- Entfallen ist nur die heutige Zuordnung von Zeitzeilen zu Ankunftsschritten und Reiseetappen (`reportedArrivals`, `lastRoadLeg`), weil es diese Schritte nicht mehr gibt.
 
 #### 13.4.5 · Jagd und Questbedingungen
 
@@ -1169,6 +1183,8 @@ Gilt im normalen nächsten Spielerzug, ohne zusätzlichen Modellaufruf. Findet d
 
 Das gilt für alle Fälle:
 
+- **Die Wiederherstellung gilt auch für bekannte IDs**, nicht nur für neue Ziele: Wählt der Planner eine bekannte Person oder Kreatur, die nicht als anwesend geführt ist, gelten dieselben Zeilen der Tabelle.
+- **Eine ausdrücklich anderswo befindliche Person** (gemeldete Abwesenheit, eigene Reise, Partymitglied mit Auftrag zu warten) wird nie versetzt, solange die jüngste Erzählung sie nicht ausdrücklich wieder in der Szene zeigt.
 - **Die Heimat allein setzt nie Anwesenheit.**
 - **Questobjekte entstehen nie über `unlisted`.** Ist die Fundbedingung eines verwahrten Questobjekts erfüllt (Ort erreicht, Suche bestanden, Hindernis geöffnet), steht es mit seiner reservierten ID im Katalog. Der Planner wählt dann diese ID, und es ist kein „unlisted“ nötig. Ist die Bedingung nicht erfüllt, gibt es weder Herstellung noch Ersatz.
 - Das Herstellungsereignis hängt am Spielerzug und ist damit swipe-, edit- und reloadfest.
@@ -1300,7 +1316,7 @@ Pfade beziehen sich auf `851f6278`, `avereth-engine/`.
 
 | Paket | Inhalt | Abhängigkeit | Abschluss des Pakets |
 |---|---|---|---|
-| **1 · Vorbereitung und geschützte Mechanik** | Zielkorpus aus Originalen bauen und A0 messen; geografischen Promptanteil an festen Zuständen messen; Deltatypen, Ablehnungsgründe und Tests nach P/D/V/S klassifizieren; §13.2.2 (a) und (b) sowie Einheitswährung und Handelsangebote §13.2.3 umsetzen; Extraktor-/HUD-Vertrag in Paket 4 konsistent abschließen | – | beide P-Originale und Gegenfälle sowie K3-24042 E4 grün; P-Schutztests und betroffene Handels-/Geldtests grün; Klassifikationsliste |
+| **1 · Vorbereitung und geschützte Mechanik** | in dieser Reihenfolge: (1) Zielkorpus aus Originalen bauen und **A0 im alten Münzsystem messen**, geografischen Promptanteil an festen Zuständen messen; (2) Deltatypen, Ablehnungsgründe und Tests nach P/D/V/S klassifizieren; (3) §13.2.2 (a) und (b) im alten Münzsystem umsetzen und an den Originalen prüfen; (4) **danach** als eigener Schritt Einheitswährung und Handelsangebote §13.2.3 umstellen, mit eigenen Korpusfällen; Korpusfälle mit Münzwörtern werden für den neuen Stand neu annotiert, damit Währungs- und Architekturwirkung getrennt messbar bleiben. Extraktor-/HUD-Vertrag in Paket 4 konsistent abschließen. Umfang laut `851f6278`: Münzlogik in 17 Quelldateien, rund 70 Münzwörter in `content/`, 228 von 474 Testdateien enthalten „silver“ oder „copper“ | – | beide P-Originale und Gegenfälle sowie K3-24042 E4 grün; P-Schutztests und betroffene Handels-/Geldtests grün; Klassifikationsliste |
 | **2 · Weltgedächtnis und flache Geografie** | flaches Ortsmodell; Unterorte und Räume außerhalb von Dungeons entfernen; Unterkunftsstatus; Umland-Gebiete; `home`, `away`, PEOPLE OF mit geschützten Einträgen; Identitätsschutz; Kampfausgangslage auf aktuelle Szene begrenzen | 1 | Korpusfälle Rückkehr, NPC-Wiedererkennung, Abwesenheit; Kampf-, Schleich- und Hinterhalttests unverändert grün |
 | **3 · Reise und Jagd** | offene und gekoppelte Reise, `halt`, lokale Bewegung; Gebietspopulationen, `habitat`, Zählbedingungen §13.4.5; Brett-Jagdort mit Elternort-Vorrang; Entfernen von `arrive`-Prüfungen, Ortsketten-Populationen, PLACE ANCESTRY, `area` | 2 | Korpusfälle Reise, Halt, gekoppelte Reise, Jagdort, Zählung, Leiche, Dungeonzutritt |
 | **4 · Narrationsübernahme und Fehlertoleranz** | JSON-Lines-Vertrag §13.7; zeilenweise Übernahme, Einrasten, offene P-Buchungen; Entfernen der Belegheuristiken und Kaskaden; `unlisted`-Herstellung §13.6; Wiederaufnahme §13.7.4; sichtbare Hinweise | 2, 3 (Zeilentypen hängen von Ort, Reise und Jagd ab) | Korpusfälle Extractorausfall (auch injiziert), vergessene Entitäten, Revision nach Swipe, Edit und Folgezug |
@@ -1373,7 +1389,9 @@ Mit Reserve empfehle ich **eine Obergrenze von 1,0 USD für 5a + 5b** und keine 
   - kein neuer Unterorttyp ohne Bedarf nach §13.3.3;
   - Welterweiterung ist Inhaltsarbeit.
 
-### 13.11 · Noch erforderliche Nutzerentscheidungen
+### 13.11 · Nutzerentscheidungen (entschieden)
+
+> **Entschieden am 08.12.2026, siehe [§14](#14--nutzerentscheidungen-zur-abschlussfassung) und ENT-411–417.** Die Tabelle unten ist die damalige Vorlage mit Empfehlung und bleibt nur zur Nachvollziehbarkeit stehen. Abweichend von der Vorlage gilt: Featherless-Modell (7) und Budget (8) werden erst vor bzw. nach der technischen Abnahme festgelegt, 1 USD ist kein genehmigter Betrag; Punkt 3 ist durch die Einheitswährung (ENT-417, §13.2.3) erweitert. **Offen sind nur noch:** Featherless-Testmodell, Budgetfreigabe und die Freigabe der Implementierung.
 
 ENT-409/410 und die von GPT bestätigten Grundsätze (P/D/V/S, flaches Ortsmodell, NPC-Heimat, schlankes Hybridmodell, Gebietsjagd, Standardankunft, Herstellung beim Zugriff, zeilenweiser Extractor, Rückbau, begrenzte Korrekturrunden) werden nicht erneut gefragt.
 

@@ -249,10 +249,14 @@ const SOCIAL = new Set(['npc_compact', 'npc_arrival', 'roster', 'companions', 'p
 // .286: the narrator's OUTPUT line (context.js V4_OUTPUT_LINE, section report) carries the sentence of the shared prompt patch A2
 // (no line of the engine's own, no mechanical result against the block): 56 tokens more than the captured .199 measure
 const REPORT_GROWTH = 56;
+// Arch P1E (ENT-417, Fachplan §13.2.3): the same OUTPUT line carries the one gold rule of the regular narrator context
+// (V4_OUTPUT_LINE, its own allowance): 28 tokens more; every other section keeps its captured size
+const GOLD_RULE_GROWTH = 28;
 function sameOutsidePeople(m, b, key) {
     // (sizes too, except the resolved section: its .201 length adjustment above is the measure's own, as before; the report
     // section of a V4 block by the .286 growth of its OUTPUT line, a legacy (V3) block as captured)
-    const grown = render(cases[key]).text.includes("Never write a line of the engine's own") ? REPORT_GROWTH : 0;
+    const text = render(cases[key]).text;
+    const grown = (text.includes("Never write a line of the engine's own") ? REPORT_GROWTH : 0) + (text.includes('the only coin of Avereth') ? GOLD_RULE_GROWTH : 0);
     const own = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.name === 'report' ? x.tokens - grown : x.tokens]) : x));
     const base = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.tokens]) : x));
     assert.deepEqual(own(m.sections), base(b.sections), `${key}: the other sections and their size`);

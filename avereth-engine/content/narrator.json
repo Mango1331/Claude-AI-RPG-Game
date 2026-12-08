@@ -64,7 +64,7 @@
   "situational_rules": {
     "_note": "Runtime V3: short narrator-facing rules the engine adds when the situation arises; the full Core texts (rules_text.json) stay available for #system questions.",
     "loot": "LOOT (Core #20): after a fight only what the defeated actually carried or what can be harvested is there; nothing is taken automatically. Alaric takes something only when the player says so: report it in \"items\" (money in \"coin\"). Unclaimed things stay where they are.",
-    "trade": "COIN (Core #22): 10 Copper = 1 Silver, 10 Silver = 1 Gold; prices are whole Copper and stay as established. Report only the exact amount that changed hands in \"coin\" (Copper, + received, - paid); the engine keeps Alaric's purse and refuses what he cannot pay.",
+    "trade": "COIN (Core #22): gold is the only coin; prices are whole gold and stay as established. Report only the exact amount that changed hands in \"coin\" (gold, + received, - paid); the engine keeps Alaric's purse and refuses what he cannot pay.",
     "stealth": "STEALTH (Core #8): the engine resolved Alaric's declared stealth as an opposed check (AGI vs the best watcher's PER); narrate that result. A later perception check can reveal only the evidence that is actually there."
   }
 }

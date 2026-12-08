@@ -339,14 +339,18 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // are the settlement label's own coin ("Level 1, 5 Silver" is "Level 1, 50 gold"), the lore line of the coins (unchanged
 // until 1E: "10 Copper = 1 Silver" against the adapter's tautology) and at b16-rogue-sale#7@600 'lore' among the dropped
 // sections; nothing else of a block changed
+// Arch P1E (Einheitswährung Gold in den Modellkontexten): all 26 blocks are captured again for one sentence more in the
+// OUTPUT line (gold the only coin, also for small sums; its own allowance, so nothing is displaced) and the currency lore
+// text where it is picked (b16-rogue-sale#1/#9). With that sentence removed and the old lore text all 26 blocks of the 1D
+// state are met again byte for byte apart from the token counters (checked), so nothing else of a block changed
 const LEGACY = {
-    'b16-rogue-sale#1@1400': 'd066a99b5e0a0004', 'b16-rogue-sale#1@600': '7bc67a5d9d5feff0', 'b16-rogue-sale#5@1400': '5b11d4138410099f', 'b16-rogue-sale#5@600': '425656be6c65fe31', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
-    'b16-rogue-sale#7@1400': 'f5ee10646950f446', 'b16-rogue-sale#7@600': 'c7ab3ce2394635c3', 'b16-rogue-sale#9@1400': 'f158f78279c99534', 'b16-rogue-sale#9@600': '78071fa897ecd90b',
-    'b16-rogue-sale#35@1400': '00f2c03789da8736', 'b16-rogue-sale#35@600': '7792ec40860e14a7', 'b16-rogue-sale#71@1400': 'c385b7a6b9f97f1e', 'b16-rogue-sale#71@600': 'eec866facb61903e',
-    'b17-mage#33@1400': 'cfb470040094a470', 'b17-mage#33@600': '735c1231fb7531cf', 'b17-mage#87@1400': '86bb407514112a8c', 'b17-mage#87@600': '5bc30688dabc1ae0',
-    'b17-mage#109@1400': '76608685b938607f', 'b17-mage#109@600': 'eec8ac2e02b7f312', 'b17-rogue#19@1400': '799f71337eb159f2', 'b17-rogue#19@600': '527e4fcc19cc7dd5',
-    'user21#25@1400': 'b08f4724cb1fcbb9', 'user21#25@600': '8d97d4ab689e9cf1', 'user21#49@1400': 'cbbfafa9690b77ac', 'user21#49@600': '74681d1456e573c7',
-    'user21#57@1400': '06aa68a1f0c40864', 'user21#57@600': '3090b3dbd1ce5829',
+    'b16-rogue-sale#1@1400': '3653867721c83289', 'b16-rogue-sale#1@600': 'ddc173e0f64bc2c4', 'b16-rogue-sale#5@1400': '615aea5a8c82f5c8', 'b16-rogue-sale#5@600': '184509f57c5393ff', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
+    'b16-rogue-sale#7@1400': 'edcf5e86d123cc71', 'b16-rogue-sale#7@600': '6cbd44fe609d8978', 'b16-rogue-sale#9@1400': '4bf8b31bb38c76d8', 'b16-rogue-sale#9@600': 'ee7ed7a4e198cd54',
+    'b16-rogue-sale#35@1400': 'f14c7835462a5a38', 'b16-rogue-sale#35@600': '2691e26d29d1a00e', 'b16-rogue-sale#71@1400': '7ada9b5f72b8d000', 'b16-rogue-sale#71@600': '4352fce9577e3d68',
+    'b17-mage#33@1400': '0e98a1a150b8de48', 'b17-mage#33@600': 'ef59b26a9de534a8', 'b17-mage#87@1400': '16eb8bea6c7319be', 'b17-mage#87@600': '107cc8632c16ea64',
+    'b17-mage#109@1400': 'fb3ebf3b57d02308', 'b17-mage#109@600': 'b183f05236e4ed41', 'b17-rogue#19@1400': '8612491d10521fc4', 'b17-rogue#19@600': 'a4f5486514e6b36b',
+    'user21#25@1400': '003745880c264b71', 'user21#25@600': 'cb2d11922f0f0fe8', 'user21#49@1400': '6bd9e719d61b7fac', 'user21#49@600': 'db5a35318f6cda55',
+    'user21#57@1400': 'a2c1fa2bbc277a08', 'user21#57@600': '95112b21cc1fdad5',
 };
 test('F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile', () => {
     const digest = (c) => createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0, 16);

@@ -229,7 +229,7 @@
       "id": "lore.currency",
       "title": "[LORE] Currency and Everyday Economy",
       "kind": "topic",
-      "text": "CURRENCY / EVERYDAY ECONOMY\nCommon currency: 10 Copper = 1 Silver; 10 Silver = 1 Gold.\nCoins are whole units; the current standard has no fractional Copper.\n\nLegal trade may include Skill Stones, Gear, magical tools, monster/Dungeon materials, healing, transport, training, maps and information.\nPrices are intentionally local/contextual rather than fixed in Lore.\n",
+      "text": "CURRENCY / EVERYDAY ECONOMY\nAvereth has one currency: gold (G). Every sum of money, even a small everyday price, a wage, a fee or a reward, is a whole number of gold; no other coins, no fractions of a coin, no exchange rates, no change. Copper and silver are metals, never money.\n\nLegal trade may include Skill Stones, Gear, magical tools, monster/Dungeon materials, healing, transport, training, maps and information.\nPrices are intentionally local/contextual rather than fixed in Lore.\n",
       "keys": [
         "currency",
         "Copper",

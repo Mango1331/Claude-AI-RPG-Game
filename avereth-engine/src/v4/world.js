@@ -42,7 +42,7 @@ import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
-    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies,
+    progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf,
 } from './domain.js';
 import { takeOver, isArea } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
@@ -1346,6 +1346,36 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // (openFind: then wherever it is), or a way or search of his in the settlement or area he is in (inArea: a place of it)
     const areaOf = (id) => settlementOf(s, id) || dungeonOf(s, id) || null;
     const openFind = () => (auth.gos || []).some((g) => !g.booked && typeof g.to !== 'string' && !g.section);
+    // Korrekturrunde 1 (K1-03, §13.4.3; CLAUDE-ARCH-R11, GPT-P5-01): a find nearby (go.nearby) is a search where he is – his
+    // settlement with its Umland, the area he is in (with the town it is the Umland of), the Dungeon he is in, else the place he
+    // stands at and what lies in it. A place line of it ends there: a new place it hangs elsewhere snaps into that scope (the
+    // smithy he looked for in Glassmere is one of Glassmere, not of Asterhall), a place he knows elsewhere becomes no place
+    // of his (it stays known; no move, no time). An open way of his message beyond it (a known place, a find out on the land)
+    // keeps every place open, as before
+    const farOpen = () => (auth.gos || []).some((g) => !g.booked && typeof g.to !== 'string' && !g.section && !g.nearby);
+    const findScope = () => {
+        const here = s.scene.at;
+        const town = settlementOf(s, here);
+        const area = lineage(s, here).find((id) => isArea(s, id)) || null;
+        const dun = dungeonOf(s, here);
+        const root = town || dun || area || here;
+        const umland = town && !dun ? umlandOf(s, town) || null : null;
+        const roots = [root, umland, ...(area && s.places[area]?.umland_of ? [s.places[area].umland_of] : [])].filter(Boolean);
+        // a town of a state from before the area model (no Umland; the recordings, no save migration): what lies around it
+        // is the open land of its realm – a place out there (no settlement, no area of its own) is where its Umland would be
+        const land = town && !dun && !umland ? realmOf(s, town) : null;
+        return { root, roots, umland, land };
+    };
+    // where a new place snaps that the line hangs outside his scope: out on the open land (a realm, a region) from his town is
+    // its Umland – outside the town, and still where he searched; anywhere else the scope itself
+    const snapInto = (scope, parent) => (scope.umland && ['realm', 'region'].includes(s.places[parent]?.kind) ? scope.umland : scope.root);
+    const inScope = (scope, id) => {
+        if (!id || !s.places[id]) return false;
+        if (lineage(s, id).some((x) => scope.roots.includes(x))) return true;
+        if (!scope.land) return false;
+        const top = id === scope.land ? null : lineage(s, id).find((x) => s.places[x]?.parent === scope.land);
+        return id === scope.land || (!!top && !['settlement', 'region', 'realm'].includes(s.places[top]?.kind) && !isArea(s, top));
+    };
     const inArea = (id) => lineage(s, id).includes(s.scene.at) || (!!areaOf(id) && areaOf(id) === areaOf(s.scene.at))
         || (!!s.places[id]?.parent && s.places[id].parent === s.places[s.scene.at]?.parent && !['realm', 'region'].includes(s.places[s.places[id].parent]?.kind));
     // Arch-P3/4 fix (§13.4.3): a movement or search of his own this turn (a go he made in this settlement or area, a search: its
@@ -1409,6 +1439,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const told = Number.isInteger(h?.minutes) && h.minutes > 0 ? h.minutes : toldRoad > bookedLeft ? toldRoad - bookedLeft : null;
         return told === null ? null : Math.min(told, content.rules.time.travel_cap_min);
     };
+    // Korrekturrunde 1 (K1-04, §13.4.4 "höchstens die gebuchte Strecke"): the time booked for the part of a way he did not
+    // finish is at most the way's authorized duration – its flat time to a place he knows (arrivalFloor); a way to find a
+    // place not known yet has none of its own: the story tells how far it went, within a leg's cap (Patch 5: "follow the
+    // northern road until I find a village", the coast path toward the lighthouse)
+    const wayCap = (g, floor) => (typeof g.to === 'string' && s.places[g.to] ? floor : content.rules.time.travel_cap_min);
     // a way already behind him: the last open way of the outcome ends where he stands and is no way back (the GO handler
     // refuses a way to where he is) – its ways were booked when this outcome was first applied; nothing arrives twice
     const lastOpen = (auth.gos || []).filter((g) => !g.booked).at(-1);
@@ -1443,27 +1478,41 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (g.halt === 'road') {
             // .278 B1 (1A): the PULSE halt of this leg, decided at authorization: his stop on the road (no arrival beyond it)
-            const share = wayShare(halts.find((h) => haltWay(h) === g) || null);
+            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : content.rules.time.engine_clock.go_min_elsewhere;
+            // Korrekturrunde 1 (K1-04): the told time places him (bookOnTheWay reads it as before); the time booked is at most
+            // the way's authorized duration (wayCap)
+            const said = wayShare(halts.find((h) => haltWay(h) === g) || null);
+            const share = said === null ? null : Math.min(said, wayCap(g, floor));
             // Arch-P3/4 fix (§13.4.4): the way up to PULSE's stop is travel time, booked once as at the report's halt, for him
             // and the followers who set out with him (as before Arch-P3)
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
-            const at = bookOnTheWay(g, leg.with, { minutes: share ?? 0 }) ? s.scene.at : null;
+            const at = bookOnTheWay(g, leg.with, { minutes: said ?? 0 }) ? s.scene.at : null;
             leg.booked.stop = at;
-            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : content.rules.time.engine_clock.go_min_elsewhere;
             if (auth.c) bookRoadTime(share ?? Math.floor(floor / 2), [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
             break;
         }
         if (reportHalt?.g === g) {
-            // §13.4.1 (b): the report's halt: on the way to it, only the part of the way up to the stop is booked (case 'time')
-            const told = wayShare(reportHalt.h);
-            const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: told ?? 0 });
-            if (out) goOnGoal(g);
             const t = content.rules.time;
             // Arch-P5 fix (category A, §13.4.4 halt = pro rata): the halt of his way to a place not known yet in the settlement
             // or area he is in (go.nearby) is a share of the local way's time (go_min_same_settlement), not of a way elsewhere –
             // until now the halt booked 30 minutes where the arrival there books 15
             const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to)
                 : g.nearby ? t.engine_clock.go_min_same_settlement : t.engine_clock.go_min_elsewhere;
+            // §13.4.1 (b): the report's halt: on the way to it, only the part of the way up to the stop is booked (case 'time')
+            // Korrekturrunde 1 (K1-04): the told time places him (bookOnTheWay reads it as before: a way told beyond the turn's
+            // ordinary frame went out on the land); the time booked is at most the way's authorized duration (wayCap)
+            const said = wayShare(reportHalt.h);
+            const told = said === null ? null : Math.min(said, wayCap(g, floor));
+            // Korrekturrunde 1 (K1-04, R04): a halt of 0 minutes is a way he never set out on: he stays where he is (no point
+            // on the way, no road, no travel time, no goal of it); nothing after the halt latches
+            if (reportHalt.h?.minutes === 0) {
+                if (haltIndex === null) haltIndex = events.length;
+                haltStays = true;
+                moves.halt = (moves.halt || 0) + 1;
+                break;
+            }
+            const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: said ?? 0 });
+            if (out) goOnGoal(g);
             // (Arch-P5 fix: a way he went on alone is his time alone)
             if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))]);
             moves.halt = (moves.halt || 0) + 1;
@@ -2173,8 +2222,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
                     const outside = !!scope && !!s.places[scope] && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !lineage(s, n.parent).includes(scope);
                     if (outside) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, scope)}, where his way went, not in ${placeName(s, n.parent)}`);
-                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : ref, emit, 0, { c: cPath });
+                    // Korrekturrunde 1 (K1-03): the scope of his find nearby (findScope)
+                    const local = !outside && !!within?.nearby && !farOpen() ? findScope() : null;
+                    const strays = !!local && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !inScope(local, n.parent);
+                    const into = strays ? snapInto(local, n.parent) : null;
+                    if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);
+                    const had = Object.keys(s.places).length;
+                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : ref, emit, 0, { c: cPath });
                     if (r.error) { snap(d, 'place', r.error); break; }
+                    // a place this line created lies where the structure put it from the scope of his find (a site found on
+                    // the open flats lies beside them in the land); a place he knew already must lie in that scope
+                    const fresh = Object.keys(s.places).length > had;
                     if (r.id === s.scene.at && placeRoute()) {
                         // Arch-P3/4 fix (§13.4.3, §13.3.3): the place it names is where he stands (a room of a place is the place
                         // that holds it): the find ends here, and the people its go answer has him meet are here
@@ -2183,7 +2241,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         for (const m of expected[String(found.seq)]?.met || []) admitPresence(m.who, { seq: found.seq, type: 'expected', met: m });
                         break;
                     }
-                    if (r.id !== s.scene.at && s.places[r.id] && (openFind() || inArea(r.id))) {
+                    if (r.id !== s.scene.at && s.places[r.id] && ((openFind() && !(local && !fresh && !inScope(local, r.id))) || inArea(r.id))) {
                         // a Dungeon's own rules stand: its gate (fee, who may enter, how many are inside) and a way it bars.
                         // Arch-P4 (§13.7.3): a Dungeon interior he has no access to snaps to its gate
                         const root = trueDungeonOf(s, r.id);

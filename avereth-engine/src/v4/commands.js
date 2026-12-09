@@ -50,7 +50,7 @@ import { journeyReady, peopleOf, peopleOfText, personLabel } from './catalog.js'
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
-import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront } from './movement.js';
+import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront, covers } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
@@ -85,7 +85,7 @@ const RESTING = new Set(['rest', 'sleep']);
 const PAUSE_KINDS = new Set(['rest', 'sleep', 'wait']); // PULSE: the pauses of a turn's window (src/v4/pulse.js)
 // 4.3.0-c.6.6.51: the steps that pay for something, and the words of a room or bed he takes to sleep in
 const PURCHASES = new Set(['offer.accept', 'buy', 'pay']);
-const ROOM_WORDS = /\b(?:rooms?|beds?|bunks?|cots?|berths?|lodgings?|quarters)\b/;
+const ROOM_WORDS = /\b(?:rooms?|beds?|bunks?|cots?|berths?|hammocks?|pallets?|lodgings?|quarters)\b/;
 // review of .51: a place to sleep that is no room or bed he takes ("in the hayloft", "under the stars", "out to the stable")
 const ELSEWHERE = /\b(?:stables?|hayloft|loft|barn|shed|byre|bench|floor|ground|grass|road|roadside|verge|camp|campfire|fire|hearth|trees?|stars|open|outside|outdoors|wagon|cart|alley|street|square|ditch|hedge|field|woods|forest|tent|bedroll|rough)\b/;
 // Patch 9C-1: the activities that learn or practise (src/v4/growth.js)
@@ -498,6 +498,22 @@ function knownPersonNamed(s, v) {
 }
 /** Arch-Paket 3: the ways of the message the World still decides (not booked at command time, not a place found nearby). */
 const openGos = (ctx) => ctx.auth.gos.filter((g) => !g.booked && !g.nearby);
+/**
+ * Korrekturrunde 1 (K1-01; Fachplan §13.4.2, last paragraph; §14 no. 2): a way of his message that goes only with someone of
+ * no party of his leading him (guide), or only after something he waits for (after), is an open journey. Its arrival is the
+ * story's (by default), but nothing at its end that builds on it is done in advance: every later step of the message that
+ * needs him at that place (COUPLED_STEPS, AFTER_TRAVEL_TYPES, a further way or an invitation there) stays NOT DONE, his own
+ * decision of the next turn – also when the reply shows the one he follows arrive with him. One path for every such step.
+ */
+const DEPENDENT_STEPS = new Set([...COUPLED_STEPS, ...AFTER_TRAVEL_TYPES, 'go', 'journey.continue']);
+const conditionalWay = (s, g) => !g.booked && (!!g.after || (!!g.guide && !following(s).some((m) => m.who === g.guide)));
+function waitingWay(s, ctx, c) {
+    return ctx.auth.gos.find((g) => (g.seq ?? 0) < (c.seq ?? 0) && conditionalWay(s, g)) || null;
+}
+function wayConditionText(s, g) {
+    const terms = [g.guide ? `only with ${entityLabel(s, g.guide)} leading him` : null, g.after ? `only after ${g.after}` : null].filter(Boolean);
+    return terms.join(' and ');
+}
 const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
 
 // ------------------------------------------------------------------------------------------------ handlers
@@ -1341,7 +1357,10 @@ const HANDLERS = {
         }
         // Arch-Paket 3 (§13.4.3): a place not known yet inside his settlement, his area or the Dungeon he is in is no way the
         // engine books: the story may show him get there (the report's place.reported alaric_here); later steps do not wait
-        if (envx?.c && rulesetOf(s) >= 2 && !known && !section && !sought && !startsJourney && nearbyNewPlace(s, go)) go.nearby = true;
+        // Korrekturrunde 1 (K1-03): the hall of a settlement he names that is not his own ("the Guild hall in Marsh Hollow" from
+        // the reed flats) is a way there, no search where he is
+        const otherTown = s.places[go.guild_settlement]?.kind === 'settlement' && go.guild_settlement !== settlementOf(s, s.scene.at);
+        if (envx?.c && rulesetOf(s) >= 2 && !known && !section && !sought && !startsJourney && !otherTown && nearbyNewPlace(s, go)) go.nearby = true;
         // §13.4.3: up to a building he knows is his way to the place out in the open before it (its front), where he arrives by
         // default; standing at its door where he already is books nothing
         if (plan && go.relation === 'approach' && known && !go.enter?.root && placeSide(s, content, c.to) !== 'outside' && !lineage(s, s.scene.at).includes(c.to)) {
@@ -2844,7 +2863,12 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const tradeNeed = trade?.command.needs;
         const internalNeed = Number.isInteger(tradeNeed) && ordered.some(x => x.seq === tradeNeed && trades.get(x) === trade);
         const required = c.needs ?? (!internalNeed ? tradeNeed : null);
-        const need = envx.c && Number.isInteger(required) && !happened.has(required) ? required : null;
+        // Korrekturrunde 1 (K1-02, R02): a rest or sleep that builds on a step of his (needs) is booked only once that step is
+        // settled – a purchase still to be priced, agreed or reached (conditional, pending) is no bed of his yet; one path for
+        // every such step, whatever it is called (a hammock in a loft as a bed)
+        const restsOnOpen = envx.c && c.type === 'activity' && RESTING.has(c.kind) && Number.isInteger(required) && happened.has(required)
+            && !['resolved', 'authorized'].includes(ctx.resolutions.find((r) => r.seq === required)?.status);
+        const need = envx.c && Number.isInteger(required) && (!happened.has(required) || restsOnOpen) ? required : null;
         const redundantRegistration = (envx.dropped || []).some((x) => x.rule === 'redundant'
             && x.command?.seq === need && x.command.type === 'guild.register');
         // The registration waits for its fee; the payment of that fee does not wait for the registration (Paket 1B,
@@ -2928,8 +2952,18 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const searchThere = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && c.kind === 'search' && !tradeSearch && gos.length > 0
             && gos.every((g) => !g.journey && !g.intent && typeof g.to === 'string' && nearby(g.to))
             && typeof lastTo === 'string' && !dungeonOf(s, lastTo) && !trueDungeonOf(s, lastTo) && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind);
-        let afterTravel = envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere
-            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && gos.every(outInto));
+        // Korrekturrunde 1 (K1-02, R05): a rest or sleep – or a wait until a time of day – after his way of this message to a
+        // place not known yet (a find nearby: go.nearby) is at that place, whose arrival only the story books: it waits like a
+        // step after any open way – no night before an arrival nobody booked, and no way time after it that moves the hour he
+        // wakes or ends at (W-rueckkehr-npc-identitaet: the wait till first light, then the way); a room this message gave him,
+        // or one he holds here, is his to go up to. A find whose words name the place he stands at ("inside the eel keeper's
+        // steading" there: movement.js covers, as a focus names a place) is no way elsewhere: nothing of it can move the hour
+        const clockBound = RESTING.has(c.kind) || (typeof c.until === 'string' && c.until !== 'done');
+        const findsHere = (g) => covers(placeName(s, s.scene.at), g.newName || g.name || '');
+        const afterFind = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && clockBound && !lodged.size && !lodgedAt(s, s.scene.at) && !room
+            && ctx.auth.gos.some((g) => g.nearby && !g.booked && (g.seq ?? 0) < (c.seq ?? 0) && !findsHere(g));
+        let afterTravel = (envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere
+            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && gos.every(outInto))) || afterFind;
         ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
@@ -2943,7 +2977,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // now it was refused as "arrival pending" and booked nothing he chose (b17-mage#109: camp at the eel-fisher's hut and
         // sleep until morning; b17-mage#25: to the reed banks and search for fen adders). A way to a place not known yet, a
         // journey, a goal, a guide or a Dungeon, and a way PULSE or a trap stopped, still leave it waiting
-        if (afterTravel && !invitation && !cutShort && ctx.halt == null && gos.every((g) => g.couple && (g.couple.seq ?? 0) < (c.seq ?? 0))) {
+        // (Korrekturrunde 1, K1-02/R02: only for a step whose own prerequisite of this message is settled and met – a sleep in a
+        // bed still to be priced or bought books neither the night nor the way for it)
+        // (Korrekturrunde 1, K1-02/R05: so does his rest or sleep after his ways to known places of his town – the way arrives
+        // first, the night after it, and no way time of the reply comes after his waking)
+        if ((afterTravel || restInTown) && !afterFind && !invitation && !cutShort && ctx.halt == null && !unmet && !room && settled && gos.length > 0 && gos.every((g) => g.couple && (g.couple.seq ?? 0) < (c.seq ?? 0))) {
             for (const go of gos) {
                 bookCoupledWay(s, content, ctx, go, emit);
                 if (lines.has(go.couple.seq)) lines.set(go.couple.seq, coupledLine(s, go, go.couple.name, c.seq));
@@ -2954,9 +2992,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause; .281 (ENT-349): so
         // is the section of a Dungeon's encounter that ended his walk short of where he went (ctx.halt.by 'encounter')
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
+        // Korrekturrunde 1 (K1-01): a step at the end of his way that waits for someone or something (waitingWay) is not done now
+        const condWay = envx.c && rulesetOf(s) >= 2 && !cutShort && !halted && (DEPENDENT_STEPS.has(c.type) || invitation) ? waitingWay(s, ctx, c) : null;
         if (!cutShort && !halted && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
         let destinationBuy = null;
-        if (!cutShort && !halted && afterTravel && !unmet && c.type === 'buy' && !c.unclear) {
+        if (!cutShort && !halted && !condWay && afterTravel && !unmet && c.type === 'buy' && !c.unclear) {
             const go = gos.at(-1);
             // .281 GR1 (ENT-360/361): his limit binds his consent in advance at the destination as in the buy handler: a
             // price per unit is no total (unitOnly), and a limit his own words do not carry (provenNumber) is no consent
@@ -2977,10 +3017,11 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
             : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where ${ctx.halt.by === 'encounter' ? 'the encounter told there meets him' : 'the hidden danger told there catches him'}; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
+            : condWay ? { status: 'refused', reason: 'way conditional', line: `NOT DONE — ${quoted}: it was to follow at the end of his way of step ${condWay.seq}, which goes ${wayConditionText(s, condWay)}. Whether that happens is the story's; this step is his own decision again once he is there. Nothing of it was booked; do not tell it as done.` }
             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }
-            : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which ${failed.has(need) ? 'failed' : 'did not happen'}; it does not happen in this reply (someone else's help does not do it for him).` }
+            : unmet ? { status: 'refused', reason: `needs step ${need}`, line: `NOT DONE — ${quoted}: it was to follow step ${need}, which ${failed.has(need) ? 'failed' : restsOnOpen ? 'is not settled before the story (its price, his agreement or his arrival is still open)' : 'did not happen'}; it does not happen in this reply (someone else's help does not do it for him).` }
             : fraction != null ? { status: 'refused', reason: 'no whole amount', line: `NOT DONE — ${quoted}: ${fraction} is no whole number of gold (gold is counted in whole coins). Nothing changes hands and he has agreed to no price; the other side may name its own price.` }
             // Paket 2, GPT-P1-01: a repair that changed whom he trades with, what, how many or at what price of his first
             // reading (interpret.js narrowConsent) leaves his choice unclear: he is asked, nothing is booked or narrowed

@@ -536,7 +536,7 @@
           "nullable": true
         }
       },
-      "summary": "Only when the reply shows a way of his (GO) NOT reaching its destination: something stops him on the way, he turns back, or the reply ends with him still on the road. step: that GO's PLAYER ACTION number (null: the first way of his message); reason: a few words of what stopped him; minutes: how long he was on the way. Without halt he arrives at every authorized destination; never report halt for a way the reply shows him finish."
+      "summary": "Only when the reply shows a way of his (GO) NOT reaching its destination: something stops him on the way, he turns back, or the reply ends with him still on the road. step: that GO's PLAYER ACTION number (null: the first way of his message); reason: a few words of what stopped him; minutes: how long he was on the way, at most the way itself; 0 when he never set out (he is still where he was). Without halt he arrives at every authorized destination; never report halt for a way the reply shows him finish."
     },
     {
       "type": "position",

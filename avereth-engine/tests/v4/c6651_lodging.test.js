@@ -149,8 +149,11 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
     // .286 (OPT D1): a sleep after his way to a place of the town is booked as told; the hayloft is words only, nothing known and
     // no bed booked in this message – it may lie anywhere, so the sleep still waits for the arrival (review K4, finding 1)
     // Arch-P3/4 (§13.4.1, §13.4.3): [go authorized, sleep refused (waits for the arrival)] → the go to a new place of the town is
-    // resolved at command time (no arrival chronology), so the sleep after it is booked as told; no room, no coin by it
-    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'resolved'], ['activity', 'resolved']]);
+    // resolved at command time (no arrival chronology), so the sleep after it is booked as told; no room, no coin by it.
+    // Korrekturrunde 1 (K1-02, CLAUDE-ARCH-R05): [go resolved, sleep resolved] → the sleep at a place whose arrival only the story
+    // books waits again (NOT DONE, his next step): booked first, the reply's way time came after his waking (b19-mage#181/182)
+    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'resolved'], ['activity', 'refused']]);
+    assert.equal(statuses(g)[1][2], 'arrival pending');
     assert.equal(lodging(g).length, 0);
     assert.equal(sheet(g).gold, coin);
 });
@@ -205,8 +208,11 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
         // .286 (OPT D1): the stable is words only, nothing known and no bed booked – the sleep waits for the arrival as before
         // (review K4, finding 1); the room he only asked about holds up nothing of it
         // Arch-P3/4 (§13.4.1, §13.4.3): [go authorized, sleep refused (waits for the arrival)] → the go to a new place of the town
-        // is resolved at command time, the sleep there is booked; the room he only asked about stays unpaid and not his
-        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'resolved']], String(needs));
+        // is resolved at command time, the sleep there is booked; the room he only asked about stays unpaid and not his.
+        // Korrekturrunde 1 (K1-02, R05): the sleep in the stable waits for the arrival there again – never for the room he only
+        // asked about (its reason is the arrival, not the room)
+        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'refused']], String(needs));
+        assert.equal(statuses(h)[2][2], 'arrival pending', String(needs));
         assert.equal(lodging(h).length, 0, 'no room is his by it');
         assert.equal(sheet(h).gold, coin);
     }

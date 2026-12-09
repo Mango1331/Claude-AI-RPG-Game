@@ -1002,30 +1002,40 @@ test('E3 review B1: a way that waits for a prerequisite is drawn as the same way
     hard(c.o, inReport(true));
 });
 
-test('E3 review B1: a guided way out of the catacombs rolls the hidden trap on its way and claims its road leg, as the archived way (User20 M49, synthetic P, player turn)', async () => {
+test('E3 review B1: a guided way out of the catacombs rolls the hidden trap on its way and claims its road leg, as the archived way; Korrekturrunde 1 (K1-01): what was to follow at its end – the turn-in, a way on – waits (User20 M49, synthetic P, player turn)', async () => {
     const FX = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
     const { prepareGenerationAsync } = await import('../../src/v4/runtime.js');
     const { rec } = await import('../../src/host.js');
     const answers = FX.answers['49'];
     const planned = JSON.parse(answers[0].content);
     const guide = foldChat(structuredClone(FX.chat.slice(0, 49))).state.scene.present.find((id) => id !== 'pc');
-    const turn = (extra) => forcePulse({ open: false }, async () => {
+    const turn = (extra, only = null) => forcePulse({ open: false }, async () => {
         const chat = structuredClone(FX.chat.slice(0, 50));
         delete chat[49].extra.avereth;
         const p = structuredClone(planned);
-        for (const c of p.commands) if (c.type === 'go') Object.assign(c, extra);
+        for (const c of p.commands) if (c.type === 'go' && (only === null || c.seq === only)) Object.assign(c, extra);
         const queue = [{ content: JSON.stringify(p) }, ...answers.slice(1)];
         const calls = [];
         await prepareGenerationAsync(chat, content, { type: 'normal', llm: async ({ purpose }) => { calls.push(purpose); return queue.shift().content; } });
         const o = rec(chat[49]).events.findLast((e) => e.t === 'outcome.recorded').d.outcome;
-        return { calls, springs: (o.conditionals || []).filter((k) => k.kind === 'spring').map((k) => [k.feature, k.at]), pulse: [o.auth.pulse?.exposure, o.auth.pulse?.leg], guides: o.auth.gos.map((g) => g.guide || null) };
+        return { calls, springs: (o.conditionals || []).filter((k) => k.kind === 'spring').map((k) => [k.feature, k.at]), pulse: [o.auth.pulse?.exposure, o.auth.pulse?.leg], guides: o.auth.gos.map((g) => g.guide || null), res: o.resolutions.map((r) => [r.seq, r.type ?? null, r.status, r.reason || null]) };
     });
-    const archived = await turn({}), guided = await turn({ guide });
+    // the way out of the catacombs is step 2 (step 1 goes back to the room before the stair); its trap and its road leg
+    const archived = await turn({}), guided = await turn({ guide }, 2);
+    assert.deepEqual(archived.res, [[1, 'go', 'authorized', null], [2, 'go', 'authorized', null], [3, 'quest.turn_in', 'conditional', null]]);
     assert.deepEqual(guided.calls, ['plan']);
-    assert.deepEqual(guided.guides, [guide, guide]);
+    assert.deepEqual(guided.guides, [null, guide]);
     assert.deepEqual([guided.springs, guided.pulse], [archived.springs, archived.pulse], 'until the review: no trap rolled, no leg');
     assert.equal(guided.springs.length, 1);
     assert.deepEqual(guided.pulse, ['travel', 2]);
+    // Korrekturrunde 1 (K1-01, Fachplan §13.4.2 last paragraph): the way out goes only with someone of no party of his leading
+    // him – an open journey; the turn-in at its end is his own decision of the next turn, not done now (until K1: conditional
+    // on the arrival, booked with it). Until K1 this test set the guide on both ways: the way on from the end of a way he is
+    // led on is such a step too (below), so its trap and its leg are no longer rolled in this turn
+    assert.deepEqual(guided.res, [[1, 'go', 'authorized', null], [2, 'go', 'authorized', null], [3, 'quest.turn_in', 'refused', 'way conditional']]);
+    const both = await turn({ guide });
+    assert.deepEqual(both.res, [[1, 'go', 'authorized', null], [2, 'go', 'refused', 'way conditional'], [3, 'quest.turn_in', 'refused', 'way conditional']]);
+    assert.deepEqual([both.springs, both.pulse], [[], ['scene', undefined]]);
 });
 
 test('E3 review B1: a way that waited for a prerequisite the reply does not show sets him on no road – the engine\'s point on the way stands only on its evidence; his goal is said as for any way (synthetic P/X)', async () => {

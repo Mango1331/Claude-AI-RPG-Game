@@ -212,7 +212,7 @@ test('A3: someone the report has "with" him whose recorded place is the destinat
 });
 
 // ------------------------------------------------------------------------------------------------ D1 (GPT-OPT-02)
-test('D1: a rest or sleep after his granted way to a place of the town is booked as told, and so after a way by words only to a place not known yet (Arch-P5: the default arrival, booked once); out of the town, waiting for a prerequisite or on an unsettled bed keeps it waiting (GPT-OPT-02, review K4 finding 1)', async () => {
+test('D1: a rest or sleep after his granted way to a place of the town is booked as told; after a way by words only to a place not known yet (K1-02/R05: the story books that arrival), out of the town, waiting for a prerequisite or on an unsettled bed it waits (GPT-OPT-02, review K4 finding 1)', async () => {
     const rest = { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 60, until: null, watch: null, shelter: null, quote: 'rest there an hour' };
     const sleep = { seq: 2, type: 'activity', kind: 'sleep', what: null, minutes: null, until: 'morning', watch: null, shelter: null, quote: 'sleep until morning' };
     // (before Dole joins him – a way of his with a companion of a contract's journey along is that journey, mode continue – with
@@ -226,19 +226,22 @@ test('D1: a rest or sleep after his granted way to a place of the town is booked
     assert.ok(rested(gate, 'rest'));
     // Arch-P5 (Fachplan §13.4 default arrival, §13.4.3; category C): a way by words only to a place not known yet is no way the
     // engine books ('place not known yet': where the story shows him get there, he is there, the report's place line books
-    // it); the sleep after it is told as he asked – booked once, he stays where he is until the report places him. The
-    // arrival wait of .286 for such a way is gone with the endpoint checks (§13.8, category B)
+    // it). Korrekturrunde 1 (K1-02, CLAUDE-ARCH-R05): the sleep after it is at that place, whose arrival only the story books –
+    // it waits as after any open way: no night before an arrival nobody booked, and no way time of the reply after his waking
+    // (until K1: the night booked with his message, before the report placed him – W-rueckkehr-npc-identitaet). No room of
+    // his ("my room" with no lodging booked) changes that
     for (const to of [{ new: 'the old watchtower on the north ridge' }, { new: 'my room' }]) {
         const x = await play({ to }, sleep);
         assert.ok(resolved(x).includes('go:resolved(place not known yet)'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
-        assert.ok(resolved(x).includes('activity:resolved'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
-        assert.equal(playerEvents(x).filter((e) => e.t === 'time.advanced' && e.d.why === 'sleep').length, 1, 'one night, booked once');
-        assert.ok(!playerEvents(x).some((e) => e.t === 'time.advanced' && e.d.why === 'travel'), 'no travel time for a way the engine does not book');
+        assert.ok(resolved(x).includes('activity:refused(arrival pending)'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
+        assert.ok(!playerEvents(x).some((e) => e.t === 'time.advanced'), 'no night and no travel time before the story books the arrival');
     }
     const away = await play({ to: 'realm.duskreach.tannery_run_west_bank_of_ashbridge' }, sleep);
     assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
     const waits = await play({ to: GATE, after: 'the maid brings the key' });
-    assert.ok(resolved(waits).includes('activity:refused(arrival pending)'), resolved(waits).join(' '));
+    // Korrekturrunde 1 (K1-01): a way only after something he waits for is open; what follows at its end is his decision of
+    // the next turn (until K1: refused as 'arrival pending', the same NOT DONE)
+    assert.ok(resolved(waits).includes('activity:refused(way conditional)'), resolved(waits).join(' '));
     assert.ok(!rested(waits, 'rest'), 'no rest before the arrival');
     // a bed of this message not settled yet (b18-rogue#267: a hammock bought on arrival, its price to be named) keeps it waiting
     const hammock = await playTurn(before, "*i walk to the east gate and pay 1 gold for a hammock in the gatehouse loft, then sleep until morning*", 'Alaric went.',

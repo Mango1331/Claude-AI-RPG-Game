@@ -20,6 +20,7 @@ const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/batch10_followup.
 // ADAPTED MOCK (Arch-P3): the recorded states hold the old hunting model (a population on the hunting site itself, hunts
 // by place); carried over to the area model as the board would have booked them (tests/helpers/area_model.js)
 const boardState = withAreas(structuredClone(fixture.board.state));
+const lineageOf = (st, id) => { const o = []; for (let x = id; x; x = st.places[x]?.parent) o.push(x); return o; };
 const habitats = fixture.habitats.map((f) => ({ ...f, state: withAreas(structuredClone(f.state)) }));
 
 for (const answer of fixture.board.answers) {
@@ -55,13 +56,20 @@ for (const [i, f] of habitats.entries()) {
         assert.deepEqual(replay, r.state);
         assert.deepEqual(validateState(r.state, c), []);
     });
-    test(`original habitat ${i}: unrelated departure is not assigned to the hunt`, () => {
+    test(`original habitat ${i}: a find from the hunting area stays in it, though the old answer hangs the den in the realm (K1-03)`, () => {
         const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [f.command] });
         const r = applyWorld(turn.state, c, contractValue(f.answer, turn.state, c), { prose: f.prose, msg: 500 });
-        // ADAPTED (Arch-P3, area model): every creature has a habitat now; the den out in the land is none of the hunt's area
+        // ADAPTED (Arch-P3, area model): every creature has a habitat now; the den out in the land is none of the hunt's area.
+        // Korrekturrunde 1 (K1-03, CLAUDE-ARCH-R11, GPT-P5-01; §13.4.3): "unrelated departure" → his go {new} from the hunting
+        // area is a find there (the narrator is told "here in" the area); the old answer's realm parent alone no longer takes him
+        // out of it (no move, no way time of its own): the den lies in the area where he searched (a snap, diagnosed), and
+        // the creatures the story shows there are of that area – P: the contract's habitat condition (§13.4.5) is met by the
+        // place the engine authorized, not by the extractor's parent. Who leaves the area does so by a way of his own.
         const area = f.state.quests[f.quest].hunt.area;
         assert.ok(area);
-        assert.ok(r.events.filter(e => e.t === 'entity.updated' && e.d.set?.profile).every(e => r.state.entities[e.d.id].habitat !== area));
+        assert.ok(lineageOf(r.state, r.state.scene.at).includes(area), 'the den lies in the hunting area');
+        assert.ok(r.events.filter(e => e.t === 'entity.updated' && e.d.set?.profile).every(e => r.state.entities[e.d.id].habitat === area));
+        assert.ok((r.snaps || []).some((x) => /where he searched/.test(x.why)), 'the snap is diagnosed');
     });
 }
 test('original purchase: cot plus box bed is not consent for box bed plus stew', () => {

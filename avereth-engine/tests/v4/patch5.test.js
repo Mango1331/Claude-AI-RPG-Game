@@ -152,7 +152,10 @@ test('patch 5 (2, 4): a day on the road books its minutes once, puts him on the 
     assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'On the way to Blackgate']);
     assert.notEqual(s.places['loc.blackgate'].known, 'visited');
     assert.equal(goal(s, 'loc.blackgate').status, 'active');
-    assert.deepEqual([s.entities.pc.sheet.hp, s.entities.pc.sheet.mp], [40, 48], 'eight hours of actual travel recover MP only');
+    // Korrekturrunde 1 (K1-04, §13.4.4 "höchstens die gebuchte Strecke"): [40, 48] → of the told day, travel up to his stop is at
+    // most the way's authorized duration (60 minutes elsewhere); the rest is the day's narrated time (480 in all, once). Travel
+    // recovers MP only (its 60 minutes), the narration heals nothing
+    assert.deepEqual([s.entities.pc.sheet.hp, s.entities.pc.sheet.mp], [40, 23], 'its travel recovers MP only');
     assert.ok(rejectedRules(r).includes('recover'));
 });
 

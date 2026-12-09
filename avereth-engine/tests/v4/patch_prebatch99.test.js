@@ -223,10 +223,12 @@ for (const needs of [null, 2]) test(
         // departure); new → the GO is a find of a new place in Barrowford (no engine arrival, the story's place line puts him
         // there), it keeps nothing waiting (local micro steps and arrival chronology are gone): the search is rolled and the
         // wait booked now, in the turn's order, nothing refused
+        // Korrekturrunde 1 (K1-02, CLAUDE-ARCH-R05; W-rueckkehr-npc-identitaet): the wait until night at that new place waits again
+        // for the arrival there (NOT DONE, his next step): booked now, the reply's way time came after the hour it ends at
         assert.equal(events(r, 'check.recorded').length, 1);
-        assert.ok(events(r, 'time.advanced').some(e => e.d.why === 'wait'));
+        assert.ok(!events(r, 'time.advanced').some(e => e.d.why === 'wait'), 'no wait before the arrival (until K1: booked now)');
         assert.match(r.ctx.actions.join(' '), /GOES — to find the north end of the treeline by the low wall, here in Barrowford: where the story shows him get there, he is there/);
-        assert.doesNotMatch(r.ctx.actions.join(' '), /NOT DONE/);
+        assert.deepEqual(r.ctx.resolutions.filter((x) => x.status === 'refused').map((x) => [x.seq, x.reason]), [[4, 'arrival pending']]);
         // Arch-P5 fix (category A; Fachplan §12.6, §13.1 P; src/v4/commands.js awayFrom): the search rolled now is told at the
         // new place – it is no search of the place he leaves (no search of it remembered, nothing hidden there found)
         assert.equal(events(r, 'check.recorded')[0].d.search, false);

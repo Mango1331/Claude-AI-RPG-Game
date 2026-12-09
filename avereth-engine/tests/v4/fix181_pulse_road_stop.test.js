@@ -65,7 +65,10 @@ test('.181 P2-2 Mage T44: the open danger window on the leg to the Warrens stops
     assert.ok(events.findIndex((e) => e.t === 'scene.moved') < events.findIndex((e) => e.t === 'entity.created'), 'the stop is booked before the people of the reply');
     assert.ok(events.some((e) => e.t === 'memory.recorded' && /first saw \{pc\} at On the way to Mossback Warrens/.test(e.d.memory.text)));
     assert.ok(!events.some((e) => e.t === 'memory.recorded' && /Guild hall/.test(e.d.memory.text)));
-    assert.deepEqual(minutes(events), ['180 travel'], 'the narrated time only: no travel floor, no second booking');
+    // Korrekturrunde 1 (K1-04, CLAUDE-ARCH-R04, GPT-P5-02; §13.4.4 "höchstens die gebuchte Strecke"): ['180 travel'] → the travel
+    // time up to the stop is at most the way's authorized duration (Ashbridge → Warrens: elsewhere, 60); the rest of the reply's
+    // untagged span is its narrated time, as at an arrival (Arch-P3/4 wayPath) – once, nothing booked twice (180 in all)
+    assert.deepEqual(minutes(events), ['60 travel', '120 narration'], 'the narrated time only once: travel up to the way\'s duration, no second booking');
     assert.notEqual(s.scene.at, WARRENS, 'never the destination');
     assert.deepEqual(buildCatalog(s, content).here, { id: DUSK, path: 'Duskreach' }, 'the planner of the next turn reads the road');
     // save/reload: the folded chat is the same state, valid

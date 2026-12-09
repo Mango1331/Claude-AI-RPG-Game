@@ -79,7 +79,8 @@ test('PULSE B1/B4/B7: looking around with a danger window: the free minion comes
     assert.match(linesOf(g), /PULSE \(the engine's; level 1\) — DANGER: 2 restless skeletons of this level come to him here/);
     assert.doesNotMatch(linesOf(g), /DUNGEON AHEAD/);
     const cat = extractorCatalog(g.state(), content, { c: true }).text;
-    assert.match(cat, /when the reply shows the restless skeletons coming to him here, report creature\.new ref/);
+    // Arch-P3/4 (§13.7.2): "report creature.new ref" → the catalog shows the JSON line to report: {"type":"creature","ref":…}
+    assert.match(cat, /when the reply shows the restless skeletons coming to him here, report \{"type":"creature","ref":"/);
     const sl = slotOf(g, 'gallery');
     await g.reply('Two restless skeletons shamble out of a side niche toward him.', { expected: {}, deltas: [slotDelta(sl, 1)] });
     const met = slotOf(g, 'gallery');

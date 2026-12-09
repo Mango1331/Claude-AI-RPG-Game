@@ -13,7 +13,7 @@ import { claim, payClaim } from '../party_rewards.js';
 // both book through here.
 import { itemTraits, equipmentSlotKnown, gearOf, freeObjectId } from './items.js';
 import { normText } from '../util.js';
-import { hallOf, lastingClaim } from './domain.js';
+import { hallOf, lastingClaim, placeName } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
 import { numbersIn, formatGold } from '../economy.js';
@@ -546,8 +546,8 @@ export const sameWords = (a, b) => { const x = keyWords(a); const y = keyWords(b
  * it whatever came after (domain.js lastingClaim). It ends when the engine knows it given: a lesson a goal of his took
  * up (growth.js usedLessons), a treatment booked as given (service.fulfilled). A bed and a meal keep their own rules
  * (PAID HERE, paidAgainWhy; a meal is bought by the serving like goods); a treatment is the engine's in the turn it was
- * paid (world.js recover) and stays a claim of its encounter only. The engine books no other service as given (that
- * is Paket 4): such a claim stays owed. Paying for it again is no new purchase; a new one of the same kind is bought
+ * paid (world.js recover) and stays a claim of its encounter only. Any other claim ends when a reply shows it given
+ * (Arch-Paket 4: claimsGiven, world.js books service.fulfilled); until then it stays owed. Paying for it again is no new purchase; a new one of the same kind is bought
  * only by his own words for another (askedAnew), and an old offer told again is none.
  * @returns {{by: string, service: string, offer: string, line: object, turn: number|null, earlier: boolean}[]}
  *   earlier: paid before this encounter
@@ -615,6 +615,98 @@ export function paidHere(s) {
         .filter((x) => !seen.has(`${x.offer}|${x.line.id}`))
         .map((x) => ({ by: x.by, what: x.line.what, gold: Number.isInteger(x.line.price_gold) ? x.line.price_gold : null, service: x.service, offer: x.offer, line: x.line.id }));
     return [...beds, ...others];
+}
+
+// ------------------------------------------------------------------------------------------------ Arch-Paket 4
+/**
+ * Arch-Paket 4 (Fachplan §13.2.3 individuelle Dienstleistungen): the paid claims (paidServices; a bed, a meal, a
+ * treatment and a lesson keep their own rules) a reply shows given. Payment is never the giving: a claim paid before the
+ * reply (its command phase or earlier) is given only by a consequence the world takes over from the reply itself:
+ *   handed over  a thing the provider held, or one the reply made in the provider's hands, is now Alaric's and shares a
+ *                word with the service (made-to-measure work, a fetched thing); a ware of an offer is none (its own trade)
+ *   taken there  the reply brought him, the provider with him, to the place the service names (guidance)
+ *   kept         a promise, debt or request of the provider the reply resolved that names the service
+ * @param before the state before the reply's world (with the claims), s the state after it, events the reply's events
+ * @returns {{offer: string, line: string, by: string, what: string, how: string}[]}
+ */
+export function claimsGiven(before, s, events) {
+    const owed = (before.services || []).filter((x) => x.by && lastingClaim(x) && x.service !== 'training');
+    if (!owed.length) return [];
+    const made = new Map(events.filter((e) => e.t === 'object.created').map((e) => [e.d.object?.id, e.d.object?.holder?.entity]));
+    const wares = new Set(Object.values(s.offers || {}).flatMap((o) => [...(o.lines || []), ...(o.settled || [])]).map((l) => l.object).filter(Boolean));
+    const moved = events.some((e) => e.t === 'scene.moved');
+    const resolved = events.filter((e) => e.t === 'thread.set' && e.d.thread?.status === 'resolved').map((e) => e.d.thread);
+    const shares = (text, own, n) => keyWords(text).filter((w) => own.includes(w)).length >= Math.min(n, own.length);
+    const out = [];
+    for (const x of owed) {
+        const what = offerLine(before.offers?.[x.offer], x.line)?.what;
+        if (!what || !s.services?.some((y) => y.offer === x.offer && y.line === x.line && !y.fulfilled)) continue;
+        const own = keyWords(what);
+        const handed = Object.values(s.objects || {}).some((o) => o.holder?.entity === 'pc' && !wares.has(o.id) && shares(o.name, own, 1)
+            && (before.objects?.[o.id] ? before.objects[o.id].holder?.entity === x.by : made.get(o.id) === x.by));
+        const place = keyWords(placeName(s, s.scene?.at) || '');
+        const taken = moved && s.scene?.at !== x.at && (s.scene?.present || []).includes(x.by) && place.length > 0 && place.every((w) => own.includes(w));
+        const kept = resolved.some((t) => (t.who || []).includes(x.by) && ['promise', 'debt', 'request'].includes(t.kind) && shares(`${t.text} ${t.resolution || ''}`, own, 2));
+        const how = handed ? 'handed over' : taken ? 'taken there' : kept ? 'kept as promised' : null;
+        if (how) out.push({ offer: x.offer, line: x.line, by: x.by, what, how });
+    }
+    return out;
+}
+
+/**
+ * Arch-Paket 4 (Fachplan §13.2.3; corpus P1-kauf-erzaehlt): the hand-overs to Alaric a report tells – a new thing in his
+ * hands, a new thing of someone moved to him, a known thing moved to him – by name, giver (null: not named) and number.
+ * Both the delta names and the line names of the extractor contract are read.
+ */
+export function toldHandovers(before, deltas, idOf = (x) => x) {
+    const out = [];
+    const list = (deltas || []).filter(Boolean);
+    const isNew = (d) => d.type === 'object.new' || d.type === 'object';
+    const isMove = (d) => d.type === 'object.move' || d.type === 'object_moved';
+    const toPc = (to) => to === 'pc' || to?.entity === 'pc';
+    for (const d of list.filter(isNew)) {
+        const units = Number.isInteger(d.qty) && d.qty > 0 ? d.qty : 1;
+        if (toPc(d.holder)) { out.push({ name: String(d.name || ''), from: null, units }); continue; }
+        const move = list.find((m) => isMove(m) && toPc(m.to) && normText(String(m.object?.new ?? '')) === normText(String(d.name || '')) && d.name);
+        if (move) out.push({ name: String(d.name), from: typeof d.holder === 'string' ? idOf(d.holder) : null, units: Number.isInteger(move.qty) && move.qty > 0 ? move.qty : units });
+    }
+    for (const d of list.filter((m) => isMove(m) && toPc(m.to) && typeof m.object === 'string')) {
+        const o = before.objects?.[idOf(d.object)] || before.objects?.[d.object];
+        if (o && o.holder?.entity && o.holder.entity !== 'pc') out.push({ name: o.name, from: o.holder.entity, units: Number.isInteger(d.qty) && d.qty > 0 ? d.qty : (o.qty ?? 1) });
+    }
+    return out.filter((h) => h.name);
+}
+
+/**
+ * Arch-Paket 4 (Fachplan §13.2.3; corpus P1-kauf-erzaehlt): where a reply tells a purchase of this turn otherwise than
+ * the engine booked it. positions: what his trade steps of this turn bought ({seller, what, units, gold}) and the
+ * positions they named and did not buy (units 0: refused, still open). The reply contradicts them by a hand-over of those
+ * goods (by that seller, or with no giver) in a number no position of them was booked in, or by an offer of that seller
+ * for exactly the bought units at another price. Nothing here changes a booking or what the reply's lines do (a gift
+ * stands as before): the booking stands, and the player sees what the reply told otherwise.
+ * @returns {{seller: string|null, what: string, told: string, booked: string}[]}
+ */
+export function tradeContradictions(s, { before, deltas, positions, idOf = (x) => x }) {
+    if (!positions?.length) return [];
+    const who = (id) => s.entities?.[id]?.name || id || 'the seller';
+    const booked = (p) => (p.units > 0 ? `${unitsText(p.what, p.units)}${Number.isInteger(p.gold) ? ` for ${p.gold} gold` : ''}` : `no purchase of ${p.what}`);
+    const out = [];
+    for (const h of toldHandovers(before, deltas, idOf)) {
+        const same = positions.filter((p) => (!h.from || !p.seller || h.from === p.seller) && sameWords(h.name, p.what));
+        if (!same.length || same.some((p) => p.units === h.units)) continue;
+        const p = same.find((x) => x.units > 0) || same[0];
+        out.push({ seller: p.seller, what: p.what, told: `${unitsText(h.name, h.units)} handed over${h.from ? ` by ${who(h.from)}` : ''}`, booked: booked(p) });
+    }
+    for (const d of (deltas || []).filter((x) => x?.type === 'offer')) {
+        const seller = typeof d.seller === 'string' ? idOf(d.seller) : null;
+        for (const l of d.lines || []) {
+            const p = positions.find((x) => x.seller === seller && x.units > 0 && Number.isInteger(x.gold) && (Number(l.qty) || 1) === x.units && sameWords(l.what, x.what));
+            if (p && Number.isInteger(l.price_gold) && l.price_gold !== p.gold)
+                out.push({ seller, what: p.what, told: `${unitsText(l.what, Number(l.qty) || 1)} for ${l.price_gold} gold`, booked: booked(p) });
+        }
+    }
+    const seen = new Set();
+    return out.filter((x) => { const k = `${x.seller}|${x.told}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
 export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null }) {

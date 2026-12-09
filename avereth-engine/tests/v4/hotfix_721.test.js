@@ -12,6 +12,13 @@ import { loadContent, ROOT } from '../helpers.js';
 import { rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { Chat4 } from './harness.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
+
+// ADAPTED MOCK (Arch-P3/4): an old answer with an arrive delta for the city and "arrived": false for a later leg read as
+// JSON Lines: tools/extract_adapter.mjs writes a halt only for an answer without any arrive, so the halt of that leg (the
+// new contract's way to say the reply stopped him before it, §13.4.1) is added to the converted lines here; the arrive for
+// the city is no line (his first way arrives by default)
+const haltAt = (old, step) => `${toJsonLines(JSON.stringify(old))}\n${JSON.stringify({ type: 'halt', step })}`;
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1020b.json'), 'utf8'));
@@ -62,17 +69,21 @@ test('hotfix 7.2.1: the order of the answer decides nothing: an arrive delta for
     const g = live();
     await say(g, WALK, ...GOS);
     const { record } = await g.reply(fx.messages[6].mes, { ...LIVE_ANSWER, deltas: [{ ...LIVE_ANSWER.deltas[0], at: HALL }, CLERK] });
-    assert.deepEqual(moves(record), [HALL]);
+    // Arch-P3/4 (§13.4.1): old → the arrive delta for the hall is his one move; new → arrive is no line, his two ways
+    // arrive by default in their order (the city, then the hall), each once; he stays at the hall
+    assert.deepEqual(moves(record), ['loc.alderwatch', HALL]);
+    assert.equal(new Set(moves(record)).size, moves(record).length, 'no doubled arrival');
     assert.equal(g.state().scene.at, HALL);
 });
 
 test('hotfix 7.2.1: an interrupted way stays unfinished: the city reached, the hall not (leg 2 not arrived) keeps him in the city', async () => {
     const g = live();
     await say(g, WALK, ...GOS);
-    const { record } = await g.reply('He passes the gate into Alderwatch; a cart overturns ahead and blocks the street to the Guild, and he stops to watch the drovers argue.', {
+    // Arch-P3/4 (§13.4.1): the input only (ADAPTED MOCK, haltAt): leg 2 not arrived is the halt of step 2; assertions unchanged
+    const { record } = await g.reply('He passes the gate into Alderwatch; a cart overturns ahead and blocks the street to the Guild, and he stops to watch the drovers argue.', haltAt({
         expected: { 1: { arrived: true, at: 'loc.alderwatch', with: null }, 2: { arrived: false, at: null, with: null } },
         deltas: [{ seq: 1, type: 'arrive', at: 'loc.alderwatch', with: null, forced_by: null }],
-    });
+    }, 2));
     assert.deepEqual(moves(record), ['loc.alderwatch']);
     assert.equal(g.state().scene.at, 'loc.alderwatch', 'no invented arrival at the hall');
 });
@@ -97,7 +108,8 @@ test('hotfix 7.2.1: a registration the engine refused is no Guild fact: "registe
     const g = live();
     await say(g, WALK, ...GOS);
     // the live run's state: he never got past the city (an arrive delta for the city only, the hall not reported)
-    await g.reply(fx.messages[6].mes, { expected: { 1: { arrived: true, at: 'loc.alderwatch', with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [LIVE_ANSWER.deltas[0], CLERK] });
+    // Arch-P3/4 (§13.4.1): the input only (ADAPTED MOCK, haltAt): leg 2 not arrived is the halt of step 2; assertions unchanged
+    await g.reply(fx.messages[6].mes, haltAt({ expected: { 1: { arrived: true, at: 'loc.alderwatch', with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [LIVE_ANSWER.deltas[0], CLERK] }, 2));
     const { outcome } = await say(g, fx.messages[11].mes, { type: 'guild.register', quote: 'i put my hand down and finish the reading' });
     assert.equal(outcome.resolutions[0].status, 'refused');
     const { record } = await g.reply(fx.messages[12].mes, { expected: {}, deltas: [
@@ -132,10 +144,11 @@ test('hotfix 7.2.1 review: three legs, the middle one not reached: a later leg r
     const text = '*i walk into the city ahead, make my way over to the adventurers guild and then head out to the old crown catacombs*';
     const { outcome } = await say(g, text, GOS[0], GOS[1], { type: 'go', to: 'loc.old_crown_catacombs', quote: 'head out to the old crown catacombs', needs: 2 });
     assert.deepEqual(outcome.resolutions.map((r) => r.status), ['authorized', 'authorized', 'authorized']);
-    const { record } = await g.reply('He passes the gate into Alderwatch; a cart overturns ahead and blocks the street to the Guild, and he stops to watch the drovers argue.', {
+    // Arch-P3/4 (§13.4.1): the input only (ADAPTED MOCK, haltAt): leg 2 not arrived is the halt of step 2; assertions unchanged
+    const { record } = await g.reply('He passes the gate into Alderwatch; a cart overturns ahead and blocks the street to the Guild, and he stops to watch the drovers argue.', haltAt({
         expected: { 1: { arrived: true, at: 'loc.alderwatch', with: null }, 2: { arrived: false, at: null, with: null }, 3: { arrived: true, at: 'loc.old_crown_catacombs', with: null } },
         deltas: [{ seq: 1, type: 'arrive', at: 'loc.alderwatch', with: null, forced_by: null }],
-    });
+    }, 2));
     assert.deepEqual(moves(record), ['loc.alderwatch'], 'no leg past the one he did not reach');
     assert.equal(g.state().scene.at, 'loc.alderwatch');
 });

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 
 const content = await loadProductContent();

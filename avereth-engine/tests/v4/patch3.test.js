@@ -234,7 +234,9 @@ test('gear: "I take off everything I\'m wearing" takes off what he wears; the st
         { type: 'drop', object: 'item.starter_arcane_staff_r2', qty: null, quote: 'leave my staff with my clothes on the stone' }, // .53: the staff of ruleset 2
         { type: 'go', to: { new: 'the pool' }, quote: 'i walk into the pool' });
     const o = outcome(g);
-    assert.deepEqual(o.resolutions.map((x) => [x.type, x.status]), [['unequip', 'resolved'], ['drop', 'resolved'], ['go', 'authorized']]);
+    // Arch-P3/4 (§13.4.3): old: the walk into the pool was an authorized GO → new: a place not known yet next to him
+    // (inside his area) is a nearby GO, resolved at command time (no arrival, nothing booked)
+    assert.deepEqual(o.resolutions.map((x) => [x.type, x.status]), [['unequip', 'resolved'], ['drop', 'resolved'], ['go', 'resolved']]);
     assert.match(o.actions[0], /UNEQUIPS — .*Simple Traveler's Clothes.*: all he wore/);
     s = g.state();
     assert.deepEqual(Object.values(s.entities.pc.sheet.equipment).filter(Boolean), [], 'nothing equipped');
@@ -246,7 +248,11 @@ test('gear: "I take off everything I\'m wearing" takes off what he wears; the st
     const hud = Object.fromEntries(characterRows(s, content));
     assert.equal(hud.Equipped, '—');
     assert.match(hud.Carried, /Simple Traveler's Clothes/);
-    await g.reply('He wades in.', { expected: { 3: { arrived: false, at: null, with: null } }, deltas: [] });
+    // ADAPTED MOCK (Arch-P3/4, §13.4.1, §13.4.3): the scripted report answered the walk arrived:false (old contract: no new
+    // place booked, he wades in where he is); the adapter reads arrived:false as a halt line, which the line contract only
+    // reports for a way the reply shows him NOT finish ("He wades in." finishes it). The adapted copy leaves arrived out.
+    const waded = { expected: { 3: { arrived: false, at: null, with: null } }, deltas: [] };
+    await g.reply('He wades in.', { ...waded, expected: { 3: { ...waded.expected[3], arrived: undefined } } });
     // he comes back, takes the staff and readies it, puts his robes back on
     await say(g, '*i pick up my staff and ready it and put my robes back on*',
         { type: 'take', object: staff.id, qty: null, quote: 'i pick up my staff' },
@@ -270,7 +276,9 @@ test('mechanical facts: Alaric\'s HP and gear are no free facts; a wound at full
         { seq: 4, type: 'fact', s: 'pc', p: 'has_scar', o: 'an old scar across his chin' },
     ] });
     let s = g.state();
-    assert.deepEqual(r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.item.seq), [2, 3, 4]);
+    // Arch-P3/4 (§13.7.1): old: by the old harness's seq (a historical arrive inserted first) → new: the line numbers of the
+    // converted answer; the same three facts are refused (the wound at full health, the HP, the weapon), the scar stays
+    assert.deepEqual(r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.item.p), ['wounded', 'hp', 'wielding']);
     assert.ok(currentFacts(s, (f) => f.s === 'pc' && /scar/.test(f.p)).length, 'a scar stays');
     // hurt: the wound is a fact while he is hurt, and healed with his HP
     const sheet = g.chat.findLast((m) => m.extra?.avereth?.events).extra.avereth.events;
@@ -415,7 +423,9 @@ test('review 4: a memory of a meal or hunt he did not choose is not kept; the me
     assert.ok(!texts.some((t) => /pigeon/.test(t)), texts.join(' | '));
     assert.ok(texts.includes('Alaric followed the Weald track south to the stream crossing.'));
     assert.ok(texts.includes('Alaric reached the stream crossing at dusk.'), 'the rest of a memory stays');
-    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'pc_decision' && e.d.item.seq === 8));
+    // Arch-P3/4 (§13.7.1): old: the refused memory found by its old seq 8 → new: by its text (a line's number is its place
+    // in the converted answer)
+    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'pc_decision' && /hunted a pair of wood pigeons/.test(e.d.item.text)));
     assert.match(r.record.corrections.join('\n'), /Alaric did not (?:hunt|eat)/);
     // what he did: bought the rope and ate his own bread: kept
     const h = await campaign();

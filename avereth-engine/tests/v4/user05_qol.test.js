@@ -22,7 +22,7 @@ test('User05 precombat labels and inventory aliases use existing canonical ident
 });
 
 import {validateActionSelection,actionBands,actionPrefix,normalizeHudBinding} from '../../src/action_input.js';
-import {parseExtraction,resolveRepeatedScene} from '../../src/v4/extract.js';
+import {parseExtraction,resolveRepeatedScene} from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {actionStatusView} from '../../src/action_status.js';
 import {createWorldJobs} from '../../src/v4/world_jobs.js';
 import {hash32} from '../../src/util.js';
@@ -93,12 +93,15 @@ test('User05 I34 only reuses an identical fully supplied scene reference',()=>{
  assert.equal(resolveRepeatedScene(negative,ids,expected),negative,'denied arrival never becomes a positive world change');
 });
 
+// Arch-Paket 4 (§13.7.4): adapted expectation – a failed world takeover blocks nothing any more (removed restriction); an
+// incomplete one offers "Erneut übernehmen" beside the next action
 test('status always prefers active world/readback over saved, and exposes only actionable recovery',()=>{
- for(const v of [{worldRunning:true},{saving:true},{worldPending:true},{worldFailed:true},{saveFailed:true},{unknown:true}]){
+ for(const v of [{worldRunning:true},{saving:true},{worldPending:true},{saveFailed:true},{unknown:true}]){
   const s=actionStatusView({...v,phase:'Gespeichert'});assert.notEqual(s.text,'Gespeichert');assert.equal(s.blocked,true);
  }
  assert.equal(actionStatusView({worldRunning:true}).retry,false);
- assert.equal(actionStatusView({worldFailed:true}).retry,true);
+ const reread=actionStatusView({worldIncomplete:true,phase:'Gespeichert'});
+ assert.equal(reread.blocked,false);assert.equal(reread.retry,true);assert.equal(reread.retryLabel,'Erneut übernehmen');
  assert.equal(actionStatusView({phase:'Gespeichert'}).text,'Gespeichert');
 });
 

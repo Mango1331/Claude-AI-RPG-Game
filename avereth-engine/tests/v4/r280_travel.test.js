@@ -11,11 +11,12 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk, inject, outcomeOf } from './patch8_lib.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { clone } from '../../src/util.js';
 import { Dice } from '../../src/rng.js';
 import { townExposure } from '../../src/v4/settlement.js';
 import { pauseSafety, eventCue } from '../../src/v4/pulse.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): awayLines, F1 protection
 
 const content = await loadProductContent();
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
@@ -26,6 +27,14 @@ const rejected = (r) => r.record.events.filter((e) => e.t === 'delta.rejected').
 const created = (r, kind = 'npc') => r.record.events.filter((e) => e.t === 'entity.created' && e.d.entity.kind === kind).map((e) => e.d.entity.id);
 const active = (g) => Object.values(g.state().intents || {}).filter((i) => i.status === 'active').map((i) => i.place);
 const LEADER = { type: 'person.new', ref: 'leader', name: null, role: 'bandit leader', desc: ['armed man with a notched axe'], present: true, relevant: true, threat: true, at: null, band: 'SHORT' };
+// ADAPTED MOCK (Arch-P3/4): the old answers placed a newcomer met before the arrival (or reported with his own at) by
+// the order of the deltas; the line contract has no chronology (§13.4.1, §13.8): a person the reply leaves behind is
+// here false with away {where}. The adapter reads every present newcomer as here (with him at the end of the reply), so
+// the adapted answer is the original's lines with those newcomers away at the place the original put them (and without
+// their band: a position is only of one present).
+const awayLines = (answer, where) => toJsonLines(answer).split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l))
+    .filter((x) => !(x.type === 'position' && where[x.who]))
+    .map((x) => JSON.stringify(x.type === 'person' && where[x.ref] ? { ...x, here: false, away: { where: where[x.ref] } } : x)).join('\n');
 const PEDDLER = { type: 'person.new', ref: 'peddler', name: null, role: 'peddler', desc: ['peddler with a handcart'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
 async function fromHall(kind) {
     const g = await campaign(content, { greeting: ASH });
@@ -48,11 +57,21 @@ test('F1: the halt reported as arrive on the road is the halt: no road_halt, the
     }
 });
 
-test('F1 protection: an arrival at the target past the halt is still refused, with its correction', async () => {
+// Arch-P3/4 (§13.7.3, §13.8): "is still refused, with its correction" (road_halt refusal of the arrive delta) → the arrive
+// is no line any more; the PULSE halt stands (he stays at the halt with the group) and a place line of the target with
+// alaric_here snaps to the halt
+test('F1 protection: an arrival at the target past the halt does not move him: he stays at the halt, the target snaps to it', async () => {
     const g = await fromHall('danger');
     const r = await g.reply('On the road an armed man bars his way; later Alaric reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...LEADER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
-    assert.ok(rejected(r).includes('road_halt'));
+    assert.deepEqual(rejected(r), []);
     assert.equal(g.state().scene.at, DUSK);
+    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK);
+    assert.ok(g.state().scene.present.includes(created(r)[0]));
+    const h = await fromHall('danger');
+    const lines = toJsonLines({ expected: {}, deltas: [{ seq: 1, ...LEADER }] }) + '\n' + JSON.stringify({ type: 'place', ref: WARRENS, name: 'Mossback Warrens', known: 'here', alaric_here: true });
+    const q = await h.reply('On the road an armed man bars his way; later Alaric reaches the Warrens.', lines);
+    assert.equal(h.state().scene.at, DUSK);
+    assert.deepEqual(q.record.events.find((e) => e.t === 'extract.applied').d.snaps.map((x) => [x.type, x.rule]), [['place.reported', 'halt']]);
 });
 
 // ------------------------------------------------------------------------------------------------ F2
@@ -82,7 +101,9 @@ async function localThenLeg(kind, third = null) {
     await withForce(OPEN(kind), () => say(g, '*I step into the Guild hall, then set out for the Mossback Warrens*',
         { type: 'go', to: AHALL, quote: 'I step into the Guild hall' }, { type: 'go', to: WARRENS, quote: 'set out for the Mossback Warrens' }));
     const deltas = [{ seq: 1, type: 'arrive', at: AHALL, with: null, forced_by: null }, { seq: 2, ...LEADER, threat: kind === 'danger' }, ...(third ? [third] : [])];
-    const r = await g.reply('He looks into the hall, then sets out. On the road an armed man with a notched axe bars his way.', { expected: { 1: { arrived: true, at: AHALL, with: null }, 2: { arrived: !!third, at: third ? WARRENS : null, with: null } }, deltas });
+    const answer = { expected: { 1: { arrived: true, at: AHALL, with: null }, 2: { arrived: !!third, at: third ? WARRENS : null, with: null } }, deltas };
+    // Arch-P3/4 (§13.4.1, §13.8): with the arrival (third) the man met on the road is reported away there (ADAPTED MOCK awayLines)
+    const r = await g.reply('He looks into the hall, then sets out. On the road an armed man with a notched axe bars his way.', third ? awayLines(answer, { leader: DUSK }) : answer);
     return { g, r };
 }
 test('F3: a local step before the leg: the halt is out on the road with the bandit, not in the Guild hall', async () => {
@@ -92,6 +113,7 @@ test('F3: a local step before the leg: the halt is out on the road with the band
     assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK, 'until .279: no stop');
 });
 test('F3: a passing event after a local step happens on the way; the arrival is his', async () => {
+    // Arch-P3/4 (§13.4.1, §13.8): the man met on the road placed by the order of the deltas → reported away on the road (localThenLeg, ADAPTED MOCK)
     const { g, r } = await localThenLeg('meeting', { seq: 3, type: 'arrive', at: WARRENS, with: null, forced_by: null });
     assert.equal(g.state().scene.at, WARRENS);
     assert.equal(g.state().entities[created(r)[0]].at, DUSK, 'until .279: met in the Guild hall');
@@ -141,15 +163,18 @@ test('F5: a newcomer is placed by the report, not by words of the way: "Halfway 
     for (const prose of ['The morning is cold and bright. Halfway there, a peddler with a handcart hails him; later he reaches the Warrens.',
         'Alaric sets out. Before the first mile is done he reaches for his waterskin. A peddler with a handcart hails him; later he reaches the Warrens.']) {
         const g = await fromHall('meeting');
-        const r = await g.reply(prose, { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
+        // Arch-P3/4 (§13.4.1, §13.8): the peddler met before the arrival → reported away on the road (ADAPTED MOCK awayLines)
+        const r = await g.reply(prose, awayLines({ expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] }, { peddler: DUSK }));
         assert.equal(g.state().entities[created(r)[0]].at, DUSK, `until .279: ${prose.startsWith('The') ? 'in the Guild hall' : 'at the Warrens'}`);
         assert.equal(g.state().scene.at, WARRENS);
     }
 });
 test('F5: reported at the start (a person\'s own at, until .279 not read as the start: on the road), at the target or on the way: there', async () => {
     const g = await fromHall('meeting');
-    const r = await g.reply('A clerk calls to him at the door; on the road a peddler hails him; at the Warrens a trapper waits.', { expected: { 1: { arrived: true, at: WARRENS, with: null } },
-        deltas: [{ seq: 1, ...PEDDLER, ref: 'clerk', role: 'clerk', desc: ['young clerk'], at: AHALL }, { seq: 2, ...PEDDLER }, { seq: 3, ...PEDDLER, ref: 'trapper', role: 'trapper', desc: ['trapper in a moss-green hood'], at: WARRENS }, { seq: 4, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
+    // Arch-P3/4 (§13.4.1, §13.7.2, §13.8): the clerk at the hall and the peddler on the road → reported away there (ADAPTED
+    // MOCK awayLines); the trapper at the target is here
+    const r = await g.reply('A clerk calls to him at the door; on the road a peddler hails him; at the Warrens a trapper waits.', awayLines({ expected: { 1: { arrived: true, at: WARRENS, with: null } },
+        deltas: [{ seq: 1, ...PEDDLER, ref: 'clerk', role: 'clerk', desc: ['young clerk'], at: AHALL }, { seq: 2, ...PEDDLER }, { seq: 3, ...PEDDLER, ref: 'trapper', role: 'trapper', desc: ['trapper in a moss-green hood'], at: WARRENS }, { seq: 4, type: 'arrive', at: WARRENS, with: null, forced_by: null }] }, { clerk: AHALL, peddler: DUSK }));
     const [clerk, peddler, trapper] = created(r);
     assert.deepEqual([g.state().entities[clerk].at, g.state().entities[peddler].at, g.state().entities[trapper]?.at ?? (g.state().scene.present.includes(trapper) ? g.state().scene.at : null)], [AHALL, DUSK, WARRENS]);
 });

@@ -29,6 +29,7 @@ import { PLANNER_VERSION, RELATION_RULE, MECH_RULES, planContext, plannerSystem,
 import { interpreterRequest, interpreterSchema, interpreterSystem, parseInterpretation } from '../../src/v4/interpret.js';
 import { strictProblems } from '../../src/v4/schema.js';
 import { reconcileHudPlan } from '../../src/action_input.js';
+import { areaChat, withAreas } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const vocab = content.commandVocab;
@@ -54,7 +55,7 @@ function hard(o, report) {
 }
 
 test('P1 the prompt: one relation rule where travel_frame stood; the go lists relation, mark, after, guide, alone and no longer within; 7b no longer ties {scene} to an approach; V4-A keeps its prompt', () => {
-    assert.equal(PLANNER_VERSION, 'plan-c0.7-exp-arch1'); // Paket 1C (gold); .285 E3: plan-c0.6
+    assert.equal(PLANNER_VERSION, 'plan-c0.8-exp-arch4'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C (gold); .285 E3: plan-c0.6
     assert.equal(vocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C (gold); .285 E3: cmd-1.11
     const sys = plannerSystem(vocab);
     assert.ok(sys.includes(`\n\n${RELATION_RULE}\n\n`), 'a rule of its own in the story prompt');
@@ -101,7 +102,9 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     // relation rule (every message in which he himself changes where he is has its go; measured in the ABC2 and OPT runs),
     // 500 characters in the story prompts, none in a fight's
     const sizes = [plannerSystem(vocab), plannerSystem(vocab, { privateQuests: false }), plannerSystem(vocab, { fight: true }), plannerSystem(vocab, { fight: true, privateQuests: false })].map((p) => p.length);
-    for (const [n, max] of sizes.map((n, i) => [n, [51504, 50941, 21344, 20948][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    // Arch-Paket 4 (§13.6): plus the unlisted rule (UNLISTED_RULE and its blank line, 469 characters) in the story prompts,
+    // none in a fight's
+    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469, 50941 + 469, 21344, 20948][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {
@@ -188,7 +191,7 @@ test('P4 the whole turn: a plan with the new fields, valid or not, is one planne
         await prepareGenerationAsync(chat, content, { llm: async (req) => { calls.push(req.purpose); return answer; } });
         assert.deepEqual(calls, ['plan'], 'no planner repetition for the new fields');
         const r = rec(chat[61]);
-        assert.equal(r.plan.version, 'plan-c0.7-exp-arch1');
+        assert.equal(r.plan.version, 'plan-c0.8-exp-arch4');
         // the commands the engine receives (cmd.interpreted lists the commands the turn resolves)
         return r.events.find((e) => e.t === 'cmd.interpreted').d.commands;
     };
@@ -233,13 +236,17 @@ test('P6 a step per relation: the engine reads the relation the planner chose be
     const go = (quote, to, relation, extra = {}) => [{ seq: 1, type: 'go', to, relation, quote, ...extra }];
     // approach: a standpoint he goes up to, chosen by the planner – a local step; its line promises no site of the town
     // (until E3 the .282 promise of LOCAL REACH, which the approach adapter of today's form keeps, E1 deviation 3)
+    // Arch-P3/4 (§13.4.3): a local approach step (auth.local approach, scope, chosen; "LOCAL APPROACH — … Follow the chosen
+    // movement") → within a place nothing is booked: no local step, no way; the line says he stays where he is
     const a = await step(bathChat, '*i walk over to the warm pool and stay by its edge*', go('i walk over to the warm pool', { scene: 'the warm pool' }, 'approach'));
-    assert.deepEqual([a.local, a.gos], [[{ relation: 'approach', scope: BATH, chosen: true }], []]);
-    assert.match(a.line, /^1\. LOCAL APPROACH — the warm pool\. Follow the chosen movement; he stays at /);
+    assert.deepEqual([a.local, a.gos], [[], []]);
+    assert.match(a.line, /^1\. MOVES — to the warm pool, within bathhouse by the old laundry weir: he stays at bathhouse by the old laundry weir; no other place is reached by this step\./);
     // reach to something shown before (the MARKS id): a local step to its anchor, with a receipt as for a way
+    // Arch-P3/4 (§13.4.3): a local reach step to the mark's anchor (auth.local reach, mark, scope; "GOES — … up to what was
+    // shown before") → within the area nothing is booked; the line says he stays in it
     const r = await step(denChat, '*i walk into the den*', go('i walk into the den', { scene: 'the den mouth upslope' }, 'reach', { mark: DEN_SIGN }));
-    assert.deepEqual([r.local, r.gos], [[{ relation: 'reach', mark: DEN_SIGN, scope: HABITAT }], []]);
-    assert.match(r.line, /^1\. GOES — to the den mouth upslope: show where he actually gets – up to what was shown before/);
+    assert.deepEqual([r.local, r.gos], [[], []]);
+    assert.match(r.line, /^1\. MOVES — to the den mouth upslope, within the wooded bends of the Millbrook road east of Alderwatch: he stays at the wooded bends of the Millbrook road east of Alderwatch; no other place is reached by this step\./);
     // reach to a place he knows; enter through an entrance he names: a way (gos) as today
     assert.deepEqual((await step(bathChat, '*i walk to the physiker*', go('i walk to the physiker', PHYSIKER, 'reach'))).gos, [{ relation: 'reach', to: PHYSIKER }]);
     assert.deepEqual((await step(bathChat, '*i go into the private bath room*', go('i go into the private bath room', { new: 'the private bath room' }, 'enter'))).gos, [{ relation: 'enter' }]);
@@ -249,9 +256,11 @@ test('P6 a step per relation: the engine reads the relation the planner chose be
     assert.match(x.line, /^1\. GOES — out into Glassmere: .*he goes into no other building in this reply\./);
     // search: the search of the area he is in (the activity's check and step), in his words or by the place he is at;
     // until E3 the CURRENT HABITAT line asked for within (a way, E1 deviation 1)
+    // Arch-P3/4 (§13.4.3): the local search step (auth.local search, scope) → no local step (the roaming search books no
+    // movement); its search line and check as before
     for (const to of [{ scene: 'the tracks in the ground' }, HABITAT]) {
         const f = await step(denChat, '*i follow the tracks in the ground*', go('i follow the tracks in the ground', to, 'search'));
-        assert.deepEqual([f.local, f.gos], [[{ relation: 'search', scope: HABITAT }], []], JSON.stringify(to));
+        assert.deepEqual([f.local, f.gos], [[], []], JSON.stringify(to));
         assert.match(f.line, /^1\. SEARCHES .*SEARCH CHECK/);
     }
     // continue: his stored way; where he has none, nothing to depart on (the journey that stopped short: movement_chain).
@@ -265,7 +274,9 @@ test('P7 a move he puts off ("*Later, I go to the physiker\'s shop.*"): the plan
     const out = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: TOWN, evidence: 'He stepped out of the bathhouse into the streets of Glassmere' }] };
     const street = await playTurn(U24.slice(0, 61), '*i step out into Glassmere*', "He stepped out of the bathhouse into the streets of Glassmere. Down Tanner's Row he could see the physiker's shop, its window lit.",
         { plan: [PLAN([{ seq: 1, type: 'go', to: TOWN, quote: 'i step out into Glassmere' }])], extract: [EXTRACT(out)] });
-    const report = { scene: null, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "pushed open the physiker's door" }] };
+    // ADAPTED MOCK (Arch-P3/4): the told walk was an arrive at the known shop (no line in the line contract); the line contract
+    // says it as the shop seen with him there (place, alaric_here)
+    const report = JSON.stringify({ type: 'place', ref: PHYSIKER, name: "physiker's shop on Tanner's Row", kind: 'site', known: 'here', alaric_here: true });
     const t = await playTurn(street.chat, "*Later, I go to the physiker's shop.*", "Alaric walked down Tanner's Row and pushed open the physiker's door. A lean man in spectacles looked up from his mortar.",
         { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [], travel_frame: 'stay' }) }], extract: [EXTRACT(report)] });
     assert.deepEqual(t.asked, { plan: ['plan'], extract: ['extract'] }, 'AK5: no further provider call');
@@ -273,11 +284,16 @@ test('P7 a move he puts off ("*Later, I go to the physiker\'s shop.*"): the plan
     assert.equal(r.plan.travel_frame, 'stay');
     assert.match(r.events.find((e) => e.t === 'outcome.recorded').d.outcome.actions[0], /^NOTHING TO BOOK/, 'until the review of E3: "1. GOES — to physiker\'s shop on Tanner\'s Row"');
     const o = await observe(t.chat, t.x);
-    hard(o, report);
+    // Arch-P3/4 (§13.4.3, §13.7.5): AK3/AK4 with the report (the block and the panel say the told shop was not reached) → without
+    // it: no arrival evidence and no correction of a place any more (the block keeps P only); WHERE names Glassmere
+    hard(o);
     // AK5 (his limit): he stays out in Glassmere; the told arrival is refused and named, not chosen by him
+    // Arch-P3/4 (§13.4.3): refused (arrive:no_go) and named (end.missed not_chosen) → a place he has no step of his own to is
+    // never booked: the shop is known as seen, he stays in Glassmere, nothing refused, nothing missed
     assert.equal(o.state.scene.at, TOWN);
-    assert.deepEqual(o.record.rejected.map((x) => `${x.type}:${x.rule}`), ['arrive:no_go']);
-    assert.deepEqual(o.record.end.missed.map((m) => [m.to, m.cls]), [[PHYSIKER, 'not_chosen']]);
+    assert.ok(!o.record.events.some((e) => e.t === 'scene.moved'), 'no move');
+    assert.deepEqual((o.record.rejected || []).map((x) => `${x.type}:${x.rule}`), []);
+    assert.deepEqual(o.record.end.missed, []);
 });
 
 test('P8 a go with to null (review of E3): the way out of the bath and the search of the hunting ground are one planner call each, the step of the relation, one extractor call (synthetic P, synthetic and original X)', async () => {
@@ -295,7 +311,10 @@ test('P8 a go with to null (review of E3): the way out of the bath and the searc
     // search, to null (User25 M17, the original X): the search of the hunting ground, one check – the go is the one search,
     // no activity search beside it (relation rule)
     const report = archivedReport(U25[18], 0);
-    const s = await playTurn(U25.slice(0, 17), U25[17], proseOf(U25[18], 0),
+    // ADAPTED MOCK (Arch-P3/4, §13.4.5): User25 was recorded under the old hunting model (a population on the hunting place);
+    // its state is carried over to the area model (tests/helpers/area_model.js), where the den found by his search in that area
+    // is a place of it and his by the report (§13.4.3)
+    const s = await playTurn(areaChat(U25, (c) => foldChat(c), 17).slice(0, 17), U25[17], proseOf(U25[18], 0),
         { plan: [PLAN([{ seq: 1, type: 'go', to: null, relation: 'search', quote: 'i follow the tracks in the ground' }])], extract: [EXTRACT(report)] });
     assert.deepEqual(s.asked, { plan: ['plan'], extract: ['extract'] }, 'AK5: no further provider call');
     assert.equal(rec(s.chat[s.u]).events.filter((e) => e.t === 'check.recorded').length, 1, 'one search, one check');
@@ -319,7 +338,8 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         // the lines the contract replaced, and no other line (a fight has no go line and no travel_frame)
         const was = linesOnly(before, now), is = linesOnly(now, before);
         assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', 'travel_frame']), '1', '7b', '7d'], JSON.stringify({ fight, privateQuests }));
-        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', 'go.relation']), '1', '7b', '7d']);
+        // Arch-Paket 4 (§13.6): Ruleset 2's story prompt adds the unlisted rule after the relation rule (UNLISTED_RULE)
+        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : [''])]);
         // rule 1 without the way to 7d; 7b with go.to {scene} for an approach here; 7d with "whenever she is ready" among the
         // cases of no movement, never a go with after
         assert.match(was[was.length - 3], /a plan or a condition for later \("if it moves, I'll …", "next time …"\), a memory/);
@@ -339,7 +359,9 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
     const r1 = (st) => { st.meta.ruleset = 1; return st; };
     const HABITAT = 'realm.valedorn_crown.the_wooded_bends_of_the_millbrook_road_east_of_alderwatch';
     assert.deepEqual(userLines(r1(bath())).filter((l) => REMOVED.test(l)), ['LOCAL REACH: go.to {"scene": …} ends at most at a site of Glassmere; out of bathhouse by the old laundry weir into Glassmere itself is go.to = the id of Glassmere, or a focus that names Glassmere. Setting out for a destination outside Glassmere is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.']);
-    assert.deepEqual(userLines(r1(foldChat(U25.slice(0, 17)).state)).filter((l) => REMOVED.test(l)), [
+    // ADAPTED MOCK (Arch-P3/4, §13.4.5): CURRENT HABITAT reads the area model's populations; User25's state (old hunting model)
+    // carried over to it (tests/helpers/area_model.js)
+    assert.deepEqual(userLines(r1(withAreas(foldChat(U25.slice(0, 17)).state))).filter((l) => REMOVED.test(l)), [
         'LOCAL REACH: go.to {"scene": …} keeps him at the wooded bends of the Millbrook road east of Alderwatch, a standpoint within it. Setting out for a destination beyond it is a journey: go.to = its known id, or {"new": "<the destination>"} when it is not known.',
         `CURRENT HABITAT: ${HABITAT}. A GO following this population's signs to a local den or part uses within:${HABITAT}. Actual departure, another settlement, or an independent new place uses within:null. Never infer a local population merely from similar species.`]);
     const gate = r1(bath());
@@ -377,21 +399,27 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
     // said (AK5: his condition). Until this fix the prompt asked for go with after, whose after the parse of Ruleset 1 drops:
     // "GOES — to physiker's shop …" without the condition, booked inside the shop
     const frame = { choice: 'once the worker brings my boots i walk to the physiker', to: 'the physiker', with: null, after: 'the worker brings my boots' };
-    const report = { scene: null, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: PHYSIKER, evidence: "walked out barefoot down Tanner's Row and into the physiker's shop" }] };
+    // ADAPTED MOCK (Arch-P3/4): the told walk was an arrive at the known shop (no line in the line contract): the shop seen with
+    // him there (place, alaric_here), as in P7
+    const report = JSON.stringify({ type: 'place', ref: PHYSIKER, name: "physiker's shop on Tanner's Row", kind: 'site', known: 'here', alaric_here: true });
     const t = await playTurn(bathChat, text, "The worker did not come back with his boots. Alaric grew tired of waiting, walked out barefoot down Tanner's Row and into the physiker's shop, where a lean man in spectacles looked up.",
         { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [], travel_frame: frame }) }], extract: [EXTRACT(report)] });
     assert.deepEqual(t.asked, { plan: ['plan'], extract: ['extract'] }, 'AK5: no further provider call');
     assert.match(rec(t.chat[t.u]).events.find((e) => e.t === 'outcome.recorded').d.outcome.actions[0], /^NOTHING TO BOOK/);
     const o = await observe(t.chat, t.x);
-    hard(o, report);
+    // Arch-P3/4 (§13.4.3, §13.7.5): as P7 – AK3/AK4 without the report (no correction of a place), nothing refused (arrive:no_go)
+    // and nothing missed (not_chosen): the shop he has no step to is never booked, he stays in the bath
+    hard(o);
     assert.equal(o.state.scene.at, BATH);
-    assert.deepEqual(o.record.rejected.map((x) => `${x.type}:${x.rule}`), ['arrive:no_go']);
-    assert.deepEqual(o.record.end.missed.map((m) => [m.to, m.cls]), [[PHYSIKER, 'not_chosen']]);
+    assert.ok(!o.record.events.some((e) => e.t === 'scene.moved'), 'no move');
+    assert.deepEqual((o.record.rejected || []).map((x) => `${x.type}:${x.rule}`), []);
+    assert.deepEqual(o.record.end.missed, []);
 
     // a track he follows (User25 M17, its archived plan-c0.5 answer and report): the prompt asks for the activity search
     // (CURRENT HABITAT, no relation rule); one search check, booked at the wolf den, one planner and one extractor call.
     // Until this fix it asked for go with relation search, which the parse of Ruleset 1 makes a local approach without check
-    const groundChat = ruleset1(U25.slice(0, 17));
+    // ADAPTED MOCK (Arch-P3/4, §13.4.5): the recording carried over to the area model (as P8)
+    const groundChat = ruleset1(areaChat(U25, (c) => foldChat(c), 17).slice(0, 17));
     const [ask] = await requestsOf(groundChat, U25[17].mes, U25[17].extra.avereth.plan.raw);
     assert.ok(ask.messages[1].content.includes(`\nCURRENT HABITAT: ${HABITAT}. A GO following this population's signs to a local den or part uses within:${HABITAT}.`));
     assert.doesNotMatch(ask.messages[0].content, /go\.relation/);

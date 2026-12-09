@@ -12,8 +12,8 @@ import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { applyWorld } from '../../src/v4/world.js';
-import { replyTurnV4 } from '../../src/v4/turn.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { replyTurnV4 } from './adapted/turn.js';
 import { partyDecision, partySummary } from '../../src/party.js';
 import { partyControl } from '../../src/v4/party_actions.js';
 import { applyEvent } from '../../src/state.js';

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {loadProductContent} from '../helpers.js';
-import {applyWorld} from '../../src/v4/world.js';
+import {applyWorld} from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {applyEvent} from '../../src/state.js';
 import {selfIntro, turnContext} from '../../src/engine.js';
 import {foldChat} from '../../src/host.js';

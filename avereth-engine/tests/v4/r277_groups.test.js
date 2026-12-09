@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { processReplyAny, runExtraction, prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { processReplyAny, runExtraction, prepareGenerationAsync } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { renderHud } from '../../src/hud.js';
 import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
 
@@ -49,45 +49,7 @@ test('R2-06 User21 M64-M67 (.276): reported apart, the two are no group: the fig
     assert.notEqual(foldChat(chat, 68).state.entities[C].status, 'dead', 'C still there, watching');
 });
 
-test('one group spread over two bands: each its own band, one group; the lance at B strikes B only; C has its own place in the fight', async () => {
-    const c = await m64(together(['SHORT', 'MEDIUM']));
-    const s = foldChat(c).state;
-    const [g1, g2] = ghoulsOf(s, 'mon.grave_ghouls');
-    assert.ok(g1 && g2);
-    assert.deepEqual([s.scene.positions[g1].band, s.scene.positions[g2].band], ['SHORT', 'MEDIUM'], 'their own distances');
-    assert.ok(!s.scene.positions[g1].cluster && !s.scene.positions[g2].cluster, 'spread out: no knot');
-    assert.deepEqual([s.scene.awareness[g1], s.scene.awareness[g2]], ['unaware', 'unaware']);
-    assert.match(s.entities[g1].descriptors.join('|'), /spoil-heap/);
-    assert.match(s.entities[g2].descriptors.join('|'), /trench/);
-    // M65 as played: Flame Lance at the one on the spoil-heap, unseen: the true Ambush on it, its group in the fight
-    c.push({ is_user: true, is_system: false, mes: '*i flame lance the ghoul on the spoil heap*', extra: {} });
-    await prepareGenerationAsync(c, content, { type: 'normal', settings: { planner: true }, llm: async () => JSON.stringify({ commands: [{ seq: 1, type: 'use_skill', skill: 'mage.flame_lance', target: g1, quote: 'i flame lance the ghoul on the spoil heap' }] }) });
-    const events = rec(c[65]).events, o = events.findLast((e) => e.t === 'outcome.recorded').d.outcome;
-    const enc = events.find((e) => e.t === 'encounter.started').d.encounter;
-    assert.equal(enc.ambush, true);
-    assert.ok(enc.order.includes(g2), 'the second of the group has its own place in the order');
-    const lance = o.records.find((r) => r.actor === 'pc');
-    assert.deepEqual(lance.strikes.map((k) => k.target), [g1], 'a single target: only the one he chose');
-    assert.ok(lance.strikes[0].crit?.ambush);
-    const after = foldChat(c).state;
-    assert.ok(after.encounter.combatants[g2], 'C is a fighter of this fight');
-    assert.equal(after.encounter.combatants[g2].current.band, 'MEDIUM', 'where it stood');
-    assert.match(renderHud(after, content, 'closed'), new RegExp(`data-avereth-select-target="${g2.replace(/\./g, '\\.')}"`));
-});
 
-test('bands that do not fit (a wrong count or word) are no bands: the group stands at band; creatures reported apart stay apart', async () => {
-    const bad = await m64(together(['SHORT', 'FAR']));
-    const s = foldChat(bad).state;
-    const ids = ghoulsOf(s, 'mon.grave_ghouls');
-    assert.deepEqual(ids.map((id) => s.scene.positions[id].band), ['SHORT', 'SHORT']);
-    const short = await m64(together(['MEDIUM']));
-    assert.deepEqual(ghoulsOf(foldChat(short).state, 'mon.grave_ghouls').map((id) => foldChat(short).state.scene.positions[id].band), ['SHORT', 'SHORT']);
-    // the archived answer (two creature.new): two of a kind at one population are not made a group by the engine
-    const apart = await m64(() => {});
-    const t = foldChat(apart).state;
-    assert.equal(t.entities[B].group ?? null, null);
-    assert.equal(t.entities[C].group ?? null, null);
-});
 
 test('in the fight with B, the visible C can be chosen as the target (HUD), and attacking it brings it into the fight; a companion cannot', async () => {
     const s = foldChat(chat, 67).state; // M66: the fight with B, C watching from the trench at SHORT

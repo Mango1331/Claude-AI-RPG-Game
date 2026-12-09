@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { recording } from '../../tools/gold/convert.mjs';
 
 const content = await loadProductContent();
@@ -32,12 +32,14 @@ test('W-rueckkehr-koehler: the charcoal burner Alaric left at his hut is the one
     const { state, u, input, reply } = original('W-rueckkehr-koehler');
     const hut = 'loc.glassmere.verge.the_charcoal_burners_kiln_hut';
     const burner = 'npc.charcoal_burner';
-    // A0 cleared his place when he walked off (entity.at null): the recorded answer's return is refused there, as in the corpus
+    // A0 cleared his place when he walked off (entity.at null): the recorded answer's return was refused there, as in the corpus
+    // Arch-P3/4 (§13.7.3, §13.8): npc_continuity refusal → the person line {id, here} returns him also on the A0 state (no refusal, no second person)
     assert.equal(state.entities[burner].at ?? null, null);
     const a0 = replyTurnV4(playerTurnV4(structuredClone(state), content, input.mes, { c: true, commands: planOf(input) }).state, content, rec(reply).extraction.raw, { msg: u + 1, prose: reply.mes });
     assert.equal(a0.state.scene.at, hut);
-    assert.ok(!a0.state.scene.present.includes(burner));
-    assert.ok(a0.rejected.some((x) => x.rule === 'npc_continuity'));
+    assert.ok(a0.state.scene.present.includes(burner));
+    assert.ok(!a0.rejected.some((x) => x.rule === 'npc_continuity'));
+    assert.deepEqual(Object.keys(a0.state.entities).filter((id) => !state.entities[id] && a0.state.entities[id].kind === 'npc'), [], 'no second person');
     // Paket 2 keeps where Alaric last saw him and reports the absence (world.js leave): the same answer is his return
     const p2 = structuredClone(state);
     Object.assign(p2.entities[burner], { at: hut, away: { where: null, since: p2.clock.minute } });

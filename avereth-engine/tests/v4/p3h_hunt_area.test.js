@@ -22,7 +22,7 @@ import { defeatTally, huntGround, bookBoard } from '../../src/v4/guild.js';
 import { today } from '../../src/v4/domain.js';
 import { populationsOf, populationOf, habitatOf } from '../../src/v4/population.js';
 import { findIndividual, quarryTrail } from '../../src/v4/quarry.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import * as terms from '../../src/v4/contract_terms.js';
 

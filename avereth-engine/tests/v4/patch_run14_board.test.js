@@ -6,7 +6,7 @@ import { parseBoard, boardRequest, bookBoard } from '../../src/v4/guild.js';
 import { boardFor, generateBoard } from '../../src/v4/runtime.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const c=await loadProductContent(),f=JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json',import.meta.url)));
 const clone=structuredClone;
 const old=()=>JSON.parse(f.boards[0].answer).listings;

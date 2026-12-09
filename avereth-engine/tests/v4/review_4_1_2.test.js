@@ -9,7 +9,7 @@ import path from 'node:path';
 import { loadContent, ROOT, cumulativeXp } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { contractReady, isHunt as isHuntOf, boardRequest } from '../../src/v4/guild.js';

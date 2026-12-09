@@ -8,8 +8,11 @@ import { applyEvent } from '../../src/state.js';
 import { parsePlan, mapPlan, planContext, withContentSkills } from '../../src/v4/planner.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { asParsed } from './adapted/answer.js'; // ADAPTED MOCK (Arch-P3/4): an answer parsed here passes unchanged
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): the halt answer below
+import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
 
@@ -64,7 +67,12 @@ test('arrival stealth counts a departure witness only after an entry or actual s
             const deltas = [stop];
             if (arrival === 'enter') deltas.push({seq:2,type:'enter',who:'npc.hesk'});
             deltas.push(claim === 'aware' ? {seq:3,type:claim,who:'npc.hesk',level:'unaware'} : {seq:3,type:claim,who:'npc.hesk',band:'SHORT'});
-            const r = applyWorld(begin().state,content,{expected:{1:{arrived:true}},deltas});
+            // ADAPTED MOCK (Arch-P3/4): the old arrive at a known id carried the shared travel in arrive.with; the adapter turns
+            // that arrive into the default arrival and drops its with. In the line contract who travels with him is the GO
+            // answer line's with: the adapted answer gives the arrive's with there (expected.1.with); the original stays above
+            // Arch-P3/4 (§13.7.2): arrive.with → expected.1.with (answer line); the stealth assertions are unchanged
+            const expected = {1:{arrived:true,...(stop.with ? {with:stop.with} : {})}};
+            const r = applyWorld(begin().state,content,{expected,deltas});
             assert.equal(r.state.scene.present.includes('npc.hesk'),arrival !== 'neither');
             assert.equal(!!r.state.last.check.automatic,arrival === 'neither');
         }
@@ -84,23 +92,43 @@ test('156 destination check sees real target observers and uses one die, both su
     }
     assert.deepEqual([...outcomes].sort(), [false, true]);
 });
+// Arch-P3/4 (§13.4.1, §13.4.6): the old answer's arrive at a known stop short of the target (arrived false) put him at that
+// stop, where the action scope checked → the line contract has no stop at a place on the way: the reply's interruption is the
+// report's halt (ADAPTED MOCK below: the adapter reads an arrive at a known id as the default arrival at the target). He is
+// on the way, the sentries with him; a point on the way is no arrival (transit, as before), so neither scope books an
+// arrival stealth check there and he is not concealed; the action scope's check at an actual arrival: '156 GO also carries…'
 test('156 destination scope waits at an intermediate stop; action scope checks that actual stop', () => {
     for (const scope of ['destination', 'action']) {
         const s = base(), at = 'loc.wayside_stop';
         applyEvent(s, { t: 'place.created', d: { place: { id: at, name: 'Wayside stop', kind: 'site', parent: 'realm.caelreth' } } });
-        const p = begin(s, modern(scope)), r = finish(p, at, observers(at));
-        assert.equal(r.state.scene.at, at);
-        assert.equal(r.events.some(e => e.t === 'check.recorded' && e.d.what === 'arrival stealth'), scope === 'action');
-        if (scope === 'destination') assert.equal(r.state.scene.concealed.includes('pc'), false);
+        const p = begin(s, modern(scope));
+        const old = { scene: at, expected: { 1: { arrived: false, at, with: null } }, deltas: [arrived(at), ...observers(at)] };
+        const lines = [JSON.stringify({ type: 'halt', step: 1, reason: 'he stops at the Wayside stop' }), toJsonLines({ ...old, expected: {}, deltas: old.deltas.filter(d => d.type !== 'arrive') })].join('\n');
+        const read = parseExtraction(lines, worldVocab(content.deltaVocab, p.state), { places: Object.keys(p.state.places), objects: [], quests: [] }, p.state.last.outcome.expected_keys || {}, { state: p.state });
+        assert.deepEqual(read.rejected, []);
+        const r = applyWorld(p.state, content, asParsed(read.value), { prose: 'Alaric reaches the field quietly. Sentry 0 and Sentry 1 wait there.' });
+        assert.deepEqual(validateState(r.state, content), []);
+        assert.ok(r.events.some(e => e.t === 'scene.moved' && /^On the way to /.test(e.d.place)), 'halted on the way');
+        assert.notEqual(r.state.scene.at, TARGET);
+        assert.equal(r.state.scene.present.filter(id => /^npc\.sentry/.test(id)).length, 2);
+        assert.equal(r.events.some(e => e.t === 'check.recorded' && e.d.what === 'arrival stealth'), false);
+        assert.equal(r.state.scene.concealed.includes('pc'), false);
     }
 });
+// Arch-P3/4 (§13.4.1, §13.8): arrived false kept him at the start → it is the report's halt: he is on the way, never at the
+// target, with no approach result; the arrive's forced_by relocation is removed: the narrated dragging moves nobody by itself,
+// his own journey arrives by default and its destination stealth is the engine's check there (here: nobody present)
 test('156 no confirmed arrival and forced relocation get no approach result', () => {
     const p = begin();
     const none = applyWorld(p.state, content, { scene: START, expected: { 1: { arrived: false } }, deltas: [] });
-    assert.equal(none.state.scene.at, START); assert.equal(none.state.scene.concealed.includes('pc'), false);
+    assert.notEqual(none.state.scene.at, START); assert.notEqual(none.state.scene.at, TARGET);
+    assert.ok(none.events.some(e => e.t === 'scene.moved' && /^On the way to /.test(e.d.place)));
+    assert.equal(none.state.scene.concealed.includes('pc'), false);
     assert.ok(!none.events.some(e => e.t === 'check.recorded'));
     const forced = applyWorld(p.state, content, { scene: TARGET, expected: {}, deltas: [{ ...arrived(TARGET), forced_by: 'The guards dragged Alaric to the Old Cairn Field on the eastern moors.' }] }, { prose: 'The guards dragged Alaric to the Old Cairn Field on the eastern moors.' });
-    assert.ok(!forced.events.some(e => e.t === 'check.recorded' && e.d.what === 'arrival stealth'));
+    assert.equal(forced.state.scene.at, TARGET);
+    assert.deepEqual(forced.events.filter(e => e.t === 'check.recorded').map(e => e.d.what ?? e.d.check?.what), ['arrival stealth']);
+    assert.equal(forced.state.last.check.automatic, true, 'nobody present to notice');
 });
 test('156 GO also carries the shared manner without a second hide action', () => {
     const p = begin(base(), [{ seq: 1, type: 'go', to: TARGET, quote: f.player, manner: manner('action') }]);

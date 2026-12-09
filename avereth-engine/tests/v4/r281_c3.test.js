@@ -17,7 +17,7 @@ import { loadProductContent, ROOT } from '../helpers.js';
 import { gunzipSync } from 'node:zlib';
 import { campaign } from './patch8_lib.js';
 import { foldChat } from '../../src/host.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { buildContext } from '../../src/context.js';
 import { peopleModel } from '../../src/ui/model/people.js';

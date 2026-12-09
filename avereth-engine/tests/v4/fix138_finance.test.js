@@ -8,7 +8,7 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyWorldLegacy as applyWorld, legacyCommands } from './finance_legacy.js'; // Build .142: recorded pre-delta-1.13/cmd-1.8 answers
 import { applyEvent } from '../../src/state.js';
-import { applyWorld as applyWorldNow } from '../../src/v4/world.js';
+import { applyWorld as applyWorldNow } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { sameGoods, rateUnits, acceptanceWhy } from '../../src/v4/trade.js';
 import { financeText } from '../../tools/replay/contract_f.mjs';
 import { priceEvidence, openConditionNear, payArgument, findQuote } from '../../src/v4/finance_evidence.js';
@@ -18,7 +18,7 @@ import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js';
 import { planContext, withContentSkills, parsePlan, priceConflictNote } from '../../src/v4/planner.js';
 import { planMessage } from '../../src/v4/runtime.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 // Build .142 (finance consolidation): the recorded answers of these chains predate the finance contract; they run through

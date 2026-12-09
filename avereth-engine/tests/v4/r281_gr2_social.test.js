@@ -20,7 +20,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { envelopeLines, mayOpenFight } from '../../src/v4/envelope.js';
 import { perceiveAll } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';

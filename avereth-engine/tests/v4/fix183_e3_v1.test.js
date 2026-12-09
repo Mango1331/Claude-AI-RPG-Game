@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { replyTurnV4 } from '../../src/v4/turn.js';
+import { replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog, buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { extractorSystem } from '../../src/v4/extract.js';
@@ -48,7 +48,7 @@ test('.183 E3-V-1 contract: the fact description names the 80-character limit an
     assert.match(fact.summary, /never this moment's mood, never Alaric's view of them/, 'the earlier rules stay');
     const system = extractorSystem(content.deltaVocab);
     assert.match(system, /at most 80 characters/);
-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen; delta-1.20 is .281 Etappe 5: object.new qty >= 1; delta-1.21 is .282 K5: person.new distinct_from a list; delta-1.23-exp-arch1 is Paket 1C: whole gold)');
+    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3', 'delta-2.0-exp-arch4'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen; delta-1.20 is .281 Etappe 5: object.new qty >= 1; delta-1.21 is .282 K5: person.new distinct_from a list; delta-1.23-exp-arch1 is Paket 1C: whole gold)');
 });
 
 // ------------------------------------------------------------------------------------------------ the mark

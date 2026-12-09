@@ -9,9 +9,10 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
-import { stepOf, allowedArrival } from '../../src/v4/movement.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { applyWorld } from './adapted/world.js';
+// Arch-P3/4 (§13.4.1, §13.8): allowedArrival (the arrive endpoint check) is removed from movement.js; only stepOf is read
+import { stepOf } from '../../src/v4/movement.js';
 import { levelVia } from '../../src/v4/dungeon.js';
 import { sealRefusal } from '../../src/v4/living.js';
 import { contractValue } from '../../tools/replay/contract_c.mjs';
@@ -42,7 +43,10 @@ test('.190 movement .186 Mage #76: a room of the Grotto told from the road, his 
     const t = turn(s, 'I edge toward the cold blue-green glow', [{ seq: 1, type: 'go', to: { new: 'toward the cold blue-green glow' }, quote: 'I edge toward the cold blue-green glow' }]);
     const r = replyTurnV4(t.state, content, arriveAt(room('hollow of the coiled glow')), { prose: 'He finds himself in a hollow of coiled glow.' });
     assert.equal(r.state.scene.at, s.scene.at);
-    assert.ok(r.rejected.some((x) => x.rule === 'passage' && /lies in Glimmerdeep Grotto, where he did not set out for/.test(x.why)));
+    // Arch-P3/4 (§13.7.2, §13.8): old: the arrive was refused by its endpoint check (passage, "where he did not set out
+    // for") → new: the arrive {new} is a place line; a part of a Living Dungeon told of is refused as the Dungeon's own
+    // (dungeon_way: its parts are the engine's sections); he stays, no room is made
+    assert.ok(r.rejected.some((x) => x.rule === 'dungeon_way' && /parts of Glimmerdeep Grotto are the engine's sections/.test(x.why)), JSON.stringify(r.rejected));
     assert.ok(!r.events.some((e) => e.t === 'place.created'), 'no room left behind');
 });
 
@@ -52,7 +56,10 @@ test('.190 movement .186 Mage #63/#64: a step to the Grotto mouth ends at the ga
     const r = replyTurnV4(t.state, content, arriveAt(room('mouth tunnel')), { prose: 'He walks into the mouth tunnel.' });
     assert.equal(r.state.scene.at, GROTTO, 'at the gate he did reach');
     assert.ok(!Object.values(r.state.places).some((p) => p.name === 'mouth tunnel'));
-    assert.ok(r.corrections.some((x) => /Alaric is at Glimmerdeep Grotto: he set out for the gate of Glimmerdeep Grotto; going in is his next step; he did not go in\./.test(x)));
+    // Arch-P3/4 (§13.4.1, §13.7.5, §13.8): old: the arrive's endpoint check refused the room with a correction ("he did not
+    // go in"; rule passage, a D/V/S reason) → new: his way arrives at the gate by default; the room told past it (a place
+    // line) is refused as a part of the Living Dungeon (dungeon_way); the gate holds, nothing is entered or made
+    assert.ok(r.rejected.some((x) => x.rule === 'dungeon_way'), JSON.stringify(r.rejected));
 });
 
 test('.190 movement: a scope is no destination – "reached" at another place of the town is no arrival at the target (.286: the place the story has him at stands, diagnosis); a stop short of the target stays a stop', async () => {
@@ -67,7 +74,11 @@ test('.190 movement: a scope is no destination – "reached" at another place of
     // place; until .285 refused as not where his step goes – the check is the diagnosis now
     assert.equal(claimed.state.places[claimed.state.scene.at].name, 'the cooper lane');
     assert.ok(!claimed.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage'));
-    assert.ok(claimed.cOpen?.some((x) => /is not where his step goes/.test(x.why)), JSON.stringify(claimed.cOpen));
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): old: the arrive endpoint diagnosis (cOpen "is not where his step goes") → new: no
+    // endpoint check and no diagnosis; his way arrives at the hall by default, then the lane the reply has him go into (a
+    // new place of the same town after his own way, place line alaric_here) is where he is
+    assert.equal(claimed.cOpen, undefined);
+    assert.deepEqual(claimed.events.filter((e) => e.t === 'scene.moved').map((e) => e.d.at), [hall, claimed.state.scene.at]);
     assert.notEqual(claimed.state.scene.at, hall);
     const stop = replyTurnV4(t.state, content, { scene: lane, expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: lane, with: null, forced_by: null, scene: lane }] }, { prose: 'Halfway, a cart blocks the cooper lane.' });
     assert.equal(stop.state.places[stop.state.scene.at].name, 'the cooper lane', 'a stop on the way (.181 P2-2)');
@@ -88,17 +99,9 @@ test('.190 movement: back to where he set out from after a step elsewhere is a l
     assert.deepEqual(gosOf(alone), []);
 });
 
-test('.190 movement: a local hunt exploration ends in its habitat or a part of it, never at a known place beside it', () => {
-    const steps = [{ seq: 1, to: null, newName: 'the far reeds', mode: 'within', enter: null, scope: 'h' }];
-    const s = { scene: { at: 'h.edge' }, places: {
-        r: { id: 'r', kind: 'realm', parent: null }, h: { id: 'h', kind: 'wilderness', parent: 'r', population: {} },
-        'h.edge': { id: 'h.edge', kind: 'wilderness', parent: 'h' }, 'h.reeds': { id: 'h.reeds', kind: 'wilderness', parent: 'h' },
-        mill: { id: 'mill', kind: 'site', parent: 'r' } } };
-    assert.equal(allowedArrival(s, steps, 'h', {}), null, 'the habitat itself');
-    assert.equal(allowedArrival(s, steps, 'h.reeds', { fresh: true }), null, 'a part of it');
-    assert.match(allowedArrival(s, steps, 'mill', {}).why, /not where his step goes/);
-    assert.match(allowedArrival(s, steps, 'mill', { fresh: true }).why, /not where his step goes/);
-});
+// Arch-P3/4 (§13.4.1, §13.8): '.190 movement: a local hunt exploration ends in its habitat or a part of it, never at a known
+// place beside it' was a unit test of movement.allowedArrival (the arrive endpoint check, removed with `arrive`; old: an
+// arrival outside the exploration's habitat was refused → new: there is no reported arrival to check). Deleted.
 
 test('.190 B1: a way down leads to a level the Dungeon has: Glimmerdeep\'s slope stays level 1; the Catacombs\' stair leads to level 2 and its seal still holds', async () => {
     const g = await campaign(content);

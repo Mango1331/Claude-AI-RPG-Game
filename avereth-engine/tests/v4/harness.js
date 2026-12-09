@@ -6,6 +6,8 @@ import { ensureCampaign, foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { hasContract, contractValue } from '../../tools/replay/contract_c.mjs';
 import { hasFinanceContract, financeAnswer, financePlan } from '../../tools/replay/contract_f.mjs';
+import { toJsonLines, isJsonLines } from '../../tools/extract_adapter.mjs';
+import { linesModel } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 export const GREETING = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Redmarch, Veyrhold`';
 
@@ -55,9 +57,12 @@ export class Chat4 {
                 // Historical scripted fixtures omit the new context; migrate their wire answer only.
                 let answer = this.answer;
                 if (typeof answer === 'string') {
+                    if (isJsonLines(answer)) return this.map(answer);
                     try { answer = JSON.parse(answer); } catch { return answer; }
                 }
-                return JSON.stringify(this.wireAnswer({ scene: 'here', ...this.map(answer) }));
+                // ADAPTED MOCK (Arch-P4): converted from the recorded JSON envelope (tools/extract_adapter.mjs; no engine path)
+                this.adapted = (this.adapted || 0) + 1;
+                return toJsonLines(this.wireAnswer({ scene: 'here', ...this.map(answer) }));
             }
             if (purpose === 'board') {
                 if (this.boardFails || !this.listings) return 'The board is empty today.';
@@ -139,7 +144,7 @@ export class Chat4 {
         const id = this.chat.length - 1;
         const p = processReplyAny(this.chat, id, this.content, {});
         this.answer = answer;
-        const x = p.extract ? await runExtraction(this.chat, id, this.content, this.llm) : { changed: false };
+        const x = p.extract ? await runExtraction(this.chat, id, this.content, linesModel(this.llm)) : { changed: false }; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
         this.learnIds();
         return { id, process: p, extract: x, board: null, record: rec(this.chat[id]) };
     }

@@ -45,7 +45,8 @@ async function world(people = [], objects = []) {
 async function turn(g, prose, deltas, { text = '*I look up as someone walks over.*', commands = [], expected = {} } = {}) {
     const before = new Set(Object.keys(g.state().entities));
     await say(g, text, ...commands);
-    const r = await g.reply(prose, { expected, deltas });
+    // Arch-P3/4: an answer already in JSON Lines (a string: an ADAPTED MOCK of a test below) goes to the reply as it is
+    const r = await g.reply(prose, typeof deltas === 'string' ? deltas : { expected, deltas });
     const s = g.state();
     return { s, fresh: Object.values(s.entities).filter((e) => !before.has(e.id)).map((e) => e.id), present: s.scene.present.filter((x) => x !== 'pc'),
         refused: (r.record.rejected || []).map((x) => `${x.type}:${x.rule}`) };
@@ -62,58 +63,68 @@ test('PERSON_AUFLOESUNG (F-P5/ENT-323): the call name of the one person he has m
     assert.deepEqual(r.refused, []);
     // (2) until .280: she was last elsewhere: refused as with her full name (no presence, no duplicate), and what this
     // reply says of the refused reintroduction is not booked on anyone
+    // Arch-P3/4 (§13.5, §13.6, §13.8): refused npc_continuity, nothing booked → the person line by her call name, here,
+    // brings her back (no duplicate), and the reply's fact of her is hers; she keeps the name he knows
     const away = ['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }];
     r = await turn(await world([away]), 'Dole walked over, worried about her brother.', [P('Dole'), { seq: 2, type: 'fact', s: 'npc.newcomer', p: 'situation', o: 'worried about her brother' }]);
     assert.deepEqual(r.fresh, []);
-    assert.deepEqual(r.present, []);
-    assert.ok(r.refused.includes('person.new:npc_continuity'), r.refused.join());
-    assert.ok(!Object.values(r.s.facts).some((f) => f.p === 'situation'));
+    assert.deepEqual(r.present, ['npc.dole']);
+    assert.deepEqual(r.refused, []);
+    assert.deepEqual(Object.values(r.s.facts).filter((f) => f.p === 'situation').map((f) => f.s), ['npc.dole']);
+    assert.equal(r.s.entities['npc.dole'].known_name, 'Dole');
     // (3) until .280: the return itself is enter, by her call name ("Dole" was made a second person, not present)
-    r = await turn(await world([away]), 'Dole came back in from the road.', [{ seq: 1, type: 'enter', who: 'Dole' }]);
+    // Arch-P3/4 (§13.5, §13.7.2): input only – the old enter by her call name → its person line (assertions unchanged)
+    // ADAPTED MOCK (Arch-P3/4): tools/extract_adapter.mjs writes enter.who as the person line's id; a call name is the line's
+    // name in the line contract (enter is a person line here:true), derived from the original enter
+    const backByName = (old) => JSON.stringify({ type: 'person', name: old.who, here: true });
+    r = await turn(await world([away]), 'Dole came back in from the road.', backByName({ seq: 1, type: 'enter', who: 'Dole' }));
     assert.deepEqual(r.fresh, []);
     assert.deepEqual(r.present, ['npc.dole']);
     // (4) until .280: a mention of her while she is elsewhere is her, never a remote second person
     r = await turn(await world([away]), 'He remembered Dole was away at the mill.', [P('Dole', { present: false })], { text: '*I think of the herbalist.*' });
     assert.deepEqual(r.fresh, []);
     // (5) her full name, elsewhere: refused as before
+    // Arch-P3/4 (§13.5, §13.8): refused npc_continuity → her full name, here, brings her back (no duplicate, no refusal)
     r = await turn(await world([away]), 'Dole Merrow walked over.', [P('Dole Merrow')]);
-    assert.deepEqual([r.fresh, r.present, r.refused], [[], [], ['person.new:npc_continuity']]);
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
 });
 
 test('PERSON_AUFLOESUNG (ENT-323, ENT-333): a name of several makes no one, a question instead of a third person; of several the one here', async () => {
     const two = [['npc.dole', 'Dole Merrow', { at: null }], ['npc.dole_brand', 'Dole Brand', { at: null }]];
+    // Arch-P3/4 (§13.5, §13.8): (1)-(3) a question (npc_identity refusal), no one made → no question any more: the line binds
+    // none of them (no arbitrary choice) and is a new person of its own, nothing refused
     // (1) until .280: two Doles he has met, neither here: no one is made, no one enters
     let r = await turn(await world(two), 'Dole walked over.', [P('Dole')]);
-    assert.deepEqual([r.fresh, r.present, r.refused], [[], [], ['person.new:npc_identity']]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, r.fresh, []]);
     // (2) until .280: the same for a mention elsewhere
     r = await turn(await world(two), 'He remembered Dole.', [P('Dole', { present: false })], { text: '*I think.*' });
-    assert.deepEqual([r.fresh, r.refused], [[], ['person.new:npc_identity']]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, [], []]);
     // (3) until .280: two people of the same whole name, neither here: no one is picked by order (the first entered)
     r = await turn(await world([['npc.tam', 'Tam', { at: null }], ['npc.tam_2', 'Tam', { at: null }]]), 'Tam walked over.', [P('Tam')]);
-    assert.deepEqual([r.fresh, r.present, r.refused], [[], [], ['person.new:npc_identity']]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, r.fresh, []]);
     // (4) of two, the one here is meant (as the engine reads a name of the present)
     r = await turn(await world([['npc.dole', 'Dole Merrow', { present: true }], ['npc.dole_brand', 'Dole Brand', { at: null }]]), 'Dole nodded.', [P('Dole')]);
     assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
 });
 
 test('PERSON_AUFLOESUNG (ENT-323): distinct_from keeps the legitimate namesake, also beside the known person and by the whole name', async () => {
+    // Arch-P3/4 (§13.5, §13.7.2): distinct_from is no field of the person line any more (the converted lines drop it), so
+    // (1)-(4) a new namesake beside the known person → the name means the known person he has met (identity by name): no
+    // newcomer, the known one is here, his name supplemented at most, never replaced
     // (1) a newcomer called by the known person's first name whom the report distinguishes: a new person
     let r = await turn(await world([['npc.dole', 'Dole Merrow', { at: null }]]), 'A girl called Dole, not the herbalist, walked over.', [P('Dole', { distinct_from: 'npc.dole' })]);
-    assert.equal(r.fresh.length, 1);
-    assert.deepEqual(r.present, r.fresh);
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
     // (2) until .280: the same while Dole Merrow is here: bound to her, no newcomer
     r = await turn(await world([['npc.dole', 'Dole Merrow', { present: true }]]), 'A girl called Dole, not the herbalist, walked over.', [P('Dole', { distinct_from: 'npc.dole' })]);
-    assert.equal(r.fresh.length, 1);
-    assert.deepEqual(r.present.sort(), ['npc.dole', r.fresh[0]].sort());
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
     // (3) until .280: another person of the very same name: refused as the known one's return
     r = await turn(await world([['npc.dole', 'Dole Merrow', { at: null }]]), 'Another Dole Merrow, a cousin, walked over.', [P('Dole Merrow', { distinct_from: 'npc.dole' })]);
-    assert.equal(r.fresh.length, 1);
-    assert.equal(r.s.entities[r.fresh[0]].name, 'Dole Merrow');
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
+    assert.equal(r.s.entities['npc.dole'].name, 'Dole Merrow');
     // (4) until .280: a fuller name distinguished from the known Brast here: bound to him by the name
     r = await turn(await world([['npc.brast', 'Brast', { present: true }]]), 'Another man, Brast Wenlock, introduced himself.', [P('Brast Wenlock', { distinct_from: 'npc.brast' })]);
-    assert.equal(r.fresh.length, 1);
-    assert.equal(r.s.entities['npc.brast'].name, 'Brast');
-    assert.ok(r.present.includes('npc.brast') && r.present.includes(r.fresh[0]));
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.brast'], []]);
+    assert.match(r.s.entities['npc.brast'].name, /^Brast\b/);
 });
 
 test('PERSON_AUFLOESUNG (Kanon §2, ENT-323, Fachplan F §3.5): the resolution is identity only: no name knowledge, never a person he has not met', async () => {
@@ -125,7 +136,11 @@ test('PERSON_AUFLOESUNG (Kanon §2, ENT-323, Fachplan F §3.5): the resolution i
     assert.equal(r.s.entities['npc.embla'].known_name, '');
     assert.equal(r.s.entities['npc.embla'].name, 'Embla Ivers');
     // (2) until .280: enter by that name from elsewhere: her, still no name of hers learned
-    r = await turn(await world([['npc.embla', 'Embla Ivers', { known: '', at: null }]]), 'The herb woman came back in.', [{ seq: 1, type: 'enter', who: 'Embla' }]);
+    // Arch-P3/4 (§13.5, §13.7.2): input only – the old enter by her name → its person line (assertions unchanged)
+    // ADAPTED MOCK (Arch-P3/4): tools/extract_adapter.mjs writes enter.who as the line's id; a name is the line's name in the
+    // line contract, derived from the original enter
+    const old = { seq: 1, type: 'enter', who: 'Embla' };
+    r = await turn(await world([['npc.embla', 'Embla Ivers', { known: '', at: null }]]), 'The herb woman came back in.', JSON.stringify({ type: 'person', name: old.who, here: true }));
     assert.deepEqual([r.fresh, r.present, r.s.entities['npc.embla'].known_name], [[], ['npc.embla'], '']);
     // (3) the call name he knows stays the name he knows (never her full name from the resolution)
     r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole' }]]), 'Dole walked over.', [P('Dole')]);
@@ -150,12 +165,16 @@ test('OBJEKTIDENTITAET_STAPEL (U5, Fachplan F §3.4 2., ENT-333): a second thing
     // (3) the key lying here is the one he takes: a new report of it is refused, it stays where it lies (no copy)
     g = await world([], [['obj.key', 'room key', 'here']]);
     let r = await turn(g, 'Alaric picks up the room key.', [OBJ('room key', 'pc')], { text: '*I take the room key from the anvil.*', commands: [TAKE('room key')], ...took });
-    assert.deepEqual(r.refused, ['object.new:object_identity']);
+    // Arch-P3/4 (§13.7.3, §13.2.1 rule 4): refused object_identity → open_p_identity: a new thing in his hands that the
+    // engine cannot tell from the one here leaves that booking open (no copy)
+    assert.deepEqual(r.refused, ['object.new:open_p_identity']);
     assert.deepEqual(named(g.state(), 'room key').map((o) => o.id), ['obj.key']);
     // (4) until .280: the lantern hanging here reported again as new is that lantern, never a second one
     g = await world([], [['obj.lantern', 'lantern', 'here']]);
     r = await turn(g, 'A lantern hangs by the door.', [OBJ('lantern', 'here')], { text: '*I look around.*' });
-    assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [['object.new:object_identity'], 1]);
+    // Arch-P3/4 (§13.7.3, §13.8): refused object_identity → nothing refused: the report of the lantern here is that lantern
+    // (identity), still one
+    assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [[], 1]);
     // (5) until .280: what Wren holds, reported again as new and handed over, is her satchel itself (a copy was handed
     // over and she kept hers)
     g = await world([['npc.wren', 'Wren', { present: true }]], [['obj.satchel', 'leather satchel', 'npc.wren']]);
@@ -166,7 +185,8 @@ test('OBJEKTIDENTITAET_STAPEL (U5, Fachplan F §3.4 2., ENT-333): a second thing
     // (a feature) sets one apart
     g = await world([], [['obj.lantern', 'lantern', 'here']]);
     r = await turn(g, 'A second lantern stands on the shelf.', [OBJ('lantern', 'here', { in: 'shelf' })], { text: '*I look around.*' });
-    assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [['object.new:object_identity'], 1]);
+    // Arch-P3/4 (§13.7.3, §13.8): refused object_identity → nothing refused, still one lantern (the one here)
+    assert.deepEqual([r.refused, named(g.state(), 'lantern').length], [[], 1]);
     g = await world([], [['obj.lantern', 'lantern', 'here']]);
     inject(g, [{ t: 'feature.set', d: { feature: { id: 'feat.cabinet', name: 'iron wall cabinet', at: g.state().scene.at, kind: 'obstacle', status: 'cleared', hidden: false } } }]);
     r = await turn(g, 'A second lantern stands in the iron wall cabinet.', [OBJ('lantern', 'here', { in: 'iron wall cabinet' })], { text: '*I look around.*' });
@@ -177,5 +197,6 @@ test('OBJEKTIDENTITAET_STAPEL (U5, Fachplan F §3.4 2., ENT-333): a second thing
     // (7) his own key reported again as new under a TAKE of something else stays one key
     g = await world([], [['obj.key', 'room key', 'pc']]);
     r = await turn(g, 'Alaric takes the apple; his room key jingles.', [OBJ('room key', 'pc')], { text: '*I take the apple.*', commands: [TAKE('apple')], ...took });
-    assert.deepEqual([r.refused, named(g.state(), 'room key').length], [['object.new:object_identity'], 1]);
+    // Arch-P3/4 (§13.7.3, §13.2.1 rule 4): refused object_identity → open_p_identity (the booking stays open), still one key
+    assert.deepEqual([r.refused, named(g.state(), 'room key').length], [['object.new:open_p_identity'], 1]);
 });

@@ -495,7 +495,7 @@ try {
         const saved=await driver.verifySaved(await driver.chat());
         const noBooking=await page.evaluate(()=>{const c=SillyTavern.getContext(),u=c.chat.findLast(m=>m.is_user);return !u.is_system && u.extra.avereth.events.length===0 && u.extra.avereth.continuation?.kind==='planner_not_executed';});
         await send('FAILSOFT_WORLD I wait quietly.');
-        const world=await page.evaluate(()=>{const c=SillyTavern.getContext(),m=c.chat.findLast(m=>!m.is_user&&!m.is_system);return m.extra.avereth.extraction.status==='failed' && m.extra.avereth.continuation?.kind==='world_not_applied';});
+        const world=await page.evaluate(()=>{const c=SillyTavern.getContext(),m=c.chat.findLast(m=>!m.is_user&&!m.is_system);return m.extra.avereth.extraction.status==='failed' && m.extra.avereth.extraction.incomplete===true && !m.extra.avereth.continuation;});
         // ST's real save API resolves even for this injected HTTP 500. The
         // fixture is a System note only; no Engine event or game value changes.
         injectingSaveFailure=true;

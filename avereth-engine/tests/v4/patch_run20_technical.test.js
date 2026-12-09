@@ -6,7 +6,7 @@ import { loadProductContent, loadContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 import { validateState } from '../../src/validate.js';
-import { parseExtraction, extractorRequest } from '../../src/v4/extract.js';
+import { parseExtraction, extractorRequest } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { runExtraction, processReplyAny } from '../../src/v4/runtime.js';
 import { Chat4 } from './harness.js';
 import { rec } from '../../src/host.js';
@@ -41,11 +41,13 @@ test('Run20 original five-delta response keeps the thread in the ordered scene b
  const fixed=structuredClone(f.answer726);fixed.deltas[1].scene=q.startScene;
  assert.equal(parseExtraction(JSON.stringify(fixed),q.vocab,q.ids,q.expectedKeys,q).valid,true);
 });
-test('Run20 schema error followed by repair timeout retries once, then stops after three calls, with typed failure and no world commit',async()=>{
+// Arch-Paket 4 (§13.7.4): adapted expectation – the timeout hits the one emergency retry, and the read stops after two calls
+// with a typed failure; no extractor delta is committed, only the turn's standard results (failed + incomplete)
+test('Run20 schema error followed by an emergency-retry timeout stops after two calls, with typed failure and no extractor delta',async()=>{
  const legacy=await loadContent(),g=new Chat4(legacy);await g.player('Mage');await g.player('Flame Lance and Arcane Ward');await g.player('I walk to the Guild hall.', [{seq:1,type:'go',to:{new:'Guild hall'},quote:'I walk to the Guild hall.'}]);
  const id=g.chat.push({mes:'The innkeeper nods.',is_user:false,is_system:false,extra:{}})-1;processReplyAny(g.chat,id,legacy);
  let calls=0;await runExtraction(g.chat,id,legacy,async()=>{if(++calls===1)return 'invalid JSON';throw Object.assign(new Error('LLM request timed out after 120000 ms'),{code:'LLM_TIMEOUT'});});
- const r=rec(g.chat[id]);assert.equal(calls,3);assert.equal(r.extraction.status,'failed');assert.equal(r.extraction.llm[1].error_kind,'timeout');assert.equal(r.extraction.llm[2].error_kind,'timeout');assert.equal(r.events.some(e=>e.t==='extract.applied'),false);
+ const r=rec(g.chat[id]);assert.equal(calls,2);assert.equal(r.extraction.status,'failed');assert.equal(r.extraction.incomplete,true);assert.equal(r.extraction.llm[1].purpose,'extract_emergency');assert.equal(r.extraction.llm[1].error_kind,'timeout');assert.equal(r.events.some(e=>e.t==='extract.applied'),false);
 });
 test('Run20 T252 corrected annotation permits arrival but still refuses the invented fourth kill',()=>{
  const a=structuredClone(f.answer726);a.deltas[1].scene=f.extraction.startScene;

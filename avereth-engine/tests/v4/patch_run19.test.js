@@ -10,7 +10,7 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, withContentSkills, parsePlan } from '../../src/v4/planner.js';
 import { acceptanceWhy } from '../../src/v4/trade.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { hallOf } from '../../src/v4/domain.js';
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run19.json', import.meta.url)));
@@ -73,20 +73,32 @@ test('Run19 T20 original Guild branch resolves to existing Hall without parallel
  const x=f.cases[20],s=before(x.i+1);const r=applyWorld(s,content,x.answer,{msg:x.i+1,prose:x.prose});assert.equal(r.state.scene.at,'loc.asterhall.guild_hall');assert.equal(r.events.some(e=>e.t==='place.created'&&/guild_branch/.test(e.d.place.id)),false);
  assert.deepEqual(fold(r.events,s),r.state);
 });
-test('Run19 Hall aliases preserve real interiors; an unstaffed new hall has no branch status',()=>{
+test('Run19 Hall aliases preserve real interiors; an unstaffed new hall has no branch status',async()=>{
  const s=before(39);s.scene.at='loc.asterhall';
  for(const name of ['Guild branch','Guild reception','Guild counter','Asterhall Guild branch']){
   const r=applyWorld(s,content,{scene:'here',expected:{},deltas:[{seq:1,type:'arrive',at:{new:{name,kind:'site',parent:'loc.asterhall'}},forced_by:null,with:null}]},{msg:200});
   assert.equal(r.events.some(e=>e.t==='place.created'&&e.d.place.name===name),false,name);
  }
  assert.equal(hallOf(s,'loc.asterhall.guild_hall'),'loc.asterhall.guild_hall');assert.equal(hallOf(s,'loc.asterhall'),null);
- const x=f.cases[75],r=applyWorld(before(x.i+1),content,x.answer,{msg:x.i+1,prose:x.prose});assert.equal(r.events.some(e=>e.t==='coin.changed'&&e.d.delta===90),false);assert.equal(hallOf(r.state,r.state.scene.at),null);
+ // Arch-P3/4 (§13.4.2, §13.4.3): the record of message 149 resolved his GO to Asterhall's hall with the turn-in conditional
+ // on arrival (gone: coupled steps book at the command); replayed under the default arrival it moves him there and pays.
+ // ADAPTED MOCK (Arch-P3/4): the recorded plan of case 75 (kept) is resolved anew by the engine: the GO is the search for
+ // a new place of Marrowbridge, the turn-in is refused at the command ("not at a Guild hall") instead of left open
+ const x=f.cases[75],chat=Array.from({length:x.i+1},()=>({mes:'',extra:{},is_user:false}));
+ for(const q of f.records)if(q.i<x.i)setRec(chat[q.i],{events:structuredClone(q.events)});
+ chat[x.i]={mes:x.input,is_user:true,extra:{}};
+ await prepareGenerationAsync(chat,content,{settings:{planner:true},llm:async()=>JSON.stringify(x.plans[0])});
+ assert.deepEqual(rec(chat[x.i]).events.filter(e=>e.t==='cmd.resolved').map(e=>[e.d.type,e.d.status,e.d.reason]),[['go','resolved','place not known yet'],['quest.turn_in','refused','not at a Guild hall']]);
+ assert.ok(!rec(chat[x.i]).events.some(e=>e.t==='coin.changed'));
+ const r=applyWorld(foldChat(chat).state,content,x.answer,{msg:x.i+1,prose:x.prose});assert.equal(r.events.some(e=>e.t==='coin.changed'&&e.d.delta===90),false);assert.equal(hallOf(r.state,r.state.scene.at),null);
  // .190 (A2, scope is no destination): his step goes to Asterhall's hall; a "Marrowbridge Guild hall" told as reached is
  // not where it goes – until .285 he stayed in Marrowbridge, no such hall made. .286 (open movement authority): the building
  // the story has him enter ("I enter the Marrowbridge Guild hall") stands as a place of Marrowbridge, never a Guild branch
  // (no branch status above, no payout): the canon of the Guild is the engine's, the place only the story's
  assert.equal(r.state.places[r.state.scene.at].name,'Marrowbridge Guild hall');assert.equal(r.state.places[r.state.scene.at].parent,'loc.marrowbridge');
- assert.equal(hallOf(r.state,r.state.scene.at),null);assert.ok(r.cOpen?.length);
+ // Arch-P3/4: the turn-in left open (cOpen) → refused at the command: the contract stays active, nothing paid
+ assert.equal(hallOf(r.state,r.state.scene.at),null);assert.equal(r.state.quests['quest.cull_the_bog_striders_at_the_reed_flats_eel_weirs'].status,'active');
+ assert.equal(r.state.entities.pc.sheet.gold,foldChat(chat).state.entities.pc.sheet.gold);
 });
 
 test('Run19 pure trade conflict survives malformed repair as a side-effect-free clarification',async()=>{

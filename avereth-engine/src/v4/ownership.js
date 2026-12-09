@@ -226,8 +226,14 @@ export const DELTA_WRITES = {
     time: { writes: ['time'] },
     // Arch-P3 (§13.4.1): the report's halt is read before the deltas (World books the way on the way there); it writes nothing
     halt: { writes: [] },
+    // Arch-P4 (§13.5): a person line becomes its steps at its line (world.js personSteps): a new person (person.new), a
+    // name (person.named), an entry or a going (enter, leave), and the rest it says of a known person (person: work, weapon,
+    // home by home_change)
     'person.new': { writes: ['entities', 'scene', 'facts', 'places', 'knowledge'], gates: { skills: 'npc.signature' } },
     'person.named': { writes: ['entities'] },
+    person: { writes: ['entities', 'facts', 'places'] },
+    // Arch-P4 (K0 found_dead): someone shown dead – their status from the narration (never a kill of his: guild.js)
+    dead: { writes: ['entities', 'facts', 'scene'] },
     // Patch 8: a creature of the encounter the engine placed ahead is that slot's individual (dungeons)
     'creature.new': { writes: ['entities', 'scene', 'facts'], gates: { combat: 'envelope.fight', dungeons: 'dungeon.slot' } },
     enter: { writes: ['scene', 'entities', 'knowledge'] },

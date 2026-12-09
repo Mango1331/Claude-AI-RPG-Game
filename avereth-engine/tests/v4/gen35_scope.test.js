@@ -9,7 +9,7 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { replayRun } from './replay_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { currentFacts, truth, factLive, knowledgeOf } from '../../src/knowledge.js';
 
 const content = await loadContent();

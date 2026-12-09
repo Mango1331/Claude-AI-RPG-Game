@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { openConditionNear } from '../../src/v4/finance_evidence.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';

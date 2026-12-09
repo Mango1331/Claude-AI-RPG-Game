@@ -1,6 +1,6 @@
 // Read-only identity of a reported place. The World handler alone creates nodes.
 import { normText } from '../util.js';
-import { PLACE_PARENTS, guildDestination, settlementOf, lineage } from './domain.js';
+import { PLACE_PARENTS, guildDestination, settlementOf, lineage, SERVICE_ROLE } from './domain.js';
 import { dungeonOf, trueDungeonOf, roomByName } from './dungeon.js';
 import { knownByName } from './known.js';
 import { entranceOf } from './living.js';
@@ -61,6 +61,16 @@ const scaffold = (s, id) => SCAFFOLD.has(s.places[id]?.kind);
 export function holderOf(s, id) {
     for (let i = 0; i < 16 && id && s.places[id]?.kind === 'interior' && s.places[id].parent && !scaffold(s, s.places[id].parent); i++) id = s.places[id].parent;
     return id;
+}
+/**
+ * Arch-Paket 2 (§13.5): the home of a new person of a place-bound role (SERVICE_ROLE) met at this place: the persistent place
+ * or the settlement (holderOf); none in a Dungeon, out in an area or on the road. Shared by World (person.new) and the
+ * restoration of an unlisted person (unlisted.js, Arch-Paket 4 §13.6); it serves identity and context, never presence.
+ */
+export function placeBoundHome(s, role, at) {
+    if (!SERVICE_ROLE.test(String(role || '')) || !at || !s.places[at]) return null;
+    const h = holderOf(s, at);
+    return s.places[h] && !trueDungeonOf(s, h) && ['settlement', 'district', 'site', 'interior'].includes(s.places[h].kind) && !s.places[h].population ? h : null;
 }
 /** A new inside the planner path reports in a persistent place outside a Dungeon: no place of its own (holderOf). */
 export const narratedInside = (s, kind, parent, c) => !!c && kind === 'interior' && !!s.places[parent] && !scaffold(s, parent) && !dungeonOf(s, parent);

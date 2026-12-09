@@ -15,7 +15,7 @@ import { validateState } from '../../src/validate.js';
 import { pathNames } from '../../src/v4/domain.js';
 import { checkProof } from '../../src/v4/guild.js';
 import { questXp } from '../../src/progression.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { V4_OUTPUT_LINE } from '../../src/context.js';
 import { formatClock } from '../../src/util.js';
 
@@ -136,7 +136,10 @@ const R = (id) => run.find((x) => x.id === id);
 // of t3 has the Weasel Sign "already taken" (seq 3), which is refused (board_first_display)
 // Build .142: the inn's wash ("another copper", no amount of its own) and stew ("stew's two", no coin in its sentence) are
 // prices the reply's words do not carry (finance consolidation §3.1/§3.2): not recorded, the narrator is told (seq 5)
-const EXPECTED_REFUSALS = { t2: [{ seq: 1, type: 'fact', rule: 'guild_canon' }], t3: [{ seq: 3, type: 'listing.gone', rule: 'board_first_display' }], t8: [{ seq: 5, type: 'offer', rule: 'offer' }] };
+// Arch-P3/4 (§13.7.1): t8 seq 5 → 6: a refusal names the line of the JSON Lines answer the gold converts to (the old arrive
+// into the new Marsh Bell under the new lane is two place lines, so the inn's offer is line 6); the same offer, same rule
+// (ADAPTED MOCK, tools/extract_adapter.mjs)
+const EXPECTED_REFUSALS = { t2: [{ seq: 1, type: 'fact', rule: 'guild_canon' }], t3: [{ seq: 3, type: 'listing.gone', rule: 'board_first_display' }], t8: [{ seq: 6, type: 'offer', rule: 'offer' }] };
 
 /**
  * The gold of a turn under the rules the engine has now; the gold file itself stays as recorded. Intended changes since
@@ -316,8 +319,18 @@ test('X5: an answer without an expected key is incomplete, not invalid; the repa
     assert.deepEqual(p.missing, ['2']);
     const g = await newGame();
     const r = await play(g, { stopAt: 't7', override: { t7: { answer: toProduct(gold.variants.reply18_missing_expected) } } });
-    assert.equal(g.calls.filter((c) => c.purpose === 'extract_repair').length >= 1, true, 'the repair asked again');
-    // the arrive delta itself is there: the hall is reached and the conditional turn-in fires
+    // Arch-P3/4 (§13.7.4, §13.4.1): old → the repair round asks for the missing key again; new → there is no repair round:
+    // an answer with usable lines is applied as it is (one extract call for t7, no emergency retry), the missing key is
+    // recorded as open (incomplete, not invalid) and told to the narrator as not done
+    const t7calls = g.calls.slice(g.calls.map((c) => c.purpose).lastIndexOf('interpret') + 1).map((c) => c.purpose);
+    assert.deepEqual(t7calls, ['extract'], 'no repair round, no emergency retry');
+    const rec = r.at(-1).rep.record;
+    assert.equal(rec.extraction.status, 'applied');
+    assert.deepEqual(rec.extraction.missing, ['2']);
+    assert.ok(rec.corrections.some((c) => /left open what happened to: action 2/.test(c)));
+    // old → the arrive delta takes him to the hall; new → his way to the hall arrives by default (the arrive is no line):
+    // the hall is reached and the conditional turn-in fires (P unchanged: completed)
+    assert.equal(r.at(-1).afterReply.scene.at, 'loc.redmarch.guild_hall');
     assert.equal(excerpt(r.at(-1).afterReply).quests[g.ids.get('quest.herb_run_marshmint')], 'completed');
 });
 

@@ -49,8 +49,7 @@ import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks, placeName } from './domain.js';
-import { trueDungeonOf } from './dungeon.js';
+import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks } from './domain.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
 import { passiveDrafts, offerPassives, deedEvidence } from './passive_growth.js';
@@ -59,10 +58,11 @@ import { classDrafts, offerClass } from './class_growth.js';
 import { developmentFeats } from './feats.js';
 import { classForgeRequest, parseClassForge } from './forge.js';
 import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerRequest, parsePlan, mapPlan, recentText, announcedAbandon, ineffectiveMoves } from './planner.js';
+import { unlistedIntent } from './unlisted.js';
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
 import { skillOf, rulesetOf } from '../content.js';
-import { huntOwed } from './pulse.js';
+import { incompleteOf } from './reply_hints.js';
 
 export const RECORD_V4 = 3;
 // 4.3.0-c.6.6.51 (live 23.10.2026 11:07): the planner's reasoning used up its 900 tokens on a message of three steps, in
@@ -76,18 +76,6 @@ export const LLM = {
     forge: { temperature: 0.6, maxTokens: 1500 },
 };
 export const LATE_CORRECTION = 'The engine could not record what your last reply established (it was not read in time): nothing of it changed the game state. The state above is authoritative.';
-export const FAILED_CORRECTION = 'The engine could not read what your last reply established: nothing of it changed the game state. The state above is authoritative.';
-/**
- * 4.3.0-c.6.6.53 (live 23.10.2026 20:56: the reply that took him into the Mossback Warrens was not read, he stayed before
- * its gate, and the next reply went on inside, with goblins): where he still is after a reply the engine could not read,
- * a Dungeon's root as before its gate.
- */
-export function stillAt(state) {
-    const at = state.scene?.at;
-    if (!at || !state.places?.[at]) return null;
-    const gate = trueDungeonOf(state, at) === at && !!state.dungeons?.[at];
-    return `${state.entities?.pc?.name || 'Alaric'} is still at ${placeName(state, at)}${gate ? ', before its gate: not inside it' : ''}.`;
-}
 // Patch 8.2: the System line under a reply that arrived without story text (no cause is claimed: generateRaw and the
 // narrator's own generation report none)
 export const EMPTY_REPLY_NOTICE = 'NO STORY TEXT — the narrator\'s reply arrived empty, so nothing was read from it. The engine\'s results of this turn stand as shown above. Swipe or regenerate the reply for the story.';
@@ -182,7 +170,7 @@ export function callMeta(purpose, ms, answer = null) {
 async function ask(llm, messages, purpose, overrides = {}) {
     const t0 = Date.now();
     try {
-        const base = purpose.replace(/_(?:repair|recovery)$/, '');
+        const base = purpose.replace(/_(?:repair|recovery|emergency)$/, '');
         const answer = await llm({ messages, purpose, ...(LLM[base] || {}), ...overrides });
         const text = answer && typeof answer === 'object' ? answer.content : answer;
         const call = callMeta(purpose, Date.now() - t0, answer);
@@ -540,17 +528,25 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
 
 async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,boardVariable=true,boardPrior=null}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
+    // Arch-Paket 4 (§13.6): the end of the last reply, as the planner read it (unlisted.js: the guard against invented targets)
+    const lastReply = lastReplyIndex(chat, u);
+    const recent = lastReply >= 0 ? recentText(chat[lastReply].mes) : '';
     if (m.refused) return actionRefused(inputHash,m.panel,{plan,interp});
     if (m.route === 'panel') return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, events: [], command: { panels: [m.panel], llm: null } };
     if (m.route === 'v3') {
         // 4.3.0-c.6.6.5: a fight among the crowd of a settlement's street makes people of it first (the passer-by he
         // names, the people closest to an area attack), in this turn's record; nobody in a crowd is out of reach
         const crowd = typed ? null : crowdIntent(before, content, m.intent, msg.mes);
-        const at = crowd ? clone(before) : before;
-        if (crowd) for (const e of crowd.events) applyEvent(at, e);
+        // Arch-Paket 4 (§13.6): an unlisted target the street's crowd does not supply: restored (present, or created as the
+        // last reply shows it) in this turn's record before the attack, or the System's answer (src/v4/unlisted.js)
+        const found = typed || crowd ? null : unlistedIntent(before, content, m.intent, { recent });
+        if (found?.panel) return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, events: [], command: { panels: [found.panel], llm: null } };
+        const made = crowd || found;
+        const at = made ? clone(before) : before;
+        if (made) for (const e of made.events) applyEvent(at, e);
         let t;
         try {
-            t=playerTurn(at,content,msg.mes,{msg:u,intent:crowd ? crowd.intent : m.intent,c:true});
+            t=playerTurn(at,content,msg.mes,{msg:u,intent:made ? made.intent : m.intent,c:true});
         } catch (error) {
             if (!(error instanceof SurrenderTransferError)) throw error;
             return actionRefused(inputHash,error.message,{plan,interp});
@@ -564,14 +560,14 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
             applyEvent(t.state, recorded);
         }
         const growth = await withGrowth(t, content, llm, previous);
-        return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, ...(ownPhaseRefused ? {own_phase_refused:true} : {}), ...growth, ...(m.intent.kind === 'ambiguous_target' ? {target_question:m.intent.candidates} : {}), events: [...(crowd && t.events.length ? crowd.events : []), ...growth.events], command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
+        return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, ...(ownPhaseRefused ? {own_phase_refused:true} : {}), ...growth, ...(m.intent.kind === 'ambiguous_target' ? {target_question:m.intent.candidates} : {}), events: [...(made && t.events.length ? made.events : []), ...growth.events], command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
     }
     // .281 Etappe 12 Teil B (D1a): the board profile switch (settings.boardVariable, on unless false; the caller's)
     const need = boardFor(before, content, m.commands, { c: true, variable: boardVariable });
     const board = need ? await generateBoard(llm, before, content, need, boardPrior) : null;
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch (settings.hintSlot, on unless false; the caller's)
     const sequence = storySequence(before, content, msg.mes, {
-        invitations:true, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot,
+        invitations:true, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot, recent,
         interp: { travel_frame:plan?.travel_frame, version: PLANNER_VERSION, ms: pl.ms, source: pl.repaired ? 'json_repaired' : 'json', failed: false, error: null },
     });
     const calls = [];
@@ -1175,7 +1171,7 @@ export function restoreStoredReply(chat, id, content, projection) {
     if (before.errors.length) return false;
     const after = recipe.eventCount === null ? before : projection.before(chat, id + 1);
     if (after.errors.length) return false;
-    const reply = {state: after.state, system: recipe.system || r.system, rejected: r.rejected, opened: recipe.opened, failed: recipe.failed, ...(r.end ? {end: r.end} : {})};
+    const reply = {state: after.state, system: recipe.system || r.system, rejected: r.rejected, opened: recipe.opened, failed: recipe.failed, incomplete: incompleteOf(r.extraction), ...(r.end ? {end: r.end} : {})};
     if (recipe.eventCount !== null) reply.events = r.events.slice(0, recipe.eventCount);
     const target = { mes: msg.mes, extra: {} };
     const view = display(target, content, before.state, reply, recipe.mode);
@@ -1297,9 +1293,45 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
 }
 
 /**
- * Read reply id with the extractor: at most three calls and one transport retry, then commit whatever valid
- * persistence we have. A reply that changed meanwhile, or a later turn already resolved, is left alone.
- * @returns {{changed: boolean, applied?: boolean, failed?: string, late?: boolean}}
+ * Arch-Paket 4 (§13.7.4): the usable lines of an extractor answer (the line parser's count, else the deltas and the
+ * answered steps of the answer) and the lines it dropped.
+ */
+export function usableLines(p) {
+    const v = p?.value;
+    if (!v) return 0;
+    if (Number.isInteger(p.usable)) return p.usable;
+    return (Array.isArray(v.deltas) ? v.deltas.length : 0) + Object.keys(v.expected && typeof v.expected === 'object' ? v.expected : {}).length;
+}
+const droppedLines = (p) => (Number.isInteger(p?.dropped) ? p.dropped : (p?.rejected?.length || 0));
+/**
+ * Can an answer be applied? At least one usable line; or a clean empty report (well-formed, nothing dropped: the reply
+ * established nothing, no failure). Without any usable line (empty, unreadable, nothing left of it) it cannot.
+ */
+export function readableAnswer(p, { negotiation = false } = {}) {
+    if (!p?.value) return false;
+    if (negotiation) return !!p.valid;
+    return usableLines(p) > 0 || (p.valid !== false && !droppedLines(p));
+}
+
+/** The emergency contract's request (§13.7.4: person, creature, object, place, halt, dead); the full one where the
+ * extractor offers none. */
+function emergencyMessages(req, reply) {
+    if (req.negotiation) return req.messages;
+    try {
+        return extractorRequest(req.vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply, startScene: req.startScene }, { emergency: true })?.messages || req.messages;
+    } catch {
+        return req.messages;
+    }
+}
+
+/**
+ * Arch-Paket 4 (§13.7.4): read reply id with the extractor – one call with the full contract. An answer with at least one
+ * usable line is applied; the lines it dropped mark the record partial. An answer without any (empty, unreadable, a
+ * transport error) gets exactly ONE emergency retry with the shortened emergency contract, at once (before the next turn is
+ * planned) and under the same guards; failing that too, the engine's standard results of the turn are booked
+ * (applyExtraction without a line) and the turn goes on. No repair round, no further retry, no roll: a reply that changed
+ * meanwhile (swipe, edit), a later turn or a broken fold discards the answer.
+ * @returns {{changed: boolean, applied?: boolean, failed?: string, incomplete?: boolean, late?: boolean}}
  */
 export async function runExtraction(chat, id, content, llm, { hud = 'closed', compactOutput = false, isCurrent = () => true, commit = null, catalogCaps = true } = {}) {
     if (!isCurrent()) return { changed: false, cancelled: true };
@@ -1328,81 +1360,52 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         const blocked = foldBlock(foldChat(chat,id));
         return {changed:false,...(blocked ? {foldBlocked:blocked} : laterTurns(chat,id) ? {late:true} : {})};
     };
-    const vocab = req.vocab;
-    let ms = 0;
-    let parsed = null;
-    let repaired = false;
-    let recovery = null;
-    let error = null;
-
     const calls = [];
-    let candidate = null;
-    let transportFailures = 0;
-    let invalidAnswers = 0;
-    let emptyAnswers = 0;
-    let movementReviewed = false;
-    let messages = req.messages;
-    let purpose = 'extract';
-    let overrides = {};
-    for (let attempt = 0; attempt < 3; attempt++) {
-        if (!current()) return stale();
+    let ms = 0;
+    // one call: {parsed} with a usable answer, else {error, retryable, kind} (kind: what the emergency retry recovers from,
+    // kept as the record's recovery for the runner's observation: transport, empty, invalid)
+    const read = async (messages, purpose) => {
         const outgoing = compactOutput
             ? [{ ...messages[0], content: messages[0].content + '\n' + COMPACT }, ...messages.slice(1)]
             : messages;
-        const response = await ask(llm, outgoing, purpose, overrides);
+        const response = await ask(llm, outgoing, purpose);
         calls.push(response.call);
         ms += response.ms;
-        if (!current()) return stale();
-        if (!response.ok && response.error !== 'no answer') {
-            error = response.error;
-            if (!response.retryable || ++transportFailures > 1) break;
-            recovery = 'transport';
-        } else if (!response.content?.trim()) {
-            emptyAnswers++;
-            error = 'no JSON text in extractor response';
-            recovery = 'empty';
-        } else {
-            const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
-                : parseExtraction(response.content, vocab, req.ids, req.expectedKeys,
-                { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes, previous: parsed?.value });
-            if (p.discardedRoot) response.call.discarded_root = p.discardedRoot;
-            if (emptyAnswers && p.issues?.some(x => req.expectedKeys?.[x.seq] === 'go')) movementReviewed = true;
-            // Arch-P3: a repair that fixes no issue but loses deltas to the schema does not replace the earlier answer (the
-            // removed arrival issue used to break this tie by accident)
-            const lostMore = parsed && (p.issues?.length || 0) === (parsed.issues?.length || 0) && (p.errors?.length || 0) > (parsed.errors?.length || 0);
-            if (p.valid && !lostMore && (!parsed || ((p.issues?.length || 0) <= (parsed.issues?.length || 0)
-                && (p.complete || p.missing.length < parsed.missing.length)))) parsed = p;
-            if (p.valid && p.complete && !p.issues?.length) break;
-            error = [...p.errors, ...(p.issues || []).map(x => x.why)].join('; ').slice(0, 200);
-            candidate = { text: response.content, errors: [...p.errors, ...(p.issues || []).map(x => x.why)] };
-            // Two actual invalid answers exhausted the ordinary schema repair.
-            // An empty/transport answer never discards the last repairable candidate.
-            if (++invalidAnswers >= 2) break;
-        }
-        if (attempt === 2 || (parsed && !req.negotiation && !Object.keys(req.expectedKeys).length)) break;
-        // .127: no repair request on a record that broke while the answer was out
+        if (!response.ok && response.error !== 'no answer') return { error: response.error, retryable: !!response.retryable, kind: 'transport' };
+        // Arch-P4 (§13.7.1): an empty answer is a clean report of nothing when no step asks an answer line and it was not
+        // cut off at the token limit; otherwise it has no usable line (the emergency retry's case)
+        if (!response.content?.trim() && (req.negotiation || Object.keys(req.expectedKeys || {}).length || response.call?.finish === 'length'))
+            return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty' };
+        const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
+            : parseExtraction(response.content, req.vocab, req.ids, req.expectedKeys,
+                { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes });
+        if (p.discardedRoot) response.call.discarded_root = p.discardedRoot;
+        if (readableAnswer(p, { negotiation: !!req.negotiation })) return { parsed: p };
+        return { error: [...(p.errors || []), ...(p.issues || []).map((x) => x.why)].join('; ').slice(0, 200) || 'no usable line', retryable: true, kind: 'invalid', dropped: p.rejected || [] };
+    };
+    if (!current()) return stale();
+    let got = await read(req.messages, 'extract');
+    if (!current()) return stale();
+    let emergency = false, recovery = null;
+    // §13.7.4: no usable line – the one emergency retry (never after a refused or cancelled transport: the host allows no
+    // automatic new request there), on a fold that is still whole
+    if (!got.parsed && got.retryable) {
         const broke = blockedAt();
         if (broke) return { changed: false, foldBlocked: broke };
-        repaired = true;
-        if (candidate) {
-            messages = req.negotiation ? [...req.messages,{role:'assistant',content:candidate.text},{role:'user',content:candidate.errors.join(' ')}]
-                : extractorRequest(vocab, { catalog: req.catalog, actions: req.actions, player: req.player,
-                expectedKeys: req.expectedKeys, reply: chat[id].mes, startScene: req.startScene },
-            { previous: candidate.text, errors: candidate.errors }).messages;
-            purpose = 'extract_repair';
-            overrides = {};
-        } else {
-            messages = emptyAnswers > 1 ? [...req.messages, { role: 'user', content: 'Both previous attempts returned no JSON text. Return one short JSON object now; include required expected keys and only verified deltas. No prose.' }] : emptyAnswers === 1 ? extractorRequest(vocab, { catalog: req.catalog, actions: req.actions, player: req.player, expectedKeys: req.expectedKeys, reply: chat[id].mes, startScene: req.startScene }, { previous: '', errors: ['no JSON text'] }).messages : req.messages;
-            purpose = transportFailures || emptyAnswers > 1 ? 'extract_recovery' : 'extract_repair';
-            overrides = emptyAnswers > 1 ? { maxTokens: 6000 } : {};
-        }
+        emergency = true;
+        recovery = got.kind;
+        const first = got;
+        got = await read(emergencyMessages(req, chat[id].mes), 'extract_emergency');
+        if (!current()) return stale();
+        if (!got.parsed && !got.error) got.error = first.error;
+        if (!got.parsed && !got.dropped?.length && first.dropped?.length) got.dropped = first.dropped;
     }
 
     if (!isCurrent()) return { changed: false, cancelled: true };
     const hard = calls.some(x => x.error && (x.unclassified || ['unknown','remote_unknown','cancelled','aborted'].includes(x.error_kind) || (x.error_kind === 'provider' && (x.provider_retryable === false || (x.provider_retryable !== true && x.status < 500 && ![408,429].includes(x.status))))));
     // Host serialization must call this synchronously after its final save/ownership check.
     // An await between that check and mutation would reopen the native-snapshot race.
-    const apply = () => current() ? applyExtraction(chat, id, content, parsed, { hash: req.hash, ms, repaired, recovery, error, hud, calls, movementReviewed, errorKind:hard ? 'provider' : 'model' }) : stale();
+    const apply = () => current() ? applyExtraction(chat, id, content, got.parsed || null, { hash: req.hash, ms, emergency, recovery, error: got.parsed ? null : got.error, invalid: got.dropped || [], hud, calls, errorKind:hard ? 'provider' : 'model' }) : stale();
     return commit ? commit(apply) : apply();
 }
 
@@ -1413,7 +1416,63 @@ function parseNegotiation(state,content,text,prose) {
     return {valid:!error,complete:!error,missing:[],issues:[],errors:error?[error]:[],value:parsed.value};
 }
 
-export function applyExtraction(chat, id, content, parsed, { hash, ms = null, repaired = false, recovery = null, error = null, hud = 'closed', calls = [], movementReviewed = false, errorKind = 'model' } = {}) {
+/** The steps of the player's message whose answer the reply left open (never a way: it arrives by default, Arch-P3). */
+const leftOpen = (keys) => `Your last reply left open what happened to: ${keys.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`;
+
+/** The world of reply id from an answer: replyTurnV4 with the commands of the player's message (Fachplan §4.9, E1). */
+function replyWorld(chat, id, content, state, answer, { ms = null, repaired = false, invalid = [], moves = null } = {}) {
+    // Fachplan Reise/Ort/Szene §4.9 (E1): the commands of the player's message, for the turn end's goals of the ways the
+    // engine refused before the reply (their goal is the command's, not the resolution's)
+    const player = chat.slice(0, id).findLast((m) => activeMessage(m) && m.is_user);
+    const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
+    return replyTurnV4(state, content, answer, { msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+}
+
+/**
+ * Arch-Paket 4 (§13.7.4 (4)): no usable line, also after the emergency retry. The standard results of the turn stay: the
+ * world application runs with no line (default arrival, PULSE stop, travel floor, the command phase's results, exactly as
+ * for an empty report), the record says failed and incomplete, and the turn goes on (nothing is blocked; the hint offers
+ * "Erneut übernehmen" and the swipe). An offer's reaction (negotiation) has no standard result: the offer stands.
+ */
+function failedExtraction(chat, id, content, state, r, { hash, ms, error, hud, calls, errorKind, emergency, recovery, negotiation, invalid = [] }) {
+    const msg = chat[id];
+    const why = String(error || 'no usable line');
+    // the lines the last answer had and the parser dropped are audited as refused (schema), as in an applied report
+    const dropped = Array.isArray(invalid) ? invalid.length : 0;
+    const extraction = { status: 'failed', incomplete: true, error_kind: errorKind, version: EXTRACTOR_VERSION, ms, repaired: false, ...(emergency ? { emergency: true } : {}), ...(recovery ? { recovery } : {}), ...(dropped ? { dropped } : {}), error: why.slice(0, 200), ...(calls.length ? { llm: calls } : {}) };
+    const narration = r.narration ? { narration: r.narration } : {};
+    const incomplete = { dropped, total: true };
+    let res = null;
+    if (!negotiation) {
+        try {
+            res = replyWorld(chat, id, content, state, { expected: {}, deltas: [] }, { ms, invalid: dropped ? invalid : [] });
+        } catch (err) {
+            // the engine's own error (index.js failed path): nothing of the reply is booked, the turn still goes on
+            if (errorKind !== 'engine') throw err;
+        }
+    }
+    if (!res) {
+        const view = errorKind === 'engine' ? {} : display(msg, content, state, { state, incomplete }, hud);
+        setRec(msg, { v: RECORD_V4, events: extractionFailedEvents(why, ms), text_hash: hash, corrections: [], extraction, ...narration, ...view });
+        return { changed: true, applied: false, failed: why, incomplete: true };
+    }
+    // the summary of an applied report is replaced by the failure (state.last.extract_error: turn.js unreceived)
+    const summary = res.events.findLastIndex((e) => e.t === 'extract.applied');
+    const events = [...res.events.filter((_, i) => i !== summary), ...extractionFailedEvents(why, ms)];
+    const corrections = [...res.corrections];
+    const keys = state.last?.outcome?.expected_keys || {};
+    const open = Object.keys(keys).filter((k) => keys[k] !== 'go');
+    if (open.length) corrections.push(leftOpen(open));
+    const view = display(msg, content, state, { ...res, events, incomplete }, hud);
+    setRec(msg, {
+        v: RECORD_V4, events, text_hash: hash, corrections, extraction, ...narration,
+        rejected: res.rejected.length ? res.rejected : undefined, system: res.system.length ? res.system : undefined,
+        ...(res.end ? { end: res.end } : {}), ...view,
+    });
+    return { changed: true, applied: false, failed: why, incomplete: true };
+}
+
+export function applyExtraction(chat, id, content, parsed, { hash, ms = null, repaired = false, recovery = null, error = null, invalid = [], hud = 'closed', calls = [], errorKind = 'model', emergency = false } = {}) {
     const msg = chat[id];
     const r = rec(msg);
     if (!activeMessage(msg) || !r || r.extraction?.status !== 'pending' || r.text_hash !== hash || hash32(msg.mes) !== hash) return { changed: false };
@@ -1424,28 +1483,19 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const blocked = foldBlock(fold);
     if (blocked) return { changed: false, foldBlocked: blocked };
     const { state } = fold;
-    if (!parsed?.valid) {
-        const events = extractionFailedEvents(error || 'no valid answer', ms);
-        // K1 (GPT-K-02, ported in Arch-Paket 3): a hunt he searched takes its minimum also when the world never received the
-        // reply (pulse.js huntOwed, the applied reply's rule); a search held for an arrival this reply did not apply has no
-        // record and takes none
-        const auth = state.last?.outcome?.auth;
-        const owed = errorKind !== 'engine' && auth?.c && !state.encounter ? huntOwed(state, content, { used: auth.booked_min || 0, cap: auth.timeCap ?? content.rules.time.default_cap_min }) : 0;
-        if (owed > 0) events.unshift({ t: 'time.advanced', d: { minutes: owed, why: 'search' } });
-        const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
-        setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
-        return { changed: true, applied: false, failed: error || 'no valid answer' };
-    }
-    if (state.encounter?.negotiation?.stage==='offered') {
+    const negotiation = state.encounter?.negotiation?.stage === 'offered';
+    const fail = (why) => failedExtraction(chat, id, content, state, r, { hash, ms, error: why, hud, calls, errorKind, emergency, recovery, negotiation, invalid });
+    if (!readableAnswer(parsed, { negotiation })) return fail(error || 'no valid answer');
+    if (negotiation) {
         const reaction=parsed.value;
         const invalid=reactionError(state,content,reaction,msg.mes);
-        if (invalid) return applyExtraction(chat,id,content,null,{hash,ms,repaired,error:invalid,calls,hud});
+        if (invalid) return fail(invalid);
         let res;
         try {
             res=negotiationReaction(state,content,reaction);
         } catch (error) {
             if (!(error instanceof SurrenderTransferError)) throw error;
-            return applyExtraction(chat,id,content,null,{hash,ms,repaired,error:error.message,calls,hud});
+            return fail(error.message);
         }
         const labels=Object.fromEntries(Object.values(state.encounter.combatants).map(c=>[c.id,c.label || c.name]));
         const system=[reaction.choice==='counter'?'COUNTEROFFER — '+reaction.evidence+' ('+describeTerms(reaction.terms)+')':res.outcome.note,
@@ -1453,27 +1503,51 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
         if (res.outcome?.ended) system.push('COMBAT END — '+(res.outcome.ended.reason || (res.outcome.ended.pc_dead?'Alaric defeated':'resolved')));
         const view=display(msg,content,state,{...res,system},hud);
         setRec(msg,{...r,...view,events:[...res.events,{t:'extract.applied',d:{version:EXTRACTOR_VERSION,ms,repaired,deltas:0,rejected:0}}],
-            system,extraction:{status:'applied',version:EXTRACTOR_VERSION,ms,repaired,raw:reaction,llm:calls}});
+            system,extraction:{status:'applied',version:EXTRACTOR_VERSION,ms,repaired,...(emergency ? { emergency: true } : {}),...(recovery ? { recovery } : {}),raw:reaction,llm:calls}});
         return {changed:true,applied:true};
     }
-    // Fachplan Reise/Ort/Szene §4.9 (E1): the commands of the player's message, for the turn end's goals of the ways the
-    // engine refused before the reply (their goal is the command's, not the resolution's)
-    const player = chat.slice(0, id).findLast((m) => activeMessage(m) && m.is_user);
-    const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
-    const res = replyTurnV4(state, content, parsed.value, { msg: id, prose: msg.mes, ms, repaired, invalid:parsed.rejected, planned, moves: parsed.moves || null, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    const res = replyWorld(chat, id, content, state, parsed.value, { ms, repaired, invalid: parsed.rejected, moves: parsed.moves || null });
     const corrections = [...res.corrections];
-    if (movementReviewed && !res.events.some(e=>e.t === 'scene.moved')) corrections.push(`Movement was rechecked after empty extraction; no arrival was confirmed. ${stillAt(state) || ''}`);
-    if (!parsed.complete) corrections.push(`Your last reply left open what happened to: ${parsed.missing.map((k) => `action ${k}`).join(', ')}; the engine treats it as not done.`);
-    const view = display(msg, content, state, res, hud);
+    if (!parsed.complete) corrections.push(leftOpen(parsed.missing));
+    // §13.7.4/§13.7.5: lines the parser dropped (or an answer of the emergency contract) leave the takeover incomplete
+    const dropped = droppedLines(parsed);
+    const partial = dropped > 0 || parsed.valid === false || emergency;
+    const view = display(msg, content, state, { ...res, ...(partial ? { incomplete: { dropped, total: false } } : {}) }, hud);
     setRec(msg, {
         v: RECORD_V4, events: res.events, text_hash: hash, corrections,
-        extraction: { status: 'applied', version: EXTRACTOR_VERSION, ms, repaired, ...(movementReviewed ? { movement_reviewed: true } : {}), ...(recovery ? { recovery } : {}), deltas: (parsed.value.deltas || []).length, missing: parsed.missing.length ? parsed.missing : undefined, raw: parsed.value, ...(calls.length ? { llm: calls } : {}) },
+        extraction: { status: 'applied', version: EXTRACTOR_VERSION, ms, repaired, ...(partial ? { partial: true, dropped } : {}), ...(emergency ? { emergency: true } : {}), ...(recovery ? { recovery } : {}), deltas: (parsed.value.deltas || []).length, missing: parsed.missing?.length ? parsed.missing : undefined, raw: parsed.value, ...(calls.length ? { llm: calls } : {}) },
         ...(r.narration ? { narration: r.narration } : {}),
         rejected: res.rejected.length ? res.rejected : undefined, system: res.system.length ? res.system : undefined,
         // Fachplan Reise/Ort/Szene §4.9 (E1): the turn end, the one source of the player's line, the next WHERE and the history
         ...(res.end ? { end: res.end } : {}), ...view,
     });
-    return { changed: true, applied: true };
+    return { changed: true, applied: true, ...(partial ? { partial: true } : {}) };
+}
+
+/**
+ * Arch-Paket 4 (§13.7.4 (4)): "Erneut übernehmen" – the player asks to read reply id again with the full contract, through
+ * the same guarded path (runExtraction, started by the host). Only an active reply whose takeover was incomplete (partial or
+ * failed), unchanged since, with no later turn and a whole fold. Its record goes back to pending as a whole – no event of
+ * it stays – so the new reading books the turn's standard results once (time, items, gold, arrival never twice) and rolls
+ * nothing. One request per click, never a loop. Books no time of its own.
+ * @returns {boolean} the reply waits for its reading again
+ */
+export function reopenExtraction(chat, id, content, { hud = 'closed' } = {}) {
+    const msg = chat[id], r = rec(msg);
+    if (!msg || !activeMessage(msg) || msg.is_user || msg.is_system || !r || r.system_answer || r.text_hash !== hash32(msg.mes) || laterTurns(chat, id)) return false;
+    if (!incompleteOf(r.extraction)) return false;
+    const fold = foldChat(chat, id);
+    if (foldBlock(fold)) return false;
+    const view = display(msg, content, fold.state, { pending: true, state: fold.state }, hud);
+    setRec(msg, { v: RECORD_V4, events: [], text_hash: r.text_hash, extraction: { status: 'pending', version: EXTRACTOR_VERSION, reread: true }, ...(r.narration ? { narration: r.narration } : {}), corrections: [], ...view });
+    return true;
+}
+
+/** The latest reply whose takeover "Erneut übernehmen" may read again (reopenExtraction), or -1. */
+export function rereadableReply(chat) {
+    const id = lastReplyIndex(chat, chat.length);
+    const r = id >= 0 ? rec(chat[id]) : null;
+    return r && !r.system_answer && incompleteOf(r.extraction) && r.text_hash === hash32(chat[id].mes) && !laterTurns(chat, id) ? id : -1;
 }
 
 /**
@@ -1492,7 +1566,8 @@ export function perfSummary(chat) {
     const llm = (label, part) => {
         if (!part || !Number.isFinite(part.ms)) return null;
         const odd = ends(part.llm);
-        return `${label} ${sec(part.ms)}${part.repaired ? ' (repaired)' : ''}${odd.length ? ` [${odd.join(', ')}]` : ''}`;
+        // Arch-Paket 4 (§13.7.4): an extraction that needed its one emergency retry says so, as a repaired call did
+        return `${label} ${sec(part.ms)}${part.repaired ? ' (repaired)' : part.emergency ? ' (emergency retry)' : ''}${odd.length ? ` [${odd.join(', ')}]` : ''}`;
     };
     const bits = [
         Number.isFinite(r.perf.wait_ms) && r.perf.wait_ms > 0 ? `waited ${sec(r.perf.wait_ms)}` : null,

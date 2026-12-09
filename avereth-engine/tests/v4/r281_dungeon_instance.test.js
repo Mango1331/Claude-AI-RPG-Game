@@ -149,7 +149,8 @@ test('ENT-346 B1: a wandering minion he got away from stays at the place it met 
         const hp = survivors.map((id) => g.state().entities[id].profile.hp);
         // on into the next part: no further encounter while it stands, and the line says where it stands
         await say(g, '*I go on deeper*', GO({ new: 'deeper' }, 'I go on deeper'));
-        assert.match(linesOf(g), /previously met foes of level 1 still stand \(\d+ restless skeletons? at First Burial Gallery\)/, `until .280: where they stand is not told\n${linesOf(g)}`);
+        // Arch-P3/4 (§13.4.1, §13.1 S): "at First Burial Gallery" (the told name) → the engine's section name "part 1 of level 1"
+        assert.match(linesOf(g), /previously met foes of level 1 still stand \(\d+ restless skeletons? at part 1 of level 1\)/, `until .280: where they stand is not told\n${linesOf(g)}`);
         await g.reply('He goes on into a low passage.', { expected: { 1: { arrived: true, at: { new: { name: 'Low passage', kind: 'interior', parent: CATA } }, with: null } }, deltas: [] });
         assert.equal(g.state().scene.at, S2);
         // back to the place it met him: the walk goes to it (until .280 a walk back placed nothing)
@@ -184,6 +185,9 @@ test('ENT-347 B2: the reset expires the survivor of the renewed level: one note,
         await arrive(g, S1, 'He crosses the first gallery quickly.');
         await walk(g, CATA, { text: '*I go out to the chapel*', prose: 'The chapel.' });
         await walk(g, 'loc.alderwatch', { text: '*I go back to Alderwatch*', prose: 'Alderwatch.' });
+        // Arch-P3/4 (§13.8, witnessedOccupants kept): crossing its room brings the survivor back into the scene (the engine's
+        // occupants) and leaving renews its `left` stamp (same room); the history the reset must keep is the one before it
+        const beforeReset = structuredClone(g.state().entities[survivor]);
         days(g, 4);
         const i = g.chat.length;
         await walk(g, CATA, { text: '*I go to the catacombs again*', prose: 'The chapel again.' });
@@ -198,7 +202,9 @@ test('ENT-347 B2: the reset expires the survivor of the renewed level: one note,
         assert.deepEqual(expiry.map((e) => [e.t, Object.keys(e.d.set || {})]), [['entity.updated', ['expired']]], 'one note, nothing else');
         assert.deepEqual([expiry[0].d.set.expired.dungeon, expiry[0].d.set.expired.instance], [CATA, 'l1c1']);
         const e = g.state().entities[survivor];
-        assert.deepEqual([e.status, e.fled, e.surrendered_to, e.looted, e.party_resolution, e.left], [before.status, before.fled, before.surrendered_to, before.looted, before.party_resolution, before.left], 'history stays');
+        // Arch-P3/4 (§13.8): history compared with the survivor as first left (turn 7) → as it stood just before the reset
+        assert.deepEqual([e.status, e.fled, e.surrendered_to, e.looted, e.party_resolution, e.left?.at], [before.status, before.fled, before.surrendered_to, before.looted, before.party_resolution, before.left?.at], 'history stays');
+        assert.deepEqual([e.status, e.fled, e.surrendered_to, e.looted, e.party_resolution, e.left], [beforeReset.status, beforeReset.fled, beforeReset.surrendered_to, beforeReset.looted, beforeReset.party_resolution, beforeReset.left], 'history stays');
         assert.equal(of({ events }, 'xp.changed').length, 0);
         assert.ok(!of({ events }, 'dungeon.cleared').some((c) => c.d.instance === 'l1c1'));
         assert.ok(!of({ events }, 'object.created').some((o) => o.d.object.source?.foe === survivor));

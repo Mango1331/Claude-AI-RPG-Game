@@ -2,20 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { materialise } from '../../src/engine.js';
 import { Dice } from '../../src/rng.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { defeatTally } from '../../src/v4/guild.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractionRequest, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { foldChat, rec } from '../../src/host.js';
 import { hash32 } from '../../src/util.js';
 import { campaign, inject, say } from './patch8_lib.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 import { withAreas } from '../helpers/area_model.js';
 import { populationOf } from '../../src/v4/population.js';
 
@@ -33,6 +34,12 @@ const areaState = (st) => withAreas(copy(st));
 const asPopulation = (answer) => ({ ...answer, deltas: answer.deltas.map((d) => (d.type === 'creature.new' && d.species === 'gray wolf' ? { ...d, species: 'wolf' } : d)) });
 const world = sample => applyWorld(areaState(sample.state), content, contractValue(asPopulation(copy(sample.answer)), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
 const on = (s, events = []) => e => { events.push(copy(e)); applyEvent(s, e); };
+// ADAPTED MOCK (Arch-P3/4): T90's way is a find (go {new: "the north end of the treeline by the low wall"}, to null) and the
+// recorded answer reports where it took him as an arrive at the KNOWN treeline site; tools/extract_adapter.mjs turns an
+// arrive at a known id into no line (it reads it as the default arrival of a way to that id), so the old answer would
+// report no place at all. In the line contract the same report is the place line of that site, alaric_here (§13.4.3);
+// derived here from the original answer, which stays as recorded
+const foundAt = (answer) => ({ ...answer, deltas: answer.deltas.map((d) => (d.type === 'arrive' && typeof d.at === 'string' ? { seq: d.seq, type: 'place.reported', place: d.at, alaric_here: true } : d)) });
 
 for (const sample of f.world) test(`Run21 i${sample.i}: original gray wolves inherit the outdoor habitat despite rooms:true`, () => {
     const r = world(sample);
@@ -98,7 +105,8 @@ test('Run21 T90: the active visited hunt site is a valid shared Planner/Extracto
     const s = copy(f.t90.state), planner = buildCatalog(s, content, { c: true }), extractor = extractorCatalog(s, content, { c: true });
     assert.ok(planner.places.some(p => p.id === site));
     assert.ok(extractor.places.includes(site));
-    const p = parseExtraction(JSON.stringify(f.t90.answer263), content.deltaVocab, { places: extractor.places, quests: extractor.quests, objects: extractor.objects }, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true });
+    // Arch-P3/4 (§13.4.3, §13.7.2): input only – the arrive at the known site → its place line (foundAt, ADAPTED MOCK above)
+    const p = parseExtraction(JSON.stringify(foundAt(f.t90.answer263)), content.deltaVocab, { places: extractor.places, quests: extractor.quests, objects: extractor.objects }, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true });
     assert.equal(p.valid, true, p.errors.join('; '));
     assert.equal(p.complete, true);
     const r = applyWorld(s, content, contractValue(p.value, s, content), { msg: 180, prose: f.t90.prose });
@@ -124,14 +132,24 @@ test('Run21 known target in the catalog does not authorize travel or relax malfo
     const s = copy(f.t90.state), cat = extractorCatalog(s, content, { c: true });
     const opts = { places: cat.places, quests: cat.quests, objects: cat.objects };
     const invalid = copy(f.t90.answer263); invalid.scene = 'loc.invented';
-    assert.equal(parseExtraction(JSON.stringify(invalid), content.deltaVocab, opts, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true }).valid, false);
+    // Arch-P3/4 (§13.7): an invented envelope scene made the answer invalid → there is no envelope and no scene field any
+    // more: the lines read as valid, and the invented id is in none of them
+    const read = parseExtraction(JSON.stringify(invalid), content.deltaVocab, opts, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true });
+    assert.equal(read.valid, true);
+    assert.equal(JSON.stringify(read.value).includes('loc.invented'), false);
     const repair = parseExtraction(JSON.stringify(f.t90.answer264), content.deltaVocab, opts, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true });
     assert.ok(repair.errors.some(e => e.includes('.s: expected string')));
     const before = s.scene.at;
     s.last.outcome.auth = { c: true, gos: [] }; s.last.outcome.expected_keys = {};
     const r = applyWorld(s, content, contractValue({ scene: site, expected: {}, deltas: [{ seq: 1, type: 'arrive', at: site, with: null, forced_by: null }] }, s, content), { msg: 180, prose: f.t90.prose });
     assert.equal(r.state.scene.at, before);
-    assert.ok(r.rejected.some(e => e.rule === 'no_go'));
+    // Arch-P3/4 (§13.4.3, §13.7.2, §13.8): refused no_go → the arrive is no line any more (nothing to refuse); the place line
+    // of the known site with alaric_here, without a way of his, books no move either
+    assert.deepEqual(r.rejected, []);
+    const lines = copy(f.t90.state); lines.last.outcome.auth = { c: true, gos: [] }; lines.last.outcome.expected_keys = {};
+    const told = applyWorld(lines, content, contractValue(foundAt({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at: site, with: null, forced_by: null }] }), lines, content), { msg: 180, prose: f.t90.prose });
+    assert.equal(told.state.scene.at, before);
+    assert.equal(told.events.some(e => e.t === 'scene.moved'), false);
 });
 
 test('Run21 T90 original response applies once through runtime, reload and a new swipe', async () => {
@@ -151,7 +169,9 @@ test('Run21 T90 original response applies once through runtime, reload and a new
     // The new GO barrier does not ask for an outcome for the unperformed search.
     const answer = copy(f.t90.answer263);
     answer.expected = Object.fromEntries(Object.entries(answer.expected).filter(([k]) => req.expectedKeys[k]));
-    const llm = async () => { calls++; return JSON.stringify(answer); };
+    // Arch-P3/4 (§13.7, §13.4.3): input only – the runtime reads JSON Lines (an envelope is one dropped line): the answer as
+    // its lines, the arrive at the known site as its place line (ADAPTED MOCK foundAt above, derived from the original)
+    const llm = async () => { calls++; return toJsonLines(foundAt(answer)); };
     assert.equal((await runExtraction(g.chat, id, content, llm)).applied, true);
     assert.equal(calls, 1, 'the original first response needs no repair');
     assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.applied').length, 1);
@@ -166,7 +186,8 @@ test('Run21 T90 original response applies once through runtime, reload and a new
     reload[id].extra = {};
     assert.equal(foldChat(reload).state.scene.at, f.t90.state.scene.at, 'old swipe arrival is absent');
     processReplyAny(reload, id, content);
-    const other = await runExtraction(reload, id, content, async () => JSON.stringify({ scene: 'here', expected: { 1: { done: false, minutes: 0 }, 2: { arrived: false, at: null, with: null } }, deltas: [] }));
+    // ADAPTED MOCK (Arch-P3/4): the other swipe's old envelope as its JSON Lines (tools/extract_adapter.mjs: arrived false → halt)
+    const other = await runExtraction(reload, id, content, async () => toJsonLines(JSON.stringify({ scene: 'here', expected: { 1: { done: false, minutes: 0 }, 2: { arrived: false, at: null, with: null } }, deltas: [] })));
     assert.equal(other.applied, true);
     assert.equal(foldChat(reload).state.scene.at, f.t90.state.scene.at);
     reload[id].swipe_id = 0; reload[id].mes = f.t90.prose; reload[id].extra = original;

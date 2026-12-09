@@ -1,14 +1,15 @@
-// Patch 10B-4c.1: one bounded retry after an Extractor transport
-// failure or two empty JSON-less replies; never a second world commit.
+// Patch 10B-4c.1, Arch-Paket 4 (§13.7.4): one bounded retry – the emergency retry – after an Extractor answer without any
+// usable line; never a second world commit.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { rec, setRec, laterTurns } from '../../src/host.js';
 import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadContent();
-const VALID = JSON.stringify({ expected: {1:{arrived:false}}, deltas: [] });
+const VALID = toJsonLines(JSON.stringify({ expected: {1:{arrived:false}}, deltas: [] })); // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const EMPTY = { content: ' ', finish_reason: 'length', usage: { completion_tokens: 4000 } };
 
 async function turn() {
@@ -35,14 +36,19 @@ async function scripted(answers) {
     return { g, id, calls, result, record: rec(g.chat[id]) };
 }
 
-test('10B-4c.1: primary transport error gets one fresh recovery and one world commit', async () => {
+// Arch-Paket 4 (§13.7.4, §13.8 "zweite Reparatur, Recovery mit 6.000 Token" removed): adapted expectations – an answer
+// without any usable line (transport error, null, empty, unreadable) gets exactly ONE emergency retry
+// ('extract_emergency', the extractor's own budget), never a repair round or a 6000-token recovery; failing that too, the
+// record is failed + incomplete with the turn's standard results booked, nothing blocked.
+test('10B-4c.1/Arch-P4: primary transport error gets one emergency retry and one world commit', async () => {
     const { record, result, calls, g, id } = await scripted([new Error('signal is aborted'), VALID]);
     assert.equal(result.applied, true);
     assert.equal(record.extraction.status, 'applied');
-    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_recovery']);
+    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_emergency']);
     assert.deepEqual(calls.map(x => x.maxTokens), [4000, 4000]);
-    assert.deepEqual(record.extraction.llm.map(x => x.purpose), ['extract', 'extract_recovery']);
-    assert.equal(record.extraction.repaired, true);
+    assert.deepEqual(record.extraction.llm.map(x => x.purpose), ['extract', 'extract_emergency']);
+    assert.equal(record.extraction.emergency, true);
+    assert.equal(record.extraction.partial, true, 'an answer of the emergency contract leaves the takeover incomplete');
     assert.equal(record.events.filter(e => e.t === 'extract.applied').length, 1);
     assert.equal(g.chat[id].mes, 'The innkeeper nods once.');
 });
@@ -51,52 +57,58 @@ test('10B-4c.1: null first response retries once without inventing world facts',
     const { record, calls } = await scripted([null, VALID]);
     assert.equal(record.extraction.status, 'applied');
     assert.equal(calls.length, 2);
-    assert.equal(record.extraction.raw.deltas.length, 0);
+    // Arch-P4: the recorded arrived:false is the halt line of the converted answer (ADAPTED MOCK), nothing else
+    assert.equal(record.extraction.raw.deltas.filter((d) => d.type !== 'halt').length, 0);
 });
 
-test('10B-4c.1: two transport failures retain normal safe failed status', async () => {
+test('10B-4c.1/Arch-P4: two transport failures book the standard results, failed and incomplete', async () => {
     const { record, result, calls } = await scripted([new Error('abort one'), new Error('abort two'), VALID]);
     assert.equal(calls.length, 2);
     assert.equal(record.extraction.status, 'failed');
+    assert.equal(record.extraction.incomplete, true);
     assert.equal(result.applied, false);
     assert.match(record.extraction.error, /abort two/);
     assert.equal(record.events.some(e => e.t === 'extract.applied'), false);
+    assert.equal(record.events.at(-1).t, 'extract.failed');
+    assert.equal(record.continuation, undefined);
 });
 
-test('10B-4c.1: reasoning-only primary plus valid normal repair stays two calls', async () => {
+test('10B-4c.1/Arch-P4: reasoning-only primary plus a valid emergency answer stays two calls', async () => {
     const { record, calls } = await scripted([EMPTY, VALID]);
     assert.equal(record.extraction.status, 'applied');
-    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_repair']);
+    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_emergency']);
     assert.deepEqual(calls.map(x => x.maxTokens), [4000, 4000]);
 });
 
-test('10B-4c.1: two empty completions get one fresh 6000-token attempt', async () => {
+test('Arch-P4: two empty completions get no 6000-token attempt: two calls, then the standard results', async () => {
     const { record, result, calls } = await scripted([EMPTY, EMPTY, VALID]);
-    assert.equal(result.applied, true);
-    assert.equal(record.extraction.status, 'applied');
-    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_repair', 'extract_recovery']);
-    assert.deepEqual(calls.map(x => x.maxTokens), [4000, 4000, 6000]);
+    assert.equal(result.applied, false);
+    assert.equal(result.incomplete, true);
+    assert.equal(record.extraction.status, 'failed');
+    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_emergency']);
+    assert.deepEqual(calls.map(x => x.maxTokens), [4000, 4000]);
     assert.equal(record.extraction.llm[0].finish, 'length');
     assert.equal(record.extraction.llm[1].finish, 'length');
-    assert.equal(record.events.filter(e => e.t === 'extract.applied').length, 1);
-    assert.equal(calls[2].messages.some(m => m.role === 'assistant'), false);
+    assert.equal(record.events.filter(e => e.t === 'extract.failed').length, 1);
+    assert.equal(calls[1].messages.some(m => m.role === 'assistant'), false, 'the emergency retry repeats no earlier answer');
 });
 
-test('10B-4c.1: three empty completions stop without a fourth call', async () => {
+test('Arch-P4: three empty completions stop after the second call', async () => {
     const { record, result, calls } = await scripted([EMPTY, EMPTY, EMPTY, VALID]);
-    assert.equal(calls.length, 3);
+    assert.equal(calls.length, 2);
     assert.equal(record.extraction.status, 'failed');
     assert.equal(result.applied, false);
     assert.equal(record.events.some(e => e.t === 'extract.applied'), false);
 });
 
-test('10B-4c.1: nonempty invalid JSON uses only old repair and no extra retry', async () => {
+test('Arch-P4: nonempty invalid JSON gets the one emergency retry, no repair round', async () => {
     const { record, calls } = await scripted(['not JSON', 'still not JSON', VALID]);
     assert.equal(record.extraction.status, 'failed');
-    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_repair']);
+    assert.equal(record.extraction.incomplete, true);
+    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_emergency']);
 });
 
-test('10B-4c.1: nonempty invalid JSON repaired normally in two calls', async () => {
+test('Arch-P4: nonempty invalid JSON read by the emergency retry in two calls', async () => {
     const { record, calls } = await scripted(['not JSON', VALID]);
     assert.equal(record.extraction.status, 'applied');
     assert.equal(calls.length, 2);
@@ -149,7 +161,7 @@ test('10B-4c.1: a second extraction attempt on an applied reply makes no request
     assert.deepEqual(rec(g.chat[id]).events, events);
 });
 
-test('10B-4c.1: changed swipe after transport error skips recovery call entirely', async () => {
+test('10B-4c.1/Arch-P4: changed swipe after transport error skips the emergency call entirely', async () => {
     const { g, id } = await turn();
     let n = 0;
     const result = await runExtraction(g.chat, id, content, async () => {
@@ -162,7 +174,7 @@ test('10B-4c.1: changed swipe after transport error skips recovery call entirely
     assert.equal(rec(g.chat[id]).events.length, 0);
 });
 
-test('10B-4c.1: empty primary followed by edit skips even the normal repair', async () => {
+test('10B-4c.1/Arch-P4: empty primary followed by edit skips even the emergency retry', async () => {
     const { g, id } = await turn();
     let n = 0;
     const result = await runExtraction(g.chat, id, content, async () => {
@@ -178,7 +190,7 @@ test('10B-4c.1: empty primary followed by edit skips even the normal repair', as
     assert.equal(rec(g.chat[id]).events.length, 0);
 });
 
-test('10B-4c.1: edit after two empty outputs skips the third 6000-token request', async () => {
+test('10B-4c.1/Arch-P4: an edit during the emergency retry discards its answer', async () => {
     const { g, id } = await turn();
     let n = 0;
     const result = await runExtraction(g.chat, id, content, async () => {

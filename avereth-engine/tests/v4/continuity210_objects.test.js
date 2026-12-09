@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const corpus = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/continuity210_objects.json.gz', import.meta.url))));
@@ -42,8 +42,22 @@ test('C19 and C21 controlled existing-ID moves transfer the same bag; C21 withou
     const returned = structuredClone(turns[2]);
     returned.report.deltas.push({ seq: returned.report.deltas.length + 1, scene: 'loc.halloran_steading.halloran_house',
         type: 'object.move', object: satchel, qty: 1, to: keeper });
-    s = play(s, returned).state;
+    // Arch-P3/4 (§13.4.2): receipt after the arrival books the give to Wren in the house → "I follow them inside and hand
+    // Wren her bag" hangs on the company of a non-party NPC: the give at the destination is not made in advance (refused at
+    // command time: she is not with him there) and stays his own decision for the next turn; the receipt alone moves nothing
+    const back = play(s, returned);
+    s = back.state;
+    assert.equal(back.p.outcome.resolutions.find(r => r.type === 'give').status, 'refused');
+    assert.deepEqual(s.objects[satchel].holder, { entity: 'pc' });
+    // his next turn: he hands Wren her bag; the planner reads her right beside him (unlisted here:true, §13.6) – his give
+    // books the same bag to its owner once (the story only tells it), no new bag
+    const next = { i: returned.i + 2, input: 'I hand Wren her bag.', prose: 'Wren took her bag from him with a nod.',
+        commands: [{ seq: 1, type: 'give', object: satchel, qty: 1, to: keeper, quote: 'I hand Wren her bag', unlisted: { kind: 'person', name: 'Wren', here: true } }],
+        report: { scene: 'here', expected: {}, deltas: [] } };
+    const given = play(s, next);
+    s = given.state;
     assert.deepEqual(s.objects[satchel].holder, { entity: keeper });
+    assert.equal([...given.p.events, ...given.x.events].filter(e => e.t === 'object.moved' && e.d.id === satchel).length, 1);
     assert.deepEqual(newBag(s), []);
 });
 
@@ -106,7 +120,9 @@ test('a failed direct-to-PC CREATE naming local property cannot reappear as a bo
     ]};
     const {state,x}=play(s,turn);
     assert.deepEqual(state.objects,s.objects);
-    assert.deepEqual(x.rejected.map(r=>r.rule),['object_identity']);
+    // Arch-P3/4 (§13.2.1 rule 4, §13.7.3): object_identity refusal → the P line (a thing put into his hands) whose identity
+    // is another's property stays an open booking (open_p_identity, never snapped); still nothing is created or moved
+    assert.deepEqual(x.rejected.map(r=>r.rule),['open_p_identity']);
 });
 
 test('an unrelated local holder cannot suppress a genuinely new apple', () => {
@@ -125,9 +141,18 @@ test('accepted delivery with real GIVE and a matching receipt books the known ke
     assert.deepEqual(noReceipt.state.objects[id].holder,{entity:'pc'});
     turn.report.deltas.push({seq:turn.report.deltas.length+1,type:'object.move',object:id,qty:1,to:'npc.bren'});
     const receipt=play(start,turn);
-    assert.deepEqual(receipt.state.objects[id].holder,{entity:'npc.bren'});
-    assert.equal(receipt.x.events.filter(e=>e.t==='object.moved'&&e.d.id===id).length,1);
-    assert.deepEqual(receipt.state.entities.pc.sheet.gold,noReceipt.state.entities.pc.sheet.gold);
+    // Arch-P3/4 (§13.4.2, §13.4.3, §13.2.1 rule 4): the give waited for the arrival and the receipt booked it → his way to a
+    // stall he does not know yet is found in the story (place alaric_here); a give to a person not known yet there cannot be
+    // booked before the reply (refused at command time) and the receipt alone moves nothing; his own give in the next turn
+    // books the known keg once, only at Bren, gold unchanged
+    assert.equal(receipt.p.outcome.resolutions.find(r=>r.seq===3).status,'refused');
+    assert.deepEqual(receipt.state.objects[id].holder,{entity:'pc'});
+    const next={i:turn.i+2,input:'I set the keg down on the trestle for Bren.',prose:'Bren took the keg and checked its seal.',
+        commands:[{seq:1,type:'give',object:id,qty:1,to:'npc.bren',quote:'I set the keg down on the trestle for Bren'}],report:{scene:'here',expected:{},deltas:[]}};
+    const given=play(receipt.state,next);
+    assert.deepEqual(given.state.objects[id].holder,{entity:'npc.bren'});
+    assert.equal([...receipt.x.events,...given.p.events,...given.x.events].filter(e=>e.t==='object.moved'&&e.d.id===id).length,1);
+    assert.deepEqual(given.state.entities.pc.sheet.gold,noReceipt.state.entities.pc.sheet.gold);
 });
 
 test('an arrival-pending TAKE cannot collect an origin object or an unconfirmed find at the destination', () => {
@@ -147,8 +172,14 @@ test('an arrival-pending TAKE cannot collect an origin object or an unconfirmed 
     const s = result.state;
     assert.notEqual(s.scene.at,start.scene.at);
     assert.deepEqual(s.objects[satchel].holder,{loc:start.scene.at});
-    assert.equal(result.p.outcome.resolutions[1].reason, 'arrival pending');
-    assert.equal(Object.values(s.objects).filter(o=>o.name==='travel blanket' && o.holder.entity==='pc').length,0);
+    // Arch-P3/4 (§13.4.2): TAKE 'arrival pending' and the unconfirmed find refused → a take after his GO is coupled travel:
+    // the arrival is booked at command time and the take there is authorized (the story decides whether he gets it); the
+    // find the story gives him is one new thing, never the origin object (it stays where he left it)
+    assert.equal(result.p.state.scene.at,'loc.halloran_steading');
+    assert.equal(result.p.outcome.resolutions[1].status, 'authorized');
+    const found=Object.values(s.objects).filter(o=>o.name==='travel blanket' && o.holder.entity==='pc');
+    assert.equal(found.length,1);
+    assert.notEqual(found[0].id,satchel);
 });
 
 test('separately sourced hammers are not prebound to a namesake on a person or the local floor', () => {

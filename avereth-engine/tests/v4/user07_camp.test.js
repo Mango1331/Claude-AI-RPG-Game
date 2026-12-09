@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 
 const content = await loadContent();
@@ -141,7 +141,10 @@ test('An unseen or unrelated destination never makes stock at the lookout or the
     // stock from it, and the lookout none either
     assert.equal(r.state.places[r.state.scene.at].name,'unrelated quarry');
     assert.equal(r.state.places[site].camp_stock,undefined);
-    assert.ok(r.cOpen?.some(x=>x.cls==='camp'),JSON.stringify(r.cOpen));
+    // Arch-P3/4 (§13.4.1, §13.8): the open move's diagnosis (cOpen, class camp) → no such diagnosis any more (open-move
+    // bookkeeping removed); the place line where the story has him is where he is, nothing refused for it
+    assert.equal(r.cOpen,undefined);
+    assert.ok(!r.rejected.some(x=>/arrive|place/.test(x.type||'')),JSON.stringify(r.rejected));
     assert.equal(player(location(),'I search the camp for a missing child.').outcome.search_checks.length,1);
     const legacy=location(); legacy.meta.ruleset=1;
     assert.equal(player(legacy,view,[]).outcome.search_checks.length,0);

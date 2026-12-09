@@ -13,6 +13,7 @@ import { announcedAbandon } from '../../src/v4/planner.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { Chat4 } from './harness.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1007.json'), 'utf8'));
@@ -202,9 +203,15 @@ test('c.6.6.4 lodging, Arch-Paket 2: going up to the room he just paid for keeps
     const g = live();
     await say(g, '*i go find the nearest inn*', { type: 'go', to: { new: 'the nearest inn' }, quote: 'i go find the nearest inn' });
     // Build .142 (§3): the keeper's reply now says the price it reports (it once named "prices" and no amount)
-    await g.reply('The Tavern by the Gate has rooms. "A proper room is 15 gold," the keeper says.', { expected: { 1: { arrived: true, at: { new: { name: 'Tavern by the Gate', kind: 'site', parent: 'loc.ashbridge' } }, with: null } }, deltas: [
+    const found = { expected: { 1: { arrived: true, at: { new: { name: 'Tavern by the Gate', kind: 'site', parent: 'loc.ashbridge' } }, with: null } }, deltas: [
         { seq: 1, type: 'person.new', ref: 'keeper', name: null, role: 'tavern keeper', desc: ['broad tavern keeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' },
-        { seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'a proper room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 15, said: '15 gold' }] }] });
+        { seq: 2, type: 'offer', seller: 'keeper', lines: [{ what: 'a proper room for the night', kind: 'service', service: 'lodging', qty: 1, price_gold: 15, said: '15 gold' }] }] };
+    // Arch-P3/4 (§13.4.3, §13.7.1): ADAPTED MOCK: the old answer's arrival at the new inn (expected.at {new}) has no line the
+    // adapter derives in this ruleset-1 campaign; the new contract reports the place he finds with alaric_here. The original
+    // answer above is converted as the harness does (wireAnswer + toJsonLines) and that place line is put before it
+    const foundLines = [JSON.stringify({ type: 'place', ref: 'Tavern by the Gate', name: 'Tavern by the Gate', kind: 'site', parent: 'loc.ashbridge', known: 'here', alaric_here: true }),
+        toJsonLines(g.wireAnswer({ scene: 'here', ...found }))].join('\n');
+    await g.reply('The Tavern by the Gate has rooms. "A proper room is 15 gold," the keeper says.', foundLines);
     const s0 = g.state();
     const tavern = s0.scene.at;
     const offer = Object.values(s0.offers).find((o) => o.status === 'open' && o.at === tavern && o.lines.some((l) => l.service === 'lodging'));
@@ -216,9 +223,12 @@ test('c.6.6.4 lodging, Arch-Paket 2: going up to the room he just paid for keeps
     assert.equal(g.state().lodging?.at, tavern, 'his lodging is a status at the tavern');
     assert.ok(!Object.values(g.state().places).some((p) => p.parent === tavern), 'no room place below the tavern');
     // the next morning, a room elsewhere without a go is still no_go
+    // Arch-P3/4 (§13.4.3, §13.8): old: the arrive was refused (no_go) → new: the place line is accepted as a place he knows
+    // of, but without a move or search of his this turn he is not booked there: he stays at the tavern
     const y = await g.reply('He wanders into the keeper\'s private office.', { expected: {}, deltas: [
         { seq: 1, type: 'arrive', at: { new: { name: 'Keeper\'s office', kind: 'interior', parent: 'loc.ashbridge' } }, with: [], forced_by: null }] });
-    assert.ok((y.record.rejected || []).some((r) => r.rule === 'no_go'), JSON.stringify(y.record));
+    assert.equal(g.state().scene.at, tavern, `not reached without a go: ${JSON.stringify(y.record.rejected)}`);
+    assert.ok(Object.values(g.state().places).some((p) => p.name === 'Keeper\'s office'), 'the office is only a place he knows of');
 });
 
 // ------------------------------------------------------------------------------------------------ 17 the live campaign

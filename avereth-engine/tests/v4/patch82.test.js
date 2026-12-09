@@ -14,6 +14,7 @@ import { Chat4 } from './harness.js';
 import { lastUser } from './patch8_lib.js';
 import { prepare, extractorRequests, pendingChat, variantBody, schedule, judge, measures, summarize, summaryText, rebuiltIdentical, dryRun, CONCISE, VARIANTS } from '../../tools/bench_extract.mjs';
 import { parseServerLog } from '../../tools/run_report.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1021e.json'), 'utf8'));
@@ -78,9 +79,12 @@ test('8.2 telemetry 2: the planner\'s call and the turn\'s local cost are on the
     assert.equal(timeless(lastUser(h).events), timeless(x.events), 'the same turn, the same events, whichever form the answer came in (the planner\'s time aside)');
 });
 
-test('8.2 telemetry 3: the extractor\'s calls, their ends and tokens are on the reply\'s record: an empty answer at the limit, then its short repair', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – the empty answer gets the one emergency retry (extract_emergency), no
+// repair round; the record keeps both calls with their ends and tokens
+test('8.2 telemetry 3: the extractor\'s calls, their ends and tokens are on the reply\'s record: an empty answer at the limit, then its emergency retry', async () => {
     const g = live(36);
-    const answer = JSON.stringify({ expected: {}, deltas: [] });
+    // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+    const answer = toJsonLines({ expected: {}, deltas: [] });
     const answers = [
         { content: '', finish_reason: 'length', usage: usage(8476, 7087, 2500) },
         { content: answer, finish_reason: 'stop', usage: usage(8534, 8468, 967) },
@@ -92,8 +96,10 @@ test('8.2 telemetry 3: the extractor\'s calls, their ends and tokens are on the 
     const x = await runExtraction(g.chat, id, content, g.llm);
     assert.equal(x.applied, true);
     const r = rec(g.chat[id]);
-    assert.equal(r.extraction.repaired, true);
-    assert.deepEqual(r.extraction.llm.map((c) => [c.purpose, c.finish, c.completion]), [['extract', 'length', 2500], ['extract_repair', 'stop', 967]]);
+    assert.equal(r.extraction.repaired, false);
+    assert.equal(r.extraction.emergency, true);
+    assert.equal(r.extraction.recovery, 'empty');
+    assert.deepEqual(r.extraction.llm.map((c) => [c.purpose, c.finish, c.completion]), [['extract', 'length', 2500], ['extract_emergency', 'stop', 967]]);
     assert.deepEqual(r.narration, { ms: 14200 }, 'the narrator\'s time stays with the reply after its extraction');
     // the status line reads the same records
     const line = perfSummary(g.chat);
@@ -109,6 +115,8 @@ test('8.2 telemetry 4: the Board generator\'s calls are kept with its result; a 
     assert.deepEqual(b.calls.map((c) => [c.purpose, c.finish, c.prompt]), [['board', 'stop', 1817], ['board', 'stop', 1817]]);
 });
 
+// Arch-Paket 4 (§13.7.4): adapted expectation – two calls (primary + emergency retry) instead of three, marked as the
+// emergency retry instead of "(repaired)"
 test('8.2 telemetry 5: the status line of a turn played under this build: wait, engine, planner, narrator, extractor with its end at the limit', async () => {
     const g = live(42);
     await turn(g, '*i wait a moment*', [], { waited: 8130 });
@@ -118,7 +126,7 @@ test('8.2 telemetry 5: the status line of a turn played under this build: wait, 
     processReplyAny(g.chat, id, content, { narrationMs: 9000 });
     await runExtraction(g.chat, id, content, g.llm);
     const line = perfSummary(g.chat);
-    assert.match(line, /^waited 8\.1 s · engine \d+\.\d s \(\d+ folds, \d+ ms\) · planner \d+\.\d s · narrator 9\.0 s · extractor \d+\.\d s \(repaired\) \[length, length, length\]$/);
+    assert.match(line, /^waited 8\.1 s · engine \d+\.\d s \(\d+ folds, \d+ ms\) · planner \d+\.\d s · narrator 9\.0 s · extractor \d+\.\d s \(emergency retry\) \[length, length\]$/);
 });
 
 test('8.2 telemetry 6: a planner that fails keeps its calls and the turn\'s cost too; the turn aborts as before', async () => {
@@ -271,11 +279,15 @@ test('8.2 bench 4: the judge sees a world that differs from the live one (an ext
     const items = extractorRequests(parseServerLog(serverLog([22])).pairs, fx.messages, content);
     const raw = rec(fx.messages[22]).extraction.raw;
     const more = { ...raw, deltas: [...raw.deltas, { seq: 99, type: 'fact', s: 'the gate warden', p: 'mood', o: 'bored' }] };
-    const j = judge(items[0], JSON.stringify(more), content, fx.messages);
+    // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+    const j = judge(items[0], toJsonLines(more), content, fx.messages);
     assert.equal(j.valid, true);
-    assert.deepEqual(j.diff.filter((k) => k.startsWith('facts.')).length, 1, j.diff.join(','));
-    const original=judge(items[0],JSON.stringify(raw),content,fx.messages);
-    assert.deepEqual(j.diff.filter(k=>!k.startsWith('facts.')),original.diff);
+    const original=judge(items[0],toJsonLines(raw),content,fx.messages);
+    // Arch-P4 (rewritten, historical difference): the recorded arrival is booked now (place line), so the recorded fact is
+    // stamped after the travel minutes and differs from the live one by its time; the extra fact is the one more difference
+    const facts = (d) => d.filter((k) => k.startsWith('facts.'));
+    assert.deepEqual(facts(j.diff).length, facts(original.diff).length + 1, j.diff.join(','));
+    assert.deepEqual(j.diff.filter(k=>!k.startsWith('facts.')),original.diff.filter(k=>!k.startsWith('facts.')));
     assert.equal(judge(items[0], 'I think the reply establishes', content, fx.messages).valid, false);
     assert.equal(rebuiltIdentical(items[0], content, fx.messages), true);
 });

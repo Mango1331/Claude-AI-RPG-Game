@@ -21,6 +21,7 @@ import { skillOf } from './content.js';
 import { promotion, SLIP_READY, slipId } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
 import { offerCard } from './v4/items.js';
+import { hintPanelLines } from './v4/reply_hints.js';
 
 const sys = (text) => `\`${text}\``;
 // a combatant by its target label (from the board of that step, which outlives the fight), anyone else as the player knows them
@@ -251,7 +252,8 @@ function paymentCardLines(s, content) {
 /**
  * The System block of a reply in a V4 campaign: the commands of the turn (or the V3 resolution of a fight or a check),
  * then what the reply changed once the extractor has read it, what the engine refused, a fight the reply opened.
- * reply: {pending} while the extractor reads, {failed} when it could not, else the world result (src/v4/world.js).
+ * reply: {pending} while the extractor reads, else the world result (src/v4/world.js), with {incomplete} when the takeover
+ * was incomplete (Arch-Paket 4: lines dropped, or none usable and the turn's standard results booked).
  */
 export function worldPanel(state, content, reply = {}) {
     const o = state.last?.outcome;
@@ -292,7 +294,11 @@ export function worldPanel(state, content, reply = {}) {
     else if (o?.kind === 'check' && o.check) lines.push(checkLine(o.check));
     else if (o?.kind === 'note' && o.notice) lines.push(sys(o.notice));
     lines.push(...planLines(o));
+    // a record of before Arch-Paket 4 (a world reading that failed without booking anything)
     if (reply.failed) lines.push(sys(`WORLD NOT RECORDED — ${String(reply.failed).replace(/[<>`]/g, '')}. Nothing of this reply changed the game state; swipe to retry, or go on.`));
+    // Arch-Paket 4 (§13.7.5): the hints under the reply, each with the swipe hint (overreach, an incomplete world takeover
+    // whose standard results stand, a P booking left open; the coupled journey's own line follows with the System lines)
+    for (const line of hintPanelLines(reply)) lines.push(sys(line));
     if (reply.events && reply.state) {
         lines.push(...changeLines(state, reply.state, content, reply.opened ? reply.events.slice(0, reply.opened.from) : reply.events));
         const check = reply.events.find((e) => e.t === 'check.recorded' && e.d.by === 'narrator');

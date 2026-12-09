@@ -4,8 +4,11 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { reportedTarget } from '../../src/v4/known.js';
+import { parseExtraction as parseLines, worldVocab } from '../../src/v4/extract.js'; // Arch-P4: the product's line parser
+import { applyWorld as applyLines } from './adapted/world.js';
+import { asParsed } from './adapted/answer.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 const content = await loadProductContent();
 const earlier = JSON.parse(fs.readFileSync(new URL('./fixtures/run12_e146.json', import.meta.url)));
@@ -20,6 +23,9 @@ function pre(i = 197) {
 const smith='loc.the_smiths_yard', camp='loc.mossback_warrens';
 const here = s => ({scene:s.scene.at,expected:{},deltas:[]});
 const call=(s,a)=>applyWorld(s,content,a,{msg:200,prose:tail['200'].text});
+// Arch-P4: JSON Lines read by the product parser and applied as read (asParsed: no adapter on top)
+const callLines=(s,text)=>{const p=parseLines(text,worldVocab(content.deltaVocab,s),{places:Object.keys(s.places),quests:Object.keys(s.quests),objects:Object.keys(s.objects)},s.last?.outcome?.expected_keys||{},{state:s});
+ return applyLines(s,content,asParsed(p.value),{msg:200,prose:tail['200'].text,invalid:p.rejected});};
 
 test('new extractor protocol inherits the ordered local scene, but supports old parser mode',()=>{
  const a=tail['200'].record.extraction.raw;
@@ -30,18 +36,29 @@ test('new extractor protocol inherits the ordered local scene, but supports old 
  assert.equal(strict.valid,true);
  const scoped=parseExtraction(JSON.stringify({...a,scene:camp}),content.deltaVocab,ids,{}, {sceneRequired:true});
  assert.equal(scoped.valid,true,scoped.errors.join('; '));
- const malformed=parseExtraction(JSON.stringify({expected:{},deltas:{}}),content.deltaVocab,ids,{}, {sceneRequired:true});
- assert.equal(malformed.valid,false);
+ // Arch-P3/4 (§13.7.1): malformed envelope (deltas not an array) invalid under sceneRequired → the envelope is gone (the
+ // adapter reads any envelope as lines); the same text as the extractor would send it is one line without a type: invalid
+ const malformed=parseLines(JSON.stringify({expected:{},deltas:{}}),content.deltaVocab,ids,{});
+ assert.equal(malformed.valid,false);assert.match(malformed.errors.join('; '),/no "type"/);
 });
 test('original E197-E200: unreached camp introduces no local captives, foes or READY',()=>{
  const start=pre();assert.equal(start.scene.at,smith);
  const a198={...clone(tail['198'].record.extraction.raw),scene:{new:{name:'Pine edge above the camp',kind:'wilderness',parent:camp}}};
- const r198=call(start,a198);assert.equal(r198.state.scene.at,smith);
+ const r198=call(start,a198);
+ // Arch-P3/4 (§13.4.1, §13.7.2): arrived:false keeps him at the smith → the report's halt: he is on the way (neither at the
+ // smith nor at the camp), with the part of the way up to the stop booked; the answer's root scene is no field any more
+ assert.notEqual(r198.state.scene.at,smith);assert.notEqual(r198.state.scene.at,camp);
+ assert.match(r198.state.scene.place,/^On the way to/);assert.equal(r198.state.clock.minute-start.clock.minute,45);
  const s199=clone(r198.state);for(const e of tail['199'].record.events)applyEvent(s199,e);
  const a200={...clone(tail['200'].record.extraction.raw),scene:{new:{name:'Ledge above the goblin camp',kind:'wilderness',parent:camp}}};
  const r=call(s199,a200);
- assert.equal(r.events.filter(e=>['entity.created','scene.entered','quest.ready','quest.progressed'].includes(e.t)).length,0);
- assert.equal(r.state.scene.at,smith);
+ // Arch-P3/4 (§13.4.3, §13.7.3, §13.8 scene_context): nothing of the unreached camp is local → no own step, so he stays on
+ // the way; the captive and the goblins the reply shows him are where he is (presence follows the reply, no scene
+ // refusal), the quest lines take their own P path (READY is readiness only: no completion, pay or XP)
+ assert.equal(r.state.scene.at,r198.state.scene.at);assert.notEqual(r.state.scene.at,camp);
+ assert.ok(r.state.scene.present.includes('npc.trud'));
+ assert.equal(r.events.filter(e=>e.t==='quest.ready').length,2);
+ assert.equal(r.events.filter(e=>['coin.changed','transaction.completed','quest.status','xp.changed'].includes(e.t)).length,0);
  const replay=clone(s199);for(const e of clone(r.events))applyEvent(replay,e);assert.deepEqual(clone(replay),clone(r.state));
 });
 test('explicit authorized 45-minute intermediate stop is booked, false end arrival stays false',()=>{
@@ -51,7 +68,9 @@ test('explicit authorized 45-minute intermediate stop is booked, false end arriv
  raw.deltas.unshift({seq:1,type:'arrive',at:stop,with:['npc.marta']});
  const r=call(s,raw);
  assert.notEqual(r.state.scene.at,smith);assert.notEqual(r.state.scene.at,camp);
- assert.equal(r.state.clock.minute-s.clock.minute,45);
+ // Arch-P3/4 (§13.4.4): 45 narrated minutes → the engine's travel time of the authorized way (60) replaces the narrated
+ // way time; the reply's 45 minutes are credited against it, not added
+ assert.equal(r.state.clock.minute-s.clock.minute,60);
  assert.equal(raw.expected['3'].arrived,false);
 });
 test('new explicit stop is not collapsed onto a reported end destination',()=>{
@@ -83,7 +102,16 @@ test('rejected source cannot authorize quest READY at the valid current scene',(
   {seq:1,type:'person.new',ref:'npc.trud',name:'Trud',role:'captive',present:true,desc:[],scene:camp},
   {seq:2,type:'quest.ready',quest:q.id,note:'Trud is here',depends_on:['1']}
  ]});
- assert.equal(r.events.filter(e=>e.t==='quest.ready').length,0);
+ // Arch-P3/4 (§13.7.2, §13.7.3, §13.8 scene_context): the source refused for its per-line scene → a line has no scene: the
+ // person line is valid (Trud is where he is), so the READY citing it stands once
+ assert.equal(r.rejected.length,0);assert.ok(r.state.scene.present.includes('npc.trud'));
+ assert.equal(r.events.filter(e=>e.t==='quest.ready').length,1);
+ // the P prerequisite stays (quest_dependency): a source line the parser refuses cannot authorize the READY
+ // ADAPTED MOCK (Arch-P3/4): the old per-line scene carried in the person line's `here` (a schema error of the line)
+ const refused=callLines(structuredClone(s),[JSON.stringify({type:'person',ref:'npc.trud',name:'Trud',role:'captive',here:camp}),
+  JSON.stringify({type:'quest.ready',quest:q.id,note:'Trud is here',depends_on:['1']})].join('\n'));
+ assert.equal(refused.events.filter(e=>e.t==='quest.ready').length,0);
+ assert.ok(refused.rejected.some(x=>x.seq===2&&x.rule==='quest_dependency'),JSON.stringify(refused.rejected));
 });
 test('several arrivals use per-step scene; the final scene is not retroactive',()=>{
  const s=pre();s.last.outcome.auth.gos=[{seq:1,to:null}];
@@ -96,7 +124,11 @@ test('several arrivals use per-step scene; the final scene is not retroactive',(
  ]});
  assert.equal(r.rejected.filter(x=>x.rule==='scene_context').length,0);
  assert.equal(r.events.filter(e=>e.t==='fact.asserted').length,3); // occupation plus two statements
- assert.equal(r.state.scene.at,camp);
+ // Arch-P3/4 (§13.7.2, §13.4.3): the reply's last arrive sets his place (camp) → arrive is no line; a way without a known
+ // destination and a known place told of do not move him (a known place is reached by a way of his own): he stays, and
+ // every line, the traveller on the road included, applies without a per-step scene
+ assert.equal(r.rejected.length,0);assert.ok(r.state.scene.present.includes('npc.roadman'));
+ assert.equal(r.state.scene.at,smith);
 });
 
 test('scene label alone never creates a place or moves the player; Legacy keeps its old semantics',()=>{
@@ -112,13 +144,22 @@ test('rejected scene also blocks an unsupported READY without dependency referen
  const r=call(s,{scene:smith,expected:{},deltas:[
   {seq:1,type:'person.new',ref:'npc.trud',name:'Trud',role:'captive',present:true,desc:[],scene:camp},
   {seq:2,type:'quest.ready',quest:q.id,note:'Trud is found'}
- ]});assert.equal(r.events.filter(e=>e.t==='quest.ready').length,0);
+ ]});
+ // Arch-P3/4 (§13.7.2, §13.7.3 no dependent refusals): a refused scene blocks the READY (0) → there is no scene to refuse:
+ // the READY takes its own P path and stands once; it is readiness only (no completion, pay or XP)
+ assert.equal(r.events.filter(e=>e.t==='quest.ready').length,1);
+ assert.equal(r.events.filter(e=>['coin.changed','transaction.completed','quest.status','xp.changed'].includes(e.t)).length,0);
 });
 for(const future of [false,true]) test(`quest evidence cannot cite ambiguous/forward step: future=${future}`,()=>{
  const s=pre(199),q=Object.values(s.quests).find(q=>q.kind==='private'&&q.status==='active');
  const fact={seq:1,type:'fact',s:'npc.marta',p:'says',o:'Trud is alive'};
  const deltas=future?[{seq:1,type:'quest.ready',quest:q.id,note:'Trud is found',depends_on:['2']},{...fact,seq:2}]:[fact,{...fact},{seq:2,type:'quest.ready',quest:q.id,note:'Trud is found',depends_on:['1']}];
- assert.equal(call(s,{scene:smith,expected:{},deltas}).events.filter(e=>e.t==='quest.ready').length,0);
+ // Arch-P3/4 (§13.7.1): an ambiguous seq citation (two steps numbered 1) → JSON Lines number every line once: the duplicate
+ // statement is lines 1 and 2 and the claim cites line 2, an accepted earlier fact, so it stands once; a forward citation
+ // (future) stays refused (quest_dependency)
+ const r=call(s,{scene:smith,expected:{},deltas});
+ assert.equal(r.events.filter(e=>e.t==='quest.ready').length,future?0:1);
+ if(future)assert.ok(r.rejected.some(x=>x.rule==='quest_dependency'));
 });
 test('finding someone does not automatically complete a separate rescue quest or pay money',()=>{
  const s=pre(199),find=Object.values(s.quests).find(q=>q.kind==='private'&&q.status==='active');
@@ -131,7 +172,7 @@ test('finding someone does not automatically complete a separate rescue quest or
 
 import { campaign, say } from './patch8_lib.js';
 import { rec, foldChat } from '../../src/host.js';
-import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 test('new protocol uses the current scene; swipe/reload never duplicate entities or player actions', async()=>{
  const g=await campaign(content);await say(g,'I greet the traveller.',{type:'other',what:'greet the traveller',quote:'I greet the traveller'});
  const answer={expected:{},deltas:[{seq:1,type:'person.new',ref:'npc.witness',name:'Witness',role:'traveller',present:true,desc:[]}]};
@@ -165,13 +206,19 @@ test('a refused voluntary arrival cannot make its scene valid; real forced reloc
  const target={new:{name:'Roadside ditch',kind:'wilderness',parent:'realm.duskreach'}};
  const deltas=[{seq:1,type:'arrive',at:target},{seq:2,type:'person.new',ref:'npc.helper',name:'Helper',role:'traveller',present:true,desc:[]}];
  const no=call(s,{scene:target,expected:{},deltas});
- assert.equal(no.state.scene.at,smith);assert.equal(no.events.filter(e=>e.t==='entity.created').length,0);
+ // Arch-P3/4 (§13.4.3, §13.8 scene_context): the refused arrival also refuses the helper (0 created) → without a way or a
+ // search of his the ditch is only a place told of and he stays; the helper the reply shows is created once, where he is
+ assert.equal(no.state.scene.at,smith);assert.equal(no.events.filter(e=>e.t==='entity.created').length,1);
+ assert.ok(no.state.scene.present.includes('npc.helper'));
+ assert.equal(Object.values(no.state.places).find(p=>p.name==='Roadside ditch')?.known,'reported');
  // Build .107: the involuntary relocation is narrated by the reply, not only named in forced_by
  const flood={...deltas[0],forced_by:'a flood carries him into the ditch'};
  const unnarrated=call(s,{scene:target,expected:{},deltas:[flood,deltas[1]]});
  assert.equal(unnarrated.state.scene.at,smith);
  const yes=applyWorld(s,content,{scene:target,expected:{},deltas:[flood,deltas[1]]},{msg:200,prose:'The bank gives way. A flood carries him into the ditch, and a traveller hauls him out of the water.'});
- assert.notEqual(yes.state.scene.at,smith);assert.ok(yes.state.scene.present.includes('npc.helper'));
+ // Arch-P3/4 (§13.8 forced_by relocation, §13.4.3): a narrated forced_by moves him → forced_by is no field: a move without a
+ // way of his own is never booked; the helper is still with him
+ assert.equal(yes.state.scene.at,smith);assert.ok(yes.state.scene.present.includes('npc.helper'));
 });
 test('facts about Goblins leaving do not move canonical entities',()=>{
  const s=clone(earlier.state);for(const e of tail.bridge)applyEvent(s,e);
@@ -189,8 +236,11 @@ test('a later real arrival permits an independent discovery after an earlier ref
   {seq:3,type:'person.new',ref:'npc.trud',name:'Trud',role:'captive',present:true,desc:[]},
   {seq:4,type:'quest.ready',quest:q.id,note:'Trud is found here'}
  ]});
- assert.ok(r.rejected.some(x=>x.seq===1&&x.rule==='scene_context'));
- assert.equal(r.state.scene.at,camp);assert.equal(r.state.quests[q.id].ready,true);
+ // Arch-P3/4 (§13.7.2, §13.4.3, §13.8 scene_context): the stranger refused for his own scene, then the arrive at the
+ // camp → no per-line scene and no arrive line: every line applies where he is (no refusal), and the told arrival at the
+ // known camp is no way of his (he stays); the discovery's READY stands
+ assert.equal(r.rejected.length,0);assert.ok(r.state.scene.present.includes('npc.stranger'));
+ assert.equal(r.state.scene.at,smith);assert.equal(r.state.quests[q.id].ready,true);
 });
 
 // .82: a source is evidence only after its delayed domain validation succeeds.

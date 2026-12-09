@@ -37,6 +37,8 @@ const { assertOwnership } = await load('src/v4/world.js');
 const { loadProductContent } = await load('tests/helpers.js');
 const { bare } = await load('tests/helpers/movement_chain.js');
 const goldText = gold ? (await import(pathToFileURL(path.join(HERE, '..', 'gold', 'convert.mjs')))) : null;
+// Arch-P4 (§13.7.1): the engine reads only JSON Lines; a recorded extractor answer of the old contract is converted on load
+const { toJsonLines } = await import(pathToFileURL(path.join(HERE, '..', 'extract_adapter.mjs')));
 assertOwnership(false);
 const content = await loadProductContent();
 
@@ -191,6 +193,7 @@ function assess(kase, res, before, after, followAfter) {
 async function replay(chat, u, calls, record) {
     const queue = calls.filter((c) => c.role !== 'narrator');
     const used = [], gaps = [];
+    let adapted = 0;
     const llm = async (spec) => {
         const want = String(spec.purpose).replace(/_(?:repair|recovery)$/, '');
         const c = queue[0], role = c?.role?.replace(/_(?:repair|recovery)$/, '');
@@ -200,7 +203,10 @@ async function replay(chat, u, calls, record) {
         const choice = c.response?.choices?.[0];
         used.push(spec.purpose);
         if (!choice) throw capacityError();
-        return { content: choice.message.content ?? '', finish_reason: choice.finish_reason, usage: c.response.usage };
+        let text = choice.message.content ?? '';
+        // ADAPTED MOCK (Arch-P4): converted from the recorded JSON envelope (tools/extract_adapter.mjs); the result says so
+        if (/^extract/.test(want)) { const lines = toJsonLines(text); if (lines !== text) adapted += 1; text = lines; }
+        return { content: text, finish_reason: choice.finish_reason, usage: c.response.usage };
     };
     const input = bare(chat[u]); input.is_system = false;
     const c = chat.slice(0, u); c.push(input);
@@ -214,7 +220,7 @@ async function replay(chat, u, calls, record) {
         processReplyAny(c, x, content, {});
         await runExtraction(c, x, content, llm);
     }
-    return { chat: c, u, x, out, used, gaps, unused: queue.length };
+    return { chat: c, u, x, out, used, gaps, unused: queue.length, adapted };
 }
 
 const results = [];
@@ -237,6 +243,7 @@ for (const kase of manifest.cases) {
         const replayed = project(t.chat, t.u, t.x);
         after = foldChat(t.chat.slice(0, (t.x ?? t.u) + 1)).state;
         res.recorded = recorded; res.replay = replayed;
+        if (t.adapted) res.adapted = t.adapted;
         res.exact = hash(recorded) === hash(replayed) && !t.gaps.length;
         res.differences = Object.keys(recorded).filter((k) => hash(recorded[k]) !== hash(replayed[k]));
         res.gate = t.out.gate; res.notice = t.out.notice; res.gaps = t.gaps; res.unused_calls = t.unused;

@@ -12,6 +12,7 @@ import { goldFromWords } from '../../src/economy.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState, withAreas, areaEvents } from '../helpers/area_model.js';
 import { contractReady } from '../../src/v4/guild.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const content = await loadProductContent();
 const fx = JSON.parse(fs.readFileSync(new URL('./fixtures/batch14_integrity119.json', import.meta.url)));
 // ADAPTED MOCK (Arch-P3): the recordings predate the area model; their hunting state is carried over (tests/helpers/area_model.js)
@@ -183,7 +184,7 @@ test('119 original plan and extraction through Runtime, JSON reload and swipe pr
     const calls = [], llm = async req => {
         calls.push(req.purpose);
         if (req.purpose === 'plan') return JSON.stringify({ commands: c.commands });
-        if (req.purpose === 'extract') return JSON.stringify(c.answer);
+        if (req.purpose === 'extract') return toJsonLines(JSON.stringify(c.answer)); // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
         throw Error(req.purpose);
     };
     await prepareGenerationAsync(chat, content, { llm, settings: { planner: true } });
@@ -211,7 +212,9 @@ test('119 absent staff and unconfirmed travel cannot lend the destination functi
         a.expected['3'].arrived = false; a.deltas = a.deltas.filter(d => d.type !== 'arrive');
         const d = a.deltas.find(x => x.type === 'person.new'); d.present = false;
     });
-    assert.equal(r.state.scene.at, r.planned.scene.at); assert.equal(hallOfSettlement(r.state, 'loc.marsh_hollow'), null);
+    // Arch-P4 (adapted): the old arrived:false is the report's halt (tools/extract_adapter.mjs); a halted way out of his
+    // settlement leaves him on the road (Paket 3), never at Marsh Hollow
+    assert.ok(!String(r.state.scene.at).startsWith('loc.marsh_hollow'), r.state.scene.at); assert.equal(hallOfSettlement(r.state, 'loc.marsh_hollow'), null);
     assert.equal(r.state.entities.pc.sheet.gold, r.planned.entities.pc.sheet.gold);
 });
 test('119 a visit to a settlement without an explicit Guild destination creates no handover conditional', () => {
@@ -224,7 +227,9 @@ test('119 a town-id GO with explicit Guild destination also works when already i
     const c = source('branch'), s = structuredClone(states.branch);
     s.scene.at = 'loc.marsh_hollow'; s.scene.location = 'loc.marsh_hollow'; s.scene.present = ['pc'];
     const p = plan(s, c.commands.filter(d => ['go', 'quest.turn_in'].includes(d.type)), c.input);
-    assert.equal(p.ctx.resolutions.find(x => x.type === 'go').status, 'authorized');
+    // Arch-P3/4 (§13.4.3): a way to a place not known yet inside his settlement is resolved at command time (the reply's place
+    // line takes him there): old 'authorized' → 'resolved'. The turn-in's condition is unchanged (P; ledger: category A)
+    assert.equal(p.ctx.resolutions.find(x => x.type === 'go').status, 'resolved');
     assert.equal(p.ctx.resolutions.find(x => x.type === 'quest.turn_in').status, 'conditional');
 });
 test('119 without player GO, a false arrival and staff introduction never grant local presence or payment', () => {

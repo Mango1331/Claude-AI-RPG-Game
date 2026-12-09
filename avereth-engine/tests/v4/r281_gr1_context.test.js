@@ -51,7 +51,9 @@ async function turn(g, prose, deltas, text = '*I knock at the farmhouse door.*')
     const r = await g.reply(prose, { expected: {}, deltas });
     const s = g.state();
     return { s, fresh: Object.keys(s.entities).filter((id) => !before.has(id)), present: s.scene.present.filter((x) => x !== 'pc'),
-        refused: (r.record.rejected || []).map((x) => `${x.type}:${x.rule}`), corrections: r.record.corrections || [] };
+        refused: (r.record.rejected || []).map((x) => `${x.type}:${x.rule}`), corrections: r.record.corrections || [],
+        // Arch-P3/4 (§13.7.3): a D/V line against the world is snapped (kept as what it means), no longer refused
+        snapped: r.record.events.filter((e) => e.t === 'extract.applied').flatMap((e) => e.d.snaps || []).map((x) => `${x.type}:${x.rule}`) };
 }
 
 // ------------------------------------------------------------------------------------------------ KURZNAME_OHNE_BELEG
@@ -91,28 +93,36 @@ test('KURZNAME_OHNE_BELEG (ENT-323, ENT-333): a call name or surname binds a met
 
 // ------------------------------------------------------------------------------------------------ NAMENSWISSEN_AUS_AUFLOESUNG
 test('NAMENSWISSEN_AUS_AUFLOESUNG (Kanon §2, ENT-323): person.named of a person found by her call name learns only what the reply or his message says', async () => {
-    // (1) until GR1: he knows her as "Dole"; the report gives her fuller name, the reply says none of it: her name in the
-    // world grows, the name he knows stays "Dole" (he "knew" "Dole Merrow Ashby")
+    // Arch-P3/4 (§13.5, §13.8): old → person.named of a named person grows her name in the world ("Dole Merrow Ashby") and
+    // the name he knows by the source model ("Dole Ashby", "Dole Merrow", null when said in full); new → person.named is
+    // gone, a person line names a known person by her id, and a named person keeps her name (another name is another
+    // person; the name-knowledge source model is reduced to learn): neither her name nor the name he knows changes, and
+    // nobody new is made of it. ADAPTED MOCK (Arch-P3/4): (1)–(3) named her by her call name "Dole" in "who"; the person
+    // line takes a known person by id (the adapter would make "Dole" a ref of a new person), so they give npc.dole
+    const SAME = (r, known) => {
+        assert.deepEqual(r.fresh, [], 'nobody new');
+        assert.equal(r.s.entities['npc.dole'].name, 'Dole Merrow', 'her name in the world stays');
+        assert.equal(r.s.entities['npc.dole'].known_name, known, 'the name he knows stays');
+    };
+    // (1) he knows her as "Dole"; the report gives her fuller name, the reply says none of it
     let g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
-    let r = await turn(g, 'He wondered about the herbalist from the market. Nobody here had ever spoken of her.', [{ seq: 1, type: 'person.named', who: 'Dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
-    assert.equal(r.s.entities['npc.dole'].name, 'Dole Merrow Ashby');
-    assert.equal(r.s.entities['npc.dole'].known_name, 'Dole', 'until GR1: Dole Merrow Ashby');
-    // (2) what the reply does say of it he learns (the source model: the words said)
+    let r = await turn(g, 'He wondered about the herbalist from the market. Nobody here had ever spoken of her.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
+    SAME(r, 'Dole');
+    // (2) the reply says part of it (old: he learnt "Dole Ashby")
     g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
-    r = await turn(g, 'The innkeeper said the herbalist Dole was of the Ashby family.', [{ seq: 1, type: 'person.named', who: 'Dole', name: 'Dole Merrow Ashby' }], '*I ask about Dole.*');
-    assert.equal(r.s.entities['npc.dole'].known_name, 'Dole Ashby');
-    // (3) he knew her whole name: only the new part needs a source
+    r = await turn(g, 'The innkeeper said the herbalist Dole was of the Ashby family.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I ask about Dole.*');
+    SAME(r, 'Dole');
+    // (3) he knew her whole name (no known_name: all of it), and still does
     g = await world([['npc.dole', 'Dole Merrow', { at: null }]]);
-    r = await turn(g, 'He thought of the herbalist.', [{ seq: 1, type: 'person.named', who: 'Dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
-    assert.equal(r.s.entities['npc.dole'].known_name, 'Dole Merrow');
-    // .282 K5 (GR1 rest, Patchplan K5 item 5): by her id as well, the id finds her and the source model alone gives the
-    // name he knows (until .281 the id path wrote "Dole Merrow Ashby" without a source); her name in the world grows
+    r = await turn(g, 'He thought of the herbalist.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
+    SAME(r, undefined);
+    // .282 K5: by her id (old: her name in the world grew, the name he knows by the source model)
     g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
     r = await turn(g, 'He thought of the herbalist.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
-    assert.deepEqual([r.s.entities['npc.dole'].name, r.s.entities['npc.dole'].known_name], ['Dole Merrow Ashby', 'Dole']);
+    SAME(r, 'Dole');
     g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
     r = await turn(g, 'The innkeeper said it plainly: Dole Merrow Ashby.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I ask about Dole.*');
-    assert.equal(r.s.entities['npc.dole'].known_name, null, 'said in full: all of it (null)');
+    SAME(r, 'Dole'); // old: said in full, all of it (null)
 });
 
 // ------------------------------------------------------------------------------------------------ OBJEKT_ZWEITES_STUECK
@@ -125,7 +135,8 @@ test('OBJEKT_ZWEITES_STUECK (Auftrag Etappe 9, U5, ENT-333): a second piece of a
     // with the correction naming its piece
     let g = await world([['npc.smith', 'Hob', { present: true, role: 'smith' }]], [['obj.hob_knife', 'skinning knife', 'npc.smith']]);
     let r = await turn(g, 'Hob grunted, reached under the counter and set a second skinning knife beside the first one in his hands.', [OBJ('skinning knife', 'npc.smith')], '*I ask Hob whether he has another skinning knife.*');
-    assert.deepEqual([knives(r.s), r.refused], [['npc.smith'], ['object.new:object_identity']]);
+    // Arch-P3/4 (§13.7.3): old → refused 'object_identity'; new → snapped 'object_identity' (the line means Hob's knife)
+    assert.deepEqual([knives(r.s), r.refused, r.snapped], [['npc.smith'], [], ['object.new:object_identity']]);
     // a piece of another name, or brought by another holder, stays possible
     r = await turn(g, 'Hob sets a bone-handled skinning knife beside it.', [OBJ('bone-handled skinning knife', 'npc.smith')], '*I look at the knives.*');
     assert.deepEqual(r.refused, []);

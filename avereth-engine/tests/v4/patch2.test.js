@@ -19,6 +19,7 @@ import { Game, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const GREETING = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
@@ -46,6 +47,10 @@ async function say(g, text, ...commands) {
 }
 const outcome = (g) => rec(g.chat.findLast((m) => m.is_user))?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
 const dungeonOf = (s) => Object.values(s.places).find((p) => /old dungeon/i.test(p.name));
+// ADAPTED MOCK (Arch-P3/4): an old answer with arrived:false beside an arrive at a new place on the way is, in the line
+// contract, that GO's halt (tools/extract_adapter.mjs emits the halt only for an answer without any arrive): the original
+// answer converted, plus its halt line. The original answer object stays as it was written.
+const halted = (answer, step = 1) => `${toJsonLines(JSON.stringify(answer))}\n${JSON.stringify({ type: 'halt', step })}`;
 const goals = (s) => Object.values(s.intents || {});
 
 /** #1-#3: the chartmaker's map in Ashbridge; the old Dungeon is reported, not seen. */
@@ -93,10 +98,10 @@ async function setOff() {
     const g = await atTheMap();
     const d = dungeonOf(g.state());
     await say(g, '*I thank him and leave the city to start my travels towards the dungeon*', { type: 'go', to: d.id, quote: 'leave the city to start my travels towards the dungeon' });
-    await g.reply('By dusk Alaric reaches a stream crossing deep in the Weald.', {
+    await g.reply('By dusk Alaric reaches a stream crossing deep in the Weald.', halted({
         expected: { 1: { arrived: false, at: null, with: null } },
         deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Weald stream crossing', kind: 'wilderness', parent: 'realm.duskreach' } }, forced_by: null, with: null }, { seq: 2, type: 'time', minutes: 480 }],
-    });
+    }));
     return { g, d };
 }
 
@@ -105,7 +110,10 @@ test('3-5: setting off for the reported Dungeon is his goal; a camp, a cave, a f
     let s = g.state();
     assert.equal(goals(s).length, 1);
     assert.deepEqual([goals(s)[0].status, goals(s)[0].place], ['active', d.id]);
-    assert.match(s.scene.place, /stream crossing/);
+    // Arch-P3/4 (§13.4.1, §13.7.3): at the stream crossing (a wilderness place of its own) → the halt leaves him on the way to
+    // the Dungeon; the crossing the reply names is known, not his position
+    assert.equal(s.scene.place, 'On the way to the old Dungeon');
+    assert.ok(Object.values(s.places).some((p) => /stream crossing/i.test(p.name)));
     // a rest, a cave with a fresh sign, a fight
     await say(g, '*I make camp and sleep for 8 hours*', { type: 'activity', kind: 'sleep', what: null, minutes: 480, until: null, quote: 'sleep for 8 hours' });
     await g.reply('He sleeps by the stream.', { expected: { 1: { minutes: 480, done: true } }, deltas: [] });
@@ -266,7 +274,7 @@ test('8: threads have engine ids; a rewording is the same thread; a sign is sett
     // he goes on toward the Dungeon and walks into the hills for most of a day: no evidence about the runes or the howl,
     // so nothing is closed; the howl (a sign of the cave's hour) is no longer current, the runes are
     await say(g, '*I continue my journey*', { type: 'journey.continue', quote: 'I continue my journey' });
-    await g.reply('He climbs out of the valley; by evening he is on a bare hill track.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Bare hill track', kind: 'wilderness', parent: 'realm.duskreach' } }, forced_by: null, with: null }, { seq: 2, type: 'time', minutes: 420 }] });
+    await g.reply('He climbs out of the valley; by evening he is on a bare hill track.', halted({ expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Bare hill track', kind: 'wilderness', parent: 'realm.duskreach' } }, forced_by: null, with: null }, { seq: 2, type: 'time', minutes: 420 }] }));
     s2 = g.state();
     assert.equal(s2.threads[howl.id].status, 'open', 'a change of place ends nothing');
     assert.equal(s2.threads[runes.id].status, 'open');
@@ -295,12 +303,14 @@ test('9: a reported place can prove false; the world\'s facts stay; no goal or j
     await g.reply('He walks south.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [] });
     const facts = JSON.stringify(g.state().facts);
     // a rumour of a second place: by rumour, no source person
-    await g.reply('A carter swears there is a shrine on the ridge.', { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: { new: { name: 'the ridge shrine', kind: 'site', parent: 'realm.duskreach' } }, by: null, how: 'rumor', where: 'on the ridge', false: null }] });
+    // ADAPTED MOCK (Arch-P3/4): every reply to his GO answers its step; one that shows no arrival is its halt (line contract:
+    // "without halt he arrives"), so these two later replies of the same turn carry the halt the old answer meant by silence
+    await g.reply('A carter swears there is a shrine on the ridge.', halted({ expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: { new: { name: 'the ridge shrine', kind: 'site', parent: 'realm.duskreach' } }, by: null, how: 'rumor', where: 'on the ridge', false: null }] }));
     const shrine = Object.values(g.state().places).find((p) => /ridge shrine/.test(p.name));
     assert.equal(shrine.known, 'reported');
     assert.match(buildCatalog(g.state(), content, { c: true }).places.find((p) => p.id === shrine.id).name, /known only by report \(by rumour: on the ridge\); not seen yet/);
     // the story shows the chartmaker's map wrong: the place is marked false, nothing else changes
-    await g.reply('At the marked spot there is only an old flooded quarry; the chartmaker\'s ring was a copying error.', { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: d.id, by: null, how: 'told', where: null, false: true }] });
+    await g.reply('At the marked spot there is only an old flooded quarry; the chartmaker\'s ring was a copying error.', halted({ expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: d.id, by: null, how: 'told', where: null, false: true }] }));
     const s = g.state();
     assert.equal(s.places[d.id].known, 'false');
     assert.equal(JSON.stringify(s.facts), facts, 'the world\'s facts are untouched');

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { planContext, plannerUser, plannerSystem, RELATION_RULE } from '../../src/v4/planner.js';
@@ -69,7 +69,16 @@ test('C03: a turn-in on arrival names the shares the engine pays; the next turn 
     // M269: back to the hall and turn the contract in there; M270: arrival, the Guild pays 70 cp, Corren's 35 cp at once;
     // M271: "I slide half the stack … across to Corren" (the original planner's free pay card)
     const t269 = player(atArea('c269'), 269, R.c269.mes, R.c269.commands);
-    assert.match(lines(t269), /on actual arrival the Guild pays 70 gold\. From it the engine pays the shares at once on his arrival: Corren 35 gold; Alaric keeps 35 gold/, 'until 6699fb75: only the gross payout');
+    // Arch-P3/4 (§13.4.2): "on actual arrival the Guild pays 70 gold. From it the engine pays the shares at once on his
+    // arrival: Corren 35 gold; Alaric keeps 35 gold" → GO + TURN IN is coupled travel: the arrival and the turn-in are
+    // booked at command time, the line names the same payout and the same shares, paid now, once
+    assert.match(lines(t269), /GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere \(booked\), then the steps there follow \(step 3\)/);
+    assert.match(lines(t269), /TURNS IN — "Thin the Downs Wolves": .*pays 70 gold\. Paid now: Corren 35 gold\. Alaric retains 35 gold from the payout; wallet 109 gold\. No outstanding shares\./, 'until 6699fb75: only the gross payout');
+    assert.deepEqual([coin(t269.state) - coin(atArea('c269')), t269.state.entities['npc.corren'].sheet.gold - (atArea('c269').entities['npc.corren'].sheet.gold || 0)], [35, 35]);
+    // the reply of that arrival (M270) books nothing a second time
+    const booked = structuredClone(t269.state); booked.last = { ...(booked.last || {}), outcome: t269.outcome, input: R.c269.mes };
+    assert.equal(coin(applyWorld(booked, content, R.c270.raw, { msg: 270, prose: R.c270.mes }).state), coin(t269.state));
+    // the recorded M270 (its outcome still the old conditional turn-in) is read as recorded: paid on that arrival, once
     const w = applyWorld(atArea('c270'), content, R.c270.raw, { msg: 270, prose: R.c270.mes });
     assert.deepEqual(w.system.filter((x) => x.startsWith('TURNED IN')), ['TURNED IN — Thin the Downs Wolves: the Guild paid 70 gold. Paid now: Corren 35 gold. Alaric retains 35 gold from the payout; wallet 109 gold. No outstanding shares.']);
     const s271 = atArea('c271');
@@ -125,10 +134,14 @@ test('A01/B01: his own canonical registration fee is paid once from his words; a
 test('B03/C05: planner, narrator and world read one local reach: a site of the town, or a standpoint where he is; a way beyond is a journey', () => {
     // C M209 (Guild hall, Glassmere): "climb the shepherd's track with Corren toward the gorse bank"; B M389 (overland track
     // above the tailrace, no settlement): "up the long slope to the shaft head itself"
+    // Arch-P3/4 (§13.4.3, §13.8 "Szenenfokus, lokale GO zu Mikroorten", "Standpunkte innerhalb eines Ortes"): LOCAL APPROACH
+    // ("show his actual arrival" at a site of the town / "his standpoint changes within it") → a way to a standpoint is a
+    // movement within the place he is at: he stays there, no other place is reached by it
     const c = player(at('c209'), 209, R.c209.mes, R.c209.commands);
-    assert.match(lines(c), /LOCAL APPROACH — up the shepherd's track toward the gorse bank\. Follow the chosen movement; if the way takes him to a site of Glassmere, show his actual arrival there; he does not leave Glassmere in this reply\. Going beyond is a journey of its own/, 'until 6699fb75: "if the route takes him out to the selected local site, show his actual arrival"');
+    assert.match(lines(c), /MOVES — to up the shepherd's track toward the gorse bank, within Adventurers' Guild hall, Glassmere: he stays at Adventurers' Guild hall, Glassmere; no other place is reached by this step\./);
+    assert.equal(c.outcome.auth.gos.length, 0);
     const b = player(at('b389'), 389, R.b389.mes, R.b389.commands);
-    assert.match(lines(b), /LOCAL APPROACH — the shaft head\. Follow the chosen movement; he stays at overland track above the tailrace: his standpoint changes within it, and no other place is reached in this reply\./);
+    assert.match(lines(b), /MOVES — to the shaft head, within overland track above the tailrace: he stays at overland track above the tailrace; no other place is reached by this step\./);
     // .285 E3 (Fachplan Reise/Ort/Szene §7.1, plan-c0.6): one relation rule in place of the LOCAL REACH line (OR282, User24
     // plan-c0.5). How far an approach reaches: up to its standpoint, he stays outside; the way out of the building into the
     // town: exit, to the place he comes out into – the catalog names it (the hall's path, Glassmere's id). On the overland
@@ -147,13 +160,18 @@ test('B03/C05: planner, narrator and world read one local reach: a site of the t
     // the world's take-over is the one the lines name, unchanged: M210's gorse bank outside the town stays refused …
     const m210 = applyWorld(at('c210'), content, R.c210.raw, { msg: 210, prose: R.c210.mes });
     assert.equal(m210.state.scene.at, 'loc.glassmere.guild_hall');
-    assert.ok(m210.rejected.some((x) => x.type === 'arrive' && x.rule === 'no_go'));
+    // Arch-P3/4 (§13.4.3, §13.7.2): arrive refused no_go → the arrive is gone; the place line (alaric_here) without a way
+    // of his moves nobody, nothing is refused for it
+    assert.ok(!m210.events.some((e) => e.t === 'scene.moved') && !m210.rejected.some((x) => x.rule === 'no_go'));
     // … a site of the town reached by an approach is taken over
+    // Arch-P3/4 (§13.4.3, §13.3.2, §13.8): → the approach is a movement within the hall (MOVES, no way): the well told
+    // with alaric_here moves nobody (a well stays scene); he and Corren stay at the hall, nothing refused
     const text = 'I walk over to the old well behind the hall with Corren.';
     const t = player(at('c209'), 209, text, [{ seq: 1, type: 'go', to: { scene: 'the old well behind the hall' }, quote: text, within: null }]);
     const s = structuredClone(t.state); s.last = { ...(s.last || {}), outcome: t.outcome, input: text };
     const w = applyWorld(s, content, { expected: {}, deltas: [{ seq: 2, type: 'arrive', at: { new: { name: 'the old well behind the hall', kind: 'site', parent: 'loc.glassmere' } }, evidence: 'stood at the old well behind the hall', with: ['npc.corren'], forced_by: null, open: null }] }, { msg: 210, prose: 'Alaric and Corren walked over and stood at the old well behind the hall.' });
-    assert.deepEqual([w.state.scene.at, w.rejected], ['loc.glassmere.the_old_well_behind_the_hall', []]);
+    assert.deepEqual([w.state.scene.at, w.rejected], ['loc.glassmere.guild_hall', []]);
+    assert.ok(w.state.scene.present.includes('npc.corren'));
 });
 
 test('B03/C05 protection: the known area (travel HUD) and a new destination in it are journeys; staying is no movement; a population\'s land is a standpoint', () => {
@@ -163,7 +181,10 @@ test('B03/C05 protection: the known area (travel HUD) and a new destination in i
     assert.match(lines(hud), /^1\. GOES — to the North Downs sheep pastures/m);
     assert.equal(hud.outcome.auth.gos.length, 1);
     const fresh = player(at('c209'), 209, 'I set out for the gorse bank.', [{ seq: 1, type: 'go', to: { new: 'the gorse bank above the wolf-road bowl' }, quote: 'I set out for the gorse bank.', within: null }]);
-    assert.match(lines(fresh), /^1\. GOES — to the gorse bank above the wolf-road bowl/m);
+    // Arch-P3/4 (§13.4.3): "GOES — to the gorse bank …" → "GOES — to find the gorse bank …" (a way to a new place: where the
+    // story shows him get there, he is there); still his one way
+    assert.match(lines(fresh), /^1\. GOES — to find the gorse bank above the wolf-road bowl/m);
+    assert.equal(fresh.outcome.auth.gos.length, 1);
     const stay = player(at('c209'), 209, 'I stay here and wait for Corren.', [{ seq: 1, type: 'activity', kind: 'wait', what: 'wait for Corren', minutes: null, until: null, learn: null, teacher: null, material: null, quote: 'I stay here and wait for Corren.', tags: null, aspects: null, watch: null, shelter: null }]);
     assert.doesNotMatch(lines(stay), /LOCAL APPROACH|GOES/);
     assert.equal(stay.outcome.auth.gos.length, 0);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { nextSlot, aheadEvents, catalogLines, floorText, syncEvents, sealRefusal } from '../../src/v4/living.js';
@@ -163,6 +163,9 @@ for (const [floor, role] of [[1, 'guard'], [2, 'boss']]) test(`distant ${role} r
 test('a newly introduced NPC role works through world events, physical transfer and replay', () => {
     const { s, q, o } = receiving();
     delete s.entities['npc.odell']; s.scene.present = [];
+    // Arch-P3/4 (§13.4.1): the fixture's GO of e146 (into the low crawl) was never booked without an arrive → the default
+    // arrival books it and takes him out of the shed; the scene at the shed is a turn without that GO (delivery unchanged)
+    s.last.outcome.auth = { ...s.last.outcome.auth, go: null, gos: [] };
     const r = applyWorld(s, content, contractValue({ expected: {}, deltas: [{ seq: 1, type: 'person.new', ref: 'npc.new_keeper', name: 'Odell', role: 'granary keeper', desc: ['old spectacles'], present: true, relevant: false, threat: false }] }, s, content), { msg: 201, prose: 'Odell, the granary keeper, greets Alaric.' });
     const id = r.events.find(e => e.t === 'entity.created').d.entity.id;
     assert.equal(deliveryTarget(r.state, q, o, { entity: id }), true);

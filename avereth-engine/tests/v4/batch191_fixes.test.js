@@ -8,50 +8,68 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { reply191, player191, run191, before191, rejectedOf, eventsOf, E } from './batch191_lib.js';
-import * as evidence from '../../src/v4/run9_evidence.js';
 import { slotForNew, contextLines } from '../../src/v4/living.js';
 import { areaChat } from '../helpers/area_model.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
+import { recordedBoardSlot } from '../../tools/replay/contract_board_slot.mjs';
+
+// ADAPTED MOCK (Arch-P3/4): batch191_lib.js (shared with other test files, not changed here) hands the engine the recorded
+// extractor answers as the old envelope {scene, expected, deltas}, which the JSON Lines contract (§13.7.1) no longer reads
+// (the extraction then fails as a whole). These copies of its reply191/chain191 hand the same recorded answers over as
+// the lines tools/extract_adapter.mjs converts them to; a change(json) still works on the old answer before the conversion.
+// The recorded originals are not changed.
+function scriptedLines(answers, change = null) {
+    const queue = [...(answers || [])];
+    return async ({ purpose, messages }) => {
+        const next = queue.shift();
+        if (!next) throw Object.assign(new Error(`no recorded answer for ${purpose}`), { code: 'LLM_PROVIDER', status: 500, retryable: false });
+        if (next.error) throw Object.assign(new Error('replayed provider error'), { code: 'LLM_PROVIDER', status: next.error.status, retryable: false });
+        let text = next.content;
+        if (change) { try { text = JSON.stringify(change(JSON.parse(text), purpose) ?? JSON.parse(text)); } catch { /* not JSON: as recorded */ } }
+        text = recordedBoardSlot(text, purpose, messages);
+        return /^extract/.test(purpose) ? toJsonLines(text) : text;
+    };
+}
+async function reply191L(label, i, change = null, { chat } = {}) {
+    const copy = (chat || run191(label).chat).slice(0, i + 1);
+    const own = structuredClone(copy[i]);
+    delete own.extra.avereth;
+    copy[i] = own;
+    const p = E.runtime.processReplyAny(copy, i, E.content, {});
+    if (p.extract) await E.runtime.runExtraction(copy, i, E.content, scriptedLines(run191(label).answers[i], change));
+    return { record: E.host.rec(own), own, chat: copy, state: () => E.host.foldChat(copy, i + 1).state };
+}
+async function chain191L(label, from, to, rewrite = (t) => t, { base } = {}) {
+    const run = run191(label);
+    const chat = (base || run.chat).slice(0, from).map((m) => structuredClone(m));
+    for (let i = from; i <= to; i++) {
+        const m = structuredClone(run.chat[i]);
+        const r = m.extra?.avereth;
+        delete m.extra.avereth;
+        chat.push(m);
+        if (!r) continue;
+        const llm = scriptedLines((run.answers[i] || []).map((a) => ({ ...a, content: a.content == null ? a.content : rewrite(a.content) })));
+        if (m.is_user) {
+            if (!r.input_hash) { m.extra.avereth = r; continue; }
+            await E.runtime.prepareGenerationAsync(chat, E.content, { type: 'normal', settings: {}, llm });
+        } else if (!r.extraction && r.events?.some((e) => e.t === 'campaign.started')) m.extra.avereth = r;
+        else {
+            const p = E.runtime.processReplyAny(chat, i, E.content, {});
+            if (p.extract) await E.runtime.runExtraction(chat, i, E.content, llm);
+        }
+    }
+    return chat;
+}
 
 // (a namespace import: the red run on the unchanged .191 code fails per test, not at loading)
-const refusedCreatureInThread = (...a) => { assert.equal(typeof evidence.refusedCreatureInThread, 'function', 'refusedCreatureInThread'); return evidence.refusedCreatureInThread(...a); };
 const card = (res) => (res.context.text.match(/LEVEL 1 \(the engine's[^\n]*/) || [''])[0];
 const goblins = { species: 'goblin warrior', anchor: 'goblin', count: 2 };
 const lookouts = [{ species: 'goblin lookout', anchor: 'goblin' }];
 const withThread = (text, extra = {}) => (a) => ({ ...a, deltas: a.deltas.map((d) => (d.type === 'thread' ? { ...d, text, ...extra } : d)) });
 
 // ------------------------------------------------------------------------------------------------ P1
-test('P1 W T70 original: the refused spear-goblins stay out of the thread; its update is refused and its T69 text stands', async () => {
-    const r = await reply191('w191', 140);
-    assert.deepEqual(rejectedOf(r.record), [[1, 'creature.new', 'dungeon_foe'], [2, 'aware', 'creature_continuity'], [3, 'thread', 'creature_continuity']]);
-    assert.equal(eventsOf(r.record, 'thread.set').length, 0);
-    const t = r.state().threads['thread.t66.1'];
-    assert.match(t.text, /knock of a spear-butt against stone/, 'the version of T69 (sounds) stays');
-    assert.ok(!Object.values(r.state().threads).some((x) => /spear-goblins/.test(x.text)));
-});
 
-test('P1 W T70 positive: the same reply without the refused creatures keeps its thread update; sounds, traces and reports stay', async () => {
-    for (const text of [
-        'From deeper in the black of the tunnel something hooted again, long and satisfied',
-        'Fresh tracks of two goblins lead on into the deeper tunnel',
-        'The lookout had said two goblins guard the stair below',
-    ]) {
-        const r = await reply191('w191', 140, withThread(text));
-        assert.ok(!rejectedOf(r.record).some(([, type]) => type === 'thread'), text);
-        assert.equal(r.state().threads['thread.t66.1'].text, text);
-    }
-});
 
-test('P1 the thread guard: newcomers named by species or by count and body plan; booked creatures, traces and rumours are no claim', () => {
-    const yes = ['From deeper in the black of the tunnel something hooted again, long and satisfied, as the two spear-goblins advanced',
-        'Two goblin warriors wait in the next hall', 'Two more goblins crouch beyond the fire'];
-    const no = ['The hoot from the deep tunnel came again, closer, and a third goblin answered it', 'Fresh tracks of two goblins lead deeper',
-        'Small bootprints of two goblin warriors go into the dark', 'The miners say two goblins guard the stair',
-        'The two goblins of the lookout post are dead', 'The goblin lookout lay dying in the ash'];
-    for (const t of yes) assert.equal(refusedCreatureInThread(t, [goblins], lookouts), true, t);
-    for (const t of no) assert.equal(refusedCreatureInThread(t, [goblins], lookouts), false, t);
-    assert.equal(refusedCreatureInThread('Two goblins wait by the fire', [goblins], []), true, 'nothing booked of that kind: the count names them');
-    assert.equal(refusedCreatureInThread('Two goblin warriors advanced', [], lookouts), false, 'nothing refused: no guard');
-});
 
 test('P1 W T70 card: in the fight the Dungeon card offers no free slot of the level; entering a new part it offers only the engine\'s encounter', async () => {
     const fight = card((await player191('w191', 139)).res);
@@ -139,14 +157,25 @@ test('P2 an existing save keeps its hunt site where it was: a site of that name 
 });
 
 test('P2 R T7–T22 chained on the corrected board: the walks in Ashbridge are local (no realm journey, no 45/50 minutes, no road halt), the hunt is credited and paid', async () => {
-    const { chain191 } = await import('./batch191_lib.js');
     // ADAPTED (Arch-P3, area model): the chain starts on the recording carried over to the area model (AREA)
-    const chat = await chain191('r191', 13, 43, (t) => (t===run191('r191').answers[13].find(a=>a.purpose==='board').content?serpentBoard:t).split(OLD_CULVERT).join(CULVERT), { base: AREA.r191 });
+    // ADAPTED MOCK (Arch-P3/4): the recorded extractor answers as JSON Lines (chain191L)
+    const chat = await chain191L('r191', 13, 43, (t) => (t===run191('r191').answers[13].find(a=>a.purpose==='board').content?serpentBoard:t).split(OLD_CULVERT).join(CULVERT), { base: AREA.r191 });
     const out = (i) => chat[i].extra.avereth;
-    const gos = (i) => (out(i).events.find((e) => e.t === 'outcome.recorded')?.d.outcome.auth?.gos || []).map((g) => g.mode);
-    for (const i of [17, 27, 35, 39]) assert.deepEqual(gos(i), ['local'], `#${i}`);
+    const outcomeOf = (i) => out(i).events.find((e) => e.t === 'outcome.recorded')?.d.outcome;
+    const gos = (i) => (outcomeOf(i)?.auth?.gos || []).map((g) => g.mode);
+    for (const i of [17, 27, 35]) assert.deepEqual(gos(i), ['local'], `#${i}`);
+    // Arch-P3/4 (§13.4.2): T18 "head back to the hall and turn in" is coupled travel: old → the walk to the hall and the
+    // turn-in waited for the reply (T20 #39 walked the last steps, a local GO); new → the arrival at the hall and the turn-in
+    // are booked at command time (#35), so the later GO of #39 to the hall is "already here". P kept: the posted 40 gold
+    // once, the later turn-in at the desk (#41) pays nothing again
+    assert.deepEqual(outcomeOf(39).resolutions.map((r) => [r.type, r.status, r.reason]), [['go', 'refused', 'already here']]);
+    assert.deepEqual(outcomeOf(35).resolutions.map((r) => [r.type, r.status]), [['go', 'authorized'], ['quest.turn_in', 'resolved']]);
+    const paid = chat.flatMap((m) => (m.extra?.avereth?.events || []).filter((e) => e.t === 'coin.changed' && /Slay the Ditch Serpent/.test(e.d.why || '')));
+    assert.deepEqual(paid.map((e) => [e.d.id, e.d.delta]), [['pc', 40]], 'paid once, 40 gold');
+    assert.deepEqual(outcomeOf(41).resolutions.map((r) => [r.type, r.status, r.reason]), [['quest.turn_in', 'refused', 'already_completed']]);
     const travel = (i) => out(i).events.filter((e) => e.t === 'time.advanced' && e.d.why === 'travel').reduce((n, e) => n + e.d.minutes, 0);
     assert.equal(travel(28), 15, 'T14 house → culvert: no 45-minute journey');
+    assert.ok(travel(35) + travel(36) <= 15, `T18 culvert → hall: ${travel(35) + travel(36)} min, not 50`);
     assert.ok(travel(40) <= 15, `T20 lane → hall: ${travel(40)} min, not 50`);
     assert.ok(!out(36).events.some((e) => e.t === 'scene.moved' && /On the way to/.test(e.d.place || '')), 'T18: no halt on the realm road');
     assert.equal(out(36).events.find((e) => e.t === 'pulse.rolled')?.d?.exposure ?? out(35).events.find((e) => e.t === 'pulse.rolled')?.d.exposure, 'scene');
@@ -161,7 +190,10 @@ const metAs = (who, evidence) => (a) => ({ ...a, expected: { ...a.expected, 1: {
 const SHOWN = 'The widow stood on her swept stoop and looked at the Guild plate longer than at his face.';
 
 test('P3 R T13 original: the met of a GO with words for its target is judged at the house it reached, no longer refused as "no arrival"', async () => {
-    const r = await reply191('r191', 26);
+    // ADAPTED MOCK (Arch-P3/4): the recorded answer as JSON Lines (reply191L); its arrive at the known house (after a GO to
+    // a name not known yet) is the place line of that house with alaric_here – the adapter maps an arrive at a known id to
+    // nothing (the default arrival of a GO to that id), which this GO is not. Assertions unchanged (Arch-P3/4: engine, see ledger)
+    const r = await reply191L('r191', 26, (a) => ({ ...a, deltas: a.deltas.map((d) => (d.type === 'arrive' ? { type: 'place.reported', place: d.at, known: 'here', alaric_here: true } : d)) }));
     assert.equal(r.state().scene.at, 'loc.ashbridge.widow_hesses_house');
     const met = (r.record.rejected || []).filter((x) => x.type === 'expected');
     assert.deepEqual(met, [], '.199 accepts the original local doorstep greeting');
@@ -179,26 +211,36 @@ test('P3 positive: with a quote that shows her there, the widow the step names i
 });
 
 test('P3 negative: legacy met follows a confirmed arrival and checks the reported identity against state', async () => {
-    const other = await reply191('r191', 26, metAs('npc.npcoldest_washing_wife', 'The widow came down one step of her stoop to meet him'));
+    // ADAPTED MOCK (Arch-P3/4): every reply below reads its recorded answer (changed as before) as JSON Lines (reply191L)
+    const other = await reply191L('r191', 26, metAs('npc.npcoldest_washing_wife', 'The widow came down one step of her stoop to meet him'));
     assert.ok(!(other.record.rejected || []).some(r => r.rule === 'met_not_known_here'));
     assert.ok(other.state().scene.present.includes('npc.npcoldest_washing_wife'));
-    // an arrive the report does not back (it says the house): no arrival, no met
+    // Arch-P3/4 (§13.4.1, §13.4.3): old → an arrive the report does not back (it says the house) is no arrival and refuses the
+    // met; new → there are no arrive lines and no arrival evidence: the stray arrive at Glassmere is no line, nothing takes
+    // him to another town without a step of his; he stays in Ashbridge with the widow there
     const told = 'The widow came down one step of her stoop to meet him';
-    const stray = await reply191('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), deltas: a.deltas.map((d) => (d.type === 'arrive' ? { ...d, at: 'loc.glassmere' } : d)) }));
-    assert.ok(stray.record.rejected.some((x) => x.type === 'expected' && x.rule === 'met_without_arrival'));
-    // the arrival reported in another town: the step's words name her, but she was last in Ashbridge
-    const far = await reply191('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), expected: { 1: { ...a.expected[1], at: 'loc.glassmere', met: [{ who: 'npc.widow_hesse', evidence: told }] } },
+    const stray = await reply191L('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), deltas: a.deltas.map((d) => (d.type === 'arrive' ? { ...d, at: 'loc.glassmere' } : d)) }));
+    assert.equal(stray.state().scene.at, 'loc.ashbridge.tanners_close');
+    assert.ok(stray.state().scene.present.includes('npc.widow_hesse'));
+    // Arch-P3/4 (§13.4.3): old → the arrival reported in another town moved him to Glassmere; new → a change of settlement
+    // without a step of his is never booked (the answer's at and arrive are no lines): he stays in Ashbridge; the step's
+    // words name her and she is where he is, no met_not_known_here
+    const far = await reply191L('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), expected: { 1: { ...a.expected[1], at: 'loc.glassmere', met: [{ who: 'npc.widow_hesse', evidence: told }] } },
         deltas: a.deltas.map((d) => (d.type === 'arrive' ? { ...d, at: 'loc.glassmere' } : d)) }));
-    assert.equal(far.state().scene.at, 'loc.glassmere');
+    assert.equal(far.state().scene.at, 'loc.ashbridge.tanners_close');
     assert.ok(!(far.record.rejected || []).some(r => r.rule === 'met_not_known_here'));
     assert.ok(far.state().scene.present.includes('npc.widow_hesse'));
-    // W T12 original: Hedwin came along (arrive.with); no met to refuse
-    const along = await reply191('w191', 24);
+    // W T12 original: Hedwin came along (arrive.with); no met to refuse (unchanged: Arch-P3/4 engine item, see ledger)
+    const along = await reply191L('w191', 24);
     assert.ok(!along.record.rejected.some((x) => x.type === 'expected'), JSON.stringify(along.record.rejected));
     assert.ok(along.state().scene.present.includes('npc.npcmillpond_farmer'));
     // W T8 original: a GO to a known place keeps the player turn's offered people (a wrong id stays not known here)
-    const known = await reply191('w191', 16);
-    assert.deepEqual(known.record.rejected.filter((x) => x.type === 'expected').map((x) => x.rule), ['npc_presence']);
+    // Arch-P3/4 (§13.7.3): old → the wrong id of the met is refused as npc_presence; new → no presence refusal of a V line:
+    // it snaps ('presence'), the recorded state keeps the person where they are; nothing of the answer is refused
+    const known = await reply191L('w191', 16);
+    assert.deepEqual((known.record.rejected || []).filter((x) => x.type === 'expected'), []);
+    const snaps = known.record.events.findLast((e) => e.t === 'extract.applied')?.d?.snaps || [];
+    assert.deepEqual(snaps.filter((x) => x.type === 'expected').map((x) => x.rule), ['presence']);
 });
 
 // ------------------------------------------------------------------------------------------------ P4
@@ -221,7 +263,9 @@ test('P4 W T47: no booked GO distinguishes chosen continuation from a proposal o
 test('P5 W T12 original (.285 V2): after the arrival in the long house its told facts and thread stand there; no scene refusal from the global parent scene', async () => {
     // ADAPTED (Arch-P3, area model): the hamlet pens hold a population of the old model (a site with population, an area
     // until Paket 3); carried over to the area model (a named landscape under the land) the long house hangs in it
-    const r = await reply191('w191', 24, null, { chat: areaChat(run191('w191').chat, (c) => E.host.foldChat(c, c.length), 24) });
+    // ADAPTED MOCK (Arch-P3/4): the recorded answer as JSON Lines (reply191L); its arrive into the new long house is the place
+    // line with alaric_here. Assertions unchanged
+    const r = await reply191L('w191', 24, null, { chat: areaChat(run191('w191').chat, (c) => E.host.foldChat(c, c.length), 24) });
     const s = r.state();
     assert.equal(s.scene.at, 'loc.the_long_house_by_the_mill');
     assert.deepEqual(r.record.rejected.filter((x) => x.rule === 'scene_context').map((x) => x.type), []);

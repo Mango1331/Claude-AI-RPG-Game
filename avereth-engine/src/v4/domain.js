@@ -275,7 +275,10 @@ export function applyDomainEvent(state, e) {
             break;
         }
         case 'service.fulfilled': {
-            const service=state.services?.find(v=>v.id===d.id && v.patient===d.patient);
+            // Arch-Paket 4 (§13.2.3): a paid claim given (trade.js claimsGiven) is named by the offer line it was sold under
+            const service=typeof d.offer==='string' && typeof d.line==='string'
+                ? state.services?.find(v=>v.offer===d.offer && v.line===d.line && !v.fulfilled)
+                : state.services?.find(v=>v.id===d.id && v.patient===d.patient);
             if(!service || service.fulfilled) throw Error('Treatment receipt has already been used or replaced.');
             service.fulfilled=true;
             break;

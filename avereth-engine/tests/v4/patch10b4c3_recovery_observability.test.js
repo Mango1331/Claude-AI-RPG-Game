@@ -9,12 +9,13 @@ import { planContext, withContentSkills } from '../../src/v4/planner.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { planMessage, prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { evaluate, recoveryObservation, recoverySummary } from '../../tools/st_live/live/evaluator.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadContent();
 const EMPTY_PLAN = { content: ' ', finish_reason: 'length', usage: { completion_tokens: 2000 } };
 const EMPTY_EXTRACT = { content: ' ', finish_reason: 'length', usage: { completion_tokens: 4000 } };
 const NOOP_PLAN = JSON.stringify({ commands: [] });
-const NOOP_EXTRACT = JSON.stringify({ expected: {1:{arrived:false}}, deltas: [] });
+const NOOP_EXTRACT = toJsonLines(JSON.stringify({ expected: {1:{arrived:false}}, deltas: [] })); // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 async function campaign() {
     const g = new Chat4(content);
@@ -81,28 +82,31 @@ test('4c.3: Planner exhausted empty recovery remains marked failed, never silent
     assert.equal(p.commands, null);
 });
 
+// Arch-Paket 4 (§13.7.4): adapted expectations – the one retry is the emergency retry ('extract_emergency'); its record
+// keeps what it recovered from (transport, empty, invalid) for the runner's observation
 test('4c.3: Extractor transport recovery stores the type and empty-delta application separately', async () => {
     const { record, calls } = await extract([new Error('abort'), NOOP_EXTRACT]);
     assert.equal(record.extraction.status, 'applied');
     assert.equal(record.extraction.recovery, 'transport');
-    assert.equal(record.extraction.deltas, 0);
-    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_recovery']);
+    assert.equal(record.extraction.deltas, 1, 'Arch-P4: only the halt line the recorded arrived:false converts to (ADAPTED MOCK)');
+    assert.deepEqual(calls.map(x => x.purpose), ['extract', 'extract_emergency']);
 });
 
 test('4c.3: Extractor empty-output recovery stores type on both success and failure', async () => {
-    const success = await extract([EMPTY_EXTRACT, EMPTY_EXTRACT, NOOP_EXTRACT]);
+    const success = await extract([EMPTY_EXTRACT, NOOP_EXTRACT]);
     assert.equal(success.record.extraction.recovery, 'empty');
     assert.equal(success.record.extraction.status, 'applied');
     const failure = await extract([EMPTY_EXTRACT, EMPTY_EXTRACT, EMPTY_EXTRACT]);
     assert.equal(failure.record.extraction.recovery, 'empty');
     assert.equal(failure.record.extraction.status, 'failed');
+    assert.equal(failure.calls.length, 2);
 });
 
-test('4c.3: normal Extractor repair remains unclassified as recovery', async () => {
+test('4c.3/Arch-P4: an unreadable answer\'s emergency retry is no repair and no transport/empty recovery', async () => {
     const { record } = await extract(['not JSON', NOOP_EXTRACT]);
     assert.equal(record.extraction.status, 'applied');
-    assert.equal(record.extraction.repaired, true);
-    assert.equal(record.extraction.recovery, undefined);
+    assert.equal(record.extraction.repaired, false);
+    assert.equal(record.extraction.recovery, 'invalid');
 });
 
 test('4c.3: independent runner observation flags zero-results but not a definite world-state defect', () => {

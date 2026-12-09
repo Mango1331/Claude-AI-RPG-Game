@@ -32,9 +32,12 @@ test('R2-08 User21 M55: the mound "within" the barrow field he stands in is his 
     assert.deepEqual(archived.actions, ['1. A local approach needs a focus in this scene.']);
     const { r, outcome, events, state } = await walk(original);
     assert.equal(r.action, 'context');
-    assert.match(outcome.actions[0], /^1\. LOCAL APPROACH — the mound with its flank opened\./);
+    // Arch-P3/4 (§13.4.3, §13.8): old → a LOCAL APPROACH with its scene focus (auth.local approach); new → the scene focus and
+    // local GO to micro places are gone: a move within the place he is in, nothing booked (he stays, no other place reached)
+    assert.match(outcome.actions[0], /^1\. MOVES — to the mound with its flank opened, within the old barrow field on the heath east of Glassmere: he stays at the old barrow field on the heath east of Glassmere; no other place is reached by this step\./);
     assert.doesNotMatch(outcome.actions.join('\n'), /CANNOT|needs a focus/);
-    assert.equal(outcome.auth.local.find((x) => x.relation === 'approach').focus, 'the mound with its flank opened');
+    assert.equal(outcome.auth.local, undefined);
+    assert.deepEqual(outcome.auth.gos, []);
     assert.ok(!events.some((e) => e.t === 'scene.moved'), 'a standpoint in the scene, no move to another place');
     assert.equal(state.scene.at, FIELD);
     // the same as without the redundant "within"

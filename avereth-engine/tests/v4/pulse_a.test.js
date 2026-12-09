@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, outcomeOf, lastUser } from './patch8_lib.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { pulseChance, sceneFrame, heldThreats } from '../../src/v4/pulse.js';
 import { applyEvent, emptyState } from '../../src/state.js';
 import { startCampaign } from '../../src/engine.js';

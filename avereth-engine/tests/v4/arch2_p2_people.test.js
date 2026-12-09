@@ -12,7 +12,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { peopleOf, PEOPLE_OF_CAP } from '../../src/v4/catalog.js';
 import { lodgedAt, LODGING_MINUTES, belongsAt } from '../../src/v4/domain.js';
@@ -115,17 +115,24 @@ test('P2 identity protection (§13.5): an unnamed clerk binds only where one cle
     assert.deepEqual([created(hessa).length, hessa.state.scene.present.includes(id('Hessa'))], [0, true]);
 });
 
-test('P2 away elsewhere: a person the story sent to another place is not admitted here by name or role, and her home moves nothing', async () => {
+// Arch-P3/4 (§13.6, §13.8): not admitted (npc_continuity refusal) → a reply that shows her here again, by name or as the
+// one clerk of the hall, ends her reported absence (§13.6 table: a known candidate with a reported absence and here:true
+// is present again; npc_continuity removed); she is the same person, nobody new, and her home stays the hall
+test('P2 away elsewhere: a person the story sent to another place comes back when the reply shows her here by name or as the one clerk of the hall, and her home moves nothing', async () => {
     const { g, id, verge } = await backAtTheHall();
     const s = structuredClone(g.state());
     s.entities[id('Hessa')].away = { where: verge, since: s.clock.minute };
     s.entities[id('Orla')].status = 'dead';
     const byNameAgain = answer(s, [arrive(HALL), person(2, 'hessa2', 'Hessa', 'Guild clerk', 'grey-haired clerk', HALL)]);
-    assert.ok(!byNameAgain.state.scene.present.includes(id('Hessa')));
-    assert.ok(byNameAgain.rejected.some((r) => r.rule === 'npc_continuity'), JSON.stringify(byNameAgain.rejected));
+    assert.ok(byNameAgain.state.scene.present.includes(id('Hessa')), 'the reply shows her here again');
+    assert.equal(byNameAgain.state.entities[id('Hessa')].away, undefined, 'her absence ends');
+    assert.deepEqual([created(byNameAgain).length, byNameAgain.rejected.filter((r) => r.rule === 'npc_continuity').length], [0, 0], JSON.stringify(byNameAgain.rejected));
+    assert.equal(byNameAgain.state.entities[id('Hessa')].home, HALL, 'her home moves nothing');
     const byRole = answer(s, [arrive(HALL), person(2, 'desk', null, 'Guild clerk', 'clerk behind the counter', HALL)]);
-    assert.ok(!byRole.state.scene.present.includes(id('Hessa')), 'the one clerk of the hall is away elsewhere: nobody is bound to her');
-    assert.equal(byRole.state.entities[id('Hessa')].at, HALL, 'last seen where he saw her');
+    assert.ok(byRole.state.scene.present.includes(id('Hessa')), 'the one living clerk of the hall is Hessa, shown here again');
+    assert.equal(created(byRole).length, 0, 'no second clerk');
+    assert.equal(byRole.state.entities[id('Hessa')].at, HALL, 'seen where he sees her');
+    assert.equal(byRole.state.entities[id('Hessa')].home, HALL);
     // her line names where she went
     assert.match(peopleOf(s, content, HALL).find((x) => x.id === id('Hessa')).line, /; away at .*; last seen at Adventurers' Guild hall, Alderwatch; may or may not be here now$/);
 });

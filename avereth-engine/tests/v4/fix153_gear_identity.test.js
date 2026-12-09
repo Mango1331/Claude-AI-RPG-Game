@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { tradeObject, heldUnits, saleUnits, bookSale } from '../../src/v4/trade.js';
 import { resolveCommands } from '../../src/v4/commands.js';

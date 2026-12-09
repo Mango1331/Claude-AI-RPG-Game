@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
 import { applyEvent } from '../../src/state.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog, buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, parsePlan } from '../../src/v4/planner.js';
 import { planMessage } from '../../src/v4/runtime.js';

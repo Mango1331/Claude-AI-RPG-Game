@@ -32,6 +32,7 @@ const ROOT = path.resolve(HERE, '../..');
 import { hasContract, contractText } from './contract_c.mjs';
 import { hasFinanceContract, financeText } from './contract_f.mjs';
 import { recording, adaptedTo } from '../gold/convert.mjs';
+import { toJsonLines } from '../extract_adapter.mjs';
 
 export const DEFAULT_CORPUS = path.join(ROOT, 'tests/replay/corpus');
 // The active reference (Repository-Konsolidierung 02.12.2026): the outputs of product .282 (920d1d7b), written after the
@@ -105,12 +106,14 @@ export async function engineAt(root = ROOT) {
  * convert: package C's transparent conversion of an older extractor answer (tools/replay/contract_c.mjs). */
 function scripted(answers = [], convert = null) {
     const queue = [...answers];
+    let adapted = 0;
     const asked = [];
     const llm = async ({ purpose, messages }) => {
         asked.push(purpose);
         const next = queue.shift();
         if (!next) throw Object.assign(new Error(`replay: no recorded answer for ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
-        const role = (p) => p.replace(/_(?:repair|recovery)$/, '');
+        // Arch-Paket 4: the emergency retry (extract_emergency) answers in the place of a recorded repair or recovery
+        const role = (p) => p.replace(/_(?:repair|recovery|emergency)$/, '');
         if (role(next.purpose) !== role(purpose)) throw Object.assign(new Error(`replay: recorded ${next.purpose}, asked ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
         if (next.missing) throw Object.assign(new Error('replay: answer missing from the completion log'), { code: 'REPLAY_UNSCRIPTED' });
         if (next.error) {
@@ -118,9 +121,13 @@ function scripted(answers = [], convert = null) {
             throw Object.assign(new Error(`replayed ${next.error.kind} error`), code ? { code } : {}, next.error.status ? { status: next.error.status } : {},
                 typeof next.error.retryable === 'boolean' ? { retryable: next.error.retryable } : {});
         }
-        return recordedBoardSlot(convert ? convert(next.content, purpose) : next.content, purpose, messages);
+        let text = convert ? convert(next.content, purpose) : next.content;
+        // ADAPTED MOCK (Arch-P4): converted from the recorded JSON envelope – an extractor answer of the old contract is
+        // played as JSON Lines of the current one (tools/extract_adapter.mjs); the record says so (adapted)
+        if (/^extract/.test(purpose)) { const lines = toJsonLines(text); if (lines !== text) adapted += 1; text = lines; }
+        return recordedBoardSlot(text, purpose, messages);
     };
-    return { llm, asked, left: () => queue.length };
+    return { llm, asked, left: () => queue.length, adapted: () => adapted };
 }
 
 /** Replay one corpus run with the engine at `root`. */
@@ -187,7 +194,8 @@ export async function replayRun(E, run) {
                 continue;
             }
             const out = host.rec(own);
-            cases[id] = recordOutput(out, { kind: 'reply', ...(x?.foldBlocked ? { foldBlocked: x.foldBlocked.index } : {}), ...(s.left() ? { unused_answers: s.left() } : {}) });
+            cases[id] = recordOutput(out, { kind: 'reply', ...(x?.foldBlocked ? { foldBlocked: x.foldBlocked.index } : {}), ...(s.left() ? { unused_answers: s.left() } : {}), ...(s.adapted() ? { adapted: s.adapted() } : {}) });
+            if (s.adapted()) coverage.reply_adapted = (coverage.reply_adapted || 0) + 1;
             if (r.extraction?.status === 'skipped') coverage.reply_skipped_empty += 1;
             else if (r.extraction?.status === 'failed') coverage.reply_failed += 1;
             coverage.reply += 1;

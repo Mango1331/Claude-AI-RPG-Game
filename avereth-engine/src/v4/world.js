@@ -4,9 +4,9 @@ import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, goesFrom } from './dungeon.js';
-import { placeParent, placeIdentity, placeKey, samePlace, localKind, holderOf as placeHolder, narratedInside } from './place_refs.js';
+import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { stepsOf, reportPlaces, storedAuth, sceneRelation } from './movement.js';
+import { stepsOf, storedAuth, sceneRelation } from './movement.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace } from './arrival.js';
 import { sceneSteps } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -41,7 +41,7 @@ import { soughtMatch, CAUSE_SHORT, motifOf, huntOwed } from './pulse.js';
 import { findIndividual, quarryTrail, reportedQuarry } from './quarry.js';
 import { hintUsed } from './hint_slot.js';
 import {
-    PLACE_PARENTS, HALL_NAME, belongsAt, awayElsewhere, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
+    PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies,
 } from './domain.js';
 import { takeOver } from './population.js';
@@ -49,20 +49,20 @@ import { completeContract, settlementSplit, contractReady, contractSettlement, r
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
-import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
+import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents } from './known.js';
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
+import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
-import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
-import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
+import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, witnessedOccupants, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
-import { visualDetail, narratedEvent } from './narration_evidence.js';
+// the one narration check a P path reads (a paid treatment of a party member, case recover)
+import { narratedEvent } from './narration_evidence.js';
 import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
@@ -93,7 +93,6 @@ const REQUIRE = /\b(?:must|required?|requires|need(?:s|ed)?|before|until|unless|
 
 /** The firewall's view of the state after the player's turn (src/v4/firewall.js FirewallContext). */
 /** Natural batch on .191: the kind of a refused creature.new (its species, body plan and count) for the thread guard. */
-const refusedKind = (d) => ({ species: d?.species || null, anchor: d?.anchor || null, count: Number.isInteger(d?.count) ? d.count : 1 });
 /** The reasons a later step of the message waits on another (ui/model/turn_changes.js HALT): no way of its own refused. */
 const HELD_BEFORE = new Set(['walk stopped', 'rest interrupted', 'arrival pending']);
 /** Fachplan Reise/Ort/Szene L10: the class of an arrival's refusal by its rule (and the engine's own reason text). */
@@ -105,9 +104,6 @@ export function endClass(rule, why = '') {
     if (rule === 'passage') return /\bbarred\b|\bfee\b|capacity|\bfull\b|\bsealed\b|\bclosed\b|\blocked\b|not got past|did not go in/i.test(String(why || '')) ? 'blocked' : 'way';
     return 'unconfirmed';
 }
-/** The creatures the engine holds in this scene: present now, or slain here (the thread guard must not mistake them). */
-const sceneCreatures = (s) => Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && (s.scene.present.includes(e.id) || (e.at || e.location) === s.scene.at))
-    .map((e) => ({ species: e.species || null, anchor: e.anchor || e.profile?.anchor || null }));
 
 export function firewallContext(s, content, chronicle = null, excludedFoes = []) {
     const o = s.last?.outcome || {};
@@ -326,7 +322,7 @@ function anchorRefusal(s, id, p, value, anchored) {
 const PROMISED_OR_PAST = /\b(?:promis(?:e|es|ed)\s+to\s+|(?:will|would|could|might)\s+|(?:i|he|she|they)['’]ll\s+)(?:give|pay|hand|pass|put|transfer)\b|\b(?:already|previously)\s+(?:gave|paid|handed|passed|put|transferred)\b/i;
 // Hessa's occupation and first descriptor "null")
 const NO_ROLE = /^\s*(?:null|none|undefined|n\/a)?\s*$/i;
-const roleless = (d) => d?.type === 'person.new' && typeof d.role === 'string' && NO_ROLE.test(d.role);
+const roleless = (d) => d?.type === 'person' && typeof d.role === 'string' && NO_ROLE.test(d.role);
 function noRoleWords(answer) {
     if (!Array.isArray(answer?.deltas) || !answer.deltas.some(roleless)) return answer;
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
@@ -335,11 +331,11 @@ function noRoleWords(answer) {
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [], planned = [] } = {}) {
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
     const moves = {};
-    // Arch-P3 (§13.4.1, §13.8): there is no arrive delta any more – an authorized way arrives by default (below, before the
-    // reply's deltas) unless PULSE or the report's halt stopped it. An arrive of an old recorded answer is ignored silently
-    if (Array.isArray(answer?.deltas) && answer.deltas.some((d) => d?.type === 'arrive')) answer = { ...answer, deltas: answer.deltas.filter((d) => d?.type !== 'arrive') };
-    invalid = (invalid || []).filter((x) => x?.delta?.type !== 'arrive');
-    answer = noRoleWords(reportPlaces(answer, state, invalid, content, moves));
+    // Arch-P4 (§13.7.1, §13.8): the reply's lines as the one parser read them (extract.js parseExtraction). An authorized way
+    // arrives by default (below, before the lines) unless PULSE or the report's halt stopped it; a place line is applied at
+    // its own line, and a line the parser dropped (invalid) is noted once, with nothing depending on it
+    invalid = invalid || [];
+    answer = noRoleWords(answer);
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
     const contractNotes = [];
     if (Array.isArray(answer?.deltas)) {
@@ -360,33 +356,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const grant = (gate) => step.granted?.add(gate);
     // .286 (GPT-OPT-05, C2-s286 T132: "leave wrote memory"): the engine's perception – who sees him first, its knowledge and the
     // meeting memory (engine.js perceiveAll) – is the engine's own bookkeeping, never a write of the delta at whose step it runs
-    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit, seeing()); } finally { step = was; } };
+    // Arch-P4 (§13.4.6): once, at the end of the reply, for those present then; never across places (no perception set)
+    const perceive = () => { const was = step; step = { kind: 'engine' }; try { perceiveAll(s, emit); } finally { step = was; } };
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
     // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
     const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
-    const entersInReply = new Set((answer?.deltas || []).filter((x) => (x?.type === 'enter' || (x?.type === 'person.new' && x.present === true)) && typeof (x.who || x.ref) === 'string').map((x) => x.who || x.ref));
+    const entersInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'person' && x.here === true && typeof (x.id || x.ref) === 'string').map((x) => x.id || x.ref));
+    // Arch-P4 (§13.7.3, §4): who was with him when the turn began (before the command phase), and who is with him now: a P
+    // hand-over from either is theirs (the order of places inside one answer is no longer read)
+    const presentAtStart = new Set([...(Array.isArray(state.last?.outcome?.present_at_start) ? state.last.outcome.present_at_start : []), ...state.scene.present]);
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
     const metAtArrival = new Set(); // .286 (OPT A3): who the report has "with" him at the place the world keeps them (companions)
-    // .286 (OPT A1, narrow): someone booked at this place or at a place above or within it (never a whole settlement, region or
-    // realm above it: the town is no meeting point) may be met here again. .287 (GPT-U26-05): the one place relation of World
-    // (movement.js sceneRelation), here in every direction
-    const nearHere = (at) => !!sceneRelation(s, content, at);
     // Arch-Paket 2 (§13.5): the place he is at as a person's home reads it (an older campaign's room: the place that holds it)
     // Arch-Paket 2 (§13.4.6): present in the current scene now (a position or awareness is only about them)
     const presentHere = (who) => s.scene.present.includes(who);
     const hereIds = () => [...new Set([s.scene.at, placeHolder(s, s.scene.at)])].filter(Boolean);
     /** Arch-Paket 2 (§13.5): the home of a new person of a place-bound role met at this place: the persistent place or the
      * settlement; none in a Dungeon, out in an area or on the road. */
-    const homeFor = (role, at) => {
-        if (!SERVICE_ROLE.test(String(role || '')) || !at || !s.places[at]) return null;
-        const h = placeHolder(s, at);
-        return s.places[h] && !trueDungeonOf(s, h) && ['settlement', 'district', 'site', 'interior'].includes(s.places[h].kind) ? h : null;
-    };
-    // .287 (GPT-U26-05): the scene a report gives a step lies where he is when it is his place or the open ground around it
-    // (movement.js sceneRelation `scene`): the creature at the pool of the verge he searches is met at his culvert, at its
-    // band; no one moves. Only where no arrival of this reply is unconfirmed at that step (caller): after a refused or
-    // missing arrival the place told is the one he did not reach
-    const inScene = (ref) => sceneMatches(ref) || (typeof ref === 'string' && !!sceneRelation(s, content, ref)?.scene);
+    const homeFor = (role, at) => placeBoundHome(s, role, at);
     let companyMove = null;
     const emit = (e) => {
         if (dice.n !== s.rng.n) e.rng_to = dice.n;
@@ -426,6 +413,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why });
         emit({ t: 'delta.rejected', d: { item: d, rule, reason: why } });
     };
+    // Arch-P4 (§13.7.3): a D/V/S line is applied as far as the structure lets it – a snap is its diagnosis, never a refusal
+    // (the line's place, person or thing was put where the structure has it, or the part that conflicted was left out)
+    const snaps = [];
+    const snap = (d, rule, why) => { snaps.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why: String(why).slice(0, 200) }); };
+    // a P line whose seller, giver, recipient or thing cannot be identified stays OPEN: never guessed, never applied to a
+    // snapped person; a world diagnostic and a hint record (open_p_identity) say so
+    const hints = [];
+    const openP = (d, why) => {
+        reject(d, 'open_p_identity', why);
+        hints.push({ kind: 'open_p_identity', seq: d?.seq ?? 0, type: d?.type ?? 'expected', why: String(why).slice(0, 200) });
+    };
     const outcome = s.last?.outcome || {};
     // E4a: a player turn stored before E4a reads its way out with his search as its step (movement.js storedAuth: a reader of
     // stored records, no engine path); every other record as it is
@@ -447,10 +445,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const place = (ref) => resolvePlace(s, ref, emit, 0, { c: cPath });
     const expected = answer.expected || {};
     const steps = sceneSteps(answer.deltas);
-    // Fachplan Reise/Ort/Szene §5.1 (E1), Arch-P3: a step's own place first; the reply's global scene decides no place in a
-    // reply of the planner path of Ruleset 2 with a way of his (he is where his ways took him before the deltas)
-    const globalScene = explicitTravel && (auth.gos || []).length ? null : answer.scene;
-    const sceneOf = d => cPath && rulesetOf(s) >= 2 ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? globalScene : null;
     const tag = msg !== null && msg !== undefined ? msg : s.turn;
 
     // Preserve the historical Rule-1 first-contact exception; Rule 2 checks every reached Dungeon.
@@ -470,9 +464,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const refusedMoves = new Set(fw.reject.filter((x) => x.rule === 'pc_inventory' && x.delta?.type === 'object.move').map((x) => objectRef(x.delta.object)?.id).filter(Boolean));
     const acceptedSteps = new Set();
     const pendingSteps = new Set(); // queued is not yet accepted evidence
+    const pendingSeq = seq => [...pendingSteps].some(d => String(d.seq) === String(seq));
     const settlements = []; // existing delayed quest checks and wages, plus their dependent claims
     let blockedJobs = new Set();
-    const pendingSeq = seq => [...pendingSteps].some(d => String(d.seq) === String(seq));
     const deferSettlement = (d, finish, job = null) => {
         pendingSteps.add(d);
         settlements.push({ d, finish, job });
@@ -500,8 +494,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const acceptStep = d => {
         if (!pendingSteps.has(d) && !rejected.some(x => x.seq === d.seq && x.type === d.type)) acceptedSteps.add(String(d.seq));
     };
-    let refusedScene = false;
-    let sceneUnreached = null; // K6a: the first refused step of a scene not reached (its place then)
     let leg = null; // .281 (GPT-280-01): the one leg of this reply, derived once below (before the reply's steps)
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, GPT-D-01): where in this reply's events a halt was booked (the stop of a
     // halted leg); the latch of the contracts' objectives reads this reply's events in order up to it (objectives.js),
@@ -520,7 +512,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         step = prev;
     };
-    const sceneMatches = ref => ref === 'here' || samePlace(s, ref, s.scene.at, content);
     const readied = []; // the contracts this reply made READY (their open deliveries are told after the deltas)
     corrections.push(...fw.corrections);
     // the other side of a trade the engine books this turn: a sale's buyer, a seller he paid exactly (coin.gift below)
@@ -529,19 +520,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const giftRanges = [];
 
     // 2. world deltas in story order, each against the state at its step
-    const blockedPeople = new Set(); // only a rejected person.new and its dependent claims in this reply
-    // Package C (.132): the refs of a creature.new this reply could not book (and its numbered members): a later hostile,
-    // position, aware, intent or fact under such a ref is refused, never resolved to another creature already here
-    const blockedCreatures = new Set();
-    // natural batch on .191 (Warrior T70): what each refused creature.new was, for a thread that would keep it here
-    const refusedCreatures = fw.reject.filter((x) => x.delta?.type === 'creature.new').map((x) => refusedKind(x.delta));
-    const blockCreature = (d) => {
-        refusedCreatures.push(refusedKind(d));
-        const ref = normText(d?.ref || '');
-        if (!ref) return;
-        blockedCreatures.add(ref);
-        for (let i = 1; i <= Math.min(12, d.count || 1); i++) blockedCreatures.add(`${ref} ${i}`);
-    };
     const refs = new Map(); // a delta's ref -> the entity it names (person.new, creature.new of this answer)
     const groups = new Map(); // a creature.new ref with count > 1 -> its individual ids
     const objectsNew = new Map(); // name -> object id, for object.move {new: name} of this answer
@@ -716,7 +694,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // every member of one group (scope all), or no one the engine can tell apart (a group's ref without scope all, "three
     // of the twelve"). Unclear is rejected with its reason; the caller decides whether the narrator hears of it
     const whoOf = (d, ref) => {
-        const r = resolveRef(s, content, ref, { scope: d.scope ?? null, evidence: d.evidence ?? null, prose, groups, refs, single: mapRef });
+        // Arch-P4 (§13.4.6): a group's ref means all of it (no scope, no evidence quote any more)
+        const r = resolveRef(s, content, ref, { scope: 'all', evidence: null, prose, groups, refs, single: mapRef });
         if (r.kind === 'unclear') reject({ ...d, ref }, 'group_unclear', r.why);
         return r;
     };
@@ -731,13 +710,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `The attack of "${String(ref).slice(0, 60)}" in the last reply was not booked: ${why}. Only those the engine has fighting attack and deal damage; name each attacker by its handle, or show the whole group attacking together.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     };
-    // whom this reply establishes as not having noticed Alaric (aware: unaware), whatever step of it reports that: they do
-    // not see him at an earlier step either (perceiveAll)
-    let stealthSettled = false;
-    const seeing = () => ({ unaware: new Set([
-        ...(!stealthSettled && stealthGo && stealthAt === s.scene.at ? s.scene.present : []),
-        ...(!stealthSettled ? fw.accept || [] : []).filter((d) => d?.type === 'aware' && d.level === 'unaware').flatMap((d) => resolveRef(s, content, d.who, { scope: d.scope ?? null, evidence: d.evidence ?? null, prose, groups, refs, single: mapRef }).ids).filter((x) => typeof x === 'string'),
-    ]) });
     // the World Envelope at this step (docs/ARCHITECTURE_GEN35.md §2.3): may this actor turn on Alaric of its own accord?
     const envelopeAllows = (id, d) => {
         if (typeof id !== 'string' || !s.entities[id] || !['npc', 'creature'].includes(s.entities[id].kind)) { grant('envelope.fight'); return true; } // the V3 rules refuse unknown attackers
@@ -933,7 +905,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const dead = resolvedSlotNamed(s, d);
             if (dead) {
                 reject(d, 'dungeon_slot', `${dead.slot.name || dead.slot.species} of this cycle is already defeated; it stays so until the Dungeon renews`);
-                blockCreature(d);
                 const fix = `${dead.slot.name ? dead.slot.name : `The ${dead.slot.species}s`} of level ${dead.floor} ${dead.slot.count > 1 ? 'are' : 'is'} defeated (the engine's); nothing takes ${dead.slot.count > 1 ? 'their' : 'its'} place until the Dungeon renews.`;
                 if (!corrections.includes(fix)) corrections.push(fix);
                 return [];
@@ -997,7 +968,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const name = s.places[root]?.name || root;
                 excludedFoes.push({ ref: d.ref, species: d.species, count: d.count });
                 reject(d, 'dungeon_foe', `only the engine adds the foes of ${name}: ${d.species || d.ref} is no encounter of this level`);
-                blockCreature(d);
                 const fix = `The ${d.species || d.ref} of the last reply is no foe here: in ${name} only the engine adds foes (its DUNGEON lines). It is not there as one: nothing of it acts, attacks or can be fought. Its imagined keys add no gate requirement; use the existing Dungeon seal and booked objects.`;
                 if (!corrections.includes(fix)) corrections.push(fix);
                 return [];
@@ -1067,7 +1037,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (unclear) {
             const which = d.more === false ? 'which of the groups here they are' : 'whether they are those already here or others';
             reject(d, 'group_unclear', `${count} ${d.species}: the reply does not say ${which} (a group's ref, or more)`);
-            blockCreature(d);
             const correction = `The engine holds ${here.map((id) => sceneHandle(s, content, id)).join(', ')} here; the ${count > 1 ? `${count} ` : ''}${d.species} of the last reply ${count > 1 ? 'were' : 'was'} not added: it could not tell ${which}. If others came, the story shows them arriving; if not, it names those here.`;
             if (!corrections.includes(correction)) corrections.push(correction);
             return [];
@@ -1079,7 +1048,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             ? Object.values(s.entities).filter((e) => nearby(e) && anchorOf(e) === d.anchor && normText(e.species || '') === normText(d.species || '')).map((e) => e.id) : [];
         if (back.length && (count < back.length || new Set(back.map((id) => s.entities[id].group || id)).size > 1)) {
             reject(d, 'group_unclear', `${count} ${d.species}: ${back.length} of this kind were left here a short while ago; the reply does not say which`);
-            blockCreature(d);
             const correction = `${back.map((id) => sceneHandle(s, content, id)).join(', ')} ${back.length > 1 ? 'were' : 'was'} left here a short while ago; the ${count > 1 ? `${count} ` : ''}${d.species} of the last reply ${count > 1 ? 'were' : 'was'} not added: the engine could not tell which of them ${count > 1 ? 'they are' : 'it is'}. If the story shows them again, it shows all of them; if others came, they are others.`;
             if (!corrections.includes(correction)) corrections.push(correction);
             return [];
@@ -1141,14 +1109,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (d.more === true || !joined.length) for (let n = 2; taken.has(name); n++) name = `${normText(d.ref)} ${n}`;
         const group = joined.length === 1 ? joined[0] : name;
         if (count > 1 || joined.length === 1) for (const id of [...again.filter((x) => !s.entities[x].group), ...created]) emit({ t: 'entity.updated', d: { id, set: { group } } });
-        // final review of Patch 7.1: the knot they stand in only when the reply shows them packed close (cluster); a group
-        // brought in together is one group, not one knot (src/v4/scene_handles.js clusterOf); "apart" is none (src/delta.js)
-        // a group spread over the bands stands in no knot (.277 R2-06)
-        const knot = typeof d.cluster === 'string' && d.cluster.trim() && !(spread && new Set(spread).size > 1) ? d.cluster : null;
-        if (knot) {
-            const placed = ids.filter((id) => s.scene.present.includes(id) && s.scene.positions?.[id] && !s.encounter?.combatants?.[id]);
-            if (placed.length) v3({ position: placed.map((who) => ({ who, band: s.scene.positions[who].band, cover: s.scene.positions[who].cover || undefined, cluster: knot })) }, d);
-        }
         // the group's ref in this reply (a hostile after it) is the whole group here, its newcomers with it
         if (own.length) groups.set(normText(d.ref), s.scene.present.filter((id) => s.entities[id]?.group === group && statusOf(s, id) !== 'dead'));
         if (ids.length) refs.set(normText(d.ref), ids[0]);
@@ -1273,7 +1233,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     && (following(s).some((m) => m.who === id) || (!s.party?.members?.[id] && !!partyDecision(clone(s), content, { ...x, who: id }, prose, id, () => {}, contractReady)?.done)); })
                 .map((x) => idOf(x.who));
             const party = companions([...said, ...new Set(joiners)], { seq: g.seq, type: 'expected' }, [g]);
-            perceive();
             bookArrival(road, party, true, g);
         }
         transit = s.scene.at;
@@ -1325,7 +1284,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const said = Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : null;
         metAtArrival.clear();
         const party = companions(said, { seq: g.seq, type: 'expected' }, [g, ...(auth.gos || []).slice(i + 1).filter((x) => x.along)], to);
-        perceive();
         arriveThrough(to, party);
         if (s.scene.at === from) return false;
         reachedGoals.set(String(g.seq), s.scene.at);
@@ -1339,7 +1297,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // a way already behind him: the last open way of the outcome ends where he stands and is no way back (the GO handler
     // refuses a way to where he is) – its ways were booked when this outcome was first applied; nothing arrives twice
     const lastOpen = (auth.gos || []).filter((g) => !g.booked).at(-1);
-    const behindHim = !!lastOpen && typeof lastOpen.to === 'string' && lastOpen.to === s.scene.at && !lastOpen.back && !lastOpen.stop && !lastOpen.section;
+    // Arch-P4: also when an earlier reply to this outcome took him on into a place of its goal (a place line, alaric_here):
+    // he stands inside it, and the command phase had left him elsewhere
+    const movedOn = typeof outcome.scene_at === 'string' && outcome.scene_at !== s.scene.at;
+    const behindHim = !!lastOpen && typeof lastOpen.to === 'string' && (lastOpen.to === s.scene.at || (movedOn && !!s.places[lastOpen.to] && lineage(s, s.scene.at).includes(lastOpen.to)))
+        && !lastOpen.back && !lastOpen.stop && !lastOpen.section;
     if (behindHim) for (const g of auth.gos || []) reachedGoals.set(String(g.seq), g.to ?? s.scene.at);
     if (!s.encounter && !behindHim) for (const [i, g] of (auth.gos || []).entries()) {
         if (g.booked) { reachedGoals.set(String(g.seq), g.to); continue; }
@@ -1373,30 +1335,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     stealthGo = arrivalManner();
     stealthAt = stealthGo ? s.scene.at : null;
     const allowed = new Set(fw.accept);
-    // Apply schema rejections at their place in the same chronology as World rejections.
-    const rejectedSteps = invalid.slice().sort((a,b) => (a.delta?.seq || 0)-(b.delta?.seq || 0));
-    function rejectThrough(seq) {
-        while (rejectedSteps.length && (Number(rejectedSteps[0].delta?.seq) || 0) <= seq) {
-            const {delta,why} = rejectedSteps.shift();
-            reject(delta, 'schema', why);
-            if (delta?.type === 'object.new' && typeof delta.name === 'string') {
-                objectsNew.set(normText(delta.name),null);
-                for (const [k,name] of Object.entries(auth.takeNames || {}))
-                    if (normText(name) === normText(delta.name)) refusedDuplicateTake.add(k);
-            }
-            if (delta?.type === 'object.move' && typeof delta.object === 'string') refusedMoves.add(delta.object);
-            if (delta?.type === 'person.new' && typeof delta.ref === 'string') blockedPeople.add(normText(delta.ref));
-            if (delta?.type === 'creature.new' && typeof delta.ref === 'string') blockCreature(delta);
+    // Arch-P4 (§13.7.3): a line the parser dropped is noted once, at its line; nothing that follows depends on it (no
+    // cascade). A thing of his own TAKE whose line broke stays open: the TAKE takes no stand-in for it (custody, P)
+    for (const { delta, why } of invalid) {
+        reject(delta, 'schema', why);
+        if (delta?.type === 'object' && typeof delta.name === 'string')
+            for (const [k, name] of Object.entries(auth.takeNames || {})) if (normText(name) === normText(delta.name)) refusedDuplicateTake.add(k);
+        if (delta?.type === 'object_moved' && typeof delta.object === 'string') refusedMoves.add(delta.object);
+    }
+    // Arch-P4 (§13.5): a person line becomes its steps at its own line, read against the state there (identity, then presence)
+    function* lines() {
+        for (const { d } of steps) {
+            if (!allowed.has(d)) continue;
+            if (d.type === 'person' && !d.who) yield* personSteps(d);
+            else yield d;
         }
     }
-    for (const {d} of steps) {
-        rejectThrough(d.seq);
-        if (!allowed.has(d)) continue;
+    for (const d of lines()) {
         step = { kind: 'delta', type: d.type, seq: d.seq ?? 0, granted: new Set() };
+        // a P line naming a person whose own line of this answer broke stays open (never applied to a snapped person)
+        if (d.open_identity) { openP(d, `"${String(d.open_identity).slice(0, 60)}" of this line cannot be identified: their own line was unreadable`); continue; }
         // Authority is checked again at the actual story step: earlier deltas may have changed its context.
         const stepFw = firewall([d], firewallContext(s, content, chronicle, excludedFoes));
         if (!stepFw.accept.length) {
-            for (const x of stepFw.reject) { reject(x.delta, x.rule, x.why); if (x.delta?.type === 'creature.new') blockCreature(x.delta); }
+            for (const x of stepFw.reject) reject(x.delta, x.rule, x.why);
             for (const x of stepFw.corrections) if (!corrections.includes(x)) corrections.push(x);
             continue;
         }
@@ -1405,37 +1367,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'private_quests_disabled', 'NPC help uses ordinary facts, threads and memories; only Guild contracts are formal quests');
             continue;
         }
-        const people = [d.s, d.who, d.from, d.by, d.holder].flat().filter(x => typeof x === 'string');
-        // Build .107: a story line naming a present person is that person's (a refused name of theirs blocks no memory)
-        const blockedStory = ['memory', 'thread'].includes(d.type) && [...blockedPeople].some(ref => {
-            const id = idOf(ref);
-            const name = s.entities[id]?.name;
-            return name && !s.scene.present.includes(id) && (` ${normText(d.text || '')} `).includes(` ${normText(name)} `);
-        });
-        if (d.type !== 'creature.new' && people.some(x => blockedCreatures.has(normText(x)))) {
-            reject(d, 'creature_continuity', 'dependent claim about a creature this reply could not book');
-            continue;
-        }
-        if (d.type !== 'enter' && d.type !== 'person.new' && (blockedStory || people.some(x => blockedPeople.has(normText(x)) || blockedPeople.has(normText(idOf(x) || ''))))) {
-            reject(d, 'npc_continuity', 'dependent claim about a rejected person reintroduction');
-            continue;
-        }
-        const origin = sceneOf(d);
-        const remote = ['person.new', 'creature.new'].includes(d.type) && d.present === false;
-        // .287 (GPT-U26-05): the open ground around his place is his scene
-        if (cPath && rulesetOf(s) >= 2 && origin != null && !remote
-            && !['time', 'halt', 'overreach', 'place.reported', 'dungeon', 'guild.branch'].includes(d.type) && !inScene(origin)) {
-            refusedScene = true;
-            reject(d, 'scene_context', 'the narrative setting is not the location reached at this step');
-            // K6a (pilot 01 B7, .177): the correction names where he is at the end of this reply (written once, below),
-            // not where he stood at this step: a later arrival of the same reply moved him (T61 → T62 "remains at the
-            // Woolpack" beside a header at the crossroads)
-            if (!sceneUnreached) sceneUnreached = { at: s.scene.at, index: corrections.length };
-            continue;
-        }
+        // a quest claim's own prerequisite (P): the lines of this answer it cites as its proof (depends_on), each accepted
+        // before it, earlier in the answer, and one line
         if (cPath && rulesetOf(s) >= 2 && ['quest.ready', 'quest.progress', 'quest.close'].includes(d.type)
-            && ((refusedScene && !d.depends_on?.length) || d.depends_on?.some(seq => (!acceptedSteps.has(String(seq)) && !pendingSeq(seq))
-                || Number(seq) >= d.seq || (answer.deltas.filter(source => String(source.seq) === String(seq)).length + invalid.filter(x => String(x.delta?.seq) === String(seq)).length) !== 1))) {
+            && d.depends_on?.some(seq => (!acceptedSteps.has(String(seq)) && !pendingSeq(seq))
+                || Number(seq) >= d.seq || (answer.deltas.filter(source => String(source.seq) === String(seq)).length + invalid.filter(x => String(x.delta?.seq) === String(seq)).length) !== 1)) {
             reject(d, 'quest_dependency', 'a cited supporting step was not accepted before this quest claim');
             continue;
         }
@@ -1464,8 +1400,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // external delay; PC rest and waiting remain dedicated choices.
                 const eventTime = d.during === 'event' && pulse?.open && d.evidence
                     && /\b(?:minutes?|hours?|days?)\b/i.test(d.evidence)
-                    && !/\b(?:alaric|he|we|they)\s+(?:slept|rested|waited|stayed)\b/i.test(d.evidence)
-                    && narratedEvent(prose,d.evidence).ok;
+                    && !/\b(?:alaric|he|we|they)\s+(?:slept|rested|waited|stayed)\b/i.test(d.evidence);
                 if (explicitTravel && d.during === 'event' && !eventTime) {
                     reject(d, 'time_authority', 'Event minutes need an open event and a narrated delay.');
                     break;
@@ -1489,123 +1424,26 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'halt':
                 break;
             case 'person.new': {
-                // NPC E2-A (R3): one person per person.new; a group is scene colour until one of them acts
+                // Arch-P4 (§13.5): a person line that names no one known (personSteps): a new person, here or elsewhere
+                // NPC E2-A (R3): one person per line; a group is scene colour until one of them acts
                 if (cPath && rulesetOf(s) >= 2 && collectivePerson(d.role, d.desc, d.name)) {
-                    blockedPeople.add(normText(d.ref || ''));
-                    reject(d, 'collective_person', 'a group of people is scene colour, not one person; when one of them acts, that one is a person.new of their own');
+                    reject(d, 'collective_person', 'a group of people is scene colour, not one person; when one of them acts, that one is a person line of their own');
                     break;
                 }
-                // .281 Etappe 9 (F5b, ENT-323): a newcomer the report distinguishes from the one known person of this
-                // name (distinct_from) is a new person of their own; no later step binds them to that one by the name
-                let newcomer = false;
-                if (cPath && rulesetOf(s) >= 2) {
-                    const name = normText(d.name || '');
-                    const explicit = s.entities[d.ref]?.kind === 'npc' ? s.entities[d.ref] : null;
-                    // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4, F-P5/ENT-323, ENT-333; Fable/Forschung F: "Dole" for Dole
-                    // Merrow became npc.dole_2 on her return): the one person the name means (identity.js resolvePersonRef):
-                    // the whole name, or the call name or surname of the one person Alaric has met who bears it; several
-                    // and none of them here is no one (a question, never a third person); never name knowledge
-                    // .282 K5 (E1-B, ENT-378, delta-1.21): distinct_from names one person or several
-                    const distinctIds = (Array.isArray(d.distinct_from) ? d.distinct_from : [d.distinct_from]).filter((x) => typeof x === 'string' && x.trim())
-                        .map((x) => (s.entities[x] ? x : idOf(x))).filter(Boolean);
-                    const distinctId = distinctIds[0] ?? null;
-                    const named = !explicit && name ? resolvePersonRef(s, d.name, { distinctFrom: distinctIds }) : null;
-                    const known = explicit || (named?.existing ? s.entities[named.existing] : null);
-                    const extensions = Object.values(s.entities).filter(e => e.kind === 'npc' && e.name
-                        && name.startsWith(`${normText(e.name)} `));
-                    const distinct = extensions.length >= 1 && extensions.every((e) => distinctIds.includes(e.id));
-                    newcomer = !!named?.distinct || distinct;
-                    // Build .107: only the refused reference is blocked, and the known person only while absent (a
-                    // refused reintroduction must not make them here); a present person keeps their own claims of this reply
-                    const here = (id) => !!s.entities[id] && s.scene.present.includes(id);
-                    const refusePerson = (rule, why, ids = []) => {
-                        for (const ref of [d.ref, d.name, ...ids].filter((x) => x && !here(x))) blockedPeople.add(normText(ref));
-                        reject(d, rule, why);
-                        corrections.push(`${why}. Preserve the known person's recorded history. A fuller name uses person.named; an actual new return uses enter, without requiring Alaric to travel. Do not repeat an already resolved predicament.`);
-                    };
-                    if (named?.ambiguous) {
-                        refusePerson('npc_identity', `The name ${d.name} may mean ${named.ambiguous.join(' or ')}; name the one meant by id (enter for an actual return), or distinguish a newcomer from all of them with distinct_from [${named.ambiguous.join(', ')}]${named.remaining?.length ? ` (not yet excluded: ${named.remaining.join(', ')})` : ''}`, named.ambiguous);
-                        break;
-                    }
-                    if (!known && extensions.length && !distinct) {
-                        refusePerson('npc_identity', `The name ${d.name} may extend an existing identity; establish the same person with person.named or explicitly distinguish the newcomer with distinct_from`, extensions.map(e => e.id));
-                        break;
-                    }
-                    if (known) {
-                        // a call name or surname of the known person is that person, never an expansion of their name
-                        if (d.name && name !== normText(known.name || '') && !named?.short) {
-                            refusePerson('npc_identity', `${known.id} already exists; use person.named for a controlled name expansion`, [known.id]);
-                            break;
-                        }
-                        refs.set(normText(d.ref), known.id);
-                        if (d.present !== false && !s.scene.present.includes(known.id)) {
-                            // Arch-Paket 2 (§13.5): never one the story reported elsewhere (away with a place)
-                            if (awayElsewhere(known, hereIds())) refusePerson('npc_continuity', `${known.id} was reported elsewhere, not a new introduction`, [known.id]);
-                            else if (known.at === s.scene.at && statusOf(s, known.id) !== 'dead')
-                                v3({ enter: [known.id] }, d);
-                            // .286 (OPT A1, narrow; CM-s285 T103/T104: the barmaid of the inn reported as new in its tap room): a known
-                            // person the reply shows here again, reported with their known id or name, has come back – their return,
-                            // never a second person, the recorded state still deciding whether they may be here (admitPresence: the
-                            // dead, one waiting elsewhere in his party, one bound to a fight elsewhere); nothing of the report's
-                            // description is taken over. Only where the world keeps them: booked at this place or a place above or
-                            // within it. Elsewhere the refusal stays: a reported "return" from another place of the town or farther is
-                            // the reintroduction the product refuses (ENT-323, protect107, Run 13/14, npc209); their typed return is enter
-                            // Arch-Paket 2 (§13.5): or where they belong (home): the story showing them there is their return, the recorded
-                            // state still deciding (admitPresence); their home alone never makes them present
-                            else if (statusOf(s, known.id) !== 'dead' && (nearHere(known.at) || (cPath && hereIds().includes(known.home)))) admitPresence(known.id, d);
-                            else refusePerson('npc_continuity', `${known.id} is a known absent person, not a new introduction`, [known.id]);
-                        }
-                        break;
-                    }
-                }
-
-                // Prototype C (4.3.0-c.6): a place's service people stay who they are (live 04.10.2026 16:35: back at
-                // the Guild desk, a third "Guild desk clerk" was stored): an unnamed newcomer in the role of the one
-                // person Alaric left at this place in it is that person. Anyone else unnamed whom nothing else of this
-                // answer deals with is scene colour (a gate guard, a mailed man at the board), kept until it matters
-                if (cPath && !d.name) {
-                    if (SERVICE_ROLE.test(String(d.role || ''))) {
-                        const same = d.present !== false ? keptHere(d) : null;
-                        if (same) {
-                            emit({ t: 'scene.entered', d: { id: same, band: d.band || 'SHORT' } });
-                            refs.set(normText(d.ref), same);
-                            break;
-                        }
-                    } else if (!d.relevant && !(answer.deltas || []).some((x) => x && x.seq !== d.seq && JSON.stringify(x).includes(String(d.ref)))) {
-                        reject(d, 'ambient', 'scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter');
-                        break;
-                    }
-                }
-                // 4.3.0-c.6.6.48: the one person here known without a name whose handle holds this name is that person,
-                // now named (as person.named), never a second one of that name
-                const unnamed = cPath && d.name && d.present !== false ? ownNamed(String(d.name)) : null;
-                // .282 Gegenreview (area 2, no. 1): distinct_from as one id or a list (delta-1.21) on every path
-                if (unnamed && !s.entities[unnamed].name && !excludedBy(d).includes(unnamed)) {
-                    const name = String(d.name).trim().slice(0, 60);
-                    emit({ t: 'entity.updated', d: { id: unnamed, set: { name, known_name: name } } });
-                    refs.set(normText(d.ref), unnamed);
-                    refs.set(normText(name), unnamed);
+                // Prototype C (4.3.0-c.6): an unnamed person whom nothing else of this answer deals with is scene colour (a gate
+                // guard, a mailed man at the board), kept until it matters; never a place's service person
+                if (cPath && !d.name && !d.relevant && !d.snapped && !SERVICE_ROLE.test(String(d.role || ''))
+                    // (Arch-P4: where they stand – a position or aware line of theirs – is colour too, no dealing with them)
+                    && !(answer.deltas || []).some((x) => x && x.seq !== d.seq && !['position', 'aware'].includes(x.type) && JSON.stringify(x).includes(String(d.ref)))) {
+                    reject(d, 'ambient', 'scene colour: an unnamed person nothing else of the reply deals with is not kept; the story brings them back when they matter');
                     break;
                 }
                 if (d.present === false) {
                     // someone the reply mentions who is elsewhere: exists, not here, not met (P0/S3 E3, Ossler)
-                    const known = newcomer ? null : idOf(d.name || d.ref);
                     let where = null;
-                    const whereOf = () => {
-                        if (!d.at) return null;
-                        const p = place(d.at);
-                        return p.error ? null : p.id;
-                    };
-                    if (known && s.entities[known]) {
-                        refs.set(normText(d.ref), known);
-                        // Arch-Paket 2 (§13.5): a known person the story says is elsewhere (person … away): their reported absence
-                        const there = cPath && s.entities[known].kind === 'npc' && !s.scene.present.includes(known) && statusOf(s, known) !== 'dead' ? whereOf() : null;
-                        if (there && there !== s.scene.at && s.entities[known].away?.where !== there) emit({ t: 'entity.updated', d: { id: known, set: { away: { where: there, since: s.clock.minute } } } });
-                        break;
-                    }
-                    where = whereOf();
+                    if (d.at) { const p = place(d.at); where = p.error ? null : p.id; }
                     // .190 place book: the known person of that place by a shorter name stays who he is
-                    const usual = cPath && d.name && where && !newcomer ? usualPersonNamed(s, String(d.name), where) : null;
+                    const usual = cPath && d.name && where ? usualPersonNamed(s, String(d.name), where) : null;
                     if (usual) { refs.set(normText(d.ref), usual); refs.set(normText(d.name), usual); break; }
                     const id = uniqueEntityId(s, d.name || d.role || d.ref);
                     bornHere.add(id);
@@ -1614,40 +1452,85 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // Patch 9A review: under ruleset 2 a person established elsewhere gets the template of their role as
                     // anyone met here does (a bandit, a hedge mage), fixed now; a legacy campaign keeps 'commoner'
                     const template = rulesetOf(s) >= 2 ? templateFor(content, [...descriptors, traits].join(' '), rulesetOf(s))?.id || 'commoner' : 'commoner';
-                    const home = cPath && where ? homeFor(d.role, where) : null;
-                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), at: where, created: { turn: s.turn, minute: s.clock.minute }, source: { kind: 'narration', msg }, card: {}, template, ...(d.individual_rank === 'E' && rulesetOf(s) >= 2 ? experiencedPerson(id) : {}) } } });
+                    const home = cPath ? (typeof d.home === 'string' && s.places[d.home] ? d.home : where ? homeFor(d.role, where) : null) : null;
+                    emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false } } });
                     refs.set(normText(d.ref), id);
-                    if (d.name) refs.set(normText(d.name), id);
+                    for (const k of d.aliases || []) refs.set(normText(k), id);
                     if (d.role) occupation(id, d.role);
                     armedFact(id, d.armed);
                     break;
                 }
-                newEntity(newcomer ? { ...d, newcomer: true } : d, 'npc');
+                const made = newEntity(d, 'npc');
+                // a home the line gives a new person (a known place); otherwise their role's place where they were met
+                const id = refs.get(normText(d.ref)) || made?.[0];
+                if (id) for (const k of d.aliases || []) refs.set(normText(k), id);
+                if (cPath && id && s.entities[id] && typeof d.home === 'string' && s.places[d.home] && s.entities[id].home !== d.home)
+                    emit({ t: 'entity.updated', d: { id, set: { home: d.home } } });
                 break;
             }
             case 'person.named': {
-                // a person known without a name whom the story now names (live 30.09.2026: the anonymous wool cart
-                // driver became a second person "Dren"): the same entity, now with its name
-                const bound = idOf(d.who, { callName: false });
-                const id = bound || idOf(d.who);
-                const e = id && id !== 'pc' ? s.entities[id] : null;
+                // Arch-P4 (§13.5): a known person without a name whom a person line now names: the same entity, now with its
+                // name; a named person keeps theirs (another name is another person, personSteps)
+                const id = d.who;
+                const e = s.entities[id];
                 const name = String(d.name || '').trim().slice(0, 60);
-                if (!e || e.kind !== 'npc' || !name) { reject(d, 'world_rule', 'person.named: no such known person'); break; }
-                if (e.name && normText(e.name) !== normText(name) && !normText(name).startsWith(`${normText(e.name)} `)) {
-                    reject(d, 'world_rule', `${id} is already named ${e.name}`);
-                    break;
-                }
-                // .281 Gegenreview 1 (ENT-323, Kanon §2 Namenswissen): a person found by a call name or surname (identity.js
-                // resolvePersonRef) is identity only, never a source of her name: the name Alaric knows of her grows by the
-                // source model alone (the words of it he knew or this reply and his message say: delta.js heardNamePart);
-                // until then he "knew" the reported fuller name, also when the reply said none of it
-                // .282 K5 (GR1 rest): bound by id too: the id finds the person, the source model alone gives the name
+                if (!e || e.kind !== 'npc' || !name || e.name) break;
+                // .281 Gegenreview 1 (ENT-323, Kanon §2 Namenswissen): the name Alaric knows of her grows by the source model
+                // alone (the words of it he knew or this reply and his message say: delta.js heardNamePart)
                 const knownName = heardNamePart(name, (e.known_name == null ? e.name : e.known_name) || '', `${prose}\n${s.last?.input || ''}`);
-                if (normText(e.name || '') !== normText(name)) emit({ t: 'entity.updated', d: { id, set: { name, known_name: knownName, descriptors: [name.toLowerCase()] } } });
+                emit({ t: 'entity.updated', d: { id, set: { name, known_name: knownName, descriptors: [...new Set([name.toLowerCase(), ...(e.descriptors || [])])].slice(0, 6) } } });
                 refs.set(normText(name), id);
                 break;
             }
+            case 'person': {
+                // Arch-P4 (§13.5): what a person line says of a known person beside who they are and where they are: their
+                // work (when they have none yet), the weapon they hold, and their home – changed only by an explicit move
+                // (home_change: moved, new_job), or a first home where they have none (GPT-P2-04)
+                const id = d.who;
+                const e = s.entities[id];
+                if (!e || e.kind !== 'npc') break;
+                if (d.role && !truth(s, id, 'occupation').length) occupation(id, d.role);
+                armedFact(id, d.armed);
+                if (!cPath || statusOf(s, id) === 'dead') break;
+                if (d.home_change) {
+                    const p = d.home != null ? place(d.home) : { id: s.scene.at };
+                    if (p.error) { snap(d, 'place', p.error); break; }
+                    const home = homeFor(d.role || truth(s, id, 'occupation')[0]?.o || '', p.id) || p.id;
+                    if (home !== e.home) emit({ t: 'entity.updated', d: { id, set: { home } } });
+                } else if (d.home != null && !e.home && typeof d.home === 'string' && s.places[d.home]) {
+                    emit({ t: 'entity.updated', d: { id, set: { home: d.home } } });
+                } else if (d.home != null && e.home && (typeof d.home !== 'string' || d.home !== e.home)) {
+                    snap(d, 'home', `${id} keeps the home ${e.home}: a home changes only with home_change`);
+                }
+                break;
+            }
+            case 'dead': {
+                // Arch-P4 (K0 found_dead): someone the reply shows dead – their status, from the narration. Never Alaric, never
+                // a fighter of the running fight (the fight books its deaths), and no kill of his: a Guild credit reads only
+                // the engine's combat deaths (guild.js defeatTally)
+                const who = mapRef(d.who);
+                const e = typeof who === 'string' && who !== 'pc' ? s.entities[who] : null;
+                if (!e || !['npc', 'creature'].includes(e.kind)) { snap(d, 'dead', `"${String(d.who).slice(0, 60)}" names no known person or creature`); break; }
+                if (statusOf(s, who) === 'dead') break;
+                const fighting = s.encounter?.combatants?.[who] && !s.encounter.combatants[who].current?.defeated;
+                if (fighting) { snap(d, 'dead', `${who} fights in the running fight: the fight books its deaths`); break; }
+                emit({ t: 'entity.status', d: { id: who, status: 'dead' } });
+                setFactEvents(s, { s: who, p: 'status', o: 'dead', source: { kind: 'narration', msg, how: d.how ? String(d.how).slice(0, 120) : null }, importance: 0.7 }).forEach(emit);
+                break;
+            }
             case 'creature.new': {
+                // Arch-P4 (§13.5): a creature line with the id of a known creature is that creature (identity); here again it
+                // comes in where he is, outside a Living Dungeon (whose individuals stay where the engine has them)
+                const own = typeof d.id === 'string' && s.entities[d.id]?.kind === 'creature' ? d.id : null;
+                if (own) {
+                    refs.set(normText(d.ref), own);
+                    namedHere.add(own);
+                    if (d.present !== false && statusOf(s, own) !== 'dead' && !s.scene.present.includes(own)) {
+                        if (trueDungeonOf(s, s.scene.at)) snap(d, 'presence', `${own} stays where the Dungeon has it`);
+                        else emit({ t: 'scene.entered', d: { id: own, band: 'MEDIUM' } });
+                    }
+                    break;
+                }
                 // Arch-Paket 3 (K0 quarry, simplified): the animal his search came upon (commands.js, quarry.js) is already
                 // here with its id: the reply's report of one such animal names it, never a second one beside it
                 const quarry = (outcome.search_checks || []).find((c) => c.result?.kind === 'contact' && c.at === s.scene.at);
@@ -1671,7 +1554,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (d.across == null || !dungeon) {
                     if (d.ref && d.ref === thresholdSlot(s)?.ref) {
                         reject(d, 'dungeon_sight', 'The reserved encounter needs a witnessed sighting before entry.');
-                        blockCreature(d);
                         break;
                     }
                     newEntity(d, 'creature');
@@ -1683,13 +1565,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     ? nextSlot(s,dungeon,floor,section+1)
                     : dungeon?.run.floors[floor]?.slots[0];
                 const home = root;
-                const cues = (d.desc || []).map(label => visualDetail(prose,label));
+                // Arch-P4 (§13.7.3): the sighting's structure only – the reserved encounter's body plan and number, one
+                // description per individual (no quote of the reply is checked any more)
+                const cues = (d.desc || []).map((label) => String(label || '').trim());
                 if (!slot || slot.role !== 'minion' || slot.taken || resolved(s,slot) || slot.anchor !== d.anchor
                     || slot.at || d.count !== (slot.entities.length ? slot.entities.filter(id => statusOf(s,id) !== 'dead').length : slot.count)
-                    || !d.present || !d.band || !narratedEvent(prose,d.across).ok || cues.length !== d.count
+                    || !d.present || cues.length !== d.count
                     || cues.some(label => !label) || new Set(cues.map(normText)).size !== d.count) {
-                    reject(d,'dungeon_sight','A threshold sighting needs a view of identifiable individuals of the entrance encounter and their actual distance.');
-                    blockCreature(d);
+                    reject(d,'dungeon_sight','A threshold sighting needs the identifiable individuals of the entrance encounter.');
                     break;
                 }
                 newEntity({...d,desc:cues}, 'creature', {slot:{root,floor,slot,existing:!!slot.entities.length,story_ref:d.ref},sightAt:home});
@@ -1703,16 +1586,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'leave': {
+                // Arch-P4 (§13.5): the gone line – someone goes (from here) or is reported elsewhere (away, with where if told);
+                // the story showing them again ends it (person here). Perception is the turn end's, never this line's
                 const who = mapRef(d.who);
-                perceive();
-                v3({ leave: [who] }, d);
+                const was = s.scene.present.includes(who);
+                const there = typeof d.where === 'string' && d.where.trim() ? placeKey(s, d.where, content) : null;
+                const where = there && s.places[there] && there !== s.scene.at ? there : null;
+                if (was || !cPath || s.entities[who]?.kind !== 'npc') v3({ leave: [who] }, d);
                 // who walks off is not waiting at this place when Alaric comes back. Arch-Paket 2 (§13.5): on the planner path the
                 // place stays where he last saw them (entity.at) and the absence is reported (away) until the story shows them again
-                if (cPath && s.entities[who]?.kind === 'npc' && !s.scene.present.includes(who) && !s.entities[who].away)
-                    emit({ t: 'entity.updated', d: { id: who, set: { at: s.scene.at, away: { where: null, since: s.clock.minute } } } });
+                if (cPath && s.entities[who]?.kind === 'npc' && !s.scene.present.includes(who) && statusOf(s, who) !== 'dead'
+                    && (was || !s.entities[who].away || (where && s.entities[who].away.where !== where)))
+                    emit({ t: 'entity.updated', d: { id: who, set: { ...(was ? { at: s.scene.at } : {}), away: { where, since: s.clock.minute } } } });
                 else if (!cPath && s.entities[who]?.at && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { at: null } } });
                 // Patch 5: a creature that goes off stays in the area it left for a while (newEntity: the same one again)
-                if (s.entities[who]?.kind === 'creature' && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { left: { at: s.entities[who].sight_at || s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+                if (s.entities[who]?.kind === 'creature' && was && !s.scene.present.includes(who)) emit({ t: 'entity.updated', d: { id: who, set: { left: { at: s.entities[who].sight_at || s.scene.at, minute: s.clock.minute, turn: s.turn, leg: false } } } })
                 break;
             }
             case 'position': {
@@ -1725,8 +1613,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // into the scene and moves nobody (until then it admitted an absent person, and the V3 rules let it enter
                 // anyone: the thief seen through the door was moved by it). Without it the defaults hold (MEDIUM, none)
                 const ids = cPath ? r.ids.filter(presentHere) : r.ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d));
-                if (!ids.length) break;
-                v3({ position: ids.map((who) => ({ who, band: d.band, cover: d.cover || undefined, ...(d.cluster ? { cluster: d.cluster } : {}) })) }, d);
+                // Arch-P4 (§13.4.6): of one not here the line is a snap (a diagnostic), nobody moves
+                if (!ids.length) { if (cPath && r.ids.length) snap(d, 'presence', `${r.ids.map((x) => entityLabel(s, x)).join(', ')} not here: a position is only of those present`); break; }
+                v3({ position: ids.map((who) => ({ who, band: d.band, cover: d.cover || undefined })) }, d);
                 break;
             }
             case 'aware':
@@ -1735,7 +1624,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 4: one that fought him (or watched his fight) a short while ago has not lost track of him because the
                 // story says so: no Ambush from it (rules.combat.wary_min); his own stealth check is the engine's way
                 // Arch-Paket 2 (§13.4.6): the awareness of someone present here; perception never changes where anyone is
-                const whos = whoOf(d, d.who).ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
+                const wr = whoOf(d, d.who);
+                const whos = wr.ids.filter(cPath ? presentHere : (who) => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d)); // Patch 7.2B: a group only with scope all
+                if (!whos.length && cPath) { const named = wr.ids.filter((x) => typeof x === 'string' && s.entities[x]); if (named.length) snap(d, 'presence', `${named.map((x) => entityLabel(s, x)).join(', ')} not here: awareness is only of those present`); }
                 if (!whos.length) break;
                 const wary = d.level === 'unaware' ? whos.filter((who) => { const w = s.entities[who]?.wary; return !!w && s.clock.minute - (w.minute ?? 0) < (content.rules.combat?.wary_min ?? 360); }) : [];
                 if (wary.length) {
@@ -1764,7 +1655,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 7.2B: a group's ref commits all of it only with scope all (src/v4/identity.js); one beetle's lunge
                 // under the swarm's ref commits no swarm, and an attack of some of them the engine cannot tell apart
                 // ("three of the twelve") commits none, the narrator hears why
-                const other = new Set(fw.accept.filter((x) => x.type === 'intent' && x.intent !== 'attack').flatMap((x) => resolveRef(s, content, x.who, { scope: x.scope ?? null, evidence: x.evidence ?? null, prose, groups, refs, single: mapRef }).ids));
+                const other = new Set(fw.accept.filter((x) => x.type === 'intent' && x.intent !== 'attack').flatMap((x) => resolveRef(s, content, x.who, { scope: 'all', evidence: null, prose, groups, refs, single: mapRef }).ids));
                 const by = (d.by || []).flatMap((x) => {
                     const r = whoOf(d, x);
                     if (r.kind === 'unclear') { if (!joinedByNew.has(normText(x))) unbooked(x, r.why); return []; }
@@ -1797,15 +1688,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
                     reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;
                 }
-                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s`); break; }
+                // Arch-P4 (§13.7.3): Alaric's name told as someone else's, a subject no one is: nothing of it is kept (a snap)
+                if (pcNameOnNpc(subject, d.p, d.o)) { snap(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s`); break; }
                 // An encounter/group reference is not an individual Entity (Run 9).
                 if (missingEntityRef(subject)) {
-                    reject(d, /^mon\./i.test(subject) ? 'group_fact' : 'entity_fact', `fact subject ${subject} is not a known entity`);
+                    snap(d, /^mon\./i.test(subject) ? 'group_fact' : 'entity_fact', `fact subject ${subject} is not a known entity`);
                     break;
                 }
                 const object = typeof d.o === 'string' ? makeResolver(s, refs, content)(d.o, { exact: true }) || d.o : d.o;
                 if (missingEntityRef(object)) {
-                    reject(d, 'entity_fact', `fact object ${object} is not a known entity`);
+                    snap(d, 'entity_fact', `fact object ${object} is not a known entity`);
                     break;
                 }
                 // NPC E3 (R10): a person's voice, manner or interest is a lasting anchor only from a later encounter; a
@@ -1849,7 +1741,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const who = mapRef(d.who);
                 let subject = mapRef(d.s);
                 if (missingEntityRef(who) || missingEntityRef(subject)) {
-                    reject(d, 'entity_fact', 'learning cannot reference an unknown NPC or creature');
+                    snap(d, 'entity_fact', 'learning cannot reference an unknown NPC or creature');
                     break;
                 }
                 const from = d.from ? mapRef(d.from) : null;
@@ -1861,7 +1753,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (pcNamePart(s, d.o)) subject = 'pc';
                     else if (from && s.entities[from]?.kind === 'npc' && ownName(from, d.o)) subject = from;
                 }
-                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
+                // Arch-P4 (§13.7.3): Alaric's name learned as someone else's is learned of him (the subject snaps to pc)
+                if (pcNameOnNpc(subject, d.p, d.o)) { snap(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: learned of him`); subject = 'pc'; }
                 // .279 (K1.1): a source is a person here who tells it (told), Alaric, or a document of his that he holds
                 // (read: how witnessed); whether this reply shows the telling or the reading is the source model's
                 // (knowledge.js pcNameSourceCheck, for his names)
@@ -1936,21 +1829,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'thread': {
-                // natural batch on .191 (Warrior T70, main: testrun_10b/npc-20261115-103140Z/GEGENREVIEW_OPUS.md): a
-                // thread of any kind that keeps a creature this reply could not book here or acting now ("… as the
-                // two spear-goblins advanced") is refused; an update so refused leaves the thread as it was (the
-                // hooting it told before). Sounds, traces, reports and creatures the engine booked stay.
-                if (d.status !== 'resolved' && d.kind !== 'rumor' && refusedCreatureInThread(d.text, refusedCreatures, sceneCreatures(s))) {
-                    reject(d, 'creature_continuity', 'a thread keeping a creature this reply could not book as here or acting now');
-                    break;
-                }
-                // A refused Dungeon foe must not persist as an objective threat in Here.
-                if (d.kind === 'threat' && d.status !== 'resolved' && unbookedDungeonThreat(d.text, excludedFoes)) {
-                    reject(d, 'dungeon_foe_thread', 'unbooked Dungeon creatures cannot be stored as a current threat');
-                    const fix = 'The described Dungeon creatures were not booked as present foes. A reported sighting is not a current attackable encounter.';
-                    if (!corrections.includes(fix)) corrections.push(fix);
-                    break;
-                }
                 // Patch 2: an id from the catalog's THREADS updates or resolves that thread (src/threads.js)
                 // Patch 7.2C: no death the engine has not booked, in its text or its resolution; a rumour is someone's claim
                 const rumour = d.kind === 'rumor';
@@ -2039,18 +1917,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'guild.branch': {
-                // World establishes a staffed institution; its desk mechanics remain engine-owned.
-                const proof = narratedEvent(prose, d.evidence);
-                const staffed = /\b(?:clerk|registrar|receptionist|staffed|operating)\b/i.test(d.evidence || '');
-                if (!cPath || rulesetOf(s) < 2 || !proof.ok || !staffed) {
-                    reject(d, 'guild_branch', proof.why || 'an operating staffed Guild branch must be established in the narration');
-                    break;
-                }
-                const at = resolvePlace(s, d.place, emit, 0, { c: true, reported: true });
+                // Arch-P4 (§13.7.2): a place line with the function guild_hall – the World establishes the staffed institution
+                // on that structure (a site or interior of a canonical settlement, no Dungeon); its desk mechanics stay the
+                // engine's. No quote of the reply is checked any more
+                const at = cPath && rulesetOf(s) >= 2 ? resolvePlace(s, d.place, emit, 0, { c: true, reported: true }) : { error: 'a Guild branch is established on the planner path only' };
                 const town = !at.error && settlementOf(s, at.id);
                 const place = s.places[at.id];
-                if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id)
-                    || !/\bguild\b/i.test(`${place.name} ${d.evidence}`)) {
+                if (!town || !['site', 'interior'].includes(place?.kind) || dungeonOf(s, at.id)) {
                     reject(d, 'guild_branch', at.error || 'a branch needs an identified Guild premises in a canonical settlement');
                     break;
                 }
@@ -2063,29 +1936,33 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (told) { reject(d, 'dungeon_way', told); break; }
                 // Arch-Paket 3 (§13.4.3): a new place the reply shows him go into is where he is – after a way or a search of his
                 // in this settlement or area, or a way of his to a place he did not know yet; otherwise it is only recorded
-                if (d.alaric_here === true && d.place && typeof d.place === 'object' && !s.encounter && hereByReport()) {
+                // Arch-P4 (§13.7.3): a place beyond the PULSE halt of this reply snaps to the halt point (he stays there; the
+                // place is known by report, below)
+                if (d.alaric_here === true && haltedNow()) snap(d, 'halt', 'he stopped on the way (PULSE halt): the place is known, he is at the halt point');
+                else if (d.alaric_here === true && d.place && typeof d.place === 'object' && !s.encounter && hereByReport()) {
                     const r = resolvePlace(s, d.place, emit, 0, { c: cPath });
-                    if (r.error) { reject(d, 'place', r.error); break; }
+                    if (r.error) { snap(d, 'place', r.error); break; }
                     if (r.id !== s.scene.at && s.places[r.id] && (openFind() || inArea(r.id))) {
-                        // a Dungeon's own rules stand: its gate (fee, who may enter, how many are inside) and a way it bars
+                        // a Dungeon's own rules stand: its gate (fee, who may enter, how many are inside) and a way it bars.
+                        // Arch-P4 (§13.7.3): a Dungeon interior he has no access to snaps to its gate
                         const root = trueDungeonOf(s, r.id);
                         const shut = root && r.id !== root && (trueDungeonOf(s, s.scene.at) !== root || s.scene.at === root) ? gateRefusal(r.id) : null;
-                        if (shut) { reject(d, 'passage', shut); break; }
-                        if (wayRefused(r.id, d)) break;
+                        const to = shut ? root : r.id;
+                        if (shut) snap(d, 'gate', shut);
+                        if (to === s.scene.at || wayRefused(to, d)) break;
                         const previousStep = step;
                         step = { kind: 'engine' };
                         const from = s.scene.at;
                         const route = (auth.gos || []).filter((g) => !g.booked && typeof g.to !== 'string' && g.followers).at(-1) || null;
                         const party = route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who);
-                        perceive();
-                        bookArrival(r.id, party, true, route);
+                        bookArrival(to, party, true, route);
                         // what he set off to find is found
                         const name = normText(s.places[r.id].name || '');
                         for (const i of Object.values(s.intents || {}).filter((x) => ['active', 'paused'].includes(x.status) && !x.place && x.seek)) {
                             const sought = normText(i.seek);
                             if (sought && name && (name.includes(sought) || sought.includes(name))) endIntentEvents(s, i.id, 'done', `he found ${s.places[r.id].name}`).forEach(emit);
                         }
-                        if (auth.c) bookRoadTime(arrivalFloor(s, content, from, r.id), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+                        if (auth.c) bookRoadTime(arrivalFloor(s, content, from, to), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
                         moves.alaric_here = (moves.alaric_here || 0) + 1;
                         step = previousStep;
                     }
@@ -2094,7 +1971,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // Patch 2: a place someone tells of, a map shows or a rumour names: a known place by report, not a
                 // place in the world as the story has shown it (src/v4/known.js)
                 const r = reportPlace(s, d, emit, { by: d.by ? idOf(d.by) || null : null, place: (ref) => resolvePlace(s, ref, emit, 0, { c: cPath, reported: true }) });
-                if (r.error) reject(d, 'place', r.error);
+                if (r.error) snap(d, 'place', r.error);
                 break;
             }
             case 'feature': {
@@ -2106,7 +1983,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // never copied here
                 const byId = typeof d.feature === 'string' ? s.features?.[d.feature] || null : null;
                 const local = !!byId && featuresAt(s, here, { hidden: true }).some((f) => f.id === byId.id); // its room or a way of it
-                if (byId && !local) { reject(d, 'elsewhere', `${byId.id} is a feature of ${placeName(s, byId.at)}, not of ${placeName(s, here)}; not copied`); break; }
+                if (byId && !local) { snap(d, 'elsewhere', `${byId.id} is a feature of ${placeName(s, byId.at)}, not of ${placeName(s, here)}; not copied`); break; }
                 const known = byId || featureNamed(s, here, d.feature) || featureNamed(s, here, d.name);
                 if (known) {
                     if (d.status === 'destroyed' && known.status !== 'destroyed') { emit(featureEvent({ ...known, status: 'destroyed', history: [...(known.history || []), { turn: s.turn, minute: s.clock.minute, what: 'destroyed (the story)' }] })); break; }
@@ -2119,7 +1996,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // a new one of the same name in a room of no trap of this turn may still be told (two rooms, two plates)
                 const trapRooms = [...new Set(conditionals.filter((k) => k.kind === 'spring' && k.at && k.at !== here).map((k) => k.at))];
                 const there = trapRooms.map((r) => featureNamed(s, r, d.feature) || featureNamed(s, r, d.name)).find(Boolean);
-                if (there) { reject(d, 'elsewhere', `${there.id} is a feature of ${placeName(s, there.at)}, not of ${placeName(s, here)}; not copied`); break; }
+                if (there) { snap(d, 'elsewhere', `${there.id} is a feature of ${placeName(s, there.at)}, not of ${placeName(s, here)}; not copied`); break; }
                 if (!kindOk(d)) { reject(d, 'world_rule', 'a feature needs a name and a kind'); break; }
                 const id = `feat.${Object.keys(s.features || {}).length + 1}`;
                 const harm = d.harm || (d.kind === 'hazard' ? 'hp' : null);
@@ -2324,7 +2201,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         acceptStep(d);
         if (acceptedSteps.has(String(d.seq)) && ['enter', 'person.new'].includes(d.type)) settleCanonicalPurchases();
     }
-    rejectThrough(Infinity);
     // a hand-over whose offer never came to be (refused) stands as the story told it
     settleDeferred();
 
@@ -2365,7 +2241,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
             if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
-                if (!refusedDuplicateTake.has(k)) reject({ seq: Number(k), type: 'expected' }, 'object_identity', 'TAKE needs the existing object ID; no second copy was established');
+                if (!refusedDuplicateTake.has(k)) openP({ seq: Number(k), type: 'expected' }, 'TAKE needs the existing object ID; no second copy was established');
             } else if (name && !isLooseCoin(name)) {
                 // .281 Etappe 5 (B15, ENT-358): as many as his TAKE step took (commands.js take: auth.takeQty), and the
                 // object is that step's own (the USE that waits for it reads it, below)
@@ -2556,6 +2432,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return e?.kind === 'npc' && statusOf(s, id) !== 'dead' && (!e.at || e.at === s.scene.at)
                 && /^(?:(?:adventurers['’]?\s+)?guild\s+)?(?:clerk|registrar|receptionist)$/i.test(String(role || '').trim());
         });
+        // Arch-P4: kept – the Guild's functional status (its desk services, quest pay) is engine-owned; a clerk the reply
+        // only reports (hearsay, future, negation) lends none. No line is refused by it: the person line stands as told.
         const shown = staffed && String(prose).split(/[.!?\n]+/).some(sentence => /\b(?:clerk|registrar|receptionist)\b/i.test(sentence)
             && !/\bno\s+(?:\w+[ -]){0,2}(?:clerk|registrar|receptionist)\b/i.test(sentence)
             && narratedEvent(prose, sentence.trim()).ok);
@@ -2621,7 +2499,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;
     if (arrivedStealth) {
         const r = bookStealth(s, content, dice, emit, { what: 'arrival stealth', at: s.scene.at, turn: s.turn, seq: stealthGo.seq });
-        stealthSettled = true;
         if (r.check.success) {
             for (const p of [...s.pending_combat]) if (s.scene.present.includes(p.by) && s.scene.awareness[p.by] !== 'aware') {
                 emit({ t: 'combat.pending_cleared', d: { by: p.by } });
@@ -2698,13 +2575,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!corrections.includes(correction)) corrections.push(correction);
         }
     }
-    if (sceneUnreached) {
-        const now = placeName(s, s.scene.at);
-        const correction = s.scene.at === sceneUnreached.at
-            ? `Alaric remains at ${now}. The other scene was not reached: its people, objects and quest outcomes were not booked here. Continue from the canonical location; do not invent a completed journey.`
-            : `Part of the last reply took place in a scene the engine did not book: its people, objects and quest outcomes there were not recorded. Alaric is at ${now}; continue from there.`;
-        if (!corrections.includes(correction)) corrections.splice(Math.min(sceneUnreached.index, corrections.length), 0, correction);
-    }
     // Build .182 (P2-4, batch 12./13.11.2026 Mage T40 → T42): a status correction states the contract as it was when
     // it was written (the firewall reads every report before any is applied; a quest note at its own step). A contract
     // whose status this very reply changed (a turn-in booked on arrival, a give-up at the desk) is told as it now is:
@@ -2723,7 +2593,35 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!s.scene.present.includes(who) && s.entities[who]?.name)
             corrections.push(`${s.entities[who].name} is absent from the confirmed scene.`);
     }
-    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}) };
+    // Arch-Paket 4 (Fachplan §13.2.3): a paid service the reply shows given is owed no longer (trade.js claimsGiven); a
+    // purchase of this turn the reply tells otherwise than booked stands as booked: the world diagnostic
+    // trade_contradiction and its System line (trade.js tradeContradictions)
+    step = { kind: 'engine' };
+    for (const x of claimsGiven(state, s, events)) {
+        emit({ t: 'service.fulfilled', d: { offer: x.offer, line: x.line } });
+        system.push(`SERVICE GIVEN — ${x.what} (${entityLabel(s, x.by)}): paid before, given now (${x.how}); nothing of it is owed any more.`);
+    }
+    if (cPath) for (const x of tradeContradictions(s, { before: state, deltas: answer?.deltas, positions: tradePositions(), idOf })) {
+        system.push(`PURCHASE AS BOOKED — the reply told ${x.told}; booked: ${x.booked}. The booking stands; swipe to retell.`);
+        moves.trade_contradiction = (moves.trade_contradiction || 0) + 1;
+    }
+    return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}), ...(snaps.length ? { snaps } : {}), ...(hints.length ? { hints } : {}) };
+
+    /** Arch-Paket 4: what his trade steps of this turn bought (with the booked price) and the positions they named unbought. */
+    function tradePositions() {
+        const gold = (g) => {
+            const l = Object.values(s.offers || {}).filter((o) => o.seller === g.seller && !o.bid).flatMap((o) => [...(o.lines || []), ...(o.settled || [])]).find((x) => x.what === g.what);
+            const p = l ? linePrice(l, g.units) : null;
+            return Number.isInteger(p?.gold) ? p.gold : null;
+        };
+        const status = new Map((outcome.resolutions || []).map((r) => [r.seq, r.status]));
+        const tried = (planned || []).filter((c) => ['offer.accept', 'buy'].includes(c?.type) && status.has(c.seq) && status.get(c.seq) !== 'resolved').flatMap((c) => {
+            const o = c.type === 'offer.accept' ? state.offers?.[c.offer] : null;
+            if (o) return [...(o.lines || []), ...(o.settled || [])].filter((l) => !c.lines?.length || c.lines.includes(l.id)).map((l) => ({ seller: o.seller, what: l.what, units: 0 }));
+            return c.type === 'buy' && c.what ? [{ seller: typeof c.from === 'string' ? c.from : null, what: c.what, units: 0 }] : [];
+        });
+        return [...bought.map((g) => ({ seller: g.seller, what: g.what, units: g.units, gold: gold(g) })), ...tried];
+    }
 
     // ---------------------------------------------------------------------------------------------- the turn end
     /**
@@ -2770,9 +2668,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (typeof to === 'string' && s.places[to]) goals.push({ seq: r.seq, to, cls: 'unconfirmed' });
         }
         for (const x of goals.sort((a, b) => a.seq - b.seq)) if (x.to !== startAt) add(x.to, x.cls, moved.length ? { partial: here } : {});
-        const dropped = {};
-        for (const x of rejected) if (x.rule === 'scene_context') dropped[x.type] = (dropped[x.type] || 0) + 1;
-        return { at: here, atName: placeName(s, here), focus: s.scene.focus || null, missed, ...(Object.keys(dropped).length ? { dropped } : {}) };
+        // Arch-P4: no line is dropped for its scene any more (scene_context is gone; a line that does not fit is snapped)
+        return { at: here, atName: placeName(s, here), focus: s.scene.focus || null, missed };
     }
 
     // ---------------------------------------------------------------------------------------------- step helpers
@@ -2918,17 +2815,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return;
     }
 
-    /**
-     * Prototype C (4.3.0-c.6): the person in this role Alaric met at this place (keptHere above). Arch-Paket 2 (§13.5): the
-     * only one whose home is here; of several, nobody (no longer the one a description matches)
-     */
     /** A known person's entry into the scene (enter, and E2-A met): the V3 entry, the .158 desk witness, their place. */
     function enterKnown(who, d) {
         v3({ enter: [who] }, d);
         if (s.scene.present.includes(who)) {
             if (s.entities[who]?.kind === 'npc' && s.entities[who].at !== s.scene.at)
                 emit({ t: 'entity.updated', d: { id: who, set: { at: s.scene.at } } });
-            for (const ref of [...blockedPeople]) if (idOf(ref) === who) blockedPeople.delete(ref);
         }
     }
 
@@ -2944,13 +2836,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             (member?.mode === 'wait' && member.at !== s.scene.at) ||
             (combatant && !combatant.current.escaped && !combatant.current.defeated &&
                 (s.encounter.at || person.at || s.scene.at) !== s.scene.at)) {
-            reject(d, 'npc_presence', `The recorded state does not permit ${who} here.`);
+            // Arch-P4 (GPT-P2-06): the dead, a companion waiting elsewhere, one bound in a fight elsewhere are not moved;
+            // the rest of the line stands (no refusal)
+            snap(d, 'presence', `the recorded state keeps ${who} where they are`);
             deniedPresence.add(who);
-            return false;
-        }
-        if (stealthGo?.manner?.scope === 'destination' && stealthAt === s.scene.at && s.scene.at !== startAt
-            && (d.type === 'aware' || d.type === 'position') && state.scene.present.includes(who) && !s.scene.present.includes(who)) {
-            reject(d, 'npc_presence', 'An observer left at departure needs an arrival or entry at the stealth destination.');
             return false;
         }
         if (!s.scene.present.includes(who)) enterKnown(who, d);
@@ -2981,26 +2870,75 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
     }
 
-    /** .282 (delta-1.21): the known people a person.new says it is not – one id or a list, by id or by a reference. */
-    function excludedBy(d) {
-        return (Array.isArray(d?.distinct_from) ? d.distinct_from : [d?.distinct_from]).filter((x) => typeof x === 'string' && x.trim())
-            .map((x) => (s.entities[x] ? x : idOf(x))).filter(Boolean);
+    /**
+     * Arch-P4 (§13.5, GPT-P2-04..06): a person line as the world's steps – first who it is (identity), then where they are
+     * (presence); the two are separate, and a line that only says where someone is never changes who they are.
+     *   new person      no one known: person.new (here, or elsewhere with away / here false)
+     *   known person    person.named where they had no name yet, enter where the line has them here (the recorded state
+     *                   still decides: the dead, a companion waiting elsewhere, one bound in a fight elsewhere are not
+     *                   moved), leave where it has them elsewhere, and the rest of the line (person: work, weapon, home)
+     */
+    function personSteps(d) {
+        const base = { seq: d.seq ?? 0 };
+        const id = personIdentity(d);
+        const away = d.here === false || (!!d.away && d.here !== true);
+        if (!id) {
+            return [{ ...base, type: 'person.new', ref: String(d.ref || d.id || d.name || d.role || 'someone'), aliases: [d.id, d.name].filter((x) => typeof x === 'string' && x.trim()),
+                name: d.name ?? null, role: d.role ?? null, desc: d.desc || [], present: !away, at: away ? d.away?.where ?? null : null, home: d.home ?? null,
+                armed: d.armed ?? null, individual_rank: d.individual_rank ?? null, threat: d.threat ?? null, relevant: d.relevant ?? null, unseen: d.unseen ?? null,
+                ...(d.snapped ? { snapped: d.snapped } : {}) }];
+        }
+        for (const k of [d.ref, d.id, d.name]) if (typeof k === 'string' && k.trim()) refs.set(normText(k), id);
+        const out = [];
+        if (d.name && !s.entities[id].name) out.push({ ...base, type: 'person.named', who: id, name: d.name });
+        if (d.here === true && !s.scene.present.includes(id)) out.push({ ...base, type: 'enter', who: id });
+        else if (away) out.push({ ...base, type: 'leave', who: id, where: d.away?.where ?? null });
+        out.push({ ...base, type: 'person', who: id, role: d.role ?? null, home: d.home ?? null, home_change: d.home_change ?? null, armed: d.armed ?? null });
+        return out;
     }
 
-    function keptHere(d) {
+    /** Arch-P4 (§13.5): the known person a person line means, or null (a new person). Never a replacement of anyone. */
+    function personIdentity(d) {
+        // the id it gives, or a ref of this answer
+        for (const k of [d.id, d.ref]) {
+            if (typeof k !== 'string' || !k.trim()) continue;
+            if (refs.has(normText(k))) return refs.get(normText(k));
+            if (s.entities[k]?.kind === 'npc') return k;
+        }
+        if (d.snapped) return null;
+        const name = typeof d.name === 'string' ? d.name.trim() : '';
+        if (name) {
+            // the one person the name means (identity.js resolvePersonRef: the whole name, or the call name or surname of the
+            // one person Alaric has met who bears it); the one person here known without a name whose handle holds it
+            const met = cPath && rulesetOf(s) >= 2 ? resolvePersonRef(s, name, { returning: d.here === true }) : null;
+            if (met?.existing && s.entities[met.existing]?.kind === 'npc') return met.existing;
+            if (met?.ambiguous) return null;
+            const unnamed = ownNamed(name);
+            if (unnamed && !s.entities[unnamed].name) return unnamed;
+            if (!cPath) { const id = idOf(name); return id && s.entities[id]?.kind === 'npc' ? id : null; }
+            // a different name is a second person
+            return null;
+        }
+        // no name of their own: the one established living person of the role at this place or home; several: none
+        if (d.role) return roleBound(d.role);
+        const id = typeof d.ref === 'string' ? idOf(d.ref) : null;
+        return id && id !== 'pc' && s.entities[id]?.kind === 'npc' && !bornHere.has(id) ? id : null;
+    }
+
+    /**
+     * Arch-P4 (§13.5): the one established living person of this role here – present, or whose home (or, in an older record,
+     * the place Alaric last saw them) is this place; several share a role: none (a new person). Never someone this reply
+     * brought in, never a historical group entity.
+     */
+    function roleBound(role) {
         const headOf = (x) => { const w = normText(x).split(' '); const end = w.findIndex((y) => RELATION_WORDS.has(y)); return (end < 0 ? w : w.slice(0, end)).at(-1); };
-        const want = headOf(d.role);
+        const want = headOf(String(role || ''));
         if (!want) return null;
-        // NPC E2-A (R4): never the person the answer says this one is not, never a historical group entity
-        // Arch-Paket 2 (§13.5, identity protection): the established person of this role whose home is this place (an older
-        // record's: where Alaric last saw them), never one reported elsewhere; bound only when exactly one such person lives
-        // here. With several, an unnamed newcomer of the role is nobody of them (several people may share a role)
         const here = hereIds();
-        const kept = Object.values(s.entities).filter((e) => e.kind === 'npc' && here.includes(belongsAt(e)) && !s.scene.present.includes(e.id) && statusOf(s, e.id) !== 'dead'
-            && !awayElsewhere(e, here)
-            && !(cPath && rulesetOf(s) >= 2 && (excludedBy(d).includes(e.id) || isGroupPerson(e)))
+        const bound = Object.values(s.entities).filter((e) => e.kind === 'npc' && statusOf(s, e.id) !== 'dead' && !bornHere.has(e.id) && !isGroupPerson(e)
+            && (s.scene.present.includes(e.id) || here.includes(belongsAt(e)) || (!!e.home && here.includes(e.home)))
             && [truth(s, e.id, 'occupation')[0]?.o, ...(e.descriptors || [])].filter(Boolean).some((x) => headOf(x) === want));
-        return kept.length === 1 ? kept[0].id : null;
+        return bound.length === 1 ? bound[0].id : null;
     }
 
     function occupation(id, role) {
@@ -3141,7 +3079,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             && Object.values(s.objects || {}).find((o) => o.holder?.entity === 'pc' && keyWords(o.name).length
                 && keyWords(o.name).filter((w) => purpose.includes(w)).length >= Math.min(2, keyWords(o.name).length) && forSale(o));
         if (unsold) return { rule: 'engine_booked', why: `coin for ${String(unsold.name).slice(0, 80)}, which Alaric still holds, is the price of a sale: it pays only through an accepted bid`, fix: `${String(unsold.name).slice(0, 80)} was not sold and stays his; a sale pays only when Alaric accepts a matching bid` };
-        if (giver?.kind === 'npc' && statusOf(s, from) !== 'dead' && s.scene.present.includes(from)) {
+        // Arch-P4 (§13.8): one present at the start of the turn was with him during the message (the default arrival is
+        // booked before the lines); no one else
+        if (giver?.kind === 'npc' && statusOf(s, from) !== 'dead' && (s.scene.present.includes(from) || presentAtStart.has(from))) {
             // … and does not say a trade was booked when only an offer or an open sale exists this turn
             if (legacy && (counterparts.has(from) || counterparts.has('*'))) {
                 const booked = events.some((e) => e.t === 'transaction.completed' && [e.d.from, e.d.to, e.d.seller].includes(from));
@@ -3352,7 +3292,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const pmark = events.length;
         const into = arrived && made(arrived) && (d.to === arrived || normText(d.to?.new?.name || d.to?.new || '') === normText(s.places[arrived]?.name || ''));
         const a0 = d.from === null || d.from === undefined ? { id: into ? s.scene.history?.at(-1) || startAt : s.scene.at } : place(d.from);
-        if (a0.error) { reject(d, 'place', a0.error); return; }
+        if (a0.error) { snap(d, 'place', a0.error); return; }
         // a way up or down leads to a room of another level: a room of the same name there is another room
         const lv = d.dir && dungeonOf(s, a0.id) ? levelVia(s, a0.id, { a: a0.id, dir: d.dir }) : null;
         const targetId = typeof d.to === 'string' ? d.to : null;
@@ -3363,7 +3303,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .190 (D1b): a way the story shows in a building no longer makes it a place explored room by room; the way is
         // kept with what blocks it (a locked door keeps him out), an unknown way is no refusal there
         const b0 = place(Number.isInteger(lv) && d.to?.new && typeof d.to.new === 'object' ? { new: { ...d.to.new, level: lv } } : d.to);
-        if (b0.error) { reject(d, 'place', b0.error); return; }
+        if (b0.error) { snap(d, 'place', b0.error); return; }
         const dun = dungeonOf(s, a0.id) || dungeonOf(s, b0.id);
         // Arch-Paket 2 (§13.3.3): outside a Dungeon the ways between the rooms of a building, cave or ruin are told, not
         // kept (its rooms are the place itself); an obstacle there stays a feature of the place. A place only its ends
@@ -3411,11 +3351,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // An unparented new room cannot make its unrelated starting building a Dungeon. The confirmed GO scope
         // above supplies a known Dungeon parent; a genuinely new Dungeon needs its own explicit place/root.
         if (d.place?.new?.kind === 'interior' && d.place.new.parent == null && !trueDungeonOf(s, s.scene.at)) {
-            reject(d, 'place', 'a new Dungeon room needs its Dungeon parent; the current building is not its implied root');
+            snap(d, 'place', 'a new Dungeon room needs its Dungeon parent; the current building is not its implied root');
             return;
         }
         const at = d.place === null || d.place === undefined ? { id: s.scene.at } : place(d.place);
-        if (at.error) { reject(d, 'place', at.error); return; }
+        if (at.error) { snap(d, 'place', at.error); return; }
         const root = trueDungeonOf(s, at.id) || complexOf(s, at.id) || (['wilderness', 'site', 'interior'].includes(s.places[at.id]?.kind) ? at.id : null);
         if (!root) { reject(d, 'world_rule', 'a Dungeon is a cave, ruin or site of its own, not a settlement or a land'); return; }
         const order = content.rules.ranks.order;
@@ -3424,7 +3364,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (r.conflicts.length) {
             const c = s.places[root].dungeon;
             const was = r.conflicts.map((k) => (k === 'rank' ? `Rank ${rankText(c.rank)}` : k.startsWith('level:') ? `level ${k.slice(6)} Rank ${rankText(c.levels[k.slice(6)])}` : `${k} "${c[k]}"`)).join(', ');
-            reject(d, 'world_canon', `${s.places[root].name}: ${was} as established; a Dungeon does not change with the telling`);
+            snap(d, 'world_canon', `${s.places[root].name}: ${was} as established; a Dungeon does not change with the telling`);
             const fix = `${s.places[root].name} stays as established: ${was}.`;
             if (!corrections.includes(fix)) corrections.push(fix);
         }
@@ -3489,6 +3429,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const rest = own.slice(moved + 1);
         if (rest.some((e) => e.t === 'intent.set' || e.t === 'intent.ended')) grant('player.goal');
         for (const e of rest) emit(e);
+        // Arch-P4 (K3 port): in a part of a Living Dungeon, the occupants he saw there and left standing are there again,
+        // with their HP as he left them (living.js witnessedOccupants)
+        const occupied = cPath ? trueDungeonOf(s, id) : null;
+        if (occupied && livingOf(s, occupied)) for (const occ of witnessedOccupants(s, occupied, id)) if (!s.scene.present.includes(occ)) emit({ t: 'scene.entered', d: { id: occ, band: 'MEDIUM' } });
         // and the creatures he went to in a part of the place he was in are there with him, as he knew them
         for (const n of near) {
             emit({ t: 'scene.entered', d: { id: n.id, band: 'SHORT' } });
@@ -3615,10 +3559,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function campGroundAllowed(d, loc) {
         if (loc !== s.scene.at) return false;
-        if (loc === separateDestination) {
-            const scene = sceneOf(d);
-            return d.holder === loc || (scene && scene !== 'here' && samePlace(s, scene, loc, content));
-        }
+        if (loc === separateDestination) return d.holder === loc;
         if (!campAt()) return camp.far && loc === camp.origin && atObserver(s.places[loc], d.name, prose);
         if (camp.hidden && outcome.search_checks?.some(r => r.success && r.at === loc) && uncoveredSupply(d, prose)) return true;
         return camp.free && !s.places[loc].camp_stock && campInspection(s, 'inspect the camp')?.free
@@ -3666,7 +3607,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 for (const [key, name] of Object.entries(auth.takeNames || {})) {
                     if (normText(name) === normText(d.name)) refusedDuplicateTake.add(key);
                 }
-                reject(d, 'object_identity', 'this name belongs to a local physical object; report its actual move by ID or establish a separate source');
+                openP(d, 'this name belongs to a local physical object; his TAKE needs its actual move by ID or a separate source');
                 return;
             }
         }
@@ -3709,7 +3650,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 && (!q || (o.for_quests || []).includes(q.id)));
             if (known.length) {
                 objectsNew.set(label, known.length === 1 && (!objectsNew.has(label) || objectsNew.get(label) === known[0].id) ? known[0].id : null); // never last-wins
-                reject(d, 'object_identity', `${String(d.name).slice(0, 60)} exists here already (${known.map((o) => o.id).join(', ')}); report its actual move by ID, or another piece by its own source (in)`);
+                snap(d, 'object_identity', `${String(d.name).slice(0, 60)} exists here already (${known.map((o) => o.id).join(', ')}): the line means that thing`);
                 return;
             }
         }
@@ -3839,9 +3780,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (cPath && rulesetOf(s) >= 2 && to.entity === 'pc') {
             const giver = o.holder?.entity;
             if (giver === 'pc') { reject(d, 'engine_booked', 'Alaric already holds this object'); return; }
-            if (giver && s.entities[giver]?.kind === 'npc' && (!s.scene.present.includes(giver)
-                || blockedPeople.has(normText(giver)) || blockedPeople.has(normText(s.entities[giver].name || '')))) {
-                reject(d, 'npc_presence', 'an NPC handover needs the giver present at this story step; use enter for an actual arrival');
+            // Arch-P4 (§4, §13.8): one who was with him when the turn began or is with him now hands it over (the order of
+            // places inside one answer is not read); anyone else's hand-over stays open
+            if (giver && s.entities[giver]?.kind === 'npc' && !s.scene.present.includes(giver) && !presentAtStart.has(giver)) {
+                openP(d, `${entityLabel(s, giver)} was not with him this turn: the hand-over stays open`);
                 return;
             }
             // .281 Etappe 5 (Wirtschaftsreview B8, ENT-363): the dead hand nothing over. What a body holds becomes his as
@@ -4069,12 +4011,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const priced = d.lines.map(l => {
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
             const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || (named?.kind === 'gear' && content.gear.instances.market_factors[named.rank])) && (!named?.rank || content.gear.instances.market_factors[named.rank]);
-            if (regular && !(named?.rank === 'E' && named.kind === 'gear' && !l.base && !l.quality)) {
-                const said = quoted(l);
+            // Arch-Paket 4 (Fachplan §13.2.3, GPT-W-01): equipment with neither a GEAR MARKET base nor a quality (a valid
+            // base or category alone included) is creative equipment: the default profile of its category (items.js
+            // creativeGearProfile), at the price the story names (no engine price, no minimum, values never by it). A base
+            // or quality given and not supported stays refused; an E piece named by its words keeps its shared profile
+            const eNamed = named?.rank === 'E' && named.kind === 'gear' && !l.base && !l.quality;
+            let creative = null;
+            const said = regular && !eNamed ? quoted(l) : null;
+            if (regular && !eNamed) {
                 const existing = openOffers(s).filter(o=>!o.bid && o.seller===seller).flatMap(o=>o.lines).find(x=>normText(l.what) === normText(x.what) && (x.qty??1)===(l.qty??1) && x.price_gold===said);
                 if(existing) return {...existing,engine_price:true};
                 const profile = gearOfferProfile(content,l);
-                if (!profile) { reject({...d,lines:[l]}, 'gear_offer', 'regular equipment requires a supported base and quality'); return null; }
+                if (!profile && l.quality == null) creative = creativeGearProfile(content, l);
+                if (!profile && !creative) { reject({...d,lines:[l]}, 'gear_offer', 'regular equipment requires a supported base and quality'); return null; }
+            }
+            if (regular && !eNamed && !creative) {
+                const profile = gearOfferProfile(content,l);
                 if (profile.rank === 'E') {
                     const terms = dealTerms(l, {units:l.qty ?? 1, reported:l.price_gold});
                     return {...l, profile, raw_line:l, raw_price:l.price_gold, price_gold:terms.price, terms:terms.terms, condition:terms.condition, evidence:terms.evidence, why:terms.why};
@@ -4086,8 +4038,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why};
             }
             const t = dealTerms(l, { units: l.qty ?? 1, reported: l.price_gold });
-            if (t.contradicted) return { ...l, raw_line: l, raw_price: l.price_gold, price_gold: null, why: t.why };
-            return { ...l, raw_line: l, raw_price: l.price_gold, price_gold: t.price, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
+            const own = creative ? { profile: creative, creative: true } : {};
+            if (t.contradicted) return { ...l, ...own, raw_line: l, raw_price: l.price_gold, price_gold: null, why: t.why };
+            return { ...l, ...own, raw_line: l, raw_price: l.price_gold, price_gold: t.price, terms: t.terms, condition: t.condition, evidence: t.evidence, why: t.why };
         }).filter(Boolean);
         // a price the reply does not carry is not offered (review of c.6.6.11); the seller's other lines stand
         const unproven = priced.filter(l => l.price_gold === null && Number.isInteger(l.raw_price));
@@ -4126,7 +4079,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (!profile) return { ...line, profile: null };
             }
             if (!profile) return line;
-            const retail = cPath && profile.rank === 'F' ? gearRetailPrice(content, profile) : null;
+            const retail = cPath && profile.rank === 'F' && !l.creative ? gearRetailPrice(content, profile) : null;
             // Repeating an existing bargain never silently reprices that stored contract.
             const existing = openOffers(s).filter(o => !o.bid && o.seller === seller).flatMap(o => o.lines)
                 .find(x => sameArticle(line,x)

@@ -12,7 +12,7 @@ import { rec, turnBlock } from '../../src/host.js';
 import { buildCatalog, journeyReady } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { SLIP_READY, SLIP_DONE, contractReady, boardRequest } from '../../src/v4/guild.js';
 import { NARRATOR_CONTRACT_REVISION } from '../../src/util.js';
@@ -310,7 +310,8 @@ test('9. "use some cloth to stop my bleeding" keeps its place between the tusk a
     assert.ok(!last(g).plan.free?.some((x) => /bleeding/.test(x)), 'not left in the record only');
     // the reply binds the wound; a recovery the story claims is not booked
     const x = await g.reply(fx.bandage.reply, { ...fx.bandage.extract, deltas: [...fx.bandage.extract.deltas, { seq: 20, type: 'recover', who: 'pc', hp: 12, sta: null }] });
-    assert.ok(x.record.rejected.some((r) => r.seq === 20));
+    // Arch-P3/4 (§13.7.1): the refused step is seq 20 → JSON Lines are numbered by line: the recover line is refused by its own rule
+    assert.ok(x.record.rejected.some((r) => r.type === 'recover' && r.rule === 'recover'), JSON.stringify(x.record.rejected));
     assert.equal(g.state().entities.pc.sheet.hp, hp);
     // one of two boars dead: the slip shows nothing yet
     assert.deepEqual(g.state().objects[SLIP].marks, []);
@@ -328,7 +329,11 @@ test('12. a wild place may hold an interior: the boar den chamber lies in the Ro
     const a = live(22);
     await say(a, fx.bandage.player, [], { planner: false, commands: [{ seq: 1, type: 'go', to: { new: 'into the boar den' }, quote: 'I then walk towards and into the den' }] });
     const y = await a.reply(fx.bandage.reply, { expected: { 1: fx.bandage.extract.expected['3'] }, deltas: fx.bandage.extract.deltas.filter((d) => d.type === 'arrive').map((d) => ({ ...d, seq: 1 })) });
-    assert.deepEqual((y.record.rejected || []).map((r) => r.rule), ['place']);
+    // Arch-P3/4 (§13.7.3): A's place rule refuses the interior (rejected rule 'place') → the same rule snaps the place line
+    // (extract.applied snaps 'place'), never a refusal; he stays in the Root-Hollow as before
+    assert.ok(!(y.record.rejected || []).some((r) => r.rule === 'place'));
+    assert.deepEqual((y.record.events.find((e) => e.t === 'extract.applied')?.d?.snaps || []).map((r) => r.rule), ['place']);
+    assert.equal(a.state().scene.at, 'loc.alderwatch_common_coppice.root_hollow');
 });
 
 // ------------------------------------------------------------------------------------------------ 10. directions
@@ -555,7 +560,8 @@ test('c.6.3-gpt: an unrelated "next time" does not turn a later explicit current
 test('c.6.3-gpt: the extractor is explicitly required to turn a clearly achieved active Guild outcome into quest.ready, not only fact/memory', () => {
     const rules = content.deltaVocab.rules.join('\n');
     assert.match(rules, /For every active Guild contract in the CATALOG, compare THIS reply with its desired end state before answering\./);
-    assert.match(rules, /you MUST emit quest\.ready even if you also emit arrive, fact, quest\.progress or memory; do not leave a clearly achieved contract outcome only as a fact or memory/);
+    // Arch-P3/4 (§13.7.2): "even if you also emit arrive, fact, …" → arrive is no line any more: "even if you also emit fact, …"
+    assert.match(rules, /you MUST emit quest\.ready even if you also emit fact, quest\.progress or memory; do not leave a clearly achieved contract outcome only as a fact or memory/);
 
     const user = extractorUser({
         catalog: 'CATALOG\nQUESTS: quest.wagon (Wagon Escort · Guild contract · active · desired outcome: The wool wagon and its driver arrive intact at Reedford Ferry.)',
@@ -566,7 +572,8 @@ test('c.6.3-gpt: the extractor is explicitly required to turn a clearly achieved
         reply: 'The wagon rolled into Reedford Ferry intact. "Made it," Odo said. "We\'re delivered."',
     });
     assert.match(user, /QUEST OUTCOME CHECK: Before answering, compare this reply with every active Guild contract's desired end state in the CATALOG\./);
-    assert.match(user, /quest\.ready is required even when arrival\/facts\/memory are also reported; fact or memory alone is not enough\./);
+    // Arch-P3/4 (§13.7.2): "quest.ready is required even when arrival/facts/memory are also reported" → no arrival line: "a quest.ready line is required; a fact or memory alone is not enough"
+    assert.match(user, /If one is clearly achieved in this reply, a quest\.ready line is required; a fact or memory alone is not enough\./);
 });
 
 test('c.6.3-gpt: narrator contract treats refused actions as absent, never supplies Alaric dialogue, and preserves canonical place names', () => {
@@ -755,7 +762,9 @@ test('c.6.5-gpt: planner gets recent route memory for semantic return references
 
 test('c.6.5-gpt: journey pacing, complete desired outcomes, awareness and retreat boundaries are explicit at their LLM interfaces', () => {
     const rules = content.deltaVocab.rules.join('\n');
-    assert.match(rules, /Co-presence is not awareness/);
+    // Arch-P3/4 (§13.4.6, §13.7.1): the rule "Co-presence is not awareness" → the compact aware line carries the boundary:
+    // only someone present here, and only when the reply establishes that they noticed him
+    assert.match(content.deltaVocab.deltas.find((d) => d.type === 'aware').summary, /whether someone present here has noticed Alaric; only when the reply establishes it/);
     assert.match(rules, /do not turn the engine's ordinary move away\/retreat into intent:flee/);
 
     const need = { branch: 'loc.redmarch', rank: 'Novice', missing: 5, day: 1, have: [], c: true };

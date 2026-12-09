@@ -8,6 +8,7 @@ import { foldChat, rec } from '../../src/host.js';
 import { processReplyAny, runExtraction, prepareGenerationAsync } from '../../src/v4/runtime.js';
 // ADAPTED (Arch-P3, area model): the pilot recording's hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
+import { linesModel } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 export const pilot = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/pilot01_npc_pulse.json.gz', import.meta.url))));
 
@@ -32,7 +33,7 @@ export async function replyCase(content, i, { answer = null, chat = null } = {})
     const c = chat || upTo(i);
     const raw = answer ?? JSON.stringify(pilot[i].extra.avereth.extraction.raw);
     const p = processReplyAny(c, i, content, {});
-    if (p.extract) await runExtraction(c, i, content, async () => (typeof raw === 'function' ? raw() : raw));
+    if (p.extract) await runExtraction(c, i, content, linesModel(async () => (typeof raw === 'function' ? raw() : raw))); // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
     return { chat: c, r: rec(c[i]) };
 }
 /** Reprocess the player message i with the planner's original raw answers. */

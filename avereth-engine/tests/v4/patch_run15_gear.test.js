@@ -5,7 +5,7 @@ import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './wire_d.js';
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { buildContext } from '../../src/context.js';

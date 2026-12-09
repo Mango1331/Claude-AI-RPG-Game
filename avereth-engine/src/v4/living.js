@@ -372,6 +372,24 @@ export function openEncountersAt(s, root, place) {
     }
     return out;
 }
+/**
+ * A known individual can be placed without a new sighting only when it was actually left standing in this room. Older
+ * fight records also identify exactly whom he left alive. (Ported from K3 for Arch-Paket 4 §13.6: in a true Dungeon an
+ * unlisted creature is set present only through this, src/v4/unlisted.js.)
+ */
+export function witnessedOccupants(s, root, place) {
+    if (!insideOf(s, root) || s.scene.at !== place) return [];
+    const floor = floorAt(s, place);
+    return openEncountersAt(s, root, place).filter(encounter => encounter.floor === floor)
+        .flatMap(encounter => encounter.ids).filter(id => {
+            const foe = s.entities[id];
+            if (foe.sight_at || foe.left?.at !== place || s.scene.concealed?.includes(id)) return false;
+            if (foe.left.standing != null) return foe.left.standing;
+            // Legacy flight saved both separation and the combat witnesses, but no explicit standing flag.
+            return foe.wary?.minute === foe.left.minute && !!foe.wary.encounter && s.memories.some(memory =>
+                memory.id === `m.${foe.wary.encounter}` && memory.fight?.fates?.[id] === 'survived');
+        });
+}
 /** The next encounter of a level nobody has met (in order; a guard or boss only once the rest of its level is resolved). */
 function nextWaiting(s, run) {
     const waiting = run.slots.findIndex((sl) => !slotMet(sl) && !resolved(s, sl));
@@ -1344,12 +1362,12 @@ export function catalogLines(s, { extractor = false } = {}) {
         const slot = thresholdSlot(s);
         if (!slot) return [];
         if (slot.entities.length) return ['Previously seen across this threshold: '+encounterRoster(s,slot)+'. Reuse these identities.'];
-        return ['If individually visible across the threshold: creature.new ref "'+slot.ref+'", anchor "'+slot.anchor+'", count '+slot.count+', present:true, life_stage "adult" unless juvenile, across: one verbatim clause showing them, desc: one short contiguous quote per individual, band: observed distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
+        return ['If individually visible across the threshold: {"type":"creature","ref":"'+slot.ref+'","anchor":"'+slot.anchor+'","count":'+slot.count+',"here":true,"across":"<what shows them>","desc":[one short description per individual]}, then a position line for their distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
     }
     const mine = Math.max(1, floorAt(s, s.scene.at));
     const L = [floorText(s, x, mine)];
     if (extractor) {
-        L.push('If he goes on into a new chamber the engine named no ID for, report place.reported {new:{name,kind:"interior",parent:"'+root+'"}} with alaric_here true. A glimpse alone is no arrival.');
+        L.push('If he goes on into a new chamber the engine named no ID for, report {"type":"place","name":"<chamber>","kind":"interior","parent":"'+root+'","known":"here","alaric_here":true}. A glimpse alone is no arrival.');
     } else {
         L.push('Entering the first chamber from the threshold or walking onward on this level is go with to:{new:"on"}. Descending to a LOWER level requires the actual stairs.');
     }
@@ -1359,7 +1377,7 @@ export function catalogLines(s, { extractor = false } = {}) {
             const sl = x.run.floors[a.floor]?.slots.find((y) => y.id === a.slot);
             // PULSE package B: a wandering minion comes to him where he is, it is not met where he arrives
             if (sl?.entities.length && encounterRoster(s, sl)) { listed.add(sl.ref); L.push('ENGINE ENCOUNTER '+sl.ref+': '+encounterRoster(s,sl)+'. Use existing IDs; no new group.'); }
-            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report creature.new ref "${sl.ref}", species "${sl.species}", anchor "${sl.anchor}", count ${sl.count}`);
+            else if (sl && !slotMet(sl) && !resolved(s, sl)) L.push(`ENGINE ENCOUNTER (level ${a.floor}): when the reply shows ${sl.name ? titled(sl.name) : `the ${sl.species}${sl.count > 1 ? 's' : ''}`} ${a.wander ? 'coming to him here' : 'where he arrives'}, report {"type":"creature","ref":"${sl.ref}","species":"${sl.species}","anchor":"${sl.anchor}","count":${sl.count}}`);
         }
     }
     // .281 (ENT-346, DQ-B1/V5): a met encounter that is not resolved, whose individuals stand here (apart from him: where

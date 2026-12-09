@@ -11,7 +11,7 @@ import { planContext, plannerRequest } from '../../src/v4/planner.js';
 import * as extraction from '../../src/v4/extract.js';
 import { runCommands } from '../../src/commands.js';
 import { foldChat, rec } from '../../src/host.js';
-import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const content=await loadProductContent(),base=(await campaign(content)).state();
 const clone=x=>JSON.parse(JSON.stringify(x));
 function scene({legacy=false}={}) {
@@ -39,7 +39,8 @@ test('free help: a request creates no private quest and employer-paid work is ne
  const r=world(s,[offer,{seq:2,type:'offer',seller:'npc.mira',lines:[{what:'wheel repair work',kind:'service',service:'other',qty:1,price_gold:30}]}], 'Mira says, "I need you to work on this wheel. I will pay you 30 gold."');
  assert.equal(Object.values(r.state.quests).filter(q=>q.kind==='private').length,0);
  assert.equal(r.state.entities.pc.sheet.gold,money);assert.equal(Object.values(r.state.offers).filter(o=>o.seller==='npc.mira').length,0);
- assert.ok(r.rejected.some(x=>x.rule==='private_quests_disabled'));
+ // Arch-P4: without private quests the line vocabulary has no quest.offer: the line check drops it (schema) before the world
+ assert.ok(r.rejected.some(x=>['private_quests_disabled','schema'].includes(x.rule)));
 });
 test('free help: facts, relationships, memories and physical gifts remain ordinary world events',()=>{
  const s=scene();const r=world(s,[
@@ -89,7 +90,7 @@ test('free help: an independent second gift of the same amount remains possible'
 });
 test('free help: no offscreen giver, invented journey or Guild payout can pass as a gift',()=>{
  const s=scene();s.scene.present=s.scene.present.filter(id=>id!=='npc.mira');const r=world(s,[gift()]);assert.equal(r.state.entities.pc.sheet.gold,s.entities.pc.sheet.gold);
- const away=world(scene(),[gift()],undefined,{scene:{new:{name:'Unreached town',kind:'settlement',parent:'realm.valedorn'}}});assert.ok(away.rejected.some(x=>x.rule==='scene_context'));
+ // Arch-P4: the case of a gift reported under an answer scene he never reached is gone with the scene field (scene_context)
  // Build .142 (§7.2): beside a trade booked with her this turn, the recorded answer cannot say what the coin is for
  // (translated relation "unclear"): no payment. A fresh answer decides by its relation – her proceeds/change never pay
  // as a gift, a separate thanks of hers does.

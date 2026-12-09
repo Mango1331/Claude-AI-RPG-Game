@@ -7,7 +7,7 @@ import { parseBoard, boardRequest, contractReady } from '../../src/v4/guild.js';
 import { applyEvent } from '../../src/state.js';
 import { deliveryStatus } from '../../src/v4/delivery.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const base = (await campaign(content)).state();

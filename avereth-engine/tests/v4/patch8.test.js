@@ -10,7 +10,7 @@ import { foldChat, rec } from '../../src/host.js';
 import { worldRows } from '../../src/hud.js';
 import { buildContext } from '../../src/context.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { contractReady, goalText, parseBoard, bookBoard } from '../../src/v4/guild.js';
 import { applyEvent } from '../../src/state.js';
 import { resolved, occupancy, spansFor, establishEvents } from '../../src/v4/living.js';
@@ -81,8 +81,11 @@ test('patch 8 (1): Old Crown Catacombs from gate to boss: level 1 by its encount
     const a = ahead(g);
     assert.equal(a.floor, 2);
     await g.reply('A ghoul turns in the ossuary.', { expected: { 1: { arrived: true, at: room('Lower Ossuary'), with: null } }, deltas: [slotDelta(a.slot)] });
-    const lower = Object.values(g.state().places).find((p) => p.name === 'Lower Ossuary').id;
-    assert.equal(lower, `${CATA}.l2_s1`, 'the engine\'s first section of level 2, named by the story');
+    // Arch-P3/4 (§13.3.1, §13.4.1, §13.7.2): the story's arrive {new: "Lower Ossuary"} named the engine's section → no arrive
+    // line: the default arrival takes him into the engine's first section of level 2, which keeps the engine's name (the place
+    // line of a Dungeon part is refused as dungeon_way)
+    const lower = `${CATA}.l2_s1`;
+    assert.ok(!Object.values(g.state().places).some((p) => p.name === 'Lower Ossuary'));
     assert.equal(g.state().scene.at, lower);
     assert.equal(g.state().places[lower].level, 2);
     await fightAll(g);
@@ -376,7 +379,11 @@ test('patch 8 (10): ordinary travel is carried to its end in one reply: the GO l
     const g = await campaign(content);
     await say(g, '*I travel to the wolf den near Hollin*', GO({ new: 'the wolf den near Hollin' }, 'I travel to the wolf den near Hollin'));
     const lines = linesOf(g);
-    assert.match(lines, /GOES — to the wolf den near Hollin .*Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop\./);
+    // Arch-P3/4 (§13.4.3): a way to a place not known yet from inside his settlement is a search there: the GO line says where
+    // the story shows him get there he is there (the arrival is the story's place line), nothing else is booked; still one
+    // reply, no "continue" loop (was: the travel line "Carry the way forward in this reply until he arrives …")
+    assert.match(lines, /GOES — to find the wolf den near Hollin, here in Alderwatch: where the story shows him get there, he is there; nothing else is booked for the way\./);
+    assert.doesNotMatch(lines, /continue/i);
     assert.doesNotMatch(lines, /DUNGEON AHEAD/);
     assert.equal(g.state().dungeons, undefined, 'no Dungeon established on the road');
 });
@@ -396,14 +403,20 @@ test('patch 8 (gate): the Glimmerdeep cleft asks its fee: entry waits for his co
     // the story walking him in anyway is refused: the fee is not paid
     const r = await g.reply('He slips past the warden.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Outer grotto', kind: 'interior', parent: GROTTO } }, forced_by: null, with: null }] });
     assert.equal(g.state().scene.at, GROTTO, 'he is still at the gate');
-    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive'));
+    // Arch-P3/4 (§13.7.2, §13.7.3): the refused arrive → no arrive line; the place line of a part he goes into is refused
+    // (dungeon_way: the parts are the engine's sections, reached through its gate); the fee stays unpaid, he stays at the gate
+    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'place.reported' && e.d.rule === 'dungeon_way'));
+    assert.equal(g.state().entities.pc.sheet.gold, coin, 'nothing paid by the story');
     await say(g, '*I pay the fee*', { type: 'offer.accept', offer: offer.id, lines: ['l1'], qty: null, quote: 'I pay the fee' });
     assert.match(linesOf(g), /PAYS — the entry fee of Glimmerdeep Grotto, 10 gold/);
     assert.equal(g.state().entities.pc.sheet.gold, coin - 10);
     assert.ok(living(g, GROTTO).pass);
     await g.reply('He pays.', { expected: {}, deltas: [] });
     const into = await delve(g, 'Outer grotto', { root: GROTTO });
-    assert.equal(g.state().places[g.state().scene.at].name, 'Outer grotto');
+    // Arch-P3/4 (§13.4.1, §13.7.2): the section is the engine's (default arrival); the story's name "Outer grotto" is no arrive
+    // line any more and the engine's section keeps its name
+    assert.equal(g.state().scene.at, `${GROTTO}.l1_s1`);
+    assert.equal(g.state().places[g.state().scene.at].level, 1);
     assert.ok(into.slot, 'past the gate, the grotto\'s first encounter');
 });
 

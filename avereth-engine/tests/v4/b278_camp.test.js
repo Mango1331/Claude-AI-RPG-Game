@@ -10,7 +10,7 @@ import { resolveCommands } from '../../src/v4/commands.js';
 import { pauseSafety, sceneFrame, shelterOf, watchersOf } from '../../src/v4/pulse.js';
 import { townExposure, crowdCount, settlementLife } from '../../src/v4/settlement.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { clone } from '../../src/util.js';
 import { Dice } from '../../src/rng.js';
 
@@ -123,14 +123,19 @@ test('B1 1C (D5-A): the extractor\'s open mark (arrive.open) of a new site of a 
     const r = reply(t.s, [{ type: 'arrive', at: { new: { name: 'Wool market', kind: 'site', parent: TOWN } }, with: null, forced_by: null, open: true }], 'He reaches the wool market.', { 1: { arrived: true, at: null, with: null } });
     const made = r.events.find((e) => e.t === 'place.created');
     assert.ok(made, JSON.stringify(r.rejected));
-    assert.ok(r.events.some((e) => e.t === 'place.updated' && e.d.id === made.d.place.id && e.d.set.open === true), 'the mark with the new place');
-    assert.equal(t.s.places[made.d.place.id].open, true);
-    assert.equal(townExposure(t.s, content, made.d.place.id), 'open');
-    // a building told as such: closed, with or without a word for it
+    // Arch-P3/4 (§13.7.2, §13.8): the open mark was a field of the removed arrive delta; the place line has none.
+    // old: arrive.open wrote place.open (true/false) and was read first → new: the new site is made and he is in it
+    // (place line alaric_here after his walk in the town, §13.4.3); no mark is written, its exposure is read from its name
+    assert.equal(t.s.scene.at, made.d.place.id, 'he is at the new site of the town');
+    assert.ok(!r.events.some((e) => e.t === 'place.updated' && e.d.id === made.d.place.id && 'open' in (e.d.set || {})), 'no open mark any more');
+    assert.equal(t.s.places[made.d.place.id].open, undefined);
+    assert.equal(townExposure(t.s, content, made.d.place.id), 'open', 'the market is open by its name');
+    // a building told as such: with no word for it in its name there is nothing left to read (unknown, no longer 'inside')
     const u = turn(t.s, [{ type: 'go', to: { new: 'Hennig\'s' }, quote: 'I go into Hennig\'s' }], { input: 'I go into Hennig\'s' });
     const r2 = reply(u.s, [{ type: 'arrive', at: { new: { name: 'Hennig\'s', kind: 'site', parent: TOWN } }, with: null, forced_by: null, open: false }], 'He steps into Hennig\'s.', { 1: { arrived: true, at: null, with: null } });
     const made2 = r2.events.find((e) => e.t === 'place.created');
-    assert.equal(townExposure(u.s, content, made2.d.place.id), 'inside');
+    assert.equal(u.s.scene.at, made2.d.place.id);
+    assert.equal(townExposure(u.s, content, made2.d.place.id), null);
 });
 
 test('B1 1C: a rest on the open verge can be disturbed (street), the Guild hall stays safe', async () => {
@@ -256,7 +261,11 @@ test('B1 1D (U6, GPT-B-03): wolves stealing up on the camp: seen in time by the 
     reply(t.s, [WOLVES, ATTACK], 'Two grey wolves trot out of the birches and rush the camp.', {});
     assert.equal(t.s.encounter.ambush, false);
     // they came in at the distance the reply gave them (SHORT), the watch set none
-    assert.deepEqual([...new Set(seen.r.events.filter((e) => e.t === 'scene.entered').map((e) => e.d.band))], ['SHORT'], 'the reply\'s distance, not a watch\'s minimum');
+    // Arch-P3/4 (§13.4.6, §13.7.2): old: the band came with the creature's scene.entered → new: the creature line carries
+    // no band; the reply's distance is its position line (scene.position), and the fight opens from it
+    assert.deepEqual([...new Set(seen.r.events.filter((e) => e.t === 'scene.entered').map((e) => e.d.band))], [null]);
+    assert.deepEqual([...new Set(seen.r.events.filter((e) => e.t === 'scene.position').map((e) => e.d.band))], ['SHORT'], 'the reply\'s distance, not a watch\'s minimum');
+    assert.ok(seen.s.encounter.log.filter((l) => l.move).every((l) => l.move.from === 'SHORT'), 'the fight opens at that distance');
 });
 
 test('B1 1D: "unseen" counts only for the danger that cuts a pause short; on a road or in a scene it hides nobody', async () => {

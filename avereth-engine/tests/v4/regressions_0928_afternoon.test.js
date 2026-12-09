@@ -5,7 +5,7 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { firewall } from '../../src/v4/firewall.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { buildContext } from '../../src/context.js';
 import { processReplyAny } from '../../src/v4/runtime.js';
@@ -17,7 +17,7 @@ import { boardRequest, checkProof, completeContract, parseBoard } from '../../sr
 import { worldPanel } from '../../src/display.js';
 import { playerTurn } from '../../src/engine.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const contentPack = await loadContent();
 
@@ -126,7 +126,8 @@ test('same-reply arrival re-checks authority in the new location', async () => {
         { seq: 2, type: 'fact', s: 'new members', p: 'start at', o: 'F-Rank' },
     ] }, { msg: 99, prose: 'He reaches the Guild hall. The clerk says all new members start at F-Rank.' });
     assert.equal(a.state.scene.at, 'loc.redmarch.guild_hall');
-    assert.ok(a.rejected.some((x) => x.seq === 2 && x.rule === 'guild_canon'));
+    // Arch-P3/4 (§13.7.1, §13.4.1): seq 2 → the fact's line: the default arrival needs no arrive line, so the fact is line 1
+    assert.ok(a.rejected.some((x) => x.seq === 1 && x.type === 'fact' && x.rule === 'guild_canon'));
     assert.ok(!currentFacts(a.state, () => true).some((f) => /F-Rank/.test(String(f.o))), 'the post-arrival Guild fact never commits');
 });
 
@@ -175,7 +176,11 @@ test('an engine search check cannot be re-reported: the vocabulary has no check 
 test('extractor contract treats tracks as evidence and never re-reports engine search checks', () => {
     const rules = contentPack.deltaVocab.rules.join('\n');
     assert.ok(!contentPack.deltaVocab.deltas.some((x) => x.type === 'check'), 'no check delta to re-report a search with');
-    assert.match(rules, /Tracks, spoor, hair, a wallow, sounds, shadows.*not creature\.new/s);
+    // Arch-P3/4 (§13.7.1, §13.7.2, §13.4.5): the rule "Tracks, spoor … evidence, not creature.new" (scene = the observer's
+    // place) went with creature.new and the scene field → the creature line is a creature the reply shows, and a hunt's find
+    // is the engine's result rolled before the reply (an animal with id, a track or nothing), not the extractor's report
+    assert.match(contentPack.deltaVocab.deltas.find((x) => x.type === 'creature').summary, /^an animal or monster the reply shows/);
+    assert.doesNotMatch(rules, /creature\.new/);
 });
 
 test('Guild quest.detail protects payout/completion mechanics but allows operational verification fiction', () => {
@@ -319,7 +324,8 @@ test('free fantasy species uses an explicit F1 anchor, materialises at reveal, a
 });
 
 test('creature.new extractor contract separates display species from mechanical anchor', () => {
-    const d = contentPack.deltaVocab.deltas.find((x) => x.type === 'creature.new');
+    // Arch-P3/4 (§13.7.2): creature.new → the creature line; species and anchor unchanged
+    const d = contentPack.deltaVocab.deltas.find((x) => x.type === 'creature');
     assert.ok(d.fields.anchor);
     assert.ok(d.fields.anchor.enum.includes('armored_beast'));
     assert.match(contentPack.deltaVocab.rules.join('\n'), /species is the creature's actual in-world name\/type.*anchor as the nearest ecological\/mechanical F1 body-plan/s);
@@ -354,7 +360,8 @@ test('Guild proof sums separate gathered resource stacks and consumes only the r
     const p = checkProof(st, q);
     assert.equal(p.ok, true);
     assert.deepEqual(p.consume, [{ id: 'obj.mint.1', qty: 4 }, { id: 'obj.mint.2', qty: 2 }]);
-    assert.match(contentPack.deltaVocab.rules.join('\n'), /concrete amount actually gathered.*emit object\.new/s);
+    // Arch-P3/4 (§13.7.2): object.new → the object line
+    assert.match(contentPack.deltaVocab.rules.join('\n'), /concrete amount actually gathered.*report an object line for the amount gained THIS reply: kind "resource", holder "pc", for_quest that quest id/s);
 });
 
 test('invented Guild plate replacement fee is engine-owned canon and is rejected', () => {
@@ -471,7 +478,9 @@ test('active quest narrator context treats objectives/proof as memory and verifi
 });
 
 
-test('explicit external cause may relocate Alaric without a GO command', async () => {
+// Arch-P3/4 (§13.4.3, §13.8 forced_by relocation removed): moved to the hall by the narrated escort → he stays where he is;
+// the arrive with forced_by is no line, nothing is refused
+test('an explicit external cause no longer relocates Alaric without a GO command (forced relocation removed)', async () => {
     const g = await created();
     const st = structuredClone(g.state());
     st.last.outcome = {
@@ -485,8 +494,8 @@ test('explicit external cause may relocate Alaric without a GO command', async (
         {seq:1,type:'arrive',at:'loc.redmarch.guild_hall',forced_by:'a watch patrol physically escorts him there under arrest'}
     ]},{msg:99,prose:'The watch closes around Alaric and marches him to the Guild hall.'});
     assert.deepEqual(r.rejected, []);
-    assert.notEqual(r.state.scene.at, before);
-    assert.equal(r.state.scene.at, 'loc.redmarch.guild_hall');
+    assert.equal(r.state.scene.at, before);
+    assert.ok(!r.events.some((e) => e.t === 'scene.moved'));
 });
 
 test('journey.continue can use stored non-ESCORT travel context with a present participant', async () => {

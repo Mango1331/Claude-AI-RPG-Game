@@ -322,7 +322,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         updateRest();
         const v=status(),text=typeof v==='string'?v:v.text;
         tell(blocked() || text);
-        box.querySelector('#avereth-action-retry').hidden=typeof v==='string' || !v.retry;
+        const retryButton=box.querySelector('#avereth-action-retry');
+        retryButton.hidden=typeof v==='string' || !v.retry;
+        // Arch-Paket 4 (§13.7.4): an incomplete world takeover offers "Erneut übernehmen" (a user action, never automatic)
+        retryButton.textContent=typeof v==='object' && v.retryLabel || 'Abschluss prüfen / fortsetzen';
         controls.querySelector('#avereth-action-send').disabled=generating || !!blocked();
     }
     function refresh(){

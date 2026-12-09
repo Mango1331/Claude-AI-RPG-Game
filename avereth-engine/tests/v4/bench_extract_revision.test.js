@@ -7,12 +7,14 @@ import {loadProductContent} from '../helpers.js';
 import {hash32} from '../../src/util.js';
 import {extractionRequest} from '../../src/v4/runtime.js';
 import {pendingChat,judge,extractorRequests,callApi} from '../../tools/bench_extract.mjs';
+import {toJsonLines} from '../../tools/extract_adapter.mjs';
 
 const chat = zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user02_157.jsonl.gz',import.meta.url))).toString().trim().split('\n').map(JSON.parse).slice(1);
 const id=54, content=await loadProductContent(), tam='npc.npcguild_clerk';
 const promise={seq:1,type:'thread',kind:'promise',id:null,text:"Tam expects Alaric to buy him a drink with his first quest pay",who:['pc',tam],status:'open',resolution:null};
 const item={id,hash:hash32(chat[id].mes),swipe:chat[id].swipe_id};
-const check=deltas=>judge(item,JSON.stringify({scene:'here',expected:{},deltas}),content,chat,[
+// ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+const check=deltas=>judge(item,toJsonLines({scene:'here',expected:{},deltas}),content,chat,[
     {name:'drink owed to Tam',test:({events})=>events.some(e=>e.t==='thread.set' && e.d.thread.kind==='promise' &&
         e.d.thread.who?.includes(tam) && e.d.thread.who.includes('pc') && /drink/.test(e.d.thread.text))},
     {name:'stay at the Guild counter',test:({state})=>state.scene.at==='loc.glassmere.guild_hall'},

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
-import { prepareGenerationAsync, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { worldPanel } from '../../src/display.js';
 import { hudRows, gateCard, gateState, gateCheck, floorText, renewText, cullPopulation, waiverOf } from '../../src/v4/living.js';
 import { parseBoard, bookBoard, defeatTally, goalText } from '../../src/v4/guild.js';
@@ -404,36 +404,52 @@ test('8.1 truth 2 (live #29): the combat step ends with STATE NOW — BINDING: A
 test('8.1 truth 3 (§9): the extractor\'s catalog lists the dead of the last turns here (RECENT DEAD), never a ref as a look', () => {
     const s = foldChat(fx.messages, 29).state;
     const cat = extractorCatalog(s, content, { c: true });
-    assert.match(cat.text, /RECENT DEAD \(here, killed in the engine's fights; never a creature\.new, never alive, never fleeing\): mon\.glimmerdeep_grotto_c1_l1_e1_2 \[Glass Beetle B\]/);
+    // Arch-P3/4 (§13.7.2): "never a creature.new" → "never a creature line" (the line that replaced creature.new)
+    assert.match(cat.text, /RECENT DEAD \(here, killed in the engine's fights; never a creature line, never alive, never fleeing\): mon\.glimmerdeep_grotto_c1_l1_e1_2 \[Glass Beetle B\]/);
     assert.match(cat.text, /PRESENT: mon\.glimmerdeep_grotto_c1_l1_e1_1 \[Glass Beetle A\]/);
     assert.doesNotMatch(cat.text, /glimmerdeep_grotto_c1_l1_e1 1/);
 });
 
-test('8.1 truth 4 (§9): an empty answer gets a short repair; two empty outputs may get one fresh bounded recovery, never changing failed state', async () => {
-    for (const second of ['', JSON.stringify({ expected: {}, deltas: [] })]) {
+// Arch-Paket 4 (§13.7.4, §13.8): adapted expectation – the short repair and the fresh 6000-token recovery are gone; an
+// empty answer gets the ONE emergency retry (the empty answer is not repeated back); failing that, the turn's standard
+// results stand (no line of the reply is applied) and the record is failed + incomplete
+test('8.1 truth 4 (§9)/Arch-P4: an empty answer gets the one emergency retry; failing that, no line of the reply is applied', async () => {
+    // Arch-P3/4 (§13.7.1, §13.7.4): any empty answer of this fight turn gets the emergency retry → no step of the turn asks
+    // an answer line, so an empty answer that ended on its own is a complete report of nothing (one call, applied, nothing
+    // booked); the retry's case is an empty answer cut off at the token limit – it gets the one emergency retry, and
+    // failing that, no line of the reply is applied (as before)
+    const fresh = () => {
         const chat = fx.messages.slice(0, 31).map((m) => structuredClone(m));
         // the reply as it was before its extraction ran (the live record kept the failure of the old repair)
         chat[30].extra.avereth.extraction = { status: 'pending' };
         chat[30].extra.avereth.events = [];
+        return chat;
+    };
+    {
+        const chat = fresh();
         const calls = [];
-        const answers = ['', second];
+        const before = JSON.stringify(foldChat(chat).state.entities);
+        await runExtraction(chat, 30, content, async ({ purpose }) => { calls.push({ purpose }); return ''; });
+        assert.deepEqual(calls.map((c) => c.purpose), ['extract'], 'nothing to retry');
+        assert.equal(rec(chat[30]).extraction.status, 'applied');
+        assert.equal(JSON.stringify(foldChat(chat).state.entities), before, 'nothing booked');
+    }
+    const cut = { content: '', finish_reason: 'length' };
+    for (const second of [cut, JSON.stringify({ expected: {}, deltas: [] })]) {
+        const chat = fresh();
+        const calls = [];
+        const answers = [cut, second, JSON.stringify({ expected: {}, deltas: [] })];
         const llm = async ({ messages, purpose }) => { calls.push({ purpose, messages }); return answers.shift(); };
         const before = JSON.stringify(foldChat(chat).state.entities);
         await runExtraction(chat, 30, content, llm);
-        assert.deepEqual(calls.map((c) => c.purpose), second
-            ? ['extract', 'extract_repair']
-            : ['extract', 'extract_repair', 'extract_recovery'], 'one normal repair; one extra only after two empty outputs');
-        if (!second) {
-            assert.equal(calls[2].messages.some((m) => m.role === 'assistant'), false);
-            assert.match(calls[2].messages.at(-1).content, /Both previous attempts returned no JSON text/);
-        }
-        const rep = calls[1].messages;
-        assert.match(rep.at(-1).content, /Your previous answer was empty: it ran out of room before the JSON\. Answer now with the JSON object alone/);
-        assert.ok(!rep.some((m) => m.role === 'assistant'), 'the empty answer is not repeated back');
+        assert.deepEqual(calls.map((c) => c.purpose), ['extract', 'extract_emergency'], 'one emergency retry, never a third call');
+        assert.ok(!calls[1].messages.some((m) => m.role === 'assistant'), 'the empty answer is not repeated back');
         const x = rec(chat[30]).extraction;
-        if (second) assert.equal(x.status, 'applied');
+        if (second !== cut) assert.equal(x.status, 'applied');
         else {
             assert.equal(x.status, 'failed');
+            assert.equal(x.incomplete, true);
+            assert.equal(rec(chat[30]).continuation, undefined);
             assert.equal(JSON.stringify(foldChat(chat).state.entities), before, 'no partial deltas');
         }
     }

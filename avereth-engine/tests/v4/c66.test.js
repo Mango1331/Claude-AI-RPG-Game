@@ -64,8 +64,10 @@ test('c.6.6 places: the land outside a town has an id for the extractor; a wayst
     assert.match(cat.text, /realm\.duskreach \(Duskreach \(the realm itself/);
     assert.ok(!extractorCatalog(s0, content, {}).places.includes('realm.duskreach'), 'A unchanged');
     const rules = extractorSystem(content.deltaVocab);
-    assert.match(rules, /parent is where the place actually lies, never simply where Alaric came from/);
-    assert.match(rules, /A place that only comes into view, that he sees from a distance, passes, skirts or avoids on the way is no arrival/);
+    // Arch-P3/4 (§13.4.1, §13.7.2): the arrive rules (parent never where he came from; a place only seen is no arrival) →
+    // the place line's rules: parent is where it lies, alaric_here only for a place he goes into (arrival is the engine's)
+    assert.match(rules, /parent: where it lies \(a place id or a place line's ref; omitted: inside where he is now\)/);
+    assert.match(rules, /with alaric_here true when he goes into it/);
 
     // the live departure (#33/#34) with the parent the rule asks for
     const t0 = s0.clock.minute;
@@ -136,7 +138,11 @@ test('c.6.6 route and sight: the planner keeps the destination and leaves the ro
     assert.match(MECH_RULES, /For a journey or crossing, go\.to is the destination, never the way there\./);
     assert.match(MECH_RULES, /A route is never a place of its own\./);
     const go = content.deltaVocab.expected.go.summary;
-    assert.match(go, /did Alaric reach the chosen objective/);
+    // Arch-P3/4 (§13.4.1, §13.7.2): the go answer asked whether he reached the objective → it asks nothing about his arrival
+    // (the engine books it); a place he only sees is a place line without alaric_here
+    assert.match(go, /nothing to answer about his arrival \(the engine books it\)/);
+    assert.doesNotMatch(go, /did Alaric reach the chosen objective/);
+    assert.match(extractorSystem(content.deltaVocab), /with alaric_here true when he goes into it/);
 });
 
 // ------------------------------------------------------------------------------------------------ 11-14. before a fight

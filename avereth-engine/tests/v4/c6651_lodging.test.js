@@ -132,24 +132,31 @@ test('.51 (4): the other "needs" stay as they were: the ferry (go after the pay,
             { type: 'go', to: { new: 'the far bank' }, needs: 1, quote: 'cross to the far bank' });
         return statuses(g).map((x) => x.slice(0, 2));
     };
-    assert.deepEqual(await ferry(2), [['offer.accept', 'resolved'], ['go', 'authorized']]);
+    // Arch-P3/4 (§13.4.3): the go to a new place of the town after the pay: authorized (waiting for an arrival) → resolved at
+    // command time (a nearby new place: where the story shows him get there, he is there); the payment before it as ever
+    assert.deepEqual(await ferry(2), [['offer.accept', 'resolved'], ['go', 'resolved']]);
     assert.deepEqual(await ferry(900), [['offer.accept', 'refused'], ['go', 'refused']]);
     // Build .142: a limit he names in advance is consent, and the story decides the crossing, as before; the same
     // command with a limit his words never named (the old fixture's 5 cp beside "i pay the ferryman") is no consent
     // (I1, gate 4): the purchase waits for a price, and the go that needs it does not happen
     assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman up to 5 gold' },
-        '*i pay the ferryman up to 5 gold and cross to the far bank*'), [['buy', 'conditional'], ['go', 'authorized']], 'the story decides the crossing, as before');
+        '*i pay the ferryman up to 5 gold and cross to the far bank*'), [['buy', 'conditional'], ['go', 'resolved']], 'the story decides the crossing, as before'); // Arch-P3/4 (§13.4.3): go authorized → resolved
     assert.deepEqual(await ferry(null, { type: 'buy', what: 'the crossing', from: 'npc.keeper', qty: null, max_gold: 5, any_price: false, quote: 'i pay the ferryman' }), [['buy', 'pending'], ['go', 'refused']], 'no limit in his words');
     // a sleep after a go: as ever; a training before a pending room: on its own
     const g = await atInn(null);
+    const coin = sheet(g).gold;
     await say(g, '*i go up to the hayloft and sleep until morning*', { type: 'go', to: { new: 'the hayloft' }, quote: 'i go up to the hayloft' }, SLEEP({ needs: 1, quote: 'sleep until morning' }));
     // .286 (OPT D1): a sleep after his way to a place of the town is booked as told; the hayloft is words only, nothing known and
     // no bed booked in this message – it may lie anywhere, so the sleep still waits for the arrival (review K4, finding 1)
-    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'authorized'], ['activity', 'refused']]);
+    // Arch-P3/4 (§13.4.1, §13.4.3): [go authorized, sleep refused (waits for the arrival)] → the go to a new place of the town is
+    // resolved at command time (no arrival chronology), so the sleep after it is booked as told; no room, no coin by it
+    assert.deepEqual(statuses(g).map((x) => x.slice(0, 2)), [['go', 'resolved'], ['activity', 'resolved']]);
+    assert.equal(lodging(g).length, 0);
+    assert.equal(sheet(g).gold, coin);
 });
 
 // ------------------------------------------------------------------------------------------------ 5 budgets and prompts
-test('.51 (5): planner and extractor, with their repairs, ask with the new budgets (2000, 4000), the Forge with 1500; Board and interpreter as before', async () => {
+test('.51 (5): planner and extractor, with their repair and emergency retry, ask with the new budgets (2000, 4000), the Forge with 1500; Board and interpreter as before', async () => {
     assert.deepEqual([LLM.plan.maxTokens, LLM.extract.maxTokens, LLM.forge.maxTokens, LLM.board.maxTokens, LLM.interpret.maxTokens], [2000, 4000, 1500, 3000, 2500]);
     const g = await atInn(4);
     const asked = [];
@@ -159,7 +166,8 @@ test('.51 (5): planner and extractor, with their repairs, ask with the new budge
     g.plans = ['not json', JSON.stringify({ commands: [{ seq: 1, ...SLEEP({ quote: 'i sleep until morning' }) }] })];
     await prepareGenerationAsync(g.chat, content, { type: 'normal', settings: { planner: true }, llm: g.llm });
     await g.reply('He sleeps.', 'not json either');
-    assert.deepEqual(asked.filter(([p]) => /^(plan|extract)/.test(p)), [['plan', 2000], ['plan_repair', 2000], ['extract', 4000], ['extract_repair', 4000]]);
+    // Arch-Paket 4 (§13.7.4): adapted expectation – the extractor's one retry is the emergency retry, with the same budget
+    assert.deepEqual(asked.filter(([p]) => /^(plan|extract)/.test(p)), [['plan', 2000], ['plan_repair', 2000], ['extract', 4000], ['extract_emergency', 4000]]);
 });
 
 test('.51 (6): one rule for "needs" in the planner\'s prompt: the bed example sleeps once the bed is his, training and sleep stand alone; the interpreter of Runtime V4-A keeps its examples', async () => {
@@ -191,17 +199,25 @@ test('.51 review (7): a room he asks for does not hold up a sleep he places else
     // he goes out to the stable and sleeps there, marked as building on the go or not
     for (const needs of [2, null]) {
         const h = await atInn(null);
+        const coin = sheet(h).gold;
         await say(h, '*i ask about a room, then go out to the stable and sleep there until morning*', { ...BUY, quote: 'i ask about a room' },
             { type: 'go', to: { new: 'the stable' }, quote: 'go out to the stable' }, SLEEP({ ...(needs ? { needs } : {}), quote: 'sleep there until morning' }));
         // .286 (OPT D1): the stable is words only, nothing known and no bed booked – the sleep waits for the arrival as before
         // (review K4, finding 1); the room he only asked about holds up nothing of it
-        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', 'refused']], String(needs));
+        // Arch-P3/4 (§13.4.1, §13.4.3): [go authorized, sleep refused (waits for the arrival)] → the go to a new place of the town
+        // is resolved at command time, the sleep there is booked; the room he only asked about stays unpaid and not his
+        assert.deepEqual(statuses(h).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'resolved']], String(needs));
+        assert.equal(lodging(h).length, 0, 'no room is his by it');
+        assert.equal(sheet(h).gold, coin);
     }
     // up to the room he asked for: still that room, still waiting for it
     const k = await atInn(null);
     await say(k, '*i ask about a room, go up to it and sleep until morning*', { ...BUY, quote: 'i ask about a room' },
         { type: 'go', to: { new: 'the room upstairs' }, quote: 'go up to it' }, SLEEP());
-    assert.deepEqual(statuses(k).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'authorized'], ['activity', 'refused']]);
+    // Arch-P3/4 (§13.4.3): go authorized → resolved (a new place of the town); the sleep in the room still waits for that room
+    assert.deepEqual(statuses(k).map((x) => x.slice(0, 2)), [['buy', 'pending'], ['go', 'resolved'], ['activity', 'refused']]);
+    assert.equal(statuses(k)[2][2], 'room not booked');
+    assert.equal(lodging(k).length, 0);
 });
 
 test('.51 review (8): only a room or bed booked for him lets him sleep in it: a payment "for the room" that books none, or a part of its price, is no booking', async () => {

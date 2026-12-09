@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, inject, hero, GO } from './patch8_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { foldChat } from '../../src/host.js';
 import { sharedDevelopment, pcNameSourceCheck } from '../../src/knowledge.js';
@@ -69,15 +69,24 @@ async function turn(g, prose, deltas, text = '*I look around the yard.*') {
 }
 
 // ------------------------------------------------------------------------------------------------ area 2 / area 4: identity
-test('review (areas 2/4): distinct_from as a list on every path – the rename of a handle and the kept service person', async () => {
-    for (const df of ['npc.shop', ['npc.shop']]) {
-        const r = await turn(await people([['npc.shop', null, { present: true, desc: ['shopkeeper', 'drossell_shopkeeper'] }]]), 'A second man, Drossell, the shopkeeper\'s brother, came in from the back.', [P('Drossell', { role: 'porter', distinct_from: df })]);
-        assert.equal(r.fresh.length, 1, `${JSON.stringify(df)}: until the review the list renamed npc.shop instead`);
-        assert.equal(r.s.entities['npc.shop'].name, null);
-    }
-    // the bridge: a newcomer named by the call name of the excluded present person ("Tam" for Tam Weldon)
-    const r = await turn(await people([['npc.tam_weldon', 'Tam Weldon', { known: 'Tam', present: true }]]), 'Another young man called Tam, a carter, unhitched his mule.', [P('Tam', { ref: 'Tam', role: 'carter', distinct_from: 'npc.tam_weldon' })]);
-    assert.equal(r.fresh.length, 1, 'until the review bound to Tam Weldon ("known (not duplicated)")');
+// Arch-P3/4 (§13.5, §13.7.2): distinct_from (string or list) is gone from the person line, so a report can no longer
+// exclude a known person: "a newcomer excluded by distinct_from is a new person" → the name the present shopkeeper's
+// handle carries, and the call name of the present Tam Weldon, mean those people (no new person); a name of their own
+// makes a second person (identity protection: never a replacement)
+test('review (areas 2/4): without distinct_from a name resolves to the known person it means; a name of their own is a second person', async () => {
+    const shop = await turn(await people([['npc.shop', null, { present: true, desc: ['shopkeeper', 'drossell_shopkeeper'] }]]), 'A second man, Drossell, the shopkeeper\'s brother, came in from the back.', [P('Drossell', { role: 'porter' })]);
+    assert.deepEqual([shop.fresh, shop.present], [[], ['npc.shop']]);
+    const own = await turn(await people([['npc.shop', null, { present: true, desc: ['shopkeeper'] }]]), 'A second man, Drossell, the shopkeeper\'s brother, came in from the back.', [P('Drossell', { role: 'porter' })]);
+    assert.equal(own.fresh.length, 1);
+    assert.equal(own.s.entities['npc.shop'].name, null);
+    assert.deepEqual(own.present, [...own.fresh, 'npc.shop'].sort());
+    // the call name of the present Tam Weldon is Tam Weldon; another whole name is another man
+    const tam = await turn(await people([['npc.tam_weldon', 'Tam Weldon', { known: 'Tam', present: true }]]), 'Another young man called Tam, a carter, unhitched his mule.', [P('Tam', { ref: 'Tam', role: 'carter' })]);
+    assert.deepEqual([tam.fresh, tam.present], [[], ['npc.tam_weldon']]);
+    assert.equal(tam.s.entities['npc.tam_weldon'].name, 'Tam Weldon');
+    const hollis = await turn(await people([['npc.tam_weldon', 'Tam Weldon', { known: 'Tam', present: true }]]), 'Another young man called Tam Hollis, a carter, unhitched his mule.', [P('Tam Hollis', { ref: 'Tam Hollis', role: 'carter' })]);
+    assert.equal(hollis.fresh.length, 1);
+    assert.equal(hollis.present.length, 2);
 });
 
 // ------------------------------------------------------------------------------------------------ area 2: stance, gift, plan, writing
@@ -196,7 +205,9 @@ test('review (area 1): a TAKE of a piece in someone\'s hands is no new piece by 
         await say(g, '*I take the lantern*', { type: 'take', object: { new: 'lantern' }, qty: null, quote: 'I take the lantern' });
         const r = await g.reply('Alaric unhooks the lantern from Odo\'s belt.', { expected: { 1: { taken: true } }, deltas: [{ seq: 1, type: 'object.new', name: 'lantern', kind: 'item', qty: 1, unit: null, holder: 'pc', for_quest: null, in: inWords, effect: null, equipment: null, teaches: null }] });
         const lanterns = Object.values(g.state().objects).filter((o) => o.name === 'lantern').map((o) => o.holder.entity);
-        assert.deepEqual([lanterns, (r.record.rejected || []).map((x) => x.rule)], [['npc.odo'], ['object_identity']], `in=${inWords}: until the review a second lantern for him`);
+        // Arch-P3/4 (§13.7.3, §13.2.1): refusal object_identity → the P line left open by its unclear identity (open_p_identity,
+        // with its hint); the lantern stays Odo's, no second one
+        assert.deepEqual([lanterns, (r.record.rejected || []).map((x) => x.rule)], [['npc.odo'], ['open_p_identity']], `in=${inWords}: until the review a second lantern for him`);
     }
 });
 

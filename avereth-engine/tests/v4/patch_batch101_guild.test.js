@@ -8,7 +8,7 @@ import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const c = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
 const state = () => { const s = structuredClone(f.states[8]); s.guild.boards = {}; return s; };
@@ -54,13 +54,24 @@ test('101 Guild: narrative alternatives and text changes cannot bypass the publi
 test('101 Guild: an authorized arrival turn-in waits for deferred legacy READY', () => {
     const { s, q } = published('hunt_clear'); delete q.count_rule; q.objectives = [{ verb: 'FIND', what: 'lost marker', qty: null, where: 'pasture' }]; q.status = 'active'; q.taker = 'pc';
     s.scene.at = 'loc.glassmere'; s.scene.present = ['pc'];
+    const gold = s.entities.pc.sheet.gold;
     const t = playerTurnV4(s, c, 'I return to the Guild and turn in my contract.', { c: true, commands: [{ seq: 1, type: 'go', to: 'loc.glassmere.guild_hall' }, { seq: 2, type: 'quest.turn_in', quest: q.id }] }).state;
+    // Arch-P3/4 (§13.4.2): the turn-in waits on the arrival for the reply's READY and pays 30 there → coupled travel: the
+    // turn-in is checked at command time against the booked arrival, where the story has not made the contract ready yet:
+    // refused, nothing paid; the reply's READY only records readiness (pays nothing); his next turn-in pays the 30, once
+    assert.equal(t.scene.at, 'loc.glassmere.guild_hall');
+    assert.equal(t.last.outcome.resolutions.find((x) => x.seq === 2).status, 'refused');
+    assert.equal(t.quests[q.id].status, 'active'); assert.equal(t.entities.pc.sheet.gold, gold);
     const a = { scene: 'loc.glassmere.guild_hall', expected: { 1: { arrived: true, at: 'loc.glassmere.guild_hall', with: [] } }, deltas: [
         { seq: 1, type: 'arrive', at: 'loc.glassmere.guild_hall', with: [], forced_by: null },
         { seq: 2, type: 'quest.ready', quest: q.id, note: 'The marker has been found.', alternative: null, scene: 'loc.glassmere.guild_hall' }
     ] };
-    const r = applyWorld(t, c, a); assert.equal(r.state.quests[q.id].status, 'completed');
-    assert.equal(r.state.entities.pc.sheet.gold, t.entities.pc.sheet.gold + 30);
+    const r = applyWorld(t, c, a); assert.equal(r.state.quests[q.id].status, 'active'); assert.equal(r.state.quests[q.id].ready, true);
+    assert.equal(r.state.entities.pc.sheet.gold, gold);
+    const n = playerTurnV4(structuredClone(r.state), c, 'I turn in my contract.', { c: true, commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] });
+    assert.equal(n.state.quests[q.id].status, 'completed');
+    assert.deepEqual(n.events.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [30]);
+    assert.equal(n.state.entities.pc.sheet.gold, gold + 30);
 });
 
 test('101 Guild: persisted count policy is validated, legacy contracts need no marker', () => {

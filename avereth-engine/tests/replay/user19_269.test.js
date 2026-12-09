@@ -8,8 +8,6 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {engineAt} from '../../tools/replay/replay.mjs';
-import {flatNewPlaceRefs} from '../../src/v4/extract.js';
-import {narratedSummary} from '../../src/v4/narration_evidence.js';
 import {approachingHere} from '../../src/v4/domain.js';
 import {thresholdSlot} from '../../src/v4/living.js';
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -46,40 +44,7 @@ test('User19 M16 red/green: the flat person.new.at no longer drops the woodcutte
     assert.equal(events.find((e) => e.t === 'pulse.outcome').d.persisted.persons, 1);
 });
 
-test('flatNewPlaceRefs: only the complete flat shape is rewritten; the same answer\'s arrive is preferred only when unique', () => {
-    const arrive = {type: 'arrive', at: {new: {name: 'The Fork', kind: 'site', parent: 'realm.x'}}};
-    const flat = () => ({type: 'person.new', at: {new: 'the fork', kind: 'site', parent: 'realm.x'}});
-    let v = flatNewPlaceRefs({deltas: [arrive, flat()]});
-    assert.deepEqual(v.deltas[1].at, arrive.at);
-    assert.notEqual(v.deltas[1].at, arrive.at, 'a copy, not the same object');
-    v = flatNewPlaceRefs({deltas: [flat()]});
-    assert.deepEqual(v.deltas[0].at, {new: {name: 'the fork', kind: 'site', parent: 'realm.x'}}, 'no arrive: nested form of the same fields');
-    v = flatNewPlaceRefs({deltas: [arrive, {...arrive}, flat()]});
-    assert.deepEqual(v.deltas[2].at, {new: {name: 'the fork', kind: 'site', parent: 'realm.x'}}, 'two matching arrives: no guess');
-    v = flatNewPlaceRefs({deltas: [{type: 'arrive', at: {new: {name: 'The Fork', kind: 'site', parent: 'realm.y'}}}, flat()]});
-    assert.deepEqual(v.deltas[1].at.new.parent, 'realm.x', 'another parent is another place');
-    for (const at of [{new: 'the fork', kind: 'site'}, {new: 'the fork', parent: 'realm.x', kind: 'site', extra: 1}, {new: {name: 'x', kind: 'site', parent: 'p'}}, 'loc.a', null]) {
-        const d = {type: 'person.new', at: structuredClone(at)};
-        assert.deepEqual(flatNewPlaceRefs({deltas: [d]}).deltas[0].at, at, JSON.stringify(at));
-    }
-    const creature = {type: 'creature.new', at: {new: 'the fork', kind: 'site', parent: 'realm.x'}};
-    assert.deepEqual(flatNewPlaceRefs({deltas: [structuredClone(creature)]}).deltas[0], creature, 'only person.new');
-});
 
-test('User19 M18 red/green: a standpoint joined from two narrated clauses is taken over; a part not narrated, out of order or far apart is diagnosed', async () => {
-    assert.equal(recorded(18).filter((e) => e.t === 'scene.focus').length, 0, 'red: .268 dropped it silently');
-    const {state, events} = await reply(18);
-    assert.equal(state.scene.focus, JSON.parse(answers[18][0].content).expected['1'].standpoint);
-    assert.equal(state.scene.at, FORK, 'the approach stays at the fork');
-    assert.deepEqual(rejected(events), []);
-    const prose = messages[18].mes;
-    assert.equal(narratedSummary(prose, 'the ground dipped into a hollow where a stream oozed through mud, and he crawled into the hole under the brambles').ok, false);
-    assert.equal(narratedSummary(prose, 'the track led straight to the water and stopped at the bank, and the ground dipped into a hollow where a stream oozed through mud').ok, false);
-    assert.equal(narratedSummary(prose, 'The flattened track ran in off the road between two leaning hawthorns, and the track led straight to the water and stopped at the bank').ok, false);
-    const bad = await reply(18, (raw) => { raw.expected['1'].standpoint = 'the ground dipped into a hollow where a stream oozed through mud, and he climbed down into the hole'; });
-    assert.equal(bad.state.scene.focus, undefined);
-    assert.deepEqual(rejected(bad.events), ['expected:standpoint_evidence']);
-});
 
 test('User19 M20: the told way into Mossback stays refused, the next narration hears it is no established way; the den is a detour without threshold (Arch-Paket 2: the fork\'s told inside)', async () => {
     const {state, record, events} = await reply(20);

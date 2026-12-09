@@ -10,7 +10,7 @@ import path from 'node:path';
 import { loadContent, loadProductContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { campaign, say, GO } from './patch8_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { mayOpenFight, envelopeLines } from '../../src/v4/envelope.js';
 import { sideOf } from '../../src/v4/scene_handles.js';
 import { applyEvent } from '../../src/state.js';
@@ -20,7 +20,7 @@ import { regardOf, regardText, salience, regardTurn } from '../../src/knowledge.
 import { buildContext } from '../../src/context.js';
 import { peopleModel } from '../../src/ui/model/people.js';
 import { runCommands } from '../../src/commands.js';
-import { parseExtraction, extractorSystem, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, extractorSystem, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { estimateTokens } from '../../src/util.js';
 
@@ -150,7 +150,10 @@ test('C-1 Haltungsnotizen (H-01–H-06, S-01, M-03; ENT-88, ENT-95): a dated not
     assert.deepEqual(rules(world(s, [mem(1, note('attraction', 'drawn to him', 'You have lovely eyes'))], FLIRT)), ['regard_evidence']);
     assert.deepEqual(rules(world(s, [mem(1, note('respect', 'thinks he keeps his head', "You kept your head down there. That's rarer than talent"), 'Doran watched the fight', ['npc.doran', 'pc'])], RESPECT)), ['regard_holder']);
     assert.deepEqual(rules(world(s, [mem(1, note('respect', 'thinks he is worth 3 men', "You kept your head down there. That's rarer than talent"))], RESPECT)), ['regard_value']);
-    assert.deepEqual(rules(world(s, [mem(1, note('awe', 'thinks he keeps his head', "You kept your head down there. That's rarer than talent"))], RESPECT)), ['regard_value']);
+    // Arch-P3/4 (§13.7.1, §13.7.3): a facet out of the list, refused regard_value → the line parser reads a regard out of
+    // its form as none (no refusal): the memory stays, without a note
+    const awe = world(s, [mem(1, note('awe', 'thinks he keeps his head', "You kept your head down there. That's rarer than talent"))], RESPECT);
+    assert.deepEqual([rules(awe), recorded(awe).length, recorded(awe)[0].regard ?? null], [[], 1, null]);
     // H-05: one note per holder and reply
     const h5 = world(s, [mem(1, note('respect', 'thinks he keeps his head in a fight', "You kept your head down there. That's rarer than talent")),
         mem(2, note('gratitude', 'grateful he covered her', "You kept your head down there. That's rarer than talent"))], RESPECT);
@@ -307,9 +310,12 @@ test('C-1 Revision (H-07, R-01): the note goes through the parser to the card; r
 test('C-1 Extractor (extract-5.31/delta-1.20 notes; §4.3 hint): the vocabulary carries kind/evidence and regard; an old-form attitude is no stance; a note out of form is none, its memory stays; PEOPLE WITH HISTORY only when such people are here', () => {
     const vocab = worldVocab(product.deltaVocab, planned);
     const system = extractorSystem(vocab);
-    assert.match(system, /- attitude \{who:person-ref, kind:"hostile"\|"ally"\|"stand_down"\|null, why:string, evidence:string\|null\}: only a FIGHT stance/);
-    assert.match(system, /- memory \{text:string, who:string\[\], imp:integer\(>=6,<=10\), regard:regard\|null\}/);
-    assert.match(system, /- regard is \{"holder","facet","note","evidence"\} as PEOPLE WITH HISTORY says, else null\./);
+    // Arch-P3/4 (§13.7.1): "kind:…|null, evidence:string|null", "regard:regard|null" and the own line "- regard is … else
+    // null." → the line contract's optional fields (kind?, evidence?, regard?) and "regard is {…} as PEOPLE WITH HISTORY
+    // says." in the shared shapes line; kind/evidence, regard and no number unchanged
+    assert.match(system, /- attitude \{who:person-ref, kind\?:"hostile"\|"ally"\|"stand_down", why:string, evidence\?:string\}: only a FIGHT stance/);
+    assert.match(system, /- memory \{text:string, who:string\[\], imp:integer\(>=6,<=10\), regard\?:regard\}/);
+    assert.match(system, /regard is \{"holder","facet","note","evidence"\} as PEOPLE WITH HISTORY says\./);
     assert.ok(!/delta:integer\(>=-50,<=50\)/.test(system), 'no number of a stance in the contract');
     // the parser: the number of the old vocabulary is dropped (no repair), a regard out of its form is null
     const s = structuredClone(planned);

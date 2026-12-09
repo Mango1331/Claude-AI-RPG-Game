@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { planContext, parsePlan } from '../../src/v4/planner.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
 
 const content = await loadProductContent();
@@ -41,8 +41,16 @@ test('natural C19 focus: present owner may lend; none of an offer, refusal or ar
     const returned=structuredClone(turns[2].report);
     returned.deltas.push({...move(returned.deltas.length+1,satchel,wren),scene:'loc.halloran_steading.halloran_house'});
     const end=play(midway.s,turns[2].commands,returned,turns[2].input,turns[2].prose,45);
-    assert.deepEqual(end.s.objects[satchel].holder,{entity:wren});
-    assert.equal(Object.values(end.s.objects).filter(o=>o.name==='the bag').length,0);
+    // Arch-P3/4 (§13.4.2): the receipt after the arrival booked the give back to Wren in the house → "I follow them inside
+    // and hand Wren her bag" hangs on a non-party NPC's company: the give is not made in advance (refused at command time),
+    // the receipt alone moves nothing; his own give the next turn (she is beside him: unlisted here:true, §13.6) books it
+    assert.equal(end.p.outcome.resolutions.find(r=>r.type==='give').status,'refused');
+    assert.deepEqual(end.s.objects[satchel].holder,{entity:'pc'});
+    const back=play(end.s,[{seq:1,type:'give',object:satchel,to:wren,qty:1,quote:'I hand Wren her bag',unlisted:{kind:'person',name:'Wren',here:true}}],
+        empty,'I hand Wren her bag.','Wren took her bag from him with a nod.',47);
+    assert.deepEqual(back.s.objects[satchel].holder,{entity:wren});
+    assert.equal([...back.p.events,...back.x.events].filter(e=>e.t==='object.moved'&&e.d.id===satchel).length,1);
+    assert.equal(Object.values(back.s.objects).filter(o=>o.name==='the bag').length,0);
 
     const refusal=play(start,[take],empty,turns[0].input,'Wren offers it for tomorrow and keeps it for the night.');
     assert.deepEqual(refusal.s.objects[satchel].holder,{entity:wren});
@@ -185,7 +193,18 @@ test('B5 conditional delivery rejects a physical receipt larger than the entire 
     report.deltas.push({seq:report.deltas.length+1,type:'object.move',object:id,qty:3,to:'npc.bren'});
     const caught=play(archive.b5.start,[...turn.commands,command],report,turn.input,turn.prose,turn.i);
     assert.deepEqual(caught.s.objects[id].holder,{entity:'pc'});
-    assert.ok(caught.x.rejected.some(r=>r.rule==='object_quantity'));
+    // Arch-P3/4 (§13.4.2, §13.4.3, §13.2.1 rule 4): the conditional delivery checked the receipt's size (object_quantity) →
+    // a give to a person not known yet at a stall not known yet cannot be booked before the reply (refused at command
+    // time), so the receipt meets no give of his (pc_inventory); his own give the next turn books the one keg once and an
+    // oversized receipt beside it is still refused as object_quantity
+    assert.equal(caught.p.outcome.resolutions.find(r=>r.seq===3).status,'refused');
+    assert.ok(caught.x.rejected.some(r=>r.rule==='pc_inventory'));
+    const given=play(caught.s,[{seq:1,type:'give',object:id,qty:1,to:'npc.bren',quote:'I set the keg down for Bren'}],
+        {scene:'here',expected:{},deltas:[move(1,id,'npc.bren',3)]},'I set the keg down for Bren.','Bren took the keg.',turn.i+2);
+    assert.ok(given.x.rejected.some(r=>r.rule==='object_quantity'));
+    assert.deepEqual(given.s.objects[id].holder,{entity:'npc.bren'});
+    assert.equal(given.s.objects[id].qty,1);
+    assert.equal([...given.p.events,...given.x.events].filter(e=>e.t==='object.moved'&&e.d.id===id).length,1);
 });
 
 test('an omitted voluntary receipt closes as false without repair or loss of an independent fact; the GO still must be answered', () => {

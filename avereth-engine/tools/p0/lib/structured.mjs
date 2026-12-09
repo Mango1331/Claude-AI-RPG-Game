@@ -81,7 +81,9 @@ export async function structuredCall(provider, o) {
         ...(o.reasoning !== undefined ? { reasoning: o.reasoning } : {}),
         timeoutMs: o.timeoutMs,
     };
-    const firstReq = o.mode === 'json_schema'
+    // Arch-P4: a contract without a JSON schema (the product extractor's JSON Lines) passes its own check(content)
+    const check = o.check || ((content) => checkAnswer(content, o.schema));
+    const firstReq = o.mode === 'json_schema' && o.schema
         ? { ...common, messages: [{ role: 'system', content: o.system }, { role: 'user', content: o.user }], jsonSchema: { name: o.name, schema: o.schema } }
         : { ...common, messages: [{ role: 'system', content: plainSystem }, { role: 'user', content: o.user }] };
     const first = await chatWithRetry(provider, firstReq, o);
@@ -89,7 +91,7 @@ export async function structuredCall(provider, o) {
     if (!first.ok) {
         return { ok: false, status: first.status, error: first.error, value: null, valid_first: false, valid_final: false, repaired: false, errors_first: [], errors_final: [], attempts, content: '', content_first: '' };
     }
-    const c1 = checkAnswer(first.content, o.schema);
+    const c1 = check(first.content);
     Object.assign(attempts[0], { raw_json: c1.rawJson, valid: c1.valid });
     const base = { ok: true, content_first: first.content, errors_first: c1.errors.slice(0, 8), valid_first: c1.valid, attempts };
     if (c1.valid || o.repair === false) {
@@ -101,7 +103,7 @@ export async function structuredCall(provider, o) {
             { role: 'system', content: plainSystem },
             { role: 'user', content: o.user },
             { role: 'assistant', content: String(first.content || '').slice(0, 2000) || '(empty answer)' },
-            { role: 'user', content: `That answer was not valid:\n- ${c1.errors.slice(0, 8).join('\n- ')}\nAnswer again with only the corrected JSON object.` },
+            { role: 'user', content: `That answer was not valid:\n- ${c1.errors.slice(0, 8).join('\n- ')}\n${o.repairInstruction ?? 'Answer again with only the corrected JSON object.'}` },
         ],
     };
     const second = await chatWithRetry(provider, repairReq, o);
@@ -109,7 +111,7 @@ export async function structuredCall(provider, o) {
     if (!second.ok) {
         return { ...base, value: c1.value, valid_final: false, repaired: true, errors_final: c1.errors.slice(0, 8), content: first.content, status: second.status, error: second.error };
     }
-    const c2 = checkAnswer(second.content, o.schema);
+    const c2 = check(second.content);
     Object.assign(attempts[1], { raw_json: c2.rawJson, valid: c2.valid });
     return { ...base, value: c2.value ?? c1.value, valid_final: c2.valid, repaired: true, errors_final: c2.errors.slice(0, 8), content: second.content };
 }

@@ -203,7 +203,10 @@ test('T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object
         assert.equal(a2.kind, 'object');
         assert.equal(a2.reserved, `obj.q.${q.id.replace(/^quest\./, '')}.a2`);
         assert.ok(!s.objects[a2.reserved], 'a reserved identity is no thing of the world: no sight, no find ahead of the binding');
-        assert.equal(s.places[a1.place].known, 'unknown', 'the site is the world\'s until he reads the notice');
+        // Arch-P3/4 (§13.4.2): the site still unknown after his turn, read on the reply's arrival → his GO with the board
+        // reading is coupled travel: the board is posted and read in his own turn; the site is the world's until that
+        // reading in event order (created unknown, reported after board.shown, all in his turn's record)
+        assert.equal(ev[pAt].d.place.known, 'unknown', 'the site is the world\'s until he reads the notice');
         // amounts fixed at publication: T1 floor
         const xp = 3 * content.rules.xp.quest_base_per_level * content.rules.xp.quest_type.standard * (content.rules.xp.reward_multiplier ?? 1);
         assert.deepEqual(q.settle, { full: { pay_gold: 90, xp }, partial: { pay_gold: 45, xp: Math.floor(xp / 2) }, promotion: 'full_only' });
@@ -211,10 +214,10 @@ test('T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object
         assert.deepEqual(q.proof, []);
         // reading it: the site known by the Guild's written notice, in event order after the reading (§6.2)
         await atHall(g);
-        const r = rec(g.chat.at(-1)).events;
-        const shown = r.findIndex((e) => e.t === 'board.shown');
-        const reported = r.findIndex((e) => e.t === 'place.updated' && e.d.id === a1.place && e.d.set?.known === 'reported');
-        assert.ok(shown >= 0 && reported > shown);
+        const shown = ev.findIndex((e) => e.t === 'board.shown');
+        const reported = ev.findIndex((e) => e.t === 'place.updated' && e.d.id === a1.place && e.d.set?.known === 'reported');
+        assert.ok(shown > qAt && reported > shown);
+        assert.ok(!rec(g.chat.at(-1)).events.some((e) => e.t === 'board.shown' || e.t === 'place.updated'), 'the reply reads nothing again');
         s = g.state();
         assert.equal(s.places[a1.place].known, 'reported');
         assert.match(s.places[a1.place].reports.at(-1).where, /^the Guild's notice: The Lost Survey Seal/);
@@ -313,7 +316,10 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         assert.ok(marks(s, s.quests[q.id]).includes(Guild.SLIP_READY), 'READY once the thing is in his hands');
         const coin = s.entities.pc.sheet.gold;
         await say(g, '*I go back to the Guild hall and turn in the seal contract*', GO(HALL, 'I go back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the seal contract' });
-        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 gold.*He hands over brass survey seal; the Guild takes it for its client/);
+        // Arch-P3/4 (§13.4.2): "TURNS IN, when he reaches the Guild hall … on actual arrival the Guild pays 90 gold", settled by
+        // the reply → coupled travel: the turn-in is settled with his turn (the same 90 gold, the thing handed over)
+        assert.match(outcomeOf(g).actions[1], /TURNS IN — "The Lost Survey Seal": the world has established the contract outcome; the Guild accepts the turn-in and pays 90 gold\..*He hands over brass survey seal; the Guild takes it for its client/);
+        const turnIn = g.chat.length - 1;
         await atHall(g, 'He hands over the seal.');
         s = g.state();
         const done = s.quests[q.id];
@@ -322,8 +328,10 @@ test('T06/T07/T08 (GPT-D-01, O7-A): REACH latches in event order only after acce
         assert.deepEqual(done.perf, [`recover:${ref}`, q.latched.o2.perf]);
         assert.equal(s.entities.pc.sheet.gold, coin + 90, 'the amount fixed at publication');
         assert.deepEqual(s.objects[ref].holder, { consumed: 'guild' }, 'the Guild takes the thing for its client');
-        const back = rec(g.chat.at(-1)).events;
+        // Arch-P3/4 (§13.4.2): the Quest XP in the reply's record → in his turn's record (settled there), once in both
+        const back = rec(g.chat[turnIn]).events;
         assert.deepEqual(back.filter((e) => e.t === 'xp.changed').map((e) => [e.d.amount, e.d.quest]), [[q.settle.full.xp, q.id]], 'the Quest XP fixed at publication');
+        assert.ok(!rec(g.chat.at(-1)).events.some((e) => ['xp.changed', 'coin.changed'].includes(e.t)), 'nothing settled twice');
         assert.deepEqual(marks(s, done), [Guild.SLIP_PARTIAL('the hut reached'), Guild.SLIP_READY, Guild.SLIP_DONE]);
         assert.deepEqual(slipOf(s, done).holder, { consumed: 'guild' });
         whole(g, 'r281_v2_play');

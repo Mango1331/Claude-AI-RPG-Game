@@ -70,7 +70,7 @@ export function playerTurnV4(...args) {
     return storySequence(...args).next().value;
 }
 
-export function* storySequence(state, content, text, { msg = null, commands = [], dropped = [], interp = {}, board = null, c = false, skipPulse = false, invitations = false, hintSlot = true, panelUnlessOpen = false } = {}) {
+export function* storySequence(state, content, text, { msg = null, commands = [], dropped = [], interp = {}, board = null, c = false, skipPulse = false, invitations = false, hintSlot = true, panelUnlessOpen = false, recent = '' } = {}) {
     if (!state.meta.started) throw new Error('campaign not started');
     const s = clone(state);
     const dice = Dice.from(s);
@@ -94,7 +94,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const freeLook = c && !interp.failed && !commands.length && !dropped.length && /^\s*\*?(?:I (?:look|inspect|survey|examine|search)|what (?:is|lies))\b/i.test(input)
         && !/["“”]|\b(?:and|then)\b/i.test(input) && campInspection(s, input);
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
-    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, unreceived, frame: c ? interp.travel_frame ?? null : null });
+    // Arch-Paket 4 (§13.6): recent, the end of the last reply the planner read (unlisted.js: its guard against invented targets)
+    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, unreceived, recent, frame: c ? interp.travel_frame ?? null : null });
     if (c) syncEvents(s, content, emit);
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
     // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js
@@ -130,6 +131,9 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         kind: 'v4', actions, extra: ctx.extra, resolutions: ctx.resolutions, expected_keys: ctx.expectedKeys,
         auth: { ...serializableAuth(ctx.auth), ...(c && interp.travel_frame ? { continuation:interp.travel_frame } : {}) }, ...(ctx.camp ? {camp:ctx.camp} : {}), conditionals: ctx.conditionals, booked: ctx.booked, board: ctx.boardShown,
         search_checks: ctx.searchChecks, check_die: null, interp_failed: !!interp.failed,
+        // Arch-P4 (§13.8): who was with him before the command phase (a P hand-over of theirs in the reply is theirs), and
+        // where the command phase left him (a later reply to the same outcome finds him moved on: its ways are behind him)
+        ...(c ? { present_at_start: [...state.scene.present], scene_at: s.scene.at } : {}),
         dropped: dropped.map((x) => ({ type: x.command?.type, rule: x.rule, quote: x.command?.quote ?? null })),
         ...(ctx.engineLines.length ? { engine_lines: ctx.engineLines } : {}),
         // .281 Etappe 10 (ENT-324): the optional occasion lines of this turn for the narrator ({kind, line}; the hint slot's)
@@ -153,7 +157,7 @@ export function replyTurnV4(state, content, answer, { msg = null, prose = '', ms
     // Fachplan Reise/Ort/Szene §4.1 (E2): the diagnosis of this reply's movement (moves: the parser's and the world's counts)
     const counted = { ...(moves || {}) };
     for (const [k, n] of Object.entries(r.moves || {})) counted[k] = (counted[k] || 0) + n;
-    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}), ...(r.cOpen?.length ? { c_open: r.cOpen } : {}) } };
+    const summary = { t: 'extract.applied', d: { version: EXTRACTOR_VERSION, source, ms, repaired, deltas: (answer.deltas || []).length, rejected: r.rejected.length, ...(Object.keys(counted).length ? { moves: counted } : {}), ...(r.cOpen?.length ? { c_open: r.cOpen } : {}), ...(r.snaps?.length ? { snaps: r.snaps } : {}), ...(r.hints?.length ? { hints: r.hints } : {}) } };
     applyEvent(s, summary);
     return { ...r, events: [...r.events, summary] };
 }

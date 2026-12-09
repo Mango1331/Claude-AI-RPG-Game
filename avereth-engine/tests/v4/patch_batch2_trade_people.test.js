@@ -5,7 +5,7 @@ import { loadProductContent } from '../helpers.js';
 import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .142: pre-delta-1.13 scripted answers
 import { applyEvent } from '../../src/state.js';
 import { goldFromWords } from '../../src/economy.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog, buildCatalog } from '../../src/v4/catalog.js';
 import { planContext } from '../../src/v4/planner.js';
 import { planMessage } from '../../src/v4/runtime.js';
@@ -24,7 +24,7 @@ test('Batch2 C386: two independent bids from Corr coexist; overlapping lots repl
  const r=run(x), bids=Object.values(r.state.offers).filter(o=>o.status==='open'&&o.bid&&o.seller==='npc.corr');
  assert.equal(bids.length,2);assert.deepEqual(bids.map(o=>o.price_gold).sort((a,b)=>a-b),[10,60]);
  const one=bids.find(o=>o.price_gold===60), egg=bids.find(o=>o.price_gold===10);
- const next={seq:1,type:'bid',buyer:'npc.corr',lines:[one.lines[0]],price_gold:20,said:'20 gold for the tooth.'};
+ const next={seq:1,type:'bid',buyer:'npc.corr',lines:[{object:one.lines[0].object,qty:one.lines[0].qty}],price_gold:20,said:'20 gold for the tooth.'}; // Arch-P4: a bid line is {object, qty} (the stored line's other fields are no part of it)
  const q=applyWorld(r.state,content,{scene:r.state.scene.at,expected:{},deltas:[next]},{prose:'20 gold for the tooth.',msg:501});
  assert.equal(q.state.offers[one.id].status,'expired');assert.equal(q.state.offers[egg.id].status,'open');
  const replay=clone(x.state);for(const e of JSON.parse(JSON.stringify(r.events)))applyEvent(replay,e);assert.deepEqual(replay,r.state);
@@ -71,7 +71,7 @@ test('Batch2 known NPC observation at the same canonical place needs no NPC move
  const x=clone(f['004_24']);x.state.entities['npc.brenna'].at=x.state.scene.at;x.answer={scene:x.state.scene.at,expected:{},deltas:[{seq:1,type:'person.new',ref:'npc.brenna',name:'Brenna',role:'miller',present:true,desc:[]}]};
  assert.ok(run(x).state.scene.present.includes('npc.brenna'));
  x.state.entities['npc.brenna'].status='dead';assert.ok(!run(x).state.scene.present.includes('npc.brenna'));
- x.state.entities['npc.brenna'].status='alive';x.answer.deltas=[{seq:1,type:'enter',who:'npc.brenna',scene:'loc.another_place'}];assert.ok(!run(x).state.scene.present.includes('npc.brenna'));
+ // Arch-P4: the 'wrong scene' case (an enter delta with another place as its scene) is gone with the per-line scene field
 });
 
 test('Batch2 sale direction does not depend on an exact goods spelling; explicit buying remains available',()=>{

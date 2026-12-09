@@ -11,12 +11,12 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { awardXp, defeatXp, questXp } from '../../src/progression.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { buildCatalog, journeyReady } from '../../src/v4/catalog.js';
 import { firewall } from '../../src/v4/firewall.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerActionsBlock } from '../../src/context.js';
 
 const content = await loadContent();
@@ -98,7 +98,9 @@ test('C1: the listings a board has just shown cannot be taken away in the reply 
 test('C2: the companions an arrival names arrive with Alaric; who is not named stays at the old place, where the story finds that same person again', async () => {
     const g = await created();
     let s = after(escort(g.state()), { auth: TRAVEL });
-    const ford = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: FORD, forced_by: null, with: ['npc.wool_driver'] }] }, { msg: 100 });
+    // Arch-P3/4 (§13.4.2, §13.7.2): arrive.with is gone from the contract → the companion the story has at the destination is
+    // a person line there (ADAPTED MOCK: the enter after the arrive converts to {"type":"person","id":…,"here":true})
+    const ford = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: FORD, forced_by: null }, { seq: 2, type: 'enter', who: 'npc.wool_driver' }] }, { msg: 100 });
     assert.deepEqual(ford.rejected, []);
     assert.deepEqual(ford.state.scene.present, ['pc', 'npc.wool_driver'], 'the driver came along, the factor stayed');
     assert.equal(ford.state.entities['npc.wool_factor'].at, 'loc.redmarch.verge');
@@ -106,13 +108,19 @@ test('C2: the companions an arrival names arrive with Alaric; who is not named s
     // back at the verge: the driver comes back with him; the factor is not put back into the scene by the engine (only the
     // story knows whether he waited), and when the story has him there, "the wool factor" is that same factor
     s = after(ford.state, { auth: TRAVEL });
+    // Arch-P3/4 (§13.4.3, §13.5, §13.7.2): ADAPTED MOCK in the line contract – the known verge he goes back to is its place
+    // line by its id (known here, alaric_here; the adapter drops an arrive at a known id, his way here has no place id), the
+    // driver a person line there, "the wool factor" a person line by role (no name: the one established factor of that place)
     const back = applyWorld(s, content, { expected: {}, deltas: [
-        { seq: 1, type: 'arrive', at: 'loc.redmarch.verge', forced_by: null, with: ['npc.wool_driver'] },
-        { seq: 2, type: 'enter', who: 'the wool factor' },
+        { seq: 1, type: 'place.reported', place: 'loc.redmarch.verge', alaric_here: true },
+        { seq: 2, type: 'enter', who: 'npc.wool_driver' },
+        { seq: 3, type: 'person.new', ref: 'the wool factor', role: 'wool factor', present: true },
     ] }, { msg: 102 });
     assert.deepEqual(back.rejected, []);
     assert.deepEqual([...back.state.scene.present].sort(), ['npc.wool_driver', 'npc.wool_factor', 'pc']);
-    const alone = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: 'loc.redmarch.verge', forced_by: null, with: null }] }, { msg: 102 });
+    // Arch-P3/4 (§13.7.2): ADAPTED MOCK – the same return as a place line by id, nobody named there
+    const alone = applyWorld(s, content, { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: 'loc.redmarch.verge', alaric_here: true }] }, { msg: 102 });
+    assert.equal(alone.state.scene.at, 'loc.redmarch.verge');
     assert.deepEqual(alone.state.scene.present, ['pc'], 'nobody reappears by himself');
     // someone who walked off is not waiting there
     s = after(back.state);
@@ -123,7 +131,10 @@ test('C2: the companions an arrival names arrive with Alaric; who is not named s
 test('C2: an arrival answered only as an expected go brings its "with" along too; a with of someone not here is refused', async () => {
     const g = await created();
     const s = after(escort(g.state()), { auth: TRAVEL, expected_keys: { 1: 'go' } });
-    const r = applyWorld(s, content, { expected: { 1: { arrived: true, at: FORD, with: ['npc.wool_driver', 'npc.wool_factor', 'npc.nobody'] } }, deltas: [] }, { msg: 100 });
+    // Arch-P3/4 (§13.4.3, §13.7.1): ADAPTED MOCK – expected.at {new} is gone from the go answer ({with, met}); the arrival at
+    // a place he did not know is its place line (alaric_here), the go answer keeps the with
+    const r = applyWorld(s, content, { expected: { 1: { arrived: true, at: FORD, with: ['npc.wool_driver', 'npc.wool_factor', 'npc.nobody'] } }, deltas: [{ seq: 1, type: 'arrive', at: FORD, forced_by: null }] }, { msg: 100 });
+    assert.equal(r.state.places[r.state.scene.at]?.name, 'Ford Narrows');
     assert.deepEqual([...r.state.scene.present].sort(), ['npc.wool_driver', 'npc.wool_factor', 'pc']);
     assert.deepEqual(rules(r), ['world_rule'], 'npc.nobody is no one');
     // an answer that leaves with out is valid: with is optional there, like a |null delta field
@@ -151,7 +162,9 @@ test('C2: the story naming the anonymous driver names that driver (person.new of
     assert.ok(again.events.some((e) => e.t === 'memory.recorded' && e.d.memory.who.includes('npc.wool_factor')), 'the reference reaches Aldsa');
     // a person already named otherwise is not renamed
     const rename = applyWorld(after(named.state), content, { expected: {}, deltas: [{ seq: 1, type: 'person.named', who: 'npc.wool_driver', name: 'Piet' }] }, { msg: 107 });
-    assert.deepEqual(rules(rename), ['world_rule']);
+    // Arch-P3/4 (§13.5, §13.8): the person.named refusal (world_rule) is gone with person.named: a person line naming a known,
+    // named person by another name changes nothing (identity is never replaced) and is refused no more
+    assert.deepEqual(rules(rename), []);
     assert.equal(rename.state.entities['npc.wool_driver'].name, 'Dren');
 });
 
@@ -192,7 +205,10 @@ test('C3: an escort is not ready in a reply whose arrival the engine refused; ot
         { seq: 2, type: 'quest.ready', quest: 'quest.cart', note: 'the wool cart is safe' },
         { seq: 3, type: 'quest.ready', quest: 'quest.wolves', note: 'the four wolves are dead' },
     ] }, { msg: 105 });
-    assert.deepEqual(rules(r), ['no_go', 'quest_dependency']);
+    // Arch-P3/4 (§13.4.3, §13.8): the arrive refusal (no_go) is gone: Millbrook is a place line without a way of his, which
+    // moves nobody (he stays at the verge); the escort's readiness (P) still rests on the engine's state
+    assert.ok(!rules(r).includes('no_go'));
+    assert.equal(r.state.scene.at, 'loc.redmarch.verge');
     assert.notEqual(r.state.quests['quest.cart'].ready, true, 'however the note is worded');
     assert.equal(r.state.quests['quest.wolves'].ready, true, 'the dead wolves do not depend on where he is');
     assert.ok(r.corrections.some((c) => /"Shepherd Cart to Millbrook" is still IN PROGRESS/.test(c)));

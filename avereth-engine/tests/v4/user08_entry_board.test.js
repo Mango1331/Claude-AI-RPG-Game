@@ -8,7 +8,7 @@ import { loadProductContent } from '../helpers.js';
 import { speciesAnchor, speciesMatches } from '../../src/content.js';
 import { parseBoard } from '../../src/v4/guild.js';
 import { foldChat } from '../../src/host.js';
-import { boardFor, generateBoard, prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { boardFor, generateBoard, prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 
 const content = await loadProductContent();
@@ -69,9 +69,14 @@ test('an unconfirmed entry cannot book the room or the two foes', async () => {
 });
 test('entry rejects remote scopes, a different destination, and ordinary exploration at the gate', () => {
     const gate = folded(f.chat.slice(0, 19));
+    // Arch-P3/4 (§13.8 habitatPlace / within as habitat scope removed): refused 'invalid local habitat scope' → a within of
+    // another town is no scope: his "i enter the dungeon" at the gate is the entry it says; a way to another town is an
+    // ordinary way there
+    const remote = step(gate, {within:'loc.alderwatch'});
+    assert.deepEqual([remote.outcome.resolutions[0].status, remote.outcome.auth.gos.map((g) => g.section?.id)], ['authorized', [first]]);
+    const elsewhere = step(gate, {to:'loc.alderwatch'});
+    assert.deepEqual([elsewhere.outcome.resolutions[0].status, elsewhere.outcome.auth.gos.map((g) => [g.to, g.mode])], ['authorized', [['loc.alderwatch', 'travel']]]);
     for (const changes of [
-        {within:'loc.alderwatch'},
-        {to:'loc.alderwatch'},
         {quote:'I go on to the herb garden', to:{new:'the herb garden'}},
         {quote:'I enter the watch house', to:{new:'the watch house'}},
     ]) {
@@ -81,7 +86,10 @@ test('entry rejects remote scopes, a different destination, and ordinary explora
     }
     const away = folded(f.chat.slice(0, 17));
     assert.notEqual(away.scene.at, root);
-    assert.equal(step(away).outcome.auth.gos.length, 0);
+    // Arch-P3/4 (§13.4.3): gos 0 → away from the gate the entry words are an open find where he is: no Dungeon section,
+    // nothing entered
+    const far = step(away);
+    assert.deepEqual([far.outcome.auth.gos.length, far.outcome.auth.gos[0].section ?? null], [1, null]);
     const twoSteps = [{seq:1, type:'go', to:'loc.alderwatch', quote:'I return to Alderwatch'},
         {...JSON.parse(f.plans[19]).commands[0], seq:2}];
     const route = playerTurnV4(gate, content, 'I return to Alderwatch and then I enter the dungeon', {c:true, commands:twoSteps});

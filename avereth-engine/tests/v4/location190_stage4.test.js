@@ -63,12 +63,20 @@ test('.190 4D (N1): after a refused arrival the engine block opens with WHERE, t
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.', deltas: [{ seq: 1, type: 'person.new', ref: 'npc.werrin', name: 'Werrin Hale', role: 'reeve', desc: ['grey-bearded reeve'], armed: null, present: false, relevant: true, threat: false, at: null, band: null }] });
     await say(g, '*I talk to the gatekeeper*');
     await g.reply('He walked on to the smithy by the well.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the smithy by the well', kind: 'site', parent: 'loc.ashbridge' } }, forced_by: null, with: null }] });
+    // Arch-P3/4 (§13.4.3, §13.8): old → the story's arrive at the smithy without his step is a refused arrival, and the next
+    // block bridges it ("He did not get to the smithy by the well …"); new → there is no arrive line and no arrival refusal:
+    // the smithy the reply shows (a place line, alaric_here, after no move of his) is only recorded, he stays in Ashbridge,
+    // nothing is refused or corrected, and the block opens with where he is
+    const last = rec(g.chat.findLast((m) => !m.is_user));
+    assert.equal((last.rejected || []).length, 0, 'nothing refused');
+    assert.equal(g.state().scene.at, 'loc.ashbridge');
+    assert.ok(g.state().places['loc.ashbridge.the_smithy_by_the_well'], 'the smithy is known by the report');
     const r = await say(g, '*I ask Werrin about the road*');
     const text = r.context.text;
     const head = text.indexOf('WHERE — Ashbridge');
     assert.ok(head > 0 && head < text.indexOf('CORRECTIONS') || !text.includes('CORRECTIONS'), 'at the head of the block');
-    // .285 (Fachplan Reise/Ort/Szene §4.9, V9): the turn end's bridge – the place not reached with its reason, then where he is
-    assert.match(text, /WHERE — Ashbridge[^\n]*He did not get to the smithy by the well \(he did not choose to go there\)\. Open by showing him where he actually is, in the story's own terms; nothing the last reply told of him at the smithy by the well happened\. Only established observations from here carry forward\./);
+    assert.match(text, /WHERE — Ashbridge\.\n/);
+    assert.doesNotMatch(text, /did not get to the smithy/);
     assert.match(text, /TRAVEL THIS TURN — no booked route from Ashbridge; this turn has no continuation assessment/);
     assert.match(text, /Keep his established place unless actually displaced by an external cause/);
     assert.match(text, /NOT HERE — Werrin Hale[^\n]*: he speaks of them from where he is/);
@@ -83,9 +91,12 @@ test('.190 4E (N4): a reply whose arrival was refused carries one engine line in
     const saved = JSON.stringify(g.chat);
     const copy = structuredClone(g.chat);
     const out = projectPromptHistory(copy, { keepTurns: 0 });
-    assert.equal(out.marked, 1);
-    // .285 (§4.9): from the turn end, with where he is
-    assert.match(copy.at(-1).mes, /\[ENGINE: in this reply Alaric did not reach the smithy by the well; he is at Ashbridge\. What it told there was not booked; everything else stands as the engine booked it\.\]$/);
+    // Arch-P3/4 (§13.4.3, §13.8): old → the refused arrival marks the reply's prompt copy with one ENGINE line ("did not
+    // reach the smithy by the well; he is at Ashbridge"); new → no arrival is refused any more (the smithy is only recorded,
+    // he stays in Ashbridge), so no reply carries an engine line and the prompt copy is the saved text
+    assert.equal(out.marked, 0);
+    assert.equal(copy.at(-1).mes, 'He walked on to the smithy by the well.');
+    assert.equal(g.state().scene.at, 'loc.ashbridge');
     assert.equal(JSON.stringify(g.chat), saved, 'the saved chat is untouched');
     assert.equal(historyMark(rec(g.chat.findLast((m) => !m.is_user && rec(m) && !(rec(m).rejected || []).length))), null, 'a reply without a refused arrival carries nothing');
 });
@@ -99,6 +110,9 @@ test('.190 stage 5: an expected key nobody asked for, empty or claiming an arriv
         { seq: 2, type: 'arrive', at: 'loc.ashbridge.guild_hall', forced_by: null, with: null }] });
     assert.equal(r.record.extraction.status, 'applied', JSON.stringify(r.record.extraction));
     assert.equal(g.state().scene.at, 'loc.ashbridge', 'no step, no arrival');
-    assert.ok(r.record.rejected.some((x) => x.type === 'arrive' && x.rule === 'no_go'));
+    // Arch-P3/4 (§13.7.2): old → the arrive delta is refused (no_go); new → arrive is no line of the contract (the converted
+    // answer has none): nothing to refuse, nobody moves
+    assert.ok(!(r.record.rejected || []).some((x) => x.type === 'arrive'));
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved'));
     assert.ok(r.record.events.some((e) => e.t === 'time.advanced'), 'the rest of the report stands');
 });

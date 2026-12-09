@@ -15,6 +15,7 @@ import { Chat4 } from './harness.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, extractionRequest } from '../../src/v4/runtime.js';
 import { knows, currentFacts, PC_NAME_FACT } from '../../src/knowledge.js';
 import { validateState } from '../../src/validate.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadContent();
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_0928.json'), 'utf8'));
@@ -29,7 +30,8 @@ class Live extends Chat4 {
             this.calls.push({ purpose, messages });
             const kind = purpose.startsWith('interpret') ? 'interpret' : purpose.startsWith('extract') ? 'extract' : purpose === 'board' ? 'board' : null;
             assert.ok(kind && this.queue[kind].length, `a recorded answer for ${purpose}`);
-            return this.queue[kind].shift();
+            const next = this.queue[kind].shift();
+            return kind === 'extract' ? toJsonLines(next) : next; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
         };
     }
 
@@ -87,7 +89,8 @@ test('t1: the entry toll the first swipe invented changes no coin; the fee it in
     // swipe 0: "The coins left the pouch" for a toll Alaric never decided; the extractor reported only the toll itself
     assert.equal(swipe0.state.entities.pc.sheet.gold, 50, 'coin is the engine\'s: a narrated payment changes nothing');
     assert.match(factText(swipe0.state), /^loc\.lumenford charges_strangers_an_entry_toll 2 gold at the gate$/m, 'the toll is a fact of the town');
-    assert.deepEqual(rules(swipe0.record).filter((x) => x.endsWith('guild_canon')), ['6:guild_canon', '7:guild_canon'], '"10 gold and a thumbprint", "the rank stamp after the assessor"');
+    // Arch-P4 (adapted step numbers): a line's step is its line number; the recorded arrive (seq 1) is no line any more
+    assert.deepEqual(rules(swipe0.record).filter((x) => x.endsWith('guild_canon')), ['5:guild_canon', '6:guild_canon'], '"10 gold and a thumbprint", "the rank stamp after the assessor"');
     assert.ok(swipe0.record.corrections.includes('The Guild\'s registration fee is 20 gold, one-time, the same at every branch.'));
     assert.doesNotMatch(factText(swipe0.state), /thumbprint|rank stamp/);
     // swipe 1 replaces it: no toll, the hall with its clerk and the dozing bowman

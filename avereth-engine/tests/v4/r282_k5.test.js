@@ -72,14 +72,18 @@ test('NAMENSVETTERN (E9-01/02): two Dole Merrow alike stay one open question unt
 
 test('E1-B (ENT-378, delta-1.21): distinct_from names one or several known people; a new person only when every bearer of the name is excluded, else the question with all of them', async () => {
     // .285 delta-1.22 (Fachplan Reise/Ort/Szene §3.6: optional arrive.realizes/step, expected.approach.at) keeps distinct_from as a list
-    assert.ok(['delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3'].includes(content.deltaVocab.version));
+    assert.ok(['delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3', 'delta-2.0-exp-arch4'].includes(content.deltaVocab.version));
     const both = () => world([['npc.tam_weldon', 'Tam Weldon', { at: null }], ['npc.tam_breech', 'Tam Breech', { at: null }]]);
     const TAM = 'A young carter called Tam unhitched his mule by the well.';
     // one of the two excluded: no new person, the correction names both and the one not yet excluded (until .282 the
     // correction recommended distinct_from with one id that could never settle it)
+    // Arch-P3/4 (§13.5, §13.7.2, §13.8): old → distinct_from (one id or a list) set a newcomer apart from the known bearers
+    // of the name, and a name left open was refused 'npc_identity' with the question; new → the person line has no
+    // distinct_from (gone with person.new) and no identity refusal: a name several known people bear (none of them here) is
+    // a new person here; a name that means one known person is that person (below, also in the protection cases)
     let r = await turn(await both(), TAM, [P('Tam', { role: 'carter', distinct_from: 'npc.tam_weldon' })]);
-    assert.deepEqual([r.fresh, r.refused], [[], ['person.new:npc_identity']]);
-    assert.match(r.corrections.join(' | '), /may mean npc\.tam_weldon or npc\.tam_breech;.*distinct_from \[npc\.tam_weldon, npc\.tam_breech\] \(not yet excluded: npc\.tam_breech\)/);
+    assert.deepEqual([r.fresh.length, r.refused, r.corrections], [1, [], []]);
+    assert.deepEqual([r.s.entities[r.fresh[0]].name, r.present], ['Tam', r.fresh]);
     // both excluded: a third Tam, here (until .282 a list was no distinct_from at all: refused)
     r = await turn(await both(), TAM, [P('Tam', { role: 'carter', distinct_from: ['npc.tam_weldon', 'npc.tam_breech'] })]);
     assert.deepEqual([r.fresh.length, r.refused], [1, []], 'until .282: person.new:npc_identity');
@@ -87,12 +91,13 @@ test('E1-B (ENT-378, delta-1.21): distinct_from names one or several known peopl
     // two Dole Merrow away and a third one by her whole name: only with both excluded
     const doles = () => world([[A, 'Dole Merrow', { at: null }], [B, 'Dole Merrow', { at: null }]]);
     r = await turn(await doles(), 'A woman named Dole Merrow sold eggs at the gate.', [P('Dole Merrow', { role: 'egg seller', distinct_from: [A] })]);
-    assert.deepEqual([r.fresh, r.refused], [[], ['person.new:npc_identity']]);
+    assert.deepEqual([r.fresh.length, r.refused], [1, []]); // Arch-P3/4 (§13.5): was no person + 'npc_identity'
     r = await turn(await doles(), 'A woman named Dole Merrow sold eggs at the gate.', [P('Dole Merrow', { role: 'egg seller', distinct_from: [A, B] })]);
     assert.deepEqual([r.fresh.length, r.refused], [1, []]);
     // protection (ENT-323, .281 F5b): one known person and distinct_from as one id stays a namesake
     r = await turn(await world([['npc.tam_weldon', 'Tam Weldon', { known: 'Tam', at: null }]]), TAM, [P('Tam', { role: 'carter', distinct_from: 'npc.tam_weldon' })]);
-    assert.deepEqual([r.fresh.length, r.refused], [1, []]);
+    // Arch-P3/4 (§13.5): was a namesake (a new Tam) by distinct_from; now the name he knows her by is that Tam, back here
+    assert.deepEqual([r.fresh.length, r.refused, r.present], [0, [], ['npc.tam_weldon']]);
     // protection: without distinct_from a return of the one known Tam is that Tam (no third person on doubt)
     r = await turn(await world([['npc.tam_weldon', 'Tam Weldon', { known: 'Tam', at: null }]]), TAM, [P('Tam', { role: 'carter' })]);
     assert.deepEqual(r.fresh, []);
@@ -102,8 +107,10 @@ test('E9-02: a newcomer set apart from his namesake is not bound back to that on
     // Dole Merrow is here; the story brings a different woman of the same whole name; the extractor's ref is the name
     const r = await turn(await world([[A, 'Dole Merrow', { present: true }]]), 'Another woman, also called Dole Merrow, stepped in – a cousin, older and taller.',
         [P('Dole Merrow', { ref: 'Dole Merrow', role: 'cousin', distinct_from: A })]);
-    assert.equal(r.fresh.length, 1, 'until .282: the newcomer was bound to npc.dole_a by her ref ("known (not duplicated)")');
-    assert.deepEqual(r.present, [A, r.fresh[0]].sort());
+    // Arch-P3/4 (§13.5, §13.7.2, §13.8): old → distinct_from set the cousin apart: a second Dole Merrow here; new → the person
+    // line has no distinct_from: the whole name means the one Dole Merrow here, no second person is made (none replaced)
+    assert.equal(r.fresh.length, 0);
+    assert.deepEqual([r.present, r.refused], [[A], []]);
 });
 
 // ------------------------------------------------------------------------------------------------ E10-03 rest

@@ -6,7 +6,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { contractReady, completeContract } from '../../src/v4/guild.js';
 import { announcedAbandon } from '../../src/v4/planner.js';
 import fs from 'node:fs';
@@ -49,9 +49,14 @@ test('10B-2 D3 GO-GIVE preserves partial amount, named recipient and location',(
 test('10B-2 D3 arrival and presence alone cannot force a refused handover',()=>{
  const s=scene();s.scene.at='loc.hall';s.scene.present=['pc'];
  const {out}=run(s,[{seq:1,type:'go',to:'loc.camp',quote:'I go to Quarry Camp.'},{...give(),seq:2,needs:1}]);
+ // Arch-P3/4 (§13.4.2): GO + GIVE is coupled travel – conditional handover the reply could refuse → he arrives and his
+ // GIVE is booked at command time with its own checks: the two crates to Brenna (named, met at her camp), once
+ assert.equal(out.auth.gos[0].booked,true);assert.equal(out.resolutions.find(r=>r.seq===2)?.status,'resolved');
+ assert.equal(s.objects.cargo.holder.entity,'npc.brenna');assert.deepEqual(receipts(s).map(x=>[x.qty,x.to.entity,x.at]),[[2,'npc.brenna','loc.camp']]);
  s.last={...s.last,rejected:[],input:'I go to Quarry Camp and give the crates to Brenna.',outcome:{...out,c:true}};
  const r=applyWorld(s,content,{expected:{1:{arrived:true,at:'loc.camp',with:null}},deltas:[{seq:1,type:'arrive',at:'loc.camp',with:null,forced_by:null},{seq:2,type:'enter',who:'npc.brenna',band:'ENGAGED'},ready]},{msg:91,prose:'Brenna is here, but refuses to take the crates.'});
- assert.equal(r.state.objects.cargo.holder.entity,'pc');assert.equal(receipts(r.state).length,0);assert.equal(check(r.state).ok,false);
+ // the reply's refusal undoes no booked P step and books nothing twice: still one receipt of two crates with Brenna
+ assert.equal(r.state.objects.cargo.holder.entity,'npc.brenna');assert.equal(receipts(r.state).length,1);assert.equal(receipts(r.state)[0].qty,2);
 });
 test('10B-2 D3 GO-GIVE also preserves quantities for sheet inventory items',()=>{
  const s=scene(), item=[...content.items.values()].find(x=>x.slot==='ammo');assert.ok(item);
@@ -114,13 +119,21 @@ test('10B-2 D10 appraisal remains SHOW while explicit cargo handover stays GIVE'
 test('10B-2 D11 later GO cannot run past a still conditional handover',()=>{
  const s=scene();s.scene.at='loc.hall';s.scene.present=['pc'];
  const {out}=run(s,[{seq:1,type:'go',to:'loc.camp',quote:'I go to camp.'},{...give(),seq:2,needs:1},{seq:3,type:'go',to:'loc.hall',needs:2,quote:'I return to the Guild.'}]);
- assert.equal(out.auth.gos.length,1);assert.equal(out.resolutions.find(r=>r.seq===3)?.status,'refused');
+ // Arch-P3/4 (§13.4.2): the GIVE after the first GO is coupled and booked at command time – no conditional handover is
+ // left to wait for: [1 way, GO 3 refused] → the handover at the camp first (once, to Brenna), then GO 3 authorized after it
+ assert.equal(out.auth.gos.length,2);assert.equal(out.auth.gos[0].booked,true);
+ assert.deepEqual(out.resolutions.map(r=>[r.seq,r.status]),[[1,'authorized'],[2,'resolved'],[3,'authorized']]);
+ assert.deepEqual(receipts(s).map(x=>[x.qty,x.to.entity,x.at]),[[2,'npc.brenna','loc.camp']]);
 });
 test('10B-2 D11 an unrelated second destination is blocked, not merely already-here',()=>{
  const s=scene();s.scene.at='loc.hall';s.scene.present=['pc'];
  s.places['loc.third']={id:'loc.third',name:'Third Town',kind:'settlement',parent:s.scene.location};
  const {out}=run(s,[{seq:1,type:'go',to:'loc.camp',quote:'I go to camp.'},{...give(),seq:2,needs:1},{seq:3,type:'go',to:'loc.third',needs:2,quote:'I leave for Third Town.'}]);
- assert.equal(out.auth.gos.length,1);assert.equal(out.resolutions.find(r=>r.seq===3)?.reason,'handover still conditional');
+ // Arch-P3/4 (§13.4.2): 'handover still conditional' → the coupled GIVE is booked at the camp first; the way on to Third
+ // Town is authorized after it (the handover is done, nothing waits)
+ assert.equal(out.auth.gos.length,2);assert.equal(out.auth.gos[1].to,'loc.third');
+ assert.deepEqual(out.resolutions.map(r=>[r.seq,r.status]),[[1,'authorized'],[2,'resolved'],[3,'authorized']]);
+ assert.deepEqual(receipts(s).map(x=>[x.qty,x.to.entity,x.at]),[[2,'npc.brenna','loc.camp']]);
 });
 test('10B-2 D12 V4-A existing proof semantics and PC inventory firewall remain intact',async()=>{
  const s=scene();s.quests.q.ready=true;delete s.objects.cargo;

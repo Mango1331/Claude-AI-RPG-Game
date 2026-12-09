@@ -127,6 +127,30 @@ export function gearOfferProfile(content, line) {
 }
 export const gearOfferName = p => `${p.quality} ${p.rank}-Rank ${p.title}`;
 
+/**
+ * Arch-Paket 4 (Fachplan §13.2.3 kreative Waren, GPT-W-01): the engine profile of equipment the story offers without a
+ * GEAR MARKET base and quality (creative equipment), fixed once with its offer line from the existing rules: the category
+ * (the gear kind of its base, or the one kind the words of its name name, the head before "with/of/from" first), the
+ * base of that category its words name or else the category's first one, the standard quality (common, as an unmarked
+ * thing has it) and the Rank of the offer's market (stated in its name, else the market Rank). Price, material, words of
+ * quality or magic add nothing. null where no single supported category or no market Rank is named (not equipment).
+ */
+export function creativeGearProfile(content, line) {
+    const kinds = content.gear?.instances?.gear_kinds || [];
+    const bases = gearBases(content);
+    const said = (text, w) => words(text).includes(` ${normText(w).replace(/[^a-z0-9]+/g, ' ').trim()} `);
+    const kindsIn = (text) => kinds.filter((k) => k.words.some((w) => said(text, w)));
+    const head = words(line.what).split(/\b(?:with|of|from)\b/)[0];
+    const told = kindsIn(head).length ? kindsIn(head) : kindsIn(line.what);
+    const given = bases.find((b) => b.id === line.base) || null;
+    if (line.base != null && !given && !kinds.some((k) => k.id === line.base)) return null;
+    const kind = given ? kinds.find((k) => k.id === given.kind) : kinds.find((k) => k.id === line.base) || (told.length === 1 ? told[0] : null);
+    if (!kind) return null;
+    const own = bases.filter((b) => b.kind === kind.id);
+    const base = given || own.filter((b) => said(line.what, b.name)).sort((a, b) => b.name.length - a.name.length)[0] || own[0];
+    return gearOfferProfile(content, { what: line.what, base: base.id, quality: qualityOf(content, '').tier });
+}
+
 /** Existing equipment slots only, including supported noncombat clothing/quiver templates. */
 export const equipmentSlotKnown = (content, slot) => [...content.items.values()].some(i => i.slot === slot)
     || (content.gear?.instances?.gear_kinds || []).some(k => k.slot === slot);

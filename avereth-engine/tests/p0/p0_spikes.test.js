@@ -258,10 +258,9 @@ test('S2 after P0, --vocab v4: the product extractor and its firewall; a forbidd
             mock: async (req) => {
                 const r = await inner(req);
                 if (!req.messages.some((m) => m.content.includes('Reeve Aldous') && m.content.includes('TURNS IN'))) return r;
-                const v = JSON.parse(r.content);
-                // in the current contract (delta-1.13: phase, relation, money) – the reeve claims a handover now
-                v.deltas.push({ scene: null, seq: v.deltas.length + 1, type: 'coin.gift', from: 'npc.reeve_aldous', gold: 80, why: 'payment for the Wolf Problem', said: null, job: null, phase: 'transferred', relation: 'independent', money: null });
-                return { content: JSON.stringify(v) };
+                // in the current contract (Arch-P4: one JSON line per delta) – the reeve claims a handover now
+                const line = { type: 'coin.gift', from: 'npc.reeve_aldous', gold: 80, why: 'payment for the Wolf Problem', said: null, job: null, phase: 'transferred', relation: 'independent', money: null };
+                return { content: `${r.content}\n${JSON.stringify(line)}` };
             },
         });
         assert.equal(await s2main(['--out', out, '--vocab', 'v4', '--concurrency', '8'], { ...quiet, provider, decision: null }), 0);
@@ -274,8 +273,10 @@ test('S2 after P0, --vocab v4: the product extractor and its firewall; a forbidd
         assert.deepEqual(v11.refused.map((x) => x.rule), ['guild_payout']);
         // Arch-P3 (rewritten, removed restriction): the 18 gold arrive deltas are no longer the extractor's (the engine books
         // the arrival); every other of the 63 critical gold deltas is kept by the firewall
+        // Arch-P4 (rewritten, line contract): the P0 scorer compares delta types; the gold's person.new/creature.new/
+        // object.new/object.mark/leave (24) are person/creature/object/gone lines now and not expressible in its terms
         const expressible = s2turns.reduce((n, t) => n + (t.gold.critical || []).filter((p) => product.deltas.some((d) => d.type === p.type)).length, 0);
-        assert.equal(expressible, 63 - 18);
+        assert.equal(expressible, 63 - 18 - 24);
         assert.equal(a.records.reduce((n, r) => n + r.score.critical_found, 0), expressible, 'the firewall keeps every critical gold delta');
         assert.ok(!fs.existsSync(path.join(out, 'decision.json')), 'D2 is decided; the product run writes no decision');
         await assert.rejects(() => s2main(['--out', out, '--vocab', 'v4', '--variant', 'b'], { ...quiet, provider, decision: null }), /nur für Variante A/);

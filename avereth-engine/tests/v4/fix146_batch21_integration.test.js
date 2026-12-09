@@ -7,10 +7,10 @@ import { foldChat, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState, withAreas } from '../helpers/area_model.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { processReplyAny, runExtraction, extractionRequest } from '../../src/v4/runtime.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { processReplyAny, runExtraction, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { parseBoard, bookBoard } from '../../src/v4/guild.js';
 import { acceptanceWhy, heldUnits } from '../../src/v4/trade.js';
 import { personLabel } from '../../src/v4/catalog.js';

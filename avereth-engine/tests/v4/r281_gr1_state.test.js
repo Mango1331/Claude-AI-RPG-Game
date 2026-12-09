@@ -18,6 +18,7 @@ import { foldChat, messageEvents, rec } from '../../src/host.js';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const E = await engineAt();
@@ -128,10 +129,16 @@ async function fromFord(kind, { legacy = false } = {}) {
 test('ENT-311 the leg is the step PULSE decided: a passing event after the arrival at a wild place on the way is on the way to Blackgate, its person there; with no arrival nobody is put on the way to the watchtower; an older record keeps the rule before', async () => {
     // arrival at the watchtower, then the peddler on the road on: the point on the way to Blackgate, the peddler there
     const g = await fromFord('meeting');
-    const r = await g.reply('He reaches the old watchtower. Further on, toward Blackgate, a peddler hails him.', { expected: { 1: { arrived: true, at: W2, with: null }, 2: { arrived: false, at: null, with: null } },
-        deltas: [{ seq: 1, type: 'arrive', at: W2, with: null, forced_by: null }, { seq: 2, ...PEDDLER }] });
+    const meeting = { expected: { 1: { arrived: true, at: W2, with: null }, 2: { arrived: false, at: null, with: null } },
+        deltas: [{ seq: 1, type: 'arrive', at: W2, with: null, forced_by: null }, { seq: 2, ...PEDDLER }] };
+    // ADAPTED MOCK (Arch-P3/4): arrived false of step 2 beside the arrive of step 1 is, in the line contract, step 2's halt
+    // (tools/extract_adapter.mjs emits a halt only for an answer without any arrive, so the converted answer alone would
+    // arrive at Blackgate by default): the original answer converted, plus that halt line
+    const r = await g.reply('He reaches the old watchtower. Further on, toward Blackgate, a peddler hails him.', `${toJsonLines(JSON.stringify(meeting))}\n${JSON.stringify({ type: 'halt', step: 2 })}`);
     assert.deepEqual(moves(r), [W2, DUSK, 'On the way to Blackgate'], `until GR1: ${JSON.stringify(moves(r))} (the peddler met at the watchtower)`);
-    assert.equal(pulseOutcome(r).passing_point, DUSK);
+    // Arch-P3/4 (§13.4.1, §13.8): passing_point realm.duskreach → null (a passing event books no point on the way any more;
+    // where he stops is the halt line's)
+    assert.equal(pulseOutcome(r).passing_point, null);
     const peddler = r.record.events.find((e) => e.t === 'entity.created' && e.d.entity.kind === 'npc')?.d.entity.id;
     assert.ok(peddler && g.state().scene.present.includes(peddler) && g.state().scene.at === DUSK);
     assert.ok(Object.values(g.state().intents || {}).some((i) => i.status === 'active' && i.place === BG), 'Blackgate stays his goal');
@@ -139,7 +146,10 @@ test('ENT-311 the leg is the step PULSE decided: a passing event after the arriv
     // no arrival at the watchtower reported: the leg to Blackgate never began; nobody is put "on the way to" the watchtower
     const quiet = await fromFord('trace');
     const q = await quiet.reply('On the road fresh tracks cross the way; he goes on.', { expected: { 1: { arrived: false, at: null, with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
-    assert.ok(!moves(q).includes('On the way to Old watchtower'), `until GR1: ${JSON.stringify(moves(q))}`);
+    // Arch-P3/4 (§13.4.1, §13.8): nobody on the way to the watchtower → the answer's no-arrival of step 1 is its halt line
+    // (tools/extract_adapter.mjs): he stopped on the way to the watchtower, as in the older record below; PULSE's leg places
+    // nothing at the reply any more (no passing point)
+    assert.deepEqual(moves(q), [DUSK, 'On the way to Old watchtower'], JSON.stringify(moves(q)));
     assert.equal(pulseOutcome(q).passing_point, null);
     // protection: an older record (no auth.pulse.leg) keeps the rule before: the first step out on the land
     const old = await fromFord('trace', { legacy: true });
@@ -174,15 +184,26 @@ test('ENT-347 an expired individual is brought into no scene: enter or aware nam
         assert.ok(g.state().entities[survivor].expired, 'the renewal expired it');
         const hp = structuredClone(g.state().entities[survivor].profile);
         await say(g, '*I go down to the first gallery*', GO(S1, 'I go down to the first gallery'));
-        const r = await g.reply('He comes into the first gallery. The risen bones step out of the dark and watch him.', { expected: { 1: { arrived: true, at: S1, with: null } },
-            deltas: [{ seq: 1, type: 'arrive', at: S1, with: null, forced_by: null }, { seq: 2, type: 'enter', who: survivor, evidence: 'The risen bones step out of the dark.' }, { seq: 3, type: 'aware', who: survivor, level: 'aware' }] });
+        const recorded = { expected: { 1: { arrived: true, at: S1, with: null } },
+            deltas: [{ seq: 1, type: 'arrive', at: S1, with: null, forced_by: null }, { seq: 2, type: 'enter', who: survivor, evidence: 'The risen bones step out of the dark.' }, { seq: 3, type: 'aware', who: survivor, level: 'aware' }] };
+        // ADAPTED MOCK (Arch-P3/4): tools/extract_adapter.mjs makes the old enter a person line, which names people only (the
+        // risen bones would be an unnamed newcomer, ambient); in the line contract a known creature is named by a creature line
+        // with its id: that line, derived from the original enter, then the rest of the answer converted
+        const enter = recorded.deltas.find((d) => d.type === 'enter');
+        const lines = [JSON.stringify({ type: 'creature', id: enter.who, species: g.state().entities[enter.who].species, here: true }),
+            toJsonLines(JSON.stringify({ ...recorded, deltas: recorded.deltas.filter((d) => d !== enter) }))].join('\n');
+        const r = await g.reply('He comes into the first gallery. The risen bones step out of the dark and watch him.', lines);
         s = g.state();
         assert.equal(s.scene.at, S1);
         assert.ok(!s.scene.present.includes(survivor), 'until GR1: the expired individual entered the scene again');
         assert.deepEqual(r.record.events.filter((e) => e.t === 'scene.entered' && e.d.id === survivor), []);
         // Arch-Paket 2 (§13.4.6, contract revision): aware describes someone present; for the absent expired individual it
         // books nothing and needs no refusal of its own (until then world_rule#3 refused the entry it implied)
-        assert.ok(rejectedOf(r).includes('world_rule#2') && !rejectedOf(r).includes('world_rule#3'));
+        // Arch-P3/4 (§13.7.3): the entry refused world_rule#2 → no refusal: the creature line by its id snaps to where the
+        // Dungeon has it (presence), the aware of the absent one snaps too; it stays out either way
+        assert.deepEqual(rejectedOf(r), []);
+        const snaps = r.record.events.find((e) => e.t === 'extract.applied')?.d.snaps || [];
+        assert.deepEqual(snaps.map((x) => `${x.type}:${x.rule}`), ['creature.new:presence', 'aware:presence']);
         assert.equal(s.scene.awareness[survivor], undefined);
         assert.deepEqual(s.entities[survivor].profile, hp, 'its history stays as it was');
         whole(g, 'gr1_expired');

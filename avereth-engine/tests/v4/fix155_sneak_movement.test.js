@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { mapPlan, planContext, withContentSkills } from '../../src/v4/planner.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurn } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
@@ -165,11 +165,25 @@ test('155 active locked doorway and Dungeon gate requirements cannot be bypassed
     const q = turn(gate), denied = applyWorld(q.state, content, { expected: {}, deltas: [arrival(TARGET)] });
     assert.equal(denied.state.scene.at, gate.scene.at); assert.notEqual(denied.state.last.check?.what, 'arrival stealth');
 });
+// Arch-P3/4 (§13.4.1, §13.4.6, §13.8): the forced_by relocation booked the move without his sneak (no check, no
+// concealment) → forced relocation is gone (the old arrive line is no line); his sneak GO arrives by default and the
+// engine's one opposed Stealth roll against the guards the reply shows there decides (never an automatic success, the
+// narrated discovery is no result); concealment only with that roll's success
 test('155 forced relocation during an attempted sneak gets no free concealment', () => {
-    const s = plain(), p = turn(s, plan());
-    const r = applyWorld(p.state, content, { scene: destination, expected: {}, deltas: [{ ...arrival(destination), forced_by: 'The guards dragged Alaric into the Next chamber.' }] }, { prose: 'The guards dragged Alaric into the Next chamber.' });
-    assert.equal(r.state.scene.at, destination); assert.equal(r.state.scene.concealed.includes('pc'), false);
-    assert.notEqual(r.state.last.check?.what, 'arrival stealth');
+    const outcomes = new Set();
+    for (let seed = 1; seed <= 12; seed++) {
+        const s = plain(); s.rng.seed = seed; s.rng.n = 0;
+        const p = turn(s, plan());
+        const r = applyWorld(p.state, content, { scene: destination, expected: {}, deltas: [{ ...arrival(destination), forced_by: 'The guards dragged Alaric into the Next chamber.' }, ...observers(s, ['aware', 'aware'])] },
+            { prose: 'The guards dragged Alaric into the Next chamber. Watch 0 and Watch 1 hold him there.' });
+        const c = r.state.last.check;
+        assert.equal(r.state.scene.at, destination);
+        assert.equal(c.what, 'arrival stealth'); assert.equal(c.automatic, undefined, 'the guards are observers');
+        assert.equal(r.state.rng.n, p.state.rng.n + 1);
+        assert.equal(r.state.scene.concealed.includes('pc'), c.success);
+        outcomes.add(c.success);
+    }
+    assert.ok(outcomes.has(false), 'a failed roll leaves him unconcealed');
 });
 test('155 arrival not confirmed: authorized stealth GO alone is not movement or concealment', () => {
     const s = plain(), p = turn(s, plan());

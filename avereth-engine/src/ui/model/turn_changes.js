@@ -16,6 +16,7 @@ import { NOT_ARRIVED_RULES } from '../../display.js';
 import { endCardItems } from '../../v4/turn_end.js';
 import { VERB, refusalText } from './system_actions.js';
 import { AFTER_TRAVEL_TYPES } from '../../v4/commands.js';
+import { incompleteOf, hintCardItems } from '../../v4/reply_hints.js';
 
 const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
@@ -64,7 +65,7 @@ function carried(s, content) {
  * @param {object} after state after the answer
  * @param {object|null} player the player message's record (extra.avereth)
  * @param {object|null} answer the answer's record (extra.avereth of the reply), null for a System panel
- * @returns {{items: {group, tone, text}[], details: string[], world: null|'pending'|'failed'}}
+ * @returns {{items: {group, tone, text}[], details: string[], world: null|'pending'|'incomplete'|'failed'}}
  */
 export function turnChanges(before, after, player, answer, content) {
     const items = [], details = [];
@@ -84,7 +85,9 @@ export function turnChanges(before, after, player, answer, content) {
     // system action has no reply to read
     const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
     const reading = answer?.extraction?.status ?? null;
-    const settled = native || reading === 'applied' || reading === 'skipped';
+    // Arch-Paket 4 (§13.7.4): a reading without any usable line booked the turn's standard results – settled as well
+    const incomplete = incompleteOf(answer?.extraction);
+    const settled = native || reading === 'applied' || reading === 'skipped' || !!incomplete;
     // where
     const moved = (answer?.events || []).filter((e) => e.t === 'scene.moved').map((e) => e.d.at);
     // .276 (review C1): an arrival inside the destination reaches it (the hall of the town he set out for, the first part
@@ -209,9 +212,12 @@ export function turnChanges(before, after, player, answer, content) {
         }
     }
     // the world reading of the answer (a reading closed late by the next turn is not booked either)
-    const world = reading === 'pending' ? 'pending' : reading === 'failed' || reading === 'late' ? 'failed' : null;
+    const world = reading === 'pending' ? 'pending' : incomplete ? 'incomplete' : reading === 'failed' || reading === 'late' ? 'failed' : null;
     if (world === 'pending') add('note', 'warn', 'Weltabgleich läuft');
     if (world === 'failed') add('note', 'bad', 'Weltabgleich fehlgeschlagen – die Welt dieser Antwort ist noch nicht gebucht');
+    // Arch-Paket 4 (§13.7.5): the hints under the answer, each with the swipe (overreach, coupled journey contradicted,
+    // incomplete world takeover with "erneut übernehmen", a P booking left open for an unclear identity)
+    if (world !== 'pending') for (const i of hintCardItems(answer)) add('note', i.tone, i.text);
     // refusals of the answer: the ones that matter in plain text, the rest as details
     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
         const t = e.d.item?.type, rule = e.d.rule;

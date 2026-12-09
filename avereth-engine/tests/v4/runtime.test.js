@@ -10,7 +10,7 @@ import { Chat4, GREETING } from './harness.js';
 import { ensureCampaign, foldChat, prepareGeneration, rec } from '../../src/host.js';
 import {
     prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, extractionRequest, pendingExtraction, campaignRuntime,
-    onEditedV4, LATE_CORRECTION, FAILED_CORRECTION,
+    onEditedV4, LATE_CORRECTION,
 } from '../../src/v4/runtime.js';
 import { routeTurn } from '../../src/v4/turn.js';
 import { validateState } from '../../src/validate.js';
@@ -98,18 +98,23 @@ test('barrier: a reply not read before the next message is a recorded gap; its l
     assert.deepEqual(validateState(g.state(), content), []);
 });
 
-test('an extractor that answers nothing valid gets one primary call plus one repair, then fails closed', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – no repair round and no fail-closed block any more: one emergency retry,
+// then the turn's standard results stand (the default arrival of Paket 3) and the next action goes on
+test('an extractor that answers nothing usable gets one primary call plus one emergency retry; the standard results stand and the turn goes on', async () => {
     const g = await created();
     const t = T('t1');
     await g.player(t.player, t.commands);
     const r = await g.reply('He walks up to the Guild hall.', 'Sure! He arrived at the hall and met a clerk.');
     assert.equal(r.record.extraction.status, 'failed');
-    assert.deepEqual(r.record.events.map((e) => e.t), ['extract.failed']);
-    assert.equal(g.calls.filter((c) => c.purpose.startsWith('extract')).length, 2, 'one primary extraction plus one repair only');
-    assert.equal(g.state().scene.at, 'loc.redmarch.verge', 'nothing moved');
-    assert.match(g.chat[r.id].extra.display_text, /WORLD NOT RECORDED/);
+    assert.equal(r.record.extraction.incomplete, true);
+    assert.equal(r.record.events.at(-1).t, 'extract.failed');
+    assert.equal(r.record.continuation, undefined, 'world_not_applied ends nothing');
+    assert.deepEqual(g.calls.filter((c) => c.purpose.startsWith('extract')).map((c) => c.purpose), ['extract', 'extract_emergency'], 'one primary extraction plus one emergency retry only');
+    assert.equal(g.state().scene.at, 'loc.redmarch.guild_hall', 'his way arrives by default: the standard result stands');
+    assert.match(g.chat[r.id].extra.display_text, /WORLD TAKEOVER INCOMPLETE/);
     const next = await g.player(T('t2').player, []);
-    assert.ok(next.context.text.includes(FAILED_CORRECTION));
+    assert.equal(next.action, 'context', 'the next action is not blocked');
+    assert.doesNotMatch(next.context.text, /could not read what your last reply established/);
 });
 
 test('arriving at a Guild hall does not preload its board; the first explicit board.read generates it', async () => {
@@ -246,8 +251,12 @@ test('a fight in a V4 campaign: an attack goes to the V3 combat engine; a commit
     assert.ok(p.context.text.includes('No <avereth> block'), 'prose only, in combat too');
     // the combat reply is read too: no travel while the fight runs
     const r2 = await g.reply('He strikes; the rat squeals.', fill({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at: 'loc.redmarch.guild_hall' }] }));
-    assert.ok((r2.record.rejected || []).some((x) => x.rule === 'no_go' || x.rule === 'combat'));
+    // Arch-P3/4 (§13.4.1, §13.7.2, §13.8): the arrive at the hall refused (no_go/combat) → arrive is no line any more and
+    // nothing is refused for it; without a step of his he is not moved: still in the cellar, the fight goes on
+    assert.equal(r2.record.extraction.status, 'applied');
+    assert.ok(!(r2.record.rejected || []).some((x) => x.rule === 'no_go'));
     s = g.state();
     assert.notEqual(s.scene.at, 'loc.redmarch.guild_hall');
+    assert.ok(s.encounter, 'the fight goes on');
     assert.deepEqual(validateState(s, content), []);
 });

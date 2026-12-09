@@ -12,7 +12,7 @@ import { loadContent, ROOT, Game } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec, foldChat } from '../../src/host.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { envelopeLines, mayOpenFight } from '../../src/v4/envelope.js';
 import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';

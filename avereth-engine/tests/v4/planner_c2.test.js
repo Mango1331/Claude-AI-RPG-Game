@@ -76,6 +76,10 @@ const outcomeOf = (r) => r?.events?.findLast((e) => e.t === 'outcome.recorded')?
 const clock = (g) => g.state().clock.minute;
 const YARD = { new: { name: 'Eastgate Yard', kind: 'site', parent: 'loc.tidecross' } };
 const arrived = (...places) => ({ expected: Object.fromEntries(places.map((p, k) => [k + 1, { arrived: true, at: p, with: null }])), deltas: [] });
+// ADAPTED MOCK (Arch-P3/4): an arrival at a NEW place given only in `expected` (arrived() above) has no line of the current
+// contract (tools/extract_adapter.mjs maps the arrive delta to a place line with alaric_here, the expected entry to a bare
+// answer line); the same arrival with its arrive delta, as the recorded answers of that time carry it (§13.4.3).
+const arrivedNew = (p) => ({ expected: { 1: { arrived: true, at: p, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: p, with: null }] });
 
 /** The live run up to the escort contract: Mage, Tidecross, registration, board, the contract taken (live #6-#14). */
 async function liveStart({ planner = true } = {}) {
@@ -122,7 +126,8 @@ test('live #22 "ill decline the quest myself" at the wagon yard: an announcement
 test('live #24 "turn the slip back in": the live raw plans stay invalid (fail-closed) and the repair is told the quest id; the right plan gives the contract up at the desk', async () => {
     const g = await liveStart();
     await g.live(16);
-    await g.reply('Down to the Eastgate Yard.', arrived(YARD));
+    // Arch-P3/4 (§13.4.3, §13.7): arrived(YARD) → arrivedNew(YARD) (ADAPTED MOCK: he is at the yard, away from the desk)
+    await g.reply('Down to the Eastgate Yard.', arrivedNew(YARD));
     await g.say(turn(22).player, cmds());
     await g.reply('"Suit yourself," Hessa said to his back.');
     const coin = g.state().entities.pc.sheet.gold;
@@ -153,7 +158,8 @@ test('live #24 "turn the slip back in": the live raw plans stay invalid (fail-cl
 test('given up earlier, the slip handed back later never pays: a turn-in is refused, the slip alone goes back', async () => {
     const g = await liveStart();
     await g.live(16);
-    await g.reply('Down to the Eastgate Yard.', arrived(YARD));
+    // Arch-P3/4 (§13.4.3, §13.7): arrived(YARD) → arrivedNew(YARD) (ADAPTED MOCK: he is at the yard, away from the desk)
+    await g.reply('Down to the Eastgate Yard.', arrivedNew(YARD));
     // a clear act now, away from the desk: given up at once, the slip stays with him
     await g.say('I give up this contract.', cmds({ type: 'quest.abandon', quest: QUEST, quote: 'I give up this contract.' }));
     assert.equal(g.state().quests[QUEST].status, 'abandoned');
@@ -187,7 +193,8 @@ test('a walk across the same city is never 0 minutes (live #16): without the sto
     const g = await liveStart();
     const before = clock(g);
     await g.live(16);
-    const r = await g.reply('Tidecross lived up to its name on the walk east.', arrived(YARD));
+    // Arch-P3/4 (§13.4.3, §13.7): arrived(YARD) → arrivedNew(YARD) in both variants (ADAPTED MOCK: the new yard is reached)
+    const r = await g.reply('Tidecross lived up to its name on the walk east.', arrivedNew(YARD));
     assert.match(g.state().scene.at, /eastgate_yard/);
     assert.equal(clock(g) - before, content.rules.time.engine_clock.go_min_same_settlement, 'live 03.10.: 0 minutes');
     assert.ok(r.record.events.some((e) => e.t === 'time.advanced' && e.d.why === 'travel'));
@@ -195,7 +202,7 @@ test('a walk across the same city is never 0 minutes (live #16): without the sto
     const h = await liveStart();
     const b2 = clock(h);
     await h.live(16);
-    await h.reply('A long walk east.', { ...arrived(YARD), deltas: [{ seq: 1, type: 'time', minutes: 40 }] });
+    await h.reply('A long walk east.', { ...arrivedNew(YARD), deltas: [...arrivedNew(YARD).deltas, { seq: 2, type: 'time', minutes: 40 }] });
     assert.equal(clock(h) - b2, 40);
 });
 

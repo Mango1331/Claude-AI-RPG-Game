@@ -18,7 +18,7 @@ import { actionStatusView } from './src/action_status.js';
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
 import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
-import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
+import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, reopenExtraction, rereadableReply, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, restoreStoredReply, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
 import { createWorldJobs } from './src/v4/world_jobs.js';
@@ -136,7 +136,7 @@ function actionView() {
     return actionStatusView({unknown:requestControl.blocked(providerKey()),worldRunning:!!worldJobs.currentJob(),
         saving:!!persistence?.pending(),saveFailed:persistenceBlocked?.chatId===hostChatKey(ctx()),
         invalidInput:ctx().chat.some(m=>!m.avereth_inactive && m.avereth_protected_edit),
-        incomplete:incomplete(latestReply(ctx())),worldPending:open?.record.extraction.status==='pending',worldFailed:open?.record.extraction.status==='failed',phase:actionStatus});
+        incomplete:incomplete(latestReply(ctx())),worldPending:!!open,worldIncomplete:hasCampaign(ctx().chat) && rereadableReply(ctx().chat)>=0,phase:actionStatus});
 }
 function refreshActionStatus() {
     const node=document.getElementById('avereth-action-status');
@@ -162,9 +162,11 @@ async function saveAtOrigin(c, current = () => true) {
     const epoch=generationRequest;
     return persistence.save(c, () => epoch===generationRequest && current());
 }
+// Arch-Paket 4 (§13.7.4): only a reading still pending is open; a failed one booked the turn's standard results and the
+// turn goes on (no world_not_applied block any more)
 function worldOpen() {
     const c=ctx(),i=lastReplyIndex(c.chat,c.chat.length),r=rec(c.chat[i]);
-    return r?.extraction && ['pending','failed'].includes(r.extraction.status) ? {id:i,record:r} : null;
+    return r?.extraction?.status === 'pending' ? {id:i,record:r} : null;
 }
 function actionBlocked({slash=false}={}) {
     const view=actionView();if(view.blocked)return view.text;
@@ -180,12 +182,20 @@ async function resumeActionCompletion() {
         if(!await requestControl.allowOne(providerKey()))throw new Error('Kein weiterer Wiederholungsversuch freigegeben');
     }
     const c=ctx();
+    // Arch-Paket 4 (§13.7.4): the button says "Erneut übernehmen" only for an incomplete world takeover and nothing else open
+    const reread=actionView().retryLabel==='Erneut übernehmen';
     // Retry only the exact save / extraction. Never replay the user mechanics to repair persistence.
     await saveAtOrigin(c);persistenceBlocked=null;
     const open=worldOpen();
     if(open && !c.chat.slice(open.id+1).some(m=>!m.avereth_inactive && m.is_user && rec(m)?.events?.length)) {
-        if(open.record.extraction.status==='failed')setRec(c.chat[open.id],{...open.record,events:[],continuation:undefined,extraction:{...open.record.extraction,status:'pending'}});
         await saveAtOrigin(c);await startWorld(open.id);
+    } else if(!open && reread) {
+        // the latest reply read again with the full contract through the guarded path; its record is replaced as a whole
+        const id=rereadableReply(c.chat);
+        if(id>=0 && reopenExtraction(c.chat,id,content,{hud:hudMode(settings())})) {
+            try { rerender(c,id); } catch (error) { console.error('[Avereth] display failed',error); }
+            await saveAtOrigin(c);await startWorld(id);
+        }
     }
     setActionStatus(worldOpen()?'Weltabgleich weiterhin offen':'Gespeichert');
 }
@@ -458,9 +468,6 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             const end = c.chat[blocked.id] === blocked.message ? blocked.id : Math.min(blocked.id, c.chat.length - 1);
             await verifySavedChat(c, end, isCurrent);
             if (persistenceBlocked === blocked) persistenceBlocked = null;
-        }
-        if(modernHost() && (!type || type==='normal') && worldOpen()?.record.extraction.status==='failed') {
-            abort(true);setActionStatus('Weltabgleich fehlgeschlagen – Abschluss ausdrücklich fortsetzen');return;
         }
         setActionStatus('Aktion wird aufgelöst');
         const r = await prepareGenerationAsync(c.chat, content, { type, settings: engineSettings(), llm: v4Llm, waited, isCurrent });

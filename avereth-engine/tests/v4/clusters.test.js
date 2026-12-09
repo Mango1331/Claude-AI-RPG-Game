@@ -214,7 +214,9 @@ test('a sale with a lowest price is booked when the buyer pays at least that; a 
     assert.deepEqual(validateState(s, content), []);
 });
 
-test('known refs are exact: an id the catalog does not have fails the schema and is repaired; the Guild hall named anew is the engine\'s node', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – no repair round: the answer with the rewritten id is applied as far as it
+// is usable (its arrive is gone since Arch-P3, the way arrives by default) and no second extractor call is made
+test('known refs are exact: an id the catalog does not have is no arrival; no repair call; the engine\'s hall node stands', async () => {
     const g = await created();
     await g.player('*i walk to the guild*', [{ seq: 1, type: 'go', to: 'loc.redmarch.guild_hall', quote: 'i walk to the guild' }]);
     // first answer: a rewritten id; the repair answers with a new place named like the hall
@@ -228,7 +230,8 @@ test('known refs are exact: an id the catalog does not have fails the schema and
     };
     const r = await g.reply('He pushes open the Guild doors.');
     assert.equal(r.record.extraction.status, 'applied');
-    assert.equal(r.record.extraction.repaired, true);
+    assert.equal(r.record.extraction.repaired, false);
+    assert.equal(n, 1, 'no repair call');
     const s = g.state();
     assert.equal(s.scene.at, 'loc.redmarch.guild_hall', 'the engine\'s hall node, not a second hall');
     assert.equal(Object.values(s.places).filter((p) => /guild hall/i.test(p.name) && p.parent === 'loc.redmarch').length, 1);
@@ -241,7 +244,11 @@ test('the story moves Alaric only after his own go; a new thing is his only afte
         { seq: 1, type: 'arrive', at: { new: { name: 'market square', kind: 'site', parent: 'loc.redmarch' } } },
         { seq: 2, type: 'object.new', name: 'copper ring', kind: 'item', qty: 1, unit: null, holder: 'pc', for_quest: null },
     ] }));
-    assert.deepEqual(r.record.rejected.map((x) => x.rule).sort(), ['no_go', 'pc_inventory']);
+    // Arch-P3/4 (§13.4.3, §13.8): ['no_go', 'pc_inventory'] → ['pc_inventory']: the arrive refusal (firewall no_go) is gone
+    // with the arrive delta; the market's place line without a go of his moves nobody (he stays in the hall, no scene.moved);
+    // the custody refusal of the ring (P) is unchanged
+    assert.deepEqual(r.record.rejected.map((x) => x.rule).sort(), ['pc_inventory']);
+    assert.ok(!(r.record.events || []).some((e) => e.t === 'scene.moved'));
     const s = g.state();
     assert.equal(s.scene.at, 'loc.redmarch.guild_hall');
     assert.ok(!Object.values(s.objects).some((o) => o.name === 'copper ring'));

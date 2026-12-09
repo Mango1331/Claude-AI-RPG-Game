@@ -185,7 +185,7 @@ export function firewall(deltas, ctx = {}) {
         if (correction && !corrections.includes(correction)) corrections.push(correction);
     };
     // people this answer introduces: a Guild official by role ("Guild clerk"), or a desk role inside a Guild hall
-    const newGuild = new Set(list.filter((d) => d?.type === 'person.new' && (GUILD_NAME.test(words(`${text(d.role)} ${text(d.name)}`)) || (ctx.inGuildHall && DESK_ROLE.test(words(d.role)))))
+    const newGuild = new Set(list.filter((d) => ['person', 'person.new'].includes(d?.type) && (GUILD_NAME.test(words(`${text(d.role)} ${text(d.name)}`)) || (ctx.inGuildHall && DESK_ROLE.test(words(d.role)))))
         .map((d) => text(d.ref)));
     const guildy = (ref) => !!ref && (GUILD_NAME.test(words(ref)) || newGuild.has(text(ref)) || !!ctx.isGuildPerson?.(String(ref)) || (!!ctx.inGuildHall && DESK_ROLE.test(words(ref))));
     const contracts = ctx.contracts || [];

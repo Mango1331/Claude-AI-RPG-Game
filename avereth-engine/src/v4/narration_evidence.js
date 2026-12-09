@@ -1,10 +1,8 @@
-// Build .107 (technical audit of .106): a few World claims change mechanical state on the story's word alone, an
-// involuntary relocation of Alaric (arrive.forced_by) and a known person's arrival from elsewhere (enter). Such a claim
-// needs a literal clause of the reply's narration that states the event as happening: not dialogue (threats, plans and
-// offers are spoken), not negated, not hypothetical or planned, not a memory, a thought or hearsay. This is a narrow
-// literal check of the extractor's own quote, no reading of the story: a clause it cannot confirm is refused, and the
-// story goes on as the engine has it (the person not here, Alaric where he was).
-import { findQuote } from './finance_evidence.js';
+// Arch-P4 (§13.7.3): the one narration check a P path still reads – is a quote of the extractor a literal clause of the
+// reply's narration that states an event as happening (not dialogue, not negated, planned, remembered or hearsay)? Read by
+// a party agreement and a paid treatment of a member (party.js, world.js recover), a surrender (surrender.js), a reading of
+// his name (knowledge.js) and a plan's quote (threads.js). The checks of ordinary D/V/S lines (a sighting's view, a
+// forced relocation, a presence, a summary, a movement) are gone with the lines they guarded.
 import { normText } from '../util.js';
 
 // Build .108: contractions are read before the apostrophes go ("they'll haul him" is a plan). 'll is will, n't not;
@@ -46,28 +44,6 @@ const UNREAL = /\b(?:will|would|could|might|may|shall|should|must|going to|about
 const RECALLED = /\b(?:remember\w*|recall\w*|reminisc\w*|dream\w*|imagin\w*|thought|thinks?|thinking|wonder\w*|pictur\w*|memor\w*|years ago|long ago|used to)\b/;
 const HEARSAY = /\b(?:heard|hears|rumou?rs?|rumou?red|news|letter|message|said that|says that|told him that|word was|mention\w*)\b/;
 
-/** A visual descriptor is a label. For a long, lightly paraphrased descriptor,
- * the two unique quoted ends may identify one narrated sentence. Store only
- * words from the actual source. This never supplies the separate sighting proof. */
-export function visualDetail(prose, descriptor) {
-    if (typeof descriptor !== 'string') return null;
-    if (narratedEvent(prose, descriptor, {minWords:2}).ok) return descriptor;
-    const words = descriptor.match(/[\p{L}\p{N}]+/gu) || [];
-    if (words.length < 9) return null;
-    const first = findQuote(prose, words.slice(0,4).join(' '));
-    const last = findQuote(prose, words.slice(-4).join(' '));
-    if (first.state !== 'found' || last.state !== 'found' || last.start < first.end) return null;
-    const source = prose.slice(first.start,last.end);
-    if (source.length > 240 || /[.!?\n]/.test(source)) return null;
-    const reported = words.map(word => word.toLowerCase());
-    const actual = source.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
-    let left = 0, right = 0;
-    while (left < Math.min(actual.length, reported.length) && actual[left] === reported[left]) left++;
-    while (right < Math.min(actual.length, reported.length)-left && actual.at(-1-right) === reported.at(-1-right)) right++;
-    if (Math.max(actual.length,reported.length)-left-right > 2) return null;
-    return narratedEvent(prose,source,{minWords:2}).ok ? source : null;
-}
-
 /**
  * Is `quote` a literal clause of the reply's narration that states an actual event?
  * @returns {{ok: true} | {ok: false, why: string}}
@@ -94,120 +70,4 @@ export function narratedEvent(prose, quote, { minWords = 3 } = {}) {
     if (HEARSAY.test(sentence)) return { ok: false, why: 'it is reported, not shown' };
     // the quote's own words, then the rest of its sentence (where the story tells what the event did)
     return { ok: true, quote: found.t.slice(found.i, found.end), rest: found.t.slice(found.end) };
-}
-
-// Build .108: what moves someone by itself (carried, dragged, swept, fell, swallowed …), and what only seizes or sets
-// something off (grabbed, arrested, a portal, the floor gives way): the latter moves him only with a direction told
-const MOVES = /^(?:carr(?:y|ies|ied|ying)|drag\w*|haul\w*|shov\w*|threw|throw\w*|thrown|toss\w*|hurl\w*|fling\w*|flung|sweep\w*|swept|wash\w*|fall|falls|falling|fell|fallen|plung\w*|tumbl\w*|slid|slide\w*|swallow\w*|teleport\w*|whisk\w*|transport\w*|abduct\w*|kidnap\w*|march\w*|frogmarch\w*|escort\w*|bundl\w*|led|took|taken|brought|deliver\w*|blown|blew|suck\w*|tore|torn)$/;
-const SETS_OFF = /^(?:grabb?\w*|seiz\w*|snatch\w*|arrest\w*|captur\w*|pull\w*|push\w*|yank\w*|lift\w*|drop\w*|slip\w*|collaps\w*|cave\w*|crumbl\w*|portal|current|flood\w*|blast\w*|gave|give|gives)$/;
-const DIRECTION = /^(?:into|to|toward|towards|through|down|out|across|away|off|onto|over|under|along|up|downstream|overboard)$/;
-const DESTINATION = /^(?:to|into|onto|toward|towards)$/;
-const STOP = new Set([',', 'and', 'but', 'while', 'where', 'as', 'before', 'after', 'when', 'until', 'then', 'so', 'with']);
-const FILLER = new Set(['the', 'and', 'his', 'her', 'its', 'their', 'this', 'that', 'from', 'with', 'some', 'one']);
-const content = (words) => words.filter((w) => w.length > 2 && !FILLER.has(w)).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
-
-/**
- * An involuntary relocation of Alaric the reply narrates (arrive.forced_by, Builds .107/.108): a narrated event whose
- * moving word binds Alaric as its object or an intransitive/passive subject, and whose destination, where
- * the sentence tells one ("… to the gap in the rocks"), is the arrival's place.
- * @param {{self?: string[], target?: string[], above?: string[]}} who self: Alaric's names; target: the arrival's own
- *   names; above: its enclosing places (a told destination may name only these)
- */
-export function forcedRelocation(prose, quote, { self = ['alaric'], target = [], above = [] } = {}) {
-    const ev = narratedEvent(prose, quote);
-    if (!ev.ok) return ev;
-    const w = [...ev.quote, ...ev.rest];
-    const own = new Set(['him', 'he', 'himself', ...self.flatMap((x) => flat(x).split(' ')).filter((x) => x.length > 2)]);
-    // An object immediately after the verb, or a subject joined only by
-    // auxiliaries/adverbs. Mere proximity also matched spectators and helpers.
-    const object = k => own.has(w[k + 1]) && w[k + 1] !== 'he';
-    const subject = (k, passive) => {
-        for (let j = Math.max(0,k-4); j < k; j++) {
-            if (!own.has(w[j])) continue;
-            const bridge = w.slice(j+1,k);
-            if (!bridge.every(x => /^(?:was|were|is|are|be|been|being|had|has|have)$/.test(x) || /ly$/.test(x))) continue;
-            if (!passive || bridge.some(x => /^(?:was|were|is|are|be|been|being)$/.test(x))) return true;
-        }
-        return false;
-    };
-    const falls = /^(?:fall|falls|falling|fell|fallen|plung\w*|tumbl\w*|slid|slide\w*|slip\w*)$/;
-    const opens = (t, k) => SETS_OFF.test(t) && (!/^(?:gave|give|gives)$/.test(t) || w[k + 1] === 'way');
-    if (!ev.quote.some((t, k) => MOVES.test(t) || opens(t, k))) return { ok: false, why: 'it names no relocation' };
-    const moved = w.some((t, k) => (MOVES.test(t) && (object(k) || subject(k, true) || (falls.test(t) && subject(k, false)))))
-        || w.some((t, k) => opens(t, k) && (object(k) || (falls.test(t) && subject(k, false))) && w.slice(k + 1).some((x) => DIRECTION.test(x)));
-    if (!moved) return { ok: false, why: 'it does not move Alaric himself' };
-    // where the sentence tells a destination, it is the arrival's place (or only a place around it)
-    const told = [];
-    for (let k = 0; k < w.length; k++) {
-        if (!DESTINATION.test(w[k])) continue;
-        const phrase = [];
-        for (let j = k + 1; j < w.length && !STOP.has(w[j]); j++) phrase.push(w[j]);
-        if (content(phrase).length) told.push(content(phrase));
-    }
-    const names = target.map(x => content(flat(x).split(' '))).filter(x => x.length);
-    const enclosing = above.map(x => content(flat(x).split(' '))).filter(x => x.length);
-    // Match the recorded name or an unqualified head (ditch for roadside ditch).
-    // Extra distinguishing words must agree: south gate cannot match north gate.
-    // An enclosing place is evidence only when it is the entire told destination.
-    const matches = p => names.some(name => name.every(x => p.includes(x))
-        || (p.includes(name.at(-1)) && p.every(x => name.includes(x))))
-        || enclosing.some(name => name.every(x => p.includes(x)) && p.every(x => name.includes(x)));
-    if (told.length && names.length && !told.every(matches))
-        return { ok: false, why: 'the destination it tells is not the place of the arrival' };
-    return { ok: true };
-}
-
-/**
- * A known person's own arrival or presence the reply narrates (enter, Build .107): the clause names them (a name or a
- * short role of theirs) and shows something besides the name. Speech at the place counts ("said the guard, leaning on
- * the rail"); a mere mention, a denial, a plan or hearsay does not.
- * @param {string[]} labels the person's names and short role words
- */
-export function narratedPresence(prose, quote, labels) {
-    const ev = narratedEvent(prose, quote);
-    if (!ev.ok) return ev;
-    // Build .110: the audible voice can identify its owner ("Osser's voice"), but an owned cart or portrait cannot.
-    // Keep this local to person evidence; forced movement and literal quote validation retain their normalization.
-    const q = flat(expand(quote).replace(/'s(?=\s+voice\b)/g, ''));
-    const words = new Set(q.split(' '));
-    const named = labels.map(flat).filter((l) => l && l.split(' ').length <= 3)
-        .filter((l) => l.split(' ').filter((w) => w.length > 2 && !['the', 'and'].includes(w)).every((w) => words.has(w)) && l.split(' ').some((w) => w.length > 2));
-    if (!named.length) return { ok: false, why: 'the quoted clause does not name them' };
-    const own = new Set(named.flatMap((l) => l.split(' ')));
-    const rest = [...words].filter((w) => w.length > 2 && !own.has(w) && !['the', 'and', 'from', 'with'].includes(w));
-    return rest.length ? { ok: true } : { ok: false, why: 'only their name is mentioned' };
-}
-
-/**
- * .269 (User19 T9): a standpoint the extractor joined from several narrated clauses ("…mud, and the track led …").
- * The whole quote counts as narrated only when it is one narrated clause, or when every part of it (split at ", and",
- * ", then", ";" or a full stop) is itself a narrated clause (narratedEvent: no negation, plan, memory or hearsay) and
- * the parts follow the reply's order in the same or directly following sentences. Nothing beyond what each part says
- * is confirmed: a part that is missing, out of order or far apart rejects the whole standpoint.
- * @returns {{ok: boolean, parts?: string[], why?: string}}
- */
-export function narratedSummary(prose, quote) {
-    const whole = narratedEvent(prose, quote);
-    if (whole.ok) return { ok: true, parts: [String(quote)] };
-    const parts = String(quote || '').split(/\s*(?:,\s*(?:and|then)\s+|;\s*|\.\s+)/i).map((x) => x.trim()).filter(Boolean);
-    if (parts.length < 2) return whole;
-    const sentences = narrationOnly(prose).split(/[.!?\u2026\n|]+/).map(tokens);
-    let last = null;
-    for (const part of parts) {
-        const ev = narratedEvent(prose, part);
-        if (!ev.ok) return { ok: false, why: `part "${part.slice(0, 60)}": ${ev.why}` };
-        const q = tokens(part).filter((t) => t !== ',');
-        const k = sentences.findIndex((t, i) => (last == null || i >= last) && locate(t, q));
-        if (k < 0) return { ok: false, why: `part "${part.slice(0, 60)}" does not follow the previous part` };
-        if (last != null && k - last > 1) return { ok: false, why: `part "${part.slice(0, 60)}" is not next to the previous part` };
-        last = k;
-    }
-    return { ok: true, parts };
-}
-
-/** Only a retry trigger, never authority to book travel. */
-export function movementEvidence(prose) {
-    return narrationOnly(prose).split(/[.!?\n|]+/).some(sentence =>
-        /\b(?:Alaric|he)\b/i.test(sentence) && /\b(?:walked|reached|entered|returned|stood|crossed|stepped|emerged)\b/i.test(sentence)
-        && narratedEvent(prose, sentence.trim()).ok);
 }

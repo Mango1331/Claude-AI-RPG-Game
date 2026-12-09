@@ -43,6 +43,7 @@ import { composerFunctions } from '../skill_composer.js';
 import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
 import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
+import { unlistedOf, beingField } from './unlisted.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
 // .281 Etappe 9 Teil B (F5b, within plan-c0.3): the CATALOG's directories are tiered (switch "Verzeichniskappen": PLACES
@@ -83,7 +84,11 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // answer format changed.
 // plan-c0.7-exp-arch1 (EXPERIMENTELL, Architekturtransformation Paket 1C, ENT-417): the examples name gold, the only
 // coin; the commands' money fields are in whole gold without currency_quote (cmd-1.12-exp-arch1). Nothing else changed.
-export const PLANNER_VERSION = 'plan-c0.7-exp-arch1';
+// plan-c0.8-exp-arch4 (EXPERIMENTELL, Architekturtransformation Paket 4, Fachplan §13.6): a target of his action without a
+// catalog id carries unlisted {kind, name, here} on its command (UNLISTED_RULE; Ruleset 2 only), here read from the end of
+// the last reply, now 1000 characters of it (recentText); the engine restores presence or existence before the handler
+// (src/v4/unlisted.js). No extra call; nothing else changed.
+export const PLANNER_VERSION = 'plan-c0.8-exp-arch4';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -333,6 +338,10 @@ const PLAN_C05_RULES = [
 const PLAN_C05_FRAME = 'travel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.';
 const MECH_RULES_C05 = MECH_RULES.split('\n').map((r) => PLAN_C05_RULES.find(([at]) => r.startsWith(at))?.[1] ?? r).join('\n');
 
+// Arch-Paket 4 (Fachplan §13.6): a target without a catalog id – read in this call, from the end of the last reply (RECENT);
+// the engine checks state and identity only (src/v4/unlisted.js). Ruleset 2 (the planner contract) only
+export const UNLISTED_RULE = 'Unlisted targets: a person, creature, thing or place his command needs (to, from, object, who, teacher, target) without a CATALOG or OPPONENTS id is {"new": "<his words>"} (one known by name who is not PRESENT may keep the id he names), and that command gets unlisted: {"kind": "person"|"creature"|"object"|"place", "name": "<words of his message or RECENT>", "here": true|false}. here: true only when the end of RECENT shows it right where Alaric is now; else false.';
+
 /**
  * The system prompt. Story mode: the interpreter's prompt as P0/S1 measured it, followed by the planner's types.
  * Fight mode (a running fight or one committed to): the planner role, rules, types and examples, the fight's rules,
@@ -349,7 +358,7 @@ export function plannerSystem(vocab, { fight = false, privateQuests = true, rule
         const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) }, { plan: contract });
         return [PLANNER_ROLE, '', mech, '', FIGHT_RULES, '', 'Story commands (the same list):', story, '', 'Answer with {"commands": [...]}; an empty list when the message contains no action of his.', '', PLAIN_FORMAT].join('\n');
     }
-    return [interpreterSystem(vocab, { needs: true, plan: contract }), '', contract ? RELATION_RULE : PLAN_C05_FRAME, '', CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
+    return [interpreterSystem(vocab, { needs: true, plan: contract }), '', contract ? RELATION_RULE : PLAN_C05_FRAME, '', ...(contract ? [UNLISTED_RULE, ''] : []), CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
 }
 
 function skillText(skill) {
@@ -427,7 +436,9 @@ export function planContext(state, content, catalog) {
     const c05 = rulesetOf(state) < 2 ? planC05Context(state, fight) : {};
     // Build .138: the unit count each open bid's rate applies to (stacks of the same goods together)
     const bidUnits = Object.fromEntries(Object.values(state.offers || {}).filter((o) => o.bid && o.status === 'open').map((o) => [o.id, rateUnits(o.lines, (id) => state.objects[id])]));
-    return { journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
+    // Arch-Paket 4 (§13.6): the known people and creatures not here, whose id a command may keep with unlisted (parsePlan)
+    const absentIds = rulesetOf(state) >= 2 ? new Set(Object.values(state.entities).filter((e) => e.id !== 'pc' && ['npc', 'creature'].includes(e.kind) && !state.scene.present.includes(e.id)).map((e) => e.id)) : new Set();
+    return { absentIds, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
 }
 
 /**
@@ -475,8 +486,8 @@ export function plannerUser(ctx, text, { recent = '' } = {}) {
     return L.join('\n');
 }
 
-/** The end of the last narrator reply, at most `max` characters, starting at a word. */
-export function recentText(reply, max = 600) {
+/** The end of the last narrator reply, at most `max` characters, starting at a word (Arch-Paket 4 §13.6: 1000, before 600). */
+export function recentText(reply, max = 1000) {
     const t = String(reply ?? '').replace(/<[^>]+>[\s\S]*?<\/[^>]+>/g, ' ').replace(/```[\s\S]*?```/g, ' ').replace(/\s+/g, ' ').trim();
     if (t.length <= max) return t;
     const cut = t.slice(-max);
@@ -620,6 +631,7 @@ export function parsePlan(answer, vocab, ctx, message) {
         errors.push('The declared surrender was omitted. Encode its Major and any compatible chosen Minor together, or report a genuine conflict.');
     const jobs = new Map();
     const manners = new Map();
+    const unlisted = new Map();
     const tradeErrors = [];
     let tradeNote = null;
     const story = new Map((vocab.commands || []).map((c) => [c.type, c]));
@@ -681,6 +693,17 @@ export function parsePlan(answer, vocab, ctx, message) {
                 errors.push(`${at}: manner supports only {kind:"stealth",scope:"action"|"destination"} on go/journey.continue, or scope action on a local move, outside combat; no extra hide, action or guaranteed success`);
             else manners.set(c, m);
         }
+        // Arch-Paket 4 (§13.6): the planner's reading of an unlisted target, checked apart (unlisted.js unlistedOf) and put
+        // back after the checks below; malformed, or in a campaign of before (no planner contract), it is no field and never
+        // a reason for a repair
+        if (c.unlisted !== undefined) {
+            const u = contract ? unlistedOf(c.unlisted) : null;
+            delete c.unlisted;
+            if (u) unlisted.set(c, u);
+        }
+        // with it, a known person or creature who is not here (a companion waiting elsewhere) keeps the id he names
+        const absentField = unlisted.has(c) ? beingField(type) : null;
+        const absentId = absentField && typeof c[absentField] === 'string' && ctx.absentIds?.has(c[absentField]) ? c[absentField] : null;
         if (c.job !== undefined) {
             const job = c.job; delete c.job;
             if (job != null) {
@@ -724,7 +747,9 @@ export function parsePlan(answer, vocab, ctx, message) {
             delete c.needs;
             const craftUnits = type === 'activity' && c.kind === 'craft' ? c.qty : undefined;
             if (craftUnits !== undefined) delete c.qty;
+            if (absentId) c[absentField] = { new: absentId };
             const bad = validate({ commands: [c] }, toless ? (tolessSchema ??= interpreterSchema(vocab, ctx.catalog, { toless: true })) : schema);
+            if (absentId) c[absentField] = absentId;
             if (contract) Object.assign(c, optional);
             if (c.learn_rank === null) delete c.learn_rank;
             if (craftUnits != null) {
@@ -788,7 +813,7 @@ export function parsePlan(answer, vocab, ctx, message) {
                 || !ctx.areaSkills?.has(c.skill || ctx.basic)))
                 errors.push(`${at}: optional targets is a nonempty list of present actor ids intentionally attacked by one area skill`);
             const t = c.target;
-            if (!(t === null || isNew(t) || (typeof t === 'string' && people.has(t)))) errors.push(`${at}: target must be an id from OPPONENTS or PRESENT, {"new": "<description>"} or null${typeof t === 'string' && objects.has(t) ? ' (a thing: use ability_world)' : ''}`);
+            if (!(t === null || isNew(t) || (typeof t === 'string' && (people.has(t) || t === absentId)))) errors.push(`${at}: target must be an id from OPPONENTS or PRESENT, {"new": "<description>"} or null${typeof t === 'string' && objects.has(t) ? ' (a thing: use ability_world)' : ''}`);
         }
         if (type === 'ability_world') {
             const t = c.target;
@@ -821,6 +846,7 @@ export function parsePlan(answer, vocab, ctx, message) {
     errors.push(...amountErrors(value.commands, ctx.catalog, message));
     for (const [c, job] of jobs) c.job = job;
     for (const [c, manner] of manners) c.manner = manner;
+    for (const [c, u] of unlisted) c.unlisted = u;
     if (manners.size && value.commands.some(c => ['use_skill', 'ability_world', 'flee'].includes(c?.type)))
         errors.push('A quiet movement is not a free hide/move/attack or skill combination. Clarify the separate main action instead of dropping the movement or granting another action.');
     if ([...manners.keys()].some(c => c.type !== 'move') && value.commands.filter(c => ['go', 'journey.continue'].includes(c?.type)).length > 1)
@@ -1157,7 +1183,8 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     const asAction = (target, how) => (def.attack
         ? { kind: 'attack', skill, target, target_how: how, move: dir, move_target: move?.target || null, ...(main.targets?.length ? { field: main.targets, crowd: true } : {}) }
         : { kind: 'skill', skill, dir: dir || 'away', target });
-    if (isNew(main.target)) return base({ kind: 'no_target', skill, ref: String(main.target.new).slice(0, 60) });
+    // Arch-Paket 4 (§13.6): an unlisted target goes with it (runtime.js: unlisted.js unlistedIntent restores it or answers)
+    if (isNew(main.target)) return base({ kind: 'no_target', skill, ref: String(main.target.new).slice(0, 60), ...(main.unlisted ? { unlisted: main.unlisted } : {}) });
     if (main.targets?.some(id => !attackTargetHere(state, id))) return base({ kind: 'no_target', skill, ref: 'an explicitly attacked actor is no longer here' });
     if (main.target === null && main.targets?.length) return base(asAction(main.targets[0], 'planner'));
     if (typeof main.target === 'string') {
@@ -1165,7 +1192,8 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         const other = def.attack && !hudSeqs.includes(main.seq) ? namedPeer(state, content, main.target, main.quote) : null;
         const chosen = other?.id || main.target;
         if (def.attack && state && !attackTargetHere(state, chosen)) return base({ kind: 'no_target', skill,
-            ref: other?.handle || sceneHandle(state, content, chosen, { c: true }), dead: state.entities[chosen]?.status === 'dead' });
+            ref: other?.handle || sceneHandle(state, content, chosen, { c: true }), dead: state.entities[chosen]?.status === 'dead',
+            ...(main.unlisted && !other ? { unlisted: { ...main.unlisted, id: chosen } } : {}) });
         if (other) return base(asAction(other.id, 'handle'));
         return base(asAction(main.target, 'planner'));
     }

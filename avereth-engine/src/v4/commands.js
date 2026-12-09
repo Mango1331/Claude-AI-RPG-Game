@@ -1,6 +1,7 @@
 import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace } from './arrival.js';
+import { withUnlisted } from './unlisted.js';
 
 /**
  * .280 (Fable F2): a leg the road stopped short of its known target stays a journey he can take up again ("I continue"):
@@ -39,7 +40,7 @@ import { settledShares } from '../party_rewards.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, sameDay, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
-    approachingHere,
+    approachingHere, lodgedAt,
 } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -2611,11 +2612,35 @@ function takesRoom(s, x) {
 function roomSteps(s, ordered, c) {
     const own = normText(`${c.what || ''} ${c.quote || ''}`);
     if (ELSEWHERE.test(own) && !ROOM_WORDS.test(own)) return [];
-    const earlier = ordered.filter((x) => (x.seq ?? 0) < (c.seq ?? 0));
-    const away = Math.max(-Infinity, ...earlier.filter((x) => goesElsewhere(s, x)).map((x) => x.seq ?? 0));
+    // Arch-Paket 4: the steps taken before it (roomFirst may have put a room step of a higher number before it)
+    const earlier = ordered.slice(0, Math.max(0, ordered.indexOf(c)));
+    const away = Math.max(-1, ...earlier.map((x, i) => (goesElsewhere(s, x) ? i : -1)));
     const named = Number.isInteger(c.needs) ? earlier.find((x) => x.seq === c.needs) : null;
-    if (named && PURCHASES.has(named.type) && takesRoom(s, named)) return (named.seq ?? 0) > away ? [named] : [];
-    return earlier.filter((x) => (x.seq ?? 0) > away && takesRoom(s, x));
+    if (named && PURCHASES.has(named.type) && takesRoom(s, named)) return earlier.indexOf(named) > away ? [named] : [];
+    return earlier.filter((x, i) => i > away && takesRoom(s, x));
+}
+
+/**
+ * Arch-Paket 4 (Fachplan §13.2.3; corpus P1-zahlung-vorzeitig, W-zeit-schlaf-zimmer): "I sleep in the room, here are 3
+ * gold for it" – a rest or sleep his message names before the step that takes the room or bed (no going elsewhere
+ * between, no other place named for the rest) runs after that step, as in the other order: in the room once it is
+ * booked, else refused once (roomSteps, 'room not booked'); never before it and paid for the next morning.
+ */
+function roomFirst(s, ordered) {
+    if (lodgedAt(s, s.scene.at)) return ordered; // a room he holds here already: his rest waits for nothing
+    const out = [...ordered];
+    for (const c of ordered.filter((x) => x.type === 'activity' && RESTING.has(x.kind))) {
+        const own = normText(`${c.what || ''} ${c.quote || ''}`);
+        if (ELSEWHERE.test(own) && !ROOM_WORDS.test(own)) continue;
+        const i = out.indexOf(c);
+        const later = out.slice(i + 1);
+        const away = later.findIndex((x) => goesElsewhere(s, x));
+        const room = (away < 0 ? later : later.slice(0, away)).filter((x) => PURCHASES.has(x.type) && takesRoom(s, x)).at(-1);
+        if (!room) continue;
+        out.splice(i, 1);
+        out.splice(out.indexOf(room) + 1, 0, c);
+    }
+    return out;
 }
 
 // A series of explicit dispositions cannot spend the same counted unit twice. A TAKE or other
@@ -2678,7 +2703,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     // Prototype C (the planner path): engine-owned time, recovery and contract abandonment
     if (envx.c) ctx.auth.c = true;
     ctx.engineLines = [];
-    const ordered = [...commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
+    const sorted = [...commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
+    const ordered = envx.c ? roomFirst(s, sorted) : sorted;
     ctx.env = { msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
     // PULSE package A: this turn's one event window (src/v4/pulse.js); null outside a ruleset-2 planner campaign
     ctx.pulse = envx.skipPulse ? null : pulseBegin(s, content, ordered, envx);
@@ -2738,7 +2764,9 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     const lodged = new Set();
     for (const c of ordered) {
         const trade = trades.get(c);
-        const h = HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null);
+        // Arch-Paket 4 (§13.6): an unlisted target (the planner's reading of the last reply) is restored before the handler's
+        // own checks (src/v4/unlisted.js); its events are this step's, of this turn
+        const h = withUnlisted(HANDLERS[c.type] || (envx.c && c.type === 'other' ? otherStep : null) || (envx.c && c.type === 'move' ? moveStep : null) || (envx.c && c.type === 'attempt' ? attemptStep : null), envx);
         // Prototype C (4.3.0-c.5): a step the planner marked as building on an earlier one of the message (needs) is not
         // taken when that one did not happen (refused, an open decision, a question, dropped by the agency guard); one
         // that found its goal true already (done: "already his", "already here") did, and so did a registration that
@@ -2765,7 +2793,10 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         // him in this message (service.granted); a price still to be named, a payment that books none or a part of the
         // price is no booking. A training of the same message needs nothing of it
         const rooms = envx.c && c.type === 'activity' && RESTING.has(c.kind) ? roomSteps(s, ordered, c) : [];
-        const room = rooms.length && !rooms.some((x) => lodged.has(x.seq)) ? rooms.at(-1) : null;
+        // Arch-Paket 4 (§13.2.3; corpus W-zeit-schlaf-zimmer): a room he holds here already (Arch-Paket 2: the lodging
+        // status, booked by an earlier turn's payment or its reply) is his: his rest there waits for no step of this
+        // message that takes a room again (a payment told again, another night); it never waits from turn to turn
+        const room = rooms.length && !rooms.some((x) => lodged.has(x.seq)) && !lodgedAt(s, s.scene.at) ? rooms.at(-1) : null;
         const quoted = c.quote ? `"${String(c.quote).slice(0, 80)}"` : c.type;
         // Paket 1B: money is counted in whole coins; a price, limit or amount of a fraction (a half-copper) is no consent
         // and no payment, never rounded and never read as any price

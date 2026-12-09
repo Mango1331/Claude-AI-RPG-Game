@@ -120,8 +120,12 @@ test('8.4.3 retreat 4: a getaway that names no place, or one he does not know ("
     assert.deepEqual(acts(g), [['flee', null]]);
     assert.ok(!resolved(g).some(([t]) => t === 'go'));
     assert.match(linesOf(g), /NOTHING TO BOOK/, 'unchanged: story fiction');
-    const r = await g.reply('He runs back into the Second Chamber.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: SECOND, with: null, forced_by: null }] });
-    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'no_go'));
+    // ADAPTED MOCK (Arch-P3/4, §13.7.2): the story's arrival in the known Second Chamber is its place line by id (known here,
+    // alaric_here); the adapter drops an arrive at a known id, so the old answer told it no more
+    const r = await g.reply('He runs back into the Second Chamber.', { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: SECOND, alaric_here: true }] });
+    // Arch-P3/4 (§13.4.3, §13.8): the arrive refusal (firewall no_go) is gone: a place line without a way of his moves
+    // nobody (no scene.moved); he stays in the bowl
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved'));
     assert.equal(g.state().scene.at, BOWL);
 });
 

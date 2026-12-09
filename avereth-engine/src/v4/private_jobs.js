@@ -28,7 +28,8 @@ export function recordJobWork(s, emit, outcome, expected, events, reachedGoals =
             };
             const reached = reachedGoals ? reachedGoals.get(String(r.seq))
                 : events.find(e => e.t === 'scene.moved' && (!goal?.to || under(e.d.at, goal.to)))?.d.at;
-            done = r.status === 'authorized' && !!goal && !!reached && expected[String(r.seq)]?.arrived === true;
+            // Arch-P4: the engine's booked arrival (reachedGoals) is the arrival; the answer line asks none any more
+            done = r.status === 'authorized' && !!goal && !!reached && (reachedGoals ? true : expected[String(r.seq)]?.arrived === true);
             if (done) at = reached;
         } else if (r.type === 'activity') {
             const report = expected[String(r.seq)];

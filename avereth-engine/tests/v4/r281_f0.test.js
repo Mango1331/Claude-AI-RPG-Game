@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { foldChat, foldBlock } from '../../src/host.js';
 import * as State from '../../src/state.js';
 import { buildContext } from '../../src/context.js';
@@ -37,7 +37,8 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
         ['place.reported', { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: mill, how: 'told' }] }, (a) => { a.deltas[0].place = strip(mill); }],
         ['scene of the answer and of a delta', { scene: mill, expected: {}, deltas: [{ seq: 1, type: 'fact', s: 'a', p: 'b', o: 'c', scene: room }] }, (a) => { a.scene = strip(mill); a.deltas[0].scene = strip(room); }],
         ['expected go at', { expected: { 1: { arrived: true, at: mill } }, deltas: [{ seq: 1, type: 'arrive', at: mill }] }, (a) => { a.expected[1].at = strip(mill); a.deltas[0].at = strip(mill); }, { 1: 'go' }],
-        ['expected approach standpoint', { expected: { 1: { standpoint: null } }, deltas: [] }, (a) => { a.expected[1] = {}; }, { 1: 'approach' }],
+        // Arch-P3/4 (§13.4.3, §13.8): the pair 'expected approach standpoint' ({standpoint: null} of an approach step) → removed:
+        // the approach answer and its standpoint are gone from the contract (an approach step is answered {done} like any other)
         ['expected sell price_gold', { expected: { 1: { sold: false, price_gold: null } }, deltas: [] }, (a) => { a.expected[1] = { sold: false }; }, { 1: 'sell' }],
     ];
     for (const [what, explicit, leaveOut, keys = {}] of pairs) {
@@ -51,10 +52,16 @@ test('F0 (1): a nested |null field left out reads as null – offer service, a n
     // a repeated short scene names the same new place as its arrival, also when the arrival leaves the parent out (User05 I34)
     const short = read({ scene: { new: 'Mill' }, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: strip(mill) }] }, { 1: 'go' });
     assert.ok(short.valid, `until .280: ${short.errors}`);
-    assert.deepEqual(short.value.scene, mill);
+    // Arch-P3/4 (§13.7, §13.7.2): the answer's scene names the new Mill → there is no scene field any more: the arrival that
+    // leaves the parent out is the place line of that same new Mill (parent null), where he is
+    assert.deepEqual(short.value.deltas.filter((d) => d.type === 'place.reported').map((d) => [d.place, d.alaric_here]), [[mill, true]]);
     // protection: only fields the schema has as |null – a field that needs a value stays an error for the repair
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.x', lines: [without(line, 'qty')] }] }).rejected.length, 1, 'qty is required');
-    assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Mill', parent: null } } }] }).rejected.length, 1, 'kind is required');
+    // Arch-P3/4 (§13.7.1, §13.7.2): kind of a new place was required (the arrive refused) → a place line without its kind is a
+    // site (fewer required fields), nothing refused
+    const kindless = read({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'Mill', parent: null } } }] });
+    assert.equal(kindless.rejected.length, 0, 'kind is no longer required');
+    assert.deepEqual(kindless.value.deltas.find((d) => d.type === 'place.reported').place, mill);
     assert.equal(read({ expected: { 1: { price_gold: 5 } }, deltas: [] }, { 1: 'sell' }).complete, false, 'sold is required');
     assert.equal(read({ expected: {}, deltas: [{ seq: 1, type: 'object.new', name: 'Primer', kind: 'document', qty: 1, holder: 'npc.x', teaches: {} }] }).rejected.length, 1, 'teaches.source is required');
 });

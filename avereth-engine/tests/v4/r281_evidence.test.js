@@ -14,7 +14,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { reportToEvents } from '../../src/delta.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { selfIntro } from '../../src/engine.js';
 import { pcNameSourceCheck, spokeBeforeLeaving, PC_NAME_FACT } from '../../src/knowledge.js';
 

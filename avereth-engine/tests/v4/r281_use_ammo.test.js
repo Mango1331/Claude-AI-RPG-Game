@@ -17,11 +17,11 @@ import { campaign, say, inject, outcomeOf } from './patch8_lib.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import * as Commands from '../../src/v4/commands.js';
 import * as Trade from '../../src/v4/trade.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Prüfer from '../../tools/replay/mechanical_invariants.mjs';
 import { clone } from '../../src/util.js';
@@ -120,9 +120,9 @@ test('TAKE_USE_BINDUNG (B1, B15, S2, B13): the USE of what his own TAKE got him 
 });
 
 test('TAKE_USE_BINDUNG (B13, delta-1.20): an object exists at least once, in whole units, in the contract and in the applier', async () => {
-    const spec = content.deltaVocab.deltas.find((d) => d.type === 'object.new').fields.qty;
+    const spec = content.deltaVocab.deltas.find((d) => d.type === 'object.new' || d.type === 'object').fields.qty; // Arch-P4: the object line
     assert.equal(spec.min, 1);
-    assert.ok(['delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3'].includes(content.deltaVocab.version), 'delta-1.20; delta-1.21 (.282 K5: person.new distinct_from a list) and delta-1.23-exp-arch1 (Paket 1C: whole gold) keep qty >= 1');
+    assert.ok(['delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3', 'delta-2.0-exp-arch4'].includes(content.deltaVocab.version), 'delta-1.20; delta-1.21 (.282 K5: person.new distinct_from a list) and delta-1.23-exp-arch1 (Paket 1C: whole gold) keep qty >= 1');
     assert.match(content.deltaVocab.note, /delta-1\.20 \(Build \.281/);
     // until .280: the applier booked a thing of 0 units (in no inventory, "used up" again later)
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
@@ -131,7 +131,8 @@ test('TAKE_USE_BINDUNG (B13, delta-1.20): an object exists at least once, in who
     s.last.outcome = { ...s.last.outcome, c: true };
     const r = applyWorld(s, content, { scene: 'here', expected: { 1: { taken: true } }, deltas: [{ seq: 1, ...POTION('oil flask', null), qty: 0 }] });
     assert.ok(!r.events.some((e) => e.t === 'object.created'), 'nothing of 0 units, and no namesake fallback');
-    assert.ok(r.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'object_quantity'));
+    // Arch-P4: the line check drops a line of 0 units before the applier (rule schema); the applier's own rule stays
+    assert.ok(r.events.some((e) => e.t === 'delta.rejected' && ['object_quantity', 'schema'].includes(e.d.rule)));
 });
 
 // ------------------------------------------------------------------------------------------------ ZWEI_GEGENSTANDSMODELLE

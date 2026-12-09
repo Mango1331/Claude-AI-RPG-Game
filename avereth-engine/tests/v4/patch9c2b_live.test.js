@@ -117,7 +117,8 @@ test('.48 live sequence (his command): the unnamed shopkeeper offers as "Drossel
         { seq: 1, type: 'person.new', ref: 'drossell', name: 'Drossell', role: 'merchant', desc: ['shopkeeper of Drossell\'s Components & Arcana'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'ENGAGED' },
         ...HANDED(2),
     ]);
-    assert.deepEqual(rules(y), [[2, 'engine_booked'], [3, 'engine_booked']]);
+    // Arch-P4 (adapted step numbers): the person's band is a position line of its own (line 2), so the handovers are lines 3/4
+    assert.deepEqual(rules(y), [[3, 'engine_booked'], [4, 'engine_booked']]);
     const s = g.state();
     assert.equal(s.entities[KEEPER].name, 'Drossell', 'named now, the same person');
     assert.deepEqual(Object.values(s.entities).filter((e) => e.kind === 'npc' && /drossell/i.test(e.name || '')).map((e) => e.id), [KEEPER]);

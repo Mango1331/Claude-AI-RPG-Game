@@ -7,9 +7,10 @@ import {gunzipSync} from 'node:zlib';
 import {loadProductContent} from '../helpers.js';
 import {emptyState, applyEvent} from '../../src/state.js';
 import {startCampaign} from '../../src/engine.js';
-import {applyWorld} from '../../src/v4/world.js';
+import {applyWorld} from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {playerTurnV4} from '../../src/v4/turn.js';
-import {parseExtraction} from '../../src/v4/extract.js';
+import {parseExtraction} from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import {asParsed} from './adapted/answer.js'; // ADAPTED MOCK (Arch-P3/4): an answer the test parsed itself is not converted again
 import {findQuote,priceEvidence} from '../../src/v4/finance_evidence.js';
 
 const fixture=JSON.parse(gunzipSync(fs.readFileSync(new URL('./claim_state252.json.gz',import.meta.url))));
@@ -105,7 +106,10 @@ test('rejected declarations retain their dependencies and audit at commit',()=>{
         {seq:3,type:'fact',s:'pc',p:'observation',o:'A faded red sign hangs here.'},
     ]}),content.deltaVocab,ids,{});
     assert.equal(p.valid,true);
-    const r=applyWorld(s,content,p.value,{invalid:p.rejected});
+    // Arch-P3/4 (§13.7.1, §13.7.3): the parser's own value went through the adapted applyWorld a second time (lines
+    // renumbered, the move refused as line 1) → it is handed over as parsed (asParsed, ADAPTED MOCK helper). No dependent
+    // cascade any more: the move is refused by its own custody rule (what lies here is his only by his own take)
+    const r=applyWorld(s,content,asParsed(p.value),{invalid:p.rejected});
     assert.equal(r.rejected.find(x=>x.seq===1)?.rule,'schema');
     assert.ok(r.rejected.find(x=>x.seq===2));
     assert.ok(r.events.some(e=>e.t==='fact.asserted'));
@@ -123,7 +127,11 @@ test('a malformed purchase receipt leaves that action open and preserves indepen
     assert.deepEqual(p.value.expected,{});
 });
 
-test('the reserved sighting can leave a booked stealth approach open, ordinary observation cannot request repair',()=>{
+// Arch-P3/4 (§13.4.3, §13.8): was 'the reserved sighting can leave a booked stealth approach open, ordinary observation cannot
+// request repair' (the approach step's standpoint answer, a stealth sighting without across asked one repair) → the approach
+// step, its answer and the observer check are removed: the same sighting asks no repair, stealthy or not, and a sighting
+// through the entrance (across) still takes the reserved encounter's body plan; population/life_stage are no line fields
+test('the reserved sighting at a stealthy or ordinary approach is read as it is and asks no repair; through the entrance it takes the reserved body plan',()=>{
     const s=campaign();
     s.scene.approaching='loc.test_threshold';
     const slot={role:'minion',ref:'threshold_minions',count:2,anchor:'goblin',entities:[]};
@@ -133,12 +141,15 @@ test('the reserved sighting can leave a booked stealth approach open, ordinary o
     const prose='Alaric leans around the jamb. Two lookouts wait on a crate. The tall one chews. The smaller one listens.';
     const sight={seq:1,type:'creature.new',ref:slot.ref,count:2,anchor:slot.anchor,species:'goblin',
         desc:['The tall one chews','The smaller one listens'],present:true,band:'SHORT',population:'independent',life_stage:'adult'};
-    const report=(delta)=>parseExtraction(JSON.stringify({expected:{1:{standpoint:'Alaric leans around the jamb'}},deltas:[delta]}),
-        content.deltaVocab,{places:Object.keys(s.places)},{1:'approach'},{sceneRequired:true,state:s,content,reply:prose,startScene:s.scene.at});
-    const incomplete=report(sight);
-    assert.deepEqual(incomplete.rejected,[]);
-    assert.equal(incomplete.issues.length,1);
-    assert.deepEqual(report({...sight,across:'Two lookouts wait on a crate'}).issues,[]);
+    const report=(delta)=>parseExtraction(JSON.stringify({expected:{},deltas:[delta]}),
+        content.deltaVocab,{places:Object.keys(s.places)},{},{sceneRequired:true,state:s,content,reply:prose,startScene:s.scene.at});
+    const seen=(r)=>r.value.deltas.find(d=>d.type==='creature.new');
+    const stealthy=report(sight);
+    assert.deepEqual([stealthy.rejected,stealthy.issues,stealthy.complete],[[],[],true]);
+    assert.deepEqual([seen(stealthy).ref,seen(stealthy).count,seen(stealthy).anchor],[slot.ref,2,'goblin']);
+    const across=report({...sight,anchor:undefined,across:'Two lookouts wait on a crate'});
+    assert.deepEqual(across.issues,[]);
+    assert.equal(seen(across).anchor,slot.anchor,'seen through the entrance: the reserved body plan');
     approach.stealth=false;
     assert.deepEqual(report(sight).issues,[]);
 });

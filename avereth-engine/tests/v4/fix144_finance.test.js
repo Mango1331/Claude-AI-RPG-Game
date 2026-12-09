@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog, openDecisionTexts } from '../../src/v4/catalog.js';
@@ -185,11 +185,13 @@ test('.144 S2: agreeing without the sum binds nothing; agreeing with the sum sai
 
 test('.144 S2 extractor contract delta-1.14: pricing is a total or unknown; an old unit price of one unit is its total, else unknown without a repair', async () => {
     const { parseExtraction, worldVocab } = await import('../../src/v4/extract.js');
-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); delta-1.20 (.281 Etappe 5: object.new qty >= 1); pricing unchanged; delta-1.21 (.282 K5: person.new distinct_from a list)');
+    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19', 'delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3', 'delta-2.0-exp-arch4'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); delta-1.20 (.281 Etappe 5: object.new qty >= 1); pricing unchanged; delta-1.21 (.282 K5: person.new distinct_from a list)');
     const s = PLATES.state;
     const ids = { places: Object.keys(s.places), quests: Object.keys(s.quests || {}), objects: Object.keys(s.objects || {}) };
     const bid = { ...clone(PLATES.raw.deltas.find((d) => d.type === 'bid')), lines: [{ object: ENC40, qty: 14 }], price_gold: 56, phase: 'firm', condition: null, said: '4 gold the plate', pricing: UNIT('4 gold') };
-    const p = parseExtraction(JSON.stringify({ scene: 'here', expected: {}, deltas: [bid] }), worldVocab(content.deltaVocab, s), ids, {}, { sceneRequired: true, startScene: s.scene.at, state: s, content, reply: '4 gold the plate, he says.' });
+    // Arch-P4: the bid is one JSON line of the answer (its fields unchanged)
+    const { seq, type, currency_quote, ...fields } = bid;
+    const p = parseExtraction(JSON.stringify({ type: 'bid', ...fields, pricing: { basis: 'unit', quote: '4 gold' } }), worldVocab(content.deltaVocab, s), ids, {}, { state: s });
     assert.equal(p.valid, true, (p.errors || []).join('; '));
     const d = p.value.deltas[0];
     assert.deepEqual(d.pricing, { basis: 'unknown' }, 'a rate for fourteen is no price');

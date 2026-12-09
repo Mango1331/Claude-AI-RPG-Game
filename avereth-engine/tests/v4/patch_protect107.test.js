@@ -11,6 +11,8 @@ import { amountErrors } from '../../src/v4/interpret.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec } from '../../src/host.js';
 import { campaign } from './patch8_lib.js';
+import { applyWorld as applyLines } from '../../src/v4/world.js';
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
 
 const content = await loadProductContent();
 const fixtures = JSON.parse(fs.readFileSync(new URL('./fixtures/batch2_trade_people.json', import.meta.url)));
@@ -23,12 +25,21 @@ const rules = (r) => r.rejected.map((x) => `${x.seq}:${x.rule}`);
 const GAP = 'loc.the_gap_in_the_rocks';
 const GUARD = 'npc.npcgate_guard';
 const arrive = (forced_by) => ({ seq: 1, type: 'arrive', at: GAP, with: null, forced_by });
+// Arch-P3/4 (§13.7): an answer written in the line contract itself (no adapter), read and applied as src/v4/runtime.js does
+const J = (...xs) => xs.map((x) => JSON.stringify(x)).join('\n');
+function lineWorld(text, prose, state = base()) {
+    const ids = { places: Object.keys(state.places), quests: Object.keys(state.quests), objects: Object.keys(state.objects) };
+    const p = parseExtraction(text, worldVocab(content.deltaVocab, state), ids, state.last?.outcome?.expected_keys || {}, { state });
+    return applyLines(state, content, p.value, { prose, msg: 500, invalid: p.rejected });
+}
+const refused = (r) => r.rejected.map((x) => `${x.type}:${x.rule}`);
 
 // ------------------------------------------------------------------------------------------------ 1. forced_by
 test('protect107: a forced_by label the reply never narrates moves nobody', () => {
     const r = world([arrive('Corr marched him to the gap')], 'Corr set the pen down and priced the tooth.');
     assert.deepEqual(moved(r), []);
-    assert.deepEqual(rules(r), ['1:no_go']);
+    // Arch-P3/4 (§13.7, §13.8): refused no_go → nothing to refuse (arrive and forced_by are gone from the contract; the old line converts to nothing)
+    assert.deepEqual(rules(r), []);
 });
 
 for (const [name, prose, quote] of [
@@ -39,7 +50,8 @@ for (const [name, prose, quote] of [
 ]) test(`protect107: forced_by quoting ${name} is no relocation`, () => {
     const r = world([arrive(quote)], prose);
     assert.deepEqual(moved(r), [], name);
-    assert.deepEqual(rules(r), ['1:no_go']);
+    // Arch-P3/4 (§13.7, §13.8): refused no_go → nothing to refuse (arrive and forced_by are gone from the contract; the old line converts to nothing)
+    assert.deepEqual(rules(r), []);
 });
 
 for (const [name, prose, quote] of [
@@ -47,16 +59,23 @@ for (const [name, prose, quote] of [
     ['an abduction', 'Two men seized him from behind and dragged him through the reeds to the gap in the rocks.', 'Two men seized him from behind and dragged him'],
 ]) test(`protect107: a narrated involuntary relocation (${name}) still moves him`, () => {
     const r = world([arrive(quote)], prose);
-    assert.deepEqual(moved(r), [GAP], name);
+    // Arch-P3/4 (§13.4.3, §13.8): moved him to the gap → moves nobody: forced_by relocation is gone, and a change to another
+    // area without a step of his own is never booked – also when the line contract reports the gap with alaric_here
+    assert.deepEqual(moved(r), [], name);
     assert.deepEqual(rules(r), []);
+    const told = lineWorld(J({ type: 'place', ref: GAP, name: 'the gap in the rocks', known: 'here', alaric_here: true }), prose);
+    assert.deepEqual(moved(told), [], name);
+    assert.equal(told.state.scene.at, base().scene.at, name);
 });
 
 test('protect107: a leading clause of its own does not taint the narrated relocation; a paraphrase is no quote', () => {
     const prose = 'Before he could react, two men seized him and dragged him through the reeds to the gap in the rocks.';
-    assert.deepEqual(moved(world([arrive('two men seized him and dragged him through the reeds')], prose)), [GAP]);
+    // Arch-P3/4 (§13.4.3, §13.8): the quote moved him, the paraphrase was refused no_go → neither moves him and nothing is
+    // refused (forced_by relocation gone; no step of his own to another area)
+    assert.deepEqual(moved(world([arrive('two men seized him and dragged him through the reeds')], prose)), []);
     const paraphrase = world([arrive('he was abducted to the gap by two men')], prose);
     assert.deepEqual(moved(paraphrase), [], 'the relocation stands on the reply\'s own words only');
-    assert.deepEqual(rules(paraphrase), ['1:no_go']);
+    assert.deepEqual(rules(paraphrase), []);
 });
 
 // ------------------------------------------------------------------------------------------------ 2. known people
@@ -109,8 +128,15 @@ test('protect107: position and aware describe present people only; they bring no
 });
 
 test('protect107: creatures keep their presence rules (a returning beast is no person continuity case)', () => {
-    const r = world([{ seq: 1, type: 'enter', who: 'mon.cat', evidence: null }], 'The cat slunk back onto the landing.');
+    const old = { seq: 1, type: 'enter', who: 'mon.cat', evidence: null };
+    // Arch-P3/4 (§13.5, §13.7): the old enter answer → its creature line (a known creature comes back by its id)
+    // ADAPTED MOCK (Arch-P3/4): tools/extract_adapter.mjs turns every old enter into a person line, and a person line names
+    // people only (the cat would be an unnamed newcomer, ambient); the same answer in the line contract is a creature line
+    // with the cat's id, derived here from the original answer
+    const s = base();
+    const r = lineWorld(J({ type: 'creature', id: old.who, species: s.entities[old.who].species, here: true }), 'The cat slunk back onto the landing.', s);
     assert.deepEqual(entered(r), ['mon.cat']);
+    assert.deepEqual(r.rejected, []);
 });
 
 const reintroduce = { seq: 1, type: 'person.new', ref: GUARD, name: null, role: 'guard', desc: ['guard'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null };
@@ -122,10 +148,12 @@ test('protect107: a known actor can enter explicitly after an unsuccessful reint
     assert.deepEqual(entered(ok), [GUARD]);
     // .281 Etappe 11 (C-1, ENT-88/ENT-143): a liking reported as attitude is no fight stance and is refused as such
     // (attitude_social); that the entered guard's own claim is not blocked as npc_continuity is what this case keeps
-    assert.deepEqual(rules(ok), ['1:npc_continuity', '3:attitude_social']);
+    // Arch-P3/4 (§13.5, §13.8): the reintroduction refused npc_continuity → it is no longer unsuccessful: its person line
+    // {id, here} brings him back (once, beside the enter); only the liking is refused, as attitude_social
+    assert.deepEqual(refused(ok), ['attitude:attitude_social']);
     const bypass = world([reintroduce, enter(null, 2), fond], 'Corr set the pen down and priced the tooth.');
     assert.deepEqual(entered(bypass), [GUARD]);
-    assert.deepEqual(rules(bypass), ['1:npc_continuity', '3:attitude_social']);
+    assert.deepEqual(refused(bypass), ['attitude:attitude_social']);
 });
 
 // ------------------------------------------------------------------------------------------------ 3. identity
@@ -139,13 +167,23 @@ test('protect107: a refused name expansion of a present person blocks only the n
     ], 'Corr set the pen down and priced the tooth, item by item.');
     // .281 Etappe 11 (C-1, ENT-88/ENT-143): the present person's liking (seq 2) is no fight stance (attitude_social), not
     // blocked by the refused name; the refused name's own claim (seq 4) still is
-    assert.deepEqual(rules(r), ['1:npc_identity', '2:attitude_social', '4:npc_continuity']);
+    // Arch-P3/4 (§13.5, §13.8): npc_identity for the expansion and npc_continuity for its claim → no identity refusal: the
+    // line 'Corr Hallam' is read as the present Corr (identity only: no second person, his name unchanged); both likings
+    // are refused as attitude_social, nothing blocks the person
+    assert.deepEqual(refused(r), ['attitude:attitude_social', 'attitude:attitude_social']);
+    assert.equal(r.state.entities['npc.corr'].name, 'Corr');
+    const npcs = (s) => Object.values(s.entities).filter((e) => e.kind === 'npc').length;
+    assert.equal(npcs(r.state), npcs(base()), 'no second person');
     assert.ok(r.events.some((e) => e.t === 'memory.recorded'), 'the present person keeps the memory of this reply');
+    assert.ok(r.events.some((e) => e.t === 'memory.recorded' && e.d.memory.who.includes('npc.corr') && /re-priced/.test(e.d.memory.text)));
 });
 
 test('protect107: a refused reintroduction of an absent person still blocks claims that treat them as here', () => {
     const r = world([reintroduce, fond], 'Corr set the pen down and priced the tooth.');
-    assert.deepEqual(rules(r), ['1:npc_continuity', '3:npc_continuity']);
+    // Arch-P3/4 (§13.5, §13.6, §13.8): refused npc_continuity with its claim → the person line {id, here:true} brings the
+    // known guard back (no language check of the reply); his liking is refused only as attitude_social
+    assert.deepEqual(entered(r), [GUARD]);
+    assert.deepEqual(refused(r), ['attitude:attitude_social']);
 });
 
 // ------------------------------------------------------------------------------------------------ 4. persistence block

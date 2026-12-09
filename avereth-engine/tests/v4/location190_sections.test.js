@@ -36,7 +36,9 @@ test('.190 B5 preview/commit: a GO into a part names the engine\'s next section;
     const answer = { expected: { 1: { arrived: true, at: room('Glittering mouth tunnel'), with: null } }, deltas: [slotDelta(a.slot)] };
     await g.reply('He goes into a glittering mouth tunnel; beetles click.', answer);
     const made = g.state().places[`${GROTTO}.l1_s1`];
-    assert.deepEqual([made.name, made.level, made.section, made.by, g.state().scene.at], ['Glittering mouth tunnel', 1, 1, 'dungeon', made.id]);
+    // Arch-P3/4 (§13.4.1, §13.1 S, §13.8): the arrive that named the section is gone: old: named by the story ("Glittering
+    // mouth tunnel") → new: the engine's default arrival makes it under the engine's name; the story's name is scene (S)
+    assert.deepEqual([made.name, made.level, made.section, made.by, g.state().scene.at], ['part 1 of level 1', 1, 1, 'dungeon', made.id]);
     const once = JSON.stringify(g.state().places);
     // the swipe: the same reply regenerated makes the same section, once
     g.chat.pop();
@@ -96,7 +98,8 @@ test('.190 B5 Mossback: two levels; the way down is at the end of level 1 (unsea
     await delve(g, 'Lower burrows', { root: WARRENS, text: '*I go down*', words: 'down' });
     const lower = g.state().scene.at;
     assert.equal(lower, `${WARRENS}.l2_s1`);
-    assert.equal(g.state().places[lower].name, 'Lower burrows');
+    // Arch-P3/4 (§13.4.1, §13.1 S): old: named by the story's arrive ("Lower burrows") → new: the engine's name of the section
+    assert.equal(g.state().places[lower].name, 'part 1 of level 2');
     await fightAll(g);
     // back up: the last part of level 1, by the way down it was made by
     assert.deepEqual(sectionStep(g.state(), 'back up'), { to: `${WARRENS}.l1_s${length}` });
@@ -114,6 +117,10 @@ test('.190 B5 reset and revisit: after the Dungeon renews, the same sections; it
     await delve(g, 'First burial gallery');
     await fightAll(g);
     const first = g.state().scene.at;
+    // Arch-P3/4 (§13.4.1, §13.1 S): old: named once by the story's arrive ("First burial gallery") → new: named once by the
+    // engine at its default arrival; the revisit keeps that name
+    const firstName = g.state().places[first].name;
+    assert.equal(firstName, 'part 1 of level 1');
     const slain = living(g).run.floors[1].slots[0].entities;
     await walk(g, CATA, { text: '*I go back out*', prose: 'The chapel.' });
     await walk(g, 'loc.alderwatch', { text: '*I go back to Alderwatch*', prose: 'Alderwatch.' });
@@ -128,7 +135,7 @@ test('.190 B5 reset and revisit: after the Dungeon renews, the same sections; it
     await g.reply('Back in the first burial gallery.', { expected: { 1: { arrived: true, at: room('The first burial gallery again'), with: null } }, deltas: sl ? [slotDelta(sl)] : [] });
     const s = g.state();
     assert.equal(s.scene.at, first, 'the same section, by its id');
-    assert.equal(s.places[first].name, 'First burial gallery', 'named once, never renamed');
+    assert.equal(s.places[first].name, firstName, 'named once, never renamed');
     assert.equal(placesNamed(g, 'The first burial gallery again').length, 0);
     for (const id of slain) assert.equal(s.entities[id].status, 'dead', 'the slain of the old cycle stay dead');
 });

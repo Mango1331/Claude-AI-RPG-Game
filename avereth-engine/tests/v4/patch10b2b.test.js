@@ -5,7 +5,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { contractReady, completeContract, parseBoard } from '../../src/v4/guild.js';
 import { transferCargo } from '../../src/v4/delivery.js';
 
@@ -222,9 +222,9 @@ test('F60-6 separate sheet GIVE steps in one message retain distinct materialise
     assert.equal(new Set(receipts(s).map(r => r.origin)).size, 2);
 });
 
-function marenReport(mode) {
+function marenReport(mode, commands = null) {
     const f = original.find(x => x.i === 111), s = structuredClone(f.state), report = structuredClone(f.report);
-    const { out } = run(s, f.commands, 111);
+    const { out, events: cmd } = run(s, commands || f.commands, 111);
     s.last = { ...s.last, input: f.input, rejected: [], outcome: { ...out, c: true } };
     const arrival = { seq: -1, type: 'arrive', at: 'loc.alderwatch.guild_hall', with: null, forced_by: null };
     if (mode === 'present') report.deltas.unshift(arrival, { seq: 0, type: 'enter', who: 'npc.npcguild_clerk_alderwatch', band: 'ENGAGED' });
@@ -233,18 +233,30 @@ function marenReport(mode) {
         const id = 'npc.wrong'; s.entities[id] = { id, kind: 'npc', name: 'Other Clerk', descriptors: ['clerk'], status: 'alive' };
         report.deltas = [arrival, { seq: 0, type: 'enter', who: id, band: 'ENGAGED' }, { seq: 1, type: 'object.move', object: f.commands[1].object, to: id, qty: null }];
     }
-    return { f, ...applyWorld(s, content, report, { msg: 112, prose: mode === 'refused' ? 'Maren refuses the book.' : f.reply }) };
+    return { f, out, cmd, ...applyWorld(s, content, report, { msg: 112, prose: mode === 'refused' ? 'Maren refuses the book.' : f.reply }) };
 }
 test('F60-7 exact E111/E112 preserves PC custody without an extracted presence; no NPC is spawned', () => {
     const r = marenReport('original');
     assert.equal(r.state.objects[r.f.commands[1].object].holder.entity, 'pc');
     assert.ok(!r.state.scene.present.includes('npc.npcguild_clerk_alderwatch'));
 });
+// Arch-P3/4 (§13.4.2, §13.6): the give after the GO waited for the reply's arrival and Maren's presence and was completed by
+// the world (one object.moved, one cmd.completed) → coupled travel: the arrival at the hall and the give there are booked at
+// command time, Maren (whose place is the hall) meets him there; still exactly one handover, to Maren. The recorded planner
+// command named her {new: "Maren"}; the planner contract now keeps the id of one known by name who is not present
 test('F60-7 original Maren identity plus real presence completes exactly one handover', () => {
-    const r = marenReport('present');
-    assert.equal(r.state.objects[r.f.commands[1].object].holder.entity, 'npc.npcguild_clerk_alderwatch');
-    assert.equal(r.events.filter(e => e.t === 'object.moved' && e.d.id === r.f.commands[1].object).length, 1);
-    assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.seq === 2).length, 1);
+    const f = original.find(x => x.i === 111);
+    // ADAPTED MOCK (Arch-P3/4): the recorded give to {new: "Maren"} with the known id and the unlisted reading the planner
+    // contract asks for (UNLISTED_RULE: one known by name who is not PRESENT may keep the id he names)
+    const commands = structuredClone(f.commands);
+    Object.assign(commands[1], { to: 'npc.npcguild_clerk_alderwatch', unlisted: { kind: 'person', name: 'Maren', here: false } });
+    const r = marenReport('present', commands);
+    const book = r.f.commands[1].object;
+    assert.deepEqual(r.out.resolutions.map(x => [x.seq, x.type, x.status]), [[1, 'go', 'authorized'], [2, 'give', 'resolved']]);
+    assert.deepEqual(r.cmd.filter(e => e.t === 'object.moved' && e.d.id === book).map(e => e.d.to), [{ entity: 'npc.npcguild_clerk_alderwatch' }], 'one handover, at command time');
+    assert.equal(r.state.objects[book].holder.entity, 'npc.npcguild_clerk_alderwatch');
+    assert.ok(r.events.filter(e => e.t === 'object.moved' && e.d.id === book).every(e => e.d.to?.entity === 'npc.npcguild_clerk_alderwatch'), 'the reply moves it nowhere else');
+    assert.equal([...r.cmd, ...r.events].filter(e => e.t === 'cmd.completed' && e.d.seq === 2).length, 0, 'nothing left to complete');
 });
 test('F60-7 a refusal or another clerk never completes Maren handover', () => {
     for (const mode of ['refused', 'wrong']) {

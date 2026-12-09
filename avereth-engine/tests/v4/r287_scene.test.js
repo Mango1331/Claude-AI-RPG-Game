@@ -73,7 +73,9 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
     for (const scene of ['loc.mossback_warrens', 'loc.ashbridge.guild_hall', 'loc.ashbridge']) {
         const t = await playM24(m24((d) => ({ ...d, scene })));
         const o = await observe(t.chat, t.x);
-        assert.ok(rejected(o).includes('creature.new:scene_context'), `${scene}: ${rejected(o).join(', ')}`);
+        // Arch-P3/4 (§13.7, §13.8): refused scene_context → a line has no scene of its own any more (the converted line
+        // drops it) and nothing is refused for it; the story's serpent is still no second one in his scene
+        assert.ok(!rejected(o).some((r) => /scene_context/.test(r)), `${scene}: ${rejected(o).join(', ')}`);
         assert.ok(!told(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id)), scene);
     }
     // a sighting (present false) is no presence by itself; an awareness told at his scene brings it in at the open verge
@@ -100,8 +102,10 @@ test('B1 protection (GPT-U26-05): after a refused arrival the parent named expli
     const away = { type: 'arrive', at: 'loc.mossback_warrens', evidence: 'Alaric walked on along the bank', open: true, forced_by: null, with: null, realizes: null, step: null };
     const t = await playM24(m24((d) => ({ ...d, scene: VERGE }), [away]));
     const o = await observe(t.chat, t.x);
-    assert.ok(rejected(o).some((r) => r.startsWith('arrive:')), rejected(o).join(', '));
-    assert.ok(rejected(o).includes('creature.new:scene_context'), rejected(o).join(', '));
+    // Arch-P3/4 (§13.4.3, §13.7.2, §13.8): the arrive refused and the creature refused scene_context → arrive is no line
+    // (an arrive at a known place converts to nothing) and a line has no scene: nothing refused for either; with no way of
+    // his he stays at the culvert
+    assert.ok(!rejected(o).some((r) => r.startsWith('arrive:') || /scene_context/.test(r)), rejected(o).join(', '));
     assert.equal(o.state.scene.at, CULVERT);
     assertAK1(o);
 });
@@ -129,7 +133,9 @@ test('B2 as played (U26 M18): the reach to the sign at his own verge needs no ar
     const o = await observe(t.chat, t.x);
     assert.deepEqual(created(o), []);
     assert.equal(o.state.scene.at, VERGE);
-    assert.equal(typeof o.state.scene.focus, 'string');
+    // Arch-P3/4 (§13.4.3, §13.8): the reach set his focus (scene.focus a string) → a step within his place books nothing,
+    // no focus (local micro steps removed)
+    assert.equal(o.state.scene.focus, undefined);
     assert.deepEqual(targets(o.state), ['Ditch Serpent A@SHORT']);
     assert.deepEqual(o.state.scene.present.filter((id) => !before.scene.present.includes(id)).map((id) => o.state.entities[id].kind), ['creature']);
     assertAK1(o);
@@ -144,15 +150,21 @@ test('B2 protections: a sign at a place below him and a real GO without an arriv
     const set = events.find((e) => e.t === 'thread.set').d.thread;
     set.at = set.recall_at = `${VERGE}.reed_hollow`;
     const a = await playTurn(below, F.chat[17], F.chat[18], { plan: [{ purpose: 'plan', content: answer(23) }], extract: [EXTRACT(answer(25)), EXTRACT(answer(25))] });
-    const step = rec(a.chat[a.u]).events.find((e) => e.t === 'outcome.recorded').d.outcome.auth.local[0];
-    assert.equal(step.mark, 'thread.t8.1');
-    assert.deepEqual(a.asked.extract, ['extract', 'extract_repair']);
+    // Arch-P3/4 (§13.4.3, §13.7.4, §13.8): a local step marked at the sign (auth.local[0].mark) and a repair round for its
+    // arrive → the step is within his place: resolved, nothing booked, one extractor call (no repair round); he stays on
+    // the verge, never at the hollow
+    const outcome = rec(a.chat[a.u]).events.find((e) => e.t === 'outcome.recorded').d.outcome;
+    assert.deepEqual(outcome.resolutions.map((x) => [x.type, x.status, x.reason]), [['go', 'resolved', 'within the place']]);
+    assert.deepEqual(a.asked.extract, ['extract']);
+    assert.equal(foldChat(a.chat).state.scene.at, VERGE);
     // a GO to the town with arrived:true and no arrive: repaired, never booked from expected
     const b = await playTurn(F.chat.slice(0, 17), F.chat[17], F.chat[18], {
         plan: [PLAN([{ seq: 1, type: 'go', to: 'loc.ashbridge.guild_hall', quote: 'i continue walking along the road looking for the serpents' }])],
         extract: [EXTRACT(answer(25)), EXTRACT(answer(25))] });
-    assert.deepEqual(b.asked.extract, ['extract', 'extract_repair']);
-    assert.notEqual(foldChat(b.chat).state.scene.at, 'loc.ashbridge.guild_hall');
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.7.4): a repair round, never booked → the GO to a known place of his settlement
+    // arrives by default, one extractor call
+    assert.deepEqual(b.asked.extract, ['extract']);
+    assert.equal(foldChat(b.chat).state.scene.at, 'loc.ashbridge.guild_hall');
 });
 
 test('B3 (V1): the extractor hears "Search began at" only for a search begun at another place (until d847e975)', async () => {

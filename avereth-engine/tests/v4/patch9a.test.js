@@ -534,11 +534,14 @@ test('9A.1 A: an established bandit (the role word, a later occupation fact) fig
     assert.equal(b.e.template, 'commoner', 'his creation is not rewritten');
     assert.deepEqual([b.sh.class, b.sh.training, starters(b.sh).length, b.sh.template], ['rogue', 'trained', 2, 'bandit']);
     // the extractor is told what a role and a held weapon are
-    const rules = content.deltaVocab.rules.join('\n');
-    assert.match(rules, /role is a short plain word for what the person is in the world .* are bandit even when it never says the word/);
-    assert.match(rules, /a hidden camp, a weapon, hostility or Alaric's own attack alone make no one a bandit or a trained fighter/);
-    assert.match(rules, /armed is the weapon the person holds ready .* being worked on \(whetted, mended, cleaned\) is not armed/);
-    assert.deepEqual(content.deltaVocab.deltas.find((d) => d.type === 'person.new').fields.armed, { type: 'string', nullable: true });
+    // Arch-P3/4 (§13.7.1, §13.7.2): old: three "For person.new, …" rules (robbery makes a bandit; a camp, a weapon or
+    // hostility alone make no one a bandit; a weapon being whetted is not armed) and person.new.fields.armed → new: the
+    // person line (replaces person.new) carries role and armed, its summary says what they are (delta-2.0-exp-arch4)
+    const person = content.deltaVocab.deltas.find((d) => d.type === 'person');
+    assert.match(person.summary, /role a short plain word \(innkeeper, guard, bandit, farmer\)/);
+    assert.match(person.summary, /armed: the weapon they hold ready/);
+    assert.deepEqual(person.fields.armed, { type: 'string', nullable: true });
+    assert.equal(content.deltaVocab.deltas.find((d) => d.type === 'person.new'), undefined);
 });
 
 test('9A.1 B: an established guard and a fighting mage are a trained Warrior and a trained Mage; the guard keeps the spear he holds', async () => {

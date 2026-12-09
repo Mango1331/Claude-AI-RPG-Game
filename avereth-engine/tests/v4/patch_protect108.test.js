@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const fixtures = JSON.parse(fs.readFileSync(new URL('./fixtures/batch2_trade_people.json', import.meta.url)));
@@ -16,14 +16,20 @@ const moved = (r) => r.events.filter((e) => e.t === 'scene.moved').map((e) => e.
 const GAP = 'loc.the_gap_in_the_rocks';
 const FERRY = 'loc.corlin.the_ferrymans';
 const arrive = (forced_by, at = GAP) => ({ seq: 1, type: 'arrive', at, with: null, forced_by });
+// Arch-P3/4 (§13.4.3, §13.8): arrive.forced_by relocation and its language evidence check (narration_evidence
+// forcedRelocation) are removed; the recorded arrive at a known place converts to no line (tools/extract_adapter.mjs). A
+// move of Alaric the story tells without a step of his own is never booked, whatever the sentence says.
+// old (stays): no move, the arrive refused (no_go) → new: no move, nothing to refuse (no arrive line)
 const stays = (prose, quote, why, at = GAP) => test(`protect108: no relocation — ${why}`, () => {
     const r = world([arrive(quote, at)], prose);
     assert.deepEqual(moved(r), [], why);
-    assert.deepEqual(r.rejected.map((x) => x.rule), ['no_go']);
+    assert.deepEqual(r.rejected.map((x) => x.rule), []);
 });
-const goes = (prose, quote, why, at = GAP) => test(`protect108: relocation stands — ${why}`, () => {
+// old (goes): 'protect108: relocation stands — …' booked the forced move → new (renamed): the same story move is not
+// booked, nothing refused
+const goes = (prose, quote, why, at = GAP) => test(`protect108: a story relocation without his own step is not booked — ${why}`, () => {
     const r = world([arrive(quote, at)], prose);
-    assert.deepEqual(moved(r), [at], why);
+    assert.deepEqual(moved(r), [], why);
     assert.deepEqual(r.rejected, []);
 });
 

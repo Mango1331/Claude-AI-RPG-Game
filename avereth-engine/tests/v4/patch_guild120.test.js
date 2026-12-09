@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { fold, applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { guildDestination, hallOfSettlement, today } from '../../src/v4/domain.js';
 import { acceptContract, parseBoard, boardRequest, goalText, defeatTally, contractReady, COUNT_BOARD_PROFILE } from '../../src/v4/guild.js';
@@ -41,7 +41,9 @@ test('120 original T141 completed Viper handover pays 40 once at the established
     assert.equal(contractReady(r.planned, content, r.planned.quests[VIPER], { c: true }).ok, true);
     assert.equal(r.state.scene.at, HALL); assert.equal(r.state.quests[VIPER].status, 'completed');
     assert.equal(r.state.entities.pc.sheet.gold, 749);
-    assert.equal(r.events.filter(e => e.t === 'transaction.completed' && e.d.quest === VIPER).length, 1);
+    // Arch-P3/4 (§13.4.2): payout booked once in the reply's events → booked once with the coupled GO before the story (command events), never again by the reply
+    assert.equal([...r.commandEvents, ...r.events].filter(e => e.t === 'transaction.completed' && e.d.quest === VIPER).length, 1);
+    assert.equal(r.commandEvents.filter(e => e.t === 'transaction.completed' && e.d.quest === VIPER).length, 1);
     assert.deepEqual(validateState(r.state, content), []);
     assert.deepEqual(fold(JSON.parse(JSON.stringify(r.events)), r.planned), r.state);
     const repeat = plan(r.state, [{ seq: 1, type: 'quest.turn_in', quest: VIPER, quote: 'I turn in the viper contract.' }]);
@@ -74,7 +76,12 @@ test('120 a false arrival and no functional hall never pay', () => {
         for (const v of Object.values(a.expected)) if ('arrived' in v) v.arrived = false;
         a.deltas = a.deltas.filter(d => !['arrive', 'guild.branch', 'enter', 'person.new'].includes(d.type));
     });
-    assert.equal(r.state.entities.pc.sheet.gold, 709); assert.equal(r.state.quests[VIPER].status, 'active');
+    // Arch-P3/4 (§13.4.2): a told non-arrival undoes the payout (709, active) → the GO with the turn-in is coupled travel: the
+    // arrival at the established hall and the payout were booked before the story and stay (exactly once); the reply's
+    // contradiction is a visible COUPLED TRAVEL notice with swipe, never a second or a lost payout
+    assert.equal(r.state.entities.pc.sheet.gold, 749); assert.equal(r.state.quests[VIPER].status, 'completed');
+    assert.equal([...r.commandEvents, ...r.events].filter(e => e.t === 'transaction.completed' && e.d.quest === VIPER).length, 1);
+    assert.ok(r.system.some(x => /COUPLED TRAVEL/.test(x)), JSON.stringify(r.system));
 });
 test('120 ambiguous equally named premises in different settlements are not arbitrarily selected', () => {
     const s = structuredClone(bases.turnin), other = 'loc.other_village';
@@ -106,12 +113,15 @@ test('120 two acceptances in one input reserve the target for only the first', (
 });
 test('120 conditional acceptance checks the active hunt again after actual Guild arrival', () => {
     const s = structuredClone(bases.accept); s.scene.at = 'loc.glassmere'; s.scene.present = ['pc'];
-    plan(s, [{ seq: 1, type: 'go', to: 'loc.glassmere.guild_hall', quote: 'I go to the Guild hall.' },
+    const p = plan(s, [{ seq: 1, type: 'go', to: 'loc.glassmere.guild_hall', quote: 'I go to the Guild hall.' },
         { seq: 2, type: 'quest.accept', quest: B, quote: 'I accept the Strider contract.' }]);
     const r = applyWorld(s, content, { scene: 'loc.glassmere.guild_hall', expected: { 1: { arrived: true, at: 'loc.glassmere.guild_hall', with: null } },
         deltas: [{ seq: 1, type: 'arrive', at: 'loc.glassmere.guild_hall', with: null, forced_by: null }] }, { prose: 'Alaric entered the Guild hall.' });
     assert.equal(r.state.quests[B].status, 'listed');
-    assert.ok(r.events.some(e => e.t === 'cmd.completed' && e.d.seq === 2 && !e.d.ok));
+    // Arch-P3/4 (§13.4.2): conditional acceptance refused by the desk after the reply's arrival (cmd.completed !ok) → coupled
+    // travel: the arrival is booked first, then the acceptance checks the active hunt at the hall and is refused before the story
+    assert.ok(p.events.some(e => e.t === 'cmd.resolved' && e.d.seq === 2 && e.d.status === 'refused' && /active hunt/.test(e.d.reason)), JSON.stringify(p.events.map(e => e.d)));
+    assert.ok(![...p.events, ...r.events].some(e => e.t === 'quest.status' && e.d.id === B));
     assert.deepEqual(fold(JSON.parse(JSON.stringify(r.events)), s), r.state);
 });
 test('120 original next-day Board response refuses the active Strider duplicate', () => {
@@ -178,7 +188,9 @@ test('120 original T141 through Planner, Runtime, extraction, Reload and Swipe p
     assert.equal(saved.state.quests[VIPER].status, 'completed'); assert.deepEqual(validateState(saved.state, content), []);
     await runExtraction(chat, 2, content, llm); assert.equal(calls.filter(x => x === 'extract').length, 1);
     reload[2].mes = 'Alaric has not arrived at the Guild hall yet.';
-    assert.equal(foldChat(reload).state.entities.pc.sheet.gold, 709);
+    // Arch-P3/4 (§13.4.2): a reply without the arrival takes the payout back (709) → the coupled GO and turn-in were booked
+    // before the story; a retold reply keeps that one payout (749), the contradiction is a notice, not a lost booking
+    assert.equal(foldChat(reload).state.entities.pc.sheet.gold, 749);
     reload[2].mes = c.prose; assert.equal(foldChat(reload).state.entities.pc.sheet.gold, 749);
 });
 for (const status of ['completed', 'abandoned']) test('120 a ' + status + ' hunt allows fresh work, without reusing its old kills', () => {

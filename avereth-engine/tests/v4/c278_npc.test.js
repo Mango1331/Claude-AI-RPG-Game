@@ -18,7 +18,7 @@ import { applyEvent } from '../../src/state.js';
 import { turnContext } from '../../src/engine.js';
 import { runCommands } from '../../src/commands.js';
 import { threadEvents } from '../../src/threads.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { completeContract } from '../../src/v4/guild.js';
 import { reportToEvents } from '../../src/delta.js';
 import * as K from '../../src/knowledge.js';

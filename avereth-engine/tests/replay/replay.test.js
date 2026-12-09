@@ -84,7 +84,8 @@ test('A1: only the named diagnostic fields are ignored; every other difference i
     coin.events[1].d.ms = 4; // not a named diagnostic field of this event type
     assert.deepEqual(firstDifference({ ...a, events: a.events.map(normalizeEvent) }, { ...coin, events: coin.events.map(normalizeEvent) }), { event: 1, baseline: 'coin.changed', now: 'coin.changed' });
     assert.deepEqual(firstDifference(a, { ...a, corrections: [] }), { field: 'corrections' });
-    assert.deepEqual(firstDifference(a, { ...a, continuation: { kind: 'world_not_applied' } }), { field: 'continuation' });
+    // Arch-Paket 4 (§13.8): world_not_applied is gone; the continuation field is still compared (planner_not_executed)
+    assert.deepEqual(firstDifference(a, { ...a, continuation: { kind: 'planner_not_executed' } }), { field: 'continuation' });
     assert.deepEqual(firstDifference(a, { ...a, events: [...a.events, { t: 'xp.changed', d: {} }] }), { event: 2, baseline: null, now: 'xp.changed' });
 });
 

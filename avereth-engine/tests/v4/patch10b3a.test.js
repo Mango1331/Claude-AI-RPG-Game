@@ -2,7 +2,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { combatTruth } from '../../src/v4/combat_truth.js';
 import { turnBlock, foldChat, rec } from '../../src/host.js';
 import { extractionRequest } from '../../src/v4/runtime.js';
@@ -60,7 +60,12 @@ function combatState(records = [bolt(1)]) {
     return s;
 }
 test('3A: false cast count is removed clause by clause from lasting memory', () => {
-    const r = world(combatState(), '', [{ seq: 1, type: 'memory', text: 'Alaric cast three Arcane Bolts in this fight. Rask wore a red cloak.', about: ['pc', 'npc.rask'], weight: 1 }]);
+    const memory = { seq: 1, type: 'memory', text: 'Alaric cast three Arcane Bolts in this fight. Rask wore a red cloak.', about: ['pc', 'npc.rask'], weight: 1 };
+    // ADAPTED MOCK (Arch-P3/4): the answer now passes the one parser; a memory line names who and imp (6–10) – about/weight are
+    // no fields of it (the line was dropped) – derived from the original: who = about, imp = the contract's minimum
+    const { about, weight: _weight, ...line } = memory;
+    // Arch-P3/4 (§13.7.1): input only (D), assertions unchanged
+    const r = world(combatState(), '', [{ ...line, who: about, imp: 6 }]);
     const text = JSON.stringify(r.state.memories);
     assert.doesNotMatch(text, /three Arcane Bolts/);
     assert.match(text, /red cloak/);
@@ -141,7 +146,10 @@ test('3A: ambiguous/unseen/incompatible new foes cannot spend arbitrary slots; n
     for (const sl of s.dungeons[CATA].run.floors[1].slots) { sl.anchor = 'skeleton'; sl.count = 1; }
     assert.equal(slotForNew(s, content, creative, s.scene.at), null, 'three compatible slots, no unique assignment');
     assert.equal(slotForNew(s, content, { ...creative, present: false }, s.scene.at), null);
-    const r = world(s, 'Something huge waits here; its keys are the only way down.', [{ ...creative, anchor: 'dragon', species: 'dragon' }]);
+    const dragon = { ...creative, anchor: 'dragon', species: 'dragon' };
+    // ADAPTED MOCK (Arch-P3/4): anchor "dragon" is no anchor of the line contract (the creature line was dropped by the parser);
+    // the incompatible foe as the contract writes it: no anchor. Arch-P3/4 (§13.7.1): input only (D), assertions unchanged
+    const r = world(s, 'Something huge waits here; its keys are the only way down.', [{ ...dragon, anchor: null }]);
     assert.ok(r.rejected.some((a) => a.rule === 'dungeon_foe'));
     assert.ok(r.corrections.some((a) => /key|gate/i.test(a)));
 });
@@ -193,7 +201,10 @@ test('3A: three bone heaps cannot erase a skeleton the engine still has alive', 
         s.entities[id] = { id, kind: 'creature', anchor: 'skeleton', species: 'skeleton', status: i === 2 ? 'alive' : 'dead', location: s.scene.location, at: s.scene.at };
         s.scene.present.push(id);
     }
-    const r = world(s, '', [{ seq: 1, type: 'memory', text: 'Three heaps of bone lay on the floor. The gallery smelled of dust.', who: ['pc'], imp: 5 }]);
+    const memory = { seq: 1, type: 'memory', text: 'Three heaps of bone lay on the floor. The gallery smelled of dust.', who: ['pc'], imp: 5 };
+    // ADAPTED MOCK (Arch-P3/4): imp 5 is below the memory line's minimum 6 (the line was dropped by the parser) → imp 6.
+    // Arch-P3/4 (§13.7.1): input only (D), assertions unchanged
+    const r = world(s, '', [{ ...memory, imp: 6 }]);
     assert.doesNotMatch(JSON.stringify(r.state.memories), /Three heaps/);
     assert.match(JSON.stringify(r.state.memories), /dust/);
     s.last.outcome = { kind: 'v4', actions: [], auth: { c: true } };
@@ -219,11 +230,14 @@ test('3A: the same false combat count is excluded from facts and objective threa
 });
 test('3A: rejected foe cannot leave a mandatory phantom key in memory; atmosphere and rumor stay', async () => {
     const g = await dungeon(); const s = g.state(); s.dungeons[CATA].ahead = null;
-    const r = world(s, 'A dragon guards the stair with the only key.', [
+    const answer = [
         { ...creative, species: 'dragon', anchor: 'dragon', ref: 'cr.dragon' },
         { seq: 2, type: 'memory', text: 'A dragon guards the stair with the required key. Cold air moves through the gallery.', who: ['pc'], imp: 5 },
         { seq: 3, type: 'thread', id: null, kind: 'rumor', text: 'Travelers claim a dragon guards the stair.', status: 'open', resolution: null },
-    ]);
+    ];
+    // ADAPTED MOCK (Arch-P3/4): anchor "dragon" → null and memory imp 5 → 6 (both lines were dropped by the parser as outside
+    // the line contract). Arch-P3/4 (§13.7.1): input only (D), assertions unchanged
+    const r = world(s, 'A dragon guards the stair with the only key.', answer.map((d) => (d.type === 'memory' ? { ...d, imp: 6 } : d.anchor === 'dragon' ? { ...d, anchor: null } : d)));
     assert.doesNotMatch(JSON.stringify(r.state.memories), /required key/);
     assert.match(JSON.stringify(r.state.memories), /Cold air/);
     assert.match(JSON.stringify(r.state.threads), /Travelers claim/);

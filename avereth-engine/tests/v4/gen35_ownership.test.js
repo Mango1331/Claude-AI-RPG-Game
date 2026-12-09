@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {
     STATE_KINDS, DELTA_WRITES, AUDIT_EVENTS, eventKind, ownershipViolation, ownedClause, stripOwned, engineOwned, stateRegions, effectViolation,
 } from '../../src/v4/ownership.js';
@@ -48,8 +48,16 @@ const world = (s, deltas) => applyWorld(after(s), content, { expected: {}, delta
 const rules = (r) => r.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
 
 // ------------------------------------------------------------------------------------------------ the table
+// Arch-P3/4 (§13.7.1, §13.7.2): the vocabulary names line types; a line becomes the World's steps (extract.js, world.js
+// personSteps), and the table declares the writes of each step (the same map as tests/v4/coverage.test.js)
+const LINE_STEPS = {
+    person: ['person.new', 'person.named', 'enter', 'leave', 'person'], gone: ['leave'], creature: ['creature.new'],
+    object: ['object.new', 'object.mark'], object_moved: ['object.move'], place: ['place.reported', 'guild.branch'],
+};
 test('every delta type of the vocabulary declares what it may write; a gate only ever opens an engine-owned kind', () => {
-    const types = content.deltaVocab.deltas.map((d) => d.type).sort();
+    // Arch-P3/4 (§13.7.2): old: the table's keys are the vocabulary's delta types → new: the table's keys are the World steps
+    // the vocabulary's line types become
+    const types = [...new Set(content.deltaVocab.deltas.flatMap((d) => LINE_STEPS[d.type] || [d.type]))].sort();
     assert.deepEqual(Object.keys(DELTA_WRITES).sort(), types, 'the table and the extractor vocabulary name the same delta types');
     for (const [type, w] of Object.entries(DELTA_WRITES)) {
         for (const k of w.writes || []) {
@@ -108,8 +116,12 @@ test('every region an event changes is checked, not only its primary kind: an ar
     assert.ok(changed.includes('pc.location'), changed.join(','));
     assert.equal(eventKind({ t: 'scene.moved', d: {} }), 'pc.location', 'its primary kind alone');
     // declared for an arrival; any other delta that moved him would be named, whichever region it is
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): the arrive delta is gone: old: an arrive step may move him → new: his arrival is
+    // the engine's own step (the default arrival, and the move a place line with alaric_here asks for is booked as one);
+    // a line's own step that moved him, the place line's included, is named
     const ev = { t: 'scene.moved', d: {} };
-    assert.equal(effectViolation({ kind: 'delta', type: 'arrive', granted: new Set() }, ev, before, after), null);
+    assert.equal(effectViolation({ kind: 'engine' }, ev, before, after), null);
+    assert.match(effectViolation({ kind: 'delta', type: 'place.reported', granted: new Set() }, ev, before, after), /place\.reported changed pc\.location \(scene\.moved\)/);
     assert.match(effectViolation({ kind: 'delta', type: 'person.named', granted: new Set() }, ev, before, after), /person\.named changed pc\.location \(scene\.moved\)/);
     // a thing he holds: what and how many is his inventory; a mark on it is the world's note
     const held = structuredClone(base);

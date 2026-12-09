@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { envelopeLines, envelopeBlock, reactionEnvelope, mayOpenFight } from '../../src/v4/envelope.js';
 import { opensViolence } from '../../src/policy.js';
 import { npcDecide } from '../../src/combat.js';

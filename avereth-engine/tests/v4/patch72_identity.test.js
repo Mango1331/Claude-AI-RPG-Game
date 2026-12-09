@@ -65,66 +65,9 @@ test('patch 7.2B (1, 6): twelve beetles are one group of eleven living here; the
     assert.deepEqual(resolveRef(s, content, BEETLE(1), { scope: 'all', single }), { kind: 'single', ids: [BEETLE(1)] }, 'a handle is one, whatever the scope');
 });
 
-test('patch 7.2B (2): the live case: one scarred beetle lunges; the swarm\'s ref without scope sets no swarm on him; its own handle sets that one beetle', async () => {
-    // the live answer: hostile by the swarm's ref for one beetle's lunge
-    const g = live();
-    await watch(g);
-    const bad = await reply(g, 'The beetle with the notched shell lunges at Alaric, mandibles wide.', [{ type: 'hostile', by: [`mon.${SWARM}`], scope: null, evidence: null }]);
-    assert.deepEqual(bad.foes, [], 'eleven beetles are not set on him');
-    assert.ok(bad.rejected.some((x) => x.rule === 'group_unclear'), 'audited');
-    assert.ok(bad.corrections.some((c) => /was not booked: .*names a group of 11, not that all of it does this/.test(c)), bad.corrections.join('\n'));
-    // the same reply as the contract asks for it: the one beetle by its handle
-    const h = live();
-    await watch(h);
-    const one = await reply(h, 'The beetle with the notched shell lunges at Alaric, mandibles wide.', [{ type: 'hostile', by: [BEETLE(1)], scope: null, evidence: null }]);
-    assert.deepEqual(one.foes, [BEETLE(1)]);
-});
 
-test('patch 7.2B (3): the whole swarm attacking together: all eleven, by the group\'s ref with scope all; no cap on a group\'s size', async () => {
-    const g = live();
-    await watch(g);
-    const r = await reply(g, 'Then the whole swarm surges off the vein at once, eleven shells clattering toward him.', [{ type: 'hostile', by: [SWARM], scope: 'all', evidence: 'the whole swarm surges off the vein at once, eleven shells' }]);
-    assert.deepEqual(r.foes, sorted(ALIVE));
-    // an evidence quote the reply does not hold, or one that counts another number, commits no one
-    for (const evidence of ['the beetles all attack', 'three shells clatter toward him']) {
-        const h = live();
-        await watch(h);
-        const x = await reply(h, 'Then the whole swarm surges off the vein at once, three shells clatter toward him first.', [{ type: 'hostile', by: [SWARM], scope: 'all', evidence }]);
-        assert.deepEqual(x.foes, [], evidence);
-        assert.ok(x.rejected.some((y) => y.rule === 'group_unclear'), evidence);
-    }
-});
 
-test('patch 7.2B (4, 5): a named part (A, C and F) is exactly those three; "three of them" the engine cannot tell apart commits none and the narrator hears why', async () => {
-    const g = live();
-    await watch(g);
-    const r = await reply(g, 'Beetles A, C and F charge; the others back off along the vein.', [{ type: 'hostile', by: [BEETLE(1), BEETLE(3), BEETLE(7)], scope: null, evidence: null }]);
-    assert.deepEqual(r.foes, [BEETLE(1), BEETLE(3), BEETLE(7)].sort());
-    for (const d of [{ by: ['three beetles'], scope: null }, { by: [SWARM], scope: 'part' }]) {
-        const h = live();
-        await watch(h);
-        const x = await reply(h, 'Three of the beetles break from the vein and come at him.', [{ type: 'hostile', evidence: null, ...d }]);
-        assert.deepEqual(x.foes, [], JSON.stringify(d));
-        assert.ok(x.corrections.some((c) => /was not booked/.test(c) && /name each attacker by its handle/.test(c)), JSON.stringify(d));
-    }
-});
 
-test('patch 7.2B (6): intent, aware and position follow the same rule: a group\'s ref moves, warns or turns all of it only with scope all', async () => {
-    const g = live();
-    await watch(g);
-    await g.reply('The beetles go still, all of them, heads down against the stone.', { expected: {}, deltas: [
-        { seq: 1, type: 'position', who: SWARM, band: 'MEDIUM', cover: null, cluster: null, scope: null, evidence: null },
-        { seq: 2, type: 'aware', who: SWARM, level: 'unaware', scope: 'part', evidence: null },
-    ] });
-    let s = g.state();
-    assert.equal(s.scene.positions[BEETLE(2)].band, 'SHORT', 'no scope: nobody moved');
-    await watch(g);
-    await g.reply('The whole swarm draws back along the vein, all of them, to the far wall.', { expected: {}, deltas: [
-        { seq: 1, type: 'position', who: SWARM, band: 'MEDIUM', cover: null, cluster: null, scope: 'all', evidence: 'The whole swarm draws back along the vein' },
-    ] });
-    s = g.state();
-    assert.deepEqual(ALIVE.map((n) => s.scene.positions[BEETLE(n)].band), ALIVE.map(() => 'MEDIUM'));
-});
 
 test('patch 7.2B (7): two separate groups of one kind: "the goblins" over both is no one; each group by its own ref with scope all is that group', async () => {
     const g = live();

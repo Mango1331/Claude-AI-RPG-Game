@@ -153,7 +153,11 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.deepEqual([s.places[at].kind, s.places[at].parent, s.places[at].known], ['site', REALM, 'reported'], 'the site: a place of this land, known by the reading of the notice');
         await act(g, 'I take the boundary stone contract and the skeletons contract.',
             { type: 'quest.accept', quest: q.id, quote: 'I take the boundary stone contract' }, { type: 'quest.accept', quest: clear.id, quote: 'the skeletons contract' });
-        await answer(g, 'Maren logs both contracts and hands him the slips.');
+        // Arch-P3/4 (§13.7.1, §13.7.4): an empty envelope → the answer lines of the two desk steps (an empty answer while a
+        // step asks a line is the emergency round's case)
+        // ADAPTED MOCK (Arch-P3/4): the old empty envelope converts to an empty text; the line contract's extractor answers the
+        // asked desk steps (handled_by), one line each
+        await answer(g, 'Maren logs both contracts and hands him the slips.', { expected: { 1: { handled_by: clerk }, 2: { handled_by: clerk } }, deltas: [] });
         assert.deepEqual([g.state().quests[q.id].status, g.state().quests[clear.id].status], ['active', 'active']);
         const terms = structuredClone(g.state().quests[q.id].settle);
 
@@ -161,9 +165,15 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         await withForce(BLOCKED, () => act(g, 'I set out for the boundary stone.', GO(at, 'I set out for the boundary stone')));
         const pulse = outcomeOf(g).auth.pulse;
         assert.deepEqual([pulse.exposure, pulse.halt, pulse.passing, pulse.cue], ['travel', true, false, 'crossing']);
-        const halted = await answer(g, 'The ford below the hollow way is a brown torrent. Later he reaches the boundary stone anyway.', { expected: { 1: { arrived: true, at, with: null } }, deltas: [] });
-        assert.ok(ruled(halted).includes('road_halt'), ruled(halted).join(', '));
-        assert.ok(halted.record.corrections.some((c) => /^Alaric did not reach the boundary stone in the last reply/.test(c)));
+        // Arch-P3/4 (§13.7.3, §13.7.5): the claimed arrival refused (road_halt) with its correction → the claim (a place line,
+        // alaric_here) snaps to the halt point; no correction (the block keeps P only)
+        // ADAPTED MOCK (Arch-P3/4): the old claim expected {1: {arrived: true, at}} has no line any more; the line contract says it
+        // as the site seen with him there (place, alaric_here)
+        const claim = [{ type: 'answer', step: '1', with: null }, { type: 'place', ref: at, name: 'the boundary stone', kind: 'site', known: 'here', alaric_here: true }];
+        const halted = await answer(g, 'The ford below the hollow way is a brown torrent. Later he reaches the boundary stone anyway.', claim.map((l) => JSON.stringify(l)).join('\n'));
+        assert.deepEqual(ruled(halted), []);
+        assert.deepEqual(halted.record.events.find((e) => e.t === 'extract.applied').d.snaps.map((x) => [x.type, x.rule]), [['place.reported', 'halt']]);
+        assert.ok(!halted.record.corrections.some((c) => /boundary stone/.test(c)), halted.record.corrections.join(' | '));
         assert.equal(halted.record.events.find((e) => e.t === 'pulse.outcome').d.stop, REALM);
         assert.equal(g.state().scene.at, REALM, 'on the road, short of the site');
         assert.equal(g.state().quests[q.id].latched, undefined, 'nothing latches behind a halt');
@@ -176,11 +186,11 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.equal(g.state().scene.at, at);
         assert.equal(g.state().quests[q.id].latched.o1.at, at);
 
-        // ---- 4. back at the desk: arrival and settlement in one reply, the amounts fixed at publication
+        // ---- 4. back at the desk: arrival and settlement in one message (coupled), the amounts fixed at publication
+        // Arch-P3/4 (§13.4.2): the turn-in waiting for the reply's arrival ("TURNS IN, when he reaches the Guild hall"), settled by
+        // the reply → a coupled travel: his way back and the turn-in booked in their order at the command, before the story; the
+        // amounts (40 gold, its XP, one proof) once each, unchanged; the settlement is the message's, not the reply's
         const coin = sheet(g).gold;
-        await act(g, 'I walk back to the Guild hall and turn in the boundary stone contract.', GO(HALL, 'I walk back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the boundary stone contract' });
-        assert.match(outcomeOf(g).actions[1], /^2\. TURNS IN, when he reaches the Guild hall — "The Boundary Stone"/);
-        const SETTLE = { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [{ seq: 2, type: 'enter', who: clerk, evidence: 'Maren checks the slip', scene: HALL }] };
         const settledOnce = (label) => {
             const st = g.state();
             assert.deepEqual([st.quests[q.id].status, st.quests[q.id].result], ['completed', 'full'], label);
@@ -188,13 +198,17 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
             assert.deepEqual(active(g, 'proof.checked').filter((e) => e.d.ok).length, 1, `${label}: settled once`);
             assert.equal(active(g, 'xp.changed').filter((e) => e.d.quest === q.id).length, 1, `${label}: its XP once`);
         };
-        await answer(g, 'He walks back to the hall; Maren checks the slip and counts out 40 gold.', SETTLE);
+        await act(g, 'I walk back to the Guild hall and turn in the boundary stone contract.', GO(HALL, 'I walk back to the Guild hall'), { type: 'quest.turn_in', quest: q.id, quote: 'turn in the boundary stone contract' });
+        assert.match(outcomeOf(g).actions[1], /^2\. TURNS IN — "The Boundary Stone": .*pays 40 gold/);
         assert.equal(terms.full.pay_gold, 40);
+        settledOnce('booked at the command');
+        const SETTLE = { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [{ seq: 2, type: 'enter', who: clerk, evidence: 'Maren checks the slip', scene: HALL }] };
+        await answer(g, 'He walks back to the hall; Maren checks the slip and counts out 40 gold.', SETTLE);
         settledOnce('settled');
         const settled = g.state();
         // regenerate: the reply is generated again from the same message; no planner call, the settlement once
         g.chat.pop();
-        assert.deepEqual([g.state().quests[q.id].status, sheet(g).gold], ['active', coin], 'the settlement is the reply\'s');
+        settledOnce('the reply removed: the settlement is the message\'s'); // Arch-P3/4 (§13.4.2): ['active', coin] → booked at the command
         const again = await only(g, [], () => prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm }));
         assert.equal(again.action, 'context');
         await answer(g, 'Back at the hall, Maren checks the slip and pays him 40 gold.', SETTLE);

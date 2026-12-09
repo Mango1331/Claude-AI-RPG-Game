@@ -13,6 +13,7 @@ import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../sr
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
 import { turnCardHtml, turnPairs } from '../../src/ui/view/turncard.js';
 import { placeName } from '../../src/v4/domain.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
@@ -101,14 +102,18 @@ async function closedRoad(content, fn) {
     content.rules.pulse.force = { open: false };
     try { return await fn(); } finally { content.rules.pulse.force = was; }
 }
-async function replay(commands, report) {
+// ADAPTED MOCK (Arch-P3/4): the scripted world report is the old envelope {expected, deltas}; the engine reads JSON Lines
+// only (§13.7.1), so it is handed over as converted by tools/extract_adapter.mjs (toJsonLines). `extra` lines of the
+// line contract the adapter cannot derive from the old report are appended (the original report stays as written).
+async function replay(commands, report, extra = []) {
     const chat = structuredClone(U20.slice(0, 51));
     delete chat[49].extra.avereth;
     chat[49].mes = commands.map((c) => c.quote).join(', ');
     await closedRoad(content, () => prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands }) }]) }));
     delete chat[50].extra.avereth;
     assert.ok(processReplyAny(chat, 50, content, {}).extract);
-    await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify(report) }]));
+    const lines = [toJsonLines(report), ...extra.map((l) => JSON.stringify(l))].filter(Boolean).join('\n');
+    await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: lines }]));
     return chat;
 }
 
@@ -116,18 +121,26 @@ test('C1: an arrival inside the destination reaches it (the hall of the town he 
     const town = await replay([{ seq: 1, type: 'go', to: TOWN, quote: 'I make my way back to Alderwatch' }],
         { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
     const t = card(town, 49, 50);
-    assert.equal(foldChat(town).state.scene.at, HALL, 'the engine booked the hall');
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): the arrive endpoint check ("an arrival inside the destination reaches it") is gone:
+    // old: the reported arrive booked the hall inside the town → new: his GO arrives at its destination by default (the
+    // town); the hall the reply walks into inside it is scene, not booked
+    assert.equal(foldChat(town).state.scene.at, TOWN, 'the default arrival books the destination of his GO');
     assert.ok(t.texts.some((x) => x.startsWith('Ort: ')), JSON.stringify(t.texts));
     assert.ok(!t.texts.some((x) => /nicht erreicht|unterbrochen/.test(x)), JSON.stringify(t.texts));
-    // the reverse stays a journey not completed: set out for the hall, booked in the town
+    // the reverse stays a journey not completed: set out for the hall, the reply stops short of it
+    // Arch-P3/4 (§13.4.1): old: arrived:false + arrive at the town booked him in the town ("jetzt in …") → new: the reply's
+    // stop short of the hall is a halt line (ADAPTED MOCK: the adapter emits no halt where the old report had an arrive);
+    // he is on his way to the hall, not at it, and the card says the journey was interrupted
     const short = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }],
-        { expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: TOWN, evidence: 'reached the streets of Alderwatch' }] });
+        { expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: TOWN, evidence: 'reached the streets of Alderwatch' }] },
+        [{ type: 'halt', step: 1, reason: 'reached the streets of Alderwatch, not the hall', minutes: 95 }]);
     const s = card(short, 49, 50), st = foldChat(short).state;
-    assert.equal(st.scene.at, TOWN, 'the engine booked the town');
-    assert.ok(s.texts.includes(`Reise unterbrochen: ${placeName(st, HALL)} nicht erreicht (jetzt in ${placeName(st, TOWN)})`), JSON.stringify(s.texts));
+    assert.notEqual(st.scene.at, HALL, 'the halt keeps him short of the hall');
+    assert.ok(s.texts.includes(`Reise unterbrochen: ${placeName(st, HALL)} nicht erreicht (Halt in ${placeName(st, st.scene.at)})`), JSON.stringify(s.texts));
 });
 
 test('C1: a step that had to wait for the arrival is said as such; after the confirmed arrival it can be sent again', async () => {
+    // Arch-P3/4 (§13.7.1): old envelope report → ADAPTED MOCK through toJsonLines in replay(); arrived:false is the halt line
     const chat = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
         { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
     const o = outcomeOf(rec(chat[49]));

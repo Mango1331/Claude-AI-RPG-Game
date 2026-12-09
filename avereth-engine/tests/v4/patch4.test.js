@@ -166,12 +166,24 @@ test('patch 4 (6, 7, 19): Wolf A dies, Wolf B stays wounded, Wolf C flees, Wolf 
 
 // ------------------------------------------------------------------------------------------------ First Strike, Ambush
 test('patch 4 (12): a wolf that fought him comes back and the story calls it unaware: no Ambush, the narrator is told; after a long while, or by his stealth, a real surprise stays possible', async () => {
+    // Arch-P3/4 (§13.4.5, §13.2.1 rule 2): old → the first flight's escape roll gets him away (Wolf A drawn at Level 2, d100
+    // 17 <= 20); new → the quarry wolves take their Level from the area (all Level 1, fewer draws), so the dice of this run
+    // differ (d100 48 > 25, 68 > 25, then 17 <= 25): he runs until he gets away, held in melee each time by the same rule.
+    // The flight rule and every assertion after it are unchanged
+    const away = async (x) => {
+        for (let n = 0; n < 6 && x.state().encounter; n++) {
+            await say(x, '*i run away*', { type: 'flee', quote: 'i run away' });
+            const flee = outcome(x).records.find((r) => r.actor === 'pc' && r.kind === 'flee');
+            assert.ok(flee.escape, 'held in melee: an escape roll');
+            assert.equal(outcome(x).ended?.pc_escaped === true, flee.escape.ok);
+            await x.reply('He runs.', { expected: {}, deltas: [] });
+        }
+        assert.equal(x.state().encounter, null, 'he got away');
+    };
     const g = await pack();
     await say(g, '*i wait and watch*');
     await g.reply('A wolf rushes at him.', rush({ [W[0]]: 'MEDIUM' }, [W[0]]));
-    await say(g, '*i run away*', { type: 'flee', quote: 'i run away' });
-    assert.equal(outcome(g).ended?.pc_escaped, true);
-    await g.reply('He runs.', { expected: {}, deltas: [] });
+    await away(g);
     let s = g.state();
     assert.ok(s.entities[W[0]].wary, 'the wolf he fought stays wary of him');
     assert.ok(W.slice(1).every((id) => s.entities[id].wary), 'and so do those that watched the fight');
@@ -191,8 +203,7 @@ test('patch 4 (12): a wolf that fought him comes back and the story calls it una
     const h = await pack();
     await say(h, '*i wait and watch*');
     await h.reply('A wolf rushes at him.', rush({ [W[0]]: 'MEDIUM' }, [W[0]]));
-    await say(h, '*i run away*', { type: 'flee', quote: 'i run away' });
-    await h.reply('He runs.', { expected: {}, deltas: [] });
+    await away(h);
     inject(h, [{ t: 'time.advanced', d: { minutes: (content.rules.combat.wary_min ?? 360) + 60 } }]);
     await say(h, '*i creep back to the quarry*');
     await h.reply('The wolf is back at the quarry mouth, nose down, unaware of him.', back);

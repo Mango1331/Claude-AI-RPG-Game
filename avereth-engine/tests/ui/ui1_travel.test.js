@@ -7,12 +7,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
+import { runExtraction } from '../v4/adapted/runtime.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): the archived and scripted old-envelope extractor answers read as JSON Lines (tools/extract_adapter.mjs)
 import { rec, foldChat } from '../../src/host.js';
 import { travelOptions, travelChoice, travelById, travelCommands, stealthOf, OUT_SHOWN } from '../../src/v4/travel_options.js';
 import { validateActionSelection, reconcileHudPlan, actionPrefix, hudCommands } from '../../src/action_input.js';
 import { trapsOnWay, wayBetween } from '../../src/v4/dungeon.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
+import { arrivalFloor } from '../../src/v4/arrival.js';
 
 const content = await loadProductContent();
 const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
@@ -67,6 +70,16 @@ async function typed(chat, selection, { text = null, mode = 'hud_roleplay', answ
 const outcomeOf = (chat, i) => rec(chat[i]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
 const text = (o) => [...(o.actions || []), ...(o.extra || [])].join('\n');
 const evs = (chat, i, t) => (rec(chat[i])?.events || []).filter((e) => e.t === t);
+/** Arch-P3/4 (§13.7.3): what the world snapped instead of refusing (extract.applied snaps of the answer's record). */
+const snapsOf = (chat, i) => evs(chat, i, 'extract.applied').flatMap((e) => e.d.snaps || []);
+/**
+ * ADAPTED MOCK (Arch-P3/4): the reply reaches part 3 only (original answer kept as it was): in the JSON Lines contract the
+ * way of step 2 that did not arrive is a halt line; the adapter emits one only where the old answer had no arrive at all
+ * (here step 1's arrive at part 3, which the engine now books by default, stood beside it).
+ */
+const SHORT_OF_TRAP = JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
+    deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null });
+const SHORT_OF_TRAP_LINES = `${toJsonLines(SHORT_OF_TRAP)}\n${JSON.stringify({ type: 'halt', step: 2 })}`;
 
 // ------------------------------------------------------------------------------------------------ part C: R3 with D9
 test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; arrival, turn-in and 90 gold', async () => {
@@ -89,11 +102,15 @@ test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no lon
     assert.equal(s.features['feat.1'].status, 'disabled', 'the passed trap is booked on the confirmed passage');
     assert.equal(s.features['feat.1'].hidden, false);
     assert.equal(s.features['feat.2'], undefined, 'R3c: no copy of feat.1 in part 3');
-    assert.ok(evs(chat, 50, 'delta.rejected').some((e) => e.d.rule === 'elsewhere'));
+    // Arch-P3/4 (§13.7.3, §13.8): delta.rejected 'elsewhere' → the line naming feat.1 of part 2 is snapped (not copied, not refused)
+    assert.ok(snapsOf(chat, 50).some((x) => x.type === 'feature' && x.rule === 'elsewhere'));
     assert.equal(s.quests[QUEST].status, 'completed');
     assert.equal(evs(chat, 50, 'coin.changed').reduce((n, e) => n + e.d.delta, 0), 90);
-    // the minutes the reply told are all on the way he actually went (15 + 20 + 60)
-    assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), 95);
+    // Arch-P3/4 (§13.4.4): told minutes 15 + 20 + 60 = 95 → the engine's flat time of his two default arrivals (part 3,
+    // the hall); the minutes the reply told are credited against it, never booked on top
+    const s49 = foldChat(chat.slice(0, 49)).state;
+    assert.ok(evs(chat, 50, 'time.advanced').every((e) => e.d.why === 'travel'));
+    assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), arrivalFloor(s49, content, S4, S3) + arrivalFloor(s49, content, S3, HALL));
     // reload: the saved chat folds to the same state
     const again = foldChat(JSON.parse(JSON.stringify(chat))).state;
     assert.deepEqual([again.scene.at, again.clock.minute, again.quests[QUEST].status], [s.scene.at, s.clock.minute, s.quests[QUEST].status]);
@@ -125,11 +142,13 @@ test('UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and t
         assert.ok(s.entities.pc.sheet.hp < before.entities.pc.sheet.hp, 'the harm, with the confirmed arrival in the trap room');
         assert.equal(s.quests[QUEST].status, 'active', 'no payout without arrival');
         assert.equal(evs(chat, 50, 'coin.changed').length, 0);
-        const rejected = evs(chat, 50, 'delta.rejected').map((e) => e.d.rule);
-        assert.ok(rejected.includes('past_stop'), 'R3b: the minutes told beyond the stop');
-        assert.ok(rejected.includes('elsewhere'), 'R3c');
-        // case 37: minutes up to the stop stay, the turn's minimum stays, no time per room
-        assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), 15);
+        // Arch-P3/4 (§13.4.4, §13.8): R3b 'past_stop' and R3c 'elsewhere' refusals are gone: the minutes told beyond the stop
+        // are not booked (the engine's flat time of the ways up to the stop replaces the told road time), and the feature
+        // line is read where he stands, the trap's own room (no copy, below)
+        // case 37 (Arch-P3/4 §13.4.4): told minutes up to the stop (15) → the engine's flat time of his two arrivals up to the
+        // stop (part 3, part 2); nothing of the 20 + 60 told beyond it
+        assert.ok(evs(chat, 50, 'time.advanced').every((e) => e.d.why === 'travel'));
+        assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), arrivalFloor(before, content, S4, S3) + arrivalFloor(before, content, S3, S2));
         assert.equal(s.features['feat.2'], undefined);
     });
 });
@@ -139,8 +158,8 @@ test('UI-1 case 32 (GPR1): a reply that ends before the trap room books nothing 
     await playerAgain(chat, 49, FX.answers['49']);
     // the reply has him reach part 3 only (no arrival beyond it)
     chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
-    await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
-        deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
+    // Arch-P3/4 (§13.4.1, §13.7.1): old envelope (arrived false beside an arrive) → JSON Lines with the halt of step 2 (ADAPTED MOCK)
+    await replyAgain(chat, 50, [{ purpose: 'extract', content: SHORT_OF_TRAP_LINES }]);
     let s = foldChat(chat).state;
     assert.equal(s.scene.at, S3);
     assert.deepEqual([s.features['feat.1'].hidden, s.features['feat.1'].status], [true, 'active'], 'not passed, not booked');
@@ -159,8 +178,8 @@ test('E4 secrecy (review of .275): a trap that would stop him in a room the repl
         assert.equal(outcomeOf(chat, 49).auth.gos.find((g) => g.to === HALL).stop, S2, 'the roll: the trap in part 2 would catch him');
         // the reply has him reach part 3 only: the trap room is not reached, nothing of the trap is booked (GPR1)
         chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
-        await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
-            deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
+        // Arch-P3/4 (§13.4.1, §13.7.1): old envelope (arrived false beside an arrive) → JSON Lines with the halt of step 2 (ADAPTED MOCK)
+        await replyAgain(chat, 50, [{ purpose: 'extract', content: SHORT_OF_TRAP_LINES }]);
         const after = foldChat(chat).state;
         assert.equal(after.features['feat.1'].hidden, true, 'the trap is still hidden');
         const m = turnChanges(foldChat(chat, 49).state, after, rec(chat[49]), rec(chat[50]), content);
@@ -202,8 +221,8 @@ async function shortOfTheTrap(variant, third = null) {
         }
         await playerAgain(chat, 49, answers);
         chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
-        await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
-            deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
+        // Arch-P3/4 (§13.4.1, §13.7.1): old envelope (arrived false beside an arrive) → JSON Lines with the halt of step 2 (ADAPTED MOCK)
+        await replyAgain(chat, 50, [{ purpose: 'extract', content: SHORT_OF_TRAP_LINES }]);
         const after = foldChat(chat).state;
         const springs = (outcomeOf(chat, 49).conditionals || []).filter((k) => k.kind === 'spring').map((k) => k.success);
         const card = turnChanges(foldChat(chat, 49).state, after, rec(chat[49]), rec(chat[50]), content);
@@ -289,8 +308,10 @@ test('UI-1 case 36 (R3c): a feature named by its id at another place is not copi
         { seq: 2, type: 'feature', feature: 'swept ring with chipped stone bowl', name: 'swept ring with chipped stone bowl', kind: 'hazard', hidden: false, status: 'active', trigger: 'enter', on: null, stat: null, difficulty: null, harm: null },
     ], memory: null }) }]));
     const s = foldChat(chat).state;
-    const rejected = evs(chat, 50, 'delta.rejected').map((e) => [e.d.item?.seq, e.d.rule]);
-    assert.deepEqual(rejected.find((r) => r[0] === 1), [1, 'elsewhere'], 'by id: feat.1 of part 2 is never copied');
+    // Arch-P3/4 (§13.7.3, §13.8): delta.rejected [1, 'elsewhere'] → the line is snapped [1, 'elsewhere'] (not copied, not refused)
+    const snapped = snapsOf(chat, 50).map((x) => [x.seq, x.rule]);
+    assert.deepEqual(snapped.find((r) => r[0] === 1), [1, 'elsewhere'], 'by id: feat.1 of part 2 is never copied');
+    assert.ok(!evs(chat, 50, 'delta.rejected').some((e) => e.d.item?.seq === 1));
     const made = Object.values(s.features).filter((f) => f.at === S4 && /swept ring/.test(f.name));
     assert.equal(made.length, 1, 'by name in a room of no trap of this turn: a new feature of part 4 (two rooms, two plates)');
     assert.equal(s.features['feat.1'].at, S2);

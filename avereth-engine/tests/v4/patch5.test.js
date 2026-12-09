@@ -38,15 +38,21 @@ async function campaign(c = content, greeting = GREETING) {
         g.purposes.push(req.purpose);
         return req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req);
     };
-    // These historical road scenarios used elapsed time as an implicit arrival.
-    // Their scripted extractor now explicitly reports reaching the realm's road.
+    // Arch-P3/4 (§13.4.1, §13.4.4, §13.7.2): these road scenarios no longer add an arrive at the realm road for an answer
+    // that tells him short of his goal (arrived false): the arrive delta is gone, an arrive at a known id converts to
+    // nothing and would hide the halt. ADAPTED MOCK (Arch-P3/4): such an answer of a way of his is the report's halt of
+    // that step, and the time it tells is how long he was on the way (the halt line's minutes, which the old envelope
+    // could not carry); the time line stays as told (tests/v4/harness.js converts the rest, tools/extract_adapter.mjs)
     const reply = g.reply.bind(g);
     g.reply = async (prose, answer) => {
         const a = structuredClone(answer), state = g.state();
-        if (a && Object.values(a.expected || {}).some(e => e.arrived === false) && !a.deltas.some(d => d.type === 'arrive')
-            && a.deltas.some(d => d.type === 'time' && d.minutes >= 60) && state.last?.outcome?.auth?.gos?.length && !state.encounter) {
-            a.deltas = [{ type: 'arrive', at: 'realm.duskreach', with: null, forced_by: null }, ...a.deltas].map((d, i) => ({ ...d, seq: i + 1 }));
-        }
+        const told = a?.deltas?.find((d) => d.type === 'time');
+        if (a && told && !a.deltas.some((d) => d.type === 'arrive') && state.last?.outcome?.auth?.gos?.length && !state.encounter)
+            for (const [k, e] of Object.entries(a.expected || {})) if (e?.arrived === false) {
+                const { arrived, ...rest } = e;
+                a.expected[k] = rest;
+                a.deltas = [...a.deltas, { type: 'halt', step: Number(k), reason: null, minutes: told.minutes }].map((d, i) => ({ ...d, seq: i + 1 }));
+            }
         return reply(prose, a);
     };
     return g;
@@ -142,7 +148,8 @@ test('patch 5 (2, 4): a day on the road books its minutes once, puts him on the 
     const r = await g.reply('He walks east all day and camps by the road at dusk.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 480 }, { seq: 2, type: 'recover', who: 'pc', hp: 20, sta: null }] });
     const s = g.state();
     assert.equal(s.clock.minute - before.clock.minute, 480, 'the narrated day, once');
-    assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'Duskreach']);
+    // Arch-P3/4 (§13.4.1): 'Duskreach' (the realm road an added arrive booked) → the report's halt: on the way to Blackgate
+    assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'On the way to Blackgate']);
     assert.notEqual(s.places['loc.blackgate'].known, 'visited');
     assert.equal(goal(s, 'loc.blackgate').status, 'active');
     assert.deepEqual([s.entities.pc.sheet.hp, s.entities.pc.sheet.mp], [40, 48], 'eight hours of actual travel recover MP only');
@@ -266,7 +273,8 @@ test('patch 5 (9): a leg that may bring an interruption: three bandits step onto
         await g.reply('Three armed bandits step onto the road. "Toll," says the first.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 90 }, bandit('first bandit', 2), bandit('second bandit', 3), bandit('third bandit', 4)] });
         const s = g.state();
         assert.equal(s.scene.at, 'realm.duskreach');
-        assert.match(s.scene.place, /Duskreach/);
+        // Arch-P3/4 (§13.4.1): /Duskreach/ (an added arrive at the realm road) → the halt: on the way to Blackgate
+        assert.match(s.scene.place, /On the way to Blackgate/);
         assert.equal(goal(s, 'loc.blackgate').status, 'active');
         assert.equal(s.scene.present.filter((id) => s.entities[id]?.kind === 'npc').length, 3);
         assert.equal(s.encounter, null, 'a demand is no fight');
@@ -364,7 +372,8 @@ test('patch 5 (16, 17): four wolves on the road, two attack: the others stay in 
         assert.ok(fight.every((id) => s.entities[id].status === 'dead'));
         assert.ok(rest.every((id) => s.entities[id].status !== 'dead' && s.scene.present.includes(id)), 'the two that hung back are still there');
         assert.equal(goal(s, 'loc.blackgate').status, 'active');
-        assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'Duskreach']);
+        // Arch-P3/4 (§13.4.1): 'Duskreach' (an added arrive at the realm road) → the halt: on the way to Blackgate
+        assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'On the way to Blackgate']);
         const xp = s.entities.pc.sheet.xp;
         const loot = Object.keys(s.objects).length;
         await say(g, '*I continue my journey*', CONTINUE);

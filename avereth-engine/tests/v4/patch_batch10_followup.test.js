@@ -4,13 +4,13 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { parseBoard } from '../../src/v4/guild.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
 import { acceptanceWhy } from '../../src/v4/trade.js';
 import { Chat4 } from './harness.js';
 import { rec } from '../../src/host.js';
-import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import * as recovery from '../../src/v4/narrator_recovery.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
@@ -92,7 +92,9 @@ test('provider classifier preserves status and rejects auth/quota/unknown failur
     for (const body of [{ error: { message: 'unknown failure' } }, { error: { code: 'invalid_api_key', message: 'Internal Server Error' } }, { quota_error: true, error: { message: 'Internal Server Error' } }])
         assert.equal(recovery.providerResponseError(200, body).retryable, false);
 });
-test('schema error then ST200 transient error uses the third existing extractor attempt once', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – an answer whose only line is dropped has no usable line: the one
+// emergency retry (here a transient ST200 error) and then the turn's standard results, never a third attempt
+test('schema error then ST200 transient error: one emergency retry, then the standard results', async () => {
     const g = new Chat4(c);
     await g.player('Mage');
     await g.player('Flame Lance and Arcane Ward');
@@ -106,9 +108,11 @@ test('schema error then ST200 transient error uses the third existing extractor 
         if (calls === 2) throw Object.assign(Error('HTTP 200: Internal Server Error'), { code: 'LLM_PROVIDER', status: 200, retryable: true });
         return '{"scene":"here","expected":{"1":{"arrived":false}},"deltas":[]}';
     });
-    assert.equal(calls, 3);
-    assert.equal(rec(g.chat[id]).extraction.status, 'applied');
-    assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.applied').length, 1);
+    assert.equal(calls, 2);
+    assert.equal(rec(g.chat[id]).extraction.status, 'failed');
+    assert.equal(rec(g.chat[id]).extraction.incomplete, true);
+    assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.failed').length, 1);
+    assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.applied').length, 0);
 });
 
 test('a contradictory E-level title cannot hide behind a floor-1 objective', () => {
@@ -116,13 +120,18 @@ test('a contradictory E-level title cannot hide behind a floor-1 objective', () 
     value.listings.find(l => l.title.includes('Mossback')).title = 'Clear Mossback Warrens Level 2';
     assert.ok(parseBoard(JSON.stringify(value), c, fixture.board.need, fixture.board.state).refused.some(x => /Rank E/.test(x.why)));
 });
+// Arch-P3/4 (§13.4.1, §13.4.3): the scoped GO was refused → the scope is simply not taken: from Ashbridge the find of a new
+// place is a find in Ashbridge (resolved nearby, nothing moved), and a GO to a known place outside is an ordinary GO
+// (authorized, default arrival by the reply); neither books a move at command time nor names the hunting land
 test('local habitat scope cannot be supplied from another place or for a known outside destination', () => {
     const f = fixture.habitats[0], habitat = f.state.quests[f.quest].hunt.at;
     const outside = structuredClone(f.state);
     outside.scene.at = 'loc.ashbridge.guild_hall';
-    for (const [s, to] of [[outside, f.command.to], [f.state, 'loc.ashbridge.guild_hall']]) {
+    for (const [s, to, status, line] of [[outside, f.command.to, 'resolved', /here in Ashbridge: where the story shows him get there/], [f.state, 'loc.ashbridge.guild_hall', 'authorized', /^1\. GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless/]]) {
         const r = playerTurnV4(s, c, f.input, { c: true, commands: [{ ...f.command, to, within: habitat }] });
-        assert.equal(r.outcome.resolutions[0].status, 'refused');
+        assert.equal(r.outcome.resolutions[0].status, status);
+        assert.match(r.outcome.actions[0], line);
+        assert.doesNotMatch(r.outcome.actions[0], /quarry track/, 'the hunting land is no scope of it');
         assert.equal(r.events.some(e => e.t === 'scene.moved'), false);
     }
 });
@@ -134,16 +143,11 @@ test('scope does not fabricate an unconfirmed arrival or relocate a known creatu
     answer.deltas = answer.deltas.filter(d => d.type !== 'arrive');
     const r = applyWorld(turn.state, c, contractValue(answer, turn.state, c), { prose: f.prose, msg: 500 });
     assert.equal(r.state.scene.at, turn.state.scene.at);
-    assert.equal(r.events.some(e => e.t === 'entity.created' && e.d.entity.kind === 'creature'), false);
-});
-test('explicit independent parent is never silently reassigned by local scope', async () => {
-    const { reportPlaces } = await import('../../src/v4/movement.js');
-    const f = fixture.habitats[0], habitat = f.state.quests[f.quest].hunt.at;
-    const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [{ ...f.command, within: habitat }] });
-    const answer = structuredClone(f.answer);
-    answer.scene.new.parent = 'loc.ashbridge.guild_hall';
-    assert.equal(reportPlaces(answer, turn.state).scene.new.parent, 'loc.ashbridge.guild_hall');
-    assert.deepEqual(f.answer, fixture.habitats[0].answer);
+    // Arch-P3/4 (§13.4.5, §13.7.3): the wolves of the unreached den were refused (no creature) → creature lines are taken where
+    // he is (no scene refusal); the engine gives them the area he is in as habitat
+    const made = r.events.filter(e => e.t === 'entity.created' && e.d.entity.kind === 'creature').map(e => e.d.entity.id);
+    assert.equal(made.length, 4);
+    assert.ok(made.every(id => r.state.scene.present.includes(id) && r.state.entities[id].habitat === habitat), JSON.stringify(made.map(id => r.state.entities[id].habitat)));
 });
 test('selected products that are explicitly excluded are refused; excluding another product is allowed', () => {
     const f = fixture.purchase, offer = f.state.offers[f.command.offer];
@@ -184,7 +188,9 @@ async function pendingReply() {
     processReplyAny(g.chat, id, c);
     return { g, id };
 }
-test('transient exhaustion keeps the existing call limit and safe world continuation', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – the call limit is the primary call plus the ONE emergency retry; failing
+// both, the record is failed + incomplete with the standard results and no world_not_applied continuation (nothing blocks)
+test('transient exhaustion keeps the call limit (one emergency retry) and a resumable turn', async () => {
     const { g, id } = await pendingReply();
     const booked = structuredClone(rec(g.chat[id - 1]).events);
     let calls = 0;
@@ -193,9 +199,10 @@ test('transient exhaustion keeps the existing call limit and safe world continua
         if (calls === 1) return 'invalid JSON';
         throw recovery.providerResponseError(200, { error: { message: 'Internal Server Error' } });
     });
-    assert.equal(calls, 3);
+    assert.equal(calls, 2);
     assert.equal(rec(g.chat[id]).extraction.status, 'failed');
-    assert.equal(rec(g.chat[id]).continuation.kind, 'world_not_applied');
+    assert.equal(rec(g.chat[id]).extraction.incomplete, true);
+    assert.equal(rec(g.chat[id]).continuation, undefined);
     assert.deepEqual(rec(g.chat[id - 1]).events, booked);
 });
 for (const error of [{ code: 'invalid_api_key', message: 'Internal Server Error' }, { code: 'insufficient_quota', message: 'quota exhausted' }])

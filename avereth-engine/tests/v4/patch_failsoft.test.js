@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { parseExtraction,worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction,worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { extractorCatalog } from '../../src/v4/catalog.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
 import { setRec,rec } from '../../src/host.js';
 import { hash32 } from '../../src/util.js';
@@ -16,7 +16,11 @@ for(const key of ['004_24','005_26','005_121'])test(`failsoft: local semantics $
  const p=parseExtraction(JSON.stringify(x.answer),worldVocab(content.deltaVocab,x.state),cat,x.state.last.outcome.expected_keys,{sceneRequired:true,startScene:x.state.scene.at,state:x.state,content});
  assert.equal(p.valid,true);assert.deepEqual(p.issues, []);
  const r=applyWorld(x.state,content,p.value,{prose:x.prose,msg:500});
- assert.ok(r.rejected.some(v=>['npc_continuity','trade_direction'].includes(v.rule)));
+ // Arch-P3/4 (§13.7.3, §13.8): 004_24 / 005_26 old → the known person told here is refused 'npc_continuity' (reported elsewhere /
+ // known absent), with what the reply tells of them; new → presence follows the reply (no elsewhere/continuity refusal, no
+ // dependent cascade): the person enters and the told knowledge stands. 005_121 (trade_direction, P) unchanged
+ if(key==='005_121')assert.ok(r.rejected.some(v=>['npc_continuity','trade_direction'].includes(v.rule)));
+ else{assert.ok(!r.rejected.some(v=>v.rule==='npc_continuity'));assert.ok(r.events.some(e=>e.t==='scene.entered'));assert.ok(r.events.some(e=>e.t==='knowledge.gained'));}
  if(key!=='005_121')assert.ok(r.events.some(e=>e.t==='scene.moved'));
  else assert.ok(!r.events.some(e=>e.t==='offer.created'));
 });
@@ -31,7 +35,7 @@ test('failsoft: unexpected precommit exception closes pending, is not soft',asyn
 test('failsoft: postcommit save exception preserves applied result',async()=>{const x=rig(true);const r=await x.jobs.start(0);assert.equal(r.changed,true);assert.equal(r.persistenceFailed,true);assert.equal(rec(x.message).extraction.status,'applied');assert.equal(x.failed(),0);assert.equal(x.jobs.start(0),null);});
 
 import { campaign,say } from './patch8_lib.js';
-import { prepareGenerationAsync,processReplyAny,runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync,processReplyAny,runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { foldChat } from '../../src/host.js';
 import { savedPrefixMatches,verifySavedChat } from '../../src/v4/continuation.js';
 import { softExtractionFailure,turnFailure } from '../../tools/st_live/live/evaluator.mjs';
@@ -44,11 +48,13 @@ test('failsoft: failed Planner is visible nonexecution, original input and RNG r
  const valid=await prepareGenerationAsync(g.chat,content,{llm:async()=>'{"commands":[]}',settings:{planner:true}});
  assert.equal(valid.action,'context');assert.equal(rec(g.chat.at(-1)).continuation,undefined);
 });
+// Arch-Paket 4 (§13.7.4): adapted expectation – the failed record is incomplete, books the turn's standard results (here
+// none beyond the player's booked rest) and carries no world_not_applied continuation: the turn goes on
 test('failsoft: rejected Extractor preserves player booking; failed record replays and never re-extracts',async()=>{
  const g=await campaign(content);await say(g,'I rest for one minute.',{type:'activity',kind:'rest',minutes:1});
  const before=g.state();g.chat.push({mes:'A passerby waves.',is_user:false,extra:{}});const id=g.chat.length-1;
  processReplyAny(g.chat,id,content);await runExtraction(g.chat,id,content,async()=>'{bad');
- const r=rec(g.chat[id]);assert.equal(r.extraction.status,'failed');assert.equal(r.continuation.kind,'world_not_applied');
+ const r=rec(g.chat[id]);assert.equal(r.extraction.status,'failed');assert.equal(r.extraction.incomplete,true);assert.equal(r.continuation,undefined);
  assert.equal(g.state().clock.minute,before.clock.minute);assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state,g.state());
  let calls=0;await runExtraction(g.chat,id,content,async()=>{calls++;return '{}';});assert.equal(calls,0);
 });

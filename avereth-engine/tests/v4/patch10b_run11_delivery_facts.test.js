@@ -5,7 +5,7 @@ import { campaign } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { validateState } from '../../src/validate.js';
 import { parseBoard } from '../../src/v4/guild.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { deliveryTarget, deliveryStatus, transferCargo, deliveryWhere, genericRecipient } from '../../src/v4/delivery.js';
 
 const content = await loadProductContent();
@@ -141,8 +141,13 @@ test('Run11 E158: person.named rejected, its unknown NPC fact cannot be saved', 
         { seq: 1, type: 'person.named', who: 'npc.mara_clerk', name: 'Mara' },
         { seq: 2, type: 'fact', s: 'npc.mara_clerk', p: 'takes_contract_slip', o: 'yes' },
     ] }, { msg: 158, prose: 'Mara takes the Guild contract slip.' });
-    assert.ok(r.rejected.some(x => x.rule === 'world_rule'));
-    assert.ok(r.rejected.some(x => x.rule === 'entity_fact'));
+    // Arch-P3/4 (§13.7.2, §13.7.3, §13.8): person.named of an unknown id refused (world_rule) and its fact refused
+    // (entity_fact) → the person line is a new person (Mara, one), the fact names her, nothing is refused; still no fact is
+    // saved about the dangling id and the state stays valid
+    assert.deepEqual(r.rejected, []);
+    const mara = Object.values(r.state.entities).filter(e => e.kind === 'npc' && e.name === 'Mara');
+    assert.equal(mara.length, 1);
+    assert.ok(r.events.some(e => e.t === 'fact.asserted' && e.d.fact?.s === mara[0].id && e.d.fact.p === 'takes_contract_slip'));
     assert.ok(!r.events.some(e => e.t === 'fact.asserted' && e.d.fact?.s === 'npc.mara_clerk'));
     assert.ok(!validateState(r.state, content).some(e => /npc\.mara_clerk/.test(e)));
 });
@@ -150,13 +155,21 @@ test('Run11 E158: person.named rejected, its unknown NPC fact cannot be saved', 
 test('Run11 fact/learn: dangling reserved NPC and monster references are rejected', () => {
     for (const unknown of ['npc.absent', 'mon.absent']) {
         const s = structuredClone(base);
-        const r = applyWorld(s, content, { expected: {}, deltas: [
+        const original = { expected: {}, deltas: [
             { seq: 1, type: 'fact', s: 'pc', p: 'saw', o: unknown },
             { seq: 2, type: 'learn', who: unknown, s: 'pc', p: 'heard', o: 'a road rumour', how: 'heard' },
             { seq: 3, type: 'learn', who: 'pc', s: unknown, p: 'heard', o: 'a road rumour', how: 'heard' },
-        ] }, { msg: 159, prose: 'A traveller recalls a road rumour.' });
-        assert.equal(r.rejected.filter(x => x.rule === 'entity_fact').length, 3, unknown);
+        ] };
+        // ADAPTED MOCK (Arch-P3/4, §13.7.1): how "heard" is no value of learn.how (witnessed|told|rumor|inferred); the answer
+        // now passes the one line parser (the old direct applyWorld never checked it) → how "told", derived from the original
+        const adapted = { ...original, deltas: original.deltas.map(d => d.type === 'learn' ? { ...d, how: 'told' } : d) };
+        const r = applyWorld(s, content, adapted, { msg: 159, prose: 'A traveller recalls a road rumour.' });
+        // Arch-P3/4 (§13.7.3, §13.8): three entity_fact refusals → three entity_fact snaps (the line is dropped with its
+        // diagnosis, never refused); nothing about the unknown is saved
+        assert.deepEqual(r.rejected, [], unknown);
+        assert.equal((r.snaps || []).filter(x => x.rule === 'entity_fact').length, 3, unknown);
         assert.ok(!r.events.some(e => e.t === 'fact.asserted' && e.d.fact?.o === unknown));
+        assert.ok(!r.events.some(e => e.t === 'knowledge.gained'), unknown);
     }
 });
 

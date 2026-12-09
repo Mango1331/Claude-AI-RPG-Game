@@ -7,7 +7,10 @@ import { foldChat, rec } from '../../src/host.js';
 import { actionPrefix, validateActionSelection, hudCommands } from '../../src/action_input.js';
 import { tradeDraft, localOffers, saleStock, tradePartners } from '../../src/trade_input.js';
 import { saleOfferLines, purchaseQuantityLimit } from '../../src/v4/trade.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
+// ADAPTED MOCK (Arch-P3/4): the recorded/scripted extractor answers are old JSON envelopes; the product reads JSON Lines, so
+// these tests hand them through tools/extract_adapter.mjs (tests/v4/adapted/runtime.js); the originals stay unchanged
+import { runExtraction as runLines } from './adapted/runtime.js';
 
 const f = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user08_205_trade.json.gz',import.meta.url))));
 const content = await loadProductContent(), party = 'npc.npchide_buyer', offer = 'offer.t60.3';
@@ -83,7 +86,7 @@ test('User08 M61 direct acceptance reproduces the physical sale, purse and origi
         log.push({is_user:false,mes:f.reply,extra:{}});
         const i=log.length-1;
         assert.ok(processReplyAny(log,i,content,{}).extract);
-        await runExtraction(log,i,content,async()=>JSON.stringify(f.report));
+        await runLines(log,i,content,async()=>JSON.stringify(f.report)); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
         assert.equal(rec(log[i]).extraction.status,'applied');
     }
     assert.deepEqual(state(chat).objects,state(reference).objects);
@@ -105,7 +108,7 @@ test('M59 mixed price request with the Skill Stone question preserves the actual
     assert.deepEqual(rec(chat[59]).events.filter(money),[]);
     chat.push({mes:original[60].mes,is_user:false,extra:{}});
     assert.ok(processReplyAny(chat,60,content,{}).extract);
-    await runExtraction(chat,60,content,async()=>JSON.stringify(f.bidReport));
+    await runLines(chat,60,content,async()=>JSON.stringify(f.bidReport)); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[60]).extraction.status,'applied');
     const after=state(chat),reference=state(original);
     assert.deepEqual(after.offers[offer],reference.offers[offer]);
@@ -119,7 +122,7 @@ test('a pure enquiry against the existing 352 cp bid never accepts it, including
     chat.push({mes:'The buyer offers to take the materials for the same price.',is_user:false,extra:{}});
     processReplyAny(chat,62,content,{});
     const expected=Object.fromEntries(items.map((_,i)=>[i+1,{sold:true,price_gold:352}]));
-    await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas:[]}));
+    await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas:[]})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     assert.equal(state(chat).entities.pc.sheet.gold,120);
     assert.deepEqual(state(chat).objects,state(original).objects);
@@ -135,7 +138,7 @@ test('a settlement disguised as a gift does not pay for the retained stock; an i
     const deltas=[[settlement,6,'6 gold','sale price of F-Rank Risen Bones Bone'],[tip,1,'1 gold','thanks for directions']].map(([said,gold,quote,why],i)=>({
         seq:i+1,type:'coin.gift',from:party,gold,why,said,repeat_of:null,phase:'transferred',relation:'independent',money:{quote},
     }));
-    await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas}));
+    await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected,deltas})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     assert.equal(state(chat).entities.pc.sheet.gold,121);
     assert.deepEqual(state(chat).objects,state(original).objects);
@@ -151,7 +154,7 @@ test('renegotiating an existing bid leaves both sides free until a separate expl
     chat.push({is_user:false,mes:'The hide buyer looks up. “'+said+'”',extra:{}});
     processReplyAny(chat,62,content,{});
     const bid={...f.bidReport.deltas[0],seq:1,said,price_gold:360,pricing:{basis:'total',quote:'360 gold'}};
-    await runExtraction(chat,62,content,async()=>JSON.stringify({scene:'here',expected:{},deltas:[bid]}));
+    await runLines(chat,62,content,async()=>JSON.stringify({scene:'here',expected:{},deltas:[bid]})); // Arch-P3/4 (§13.7.1): ADAPTED MOCK, old envelope → JSON Lines
     assert.equal(rec(chat[62]).extraction.status,'applied');
     const s=state(chat),counter=localOffers(s,party).find(o=>o.bid && o.price_gold===360);
     assert.ok(counter);

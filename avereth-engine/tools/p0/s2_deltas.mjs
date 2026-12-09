@@ -33,6 +33,7 @@ import {
 } from './lib/util.mjs';
 import { firewallContextFromTurn } from './lib/deltas.mjs';
 import * as v4x from '../../src/v4/extract.js';
+import { toJsonLines } from '../extract_adapter.mjs';
 import { firewall } from '../../src/v4/firewall.js';
 
 export const TOOL = 's2_deltas';
@@ -130,11 +131,15 @@ export function scoreTurn(turn, value) {
 
 function extractionCall(provider, turn, vocab, reply, o, errors) {
     if (o.kit === 'v4') {
-        // the product's extractor: its system prompt, user message, schema and format line (src/v4/extract.js)
+        // the product's extractor: its system prompt, user message, JSON Lines format line and parser (src/v4/extract.js).
+        // Arch-P4: the line contract has no JSON schema; the answer is checked by the product parser, so the call runs plain
+        const ids = { places: turn.catalog.places || [], quests: turn.catalog.quests || [], objects: turn.catalog.objects || [] };
         return structuredCall(provider, {
-            name: 'world_deltas', schema: v4x.deltaSchema(vocab, turn.catalog, turn.expected_keys), system: v4x.extractorSystem(vocab),
+            name: 'world_deltas', schema: null, system: v4x.extractorSystem(vocab),
+            check: (content) => { const r = v4x.parseExtraction(content, vocab, ids, turn.expected_keys); return { valid: r.valid, value: r.value, errors: r.errors || [], rawJson: !!r.raw }; },
             user: v4x.extractorUser({ catalog: turn.catalog.text, actions: turn.actions, player: turn.player, expectedKeys: turn.expected_keys, vocab, reply }),
-            mode: o.mode, plainInstruction: v4x.EXTRACT_PLAIN_FORMAT, reasoning: o.reasoning, maxTokens: o.extractMaxTokens, temperature: 0.1, timeoutMs: o.timeoutMs, ...o.retry,
+            mode: 'plain', plainInstruction: v4x.EXTRACT_PLAIN_FORMAT, repairInstruction: 'Answer again with only the corrected JSON Lines.',
+            reasoning: o.reasoning, maxTokens: o.extractMaxTokens, temperature: 0.1, timeoutMs: o.timeoutMs, ...o.retry,
         });
     }
     return structuredCall(provider, {
@@ -224,13 +229,17 @@ export function goldAnswer(turn, vocab) {
     return { ...(sceneContext ? { scene: 'here' } : {}), expected, deltas: sceneContext ? deltas.map(d => ({ scene: null, ...d })) : deltas };
 }
 
+const lineVocab = (vocab) => /^delta-2\./.test(String(vocab.version || ''));
+
 export function s2MockResponder(turns, vocab, { noBlock = [], badBlock = [] } = {}) {
     return async (req) => {
         const all = req.messages.map((m) => m.content).join('\n');
         const last = req.messages[req.messages.length - 1].content;
         if (req.messages[0].content.startsWith('You read one reply')) {
             const t = turns.find((x) => all.includes(x.reply.slice(0, 300)) && all.includes(x.actions));
-            return { content: JSON.stringify(t ? goldAnswer(t, vocab) : { expected: {}, deltas: [] }) };
+            const gold = t ? goldAnswer(t, vocab) : { expected: {}, deltas: [] };
+            // ADAPTED MOCK (Arch-P4): a line vocabulary (the product's) answers in JSON Lines (tools/extract_adapter.mjs)
+            return { content: lineVocab(vocab) ? toJsonLines(gold) : JSON.stringify(gold) };
         }
         const users = req.messages.filter((m) => m.role === 'user').map((m) => m.content);
         const t = turns.find((x) => users.includes(x.player) && all.includes(x.actions));

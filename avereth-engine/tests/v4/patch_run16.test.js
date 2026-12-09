@@ -8,11 +8,15 @@ import { playerTurn } from '../../src/engine.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, mapPlan } from '../../src/v4/planner.js';
 import { guardCommands } from '../../src/v4/agency.js';
-import { applyWorld } from '../../src/v4/world.js';
-import { parseExtraction } from '../../src/v4/extract.js';
-import { extractionRequest, runExtraction } from '../../src/v4/runtime.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { extractionRequest, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
+// Arch-P3/4: a value parseExtraction returned is already the engine's own shape; it goes to the engine's applyWorld, not
+// through the adapter a second time (that would turn the arrival's internal how "seen" into a place line the schema refuses)
+import { applyWorld as applyParsed } from '../../src/v4/world.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run16.json', import.meta.url)));
@@ -92,8 +96,13 @@ test('Run16 canonical scene comparison does not create places or authorize trave
     a.expected = {};
     const r = applyWorld(s, content, contractValue(a, s, content), { msg: 70, prose: f.t35.text });
     assert.equal(r.state.scene.at, s.scene.at);
-    assert.deepEqual(r.state.places, s.places);
-    assert.equal(created(r).length, 0);
+    // Arch-P3/4 (§13.3.2, §13.4.3, §13.7.1, §13.8): places unchanged, 0 creatures → the reported place is a harmless
+    // entry known by report (never entered: no step of his, no move, no travel time); creatures have no place or order
+    // binding any more, the existing crowd cap still holds
+    assert.deepEqual(Object.keys(r.state.places).filter(k => !s.places[k]).map(k => [r.state.places[k].name, r.state.places[k].known]),
+        [[f.t35.answer.scene.new.name, 'reported']]);
+    assert.ok(!r.events.some(e => ['scene.moved', 'time.advanced'].includes(e.t)));
+    assert.equal(created(r).length, 12);
 });
 test('Run16 same name under a different valid parent is not the current scene', () => {
     const s = before(70), a = structuredClone(f.t35.answer);
@@ -103,7 +112,12 @@ test('Run16 same name under a different valid parent is not the current scene', 
     a.deltas = a.deltas.filter(d => d.type === 'person.new');
     a.expected = {}; // this reply only tests the mismatching local scene, not a new arrival
     const r = applyWorld(arrived, content, contractValue(a, arrived, content), { msg: 72 });
-    assert.ok(r.rejected.every(x => x.rule === 'scene_context'));
+    // Arch-P3/4 (§13.7.2, §13.8): every line refused scene_context → the answer's scene is gone from the contract and
+    // scene_context with it: no place of that name under the other parent is made, he stays; the people are read where
+    // he is, only the unnamed boy nothing else deals with is dropped (ambient, unchanged)
+    assert.deepEqual(r.rejected.map(x => x.rule), ['ambient']);
+    assert.equal(r.state.scene.at, arrived.scene.at);
+    assert.deepEqual(Object.keys(r.state.places), Object.keys(arrived.places));
     assert.ok(!r.events.some(e => e.t === 'scene.entered'));
 });
 test('Run16 T58 original and annotation-only repair report the premature local introductions', () => {
@@ -113,14 +127,19 @@ test('Run16 T58 original and annotation-only repair report the premature local i
         const p = parse(a);
         assert.equal(p.valid, true);
         assert.deepEqual(p.issues, []);
-        const r = applyWorld(before(116), content, contractValue(p.value, before(116), content), { msg: 116, prose: f.t58.text });
-        assert.equal(created(r).length, 0, 'premature introductions remain rejected');
+        // Arch-P3/4 (§13.7.1, §13.8 "Ortsreihenfolge innerhalb einer Antwort"): applyWorld → applyParsed (parsed value);
+        // 0 created ("premature") → the three wyrlings told before the arrival line are kept, once, where his open find
+        // ends (the kiln named with alaric_here)
+        const r = applyParsed(before(116), content, contractValue(p.value, before(116), content), { msg: 116, prose: f.t58.text });
+        assert.equal(created(r).length, 3, 'no order binding: the introductions are kept once');
+        assert.equal(r.state.places[r.state.scene.at].name, 'Old kiln at Claygate');
     }
 });
 test('Run16 correctly ordered T58 introduces three creatures exactly once, with replay and reload', () => {
     const a = ordered(), p = parse(a);
     assert.equal(p.valid, true, p.errors.join('; '));
-    const s = before(116), r = applyWorld(s, content, contractValue(p.value, s, content), { msg: 116, prose: f.t58.text });
+    // Arch-P3/4 (§13.7.1): applyWorld → applyParsed for the parsed value (already the engine's shape)
+    const s = before(116), r = applyParsed(s, content, contractValue(p.value, s, content), { msg: 116, prose: f.t58.text });
     assert.equal(created(r).length, 3);
     assert.equal(r.rejected.filter(x => x.rule === 'scene_context' && x.type === 'creature.new').length, 0);
     const replay = structuredClone(s);
@@ -138,9 +157,12 @@ test('Run16 a completed journey commits once while premature local claims stay r
         return JSON.stringify(contractValue(requests.length === 1 ? annotated : ordered(), was, content));
     });
     assert.equal(requests.length, 1);
-    assert.ok(rec(chat[116]).rejected.some(e=>e.rule==='scene_context'));
+    // Arch-P3/4 (§13.7.2, §13.8): scene_context refusal, 0 created → no refusal of the local claims (the record keeps
+    // none), the wyrlings told before the arrival line are kept once and the journey ends at the kiln
+    assert.ok(!(rec(chat[116]).rejected || []).some(e => e.rule === 'scene_context'));
     assert.equal(rec(chat[116]).extraction.status, 'applied');
-    assert.equal(created(rec(chat[116])).length, 0);
+    assert.equal(created(rec(chat[116])).length, 3);
+    assert.equal(foldChat(chat).state.scene.at, 'loc.claygate_clay_pits.old_kiln_at_claygate');
     assert.equal(rec(chat[116]).events.filter(e => e.t === 'extract.applied').length, 1);
     assert.equal(foldChat(chat).errors.length, 0);
     const again = await runExtraction(chat, 116, content, () => { throw Error('already applied'); });
@@ -152,7 +174,10 @@ test('Run16 failed arrival never grants local destination creatures', () => {
     a.expected = {};
     const r = applyWorld(s, content, contractValue(a, s, content), { msg: 116, prose: f.t58.text });
     assert.equal(r.state.scene.at, s.scene.at);
-    assert.equal(created(r).length, 0);
+    // Arch-P3/4 (§13.4.3, §13.7.1, §13.8): 0 creatures → no arrival without his step (no move, no travel time), the
+    // wyrlings themselves are D/V lines without place binding and are kept
+    assert.ok(!r.events.some(e => ['scene.moved', 'time.advanced'].includes(e.t)));
+    assert.equal(created(r).length, 3);
 });
 test('Run16 a remote sighting remains valid before arrival and legacy parsing is unchanged', () => {
     const a = ordered(), arrival = a.deltas.find(d => d.type === 'arrive'), creature = a.deltas.find(d => d.type === 'creature.new');
@@ -170,7 +195,12 @@ test('Run16 repeated visits keep introductions at an already reached scene valid
 test('Run16 malformed local deltas remain validation failures, never parser exceptions', () => {
     const a = ordered();
     a.deltas = [null];
-    assert.equal(parse(a).rejected.length, 1);
+    // Arch-P3/4 (§13.7.1): deltas [null] in the envelope → a null line in the JSON Lines answer (the adapter drops a
+    // null delta; ADAPTED MOCK (Arch-P3/4): same answer, the malformed line written as a line); one refused line, no throw
+    const req = extractionRequest(pending(), 116, content);
+    const p = parseExtraction(toJsonLines(JSON.stringify({ ...a, deltas: [] })) + '\nnull', req.vocab, req.ids, req.expectedKeys,
+        { sceneRequired: true, startScene: req.startScene });
+    assert.equal(p.rejected.length, 1);
 });
 test('Run16 T29 independent travel survives the following price question', () => {
     const r = guardCommands(f.t29.text, f.t29.commands, {}, { state: false });

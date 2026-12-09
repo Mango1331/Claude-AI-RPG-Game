@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld, assertOwnership } from '../../src/v4/world.js';
+import { applyWorld, assertOwnership } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
@@ -146,7 +146,9 @@ test('GR1 ENT-360/361: a buy at the destination of a GO of the same message bind
     const res = p.state.last.outcome.resolutions.find((x) => x.seq === 2);
     assert.equal(res.status, 'pending', 'until GR1: BUYS AT DESTINATION within 500 gold');
     assert.equal(res.reason, 'limit not proven');
-    assert.ok(!p.state.decisions.some((d) => d.kind === 'purchase'), 'no consent in advance');
+    // Arch-P3/4 (§13.4.2): no purchase decision at all → the coupled buy runs through the buy handler at the command, as at
+    // a present seller: its open decision carries no limit and no "any price" (no consent in advance); nothing is paid
+    assert.deepEqual(p.state.decisions.filter((d) => d.kind === 'purchase').map((d) => [d.max_gold, d.any_price, d.priced]), [[null, false, false]], 'no consent in advance');
     assert.ok(!r.events.some((e) => e.t === 'transaction.completed'), 'until GR1: 60 cp paid against his "50 gold"');
     assert.equal(r.state.entities.pc.sheet.gold, p.state.entities.pc.sheet.gold);
     // a price per unit for several units is no total, at the destination as here

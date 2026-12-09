@@ -20,7 +20,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk, delve, hero, fightAll, living, inject, linesOf, outcomeOf, slotDelta, GO, CATA } from './patch8_lib.js';
 import { occupancy, gateCard } from '../../src/v4/living.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { availableActions } from '../../src/action_input.js';
 import { inventoryModel } from '../../src/ui/model/panes.js';
 import { inventoryHtml } from '../../src/ui/view/hub.js';
@@ -93,12 +93,14 @@ test('ENT-349 B3/V2: straight from the gate into a deep known section of a renew
         const lines = linesOf(g);
         const o = outcomeOf(g);
         assert.equal(o.auth.gos[0].stop, S(2), `until .280: no halt on the way, the gallery placed in part 4\n${lines}`);
-        assert.match(lines, /GOES — toward Part 4: the walk ends in Part 2 \(THE WAY below\); Part 4 is not reached in this reply/);
-        assert.match(lines, /THE WAY — toward Part 4 through Part 1: the walk stops in Part 2/);
-        assert.doesNotMatch(lines, /through Part 1, Part 2, Part 3/);
+        // Arch-P3/4 (§13.3.1, §13.7.1): old → the sections bore the story's names ("Part 2", the old answers' arrivals at new
+        // rooms); new → a Dungeon section is the engine generator's ("part 2 of level 1"): the same rule, its names (also below)
+        assert.match(lines, /GOES — toward part 4 of level 1: the walk ends in part 2 of level 1 \(THE WAY below\); part 4 of level 1 is not reached in this reply/);
+        assert.match(lines, /THE WAY — toward part 4 of level 1 through part 1 of level 1: the walk stops in part 2 of level 1/);
+        assert.doesNotMatch(lines, /through part 1 of level 1, part 2 of level 1, part 3 of level 1/);
         assert.equal(aheadNow(g).slot, 'gallery', 'the encounter of the section of the halt, never the warden behind it');
         assert.equal(o.resolutions.find((r) => r.seq === 2)?.reason, 'walk stopped');
-        assert.match(lines, /NOT DONE — "then I walk back out": the walk of step 1 stops in Part 2, where the encounter told there meets him/);
+        assert.match(lines, /NOT DONE — "then I walk back out": the walk of step 1 stops in part 2 of level 1, where the encounter told there meets him/);
         // the story carries him on to part 4: he is where the walk ended, the gallery's skeletons meet him there
         const gallery = slotOf(g, 'gallery');
         await g.reply('He walks deep in; in the second gallery the skeletons rise, and he goes on to the fourth.', { expected: { 1: { arrived: true, at: S(4), with: null } }, deltas: [slotDelta(gallery)] });
@@ -110,7 +112,7 @@ test('ENT-349 B3/V2: straight from the gate into a deep known section of a renew
         await say(g, '*I go on to part 4*', GO(S(4), 'I go on to part 4'));
         assert.ok(!outcomeOf(g).auth.gos[0].stop);
         assert.equal(aheadNow(g).slot, 'warden');
-        assert.match(linesOf(g), /DUNGEON AHEAD \(the engine's\) — in Part 4, a part of level 1 he knows, there he meets The Gallery Warden/, 'a known part, never "a part he has not seen" (B3)');
+        assert.match(linesOf(g), /DUNGEON AHEAD \(the engine's\) — in part 4 of level 1, a part of level 1 he knows, there he meets The Gallery Warden/, 'a known part, never "a part he has not seen" (B3)');
         await g.reply('In the fourth gallery the warden stands.', { expected: { 1: { arrived: true, at: S(4), with: null } }, deltas: [slotDelta(slotOf(g, 'warden'))] });
         await fightAll(g);
         assert.ok(living(g).run.floors[1].cleared, 'the renewed level is cleared to its guardian');
@@ -118,7 +120,7 @@ test('ENT-349 B3/V2: straight from the gate into a deep known section of a renew
         await say(g, '*I walk back out*', GO(CATA, 'I walk back out'));
         assert.ok(!outcomeOf(g).auth.gos[0].stop);
         assert.equal(aheadNow(g), null);
-        assert.match(linesOf(g), /THE WAY — through Part 3, Part 2, Part 1: rooms he knows, every way on it open/);
+        assert.match(linesOf(g), /THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1: rooms he knows, every way on it open/);
         await g.reply('He walks out.', { expected: { 1: { arrived: true, at: CATA, with: null } }, deltas: [] });
         assert.equal(g.state().scene.at, CATA);
         whole(g, 'r281_way_b3');
@@ -141,7 +143,7 @@ test('ENT-349 with D9: in way order a trap he avoids lets the walk go on to the 
         assert.equal(outcomeOf(g).auth.gos[0].stop, S(1));
         assert.equal(aheadNow(g), null, 'until .280: the gallery was reserved for part 4 behind the halt');
         assert.doesNotMatch(linesOf(g), /DUNGEON AHEAD/);
-        assert.match(linesOf(g), /the walk stops in Part 1/);
+        assert.match(linesOf(g), /the walk stops in part 1 of level 1/); // Arch-P3/4 (§13.3.1): "Part 1" → the engine section's name
         again(g);
         // (1) again, played to its end: the story carries him on; he is in part 2, the trap he passed is booked, the
         // trap behind the halt stays hidden and active
@@ -176,8 +178,10 @@ test('ENT-349 the way back up through a level renewed while he was below: its gu
         const lines = linesOf(g);
         assert.equal(outcomeOf(g).auth.gos[0].stop, S(4), `until .280: ${lines}`);
         assert.equal(aheadNow(g).slot, 'warden');
-        assert.match(lines, /in Part 4, a part of level 1 he knows, there he meets The Gallery Warden/);
-        assert.doesNotMatch(lines, /through Part 4, Part 3, Part 2, Part 1/);
+        // Arch-P3/4 (§13.3.1, §13.7.1): old → the sections bore the story's names ("Part 4", the old answers' arrivals at new
+        // rooms); new → a Dungeon section is the engine generator's ("part 4 of level 1"): the same rule, its names
+        assert.match(lines, /in part 4 of level 1, a part of level 1 he knows, there he meets The Gallery Warden/);
+        assert.doesNotMatch(lines, /through part 4 of level 1, part 3 of level 1, part 2 of level 1, part 1 of level 1/);
         await g.reply('He climbs back up; in the fourth gallery the warden stands.', { expected: { 1: { arrived: true, at: CATA, with: null } }, deltas: [slotDelta(slotOf(g, 'warden'))] });
         assert.equal(g.state().scene.at, S(4));
         assert.equal(slotOf(g, 'warden').at, S(4));
@@ -211,7 +215,10 @@ test('ENT-345 R7: a Return Stone carries only him, and the option says so before
         assert.equal(item.hint, 'Trägt nur Alaric zum Tor; Mara bleibt zurück.');
         assert.ok(inventoryHtml(inventoryModel(s, content)).includes(item.hint), 'shown beside its "✎ Benutzen"');
         await say(g, '*I crush the return stone*', { type: 'use', object: stone.id, qty: null, quote: 'I crush the return stone' });
-        assert.match(linesOf(g), /USES — Return Stone: crushed in his hand, it carries him out to the gate of Old Crown Catacombs; .*It carries only its holder: Mara stays behind in First gallery, as they are .*nobody goes with him\./);
+        // Arch-P3/4 (§13.3.1, §13.7.1): old → the section he went into bore the story's name ("First gallery", the old
+        // answer's arrival at a new room); new → a Dungeon section is the engine generator's: "part 1 of level 1" (the arrival
+        // at a new room has no line, a part told of is no place)
+        assert.match(linesOf(g), /USES — Return Stone: crushed in his hand, it carries him out to the gate of Old Crown Catacombs; .*It carries only its holder: Mara stays behind in part 1 of level 1, as they are .*nobody goes with him\./);
         await g.reply('The stone cracks; he stands in the chapel. Mara is still below.', { expected: {}, deltas: [] });
         s = g.state();
         assert.equal(s.scene.at, CATA);

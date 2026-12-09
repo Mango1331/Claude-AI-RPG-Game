@@ -9,9 +9,9 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
-import { parseExtraction, deltaSchema } from '../../src/v4/extract.js';
+import { parseExtraction, expectedShape } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 
 const content = await loadProductContent();
@@ -76,9 +76,19 @@ test('E2-A A1a/A1b/A1h: legacy explicit met claims use recorded state across var
     assert.equal(entered(ok, CLERKS), 1);
 });
 test('E2-A A1d: an arrival that did not happen meets no one', () => {
+    // Arch-P3/4 (§13.4.1, §13.4.2): I71's GO with its board reading, answered as not arrived, met refused (met_without_arrival)
+    // → the board reading couples the GO: the arrival is booked at command time and stands, a reply telling otherwise shows
+    // the COUPLED TRAVEL hint, nothing is refused for no arrival; an arrival that does not happen is now one of an open way
+    // (his GO alone, the reply halting it): that met is refused and enters no one, as before
     const r = reply(p71, { scene: null, expected: go(1, HALL, [{ who: BOW, evidence: 'the stocky man with the crossbow sat over fresh maps again' }], false), deltas: [] }, prose72, 72);
-    assert.equal(entered(r, BOW), 0);
-    assert.equal(ruled(r, 'met_without_arrival'), 1);
+    assert.equal(r.state.scene.at, HALL);
+    assert.ok(r.system.some((x) => /COUPLED TRAVEL/.test(x)), JSON.stringify(r.system));
+    assert.equal(ruled(r, 'met_without_arrival'), 0);
+    const open = play(before(71), 71, cmds(71).filter((c) => c.type === 'go'));
+    const x = reply(open, { scene: null, expected: go(1, HALL, [{ who: BOW, evidence: 'the stocky man with the crossbow sat over fresh maps again' }], false), deltas: [] }, prose72, 72);
+    assert.notEqual(x.state.scene.at, HALL);
+    assert.equal(entered(x, BOW), 0);
+    assert.equal(ruled(x, 'met_without_arrival'), 1);
 });
 test('E2-A A1e/A1f: legacy met preserves an existing identity, excludes the dead and cannot create an unknown person', () => {
     for (const who of ['npc.harl_vess', INN, 'npc.mira_the_clerk']) {
@@ -120,7 +130,7 @@ test('E2-A: met / desk fields never cost a repair – missing or malformed ones 
         const r = parseExtraction(JSON.stringify({ scene: HALL, expected: exp, deltas: [arrive(HALL)] }), vocab, { places: [HALL] }, keys);
         assert.deepEqual([r.valid, r.complete, r.errors, r.missing], [true, true, [], []], JSON.stringify(exp));
     }
-    assert.ok(deltaSchema(vocab, { places: [HALL] }, keys).properties.expected.properties['2']);
+    assert.ok(expectedShape(keys['2']).properties.handled_by); // Arch-P4: the answer line's schema
 });
 
 // --------------------------------------------------------------------------------------- R2: handled_by (A2–A3e)
@@ -160,12 +170,15 @@ const ans64 = (handled, { arrived = true } = {}) => ({ scene: arrived ? HALL : n
 const completed = `f.pc.completed.${CATA}`;
 test('E2-A A3: User04 I64 – GO + conditional turn-in; the clerk the original prose shows by pronoun learns the completion after cmd.completed', () => {
     assert.deepEqual(p63.state.last.outcome.desk, { 2: { quest: CATA, kind: 'turn_in' } });
+    // Arch-P3/4 (§13.4.2): the turn-in completed in the reply (cmd.completed) before the clerk learns it → coupled travel:
+    // the turn-in is resolved at command time (nobody learns it there); the clerk the reply shows learns it in the reply,
+    // after that completion, once, and nothing is turned in or paid again
+    assert.ok(p63.events.some((e) => e.t === 'cmd.resolved' && e.d.seq === 2 && e.d.status === 'resolved'));
+    assert.equal(learned({ events: p63.events }, CLERKS, completed), 0);
     for (const evidence of ['she said, and took the slip', 'She counted the coins out onto the counter from a locked drawer']) {
         const r = reply(p63, ans64({ who: CLERKS, evidence }), prose64, 64);
-        assert.ok(r.events.some((e) => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok));
+        assert.equal(r.events.filter((e) => ['quest.status', 'coin.changed'].includes(e.t)).length, 0, 'not turned in again');
         assert.equal(learned(r, CLERKS, completed), 1, evidence);
-        const i = r.events.findIndex((e) => e.t === 'cmd.completed' && e.d.seq === 2), k = r.events.findIndex((e) => e.t === 'knowledge.gained' && e.d.about === completed);
-        assert.ok(k > i, 'knowledge only after the completion');
     }
     const plain = reply(p63, ans64(null), prose64, 64);
     assert.equal(learned(plain, CLERKS, completed), 1, 'one staff member on the booked visit');
@@ -186,7 +199,11 @@ test('E2-A A3c: GO + conditional acceptance – the clerk who logs it knows, onl
     const s = before(73); s.scene.at = OAR; s.scene.present = ['pc'];
     const cs = [{ seq: 1, type: 'go', to: HALL, quote: 'walk to the hall', within: null }, { seq: 2, type: 'quest.accept', quest: TITAN, quote: 'take the titan job', needs: 1 }];
     const p = play(s, 73, cs, 'I walk to the hall and take the titan job');
-    assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'conditional');
+    // Arch-P3/4 (§13.4.2): acceptance conditional, booked on the reply's arrival → coupled travel: accepted at command time
+    // (once; nobody of the hall learns it there); the clerk who logs it in the reply learns it, once
+    assert.equal(p.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'resolved');
+    assert.equal(p.state.quests[TITAN].status, 'active');
+    assert.equal(p.events.filter((e) => e.t === 'knowledge.gained' && e.d.about === accepted(TITAN)).length, 0);
     assert.deepEqual(p.state.last.outcome.desk, { 2: { quest: TITAN, kind: 'accept' } });
     const prose = 'He walked to the Guild hall. The older clerk took the posting, inked the roll and stamped the slip.';
     const a = (arrived) => ({ scene: arrived ? HALL : null, expected: { ...go(1, HALL, null, arrived), 2: { handled_by: { who: 'older_clerk', evidence: 'The older clerk took the posting, inked the roll and stamped the slip' } } },
@@ -196,9 +213,12 @@ test('E2-A A3c: GO + conditional acceptance – the clerk who logs it knows, onl
     assert.equal(r.events.filter((e) => e.t === 'knowledge.gained' && e.d.about === accepted(TITAN)).length, 1);
     const no = reply(p, a(false), prose, 74);
     assert.equal(no.events.filter((e) => e.t === 'knowledge.gained' && e.d.about === accepted(TITAN)).length, 0);
-    const gone = structuredClone(p); gone.state.quests[TITAN].status = 'expired';
-    const g = reply(gone, a(true), prose, 74);
-    assert.ok(g.events.some((e) => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok === false));
+    // Arch-P3/4 (§13.4.2): expired before the reply's arrival (cmd.completed ok false) → expired before his turn: the
+    // acceptance is refused at command time, and the clerk of the reply learns nothing
+    const sx = structuredClone(s); sx.quests[TITAN].status = 'expired';
+    const px = play(sx, 73, cs, 'I walk to the hall and take the titan job');
+    assert.equal(px.state.last.outcome.resolutions.find((x) => x.seq === 2).status, 'refused');
+    const g = reply(px, a(true), prose, 74);
     assert.equal(g.events.filter((e) => e.t === 'knowledge.gained' && e.d.about === accepted(TITAN)).length, 0);
 });
 
@@ -227,9 +247,15 @@ test('E2-A A5: keptHere never maps onto the historical group or a person distinc
     const p = play(s, 71);
     const same = reply(p, { scene: HALL, expected: go(1, HALL), deltas: [arrive(HALL), { ...older, seq: 2, desc: ['the clerk'] }] }, prose72, 72);
     assert.equal(entered(same, CLERKS), 1, 'the single individual clerk left here is still reused');
+    // Arch-P3/4 (§13.5, §13.7.2): distinct_from kept the unnamed clerk a new person → the person line has no distinct_from
+    // any more: without a name of their own, the one established clerk of the hall is that clerk (no new person); a name
+    // of their own makes a second person
     const distinct = reply(p, { scene: HALL, expected: go(1, HALL), deltas: [arrive(HALL), { ...older, seq: 2, distinct_from: CLERKS }] }, prose72, 72);
-    assert.equal(entered(distinct, CLERKS), 0);
-    assert.ok(newId(distinct));
+    assert.equal(entered(distinct, CLERKS), 1);
+    assert.ok(!newId(distinct));
+    const named = reply(p, { scene: HALL, expected: go(1, HALL), deltas: [arrive(HALL), { ...older, seq: 2, name: 'Osric' }] }, prose72, 72);
+    assert.equal(entered(named, CLERKS), 0);
+    assert.ok(newId(named));
 });
 
 // --------------------------------------------------------------------------------------------- R5: claims (A6)

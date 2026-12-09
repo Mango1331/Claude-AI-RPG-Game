@@ -3,8 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { campaign } from './patch8_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
+import { asParsed } from './adapted/answer.js';
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const base = (await campaign(content)).state();
@@ -87,7 +90,13 @@ test('review: explicit enter permits pursuit, persists for reload and later reun
     const s = bound(); const id = warden(s).entities[0];
     movePlayer(s, 'loc.review.other');
     const ds = [{ seq: 1, type: 'enter', who: id }, { ...story, seq: 2 }];
-    const r = apply(s, 'The Warden follows through the doorway into this gallery.', ds);
+    // Arch-P3/4 (§13.7.2): ADAPTED MOCK: the enter of a known creature is its creature line with its id and here true (the
+    // adapter makes every enter a person line, which for a creature's id is a new unnamed person); the story's creature
+    // line converted as before. Assertions unchanged (ledger: category A, the Dungeon individual does not come in)
+    const lines = [JSON.stringify({ type: 'creature', id: ds[0].who, species: s.entities[ds[0].who].species, here: true }), toJsonLines({ expected: {}, deltas: [ds[1]] })].join('\n');
+    const p = parseExtraction(lines, worldVocab(content.deltaVocab, s), { places: Object.keys(s.places), quests: Object.keys(s.quests), objects: Object.keys(s.objects) }, {}, { state: s });
+    const pursue = (from) => applyWorld(from, content, asParsed(structuredClone(p.value)), { prose: 'The Warden follows through the doorway into this gallery.', msg: 900, invalid: p.rejected });
+    const r = pursue(s);
     assert.equal(r.state.scene.present.includes(id), true);
     assert.equal(r.events.filter((e) => e.t === 'scene.entered' && e.d.id === id).length, 1);
     const replay = structuredClone(s);
@@ -98,7 +107,7 @@ test('review: explicit enter permits pursuit, persists for reload and later reun
     const reunion = apply(loaded, 'The same Warden is still here.', [story]);
     assert.equal(reunion.state.scene.present.includes(id), true);
     assert.equal(Object.values(reunion.state.entities).filter((e) => e.slot?.id === 'warden').length, 1);
-    assert.deepEqual(apply(s, 'The Warden follows through the doorway into this gallery.', ds).events, r.events, 'swipe from the same pre-state is deterministic');
+    assert.deepEqual(pursue(s).events, r.events, 'swipe from the same pre-state is deterministic');
 });
 
 for (const prose of ['Rask drives his cart along the road.', 'Rask brings the price down.', 'Rask discusses an attack.', 'Rask attacks Bren.']) test(`review: a non-attack or attack on someone else is not an attack on Alaric: ${prose}`, () => {

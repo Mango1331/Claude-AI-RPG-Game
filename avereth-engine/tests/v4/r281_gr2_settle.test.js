@@ -19,7 +19,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import * as Guild from '../../src/v4/guild.js';
 import { goalState } from '../../src/v4/objectives.js';
 import * as Party from '../../src/party_rewards.js';
@@ -180,13 +180,19 @@ test('Nr. 3 (ENT-120 O4-C): settle the partial tier and give the contract up in 
         await say(g, '*I go back to the Guild hall, settle for the part I did and give the contract up*', GO(HALL, 'I go back to the Guild hall'),
             turnIn(q, { partial: true, quote: 'settle for the part I did' }), { type: 'quest.abandon', quest: q.id, quote: 'give the contract up' });
         const lines = outcomeOf(g).actions;
-        assert.match(lines[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": its partial tier "the hut reached" is ready for settlement \(his explicit choice\)/);
-        assert.match(lines[2], /GIVES UP — "The Lost Survey Seal": part of settling its partial tier in this message; nothing is given up on its own\. Both wait for his arrival at the Guild hall/);
-        assert.ok(!eventsOf(g).some((e) => e.t === 'quest.status' && e.d.id === q.id));
+        // Arch-P3/4 (§13.4.2): the turn-in waits for the arrival and the giving up waits with it → coupled travel: the GO is
+        // booked and the partial tier is settled before the story (45 gold, once); the giving up then finds the contract
+        // completed and does nothing (never abandoned, nothing paid or taken back)
+        assert.match(lines[0], /^1\. GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch \(booked\)/);
+        assert.match(lines[1], /^2\. TURNS IN — "The Lost Survey Seal": the Guild settles its partial tier "the hut reached" \(his explicit choice\) and pays 45 gold/);
+        assert.match(lines[2], /^3\. NOTHING TO DO — "The Lost Survey Seal" is completed\./);
+        assert.deepEqual(eventsOf(g).filter((e) => e.t === 'quest.status' && e.d.id === q.id).map((e) => e.d.to), ['completed']);
+        assert.equal(eventsOf(g).filter((e) => e.t === 'transaction.completed').length, 1);
         await atHall(g, 'He is back at the hall and the clerk pays the part.');
         const s = g.state();
         assert.deepEqual([s.quests[q.id].status, s.quests[q.id].result], ['completed', 'partial']);
         assert.equal(coinOf(g), coin + 45);
+        assert.ok(!eventsOf(g).some((e) => ['coin.changed', 'transaction.completed', 'quest.status'].includes(e.t)), 'the reply pays nothing again');
         whole(g, 'r281_gr2_combined_ahead');
     });
 });

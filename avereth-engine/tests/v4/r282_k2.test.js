@@ -24,6 +24,8 @@ const OBJ = (name, holder, more = {}) => ({ seq: 1, type: 'object.new', name, ki
 const named = (g, name) => Object.values(g.state().objects).filter((o) => o.name === name);
 const replyEvents = (g) => rec(g.chat.at(-1)).events;
 const refused = (r) => (r.record.rejected || []).map((x) => `${x.type}:${x.rule}`);
+// Arch-P3/4 (§13.7.3): a D/V line against the world is snapped (kept as what it means), no longer refused
+const snapped = (r) => r.record.events.filter((e) => e.t === 'extract.applied').flatMap((e) => e.d.snaps || []).map((x) => `${x.type}:${x.rule}`);
 const low = (g, resource, value) => inject(g, [{ t: 'resource.changed', d: { id: 'pc', resource, value, why: 'test: spent' } }]);
 
 test('(1) E5-01/02: two USE of one fallback object use it once; a taken thing of another name is not his potion', async () => {
@@ -144,7 +146,8 @@ test('(3) E2-A/C.2: the same lantern "at his belt" and the same table find twice
     await say(g, '*I look at Odo*');
     let r = await g.reply('A lantern hangs at his belt.', { expected: {}, deltas: [OBJ('lantern', 'npc.odo', { in: 'at his belt' })] });
     assert.equal(named(g, 'lantern').length, 1, 'until .281: a second lantern at Odo');
-    assert.deepEqual(refused(r), ['object.new:object_identity']);
+    // Arch-P3/4 (§13.7.3): old → refused 'object_identity'; new → snapped 'object_identity' (the line means Odo's lantern)
+    assert.deepEqual([refused(r), snapped(r)], [[], ['object.new:object_identity']]);
     // the same table find reported twice in one reply
     g = await world();
     await say(g, '*I look at the table*');

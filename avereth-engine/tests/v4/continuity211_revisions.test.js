@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk } from './patch8_lib.js';
 import { foldChat, messageEvents, projectPromptHistory, rec, setRec } from '../../src/host.js';
-import { onEditedV4, onSwipedV4, refreshRevisionDisplay, restoreEditedView, pendingExtraction, runExtraction, extractionRequest, prepareGenerationAsync, processReplyAny } from '../../src/v4/runtime.js';
+import { onEditedV4, onSwipedV4, refreshRevisionDisplay, restoreEditedView, pendingExtraction, runExtraction, extractionRequest, prepareGenerationAsync, processReplyAny } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { savedPrefixMatches } from '../../src/v4/continuation.js';
 import { hash32 } from '../../src/util.js';
 

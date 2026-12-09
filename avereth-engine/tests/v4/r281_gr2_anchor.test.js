@@ -19,7 +19,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
+import { campaign, say, hero, inject, outcomeOf, GO, lastUser } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { today } from '../../src/v4/domain.js';
@@ -135,7 +135,10 @@ test('Nr. 2/18 (§3.3, N12, GPT-D-02): the thing to recover he wears is his: the
         assert.equal(s.entities.pc.sheet.gold, coin + 90);
         assert.deepEqual(s.objects[ref].holder, { consumed: 'guild' });
         assert.ok(!Object.values(s.entities.pc.sheet.equipment || {}).some((p) => p?.object === ref), 'nothing of it stays worn');
-        const ev = eventsOf(g);
+        // Arch-P3/4 (§13.4.2): the turn-in of his GO to the hall is coupled travel: booked at the command, so its events are
+        // the command's (then the reply's), no longer the reply's alone; order, amount and once-only unchanged
+        const ev = [...lastUser(g).events, ...eventsOf(g)];
+        assert.equal(ev.filter((e) => e.t === 'object.consumed' && e.d.id === ref && e.d.by === 'guild').length, 1);
         const off = ev.findIndex((e) => e.t === 'item.equipped' && e.d.item === null), back = ev.findIndex((e) => e.t === 'object.moved' && e.d.id === ref && e.d.to?.entity === 'pc'),
             taken = ev.findIndex((e) => e.t === 'object.consumed' && e.d.id === ref && e.d.by === 'guild');
         assert.ok(off >= 0 && back > off && taken > back, 'taken off, back in his hands, then the Guild takes it');
@@ -214,9 +217,11 @@ test('Nr. 5 (§8.4, §5.3; ENT-174, ENT-117): a new notice of a thing the Guild 
 test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is read with the acceptance, in event order before it is his; its places are known by that written notice; on arriving at the hall after the arrival', async () => {
     await withForce(QUIET, async () => {
         const g = await member(board(STONE));
-        // the reading never reaches the hall: nothing of the board is his knowledge
-        await readBoard(g);
-        await g.reply('He lingers on the verge.');
+        // Arch-P3/4 (§13.4.2): "the reading never reaches the hall" (GO + board.read, the reply stops short) is gone: a coupled
+        // read is booked with the arrival at the command. The unread board is the one hanging in the hall he walks into
+        // without reading it: nothing of it is his knowledge
+        await say(g, '*I go to the Guild hall*', GO(HALL, 'I go to the Guild hall'));
+        await atHall(g, 'He walks into the hall.');
         let s = g.state();
         const farm1 = Object.values(s.quests).find((x) => x.title === 'Cull the wolf at Farm 1');
         const stone = v2Of(g, STONE.title);
@@ -224,8 +229,6 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         const site = s.anchors[stone.anchors.a1].place;
         for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site], [farm2, farm2.hunt.at]]) assert.deepEqual([!!x.shown, s.places[at].known], [false, 'unknown']);
         // at the hall he names two of them at the desk without reading the board
-        await say(g, '*I go to the Guild hall*', GO(HALL, 'I go to the Guild hall'));
-        await atHall(g, 'He walks into the hall.');
         for (const [x, at] of [[farm1, farm1.hunt.at], [stone, site]]) {
             const at0 = g.chat.length;
             await say(g, '*I take that contract*', { type: 'quest.accept', quest: x.id, quote: 'I take that contract' });
@@ -248,11 +251,13 @@ test('Nr. 7 (ENT-351, §4, §6.2): a listing he takes without having read it is 
         // notice by id away from its board): read on arrival, after the arrival
         await say(g, '*I step out into the street*', GO({ new: 'the market square' }, 'I step out'));
         await g.reply('He steps out onto the market square.', { expected: { 1: { arrived: true, at: { new: { name: 'the market square', kind: 'site', parent: 'loc.alderwatch' } }, with: null } }, deltas: [] });
+        // Arch-P3/4 (§13.4.2): "ACCEPTS, when he reaches the Guild hall", read and accepted in the reply after its arrival →
+        // coupled travel: arrival, reading and acceptance booked at the command in this order; the reply books none again
         await say(g, '*I go back to the Guild hall and take the Farm 2 contract*', GO(HALL, 'I go back to the Guild hall'), { type: 'quest.accept', quest: { new: farm2.title }, quote: 'take the Farm 2 contract' });
-        assert.match(outcomeOf(g).actions[1], /^2\. ACCEPTS, when he reaches the Guild hall — /);
-        assert.ok(!eventsOf(g).some((e) => e.t === 'board.shown'), 'nothing read before he is there');
+        assert.match(outcomeOf(g).actions[1], /^2\. ACCEPTS — /);
         const r = await atHall(g, 'He is back at the desk and takes it.');
-        const ev = r.record.events;
+        assert.ok(!r.record.events.some((e) => ['board.shown', 'quest.status', 'scene.moved'].includes(e.t)), 'nothing booked twice');
+        const ev = lastUser(g).events;
         const moved = ev.findIndex((e) => e.t === 'scene.moved' && e.d.at === HALL), shown = ev.findIndex((e) => e.t === 'board.shown' && e.d.listings.includes(farm2.id)),
             known = ev.findIndex((e) => e.t === 'place.updated' && e.d.id === farm2.hunt.at && e.d.set?.known === 'reported'), active = ev.findIndex((e) => e.t === 'quest.status' && e.d.id === farm2.id && e.d.to === 'active');
         assert.ok(moved >= 0 && shown > moved && known > shown && active > known, ev.map((e) => e.t).join(', '));

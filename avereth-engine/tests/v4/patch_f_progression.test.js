@@ -12,7 +12,7 @@ import { worldPanel } from '../../src/display.js';
 import { itemProfile } from '../../src/v4/items.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { setFactEvents } from '../../src/knowledge.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
 import { generateBoard } from '../../src/v4/runtime.js';
 import { validateState } from '../../src/validate.js';
@@ -23,6 +23,9 @@ import { boardPlaceEvents } from '../../src/v4/known.js';
 
 import { populationsOf, populationOf } from '../../src/v4/population.js';
 import { huntCredit } from '../../src/v4/guild.js';
+import { asParsed } from './adapted/answer.js';
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
 const copy = structuredClone;
@@ -299,7 +302,11 @@ test('F progression: an unconfirmed arrival does not spawn local targets or comp
         { seq: 1, type: 'creature.new', ref: 'cre.pasture', species: 'feral wolf', anchor: 'wolf', desc: [], count: 2, present: true, band: 'MEDIUM', more: true, scene: at },
         { seq: 2, type: 'quest.ready', quest: q.id, note: 'The wolves are dealt with.', depends_on: [1], scene: at },
     ] }, { msg: 50 });
-    assert.equal(r.state.scene.at, from); assert.equal(Object.values(r.state.entities).filter(e => e.population_at === at).length, 0);
+    // Arch-P3/4 (§13.4.1, §13.4.5): old: no arrival, he stays where he was; no creature with population_at the place → new:
+    // arrived:false is the report's halt: he is on his way (not at the hunting place); the reply's wolves are met there, none
+    // of them has the hunt's area as its habitat; the contract is not READY (unchanged)
+    assert.notEqual(r.state.scene.at, from); assert.notEqual(r.state.scene.at, at); assert.match(r.state.scene.place, /^On the way to/);
+    assert.equal(Object.values(r.state.entities).filter(e => e.kind === 'creature' && e.habitat === q.hunt.area).length, 0);
     assert.notEqual(r.state.quests[q.id].ready, true);
 });
 test('F progression: Guild materials need an actual present clerk and cannot be bought remotely', () => {
@@ -326,9 +333,16 @@ test('F progression: a reported creature enters under its canonical ID and gets 
     assert.ok(e, JSON.stringify(first.record?.rejected)); assert.equal(e.profile, undefined); assert.ok(!first.state.scene.present.includes(e.id));
     const before = first.state;
     before.last.outcome = { c: true, auth: { c: true, go: { seq: 1, to: at }, gos: [{ seq: 1, to: at }], timeCap: 180 }, expected_keys: { 1: 'go' } };
-    const next = applyWorld(before, c, { scene: at, expected: { 1: { arrived: true, at, with: null } }, deltas: [
+    const encounter = { scene: at, expected: { 1: { arrived: true, at, with: null } }, deltas: [
         { seq: 1, type: 'arrive', at, with: null, because: 1 }, { seq: 2, type: 'enter', who: e.id, band: 'MEDIUM', scene: at },
-    ] }, { msg: 62 });
+    ] };
+    // Arch-P3/4 (§13.7.2): ADAPTED MOCK: the enter of the known creature is its creature line with its id, here true, and its
+    // band a position line (the adapter makes every enter a person line, a new unnamed person for a creature's id); the arrive
+    // at the known place is his default arrival. Assertions unchanged (ledger: category A, no habitat at the encounter)
+    const lines = [toJsonLines({ expected: encounter.expected, deltas: [encounter.deltas[0]] }),
+        JSON.stringify({ type: 'creature', id: e.id, species: e.species, here: true }), JSON.stringify({ type: 'position', who: e.id, band: encounter.deltas[1].band })].join('\n');
+    const parsed = parseExtraction(lines, worldVocab(c.deltaVocab, before), { places: Object.keys(before.places), quests: Object.keys(before.quests), objects: Object.keys(before.objects) }, before.last.outcome.expected_keys, { state: before });
+    const next = applyWorld(before, c, asParsed(parsed.value), { msg: 62, invalid: parsed.rejected });
     assert.equal(Object.keys(next.state.entities).length, Object.keys(first.state.entities).length);
     materialise(next.state, c, Dice.from(next.state), event => applyEvent(next.state, event), e.id);
     assert.equal(next.state.entities[e.id].habitat, quests[2].hunt.area); assert.ok(next.state.entities[e.id].profile.level >= 8); // ADAPTED (Arch-P3, area model)

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { setRec, rec } from '../../src/host.js';
 import { hash32 } from '../../src/util.js';
 import { createWorldJobs } from '../../src/v4/world_jobs.js';
-import { runExtraction, processReplyAny, pendingExtraction } from '../../src/v4/runtime.js';
+import { runExtraction, processReplyAny, pendingExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { Chat4 } from './harness.js';
 import { loadContent } from '../helpers.js';
 

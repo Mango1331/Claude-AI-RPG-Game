@@ -177,7 +177,7 @@ test('V1: the fields are part of the command contract (cmd-1.10, plan-c0.3): pla
     assert.equal(content.commandVocab.version, 'cmd-1.12-exp-arch1'); // Paket 1C: cmd-1.12-exp-arch1 (money fields in whole gold); .285 E3: cmd-1.11 adds the go's optional relation, mark, after, guide, alone; activity as in cmd-1.10
     assert.deepEqual([activity.args.watch, activity.args.shelter], [{ type: 'boolean', nullable: true }, { ref: 'object', nullable: true }]);
     assert.match(content.commandVocab.note, /cmd-1\.10 \(Build \.281, Fable review \.279 V1/);
-    assert.ok(['plan-c0.3', 'plan-c0.4', 'plan-c0.5', 'plan-c0.6', 'plan-c0.7-exp-arch1'].includes(planner.PLANNER_VERSION), 'Paket 1C: plan-c0.7-exp-arch1 (gold); plan-c0.3; .282 K9 plan-c0.4 (move sprint), User24 plan-c0.5 (LOCAL REACH way out), .285 E3 plan-c0.6 (the go\'s relation contract) keep the fields');
+    assert.ok(['plan-c0.3', 'plan-c0.4', 'plan-c0.5', 'plan-c0.6', 'plan-c0.7-exp-arch1', 'plan-c0.8-exp-arch4'].includes(planner.PLANNER_VERSION), 'Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted); Paket 1C: plan-c0.7-exp-arch1 (gold); plan-c0.3; .282 K9 plan-c0.4 (move sprint), User24 plan-c0.5 (LOCAL REACH way out), .285 E3 plan-c0.6 (the go\'s relation contract) keep the fields');
     assert.match(planner.plannerSystem(content.commandVocab), /8b\. His camp: watch and shelter are fields of that rest, sleep or wait/);
     const s = await camp();
     const catalog = buildCatalog(s, content, { known: true, c: true });

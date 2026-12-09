@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
-import { replyTurnV4 } from '../../src/v4/turn.js';
+import { replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
 import { runCommands } from '../../src/commands.js';

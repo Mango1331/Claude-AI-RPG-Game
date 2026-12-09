@@ -9,6 +9,7 @@ import { loadProductContent } from '../helpers.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { rec, foldChat } from '../../src/host.js';
 import { lineage } from '../../src/v4/domain.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
@@ -30,7 +31,9 @@ async function closedRoad(content, fn) {
     try { return await fn(); } finally { content.rules.pulse.force = was; }
 }
 /** User20 M49 (the walk out of the catacombs to the hall, the trap feat.1 in part 2 avoided: d100 10 at 60 %) and M50 with an edited world report. */
-async function walkOut(edit, { commands = null } = {}) {
+// ADAPTED MOCK (Arch-P3/4): `lines` (optional) hands the edited old report over as JSON Lines of the current contract
+// (§13.7.1, tools/extract_adapter.mjs toJsonLines) plus lines the adapter cannot derive from it; the original stays as written
+async function walkOut(edit, { commands = null, lines = null } = {}) {
     const chat = upTo(50);
     delete chat[49].extra.avereth;
     if (commands) chat[49].mes = commands.map((c) => c.quote).join(', ');
@@ -38,7 +41,8 @@ async function walkOut(edit, { commands = null } = {}) {
     await closedRoad(content, () => prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(answers) }));
     const ans = structuredClone(FX.answers['50']);
     const before = foldChat(chat.slice(0, 49)).state;
-    ans[0].content = JSON.stringify(edit(JSON.parse(ans[0].content), before));
+    const edited = edit(JSON.parse(ans[0].content), before);
+    ans[0].content = lines ? lines(edited) : JSON.stringify(edited);
     delete chat[50].extra.avereth;
     assert.ok(processReplyAny(chat, 50, content, {}).extract);
     await runExtraction(chat, 50, content, scripted(ans));
@@ -84,12 +88,17 @@ test('B1: one arrival for several legs (to the gate, to the hall, turn-in): book
 
 test('B1 guards: short of the trap room nothing is booked; a way not taken books nothing; no second roll', async () => {
     // the reply ends in part 3, before the trap room (part 2) on the way out
-    const short = await walkOut((x) => { x.deltas = x.deltas.filter((d) => !(d.type === 'arrive' && d.at === HALL) && d.type !== 'feature'); x.expected['2'] = { arrived: false }; delete x.expected['3']; return x; });
+    // Arch-P3/4 (§13.4.1, §13.7.1): old envelope (arrive S3 + arrived:false of the way to the hall) → ADAPTED MOCK: its JSON
+    // Lines plus the halt of step 2 the new contract reports for "not reached" (the adapter emits no halt beside an arrive);
+    // assertions unchanged (ledger: category A, the halt books him on the realm road past the trap room)
+    const halted = (x) => [toJsonLines(x), JSON.stringify({ type: 'halt', step: 2, reason: 'the reply ends in part 3 of the catacombs' })].join('\n');
+    const short = await walkOut((x) => { x.deltas = x.deltas.filter((d) => !(d.type === 'arrive' && d.at === HALL) && d.type !== 'feature'); x.expected['2'] = { arrived: false }; delete x.expected['3']; return x; }, { lines: halted });
     assert.equal(short.s.scene.at, S3);
     assert.equal(short.trap.hidden, true, 'still hidden');
     assert.equal(short.checks.filter((c) => c.d.feature === 'feat.1').length, 0, 'no check booked');
     // no arrival at all: nothing
-    const none = await walkOut((x) => { x.deltas = x.deltas.filter((d) => d.type !== 'arrive' && d.type !== 'feature'); x.expected = { 1: { arrived: false }, 2: { arrived: false } }; return x; });
+    // Arch-P3/4 (§13.7.1): ADAPTED MOCK: the same report as JSON Lines (arrived:false without any arrive → halt lines)
+    const none = await walkOut((x) => { x.deltas = x.deltas.filter((d) => d.type !== 'arrive' && d.type !== 'feature'); x.expected = { 1: { arrived: false }, 2: { arrived: false } }; return x; }, { lines: toJsonLines });
     assert.equal(none.trap.hidden, true);
     assert.equal(none.checks.length, 0);
     // the way the GO took (out through part 2) is the only one rolled: one conditional, once

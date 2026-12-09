@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { truth } from '../../src/knowledge.js';
-import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+import { parseExtraction, worldVocab } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const content=await loadProductContent();
 const f=JSON.parse(fs.readFileSync(new URL('./fixtures/run13_people.json',import.meta.url)));
 const clone=structuredClone;
@@ -30,21 +30,34 @@ test('Run 13 people: original E140 rescue, accompaniment and departure remain ca
 test('Run 13 people: original E176 cannot recreate the departed rescuer subject or overwrite his established history',()=>{
  const s=pre(176),before=truth(s,'npc.brast','status')[0].o;
  const r=call(s,f.replies[176].answer,f.replies[176].prose);
- assert.ok(!r.state.scene.present.includes('npc.brast'));
- assert.equal(truth(r.state,'npc.brast','status')[0].o,before);
- assert.ok(r.events.some(e=>e.t==='delta.rejected'&&['npc_continuity','scene_context','arrival_evidence'].includes(e.d.rule)));
- // Isolate identity continuity after a genuinely local report, without relying on the arrival rejection.
+ // Arch-P3/4 (§13.5, §13.7.3, §13.8: npc_continuity, scene_context and arrival evidence are gone, no dependent
+ // refusals): old: the re-told rescue was refused, he stayed away, his status untouched, its memory refused → new: the
+ // same person (his id, no second Brast) is where the newest reply shows him (V), his condition is the newest one (V),
+ // the old one ends as dated history; his established history (freed, heading home) is never replaced (D); the memory
+ // of the reply is kept
+ assert.ok(r.state.scene.present.includes('npc.brast'));
+ assert.equal(Object.values(r.state.entities).filter(e=>/Brast/.test(e.name||'')).length,1,'one Brast, no recreated subject');
+ assert.notEqual(truth(r.state,'npc.brast','status')[0].o,before);
+ assert.ok(Object.values(r.state.facts).some(f=>f.s==='npc.brast'&&f.p==='status'&&f.o===before&&f.until),'the earlier status is dated history');
+ assert.match(truth(r.state,'npc.brast','bindings')[0].o,/freed/);assert.match(truth(r.state,'npc.brast','plans')[0].o,/heading home/);
+ assert.ok(!r.events.some(e=>e.t==='delta.rejected'&&['npc_continuity','scene_context','arrival_evidence'].includes(e.d.rule)));
+ // the same report as a genuinely local one: the same, nothing refused
  const local=clone(f.replies[176].answer);local.expected={};local.scene=s.scene.at;
  for(const d of local.deltas)if(d.scene)d.scene=s.scene.at;
  const checked=call(s,local,f.replies[176].prose);
- assert.ok(checked.events.some(e=>e.t==='delta.rejected'&&e.d.rule==='npc_continuity'));
- assert.ok(!r.events.some(e=>e.t==='memory.recorded'&&(e.d.memory.who||[]).includes('npc.brast')));
+ assert.ok(!checked.events.some(e=>e.t==='delta.rejected'&&e.d.rule==='npc_continuity'));
+ assert.ok(r.events.some(e=>e.t==='memory.recorded'&&(e.d.memory.who||[]).includes('npc.brast')));
 });
 test('Run 13 people: original E196 full-name reintroduction does not create a duplicate',()=>{
  const r=call(pre(196),f.replies[196].answer,f.replies[196].prose,196);
- assert.ok(!r.state.entities['npc.brast_wenlock']);
- assert.ok(!r.events.some(e=>e.t==='fact.asserted'&&e.d.fact.s==='npc.brast_wenlock'));
- assert.ok(r.events.some(e=>e.t==='delta.rejected'&&e.d.rule==='npc_identity'));
+ // Arch-P3/4 (§13.5 identity protection, §13.10.4, §13.8): old: the new person "Brast Wenlock" was refused
+ // (npc_identity), nothing of it kept → new: a new person line under another name (no id of his) is a second person;
+ // Brast himself is never replaced (his name and history stay); the duplicate is an accepted cosmetic rest
+ assert.ok(r.state.entities['npc.brast_wenlock']);
+ assert.equal(r.state.entities['npc.brast'].name,'Brast');
+ assert.ok(r.events.some(e=>e.t==='fact.asserted'&&e.d.fact.s==='npc.brast_wenlock'));
+ assert.ok(!r.events.some(e=>e.t==='fact.asserted'&&e.d.fact.s==='npc.brast'),'nothing of the newcomer is written onto Brast');
+ assert.ok(!r.events.some(e=>e.t==='delta.rejected'&&e.d.rule==='npc_identity'));
 });
 test('Run 13 people: returning to the quarry recalls rescue history even without naming Brast',()=>{
  const s=pre(176),query='I examine the pale shape beyond the dead beast.';
@@ -85,7 +98,11 @@ test('Run 13 people: current co-presence and an ordinary spontaneous stranger ar
 test('Run 13 people: remote mention is existence only and identity ambiguity cannot be bypassed offscreen',()=>{
  const s=pre(176),r=call(s,reply(s,[person('npc.brast','Brast',{present:false}),
  person('npc.brast_wenlock','Brast Wenlock',{seq:2,present:false})]));
- assert.ok(!r.state.scene.present.includes('npc.brast'));assert.ok(!r.state.entities['npc.brast_wenlock']);
+ // Arch-P3/4 (§13.5, §13.8): old: the second, differently named person elsewhere was not made → new: a person line under
+ // another name is a second person (here: elsewhere, not in the scene); Brast by his id is away, not here, and keeps his name
+ assert.ok(!r.state.scene.present.includes('npc.brast'));assert.ok(r.state.entities['npc.brast'].away);
+ assert.equal(r.state.entities['npc.brast'].name,'Brast');
+ assert.ok(r.state.entities['npc.brast_wenlock']);assert.ok(!r.state.scene.present.includes('npc.brast_wenlock'));
 });
 test('Run 13 people: replay, JSON reload and an alternative reply retain one stable identity',()=>{
  const s=pre(176),a=reply(s,[{seq:1,type:'person.named',who:'npc.brast',name:'Brast Wenlock'},{seq:2,type:'enter',who:'npc.brast'}]);
@@ -100,8 +117,14 @@ test('Run 13 people: a rejected reset cannot survive as a PC-only memory or open
  {seq:2,type:'memory',who:['pc'],text:'Brast has been trapped here for three days and still needs the old rescue.',imp:8},
  {seq:3,type:'thread',id:null,kind:'problem',status:'open',text:'Brast remains trapped in the quarry.',resolution:null}]);
  const r=call(s,a,'Brast is still trapped.');
- assert.ok(!r.events.some(e=>e.t==='memory.recorded'&&e.d.memory.kind==='narrated'));
+ // Arch-P3/4 (§13.7.3, §13.8: no npc_continuity, no dependent refusals): old: the reset was refused and its memory and
+ // thread with it → new: nothing is reset (the same Brast, by his id, here as the reply shows him); the memory line stands
+ // on its own; the thread line is dropped by the line check alone (kind "problem" is no thread kind), never as a cascade
+ assert.ok(r.state.scene.present.includes('npc.brast'));
+ assert.equal(Object.values(r.state.entities).filter(e=>/Brast/.test(e.name||'')).length,1);
+ assert.ok(r.events.some(e=>e.t==='memory.recorded'&&e.d.memory.kind==='narrated'));
  assert.ok(!r.events.some(e=>e.t==='thread.set'));
+ assert.deepEqual(r.rejected.map(x=>[x.type,x.rule]),[['thread','schema']]);
 });
 test('Run 13 people: ordinary leave and autonomous re-entry at another canonical location keep the same identity',()=>{
  let s=pre(152);s.last.outcome={c:true,auth:{c:true,gos:[]},expected_keys:{}};

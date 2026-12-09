@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyEvent } from '../../src/state.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { entranceOf } from '../../src/v4/living.js';
 import { placeIdentity, placeParent, localKind } from '../../src/v4/place_refs.js';
 import { habitatOf } from '../../src/v4/population.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
 export const base = () => applyWorld(structuredClone(f.purchase.state), content, structuredClone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state;
@@ -23,13 +23,16 @@ const parse = (s, a) => {
     return parseExtraction(JSON.stringify(a), content.deltaVocab, { places: cat.places, objects: cat.objects, quests: cat.quests }, s.last.outcome.expected_keys,
         { sceneRequired: true, explicitArrivals: true, startScene: s.scene.at, state: s, content });
 };
-test('101 World: expected-only arrival is a repair diagnostic and cannot move or introduce target NPCs', () => {
+// Arch-P3/4 (§13.4.1, §13.8): an answer without an arrive delta was a repair diagnostic, he was not moved and the people of
+// the target were refused → his ways arrive by default: no arrive issue, he is at Alderwatch, Vel is met there; no refusal
+test('101 World: an expected-only arrival is the default arrival: no repair diagnostic, he is moved and meets the target NPC', () => {
     const s = go(base(), 'loc.alderwatch');
     const a = { scene: 'loc.alderwatch', expected: expected('loc.alderwatch'), deltas: [person('loc.alderwatch')] };
-    assert.ok(parse(s, a).issues.some(x => /arrive/.test(x.why)));
-    const r = apply(s, a); assert.equal(r.state.scene.at, s.scene.at);
-    assert.ok(!Object.values(r.state.entities).some(e => e.name === 'Vel'));
-    assert.ok(r.rejected.some(x => /arrival|arrive/.test(x.why)));
+    assert.ok(!parse(s, a).issues.some(x => /arrive/.test(x.why)));
+    const r = apply(s, a); assert.equal(r.state.scene.at, 'loc.alderwatch');
+    const vel = Object.values(r.state.entities).find(e => e.name === 'Vel');
+    assert.ok(vel && r.state.scene.present.includes(vel.id));
+    assert.ok(!r.rejected.some(x => /arrival|arrive/.test(x.why)), JSON.stringify(r.rejected));
 });
 for (const refKind of ['id', 'new', 'reordered']) test(`101 World: canonical ${refKind} scene after an explicit arrival`, () => {
     const s = go(base(), 'loc.alderwatch'), p = s.places['loc.alderwatch'];
@@ -41,6 +44,9 @@ for (const refKind of ['id', 'new', 'reordered']) test(`101 World: canonical ${r
     const replay = structuredClone(s); for (const e of JSON.parse(JSON.stringify(r.events))) applyEvent(replay, e);
     assert.deepEqual(replay, r.state);
 });
+// Arch-P3/4 (§13.4.1, §13.7.3): "arrived: false" kept him at the start → it is the halt (adapter): he is on the way to
+// Glassmere (the realm road), never at its goal; the apple of the clerk who was with him at the start is his. The road variant
+// (an arrive at the road with arrived:false) is the same halt in the line contract
 test('101 World: elapsed travel time alone does not move the party before a local gift', () => {
     // .181 (P2-2): this fixture's own PULSE draw opens a travel window ("strange"), whose road stop is the engine's;
     // .101's rule (time alone moves nobody) is checked with the window closed. The open window with this very gift:
@@ -55,11 +61,18 @@ test('101 World: elapsed travel time alone does not move the party before a loca
         { seq: 2, type: 'object.move', object: { new: 'Fresh travel apple' }, to: 'pc', qty: 1, scene: at },
         { seq: 3, type: 'time', minutes: 60 }
     ] };
-    const r = apply(s, a); assert.equal(r.state.scene.at, at);
+    const road = 'realm.valedorn_crown';
+    const r = apply(s, a); assert.equal(r.state.scene.at, road, 'on the way, not at the start and not at Glassmere');
+    assert.equal(r.moves?.halt, 1);
     assert.ok(Object.values(r.state.objects).some(o => o.name === 'Fresh travel apple' && o.holder?.entity === 'pc'));
-    const road = 'realm.valedorn_crown'; a.scene = road; a.deltas.push(arrival(road, 4), person(road, 5));
-    const onRoad = apply(s, a); assert.equal(onRoad.state.scene.at, road);
+    a.scene = road; a.deltas.push(arrival(road, 4), person(road, 5));
+    // ADAPTED MOCK (Arch-P3/4): the old answer's arrive at the road with arrived:false is his stop on the way; the adapter reads
+    // an answer with an arrive as no halt, so the road variant is given as the contract has it: the halt, without the arrive
+    const onRoadAnswer = { ...a, deltas: a.deltas.filter(d => d.type !== 'arrive') };
+    const onRoad = apply(s, onRoadAnswer); assert.equal(onRoad.state.scene.at, road);
     assert.ok(Object.values(onRoad.state.objects).some(o => o.name === 'Fresh travel apple' && o.holder?.entity === 'pc'));
+    const vel = Object.values(onRoad.state.entities).find(e => e.name === 'Vel');
+    assert.ok(vel && onRoad.state.scene.present.includes(vel.id), 'Vel on the road with him');
 });
 // ADAPTED (Arch-P3, area model): no place carries a population of its own; the hunting ground is an area (a named
 // landscape holding its populations), and a wilderness part named in it is a site of that area, its creatures' habitat

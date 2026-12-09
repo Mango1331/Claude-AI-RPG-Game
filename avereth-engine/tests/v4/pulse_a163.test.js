@@ -9,7 +9,7 @@ import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { searchSought, focusNames } from '../../src/v4/pulse.js';
 import { buildContext } from '../../src/context.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { Dice } from '../../src/rng.js';
 
 const content = await loadProductContent();

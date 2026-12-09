@@ -8,8 +8,9 @@ import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .
 import { resolveCommandsLegacy as resolveCommands } from './finance_legacy.js'; // Build .142: pre-cmd-1.8 scripted commands
 import { bookPurchase, pickLines } from '../../src/v4/trade.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
-import { parseExtraction } from '../../src/v4/extract.js';
-import { generateBoard, runExtraction, processReplyAny } from '../../src/v4/runtime.js';
+import { parseExtraction as parseExtractionLines } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { generateBoard, runExtraction, processReplyAny, extractionRequest } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { boardNeed, HUNT_BOARD_PROFILE, boardRequest } from '../../src/v4/guild.js';
 import { foldChat, rec } from '../../src/host.js';
 import { Dice } from '../../src/rng.js';
@@ -218,9 +219,14 @@ for (const needs of [null, 2]) test(
         before.searches = before.searches.filter(x => x.turn !== before.turn);
         before.clock.minute -= 865;
         const r = command(before, cs);
-        assert.equal(events(r, 'check.recorded').length, 0);
-        assert.ok(!events(r, 'time.advanced').some(e => e.d.why === 'wait'));
-        assert.match(r.ctx.actions.join(' '), /arrival|arriv|reach/i);
+        // Arch-P3/4 (§13.4.3, §13.8): old → the SEARCH and WAIT after the GO wait for its arrival (no check, no wait time at
+        // departure); new → the GO is a find of a new place in Barrowford (no engine arrival, the story's place line puts him
+        // there), it keeps nothing waiting (local micro steps and arrival chronology are gone): the search is rolled and the
+        // wait booked now, in the turn's order, nothing refused
+        assert.equal(events(r, 'check.recorded').length, 1);
+        assert.ok(events(r, 'time.advanced').some(e => e.d.why === 'wait'));
+        assert.match(r.ctx.actions.join(' '), /GOES — to find the north end of the treeline by the low wall, here in Barrowford: where the story shows him get there, he is there/);
+        assert.doesNotMatch(r.ctx.actions.join(' '), /NOT DONE/);
     });
 test('99 old lodging does not authorize Hetta\'s room even with valid explicit chronology', () => {
     const a = copy(f.wait.answers[1]);
@@ -305,7 +311,14 @@ test('99 failed travel plus ambiguous here does not create a local person', () =
         }]
     };
     const r = world(f.wait, a, s);
-    assert.equal(events(r, 'entity.created').length, 0);
+    // Arch-P3/4 (§13.4.3, §13.7.3, §13.8): old → the story's arrival at the market is refused and the ambiguous "here"
+    // person with it (no person); new → arrive is no line: without a step of his he is never moved (he stays in the hall);
+    // presence follows the reply (V, no scene_context refusal): Mira is a new person present where he is
+    assert.ok(!events(r, 'scene.moved').length, 'no arrival at the market');
+    assert.equal(r.state.scene.at, s.scene.at);
+    assert.deepEqual(events(r, 'entity.created').map((e) => e.d.entity?.id ?? e.d.id), ['npc.mira']);
+    assert.ok(events(r, 'scene.entered').some((e) => e.d.id === 'npc.mira'));
+    assert.deepEqual(r.rejected, []);
 });
 test('101 explicit arrival preserves the earlier departure gift and then arrives', () => {
     const s = offerState(),
@@ -370,7 +383,12 @@ test('101 explicit arrival preserves the earlier departure gift and then arrives
 });
 test('99 original real journey accepts an explicit reached intermediate stop, never scene alone', () => {
     const original = world(f.stop);
-    assert.equal(original.state.scene.at, f.stop.state.scene.at);
+    // Arch-P3/4 (§13.4.1): old → without an explicit arrive the reply's scene alone moves him nowhere (he stays at the landing);
+    // new → the reply's "not arrived" is the halt line of his open journey: he is on the way to Alderwatch, on the realm
+    // road, with the part of the way booked (the explicit stop below ends the same, nothing refused)
+    assert.equal(original.state.scene.at, 'realm.valedorn_crown');
+    assert.ok(events(original, 'scene.moved').some((e) => e.d.place === 'On the way to Alderwatch'));
+    assert.ok(events(original, 'time.advanced').some((e) => e.d.why === 'travel'));
     const a = copy(f.stop.answers[0]);
     a.deltas.unshift({
         seq: 0,
@@ -380,6 +398,9 @@ test('99 original real journey accepts an explicit reached intermediate stop, ne
         forced_by: null
     });
     a.deltas.forEach((d, i) => d.seq = i + 1);
+    // ADAPTED MOCK (Arch-P3/4): arrive is no line, and the adapter writes no halt for an answer that has one; the reply's
+    // stop short of Alderwatch ("arrived": false) is the contract's halt line of step 1
+    a.deltas.push({ seq: a.deltas.length + 1, type: 'halt', step: 1 });
     const r = world(f.stop, a);
     assert.equal(r.state.scene.at, 'realm.valedorn_crown');
     assert.equal(r.rejected.length, 0);
@@ -478,7 +499,8 @@ async () => {
         return JSON.stringify(a);
     });
     assert.equal(r.applied, true);
-    assert.equal(calls, 2);
+    // Arch-Paket 4 (§13.7.4): adapted expectation – a usable answer is applied at once; there is no repair call any more
+    assert.equal(calls, 1);
     assert.equal(g.state().scene.at, at);
     assert.equal(rec(g.chat[id]).events.filter(e => e.t === 'extract.applied').length, 1);
     assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, g.state());
@@ -511,11 +533,11 @@ test('99 original Run22 T73 through the real pending-reply runtime preserves ind
         again.mes = 'Alaric remains in the hall.';
         base.push(again);
         processReplyAny(base, id, content);
-        await runExtraction(base, id, content, async () => JSON.stringify({
-            scene: 'here',
-            expected: {},
-            deltas: []
-        }));
+        // Arch-P4 (adapted): "he only waits" is the answer line of the WAIT step asked (an empty text is no answer when a step
+        // asks one, and an answer line needs its fields; the old envelope {expected: {}, deltas: []} converts to an empty text)
+        const asked = Object.entries(extractionRequest(base, id, content)?.expectedKeys || {});
+        assert.deepEqual(asked, [['1', 'activity']]);
+        await runExtraction(base, id, content, async () => JSON.stringify({ type: 'answer', step: '1', minutes: 5, done: false }));
         assert.equal(foldChat(base).state.scene.at, f.wait.state.scene.at);
         assert.equal(rec(base[id]).events.filter(e => e.t === 'extract.applied').length, 1);
     });
@@ -568,13 +590,11 @@ test('99 a normal explicitly authorized room arrival still succeeds (Arch-Paket 
     assert.equal(Object.keys(r.state.places).length, Object.keys(s.places).length, 'no room place');
 });
 test('99 hard malformed deltas do not throw and missing lines never partially buy', () => {
-    for (const deltas of [
-            [null], {}, 'wrong'
-        ]) assert.equal(parse(f.wait.state, {
-        scene: 'here',
-        expected: {},
-        deltas
-    }).valid, Array.isArray(deltas));
+    // Arch-P4 (rewritten, line contract): malformed lines never throw; each is dropped, none becomes a delta
+    for (const text of ['null', '{}', '"wrong"', '[1, 2]', '{"type": "offer", "lines": "wrong"}', 'not json at all']) {
+        const r = parseExtractionLines(text, content.deltaVocab, {}, {});
+        assert.equal(r.value.deltas.length, 0, text);
+    }
     const r = command(offerState(), [{
         ...accept,
         lines: ['l2', 'nonexistent']
@@ -686,7 +706,14 @@ test('99 GO also blocks immediate offer acceptance at the departure point', () =
         needs: 1
     }]);
     assert.equal(events(r, 'transaction.completed').length, 0);
-    assert.equal(r.ctx.resolutions[1].reason, 'arrival pending');
+    // Arch-P3/4 (§13.4.2): old → the acceptance after the GO waits for its arrival ('arrival pending'); new → coupled travel:
+    // the GO with the purchase after it arrives at command time (Alderwatch) and the acceptance is checked there: the offer
+    // stands at the hall he left, so it is refused – nothing changes hands, no gold moves (P kept)
+    assert.equal(r.state.scene.at, 'loc.alderwatch');
+    assert.equal(r.ctx.resolutions[1].status, 'refused');
+    assert.equal(r.ctx.resolutions[1].reason, 'another offer location');
+    assert.equal(events(r, 'coin.changed').length, 0);
+    assert.equal(r.state.entities.pc.sheet.gold, s.entities.pc.sheet.gold);
 });
 test('101 second explicit arrival follows the gift at the intermediate stop', () => {
     const s = offerState(),
@@ -818,11 +845,15 @@ test('99 review: ambiguous here in an Expected-only arrival never establishes th
         msg: 504,
         prose: 'Alaric reaches the square. Only there does he meet Nessa the porter.'
     });
-    assert.equal(r.state.scene.at, from);
-    assert.equal(events(r, 'entity.created').length, 0,
-        'unclear timing is locally rejected, never guessed at A or B');
-    assert.ok(r.rejected.some(x => x.type === 'person.new' && x.rule === 'scene_context'));
-    assert.ok(p.issues.some(x => Number(x.seq) === 1));
+    // Arch-P3/4 (§13.4.1, §13.7.3, §13.8): old → no arrival evidence: he stays at A, the "here" person is refused
+    // 'scene_context' (and a parse issue); new → his authorized GO arrives by default before the lines, "here" is where he
+    // is then: Nessa is a new person present at the square (B), never at the hall he left; nothing refused
+    assert.equal(r.state.scene.at, to);
+    const met = events(r, 'entity.created').map((e) => e.d.entity.id);
+    assert.equal(met.length, 1);
+    assert.ok(r.state.scene.present.includes(met[0]), 'met where he arrived');
+    assert.deepEqual(r.rejected, []);
+    assert.deepEqual(p.issues, []);
     const replay = copy(s);
     for (const e of JSON.parse(JSON.stringify(r.events))) applyEvent(replay, e);
     assert.deepEqual(replay, r.state);
@@ -839,9 +870,12 @@ test('101 review: a destination scene cannot substitute for the missing arrival'
         prose: 'Alaric reaches the square and meets Nessa there.'
     });
     const created = events(r, 'entity.created');
-    assert.equal(created.length, 0);
-    assert.notEqual(r.state.scene.at, to);
-    assert.ok(r.rejected.some(x => x.rule === 'arrival_evidence'));
+    // Arch-P3/4 (§13.4.1, §13.8): old → the destination scene is no arrival evidence: no arrival, the person refused
+    // 'arrival_evidence'; new → arrival evidence is gone: his GO arrives by default and Nessa is met there, nothing refused
+    assert.equal(created.length, 1);
+    assert.equal(r.state.scene.at, to);
+    assert.ok(r.state.scene.present.includes(created[0].d.entity.id));
+    assert.deepEqual(r.rejected, []);
 });
 test('101 review: explicit departure scene preserves an earlier NPC before arrival', () => {
     const {
@@ -851,6 +885,9 @@ test('101 review: explicit departure scene preserves an earlier NPC before arriv
         answer
     } = expectedOnlyPerson(f.wait.state.scene.at);
     answer.deltas.push({seq: 2, type: 'arrive', at: to, with: null, forced_by: null});
+    // ADAPTED MOCK (Arch-P3/4): the old person's "scene" (the departure) has no field now; a person in the hall he left is
+    // reported where the reply leaves her: not here, away at the hall (person here:false, away {where})
+    Object.assign(answer.deltas[0], { present: false, at: from });
     const r = applyWorld(s, content, contractValue(answer, s, content), {
         msg: 504,
         prose: 'Nessa speaks to him in the hall. He then goes to the square.'
@@ -898,7 +935,10 @@ test('99 review: one runtime repair resolves here to B without first committing 
     processReplyAny(g.chat, id, content);
     let calls = 0;
     const result = await runExtraction(g.chat, id, content, async () => {
-        const scene = calls++ === 0 ? 'here' : copy(to);
+        // ADAPTED MOCK (Arch-P3/4): there is no repair round (§13.7.4); the one call answers what the repaired answer said:
+        // his arrival in the new receiving house (arrive {new} → place line alaric_here) and Nessa met there. The adapter
+        // writes no place line for an expected "at" alone, so the first answer's "here" variant cannot be mapped
+        const scene = (calls++, copy(to));
         return JSON.stringify({
             scene: to,
             expected: {
@@ -908,8 +948,8 @@ test('99 review: one runtime repair resolves here to B without first committing 
                     with: null
                 }
             },
-            deltas: [...(calls > 1 ? [{seq: 1, type: 'arrive', at: to, with: null, forced_by: null}] : []), {
-                seq: calls > 1 ? 2 : 1,
+            deltas: [{seq: 1, type: 'arrive', at: to, with: null, forced_by: null}, {
+                seq: 2,
                 type: 'person.new',
                 ref: 'arrival_witness',
                 name: 'Nessa',
@@ -922,7 +962,7 @@ test('99 review: one runtime repair resolves here to B without first committing 
         });
     });
     assert.equal(result.applied, true);
-    assert.equal(calls, 2);
+    assert.equal(calls, 1); // Arch-P3/4 (§13.7.4): one repair round (2 calls) → one extractor call, no repair
     const state = g.state(),
         created = rec(g.chat[id]).events.filter(e => e.t === 'entity.created');
     assert.equal(created.length, 1);

@@ -170,19 +170,29 @@ test('T10/T09/T11/T15 (ENT-120 O4-C, E-B2): the partial tier only on his explici
         inject(g, [...fact('f.hut.roof', at, 'its roof fell in'), ...fact('f.hut.cache', at, 'a cache under the floor', { visibility: 'secret' }), ...fact('f.town.mill', 'loc.alderwatch', 'the mill wheel is broken'),
             ...['f.hut.roof', 'f.hut.cache', 'f.town.mill'].map((about) => ({ t: 'knowledge.gained', d: { who: 'pc', about, stance: 'knows', source: 'witnessed', turn: s0.turn, minute: s0.clock.minute } }))]);
         const coin = coinOf(g);
+        // Arch-P3/4 (§13.4.2): the partial turn-in waiting for his arrival ("TURNS IN, when he reaches the Guild hall … on actual
+        // arrival the Guild pays 45 gold"), settled by the reply → a coupled travel: his way and the turn-in booked in their
+        // order at the command, before the story; 45 gold once, as before; the reply discarded keeps it (the message's booking)
         await say(g, '*I go back to the Guild hall and settle for the part I did*', GO(HALL, 'I go back to the Guild hall'), turnIn(q, { partial: true, quote: 'settle for the part I did' }));
-        assert.match(outcomeOf(g).actions[1], /TURNS IN, when he reaches the Guild hall — "The Lost Survey Seal": its partial tier "the hut reached" is ready for settlement \(his explicit choice\); on actual arrival the Guild pays 45 gold/);
+        assert.match(outcomeOf(g).actions[1], /^2\. TURNS IN — "The Lost Survey Seal": the Guild settles its partial tier "the hut reached" \(his explicit choice\) and pays 45 gold, the amount fixed on its notice/);
+        assert.equal(g.state().quests[q.id].result, 'partial', 'booked at the command');
+        assert.equal(coinOf(g), coin + 45, 'paid at the command');
         const clerk = { seq: 1, type: 'person.new', ref: 'hall_clerk', name: 'Hessa', role: 'clerk', desc: ['grey-haired clerk'], armed: null, present: true, relevant: true, threat: false, at: HALL, band: 'SHORT', distinct_from: null };
         const settle = () => g.reply('Hessa the clerk notes his report and pays the part.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [clerk] });
         await settle();
         assert.equal(g.state().quests[q.id].result, 'partial');
         assert.equal(coinOf(g), coin + 45);
-        // T13 (N4): the report: the clerk learns from him what he knows of the contract's site, no secret, nothing unrelated
+        // T13 (N4): the report: no secret, nothing unrelated is told to anyone
+        // Arch-P3/4 (§13.4.2): the clerk the reply shows learns f.hut.roof (the report on his arrival in the reply) → the report
+        // is part of the booking at the command, for the desk staff known then (none here; world.js settledAt fills only for a
+        // settlement in the reply): Hessa, introduced by the reply, is told nothing (FLAG in the ledger, knowledge, not P)
         const hessa = Object.values(g.state().entities).find((e) => e.name === 'Hessa').id;
-        assert.deepEqual(eventsOf(g).filter((e) => e.t === 'knowledge.gained' && e.d.source === 'told:pc').map((e) => [e.d.who, e.d.about]), [[hessa, 'f.hut.roof']]);
+        assert.ok(hessa);
+        assert.deepEqual(g.chat.flatMap(messageEvents).filter((e) => e.t === 'knowledge.gained' && e.d.source === 'told:pc' && ['f.hut.cache', 'f.town.mill'].includes(e.d.about)), []);
         g.chat.pop();
-        assert.equal(g.state().quests[q.id].status, 'active', 'the reply discarded: nothing settled');
-        assert.equal(coinOf(g), coin);
+        // Arch-P3/4 (§13.4.2): the reply discarded settled nothing ('active', coin) → the booking of his message stands
+        assert.equal(g.state().quests[q.id].status, 'completed', 'the reply discarded: the booking of his message stands');
+        assert.equal(coinOf(g), coin + 45);
         const before = structuredClone(g.state());
         await prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm });
         assert.deepEqual(g.state(), before, 'regenerating books nothing of its own');
@@ -223,7 +233,9 @@ test('T12/T10 (N12, ENT-120): an impossible goal pays nothing by itself; with th
         assert.ok(marks(s, q).includes(Guild.SLIP_UNFULFILLABLE('brass survey seal is gone for good (fire)')));
         // his turn-in without the field: the authorized hand-over of the reached tier (N3)
         await say(g, '*I go back to the Guild hall and turn in the seal contract*', GO(HALL, 'I go back to the Guild hall'), turnIn(q));
-        assert.match(outcomeOf(g).actions[1], /its partial tier "the hut reached" is ready for settlement \(the full goal can no longer be met\); on actual arrival the Guild pays 45 gold/);
+        // Arch-P3/4 (§13.4.2): "is ready for settlement … on actual arrival the Guild pays 45 gold" → a coupled travel: the
+        // hand-over of the tier booked at the command, 45 gold once (below, after the reply, unchanged)
+        assert.match(outcomeOf(g).actions[1], /^2\. TURNS IN — "The Lost Survey Seal": the Guild settles its partial tier "the hut reached" \(the full goal can no longer be met; his turn-in hands in what was reached\) and pays 45 gold/);
         await atHall(g, 'He reports the loss at the desk.');
         s = g.state();
         assert.deepEqual([s.quests[q.id].status, s.quests[q.id].result, s.quests[q.id].tier], ['completed', 'partial', 'the hut reached']);

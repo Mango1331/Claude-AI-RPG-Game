@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { planContext, parsePlan, plannerUser } from '../../src/v4/planner.js';
 import { interpreterSchema } from '../../src/v4/interpret.js';
@@ -44,14 +44,28 @@ test('150 original I73: every advertised return destination is accepted by the s
     assert.ok(!catalog.places.some(p => p.id === 'loc.mossback_warrens.mossback_warrens_entrance_gallery'));
 });
 
+// Arch-P3/4 (§13.4.1, §13.4.3, §13.7.2): the recorded outcome of the repaired GO (to null, the new name) plus the arrive into
+// the parentless gallery took him into the Warrens → without the arrive the recorded way is a nearby find in Duskreach and
+// a parentless place line lies where he is: he stays at the inn, the Dungeon line is snapped (no Dungeon room in the inn),
+// the inn is never classified. The same recorded planner command, resolved by the current GO handler, names the known root:
+// with the original reply the gallery is in the original Dungeon
 test('150 original repaired GO + I74: a parentless confirmed gallery stays in the original Dungeon; never classify the inn', () => {
     const s = state('warrior'), r = apply(s);
-    assert.equal(trueDungeonOf(r.state, r.state.scene.at), ROOT);
+    assert.equal(r.state.scene.at, INN);
+    assert.ok(r.snaps.some(x => x.type === 'dungeon' && x.rule === 'place'), JSON.stringify(r.snaps));
     assert.equal(r.state.places[INN].dungeon, undefined);
     assert.ok(!r.events.some(e => e.t === 'dungeon.established'), 'no replacement population');
     assert.ok(!r.state.scene.at.startsWith(INN + '.'));
     assert.deepEqual(validateState(r.state, c), []);
     assert.deepEqual(r.events, apply(s).events, 'same reply/replay produces the same events');
+    const again = foldChat(fx.warrior.chat, 73).state;
+    const i73 = fx.warrior.chat[73];
+    command(again, i73.extra.avereth.events.find(e => e.t === 'cmd.interpreted').d.commands, i73.mes);
+    const resolvedGo = apply(again);
+    assert.equal(trueDungeonOf(resolvedGo.state, resolvedGo.state.scene.at), ROOT);
+    assert.equal(resolvedGo.state.places[INN].dungeon, undefined);
+    assert.ok(!resolvedGo.events.some(e => e.t === 'dungeon.established'), 'no replacement population');
+    assert.deepEqual(validateState(resolvedGo.state, c), []);
 });
 
 test('150 fixed known-root GO + original I74, return and second visit retain identity', () => {
@@ -79,7 +93,10 @@ test('150 no GO or unconfirmed arrival grants no Dungeon return scope', () => {
         if (!arrived) a.deltas = a.deltas.filter(d => d.type !== 'arrive');
         const r = apply(s, a);
         assert.equal(r.state.places[INN].dungeon, undefined);
-        assert.equal(r.state.scene.at, INN);
+        // Arch-P3/4 (§13.4.1, §13.4.3): arrived false (no arrive) left him at the inn → it is the report's halt: he is on the
+        // way to the Warrens (on the realm's road), in no Dungeon; without a GO the gallery's line moves nobody (at the inn)
+        assert.equal(r.state.scene.at, arrived ? INN : 'realm.duskreach');
+        assert.equal(trueDungeonOf(r.state, r.state.scene.at), null);
         assert.ok(!r.events.some(e => e.t === 'dungeon.established'));
     }
 });
@@ -136,7 +153,10 @@ test('150 actual typo fact is refused, known place and free narrative fact remai
     s.places[good] = { id: good, name: 'Otterhound holt under the leaning alder', kind: 'site', parent: 'realm.duskreach', realm: 'realm.duskreach' };
     const deltas = [bad, good, 'a quiet stretch of river'].map((id, i) => ({ seq: i + 1, type: 'fact', s: id, p: 'quiet', o: 'the holt mouth stays black and quiet under the water; nothing else stirs in the reeds' }));
     const r = apply(s, { expected: {}, deltas }, 'The holt mouth stays black and quiet under the water; nothing else stirs in the reeds.');
-    assert.ok(r.rejected.some(d => d.seq === 1));
+    // Arch-P3/4 (§13.7.3, §13.8): the typo id's fact was refused (entity_fact) → no refusal any more: it is snapped (a
+    // diagnostic) and books no fact on the unknown id
+    assert.ok(r.snaps.some(d => d.seq === 1 && d.rule === 'entity_fact'), JSON.stringify(r.snaps));
+    assert.ok(!Object.values(r.state.facts).some(f => f.s === bad));
     assert.ok(Object.values(r.state.facts).some(f => f.s === good));
     assert.ok(Object.values(r.state.facts).some(f => f.s === 'a quiet stretch of river'));
     assert.deepEqual(validateState(r.state, c), []);
@@ -144,9 +164,15 @@ test('150 actual typo fact is refused, known place and free narrative fact remai
 
 test('150 original return continues the same slot population through combat, floor clear, reload and one Guild payout', async () => {
     const g = new Chat4(c, { planner: true });
+    // ADAPTED MOCK (Arch-P3/4): the recorded player turn I73 holds the old engine's outcome of the repaired GO (to null, the
+    // new name 'the Mossback Warrens'); the reply's arrive into the parentless gallery took him into the Warrens. Without the
+    // arrive, that recorded way is a nearby find in Duskreach (§13.4.3). The same recorded planner command, resolved by the
+    // current GO handler, names the known root (default arrival, §13.4.1): I73 is played again from it; the fixture stays.
     g.chat = structuredClone(fx.warrior.chat);
+    const i73 = g.chat.pop();
     const ask = g.llm;
     g.llm = req => req.purpose.startsWith('plan') ? Promise.resolve(g.plans.shift() ?? null) : ask(req);
+    await say(g, i73.mes, ...i73.extra.avereth.events.find(e => e.t === 'cmd.interpreted').d.commands);
     await g.reply(fx.warrior.reply.text, fx.warrior.reply.answer);
     assert.equal(trueDungeonOf(g.state(), g.state().scene.at), ROOT);
     // Combat strength is a test precondition, not a product balance change. Kills and clear credit use real combat.

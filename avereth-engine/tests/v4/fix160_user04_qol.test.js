@@ -7,7 +7,7 @@ import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { playerTurn } from '../../src/engine.js';
 import { deriveCharacter } from '../../src/derived.js';
 import { buildContext } from '../../src/context.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { sealRefusal } from '../../src/v4/living.js';
 import { boardView } from '../../src/hud.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
@@ -63,9 +63,15 @@ test('160 GO plus Board read assigns the catalogue to cards and preserves author
         const q = r.state.quests[id]; assert.ok(a.includes(q.title)); assert.ok(a.includes(String(q.payout_gold)));
     }
     assert.equal(r.outcome.board.listings.length, 5);
-    assert.ok(r.outcome.conditionals.some(c => c.kind === 'board'));
-    assert.equal(boardView(r.state, content, r.outcome.board), '');
-    assert.ok(!r.events.some(e => ['board.shown', 'quest.accepted', 'coin.changed'].includes(e.t)));
+    // Arch-P3/4 (§13.4.2): the read was a conditional on the reply's arrival (no board, no board.shown yet) → coupled travel:
+    // the arrival at the hall and the read there are booked at command time (board.shown once, the board visible); still no
+    // acceptance and no coin
+    assert.ok(!r.outcome.conditionals.some(c => c.kind === 'board'));
+    assert.deepEqual(r.outcome.resolutions.map(x => [x.type, x.status]), [['go', 'authorized'], ['board.read', 'resolved']]);
+    assert.equal(r.state.scene.at, 'loc.alderwatch.guild_hall');
+    assert.equal(r.events.filter(e => e.t === 'board.shown').length, 1);
+    assert.equal((boardView(r.state, content, r.outcome.board).match(/class="avereth-board-card"/g) || []).length, 5);
+    assert.ok(!r.events.some(e => ['quest.accepted', 'coin.changed'].includes(e.t)));
 });
 test('160 confirmed arrival keeps five canonical cards and all their detail/risk fields', () => {
     const r = boardRead();
@@ -74,12 +80,22 @@ test('160 confirmed arrival keeps five canonical cards and all their detail/risk
     assert.equal((html.match(/class="avereth-board-card"/g) || []).length, 5);
     for (const id of r.outcome.board.listings) { const q = done.state.quests[id]; assert.ok(html.includes(q.title)); assert.ok(html.includes(q.task)); }
     assert.match(html, /Contract details/); assert.match(html, /reported minimum exceeds/);
-    assert.equal(done.events.filter(e => e.t === 'board.shown').length, 1);
+    // Arch-P3/4 (§13.4.2): board.shown once in the reply → once in the turn, at command time (coupled), none again in the reply
+    assert.deepEqual([r.events, done.events].map(ev => ev.filter(e => e.t === 'board.shown').length), [1, 0]);
 });
-test('160 unconfirmed arrival shows no board and records no completed board read', () => {
+// Arch-P3/4 (§13.4.2): unconfirmed arrival (no board, no completed read) → the coupled arrival and read stand whatever the reply
+// tells; a reply that tells he stopped outside (halt) keeps them and adds only the visible contradiction hint
+test('160 coupled GO plus board read: a reply that leaves him outside keeps the booked arrival and read; a told stop is a visible contradiction', () => {
     const r = boardRead(), done = replyTurnV4(r.state, content, JSON.stringify({ scene: 'here', expected: {}, deltas: [] }), { msg: 72, prose: 'Alaric paused outside the inn.' });
-    assert.equal(boardView(done.state, content, r.outcome.board), '');
-    assert.ok(!done.events.some(e => e.t === 'board.shown'));
+    assert.equal(done.state.scene.at, 'loc.alderwatch.guild_hall');
+    assert.equal((boardView(done.state, content, r.outcome.board).match(/class="avereth-board-card"/g) || []).length, 5);
+    assert.ok(!done.events.some(e => e.t === 'board.shown'), 'no second read');
+    // the same reply with a halt (the old arrived:false, converted to the halt line by the adapter)
+    const halted = replyTurnV4(r.state, content, { scene: 'here', expected: { 1: { arrived: false, at: null, with: null } }, deltas: [] }, { msg: 72, prose: 'Alaric paused outside the inn.' });
+    assert.equal(halted.state.scene.at, 'loc.alderwatch.guild_hall');
+    assert.ok(halted.system.some(l => /^COUPLED TRAVEL — the reply tells he did not reach Adventurers' Guild hall/.test(l)), JSON.stringify(halted.system));
+    assert.equal((boardView(halted.state, content, r.outcome.board).match(/class="avereth-board-card"/g) || []).length, 5);
+    assert.ok(![...done.events, ...halted.events].some(e => ['board.shown', 'quest.accepted', 'coin.changed'].includes(e.t)));
 });
 test('160 same-day reread uses the same reference-only catalogue without fresh-board claims', () => {
     const s = before(73), input = 'I read the board again.';

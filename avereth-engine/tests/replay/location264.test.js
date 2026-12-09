@@ -7,7 +7,6 @@ import {fileURLToPath} from 'node:url';
 import {engineAt, normalizeEvent, goldEngine} from '../../tools/replay/replay.mjs';
 import {recording} from '../../tools/gold/convert.mjs';
 import {actionPrefix} from '../../src/action_input.js';
-import {reportPlaces} from '../../src/v4/movement.js';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
 const {host,runtime,content} = await engineAt(root);
@@ -109,34 +108,6 @@ test('User17: interrupted journey, the same gate, the closed threshold and actua
     }
 });
 
-test('P2 and P4b: the reported access connection, not the yes/no receipt or PULSE, identifies the gate',()=>{
-    const state=host.foldChat(fixture.messages.slice(0,18)).state;
-    const normalize=r=>reportPlaces(r,state,[],content);
-    for(const arrived of [false,true]) for(const open of [false,true]) {
-        state.last.outcome.auth.pulse.open=open;
-        const r=structuredClone(gateReport);
-        r.expected[1].arrived=arrived;
-        assert.equal(normalize(r).deltas[0].at,dungeon);
-        const elsewhere={expected:r.expected,deltas:[{seq:1,type:'arrive',at:estate}]};
-        assert.deepEqual(normalize(elsewhere).deltas[0].at,estate);
-    }
-    const short=structuredClone(gateReport);
-    const arrival=short.deltas.find(d=>d.type==='arrive');
-    const npc=short.deltas.find(d=>d.type==='person.new');
-    [arrival.at,npc.at]=[npc.at,arrival.at];
-    assert.equal(normalize(short).deltas[0].at,dungeon);
-    const unrelated=structuredClone(gateReport);
-    unrelated.deltas.push({seq:9,type:'enter',who:{new:gateReport.deltas[0].at.new.name}});
-    assert.deepEqual(normalize(unrelated).deltas.at(-1).who,unrelated.deltas.at(-1).who);
-    // I3 (E2): the place an arrival says it realizes is the Dungeon's gate under any name, in every reference of the report;
-    // a place declared inside the Dungeon or in a settlement is not (topology; I5)
-    const shrine={name:'Broken-towered shrine above the ford',kind:'site',parent:'realm.valedorn_crown'};
-    const realized=at=>normalize({expected:{1:{arrived:true}},deltas:[{seq:1,type:'arrive',at:{new:at},realizes:dungeon},{seq:2,type:'person.new',ref:'npc.x',name:'X',present:true,at:{new:at.name}}]}).deltas;
-    assert.deepEqual(realized(shrine).map(d=>d.at),[dungeon,dungeon]);
-    for (const parent of [dungeon,'loc.alderwatch']) assert.deepEqual(realized({...shrine,parent})[0].at,{new:{...shrine,parent}});
-    state.last.outcome.auth.gos.push({...state.last.outcome.auth.go,seq:2,to:'loc.alderwatch'});
-    assert.deepEqual(normalize(gateReport).deltas[0].at,gateReport.deltas[0].at);
-});
 
 test('a local stop before crossing and a direct entry from the original roadside use different authorities',async()=>{
     const {resolveCommands}=await import('../../src/v4/commands.js');

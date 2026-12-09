@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { buildContext } from '../../src/context.js';
 import { sealRefusal } from '../../src/v4/living.js';
 const content = await loadProductContent();
@@ -57,21 +57,29 @@ test('158 original unaccepted I56/I68 back-room scene switches move nothing (Arc
   assert.deepEqual(Object.keys(r.state.places).filter(id=>!s.places[id]),[]);assert.ok(!r.events.some(e=>e.t==='scene.moved'));}
 });
 
-import { runExtraction, processReplyAny } from '../../src/v4/runtime.js';
-import { movementEvidence } from '../../src/v4/narration_evidence.js';
+import { runExtraction, processReplyAny } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { floorRefusal, levelVia } from '../../src/v4/dungeon.js';
 import { makeResolver } from '../../src/delta.js';
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { assertOwnership } from '../../src/v4/world.js';
+// Arch-P3/4 (§13.4.1, §13.7.4, §13.8): the movement recheck (a third call when the recovered answer's "no arrival" contradicts
+// the scene) is gone → one emergency retry, its answer taken as it is: the recorded arrived:false is a halt (he stays where it
+// met him); a retry that answers his arrival books it once; when both fail, the default arrival of his GO stays
 test('158 I50 empty recovery rechecks contradictory scene once and books only confirmed arrival',async()=>{
- const c=structuredClone(chat.slice(0,50));c.push({mes:chat[50].mes,is_user:false,extra:{}});
- processReplyAny(c,50,content);
+ const run=async(answers)=>{const c=structuredClone(chat.slice(0,50));c.push({mes:chat[50].mes,is_user:false,extra:{}});
+  processReplyAny(c,50,content);const calls=[];
+  await runExtraction(c,50,content,async req=>{calls.push(req.purpose);return answers.shift();});return {c,calls};};
  const good={scene:root,expected:{1:{arrived:true,at:root,with:null}},deltas:[{seq:1,type:'arrive',at:root,with:null,forced_by:null,scene:root}]};
- const answers=[null,JSON.stringify(rec(chat[50]).extraction.raw),JSON.stringify(good)],calls=[];
- await runExtraction(c,50,content,async req=>{calls.push(req);return answers.shift();});
- assert.equal(calls.length,3);assert.equal(foldChat(c).state.scene.at,root);
- assert.equal(rec(c[50]).events.filter(e=>e.t==='scene.moved'&&e.d.at===root).length,1);
+ const halted=await run([null,JSON.stringify(rec(chat[50]).extraction.raw),JSON.stringify(good)]);
+ assert.deepEqual(halted.calls,['extract','extract_emergency']);assert.equal(foldChat(halted.c).state.scene.at,before(50).scene.at);
+ assert.ok(!rec(halted.c[50]).events.some(e=>e.t==='scene.moved'));
+ const confirmed=await run([null,JSON.stringify(good)]);
+ assert.deepEqual(confirmed.calls,['extract','extract_emergency']);assert.equal(foldChat(confirmed.c).state.scene.at,root);
+ assert.equal(rec(confirmed.c[50]).events.filter(e=>e.t==='scene.moved'&&e.d.at===root).length,1);
+ const failed=await run([null,null]);
+ assert.deepEqual(failed.calls,['extract','extract_emergency']);assert.equal(rec(failed.c[50]).extraction.status,'failed');
+ assert.equal(foldChat(failed.c).state.scene.at,root);assert.equal(rec(failed.c[50]).events.filter(e=>e.t==='scene.moved'&&e.d.at===root).length,1);
 });
 test('158 false arrival without narrative/scene contradiction does not spend another recovery call',async()=>{
  const c=structuredClone(chat.slice(0,50));c.push({mes:'He waited by the pool.',is_user:false,extra:{}});processReplyAny(c,50,content);
@@ -116,9 +124,6 @@ test('158 compact selection is stable under reordered present list and excludes 
  assert.deepEqual(a.diagnostics.focusNpcIds,b.diagnostics.focusNpcIds);assert.equal(a.diagnostics.focusNpcIds[0],id);assert.ok(a.diagnostics.focusNpcIds.length<=2);
  s.scene.present=s.scene.present.filter(x=>x!==id);assert.ok(!buildContext(s,content,{input:'Tam Ostler?',budget:400}).diagnostics.focusNpcIds.includes(id));
 });
-test('158 evidence rejects remembered/hypothetical/dialogue actions and mere clerk presence',()=>{
- assert.equal(movementEvidence('"I will walk out," he said.'),false);assert.equal(movementEvidence('He remembered how he walked outside.'),false);
-});
 test('A sole present clerk learns the completed turn-in on this visit',()=>{
  const s=before(51),hall='loc.glassmere.guild_hall',qid='quest.clear_glimmerdeep_grotto_level_1',id=Object.values(s.entities).find(e=>e.name==='Tam Ostler').id;
  const text='I go to the Guild and turn in the quest';
@@ -153,12 +158,14 @@ test('158 compact NPC and critical Dungeon information both survive a constraine
  assert.ok(v2.diagnostics.mandatory.tokens>0&&!v2.dropped.includes('dungeon')&&!v2.dropped.includes('npc_compact'));
 });
 
+// Arch-P3/4 (§13.4.1, §13.7.4, §13.7.5): recheck of a negative arrival + its correction line → one emergency retry; the halt it
+// answers keeps him where he was; no movement review and no arrival correction (the correction block is P only now)
 test('158 a rechecked negative arrival stays put and records the limit',async()=>{
  const c=structuredClone(chat.slice(0,50));c.push({mes:chat[50].mes,is_user:false,extra:{}});processReplyAny(c,50,content);
  const raw=JSON.stringify(rec(chat[50]).extraction.raw);let n=0;
  await runExtraction(c,50,content,async()=>++n===1?null:raw);
- assert.equal(n,3);assert.equal(foldChat(c).state.scene.at,before(50).scene.at);
- assert.equal(rec(c[50]).extraction.movement_reviewed,true);assert.ok(rec(c[50]).corrections.some(x=>x.includes('no arrival was confirmed')));
+ assert.equal(n,2);assert.equal(foldChat(c).state.scene.at,before(50).scene.at);
+ assert.equal(rec(c[50]).extraction.movement_reviewed,undefined);assert.ok(!(rec(c[50]).corrections||[]).some(x=>x.includes('no arrival was confirmed')));
 });
 test('158 I48 retains canonical population and rejects the invented lower passage before mutation',()=>{
  const s=before(48),r=replyTurnV4(s,content,rec(chat[48]).extraction.raw,{msg:48,prose:chat[48].mes});

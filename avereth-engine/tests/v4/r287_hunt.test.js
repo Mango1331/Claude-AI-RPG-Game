@@ -156,7 +156,12 @@ test('GPT-287-02: no minutes for a search not done – a static search again (se
     assert.match(actions(t4), /SEARCHES ditch serpents along the verge .* at .*, once he is there/);
     assert.equal(state(t4.chat).scene.at, CULVERT);
     assert.equal(state(t4.chat).searches.length, s.searches.length, 'nothing searched');
-    assert.equal(state(t4.chat).clock.minute, s.clock.minute, 'no minutes for it');
+    // Arch-P3/4 (§13.4.1): "no minutes at all" → the reply's halt books its share of the way (travel), nothing else: no
+    // minute for the search that was not done
+    const booked = t4.chat.slice(t3.chat.length).flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'time.advanced');
+    assert.deepEqual(booked.map((e) => e.d.why), ['travel']);
+    assert.ok(booked[0].d.minutes > 0);
+    assert.equal(state(t4.chat).clock.minute, s.clock.minute + booked[0].d.minutes, 'no minutes for it (the search): only the halted way\'s');
 });
 
 test('C1 a static search stays Patch 6\'s: a carter coming by changes nothing at the culvert – the same search for something hidden there is no new roll; the hunt is no way round it', async () => {

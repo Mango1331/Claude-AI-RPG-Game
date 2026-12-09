@@ -17,7 +17,7 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { parsePlan, planContext, withContentSkills, plannerSystem } from '../../src/v4/planner.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 
 const content = await loadContent();
@@ -92,11 +92,19 @@ test('1. live #39 "go back to the guild and look at the quest board again": the 
     const w = await e.reply('He went back into the hall and read the board.', { ...arrives([1, HALL]), deltas: [{ seq: 1, type: 'arrive', at: HALL, forced_by: null, with: null }] });
     assert.equal(w.record.events.filter((ev) => ev.t === 'board.shown').length, 1);
     // a reply that does not get him there: he has seen nothing
+    // Arch-P3/4 (§13.4.1): the reply with no answer at all → the reply reporting its halt (JSON Lines); without a halt the
+    // arrival is the default, the hall reached and the board read
     const h = live();
     await say(h, fx.board.player, fx.board.plan);
-    const y = await h.reply('He sat on in the grass a while longer.');
+    const y = await h.reply('He sat on in the grass a while longer.', JSON.stringify({ type: 'halt', step: 1, reason: 'he sat on in the grass a while longer' }));
+    assert.equal(h.state().scene.at, 'loc.alderwatch.verge');
     assert.equal(y.record.events.filter((e) => e.t === 'board.shown').length, 0);
     assert.deepEqual(y.record.events.find((e) => e.t === 'cmd.expired').d, { seq: 2, reason: 'the condition did not happen in this reply' });
+    const d = live();
+    await say(d, fx.board.player, fx.board.plan);
+    const v = await d.reply('He sat on in the grass a while longer.');
+    assert.equal(d.state().scene.at, HALL);
+    assert.equal(v.record.events.filter((e) => e.t === 'board.shown').length, 1);
     // no Guild hall here and none ahead: where the board is, never whether he can read
     const n = live();
     await say(n, '*i look at the quest board*', [plan({ type: 'board.read', rank: null, quote: 'i look at the quest board' })]);
@@ -145,7 +153,9 @@ test('3. the live sentence: arrive at the Guild hall, take the contract (active,
     const a = outcomeOf(g).actions;
     assert.match(a[1], /^2\. ACCEPTS, when he reaches the Guild hall — "Cull the Bog Striders at the Reed Flats Eel-Weirs": the clerk logs it and hands him its contract slip\..* If the reply does not reach the hall, nothing is accepted\.$/s);
     assert.match(a[2], /^3\. GOES — to the eel weirs/);
-    const x = await g.reply(fx.take.reply.slice(0, 40), arrives([1, HALL], [3, EEL_WEIRS]));
+    // Arch-P3/4 (§13.4.3, §13.7): the arrival at the new weirs only in `expected` → with its arrive delta (ADAPTED MOCK:
+    // tools/extract_adapter.mjs maps the delta to a place line with alaric_here, the expected entry to a bare answer line)
+    const x = await g.reply(fx.take.reply.slice(0, 40), { ...arrives([1, HALL], [3, EEL_WEIRS]), deltas: [{ seq: 1, type: 'arrive', at: EEL_WEIRS, with: null }] });
     const ev = x.record.events;
     const at = (pred) => ev.findIndex(pred);
     const hall = at((e) => e.t === 'scene.moved' && e.d.at === HALL);

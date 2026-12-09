@@ -118,53 +118,6 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
 
 
 
-// Only place-typed fields participate. NPCs, item references, evidence and other
-// uses of {new: "..."} belong to different namespaces.
-function mapReportPlaces(answer, vocab, transform) {
-    const types = new Map((vocab?.deltas || []).map(d => [d.type, d.fields]));
-    const copy = {...answer};
-    if (answer.scene != null) copy.scene = transform(answer.scene);
-    copy.deltas = answer.deltas.map(d => {
-        if (!d || typeof d !== 'object') return d;
-        const next = {...d};
-        for (const [key, field] of Object.entries(types.get(d.type) || {}))
-            if (field.ref === 'place' && d[key] != null) next[key] = transform(d[key]);
-        if (d.scene != null) next.scene = transform(d.scene);
-        return next;
-    });
-    return copy;
-}
-
-function reportPlaceIdentity(answer, state, content, diag = null) {
-    if (!content?.deltaVocab || !Array.isArray(answer?.deltas)) return answer;
-    const byName = new Map();
-    // A short reference can repeat a declaration but cannot supply its missing kind or parent.
-    const key = ref => {
-        const n = ref?.new;
-        return n && typeof n === 'object' ? JSON.stringify([n.name,n.kind,n.parent ?? null]) : null;
-    };
-    function collect(ref) {
-        const n = ref?.new;
-        if (typeof n?.name !== 'string') return ref;
-        const prior = byName.get(n.name);
-        if (!byName.has(n.name)) byName.set(n.name,ref);
-        else if (key(prior) !== key(ref)) byName.set(n.name,null);
-        if (n.parent?.new?.name) collect(n.parent);
-        return ref;
-    }
-    mapReportPlaces(answer,content.deltaVocab,collect);
-    const declared = ref => typeof ref?.new === 'string' ? byName.get(ref.new) || ref : ref;
-    function resolve(ref, depth = 0) {
-        if (!ref || typeof ref !== 'object' || Object.keys(ref).length !== 1 || depth > 2) return ref;
-        const full = declared(ref);
-        if (!full?.new?.name) return ref;
-        const n = full.new;
-        if (typeof n.parent === 'object' && n.parent) return {new:{...n,parent:resolve(n.parent,depth+1)}};
-        return full;
-    }
-    return mapReportPlaces(answer,content.deltaVocab,ref=>resolve(ref));
-}
-
 /** A journey to the dungeon may physically end in its first section. A trip only
  * to the gate, or a reserved section of an interior route, has its own endpoint. */
 export function journeySection(state, go) {
@@ -179,17 +132,6 @@ export function firstSection(state, root) {
 
 
 
-/**
- * Fachplan Reise/Ort/Szene §4.4 (E4a): the one normalisation of the report's places, in the parser and in World – the same
- * name is the same place (reportPlaceIdentity), and I5: a missing parent of the new place the report has him be at
- * (place.reported alaric_here, Arch-Paket 3) comes from the scope of his one habitat way (go.within) – an enclosing realm or
- * region counts as missing; an explicitly other parent is never re-hung.
- */
-export function reportPlaces(answer, s, rejected = [], content = null, diag = null) {
-    // Arch-Paket 3: no habitat way (go.within) and no population place any more – a new place the report has him be at
-    // (place.reported alaric_here) keeps the parent it gives; open land in a hunting area is placed by place_refs.js
-    return reportPlaceIdentity(answer, s, content, diag);
-}
 
 
 

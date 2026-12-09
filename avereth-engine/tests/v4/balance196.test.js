@@ -4,7 +4,7 @@ import {loadProductContent,Game} from '../helpers.js';
 import {itemProfile,gearBases,gearOfferProfile,gearRetailPrice,itemTraits} from '../../src/v4/items.js';
 import {deriveCharacter} from '../../src/derived.js';
 import {applyEvent} from '../../src/state.js';
-import {applyWorld} from '../../src/v4/world.js';
+import {applyWorld} from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {playerTurnV4} from '../../src/v4/turn.js';
 import {lootEvents} from '../../src/v4/loot.js';
 const c=await loadProductContent(),qualities=['crude','common','fine','superior','exceptional'];

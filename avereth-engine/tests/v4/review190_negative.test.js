@@ -164,32 +164,38 @@ test('G4 a place whose report proved false is no known place: no reference, no n
     assert.equal(Object.values(g.state().places).filter((p) => p.name === 'the hermit\'s cave').length, 1, 'no second place');
 });
 
-test('probe: a GO into a part whose reply is never read leaves no section; the next GO previews the same id (no orphan, stable identity)', async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – a reply that is never read no longer leaves the world as before it: the
+// turn's standard results book the default arrival (Arch-P3) in exactly the part the GO previewed (no orphan, stable id)
+test('probe/Arch-P4: a GO into a part whose reply is never read arrives by default in the previewed section (no orphan, stable identity)', async () => {
     const g = await campaign(content);
     hero(g);
     await walk(g, CATA, { text: '*I go to the Old Crown Catacombs*', prose: 'The chapel.' });
     await say(g, '*I go in*', GO({ new: 'in' }, 'I go in'));
     const first = g.chat.findLast((m) => m.is_user).extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome.auth.gos[0].section.id;
-    // the reply's extraction fails: nothing of it is booked
+    // the reply's extraction fails, also on its emergency retry: the standard results stand
     const { processReplyAny, runExtraction } = await import('../../src/v4/runtime.js');
     g.chat.push({ mes: 'He goes down into a gallery.', is_user: false, extra: {} });
     const id = g.chat.length - 1;
     processReplyAny(g.chat, id, content, {});
     await runExtraction(g.chat, id, content, async () => 'not json at all');
-    assert.ok(!g.state().places[first], 'no section without a confirmed arrival');
-    assert.equal(g.state().scene.at, CATA);
-    await say(g, '*I go in*', GO({ new: 'in' }, 'I go in'));
-    assert.equal(g.chat.findLast((m) => m.is_user).extra.avereth.events.find((e) => e.t === 'outcome.recorded').d.outcome.auth.gos[0].section.id, first, 'the same part, the same id');
+    assert.equal(g.chat[id].extra.avereth.extraction.incomplete, true);
+    assert.ok(g.state().places[first], 'the previewed section is the one booked');
+    assert.equal(g.state().scene.at, first);
+    assert.equal(Object.keys(g.state().places).filter((p) => g.state().places[p].parent === CATA).length, 1, 'no orphan section');
 });
 
 test('R5 (own finding) a stop short of a known target lies on the way: never in a third town; a stop in his town or out in the land stays', async () => {
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.' });
     await say(g, '*I go to the Guild hall*', GO('loc.ashbridge.guild_hall', 'I go to the Guild hall'));
-    const stop = (at) => ({ expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at, forced_by: null, with: null }] });
+    // Arch-P3/4 (§13.4.1, §13.7.2): ADAPTED MOCK (Arch-P3/4): "arrived false" beside an arrive at the stop (the arrive is
+    // gone; the adapter reads an answer with an arrive as arrived) → the report's halt of step 1 and the place line of
+    // where the story stops him, alaric_here
+    const stop = (at) => ({ expected: { 1: { with: null } }, deltas: [{ seq: 1, type: 'place.reported', place: at, by: null, how: null, alaric_here: true }, { seq: 2, type: 'halt', step: 1, reason: null, minutes: null }] });
     let r = await g.reply('On his way he ends up somewhere else entirely.', stop('loc.glassmere'));
     assert.equal(g.state().scene.at, 'loc.ashbridge', 'no stop in Glassmere on the way to the hall of Ashbridge');
-    assert.ok(r.record.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage'));
+    // Arch-P3/4 (§13.4.3, §13.8): refused 'passage' → the third town is not taken (no arrive and its passage refusal any more)
+    assert.ok(!(r.record.rejected || []).some((x) => x.rule === 'passage'));
     g.chat.pop();
     r = await g.reply('Halfway, a cart blocks the cooper lane.', stop({ new: { name: 'the cooper lane', kind: 'site', parent: 'loc.ashbridge' } }));
     assert.equal(g.state().places[g.state().scene.at].name, 'the cooper lane', 'a stop in his town stays (.181 P2-2)');

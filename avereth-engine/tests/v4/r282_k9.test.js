@@ -61,7 +61,7 @@ test('S2 HUD and planner: the sprint is offered in a fight, checked on the fight
     const edge = structuredClone(s);
     edge.encounter.line.x.pc = edge.encounter.line.lo + 1;
     assert.match(validateActionSelection({ id: 'h2', kind: 'sprint', dir: 'away' }, edge, content).reason, /edge of the encounter/);
-    assert.equal(PLANNER_VERSION, 'plan-c0.7-exp-arch1'); // Paket 1C: plan-c0.7-exp-arch1 (gold); User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract); both keep the sprint field
+    assert.equal(PLANNER_VERSION, 'plan-c0.8-exp-arch4'); // Arch-Paket 4: plan-c0.8-exp-arch4 (unlisted, §13.6); Paket 1C: plan-c0.7-exp-arch1 (gold); User24: plan-c0.5 (LOCAL REACH way out); .285 E3: plan-c0.6 (the go's relation contract); both keep the sprint field
 });
 
 test('S2 planner (plan-c0.4): "I sprint away" in the fight is move with sprint true, booked as his whole turn; with an attack it is the ordinary step', async () => {

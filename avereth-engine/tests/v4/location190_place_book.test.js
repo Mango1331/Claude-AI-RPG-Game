@@ -127,12 +127,15 @@ test('.190 N2: a refused arrival is shown to the player as NOT ARRIVED with wher
     await walk(g, 'loc.ashbridge', { text: '*i walk to ashbridge*', prose: 'Ashbridge.' });
     await say(g, '*I talk to the gatekeeper*');
     const r = await g.reply('He walked on to the smithy by the well.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the smithy by the well', kind: 'site', parent: 'loc.ashbridge' } }, forced_by: null, with: null }] });
-    assert.ok(r.record.rejected.some((x) => x.rule === 'no_go' && x.to?.name === 'the smithy by the well'));
-    // .285 (Fachplan Reise/Ort/Szene §4.9, V9): the line comes from the reply's turn end – where he is, the place not
-    // reached with its reason, and that what was told there did not happen
-    assert.match(r.record.panel, /NOT ARRIVED — Alaric is at Ashbridge\. Not reached: the smithy by the well \(he did not choose to go there\)\. What the last reply told there did not happen\./);
-    const seen = playerFacingLines(r.record.panel).join('\n');
-    assert.match(seen, /NOT ARRIVED — Alaric is at Ashbridge/);
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): the arrival refused (no_go) and shown as "NOT ARRIVED — Alaric is at Ashbridge. Not
+    // reached: …" → arrive, its refusal and that line are gone: the place the reply has him reach (place alaric_here) after a
+    // turn without a step of his (he talked to the gatekeeper) is only known; he stays at Ashbridge; nothing refused, no
+    // NOT ARRIVED and no bookkeeping line shown
+    assert.equal(g.state().scene.at, 'loc.ashbridge');
+    assert.ok(Object.values(g.state().places).some((p) => p.name === 'the smithy by the well' && p.parent === 'loc.ashbridge'), 'the place is known');
+    assert.ok(!(r.record.rejected ?? []).some((x) => x.rule === 'no_go'), JSON.stringify(r.record.rejected));
+    const seen = playerFacingLines(r.record.panel ?? '').join('\n');
+    assert.doesNotMatch(seen, /NOT ARRIVED/);
     assert.doesNotMatch(seen, /ENGINE REFUSED/);
 });
 

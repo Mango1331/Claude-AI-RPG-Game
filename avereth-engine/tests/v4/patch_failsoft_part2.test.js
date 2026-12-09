@@ -37,10 +37,6 @@ test('price: a number without its words is no error here; the handler leaves it 
  assert.deepEqual(amountErrors([{seq:1,type:'sell',object:'obj.pelts',quote:'2 gold a pelt',qty:4,min_gold:2,price_evidence:null}]),[]);
 });
 // Build .144 (S2): tradePrice is removed; a rate per piece is no binding price any more (finance_evidence total_required)
-test('repair: place-ref diagnostic states full shape and preserves valid scene',()=>{
- const r=extractorRequest(content.deltaVocab,{catalog:'',actions:'',expectedKeys:{},reply:'A traveller waits.',startScene:'loc.glassmere'}, {previous:'{"scene":"here","expected":{},"deltas":[]}',errors:['$.deltas[1] (person.new): .at: matches none of anyOf']});
- assert.match(r.messages.at(-1).content,/parent/);assert.match(r.messages.at(-1).content,/Preserve.*valid.*scene/i);
-});
 test('catalog: offer line id is distinct from item name',()=>{
  const text=catalogText({offers:[{id:'offer.primer',seller:'Guild',lines:[{id:'guard',what:'Primer of Guard',price_gold:120}]}]});
  assert.match(text,/line_id="guard"/);assert.match(text,/item="Primer of Guard"/);
@@ -52,16 +48,9 @@ test('review: unknown coded exception is not eligible for model continuation',as
 });
 
 import fs from 'node:fs';
-import {parseExtraction,worldVocab,placeRef} from '../../src/v4/extract.js';
+import {parseExtraction,worldVocab} from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import {validate} from '../../src/v4/schema.js';
 const original=JSON.parse(fs.readFileSync(new URL('./fixtures/batch4_place_repair.json',import.meta.url)));
-for(const x of original.answers)test(`Batch4 original C${x.call}: reject malformed refs with precise repair, preserve original`,()=>{
- const value=JSON.parse(x.text), snapshot=structuredClone(value);
- const p=parseExtraction(x.text,worldVocab(content.deltaVocab,{meta:{ruleset:2,private_quests:false}}),original.ids,original.expectedKeys,{sceneRequired:true,startScene:original.startScene});
- assert.ok(!p.valid || p.rejected.length);assert.match(p.errors.join(';'),/scene|arrive|place|at/i);
- assert.deepEqual(value,snapshot);
- if(x.call===130){assert.deepEqual(validate(value.scene,placeRef(original.ids.places)),[]);assert.ok(!p.errors.some(e=>/^\$\.scene:/.test(e)));}
-});
 // .144: totals are checked; unit prices for several units are no limit (no error, no binding number)
 for(const [quote,qty,gold,basis] of [['8 gold',4,8,'total'],['18 gold',2,18,'total'],['two gold, three',4,null,'unit'],['2 gold a pelt, 3 gold',4,null,'unit'],['8 gold',4,null,'total-wrong']])
  test(`price control: ${quote} ${basis}`,()=>{

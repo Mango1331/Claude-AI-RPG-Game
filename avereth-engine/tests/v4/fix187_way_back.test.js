@@ -79,7 +79,11 @@ test('.187 P2 against: a step that moves him (#113, SHORT → MEDIUM) stays the 
     assert.deepEqual(withGo.commands.filter((c) => c.type === 'go').map((c) => c.to), ['loc.charcoal_burners_hut_at_the_second_bend'], 'his own GO stays the one GO');
 });
 
-test('.187 P2 #119 (original): an arrival the story tells without a GO stays refused, nothing of the gate is kept, and the correction names both places', async () => {
+// Arch-P3/4 (§13.4.3, §13.7.3, §13.7.5, §13.8): the told arrival refused (no_go), the gate's people refused (scene_context)
+// and a stay correction naming both places → the arrive is no line any more and books nothing (he is not moved); the gate's
+// person snaps to where he is (no refusal); the location stay correction is gone (corrections only for P); the travel the
+// story invented is the extractor's overreach line, which gives the visible hint and the correction
+test('.187 P2 #119 (original): an arrival the story tells without a GO books no move; the gate\'s person is kept where he is; the invented journey is an overreach hint', async () => {
     const g = chatAt(119);
     await say(g, fx.chat[119].mes);
     assert.match(linesOf(g), /NOTHING TO BOOK/);
@@ -89,13 +93,22 @@ test('.187 P2 #119 (original): an arrival the story tells without a GO stays ref
     const r = await g.reply(fx.chat[120].mes, { expected: {}, deltas });
     const s = g.state();
     assert.equal(s.scene.at, before.scene.at, 'not moved');
-    assert.ok(!Object.values(s.entities).some((e) => e.kind === 'npc' && !before.entities[e.id]), 'no person of the unreached gate');
-    const rules = (r.record.rejected || []).map((x) => x.rule);
-    assert.ok(rules.includes('no_go') && rules.includes('scene_context'), rules.join(','));
-    const stay = (r.record.corrections || []).find((c) => c.startsWith('Alaric did not voluntarily travel'));
-    assert.match(stay, /He is still at [^;]+; he has not reached charcoal-burner's hut at the second bend, and what the last reply had happen to him there did not happen\. The next reply continues at /);
+    const met = Object.values(s.entities).filter((e) => e.kind === 'npc' && !before.entities[e.id]);
+    assert.equal(met.length, 1, 'the gatekeeper is kept');
+    assert.ok(s.scene.present.includes(met[0].id), 'where he is');
+    assert.deepEqual((r.record.rejected || []).map((x) => x.rule).filter((x) => ['no_go', 'scene_context'].includes(x)), []);
+    assert.ok(!(r.record.corrections || []).some((c) => c.startsWith('Alaric did not voluntarily travel')));
+    // ADAPTED MOCK (Arch-P3/4): the same recorded answer with the overreach line the line contract asks for an invented journey
+    const h = chatAt(119);
+    await say(h, fx.chat[119].mes);
+    const o = await h.reply(fx.chat[120].mes, { expected: {}, deltas: [...deltas, { seq: deltas.length + 1, type: 'overreach', kind: 'travel', what: "went to the charcoal-burner's hut at the second bend" }] });
+    assert.equal(h.state().scene.at, before.scene.at, 'not moved');
+    assert.ok((o.record.system || []).some((x) => /^NOT APPLIED — went to the charcoal-burner's hut at the second bend/.test(x)), JSON.stringify(o.record.system));
+    assert.ok((o.record.corrections || []).some((c) => /had Alaric decide something he had not decided \(went to the charcoal-burner's hut at the second bend\)/.test(c)));
 });
 
+// Arch-P3/4 (§13.7.3, §13.8): the topology refusal 'place' → a snap with the same reason (he stays, no interior out in the
+// open); at the Living Dungeon the AT THE GATE line of the removed arrive path → the place line's dungeon_way refusal (no room)
 test('.187 P2 #121 (original): the authorized GO to a new watch-house under the realm stays refused (an interior needs a site); under a reached site it is accepted', async () => {
     const g = chatAt(121);
     await say(g, fx.chat[121].mes, { type: 'go', to: { new: 'the watch-house' }, within: null, quote: 'I follow the keeper\'s direction to the watch-house' });
@@ -104,7 +117,10 @@ test('.187 P2 #121 (original): the authorized GO to a new watch-house under the 
     const before = g.state().scene.at;
     const r = await g.reply(fx.chat[122].mes, { expected: { 1: { arrived: true, at: arrive.at, with: null } }, deltas: [{ ...arrive, seq: 1 }] });
     assert.equal(g.state().scene.at, before);
-    assert.ok((r.record.rejected || []).some((x) => x.rule === 'place' && /an? interior cannot lie in Duskreach/.test(x.why)), JSON.stringify(r.record.rejected));
+    const snaps = rec(g.chat.at(-1)).events.find((e) => e.t === 'extract.applied').d.snaps || [];
+    assert.ok(snaps.some((x) => x.rule === 'place' && /an? interior cannot lie in Duskreach/.test(x.why)), JSON.stringify(snaps));
+    assert.ok(!(r.record.rejected || []).some((x) => x.rule === 'place'), JSON.stringify(r.record.rejected));
+    assert.ok(!Object.values(g.state().places).some((p) => p.name === 'watch-house by the gate'));
     // the same GO after the way back reached Mossback Warrens: the watch-house is a room of a site
     const h = chatAt(117);
     await sayRepaired(h, fx.chat[117].mes, [M117], [{ type: 'go', to: 'loc.mossback_warrens', quote: Q117 }]);
@@ -116,7 +132,7 @@ test('.187 P2 #121 (original): the authorized GO to a new watch-house under the 
     // by the gate is the gate he stands at – no room of the Dungeon is made for it
     assert.equal(h.state().scene.at, 'loc.mossback_warrens');
     assert.ok(!Object.values(h.state().places).some((p) => p.name === 'watch-house by the gate'));
-    assert.ok((there.record.system || []).some((x) => /AT THE GATE — watch-house by the gate is at the gate of Mossback Warrens/.test(x)));
+    assert.ok((there.record.rejected || []).some((x) => x.rule === 'dungeon_way' && /the parts of Mossback Warrens are the engine's sections/.test(x.why)), JSON.stringify(there.record.rejected));
 });
 
 // ------------------------------------------------------------------------------------- .187 follow-up (review 14.11.)

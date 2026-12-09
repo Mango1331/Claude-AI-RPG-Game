@@ -7,8 +7,8 @@ import { foldChat, setRec } from '../../src/host.js';
 import { hash32 } from '../../src/util.js';
 import { npcContinuity } from '../../src/knowledge.js';
 import { extractionRequest } from '../../src/v4/runtime.js';
-import { parseExtraction } from '../../src/v4/extract.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 // Archived Host messages up to the arrival with the reintroduced farmer; the
@@ -88,7 +88,9 @@ test('T20/T21 archived world reports still need the right NPC evidence; explicit
             // refused (npc_continuity) as with her full name, no duplicate is made, and it still grants no presence; the
             // right evidence (enter, the control below) brings her back
             assert.ok(!unchanged.entities['npc.marta'], 'the archived person.new makes no duplicate of Marta Halloran');
-            assert.ok(!unchanged.scene.present.includes('npc.marta_halloran'), 'a refused reintroduction grants no presence');
+            // Arch-P3/4 (§13.5, §13.7.3, §13.8): npc_continuity refusal of the reintroduction → the person line (call name, here)
+            // is her identity and her return: Marta Halloran is present, still no duplicate
+            assert.ok(unchanged.scene.present.includes('npc.marta_halloran'), 'the reported return by her call name brings her back');
             const d = control.deltas.find(d => d.type === 'person.new' && d.ref === 'npc.marta');
             control.deltas[control.deltas.indexOf(d)] = { seq: d.seq, scene: d.scene, type: 'enter',
                 who: 'npc.marta_halloran', evidence: 'Marta stood in it with a blanket still over her shoulders' };

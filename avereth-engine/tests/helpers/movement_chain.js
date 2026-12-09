@@ -19,6 +19,7 @@ import { travelOptions } from '../../src/v4/travel_options.js';
 import { placeName, lineage } from '../../src/v4/domain.js';
 import { narratedInside, holderOf, placeIdentity } from '../../src/v4/place_refs.js';
 import { actionPrefix } from '../../src/action_input.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 export const content = await loadProductContent();
 
@@ -81,9 +82,12 @@ export function scripted(answers, where = '') {
         asked.push(purpose);
         const next = queue.shift();
         if (!next) throw new Error(`movement chain: no scripted answer for ${purpose}${where ? ` at ${where}` : ''}`);
-        const role = (p) => String(p).replace(/_(?:repair|recovery)$/, '');
+        const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, ''); // Arch-P4: the emergency retry
         if (role(next.purpose) !== role(purpose)) throw new Error(`movement chain: scripted ${next.purpose}, asked ${purpose}${where ? ` at ${where}` : ''}`);
-        return typeof next.content === 'string' ? next.content : JSON.stringify(next.content);
+        const text = typeof next.content === 'string' ? next.content : JSON.stringify(next.content);
+        // ADAPTED MOCK (Arch-P4): a recorded extractor answer of the old envelope is converted to JSON Lines
+        // (tools/extract_adapter.mjs; no engine path); JSON Lines and any other text pass unchanged
+        return role(purpose) === 'extract' ? toJsonLines(text) : text;
     };
     return { llm, asked, left: () => queue.length };
 }

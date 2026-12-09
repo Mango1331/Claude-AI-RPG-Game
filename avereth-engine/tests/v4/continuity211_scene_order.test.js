@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 
 const content = await loadProductContent();
@@ -11,10 +11,21 @@ const { start, prose, reports } = JSON.parse(gunzipSync(readFileSync(new URL('./
 const farm = 'loc.halloran_steading';
 const farmer = 'npc.marta_halloran';
 const apply = (report, state = start) => applyWorld(state, content, report, { msg:48, prose });
+/**
+ * ADAPTED MOCK (Arch-P3/4, §13.4.3, §13.7.1): the recorded report in the JSON Lines contract, in story order. The old answer
+ * declared the arrival late (arrive at a known id, which the adapter leaves to the default arrival); his GO "Marta's" had no
+ * place id, so there is none: in the line contract the story reaching the steading is its place line (known here,
+ * alaric_here, a known place by its id as ref) where the story reaches it, before Marta at the door. The recorded report
+ * itself stays unchanged (derived copy).
+ */
+const storyOrder = (report) => ({ ...report, deltas: report.deltas.flatMap((d) => d.type === 'arrive' ? []
+    : d.type === 'enter' ? [{ seq: d.seq - 0.5, type: 'place.reported', place: farm, alaric_here: true }, d] : [d]) });
 
 test('C19 follow-up: an explicitly situated encounter survives a late arrival declaration, the original evidence and source order remain intact', () => {
     const original = structuredClone(reports[1]);
-    const r = apply(original);
+    // Arch-P3/4 (§13.4.3, §13.7.1, §13.8): late arrive + per-line scenes → the story-ordered line answer (storyOrder); the
+    // source order (prints on the way, arrival, Marta at the door) is now the order of the lines
+    const r = apply(storyOrder(original));
     assert.equal(r.state.scene.at, farm);
     assert.ok(r.state.scene.present.includes(farmer));
     assert.ok(r.events.some(e => e.t === 'fact.asserted' && e.d.fact.s === 'npc.tam' && e.d.fact.p === 'status' && e.d.fact.o.includes('lung-fever')));
@@ -29,22 +40,25 @@ test('C19 follow-up: an explicitly situated encounter survives a late arrival de
 });
 
 test('earlier observations inherit their chronological scene, and no arrival means no encounter at the destination', () => {
-    assert.equal(apply(reports[0]).state.scene.at,farm);
+    // Arch-P3/4 (§13.7.1): reports[0] → its story-ordered line answer (storyOrder): the steading's place line takes him there
+    assert.equal(apply(storyOrder(reports[0])).state.scene.at,farm);
     const absent = structuredClone(reports[1]);
     absent.deltas = absent.deltas.filter(d => d.type !== 'arrive');
     absent.expected = {};
     const r = apply(absent);
-    assert.ok(!r.state.scene.present.includes(farmer));
-    assert.ok(r.rejected.some(e => e.rule === 'scene_context'));
+    // Arch-P3/4 (§13.7.3, §13.8): no arrival, Marta refused for her scene (scene_context) → he stays at the cutting, nothing
+    // is refused for its scene, and her presence line puts her where he is (presence follows the narration, snapped to the
+    // current place); the fever is recorded (no scene check for D/V lines)
+    assert.equal(r.state.scene.at, start.scene.at);
+    assert.ok(r.state.scene.present.includes(farmer));
+    assert.ok(!r.rejected.some(e => e.rule === 'scene_context'));
+    assert.ok(r.events.some(e => e.t === 'fact.asserted' && e.d.fact.s === 'npc.tam'));
 });
 
-test('an already visited scene and an intervening mechanical delta preserve the chronology reported by the extractor', () => {
-    const enter = reports[1].deltas.find(d => d.type === 'enter');
-    const arrival = reports[1].deltas.find(d => d.type === 'arrive');
-    const altered = middle => ({scene:farm, expected:{}, deltas:[{...enter,seq:1}, ...middle, {...arrival,seq:5}]});
-    assert.ok(apply(altered([{seq:2,type:'time',minutes:5}])).rejected.some(x => x.seq === 1 && x.rule === 'scene_context'));
-    assert.ok(apply(altered([{...arrival,seq:2},{...arrival,seq:3,at:start.scene.at}])).rejected.some(x => x.seq === 1 && x.rule === 'scene_context'));
-});
+// Arch-P3/4 (§13.7.2, §13.8): 'an already visited scene and an intervening mechanical delta preserve the chronology reported
+// by the extractor' deleted – it only guarded the scene_context refusal of a line whose per-line scene (gone from the
+// contract) came before its arrival; the order of a reply's places is no engine responsibility any more ("Ortsreihenfolge
+// innerhalb einer Antwort"), the lines are applied in their order
 
 test('a report can describe two encounters before their respective arrivals without moving the origin or expenditure', () => {
     const road = start.scene.at;
@@ -63,6 +77,11 @@ test('a report can describe two encounters before their respective arrivals with
     denied.last.input = 'I stay here. I only want directions.';
     const refused = apply({...reports[1], expected:{}}, denied);
     assert.equal(refused.state.scene.at, road);
-    assert.ok(!refused.state.scene.present.includes(farmer));
-    assert.ok(!refused.events.some(e => e.t === 'fact.asserted' && e.d.fact.s === 'npc.tam'));
+    // Arch-P3/4 (§13.4.3, §13.7.3, §13.8): Marta and the fever refused with the unbooked arrival (scene_context) → no step,
+    // no move and no time (the origin and the expenditure stay); the D/V lines are kept where he is: Marta's presence line
+    // puts her with him (snapped to the current place), the fever is recorded
+    assert.ok(!refused.events.some(e => e.t === 'scene.moved' || e.t === 'time.advanced'));
+    assert.ok(!refused.rejected.some(e => e.rule === 'scene_context'));
+    assert.ok(refused.state.scene.present.includes(farmer));
+    assert.ok(refused.events.some(e => e.t === 'fact.asserted' && e.d.fact.s === 'npc.tam'));
 });

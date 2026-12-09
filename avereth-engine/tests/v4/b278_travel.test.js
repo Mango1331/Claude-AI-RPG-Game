@@ -12,7 +12,7 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk, outcomeOf, lastUser, hero, inject, CATA } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
 import { resolveCommands } from '../../src/v4/commands.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { foldChat, rec } from '../../src/host.js';
 import { validateState } from '../../src/validate.js';
@@ -62,12 +62,15 @@ test('B1 1A (U1, probe variant A): a meeting on the way does not stop the journe
     const ev = r.record.events;
     const s = g.state();
     assert.equal(s.scene.at, WARRENS, 'he arrives in the same reply');
-    assert.equal(peddlerAt(g, ev), DUSK, 'the peddler stays where he was met: on the road');
+    // Arch-P3/4 (§13.4.1, §13.8: passing points and the place order inside one reply are gone): old: the peddler and his
+    // rumour were booked at the point on the way (the road), then he moved on → new: his way arrives by default before the
+    // reply's lines are applied; the peddler and the rumour are where he is now (never in the hall he left)
+    assert.equal(peddlerAt(g, ev), WARRENS, 'the peddler is booked where he is after the default arrival');
     assert.notEqual(peddlerAt(g, ev), AHALL);
-    assert.equal(ev.find((e) => e.t === 'thread.set').d.thread.at, DUSK);
-    assert.deepEqual(moves(ev), [DUSK, WARRENS], 'the point on the way, then the target');
+    assert.equal(ev.find((e) => e.t === 'thread.set').d.thread.at, WARRENS);
+    assert.deepEqual(moves(ev), [WARRENS], 'no point on the way is booked, only the target');
     const d = outcomeEvent(ev);
-    assert.deepEqual([d.halt, d.passing_point, d.arrived_after_passing], [false, DUSK, true], '1E diagnosis');
+    assert.deepEqual([d.halt, d.passing_point, d.arrived_after_passing], [false, null, true], '1E diagnosis');
     assert.deepEqual(validateState(foldChat(structuredClone(g.chat)).state, content), []);
 });
 
@@ -77,19 +80,26 @@ test('B1 1A (U1, probe variant B): the peddler told at a crossroads on the way i
     const ev = r.record.events;
     const s = g.state();
     assert.ok(!ev.some((e) => e.t === 'delta.rejected' && e.d.rule === 'scene_context'), 'nothing refused');
-    const cross = Object.values(s.places).find((p) => p.name === 'Bricklane crossroads');
-    assert.ok(cross && cross.parent === DUSK, 'the crossroads on the Duskreach road');
-    assert.equal(peddlerAt(g, ev), cross.id);
+    // Arch-P3/4 (§13.7.2, §13.8: the per-line scene and passing points are gone): old: the scene of the lines made the
+    // crossroads on the road and booked the peddler there → new: a line has no scene (the adapter drops it); nothing is
+    // refused, no crossroads is made from it, the peddler is booked where he is after the default arrival
+    assert.equal(Object.values(s.places).find((p) => p.name === 'Bricklane crossroads'), undefined, 'no place from a dropped scene field');
+    assert.equal(peddlerAt(g, ev), WARRENS);
     assert.equal(s.scene.at, WARRENS);
-    assert.equal(outcomeEvent(ev).passing_point, cross.id);
+    assert.equal(outcomeEvent(ev).passing_point, null);
 });
 
 test('B1 1A (probe variants C and D): an explicit stop on the way stays right; a peddler only seen from afar moves nobody and the rumour told with no place stays where it was told (no made-up move, GPT-B-01)', async () => {
     const c = await toWarrens(OPEN('meeting'));
     const rc = await c.reply(PROSE, { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: ROADSITE, with: null, forced_by: null }, { seq: 2, ...PEDDLER }, { seq: 3, ...RUMOUR }, { seq: 4, ...ARRIVE }] });
-    const cross = Object.values(c.state().places).find((p) => p.name === 'Bricklane crossroads').id;
-    assert.deepEqual(moves(rc.record.events), [cross, WARRENS]);
-    assert.equal(peddlerAt(c, rc.record.events), cross);
+    // Arch-P3/4 (§13.4.3, §13.8: local stops on the way and passing points are gone): old: the explicit stop at the
+    // crossroads was booked, then the target → new: the crossroads (place line, alaric_here) is a known place on the
+    // Duskreach road, but a stop without a step of his own is never booked; his way arrives at its target by default
+    const cross = Object.values(c.state().places).find((p) => p.name === 'Bricklane crossroads');
+    assert.ok(cross && cross.parent === DUSK, 'the crossroads is known, on the Duskreach road');
+    assert.deepEqual(moves(rc.record.events), [WARRENS]);
+    assert.equal(peddlerAt(c, rc.record.events), WARRENS);
+    assert.equal(c.state().scene.at, WARRENS);
     const d = await toWarrens(OPEN('meeting'));
     const rd = await d.reply(PROSE, { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER, present: false }, { seq: 2, ...RUMOUR }, { seq: 3, ...ARRIVE }] });
     assert.deepEqual(moves(rd.record.events), [WARRENS], 'no point on the way without evidence of one');
@@ -108,10 +118,14 @@ test('B1 1A (GPT-B-01): a farewell at the place he leaves stays there; the meeti
     const ev = r.record.events;
     const ask = ev.find((e) => e.t === 'thread.set' && /bring back word/.test(e.d.thread.text));
     assert.ok(ask, JSON.stringify(ev.filter((e) => e.t === 'delta.rejected')));
-    assert.equal(ask.d.thread.at, AHALL, 'the farewell request at the hall, where it was said');
-    assert.ok(ev.findIndex((e) => e.t === 'thread.set') < ev.findIndex((e) => e.t === 'scene.moved'), 'told before he left');
+    // Arch-P3/4 (§13.4.1, §13.8: no place order inside one reply): old: the farewell was booked at the hall before he left,
+    // the peddler on the road → new: his way arrives by default before the lines; the request is noted where he is now
+    // and keeps the hall as the place to recall it; the clerk stays at the hall; the peddler is where he is
+    assert.equal(ask.d.thread.at, WARRENS, 'noted where he is after the default arrival');
+    assert.equal(ask.d.thread.recall_at, AHALL, 'recalled at the hall, where it was said');
+    assert.ok(ev.findIndex((e) => e.t === 'scene.moved') < ev.findIndex((e) => e.t === 'thread.set'), 'the arrival comes first');
     assert.equal(g.state().entities[ilse].at, AHALL, 'the clerk stays at the hall');
-    assert.equal(peddlerAt(g, ev), DUSK);
+    assert.equal(peddlerAt(g, ev), WARRENS);
     assert.equal(g.state().scene.at, WARRENS);
 });
 
@@ -121,7 +135,9 @@ test('B1 1A (GPT-B-01): a passing event with no arrival reported leaves him on t
     const s = g.state();
     assert.equal(s.scene.at, DUSK, 'on the road');
     assert.notEqual(s.scene.at, WARRENS);
-    assert.equal(outcomeEvent(r.record.events).passing_point, DUSK);
+    // Arch-P3/4 (§13.8: passing points are gone): old: passing_point DUSK → new: null (no point on the way is booked); the
+    // arrived:false of the report is a halt line (ADAPTED MOCK, tools/extract_adapter.mjs)
+    assert.equal(outcomeEvent(r.record.events).passing_point, null);
     assert.equal(outcomeEvent(r.record.events).arrived_after_passing, false);
 });
 
@@ -141,8 +157,10 @@ test('B1 1A (GPT-B-02): a danger halts the journey before the later steps: they 
         { seq: 2, ...ARRIVE }] });
     const s = g.state();
     assert.equal(s.scene.at, DUSK);
-    assert.ok(r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'road_halt'));
-    assert.match(r.record.corrections.join('\n'), /did not reach Mossback Warrens/);
+    // Arch-P3/4 (§13.4.1, §13.7.2, §13.7.5): old: the reply's arrive was refused (road_halt) with a correction → new: there
+    // is no arrive line to refuse (a known place's arrive converts to nothing); the PULSE halt stands, he is never
+    // moved beyond it; the correction block is for P only
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved' && e.d.at === WARRENS), 'no arrival beyond the halt');
     assert.equal(outcomeEvent(r.record.events).stop, DUSK);
     const leader = created(r.record.events, 'npc')[0];
     assert.ok(s.scene.present.includes(leader));
@@ -170,7 +188,13 @@ test('B1 1A: a halt the reply places at a named spot on the road stops him there
         { seq: 1, type: 'arrive', at: ROADSITE, with: null, forced_by: null },
         { seq: 2, type: 'person.new', ref: 'leader', name: null, role: 'bandit leader', desc: ['armed man'], present: true, relevant: true, threat: true, at: null, band: 'MEDIUM' }] });
     const cross = Object.values(g.state().places).find((p) => p.name === 'Bricklane crossroads');
-    assert.equal(g.state().scene.at, cross.id);
+    // Arch-P3/4 (§13.7.3 snapping, §13.8: local stops gone): old: booked at the named spot (G2) → new: the place line he
+    // "goes into" beyond the PULSE halt snaps to the halt point: he is on the road where the halt booked him, never at the
+    // target; the crossroads is a known place on that road; nothing is refused
+    assert.ok(cross && cross.parent === DUSK, 'the named spot is known, on the road');
+    assert.equal(g.state().scene.at, DUSK);
+    assert.notEqual(g.state().scene.at, WARRENS);
+    assert.equal(outcomeEvent(r.record.events).stop, DUSK);
     assert.ok(!r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'road_halt'));
 });
 

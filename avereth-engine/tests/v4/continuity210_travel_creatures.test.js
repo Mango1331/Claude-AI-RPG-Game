@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const source = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/continuity210_creature_b7.json.gz', import.meta.url))));
 const content = await loadProductContent();
@@ -15,6 +15,13 @@ function play(f) {
     const player = playerTurnV4(f.start, content, f.input, { c: true, commands: f.planner.commands, msg: f.inputMessageIndex });
     return replyTurnV4(player.state, content, f.report, { msg: f.inputMessageIndex + 1, prose: f.prose });
 }
+// ADAPTED MOCK (Arch-P3/4, §13.4.1): the recorded report answers its second GO (to Wren's green door) arrived:false – the
+// reply ends three steps from the door. The adapter turns arrived:false into a halt line only when the report has no
+// arrive; this one has the arrive of the first GO (a known id, which converts to nothing). The halt line of the second GO
+// is appended to a copy (the fixture is unchanged); without it both ways would arrive by default.
+function withHalt(f) {
+    return { ...f, report: { ...f.report, deltas: [...f.report.deltas, { type: 'halt', step: 2, reason: 'he stops three steps from the green door', minutes: null }] } };
+}
 
 test('B7 passing creatures on the way between independent places leaves them at the cot', () => {
     for (const sharedKind of ['realm', 'region']) {
@@ -23,7 +30,8 @@ test('B7 passing creatures on the way between independent places leaves them at 
             f.start.places['loc.lowlands'] = {id:'loc.lowlands', kind:'region', name:'Lowlands', parent:'realm.duskreach'};
             f.start.places[cot].parent = f.start.places[town].parent = 'loc.lowlands';
         }
-        const r = play(f);
+        // Arch-P3/4 (§13.4.1): old envelope arrived:false of GO 2 → its halt line (ADAPTED MOCK withHalt)
+        const r = play(withHalt(f));
         assert.equal(r.state.scene.at, town);
         assert.deepEqual(r.events.filter(e => e.t === 'scene.entered' && dogs.includes(e.d.id)), []);
         assert.deepEqual(dogs.filter(id => r.state.scene.present.includes(id)), []);
@@ -36,7 +44,8 @@ test('B7 a reported companion arrives, the other two creatures stay at the cot',
     f.prose = 'The brindle trots alongside Alaric into Ashbridge. The other two dogs stay at the cot. The gate opens.';
     f.report.expected[1].with = [dogs[0]];
     f.report.deltas.find(d => d.type === 'arrive').with = [dogs[0]];
-    const r = play(f);
+    // Arch-P3/4 (§13.4.1): old envelope arrived:false of GO 2 → its halt line (ADAPTED MOCK withHalt)
+    const r = play(withHalt(f));
     assert.equal(r.state.scene.at, town);
     assert.deepEqual(dogs.filter(id => r.state.scene.present.includes(id)), [dogs[0]]);
 });

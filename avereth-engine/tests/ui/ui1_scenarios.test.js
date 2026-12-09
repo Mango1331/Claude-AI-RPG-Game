@@ -11,6 +11,7 @@ import { rec, foldChat } from '../../src/host.js';
 import { travelOptions, travelById } from '../../src/v4/travel_options.js';
 import { actionPrefix, validateActionSelection, reconcileHudPlan } from '../../src/action_input.js';
 import { normalizeEvent } from '../../tools/replay/replay.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
@@ -172,17 +173,28 @@ test('UI-1 case 14 (negative): the hall not reached: the turn-in conditional exp
     finally { content.rules.pulse.force = was; }
     const o = outcome(chat);
     assert.ok(o, last(chat).action_error);
-    const turnIn = o.conditionals.find((k) => k.kind === 'turn_in');
-    // with the archived roll the trap is avoided; the walk goes on, the turn-in waits for the arrival
-    if (turnIn) {
-        chat.push({ mes: 'He makes it out to the stair and stops to catch his breath.', is_user: false, is_system: false, extra: {} });
-        assert.ok(processReplyAny(chat, chat.length - 1, content, {}).extract);
-        await runExtraction(chat, chat.length - 1, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: false, at: null, with: null } }, deltas: [], memory: null }) }]));
-        const s = foldChat(chat).state;
-        assert.equal(s.quests[quest].status, 'active');
-        assert.ok((last(chat).events || []).some((e) => e.t === 'cmd.expired' && e.d.seq === 2), 'the turn-in expired');
-        assert.ok(!(last(chat).events || []).some((e) => e.t === 'coin.changed'));
-    } else assert.equal(o.resolutions.find((r) => r.type === 'quest.turn_in').reason, 'walk stopped');
+    // Arch-P3/4 (§13.4.2): the turn-in after the GO is coupled travel: old → a conditional turn-in that waits for the arrival
+    // and expires when the reply does not reach the hall (or 'walk stopped'); new → the engine books the arrival and the
+    // turn-in at command time (the trap of the way out is avoided by the archived roll, PULSE closed). P kept: the posted
+    // 90 gold once, to him, from the Guild; a reply that stops him on the stair books nothing more and is the COUPLED TRAVEL
+    // hint (swipe), no expiry, no second payout.
+    assert.ok(!o.conditionals.some((k) => k.kind === 'turn_in'), 'no turn-in waits for an arrival');
+    assert.equal(o.resolutions.find((r) => r.type === 'quest.turn_in').status, 'resolved');
+    const pay = (last(chat).events || []).filter((e) => e.t === 'coin.changed');
+    assert.deepEqual(pay.map((e) => [e.d.id, e.d.delta]), [['pc', 90]], 'the posted 90 gold, once');
+    assert.equal((last(chat).events || []).filter((e) => e.t === 'transaction.completed' && e.d.quest === quest && e.d.from === 'guild' && e.d.to === 'pc').length, 1);
+    assert.equal(foldChat(chat).state.quests[quest].status, 'completed');
+    chat.push({ mes: 'He makes it out to the stair and stops to catch his breath.', is_user: false, is_system: false, extra: {} });
+    assert.ok(processReplyAny(chat, chat.length - 1, content, {}).extract);
+    // ADAPTED MOCK (Arch-P3/4): the recorded envelope answer read as JSON Lines (its arrived:false is the halt of step 1)
+    const original = { scene: 'here', expected: { 1: { arrived: false, at: null, with: null } }, deltas: [], memory: null };
+    await runExtraction(chat, chat.length - 1, content, scripted([{ purpose: 'extract', content: toJsonLines(JSON.stringify(original)) }]));
+    const s = foldChat(chat).state;
+    assert.equal(s.quests[quest].status, 'completed', 'the booked turn-in stands');
+    assert.equal(s.scene.at, 'loc.alderwatch.guild_hall');
+    assert.ok(!(last(chat).events || []).some((e) => e.t === 'cmd.expired'), 'nothing expires');
+    assert.ok(!(last(chat).events || []).some((e) => e.t === 'coin.changed'), 'no second payout');
+    assert.match((last(chat).system || []).join('\n'), /COUPLED TRAVEL — the reply tells he did not reach Adventurers' Guild hall, Alderwatch/);
 });
 
 test('UI-1 cases 15, 41: the party that follows travels with him; the click changes no party mode and asks no one', async () => {

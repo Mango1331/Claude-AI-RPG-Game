@@ -67,6 +67,10 @@ async function only(g, purposes, fn) {
 const goHall = (g, text = '*I walk to the Guild hall*') => say(g, text, GO(HALL, text.replace(/\*/g, '')));
 const arrive = (g, prose = 'He walks into the Guild hall.') => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
 const readBoard = (g, text = '*I read the board*') => say(g, text, { type: 'board.read', rank: null, quote: text.replace(/\*/g, '') });
+// ADAPTED MOCK (Arch-P3/4): "He lingers on the verge" was answered with the empty default answer, which no longer keeps him
+// where he stood (his ways arrive by default, §13.4.1); the line contract reports a way the reply does not finish as its
+// halt – the same answer with step 1 answered not arrived (the adapter's halt line), derived from the original
+const lingers = (original = { expected: {}, deltas: [] }) => ({ ...original, expected: { ...original.expected, 1: { arrived: false, at: null, with: null } } });
 
 // ------------------------------------------------------------------------------------------------ A1, A2 as played
 test('A1/A2 as played (U26 M5–M13): the HUD journey posts the board before the story, unread and honest to the narrator; the reading shows it without a second generation (until d847e975)', async () => {
@@ -185,7 +189,7 @@ test('A1: free text to the hall posts the board once; the next way there and the
 test('A1: a way that does not reach the hall leaves the posted board as world stock; the next way there does not generate again', () => quiet(async () => {
     const g = await verge();
     await only(g, ['plan', 'board'], () => goHall(g));
-    await g.reply('He lingers on the verge, watching the carts go by.');
+    await g.reply('He lingers on the verge, watching the carts go by.', lingers()); // ADAPTED MOCK (Arch-P3/4): see lingers
     let s = g.state();
     assert.equal(s.scene.at, VERGE);
     assert.equal(Object.values(s.quests).filter((q) => q.status === 'listed' && !q.shown).length, 5, 'the board stays posted');
@@ -202,8 +206,14 @@ test('A1: arrival and reading in one message: one generation, by the reading, sh
     await only(g, ['plan', 'board'], () => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' }));
     const r = rec(g.chat.at(-1));
     assert.equal(r.board.arrival, undefined, 'the reading\'s own board');
-    assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board, when he reaches the Guild hall/);
+    // Arch-P3/4 (§13.4.2): "READS the Novice board, when he reaches the Guild hall", shown on the reply's arrival → his GO
+    // with the reading is coupled travel: the arrival is booked with his turn and the reading shows the board there, in his
+    // turn (one generation, by the reading); the reply shows nothing again
+    assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board — BOARD /);
+    assert.ok(kinds(r).indexOf('scene.moved') < kinds(r).indexOf('board.shown'));
+    assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
     await arrive(g, 'He walks into the hall and reads the board.');
+    assert.ok(!kinds(rec(g.chat.at(-1))).includes('board.shown'));
     assert.equal(Object.values(g.state().quests).filter((q) => q.shown).length, 5);
 }));
 
@@ -373,26 +383,33 @@ test('GPT-287-01: "go to the Guild hall and read the board" over midnight shows 
     const g = await verge();
     // the day's board is up from an earlier way there he did not finish (unread)
     await only(g, ['plan', 'board'], () => goHall(g));
-    await g.reply('He lingers on the verge, watching the carts go by.');
+    await g.reply('He lingers on the verge, watching the carts go by.', lingers()); // ADAPTED MOCK (Arch-P3/4): see lingers
     const day1 = lateEvening(g);
+    // Arch-P3/4 (§13.4.2, §13.4.4): "READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a
+    // later day", nothing shown, his arrival past midnight from the reply → his GO with the reading is coupled travel: the
+    // arrival is booked with his turn at the engine's own time for the way (before midnight, the day he set out), so the
+    // day of the reading is certain: it shows that day's posted notices (no second generation); the reply's later hour
+    // moves no reading. The next day's reading generates that day's board; the notices of the day before come down
     const both = await only(g, ['plan'], () => say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' }));
     const o = outcomeOf(g);
-    assert.match(o.actions[1], /READS the board, when he reaches the Guild hall — NOT CONFIRMED: his way may end on a later day/);
-    assert.ok(!(o.conditionals || []).some((k) => k.kind === 'board'), 'nothing to show on his arrival');
-    assert.match(boardLine(both.context.text), /on the day he gets there: not confirmed by the engine/);
-    assert.doesNotMatch(both.context.text, /Cull the wolf at Farm|Skeletons in the Upper Galleries/, 'no notice of the day he set out');
-    await arriveLate(g, HALL, 'Past midnight he walks into the Guild hall and steps up to the board.');
     let s = g.state();
+    assert.deepEqual([s.scene.at, today(s)], [HALL, day1]);
+    assert.match(o.actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted earlier today/);
+    assert.ok(!(o.conditionals || []).some((k) => k.kind === 'board'), 'nothing left to show on his arrival');
+    assert.equal(boardLine(both.context.text), null);
+    assert.deepEqual(Object.values(s.quests).filter((q) => q.shown).map((q) => q.source.listed.day), [day1, day1, day1, day1, day1]);
+    await arriveLate(g, HALL, 'Past midnight he walks into the Guild hall and steps up to the board.');
+    s = g.state();
     assert.equal(today(s), day1 + 1);
-    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, 0, 'none of the day before became his');
+    assert.equal(Object.values(s.quests).filter((q) => q.shown).length, 5, 'the notices he read the day before, nothing more');
     // at the hall: the reading of that day generates its board and shows it; the notices of the day before come down
     g.listings = SECOND_DAY;
     await only(g, ['plan', 'board'], () => readBoard(g));
     s = g.state();
-    const shown = Object.values(s.quests).filter((q) => q.shown);
+    const shown = Object.values(s.quests).filter((q) => q.shown && q.status === 'listed');
     assert.deepEqual(shown.map((q) => q.title).sort(), SECOND_DAY.map((l) => l.title).sort());
     assert.ok(shown.every((q) => q.source.listed.day === day1 + 1));
-    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired' && !q.shown).length, 5);
+    assert.equal(Object.values(s.quests).filter((q) => q.status === 'expired' && q.source.listed.day === day1).length, 5);
 }));
 
 test('GPT-287-01: the hall of another settlement – its way may last days: no board on the way, none shown with a reading; his first turn there posts that day\'s (until fc7a5c4d)', () => quiet(async () => {
@@ -407,16 +424,25 @@ test('GPT-287-01: the hall of another settlement – its way may last days: no b
     late.clock.minute = today(s) * 1440 - 30;
     assert.equal(boardFor(late, content, [{ seq: 1, type: 'go', to: HALL }, read], { c: true }), null);
     // played: the way and the reading in one message
-    await only(g, ['plan'], () => say(g, '*I travel to the Guild hall in Ashbridge and read the board*', GO(ASHBRIDGE_HALL, 'I travel to the Guild hall in Ashbridge'), { type: 'board.read', rank: null, quote: 'read the board' }));
-    assert.match(outcomeOf(g).actions[1], /NOT CONFIRMED/);
+    // Arch-P3/4 (§13.4.2): no board on the way, the reading NOT CONFIRMED, the reply's arrival, his first turn there posting
+    // the day's board → his GO with the reading is coupled travel: the arrival at the Ashbridge hall is booked with his
+    // turn, and the hall he then stands in gets that day's board in that turn, as world stock (unread, one generation; the
+    // scripted generator answer U26 M5 is given for that turn now); the reading of the message still shows no notice
+    // (unconfirmed); the reply and his next turn there generate nothing more
+    g.listings = json(answer(15)).listings; // U26 M5's board of Ashbridge
+    await only(g, ['plan', 'board'], () => say(g, '*I travel to the Guild hall in Ashbridge and read the board*', GO(ASHBRIDGE_HALL, 'I travel to the Guild hall in Ashbridge'), { type: 'board.read', rank: null, quote: 'read the board' }));
+    assert.match(outcomeOf(g).actions[1], /UNCONFIRMED/);
+    assert.equal(at(g).scene.at, ASHBRIDGE_HALL);
+    const board = rec(g.chat.at(-1)).board;
+    assert.deepEqual([board.arrival, board.standing], [true, true]);
+    const listed = Object.values(at(g).quests).filter((q) => q.status === 'listed');
+    assert.ok(listed.length >= 4 && listed.length === board.listings, 'a board of the day (four at least)');
+    assert.ok(listed.every((q) => q.source.branch === 'loc.ashbridge' && q.source.listed.day === today(at(g)) && !q.shown), 'none shown with the reading');
     await g.reply('By late afternoon he walks into the Guild hall of Ashbridge.', { expected: { 1: { arrived: true, at: ASHBRIDGE_HALL, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 420 }] });
     assert.equal(at(g).scene.at, ASHBRIDGE_HALL);
-    assert.equal(Object.keys(at(g).quests).length, 0);
-    g.listings = json(answer(15)).listings; // U26 M5's board of Ashbridge
-    await only(g, ['plan', 'board'], () => say(g, '*I look for the clerk*'));
-    const listed = Object.values(at(g).quests).filter((q) => q.status === 'listed');
-    assert.ok(listed.length >= 4 && listed.length === rec(g.chat.at(-1)).board.listings, 'a board of the day (four at least)');
-    assert.ok(listed.every((q) => q.source.branch === 'loc.ashbridge' && q.source.listed.day === today(at(g)) && !q.shown));
+    assert.equal(Object.keys(at(g).quests).length, listed.length);
+    await only(g, ['plan'], () => say(g, '*I look for the clerk*'));
+    assert.equal(Object.values(at(g).quests).filter((q) => q.status === 'listed').length, listed.length);
 }));
 
 test('GPT-287-01: a failed board at his first turn there is not confirmed, never empty; swipe and regenerate keep the turn; the engine tries once that day, the reading asks again; a turn that leads him out of the hall asks for none (until fc7a5c4d)', () => quiet(async () => {

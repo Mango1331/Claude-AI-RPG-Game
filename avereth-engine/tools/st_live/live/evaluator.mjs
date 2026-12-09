@@ -176,7 +176,9 @@ export function softExtractionFailure(chat, u, fault) {
         const target = rec(chat[fault.at]);
         const marker = target?.continuation?.kind;
         if ((fault.kind === 'planner_failed' && marker === 'planner_not_executed' && messageEvents(chat[u]).length === 0)
-            || (fault.kind === 'extractor_failed' && marker === 'world_not_applied' && target.extraction?.error_kind === 'model')) {
+            // Arch-Paket 4 (§13.7.4): a reading without any usable line booked the turn's standard results (incomplete): the
+            // turn goes on, world_not_applied ends nothing any more
+            || (fault.kind === 'extractor_failed' && target?.extraction?.incomplete === true && target.extraction.error_kind !== 'engine')) {
             return foldChat(chat).errors.length === 0;
         }
     }

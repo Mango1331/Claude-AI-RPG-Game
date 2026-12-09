@@ -73,58 +73,46 @@ async function member() {
 }
 
 // ------------------------------------------------------------------------------------------------ 1. ENT-351 / R1
-test('ENT-351 (R1): a board booked for a hall the reply never reached is no knowledge of his; arrival and reading in one reply make it known in event order, as new notices, without a second generator call', async () => {
+// Arch-P3/4 (§13.4.2): "a board booked for a hall the reply never reached … arrival and reading in one reply" → GO and
+// READ of a hall he knows are coupled travel: the arrival and the reading are booked with his message (a PULSE halt leaves
+// the reading NOT DONE and books no board), so a booked but unread board no longer arises from his turn; a reply that
+// stops on the verge (halt) undoes nothing. Kept: arrival before reading, the hunting grounds known after the reading in
+// event order, as new notices, one generator call; without his message nothing of it is known; the whole-chat checks.
+test('ENT-351 (R1): GO and READ of a hall he knows are booked with his message: arrival and reading make the board known in event order, as new notices, without a second generator call; a reply that stops short undoes nothing', async () => {
     await withForce(QUIET, async () => {
         const g = await member();
         g.listings = [hunt(1), hunt(2), hunt(3), hunt(4), CLEAR];
-        // he sets off to read the board, and the reply leaves him on the verge
+        const at = g.chat.length;
         await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
         const first = g.chat.length - 1;
-        assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board, when he reaches the Guild hall/);
-        // this turn's own narrator listing carries the notices the reading shows if the reply reaches the hall (no extra turn)
-        assert.match(turnBlock(g.chat, first, content).context.text, /quest\.cull_the_wolf_at_farm_1: Cull the wolf at Farm 1 \[listed\]/);
-        await g.reply('He lingers on the verge, watching the carts go by.');
-        let s = g.state();
-        const listed = Object.values(s.quests).filter((q) => q.status === 'listed');
-        assert.equal(listed.length, 5, 'the Guild\'s board stays as published: no board lost, no second generator call later');
+        assert.deepEqual(outcomeOf(g).resolutions.map((r) => [r.type, r.status]), [['go', 'authorized'], ['board.read', 'resolved']]);
+        assert.match(outcomeOf(g).actions[1], /^2\. READS the Novice board — BOARD .*these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up/s, '.287 (GPT-U26-03): already posted, new to him only');
         assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1);
-        const hunts = listed.filter((q) => q.hunt);
-        assert.equal(hunts.length, 4);
-        // until .280: "reported" from the booking on, also without the reading
-        for (const q of hunts) assert.equal(s.places[q.hunt.at].known, 'unknown', `until .280: ${q.hunt.at} known by report without any reading`);
-        assert.ok(!since(g, first).some((e) => e.t === 'board.shown'));
-        assert.ok(listed.every((q) => !q.shown));
-        // the planner's catalog lists no notice as read on a board elsewhere (until .280: all five)
-        assert.deepEqual((buildCatalog(s, content, { known: true, c: true }).known || []).map((x) => x.id), [], 'until .280: the five unread notices were listed as known');
-        // the narrator of a later turn in town is not told them as official offers he knows (until .280 it was)
-        await say(g, '*I wonder which contracts the Guild board holds today*');
-        const ask = g.chat.length - 1;
-        const told = turnBlock(g.chat, ask, content).context.text;
-        assert.match(told, /OFFICIAL GUILD OFFERS/);
-        assert.ok(!/Cull the wolf at Farm \d \[listed\]/.test(told), 'until .280: the unread notices were told as official listings');
-        await g.reply('He wonders.');
-        // arrival and reading in one reply: no extra turn, the same notices, new to him
-        await say(g, '*I go to the Guild hall and read the board*', GO(HALL, 'I go to the Guild hall'), { type: 'board.read', rank: null, quote: 'read the board' });
-        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1, 'no second generator call');
-        assert.match(outcomeOf(g).actions[1], /these notices already hang on today's board, posted earlier today; reading makes them known to Alaric, it does not put them up: do not tell them being pinned up/, '.287 (GPT-U26-03): already posted, new to him only; until .280: "the notices posted earlier today, the same as before, nothing new"');
-        const at = g.chat.length;
-        const r = await g.reply('He walks into the hall and reads the board.', { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
-        const t = r.record.events.map((e) => e.t);
+        const ev = rec(g.chat[first]).events;
+        const t = ev.map((e) => e.t);
         const moved = t.indexOf('scene.moved'), shown = t.indexOf('board.shown');
         assert.ok(moved >= 0 && moved < shown, 'arrival before the reading');
-        const reported = r.record.events.map((e, i) => [e, i]).filter(([e]) => e.t === 'place.updated' && e.d.set?.known === 'reported');
+        const reported = ev.map((e, i) => [e, i]).filter(([e]) => e.t === 'place.updated' && e.d.set?.known === 'reported');
         assert.equal(reported.length, 4);
         assert.ok(reported.every(([, i]) => i > shown), 'the hunting grounds known after the reading, in event order');
-        s = g.state();
+        // the reply stops him on the verge: the booked arrival and reading stand, no second board
+        await g.reply('He lingers on the verge, watching the carts go by.', JSON.stringify({ type: 'halt', step: 1, reason: 'he lingers on the verge' }));
+        const s = g.state();
+        assert.equal(s.scene.at, HALL);
+        const listed = Object.values(s.quests).filter((q) => q.status === 'listed');
+        assert.equal(listed.length, 5, 'the Guild\'s board stays as published: no board lost, no second generator call later');
+        assert.equal(g.calls.filter((c) => c.purpose === 'board').length, 1, 'no second generator call');
+        const hunts = listed.filter((q) => q.hunt);
+        assert.equal(hunts.length, 4);
         for (const q of hunts) {
             assert.equal(s.places[q.hunt.at].known, 'reported');
             assert.match(s.places[q.hunt.at].reports.at(-1).where, /^the Guild's notice: Cull the wolf at Farm/);
             assert.ok(s.quests[q.id].shown);
         }
-        // revision: without the reply that brought him there, nothing of it is known (the fold of what is left)
+        // revision: without his message, nothing of it is known (the fold of what is left)
         const before = foldChat(g.chat.slice(0, at)).state;
-        for (const q of hunts) assert.equal(before.places[q.hunt.at].known, 'unknown');
-        assert.ok(hunts.every((q) => !before.quests[q.id].shown));
+        for (const q of hunts) assert.equal(before.places[q.hunt.at]?.known ?? 'unknown', 'unknown');
+        assert.ok(hunts.every((q) => !before.quests[q.id]?.shown));
         whole(g, 'r281_board_knowledge');
     });
 });

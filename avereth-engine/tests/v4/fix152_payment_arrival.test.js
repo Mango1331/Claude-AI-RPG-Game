@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
-import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 // ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
 import { validateRecorded as validateState } from '../helpers/area_model.js';
 

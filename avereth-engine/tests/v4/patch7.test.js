@@ -25,6 +25,7 @@ import { Dice } from '../../src/rng.js';
 import { Chat4 } from './harness.js';
 import { inject, hero, delve, fightAll, WARRENS } from './patch8_lib.js';
 import { sectionExits } from '../../src/v4/sections.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 
@@ -58,6 +59,8 @@ const outcome = (g) => lastRec(g)?.events?.findLast((e) => e.t === 'outcome.reco
 const actions = (g) => (outcome(g)?.actions || []).join('\n');
 const allEvents = (g) => g.chat.flatMap((m) => m.extra?.avereth?.events || []);
 const rejectedRules = (r) => r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
+// Arch-P3/4 (§13.7.3): a D/V/S line against the world is snapped (kept as established, told), no longer refused
+const snappedRules = (r) => r.record.events.filter((e) => e.t === 'extract.applied').flatMap((e) => e.d.snaps || []).map((x) => x.rule);
 const hp = (s) => s.entities.pc.sheet.hp;
 const byName = (s, name) => Object.values(s.places).filter((p) => p.name === name);
 const idOf = (s, name) => { const ps = byName(s, name); assert.equal(ps.length, 1, `one place "${name}" (${ps.map((p) => p.id)})`); return ps[0].id; };
@@ -166,7 +169,9 @@ test('patch 7 (23): the abandoned watchtower: in, a locked armory, its blade tak
         assert.match(actions(g), /BLOCKED — the way to Armory is barred by locked iron door/);
         const told = await g.reply('He shoulders through into the armory.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: armory, forced_by: null, with: null }] });
         assert.equal(g.state().scene.at, corridor, 'still in the corridor');
-        assert.ok(rejectedRules(told).length, 'the arrival was not booked');
+        // Arch-P3/4 (§13.7.2): old → the story's arrive is refused ('the arrival was not booked'); new → arrive is no line
+        // (the converted answer has none): nothing to refuse, nobody moves past the locked door
+        assert.ok(!told.record.events.some((e) => e.t === 'scene.moved'), 'the arrival was not booked');
 
         // 5. he forces the door: a failure leaves it locked, a success opens the way
         await scores({ hard: NEVER }, async () => {
@@ -364,7 +369,11 @@ test('patch 7 (1, 2, 4, 5, 6, 7): rooms of a dungeon keep their ids; named again
     await walk(g, corridor, { text: '*I go into the corridor*', prose: 'A closet door in the wall.', deltas: [way({ new: { name: 'Broom closet', kind: 'interior', parent: corridor } }, { name: 'closet door' })] });
     s = g.state();
     const closet = idOf(s, 'Broom closet');
-    assert.equal(s.places[closet].parent, corridor);
+    // Arch-P3/4 (§13.3.3, §13.7.2, §13.8): old → the closet a way leads to, its parent given as the corridor, is a room
+    // inside the room; new → parent chains below a lasting place are gone and a passage names the room it leads to by id
+    // or name only: the closet is a room of the watchtower beside the corridor, joined to it by its way
+    assert.equal(s.places[closet].parent, tower);
+    assert.ok(linkBetween(s, corridor, closet), 'the closet door joins it to the corridor');
     assert.equal(dungeonOf(s, closet), tower);
     assert.ok(s.places[corridor].visited, 'arriving is visiting');
     assert.equal(s.places[closet].visited, undefined);
@@ -401,7 +410,11 @@ test('patch 7 (3, 21): two ruins, a guard room in each: two rooms; the other rui
     const r = await g.reply('He steps into the guard room.', { expected: { 1: { arrived: true, at: guardA, with: null } }, deltas: [] });
     assert.notEqual(g.state().scene.at, guardA, 'no jump into the other ruin');
     assert.ok(!extractorCatalog(s, content, { c: true }).places.includes(guardA), 'not even the extractor can name it from here');
-    assert.ok(r.record.rejected?.some(e=>e.rule==='schema') || r.record.extraction.status==='failed', 'an answer that names it is no valid report');
+    // Arch-P3/4 (§13.4.1, §13.7.2): old → an answer whose arrival names the other ruin's room is no valid report (schema);
+    // new → the answer has no arrival place any more (the converted answer line carries none): his GO to this keep's guard
+    // room arrives by default, the report stands
+    assert.equal(g.state().scene.at, guardB, 'his own way: this keep\'s guard room');
+    assert.equal(r.record.extraction.status, 'applied');
     // levels: a cellar guard room one level down is another room than the one up here
     await walk(g, guardB, { text: '*I go into the guard room*', prose: 'A trapdoor leads down to a cellar guard room.', deltas: [way(room('Cellar'), { name: 'trapdoor', dir: 'down' })] });
     s = g.state();
@@ -457,7 +470,9 @@ test('patch 7 (8, 12, 13, 14): a way both ways goes both ways; a chute only down
     await say(g, '*I go to the cistern*', GO({ new: 'the cistern' }, 'I go to the cistern'));
     let r = await g.reply('He squeezes into the cistern.', { expected: { 1: { arrived: true, at: cistern, with: null } }, deltas: [] });
     assert.equal(g.state().scene.at, corridor, 'not through a way he has not found');
-    assert.ok(rejectedRules(r).includes('passage'));
+    // Arch-P3/4 (§13.7.2, §13.8): old → the story's arrival in the cistern is refused as 'passage'; new → arrive with its
+    // endpoint check is gone (no line, nothing to refuse): his find of the cistern books no move
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved'), 'no move through the unfound crack');
     await say(g, '*I look around*');
     r = await g.reply('He stays.', { expected: {}, deltas: [way(cistern, { name: 'crack behind the pillar', hidden: false })] });
     assert.ok(rejectedRules(r).includes('engine_owned'), 'the story does not find it for him');
@@ -719,7 +734,9 @@ test('patch 7 (7, 10, 20): going on without getting anywhere leaves him in the r
     assert.match(actions(g), /GOES — on to find a way to Sealed vault/);
     const r = await g.reply('He wanders the corridor and finds himself in the vault.', { expected: { 1: { arrived: true, at: vault, with: null } }, deltas: [] });
     assert.equal(g.state().scene.at, corridor, 'no way shown, no arrival');
-    assert.ok(rejectedRules(r).includes('passage'));
+    // Arch-P3/4 (§13.7.2, §13.8): old → the story's arrival in the vault is refused as 'passage'; new → arrive with its
+    // endpoint check is gone (no line, nothing to refuse): no move into the vault is booked
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved'), 'no move into the vault');
 });
 
 test('patch 7 (5, 8, 9): a room he walks into that no way was shown to is joined to where he came from, both ways; a guard room one floor down is another guard room than the one up here', async () => {
@@ -799,7 +816,9 @@ test('patch 7 review A2: a room known only by report, with no way to it, is not 
     await say(g, '*I go deeper*', GO({ new: 'deeper' }, 'I go deeper'));
     let r = await g.reply('He arrives in the crypt.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: crypt, forced_by: null, with: null }] });
     assert.equal(g.state().scene.at, corridor, 'a report is no way');
-    assert.ok(rejectedRules(r).includes('passage'));
+    // Arch-P3/4 (§13.7.2, §13.8): old → the story's arrive in the crypt is refused as 'passage'; new → arrive with its
+    // endpoint check is gone (no line, nothing to refuse): no move into the crypt is booked
+    assert.ok(!r.record.events.some((e) => e.t === 'scene.moved'), 'no move into the crypt');
     // forced, but by nothing next to him: still no
     await say(g, '*I wait*');
     r = await g.reply('The floor gives way and he falls into the crypt.', { expected: {}, deltas: [{ seq: 1, type: 'arrive', at: crypt, forced_by: 'the floor gives way', with: null }] });
@@ -807,7 +826,10 @@ test('patch 7 review A2: a room known only by report, with no way to it, is not 
     // going for the crypt he knows of: he looks for the way; the reply shows a stair down and takes him in
     await say(g, '*I make for the crypt on the map*', GO(crypt, 'I make for the crypt on the map'));
     assert.match(actions(g), /GOES — on to find a way to Crypt/);
-    await g.reply('Behind a pillar a stair goes down; at its foot, the crypt.', { expected: { 1: { arrived: true, at: crypt, with: null } }, deltas: [way(crypt, { name: 'stair down', dir: 'down' })] });
+    // ADAPTED MOCK (Arch-P3/4): the old answer's arrive at the known crypt has no line (the adapter writes nothing for a
+    // known id); the reply's arrival there is the contract's place line, a known place by its id as ref, alaric_here
+    await g.reply('Behind a pillar a stair goes down; at its foot, the crypt.', `${toJsonLines(JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: crypt, with: null } }, deltas: [way(crypt, { name: 'stair down', dir: 'down' })] }))}
+${JSON.stringify({ type: 'place', ref: crypt, known: 'here', alaric_here: true })}`);
     let s = g.state();
     assert.equal(s.scene.at, crypt, 'by the way the reply showed');
     assert.equal(s.places[crypt].level, 2);
@@ -875,7 +897,9 @@ test('patch 7 review 9, 10, 12, 13: a watchtower is no Dungeon; a crypt the stor
     // a later reply that would make it F-Rank goblin warrens: refused, told
     await say(g, '*I look around*');
     const r = await g.reply('Just a small goblin den, really, F-Rank.', { expected: {}, deltas: [classify({ theme: 'goblin warrens', rank_min: 'F', rank_max: 'F' })] });
-    assert.ok(rejectedRules(r).includes('world_canon'));
+    // Arch-P3/4 (§13.7.3): old → the other Rank/theme is refused 'world_canon'; new → the line is snapped 'world_canon'
+    // (theme and Rank stay as established, the correction tells it)
+    assert.ok(snappedRules(r).includes('world_canon'));
     assert.match(r.record.corrections.join('\n'), /Sunken crypt stays as established: theme "undead catacombs", Rank A/);
     // away and back: the same
     await say(g, '*I go back to the road*', GO(REALM, 'I go back to the road'));
@@ -909,13 +933,16 @@ test('patch 7 review 11, 14: a Dungeon F–D keeps each level\'s Rank; a Rank th
     // a level's Rank told otherwise: refused
     await say(g, '*I look around*');
     let r = await g.reply('The second level is C-Rank.', { expected: {}, deltas: [classify({ level: 2, rank_min: 'C' })] });
-    assert.ok(rejectedRules(r).includes('world_canon'));
+    // Arch-P3/4 (§13.7.3): old → the level's other Rank is refused 'world_canon'; new → the line is snapped 'world_canon'
+    // (the level keeps its Rank, below)
+    assert.ok(snappedRules(r).includes('world_canon'));
     assert.deepEqual(g.state().places[tower].dungeon.levels[2], { min: 'E', max: 'E' });
     // the Guild tells him: now he knows
     await say(g, '*I read the Guild notice nailed by the door*');
     r = await g.reply('A Guild notice: goblin warrens, F–D.', { expected: {}, deltas: [classify({ theme: 'goblin warrens', rank_min: 'F', rank_max: 'D', how: 'guild' })] });
     assert.match(Object.fromEntries(worldRows(g.state(), content)).Dungeon, /goblin warrens; Rank F–D/);
     assert.ok(!rejectedRules(r).includes('world_canon'), 'the same, told: no conflict');
+    assert.ok(!snappedRules(r).includes('world_canon'), 'the same, told: no conflict'); // Arch-P3/4 (§13.7.3): no refusal → also no snap
 });
 
 test('patch 7 review C3, 15, 16, 17: Ashbridge knows the Mossback Warrens (F–E); the Novice board may put clearance of its F-Rank level there, one listing at most, as an ordinary Guild contract; going there finds the one place, never a copy', async () => {

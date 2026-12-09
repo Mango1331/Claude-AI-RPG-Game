@@ -58,9 +58,16 @@ test('E4 (D5): no card when nothing changed; never the chip "Keine mechanische �
     for (const [u, r] of turnPairs(U20, 60)) assert.doesNotMatch(turnCardHtml(model(U20, u, r)), /Keine mechanische Änderung/);
 });
 
-test('E4: a world reading still running or failed is told; a refused input before any booking too', () => {
+// Arch-Paket 4 (§13.7.4/§13.7.5): adapted expectation – a reading without any usable line now books the standard results
+// (failed + incomplete): the card says "Weltübernahme unvollständig · erneut übernehmen · Swipe"; a failed record of before
+// (nothing booked) still says the world is not booked
+test('E4: a world reading still running, incomplete or failed is told; a refused input before any booking too', () => {
     assert.ok(texts(model(U20, 49, 50, (a) => { a.extraction.status = 'pending'; })).includes('Weltabgleich läuft'));
     assert.ok(texts(model(U20, 49, 50, (a) => { a.extraction.status = 'failed'; })).some((t) => /Weltabgleich fehlgeschlagen/.test(t)));
+    const incomplete = model(U20, 49, 50, (a) => { a.extraction = { ...a.extraction, status: 'failed', incomplete: true }; });
+    assert.equal(incomplete.world, 'incomplete');
+    assert.ok(texts(incomplete).includes('Weltübernahme unvollständig · erneut übernehmen · Swipe'));
+    assert.ok(!texts(incomplete).some((t) => /Weltabgleich fehlgeschlagen/.test(t)));
     const chat = structuredClone(U20.slice(0, 51));
     chat[49].extra.avereth = { v: 4, input_hash: 'x', route: 'v4', events: [], command: null, action_error: 'Die Welt hat sich seit der Auswahl geändert' };
     const m = turnChanges(foldChat(chat, 49).state, foldChat(chat, 49).state, chat[49].extra.avereth, null, content);

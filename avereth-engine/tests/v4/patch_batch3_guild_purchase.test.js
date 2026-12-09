@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { acceptContract, goalText } from '../../src/v4/guild.js';
 import { clearDone } from '../../src/v4/living.js';
 import { applyEvent } from '../../src/state.js';
@@ -52,8 +52,13 @@ test('Batch3 conditional acceptance checks again after the authorized Guild arri
     x.answer = { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null } },
         deltas: [{ seq: 1, type: 'arrive', at: HALL, with: null, forced_by: null }] };
     const t = begin(x), r = finish(x, t);
+    // Arch-P3/4 (§13.4.2): the conditional acceptance is checked again on the reply's arrival (cmd.completed ok:false) →
+    // coupled travel: the acceptance is checked at command time against the booked arrival and refused there (he holds
+    // the active Clear of this floor); the reply accepts nothing
+    assert.equal(t.state.scene.at, HALL);
+    assert.equal(t.state.last.outcome.resolutions.find((z) => z.seq === 2).status, 'refused');
+    assert.ok(t.outcome.actions.some((l) => /CANNOT ACCEPT.*already holds the active contract/.test(l)), JSON.stringify(t.outcome.actions));
     assert.equal(r.state.scene.at, HALL); assert.equal(r.state.quests[B].status, 'listed');
-    assert.ok(r.events.some(e => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok === false));
     replay(x.state, [...t.events, ...r.events], r.state);
 });
 
@@ -139,10 +144,11 @@ test('Batch3 arrival plus actual seller presence buys the canonical Primer once 
     assert.ok(training.events.some(e => e.t === 'growth.opened'));
 });
 
-for (const why of ['no arrival', 'wrong scene', 'too expensive', 'no funds', 'closed offer']) test(`Batch3 canonical purchase refuses ${why}`, () => {
+// Arch-P4: the case 'wrong scene' (the seller's enter delta carrying the start place as its scene) is gone with the per-line
+// scene field (scene_context removed, §13.7.3); the seller must still be present where he buys (the other cases)
+for (const why of ['no arrival', 'too expensive', 'no funds', 'closed offer']) test(`Batch3 canonical purchase refuses ${why}`, () => {
     const x = manual();
     if (why === 'no arrival') { x.answer.deltas = x.answer.deltas.filter(d => d.type !== 'arrive'); x.answer.expected[1].arrived = false; }
-    if (why === 'wrong scene') x.answer.deltas.find(d => d.type === 'enter').scene = x.state.scene.at;
     // .281 GR1: his words carry the lower limit too (otherwise it is no consent at all, ENT-361)
     if (why === 'too expensive') {
         const buy = x.commands.find(c => c.type === 'buy');
@@ -152,6 +158,16 @@ for (const why of ['no arrival', 'wrong scene', 'too expensive', 'no funds', 'cl
     if (why === 'no funds') x.state.entities.pc.sheet.gold = 119;
     if (why === 'closed offer') Object.values(x.state.offers).filter(o => o.stock === 'manuals').forEach(o => { o.status = 'closed'; });
     const r = finish(x);
+    if (why === 'no arrival') {
+        // Arch-P3/4 (§13.4.2): a reply telling he did not get there books no purchase → the GO with a purchase at its goal is
+        // coupled travel: the arrival is booked with his turn and stands; the seller the reply shows there settles the one
+        // purchase within his limit (120 gold, one transaction); the contradiction is the COUPLED TRAVEL hint with swipe
+        assert.equal(r.state.scene.at, HALL);
+        assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold - 120);
+        assert.equal(r.events.filter(e => e.t === 'transaction.completed').length, 1);
+        assert.match(JSON.stringify(r.system), /COUPLED TRAVEL/);
+        return;
+    }
     assert.equal(r.state.entities.pc.sheet.gold, x.state.entities.pc.sheet.gold);
     assert.ok(!r.events.some(e => e.t === 'transaction.completed'));
 });

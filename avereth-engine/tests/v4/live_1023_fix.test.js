@@ -58,7 +58,9 @@ test('.53 extractor (live #20): the repair\'s answer with person.new role as a l
 });
 
 test('.53 extractor: a list of words is joined only for the free words of a person (role, armed); a list for a ref stays an error', async () => {
-    const { parseExtraction } = await import('../../src/v4/extract.js');
+    // ADAPTED MOCK (Arch-P3/4, §13.7.1): the recorded repair answer is an old envelope; the adapted parser reads it as the
+    // JSON Lines tools/extract_adapter.mjs converts it to (the person's band becomes a position line of its own)
+    const { parseExtraction } = await import('./adapted/extract.js');
     const { extractionRequest, processReplyAny } = await import('../../src/v4/runtime.js');
     const g = live(20);
     g.chat.push({ mes: fx.messages[20].mes, is_user: false, is_system: false, extra: {} });
@@ -72,17 +74,24 @@ test('.53 extractor: a list of words is joined only for the free words of a pers
     assert.equal(parseExtraction(JSON.stringify(armed), content.deltaVocab, req.ids, req.expectedKeys).value.deltas[0].armed, 'a ledger, a short club');
     const bad = JSON.parse(fx.extract_repair_answer);
     bad.deltas[0].ref = ['gatekeeper'];
-    assert.equal(parseExtraction(JSON.stringify(bad), content.deltaVocab, req.ids, req.expectedKeys).rejected.length, 1);
+    // Arch-P3/4 (§13.7.1): one refused delta → the person line refused for its list ref, and the position line the adapter
+    // split off its band (it names the same list) with it; nothing else of the answer is refused
+    const refused = parseExtraction(JSON.stringify(bad), content.deltaVocab, req.ids, req.expectedKeys).rejected;
+    assert.deepEqual(refused.map((x) => x.delta.type), ['person', 'position']);
+    assert.match(refused[0].why, /\$\.ref: expected string\|null, got array/);
 });
 
 // ------------------------------------------------------------------------------------------------ after a failed extraction
-test('.53 failed extraction (live #20): the correction names where he still is: at the Dungeon, before its gate, not inside', async () => {
+// Arch-Paket 4 (§13.7.4, §13.7.5): adapted expectation – a reply without any usable line books the turn's standard results
+// (nothing takes him past the gate), its record is failed + incomplete, and the correction block keeps only P corrections:
+// the former "nothing of it changed"/"still at" lines are gone (removed path); where he is, the engine block's WHERE says
+test('.53 failed extraction (live #20)/Arch-P4: the standard results stand – he stays before the Dungeon\'s gate; no failure or still-at correction', async () => {
     const g = live(20);
     const r = await g.reply(fx.messages[20].mes, 'not json');
     assert.equal(r.record.extraction.status, 'failed');
+    assert.equal(r.record.extraction.incomplete, true);
     assert.equal(g.state().scene.at, ROOT_ID);
-    assert.ok(r.record.corrections.some((c) => /nothing of it changed the game state/.test(c)));
-    assert.ok(r.record.corrections.some((c) => /Alaric is still at Mossback Warrens, before its gate: not inside it/.test(c)), r.record.corrections.join(' | '));
+    assert.ok(!r.record.corrections.some((c) => /nothing of it changed the game state|is still at/.test(c)), r.record.corrections.join(' | '));
 });
 
 test('.53 the Dungeon\'s root (live #22): goblins of the Mossback Warrens the reply brings before its gate are no foes of the world (dungeon_foe); another creature there stays', async () => {

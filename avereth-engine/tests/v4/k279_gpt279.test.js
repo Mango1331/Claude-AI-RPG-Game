@@ -66,7 +66,7 @@ test('GPT-279-01 protection: the ordinary invitation, fifty-fifty, half the payo
 // One reading of the reply's evidence (knowledge.js): who says which quote, whether a document carries what is learned
 // and is really read, and whether the reported statement came before the leaving.
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { pcNameSourceCheck, spokeBeforeLeaving, pcNameEvents } from '../../src/knowledge.js';
 const MAREN = 'npc.maren';
 /** The Guild hall at User22 M54 with a listener who knows no name of Alaric's yet, and documents he holds. */
@@ -129,6 +129,7 @@ test('GPT-279-04: the reported statement itself must come before the leaving; an
 
 // ------------------------------------------------------------------------------------------------ GPT-279-05
 import { campaign, say, walk } from './patch8_lib.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): GPT-279-05 (1)
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', BG = 'loc.blackgate';
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
@@ -148,7 +149,16 @@ const ARRIVE = { type: 'arrive', at: BG, with: null, forced_by: null };
 test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stays there, though PULSE halts him on the road; the riders who bar his way are on the road', async () => {
     const g = await toBlackgate('danger');
     // .280 (Fable F5): the clerk's place is the report's (extractor rule 44), not read from the reply's words
-    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...RIDER }] });
+    const original = { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...RIDER }] };
+    // ADAPTED MOCK (Arch-P3/4): the old answer put the newcomer at the hall by its own place on a GO reply (rule 44, present
+    // with at); the adapter can only read present as here (with him now: on the road). In the line contract a person the
+    // reply leaves behind is here false with away {where}: the adapted answer is the original's lines with the clerk so
+    // (and without his band, a position is only of one present). The original answer stays above.
+    // Arch-P3/4 (§13.7.2, §13.5): person.new present+at on the GO reply → person here:false, away {where: the hall}
+    const adapted = toJsonLines(original).split('\n').map((l) => JSON.parse(l))
+        .filter((x) => !(x.type === 'position' && x.who === CLERK.ref))
+        .map((x) => JSON.stringify(x.type === 'person' && x.ref === CLERK.ref ? { ...x, here: false, away: { where: AHALL } } : x)).join('\n');
+    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', adapted);
     const [clerk, rider] = newNpcs(r);
     assert.equal(whereIs(g, clerk), AHALL, 'until fd1772a7: on the road (the halt took any newcomer as its own)');
     assert.equal(whereIs(g, rider), DUSK);

@@ -137,7 +137,8 @@ test('8.3 floor 2 (Old Crown, played): gate → stair down → level 1 with leve
     s = g.state();
     const deep = s.scene.at;
     assert.equal(deep, `${CATA}.l2_s1`);
-    assert.equal(s.places[deep].name, 'Deep ossuary');
+    // Arch-P3/4 (§13.4.1, §13.3.3): the section keeps the story's name 'Deep ossuary' → the engine's name (a part told by the story is refused dungeon_way; the default arrival enters the engine's section)
+    assert.equal(s.places[deep].name, 'part 1 of level 2');
     assert.equal(floorAt(s, deep), 2);
 });
 
@@ -154,8 +155,10 @@ test('8.3 floor 3 (Glimmerdeep, a part beside its gate): a way from the gate wit
     }
     const first = await delve(g, 'Outer Gallery', { root: GROTTO });
     const s = g.state();
-    const outer = Object.values(s.places).find((p) => p.name === 'Outer Gallery');
+    // Arch-P3/4 (§13.4.1, §13.3.3): the part named by the story ('Outer Gallery') → the engine's first section of level 1 (the told part is refused dungeon_way; the default arrival enters the section)
+    const outer = s.places[`${GROTTO}.l1_s1`];
     assert.equal(s.scene.at, outer.id);
+    assert.ok(!Object.values(s.places).some((p) => p.name === 'Outer Gallery'), 'no room the story made');
     assert.equal(outer.level, 1);
     assert.ok(first.slot, 'an encounter placed ahead');
     assert.ok(s.dungeons[GROTTO].run.floors[1].slots.some((sl) => sl.id === first.slot.id), 'one of level 1\'s');

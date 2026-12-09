@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { firewall } from '../../src/v4/firewall.js';
 import { firewallStats } from '../../tools/p0/rescore.mjs';
 import { json as goldJson } from '../../tools/gold/convert.mjs';
+import { loadProductContent } from '../helpers.js';
+import { campaign, say, GO } from '../v4/patch8_lib.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const WOLF = { id: 'quest.wolf_problem', title: 'Wolf Problem — Millbrook Hamlet', payout_gold: 80, client: 'Reeve Aldous', status: 'active' };
@@ -154,14 +156,28 @@ test('the Guild\'s mechanics are the engine\'s: a fact that defines fees, starti
     ]) assert.deepEqual(verdict([f(s, p, o)], base({ inGuildHall: true })).accepted, ['fact'], `${s} ${p} ${o}`);
 });
 
-test('Alaric arrives only after his own go, a forced move or an activity that moves him', () => {
-    const arrive = { seq: 1, type: 'arrive', at: { new: { name: 'Blue Ox Tavern', kind: 'site', parent: 'loc.redmarch' } } };
-    const r = verdict([arrive], base());
-    assert.deepEqual(r.rules, ['no_go']);
-    assert.match(r.corrections[0], /did not voluntarily travel/);
-    assert.deepEqual(verdict([arrive], base({ auth: { go: true } })).accepted, ['arrive']);
-    assert.deepEqual(verdict([arrive], base({ auth: { roam: true } })).accepted, ['arrive'], 'P0/S2 v11_07: tracking a trail leads him to the den');
-    assert.deepEqual(verdict([{ ...arrive, forced_by: 'a watch patrol carries him to the station' }], base()).accepted, ['arrive']);
+// Arch-P3/4 (§13.4.1, §13.4.3, §13.8): arrive line judged by the firewall (no_go; go, roam or forced_by let it through) →
+// the arrive line, its firewall rule and the forced_by relocation are gone; where he is follows his own GO (default
+// arrival) or a way or search of his, read in world.js. The same claim (he is in the Blue Ox Tavern) as a place line:
+// the firewall passes it whatever was authorised; without a step of his it only makes the place known, after his own
+// way to a place he did not know yet he is there
+test('Alaric arrives only after his own go, a forced move or an activity that moves him', async () => {
+    const tavern = { type: 'place.reported', place: { new: { name: 'Blue Ox Tavern', kind: 'site', parent: 'loc.alderwatch' } }, how: 'seen', alaric_here: true };
+    for (const auth of [{}, { go: true }, { roam: true }]) {
+        const r = verdict([tavern], base({ auth: { ...base().auth, ...auth } }));
+        assert.deepEqual([r.accepted, r.rules, r.corrections], [['place.reported'], [], []], JSON.stringify(auth));
+    }
+    const line = JSON.stringify({ type: 'place', ref: 'blue_ox', name: 'Blue Ox Tavern', kind: 'site', parent: 'loc.alderwatch', known: 'here', alaric_here: true });
+    const tavernId = (s) => Object.keys(s.places).find((id) => s.places[id].name === 'Blue Ox Tavern');
+    const g = await campaign(await loadProductContent());
+    const start = g.state().scene.at;
+    await say(g, '*I sit down by the road and wait*');
+    await g.reply('A watch patrol hauled him off the verge, and he found himself on a bench in the Blue Ox Tavern.', line);
+    assert.equal(g.state().scene.at, start, 'no step of his: he stays (no forced relocation)');
+    assert.ok(tavernId(g.state()), 'the place is known');
+    await say(g, '*I look for an inn in Alderwatch*', GO({ new: 'an inn' }, 'I look for an inn in Alderwatch'));
+    await g.reply('He walked into the Blue Ox Tavern.', line);
+    assert.equal(g.state().scene.at, tavernId(g.state()), 'his own way to a place he did not know yet: he is there');
 });
 
 test('world deltas outside the engine\'s domains pass untouched', () => {

@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import { loadProductContent } from '../helpers.js';
 import { campaign, inject, say } from './patch8_lib.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { foldChat } from '../../src/host.js';
 import { scaleCreature } from '../../src/npcgen.js';
-import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { processReplyAny, runExtraction } from './adapted/runtime.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const base = (await campaign(content, { legacyPrivateQuests: true })).state();
@@ -42,7 +42,10 @@ test('PJ1: acceptance alone cannot perform the Run-10 journey, finish the job or
     const r = world(s, [arrival, { seq: 2, type: 'time', minutes: 45 }, close, pay]);
     assert.equal(r.state.scene.at, 'yard'); assert.equal(r.state.quests[JOB].status, 'active');
     assert.equal(r.state.entities.pc.sheet.gold, money); assert.equal(r.state.clock.minute, minute);
-    assert.ok(r.rejected.some(x => x.rule === 'no_go'));
+    // Arch-P3/4 (§13.4.3, §13.7.3; P: wages): the report's arrive was refused (no_go) → the arrive is no line any more and
+    // nothing moves him without his own step; the job's own P rules still refuse the work time, the close and the wages
+    assert.ok(!r.events.some(e => e.t === 'scene.moved'));
+    assert.deepEqual(r.rejected.map(x => [x.type, x.rule]), [['time', 'private_work'], ['quest.close', 'private_work'], ['coin.gift', 'private_payment']]);
 });
 for (const paymentFirst of [false, true]) test(`PJ2: one natural accept-and-push input pays once, paymentFirst=${paymentFirst}`, () => {
     const s = scene(), money = s.entities.pc.sheet.gold;
@@ -208,6 +211,10 @@ test('PJ16: a real chosen combat skill counts, a second unexecuted job skill doe
         assert.deepEqual(foldChat(JSON.parse(JSON.stringify(g.chat))).state, g.state());
     }
 });
+// Arch-P3/4 (§13.4.2; P: custody, wages): the GIVE after the GO waited for the reply's handover (without it: job offered,
+// parcel his) → the GO with its dependent GIVE is coupled travel: the engine books the arrival and the real handover with the
+// player's turn, before the narration; the farmer's close and wages then finish the job once, whether or not the reply
+// repeats the handover (the same parcel, the same 3 gold, once)
 test('PJ17: GO and conditional GIVE finish a private errand only after the real handover', () => {
     for (const handover of [false, true]) {
         const s = scene(); s.scene.present = ['pc'];
@@ -215,11 +222,16 @@ test('PJ17: GO and conditional GIVE finish a private errand only after the real 
         s.objects.parcel = { id: 'parcel', name: 'Harness parcel', kind: 'item', qty: 1, holder: { entity: 'pc' }, marks: [], for_quests: [] };
         const walk = { ...go, seq: 1, job: undefined };
         const give = { seq: 2, type: 'give', object: 'parcel', qty: 1, to: 'npc.farmer', quote: 'I hand the harness parcel to the farmer.', job: JOB };
+        const money = s.entities.pc.sheet.gold;
         run(s, [walk, give], `${walk.quote} ${give.quote}`);
+        assert.equal(s.objects.parcel.holder.entity, 'npc.farmer', 'the coupled handover, at command time');
+        assert.equal(s.last.outcome.resolutions.find(x => x.type === 'give').status, 'resolved');
         const r = world(s, [{ ...arrival, with: [] }, { seq: 2, type: 'enter', who: 'npc.farmer', band: 'SHORT' }, ...(handover ? [{ seq: 3, type: 'object.move', object: 'parcel', to: 'npc.farmer', qty: 1 }] : []), { ...close, seq: 4 }, { ...pay, seq: 5 }],
             { 1: { arrived: true, at: 'market', with: [] } });
-        assert.equal(r.state.quests[JOB].status, handover ? 'completed' : 'offered', JSON.stringify({rejected:r.rejected,resolutions:s.last.outcome.resolutions,events:r.events.filter(e=>e.t.startsWith('cmd.'))}));
-        assert.equal(r.state.objects.parcel.holder.entity, handover ? 'npc.farmer' : 'pc');
+        assert.equal(r.state.quests[JOB].status, 'completed', JSON.stringify({rejected:r.rejected,resolutions:s.last.outcome.resolutions,events:r.events.filter(e=>e.t.startsWith('cmd.'))}));
+        assert.equal(r.state.objects.parcel.holder.entity, 'npc.farmer');
+        assert.equal(r.state.entities.pc.sheet.gold, money + 3);
+        assert.equal(r.events.filter(e => e.t === 'coin.changed').length, 1);
     }
 });
 test('PJ18: extraction rerun and switching paid swipes retain exactly one job payout', async () => {

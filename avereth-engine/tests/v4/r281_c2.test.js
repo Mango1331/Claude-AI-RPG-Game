@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, GO } from './patch8_lib.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
 import { foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
@@ -311,13 +311,17 @@ test('C-2 Revision (R-01): a plan goes through the parser into the record; regen
 test('C-2 Extractor (extract-5.31/delta-1.20 notes): kind plan with window and mode, the typed changed; a window out of form is none, the thread stays', async () => {
     const { parseExtraction, extractorSystem, worldVocab } = await import('../../src/v4/extract.js');
     const system = extractorSystem(worldVocab(content.deltaVocab, planned));
-    assert.match(system, /- thread \{[^}]*kind:"mystery"\|"threat"\|"sign"\|"request"\|"promise"\|"debt"\|"rumor"\|"plan"\|"other", status:"open"\|"resolved", recall_at:string\|null, window:\{day:integer>=0,part:morning\|midday\|afternoon\|evening\|night\}\|null, mode:"concrete"\|"habit"\|"possibility"\|null, changed:boolean\|null/);
+    // Arch-P3/4 (§13.7.1): "recall_at:string|null, window:{…}|null, mode:…|null, changed:boolean|null" → the line
+    // contract's optional fields recall_at?, window?, mode?, changed? (same kinds, window form and modes)
+    assert.match(system, /- thread \{[^}]*kind:"mystery"\|"threat"\|"sign"\|"request"\|"promise"\|"debt"\|"rumor"\|"plan"\|"other", status:"open"\|"resolved", recall_at\?:string, window\?:\{day:integer>=0,part:morning\|midday\|afternoon\|evening\|night\}, mode\?:"concrete"\|"habit"\|"possibility", changed\?:boolean/);
     assert.match(system, /plan: people here say they will be at a known place[^.]*; never presence\. changed: true when a party or reporter changes a listed request\/plan's place, time or terms\./);
     const s = town({ here: [DANN] });
     const ids = { places: [s.scene.at, STOOLS], quests: [], objects: [] };
     const raw = { expected: {}, deltas: [{ seq: 1, type: 'thread', text: 'Dann plans to be at the Two Stools', kind: 'plan', status: 'open', recall_at: STOOLS, who: ['npc.dann'], window: { day: 'today', part: 'evening' }, mode: 'concrete', said: 'x' },
         { seq: 2, type: 'thread', id: 'thread.t1.1', text: 'Dann moved it', kind: 'plan', status: 'open', mode: 'firm', changed: 'yes' }] };
-    const p = parseExtraction(JSON.stringify(raw), content.deltaVocab, ids, {}, { state: s, content });
+    // Arch-P3/4 (§13.7.1): ADAPTED MOCK (Arch-P3/4): the old envelope answer as the JSON Lines the parser reads (tools/extract_adapter.mjs)
+    const { toJsonLines } = await import('../../tools/extract_adapter.mjs');
+    const p = parseExtraction(toJsonLines(raw), content.deltaVocab, ids, {}, { state: s, content });
     assert.equal(p.valid, true, p.errors.join('; '));
     assert.deepEqual([p.value.deltas[0].kind, p.value.deltas[0].window, p.value.deltas[0].changed], ['plan', undefined, undefined]);
     assert.deepEqual([p.value.deltas[1].mode, p.value.deltas[1].changed], [undefined, undefined], 'a mode or change out of form is none (no repair)');

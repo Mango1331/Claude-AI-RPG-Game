@@ -11,7 +11,7 @@ import { campaign, say, outcomeOf, lastUser, walk, CATA } from './patch8_lib.js'
 import { resolveCommands, recoveryEvents } from '../../src/v4/commands.js';
 import { pulseBegin, pauseSafety, restCutFacts } from '../../src/v4/pulse.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { validateState } from '../../src/validate.js';

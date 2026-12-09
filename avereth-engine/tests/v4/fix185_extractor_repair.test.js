@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { parseExtraction, extractorRequest, repairForm } from '../../src/v4/extract.js';
+import { parseExtraction, extractorRequest } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { campaign, say } from './patch8_lib.js';
 
 const content = await loadProductContent();
@@ -22,34 +22,8 @@ const FORM = 'Required form: {"scene": <optional place-ref>, "expected": {"1": {
 const errorsOf = (raw, keys = KEYS) => parseExtraction(raw, vocab, {}, keys, { sceneRequired: true }).errors;
 const repairText = (raw, keys = KEYS) => extractorRequest(vocab, { catalog: 'CATALOG: –', actions: 'none', expectedKeys: keys, reply: 'x' }, { previous: raw, errors: errorsOf(raw, keys) }).messages.at(-1).content;
 
-test('.185 T41/T42 form: the repair gives the required form and names the misplaced answers and the offer\'s fields (.184: the errors only)', () => {
-    const text = repairText(T41);
-    assert.ok(text.startsWith('Your answer was not valid: $: unexpected property "1"'), 'the errors stay first');
-    assert.ok(text.includes(FORM), text);
-    assert.match(text, /To correct: "1", "2" are answers of "expected": put them inside "expected", never at the top level;/);
-    assert.match(text, /deltas\[0\] \(offer\) lacks "seq", "lines"; has no field "price", "unit", "phase"; the fields of offer: "seq", "type", "seller", "lines"/);
-    assert.match(text, /Keep what was valid; invent no field and no event\./);
-});
 
-test('.185 T43 form: a delta without type and an expected answer with a field its key does not have', () => {
-    const text = repairText(T43);
-    assert.ok(text.includes(FORM));
-    assert.match(text, /expected "1" \(buy\) is \{"priced": true\|false, "taken_anyway": true\|false\}, without "bought"/);
-    assert.match(text, /deltas\[0\] needs "seq" and "type" \(one of the listed delta types\), its fields beside them/);
-    assert.doesNotMatch(text, /expected "2"/, 'a valid answer is not named');
-});
 
-test('.185 against: no schema loosening – the broken answers are still invalid, nothing is lifted or invented; no expected keys, no answers in the form', () => {
-    for (const raw of [T41, T43]) {
-        const p = parseExtraction(raw, vocab, {}, KEYS, { sceneRequired: true });
-        assert.equal(p.valid && p.complete, false, raw);
-    }
-    assert.ok(errorsOf(T41).includes('$: unexpected property "1"'), 'a top-level answer is not read as expected');
-    assert.equal(repairForm(vocab, {}, ['$.scene: actual narrative setting required for world changes']),
-        ' Required form: {"scene": <optional place-ref>, "expected": {}, "deltas": [{"seq": 1, "type": "<one listed delta type>", <only that type\'s fields>}]}. Keep what was valid; invent no field and no event.');
-    const empty = extractorRequest(vocab, { catalog: '', actions: '', expectedKeys: KEYS, reply: 'x' }, { previous: '', errors: ['no JSON text'] }).messages.at(-1).content;
-    assert.match(empty, /^Your previous answer was empty/, 'the empty-answer repair is unchanged');
-});
 
 /** A buy that leaves an open decision (expected key 1: buy), with the extractor's answers scripted. */
 async function buying(answers) {
@@ -65,23 +39,26 @@ async function buying(answers) {
     return { g, r, asked };
 }
 
-test('.185 host path: the repair after a T41-form answer carries the form; the corrected answer is applied (one repair)', async () => {
+// Arch-Paket 4 (§13.7.4, §13.8): adapted expectation – the repair round (and its form) is gone from the host path: a T41-form
+// answer has no usable line, so the one emergency retry reads the corrected answer, which is applied
+test('.185 host path/Arch-P4: a T41-form answer has no usable line; the emergency retry\'s corrected answer is applied (no repair round)', async () => {
     const bad = JSON.stringify({ 1: { bought: false, priced: false }, deltas: [{ type: 'offer', seller: 'baker', price: 2, unit: 'gold' }] });
     const good = JSON.stringify({ scene: 'here', expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
     const { r, asked } = await buying([bad, good]);
-    assert.deepEqual(asked.map((x) => x.purpose), ['extract', 'extract_repair']);
-    const repair = asked[1].messages.at(-1).content;
-    assert.ok(repair.includes('Required form: {"scene": <optional place-ref>, "expected": {"1": {"priced": true|false, "taken_anyway": true|false}}'), repair);
-    assert.match(repair, /"1" is an answer of "expected": put it inside "expected", never at the top level/);
+    assert.deepEqual(asked.map((x) => x.purpose), ['extract', 'extract_emergency']);
+    assert.ok(!asked[1].messages.some((m) => m.role === 'assistant'), 'the broken answer is not repeated back');
     assert.equal(r.record.extraction.status, 'applied', JSON.stringify(r.record.extraction));
+    assert.equal(r.record.extraction.emergency, true);
 });
 
-test('.185 host path against: a valid first answer asks no repair; two broken answers stay a failure (no third call)', async () => {
+test('.185 host path against: a valid first answer asks no retry; two broken answers stay a failure (no third call)', async () => {
     const good = JSON.stringify({ scene: 'here', expected: { 1: { priced: false, taken_anyway: false } }, deltas: [] });
     const ok = await buying([good]);
     assert.deepEqual(ok.asked.map((x) => x.purpose), ['extract']);
     const bad = JSON.stringify({ 1: { bought: false }, deltas: [{ offer: { seller: 'baker' } }] });
     const ko = await buying([bad, bad, bad]);
-    assert.deepEqual(ko.asked.map((x) => x.purpose), ['extract', 'extract_repair']);
+    // Arch-Paket 4: adapted expectation – the second call is the emergency retry; the record is failed + incomplete
+    assert.deepEqual(ko.asked.map((x) => x.purpose), ['extract', 'extract_emergency']);
     assert.notEqual(ko.r.record.extraction.status, 'applied');
+    assert.equal(ko.r.record.extraction.incomplete, true);
 });

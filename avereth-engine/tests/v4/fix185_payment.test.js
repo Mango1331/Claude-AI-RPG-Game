@@ -14,7 +14,7 @@ import { buildContext } from '../../src/context.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { firewall } from '../../src/v4/firewall.js';
-import { parseExtraction } from '../../src/v4/extract.js';
+import { parseExtraction } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 
 const content = await loadProductContent();
 const WREN = { seq: 1, type: 'person.new', ref: 'wren', name: 'Wren', role: 'innkeeper', desc: ['wiry innkeeper'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };

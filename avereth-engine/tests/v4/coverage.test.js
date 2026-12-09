@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { COMMAND_TYPES } from '../../src/v4/commands.js';
-import { deltaSchema, expectedText } from '../../src/v4/extract.js';
+import { expectedShape, expectedText } from '../../src/v4/extract.js';
 
 const content = await loadContent();
 const source = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -18,11 +18,25 @@ test('every command of the vocabulary has a handler, and every handler a command
     assert.deepEqual([...COMMAND_TYPES].sort(), content.commandVocab.commands.map((c) => c.type).sort());
 });
 
-test('every delta of the vocabulary has a world handler, and every handler a delta', () => {
+// Arch-P4 (rewritten, line contract): five line types are translated into the world's steps before they are applied –
+// the parser's internalLine (src/v4/extract.js) and the person line's personSteps (src/v4/world.js); every other line type
+// is its own step
+const LINE_STEPS = {
+    person: ['person.new', 'person.named', 'enter', 'leave', 'person'], gone: ['leave'], creature: ['creature.new'],
+    object: ['object.new', 'object.mark'], object_moved: ['object.move'], place: ['place.reported', 'guild.branch'],
+};
+test('every line type of the vocabulary has a world handler (directly or through its steps), and every handler a line type', () => {
     const src = source('src/v4/world.js');
     const body = src.slice(src.indexOf('switch (d.type)'));
     const cases = [...new Set([...body.slice(0, body.indexOf('default:')).matchAll(/case '([a-z_.]+)'/g)].map((m) => m[1]))].sort();
-    assert.deepEqual(cases, content.deltaVocab.deltas.map((d) => d.type).sort());
+    const steps = [...new Set(content.deltaVocab.deltas.flatMap((d) => LINE_STEPS[d.type] || [d.type]))].sort();
+    assert.deepEqual(cases, steps);
+    const ex = source('src/v4/extract.js'), steps4 = src.slice(src.indexOf('function personSteps'), src.indexOf('function personIdentity'));
+    for (const [line, internal] of Object.entries(LINE_STEPS)) {
+        for (const t of internal) {
+            assert.ok(line === 'person' ? steps4.includes(`type: '${t}'`) : ex.includes(`type: '${t}'`), `${line} → ${t}: the translation names the step`);
+        }
+    }
 });
 
 test('every answer a command handler expects has its shape in the vocabulary, the extractor prompt and schema, and the world reads it', () => {
@@ -31,7 +45,7 @@ test('every answer a command handler expects has its shape in the vocabulary, th
     const world = source('src/v4/world.js');
     for (const t of types) {
         const shape = Object.keys(content.deltaVocab.expected[t].shape).sort();
-        const schema = deltaSchema(content.deltaVocab, {}, { 1: t }).properties.expected.properties['1'];
+        const schema = expectedShape(t); // Arch-P4: the answer line's schema (no envelope schema any more)
         assert.deepEqual(Object.keys(schema.properties).sort(), shape, `${t}: the schema asks what the vocabulary names`);
         assert.ok(!expectedText(content.deltaVocab, { 1: t }).includes('did it happen'), `${t}: the prompt names its shape, not the fallback`);
         assert.ok((t === 'desk' ? world.includes('expected[k]?.handled_by') : world.includes(`type === '${t}'`)), `${t}: the world applier reads the answer`);

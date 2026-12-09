@@ -16,8 +16,9 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk, inject, outcomeOf } from './patch8_lib.js';
 import { foldChat } from '../../src/host.js';
-import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
+import { playerTurnV4, replyTurnV4 } from './adapted/turn.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 import * as Validate from '../../src/validate.js';
 
 const content = await loadProductContent();
@@ -57,16 +58,25 @@ const ON_ROAD = { expected: { 1: { arrived: false, at: null, with: null } }, del
 test('GPT-280-02: a named halt confirms only itself: the target beyond it is refused with its correction, the local step after it is not done, one stop', async () => {
     for (const [label, stopAt, ford] of [['new reference', CROOKED, false], ['known place by id', FORD_ID, true]]) {
         const g = await fromHall(OPEN('danger'), [GO(WARRENS, 'I set out for the Mossback Warrens')], { ford });
+        const told = { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...LEADER(stopAt) }, arrive(WARRENS, 2), { seq: 3, ...PEDDLER() }] };
+        // ADAPTED MOCK (Arch-P3/4): a person line has no place (§13.7.2): the halt's named place (the leader's `at`) is a place
+        // line he is at (alaric_here), before the converted answer
+        const named = typeof stopAt === 'string' ? { type: 'place', ref: stopAt, name: 'Greywater ford', known: 'here', alaric_here: true }
+            : { type: 'place', ref: stopAt.new.name, name: stopAt.new.name, kind: stopAt.new.kind, known: 'here', alaric_here: true };
         const r = await g.reply('At the ford an armed man bars his way. Later Alaric reaches the Mossback Warrens, where a peddler waits.',
-            { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...LEADER(stopAt) }, arrive(WARRENS, 2), { seq: 3, ...PEDDLER() }] });
+            [JSON.stringify(named), toJsonLines(g.wireAnswer({ scene: 'here', ...told }))].join('\n'));
         const stop = g.state().scene.at;
-        assert.notEqual(stop, DUSK, `${label}: the halt is the named place`);
+        // Arch-P3/4 (§13.7.3, §13.7.2, §13.8 road_halt/scene_context): the halt is the named place, the arrival beyond it and
+        // the step after it refused with a correction → the named place snaps to the PULSE halt point on the road (known by
+        // report); arrive is no line, so nothing beyond the halt is booked and nothing is refused; the peddler the reply
+        // shows is with him at the halt
+        assert.equal(stop, DUSK, label); assert.equal(g.state().scene.place, 'On the way to Mossback Warrens');
         assert.equal(outcome(r).stop, stop);
-        assert.ok(rejected(r).includes('road_halt#2'), `until .280: the arrival at the target past a named halt was confirmed (${label})`);
-        assert.ok(rejected(r).includes('scene_context#3'), `until .280: the step after it was booked at the halt (${label})`);
-        assert.ok((r.record.corrections || []).some((x) => /^Alaric did not reach Mossback Warrens in the last reply/.test(x)), `until .280: no correction (${label})`);
+        assert.ok((r.record.events.find((e) => e.t === 'extract.applied')?.d?.snaps || []).some((x) => x.type === 'place.reported' && x.rule === 'halt'), label);
+        assert.ok(Object.values(g.state().places).some((p) => p.name === (named.name) || p.id === stopAt), label);
+        assert.deepEqual(rejected(r), [], label);
         assert.deepEqual(moves(r), [stop], 'the halt booked once, nothing beyond it');
-        assert.deepEqual(here(g).sort(), ['npc.leader', 'pc']);
+        assert.deepEqual(here(g).sort(), ['npc.leader', 'npc.peddler', 'pc']);
     }
 });
 
@@ -111,10 +121,16 @@ test('GPT-280-01: a halt told before the local step ahead of the leg is confirme
 test('GPT-280-01: an overland leg with a further or local step after it: the window, its evidence, its name and its group are the leg\'s', async () => {
     // a passing event on the leg to Blackgate, a further GO to the Warrens after it: a step told at Blackgate is there
     const further = await fromHall(OPEN('meeting'), [GO(BG, 'I set out for Blackgate'), GO(WARRENS, 'then on to the Mossback Warrens')]);
-    let r = await further.reply('At Blackgate a peddler hails him; he lingers, then walks into town.', { expected: { 1: { arrived: true, at: BG, with: null }, 2: { arrived: false, at: null, with: null } },
-        deltas: [{ seq: 1, ...PEDDLER(BG) }, { seq: 2, type: 'time', minutes: 20 }, arrive(BG, 3)] });
+    const atBlackgate = { expected: { 1: { arrived: true, at: BG, with: null }, 2: { arrived: false, at: null, with: null } },
+        deltas: [{ seq: 1, ...PEDDLER(BG) }, { seq: 2, type: 'time', minutes: 20 }, arrive(BG, 3)] };
+    // ADAPTED MOCK (Arch-P3/4): step 2's arrived:false beside step 1's arrival is a halt line of step 2 (the adapter writes a
+    // halt only for an answer without any arrival)
+    let r = await further.reply('At Blackgate a peddler hails him; he lingers, then walks into town.',
+        [toJsonLines(further.wireAnswer({ scene: 'here', ...atBlackgate })), JSON.stringify({ type: 'halt', step: 2, reason: 'he lingers in Blackgate' })].join('\n'));
     assert.equal(outcome(r).passing_point, null, 'until .280: a point on the way (the last step\'s target was the Warrens)');
-    assert.deepEqual(moves(r), [BG]);
+    // Arch-P3/4 (§13.4.1): step 2 unconfirmed leaves him at Blackgate (moves [BG]) → the report's halt of step 2: Blackgate
+    // reached, then on the way to the Warrens
+    assert.deepEqual(moves(r), [BG, DUSK]); assert.deepEqual(onTheWay(r), ['On the way to Mossback Warrens']);
     // the leg's group: he set out alone, the step after it is not alone; and the road is told by the leg's name
     const alone = await fromHall(OPEN('trace'), [GO(BG, 'I set out alone for Blackgate'), GO(BGHALL, 'then into its Guild hall')], { bren: {} });
     r = await alone.reply('On the road fresh tracks cross the way; he goes on.', { expected: { 1: { arrived: false, at: null, with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
@@ -130,7 +146,9 @@ test('GPT-280-01: an overland leg with a further or local step after it: the win
     assert.deepEqual(outcomeOf(halted).resolutions.map((x) => x.status), ['authorized', 'refused']);
     r = await halted.reply('On the road an armed man bars his way. Later he enters the Guild hall of Blackgate.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...LEADER() }, arrive(BGHALL, 2)] });
     assert.equal(halted.state().scene.at, DUSK);
-    assert.ok(rejected(r).includes('road_halt#2'));
+    // Arch-P3/4 (§13.7.2, §13.8 road_halt): the told arrival in the hall past the halt is refused (road_halt#2) → arrive is
+    // no line: nothing past the PULSE halt is booked, so there is nothing to refuse
+    assert.deepEqual(rejected(r), []); assert.deepEqual(moves(r), [DUSK]);
     assert.deepEqual(onTheWay(r), ['On the way to Blackgate']);
 });
 

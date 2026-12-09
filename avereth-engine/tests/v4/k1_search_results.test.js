@@ -99,15 +99,21 @@ test('K1 search: an applied success, a failure or a later different step leave n
     });
 }));
 
-test('K1 search: a search held for an arrival the failed reply never applied is not done, takes no search time and locks nothing', () => scores(SURE, async () => {
+// Arch-Paket 4 (§13.7.4): adapted expectation – a reply without any usable line no longer leaves the world as before it:
+// the turn's standard results are booked (the default arrival of his way, Arch-P3), so the search held for that arrival is
+// done there, once, and takes its time; the record is failed + incomplete and nothing is booked twice
+test('K1 search/Arch-P4: a search held for an arrival of a failed reply is done at the default arrival, once, with its time', () => scores(SURE, async () => {
     const back = await playTurn(base, 'I go to the guild hall', 'I walked into the guild hall.', {
         plan: [PLAN([{ seq: 1, type: 'go', to: HALL, quote: 'I go to the guild hall' }])],
         extract: [EXTRACT({ scene: HALL, expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: HALL, step: 1, evidence: 'walked into the guild hall' }] })],
     });
     const cmd = [{ seq: 1, type: 'go', to: CULVERT, quote: 'I walk to the culvert' }, { seq: 2, type: 'activity', kind: 'search', what: 'the area', quote: 'I search the area' }];
     const t = await playTurn(back.chat, 'I walk to the culvert, then I search the area', 'He walked to the culvert and searched.', { plan: [PLAN(cmd)], extract: [] });
+    assert.deepEqual(t.asked.extract, ['extract', 'extract_emergency']);
+    assert.equal(rec(t.chat[t.x]).extraction.status, 'failed');
+    assert.equal(rec(t.chat[t.x]).extraction.incomplete, true);
     const s = saved(t.chat);
-    assert.equal(s.scene.at, HALL);
-    assert.ok(!(s.searches || []).some((x) => x.turn === s.turn));
-    assert.equal(minutes(t), 0);
+    assert.equal(s.scene.at, CULVERT, 'the default arrival stands');
+    assert.equal((s.searches || []).filter((x) => x.turn === s.turn).length, 1, 'the held search is done there once');
+    assert.ok(minutes(t) > 0, 'the way and the search took their time');
 }));

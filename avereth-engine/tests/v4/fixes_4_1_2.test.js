@@ -7,11 +7,11 @@ import path from 'node:path';
 import { loadContent, ROOT } from '../helpers.js';
 import { Chat4 } from './harness.js';
 import { applyEvent } from '../../src/state.js';
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { catalogPlaces } from '../../src/v4/catalog.js';
 import { guardCommands } from '../../src/v4/agency.js';
-import { parseExtraction, extractorSystem } from '../../src/v4/extract.js';
+import { parseExtraction, extractorSystem } from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { parseBoard, defeatTally, tallyText, isHunt } from '../../src/v4/guild.js';
 import { namesKind } from '../../src/v4/domain.js';
 import { deedsOf, parseIntent } from '../../src/intent.js';
@@ -192,16 +192,22 @@ test('a hunt\'s details keep the route but not a local sign-off as a condition; 
 });
 
 // ------------------------------------------------------------------------------------------------ schema
-test('"type": "place" is no delta type: the run\'s recorded answer fails the schema and is repaired; the extractor is told so', () => {
+// Arch-P3/4 (§13.7.1, §13.7.2): "place" was no delta type (the envelope failed the schema and was repaired) → place is a line
+// type of the contract: the recorded bare place line (no name, no known) is dropped with its line number and its missing
+// fields, the rest of the answer is used (no repair for one broken line among usable ones); the extractor is told the place
+// line's required fields
+test('"type": "place" is a line type now: the run\'s recorded bare place line is dropped with its line number, the rest of the answer stands; the extractor is told its required fields', () => {
     // the first answer to the reply after "back to the city and to the guild building" (cmd logger, build 4.1.1)
     const recorded = '{"expected": {"2": {"arrived": true, "at": {"new": {"name": "Guild desk tollhouse", "kind": "interior", "parent": {"new": {"name": "Eelmongers\' Walk", "kind": "district", "parent": "loc.glassmere"}}}}, "with": null}}, "deltas": [{"seq": 1, "type": "place", "note": "new place: Eelmongers\' Walk"}, {"seq": 2, "type": "arrive", "at": {"new": {"name": "Guild desk tollhouse", "kind": "interior", "parent": {"new": {"name": "Eelmongers\' Walk", "kind": "district", "parent": "loc.glassmere"}}}}, "forced_by": null, "with": null}]}';
     const ids = { places: ['loc.glassmere', 'loc.glassmere.guild_hall'], quests: [], objects: [] };
     const bad = parseExtraction(recorded, content.deltaVocab, ids, { 2: 'go' });
     assert.ok(bad.rejected.some(r=>r.delta.type==="place"));
-    assert.ok(bad.errors.some((e) => /deltas\/0|type/.test(e)), bad.errors.join(' | '));
+    assert.deepEqual(bad.errors, ['line 1: place: $.name: expected string, got undefined; $.known: expected string, got undefined']);
+    assert.deepEqual([bad.valid, bad.complete, bad.dropped], [true, true, 1]);
+    assert.ok(bad.value.deltas.some((d) => d.alaric_here === true && d.place?.new?.name === 'Guild desk tollhouse'), 'the arrival\'s place line stands');
     const fixed = parseExtraction(recorded.replace('{"seq": 1, "type": "place", "note": "new place: Eelmongers\' Walk"}, ', '').replace('"seq": 2', '"seq": 1'), content.deltaVocab, ids, { 2: 'go' });
     assert.deepEqual(fixed.errors, []);
-    assert.match(extractorSystem(content.deltaVocab), /there is no delta for a place alone/);
+    assert.match(extractorSystem(content.deltaVocab), /- place \{ref\?:string, name:string, kind\?:[^}]*known:"here"\|"told"/);
 });
 
 // ------------------------------------------------------------------------------------------------ intents

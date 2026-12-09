@@ -10,7 +10,7 @@ export const legacyAnswer = (answer, state, content, prose = null) => financeAns
 /** Old planner commands in the current protocol. */
 export const legacyCommands = (commands, content) => financePlan({ commands }, content).commands;
 
-import { applyWorld } from '../../src/v4/world.js';
+import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { resolveCommands } from '../../src/v4/commands.js';
 import { loadProductContent } from '../helpers.js';
 const product = await loadProductContent();

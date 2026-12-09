@@ -5,6 +5,7 @@ import { campaign, walk, say, progressionBoard, lastUser } from './patch8_lib.js
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { onEditedV4, onSwipedV4, prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { generationSource } from '../../src/v4/revisions.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const HALL = 'loc.alderwatch.guild_hall';
 const SMITHY = {new:{name:'Alderwatch Smithy',kind:'site',parent:'loc.alderwatch'}};
@@ -153,7 +154,8 @@ test('a single offline campaign connects creation, guild hunts, combat, recovery
     reply.swipe_id=1;
     reply.mes='Alaric stays where he is.';
     assert.ok(processReplyAny(game.chat,input+1,content,{generatedFrom:generationSource(game.chat,input)}).extract);
-    await runExtraction(game.chat,input+1,content,async()=>'{"scene":"here","expected":{},"deltas":[]}');
+    // ADAPTED MOCK (Arch-P3/4): the scripted old-envelope answer read as JSON Lines (§13.7.1; an empty report of nothing)
+    await runExtraction(game.chat,input+1,content,async()=>toJsonLines('{"scene":"here","expected":{},"deltas":[]}'));
     assert.equal(rec(reply).extraction.status,'applied');
     onSwipedV4(game.chat,input+1);
     assert.equal(game.state().scene.at,beforeEdit.scene.at);

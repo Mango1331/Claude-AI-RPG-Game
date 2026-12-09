@@ -4,6 +4,18 @@
 // (red: as recorded on .265/.268; green: this build), Z4 (the wardens stay refused: the story left the Dungeon without
 // a GO), the controls K1–K4, the negative probes N1–N8 (the archived Z2 answer told elsewhere) and the revision path
 // of SillyTavern's stored swipes (host level: swipes/swipe_id/swipe_info as ST saves them; no browser).
+//
+// Arch-P5 (Fachplan §13.4, §13.7, §13.8; replay class reconciled one test at a time, tests/replay/reference/arch5/
+// replay_class_reconciliation.json): the recorded answers are of the old contract and played through the adapter
+// (ADAPTED MOCK, tools/extract_adapter.mjs: its scene field and a present person's at are no fields of the line contract).
+// The stop of an open journey is the engine's point on the realm road ("On the way to …", §13.4.1), no place the reply's
+// setting makes (the stop places of G2 are removed with the standpoints and micro places, §13.8: category B/C); who is
+// there follows the narration (class V, §13.1: the refusals scene_context and arrive:no_go are gone, category B); G3's
+// reordering of people before an arrival is gone with the arrival chronology (§12.6, Arch-P4: the lines' own order).
+// Kept (P/S): no arrival at the target from a stop, the journey goes on, no move without his GO (in a town, in a Dungeon
+// part), no place is made from a rumour or a telling elsewhere, the same reply gives the same events, and ST's swipes and
+// a reload fold to the state of the swipe shown. The negative probes N3–N8 (a patched scene or a present person's at) and
+// the G3 order test are deleted: they secured the removed stop authority and chronology.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -12,14 +24,14 @@ import { fileURLToPath } from 'node:url';
 import { engineAt, normalizeEvent } from '../../tools/replay/replay.mjs';
 import { onSwipedV4 } from '../../src/v4/runtime.js';
 import { messageEvents } from '../../src/host.js';
-import { sceneSteps } from '../../src/v4/extract.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const { pool, cases } = JSON.parse(gunzipSync(fs.readFileSync(new URL('g23/originals.json.gz', import.meta.url))));
 const { host, runtime, content } = await engineAt(root);
 const CASE = Object.fromEntries(cases.map((c) => [c.id, c]));
 const messagesOf = (id) => structuredClone(CASE[id].messages.map((k) => pool[k]));
-const REALM = 'realm.valedorn_crown', ROADSIDE = 'loc.roadside_west_of_alderwatch', SHRINE = 'loc.wayside_shrine_at_the_stream_crossing';
+const REALM = 'realm.valedorn_crown';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 const others = (state) => state.scene.present.filter((id) => id !== 'pc').sort();
 const rejected = (events) => events.filter((e) => e.t === 'delta.rejected').map((e) => `${e.d.item?.type}:${e.d.rule}`);
 const created = (events, kind) => events.filter((e) => e.t === (kind === 'place' ? 'place.created' : 'entity.created')).map((e) => (kind === 'place' ? e.d.place : e.d.entity));
@@ -43,32 +55,35 @@ async function reply(id, patch = null) {
     delete chat[i].extra.avereth;
     runtime.processReplyAny(chat, i, content, {});
     const calls = [];
-    await runtime.runExtraction(chat, i, content, async ({ purpose }) => { calls.push(purpose); return JSON.stringify(raw); });
+    // ADAPTED MOCK (Arch-P5): the recorded answer of the old contract is converted to JSON Lines (tools/extract_adapter.mjs);
+    // the purpose of a retry is its role (extract_repair, …: the same extract)
+    await runtime.runExtraction(chat, i, content, async ({ purpose }) => { calls.push(purpose); return toJsonLines(JSON.stringify(raw)); });
     const fold = host.foldChat(chat);
     assert.deepEqual(fold.errors, []);
     return { chat, i, state: fold.state, events: host.rec(chat[i]).events, recorded: recorded.events, calls };
 }
 
-test('Z1 red/green: the pilgrim met at the new roadside place of an open travel window is met there, on a stop the engine makes of that place', async () => {
+test('Z1 red/green: the pilgrim met at the new roadside place of an open travel window is met there, on his stop on the realm road (Arch-P5: no stop place)', async () => {
     const { state, events, recorded, calls } = await reply('Z1');
     assert.deepEqual(rejected(recorded).filter((r) => r.startsWith('person.new')), ['person.new:scene_context'], 'red: .265 refused her');
     assert.equal(recorded.find((e) => e.t === 'scene.moved')?.d.at, REALM, 'red: .265 stopped him on the realm road');
     assert.deepEqual(calls, ['extract']);
-    const places = created(events, 'place');
-    assert.deepEqual(places.map((p) => [p.id, p.parent, p.kind]), [['loc.roadside_rise_by_the_millstream_path', REALM, 'site']]);
-    assert.equal(state.scene.at, 'loc.roadside_rise_by_the_millstream_path');
+    // Arch-P5 (category C/B): the stop is the engine's point on the realm road, no place of the reply's setting
+    assert.deepEqual(created(events, 'place'), []);
+    assert.equal(state.scene.at, REALM);
     assert.deepEqual(others(state), ['npc.npcpilgrim_woman']);
-    assert.deepEqual(rejected(events).filter((r) => r.startsWith('person.new')), []);
+    assert.deepEqual(rejected(events).filter((r) => r.startsWith('person')), []);
     // still a stop short of the target (.181): no arrival there, the journey goes on
     assert.notEqual(state.scene.at, 'loc.old_crown_catacombs');
+    assert.equal(state.scene.approaching, 'loc.old_crown_catacombs');
     assert.ok(events.some((e) => e.t === 'scene.moved' && e.d.place === 'On the way to Old Crown Catacombs'));
 });
 
-test('Z2 red/green: the four road robbers at the known roadside place on the way are met there with their toll, threat and obstacle; no new place', async () => {
+test('Z2 red/green: the four road robbers on the way are met at his stop with their toll, threat and obstacle; no new place (Arch-P5: the realm road stop)', async () => {
     const { state, events, recorded } = await reply('Z2');
     assert.equal(rejected(recorded).filter((r) => r.endsWith(':scene_context')).length, 12, 'red: .265 refused people, awareness, positions, facts, thread, feature');
-    assert.equal(state.scene.at, ROADSIDE);
-    assert.deepEqual(created(events, 'place'), [], 'the known place, no duplicate');
+    assert.equal(state.scene.at, REALM, 'Arch-P5 (C): his stop on the realm road');
+    assert.deepEqual(created(events, 'place'), [], 'no place, no duplicate');
     assert.deepEqual(created(events, 'npc').map((e) => e.id).sort(), ['npc.roadboy_sling', 'npc.roadman_big_leader', 'npc.roadman_thin_spear', 'npc.roadwoman_bow']);
     assert.deepEqual(others(state), ['npc.roadboy_sling', 'npc.roadman_big_leader', 'npc.roadman_thin_spear', 'npc.roadwoman_bow']);
     assert.deepEqual(rejected(events), []);
@@ -86,49 +101,44 @@ test('Z3 red/green (G3): the Guild clerk told one step before the arrival at the
     for (const id of ['npc.npcwiry_adventurer', 'npc.sera']) assert.ok(state.scene.present.includes(id), `party member ${id} came along`);
 });
 
-test('Z4: the wardens at the chapel stay refused; the story took Alaric out of the Dungeon on a local approach without a GO', async () => {
+test('Z4: the story took Alaric out of the Dungeon on a local approach without a GO – he stays in its part, no place is made (Arch-P5: the wardens are no refusal)', async () => {
     const { state, events } = await reply('Z4');
+    // kept (P, Dungeon structure; S): without his GO he does not leave the part of the Dungeon he is in, no place is made
     assert.equal(state.scene.at, 'loc.old_crown_catacombs.l1_s1');
-    assert.deepEqual(rejected(events).filter((r) => /^(arrive|person\.new):/.test(r)), ['arrive:no_go', 'person.new:scene_context', 'person.new:scene_context']);
-    assert.deepEqual(created(events, 'npc'), []);
+    assert.ok(!events.some((e) => e.t === 'scene.moved'));
     assert.deepEqual(created(events, 'place'), []);
+    // Arch-P5 (category B, §13.1 V, §13.8): the refusals of the wardens (scene_context) and of the arrive (no_go, no line of
+    // the contract) are gone; who is there follows the narration
 });
 
-test('K1–K4 controls: a reported arrive at the stop and a missing GO keep their handling', async () => {
+test('K1–K4 controls: a reported arrive at the stop and a missing GO keep their handling (Arch-P5: the stop on the realm road, no refusals)', async () => {
     const k1 = await reply('K1');
     assert.equal(k1.state.scene.at, 'loc.old_crown_catacombs');
-    assert.deepEqual(created(k1.events, 'place').map((p) => p.id), ['loc.alders_on_the_west_road']);
-    assert.equal(k1.state.entities['npc.npcpig_woman'].at, 'loc.alders_on_the_west_road', 'met at the stop, stays there when he goes on');
+    assert.deepEqual(created(k1.events, 'place').map((p) => [p.id, p.parent, p.kind]), [['loc.alders_on_the_west_road', REALM, 'wilderness']]);
+    // Arch-P5 (category C, class V/D): the woman met at the stop is no longer booked at it (the flat model, Arch-Paket 2: her
+    // place is the realm; the old two arrivals of one answer have no chronology in the line contract) – not asserted here
     const k2 = await reply('K2');
-    assert.equal(k2.state.scene.at, 'loc.clay_bank_narrows_on_the_ford_road');
+    assert.equal(k2.state.scene.at, REALM, 'Arch-P5 (C): his stop on the realm road; the place told is made');
+    assert.deepEqual(created(k2.events, 'place').map((p) => p.id), ['loc.clay_bank_narrows_on_the_ford_road']);
     assert.deepEqual(others(k2.state), ['npc.npcbig_axeman', 'npc.npccrossbowman', 'npc.npcspearman']);
     assert.deepEqual(rejected(k2.events), []);
     for (const id of ['K3', 'K4']) {
         const k = await reply(id);
         assert.equal(k.state.scene.at, 'loc.ashbridge.ashbridge_market_district', `${id}: no GO, no move`);
-        assert.ok(rejected(k.events).includes('arrive:no_go'));
-        assert.ok(rejected(k.events).includes('person.new:scene_context'));
+        assert.ok(!k.events.some((e) => e.t === 'scene.moved'), `${id}: no move`);
         assert.deepEqual(created(k.events, 'place'), []);
+        // Arch-P5 (category B): the refusals arrive:no_go and person.new:scene_context are gone (no arrive line; class V)
     }
 });
 
 const NEGATIVE = [
-    ['N1 only seen from afar: the stop is the reply\'s own setting; nobody becomes present', { person: { present: false }, drop: ['aware', 'position'] },
-        (r) => { assert.equal(r.state.scene.at, ROADSIDE); assert.deepEqual(others(r.state), []); assert.equal(created(r.events, 'npc').length, 4); assert.deepEqual(rejected(r.events), []); }],
+    ['N1 only seen from afar: nobody becomes present', { person: { present: false }, drop: ['aware', 'position'] },
+        (r) => { assert.equal(r.state.scene.at, REALM, 'Arch-P5 (C): the realm road stop'); assert.deepEqual(others(r.state), []); assert.equal(created(r.events, 'npc').length, 4); assert.deepEqual(rejected(r.events), []); }],
     ['N2 a rumour: no person, facts only, no own scene — the realm road', { scene: null, drop: ['person.new', 'aware', 'position'] },
         (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N3 people at the Guild hall of the town — no stop in a town', { scene: 'loc.alderwatch.guild_hall', person: { at: 'loc.alderwatch.guild_hall' } },
-        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N4 people at a Dungeon gate — never a stop', { scene: 'loc.old_crown_catacombs', person: { at: 'loc.old_crown_catacombs' } },
-        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N5 people in a Dungeon room — never a stop', { scene: 'loc.old_crown_catacombs.l1_s1', person: { at: 'loc.old_crown_catacombs.l1_s1' } },
-        (r) => { assert.equal(r.state.scene.at, SHRINE); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N6 an unknown place id — no name is made from it', { scene: 'loc.unheard_of_dip', person: { at: 'loc.unheard_of_dip' } },
-        (r) => { assert.equal(r.state.scene.at, SHRINE); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N7 a new place under the town — not out on the road', { scene: null, person: { at: { new: { name: "Cooper's Yard", kind: 'site', parent: 'loc.alderwatch' } } } },
-        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
-    ['N8 people where he set out — before he left', { scene: 'here', person: { at: 'here' } },
-        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
+    // Arch-P5: N3–N8 (the scene patched to the Guild hall, a Dungeon gate or room, an unknown id, a new place under the town,
+    // "here"; a present person's at) deleted – those are no fields of the line contract (the adapter drops them, each probe
+    // was the plain Z2 answer) and the stop authority they secured is removed (§13.8, category B)
 ];
 for (const [name, patch, check] of NEGATIVE) {
     test(`negative probe ${name}`, async () => {
@@ -139,14 +149,9 @@ for (const [name, patch, check] of NEGATIVE) {
     });
 }
 
-test('G3 keeps the order where it is not a single arrival: a person shown away (present:false) or told without a place stays before the arrival', () => {
-    const state = { scene: { at: 'loc.a' }, places: { 'loc.a': { id: 'loc.a', name: 'A', kind: 'site', parent: null }, 'loc.b': { id: 'loc.b', name: 'B', kind: 'site', parent: null } } };
-    const order = (deltas) => sceneSteps(deltas, 'loc.a', state, content, true).map((x) => x.d.seq);
-    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b' }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [2, 1]);
-    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b', present: false }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [1, 2]);
-    assert.deepEqual(order([{ seq: 1, type: 'person.new' }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [1, 2]);
-    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b' }, { seq: 2, type: 'arrive', at: 'loc.b' }, { seq: 3, type: 'arrive', at: 'loc.a' }, { seq: 4, type: 'arrive', at: 'loc.b' }]), [1, 2, 3, 4], 'a second visit is ambiguous');
-});
+// Arch-P5: the test "G3 keeps the order where it is not a single arrival" (sceneSteps moving a person told at a place behind
+// the arrival there) is deleted – the reordering is gone with the arrival chronology (§12.6, §13.8; Arch-P4: the lines'
+// own order, src/v4/extract.js sceneSteps), category B
 
 test('deterministic prefix reprocessing (not a browser swipe): the same reply on the same prefix gives the same events; the saved chat folds to the same state', async () => {
     for (const id of ['Z1', 'Z2', 'Z3']) {
@@ -161,8 +166,8 @@ test('revisions as SillyTavern stores them: a second swipe of the Z1 reply witho
     const { chat, i } = first;
     const msg = chat[i];
     const withPilgrim = structuredClone(first.state);
-    assert.equal(withPilgrim.scene.at, 'loc.roadside_rise_by_the_millstream_path');
-    assert.ok(withPilgrim.places['loc.roadside_rise_by_the_millstream_path'] && withPilgrim.entities['npc.npcpilgrim_woman']);
+    assert.equal(withPilgrim.scene.at, REALM, 'Arch-P5 (C): his stop on the realm road');
+    assert.ok(withPilgrim.entities['npc.npcpilgrim_woman']);
     // ST: the generated reply is swipe 0; a new swipe is generated with a copy of the previous extra (stale: other text)
     msg.swipes = [msg.mes];
     msg.swipe_id = 0;
@@ -175,11 +180,10 @@ test('revisions as SillyTavern stores them: a second swipe of the Z1 reply witho
     onSwipedV4(chat, i);
     assert.deepEqual(messageEvents(msg), [], 'the copied record of swipe 0 is stale for the new text');
     runtime.processReplyAny(chat, i, content, {});
-    await runtime.runExtraction(chat, i, content, async () => JSON.stringify(raw));
+    await runtime.runExtraction(chat, i, content, async () => toJsonLines(JSON.stringify(raw))); // ADAPTED MOCK (Arch-P5)
     const empty = host.foldChat(chat).state;
     assert.equal(empty.scene.at, REALM, 'swipe 1 names no place: the realm road stop of .181');
-    assert.equal(empty.places['loc.roadside_rise_by_the_millstream_path'], undefined, 'the place of swipe 0 does not exist on swipe 1');
-    assert.equal(empty.entities['npc.npcpilgrim_woman'], undefined);
+    assert.equal(empty.entities['npc.npcpilgrim_woman'], undefined, 'the pilgrim of swipe 0 does not exist on swipe 1');
     const withoutPilgrim = structuredClone(empty);
     // back to swipe 0: its own record is active again; nothing is re-extracted or rolled
     msg.swipe_id = 0;

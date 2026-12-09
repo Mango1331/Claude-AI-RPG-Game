@@ -212,7 +212,10 @@ test('an omitted voluntary receipt closes as false without repair or loss of an 
     const ok=parse(report);
     assert.ok(ok.valid && ok.complete);
     assert.deepEqual(ok.value.expected['1'],{taken:false});
-    assert.equal(ok.value.deltas.length,turn.report.deltas.length);
+    // Arch-P5 (ADAPTED MOCK): the GO's arrived false beside the arrive at the new hollow on the ridge road is the old form of a
+    // halt – the adapter writes it as a halt line of its own (tools/extract_adapter.mjs); every recorded line is still there
+    assert.equal(ok.value.deltas.filter(d=>d.type!=='halt').length,turn.report.deltas.length);
+    assert.equal(ok.value.deltas.filter(d=>d.type==='halt').length,1);
     const applied=replyTurnV4(p.state,content,ok.value,{msg:42,prose:turn.prose});
     assert.notEqual(applied.state.scene.at,p.state.scene.at);
     assert.deepEqual(applied.state.objects[satchel].holder,{entity:wren});

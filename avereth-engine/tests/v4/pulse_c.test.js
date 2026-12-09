@@ -238,13 +238,17 @@ test('PULSE C4 (§14.2): wait 5 + GO and rest 20 + take: danger at the pause\'s 
     }
 });
 
-test('PULSE C4: GO before a rest keeps "arrival pending" (no pause claim); an unbooked rest (no duration) claims nothing', async () => {
+test('PULSE C4: GO before a rest – the leg claims the one window (no pause claim); an unbooked rest (no duration) claims nothing', async () => {
     const s = await wild();
     // .278 B1 (1A): the leg claims the window first; a danger on it halts the journey and the rest is refused as a later
-    // step of a halt ('road halted'); a passing event leaves the rest waiting for the arrival as before
+    // step of a halt ('road halted'); a passing event leaves the rest to run after the arrival
+    // Arch-P5 (§13.4.2, §13.8, category B: the "arrival pending" refusal secured the removed arrival chronology): the rest at
+    // the end of his way to the known town books the arrival first, then the rest there – no second draw, no pause claim
     await withForce({ open: true, kind: 'meeting' }, () => {
         const t = turn(s, [GO(TOWN, 'I go to Alderwatch'), ACT('rest', 60, 'and rest there')]);
-        assert.deepEqual(statuses(t).slice(1), ['refused:arrival pending']);
+        assert.deepEqual(statuses(t).slice(1), ['resolved']);
+        assert.equal(t.s.scene.at, TOWN);
+        assert.equal(rolled(t.events).length, 1);
         assert.equal(t.pulse.exposure, 'travel');
         assert.equal(t.pulse.passing, true);
         assert.equal(t.pulse.interrupt, undefined);

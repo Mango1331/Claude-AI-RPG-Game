@@ -70,7 +70,10 @@ test('explicit authorized 45-minute intermediate stop is booked, false end arriv
  assert.notEqual(r.state.scene.at,smith);assert.notEqual(r.state.scene.at,camp);
  // Arch-P3/4 (§13.4.4): 45 narrated minutes → the engine's travel time of the authorized way (60) replaces the narrated
  // way time; the reply's 45 minutes are credited against it, not added
- assert.equal(r.state.clock.minute-s.clock.minute,60);
+ // Arch-P5 (ADAPTED MOCK, §13.4.4 halt = pro rata): the arrived false beside the arrive at the new stop out on the road is
+ // the old form of a halt (tools/extract_adapter.mjs: the halt line); the halt books the told share of the way, 45 minutes
+ // (as before Arch-P3), not the whole way's 60
+ assert.equal(r.state.clock.minute-s.clock.minute,45);
  assert.equal(raw.expected['3'].arrived,false);
 });
 test('new explicit stop is not collapsed onto a reported end destination',()=>{

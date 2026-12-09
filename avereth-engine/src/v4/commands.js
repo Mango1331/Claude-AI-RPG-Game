@@ -472,6 +472,24 @@ function coupledStep(ctx, c) {
     }
     return null;
 }
+/** Arch-Paket 3 (§13.4.2): the arrival of a coupled way, booked before the story: the move, its travel time, the way booked. */
+function bookCoupledWay(s, content, ctx, go, emit) {
+    const from = s.scene.at;
+    const party = go.solo ? [] : [...new Set([...(go.followers || []), ...(go.with || [])])].filter((id) => present(s, id));
+    // Arch-P5 fix (GPT-P34-02/-03): the booked arrival is his (and his party's); whom his steps there need is not
+    // made present by where the record last saw them (entity.at) or where they belong: presence is the story's
+    // (PEOPLE OF, the reply's person lines). Each step there keeps its own checks; a hand-over to one not yet in
+    // sight waits for them (give: hand_over)
+    const floor = arrivalFloor(s, content, from, go.to);
+    for (const e of arrivalEvents(s, content, { to: go.to, party, from })) emit(e);
+    for (const e of travelTimeEvents(s, content, floor, ['pc', ...party])) emit(e);
+    ctx.auth.booked_min = (ctx.auth.booked_min || 0) + floor;
+    ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
+    // Arch-P5 fix: the way's own share of booked_min (world.js wayUsed: an activity's answered minutes stand beside it)
+    go.booked_min = floor;
+    go.booked = true;
+}
+const coupledLine = (s, go, name, seq, only = '') => `GOES — to ${name}: he arrives at ${placeName(s, go.to)} (booked), then the steps there follow (step ${seq}). Tell the way briefly; do not stop him before ${placeName(s, go.to)}.${only}`;
 /** Arch-P3/4 fix (§13.5): the one known person a step's {new: name} names by name (identity.js resolvePersonRef), or null. */
 function knownPersonNamed(s, v) {
     if (typeof v?.new !== 'string' || !v.new.trim()) return null;
@@ -1128,6 +1146,10 @@ const HANDLERS = {
             // Arch-Paket 3 (§13.4.3): a step within the place he is at (up to a thing, by the fire, up to his room) is no way of his:
             // nothing is booked for it but the time of what he does there, and he stays at the place he is at
             const stealth = c.manner?.kind === 'stealth' || !!c.sneak;
+            // Arch-P5 fix (category A, a regression of Arch-Paket 3; §13.1 P: Würfe): his sneaking step within the place is
+            // checked against the actual observers there (world.js: local stealth), as his local step was until Arch-Paket 3
+            // (auth.local with stealth); it is still no way of his – nothing else of it is booked
+            if (stealth && envx?.c && rulesetOf(s) >= 2) ctx.auth.sneak = { seq: c.seq, at: origin };
             return { status: 'resolved', reason: 'within the place', line: `MOVES — to ${focus.slice(0, 120)}, within ${placeName(s, origin)}: he stays at ${placeName(s, origin)}; no other place is reached by this step.${stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}` };
         }
         // §7.1 (review of E3, L10): a go to null whose sign binds nothing where this step sets out from (a later step of his
@@ -1440,23 +1462,16 @@ const HANDLERS = {
         // Arch-Paket 3 (§13.4.2): coupled travel – a way to a place he knows outside any Dungeon, with a step of his message at
         // its end that moves money, goods, a quest or the Guild (COUPLED_STEPS), arrives now: the steps there run at the place
         // with their own checks; nothing is left for the story to decide about the arrival (a later halt is a contradiction)
-        const dependent = envx?.c && rulesetOf(s) >= 2 && known && !sought && !section && !stopAt && !ctx.halt && go.to !== s.scene.at
+        const couplable = envx?.c && rulesetOf(s) >= 2 && known && !sought && !section && !stopAt && !ctx.halt && go.to !== s.scene.at
             && !dungeonOf(s, go.to) && !trueDungeonOf(s, go.to) && !go.enter && !go.after && !startsJourney && !go.journey && !go.intent && !go.guild_candidate
-            && !(go.guide && !following(s).some((m) => m.who === go.guide)) && ctx.auth.gos.every((g) => g === go || g.booked) ? coupledStep(ctx, c) : null;
+            && !(go.guide && !following(s).some((m) => m.who === go.guide));
+        // Arch-P5 fix (§13.4.2, §13.8): a later step of his that needs him at this place and is no COUPLED_STEP (a rest, a
+        // search there, a wait) books the arrival when it comes (commands step below, coupledWayFor)
+        if (couplable) go.couple = { seq: c.seq, name };
+        const dependent = couplable && ctx.auth.gos.every((g) => g === go || g.booked) ? coupledStep(ctx, c) : null;
         if (dependent) {
-            const from = s.scene.at;
-            const party = go.solo ? [] : [...new Set([...(go.followers || []), ...(go.with || [])])].filter((id) => present(s, id));
-            // Arch-P5 fix (GPT-P34-02/-03): the booked arrival is his (and his party's); whom his steps there need is not
-            // made present by where the record last saw them (entity.at) or where they belong: presence is the story's
-            // (PEOPLE OF, the reply's person lines). Each step there keeps its own checks; a hand-over to one not yet in
-            // sight waits for them (give: hand_over)
-            const floor = arrivalFloor(s, content, from, go.to);
-            for (const e of arrivalEvents(s, content, { to: go.to, party, from })) emit(e);
-            for (const e of travelTimeEvents(s, content, floor, ['pc', ...party])) emit(e);
-            ctx.auth.booked_min = (ctx.auth.booked_min || 0) + floor;
-            ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
-            go.booked = true;
-            return { status: 'authorized', line: `GOES — to ${name}: he arrives at ${placeName(s, go.to)} (booked), then the steps there follow (step ${dependent.seq}). Tell the way briefly; do not stop him before ${placeName(s, go.to)}.${only}` };
+            bookCoupledWay(s, content, ctx, go, emit);
+            return { status: 'authorized', line: coupledLine(s, go, name, dependent.seq, only) };
         }
         if (sought) return { status: 'authorized', line: `GOES — on to find a way to ${sought}: he knows of it, not of a way there; he gets there only by a way the story shows him find (a stair, a door, a passage), never straight.${pace}${only}` };
         if (plan && go.relation === 'exit') return { status: 'authorized', line: `GOES — out into ${name}: show where he actually gets – out of where he is, into ${name} or a place of it out in the open; he goes into no other building in this reply.${pace}${only}` };
@@ -1556,7 +1571,19 @@ const HANDLERS = {
         }
         // Patch 6: the same search at the same place, nothing changed there and nothing new in his hands: no second roll
         // and nothing more to find (src/v4/features.js); another focus or method is a new search
-        const before = envx?.c && envx.dice && c.kind === 'search' ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
+        // Arch-P5 fix (category A, a regression of Arch-Paket 3; Fachplan §12.6 "keine Vorabbuchung", §13.1 P): after a way of
+        // this message to a place not known yet (go.nearby, §13.4.3: the story's place line puts him there) his search is rolled
+        // now and told there, but it is no search of the place he leaves – nothing hidden there is found by it, no search of
+        // that place is remembered, and an earlier search there does not answer for it (r286_continuity D2 protections: "go to
+        // the old tannery and search the gatehouse wall there" found the Guild hall's hidden stone, arrival or not). A hunt
+        // (pulse.js huntSearch) stays his search of the place, and so does every search out in an area or the land and in a
+        // Dungeon (§12.6: a move within an area is nothing – the walkway's end, the far bank are the area he is in), after a
+        // way to a part of the place he is in (go.within), after a way to a known place (ctx.searchAt) and without a way: only
+        // in a settlement is a place not known yet another place than the one he stands in (a street, a shop, a hall)
+        const awayFrom = !!envx?.c && c.kind === 'search' && !ctx.searchAt && !!settlementOf(s, s.scene.at) && !dungeonOf(s, s.scene.at)
+            && ctx.auth.gos.some((g) => g.nearby && !g.booked && !g.within && (g.seq ?? 0) < (c.seq ?? 0))
+            && !huntSearch(s, content, s.scene.at, String(c.what || c.quote || 'the area'));
+        const before = envx?.c && envx.dice && c.kind === 'search' && !awayFrom ? searchedBefore(s, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area')) : null;
         // .287 (GPT-U26-06): a hunt goes on – the same search for living beings, some time later (pulse.js searchGoesOn)
         const huntOn = !!before && searchGoesOn(s, content, before, ctx.searchAt || s.scene.at, String(c.what || c.quote || 'the area'));
         // K1 (GPT-K-02, ported in Arch-Paket 3): his successful search of the turn just before, whose reply the world never
@@ -1683,16 +1710,16 @@ const HANDLERS = {
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
             const besides = envx.c && huntSearch(s, content, place, focus) ? besidesSought(s, content, focus, place) : null;
             // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
-            const pick = envx.c && check.success && !huntOn ? searchFinds(s, place, focus, { only: besides }) : null;
+            const pick = envx.c && check.success && !huntOn && !awayFrom ? searchFinds(s, place, focus, { only: besides }) : null;
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first (a hunt: only that one)
-            const way0 = envx.c && check.success && !huntOn ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
+            const way0 = envx.c && check.success && !huntOn && !awayFrom ? hiddenWayFinds(s, place, besides || keyOf(focus)) : null;
             const hiddenWay = way0 && (!besides || way0.named) ? way0 : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
             // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
             // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
             // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
             // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
-            const things = envx.c && check.success && !huntOn ? searchAnchors(s, place) : [];
+            const things = envx.c && check.success && !huntOn && !awayFrom ? searchAnchors(s, place) : [];
             const named = (x) => keyOf(x).some((w) => (besides || keyOf(focus)).includes(w));
             const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
                 ? things.find((x) => named(x.name)) : !besides && !pick && !hiddenWay ? things[0] || null : null;
@@ -1718,7 +1745,7 @@ const HANDLERS = {
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
                 claimed: check.success, by: 'engine', seq: c.seq, ...(resumed ? { resumed: resumed.seq } : {}),
                 ...(quarry ? { quarry, ...(resultHere ? { result: resultHere } : {}) } : {}),
-                ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
+                ...(envx.c ? { search: !awayFrom, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
             out({ t: 'check.recorded', d: record });
             ctx.searchChecks.push(record);
@@ -2901,7 +2928,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const searchThere = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && c.kind === 'search' && !tradeSearch && gos.length > 0
             && gos.every((g) => !g.journey && !g.intent && typeof g.to === 'string' && nearby(g.to))
             && typeof lastTo === 'string' && !dungeonOf(s, lastTo) && !trueDungeonOf(s, lastTo) && !['settlement', 'region', 'realm'].includes(s.places[lastTo]?.kind);
-        const afterTravel = envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere
+        let afterTravel = envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && gos.every(outInto));
         ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
@@ -2910,6 +2937,19 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const cutShort = (ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt)
             || (ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt);
         const roadHalted = cutShort && ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt;
+        // Arch-P5 fix (category A, a remnant of the arrival chronology, §13.4.2, §13.8): his step at the end of his open ways
+        // to known places (each in its order) – a rest or sleep there, a search or hunt in the area he goes to, a wait, a use – needs him there:
+        // that way arrives now, as a coupled way does (bookCoupledWay), and the step runs at the place with its own checks. Until
+        // now it was refused as "arrival pending" and booked nothing he chose (b17-mage#109: camp at the eel-fisher's hut and
+        // sleep until morning; b17-mage#25: to the reed banks and search for fen adders). A way to a place not known yet, a
+        // journey, a goal, a guide or a Dungeon, and a way PULSE or a trap stopped, still leave it waiting
+        if (afterTravel && !invitation && !cutShort && ctx.halt == null && gos.every((g) => g.couple && (g.couple.seq ?? 0) < (c.seq ?? 0))) {
+            for (const go of gos) {
+                bookCoupledWay(s, content, ctx, go, emit);
+                if (lines.has(go.couple.seq)) lines.set(go.couple.seq, coupledLine(s, go, go.couple.name, c.seq));
+            }
+            afterTravel = false;
+        }
         // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
         // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause; .281 (ENT-349): so
         // is the section of a Dungeon's encounter that ended his walk short of where he went (ctx.halt.by 'encounter')

@@ -9,6 +9,7 @@ import {engineAt, goldEngine} from './replay.mjs';
 import {recording} from '../gold/convert.mjs';
 import {statusOf} from '../../src/knowledge.js';
 import {actionPrefix} from '../../src/action_input.js';
+import {toJsonLines} from '../extract_adapter.mjs';
 
 const [archive, output] = process.argv.slice(2);
 const {host, runtime, content} = await engineAt(fileURLToPath(new URL('../../',import.meta.url)));
@@ -47,8 +48,8 @@ function adapted(i, raw, at) {
         return {commands:[{...go, to:{scene:i === 35 ? 'the other voices' : 'the goblins'}}]};
     }
     if (i === 36 || i === 38) {
-        const standpoint = i === 36 ? "worked his way along the hill's flank toward the burnt doorway and the voices above it" :
-            "Alaric crossed the last stretch in a crouch, from slab shadow to the blackened jamb of the doorway";
+        // Arch-P5 (category B): the answer's standpoint ({1: {standpoint}}) is removed – a step within the place he is in is no
+        // way and its told standpoint no place (§13.3.3); the observations stay (ADAPTED MOCK: played as JSON Lines below)
         const observations = raw.deltas.filter(d => d.type === 'thread' && (i === 36 || !d.id));
         if (i === 38) {
             observations[0].text = 'Alaric overheard two goblins speaking of a rusted chain, Tolmag and new arrivals. The captive itself was out of sight.';
@@ -58,7 +59,7 @@ function adapted(i, raw, at) {
         if (i === 38) observations.push({type:'creature.new',ref:'lookouts',species:'goblin',anchor:'goblin',count:2,
             present:true,band:'SHORT',population:'independent',life_stage:'adult',
             across:'on a flattened crate, sat the two goblins',desc:['a crooked knife stuck in its belt','a stone maul between its feet']});
-        return {scene:at, expected:{1:{standpoint}}, deltas:observations.map((d,n) => anchored({...d, seq:n+1},at))};
+        return {scene:at, expected:{}, deltas:observations.map((d,n) => anchored({...d, seq:n+1},at))};
     }
     return raw;
 }
@@ -76,14 +77,18 @@ for (let i = 1; i < chat.length; i++) {
     if (current.extra.avereth_action_input) current.extra.avereth_action_input.base_revision = actionPrefix(prefix,i);
     const at = host.foldChat(prefix.slice(0,-1)).state.scene.at;
     const queue = structuredClone(answers[i] || []).filter((a) => !/^board/.test(a.purpose));
+    // ADAPTED MOCK (Arch-P5): an extractor answer of the old envelope is played as JSON Lines (../extract_adapter.mjs), and
+    // the one emergency retry answers in the place of a recorded repair (§13.7.4); the recording stays unchanged
+    const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
+    const lines = (p, text) => role(p) === 'extract' ? toJsonLines(text) : text;
     const llm = async ({purpose}) => {
         const entry = /^board/.test(purpose) && boards.length ? boards.shift() : queue.shift();
         if (/^board/.test(purpose)) boardAt[i] = (boardAt[i] || 0) + 1;
-        assert.equal(entry?.purpose, purpose, 'unexpected mock call at M'+i);
+        assert.equal(role(entry?.purpose), role(purpose), 'unexpected mock call at M'+i);
         counts[purpose] = (counts[purpose] || 0) + 1;
-        if (![15,20,22,35,36,37,38].includes(i)) return entry.content;
+        if (![15,20,22,35,36,37,38].includes(i)) return lines(purpose, entry.content);
         const raw = JSON.parse(entry.content);
-        return JSON.stringify(adapted(i,raw,at));
+        return lines(purpose, JSON.stringify(adapted(i,raw,at)));
     };
     if (current.is_user) {
         if (current.is_system && rec.command) current.is_system = false;
@@ -99,8 +104,10 @@ for (let i = 1; i < chat.length; i++) {
     if (i === 28) assert(events(i).some(e=>e.t === 'entity.created' && e.d.entity?.kind === 'creature') || host.foldChat(prefix).state.scene.present.some(id=>id.includes('goblin')));
     if ([36,38].includes(i)) {
         const next = host.foldChat(prefix).state;
-        assert(next.scene.at.includes('east_fold'),next.scene.at);
-        assert(next.scene.focus,'no local standpoint M'+i+': '+JSON.stringify(events(i)));
+        // Arch-P5 (category C): M28's report (arrived false beside the arrive at the new east fold) is the halt line now: a halt
+        // leaves him on the realm road, the east fold told there (was: at the east fold)
+        assert.equal(next.scene.at,'realm.duskreach',next.scene.at);
+        // Arch-P5 (category B): the local standpoint (scene.focus) of M36/M38 – standpoints removed (§13.3.3)
         assert(events(i).some(e=>e.t === 'thread.set'));
         assert(!next.encounter);
         const visible = next.scene.present.filter(id=>next.entities[id]?.sight_at);
@@ -117,7 +124,9 @@ async function branch(prefix, text, commands, prose, extract) {
     const run = structuredClone(prefix);
     const respond = (role, value) => async req => {
         assert.equal(req.purpose,role);
-        return JSON.stringify(value);
+        // ADAPTED MOCK – Arch-P5 (category D): an extractor answer of the old envelope is played as JSON Lines
+        // (../extract_adapter.mjs toJsonLines); the planner's answer stays as it is
+        return role === 'extract' ? toJsonLines(JSON.stringify(value)) : JSON.stringify(value);
     };
     run.push({is_user:true,mes:text,extra:{}});
     const step = await runtime.prepareGenerationAsync(run,content,{settings:{budget:1400,rulesBudget:800,recentTurns:4,engineLore:false},llm:respond('plan',{commands})});
@@ -143,23 +152,35 @@ assert.equal(current.threads['thread.t9.2'].status,'open');
 const outside = current.scene.at;
 const dungeon = 'loc.mossback_warrens';
 const go = (to,quote,other={}) => [{seq:1,type:'go',to,quote,...other}];
-const listen = await branch(chat,'I stay here and listen.',[],'Another laugh echoes from below.',
+// Arch-P5 (category B): listening kept his standpoint (scene.focus) – standpoints removed (§13.3.3); the turn still runs
+await branch(chat,'I stay here and listen.',[],'Another laugh echoes from below.',
     {scene:'here',expected:{},deltas:[]});
-assert.equal(listen.next.scene.focus,state().scene.focus);
 const withdraw = 'I back away to the slab.';
 const movement = 'Alaric steps back into the shadow of the slab.';
-const away = await branch(chat,withdraw,go({scene:'the slab'},withdraw),movement,
-    {scene:'here',expected:{1:{standpoint:movement}},deltas:[]});
-assert.equal(away.next.scene.focus,movement);
+// ADAPTED MOCK – Arch-P5 (category D): the old answer told only the removed standpoint ({1: {standpoint}}), which converted
+// became an answer to a step the planner did not ask (a step within the place he is in is no way): refused as schema with the
+// emergency retry; in JSON Lines the report of such a reply is the explicit nothing (§13.7.1)
+const away = await branch(chat,withdraw,go({scene:'the slab'},withdraw),movement,{type:'nothing'});
+// Arch-P5 (category B): his backing away to the slab set the told standpoint (scene.focus) – micro places and standpoints removed
 const enter = 'I step inside the passage.';
 const entry = 'Alaric steps through the doorway and enters the first tunnel of the Mossback Warrens.';
 const room = {new:{name:'First tunnel',kind:'interior',parent:dungeon}};
+// Arch-P5 (category C): M28's report is the halt now (above): he stopped out on the realm road, and the Warrens' doorstep the
+// recording had him at (the east fold below the hill) is known by that report, not reached (§13.4.1). The Dungeon branches
+// below start at the Warrens as the recording's did: first his own way there (a known place: the default arrival at its gate),
+// then the steps of the branch – from the gate his step inside is his entry (Dungeon access unchanged)
+const toGate = async (prefix) => {
+    const walk = 'I walk up to the mouth of the Mossback Warrens.';
+    const at = await branch(prefix,walk,go(dungeon,walk),'Alaric walks up to the mouth of the Mossback Warrens.',{type:'nothing'});
+    assert.equal(at.next.scene.at,dungeon,'at the gate');
+    return at.run;
+};
 // Repeat the approach and entry with neutral spatial descriptions. Neither the
 // previous focus nor X's fresh standpoint contains an entrance keyword.
 for (const explicitRef of [false,true]) {
-    const prefix=structuredClone(chat.slice(0,37));
-    const focus=host.rec(prefix[36]).events.find(e=>e.t==='scene.focus');
-    focus.d.text='in the shadow of the slab';
+    const prefix=await toGate(structuredClone(chat.slice(0,37)));
+    // Arch-P5 (category B): the prefix's standpoint (its scene.focus event rewritten to 'in the shadow of the slab') – M36 sets no
+    // standpoint any more (§13.3.3)
     const slot=current.dungeons[dungeon].run.floors[1].slots[0];
     const standpoint='Alaric crouched beside the blackened stone';
     const across='Two goblins sat at a crate beyond the stone';
@@ -167,15 +188,23 @@ for (const explicitRef of [false,true]) {
         count:2,desc:['a crooked knife','a stone maul'],present:true,band:'SHORT',population:'independent',across,life_stage:'adult'};
     const step=await branch(prefix,original[37].mes,adapted(37,JSON.parse(answers[37][0].content)).commands,
         standpoint+'. '+across+', one holding a crooked knife and one holding a stone maul.',
-        {expected:{1:{standpoint}},deltas:[sight]});
+        // Arch-P5 (category B): the approach answered with its standpoint ({1: {standpoint}}) – removed; the sight stays
+        {expected:{},deltas:[sight]});
     const seen=step.next.dungeons[dungeon].run.floors[1].slots[0].entities;
-    assert.equal(seen.length,2,'wordless threshold: '+sight.ref);
+    // Arch-P5 (category C): from its gate (the premise above) a sighting across the threshold that names no identifiable individual
+    // of the entrance encounter is refused (dungeon_sight, Arch-Pakete 3/4) – no creature is booked outside (was: the two seen bound
+    // to the slot from the east fold); the P content stays: entering books the entrance encounter once, its individuals are the
+    // slot's own and nobody is made twice
+    assert.equal(seen.length,0,'wordless threshold: '+sight.ref);
+    assert(step.events.some(e=>e.t==='delta.rejected' && e.d.rule==='dungeon_sight'));
     const inside=await branch(step.run,enter,go(dungeon,enter),entry,{scene:room,expected:{1:{arrived:true}},deltas:[
         {seq:1,type:'arrive',at:room,evidence:entry,with:null}]});
-    assert.deepEqual(inside.next.scene.present.filter(id=>id!=='pc').sort(),[...seen].sort());
-    assert.equal(inside.events.filter(e=>e.t==='entity.created' && e.d.entity.kind==='creature').length,0);
+    const slotNow=inside.next.dungeons[dungeon].run.floors[1].slots[0].entities;
+    assert.equal(slotNow.length,slot.count);
+    assert.deepEqual(inside.next.scene.present.filter(id=>id!=='pc').sort(),[...slotNow].sort());
+    assert.equal(inside.events.filter(e=>e.t==='entity.created' && e.d.entity.kind==='creature').length,slot.count);
 }
-const crossed = await branch(chat,enter,go(dungeon,enter),entry,{scene:room,expected:{1:{arrived:true,at:room,with:null,met:null}},deltas:[
+const crossed = await branch(await toGate(chat),enter,go(dungeon,enter),entry,{scene:room,expected:{1:{arrived:true,at:room,with:null,met:null}},deltas:[
     {seq:1,type:'arrive',at:room,evidence:entry,with:null}]});
 assert.notEqual(crossed.next.scene.at,outside,JSON.stringify(crossed.events));
 assert(!crossed.next.scene.focus && crossed.next.dungeons[dungeon]);
@@ -206,7 +235,8 @@ const attack = 'I cast Flame Lance at the goblin with the knife.';
 const visible = current.dungeons[dungeon].run.floors[1].slots[0].entities;
 assert.deepEqual(scouts.entities,visible);
 assert.match(current.entities[visible[0]].descriptors.join(' '),/crooked knife/);
-assert(!away.next.scene.present.includes(visible[0]));
+// Arch-P5 (category B): backing away to the slab (a micro place, §13.3.3) took him out of the lookouts' sight; a step within the
+// place he is in changes no presence now (presence follows the narration): the lookout seen across stays with him
 const targeted = await branch(chat,attack,[{seq:1,type:'use_skill',skill:'mage.flame_lance',target:visible[0],quote:attack}]);
 const strike = targeted.next.last.outcome.records.find(r=>r.target===visible[0]);
 assert(strike.strikes[0].hp_after < strike.strikes[0].hp_before && strike.cost.before > strike.cost.after);
@@ -231,8 +261,11 @@ assert(!host.foldChat(chat.slice(0,38)).state.entities[visible[0]]);
 assert.equal(targeted.next.scene.at,outside);
 const hide = 'I sneak up to the slab under the lookout.';
 const sneak = 'Alaric crouches behind the slab at the foot of the hill.';
+// ADAPTED MOCK – Arch-P5 (category D): the old answer told only the removed standpoint ({1: {standpoint}}), an answer to a step
+// the planner did not ask (a step within the place he is in): refused as schema with the emergency retry; in JSON Lines the
+// report of such a reply is the explicit nothing (§13.7.1)
 const close = await branch(chat.slice(0,29),hide,go({scene:'the slab'},hide,{manner:{kind:'stealth',scope:'action'}}),sneak,
-    {scene:'here',expected:{1:{standpoint:sneak}},deltas:[]});
+    {type:'nothing'});
 assert(close.events.some(e=>e.t==='check.recorded'),JSON.stringify(close.events));
 // A bad global attribution cannot invalidate separately grounded observations at the observer's real site.
 const mixed = await branch(chat,withdraw,go({scene:'the slab'},withdraw),movement+' A pale light shines out through the crack.',
@@ -296,9 +329,11 @@ const two = 'I walk to the slab and then approach the doorway.';
 const pair = await branch(chat,two,[...go({scene:'the slab'},'I walk to the slab'),
     {seq:2,type:'go',to:{scene:'the doorway'},quote:'then approach the doorway'}],
     entry.replace('steps through the doorway and enters the first tunnel of the Mossback Warrens','reaches the outside of the doorway'),
-    {scene:'here',expected:{2:{standpoint:'Alaric reaches the outside of the doorway'}},deltas:[]});
+    // ADAPTED MOCK – Arch-P5 (category D): the old answer told only the second approach's removed standpoint ({2: {standpoint}}),
+    // an answer to a step the planner did not ask: refused as schema with the emergency retry; in JSON Lines the explicit nothing
+    {type:'nothing'});
 assert.equal(pair.next.scene.at,outside);
-assert.equal(pair.next.scene.focus,'Alaric reaches the outside of the doorway');
+// Arch-P5 (category B): the second approach's standpoint (scene.focus) – local approaches and standpoints removed (§13.3.3)
 console.log('Reunion retrieves prior encounter and Wenna, unrelated stop has no private recall; two local approaches share one final standpoint.');
 
 const revised = JSON.parse(JSON.stringify(chat));
@@ -307,7 +342,9 @@ revised[38].mes = 'Alaric pauses in the shadow. He hears nothing more.';
 runtime.onEditedV4(revised,38,content);
 assert.equal(runtime.pendingExtraction(revised),38);
 assert.equal(host.foldChat(revised).state.scene.focus,host.foldChat(chat.slice(0,37)).state.scene.focus);
-await runtime.runExtraction(revised,38,content,async()=>JSON.stringify({scene:'here',expected:{1:{standpoint:null}},deltas:[]}));
+// ADAPTED MOCK – Arch-P5 (category D): the re-extraction's old answer ({1: {standpoint: null}}, no line of the current contract)
+// is the explicit nothing in JSON Lines (§13.7.1)
+await runtime.runExtraction(revised,38,content,async()=>JSON.stringify({type:'nothing'}));
 assert(!host.foldChat(revised).state.threads['thread.t16.1']);
 revised[38].mes = chat[38].mes;
 runtime.onEditedV4(revised,38,content);

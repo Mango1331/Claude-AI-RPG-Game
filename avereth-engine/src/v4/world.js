@@ -511,6 +511,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // from inside a place of it, not in a Dungeon) stopped him out there: a place of it the reply puts him in is where he
     // stopped (.181 P2-2); from inside a place, a place line he "enters" there is known, not his position (Arch-P4 snapping)
     let haltOpen = false;
+    // Arch-P5 fix (category A, §13.4.4: a halt is pro rata, nothing twice): the place line that puts him where such a halt
+    // stopped him (haltOpen) names the stop – the way up to it is the halt's share, booked with the halt; it books no second
+    // arrival time (until now a flat arrival time more: 15 + 7 + 15 for one walk of the town, movement_chain T11)
+    let haltPlaceTold = false;
     const haltedNow = () => (haltIndex !== null && !haltOpen) || events.some(isHalt);
     const latch = () => {
         const prev = step;
@@ -619,12 +623,26 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arch-P3/4 fix (§13.4.4; pre-P3 alreadyMeasured): whether a told way span of this reply already went against that
     // timing – only then is a further anonymous span no way time (the first is, credited first and capped)
     let wayTold = false;
+    // Arch-P5 fix (category A, §13.4.4 "zusätzlich gebucht wird nur ein ausdrücklich gesondertes Ereignis unterwegs"; §13.1 P:
+    // Zeit): the reply's first anonymous span is the way's – also while the engine has not timed the way yet (a way that waits
+    // for a sale here, a way on the land): a further anonymous span needs an activity or event of its own. Until now every
+    // anonymous span of such a turn was way time (b16-rogue-sale#80: the unbooked night's sleep added 105 travel minutes)
+    let anonWayTold = false;
+    // Arch-P5 fix (category A, §13.4.4 "Handlungszeit je Typ (unverändert)"; §13.1 P: Zeit): the travel time the engine books
+    // for his ways (here, and a coupled way at command time) is no time the reply told: an activity's answered minutes stand
+    // beside it. Since the default arrival is booked before the report (Arch-P3), its travel time had kept them out (!timeUsed:
+    // b19-warrior#310 lost the 150 minutes of field-dressing before his way back)
+    let wayUsed = (auth.gos || []).reduce((n, g) => n + (g.booked && Number.isInteger(g.booked_min) ? g.booked_min : 0), 0);
+    // Arch-P5 fix (category A, §13.4.4): the part of the minutes still to be credited (bookedLeft) that is the travel time of
+    // his ways – a span the answer gives to an activity is not credited against it (case 'time')
+    let wayLeft = wayUsed;
     function roadEvents(minutes, travellers) {
         const owner = step;
         step = {kind:'engine'};
         for (const e of travelTimeEvents(s, content, minutes, travellers)) emit(e);
         step = owner;
         timeUsed += minutes;
+        wayUsed += minutes;
     }
     function bookRoadTime(minutes, travellers) {
         roadMeasured = true;
@@ -635,6 +653,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         roadEvents(minutes, travellers);
         // the reply's own time for the same way is credited against it first (case 'time')
         bookedLeft += minutes;
+        wayLeft += minutes;
     }
     // .165/.166 (reviews of .164 and .165, P2): a pause the engine cut short (PULSE package C) stays cut short. Time the
     // reply gives the pause beyond the cut is covered like the booked minutes and never booked. Which part of the
@@ -1383,6 +1402,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arch-P3/4 fix (§13.4.4): the reply's time for the part of a way he did not finish – the halt's own minutes, else the told
     // way time not yet covered by the engine's travel of this turn – at most a leg's cap; null where it tells none
     const wayShare = (h) => {
+        // Arch-P5 fix (category A, §13.4.4 "nur die anteilige Reisezeit bis zum Haltpunkt"; §13.1 P: Zeit): a halt that tells
+        // 0 minutes on the way (the schema allows 0: he never set out) books nothing; until now 0 counted as not told and
+        // the halt booked half the flat time of the way
+        if (h?.minutes === 0) return 0;
         const told = Number.isInteger(h?.minutes) && h.minutes > 0 ? h.minutes : toldRoad > bookedLeft ? toldRoad - bookedLeft : null;
         return told === null ? null : Math.min(told, content.rules.time.travel_cap_min);
     };
@@ -1436,8 +1459,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: told ?? 0 });
             if (out) goOnGoal(g);
             const t = content.rules.time;
-            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : t.engine_clock.go_min_elsewhere;
-            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+            // Arch-P5 fix (category A, §13.4.4 halt = pro rata): the halt of his way to a place not known yet in the settlement
+            // or area he is in (go.nearby) is a share of the local way's time (go_min_same_settlement), not of a way elsewhere –
+            // until now the halt booked 30 minutes where the arrival there books 15
+            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to)
+                : g.nearby ? t.engine_clock.go_min_same_settlement : t.engine_clock.go_min_elsewhere;
+            // (Arch-P5 fix: a way he went on alone is his time alone)
+            if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...(g.solo ? [] : following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who))]);
             moves.halt = (moves.halt || 0) + 1;
             break;
         }
@@ -1464,6 +1492,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (out && share && auth.c) {
                 roadEvents(share, ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
                 bookedLeft += share;
+                wayLeft += share;
                 toldWay += share;
             }
             break;
@@ -1523,8 +1552,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // or halt booked above (bookRoadTime); only the rest is added, within the turn's cap. An event on the way told
                 // apart from the way (during event: a rest, a camp, a fight) is its own time
                 const separateSpan = d.during === 'event';
-                const covered = separateSpan ? 0 : Math.min(bookedLeft, d.minutes);
+                // Arch-P5 fix (category A, §13.4.4 "Handlungszeit je Typ (unverändert)", "nie doppelt"; §13.1 P: Zeit): a span the
+                // extractor's answer gives to an activity of this turn (its answered minutes cover the span) is that activity's
+                // time – credited against time booked for activities, never against the travel time of his way, and no way of a
+                // search nearby (localWay). Until now it went against the way: b17-rogue#22 lost the walk's hour after two hours
+                // of skinning, b18-rogue#120 the walk to the mill after two hours of gathering
+                const activitySpan = d.during == null && activities.some((r) => r.status === 'authorized' && expected[r.seq]?.done !== false
+                    && Number.isInteger(expected[r.seq]?.minutes) && expected[r.seq].minutes >= d.minutes);
+                const covered = separateSpan ? 0 : Math.min(activitySpan ? Math.max(0, bookedLeft - wayLeft) : bookedLeft, d.minutes);
                 bookedLeft -= covered;
+                wayLeft = Math.min(wayLeft, bookedLeft);
                 const lost = separateSpan ? 0 : Math.min(cutLeft, d.minutes - covered);
                 cutLeft -= lost;
                 if (lost) reject(d, 'rest_cut', `${lost} min of the ${pulse.interrupt.of_min} min ${pulse.interrupt.kind} the engine cut short after ${pulse.interrupt.after_min} min are not booked`);
@@ -1555,10 +1592,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const nearbyWay = journeyTime && (auth.gos || []).some((g) => !g.booked && (g.nearby || findsNearby(g)));
                 // (minutes booked at command time for a way of his alone – a coupled way, no activity – are that way's time)
                 const waySpan = roadSpan(d) || (d.during == null && !activities.length && (auth.gos || []).some((g) => g.booked));
-                const wayPath = journeyTime && waySpan && (!roadMeasured || (!wayTold && d.during == null)) && !nearbyWay;
+                const wayPath = journeyTime && waySpan && (d.during == null ? !anonWayTold && (!roadMeasured || !wayTold) : !roadMeasured) && !nearbyWay;
+                if (wayPath && d.during == null) anonWayTold = true;
                 const onRoad = wayPath && !roadMeasured;
                 if (waySpan && !separateSpan && covered > 0) wayTold = true;
-                const localWay = nearbyWay && !booked && want <= content.rules.time.default_cap_min;
+                const localWay = nearbyWay && !booked && !activitySpan && want <= content.rules.time.default_cap_min;
                 // the told way time of a travel turn whose cap the way's time already used up: beyond what the turn allows
                 if (want > 0 && journeyTime && roadSpan(d) && cap - timeUsed <= 0) {
                     reject(d, 'time_cap', `${d.minutes} min exceed what this turn allows (${cap} min); 0 applied`);
@@ -2169,7 +2207,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         // Arch-P3/4 fix (§13.4.3, Patch 5 escort): the charge of the journey under way comes along also when its go
                         // answer names no one (companions takes the along go's with)
                         const joined = found ? companions(said || [], { seq: found.seq, type: 'expected' }, [found, ...(auth.gos || []).filter((x) => x.seq > found.seq && x.along)], to) : [];
-                        const party = [...new Set([...joined, ...(route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who))])];
+                        // Arch-P5 fix (§13.4.1, §13.4.4): the place line of where his halted way stopped him (haltOpen) ends that way:
+                        // who goes with him is that way's company – a way he went on alone takes nobody along to its stop
+                        const stopWay = haltOpen && !haltPlaceTold ? reportHalt?.g || null : null;
+                        const party = stopWay?.solo ? [] : [...new Set([...joined, ...(route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who))])];
                         bookArrival(to, party, true, route);
                         if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });
                         if (found && s.scene.at === to) {
@@ -2183,7 +2224,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                             const sought = normText(i.seek);
                             if (sought && name && (name.includes(sought) || sought.includes(name))) endIntentEvents(s, i.id, 'done', `he found ${s.places[r.id].name}`).forEach(emit);
                         }
-                        if (auth.c) bookRoadTime(arrivalFloor(s, content, from, to), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+                        const atStop = haltOpen && !haltPlaceTold;
+                        if (atStop) haltPlaceTold = true;
+                        else if (auth.c) bookRoadTime(arrivalFloor(s, content, from, to), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
                         moves.alaric_here = (moves.alaric_here || 0) + 1;
                         step = previousStep;
                     } else if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id);
@@ -2467,7 +2510,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     for (const [k, type] of Object.entries(outcome.expected_keys || {})) {
         const e = expected[k];
         if (!e) continue;
-        if (type === 'activity' && !timeUsed && Number.isInteger(e.minutes) && e.minutes > 0) {
+        if (type === 'activity' && !(timeUsed - wayUsed) && Number.isInteger(e.minutes) && e.minutes > 0) {
             const m = Math.min(e.minutes, Math.max(0, cap - timeUsed));
             if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'activity' } }); timeUsed += m; }
         }
@@ -2725,14 +2768,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
     const arrivedStealth = stealthGo && stealthAt === s.scene.at && s.scene.at !== startAt && s.scene.at !== transit && !s.encounter;
-    if (arrivedStealth) {
-        const r = bookStealth(s, content, dice, emit, { what: 'arrival stealth', at: s.scene.at, turn: s.turn, seq: stealthGo.seq });
+    // Arch-P5 fix (category A, a regression of Arch-Paket 3; §13.1 P: Würfe): his sneaking step within the place he is at
+    // (commands.js auth.sneak; "Detection awaits actual observers") is the opposed Stealth check against those present there,
+    // as the local stealth of his local step was until Arch-Paket 3 – when no sneaking way of his arrived this turn
+    const localStealth = !arrivedStealth && !!auth.sneak && auth.sneak.at === s.scene.at
+        && s.scene.present.some((id) => id !== 'pc' && statusOf(s, id) !== 'dead');
+    if (arrivedStealth || localStealth) {
+        const r = bookStealth(s, content, dice, emit, { what: localStealth ? 'local stealth' : 'arrival stealth', at: s.scene.at, turn: s.turn, seq: localStealth ? auth.sneak.seq : stealthGo.seq });
         if (r.check.success) {
             for (const p of [...s.pending_combat]) if (s.scene.present.includes(p.by) && s.scene.awareness[p.by] !== 'aware') {
                 emit({ t: 'combat.pending_cleared', d: { by: p.by } });
             }
         }
-        corrections.push(`ARRIVAL STEALTH — ${placeName(s, s.scene.at)}: ${r.check.success ? 'SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery' : 'FAILURE; use the engine observer awareness. Detection alone is not an attack'}. No further movement or attack was chosen.`);
+        corrections.push(`${localStealth ? 'LOCAL' : 'ARRIVAL'} STEALTH — ${placeName(s, s.scene.at)}: ${r.check.success ? 'SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery' : 'FAILURE; use the engine observer awareness. Detection alone is not an attack'}. No further movement or attack was chosen.`);
     }
     else if (stealthGos.some(g => g.manner?.scope === 'destination')) {
         system.push(`DESTINATION STEALTH NOT RESOLVED — current location: ${placeName(s, s.scene.at)}. The voluntary target arrival was not confirmed; no destination Detection result or future stealth permission was granted.`);

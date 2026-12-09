@@ -163,7 +163,7 @@ const lampMarket = (chat) => turn(chat, '*i walk out to the lamp market*', 'Alar
     [{ seq: 1, type: 'go', to: { new: 'the lamp market' }, quote: 'i walk out to the lamp market' }],
     { scene: null, expected: {}, deltas: [arrive({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'walked out of the hall and stood at the lamp market')] });
 
-test('A1 (narrow): a known person booked at the building he is in, reported as new, is entered – her return, not a second person; out at another place of the town the refusal stays (ENT-323, protect107)', async () => {
+test('A1 (narrow): a known person booked at the building he is in, reported as new, is entered – her return, not a second person; out at another place of the town she is there too, still the one person (ENT-323, protect107; Arch-P5: no refusal)', async () => {
     const chat0 = U22.slice(0, 15); // Maren present at the hall counter
     const room = await recordsRoom(chat0);
     // Arch-Paket 2 (Fachplan §13.3.3): the records room is the hall's told inside – he is in the hall (.286: a room of its own,
@@ -176,8 +176,11 @@ test('A1 (narrow): a known person booked at the building he is in, reported as n
     assert.equal(Object.values(back.o.state.entities).filter((e) => e.name === 'Maren').length, 1, 'no second Maren');
     const out = await lampMarket(chat0);
     const far = await turn(out.t.chat, '*i wait at the stall*', 'Maren came out of the hall after him, a sheet of paper in her hand, and stopped at the stall beside him.', [], { scene: null, expected: {}, deltas: [MAREN_NEW] });
-    assert.ok(!far.o.state.scene.present.includes('npc.maren'));
-    assert.ok(rejected(far.o).includes('person.new:npc_continuity'));
+    // Arch-P5 (Fachplan §13.1 class V, §13.8 "N-Ablehnungen"): who is present follows the narration – she came out after him and
+    // is at the stall; the refusal person.new:npc_continuity is gone (category B). What stays: she is the one Maren, not a second.
+    assert.ok(far.o.state.scene.present.includes('npc.maren'));
+    assert.ok(!rejected(far.o).includes('person.new:npc_continuity'));
+    assert.equal(Object.values(far.o.state.entities).filter((e) => e.name === 'Maren').length, 1, 'no second Maren out there either');
     // the dead do not come back that way either (Arch-Paket 2: she died in the hall he is in, so her body is there – she stays
     // dead and no second Maren is made; .286 checked her absence from the records room)
     const dead = withEvents(room.t.chat, { t: 'entity.status', d: { id: 'npc.maren', status: 'dead' } });
@@ -189,24 +192,27 @@ test('A1 (narrow): a known person booked at the building he is in, reported as n
 test('A3: someone the report has "with" him whose recorded place is the destination is there when he arrives; the dead, one waiting elsewhere in his party, one bound to another place stay as they are (GPT-OPT-03)', async () => {
     const chat0 = U22.slice(0, 15);
     const out = await lampMarket(chat0);
+    // Arch-P5 (category D, old mock format): the old contract's arrive.with is no line of the current one (src/v4/extract.js:
+    // the go's answer line carries with, Arch-Paket 4); the scripted answer is given as that JSON line itself (the adapter
+    // tools/extract_adapter.mjs drops arrive.with – 4 recorded batch answers, presence only, class V)
     const hall = (chat) => turn(chat, '*i walk back to the hall*', 'Alaric walked back into the hall; Maren was at the counter again, sorting the morning notices.',
         [{ seq: 1, type: 'go', to: HALL, quote: 'i walk back to the hall' }],
-        { scene: null, expected: {}, deltas: [arrive(HALL, 'walked back into the hall', { with: ['npc.maren'] })] });
+        JSON.stringify({ type: 'answer', step: '1', with: ['npc.maren'] }));
     const a3 = await hall(out.t.chat);
     assert.equal(a3.o.state.scene.at, HALL);
     assert.ok(a3.o.state.scene.present.includes('npc.maren'));
-    assert.ok(!rejected(a3.o).includes('arrive:world_rule'));
+    assert.ok(!rejected(a3.o).some((x) => /world_rule/.test(x)), rejected(a3.o).join(' '));
     // the dead
     const dead = await hall(withEvents(out.t.chat, { t: 'entity.status', d: { id: 'npc.maren', status: 'dead' } }));
     assert.ok(!dead.o.state.scene.present.includes('npc.maren'));
     // booked elsewhere (the report's "with" is no move of hers): refused as before
     const moved = await hall(withEvents(out.t.chat, { t: 'entity.updated', d: { id: 'npc.maren', set: { at: 'loc.ashbridge.the_lamp_market' } } }));
     assert.ok(!moved.o.state.scene.present.includes('npc.maren'));
-    assert.ok(rejected(moved.o).includes('arrive:world_rule'));
+    assert.ok(rejected(moved.o).includes('expected:world_rule'), rejected(moved.o).join(' '));
 });
 
 // ------------------------------------------------------------------------------------------------ D1 (GPT-OPT-02)
-test('D1: a rest or sleep after his granted way to a place of the town is booked as told; a way by words only to a place not known (the old watchtower on the north ridge, "my room" before he took one), out of the town, waiting for a prerequisite or on an unsettled bed keeps it waiting (GPT-OPT-02, review K4 finding 1)', async () => {
+test('D1: a rest or sleep after his granted way to a place of the town is booked as told, and so after a way by words only to a place not known yet (Arch-P5: the default arrival, booked once); out of the town, waiting for a prerequisite or on an unsettled bed keeps it waiting (GPT-OPT-02, review K4 finding 1)', async () => {
     const rest = { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 60, until: null, watch: null, shelter: null, quote: 'rest there an hour' };
     const sleep = { seq: 2, type: 'activity', kind: 'sleep', what: null, minutes: null, until: 'morning', watch: null, shelter: null, quote: 'sleep until morning' };
     // (before Dole joins him – a way of his with a companion of a contract's journey along is that journey, mode continue – with
@@ -218,11 +224,16 @@ test('D1: a rest or sleep after his granted way to a place of the town is booked
     const gate = await play({ to: GATE });
     assert.ok(resolved(gate).some((x) => /^activity:resolved/.test(x)), resolved(gate).join(' '));
     assert.ok(rested(gate, 'rest'));
-    // by words only, nothing known: no way to tell the room upstairs from a tower leagues away – it waits for the arrival
+    // Arch-P5 (Fachplan §13.4 default arrival, §13.4.3; category C): a way by words only to a place not known yet is no way the
+    // engine books ('place not known yet': where the story shows him get there, he is there, the report's place line books
+    // it); the sleep after it is told as he asked – booked once, he stays where he is until the report places him. The
+    // arrival wait of .286 for such a way is gone with the endpoint checks (§13.8, category B)
     for (const to of [{ new: 'the old watchtower on the north ridge' }, { new: 'my room' }]) {
         const x = await play({ to }, sleep);
-        assert.ok(resolved(x).includes('activity:refused(arrival pending)'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
-        assert.ok(!rested(x, 'sleep'), 'no night before the arrival');
+        assert.ok(resolved(x).includes('go:resolved(place not known yet)'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
+        assert.ok(resolved(x).includes('activity:resolved'), `${JSON.stringify(to)}: ${resolved(x).join(' ')}`);
+        assert.equal(playerEvents(x).filter((e) => e.t === 'time.advanced' && e.d.why === 'sleep').length, 1, 'one night, booked once');
+        assert.ok(!playerEvents(x).some((e) => e.t === 'time.advanced' && e.d.why === 'travel'), 'no travel time for a way the engine does not book');
     }
     const away = await play({ to: 'realm.duskreach.tannery_run_west_bank_of_ashbridge' }, sleep);
     assert.ok(resolved(away).some((x) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(x)), resolved(away).join(' '));
@@ -243,7 +254,9 @@ test('D1: a rest or sleep after his granted way to a place of the town is booked
 // leaves to the arrival check, world.js wayRefused) booked the night with his message – 1355 minutes and the pause – while
 // the reply's arrival was refused and he stayed in the hall. The rest waits for the arrival where the way in is barred
 // (movement.js thresholdBar, the arrival check's own rule); an open door or an open way round keeps "go and sleep" one turn.
-test('GPT-286-01: a sleep after his way to a room behind a locked door waits for the arrival – no night, no pause, he stays; an open door, an open way round and a sleep where he stands are booked as told, once', async () => {
+// Arch-P5 (§13.8): the arrival check of rooms of ordinary buildings is removed (thresholdBar and wayRefused with it); the
+// inconsistency GPT-286-01 found (a night booked where he is not) cannot recur – way and night are booked together.
+test('GPT-286-01: his way and his night agree – where the night is booked he is, once; an open door, a locked door of an ordinary building (Arch-P5: no arrival check of rooms), an open way round and a sleep where he stands are booked as told, once', async () => {
     const DORM = 'loc.ashbridge.guild_hall.dormitory';
     const SIDE = 'loc.ashbridge.guild_hall.side_passage';
     const since = { turn: 1, minute: 0 };
@@ -262,17 +275,19 @@ test('GPT-286-01: a sleep after his way to a room behind a locked door waits for
     assert.ok(resolved(open.t).includes('activity:resolved'), resolved(open.t).join(' '));
     assert.equal(nights(open).length, 1, 'one night');
     assert.equal(open.o.state.scene.at, DORM);
-    // the door locked – the reply has him go in, the arrival check refuses it: no night, no pause, he is in the hall
+    // Arch-P5 (Fachplan §13.8: the arrival check of rooms of ordinary buildings and its passage refusal are removed; category
+    // B): a locked door of an ordinary building's room bars nothing the engine books (no Dungeon, §13.1 P covers only a
+    // Dungeon's structure and access). What .286 secured stays (category P): his way and his night agree – where the night is
+    // booked, he is; the night is booked once, the pause rolled once; reported or not (the default arrival, §13.4), the same
     for (const [label, deltas] of [['arrival reported', intoDorm], ['no arrival reported', []]]) {
         const locked = await play(hall('active'), deltas);
-        assert.ok(resolved(locked.t).includes('activity:refused(arrival pending)'), `${label}: ${resolved(locked.t).join(' ')}`);
-        assert.equal(nights(locked).length, 0, `${label}: no night before he is in`);
-        assert.ok(!pause(locked), `${label}: no pause rolled`);
-        assert.equal(locked.o.state.clock.minute, locked.o.before.clock.minute, `${label}: no time of the night`);
-        assert.equal(locked.o.state.scene.at, HALL, `${label}: he stays in the hall`);
+        assert.ok(resolved(locked.t).includes('activity:resolved'), `${label}: ${resolved(locked.t).join(' ')}`);
+        assert.equal(nights(locked).length, 1, `${label}: one night`);
+        assert.equal(playerEvents(locked.t).filter((e) => e.t === 'pulse.rolled' && e.d.exposure === 'pause').length, 1, `${label}: one pause`);
+        assert.equal(locked.o.state.scene.at, DORM, `${label}: he sleeps where the night is booked`);
+        assert.ok(!(locked.o.record.rejected || []).some((x) => x.rule === 'passage'), `${label}: no passage refusal`);
         assert.deepEqual(locked.o.errors, []);
         assert.equal(JSON.stringify(locked.o.reloaded), JSON.stringify(locked.o.state), `${label}: the save round trip`);
-        if (deltas.length) assert.ok(locked.o.record.rejected.some((x) => x.type === 'arrive' && x.rule === 'passage' && /barred by locked dormitory door/.test(x.why)));
     }
     // an open way round from the hall (the side passage) – the locked door bars nothing: one turn, as told
     const round = await play(hall('active', room(SIDE, 'side passage'), way('link.side_a', HALL, SIDE, 'archway'), way('link.side_b', SIDE, DORM, 'back door')), intoDorm);
@@ -291,8 +306,9 @@ const D2_PLAN = (to) => [
     { seq: 1, type: 'go', to, quote: 'i walk over to the east gate' },
     { seq: 2, type: 'activity', kind: 'search', what: 'the gatehouse wall for a loose stone', minutes: null, until: null, quote: 'search the gatehouse wall there' },
 ];
+// (Arch-P5: deltas of the old contract, or the JSON lines of the current one as text)
 const d2 = (chat, to, deltas, prose = 'Alaric walked over to the east gate and ran his hands along the gatehouse wall.') =>
-    turn(chat, '*i walk over to the east gate and search the gatehouse wall there*', prose, D2_PLAN(to), { scene: null, expected: {}, deltas });
+    turn(chat, '*i walk over to the east gate and search the gatehouse wall there*', prose, D2_PLAN(to), typeof deltas === 'string' ? deltas : { scene: null, expected: {}, deltas });
 /** Run fn with the check's moderate opposition set (SURE: every search succeeds; the content's own afterwards). */
 async function sure(fn) {
     const was = content.rules.checks.difficulty_scores.moderate;
@@ -313,7 +329,9 @@ test('D2: his search after his way to a known place of the town is rolled with h
     assert.ok((there.o.record.events || []).some((e) => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok));
     assert.match(there.t.prep.context.text, /SEARCHES .* at east gate, once he is there/i);
     // no arrival (the reply leaves him at the hall): nothing found, nothing recorded, the step expires and is said
-    const none = await sure(() => d2(chat, GATE, [], 'Alaric meant to go to the gate, but the clerk called him back to the counter.'));
+    // Arch-P5 (Fachplan §13.4 default arrival; category C): his way arrives unless the report ends it – the reply that leaves
+    // him at the hall is reported as the halt of step 1 (a JSON line of the current contract), not by the missing arrive
+    const none = await sure(() => d2(chat, GATE, JSON.stringify({ type: 'halt', step: 1 }), 'Alaric meant to go to the gate, but the clerk called him back to the counter.'));
     assert.notEqual(none.o.state.scene.at, GATE);
     assert.equal((none.o.state.searches || []).filter((x) => x.at === GATE).length, 0);
     assert.equal(none.o.state.features['feat.gate_loose_stone'].hidden, true, 'the stone stays hidden');
@@ -322,18 +340,43 @@ test('D2: his search after his way to a known place of the town is rolled with h
     // the same search later is a new one (no "searched already" for a search that never happened)
     const again = await d2(none.t.chat, GATE, [arrive(GATE, 'Alaric walked over to the east gate')]);
     assert.ok(!resolved(again.t).some((x) => /searched already/.test(x)), resolved(again.t).join(' '));
-    // an arrival somewhere else than the gate books nothing of it either
-    const elsewhere = await sure(() => d2(chat, GATE, [arrive({ new: { name: 'the lamp market', kind: 'site', parent: 'loc.ashbridge' } }, 'Alaric walked over')]));
+    // an arrival somewhere else than the gate books nothing of it either (Arch-P5: the halt of step 1 and the place the reply
+    // shows him at, as JSON lines; category C/D)
+    const elsewhere = await sure(() => d2(chat, GATE, [JSON.stringify({ type: 'halt', step: 1 }), JSON.stringify({ type: 'place', ref: 'the lamp market', name: 'the lamp market', kind: 'site', known: 'here', parent: 'loc.ashbridge', alaric_here: true })].join('\n'), 'Alaric walked over'));
     assert.notEqual(elsewhere.o.state.scene.at, GATE);
     assert.equal((elsewhere.o.state.searches || []).filter((x) => x.at === GATE).length, 0);
     assert.ok(!(elsewhere.o.state.searches || []).some((x) => x.at === elsewhere.o.state.scene.at), 'not booked where he did get either');
 });
 
-test('D2 protections: a way to a new place, a far place, a whole town or a trade search still wait for the arrival; the save round trip keeps the held search', async () => {
+test('D2 protections: a way to a far place or the whole town is coupled and the search runs there (Arch-P5, §13.4.2: was "waits for the arrival"); after a way to a new place it is rolled, but no search of the place he leaves; the save round trip keeps the held search', async () => {
     const chat = withEvents(U22.slice(0, 21), HIDDEN);
-    for (const to of [{ new: 'the old tannery' }, 'realm.duskreach.tannery_run_west_bank_of_ashbridge', 'loc.ashbridge']) {
+    // Arch-P5 (category C, §13.4.2/§13.8; Arch-P5 fix, src/v4/commands.js bookCoupledWay): a way to a known place – a far one
+    // out on the land, the whole town – with his search at its end is coupled now: it arrives with his message at the flat time
+    // of a way (60 elsewhere, 15 in the town he stands in) and the search runs there, rolled once; the .286 rule that it waits
+    // for the reply's arrival was a remnant of the arrival chronology (was: activity refused "arrival pending"). Nothing of the
+    // hall he leaves is searched (the hall's hidden stone stays hidden)
+    for (const [to, minutes] of [['realm.duskreach.tannery_run_west_bank_of_ashbridge', 60], ['loc.ashbridge', 15]]) {
         const x = await d2(chat, to, []);
-        assert.ok(resolved(x.t).filter((v) => v.startsWith('activity')).every((v) => /^activity:refused\((?:arrival pending|road halted)\)$/.test(v)), `${JSON.stringify(to)}: ${resolved(x.t)}`);
+        assert.ok(resolved(x.t).some((v) => /^activity:(authorized|resolved)/.test(v)), `${JSON.stringify(to)}: ${resolved(x.t)}`);
+        assert.equal(playerEvents(x.t).filter((e) => e.t === 'scene.moved').at(-1)?.d.at, to, `${to}: arrived with his message`);
+        assert.equal(playerEvents(x.t).filter((e) => e.t === 'check.recorded').length, 1, `${to}: one roll, at the place he went to`);
+        assert.equal(playerEvents(x.t).filter((e) => e.t === 'time.advanced' && e.d.why === 'travel').reduce((n, e) => n + e.d.minutes, 0), minutes, `${to}: the way's flat time`);
+        assert.ok(!(x.o.state.searches || []).some((v) => v.at === HALL), `${to}: no search of the hall he left`);
+    }
+    // Arch-P5 fix (category A, a regression of Arch-Paket 3; src/v4/commands.js awayFrom): the way to a place not known yet is no
+    // way the engine books (§13.4.3), and the search after it was the search of the hall he stands in – the hall's hidden stone
+    // was found and the search remembered there, whether he got to the tannery or not. Now it is rolled with his message and
+    // told at the new place (Arch-Paket 3: no wait), but finds nothing of the hall and is remembered nowhere; the halt of that
+    // way books a share of the local way's time (7 minutes, world.js; it booked 30, twice the arrival's 15)
+    const hallStone = { t: 'feature.set', d: { feature: { ...HIDDEN.d.feature, id: 'feat.hall_stone', at: HALL, name: 'a loose stone in the hall wall' } } };
+    for (const [label, report] of [['nothing', JSON.stringify({ type: 'nothing' })], ['the place', JSON.stringify({ type: 'place', ref: 'the old tannery', name: 'the old tannery', kind: 'site', known: 'here', parent: 'loc.ashbridge', alaric_here: true })], ['a halt', JSON.stringify({ type: 'halt', step: 1 })]]) {
+        const x = await sure(() => d2(withEvents(chat, hallStone), { new: 'the old tannery' }, report, 'Alaric set off for the old tannery.'));
+        assert.ok(resolved(x.t).includes('activity:authorized'), `${label}: ${resolved(x.t)}`);
+        assert.equal(playerEvents(x.t).filter((e) => e.t === 'check.recorded').length, 1, `${label}: one roll`);
+        assert.equal((x.o.state.searches || []).length, 0, `${label}: no search remembered`);
+        assert.equal(x.o.state.features['feat.hall_stone'].hidden, true, `${label}: the hall's stone stays hidden`);
+        const travel = [...playerEvents(x.t), ...(x.o.record.events || [])].filter((e) => e.t === 'time.advanced' && e.d.why === 'travel').reduce((n, e) => n + e.d.minutes, 0);
+        assert.equal(travel, { nothing: 0, 'the place': 15, 'a halt': 7 }[label], `${label}: travel time`);
     }
     // the held search is part of the player's record: a reload between his message and the reply keeps it
     const t = await playTurn(chat, '*i walk over to the east gate and search the gatehouse wall there*', 'Alaric walked over to the east gate.', { plan: [PLAN(D2_PLAN(GATE))], extract: [EXTRACT({ scene: null, expected: {}, deltas: [arrive(GATE, 'Alaric walked over to the east gate')] })] });

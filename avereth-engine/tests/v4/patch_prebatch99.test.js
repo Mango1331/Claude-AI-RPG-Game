@@ -227,6 +227,9 @@ for (const needs of [null, 2]) test(
         assert.ok(events(r, 'time.advanced').some(e => e.d.why === 'wait'));
         assert.match(r.ctx.actions.join(' '), /GOES — to find the north end of the treeline by the low wall, here in Barrowford: where the story shows him get there, he is there/);
         assert.doesNotMatch(r.ctx.actions.join(' '), /NOT DONE/);
+        // Arch-P5 fix (category A; Fachplan §12.6, §13.1 P; src/v4/commands.js awayFrom): the search rolled now is told at the
+        // new place – it is no search of the place he leaves (no search of it remembered, nothing hidden there found)
+        assert.equal(events(r, 'check.recorded')[0].d.search, false);
     });
 test('99 old lodging does not authorize Hetta\'s room even with valid explicit chronology', () => {
     const a = copy(f.wait.answers[1]);

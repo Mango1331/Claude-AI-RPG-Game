@@ -1,6 +1,6 @@
 {
  "format": "avereth-modern-reconciliation-1",
- "how": "AVERETH_REPLAY_AUDIT je Stand: A0 851f6278 mit seinen eigenen Werkzeugen (0 offen gegen b4abc8ab), ca87eeba und der Endstand über tools/replay/modern.mjs (AVERETH_COMPARE_ENGINE); A0-Ereignisse wertgleich umgerechnet (tools/gold/convert.mjs json); P-Größen wie tools/replay/arch5_reconcile.mjs pSig (P-Schritte und P-Ereignisse)",
+ "how": "Erweiterte P-Größen (ext_changes, Paket 5): Zeit, Würfe, Kampf/XP, HP, Skills, Dungeon, Abreden je Fall gegen ca87eeba (extOf wie tools/replay/arch5_reconcile.mjs), am Endstand nach allen Paket-5-Fixes. AVERETH_REPLAY_AUDIT je Stand: A0 851f6278 mit seinen eigenen Werkzeugen (0 offen gegen b4abc8ab), ca87eeba und der Endstand über tools/replay/modern.mjs (AVERETH_COMPARE_ENGINE); A0-Ereignisse wertgleich umgerechnet (tools/gold/convert.mjs json); P-Größen wie tools/replay/arch5_reconcile.mjs pSig (P-Schritte und P-Ereignisse)",
  "summary": {
   "cases": 298,
   "p_changed_a0_to_final": 29,
@@ -13,7 +13,20 @@
    "hearth-243#57",
    "moss-242#53"
   ],
-  "unexplained": 0
+  "unexplained": 0,
+  "ext_vs_p2": {
+   "cases": 15,
+   "by_dim": {
+    "tsum": 13,
+    "combat": 3,
+    "agreements": 3,
+    "dice": 1
+   },
+   "unexplained": 0,
+   "open_findings": [
+    "ak-235#71"
+   ]
+  }
  },
  "p_changes": [
   {
@@ -373,6 +386,322 @@
     "offer.created:{\"offer\":{\"id\":\"offer.t22.3\",\"seller\":\"npc.npcmarketpickpocket_boy\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":9,\"lines\":[{\"id\":\"l1\",\"what\":\"dried sausage, "
    ],
    "reason": "Einheitswährung (Paket 1C/1D, §13.2.3): in der Preisliste „Sausage's 2 gold a link. Biscuits, one for a fistful. Cheese ends, one“ gilt das Münzwort des Satzes (coin_from_sentence); A0 lehnte die beiden Zeilen ohne eigenes Münzwort ab. Nur ein Angebot, keine Buchung"
+  }
+ ],
+ "ext_changes": [
+  {
+   "id": "aa-234#43",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": [
+     "loc.mossback_warrens"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.mossback_warrens"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt; ca87eeba buchte für den Schritt durch das Tor der Warrens keine Zeit (der Teil dahinter ist kein Ort, dungeon_way)"
+  },
+  {
+   "id": "ak-235#71",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {
+     "narration": 1
+    },
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 7
+    },
+    "moves": []
+   },
+   "reason": "Halt ohne erzählte Wegzeit (Pakete 3/4, §13.4.1, §13.4.4): die alte Antwort meldet arrived false im Gildenhaus, der Adapter macht daraus halt ohne minutes; die Engine bucht dafür die halbe Pauschale (7). Die Erzählung zeigt keinen Aufbruch (offener Befund im Bericht: Halt ohne Aufbruch; ein ausdrücklich gemeldetes minutes 0 bucht seit dem Paket-5-Fix nichts). Ossen als Mitreisender ist ein Artefakt des aufgezeichneten Vorzustands: die Aufzeichnung .235 führt ihn noch als folgend, beide Builds setzen ihn in #70 auf warten. ca87eeba buchte 1 Minute erzählte Zeit"
+  },
+  {
+   "id": "cypress-250#69",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): der Weg zur Halle kommt mit dem Spielerzug an (Pauschalzeit 60); Abgabe, Zählung und Gebietsgegenprobe unter p_changes"
+  },
+  {
+   "id": "cypress-250#70",
+   "dims": [
+    "combat",
+    "agreements"
+   ],
+   "p2": {
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "reason": "Folge von cypress-250#69 (historischer Vorzustand ohne Jagdgebiet, keine Zählung): keine XP und kein Anteil an Ossen. Gebietsgegenprobe (areaChat, p_changes): +70, Anteil 35, XP wie ca87eeba"
+  },
+  {
+   "id": "hearth-243#54",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {
+     "travel": 145
+    },
+    "moves": [
+     "loc.old_crown_catacombs.l1_s3",
+     "realm.valedorn_crown",
+     "loc.alderwatch.market_square"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 135
+    },
+    "moves": [
+     "loc.old_crown_catacombs.l1_s3",
+     "realm.valedorn_crown",
+     "loc.alderwatch.market_square"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt: drei Ankünfte 60 + 60 + 15 = 135 statt der erzählten 145"
+  },
+  {
+   "id": "hearth-243#57",
+   "dims": [
+    "tsum",
+    "combat",
+    "agreements"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): die Questabgabe hängt an seinem Weg zur Halle, die Ankunft kommt mit dem Spielerzug (Pauschalzeit), Abgabe, XP und Anteil des Partymitglieds werden in diesem Zug gebucht; ca87eeba hielt die Abgabe bedingt (conditional) bis zur Antwort. Je Fall auf dem aufgezeichneten Präfix: nichts doppelt (+15 Weg in der Siedlung)"
+  },
+  {
+   "id": "lantern-244#81",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch.the_slaked_lime"
+    ]
+   },
+   "reason": "Historischer Vorzustand vor dem flachen Weltmodell (Paket 2, §13.3.3, keine Migration): die Aufzeichnung führt ihn im eigenen Innenort \"Upstairs room at The Slaked Lime\"; sein Weg in die Schankstube ist dort ein Weg zum Gasthaus (Pauschalzeit 15, gekoppelt mit dem Warten nach Paket-5-Fix). In einer Welt seit Paket 2 ist das Zimmer das Gasthaus selbst, der Weg dorthin entfällt (keine Zeit). ca87eeba ließ das Warten mit \"arrival pending\" offen"
+  },
+  {
+   "id": "martin-251#11",
+   "dims": [
+    "dice"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {},
+    "moves": []
+   },
+   "reason": "Paket-5-Fix (§13.4.3, §13.8): seine Suche nach einem neuen Ort in der Nähe endet ohne Vorabbuchung (place not known yet), der folgende Schritt (Umsehen) läuft am Ort und wird gewürfelt (PER); ca87eeba lehnte ihn mit \"arrival pending\" ab (Rest der Ankunftschronologie)"
+  },
+  {
+   "id": "moss-242#53",
+   "dims": [
+    "tsum",
+    "combat",
+    "agreements"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): die Questabgabe hängt an seinem Weg zur Halle, die Ankunft kommt mit dem Spielerzug (Pauschalzeit), Abgabe, XP und Anteil des Partymitglieds werden in diesem Zug gebucht; ca87eeba hielt die Abgabe bedingt (conditional) bis zur Antwort. Je Fall auf dem aufgezeichneten Präfix: nichts doppelt (+60 Weg von außerhalb)"
+  },
+  {
+   "id": "oriole-251#74",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch.market_square",
+     "loc.alderwatch.weapon_shop_on_the_market_square"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 30
+    },
+    "moves": [
+     "loc.alderwatch.market_square",
+     "loc.alderwatch.weapon_shop_on_the_market_square"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt: zwei Ankünfte (Marktplatz, Waffenladen am Markt) je 15; ca87eeba buchte die erzählten 15 einmal"
+  },
+  {
+   "id": "rowan-244#73",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch.market_square"
+    ]
+   },
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2; P-Begründung des Verkaufs unter p_changes): der Weg zum Markt kommt mit dem Spielerzug an (Pauschalzeit 15); ca87eeba ließ ihn mit \"arrival pending\" offen"
+  },
+  {
+   "id": "s-232#113",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": []
+   },
+   "now": {
+    "time": {
+     "asking around": 10
+    },
+    "moves": []
+   },
+   "reason": "Paket-5-Fix (§13.4.3, §13.8): wie martin-251#11; das Herumfragen läuft am Ort (10 Minuten Handlungszeit), ca87eeba lehnte es mit \"arrival pending\" ab"
+  },
+  {
+   "id": "slate-242#44",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {},
+    "moves": [
+     "loc.mossback_warrens"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.mossback_warrens"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt; ca87eeba buchte für den Schritt durch das Tor der Warrens keine Zeit"
+  },
+  {
+   "id": "vale-242#24",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {
+     "travel": 20
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch.guild_hall"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt: erzählt 20, gebucht die Pauschale 15 (Halle in derselben Siedlung)"
+  },
+  {
+   "id": "vale-242#28",
+   "dims": [
+    "tsum"
+   ],
+   "p2": {
+    "time": {
+     "travel": 75
+    },
+    "moves": [
+     "loc.old_crown_catacombs"
+    ]
+   },
+   "now": {
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.old_crown_catacombs"
+    ]
+   },
+   "reason": "Paket 3 (§13.4.4, §12.6): dieselbe Ankunft wie bei ca87eeba; je Ankunft die Pauschalzeit (15 in Siedlung/Gebiet, sonst 60), die erzählte Wegzeit ist ersetzt, nichts doppelt: erzählt 75, gebucht die Pauschale 60 (Katakomben außerhalb der Siedlung)"
   }
  ],
  "paths": {

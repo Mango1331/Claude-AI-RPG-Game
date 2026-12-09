@@ -15,17 +15,23 @@ Der Experimentbranch `experiment/287-architecture-simplification` weicht in 1.34
 
 | Datei | Inhalt |
 |---|---|
-| `accepted.json` | alle 1.348 Fälle: Fingerabdruck, Kategorie (500 mechanisch, 177 semantisch, 671 Protokoll), Ursachenschlüssel (Text einmal unter `causes`), Beleg und P-Begründung; 0 ungeklärt |
-| `arch5/reconciliation.json.gz` | Beleg je Fall: Klasse am echten Vorzustand, Zustandspfade, verlorene und gewonnene Ereignisse, P-Größen gegen `b4abc8ab` und gegen `ca87eeba` (Paket 2 mit Restkorrekturen), Gebietsgegenprobe der 150 Fälle mit geändertem P-Ergebnis |
-| `arch5/notes_annexB.json`, `notes_p34.json`, `notes_p5.json` | Einzelbegründungen der P-Änderungen gegen `ca87eeba`: Anhang B des Berichts Pakete 3/4 (112), GPT-P34-Restkorrekturen (19), Paket-5-Einzelprüfung (26) |
+| `accepted.json` | alle 1.348 Fälle: Fingerabdruck, Kategorie (514 mechanisch, 175 semantisch, 659 Protokoll), Ursachenschlüssel (Text einmal unter `causes`), Beleg und P-Begründung; 0 ungeklärt |
+| `arch5/reconciliation.json.gz` | Beleg je Fall: Klasse am echten Vorzustand, Zustandspfade, verlorene und gewonnene Ereignisse, P-Größen gegen `b4abc8ab` und gegen `ca87eeba` (Paket 2 mit Restkorrekturen), Gebietsgegenprobe der 150 Fälle mit geändertem P-Ergebnis; `ext_vs_p2`: erweiterte P-Größen (`EXT_DIMS`) gegen `ca87eeba`, 255 Fälle (Zeitsumme 197, Kampf 38, Würfe 32), je mit Regel oder Einzelbegründung, 0 ungeklärt |
+| `arch5/notes_annexB.json`, `notes_p34.json`, `notes_p5.json` | Einzelbegründungen der P-Änderungen gegen `ca87eeba`: Anhang B des Berichts Pakete 3/4 (112), GPT-P34-Restkorrekturen (19), Paket-5-Einzelprüfung (28) |
+| `arch5/notes_ext.json` | Einzelbegründungen (`ext:<Fall>`) der 24 Fälle der erweiterten P-Größen, die keine Regel erklärt; Beleg je Fall in `arch5/ext_probe.json` |
+| `arch5/ext_probe.json` | Gegenproben dieser 24 Fälle (`tools/replay/arch5_probe.mjs`): aufgezeichneter Vorzustand, mit Ortszeile des Adapters, mit Gebietsüberführung, als Kette (Vorzug mit der neuen Engine), Kette mit Halt ohne Minuten 0 bzw. ohne Halt; je Variante gleich/ungleich `ca87eeba` |
+| `arch5/replay_class_reconciliation.json` | Einzelabgleich der seit `5ba2a922` roten Replay-, Core- und UI-Prüfungen: 164 Einträge, Kategorien mit Mehrfachnennung: A 9 (Engine-Regression behoben), B 111 (aufgegebene Beschränkung entfällt), C 33 (Erwartung ans neue Modell angepasst), D 30 (Mock/Fixture, ADAPTED MOCK), 16 ohne Kategorie (unverändert grün bzw. neue Wächtertests) |
 | `modern_accepted.json` | 12 Modern-Fälle, deren Pfad sich durch die zeilenweise Übernahme ändert (keine Reparaturabfrage mehr; eine Notfallwiederholung), je mit exaktem Eintrag |
-| `arch5/modern_reconciliation.json` | P-Prüfung aller 298 Modern-Fälle gegen A0 (`851f6278`, eigene Werkzeuge, Ereignisse wertgleich umgerechnet) und `ca87eeba`: 29 Fälle mit anderem P-Ergebnis, alle einzeln begründet; 4 davon ändern Buchungen |
+| `arch5/modern_reconciliation.json` | P-Prüfung aller 298 Modern-Fälle gegen A0 (`851f6278`, eigene Werkzeuge, Ereignisse wertgleich umgerechnet) und `ca87eeba`: 29 Fälle mit anderem P-Ergebnis, alle einzeln begründet; 4 davon ändern Buchungen; erweiterte P-Größen: 15 Fälle erklärt, offener Befund `ak-235#71` |
 
 Erzeugt mit:
 
 ```bash
-node tools/replay/arch5_reconcile.mjs --p2 <Export von ca87eeba> --out <reconciliation.json> --accepted tests/replay/reference/accepted.json --notes tests/replay/reference/arch5/notes_annexB.json,tests/replay/reference/arch5/notes_p34.json,tests/replay/reference/arch5/notes_p5.json
+node tools/replay/arch5_reconcile.mjs --p2 <Export von ca87eeba> --out <reconciliation.json> --accepted tests/replay/reference/accepted.json --notes tests/replay/reference/arch5/notes_annexB.json,tests/replay/reference/arch5/notes_p34.json,tests/replay/reference/arch5/notes_p5.json,tests/replay/reference/arch5/notes_ext.json
+node tools/replay/arch5_probe.mjs --recon <reconciliation.json> --out tests/replay/reference/arch5/ext_probe.json
 ```
+
+Regeln der erweiterten P-Größen (`arch5_reconcile.mjs` `EXT_CAUSES`, Größen `EXT_DIMS`: Zeitsumme, Würfe, Kampf, HP, Fertigkeiten, Dungeon, Vereinbarungen; je Fall geprüft): `ext_area` (auf dem ins Gebietsmodell übertragenen Vorzustand gleich `ca87eeba`), `ext_coupled` (gekoppelter Weg kommt mit dem Spielerzug an, Pauschalzeit je Ankunft), `ext_after_travel` (der Schritt nach seinem Weg läuft jetzt am Ziel statt „arrival pending“), `ext_flat_arrival` (dieselben Ankünfte, Pauschalzeit je Ankunft, erzählte Wegzeit angerechnet), `ext_dice_after_travel` (seine Suche nach dem Weg wird am Ziel gewürfelt), `ext_dice_scope` (der Weg ist ein gewöhnlicher Schritt, die Suche gilt dem Ziel), `ext_attack_evidence` (der Angriff ist laut unveränderter Prosaprüfung in der Antwort begangen).
 
 `tools/replay/modern.mjs` spielt alte Extractorantworten einer JSON-Lines-Engine über `tools/extract_adapter.mjs` (ADAPTED MOCK, wie `replay.mjs` seit Paket 4). Die Modern-P-Prüfung zeichnet jeden Stand mit `AVERETH_REPLAY_AUDIT` auf.
 

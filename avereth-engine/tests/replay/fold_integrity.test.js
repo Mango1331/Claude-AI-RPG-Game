@@ -12,6 +12,7 @@ import { rec, foldChat, foldBlock } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, extractionRequest, runExtraction, applyExtraction } from '../../src/v4/runtime.js';
 import { createWorldJobs } from '../../src/v4/world_jobs.js';
 import { loadRun, recordOutput, recordFingerprint, referenceFor, DEFAULT_BASELINE, DEFAULT_ACCEPTED } from '../../tools/replay/replay.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs';
 
 const content = await loadProductContent();
 const run = loadRun('b19-mage');
@@ -32,10 +33,12 @@ function repair(chat, at = 9) {
     chat[at].extra.avereth.events = chat[at].extra.avereth.events.filter((e) => e.d?.id !== GHOST.d.id);
     return chat;
 }
+// ADAPTED MOCK (Arch-P5): a recorded extractor answer of the old envelope is played as JSON Lines (tools/extract_adapter.mjs,
+// as the replay check plays it since Arch-P4); the recording stays unchanged
 function counting(answers = []) {
     const queue = [...answers];
     const calls = [];
-    return { calls, llm: async ({ purpose }) => { calls.push(purpose); const a = queue.shift(); return a ? a.content : null; } };
+    return { calls, llm: async ({ purpose }) => { calls.push(purpose); const a = queue.shift(); return a ? (/^extract/.test(purpose) && typeof a.content === 'string' ? toJsonLines(a.content) : a.content) : null; } };
 }
 const snapshot = (chat) => JSON.stringify(chat);
 const withoutRecord = (chat, i) => { delete chat[i].extra.avereth; return chat; };

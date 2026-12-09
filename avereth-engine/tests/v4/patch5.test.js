@@ -778,8 +778,11 @@ test('a healer search ends at its confirmed stop, independently of later travel'
     // the arrive, a later arrive home after it). In the line contract each of those answers is the place line of Harrowby
     // with alaric_here (the adapter writes no halt beside an arrive, nothing for an arrive at a known id): he went into it,
     // so the search ends there (old → new: not done → done at loc.harrowby); variants 2–4 unchanged
+    // Arch-P5 (ADAPTED MOCK, tools/extract_adapter.mjs): variant 1 – arrived:false beside an arrive at a new place out on the
+    // road – is the old form of a halt and is converted to the halt line (with the place line): he stopped short, the search
+    // goes on (back to not done, as before Arch-P3; variants 5 and 6 stay done)
     for (const [receipt, deltas, done] of [
-        [{arrived:false}, [stop], true],
+        [{arrived:false}, [stop], false],
         [{arrived:true}, [stop], true],
         [{arrived:true}, [], false],
         [{arrived:true,at:town}, [stop,home], true],

@@ -8,7 +8,15 @@
 //
 // What it does (old → new):
 //   expected[k]            → {"type":"answer","step":k, …} without arrived/at/approach (his ways arrive by default);
-//                            arrived false with no arrive of that step → {"type":"halt","step":k}
+//                            arrived false → {"type":"halt","step":k} (Arch-P5: an arrive at a new place, or at a known
+//                            stop on the realm road "realm.…", beside it is where he stopped on the way, the old form of a
+//                            halt; User16 M18/M28, User17 M16, b17-warrior#62), except where the old answer shows the
+//                            step did end: an arrive at a known place id off the road (his goal, a gate, the town he went
+//                            out into: the default arrival) or at a new place inside one (101 World: a part of the hunting
+//                            area he went to; no batch answer), another step of the answer arrived (the arrive is that
+//                            step's, b19-warrior#74), or the step's own "at" is the new place (the find of his search,
+//                            b19-warrior#196); an answer without any arrive keeps arrived false a halt (hotfix_721).
+//                            Until Arch-P5 any arrive kept the halt out
 //   arrive at {new: …}     → place {known:"here", alaric_here:true};   arrive at a known id → nothing (the default arrival)
 //   person.new             → person {ref, name, role, desc, here, …} (+ position {who, band} for its band)
 //   person.named           → person {id, name};  enter → person {id, here:true};  leave → gone {who}
@@ -62,7 +70,12 @@ export function toJsonLines(old) {
         } else Object.assign(placeLines.get(key), extra);
         return n.name;
     };
+    // Arch-P5: only an arrive at a known place id off the realm road (the default arrival there) keeps a step's arrived false
+    // from being a halt
     const anyArrive = deltas.some((d) => d.type === 'arrive');
+    const offRoad = (id) => typeof id === 'string' && !/^realm\./.test(id);
+    const knownArrive = deltas.some((d) => d.type === 'arrive' && (offRoad(d.at) || offRoad(d.at?.new?.parent)));
+    const otherArrived = Object.values(value.expected && typeof value.expected === 'object' ? value.expected : {}).some((e) => e?.arrived === true);
     // the line each old step became (its own line, not a place line it brought along): a quest claim's depends_on cites it
     const lineOf = new Map();
     for (const d of deltas) {
@@ -142,7 +155,8 @@ export function toJsonLines(old) {
     }
     for (const [k, e] of Object.entries(value.expected && typeof value.expected === 'object' && !Array.isArray(value.expected) ? value.expected : {})) {
         if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
-        if (e.arrived === false && !anyArrive) out.push({ type: 'halt', step: Number.isInteger(Number(k)) ? Number(k) : null });
+        // (with no arrive in the answer at all, arrived false is the halt as until Arch-P5; the exceptions read the arrives)
+        if (e.arrived === false && (!anyArrive || (!knownArrive && !otherArrived && !(e.at && typeof e.at === 'object')))) out.push({ type: 'halt', step: Number.isInteger(Number(k)) ? Number(k) : null });
         const rest = drop(e, ['arrived', 'at', 'approach']);
         out.push({ type: 'answer', step: String(k), ...rest });
     }

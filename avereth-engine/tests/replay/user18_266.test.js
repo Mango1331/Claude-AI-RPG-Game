@@ -10,6 +10,8 @@ import {recording} from '../../tools/gold/convert.mjs';
 import {actionPrefix} from '../../src/action_input.js';
 import {parseInitialBoard} from '../../src/v4/guild.js';
 import {boardFor} from '../../src/v4/runtime.js';
+import {toJsonLines} from '../../tools/extract_adapter.mjs';
+import {habitatOf} from '../../src/v4/population.js';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const {host,runtime,content}=await engineAt(root);
 // Paket 1C: the recorded run is historical (never rewritten, tools/gold/convert.mjs refuses it); an engine of gold reads
@@ -62,7 +64,9 @@ test('User18 M21/M23/M29/M32: original tactical conversations reach narration, o
         assert.equal(result.action,'context',String(i));
         assert.ok(!record.events.some(e=>/^(?:party\.|coin\.|item\.|encounter\.|object\.moved)/.test(e.t)));
         const actions=record.events.at(-1).d.outcome.actions.join('\n');
-        if (i===21) assert.match(actions,/LOCAL APPROACH.*east gate/);
+        // Arch-P5 (§13.4.3, §13.8: no local GO to micro places): the way to the east gate within the hall books no place;
+        // the narration takes it (until Arch-P3 a LOCAL APPROACH with its standpoint)
+        if (i===21) assert.match(actions,/east gate.*he stays at Adventurers' Guild hall/);
         if (i===23) assert.match(actions,/No change to terms/);
     }
 });
@@ -78,14 +82,18 @@ test('User18 T10 and T11: four actual identities, no duplicate after observing a
     const chat=structuredClone(messages.slice(0,29));
     delete chat[28].extra.avereth;
     runtime.processReplyAny(chat,28,content,{});
-    await runtime.runExtraction(chat,28,content,async()=>answers[28][0].content);
+    // ADAPTED MOCK (Arch-P5): the recorded extractor answers of the old envelope are played as JSON Lines
+    // (tools/extract_adapter.mjs); the recording stays unchanged
+    await runtime.runExtraction(chat,28,content,async()=>toJsonLines(answers[28][0].content));
     const ids=arr=>host.foldChat(arr).state.scene.present.filter(id=>id.startsWith('mon.'));
     assert.equal(ids(chat).length,4);
     const expected=ids(chat);
     const s=host.foldChat(chat).state;
     assert.ok(Object.values(s.places).some(p=>p.dungeon?.real));
     for (const id of expected) {
-        assert.equal(s.entities[id].population_at,s.scene.at);
+        // Arch-P3 (§13.4.5, §13.8 Populationen → Gebiet): the creature's habitat is the area it is met in (until Arch-P3
+        // population_at, the place of the population on the old place chain)
+        assert.equal(s.entities[id].habitat,habitatOf(s,s.scene.at));
         assert.equal(s.scene.positions[id].band,'SHORT');
         assert.ok(s.entities[id].profile.level>=1 && s.entities[id].profile.level<=3);
     }
@@ -93,7 +101,7 @@ test('User18 T10 and T11: four actual identities, no duplicate after observing a
     chat.push(...observation);
     delete observation[1].extra.avereth;
     runtime.processReplyAny(chat,30,content,{});
-    await runtime.runExtraction(chat,30,content,async()=>answers[35][0].content);
+    await runtime.runExtraction(chat,30,content,async()=>toJsonLines(answers[35][0].content));
     assert.deepEqual(ids(JSON.parse(JSON.stringify(chat))),expected);
     assert.deepEqual(host.foldChat(chat).errors,[]);
 });

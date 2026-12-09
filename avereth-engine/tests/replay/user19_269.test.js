@@ -10,6 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {engineAt} from '../../tools/replay/replay.mjs';
 import {approachingHere} from '../../src/v4/domain.js';
 import {thresholdSlot} from '../../src/v4/living.js';
+import {toJsonLines} from '../../tools/extract_adapter.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const {messages, answers} = JSON.parse(gunzipSync(fs.readFileSync(new URL('user19/original.json.gz', import.meta.url))));
 const {host, runtime, content} = await engineAt(root);
@@ -24,7 +25,9 @@ async function reply(i, edit = null) {
     if (edit) edit(raw);
     runtime.processReplyAny(chat, i, content, {});
     const calls = [];
-    await runtime.runExtraction(chat, i, content, async ({purpose}) => { calls.push(purpose); return JSON.stringify(raw); });
+    // ADAPTED MOCK (Arch-P5): the archived answer of the old envelope (edited as the case says) is played as JSON Lines
+    // (tools/extract_adapter.mjs); the archive stays unchanged
+    await runtime.runExtraction(chat, i, content, async ({purpose}) => { calls.push(purpose); return toJsonLines(JSON.stringify(raw)); });
     const fold = host.foldChat(chat);
     assert.deepEqual(fold.errors, []);
     return {chat, state: fold.state, record: host.rec(chat[i]), events: host.rec(chat[i]).events, calls};
@@ -37,7 +40,11 @@ test('User19 M16 red/green: the flat person.new.at no longer drops the woodcutte
     assert.deepEqual(calls, ['extract']);
     assert.deepEqual(rejected(events), ['person.new:ambient'], 'the girl (relevant:false) remains scene colour');
     assert.ok(state.scene.present.includes('npc.woodcutter_fork'));
-    assert.equal(state.scene.at, FORK);
+    // Arch-P5 (§13.4.1; adapter: arrived false beside a new place is the old form of a halt): the fork of the track is where
+    // the story stops him on the way, his stop the engine's point on the road (until Arch-P3 a new place FORK); the journey
+    // to Mossback stays open
+    assert.equal(state.scene.approaching, 'loc.mossback_warrens');
+    assert.notEqual(state.scene.at, 'loc.mossback_warrens');
     assert.ok(Object.values(state.threads).some((t) => /dragged itself/.test(t.text)));
     assert.ok(Object.values(state.facts).some((f) => f.s === 'npc.woodcutter_fork' && f.p === 'occupation'));
     assert.equal(events.filter((e) => e.t === 'pulse.rolled').length, 0, 'a re-extraction never rolls PULSE');

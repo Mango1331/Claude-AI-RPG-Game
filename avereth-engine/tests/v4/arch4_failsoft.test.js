@@ -216,6 +216,33 @@ test('Arch-P4 guard: a later turn during the emergency retry discards its answer
     assert.equal(rec(g.chat[id]).extraction.status, 'pending');
 });
 
+// Arch-P5 (order §9 Stufe 3, Fehlerinjektion): a swipe or an edit of the reply while its emergency retry runs discards that
+// answer as well – nothing of it is booked on the changed text (the same guard as for the first call, runtime.js current)
+for (const [kind, change] of [
+    ['swipe', (m) => { m.swipes = [m.mes, 'He turns back at the gate instead.']; m.swipe_id = 1; m.mes = m.swipes[1]; }],
+    ['edit', (m) => { m.mes = `${m.mes} He hesitates.`; }],
+]) {
+    test(`Arch-P5 guard: a ${kind} during the emergency retry discards its answer; nothing is booked on the changed reply`, async () => {
+        const g = await walking();
+        const id = pending(g);
+        const clock = g.state().clock.minute;
+        const asked = [];
+        const x = await runExtraction(g.chat, id, content, async ({ purpose }) => {
+            asked.push(purpose);
+            if (purpose === 'extract_emergency') {
+                change(g.chat[id]);
+                return ANSWER_STEP_1;
+            }
+            return GARBAGE;
+        });
+        assert.deepEqual(asked, ['extract', 'extract_emergency']);
+        assert.equal(x.changed, false);
+        assert.ok(!x.applied, 'the answer to the old text is not applied');
+        assert.notEqual(rec(g.chat[id])?.extraction?.status, 'applied');
+        assert.equal(g.state().clock.minute, clock, 'no time of the discarded answer is booked');
+    });
+}
+
 // ------------------------------------------------------------------------------------------------ "Erneut übernehmen"
 test('Arch-P4: "Erneut übernehmen" after a total failure books the turn once: the same world as a direct success (time, arrival, people), no re-roll', async () => {
     const t = T('t1');

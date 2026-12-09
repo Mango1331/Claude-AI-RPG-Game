@@ -38,6 +38,9 @@ function serializableAuth(auth) {
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
         // .281 Etappe 10 (Fachplan B §2.2, 2F): the turn's one hint {src, type, key, id}; the fold's lock reads it (state.js)
         ...(auth.hint ? { hint: auth.hint } : {}),
+        // Arch-P5 fix (category A, §13.1 P: Würfe): his sneaking step within the place (commands.js), checked by the world
+        // against the actual observers there (world.js local stealth)
+        ...(auth.sneak ? { sneak: auth.sneak } : {}),
         // Prototype C (src/v4/planner.js): the engine's own time and recovery this turn
         ...(auth.c ? { c: true, booked_min: auth.booked_min || 0, recovered: !!auth.recovered } : {}),
     };

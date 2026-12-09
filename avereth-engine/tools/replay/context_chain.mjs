@@ -1,0 +1,153 @@
+// Architekturtransformation Paket 5 (§8): the context a build sends, measured on world states it made itself.
+//
+// The batch corpus (tests/replay/corpus) is played from each run's campaign start as one chain: every player turn and
+// reply is processed by the build at --engine on the chat as the build itself recorded it so far (its own records of
+// the earlier messages, never the historic ones), with the recorded model answers in call order. So each build's
+// places, people and memories are its own (Paket 2: no rooms or sub-places, PEOPLE OF; Paket 3: areas), from the same
+// player inputs and the same answers; the target corpus (tools/corpus/run.mjs) measures the fixed states instead.
+//
+//   node tools/replay/context_chain.mjs --engine <avereth-engine root> [--runs <label,label>] [--json <out.json>]
+//
+// Measured per model request, in characters (exactly) and tokens (estimated as the build's packer does, chars / 4;
+// no tokenizer of the models is available offline):
+//   planner, extractor   the whole request (system message with its fixed rules and the dynamic catalog, and the
+//                        state context), its system and its dynamic part, the geographic share of the state context
+//                        (sections by header, tools/corpus/context_metrics.mjs) and the people of a GO's place
+//   narrator             the engine block (packed sections, their tokens, the geographic ones, PEOPLE OF / arrival cards);
+//                        the host's own texts (card, history) are not in the batch corpus: tools/replay/modern.mjs
+//                        measures the whole narrator request with them (AVERETH_MEASURES)
+// A recorded answer the build asks for out of order is a replay error of that message (counted; the message then stays
+// without a record in the chain). The adapters are the ones replay.mjs uses (ADAPTED MOCK: Gold 1 cp = 1 Gold for a
+// gold build, JSON Lines for an engine of extract-6 or later, the finance and board-slot contract translations). No
+// provider is called; nothing is written but --json.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { engineAt, loadCorpus, goldEngine, DEFAULT_CORPUS } from './replay.mjs';
+import { recordedBoardSlot } from './contract_board_slot.mjs';
+import { hasContract, contractText } from './contract_c.mjs';
+import { hasFinanceContract, financeText } from './contract_f.mjs';
+import { toJsonLines } from '../extract_adapter.mjs';
+import { geoShare, narratorShare, peopleShare } from '../corpus/context_metrics.mjs';
+
+const args = process.argv.slice(2);
+const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
+const root = path.resolve(opt('--engine') || path.join(path.dirname(new URL(import.meta.url).pathname), '../..'));
+const labels = opt('--runs') ? opt('--runs').split(',') : null;
+const E = await engineAt(root);
+const { host, runtime, content } = E;
+const { EXTRACTOR_VERSION } = await import(pathToFileURL(path.join(root, 'src/v4/extract.js')).href);
+const linesEngine = Number(/^extract-(\d+)/.exec(EXTRACTOR_VERSION || '')?.[1] || 0) >= 6;
+const gold = goldEngine(content);
+const finance = hasFinanceContract(content.deltaVocab);
+const contractC = hasContract(content.deltaVocab);
+const tokens = (chars) => Math.ceil(chars / 4);
+
+function scripted(answers = [], convert, requests) {
+    const queue = [...answers];
+    const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
+    const llm = async ({ purpose, messages }) => {
+        requests.push({ purpose, messages });
+        const next = queue.shift();
+        if (!next || next.missing || role(next.purpose) !== role(purpose)) throw Object.assign(new Error(`chain: no recorded answer for ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
+        if (next.error) {
+            const code = { timeout: 'LLM_TIMEOUT', cancelled: 'LLM_CANCELLED', provider: 'LLM_PROVIDER' }[next.error.kind];
+            throw Object.assign(new Error(`replayed ${next.error.kind} error`), code ? { code } : {});
+        }
+        let text = convert ? convert(next.content, purpose) : next.content;
+        if (linesEngine && /^extract/.test(purpose)) text = toJsonLines(text); // ADAPTED MOCK (as replay.mjs)
+        return recordedBoardSlot(text, purpose, messages);
+    };
+    return llm;
+}
+
+// one request: its messages measured (system = the first system message: fixed rules and catalog)
+function measureRequest({ purpose, messages }) {
+    const sys = messages.filter((m) => m.role === 'system').reduce((n, m) => n + String(m.content || '').length, 0);
+    const all = messages.reduce((n, m) => n + String(m.content || '').length, 0);
+    const user = messages.filter((m) => m.role === 'user').map((m) => String(m.content || '')).join('\n');
+    const g = geoShare(messages.filter((m) => m.role === 'user')[0]?.content);
+    return { purpose, chars: all, system: sys, dynamic: all - sys, state: g.chars, geo: g.geo_chars, people: peopleShare(user) };
+}
+
+const rows = { planner: [], extractor: [], narrator: [] };
+const perRun = {};
+for (const run of loadCorpus(DEFAULT_CORPUS, { gold })) {
+    const label = run.source.label;
+    if (labels && !labels.includes(label)) continue;
+    const chat = run.chat;
+    const chain = [];
+    const tally = { player: 0, reply: 0, errors: 0, planner_failed: 0 };
+    for (let i = 0; i < chat.length; i++) {
+        const m = chat[i];
+        const r = m.extra?.avereth;
+        const own = structuredClone(m);
+        if (own.extra) delete own.extra.avereth;
+        // the campaign start (character, world) is the same for every build: kept as recorded; a system answer has no world
+        if (!r || (!m.is_user && (m.is_system || r.system_answer || (!r.extraction && r.events?.some((e) => e.t === 'campaign.started'))))) { chain.push(m); continue; }
+        const copy = [...chain, own];
+        const requests = [];
+        try {
+            if (m.is_user) {
+                if (!r.input_hash) { chain.push(own); continue; }
+                if (m.is_system && r.command) own.is_system = false;
+                const prior = finance ? host.foldChat(copy, i).state : null;
+                const llm = scripted(run.answers[i], prior ? (t, p) => financeText(t, p, prior, content, { message: own.mes ?? null }) : null, requests);
+                const res = await runtime.prepareGenerationAsync(copy, content, { type: 'normal', settings: {}, llm });
+                tally.player += 1;
+                if (own.extra?.avereth?.interp?.failed || own.extra?.avereth?.plan?.failed) tally.planner_failed += 1;
+                const ctx = res?.context;
+                const text = ctx?.text ?? (typeof ctx === 'string' ? ctx : null);
+                if (res?.action === 'context' && text) {
+                    const n = ctx.sections ? narratorShare(ctx.sections) : null;
+                    rows.narrator.push({ run: label, i, chars: text.length, tokens: n?.tokens ?? tokens(text.length), geo_tokens: n?.geo_tokens ?? null, people: peopleShare(text) });
+                }
+            } else {
+                if (r.text_hash !== E.util.hash32(m.mes)) { chain.push(own); continue; } // a stale swipe's record: none
+                const before = contractC || finance ? host.foldChat(copy, i).state : null;
+                const llm = scripted(run.answers[i], before ? (t, p) => {
+                    let x = /^extract/.test(p) && contractC ? contractText(t, before, content, { prose: own.mes ?? null }) : t;
+                    if (finance) x = financeText(x, p, before, content, { prose: own.mes ?? null });
+                    return x;
+                } : null, requests);
+                const p = runtime.processReplyAny(copy, i, content, {});
+                if (p.extract) await runtime.runExtraction(copy, i, content, llm);
+                tally.reply += 1;
+            }
+        } catch {
+            tally.errors += 1;
+            if (copy[i]?.extra) delete copy[i].extra.avereth;
+        }
+        for (const q of requests) {
+            const k = /^plan/.test(q.purpose) ? 'planner' : /^extract/.test(q.purpose) ? 'extractor' : null;
+            if (k) rows[k].push({ run: label, i, ...measureRequest(q) });
+        }
+        chain.push(copy[i]);
+    }
+    const end = host.foldChat(chain).state;
+    const places = Object.values(end.places || {});
+    perRun[label] = { ...tally, messages: chat.length,
+        end_state: { places: places.length, interiors: places.filter((p) => p.kind === 'interior' || p.kind === 'room').length,
+            people: Object.values(end.entities || {}).filter((e) => e.kind === 'npc').length,
+            memories: Object.keys(end.memories || {}).length, facts: Object.keys(end.facts || {}).length } };
+    process.stderr.write(`${label}: ${JSON.stringify(perRun[label])}\n`);
+}
+
+const mean = (xs, f) => (xs.length ? Math.round(xs.reduce((n, x) => n + f(x), 0) / xs.length) : null);
+const share = (xs, a, b) => { const t = xs.reduce((n, x) => n + (x[b] || 0), 0); return t ? Math.round((xs.reduce((n, x) => n + (x[a] || 0), 0) / t) * 1000) / 10 : null; };
+const req = (xs) => ({ requests: xs.length, mean_chars: mean(xs, (x) => x.chars), mean_system: mean(xs, (x) => x.system), mean_dynamic: mean(xs, (x) => x.dynamic),
+    est_tokens_mean: tokens(mean(xs, (x) => x.chars) || 0), state_geo_share: share(xs, 'geo', 'state'), mean_state: mean(xs, (x) => x.state), mean_geo: mean(xs, (x) => x.geo),
+    people_blocks: xs.filter((x) => x.people.blocks).length, people_mean_chars: mean(xs.filter((x) => x.people.blocks), (x) => x.people.chars) });
+const nar = rows.narrator;
+const summary = {
+    engine: E.version, root: path.basename(root), gold, lines_engine: linesEngine, extractor_version: EXTRACTOR_VERSION || null,
+    runs: Object.keys(perRun).length, player_turns: Object.values(perRun).reduce((n, r) => n + r.player, 0), replies: Object.values(perRun).reduce((n, r) => n + r.reply, 0),
+    errors: Object.values(perRun).reduce((n, r) => n + r.errors, 0),
+    planner: req(rows.planner.filter((x) => x.purpose === 'plan')), planner_all: req(rows.planner),
+    extractor: req(rows.extractor.filter((x) => x.purpose === 'extract')), extractor_all: req(rows.extractor),
+    narrator: { blocks: nar.length, mean_chars: mean(nar, (x) => x.chars), mean_tokens: mean(nar, (x) => x.tokens), geo_share_tokens: share(nar, 'geo_tokens', 'tokens'),
+        people_blocks: nar.filter((x) => x.people.blocks).length, people_mean_chars: mean(nar.filter((x) => x.people.blocks), (x) => x.people.chars) },
+    end_state: Object.fromEntries(['places', 'interiors', 'people', 'memories', 'facts'].map((k) => [k, Object.values(perRun).reduce((n, r) => n + r.end_state[k], 0)])),
+};
+console.log(JSON.stringify(summary, null, 1));
+if (opt('--json')) fs.writeFileSync(opt('--json'), `${JSON.stringify({ format: 'avereth-context-chain-1', summary, runs: perRun }, null, 1)}\n`);

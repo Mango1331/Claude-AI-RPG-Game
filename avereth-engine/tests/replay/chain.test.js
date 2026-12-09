@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
 import { rec, foldChat, messageEvents, foldBlock } from '../../src/host.js';
 import { prepareGenerationAsync, campaignSupport } from '../../src/v4/runtime.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recording's hunt contract was booked before the area model; validateRecorded excepts
+// exactly that historic hunt (tests/helpers/area_model.js), every other problem is still reported
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { loadRun } from '../../tools/replay/replay.mjs';
 
 const content = await loadProductContent();

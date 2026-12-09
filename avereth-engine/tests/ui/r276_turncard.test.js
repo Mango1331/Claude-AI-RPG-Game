@@ -142,7 +142,10 @@ test('C1: an arrival inside the destination reaches it (the hall of the town he 
 
 test('C1: a step that had to wait for the arrival is said as such; after the confirmed arrival it can be sent again', async () => {
     // Arch-P3/4 (§13.7.1): old envelope report → ADAPTED MOCK through toJsonLines in replay(); arrived:false is the halt line
-    const chat = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
+    // Arch-P5 (§13.4.2, §13.8): a rest at the end of a plain way to a known place now books the arrival and runs there (no
+    // waiting any more); a way that waits for a prerequisite of his (after) still leaves the step after it waiting – the
+    // card's wording for such a step is what this test holds
+    const chat = await replay([{ seq: 1, type: 'go', to: HALL, after: 'the rain has stopped', quote: 'once the rain has stopped I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
         { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
     const o = outcomeOf(rec(chat[49]));
     assert.ok(o.resolutions.some((r) => r.type === 'activity' && r.reason === 'arrival pending'), JSON.stringify(o.resolutions));
@@ -151,10 +154,17 @@ test('C1: a step that had to wait for the arrival is said as such; after the con
     assert.ok(c.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich; jetzt erneut senden$/.test(t)), JSON.stringify(c.texts));
     assert.ok(!c.texts.some((t) => /steht noch aus/.test(t)), JSON.stringify(c.texts));
     // not arrived: the same step without the invitation to send it again
-    const away = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
+    const away = await replay([{ seq: 1, type: 'go', to: HALL, after: 'the rain has stopped', quote: 'once the rain has stopped I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
         { expected: { 1: { arrived: false } }, deltas: [] });
     const n = card(away, 49, 50);
     assert.ok(n.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich$/.test(t)), JSON.stringify(n.texts));
+    // Arch-P5: the plain way to the known hall – the rest is booked there in this message; the card names no step undone
+    const plain = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
+        { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
+    const po = outcomeOf(rec(plain[49]));
+    assert.ok(po.resolutions.some((r) => r.type === 'activity' && r.status === 'resolved'), JSON.stringify(po.resolutions));
+    assert.equal(foldChat(plain).state.scene.at, HALL);
+    assert.ok(!card(plain, 49, 50).texts.some((t) => /^Tätigkeit nicht ausgeführt/.test(t)));
 });
 
 test('C1: an edited earlier message with a new reply gets its card although the old branch holds a later player message', () => {

@@ -1,0 +1,2158 @@
+{
+ "format": "arch5-probe-1",
+ "engine": "4.3.0-c.6.6.287",
+ "recon": "reconciliation.json.gz",
+ "cases": {
+  "b16-rogue-sale#30": {
+   "recorded": {
+    "minutes": 15,
+    "time": {
+     "narration": 15
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "realm.caelreth.the_gravel_bars_of_the_weir_crossing_shallows_on_the_glassmere_stream",
+     "name": "the gravel bars of the Weir Crossing shallows on the Glassmere stream",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 15,
+     "travel": 45
+    },
+    "moves": [
+     "realm.caelreth.the_gravel_bars_of_the_weir_crossing_shallows_on_the_glassmere_stream"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "narration": 15,
+     "travel": 45
+    },
+    "moves": [
+     "realm.caelreth.the_gravel_bars_of_the_weir_crossing_shallows_on_the_glassmere_stream"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "narration": 15
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 15,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "realm.caelreth.the_gravel_bars_of_the_weir_crossing_shallows_on_the_glassmere_stream"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b16-rogue-sale#56": {
+   "recorded": {
+    "minutes": 10,
+    "time": {
+     "travel": 10
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 10,
+     "time": {
+      "travel": 10
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 10,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 10,
+     "time": {
+      "narration": 10
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 10,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 10,
+     "time": {
+      "narration": 10
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 10,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "time:travel_time"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": false,
+    "chain_nohalt": false
+   }
+  },
+  "b16-rogue-sale#58": {
+   "recorded": {
+    "minutes": 30,
+    "time": {
+     "travel": 30
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 30,
+     "time": {
+      "rest": 30
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 7,
+     "time": {
+      "travel": 7
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 37,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 30,
+     "time": {
+      "rest": 30
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 30,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 30,
+     "time": {
+      "rest": 30
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 30,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": true,
+    "chain_nohalt": true
+   }
+  },
+  "b17-rogue#34": {
+   "recorded": {
+    "minutes": 75,
+    "time": {
+     "travel": 75
+    },
+    "moves": [
+     "realm.caelreth"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+     ],
+     "checks": 1,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "narration": 15
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 75,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+     ],
+     "checks": 1,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "narration": 15
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 75,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+     ],
+     "checks": 1,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "narration": 15
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 75,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "time:travel_time"
+    ]
+   },
+   "p2_step_minutes": 0,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": false,
+    "chain_nohalt": false
+   }
+  },
+  "b17-rogue#36": {
+   "recorded": {
+    "minutes": 5,
+    "time": {
+     "narration": 5
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "realm.caelreth.the_eel_weirs_of_the_reed_flats",
+     "name": "the eel-weirs of the Reed Flats",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 5,
+     "travel": 55
+    },
+    "moves": [
+     "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "narration": 5,
+     "travel": 55
+    },
+    "moves": [
+     "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 5,
+     "time": {
+      "narration": 5
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 5,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b17-rogue#228": {
+   "recorded": {
+    "minutes": 30,
+    "time": {
+     "travel": 30
+    },
+    "moves": [
+     "realm.caelreth"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 30,
+     "time": {
+      "travel": 30
+     },
+     "moves": [
+      "realm.caelreth"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 30,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [
+      "realm.caelreth"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "realm.caelreth.the_eel_weirs_of_the_reed_flats"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 60,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "bid:offer"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": true,
+    "chain_nohalt": false
+   }
+  },
+  "b17-rogue#250": {
+   "recorded": {
+    "minutes": 45,
+    "time": {
+     "travel": 45
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 45,
+     "time": {
+      "travel": 45
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 45,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 45,
+     "time": {
+      "narration": 45
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 45,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 45,
+     "time": {
+      "narration": 45
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 45,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "time:travel_time"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": false,
+    "chain_nohalt": false
+   }
+  },
+  "b17-warrior#24": {
+   "recorded": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.alderwatch",
+     "name": "Alderwatch",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.alderwatch"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b17-warrior#162": {
+   "recorded": {
+    "minutes": 25,
+    "time": {
+     "narration": 25
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "realm.valedorn_crown.the_timber_wharves_of_crownheart",
+     "name": "the timber wharves of Crownheart",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 25,
+     "travel": 35
+    },
+    "moves": [
+     "realm.valedorn_crown.the_timber_wharves_of_crownheart"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "narration": 25,
+     "travel": 35
+    },
+    "moves": [
+     "realm.valedorn_crown.the_timber_wharves_of_crownheart"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 25,
+     "time": {
+      "narration": 25
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 25,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "realm.valedorn_crown.the_timber_wharves_of_crownheart"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b17-warrior#188": {
+   "recorded": {
+    "minutes": 60,
+    "time": {
+     "narration": 60
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "lodging room upstairs",
+     "name": "lodging room upstairs",
+     "kind": "interior",
+     "known": "here",
+     "parent": "loc.crownheart.crossed_oar_and_tankard_lodging_house",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 60
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "narration": 60
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 691,
+     "time": {
+      "sleep": 691
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 691,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "time:travel_time"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": true,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b17-warrior#204": {
+   "recorded": {
+    "minutes": 2,
+    "time": {
+     "narration": 2
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "the second warm hole",
+     "name": "the second warm hole",
+     "kind": "site",
+     "known": "here",
+     "parent": "loc.the_hollow_boom_log",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 2,
+     "travel": 58
+    },
+    "moves": [
+     "loc.the_second_warm_hole"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "narration": 2,
+     "travel": 13
+    },
+    "moves": [
+     "loc.the_second_warm_hole"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 2,
+     "time": {
+      "narration": 2
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 2,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_second_warm_hole"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b17-warrior#230": {
+   "recorded": {
+    "minutes": 5,
+    "time": {
+     "narration": 5
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.bramble_gap_on_the_east_side",
+     "name": "bramble gap on the east side",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 5,
+     "travel": 55
+    },
+    "moves": [
+     "loc.bramble_gap_on_the_east_side"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "narration": 5,
+     "travel": 10
+    },
+    "moves": [
+     "loc.bramble_gap_on_the_east_side"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 5,
+     "time": {
+      "narration": 5
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 5,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.bramble_gap_on_the_east_side"
+    ],
+    "combat": [],
+    "rejected": [
+     "hostile:attack_commitment"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b18-rogue#140": {
+   "recorded": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates",
+     "name": "the millpond at Gristbeck, upstream of the millrace gates",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 1,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": 0,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b18-warrior#106": {
+   "recorded": {
+    "minutes": 60,
+    "time": {
+     "narration": 45,
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_millrace_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "the Millrace millhouse",
+     "name": "the Millrace millhouse",
+     "kind": "site",
+     "known": "here",
+     "parent": "realm.valedorn_crown",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 45,
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_millrace_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 60,
+    "time": {
+     "narration": 45,
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_millrace_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "loc.the_millhouse_yard"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 60,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 45,
+    "time": {
+     "travel": 45
+    },
+    "moves": [
+     "loc.the_millrace_millhouse"
+    ],
+    "combat": [],
+    "rejected": [
+     "person.new:npc_identity",
+     "fact:npc_continuity",
+     "memory:npc_continuity"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b18-warrior#180": {
+   "recorded": {
+    "minutes": 20,
+    "time": {
+     "narration": 20
+    },
+    "moves": [
+     "loc.alderwatch.marens_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "Maren's millhouse",
+     "name": "Maren's millhouse",
+     "kind": "site",
+     "known": "here",
+     "parent": "loc.alderwatch",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 20,
+    "time": {
+     "narration": 20
+    },
+    "moves": [
+     "loc.alderwatch.marens_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 20,
+    "time": {
+     "narration": 20
+    },
+    "moves": [
+     "loc.alderwatch.marens_millhouse"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "loc.the_millrace_millhouse"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 60,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.the_millrace_millhouse"
+    ],
+    "combat": [],
+    "rejected": [
+     "person.new:ambient"
+    ]
+   },
+   "p2_step_minutes": 0,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": true,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b18-warrior#392": {
+   "recorded": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.bramble_rise_above_the_oak_fold",
+     "name": "bramble rise above the oak fold",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.bramble_rise_above_the_oak_fold"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.bramble_rise_above_the_oak_fold"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 120,
+     "time": {
+      "rest": 120
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 120,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.bramble_rise_above_the_oak_fold"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-mage#76": {
+   "recorded": {
+    "minutes": 15,
+    "time": {
+     "narration": 15
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.tall_reed_weirs",
+     "name": "tall-reed weirs",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 30,
+    "time": {
+     "narration": 15,
+     "travel": 15
+    },
+    "moves": [
+     "loc.tall_reed_weirs"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 30,
+    "time": {
+     "narration": 15,
+     "travel": 15
+    },
+    "moves": [
+     "loc.tall_reed_weirs"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 1,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "narration": 15
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 15,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 30,
+    "time": {
+     "narration": 15,
+     "travel": 15
+    },
+    "moves": [
+     "loc.tall_reed_weirs"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-mage#104": {
+   "recorded": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "Copperspell's",
+     "name": "Copperspell's",
+     "kind": "interior",
+     "known": "here",
+     "parent": "loc.blackgate",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.blackgate.copperspells"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.blackgate.copperspells"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.blackgate.copperspells"
+    ],
+    "combat": [],
+    "rejected": [
+     "fact:schema"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-mage#118": {
+   "recorded": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.farthest_weir",
+     "name": "farthest weir",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.farthest_weir"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.farthest_weir"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.farthest_weir"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-rogue#46": {
+   "recorded": {
+    "minutes": 12,
+    "time": {
+     "narration": 12
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.ashbridge.iron_scale",
+     "name": "Iron Scale",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 15,
+    "time": {
+     "narration": 12,
+     "travel": 3
+    },
+    "moves": [
+     "loc.ashbridge.iron_scale"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "narration": 12,
+     "travel": 3
+    },
+    "moves": [
+     "loc.ashbridge.iron_scale"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "travel": 15
+     },
+     "moves": [
+      "loc.ashbridge.iron_scale"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 15,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.ashbridge.iron_scale"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": true,
+    "place_area": true,
+    "chain": true,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-warrior#38": {
+   "recorded": {
+    "minutes": 75,
+    "time": {
+     "travel": 75
+    },
+    "moves": [
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.alderwatch",
+     "name": "Alderwatch",
+     "known": "here",
+     "alaric_here": true
+    },
+    {
+     "type": "place",
+     "ref": "loc.alderwatch.guild_hall",
+     "name": "Adventurers' Guild hall",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 105,
+    "time": {
+     "travel": 105
+    },
+    "moves": [
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall",
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 105,
+    "time": {
+     "travel": 105
+    },
+    "moves": [
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall",
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall"
+    ],
+    "checks": 0,
+    "xp": [
+     "xp:",
+     "level.up"
+    ]
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 75,
+     "time": {
+      "travel": 75
+     },
+     "moves": [
+      "loc.alderwatch",
+      "loc.alderwatch.guild_hall"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 75,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 60,
+    "time": {
+     "travel": 60
+    },
+    "moves": [
+     "loc.alderwatch",
+     "loc.alderwatch.guild_hall"
+    ],
+    "combat": [
+     "level.up",
+     "xp.changed:pc:175"
+    ],
+    "rejected": [
+     "object.move:pc_inventory",
+     "coin.gift:guild_payout"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-warrior#270": {
+   "recorded": {
+    "minutes": 30,
+    "time": {
+     "travel": 30
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "the rubble ramp breach in the old wall",
+     "name": "the rubble ramp breach in the old wall",
+     "kind": "site",
+     "known": "here",
+     "parent": "realm.valedorn_crown.the_orchard_terraces_and_brush_slopes_of_thornhollow",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 30,
+    "time": {
+     "travel": 30
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 30,
+    "time": {
+     "travel": 30
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 7,
+     "time": {
+      "travel": 7
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 7,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 60,
+     "time": {
+      "travel": 60
+     },
+     "moves": [
+      "loc.the_rubble_ramp_breach_in_the_old_wall"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 60,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_rubble_ramp_breach_in_the_old_wall"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": false,
+    "chain": false,
+    "chain_halt0": false,
+    "chain_nohalt": false
+   }
+  },
+  "b19-warrior#272": {
+   "recorded": {
+    "minutes": 10,
+    "time": {
+     "narration": 10
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [
+    {
+     "type": "place",
+     "ref": "loc.the_third_wall_and_windfall_apples",
+     "name": "the third wall and windfall apples",
+     "known": "here",
+     "alaric_here": true
+    }
+   ],
+   "place_line": {
+    "minutes": 60,
+    "time": {
+     "narration": 10,
+     "travel": 50
+    },
+    "moves": [
+     "loc.the_third_wall_and_windfall_apples"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "place_area": {
+    "minutes": 15,
+    "time": {
+     "narration": 10,
+     "travel": 5
+    },
+    "moves": [
+     "loc.the_third_wall_and_windfall_apples"
+    ],
+    "checks": 0,
+    "xp": []
+   },
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 10,
+     "time": {
+      "narration": 10
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 10,
+    "step_record": true
+   },
+   "chain_halt0": null,
+   "chain_nohalt": null,
+   "p2": {
+    "minutes": 15,
+    "time": {
+     "travel": 15
+    },
+    "moves": [
+     "loc.the_third_wall_and_windfall_apples"
+    ],
+    "combat": [],
+    "rejected": []
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": false,
+    "place_area": true,
+    "chain": false,
+    "chain_halt0": null,
+    "chain_nohalt": null
+   }
+  },
+  "b19-warrior#332": {
+   "recorded": {
+    "minutes": 7,
+    "time": {
+     "travel": 7
+    },
+    "moves": [],
+    "checks": 0,
+    "xp": []
+   },
+   "place_lines": [],
+   "place_line": null,
+   "place_area": null,
+   "chain": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 7,
+     "time": {
+      "travel": 7
+     },
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 7,
+    "step_record": true
+   },
+   "chain_halt0": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 0,
+    "step_record": true
+   },
+   "chain_nohalt": {
+    "step": {
+     "minutes": 0,
+     "time": {},
+     "moves": [],
+     "checks": 0,
+     "xp": []
+    },
+    "reply": {
+     "minutes": 15,
+     "time": {
+      "travel": 15
+     },
+     "moves": [
+      "loc.thornhollow.the_village_forge"
+     ],
+     "checks": 0,
+     "xp": []
+    },
+    "minutes": 15,
+    "step_record": true
+   },
+   "p2": {
+    "minutes": 0,
+    "time": {},
+    "moves": [],
+    "combat": [],
+    "rejected": [
+     "offer:offer"
+    ]
+   },
+   "p2_step_minutes": null,
+   "equal_p2": {
+    "place_line": null,
+    "place_area": null,
+    "chain": false,
+    "chain_halt0": true,
+    "chain_nohalt": false
+   }
+  }
+ }
+}

@@ -55,7 +55,7 @@ import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
-import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile } from './items.js';
+import { freeObjectId, itemTraits, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock, creativeGearProfile, standardGearFields } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef, resolvePersonRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
@@ -649,6 +649,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let cutLeft = besideCut && Number.isInteger(pauseTold) ? Math.min(cutAway, Math.max(0, pauseTold - pauseCut.after_min)) : cutAway;
     const startAt = s.scene.at;
     let arrived = null;
+    // Arch-P5 fix (GPT-P34-03): a hand-over waiting for his arrival (give hand_over) has it by this reply's arrival, or by
+    // a coupled way of his message before it that arrived at its command (go.booked) where he stands
+    const reachedFor = (k) => (arrived ? arrived !== transit : (auth.gos || []).some((g) => g.booked && g.to === s.scene.at && (g.seq ?? 0) < (k.seq ?? 0)));
     let separateDestination = null;
     let stealthAt = null; // actual voluntary arrival of this GO, never a forced relocation
     let arrivedHall = null;
@@ -1688,8 +1691,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     namedHere.add(own);
                     if (d.present !== false && statusOf(s, own) !== 'dead' && !s.scene.present.includes(own)) {
                         // Arch-P3/4 fix (§13.5, §13.8 Dungeon kept): the line by its id is its entrance (the old enter: a pursuit
-                        // into the next room too); only an individual of a Dungeon level renewed since (expired) stays out
-                        if (s.entities[own].expired) snap(d, 'presence', `${own} stays where the Dungeon has it`);
+                        // into the next room too); only an individual of a Dungeon level renewed since (expired) stays out.
+                        // Arch-P5 fix (GPT-P34-07): an individual of a Dungeon level (entity.slot, living.js slotEntityEvents)
+                        // belongs to its level: by its id it comes in within that level (a pursuit through its rooms) or out
+                        // at the gate from the first level; on another level or in another Dungeon it stays where the
+                        // Dungeon has it (the level's seal and run are the engine's)
+                        const lvl = s.entities[own].slot;
+                        const where = lvl?.dungeon ? trueDungeonOf(s, s.scene.at) : null;
+                        if (s.entities[own].expired || (where && (where !== lvl.dungeon || (floorAt(s, s.scene.at) || 1) !== lvl.floor)))
+                            snap(d, 'presence', `${own} stays where the Dungeon has it`);
                         else {
                             emit({ t: 'scene.entered', d: { id: own, band: 'MEDIUM' } });
                             // Arch-P3/4 fix (§13.4.5): one reported without its area (a remote sighting) and not yet met is taken
@@ -2837,8 +2847,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // trade_contradiction and its System line (trade.js tradeContradictions)
     step = { kind: 'engine' };
     for (const x of claimsGiven(state, s, events)) {
-        emit({ t: 'service.fulfilled', d: { offer: x.offer, line: x.line } });
-        system.push(`SERVICE GIVEN — ${x.what} (${entityLabel(s, x.by)}): paid before, given now (${x.how}); nothing of it is owed any more.`);
+        emit({ t: 'service.fulfilled', d: { offer: x.offer, line: x.line, ...(x.units ? { units: x.units } : {}) } });
+        // Arch-P5 fix (GPT-P34-05): a claim of several pieces given in part stays owed for the rest
+        const rest = s.services?.find((y) => y.offer === x.offer && y.line === x.line && y.units > 1 && !y.fulfilled);
+        system.push(rest ? `SERVICE GIVEN IN PART — ${x.what} (${entityLabel(s, x.by)}): ${rest.given} of ${rest.units} given now (${x.how}); the rest is still owed.`
+            : `SERVICE GIVEN — ${x.what} (${entityLabel(s, x.by)}): paid before, given now (${x.how}); nothing of it is owed any more.`);
     }
     if (cPath) for (const x of tradeContradictions(s, { before: state, deltas: answer?.deltas, positions: tradePositions(), idOf })) {
         system.push(`PURCHASE AS BOOKED — the reply told ${x.told}; booked: ${x.booked}. The booking stands; swipe to retell.`);
@@ -4072,7 +4085,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (!o && cPath && rulesetOf(s) >= 2) {
             const k = conditionals.find(x => !x.done && x.kind === 'give' && x.template && x.object === d.object);
-            if (k && arrived && arrived !== transit && (!k.at || k.at === s.scene.at)
+            if (k && reachedFor(k) && (!k.at || k.at === s.scene.at)
                 && to.entity && giveReceiver(k) === to.entity && s.scene.present.includes(to.entity)) {
                 grant('player.give');
                 const done = resolveCommands(s, content, [{ seq: k.seq, type: 'give', object: k.object, qty: k.qty, to: to.entity }], emit, { c: true, msg });
@@ -4113,7 +4126,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // has it change hands, into someone's hands there
         const handOver = o.holder?.entity === 'pc' && conditionals.find((k) => !k.done && k.kind === 'give' && k.object === o.id);
         if (handOver) {
-            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (rulesetOf(s) >= 2 && (!arrived || arrived === transit))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
+            if (!to.entity || to.entity === 'pc' || !s.scene.present.includes(to.entity) || (handOver.to && handOver.to !== to.entity) || (handOver.toName && giveReceiver(handOver) !== to.entity) || (handOver.at && handOver.at !== s.scene.at) || (rulesetOf(s) >= 2 && !reachedFor(handOver))) { reject(d, 'pc_inventory', 'he hands it over only to the one he went to, there'); return; }
             handOver.done = true;
             grant('player.give');
             transferCargo(s, content, emit, o, to, handOver.qty, handOver.seq);
@@ -4133,7 +4146,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             (!campAt() || o.holder.loc !== s.scene.at || !Object.values(auth.takeNames || {}).some(n => sameGoods(n, o.name)))) {
             reject(d, 'pc_inventory', 'no matching take of this object at the reached camp'); return;
         }
-        if (to.entity === 'pc' && o.holder?.loc && !(auth.take || []).length) { reject(d, 'pc_inventory', 'what lies here becomes his only by his own take'); return; }
+        // Arch-P5 fix (GPT-P34-01, §13.1 P Besitz): by his own take of THIS thing. Any take of the message used to do ("I take
+        // my arrows" let the report move the blanket by the fire into his pack as well); the report's thing must be one a
+        // take of this message names (its words, either way), as at a camp above
+        if (to.entity === 'pc' && o.holder?.loc && !Object.values(auth.takeNames || {}).some((n) => sameWant(n, o.name) || sameWant(o.name, n))) { reject(d, 'pc_inventory', 'what lies here becomes his only by his own take of it'); return; }
         // D5 (.175): a ware on open sale becomes his by buying it, never by a take or a story move
         const onSale = to.entity === 'pc' ? wareOnSale(s, o) : null;
         if (onSale) { reject(d, 'for_sale', `${o.name} is ${entityLabel(s, onSale.offer.seller)}'s ware for sale (${onSale.offer.id}${onSale.open ? '' : `, ${onSale.offer.status}`}); it becomes his by buying it`); return; }
@@ -4324,14 +4340,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const quoted = (l) => { const at = typeof l.said === 'string' ? findQuote(prose, l.said) : { state: 'missing' };
             const q = priceEvidence(l.pricing, { source: prose, content, units: l.qty ?? 1, reported: l.price_gold, within: at.state === 'found' ? at : null, goods: [l.what], ownCurrency: true });
             return q.state === 'verified' ? q.gold : null; };
-        const priced = d.lines.map(l => {
+        const priced = d.lines.map(line => {
+            // Arch-P5 fix (GPT-P34-04): a standard ware the report left without quality (and without base, or with the one
+            // its name says) is read from its own name (items.js standardGearFields): a missing field never makes a
+            // standard ware creative. A quality given without a base stays refused, as since .133 (d133_gear)
+            const std = line.kind === 'goods' && line.equipment !== false && line.quality == null ? standardGearFields(content, line.what) : null;
+            const l = std && (line.base == null || line.base === std.base) ? { ...line, base: std.base, quality: std.quality } : line;
             const named = l.kind === 'goods' ? itemProfile(content, {name:l.what, balance:true, effect:l.effect, teaches:l.teaches}) : null;
             const regular = l.kind === 'goods' && l.equipment !== false && (l.base != null || l.equipment === true || (named?.kind === 'gear' && content.gear.instances.market_factors[named.rank])) && (!named?.rank || content.gear.instances.market_factors[named.rank]);
             // Arch-Paket 4 (Fachplan §13.2.3, GPT-W-01): equipment with neither a GEAR MARKET base nor a quality (a valid
             // base or category alone included) is creative equipment: the default profile of its category (items.js
             // creativeGearProfile), at the price the story names (no engine price, no minimum, values never by it). A base
             // or quality given and not supported stays refused; an E piece named by its words keeps its shared profile
-            const eNamed = named?.rank === 'E' && named.kind === 'gear' && !l.base && !l.quality;
+            const eNamed = named?.rank === 'E' && named.kind === 'gear' && !line.base && !line.quality;
             let creative = null;
             const said = regular && !eNamed ? quoted(l) : null;
             if (regular && !eNamed) {

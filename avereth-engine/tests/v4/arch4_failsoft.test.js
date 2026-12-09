@@ -129,7 +129,8 @@ test('Arch-P4: no usable line gets exactly one emergency retry; failing that, th
     // the same turn with a clean empty report, applied directly: the same world (only the failure note differs)
     const e = await walking();
     const id = pending(e);
-    assert.equal(applyExtraction(e.chat, id, content, { value: { expected: {}, deltas: [] }, valid: true, complete: true, missing: [], errors: [], rejected: [] }, { hash: rec(e.chat[id]).text_hash }).applied, true);
+    // ADAPTED (Arch-P5, GPT-P34-06): a clean report of nothing is its explicit line now (extract.js NOTHING_LINE: nothing true)
+    assert.equal(applyExtraction(e.chat, id, content, { value: { expected: {}, deltas: [] }, valid: true, complete: true, nothing: true, missing: [], errors: [], rejected: [] }, { hash: rec(e.chat[id]).text_hash }).applied, true);
     const { last: failedLast, ...failedWorld } = g.state();
     const { last: emptyLast, ...emptyWorld } = e.state();
     assert.deepEqual(failedWorld, emptyWorld, 'the standard results equal those of a clean empty report');

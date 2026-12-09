@@ -245,18 +245,12 @@ test('F60-7 exact E111/E112 preserves PC custody without an extracted presence; 
 // command time, Maren (whose place is the hall) meets him there; still exactly one handover, to Maren. The recorded planner
 // command named her {new: "Maren"}; the planner contract now keeps the id of one known by name who is not present
 test('F60-7 original Maren identity plus real presence completes exactly one handover', () => {
-    const f = original.find(x => x.i === 111);
-    // ADAPTED MOCK (Arch-P3/4): the recorded give to {new: "Maren"} with the known id and the unlisted reading the planner
-    // contract asks for (UNLISTED_RULE: one known by name who is not PRESENT may keep the id he names)
-    const commands = structuredClone(f.commands);
-    Object.assign(commands[1], { to: 'npc.npcguild_clerk_alderwatch', unlisted: { kind: 'person', name: 'Maren', here: false } });
-    const r = marenReport('present', commands);
-    const book = r.f.commands[1].object;
-    assert.deepEqual(r.out.resolutions.map(x => [x.seq, x.type, x.status]), [[1, 'go', 'authorized'], [2, 'give', 'resolved']]);
-    assert.deepEqual(r.cmd.filter(e => e.t === 'object.moved' && e.d.id === book).map(e => e.d.to), [{ entity: 'npc.npcguild_clerk_alderwatch' }], 'one handover, at command time');
-    assert.equal(r.state.objects[book].holder.entity, 'npc.npcguild_clerk_alderwatch');
-    assert.ok(r.events.filter(e => e.t === 'object.moved' && e.d.id === book).every(e => e.d.to?.entity === 'npc.npcguild_clerk_alderwatch'), 'the reply moves it nowhere else');
-    assert.equal([...r.cmd, ...r.events].filter(e => e.t === 'cmd.completed' && e.d.seq === 2).length, 0, 'nothing left to complete');
+    // Arch-P5 (GPT-P34-03): the A0 assertions again – a coupled way books his arrival, not the presence of the one he
+    // goes to (entity.at); the hand-over waits for the story (give hand_over), as before Arch-P3/4
+    const r = marenReport('present');
+    assert.equal(r.state.objects[r.f.commands[1].object].holder.entity, 'npc.npcguild_clerk_alderwatch');
+    assert.equal(r.events.filter(e => e.t === 'object.moved' && e.d.id === r.f.commands[1].object).length, 1);
+    assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.seq === 2).length, 1);
 });
 test('F60-7 a refusal or another clerk never completes Maren handover', () => {
     for (const mode of ['refused', 'wrong']) {

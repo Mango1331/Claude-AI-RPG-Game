@@ -280,7 +280,11 @@ export function applyDomainEvent(state, e) {
                 ? state.services?.find(v=>v.offer===d.offer && v.line===d.line && !v.fulfilled)
                 : state.services?.find(v=>v.id===d.id && v.patient===d.patient);
             if(!service || service.fulfilled) throw Error('Treatment receipt has already been used or replaced.');
-            service.fulfilled=true;
+            // Arch-P5 fix (GPT-P34-05): a claim of several pieces is given piece by piece (units); without units, at once
+            if (Number.isInteger(d.units) && d.units > 0) {
+                service.given = (service.given ?? 0) + d.units;
+                if (service.given >= (service.units ?? 1)) service.fulfilled = true;
+            } else service.fulfilled=true;
             break;
         }
         case 'service.granted': {
@@ -290,7 +294,8 @@ export function applyDomainEvent(state, e) {
             const sold = soldUnder(state, d);
             // Arch-Paket 2 (GPT-P1-03): the list keeps the last ten services and every claim still owed before them
             // (lastingClaim); a paid service is not lost because others came after it
-            const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}) }];
+            // Arch-P5 fix (GPT-P34-05): and how many pieces were bought of it (units, only above one)
+            const all = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}), ...(Number.isInteger(d.units) && d.units > 1 ? { units: d.units } : {}) }];
             state.services = all.filter((x, i) => i >= all.length - 10 || lastingClaim(x));
             // Arch-Paket 2 (§13.3.3): a room paid for is a status at the place he took it, for a day; no room place
             if (d.service === 'lodging' && d.at) state.lodging = { at: d.at, until: state.clock.minute + LODGING_MINUTES, by: d.by ?? null };

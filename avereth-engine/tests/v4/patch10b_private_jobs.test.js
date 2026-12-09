@@ -216,22 +216,19 @@ test('PJ16: a real chosen combat skill counts, a second unexecuted job skill doe
 // player's turn, before the narration; the farmer's close and wages then finish the job once, whether or not the reply
 // repeats the handover (the same parcel, the same 3 gold, once)
 test('PJ17: GO and conditional GIVE finish a private errand only after the real handover', () => {
+    // Arch-P5 (GPT-P34-03): the A0 assertions again – a coupled way books his arrival, not the presence of the one he
+    // goes to (entity.at); the hand-over waits for the story (give hand_over), as before Arch-P3/4
     for (const handover of [false, true]) {
         const s = scene(); s.scene.present = ['pc'];
         s.entities['npc.farmer'].at = 'market';
         s.objects.parcel = { id: 'parcel', name: 'Harness parcel', kind: 'item', qty: 1, holder: { entity: 'pc' }, marks: [], for_quests: [] };
         const walk = { ...go, seq: 1, job: undefined };
         const give = { seq: 2, type: 'give', object: 'parcel', qty: 1, to: 'npc.farmer', quote: 'I hand the harness parcel to the farmer.', job: JOB };
-        const money = s.entities.pc.sheet.gold;
         run(s, [walk, give], `${walk.quote} ${give.quote}`);
-        assert.equal(s.objects.parcel.holder.entity, 'npc.farmer', 'the coupled handover, at command time');
-        assert.equal(s.last.outcome.resolutions.find(x => x.type === 'give').status, 'resolved');
         const r = world(s, [{ ...arrival, with: [] }, { seq: 2, type: 'enter', who: 'npc.farmer', band: 'SHORT' }, ...(handover ? [{ seq: 3, type: 'object.move', object: 'parcel', to: 'npc.farmer', qty: 1 }] : []), { ...close, seq: 4 }, { ...pay, seq: 5 }],
             { 1: { arrived: true, at: 'market', with: [] } });
-        assert.equal(r.state.quests[JOB].status, 'completed', JSON.stringify({rejected:r.rejected,resolutions:s.last.outcome.resolutions,events:r.events.filter(e=>e.t.startsWith('cmd.'))}));
-        assert.equal(r.state.objects.parcel.holder.entity, 'npc.farmer');
-        assert.equal(r.state.entities.pc.sheet.gold, money + 3);
-        assert.equal(r.events.filter(e => e.t === 'coin.changed').length, 1);
+        assert.equal(r.state.quests[JOB].status, handover ? 'completed' : 'offered', JSON.stringify({rejected:r.rejected,resolutions:s.last.outcome.resolutions,events:r.events.filter(e=>e.t.startsWith('cmd.'))}));
+        assert.equal(r.state.objects.parcel.holder.entity, handover ? 'npc.farmer' : 'pc');
     }
 });
 test('PJ18: extraction rerun and switching paid swipes retain exactly one job payout', async () => {

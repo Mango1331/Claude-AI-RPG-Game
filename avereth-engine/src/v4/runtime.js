@@ -1304,13 +1304,16 @@ export function usableLines(p) {
 }
 const droppedLines = (p) => (Number.isInteger(p?.dropped) ? p.dropped : (p?.rejected?.length || 0));
 /**
- * Can an answer be applied? At least one usable line; or a clean empty report (well-formed, nothing dropped: the reply
- * established nothing, no failure). Without any usable line (empty, unreadable, nothing left of it) it cannot.
+ * Can an answer be applied? At least one usable line; or a clean report of nothing (its one line {"type":"nothing"},
+ * nothing dropped). Without any usable line (empty, unreadable, nothing left of it) it cannot.
+ * Arch-P5 fix (GPT-P34-06): until then an answer without any line counted as a clean empty report whenever no step asked
+ * an answer line – an empty, failed or cut-off model answer and a report of nothing were the same; now only the
+ * explicit line is a report of nothing, and an empty answer gets the one emergency retry (§13.7.4).
  */
 export function readableAnswer(p, { negotiation = false } = {}) {
     if (!p?.value) return false;
     if (negotiation) return !!p.valid;
-    return usableLines(p) > 0 || (p.valid !== false && !droppedLines(p));
+    return usableLines(p) > 0 || (p.nothing === true && p.valid !== false && !droppedLines(p));
 }
 
 /** The emergency contract's request (§13.7.4: person, creature, object, place, halt, dead); the full one where the
@@ -1372,16 +1375,16 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         calls.push(response.call);
         ms += response.ms;
         if (!response.ok && response.error !== 'no answer') return { error: response.error, retryable: !!response.retryable, kind: 'transport' };
-        // Arch-P4 (§13.7.1): an empty answer is a clean report of nothing when no step asks an answer line and it was not
-        // cut off at the token limit; otherwise it has no usable line (the emergency retry's case)
-        // Arch-P3/4 fix (§13.7.1, §13.7.4): a desk step's answer line is optional (extract.js answers a missing one handled_by
-        // null, never a reason for a repair): an empty answer while only desk steps are asked is no case for the emergency retry
-        if (!response.content?.trim() && (req.negotiation || Object.values(req.expectedKeys || {}).some((t) => t !== 'desk') || response.call?.finish === 'length'))
+        // Arch-P5 fix (GPT-P34-06): an empty answer is never a report (a report of nothing is its explicit line, extract.js
+        // NOTHING_LINE): it has no usable line, the emergency retry's case (§13.7.4), whatever the steps ask
+        if (!response.content?.trim())
             return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty' };
         const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
             : parseExtraction(response.content, req.vocab, req.ids, req.expectedKeys,
                 { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes });
         if (p.discardedRoot) response.call.discarded_root = p.discardedRoot;
+        // Arch-P5 fix (GPT-P34-06): an answer the call stopped at its length limit may not be all of the report
+        if (response.call?.finish === 'length') p.cut = true;
         if (readableAnswer(p, { negotiation: !!req.negotiation })) return { parsed: p };
         return { error: [...(p.errors || []), ...(p.issues || []).map((x) => x.why)].join('; ').slice(0, 200) || 'no usable line', retryable: true, kind: 'invalid', dropped: p.rejected || [] };
     };
@@ -1511,13 +1514,20 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const res = replyWorld(chat, id, content, state, parsed.value, { ms, repaired, invalid: parsed.rejected, moves: parsed.moves || null });
     const corrections = [...res.corrections];
     if (!parsed.complete) corrections.push(leftOpen(parsed.missing));
-    // §13.7.4/§13.7.5: lines the parser dropped (or an answer of the emergency contract) leave the takeover incomplete
+    // §13.7.4/§13.7.5: lines the parser dropped (or an answer of the emergency contract) leave the takeover incomplete.
+    // Arch-P5 fix (GPT-P34-06): so does an answer line a step asks that the answer left out, and an answer the call stopped
+    // at its length limit; a clean empty report (nothing asked, nothing cut) stays complete. No further call for either.
+    // A go asks no answer line (Arch-Paket 3: his ways arrive by default; failedExtraction leaves it out of leftOpen too)
     const dropped = droppedLines(parsed);
-    const partial = dropped > 0 || parsed.valid === false || emergency;
-    const view = display(msg, content, state, { ...res, ...(partial ? { incomplete: { dropped, total: false } } : {}) }, hud);
+    const asked = state.last?.outcome?.expected_keys || {};
+    const owed = (parsed.missing || []).filter((k) => asked[k] !== 'go');
+    const missing = owed.length ? owed : null;
+    const cut = parsed.cut === true;
+    const partial = dropped > 0 || parsed.valid === false || emergency || !!missing || cut;
+    const view = display(msg, content, state, { ...res, ...(partial ? { incomplete: { dropped, total: false, ...(missing ? { missing } : {}), ...(cut ? { cut } : {}) } } : {}) }, hud);
     setRec(msg, {
         v: RECORD_V4, events: res.events, text_hash: hash, corrections,
-        extraction: { status: 'applied', version: EXTRACTOR_VERSION, ms, repaired, ...(partial ? { partial: true, dropped } : {}), ...(emergency ? { emergency: true } : {}), ...(recovery ? { recovery } : {}), deltas: (parsed.value.deltas || []).length, missing: parsed.missing?.length ? parsed.missing : undefined, raw: parsed.value, ...(calls.length ? { llm: calls } : {}) },
+        extraction: { status: 'applied', version: EXTRACTOR_VERSION, ms, repaired, ...(partial ? { partial: true, dropped } : {}), ...(cut ? { cut } : {}), ...(emergency ? { emergency: true } : {}), ...(recovery ? { recovery } : {}), deltas: (parsed.value.deltas || []).length, missing: parsed.missing?.length ? parsed.missing : undefined, raw: parsed.value, ...(calls.length ? { llm: calls } : {}) },
         ...(r.narration ? { narration: r.narration } : {}),
         rejected: res.rejected.length ? res.rejected : undefined, system: res.system.length ? res.system : undefined,
         // Fachplan Reise/Ort/Szene §4.9 (E1): the turn end, the one source of the player's line, the next WHERE and the history

@@ -40,11 +40,23 @@ export function pCorrections(record) {
     });
 }
 
-/** An incomplete world takeover of a reply record: {dropped, total} (total: no usable line, standard results), or null. */
+/** Arch-P5 fix (GPT-P34-06): why a takeover is incomplete, in the panel's words. */
+function incompleteWhy(h) {
+    if (h.total) return 'no line of the report could be read';
+    const why = [
+        ...(h.dropped || (!h.missing && !h.cut) ? [`${h.dropped || 'some'} line${h.dropped === 1 ? '' : 's'} of the report could not be read`] : []),
+        ...(h.missing?.length ? [`the answer line for step${h.missing.length === 1 ? '' : 's'} ${h.missing.join(', ')} ${h.missing.length === 1 ? 'is' : 'are'} missing`] : []),
+        ...(h.cut ? ['the report broke off at the length limit'] : []),
+    ];
+    return why.join('; ');
+}
+
+/** An incomplete world takeover of a reply record: {dropped, total, missing?, cut?} (total: no usable line, standard results), or null. */
 export function incompleteOf(extraction) {
     if (!extraction) return null;
     if (extraction.status === 'failed' && extraction.incomplete) return { dropped: extraction.dropped || 0, total: true };
-    if (extraction.status === 'applied' && extraction.partial) return { dropped: extraction.dropped || 0, total: false };
+    // Arch-P5 fix (GPT-P34-06): and the answer lines it left out, and whether it broke off at the length limit
+    if (extraction.status === 'applied' && extraction.partial) return { dropped: extraction.dropped || 0, total: false, ...(extraction.missing?.length ? { missing: extraction.missing } : {}), ...(extraction.cut ? { cut: true } : {}) };
     return null;
 }
 
@@ -97,7 +109,7 @@ export function hintPanelLines(reply) {
     const lines = [];
     for (const h of replyHints(reply)) {
         if (h.kind === 'overreach') lines.push(`OVERREACH — the reply decided for Alaric what he had not decided (${clean(h.what.slice(0, 2).join('; '))}); it was not applied · swipe to retell`);
-        else if (h.kind === 'incomplete') lines.push(`WORLD TAKEOVER INCOMPLETE — ${h.total ? 'no line of the report could be read' : `${h.dropped || 'some'} line${h.dropped === 1 ? '' : 's'} of the report could not be read`}; the engine's results of this turn stand · Erneut übernehmen · swipe`);
+        else if (h.kind === 'incomplete') lines.push(`WORLD TAKEOVER INCOMPLETE — ${incompleteWhy(h)}; the engine's results of this turn stand · Erneut übernehmen · swipe`);
         else if (h.kind === 'open_p') lines.push(`BOOKING OPEN — ${h.what.length ? clean(h.what.slice(0, 2).join('; ')) : 'a transfer of the reply'}: unclear who was meant, nothing was booked · swipe to retell`);
     }
     return lines;

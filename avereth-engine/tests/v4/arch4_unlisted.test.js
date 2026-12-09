@@ -11,7 +11,6 @@ import { campaign, say, outcomeOf, lastUser, GO, CATA, walk, delve, hero, inject
 import { foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { validateState } from '../../src/validate.js';
-import { applyEvent } from '../../src/state.js';
 import { unlistedOf, unlistedField, unlistedDecision, headNoun, namedIn, NOT_IN_SCENE } from '../../src/v4/unlisted.js';
 import { witnessedOccupants } from '../../src/v4/living.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
@@ -162,7 +161,10 @@ test('P4-R known id not present: without unlisted the handler\'s and the planner
     assert.equal(unlistedDecision(g.state(), content, pay(orla, 'I pay Orla 2 gold'), { recent: 'Orla stood at the counter.' }), null);
 });
 
-test('P4-R party member waiting elsewhere: here:false is "not here (waits at …)"; here:true (the last reply shows them) has them wait here, present', async () => {
+// ADAPTED (Arch-P5, GPT-P34-07): old (P4): here:true moved the waiting member here (party.member at his place, present)
+// → new: a party member told to wait elsewhere is never moved by a reading of the reply (§13.6, §14 Leitplanken; as
+// world.js admitPresence keeps them, GPT-P2-06); here:true is "not here (waits at …)" too and nothing changes
+test('P4-R/Arch-P5 party member waiting elsewhere: here:false and here:true are "not here (waits at …)"; the waiting member is not moved', async () => {
     const { g, id, verge } = await backAtTheHall('He came back into the Guild hall. Brakk sat by the board.');
     const s = structuredClone(g.state());
     const brakk = id('Brakk');
@@ -170,10 +172,9 @@ test('P4-R party member waiting elsewhere: here:false is "not here (waits at …
     const away = unlistedDecision(s, content, pay(brakk, 'I pay Brakk 2 gold', { kind: 'person', name: 'Brakk', here: false }), { recent: 'Brakk sat by the board.' });
     assert.match(away.result.line, /Brakk is not here \(waits at [^)]+\)/);
     const here = unlistedDecision(s, content, pay(brakk, 'I pay Brakk 2 gold', { kind: 'person', name: 'Brakk', here: true }), { recent: 'Brakk sat by the board.' });
-    assert.deepEqual(here.events, [{ t: 'party.member', d: { mode: 'wait', who: brakk, previous: 0, at: HALL } }, { t: 'scene.entered', d: { id: brakk, band: 'SHORT' } }]);
-    assert.match(here.line, /^PRESENT — Brakk \(npc\.brakk\) is here, as the last reply shows; no longer waiting at /);
-    for (const e of here.events) applyEvent(s, e);
-    assert.deepEqual([s.party.members[brakk].mode, s.party.members[brakk].at, s.scene.present.includes(brakk)], ['wait', HALL, true], 'his order stands; one place at a time');
+    assert.equal(here.events, undefined, 'nothing is booked');
+    assert.match(here.result.line, /Brakk is not here \(waits at [^)]+\)/);
+    assert.deepEqual([s.party.members[brakk].mode, s.party.members[brakk].at, s.scene.present.includes(brakk)], ['wait', verge, false], 'his order stands; he waits where he was told');
     assert.deepEqual(validateState(s, content), []);
 });
 

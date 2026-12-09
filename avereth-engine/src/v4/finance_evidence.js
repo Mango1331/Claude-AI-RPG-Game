@@ -388,6 +388,28 @@ export function namedRecipient(message, c, present = []) {
 }
 
 /**
+ * Arch-P5 fix (GPT-P34-02; A0-24049 #24: "Two fish stews — that's six gold up front, yes?" I hand her the coins): an order
+ * asked as a question and paid in the same message. Does his message, after the order's own words, hand his coin over in
+ * an act of his own (the giving verbs of payArgument's core: "I hand her the coins", "here's the money")? Returns the gold
+ * amounts the order's words name (none, one or several), so the caller can hold them against the stored total. A
+ * question alone, a promise, or coin asked of him is none of it.
+ */
+export function orderPaidNow(message, quote) {
+    const raw = String(message ?? '');
+    const at = typeof quote === 'string' ? findQuote(raw, quote) : { state: 'missing' };
+    if (at.state !== 'found') return null;
+    const COIN = String.raw`(?:\d+\s+|[a-z]+\s+)?(?:gold\s+)?(?:coins?|money|gold|payment)\b`;
+    // his own act now: "I hand her the coins", "here's the money"; never one he will, would or may do, later or once
+    // something else happened
+    const act = new RegExp(String.raw`(?:(?:^|[^a-z'])(?:i|we)\s+(?:(?:now|then|just|quickly|gladly|also|simply)\s+)*${GIVING}\s+(?:(?:back|over)\s+)?(?:(?:him|her|them|you)\s+)?(?:(?:back|over)\s+)?|(?:^|["“\s])(?:here(?:'s|\s+is|\s+are))\s*,?\s*)${DET}${COIN}`, 'i');
+    const after = raw.slice(at.end).split(/(?<=[.!?]["”]?)\s+/).filter((x) => x.trim() && !/\?\s*["”]?\s*$/.test(x));
+    const hit = after.find((x) => act.test(x) && !CLAIM.test(x) && !/'ll\b|\b(?:will|would|could|might|shall|later|tomorrow|after|once|when|if|until)\b/i.test(x));
+    if (!hit) return null;
+    const amounts = [...new Set((goldEvidence(raw.slice(at.start, at.end)).sums || []).map((x) => x.gold).filter(Number.isInteger))];
+    return { act: hit.trim(), amounts };
+}
+
+/**
  * Is `money.quote` the coin Alaric hands over in this act, to this payee, and for how much (§5)?
  * names: [{id, names[]}] of present people; payee: the command's `to`. Returns
  *   { state: verified|missing|incomplete|contradicted, act: outgoing|claim|other|unclear, gold, reason }.

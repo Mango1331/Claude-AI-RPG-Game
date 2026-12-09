@@ -9,10 +9,9 @@
 //   one existing candidate (by name; by role when exactly one known candidate of it fits) and here:true -> present now
 //   an existing candidate who is dead                                                                  -> "X is dead"
 //   an existing candidate absent (reported away, a party member waiting elsewhere, his own way) and
-//   here:false                                                                       -> "X is not here (last: …)"
-//   an existing candidate reported away (or a party member waiting elsewhere) and here:true -> present now, the
-//       absence ends (the member waits where he is now)
-//   several existing candidates of the role                                    -> a question with their names
+//   here:false, or a party member waiting elsewhere at all                           -> "X is not here (last: …)"
+//   an existing candidate reported away and here:true                    -> present now, the absence ends
+//   several existing candidates of the role (present or not)                   -> a question with their names
 //   no candidate, here:true and the head noun in the end of the last reply     -> created (a creature with the values of
 //       its area, a person with the home of a place-bound role, an ordinary thing on the ground)
 //   here:false, or the head noun not in it                                     -> "Not in the scene. Describe it more
@@ -244,20 +243,19 @@ export function unlistedDecision(s, content, c, { recent = '' } = {}) {
     // a known creature in a true Dungeon is here only as one he left standing in this very room
     if (known && found.dungeon && found.ids.length && !witnessedOccupants(s, found.dungeon, s.scene.at).includes(known)) found.ids = [];
     const set = (id) => ({ ...c, [field]: id });
-    if (found.present.length === 1) return { command: set(found.present[0]) };
-    if (found.present.length > 1) return { result: several(s, c, found.present) };
-    if (found.ids.length > 1) return { result: several(s, c, found.ids) };
+    // Arch-P5 fix (GPT-P34-07): by role the one present is meant only when no other known candidate fits (§13.6: by role
+    // when exactly one known candidate fits); one present beside another of the role is a question with their names
+    if (found.present.length === 1 && !found.ids.length) return { command: set(found.present[0]) };
+    if (found.present.length + found.ids.length > 1) return { result: several(s, c, [...found.present, ...found.ids]) };
     if (found.ids.length === 1) {
         const id = found.ids[0];
-        if (!u.here) return { result: notHere(s, c, id) };
-        // a party member told to wait elsewhere whom the last reply shows here: they wait where he is now (their mode, his
-        // order, stays; one member at one place: validate.js), the way living.js moves a member with him
-        const m = absenceOf(s, id)?.why === 'party' ? s.party.members[id] : null;
-        const { lastSeen: _seen, spans: _spans, revision: _rev, ...member } = m || {};
+        // Arch-P5 fix (GPT-P34-07): a party member told to wait elsewhere is not moved by a reading of the reply (§13.6,
+        // §14: no waiting companion is moved; as world.js admitPresence keeps them, GPT-P2-06): the party's own way
+        // brings them back (his return there, his order)
+        if (!u.here || absenceOf(s, id)?.why === 'party') return { result: notHere(s, c, id) };
         const kind = s.entities[id].kind;
-        return { command: set(id), events: [...(m ? [{ t: 'party.member', d: { ...member, who: id, previous: m.revision || 0, at: s.scene.at } }] : []),
-            { t: 'scene.entered', d: { id, band: kind === 'creature' ? 'MEDIUM' : 'SHORT' } }],
-            line: `PRESENT — ${entityLabel(s, id)} (${id}) is here, as the last reply shows${s.entities[id].away ? '; the reported absence is over' : m ? `; no longer waiting at ${placeName(s, m.at)}` : ''}.` };
+        return { command: set(id), events: [{ t: 'scene.entered', d: { id, band: kind === 'creature' ? 'MEDIUM' : 'SHORT' } }],
+            line: `PRESENT — ${entityLabel(s, id)} (${id}) is here, as the last reply shows${s.entities[id].away ? '; the reported absence is over' : ''}.` };
     }
     if (found.dead.length) return { result: dead(s, c, found.dead[0]) };
     if (!u.here || !namedIn(u.name, recent)) return { result: notInScene(c, u) };

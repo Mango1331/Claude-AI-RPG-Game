@@ -418,6 +418,10 @@ test('8.1 truth 4 (§9)/Arch-P4: an empty answer gets the one emergency retry; f
     // an answer line, so an empty answer that ended on its own is a complete report of nothing (one call, applied, nothing
     // booked); the retry's case is an empty answer cut off at the token limit – it gets the one emergency retry, and
     // failing that, no line of the reply is applied (as before)
+    // ADAPTED (Arch-P5, GPT-P34-06): old (Arch-P3/4): an empty answer that ended on its own was a complete report of
+    // nothing → new: an empty answer is no report, whether cut or not; it gets the one emergency retry and, failing that,
+    // no line is applied. The complete report of nothing is the explicit line {"type":"nothing"} (here the old empty
+    // envelope, converted by tools/extract_adapter.mjs): one call, applied, nothing booked
     const fresh = () => {
         const chat = fx.messages.slice(0, 31).map((m) => structuredClone(m));
         // the reply as it was before its extraction ran (the live record kept the failure of the old repair)
@@ -429,9 +433,18 @@ test('8.1 truth 4 (§9)/Arch-P4: an empty answer gets the one emergency retry; f
         const chat = fresh();
         const calls = [];
         const before = JSON.stringify(foldChat(chat).state.entities);
-        await runExtraction(chat, 30, content, async ({ purpose }) => { calls.push({ purpose }); return ''; });
+        await runExtraction(chat, 30, content, async ({ purpose }) => { calls.push({ purpose }); return JSON.stringify({ expected: {}, deltas: [] }); });
         assert.deepEqual(calls.map((c) => c.purpose), ['extract'], 'nothing to retry');
         assert.equal(rec(chat[30]).extraction.status, 'applied');
+        assert.equal(JSON.stringify(foldChat(chat).state.entities), before, 'nothing booked');
+    }
+    {
+        const chat = fresh();
+        const calls = [];
+        const before = JSON.stringify(foldChat(chat).state.entities);
+        await runExtraction(chat, 30, content, async ({ purpose }) => { calls.push({ purpose }); return ''; });
+        assert.deepEqual(calls.map((c) => c.purpose), ['extract', 'extract_emergency'], 'an empty answer is no report');
+        assert.equal(rec(chat[30]).extraction.status, 'failed');
         assert.equal(JSON.stringify(foldChat(chat).state.entities), before, 'nothing booked');
     }
     const cut = { content: '', finish_reason: 'length' };

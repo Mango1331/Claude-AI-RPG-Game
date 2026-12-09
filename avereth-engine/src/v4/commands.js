@@ -32,7 +32,7 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // reply (conditionals) go into the turn's outcome; the world applier (src/v4/world.js) reads them from there.
 import { transferCargo, bookDelivery, cargoProvenance } from './delivery.js';
 import { formatGold, goldEvidence, numbersIn } from '../economy.js';
-import { payArgument, playerPrice, namedRecipient } from './finance_evidence.js';
+import { payArgument, playerPrice, namedRecipient, orderPaidNow } from './finance_evidence.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
 import { entityLabel, setFactEvents, truth } from '../knowledge.js';
@@ -45,7 +45,7 @@ import {
 } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
-import { shopSearch, findTrades } from './settlement.js';
+import { shopSearch, findTrades, headNoun } from './settlement.js';
 import { journeyReady, peopleOf, peopleOfText, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
 import { knownByName, boardPlaceEvents } from './known.js';
@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, claimFor, claimText, askedAnew, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
+import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -471,17 +471,6 @@ function coupledStep(ctx, c) {
         if (COUPLED_STEPS.includes(x.type)) return x;
     }
     return null;
-}
-/** The known people the steps after way `c` name (to, from, who, seller, recipient) whose own place is `to`. */
-function coupledPeople(s, ctx, c, to) {
-    const ids = new Set();
-    for (const x of (ctx.env?.commands || []).filter((y) => (y.seq ?? 0) > (c.seq ?? 0) && COUPLED_STEPS.includes(y.type)))
-        for (const v of [x.to, x.from, x.who, x.seller, x.recipient, x.giver]) {
-            if (typeof v === 'string') ids.add(v);
-            // Arch-P3/4 fix (§13.5): a known person stays resolvable by name ({new:"Marta"}), not only by id
-            else if (knownPersonNamed(s, v)) ids.add(knownPersonNamed(s, v));
-        }
-    return [...ids].filter((id) => s.entities[id]?.kind === 'npc' && s.entities[id].status !== 'dead' && s.entities[id].at === to && !s.scene.present.includes(id));
 }
 /** Arch-P3/4 fix (§13.5): the one known person a step's {new: name} names by name (identity.js resolvePersonRef), or null. */
 function knownPersonNamed(s, v) {
@@ -1457,11 +1446,12 @@ const HANDLERS = {
         if (dependent) {
             const from = s.scene.at;
             const party = go.solo ? [] : [...new Set([...(go.followers || []), ...(go.with || [])])].filter((id) => present(s, id));
-            // the known people his steps there name, whose place it is, are there to meet him
-            const met = coupledPeople(s, ctx, c, go.to).filter((id) => !party.includes(id));
+            // Arch-P5 fix (GPT-P34-02/-03): the booked arrival is his (and his party's); whom his steps there need is not
+            // made present by where the record last saw them (entity.at) or where they belong: presence is the story's
+            // (PEOPLE OF, the reply's person lines). Each step there keeps its own checks; a hand-over to one not yet in
+            // sight waits for them (give: hand_over)
             const floor = arrivalFloor(s, content, from, go.to);
             for (const e of arrivalEvents(s, content, { to: go.to, party, from })) emit(e);
-            for (const id of met) emit({ t: 'scene.entered', d: { id, band: 'SHORT' } });
             for (const e of travelTimeEvents(s, content, floor, ['pc', ...party])) emit(e);
             ctx.auth.booked_min = (ctx.auth.booked_min || 0) + floor;
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.booked_min);
@@ -1830,6 +1820,15 @@ const HANDLERS = {
             emit({t:'coin.changed',d:{id:'pc',value:s.entities.pc.sheet.gold+gold,delta:gold,why:'recovered loose coin'}});
             return {status:'resolved',line:`TAKES — ${gold} gold returned to his purse.`};
         }
+        // Arch-P5 fix (GPT-P34-01; Fachplan §13.1 P Besitz, §13.2.1 rule 1): using a thing where it lies is no acquisition.
+        // A thing lying here that a later rest or sleep of this very message only uses (its shelter, or the thing its words
+        // name) stays where it lies, and he does not hold it: the story tells the use. Original A0-24042 #60: "I take the
+        // folded blanket by the fire, wrap up in it, and sleep until morning" booked Harn's blanket into his pack for good.
+        // He takes it along by a take of its own (or a later step of this message that gives, sells, drops, uses or
+        // equips it); a gift is the giver's hand-over (world.js objectMove), as before
+        if (envx?.c && rulesetOf(s) >= 2 && !body && o.holder?.loc === s.scene.at && !(o.for_quests || []).length && usedInPlace(o, c, env(ctx).commands)) {
+            return { status: 'resolved', reason: 'used where it lies', line: `USES HERE — ${o.name}, where it lies, for this ${usedInPlace(o, c, env(ctx).commands)}: using it does not make it his, and it stays here.` };
+        }
         const part = c.qty && c.qty < (o.qty ?? 1) ? c.qty : null;
         if (s.places[s.scene.at]?.camp_stock?.includes(o.id)) (ctx.booked.campTakes ||= []).push({at:s.scene.at, id:o.id});
         emit({ t: 'object.moved', d: { id: o.id, to: { entity: 'pc' }, ...(part ? { qty: part, split: freeObjectId(s, `${o.id}_${s.turn}`) } : {}) } });
@@ -1853,8 +1852,8 @@ const HANDLERS = {
         return { status: 'resolved', line: `DROPS — ${o.name}${qty ? ` (${qty})` : ''}${off ? ' (taken off first: no longer equipped)' : ''}; it stays here, not his gear until he takes it again.` };
     },
     give(s, content, c, ctx, emit, envx) {
-        // Arch-P3/4 fix (§13.5): the recipient he names by name is that known person (Marta at the Weary Ox, met there by his
-        // coupled way: coupledPeople), never "no such person"; custody, presence and the hand-over checks below stay
+        // Arch-P3/4 fix (§13.5): the recipient he names by name is that known person (Marta at the Weary Ox), never "no such
+        // person"; custody, presence and the hand-over checks below stay
         if (envx?.c && knownPersonNamed(s, c.to)) c = { ...c, to: knownPersonNamed(s, c.to) };
         const text = envx?.text || (env(ctx).commands || []).map(x => x.quote || '').join(' ');
         const commerce = /\b(?:pay me|sell\w*|what (?:it|they)(?:'s| is| are) worth)\b/i;
@@ -1868,7 +1867,10 @@ const HANDLERS = {
         // Prototype C (4.3.0-c.6.6.3): "I'll follow you up to hand it over myself": he goes to the one he hands it to, in this
         // message. The hand-over waits for them: booked when the story has it change hands there (src/v4/world.js); if the
         // reply does not bring him to them, or they will not take it, he keeps it (live 11.10.2026, Sister Maren)
-        if (envx?.c && c.to !== 'pc' && (!present(s, c.to) || (rulesetOf(s) >= 2 && ctx.auth.gos.at(-1)?.to !== s.scene.at)) && (!o.template || rulesetOf(s) >= 2) && openGos(ctx).some((g) => (g.seq ?? 0) < (c.seq ?? 0))) {
+        // Arch-P5 fix (GPT-P34-03): after a coupled way (booked at its command) as after an open one: the one not in sight
+        // there takes it only as the story brings them to him
+        const coupledTo = ctx.auth.gos.find((g) => g.booked && (g.seq ?? 0) < (c.seq ?? 0) && g.to === s.scene.at && !present(s, c.to));
+        if (envx?.c && c.to !== 'pc' && (!present(s, c.to) || (rulesetOf(s) >= 2 && ctx.auth.gos.at(-1)?.to !== s.scene.at)) && (!o.template || rulesetOf(s) >= 2) && (openGos(ctx).some((g) => (g.seq ?? 0) < (c.seq ?? 0)) || coupledTo)) {
             const toName = typeof c.to === 'string' && s.entities[c.to] ? who(s, c.to) : String(c.to?.new || c.to || 'the one he goes to').slice(0, 60);
             ctx.conditionals.push({ seq: c.seq, kind: 'give', object: o.id, template: o.template || null, qty: c.qty ?? null, to: typeof c.to === 'string' && s.entities[c.to] ? c.to : null, toName: c.to?.new || null, at: ctx.auth.gos.at(-1)?.to || null, condition: 'hand_over' });
             return { status: 'conditional', condition: 'hand_over', line: `GIVES, when he reaches ${toName} — ${o.name}, into their own hands. If the reply does not bring him to them, or they will not take it, he keeps it.` };
@@ -1996,6 +1998,8 @@ const HANDLERS = {
             if (!c.for) return { status: 'clarify', reason: 'purchase purpose missing', line: 'NOT PAID — which offered goods or service is this payment for? Nothing changes hands.' };
             // Build .142: the coin his own words hand over for it is his limit; an amount they do not carry is none
             const proven = ev.state === 'verified' && ev.gold === c.amount_gold && ['outgoing', 'will'].includes(ev.act) && c.money?.quote;
+            // Arch-P5 fix (GPT-P34-02): qty stays open; the buy reads the count his purpose names ("for two fish stews")
+            // from what (trade.js wantedUnits)
             const buy = {...c, type:'buy', what:c.for, from:c.to, qty:null, max_gold:c.amount_gold ?? null, any_price:false,
                 price_evidence: proven ? { basis: 'total', quote: c.money.quote } : null};
             expirePurchaseRequest(s, buy, emit);
@@ -2018,7 +2022,7 @@ const HANDLERS = {
         const match = tradeTarget(s, content, c);
         if (match?.several) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
         // an offer lists it: buying is accepting that line, in the number he names and within the limit he set
-        if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.offer.id, lines: match.lines, qty: c.qty ?? null }, ctx, emit);
+        if (match) return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: match.offer.id, lines: match.lines, qty: c.qty ?? wantedUnits(c.what, match.offer.lines.filter((l) => match.lines?.includes(l.id))), paid: orderPaidNow(env(ctx).text || '', c.quote) }, ctx, emit);
         // Paket 1D (Fachplan §13.2.3, ENT-417): a service he paid this seller for and is still owed is his claim (trade.js
         // paidServices); buying or paying it again books nothing. A different service buys anew. Arch-Paket 2 (GPT-P1-03):
         // the claim lasts past the encounter; the same service again is bought only when his words ask for another
@@ -2618,6 +2622,21 @@ function goesElsewhere(s, x) {
 }
 
 /** 4.3.0-c.6.6.51: does this step of the message take a room or a bed (a lodging line of an offer, or one in its words)? */
+/**
+ * Arch-P5 (GPT-P34-01): the kind of the later rest or sleep of this message that only uses the thing he takes (its shelter,
+ * or its head noun in that step's own words), when no later step of the message gives, sells, drops, uses or equips it;
+ * else null. Reads the plan's own steps, never his words otherwise.
+ */
+function usedInPlace(o, c, commands = []) {
+    const later = (commands || []).filter((x) => (x.seq ?? 0) > (c.seq ?? 0));
+    const head = headNoun(o.name);
+    const names = (x) => !!head && new RegExp(`\\b${head.replace(/[^\p{L}\p{N}-]/gu, '')}s?\\b`, 'iu').test(`${x.what || ''} ${x.quote || ''}`);
+    const rest = later.find((x) => x.type === 'activity' && ['sleep', 'rest'].includes(x.kind) && (x.shelter === o.id || names(x)));
+    if (!rest) return null;
+    const own = (x) => x.object === o.id || (typeof x.object?.new === 'string' && headNoun(x.object.new) === head);
+    return later.some((x) => ['give', 'sell', 'drop', 'use', 'equip'].includes(x.type) && own(x)) ? null : rest.kind;
+}
+
 function takesRoom(s, x) {
     if (x.type === 'offer.accept') {
         const lines = (s.offers?.[x.offer]?.lines || []).filter((l) => !Array.isArray(x.lines) || !x.lines.length || x.lines.includes(l.id));
@@ -2742,7 +2761,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         if (c.type === 'buy' || c.type === 'sell') {
             const t = tradeTarget(s, content, c, ordered);
             if (!t || t.several) continue;
-            a = { ...c, type: 'offer.accept', offer: t.offer.id, lines: t.lines, ...(c.type === 'sell' ? { qty: null } : {}) };
+            a = { ...c, type: 'offer.accept', offer: t.offer.id, lines: t.lines, ...(c.type === 'sell' ? { qty: null } : { qty: c.qty ?? wantedUnits(c.what, t.offer.lines.filter((l) => t.lines?.includes(l.id))), paid: orderPaidNow(envx.text || '', c.quote) }) };
         }
         const o = s.offers[a.offer];
         if (!o || o.status !== 'open') continue;

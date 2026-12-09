@@ -23,7 +23,9 @@ function campaign() {
         const msg = {mes:'Alaric waits quietly.', is_user:false, is_system:false, extra:{}, swipe_id:0, swipes:['Alaric waits quietly.'], swipe_info:[{}]};
         chat.push(msg);
         processReplyAny(chat, first+i, content, {hud:i % 2 ? 'closed+world' : 'open'});
-        applyExtraction(chat, first+i, content, {valid:true, complete:true, missing:[], value:{deltas:[], expected:{}}},
+        // ADAPTED (Arch-P5, GPT-P34-06): the hand-built report of nothing says so (nothing: true, as parseExtraction
+        // reads the line {"type":"nothing"}); a parse without any line is no report any more
+        applyExtraction(chat, first+i, content, {valid:true, complete:true, missing:[], nothing:true, value:{deltas:[], expected:{}}},
             {hash:msg.extra.avereth.text_hash, hud:i % 2 ? 'closed+world' : 'open'});
     }
     return {chat, first};

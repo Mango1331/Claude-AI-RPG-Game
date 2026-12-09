@@ -207,7 +207,8 @@ export function concreteDelta(pattern, seq, vocab, catalog) {
     // (product vocabularies from delta-1.6 on; Build .107 raised it to 1.7)
     // delta-1.12 added base/quality to every offer line; Build .142 (delta-1.13) phase/condition/pricing (all nullable):
     // a gold answer carries no finance evidence, so they stay null (the engine reads that as unproven, never firm)
-    const minor = Number(/^delta-1\.(\d+)(?:-[a-z0-9-]+)?$/.exec(vocab.version)?.[1] ?? -1);
+    // Arch-P5 fix (GPT-P34-04, tools only): the line contract delta-2.x of Arch-P4 holds all of these; the pattern ended at 1.x
+    const minor = /^delta-[2-9]\./.test(vocab.version || '') ? Infinity : Number(/^delta-1\.(\d+)(?:-[a-z0-9-]+)?$/.exec(vocab.version)?.[1] ?? -1);
     if (minor >= 6 && Array.isArray(d.lines)) d.lines = d.lines.map(l => ({ ...l, equipment: l.equipment ?? null, ...(minor >= 12 ? { base: l.base ?? null, quality: l.quality ?? null } : {}),
         ...(minor >= 13 && pattern.type === 'offer' ? { phase: l.phase ?? null, condition: l.condition ?? null, pricing: l.pricing ?? null } : {}) }));
     return d;

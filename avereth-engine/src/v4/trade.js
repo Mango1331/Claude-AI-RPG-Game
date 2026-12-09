@@ -16,7 +16,7 @@ import { normText } from '../util.js';
 import { hallOf, lastingClaim, placeName } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
-import { numbersIn, formatGold } from '../economy.js';
+import { numbersIn, numberRuns, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
 import { socialSince } from '../knowledge.js';
 
@@ -124,7 +124,9 @@ export function acceptanceWhy(c, offer, party, units = null) {
         if (!contains(label, named.replace(/^the\s+/i, ''))) return `counterparty ${named} is not ${party}`;
     }
     const quote = String(c.quote || '');
-    if (/^\s*[^.!?;]+\?\s*$/.test(quote)) return 'a price or availability question does not accept an offer';
+    // Arch-P5 fix (GPT-P34-02): an order asked as a question that he pays in the same message (commands.js buy: c.paid,
+    // finance_evidence.orderPaidNow) accepts the stored price, if the amount his question names is that price
+    if (/^\s*[^.!?;]+\?\s*$/.test(quote) && !c.paid) return 'a price or availability question does not accept an offer';
     const lines = (offer.lines || []).filter(l => !c.lines?.length || c.lines.includes(l.id));
     const picked = offer.bid ? null : pickLines(offer, c.lines, c.qty ?? null);
     const selection = !offer.bid && selectionWhy(quote, offer, lines);
@@ -141,6 +143,7 @@ export function acceptanceWhy(c, offer, party, units = null) {
     if (discount && !(Number.isInteger(c.agreed_gold) && c.agreed_gold === total)) return 'a requested discount needs an agreed new price; the old offer is not accepted';
     if (Number.isInteger(c.agreed_gold) && Number.isInteger(total) && c.agreed_gold !== total)
         return `agreed price ${c.agreed_gold} gold differs from this offer's ${total} gold`;
+    if (c.paid?.amounts?.length && !(c.paid.amounts.length === 1 && c.paid.amounts[0] === total)) return `his words name ${c.paid.amounts.join(' or ')} gold, the offer ${total} gold; nothing is paid until he agrees to the one price`;
     if (Number.isInteger(c.max_gold) && total > c.max_gold) return 'the offer is above his price limit';
     if (Number.isInteger(c.min_gold) && total < c.min_gold) return 'the bid is below his price limit';
     return null;
@@ -317,7 +320,26 @@ export function offerLocationWhy(s, o) {
     return null;
 }
 
-const requestWords = value => flat(value).split(' ').filter(w => !['a','an','the','for','of','with','and','some','please'].includes(w)).map(w => w.replace(/s$/, '')).sort();
+// Arch-P5 fix (GPT-P34-02; A0-24049 #24 "two fish stews" against the stored line "fish stew"): a count he says before
+// the goods is how many (the step's qty), never a word of the goods. A number joined to a word ("two-handed sword")
+// stays part of its name
+export function leadingCount(value) {
+    const words = String(value ?? '').trim().split(/\s+/);
+    const lead = /^(?:the|these|those|my|your|her|his|their)$/i.test(words[0] || '') ? 1 : 0;
+    let n = lead;
+    while (n < words.length - 1 && /^[a-z0-9]+$/i.test(words[n]) && numberRuns(words[n]).length === 1) n++;
+    const count = n > lead ? numberRuns(words.slice(lead, n).join(' ')) : [];
+    return count.length === 1 && count[0] > 0 ? { count: count[0], rest: words.slice(n).join(' ') } : { count: null, rest: String(value ?? '') };
+}
+/** How many units of a stored line his words name when the step names none: the count before the goods, unless the
+ * line's own name carries that count (a lot "two crate plates" is bought whole). */
+export function wantedUnits(want, lines = []) {
+    const n = leadingCount(want).count;
+    if (!n || lines.length !== 1) return null;
+    const own = leadingCount(lines[0].what).count;
+    return own === n || (own === null && (Number(lines[0].qty) || 1) === n) ? null : n;
+}
+const requestWords = value => flat(leadingCount(value).rest).split(' ').filter(w => !['a','an','the','for','of','with','and','some','please'].includes(w)).map(w => w.replace(/s$/, '')).sort();
 /** A shared generic noun is not consent. Extra offered detail is allowed, conflicting modifiers are not. */
 export function purchaseLines(want, lines) {
     const words = requestWords(want);
@@ -365,9 +387,13 @@ function lotLeft(offer, line) {
  * (Wirtschaftsreview B16; ENT-360): the one limit of every purchase, read by the HUD and checked again at the booking
  * boundary (bookPurchase) for the text path and his consent in advance: what is left of the lot, and of the thing shown.
  */
+const SERVED = ['meal'];
 export function purchaseQuantityLimit(s, offer, line) {
     const lot = line.qty ?? 1;
-    let limit = offer.stock === 'manuals' ? Number.MAX_SAFE_INTEGER : (lotLeft(offer, line) ?? lot);
+    // Arch-P5 fix (GPT-P34-02; A0-24049 #24: two bowls of the stew she prices "fish is three"): a meal is priced per
+    // serving (deltas.json offer qty: "1 for a price per piece"); its qty is no confirmed supply
+    const served = line.kind === 'service' && SERVED.includes(line.service) && !line.object;
+    let limit = offer.stock === 'manuals' || served ? Number.MAX_SAFE_INTEGER : (lotLeft(offer, line) ?? lot);
     if (line.object) {
         const obj = s.objects[line.object];
         limit = physical(s, obj, offer) ? Math.min(limit, obj.qty ?? 1) : 0;
@@ -561,7 +587,7 @@ export function paidServices(s, seller) {
     const owed = (x) => (lastingClaim(x) || (x.service === 'healing' && x.offer && x.line && !x.fulfilled && current(x)))
         && (x.service !== 'training' || !given.has(lessonKey(x)));
     return (s.services || []).filter((x) => x.by === seller && owed(x))
-        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x) }))
+        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x), ...(x.units > 1 ? { units: x.units, given: x.given ?? 0 } : {}) }))
         .filter((x) => x.line);
 }
 
@@ -573,7 +599,8 @@ export function claimFor(s, seller, what) {
 /** How a claim is named to the models: its words, its price, to whom and when it was paid. */
 export function claimText(s, x, who = s.entities?.[x.by]?.name || x.by) {
     const gold = Number.isInteger(x.line.price_gold) ? `${formatGold(x.line.price_gold)}, ` : '';
-    return `${x.line.what}: paid to ${who} ${x.earlier ? `on an earlier meeting (turn ${x.turn ?? '?'})` : 'in this encounter'} (${gold}booked by the engine) and not yet given`;
+    const part = x.units > 1 ? `, ${x.given ?? 0} of ${x.units} given` : '';
+    return `${x.line.what}: paid to ${who} ${x.earlier ? `on an earlier meeting (turn ${x.turn ?? '?'})` : 'in this encounter'} (${gold}booked by the engine${part}) and not yet given`;
 }
 
 /**
@@ -613,7 +640,7 @@ export function paidHere(s) {
     const seen = new Set(beds.map((b) => `${b.offer}|${b.line}`));
     const others = (s.scene?.present || []).filter((id) => id !== 'pc').flatMap((id) => paidServices(s, id))
         .filter((x) => !seen.has(`${x.offer}|${x.line.id}`))
-        .map((x) => ({ by: x.by, what: x.line.what, gold: Number.isInteger(x.line.price_gold) ? x.line.price_gold : null, service: x.service, offer: x.offer, line: x.line.id }));
+        .map((x) => ({ by: x.by, what: x.line.what, gold: Number.isInteger(x.line.price_gold) ? x.line.price_gold : null, service: x.service, offer: x.offer, line: x.line.id, ...(x.units > 1 ? { units: x.units, given: x.given } : {}) }));
     return [...beds, ...others];
 }
 
@@ -626,29 +653,58 @@ export function paidHere(s) {
  *                word with the service (made-to-measure work, a fetched thing); a ware of an offer is none (its own trade)
  *   taken there  the reply brought him, the provider with him, to the place the service names (guidance)
  *   kept         a promise, debt or request of the provider the reply resolved that names the service
+ *   told         Arch-P5 fix (GPT-P34-05): what the provider told him in this reply (knowledge.gained, told by them) and
+ *                names the service (an information he paid for), with as many shared words as a kept promise
+ * Arch-P5 fix (GPT-P34-05): each consequence gives ONE claim, each claim only its own. Until then every owed claim of the
+ * provider that shared one word with a thing handed over was given by it (two identical made-to-measure works by one
+ * dagger, a dagger by a "dagger sheath"), and a claim of two pieces by the first. Now a consequence is bound to the one owed
+ * claim of its provider it names best (most shared key words, the earliest of equals); a thing names a claim by what it is,
+ * the last key word of its name before with/of/from (the head reading of items.js gearOfferWhy), so a dagger sheath is
+ * no dagger; it gives as many of the claim's pieces as it holds (domain.js service.granted units, service.fulfilled units).
  * @param before the state before the reply's world (with the claims), s the state after it, events the reply's events
- * @returns {{offer: string, line: string, by: string, what: string, how: string}[]}
+ * @returns {{offer: string, line: string, by: string, what: string, how: string, units?: number}[]}
  */
 export function claimsGiven(before, s, events) {
-    const owed = (before.services || []).filter((x) => x.by && lastingClaim(x) && x.service !== 'training');
+    const owed = (before.services || []).filter((x) => x.by && lastingClaim(x) && x.service !== 'training')
+        .map((x) => ({ x, what: offerLine(before.offers?.[x.offer], x.line)?.what, left: (x.units ?? 1) - (x.given ?? 0) }))
+        .filter((c) => c.what && c.left > 0 && s.services?.some((y) => y.offer === c.x.offer && y.line === c.x.line && !y.fulfilled));
     if (!owed.length) return [];
     const made = new Map(events.filter((e) => e.t === 'object.created').map((e) => [e.d.object?.id, e.d.object?.holder?.entity]));
     const wares = new Set(Object.values(s.offers || {}).flatMap((o) => [...(o.lines || []), ...(o.settled || [])]).map((l) => l.object).filter(Boolean));
-    const moved = events.some((e) => e.t === 'scene.moved');
-    const resolved = events.filter((e) => e.t === 'thread.set' && e.d.thread?.status === 'resolved').map((e) => e.d.thread);
-    const shares = (text, own, n) => keyWords(text).filter((w) => own.includes(w)).length >= Math.min(n, own.length);
-    const out = [];
-    for (const x of owed) {
-        const what = offerLine(before.offers?.[x.offer], x.line)?.what;
-        if (!what || !s.services?.some((y) => y.offer === x.offer && y.line === x.line && !y.fulfilled)) continue;
-        const own = keyWords(what);
-        const handed = Object.values(s.objects || {}).some((o) => o.holder?.entity === 'pc' && !wares.has(o.id) && shares(o.name, own, 1)
-            && (before.objects?.[o.id] ? before.objects[o.id].holder?.entity === x.by : made.get(o.id) === x.by));
+    const told = new Map(events.filter((e) => e.t === 'claim.created').map((e) => [e.d.claim?.id, e.d.claim]));
+    const shared = (text, own) => keyWords(text).filter((w, i, all) => own.includes(w) && all.indexOf(w) === i).length;
+    // the consequences of this reply, each with its provider(s), its words, how many pieces it gives and what it needs
+    const given = [];
+    for (const o of Object.values(s.objects || {})) {
+        if (o.holder?.entity !== 'pc' || wares.has(o.id)) continue;
+        const from = before.objects?.[o.id] ? before.objects[o.id].holder?.entity : made.get(o.id);
+        const head = keyWords(` ${normText(String(o.name || '')).replace(/[^a-z0-9]+/g, ' ')} `.split(/\b(?:with|of|from)\b/)[0]).at(-1);
+        if (from && from !== 'pc' && head) given.push({ how: 'handed over', by: [from], text: o.name, units: Number(o.qty) || 1, fits: (own) => own.includes(head) });
+    }
+    if (events.some((e) => e.t === 'scene.moved')) {
         const place = keyWords(placeName(s, s.scene?.at) || '');
-        const taken = moved && s.scene?.at !== x.at && (s.scene?.present || []).includes(x.by) && place.length > 0 && place.every((w) => own.includes(w));
-        const kept = resolved.some((t) => (t.who || []).includes(x.by) && ['promise', 'debt', 'request'].includes(t.kind) && shares(`${t.text} ${t.resolution || ''}`, own, 2));
-        const how = handed ? 'handed over' : taken ? 'taken there' : kept ? 'kept as promised' : null;
-        if (how) out.push({ offer: x.offer, line: x.line, by: x.by, what, how });
+        if (place.length) given.push({ how: 'taken there', by: (s.scene?.present || []).filter((id) => id !== 'pc'), text: place.join(' '), units: 1, fits: (own, c) => s.scene.at !== c.x.at && place.every((w) => own.includes(w)) });
+    }
+    for (const t of events.filter((e) => e.t === 'thread.set' && e.d.thread?.status === 'resolved').map((e) => e.d.thread).filter((t) => ['promise', 'debt', 'request'].includes(t.kind)))
+        given.push({ how: 'kept as promised', by: t.who || [], text: `${t.text} ${t.resolution || ''}`, units: 1, fits: (own) => shared(`${t.text} ${t.resolution || ''}`, own) >= Math.min(2, own.length) });
+    for (const e of events.filter((x) => x.t === 'knowledge.gained' && x.d.who === 'pc' && String(x.d.source || '').startsWith('told:'))) {
+        const c = told.get(e.d.about) || before.claims?.[e.d.about] || s.claims?.[e.d.about];
+        const text = c ? `${c.s} ${c.p} ${c.o}` : '';
+        if (text) given.push({ how: 'told', by: [e.d.source.slice(5)], text, units: 1, fits: (own) => shared(text, own) >= Math.min(2, own.length) });
+    }
+    const out = [];
+    for (const g of given) {
+        let units = g.units;
+        while (units > 0) {
+            const best = owed.filter((c) => c.left > 0 && g.by.includes(c.x.by) && g.fits(keyWords(c.what), c))
+                .map((c) => ({ c, n: shared(g.text, keyWords(c.what)) })).sort((a, b) => b.n - a.n)[0]?.c;
+            if (!best) break;
+            const n = Math.min(units, best.left);
+            units -= n;
+            best.left -= n;
+            const partial = best.left > 0 || (best.x.given ?? 0) > 0;
+            out.push({ offer: best.x.offer, line: best.x.line, by: best.x.by, what: best.what, how: g.how, ...(partial ? { units: n } : {}) });
+        }
     }
     return out;
 }
@@ -805,7 +861,9 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         const id = p.line.service === 'training' || patient ? `svc:${s.turn}:${s.clock.minute}:${offer.seller}:${offer.id}:${p.line.id}` : null;
         // GPT-P2-03 (review of Paket 2): the engine knows the offer and position it sold; the claim names them itself
         // (domain.js service.granted), never reconstructed from the seller and the words of the service
-        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id } });
+        // Arch-P5 fix (GPT-P34-05): a lasting claim of several pieces names them (claimsGiven gives them one by one)
+        const pieces = p.units > 1 && lastingClaim({ offer: offer.id, line: p.line.id, service: p.line.service || 'other' }) && p.line.service !== 'training' ? { units: p.units } : {};
+        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id, ...pieces } });
     }
     // .281 Etappe 5 (B5, S4; ENT-354): a position closes when nothing of it is left on offer; the other positions, and
     // the rest of a lot, stay open. The offer closes with its last open position (one event, as before .281).

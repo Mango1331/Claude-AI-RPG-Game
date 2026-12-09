@@ -45,10 +45,15 @@ for (const [label,first,next] of [
     assert.deepEqual(calls,['extract',next]);
     assert.equal(record.events.filter(e=>e.t==='fact.asserted').length,1);
     if (label === 'empty') {
-        const quiet = await conversation(['',JSON.stringify(report)]);
-        assert.deepEqual(quiet.calls,['extract'],'an empty answer with nothing asked is a report of nothing');
+        // ADAPTED (Arch-P5, GPT-P34-06): old (Arch-P3/4): a plain '' with nothing asked was a report of nothing → new: an
+        // empty answer is no report and gets the one emergency retry like the cut one; the report of nothing is the
+        // explicit line {"type":"nothing"} (here the old empty envelope, converted by tools/extract_adapter.mjs)
+        const quiet = await conversation([JSON.stringify({expected:{},deltas:[]}),JSON.stringify(report)]);
+        assert.deepEqual(quiet.calls,['extract'],'a report of nothing with nothing asked is complete');
         assert.equal(quiet.record.extraction.status,'applied');
         assert.equal(quiet.record.events.filter(e=>e.t==='fact.asserted').length,0);
+        const empty = await conversation(['',JSON.stringify(report)]);
+        assert.deepEqual(empty.calls,['extract','extract_emergency'],'an empty answer is no report');
     }
 });
 test('extra root information is audited by name, independent deltas commit once', async () => {

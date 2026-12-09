@@ -17,6 +17,7 @@
 //   place.reported         → place {known:"told"|"here", alaric_here}; guild.branch → place {function:"guild_hall"}
 //   area, scene, seq, cluster, scope, evidence of position/aware/intent/hostile → dropped; a quest claim's depends_on
 //   cites the line numbers its steps became
+//   an answer object with no line left → {"type":"nothing"} (Arch-P5, GPT-P34-06: the report of nothing is explicit)
 import { extractJsonObject } from '../src/v4/json.js';
 
 const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
@@ -145,5 +146,8 @@ export function toJsonLines(old) {
         const rest = drop(e, ['arrived', 'at', 'approach']);
         out.push({ type: 'answer', step: String(k), ...rest });
     }
+    // Arch-P5 (GPT-P34-06): an old answer object with no line in it was a report of nothing (the old contract's explicit
+    // {"expected": {}, "deltas": []}); the current contract says so in its one line
+    if (!out.length) out.push({ type: 'nothing' });
     return out.map((l) => JSON.stringify(l)).join('\n');
 }

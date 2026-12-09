@@ -28,6 +28,8 @@ test('C19 and C21 unchanged model answers contain no transfer authority for the 
 });
 
 test('C19 and C21 controlled existing-ID moves transfer the same bag; C21 without receipt retains custody', () => {
+    // Arch-P5 (GPT-P34-03): the A0 assertions again – a coupled way books his arrival, not the presence of the one he
+    // goes to (entity.at); the hand-over waits for the story (give hand_over), as before Arch-P3/4
     const { start, turns } = corpus.c19;
     const take = structuredClone(turns[0]);
     // Controlled X: the previously offered physical object changes hands at the preceding scene, before departure.
@@ -42,22 +44,8 @@ test('C19 and C21 controlled existing-ID moves transfer the same bag; C21 withou
     const returned = structuredClone(turns[2]);
     returned.report.deltas.push({ seq: returned.report.deltas.length + 1, scene: 'loc.halloran_steading.halloran_house',
         type: 'object.move', object: satchel, qty: 1, to: keeper });
-    // Arch-P3/4 (§13.4.2): receipt after the arrival books the give to Wren in the house → "I follow them inside and hand
-    // Wren her bag" hangs on the company of a non-party NPC: the give at the destination is not made in advance (refused at
-    // command time: she is not with him there) and stays his own decision for the next turn; the receipt alone moves nothing
-    const back = play(s, returned);
-    s = back.state;
-    assert.equal(back.p.outcome.resolutions.find(r => r.type === 'give').status, 'refused');
-    assert.deepEqual(s.objects[satchel].holder, { entity: 'pc' });
-    // his next turn: he hands Wren her bag; the planner reads her right beside him (unlisted here:true, §13.6) – his give
-    // books the same bag to its owner once (the story only tells it), no new bag
-    const next = { i: returned.i + 2, input: 'I hand Wren her bag.', prose: 'Wren took her bag from him with a nod.',
-        commands: [{ seq: 1, type: 'give', object: satchel, qty: 1, to: keeper, quote: 'I hand Wren her bag', unlisted: { kind: 'person', name: 'Wren', here: true } }],
-        report: { scene: 'here', expected: {}, deltas: [] } };
-    const given = play(s, next);
-    s = given.state;
+    s = play(s, returned).state;
     assert.deepEqual(s.objects[satchel].holder, { entity: keeper });
-    assert.equal([...given.p.events, ...given.x.events].filter(e => e.t === 'object.moved' && e.d.id === satchel).length, 1);
     assert.deepEqual(newBag(s), []);
 });
 

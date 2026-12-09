@@ -24,6 +24,8 @@ const move=(seq,object,to,qty=1) => ({seq,type:'object.move',object,to,qty,scene
 const take = {seq:1,type:'take',object:satchel,qty:1,quote:'I take the bag by the sound end'};
 
 test('natural C19 focus: present owner may lend; none of an offer, refusal or arrival alone moves the item', () => {
+    // Arch-P5 (GPT-P34-03): the A0 assertions again – a coupled way books his arrival, not the presence of the one he
+    // goes to (entity.at); the hand-over waits for the story (give hand_over), as before Arch-P3/4
     const {start,turns} = archive.c19;
     const p=playerTurnV4(start,content,turns[0].input,{c:true,commands:[take,...turns[0].commands.slice(1)],msg:41});
     assert.equal(p.outcome.resolutions[0].reason,'awaiting handover');
@@ -41,16 +43,8 @@ test('natural C19 focus: present owner may lend; none of an offer, refusal or ar
     const returned=structuredClone(turns[2].report);
     returned.deltas.push({...move(returned.deltas.length+1,satchel,wren),scene:'loc.halloran_steading.halloran_house'});
     const end=play(midway.s,turns[2].commands,returned,turns[2].input,turns[2].prose,45);
-    // Arch-P3/4 (§13.4.2): the receipt after the arrival booked the give back to Wren in the house → "I follow them inside
-    // and hand Wren her bag" hangs on a non-party NPC's company: the give is not made in advance (refused at command time),
-    // the receipt alone moves nothing; his own give the next turn (she is beside him: unlisted here:true, §13.6) books it
-    assert.equal(end.p.outcome.resolutions.find(r=>r.type==='give').status,'refused');
-    assert.deepEqual(end.s.objects[satchel].holder,{entity:'pc'});
-    const back=play(end.s,[{seq:1,type:'give',object:satchel,to:wren,qty:1,quote:'I hand Wren her bag',unlisted:{kind:'person',name:'Wren',here:true}}],
-        empty,'I hand Wren her bag.','Wren took her bag from him with a nod.',47);
-    assert.deepEqual(back.s.objects[satchel].holder,{entity:wren});
-    assert.equal([...back.p.events,...back.x.events].filter(e=>e.t==='object.moved'&&e.d.id===satchel).length,1);
-    assert.equal(Object.values(back.s.objects).filter(o=>o.name==='the bag').length,0);
+    assert.deepEqual(end.s.objects[satchel].holder,{entity:wren});
+    assert.equal(Object.values(end.s.objects).filter(o=>o.name==='the bag').length,0);
 
     const refusal=play(start,[take],empty,turns[0].input,'Wren offers it for tomorrow and keeps it for the night.');
     assert.deepEqual(refusal.s.objects[satchel].holder,{entity:wren});

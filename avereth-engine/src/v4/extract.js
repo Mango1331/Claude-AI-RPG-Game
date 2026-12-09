@@ -189,7 +189,9 @@ export function extractorSystem(vocab) {
     ].join('\n');
 }
 
-export const EXTRACT_PLAIN_FORMAT = 'Return only JSON Lines: one object per line, {"type": "<line type>", <its fields>}, the answer lines included; nothing before or after them. A reply that establishes nothing and asks no step: return nothing.';
+// Arch-P5 fix (GPT-P34-06): a report of nothing says so in its one line {"type":"nothing"}; an empty answer is no report
+export const NOTHING_LINE = '{"type":"nothing"}';
+export const EXTRACT_PLAIN_FORMAT = `Return only JSON Lines: one object per line, {"type": "<line type>", <its fields>}, the answer lines included; nothing before or after them. A reply that establishes nothing and asks no step: return the one line ${NOTHING_LINE}.`;
 
 export function extractorUser({ catalog, actions, player = null, expectedKeys, vocab, reply }) {
     return [
@@ -465,8 +467,11 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     const deltas = [];
     const brokenPeople = new Map(); // a broken person line's ref → its line (§13.7.3 snapping)
     const usableLines = [];
+    let nothing = false;
     for (const r of read) {
         const v = r.v;
+        // Arch-P5 fix (GPT-P34-06): the explicit report of nothing (no line of its own; never beside other lines' content)
+        if (v.type === 'nothing') { nothing = true; continue; }
         if (v.type === 'answer') {
             const step = v.step ?? v.seq ?? v.key;
             const k = step === null || step === undefined ? '' : String(step).trim();
@@ -539,8 +544,11 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     const missing = want.filter((k) => !expected[k]);
     const usable = usableLines.length + Object.keys(expected).length;
     const dropped = rejected.length;
+    // Arch-P5 fix (GPT-P34-06): a go's answer line is optional evidence (with, met; Arch-Paket 3: his ways arrive by
+    // default): the report of nothing while only ways are asked is a report, as while only desk steps are (above)
+    const owed = want.filter((k) => expectedKeys[k] !== 'go');
     return {
-        value: { expected, deltas }, valid: usable > 0 || (!dropped && !want.length), complete: !missing.length,
+        value: { expected, deltas }, valid: usable > 0 || (!dropped && !owed.length), complete: !missing.length, ...(nothing ? { nothing } : {}),
         errors: [...errors.slice(0, 8), ...missing.map((k) => `answer line for step "${k}" missing`)], missing, usable, dropped,
         rejected, issues, raw: all.every((r) => !r.incomplete),
     };

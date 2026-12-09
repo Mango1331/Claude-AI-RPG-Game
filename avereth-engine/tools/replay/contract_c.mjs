@@ -23,8 +23,10 @@ import { namesYoung } from '../../src/v4/domain.js';
 // recorded words carry the recorded number). It is no evidence for fresh answers.
 import { hasFinanceContract, financeAnswer } from './contract_f.mjs';
 
-// package D's gear contract holds from delta-1.12 on (Build .142: also in delta-1.13)
-const gearVocab = (vocab) => /^delta-1\.(?:1[2-9]|[2-9]\d)(?:-[a-z0-9-]+)?$/.test(vocab?.version || '');
+// package D's gear contract holds from delta-1.12 on (Build .142: also in delta-1.13). Arch-P5 fix (GPT-P34-04, tools
+// only): and in the line contract delta-2.x of Arch-P4, which still asks for base and quality; the version pattern
+// ended at delta-1.x, so old answers reached the engine without them and their standard wares were read as creative
+const gearVocab = (vocab) => /^delta-(?:1\.(?:1[2-9]|[2-9]\d)|[2-9]\.\d+)(?:-[a-z0-9-]+)?$/.test(vocab?.version || '');
 
 /** Does this vocabulary hold the contract (the engine under test is from .132 on)? */
 export const hasContract = (vocab) => !!vocab?.deltas?.find((d) => d.type === 'creature.new')?.fields?.life_stage;

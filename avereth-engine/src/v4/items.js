@@ -128,6 +128,23 @@ export function gearOfferProfile(content, line) {
 export const gearOfferName = p => `${p.quality} ${p.rank}-Rank ${p.title}`;
 
 /**
+ * Arch-P5 fix (GPT-P34-04; b19-warrior #112: "common longsword" offered without base or quality was creative at the
+ * story's 10 gold instead of the market's 80): the base and quality a standard ware's own name gives. Its name is at most
+ * an article, quality words (content gear instances.quality, its tier names as well), a Rank and exactly one GEAR MARKET
+ * base, nothing else; an individual name or any further word ("Wolfbite", "dwarven", "with a wolf pommel") keeps it
+ * creative. Read only for a line without quality (world.js offer pricing).
+ */
+export function standardGearFields(content, what) {
+    const q = content.gear?.instances?.quality || [];
+    const strip = new Set(['a', 'an', 'the', 'one', 'rank', 'ranked', ...q.flatMap((x) => [x.tier, ...x.words]).map((w) => normText(w).replace(/[^a-z0-9]+/g, ' ').trim())]);
+    let rest = words(String(what || '').replace(RANK_RE, ' '));
+    for (const w of [...strip].sort((a, b) => b.length - a.length)) rest = rest.split(` ${w} `).join(' ');
+    rest = rest.replace(/\s+/g, ' ').trim();
+    const base = gearBases(content).find((b) => normText(b.name).replace(/[^a-z0-9]+/g, ' ').trim() === rest);
+    return base ? { base: base.id, quality: qualityOf(content, what).tier } : null;
+}
+
+/**
  * Arch-Paket 4 (Fachplan §13.2.3 kreative Waren, GPT-W-01): the engine profile of equipment the story offers without a
  * GEAR MARKET base and quality (creative equipment), fixed once with its offer line from the existing rules: the category
  * (the gear kind of its base, or the one kind the words of its name name, the head before "with/of/from" first), the

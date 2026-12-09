@@ -1,0 +1,188 @@
+# Avereth – Kanonentwurf der neuen Architektur
+
+**ENTWURF · 09.12.2026 · Architekturtransformation Paket 5 · ersetzt nicht den gültigen [Design-Kanon](../02_DESIGN_KANON.md).**
+
+- **Geltung:** Der Entwurf fasst zusammen, was der Experimentbranch `experiment/287-architecture-simplification` nach den Paketen 1–5 umsetzt. Er ordnet es den beschlossenen Regeln zu.
+- **Grundlage:** Allein maßgeblich bleiben [§13 Abschlussfassung](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans), die [Nutzerentscheidungen §14](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) und ENT-409–417.
+- **Kanonbereinigung:** Sie folgt nach ENT-415 erst nach erfolgreicher Gesamtumsetzung, natürlicher Spielabnahme und ausdrücklicher Nutzerannahme. Bis dahin gilt `02_DESIGN_KANON.md` unverändert. Das gilt auch für Core #22 und Lore #15 (Währung).
+- **Keine neuen fachlichen Entscheidungen:** Wo die Umsetzung eine Regel auslegen musste, ist das als **[Auslegung]** gekennzeichnet. Die Auslegungen stehen gesammelt in §9 zur Bestätigung durch Nutzer und GPT.
+
+Belege zur Umsetzung: [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Pakete 3/4](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) · [Paket 2](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md) · [Paket 1](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md). Codeverweise beziehen sich auf `avereth-engine/` des Experimentbranches.
+
+## 1. Zuständigkeiten P/D/V/S
+
+Alle Klassen liegen im selben Eventlog und Fold, ohne parallele Datenbank. Die Klasse folgt aus dem Ereignis- oder Zeilentyp, nicht aus einer Textanalyse (§13.1).
+
+| Klasse | Inhalt | Wer schreibt | Regel |
+|---|---|---|---|
+| **P · geschützte Mechanik** | Zeit, Würfe, Kampf mit Kampfausgangslage, HP/XP/Beute, Skills, Gold, Besitz, Handel, Zustimmung, verbindliche Abreden, Questannahme, -zählung und -abgabe, Mitgliedschaft, Dungeonstruktur und -zugang | Engine, nach Spieleraktion oder Engineentscheidung | streng; der Narrator erzählt Details, schreibt nichts um |
+| **D · Weltgedächtnis** | Identität von Personen, dauerhaften Orten und Questobjekten; Heimat; Wissen; Erinnerungen; offene Abreden (`thread`) | Engine aus Extractorzeilen | anlegen und ergänzen, nie ersetzen |
+| **V · veränderlicher Zustand** | Haltung, Tätigkeit, Zustand, aktuelle Anwesenheit, gemeldete Abwesenheit, Kampf-Momentaufnahme | Engine aus Extractorzeilen | jüngste Erzählung gilt |
+| **S · Szene** | Möbel, Unterräume, Felsen, Bäche, Tierbauten, Wegbiegungen, Standpunkte | nur Narration | nicht gebucht |
+
+**Grenzregeln (§13.2.1):**
+
+1. Gelegenheit ja, Buchung nein. D und V schaffen Möglichkeiten; jede P-Buchung braucht eine eigene Spieleraktion oder Engineentscheidung.
+2. Werte nur aus der Engine (Gebiet, Monsterkatalog, Engineprofile).
+3. Questwert nur über Engine-Identität: Ähnlichkeit, Typ oder Name erfüllen nichts.
+4. P-Referenzen werden nie geraten oder eingerastet. Bei unklarer Identität bleibt die Buchung offen; unabhängige Weltfolgen desselben Zuges gelten trotzdem.
+
+**Reparaturen engen ein, nie erweitern (§13.2.2 a).** Preiswille (`max_gold`, `any_price`) und Empfängerbedingungen des ersten gültigen Plans bzw. des Spielerzitats sind Obergrenzen.
+
+**Umsetzung:** Ablehnungsgründe sind nach P und D/V/S klassifiziert (`envelope.js`; Test `arch4_failsoft` „D/V/S refusal reasons equal the classification of Paket 1“). Nur P-Korrekturen gelangen in den Korrekturblock des nächsten Erzählers.
+
+## 2. Flaches Weltmodell
+
+| Ebene | Arten | Elternteil |
+|---|---|---|
+| Gerüst | Reich · Gebiet (Umland einer Siedlung, benannte Landschaft) · Siedlung | Reich bzw. keiner |
+| Dauerhafter Ort | Lokal, Landmarke, Questort, Dungeon | genau eine Siedlung oder genau ein Gebiet |
+| Dungeonabschnitt | Etage, Raum | Dungeon |
+
+- **Dauerhafter Ort:** Ein Ort entsteht nach Wiederkehr- oder Mechaniknutzen, nicht nach seinem Namen. Das ist der Fall, wenn Alaric ihn als Lokal betritt, dort eine Person mit Heimat lebt, er Ziel eines Vertrags oder einer Suche ist, er ein Dungeon ist oder Alaric ihn als erreichbares Ziel erfährt (§13.3.2). Die Engine klassifiziert nicht.
+- **Mechanische Identität unterhalb eines Ortes** gibt es nur in den Ausnahmen nach §13.3.3:
+  - Dungeonetagen und -räume;
+  - echte Hindernisse mit Probe oder Schaden;
+  - Verwahrung eines Questobjekts mit Fundbedingung;
+  - Unterkunft als Status `lodging {at, until}` am Lokal, nicht als Raumort.
+- **Gebiete:** Jede Siedlung hat ein Umland (Gebiet) mit Gefahrenfenster und Populationen, abgeleitet aus vorhandenen Regeln und dem Brett. Atlas, Namensindex und großer redaktioneller Bestand sind eigene spätere Aufträge (ENT-416).
+- **Mikroorte entfallen:** Standpunkte, Unterräume und Tierbauten werden nicht mehr gebucht. Ältere Spielstände behalten ihre Teile als Legacy, ohne Migration.
+
+## 3. NPC-Heimat und Identität
+
+- **Heimat (`home`):** Sie wird beim Anlegen einer Person mit ortsgebundener Rolle gesetzt. Sie ändert sich nur durch eine ausdrückliche Zeile (Umzug, Stellenwechsel), wenn die alte Heimat leer ist, oder durch Tod.
+  - Sie dient der Identitätsauflösung und der Kontextauswahl, **nie der Anwesenheit**.
+- **Anwesenheit:** Sie folgt der Erzählung (`person … here`, `gone`). Eine gemeldete Abwesenheit (`away {where?, since}`) bleibt, bis die Erzählung die Person wieder zeigt.
+- **Wiederaufruf „PEOPLE OF <Ort>“** (`catalog.js` `peopleOf`):
+  - bis zu 4 gewöhnliche Kurzzeilen (`PEOPLE_OF_CAP`) mit dem Hinweis „may or may not be here now“;
+  - ungedeckelt sind geschützte Einträge: genannt, Plan für diesen Ort, offene Abrede, Questgeber, wartender Begleiter.
+  - Narrator und Extractor erhalten dieselben Zeilen mit Kennungen.
+- **Identitätsschutz:** Eine neue Person ohne eigenen Namen, mit derselben Rolle am selben Ort wie genau eine lebende Etablierte, wird an diese gebunden. Mit anderem Namen entsteht eine zweite Person. Ersetzen ist strukturell unmöglich.
+- **Wiederherstellung fehlender Handlungsmöglichkeiten (`unlisted`, §13.6):** Sie läuft im ohnehin laufenden Planneraufruf, ohne zusätzlichen Modellaufruf. Die Engine prüft nur Zustand und Identität:
+  - ein Toter bleibt tot;
+  - eine Person anderswo (gemeldet abwesend, eigene Reise, wartendes Partymitglied) wird nie versetzt;
+  - bei mehreren Kandidaten folgt eine Rückfrage;
+  - angelegt wird nur, was die letzte Antwort zeigt.
+  - Questobjekte entstehen nie über `unlisted`.
+
+## 4. Reise, lokale Bewegung, Zeit und Jagd
+
+- **Offene Reise (§13.4.1):** Das Standardergebnis ist die Ankunft. Eine erzählte Unterbrechung meldet der Extractor als `halt`, dann gilt die anteilige Zeit. Es gibt keine Ankunftsnachweise und keine Endpunktprüfung.
+- **Gekoppelte Reise (§13.4.2):**
+  - Abhängige P-Schritte nach dem Weg (Kauf, Abgabe, Dungeonzutritt, Aufnahme am Ziel) führt die Engine in ihrer Reihenfolge vor der Erzählung aus.
+  - Die Ankunft ist dann mechanische Tatsache. Ein erzählter Widerspruch erscheint als Hinweis mit Swipe.
+  - Hängt die Reise an Zustimmung oder Begleitung eines Nicht-Party-NPC, ist sie offen.
+- **Lokale Bewegung (§13.4.3):**
+  - Ein bekannter Ort derselben Siedlung bzw. desselben Gebiets wird mit Standardankunft und Pauschalzeit erreicht.
+  - Ein neuer Ort wird über die Ortszeile `alaric_here` gefunden, wenn der Zug eine Bewegung oder Suche dort war.
+  - Innerhalb eines Ortes wird nichts gebucht.
+  - Ein Wechsel in eine andere Siedlung ohne eigenen Schritt wird nie gebucht.
+- **Zeit (§13.4.4):** Die Engine bucht Reisezeit je Kante, mit Pauschale 15 Minuten in derselben Siedlung bzw. demselben Gebiet und 60 sonst (`rules.json` `engine_clock`), und Handlungszeit je Typ. Reise- und erzählte Zeit werden nie doppelt gebucht:
+  - Eine erzählte Spanne wird zuerst auf die im Zug gebuchte Reise- und Handlungszeit angerechnet.
+  - Ein ausdrücklich gesondertes Ereignis unterwegs (`during: event`) zählt eigens.
+  - Beim Halt gilt nur die anteilige Zeit bis zum Haltpunkt.
+- **[Auslegung, Paket 5] Zuordnung erzählter Spannen:**
+  - Die erste anonyme Spanne eines Reisezuges gilt als Wegzeit; jede weitere braucht eine eigene Tätigkeit oder ein Ereignis.
+  - Die beantworteten Minuten einer Tätigkeit stehen neben der Reisezeit.
+  - Eine Spanne, die die Extractorantwort einer Tätigkeit zuordnet, wird nicht auf die Wegzeit angerechnet.
+  - Ein Halt mit `minutes: 0` bucht nichts („nie aufgebrochen“); ein Halt ohne Minuten bucht die halbe Pauschale.
+- **Jagd (§13.4.5):** Populationen hängen am Gebiet, Kreaturen erhalten `habitat` = Gebiet. Ein Kampftod zählt nur bei gleicher Art, Lebensphase (Standard adult, ENT-414), Stufenfenster, Gebiet und Zeitpunkt nach Annahme mit anrechenbarer Kampfleistung, je Entität einmal. Leichenfund, Fremdtötung und erzählter Tod zählen nie. Das Brett löst Jagdorte auf ein Gebiet auf; ein genannter Elternort hat Vorrang.
+- **Kampfausgangslage (§13.4.6):**
+  - `position` (nur `band`/`cover`) und `aware` gelten nur für Anwesende am aktuellen Ort.
+  - Wahrnehmung ändert nie einen Aufenthaltsort. Die Momentaufnahme verfällt beim Ortswechsel.
+  - Kein Hinterhalt ohne gebuchte Unaufmerksamkeit.
+
+## 5. Gold und Handel
+
+- **Eine Währung (ENT-417, §13.2.3):** Gold, mit abstraktem, nicht negativem, ganzzahligem Guthaben. Es gibt keine Stückelung, kein Wechselgeld und keine Umrechnung. Alte Werte sind wertgleich übertragen (1 bisheriges cp = 1 Gold), ohne Neubalance.
+  - Andere Münzwörter werden nie still umgerechnet; unklare Geldfolgen bleiben offen.
+- **Angebote:**
+  - Standardwaren behalten Engineprofil und Enginepreis.
+  - Kreative Waren und Dienste erfasst der Extractor einmal als konkretes Angebot mit stabiler Positionsidentität.
+  - Ihre mechanischen Werte kommen aus den bestehenden Profilen, nie aus dem Preis.
+- **Ein gemeinsamer Kaufpfad:** HUD-Auswahl und Freitext sind gleichwertig. Die Engine bucht Geld und Besitz atomar bei eindeutigem Kaufwillen, ausreichendem Guthaben und verfügbarer Ware. Es gibt keine stillen Teilkäufe und keine doppelte Zahlung.
+  - Ein nicht darstellbares Gebot führt zu einem Gegenangebot, nie zu Rundung oder Buchung.
+  - Eine Zustimmung zum billigeren Preis ist keine Zustimmung zum teureren.
+- **Dienstleistungen:**
+  - Gespeichert werden Identität, Preis, Zustimmung und Zahlung; die Erbringung ist eine gesonderte Weltfolge.
+  - Bezahlte Führung ist keine Ankunft, Unterricht kein automatischer Skillgewinn.
+  - Ein bestehender bezahlter Anspruch schützt gegen erneute Abbuchung.
+- **Gebühren und Zahlungen (§13.2.2 b):**
+  - Institutionelle Gebühren verlangen nur gewählte Leistung, bekannten Preis und anwesendes Personal. Ein ausdrücklich genannter Empfänger bleibt bindend (ENT-413).
+  - Zahlungen an eine Person brauchen eine eindeutige Bezeichnung im Spielerzitat.
+- **Fremdes Eigentum:** Es geht nur durch eigene Handlung oder Zustimmung über, nie durch Erzählung allein. Siehe GPT-P34-01 im [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md).
+
+## 6. JSON-Lines-Übernahme
+
+- **Format (§13.7.1):** ein Objekt je Zeile, jede Zeile einzeln geparst und angewandt. Was mechanisch zusammengehört, steht in einer Zeile: Angebot mit Positionen, Questangebot mit Bedingungen, Geldübergabe mit Goldbetrag und Referenz.
+- **Zeilentypen (§13.7.2):**
+
+  | Bereich | Zeilen |
+  |---|---|
+  | Personen | `person`, `gone` |
+  | Kreaturen | `creature`, `dead` |
+  | Gegenstände | `object`, `object_moved` |
+  | Orte | `place`, `dungeon` |
+  | Reise | `halt` |
+  | Kampfausgangslage | `position`, `aware`, `hostile`, `intent` |
+  | Gedächtnis | `fact`, `learn`, `attitude`, `memory`, `thread` |
+  | Sonstiges | `time`, `recover`, `party`, `overreach`, `feature` |
+  | P-Eingänge | `offer`, `bid`, `coin.gift`, `coerce`, `quest.*`, `listing.gone` |
+
+  Entfallen sind `arrive`, `enter`, `passage` außerhalb von Dungeons, `area`, `guild.branch` sowie Populations- und Bandfelder.
+- **Übernahme (§13.7.3):**
+  - P-Zeilen laufen durch die bestehenden P-Pfade; eine unauflösbare P-Referenz lässt die Buchung offen.
+  - D-, V- und S-nahe Zeilen werden angenommen, wenn sie strukturell gültig sind. Bei Konflikt mit P-Struktur wird eingerastet: Dungeoninneres ohne Zugang zum Tor, Ort jenseits eines Halts zum Haltpunkt, fremde Ortsangabe zum aktuellen Ort.
+  - Es gibt keine abhängigen Ablehnungen und keine sprachlichen Belegprüfungen für D, V und S.
+
+## 7. Fehlertoleranz
+
+- **Vollständiger Ausfall (§13.7.4):** Liefert die Extraktion keine einzige verwertbare Zeile, folgt **eine** Notfallwiederholung mit verkürztem Vertrag (`person`, `creature`, `object`, `place`, `halt`, `dead`; `extract.js` `EMERGENCY_TYPES`), bevor der nächste Zug geplant wird.
+  - Angewandt wird nur bei derselben aktiven Nachricht, unverändertem `text_hash`, Status `pending`/`failed`, ohne späteren Zug und ohne blockierten Fold.
+  - Nach Swipe, Edit oder Folgezug wird verworfen (Tests `arch4_failsoft`, Paket-5-Wächter für Swipe/Edit während der Notfallwiederholung).
+- **Scheitert auch die Notfallwiederholung,** bleiben die Standardergebnisse und der Zug ist fortsetzbar. „Erneut übernehmen“ ist eine Nutzeraktion über denselben geschützten Pfad. Sie bucht einmal und würfelt nie.
+- **Teilweise defekte Antworten:** Gute Zeilen gelten, defekte entfallen, die Übernahme ist als unvollständig markiert.
+- **Integritätsfehler** von Eventlog oder Fold bleiben getrennt und stoppen autoritative Züge.
+- **Hinweise (§13.7.5):** Ein Hinweis mit Swipe erscheint bei
+  - Überreach;
+  - Widerspruch zu einer gekoppelten Reise;
+  - unvollständiger Übernahme;
+  - offen gebliebener P-Buchung.
+
+  Der Korrekturblock des nächsten Erzählers enthält nur P.
+
+## 8. Kriterien für künftige Fehlerkorrekturen und Welterweiterungen
+
+Die Kriterien sind aus §13.0, §13.2, §13.10, ENT-415/416 und der Abnahmepraxis der Pakete 1–5 abgeleitet; sie sind keine neue Entscheidung.
+
+1. **Erst klassifizieren:**
+   - Betrifft ein Fehler P, wird er streng korrigiert. Er bekommt einen Zieltest, der ohne die Korrektur rot und mit ihr grün ist, und eine Gegenprobe gegen Überkorrektur.
+   - Betrifft er nur D, V oder S, gibt es keinen neuen Validator. Vorrang haben ein Satz im Extractorvertrag, Einrasten, ein Hinweis oder die Wiederherstellung im nächsten Zug.
+2. **Keine Mikrogeografie:** Neue mechanische Ortsidentität gibt es nur in den Ausnahmen von §13.3.3. Gewöhnliche Szenendetails bleiben Narration.
+3. **Keine zusätzlichen regelmäßigen Modellaufrufe.** Fehlertoleranz entsteht durch Übernahme und Wiederherstellung, nicht durch weitere Runden.
+4. **Tests:**
+   - Fachliche Schutztests bleiben.
+   - Tests aufgegebener technischer Restriktionen werden nur einzeln begründet entfernt oder ersetzt.
+   - Angepasste Mocks sind als ADAPTED MOCK gekennzeichnet; Originale bleiben unverändert.
+5. **Replay:**
+   - P-Abweichungen werden einzeln begründet.
+   - D/V/S-Abweichungen werden kategorienweise begründet.
+   - Historische Artefakte (aufgezeichneter Vorzustand, Aufzeichnung vor dem Gebietsmodell) werden mit Gegenprobe belegt, nicht als Produktverhalten angenommen.
+6. **Welterweiterung:**
+   - Atlas, Namensindex und größerer Inhaltsbestand kommen erst nach Architekturabnahme und gesonderter Entscheidung (ENT-416).
+   - Vorher wird der Kontext gemessen (§13.3.4, Skalierung): geschützte Einträge wachsen mit dem Spiel, Katalog und Fold sind linear.
+7. **Korrekturrunden:** höchstens zwei nach §13.10.4. Danach wird über Annahme oder Rücknahme entschieden, keine dritte stille Runde.
+
+## 9. Auslegungen der Umsetzung zur Bestätigung
+
+Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind keine Nutzerentscheidungen und vor einer Kanonübernahme zu bestätigen oder zu ändern:
+
+| Punkt | Umsetzung | Quelle |
+|---|---|---|
+| Pauschalzeiten | 15 Minuten in Siedlung/Gebiet, 60 anderswo, je Ankunft | §13.4.4 „Reisezeit je Kante“; Werte vorläufig aus `engine_clock` |
+| Halt ohne Minutenangabe | halbe Pauschale des Weges; `minutes: 0` bucht nichts | §13.4.4 „anteilige Reisezeit“ |
+| Halt ohne Aufbruch, Position | er gilt als „unterwegs nach X“, auch wenn die Erzählung ihn nicht aufbrechen lässt (V; Restrisiko im Bericht) | §13.4.1 |
+| Erzählte Spannen eines Reisezuges | erste anonyme Spanne = Wegzeit; weitere brauchen eine eigene Tätigkeit; Tätigkeitsspannen stehen neben dem Weg | §13.4.4 |
+| PEOPLE OF | 4 gewöhnliche Zeilen, geschützte ungedeckelt | §13.5 |
+| `recentText` des Planners | 1.000 Zeichen | §13.6 (Vorschlag) |
+| Alte Spielstände | laden ohne Migration; Legacy-Teile bleiben lesbar | §13.8, keine Save-Migration vor Beta |

@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**08.12.2026 · Architekturfachplan §13 mit Nutzerentscheidungen freigegeben; keine Produktimplementierung freigegeben.** Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
+**09.12.2026 · Architekturtransformation Pakete 1–5 auf dem Experimentbranch umgesetzt und in den Stufen 1–4 kostenlos technisch abgenommen; keine Produktfreigabe.** Als Nächstes folgen das GPT-Gegenreview und die Astra-Prüfung. Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
 
 [Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) · [User26 Originale und Reviews](testrun_10b/user-20261207-020724-286/README.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
@@ -8,11 +8,11 @@
 
 **Mechanik = Engine + erzählerische Details des Narrators. Szenen = Narrator + Engine als Speicher und Wiederaufruf.** Die Engine soll eine dauerhaft wiedererkennbare Welt mit wiederbesuchbaren Orten und etablierten NPCs ermöglichen, nicht die Micro-Geografie jeder Szene simulieren. Gewöhnliche Unterorte, Wegbiegungen oder Tierbauten werden nicht mechanisch benötigt; Zeit und tatsächliche mechanische Folgen bleiben. Möglichst unkomplizierte Narrationsübernahme und zuverlässige Fortsetzung nach einem gelegentlichen Modellfehler sind das Ziel.
 
-Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · ENT-409/410 · [§13 Abschlussfachplan](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) · [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) · ENT-411–417. Alle zehn Wahlentscheidungen und die ergänzende Wirtschaftsfestlegung sind dokumentiert; Fachplanung abgeschlossen. Einheitswährung Gold, ganzzahliges Guthaben, Standard- und kreative Angebote (Waren/Dienste) im gemeinsamen HUD/Freitext-Kaufpfad sind beschlossen (§13.2.3). Keine Implementierung bis zur gesonderten Freigabe.
+Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) · ENT-409/410 · [§13 Abschlussfachplan](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) · [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) · ENT-411–417. Alle zehn Wahlentscheidungen und die ergänzende Wirtschaftsfestlegung sind dokumentiert; Fachplanung abgeschlossen. Einheitswährung Gold, ganzzahliges Guthaben, Standard- und kreative Angebote (Waren/Dienste) im gemeinsamen HUD/Freitext-Kaufpfad sind beschlossen (§13.2.3). Die Umsetzung erfolgte als beauftragtes Experiment in den fünf Paketen aus §13.9 (unten); keine Produktübernahme.
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `c9733165` (Claude-Abschlussfassung §13), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (09.12.2026): main vor dieser Dokumentation `9028bc34` (Bericht Pakete 3/4), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287), Architektur-Experimentbranch `experiment/287-architecture-simplification` auf `e8b14676`. K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
@@ -27,6 +27,7 @@ Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `c9733165` (Claude-A
 | Letzter persönlicher Originalbeleg | [User26 .286](testrun_10b/user-20261207-020724-286/README.md), Ashbridge/Mage, M0–M24, Seed 4140012654 |
 | Historische Vergleichsstände | .284 `0fe1ba53`, .285 `fcb0343e`, C-offen2 `caff68c4`, K2 `337acff1`; [Branchrollen](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) |
 | K0–K3 und B3 | K0 `2d12cdd2`, K1 `3eed710d`, K2 `561deb9a`, K3 `ac67d8aa`; B3 `e4215721`. K3 Release 4299/4299, ST isoliert 72/72, Codex unabhängig Release/Replays bestätigt; 22 natürliche Läufe, 1170 Eingaben, keine belastbare Gesamtüberlegenheit, konkrete Regressionen. Keine unveränderte Übernahme. [Gemeinsamer Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
+| Architekturtransformation (Experiment) | `experiment/287-architecture-simplification` ab A0 `851f6278`. Paket 1 `89a0e855`/`a8bd4cb7`, Paket 2 `3afc89f8`/`ca87eeba`, Pakete 3/4 `ac79312e`/`8df0b65b`/`5ba2a922`, Paket 5 `dd8336f7`–`e8b14676` (letzte Produktänderung `720e7466`). Release 4.250/4.250 mit neuer Batch-/Modern-Referenz `720e7466`, `test:tools` 249/249, ST isoliert 72/72, Module 398/400 und 403/406 (rot nur Altbefunde R2 und TECH-17), Handel 46/46, Streaming 59/59. Zwei engine-bedingte Zielkorpusbefunde offen (eine P-Zeitbuchung), 0 Korrekturrunden nach §13.10.4 angewandt. Keine natürlichen Läufe, kein persönlicher Test, keine Versionsanhebung. [Bericht Paket 5](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) · Pakete [1](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md), [2](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md), [3/4](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) |
 | main | Dokumentation, Projektverwaltung und Originalarchive, kein Produktcode |
 
 <a id="stand"></a>
@@ -41,9 +42,9 @@ Remote-Abgleich (08.12.2026): main vor dieser Dokumentation `c9733165` (Claude-A
 
 ## Nächste Schritte
 
-1. **Wirtschaftsdiskussion abgeschlossen:** Einheitswährung und kreative Angebote in §13.2.3 integriert (ENT-417). Keine neue Preis-/Progressionsbalance, keine Lagerwirtschaft. Umsetzung erst nach gesonderter Freigabe.
-2. **Gesonderte Implementierungsfreigabe** nach Nutzerentscheidung und verfügbarer Arbeitskapazität. §13 mit §14 ist die maßgebliche technische Grundlage; fünf Pakete aus §13.9 ab A0 `851f6278`, eigener Experimentbranch erst auf Auftrag, keine K3-Gesamtübernahme. Keine weitere allgemeine Architekturforschung.
-3. **Abnahme:** gezielte Originale und Schutzfälle, eine zusammenhängende technische Abnahme, danach Testmodell/Budget ausdrücklich freigeben. Maximal zwei Korrekturrunden nach §13.10; persönlicher Test nur nach ausdrücklicher Freigabe. Kanon erst nach erfolgreicher Annahme konsolidieren; Atlas und größere Welterweiterung später.
+1. **Unabhängige Abschlussreviews von Paket 5:** GPT-Gegenreview und gezielte technische Prüfung durch Codex/Astra anhand von [Bericht §13](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md#13-prüfpunkte-für-gpt-und-astra) und `avereth-engine/docs/ARCH5_ABNAHME.json`.
+2. **Danach Nutzerentscheidung** über notwendige Restkorrekturen (offener P-Befund W-rueckkehr-npc-identitaet, gegebenenfalls Korrekturrunde 1 nach §13.10.4), Testmodell, Providerbudget und die natürliche Spielabnahme (Stufe 5). Bis dahin keine kostenpflichtigen Aufrufe, kein persönlicher Test, keine Versionsanhebung, keine Übernahme des Experimentbranches.
+3. **Kanon:** Der [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) ersetzt `02_DESIGN_KANON.md` nicht. Die Bereinigung erfolgt erst nach natürlicher Spielabnahme und ausdrücklicher Nutzerannahme (ENT-415). Atlas und größere Welterweiterung später (ENT-416).
 4. .287-Installationshinweise bleiben in der [Abnahme §14](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md#14-commit-verträge-installation); Lorebook v0.15 ist Basis von .287, User26 spielte v0.14. IMM-Medienprüfung, Wartezeiten und andere noch offene Beobachtungen bleiben erhalten. E4b bleibt gesperrt. Spätere Testuploads nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) behandeln.
 
 Keine Save-Migration vor Beta. Keine neuen Providerkosten, Branchoperationen oder Produktarbeit durch diese Dokumentationspflege.

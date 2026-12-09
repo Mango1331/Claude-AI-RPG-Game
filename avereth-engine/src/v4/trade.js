@@ -711,7 +711,9 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         }):[];
         const patient=namedPatients.length===1 ? namedPatients[0]:null;
         const id = p.line.service === 'training' || patient ? `svc:${s.turn}:${s.clock.minute}:${offer.seller}:${offer.id}:${p.line.id}` : null;
-        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn } });
+        // GPT-P2-03 (review of Paket 2): the engine knows the offer and position it sold; the claim names them itself
+        // (domain.js service.granted), never reconstructed from the seller and the words of the service
+        emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id } });
     }
     // .281 Etappe 5 (B5, S4; ENT-354): a position closes when nothing of it is left on offer; the other positions, and
     // the rest of a lot, stay open. The offer closes with its last open position (one event, as before .281).

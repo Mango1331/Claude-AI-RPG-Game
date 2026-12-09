@@ -493,12 +493,21 @@ function deskTaker(s, c, text) {
     if (others.includes(plain(words))) return false;
     // Paket 2, GPT-P1-02: a person he names (or points at) takes the fee for the Guild only when present and of its desk
     if (names(c.to).includes(plain(words)) || /^(?:him|her|them|you)$/.test(plain(words))) return !s.entities[c.to] || (present(s, c.to) && deskStaff(s, c.to));
-    return !/'s\b|\bof\s+(?:the|his|her)\b/.test(words) && DESK_TAKER.test(words);
+    if (/'s\b|\bof\s+(?:the|his|her)\b/.test(words) || !DESK_TAKER.test(words)) return false;
+    // GPT-P2-01/-02 (review of Paket 2): the desk's plain role ("the clerk", "the Guild clerk", "the man at the desk") is
+    // the Guild; a role he narrows by his own words ("the senior clerk", "the head registrar") is a recipient condition
+    // of his and binds as a name does: the one who takes the coin must be that one, here and of the desk
+    const role = /^(?:the\s+)?((?:[a-z-]+\s+){0,2})(?:clerk|registrar|scribe|desk|counter|guild)$/.exec(plain(words));
+    const narrowed = (role?.[1] || '').split(/\s+/).filter((w) => w && !/^(?:guild|desk|counter|registration|front|the)$/.test(w));
+    if (!narrowed.length) return true;
+    const told = deskText(s, c.to);
+    return !!s.entities[c.to] && present(s, c.to) && deskStaff(s, c.to) && narrowed.every((w) => new RegExp(`\\b${w.replace(/[^a-z-]/g, '')}\\b`).test(told));
 }
 // Paket 2, GPT-P1-02: one who works the Guild's desk by what the story told of them (a clerk, registrar or scribe, one at
 // its desk or counter, of the Guild): their label, name, look or traits. No resolution of other people
 const DESK_STAFF = /\b(?:clerk|registrar|scribe|guild\w*|desk|counter|quartermaster|steward)\b/i;
-const deskStaff = (s, id) => { const e = s.entities[id]; return !!e && DESK_STAFF.test([entityLabel(s, id), e.name, e.known_name, e.template, ...(Array.isArray(e.descriptors) ? e.descriptors : []), e.traits].filter((x) => typeof x === 'string').join(' ')); };
+const deskText = (s, id) => { const e = s.entities[id]; return e ? [entityLabel(s, id), e.name, e.known_name, e.template, ...(Array.isArray(e.descriptors) ? e.descriptors : []), e.traits].filter((x) => typeof x === 'string').join(' ').toLowerCase() : ''; };
+const deskStaff = (s, id) => !!s.entities[id] && DESK_STAFF.test(deskText(s, id));
 // A missing optional `for` must not erase an explicit purpose in the player's own payment clause.
 function registrationPaymentWords(c, text = '') {
     let quote = String(c.quote || '').trim();

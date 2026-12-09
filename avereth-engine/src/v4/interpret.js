@@ -356,7 +356,12 @@ const KEY = { buy: 'from', pay: 'to', sell: 'object', 'offer.accept': 'offer' };
 const OUTGOING = new Set(['buy', 'pay', 'offer.accept']);
 const PARTY = { buy: 'from', pay: 'to' };
 const WORDLESS = new Set(['a', 'an', 'the', 'of', 'for', 'and', 'or', 'to', 'some', 'his', 'her', 'my', 'this', 'that', 'these', 'those', 'one', 'two', 'three', 'four', 'five', 'six', 'all', 'each', 'with']);
-const shares = (a, b) => !a || !b || [...contentWords(a)].some((w) => contentWords(b).has(w));
+// GPT-P2-01 (review of Paket 2): the same goods are the same words, a shorter or a fuller name of one thing ("sword" and
+// "iron sword"); one shared word is no same goods ("iron sword" and "iron shield")
+const shares = (a, b) => { if (!a || !b) return true; const x = contentWords(a), y = contentWords(b); return x.size > 0 && y.size > 0 && ([...x].every((w) => y.has(w)) || [...y].every((w) => x.has(w))); };
+// GPT-P2-01: the words of a recipient condition of his (only to "the senior clerk"): a repair keeps them; dropping or
+// changing them would widen whom his coin goes to
+const CONDITION = { pay: 'recipient_quote', 'offer.accept': 'party_words' };
 const contentWords = (t) => new Set(String(t || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !WORDLESS.has(w)).map((w) => w.replace(/(?:es|s)$/, '')));
 export function narrowConsent(commands, firstAnswer, message = '', catalog = null) {
     const { value } = extractJsonObject(String(firstAnswer ?? ''));
@@ -371,9 +376,11 @@ export function narrowConsent(commands, firstAnswer, message = '', catalog = nul
     const refs = catalog ? new Set([...(catalog.present || []), ...(catalog.objects || []), ...(catalog.offers || [])].map((x) => x?.id).filter(Boolean)) : null;
     const valid = (v) => v != null && (typeof v === 'object' ? typeof v.new === 'string' : !refs || refs.has(v));
     const same = (a, b) => (a && typeof a === 'object' && b && typeof b === 'object' ? String(a.new ?? '').toLowerCase() === String(b.new ?? '').toLowerCase() : a === b);
+    // GPT-P2-01: one step of the first answer authorises one step of the repair, never two (no consent multiplied)
+    const used = new Set();
     return commands.map((c) => {
         if (!c || !PRICE[c.type]) return c;
-        const kind = before.filter((b) => b.type === c.type);
+        const kind = before.filter((b) => b.type === c.type && !used.has(b));
         // the step of the first answer for the same thing (several steps may quote the same words: "sell him the lot"),
         // else for the same words of his, else the same seq, else the one of its type in both
         const key = KEY[c.type];
@@ -381,11 +388,15 @@ export function narrowConsent(commands, firstAnswer, message = '', catalog = nul
         const byWords = kind.filter((b) => overlap(b, c));
         const one = (xs) => xs.find((b) => b.seq === c.seq) || (xs.length === 1 ? xs[0] : null);
         // the same words of his read as another step that hands his coin over (no step of this type in the first answer)
-        const cross = OUTGOING.has(c.type) ? before.filter((b) => b.type !== c.type && OUTGOING.has(b.type) && overlap(b, c)) : [];
+        const cross = OUTGOING.has(c.type) ? before.filter((b) => b.type !== c.type && OUTGOING.has(b.type) && !used.has(b) && overlap(b, c)) : [];
         const was = one(sameThing.filter((b) => byWords.includes(b))) || one(sameThing) || one(byWords)
             || kind.find((b) => b.seq === c.seq) || (kind.length === 1 && commands.filter((x) => x?.type === c.type).length === 1 ? kind[0] : null)
             || (cross.length === 1 ? cross[0] : null);
+        if (was) used.add(was);
         const out = { ...c };
+        // GPT-P2-01: a recipient condition the first answer read from his words stays (a repair may add his own, never drop it)
+        const cond = CONDITION[c.type], wasCond = was && CONDITION[was.type];
+        if (wasCond && typeof was[wasCond] === 'string' && was[wasCond].trim() && cond && out[cond] !== was[wasCond]) out[cond] = was[wasCond];
         if (out.any_price && !was?.any_price) out.any_price = false;
         if (!was) return { ...out, unclear: 'a trade his first reading did not have' };
         const [field, words, dir] = PRICE[c.type];

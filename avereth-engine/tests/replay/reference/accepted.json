@@ -295,9 +295,9 @@
    "reason": "Arch P1C (Einheitswährung Gold, corpus and reference adapted value-equally on load, 1 cp = 1 gold): A0's money guard (agency.js MONEY) missed the plural in \"Two coppers, sold\" and dropped both sells as not held; the adapted \"2 gold, sold\" reaches the trade handler, which refuses both for the same reason (he does not hold them). Nothing is sold in either."
   },
   "b17-warrior#129": {
-   "fingerprint": "sha256:0f7926a68ba6cdf38976fb1b025b4057d8c32c519bcf75af18981d13e87369ac",
+   "fingerprint": "sha256:f3aaff4c090906f0682cf1dcaf1200198da902d5b513a8526ee52833d8c9055a",
    "category": "semantic",
-   "reason": "Arch P2, GPT-P1-01 (Fachplan §13.2.2 a, review of Paket 1): the first planner answer sold only the pelts; its repair added a second sale of the nine fangs. A trade step the first reading did not have is no choice of his first reading: it is asked (interpret.narrowConsent marks it unclear, commands.js CLARIFY), never booked from the repair alone. Before, both sales were refused because the Guild clerk is not here; now the pelts are refused for the same reason and the fang sale asks. Nothing is sold in either; no state differs."
+   "reason": "Arch P2, GPT-P1-01 (Fachplan §13.2.2 a, review of Paket 1): the first planner answer sold only the pelts; its repair added a second sale of the nine fangs. A trade step the first reading did not have is no choice of his first reading: it is asked (interpret.narrowConsent marks it unclear, commands.js CLARIFY), never booked from the repair alone. Before, both sales were refused because the Guild clerk is not here; now the pelts are refused for the same reason and the fang sale asks. Nothing is sold in either; no state differs. Arch-Pakete 3/4, GPT-P2-01 (interpret.js narrowConsent, one to one): the first plan had one sell (the five pelts); the repair added a second (the nine fangs) that the old reading let share the same consent by overlapping words. It is now a trade his first reading did not have (clarify) instead of \"nobody to sell to\". Nothing is booked either way: the Guild clerk is not here."
   },
   "b16-rogue-sale#6": {
    "fingerprint": "sha256:f112e7a48e5e800e4ccf3ac1518b94bb1505923bd242d8acba684574a3b9e535",
@@ -1120,9 +1120,9 @@
    "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
   },
   "b19-warrior#333": {
-   "fingerprint": "sha256:1f99a6a87f810c1baaedfe9fadb40f84b07f5ca30d1df694e1f4131749783bfa",
+   "fingerprint": "sha256:3ab30073999b45d15fb4eb699f34732f63df840df9d88267a73c404798a9b541",
    "category": "protocol",
-   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same."
+   "reason": "Arch P2 (Fachplan §13.5, PEOPLE OF): the turn's record names the known people of the place of his GO as one PEOPLE OF block (id, name, role, one memory, \"may or may not be here now\", last seen; at most four ordinary lines, the protected ones uncapped), read by narrator and extractor alike, instead of KNOWN AT and ARRIVING AT. Only last.outcome differs; the world is the same. Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
   },
   "b19-warrior#351": {
    "fingerprint": "sha256:80667e279b2aa7580172662ff3692785713a12c35bd5308df97b880eb7f51ea2",
@@ -1158,6 +1158,116 @@
    "fingerprint": "sha256:3fba0651c2d8fee07d549454caefa3227a16dab3ea8184b5c4d1d4646a2cd7f4",
    "category": "mechanical",
    "reason": "Arch-Paket 2 (Fachplan §13.3.3, §13.4.3; world.js insideHere): the paid hearth room of the orchard house is the orchard house itself (lodging is a status). The told arrival there is no arrival and nothing to refuse; Hedwin's and Lessa's facts and their memory of him taking the room, refused before only as \"ambiguous local scene after an unconfirmed arrival\", now apply at the orchard house."
+  },
+  "b17-mage#179": {
+   "fingerprint": "sha256:a1946fcbbc4347140c21119c89e6626935743914f8e4effdcdbe3673d83481ff",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-mage#181": {
+   "fingerprint": "sha256:34dcd17c621353e8e5981c5785315af29b73a217ab378d96ca5bf5b8f6a6fd11",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-rogue#171": {
+   "fingerprint": "sha256:8bd945d51d703851d280091ee109420291e7755aa19b706bf76e19269a86d68b",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#69": {
+   "fingerprint": "sha256:ca3db2431d8489a6a817f1cd298f6291157fa7babbb7cec7d119a7a3c300cbbc",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#75": {
+   "fingerprint": "sha256:2a42b73630e94548f0fdc4b4887fba18134200545224c0ca7f27b22c4439cb64",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#77": {
+   "fingerprint": "sha256:d50cbc53b2b2d75e581b989126035173f3d9e3791cfe85b0735aea6c3deab502",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#81": {
+   "fingerprint": "sha256:84ef00e1bb1dfd837b3c52ee5600e1a5ba79b2e5e0be563166ba7f847ab8a6f7",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#83": {
+   "fingerprint": "sha256:2641e6716a40e7baa682f6d8df1b1690102b291336b11de153abd5591ed58c65",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#143": {
+   "fingerprint": "sha256:b48709d623250484448eaa2d09d85c1f8563faa0fd6b6f2986ed6850362969f7",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#185": {
+   "fingerprint": "sha256:f2a718272af2758f1406bc11f0a60500350d5eea2f797878c472aae782fb6b51",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b17-warrior#187": {
+   "fingerprint": "sha256:22b07d31cbde99afafdc10c1bb7e810e4b81055f25e04ec659416dfe7b125888",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b18-rogue#89": {
+   "fingerprint": "sha256:f351ad92a5beb5e5c1e1827a54458953d0205ce2c0283fcb7830c65949d3742e",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b18-rogue#95": {
+   "fingerprint": "sha256:862377f779263a2e5cbdd84ad56fcaebeecc1d8c06a0ae399165d7fc19137244",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b18-rogue#137": {
+   "fingerprint": "sha256:cc3f8c4b2cf41b85f9bec88722405de1b4d29e5c3412556beb5a5a4349897af2",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-mage#109": {
+   "fingerprint": "sha256:3d9077693c511a9b40be1f0d776d1ff3e3f4cb24c64138566d8f68e6b696e414",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-01 (interpret.js narrowConsent): the repair dropped the recipient words of the first plan (party_words \"Harrow\"); they are kept now. Harrow is the seller: the same purchase of the reinforced mage robe for 56 gold, the same coin, object, equip and offer events."
+  },
+  "b19-mage#135": {
+   "fingerprint": "sha256:77a3c03a882aa506c795c8fb9295c10c85fb0d2128f2a0f2341ba8f76bfd82db",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#79": {
+   "fingerprint": "sha256:e8270171ceb7931d34ba4d8643ea4aa1beb0a173ffd4d8791a31d75da1898a58",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#163": {
+   "fingerprint": "sha256:c27234d5b8fdec4e478e9f6214c56dea1044a6f9cef1acff1bbd9a6c6480c7de",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#165": {
+   "fingerprint": "sha256:addba0677c4512e677c201a4b80ae392b84a8ea6626fd06c837e1352f4fb6f83",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#207": {
+   "fingerprint": "sha256:5c563a9d2ecc46f537d75b8d84814ccbba000bb66560a7fe330bbbdd918fabe5",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#247": {
+   "fingerprint": "sha256:04718848e84d2f817176d0533f052a08eebc2113632e1fb692d3d0468a36602e",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
+  },
+  "b19-warrior#329": {
+   "fingerprint": "sha256:a9ae03c649c6dbe54cc6ff3aaf974dcfca09990eb6cbfc3abe524e92601fac05",
+   "category": "protocol",
+   "reason": "Arch-Pakete 3/4, GPT-P2-03 (trade.js bookPurchase): the engine's service.granted names the offer and position it sold (offer, line); the same claim as before, which the fold rebuilt from seller and words. Nothing else of the record changed."
   }
  },
  "engine": "4.3.0-c.6.6.287"

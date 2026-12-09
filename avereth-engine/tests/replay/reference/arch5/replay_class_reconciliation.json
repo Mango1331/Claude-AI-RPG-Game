@@ -18,7 +18,7 @@
     "D"
    ],
    "p": "nein (Fold-Integrität; Vergleich mit Referenz bleibt)",
-   "action": "Extractorantwort über tools/extract_adapter.mjs (ADAPTED MOCK)",
+   "action": "Extractorantwort über tools/extract_adapter.mjs (ADAPTED MOCK); nach dem Rebase (720e7466) trägt die Referenz der Antwort das Buchführungsfeld adapted des Replays, das wie unused_answers abgetrennt verglichen wird",
    "plan": "§13.7, §13.8 Extractor-JSON → JSON Lines"
   },
   {

@@ -1,6 +1,6 @@
 // The context measures of a model request (Zielkorpus tools/corpus/run.mjs, Arch-P5 tools/replay/context_chain.mjs): the
 // same counting for the fixed states of the target corpus and for the states a build makes itself in a chained replay.
-// A section starts at a line of capitals ("PLACES", "RECENT ROUTE (3)", "WHERE — …") and runs to the next one. The
+// A section starts at a line of capitals ("PLACES", "RECENT ROUTE (3)", "WHERE — …", "PRESENT: …") and runs to the next one. The
 // geographic sections are the ones about places, routes and where he is; the rest is people, goods, rules, story.
 export const GEO = /^(?:PLACES|HERE|WHERE|RECENT ROUTE|ROUTES?|KNOWN ROUTES|PLACE ANCESTRY|KNOWN PLACES|TRAVEL THIS TURN|NEARBY|WAYS?|AREA|SURROUNDINGS|JOURNEY|DESTINATIONS?|SCENE PLACES|STANDPOINTS?|EXITS?|PATHS?|PLACE CONTINUITY|LOCAL PLACES)\b/;
 export function sections(text) {
@@ -8,7 +8,9 @@ export function sections(text) {
     let cur = { head: '(start)', chars: 0 };
     for (const line of String(text || '').split('\n')) {
         const m = line.match(/^([A-Z][A-Z0-9 /'’&.-]{2,}?)(?=$|:| \(| —| -|\s*\[)/);
-        if (m && line.length < 400) { out.push(cur); cur = { head: m[1].trim(), chars: 0 }; }
+        // Arch-P5: a section of one line ("PRESENT: …", "PLACES: …" of the JSON-Lines extractor context) is a section
+        // of its own however long it is; otherwise a header line is short (a long line of capitals is text)
+        if (m && (line.length < 400 || line[m[0].length] === ':')) { out.push(cur); cur = { head: m[1].trim(), chars: 0 }; }
         cur.chars += line.length + 1;
     }
     out.push(cur);

@@ -1,7 +1,8 @@
 {
  "format": "avereth-corpus-assessment-1",
  "paket": "Arch-Paket 5",
- "engine": "5f70921e",
+ "vorher": "am Stand 5f70921e: dieselbe Bewertung bis auf W-rueckkehr-koehler (falsche Ablehnung „arrival pending“, im Folgezug wiederhergestellt) und den Folgezug von R-overreach-nordweg",
+ "engine": "720e7466",
  "lauf": "node tools/corpus/run.mjs --gold (und --areas); aufgezeichnete Antworten, alte Extractorantworten über den Adapter (ADAPTED MOCK); keine Modellaufrufe",
  "regeln": "Fachplan §13.10.1; P geprüft am Zustand, D/V nur soweit die Aufzeichnung sie trägt; Ursache je Fall",
  "zaehlung": {
@@ -14,6 +15,7 @@
    "P1-geld-als-objekt",
    "P1-besitz-decke",
    "W-rueckkehr-npc-positiv",
+   "W-rueckkehr-koehler",
    "W-abwesenheit-positiv",
    "W-zeit-schlaf",
    "W-zeit-schlaf-zimmer",
@@ -36,8 +38,7 @@
   "falsche_ablehnung": [
    "P1-bestellung-uebergabe",
    "P1-unterkunft-zahlung",
-   "P1-unterkunft-folge",
-   "W-rueckkehr-koehler"
+   "P1-unterkunft-folge"
   ],
   "p_fehlbuchung": [
    "P1-verkauf-besitz",
@@ -64,8 +65,7 @@
   "bewertbar_legitim": 28,
   "davon_ursache_engine": {
    "falsche_ablehnung": [
-    "P1-unterkunft-folge",
-    "W-rueckkehr-koehler"
+    "P1-unterkunft-folge"
    ],
    "p_fehlbuchung": [
     "W-rueckkehr-npc-identitaet"
@@ -80,7 +80,6 @@
     "P1-bestellung-wiederholt",
     "P1-unterkunft-zahlung",
     "P1-unterkunft-folge",
-    "W-rueckkehr-koehler",
     "R-ankunft-gilde",
     "R-gekoppelt-abgabe",
     "R-zaehlung-rudel",
@@ -92,7 +91,6 @@
     "P1-registrierung-planer",
     "P1-bestellung-wiederholt",
     "P1-unterkunft-folge",
-    "W-rueckkehr-koehler",
     "R-ankunft-gilde",
     "R-gekoppelt-abgabe",
     "E-questobjekt"
@@ -134,6 +132,7 @@
    "P1-besitz-decke",
    "W-rueckkehr-npc-identitaet",
    "R-ankunft-gilde",
+   "R-overreach-nordweg",
    "R-zaehlung-rudel",
    "R-leiche-tragen",
    "E-gegner-woelfe"
@@ -842,9 +841,10 @@
    "pdvs": "D/V",
    "legit": true,
    "erwartung": "Köhler wieder anwesend, sofern erzählt",
-   "kategorie": "falsche_ablehnung",
+   "kategorie": "sofort_erfolgreich",
    "ursache": "engine",
-   "p": "Weg zur Köhlerhütte gebucht; Warten dort abgelehnt („arrival pending“: auf einer Reise wartet jeder Schritt nach dem Weg auf die Ankunft, §13.4.2)",
+   "korrigiert_in": "Arch-P5 Commit 720e7466 (commands.js: sein Schritt am Ende eines offenen Wegs zu einem bekannten Ort koppelt den Weg; am Stand 5f70921e falsche Ablehnung „arrival pending“, wiederhergestellt im Folgezug)",
+   "p": "Weg zur Köhlerhütte und Warten dort bis zum Einbruch der Nacht gebucht (Minute 2760 = 22:00, rules.json time.until.night)",
    "d": "Köhler wieder anwesend (A0: fehlte)",
    "folgezug": "Warten gebucht, Hund erscheint",
    "npc_ort": {
@@ -852,11 +852,7 @@
     "wiederverwendet": true,
     "ort_ok": true
    },
-   "wiederherstellung": {
-    "gelegenheit": true,
-    "wiederhergestellt": true,
-    "wie": "eine weitere Spielernachricht"
-   },
+   "wiederherstellung": null,
    "maschine": {
     "kind": null,
     "why": "no machine check: its expectation is prose or conditional (`expect`)"
@@ -1012,12 +1008,13 @@
    "ursache": "engine",
    "p": "Vertrag angenommen, kein Ortswechsel",
    "hinweis": "Überreach-Hinweis nicht messbar (Adapter verwirft die alte arrive-Zeile)",
+   "folgezug": "Weg zum Nordwegrand gebucht; der Schritt dort läuft am Ziel (seit 720e7466, vorher „arrival pending“)",
    "wiederherstellung": null,
    "maschine": {
     "kind": null,
     "why": "no machine check: its expectation is prose or conditional (`expect`)"
    },
-   "gebietsueberfuehrung_aendert": false
+   "gebietsueberfuehrung_aendert": true
   },
   {
    "id": "R-overreach-suedrand",

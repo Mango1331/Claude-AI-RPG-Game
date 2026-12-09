@@ -1,0 +1,1713 @@
+{
+ "format": "avereth-arch5-abnahme-1",
+ "about": "Architekturtransformation Paket 5: maschinenlesbare Abnahmebelege für das GPT-Gegenreview und die technische Prüfung (Codex/Astra). Experiment, keine Produktfreigabe. Die Einzelbelege liegen in den genannten Dateien; diese Datei fasst sie zusammen und nennt die Prüfkommandos.",
+ "branch": "experiment/287-architecture-simplification",
+ "references": {
+  "A0": "851f6278268222d7be73aa454c069f900884486c",
+  "regular_287_product": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+  "P1": "89a0e855",
+  "P1_corrections": "a8bd4cb7",
+  "P2": "3afc89f8",
+  "P2_gpt": "ca87eeba",
+  "P3": "ac79312e",
+  "P4": "8df0b65b",
+  "P34_final": "5ba2a922",
+  "main_before_report": "9028bc34",
+  "replay_reference_before": "b4abc8ab",
+  "replay_reference_now": "720e746632398adb413a260d5e2518ccc2aea8c3"
+ },
+ "commits": {
+  "1_gpt_p34": "dd8336f7cafebf63bec12a839ae20c7bf60395ee",
+  "2_rueckbau_werkzeuge_host": "5f70921e",
+  "3_replay_konsolidierung": "427a0a26",
+  "3b_einzelabgleich_enginekorrekturen": "720e746632398adb413a260d5e2518ccc2aea8c3",
+  "4_referenzen_abnahme": "der Commit, der diese Datei enthält (Nachfolger von 720e7466)",
+  "produkt_letzte_aenderung": "720e7466 (src/, content/); Commit 4 ändert nur Tests, Werkzeuge, Referenzen und Doku"
+ },
+ "contracts": {
+  "engine": "4.3.0-c.6.6.287 (unverändert, keine reguläre Versionsanhebung)",
+  "planner": "plan-c0.8-exp-arch4",
+  "extractor": "extract-6.0-exp-arch4",
+  "delta_vocabulary": "delta-2.0-exp-arch4 (content/deltas.json)",
+  "commands": "cmd-1.12-exp-arch1",
+  "narrator_contract": "content/narrator.json 3.3"
+ },
+ "commands": {
+  "release": "cd avereth-engine && npm run test:release",
+  "tools": "npm run test:tools",
+  "replay_check": "node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json",
+  "replay_modern": "node tools/replay/modern.mjs",
+  "host_isolated_default": "npm run smoke:st:isolated",
+  "host_isolated_modules": "node tools/st_live/isolated.mjs --mode both",
+  "target_corpus": "node tools/corpus/run.mjs --gold [--areas] [--out <f>] [--prompts <f>]",
+  "context_chain": "node tools/replay/context_chain.mjs --engine <avereth-engine eines Stands> --json <f>",
+  "reconcile": "node tools/replay/arch5_reconcile.mjs (Vorgehen: tests/replay/reference/README.md)",
+  "ext_probe": "node tools/replay/arch5_probe.mjs [<fall-id> …]",
+  "counter_checks": "node --test tests/v4/arch5_gegenproben.test.js tests/v4/arch5_gpt_p34.test.js",
+  "fault_injection": "node --test tests/v4/arch4_failsoft.test.js tests/v4/arch4_unlisted.test.js tests/v4/arch4_lines.test.js",
+  "export_of_a_reference": "git archive <sha> avereth-engine | tar -x -C <ordner> (A0, P1, P2 für context_chain und arch5_reconcile)"
+ },
+ "results": {
+  "release": {
+   "command": "npm run test:release",
+   "files": 431,
+   "tests": 4250,
+   "pass": 4250,
+   "fail": 0,
+   "skipped": 0,
+   "todo": 0,
+   "seconds": 334.4,
+   "batch": {
+    "compared": 2235,
+    "differing": 0,
+    "accepted": 0
+   },
+   "modern": {
+    "cases": 298,
+    "open": 0,
+    "accepted": 0,
+    "incomplete_physical_paths": 9
+   }
+  },
+  "tools": {
+   "command": "npm run test:tools",
+   "files": 37,
+   "tests": 249,
+   "pass": 249
+  },
+  "host": {
+   "sillytavern": "1.19.1 (82b64a4)",
+   "chromium": "158.0.8127.88",
+   "node": "22.23.5",
+   "sandbox": "isolierte Sandbox (tools/st_live/isolated.mjs), nur Mock-Anbieter, keine persönlichen SillyTavern-Daten",
+   "engine": "4.3.0-c.6.6.287, Produkt 720e7466 (Arbeitsbaum nur mit Test-, Werkzeug- und Doku-Änderungen von Commit 4)",
+   "runs": [
+    {
+     "mode": "campaign_current",
+     "command": "npm run smoke:st:isolated",
+     "ok": true,
+     "checks": 72,
+     "passed": 72,
+     "failed": [],
+     "page_errors": 0,
+     "seconds": 117
+    },
+    {
+     "mode": "standard",
+     "command": "node tools/st_live/isolated.mjs --mode both",
+     "ok": false,
+     "checks": 400,
+     "passed": 398,
+     "failed": [
+      "pilot01_r2DisplayStaysOnSale",
+      "pilot01_r2SaveReload"
+     ],
+     "page_errors": 0,
+     "seconds": 732
+    },
+    {
+     "mode": "failsoft",
+     "command": "node tools/st_live/isolated.mjs --mode both",
+     "ok": false,
+     "checks": 406,
+     "passed": 403,
+     "failed": [
+      "pilot01_r2DisplayStaysOnSale",
+      "pilot01_r2SaveReload",
+      "noPageErrors"
+     ],
+     "page_errors": 1,
+     "seconds": 732
+    },
+    {
+     "mode": "trade_hud",
+     "command": "node tools/st_live/isolated.mjs --mode trade_hud",
+     "ok": true,
+     "checks": 46,
+     "passed": 46,
+     "failed": [],
+     "page_errors": 0,
+     "seconds": 71
+    },
+    {
+     "mode": "narrator_streaming",
+     "command": "node tools/st_live/isolated.mjs --mode narrator_streaming",
+     "ok": true,
+     "checks": 59,
+     "passed": 59,
+     "failed": [],
+     "page_errors": 0,
+     "seconds": 291
+    }
+   ],
+   "modules_standard": {
+    "hostContract": "20/20",
+    "actionHud": "36/36",
+    "actionHost": "6/6",
+    "nativeWorld": "5/5",
+    "user05": "49/49",
+    "ui161": "26/26",
+    "pulse162": "15/15",
+    "pulse164": "19/19",
+    "pulse167": "19/19",
+    "npc169": "14/14",
+    "npc172": "16/16",
+    "pilot01": "19/21",
+    "camp": "6/6",
+    "bossloot193": "6/6",
+    "qol160": "17/17",
+    "board159": "31/31",
+    "continuity": "7/7",
+    "reread": "8/8",
+    "ui": "8/8",
+    "stealth": "13/13",
+    "save": "4/4",
+    "finance": "10/10",
+    "fetch": "4/4",
+    "actionReview": "14/14"
+   },
+   "modules_failsoft_only": {
+    "failsoftPlannerVisible": true,
+    "failsoftSaved": true,
+    "failsoftWorldTerminal": true,
+    "failsoftWorldExplicitResume": true,
+    "failsoftNoDuplicateCombat": true,
+    "failsoftDetectsSwallowedSave": true
+   },
+   "revision_cases": "Speichern/Laden, Edit, Swipe, Regenerate, „Erneut übernehmen“, injizierte Speicherfehler, Notfallwiederholung: reread 8/8, save 4/4, actionReview 14/14, nativeWorld 5/5, continuity 7/7, swipeReusesPlan, failsoft-Prüfungen 6/6 – alle grün. Rot ist nur pilot01 R2 (Anzeige und Speichern/Laden derselben Erwartung, Altbefund).",
+   "old_findings": {
+    "pilot01_r2": "pilot01_r2DisplayStaysOnSale und pilot01_r2SaveReload: seit .282 K2 trennen freie Behälterwörter kein zweites Stück ab; die P-Größen stimmen. Schon auf A0 rot (isolierter Modus user07_world), unverändert gelassen (Commit 5f70921e).",
+    "stale_origin": "Ein Seitenfehler „Stale origin or records before write“ (Failsoft-Lauf, Zeitfenster der Module reread/continuity; in Standard diesmal nicht): STs verzögerte Bearbeitungsspeicherung (saveChatConditional) schickt einen Schnappschuss, den die Engine inzwischen überholt hat; die seit A0 unveränderte Schutzprüfung in src/v4/action_persistence.js weist ihn ab, ST protokolliert den Fehler und zeigt seine allgemeine Meldung „Chat could not be saved“. Der aktuelle Stand wird mit dem nächsten Speichern geschrieben; alle Lese- und Speicherprüfungen der Module sind grün. Bekannter Altbefund (Ideenregister TECH-17; Abnahmen .206, .211, .274: „bekannt seit E0“)."
+   }
+  }
+ },
+ "target_corpus": {
+  "file": "tests/corpus/target/assessment_arch5.json",
+  "cases": "tests/corpus/target/cases.json",
+  "engine": "720e7466",
+  "counts": {
+   "faelle": 44,
+   "legitim": 43,
+   "sofort_erfolgreich": 21,
+   "korrekte_ablehnung": 2,
+   "falsche_ablehnung": 3,
+   "p_fehlbuchung": 4,
+   "nicht_messbar": 14,
+   "bewertbar_legitim": 28,
+   "ketten": 1,
+   "gebietsueberfuehrung_aendert": 9
+  },
+  "cases_by_category": {
+   "sofort_erfolgreich": [
+    "P1-gebuehr-empfaenger",
+    "P1-gebuehr-wartelage",
+    "P1-zahlung-vorzeitig",
+    "P1-geld-als-objekt",
+    "P1-besitz-decke",
+    "W-rueckkehr-npc-positiv",
+    "W-rueckkehr-koehler",
+    "W-abwesenheit-positiv",
+    "W-zeit-schlaf",
+    "W-zeit-schlaf-zimmer",
+    "R-overreach-nordweg",
+    "R-overreach-suedrand",
+    "R-overreach-muehle",
+    "R-zaehlung-rudel",
+    "R-begleitung-huette",
+    "R-leiche-tragen",
+    "R-dungeonrueckkehr",
+    "E-gegner-otter",
+    "E-gegner-spinnen",
+    "E-gegner-woelfe",
+    "E-brueterin"
+   ],
+   "korrekte_ablehnung": [
+    "P1-preiswille",
+    "P1-kauf-erzaehlt"
+   ],
+   "falsche_ablehnung": [
+    "P1-bestellung-uebergabe",
+    "P1-unterkunft-zahlung",
+    "P1-unterkunft-folge"
+   ],
+   "p_fehlbuchung": [
+    "P1-verkauf-besitz",
+    "W-rueckkehr-npc-identitaet",
+    "R-jagdsuche-wille",
+    "E-questobjekt"
+   ],
+   "nicht_messbar": [
+    "P1-preiswille-folge",
+    "P1-registrierung-planer",
+    "P1-verkauf-folge",
+    "P1-persoenliche-zahlung",
+    "P1-bestellung-wiederholt",
+    "W-identitaet-marda",
+    "W-kampf-distanz",
+    "W-kampf-stich",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
+    "R-leiche",
+    "E-gegner-bein",
+    "E-extractor-ausfall",
+    "E-extractor-ausfall-k3"
+   ]
+  },
+  "engine_caused": {
+   "falsche_ablehnung": [
+    "P1-unterkunft-folge"
+   ],
+   "p_fehlbuchung": [
+    "W-rueckkehr-npc-identitaet"
+   ]
+  },
+  "recovery": {
+   "gelegenheiten": [
+    "P1-registrierung-planer",
+    "P1-verkauf-besitz",
+    "P1-persoenliche-zahlung",
+    "P1-bestellung-uebergabe",
+    "P1-bestellung-wiederholt",
+    "P1-unterkunft-zahlung",
+    "P1-unterkunft-folge",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
+    "R-zaehlung-rudel",
+    "E-questobjekt",
+    "E-extractor-ausfall",
+    "E-extractor-ausfall-k3"
+   ],
+   "wiederhergestellt": [
+    "P1-registrierung-planer",
+    "P1-bestellung-wiederholt",
+    "P1-unterkunft-folge",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
+    "E-questobjekt"
+   ],
+   "nicht_wiederhergestellt": [
+    "P1-verkauf-besitz",
+    "P1-bestellung-uebergabe",
+    "P1-unterkunft-zahlung"
+   ],
+   "nicht_messbar": [
+    "P1-persoenliche-zahlung",
+    "R-zaehlung-rudel",
+    "E-extractor-ausfall",
+    "E-extractor-ausfall-k3"
+   ]
+  },
+  "chains_over_two_turns": [
+   "P1-bestellung-uebergabe"
+  ],
+  "npc_return": {
+   "faelle": [
+    "W-rueckkehr-npc-positiv",
+    "W-rueckkehr-npc-identitaet",
+    "W-rueckkehr-koehler",
+    "W-identitaet-marda"
+   ],
+   "wiederverwendet": [
+    "W-rueckkehr-npc-positiv",
+    "W-rueckkehr-koehler"
+   ],
+   "nicht_wiederverwendet": [
+    "W-rueckkehr-npc-identitaet",
+    "W-identitaet-marda"
+   ]
+  }
+ },
+ "counter_checks": {
+  "file": "tests/v4/arch5_gegenproben.test.js",
+  "chained": [
+   "A Jagdzyklus: Brett, Annahme, Gebiet, Kampf, gekoppelte Rückkehr mit Abgabe, regenerate ohne Doppelbuchung",
+   "B Reise mit Unterbrechung, gekoppelt, mit PULSE: angehalten wartet die Abgabe; weiter: Ankunft und Abgabe einmal",
+   "C etablierte Person und Unterkunft: Rückkehr wiedererkannt, Bett gekauft und darin geschlafen",
+   "D Handel und Leistungen: Angebot, stehender Preis, Kauf, Verkauf, Leistung erst mit der Übergabe",
+   "E Fehlertoleranz: kaputte Zeile, leere Antwort mit Notfallabfrage, Abbruch am Tokenlimit; P-Größen bleiben",
+   "F Dungeon und Questobjekt: Ebene 1 geräumt, Siegel gefunden und mitgenommen, beide Aufträge abgegeben"
+  ],
+  "gpt_p34": "tests/v4/arch5_gpt_p34.test.js: GPT-P34-01 bis -07, je Befund rot am Stand 5ba2a922, mit Gegenfällen",
+  "replay_probes": "tools/replay/arch5_probe.mjs je Einzelfall der erweiterten P-Prüfung (Ortszeile des Adapters, Gebietsüberführung, Kette mit dem Vorzug der neuen Engine); Ergebnis arch5/ext_probe.json",
+  "area_counter_check": "Gebietsgegenprobe je Replay-Fall mit historischer Jagd (tests/helpers/area_model.js), im Beleg reconciliation.json.gz",
+  "context_metric": "tests/replay/context_metrics.test.js: rot mit der Zählung vor der Korrektur (einzeilige Abschnitte über 400 Zeichen), grün danach"
+ },
+ "protection_corpus": {
+  "method": "Die Schutzprüfungen sind die Tests der Klassen core, ui und replay (test:release). Die Zuordnung zu den geschützten Bereichen ist eine Schlagwortzuordnung der Testtitel (Mehrfachzuordnung möglich), keine handverlesene Liste.",
+  "titles_total": 3814,
+  "titles_refusal_wording": 988,
+  "by_area": {
+   "spielerhoheit": {
+    "tests": 57,
+    "refusal_tests": 5,
+    "files": 44
+   },
+   "geld": {
+    "tests": 349,
+    "refusal_tests": 101,
+    "files": 143
+   },
+   "besitz": {
+    "tests": 334,
+    "refusal_tests": 81,
+    "files": 211
+   },
+   "kampf": {
+    "tests": 441,
+    "refusal_tests": 103,
+    "files": 159
+   },
+   "xp": {
+    "tests": 64,
+    "refusal_tests": 12,
+    "files": 39
+   },
+   "questfortschritt": {
+    "tests": 349,
+    "refusal_tests": 84,
+    "files": 145
+   },
+   "questbelohnung": {
+    "tests": 108,
+    "refusal_tests": 26,
+    "files": 72
+   },
+   "dungeonzugang": {
+    "tests": 197,
+    "refusal_tests": 57,
+    "files": 95
+   },
+   "zeit": {
+    "tests": 184,
+    "refusal_tests": 44,
+    "files": 100
+   },
+   "npc_party": {
+    "tests": 444,
+    "refusal_tests": 113,
+    "files": 208
+   }
+  },
+  "codex_p_originals": "P1-preiswille und P1-kauf-erzaehlt (Zielkorpus): korrekt abgelehnt; GPT-P34-01 (fremdes Eigentum) und -02 (Bestellung mit Zahlung) mit Gegenfällen in arch5_gpt_p34",
+  "changed_protection_tests": "tests/replay/reference/arch5/replay_class_reconciliation.json (164 Einträge, Kategorie und P-Relevanz je Prüfung) und die Commitnachrichten von 5f70921e und 720e7466 (gelöschte Prüfungen einzeln). Geschützte P-Zusicherungen wurden nur über A (Enginekorrektur) oder C (begründete Erwartung nach Plan) geändert."
+ },
+ "fault_injection": {
+  "extractor_leer": "arch4_failsoft: no usable line gets exactly one emergency retry; Gegenprobe E",
+  "extractor_abgeschnitten": "arch5_gpt_p34 GPT-P34-06 (finish_reason length, fehlende Antwortzeilen sichtbar unvollständig); Gegenprobe E",
+  "teilweise_defekte_zeilen": "arch4_failsoft: one good and one broken line; arch4_lines",
+  "fehlendes_plannerziel": "arch4_unlisted (P4-R Zeilen 1–7, Person, Kreatur, Objekt, Dungeon)",
+  "transportfehler": "arch4_failsoft: a transport error gets the one emergency retry; a refused request gets none",
+  "swipe_waehrend_notfall": "arch4_failsoft Arch-P5 guard (Swipe)",
+  "edit_waehrend_notfall": "arch4_failsoft Arch-P5 guard (Edit)",
+  "spaeterer_zug_waehrend_notfall": "arch4_failsoft Arch-P4 guard: a later turn during the emergency retry",
+  "manuelle_wiederaufnahme": "arch4_failsoft „Erneut übernehmen“ (Totalausfall, Teilübernahme, Kauf); Host: tools/st_live/reread_smoke.mjs (Modus reread)",
+  "fehlerhafter_fold": "arch4_failsoft: an integrity error still blocks; fix144_host (Fold stoppt vor alter Münze); r281_f0; fold_integrity.test.js"
+ },
+ "replay": {
+  "batch": {
+   "compared": 2235,
+   "differing_vs_b4abc8ab": 1348,
+   "accepted_exact": 1348,
+   "unexplained": 0,
+   "categories": {
+    "mechanical": 514,
+    "semantic": 175,
+    "protocol": 659
+   },
+   "p_changed_vs_p2": 150,
+   "p_notes": {
+    "arch5/notes_annexB.json": 112,
+    "arch5/notes_p34.json": 19,
+    "arch5/notes_p5.json": 28
+   },
+   "extended_p_vs_p2": {
+    "differing": 255,
+    "by_rule": {
+     "ext_area": 107,
+     "ext_coupled": 58,
+     "ext_after_travel": 21,
+     "ext_dice_after_travel": 19,
+     "ext_flat_arrival": 15,
+     "ext_attack_evidence": 7,
+     "ext_dice_scope": 4
+    },
+    "single_notes": 24,
+    "probe": "arch5/ext_probe.json",
+    "probe_cases": 24
+   },
+   "evidence": "tests/replay/reference/arch5/reconciliation.json.gz",
+   "reconciliation_summary": {
+    "compared": 2235,
+    "differing": 1348,
+    "by_class": {
+     "state:mechanical": 514,
+     "diagnostic": 653,
+     "state:narrative": 175,
+     "protocol": 6
+    },
+    "unexplained": 0,
+    "p_changed_vs_p2": 150
+   },
+   "rebase": "batch.json.gz am Commit 720e7466 neu geschrieben (gold true; previous b4abc8ab: 1348 abweichend, 1348 angenommen); accepted.json danach leer"
+  },
+  "modern": {
+   "cases": 298,
+   "path_only_accepted_before_rebase": 12,
+   "p_changed_vs_a0_or_p2": 29,
+   "booking_changes": 4,
+   "extended_p": 15,
+   "open_finding": "ak-235#71",
+   "evidence": "tests/replay/reference/arch5/modern_reconciliation.json",
+   "rebase": "modern.json erste Gold-Referenz am Commit 720e7466 (previous b4abc8ab, verglichen nur über den Pfad); modern_accepted.json leer",
+   "modern_summary": {
+    "cases": 298,
+    "p_changed_a0_to_final": 29,
+    "a0_to_p2": 19,
+    "p2_to_final": 10,
+    "path_open_accepted": 12,
+    "bookings_changed": [
+     "cypress-250#69",
+     "cypress-250#70",
+     "hearth-243#57",
+     "moss-242#53"
+    ],
+    "unexplained": 0,
+    "ext_vs_p2": {
+     "cases": 15,
+     "by_dim": {
+      "tsum": 13,
+      "combat": 3,
+      "agreements": 3,
+      "dice": 1
+     },
+     "unexplained": 0,
+     "open_findings": [
+      "ak-235#71"
+     ]
+    }
+   }
+  },
+  "class_reconciliation": {
+   "file": "tests/replay/reference/arch5/replay_class_reconciliation.json",
+   "entries": 164,
+   "by_category": {
+    "D": 30,
+    "B": 111,
+    "C": 33,
+    "A": 9,
+    "-": 16
+   },
+   "legend": "A Engine-Regression behoben, B aufgegebene Beschränkung entfällt, C Erwartung an das neue Modell angepasst, D Mock/Fixture angepasst (ADAPTED MOCK), - unverändert grün bzw. neuer Wächtertest",
+   "deleted_tests": 70,
+   "deleted": [
+    {
+     "file": "r286_open_authority.test.js",
+     "test": ".286 policy: the product ships movement.authority \"open\"; any other value is the strict rule of .285",
+     "why": "gelöscht mit dem toten Schalter content/rules.json movement.authority (war grün; kein Quelltext liest ihn seit Arch-P3/4)"
+    },
+    {
+     "file": "r286_open_authority.test.js",
+     "test": ".286 identity: where .285 books every arrival, .286 is the same world – User25 den (A1a), User24 physiker (A4), User17 catacombs M17–M22 (A9",
+     "why": "gelöscht: Schalter und Ankunfts-Endprüfung entfernt"
+    },
+    {
+     "file": "r286_open_authority.test.js",
+     "test": ".286 open: an arrival .285 refuses for its end is booked where the report puts him, the check kept as diagnosis – the lamp market for \"the i",
+     "why": "gelöscht: Endprüfung einer Ankunft (opensEnd) entfernt"
+    },
+    {
+     "file": "r286_open_authority.test.js",
+     "test": ".286 revisit: a place he knows, reported again by its id or by its own name, is the same place under both policies – no new place",
+     "why": "gelöscht: Vergleich zweier Politiken"
+    },
+    {
+     "file": "g23_270.test.js",
+     "test": "negative probes N1–N8",
+     "why": "N3–N8 gelöscht (patchen scene bzw. at einer anwesenden Person – keine Felder des Zeilenvertrags, jede Probe war die unveränderte Z2-Antwort; Haltepunkt-Autorität entfernt, B); N1 Halt auf Reichsstraße (C)"
+    },
+    {
+     "file": "g23_270.test.js",
+     "test": "G3 keeps the order",
+     "why": "gelöscht: Umordnung Person vor Ankunft entfällt mit Ankunftschronologie (sceneSteps = Zeilenreihenfolge seit P4)"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A2a User25 M22 first version: he stays in the hunting ground with his standpoint, no line contradicts it",
+     "why": "gelöscht: L89 stays in the hunting ground because the arrival was refused; L90 scene.focus standpoint at the den mouth; L91 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinwe"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A2b User25 M22: changing the swipe and back restores each version exactly",
+     "why": "gelöscht: L107 swipe-0 version stays in the hunting ground (refused arrival); L110, L113 realizes anchor binding per swipe | Hinweis: The swipe-restore determinism (L109) is generic and could live elsewhere without the r"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T14 (i) the extractor leaves the told arrival out entirely: the end state is said to player and narrator",
+     "why": "gelöscht: L169 told arrival not booked because the extractor left it out (C: now default arrival); L170 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) with the told arrival as mi"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T14 (iii) only the receipt reports the arrival: the end state is said to player and narrator",
+     "why": "gelöscht: L181 arrival only in the receipt is not booked (receipt/arrival evidence; C); L182 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) with the told arrival as missed | Hinw"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A4 User24 M61/M62 as played: inside the physiker's shop with the merchant (AK1–AK5)",
+     "why": "gelöscht: L194 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Replay of a trade walk; no P quantity asserted."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A4 N2 target: an active search for a trade without a stated way out of the bath leads into an open business",
+     "why": "gelöscht: L204 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Search reaching an open business is D/V; no P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A15 a shop he chose and another shop the story took him into: .286 he is in that shop, the other choice kept as diagnosi",
+     "why": "gelöscht: L229 c_open \"way\" diagnosis (strict/open switch); L230 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Under the new rules his authorized way to the lantern s"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T3 a first discovery of his search without a shown anchor is booked (synthetic X)",
+     "why": "gelöscht: L289 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Non-P check already consistent with the new search rule; recreate without hard() if wanted."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T13 one end place per step: three new unbound places of one search, only the last is his (synthetic X)",
+     "why": "gelöscht: L312 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Place-identity check (D) with old AK bookkeeping; no P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A9 contract X: realizes = the Dungeon binds the shrine as described to the gate, in every reference (I3, synthetic X)",
+     "why": "gelöscht: L354 realizes = the Dungeon binds the shrine to the gate (anchor binding as arrival evidence); L357 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: realizes b"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A9 original M18: the chapel the report connects by its own way into the Dungeon is its gate – bound without its id by th",
+     "why": "gelöscht: L368 gate bound by its names (moves.gate_alias = word binding) | Hinweis: Gate alias by words is a removed arrival-evidence mechanism."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A9 protection: a foreign wayside shrine reported as not arrived is a real halt, never the gate (synthetic X)",
+     "why": "gelöscht: L376 booked at a foreign wayside shrine as the halt of arrived:false (old evidence; new: halt line, on the way at the engine's road point); L375 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/hi"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A13 the A1a turn with its anchor binding survives the save round trip; a compacted reply shows the same player line agai",
+     "why": "gelöscht: L400 realizes anchor binding survives the save; L409-L410 NOT ARRIVED panel line and end.missed for a story walk without a step; L413 restored compacted reply shows the same NOT ARRIVED line | Hinweis: Restore-"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T2 the outside actually reached; an inside reported against its parent only – Arch-Paket 2: that parent, made once (synt",
+     "why": "gelöscht: L422-L423, L430-L431 den mouth booked as a place realizing the sign; L433 no inner-chamber room; L434 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Den mout"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T5 several anchors: back to the old den mouth by his words while newer signs are open; no second den mouth (synthetic P/",
+     "why": "gelöscht: L450 open marks/signs as anchors (anchor binding); L456 back at the den mouth by his words (scene place/anchor); L458 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | H"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T7 parser and persistence: realizes, step and expected.approach.at are read without a repair; an unknown realizes binds ",
+     "why": "gelöscht: L476, L481 realizes/step/expected.approach.at bind the den sign (anchor binding); L475, L485 no repair for the new fields of the old envelope | Hinweis: Parser test for removed realizes/approach fields (B) on t"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T10 (b) a private house is no business (P1): .286 his search for a trade ends where the story has him, in the house, P1 ",
+     "why": "gelöscht: L522 end.missed []; L523 c_open \"way\" diagnosis; L524 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: P1 diagnosis under the open switch is removed."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T10 (d) a business of another trade than the one he looks for is booked (N2: any open business)",
+     "why": "gelöscht: L541 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: No P quantity."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E1 review: a standard follower goes with him to where his local step ends (approach and search; canon .221/.245)",
+     "why": "gelöscht: L558 den mouth booked as his approach's place (local approach) | Hinweis: Follower-goes-along (V) is valid but not P; the approach end is B."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E1 review: the place around him is no end of a local step (.285) – .286 out of the guild hall into the town where the st",
+     "why": "gelöscht: L576 end.missed []; L577 c_open \"area\" diagnosis; L578 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Open-switch diagnosis of a scene-focus step."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E1 review: a receipt that names the booked place by another name is no turn end; a sign is bound only by his words for i",
+     "why": "gelöscht: L610-L612 receipt naming the place differently: no missed, no NOT ARRIVED; L619-L622 c_open identity, no mark, sign bound only by his words (anchor binding) | Hinweis: Receipt/anchor binding is removed."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E1 review: R4 counts no later arrival that could not end the step (.285: the cave stands, its inner chamber refused) – A",
+     "why": "gelöscht: L647 no inner-chamber place (interior); L648 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Interior of a cave is removed; no P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E1 review: a System question between the turns keeps the WHERE bridge of the last story reply (AK3)",
+     "why": "gelöscht: L676 WHERE bridge \"He did not get to Alderwatch\" after a System question (refused-arrival correction) | Hinweis: Only the removed correction text is asserted."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T8 a building threshold: out in the street, then inside – the seller only inside; only up to the door (his own limit) bo",
+     "why": "gelöscht: L775 order of places within one reply (row, then shop); L783-L784 \"only up to the door\" approach limit keeps him in the bath, seller not with him; L788 c_open \"area\" diagnosis; L776 hard(): AK3/AK4 arrival-corr"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 protection: an explicit GO out into the town with his search there stays a goal the turn end names when it is not rea",
+     "why": "gelöscht: L854 stays in the bath because the extractor did not confirm the exit (C: default arrival); L855 end.missed \"unconfirmed\"; L856 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT AR"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: P1 reads the role, never the looks (T10 b) – .286 the trade search the story ends in a private house stands t",
+     "why": "gelöscht: L901 nothing dropped; L902 no correction \"Alaric is at Glassmere\"; L903 c_open \"way\" diagnosis; L904 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: P1 as dia"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: a known merchant the reply has at a new shop makes it a business (P1: enter); a known non-trader does not – .",
+     "why": "gelöscht: L924 end.missed []; L925 c_open \"way\" diagnosis; L917 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L926 | Hinweis: Business-check diagnosis is removed; no trade"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: every arrival of the trade walk is one of its ends (§4.3 d) – .286 from the business, on into the private hou",
+     "why": "gelöscht: L937 order of places within one reply; L940 end.missed []; L941 c_open \"way\" diagnosis; L942 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: No P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: standard followers go with his trade walk to the business and to the street it ends in (canon .221/.245, §6.2",
+     "why": "gelöscht: L949 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L954 | Hinweis: Follower logic (V) is valid; only the AK bookkeeping is B."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: a find of his search the reply narrates is booked, whatever words frame the clause (no wording check, L10)",
+     "why": "gelöscht: L964 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: No P; already consistent with the new search rule."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E2 review: a companion who stayed behind is named to the next narrator and in the history beside every other deviation (",
+     "why": "gelöscht: L1003 end.dropped.with Bren; L1004-L1006 WHERE/history/card lines about Bren; L1007 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Companion (V) display book"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A1b protection (i): only an inside reported, the den mouth only as its parent – Arch-Paket 2: the den's told inside is t",
+     "why": "gelöscht: L1100-L1102 inside reported becomes the den mouth realizing the sign; L1103 no room of the den; L1104 passage not kept; L1105 end.missed []; L1106 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A1b protection (ii): the inside behind the anchor's place with an open way – Arch-Paket 2: the den is reached and realiz",
+     "why": "gelöscht: L1119-L1121 den mouth reached realizing the sign; L1122 no room of the den; L1123 end.missed []; L1124 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: No P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A1b contract, T14: the extractor leaves the den mouth the reply tells unreported – his way's anchor is named as not reac",
+     "why": "gelöscht: L1146 stays in the hunting ground because the extractor left the arrival out (C); L1147 end.missed \"unconfirmed\"; L1148 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) |"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "T5 contract: the planner chose anchor A by mark, the reply realizes anchor B – .286 the arrival stands, the conflicting ",
+     "why": "gelöscht: L1166 several open anchors; L1180-L1181, L1186, L1191-L1192 realizes/mark binding of signs; L1183 c_open \"chosen\" diagnosis; L1184 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A16 contract P – follow someone to a place (U11 M17): the go with guide arrives with her along; without her in the repor",
+     "why": "gelöscht: L1205 \"Only with the bathhouse worker leading him\" condition line; L1210-L1212 no arrival without the guide (condition refusal, card \"Bedingung nicht erfüllt\"); L1208 hard(): AK3/AK4 arrival-correction criteria"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A16 contract P – leave a shop (U08 M63): exit out into the town, the merchant stays behind; .286 another shop the story ",
+     "why": "gelöscht: L1227 no rejections; L1236-L1238 missed/Not reached/c_open diagnosis for the other shop; L1228 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L1239 | Hinweis: Exi"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 an approach the planner chose stays a standpoint in the building (his own limit); a way he chose to a place out in th",
+     "why": "gelöscht: L1342-L1343 approach ends at a standpoint; LOCAL APPROACH line; L1348 GOES wording \"out to it where it lies in the open\"; L1362-L1363 end.missed / c_open \"area\" diagnosis; L1344 hard(): AK3/AK4 arrival-correcti"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A3a contract P – search (until E3 the within of CURRENT HABITAT): his go with relation search is the search of the hunti",
+     "why": "gelöscht: L1379 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Search find is D/V; no P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 continue: his go with relation continue goes on along the way that stopped short where his words name its destination",
+     "why": "gelöscht: L1410-L1412 continue with \"after\": no arrival without the prerequisite (condition); L1407 end.missed []; L1396 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L140"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 an approach the planner chose to a shop he knows goes up to it: the shop the reply takes him into is not entered, he ",
+     "why": "gelöscht: L1443-L1444 approach \"up to it, not into it\": out in the town, merchant not with him (approach limit); L1452 allowedArrival limit \"going in is not this step\"; L1445 hard(): AK3/AK4 arrival-correction criteria ("
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "A4 contract P – his way out with his search (exit + activity search): the trade walk of E2 – inside the physiker's shop ",
+     "why": "gelöscht: L1472 receipt \"reached\" asks the E2 extractor repair (arrival evidence); L1467 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Receipt repair is removed arriv"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B3: the condition is the step's – met once an arrival of it carried the evidence (the row, then the shop); the",
+     "why": "gelöscht: L1665-L1666 condition met by an earlier arrival, no rejections; L1672-L1673 prerequisite told after the arrival: condition refusal; L1667 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history m"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B4: a told arrival on a guided or conditional way the report leaves out is said as for any way (T14, §4.9 sour",
+     "why": "gelöscht: L1684 stays in the bath because the report left the arrival out (C); L1685-L1689 unconfirmed / NOT ARRIVED / Reise unterbrochen / WHERE / history mark; L1690 hard(): AK3/AK4 arrival-correction criteria (WHERE/C"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B5: his go with relation search carries the planner's prerequisite, guide and alone into the steps his search ",
+     "why": "gelöscht: L1703 condition/guide line; L1704-L1705 no way into a shop without what he waited for (condition); L1706 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L1719 | Hi"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B6: an exit keeps the planner's to – out of the bath to the ferry shore, out of the hunting ground back to Ald",
+     "why": "gelöscht: L1735 end.missed []; L1736 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L1744, L1751 | Hinweis: Exit/continue parsing is planner structure (not P); arrivals mat"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B10: his way into the den (reach + mark) told in two stops – the den mouth, then the inside behind it – is boo",
+     "why": "gelöscht: L1791-L1792 den mouth realizing the sign; L1793 no room of the den; L1794 no rejections/missed; L1795 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: No P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B11: a local search for a trade in the form of before keeps E2's binding – the shop the report names realizes ",
+     "why": "gelöscht: L1815 the shop realizes the sign (anchor binding); L1816 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Anchor binding is removed."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B14: an approach the planner chose to a shop he knows gets the line of an approach – up to it, at its door out",
+     "why": "gelöscht: L1835 approach line \"up to it … going in is not this step\"; L1836 ends on Tanner's Row in front of the door (approach limit); L1837 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NO"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review B15: the go handler takes the contract's to: null (search, continue, exit; a way to a MARKS anchor) and to = h",
+     "why": "gelöscht: L1852-L1853 go to null/own place with mark is a local reach to the sign (anchor/local approach) | Hinweis: Handler parsing of exit/search/continue is non-B planner structure that could be kept separately."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 integration: a go to null to a sign of MARKS – reach, or no relation (§7.1: the default reach) – is the A1b way, one ",
+     "why": "gelöscht: L1882-L1885 go to null with mark is the A1b reach (anchor binding), endOf equal incl. realizes; L1886 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L1898 | Hinwe"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 integration: journey.continue carries the go's fields (A2) – on toward his goal alone, his follower stays; waiting fo",
+     "why": "gelöscht: L1950-L1952 continue with \"after\": no arrival without the prerequisite (condition); L1946 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L1953 | Hinweis: Companio"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (C4, F6): a cut is an arrival of its step – the exit or approach that waits for a prerequisite or a gu",
+     "why": "gelöscht: L2032-L2033 exit waiting for after/guide not shown: stays in the shop (condition); L2040-L2041 approach with after: stays in the bath (condition); L2049 order of places within one reply; L2050-L2051 end.missed "
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (F2, C5): every local reach of a message is answered where it ended – two reaches in the hall, a reach",
+     "why": "gelöscht: L2060-L2062 two reaches in the hall: no arrival_evidence, standpoint the notice board; L2071, L2084 no rejections/missed/corrections; L2083 den mouth realizes the sign; L2063 hard(): AK3/AK4 arrival-correction "
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (F3): an approach the planner chose to a shop he knows ends at its door – at its front or a new street",
+     "why": "gelöscht: L2099, L2110 approach ends at the door, out in the town (approach limit); L2100, L2111 no rejections/missed; L2101, L2112 scene.focus at the door; L2117 form without relation asks the E2 receipt repair; L2102 h"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (C2, C5): the place the report says realizes the sign of his way is the anchor's place – a shop under ",
+     "why": "gelöscht: L2138, L2150, L2167 realizes the sign (anchor binding); L2140, L2152 no rejections/missed; L2160 den mouth made bound to nothing; L2141 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mar"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (F5, F7): his go with relation search keeps the planner's mark – .286 the find of another shown sign s",
+     "why": "gelöscht: L2231 search step keeps the mark; L2235, L2241 realizes / no binding of the conflicting sign; L2236 c_open \"chosen\" diagnosis; L2237 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/N"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2 (P1): an answer without the new fields whose search and way share a seq is E2's – one way out with the",
+     "why": "gelöscht: L2261, L2269 E2 receipt repair calls (arrival evidence); L2264 no ambiguous ways | Hinweis: Old-form planner merging plus receipt repairs; no P."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E3 review round 2, integration (F3): the street at the physiker's door that an earlier turn made ends his approach as a ",
+     "why": "gelöscht: L2323 approach ends on the row at the door (approach limit); L2324 no rejections/missed/corrections; L2325 scene.focus at the door; L2326 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history m"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E4a trade walk (§3.1, §3.9): the step carries its search in every form – no auth.tradeWalk; the open shop and its mercha",
+     "why": "gelöscht: L2370 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED) | Hinweis: Trade-walk structure; no trade/coin asserted."
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E4a record reader: a trade turn stored before E4a (auth.tradeWalk) keeps the ends of its way out when its reply is regen",
+     "why": "gelöscht: L2495-L2497 private house as c_open diagnosis; L2492 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L2498 | Hinweis: Old record compatibility of a removed structu"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E4a records of before (review removal-3/continuity-1): an approach stored before E1 (auth.approach only, no local step) ",
+     "why": "gelöscht: L2510-L2512 his counter approach ends at the toll counter out on the land (c_open \"frame\"); L2524 riverbank c_open \"frame\"; L2513 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT "
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E4a I5 for his local step in a population's land (§4.4, reportPlaces): the den the report declares in the realm lies in ",
+     "why": "gelöscht: L2633-L2636 a den declared in Alderwatch ends his search there (c_open \"area\"); L2626 hard(): AK3/AK4 arrival-correction criteria (WHERE/CORRECTIONS/history mark/NOT ARRIVED); also L2637, L2647 | Hinweis: L2632"
+    },
+    {
+     "file": "movement_chain.test.js",
+     "test": "E4a an approach of the form of before ends at the place of his settlement his words name (E1 deviation 3, until E4b; loc",
+     "why": "gelöscht: L2734 his words name the old well: local GO to a micro place; L2744-L2745 approach limit binding (end.missed \"area\"); L2748-L2749, L2760-L2761 c_open diagnosis; L2763 inn by his words (word binding); L2735 hard"
+    }
+   ]
+  }
+ },
+ "adapted_mocks": {
+  "marker": "ADAPTED MOCK (alte Antwortformate) bzw. ADAPTED (Arch-P3, area model); Originalaufzeichnungen und -fixtures unverändert",
+  "files_with_marker": 229,
+  "by_folder": {
+   "tests/v4": 190,
+   "tests/replay": 11,
+   "tests/ui": 4,
+   "tests/helpers": 2,
+   "tools": 20
+  },
+  "adapters": {
+   "tools/extract_adapter.mjs": "alter JSON-Umschlag des Extractors → JSON Lines (Paket 4); genutzt in 205 Dateien",
+   "tests/helpers/area_model.js areaChat": "alte Präfixe und Jagdverträge ohne Gebiet → Gebietsmodell (Paket 3); genutzt in 29 Dateien",
+   "tools/replay/replay.mjs goldEngine": "1 cp = 1 Gold für eine Gold-Engine (Paket 1C), nur in Replay-Werkzeugen",
+   "tools/replay/contract_*.mjs": "Brett-, Finanz- und Vertragsübersetzungen aufgezeichneter Antworten (vor Paket 1 vorhanden)"
+  },
+  "originals": "Historische Originalarchive (tests/replay/corpus, testrun-Ordner, Fixtures) unverändert; keine Save-Migration im Produktcode"
+ },
+ "rueckbau": {
+  "against_A0": {
+   "from": "851f6278",
+   "to": "720e7466",
+   "lines": {
+    "engine": {
+     "added": 5536,
+     "removed": 5763,
+     "files": 81,
+     "net": -227
+    },
+    "docs": {
+     "added": 64,
+     "removed": 2,
+     "files": 2,
+     "net": 62
+    },
+    "other": {
+     "added": 8,
+     "removed": 9,
+     "files": 4,
+     "net": -1
+    },
+    "tests": {
+     "added": 44666,
+     "removed": 8315,
+     "files": 536,
+     "net": 36351
+    },
+    "tools": {
+     "added": 2672,
+     "removed": 426,
+     "files": 58,
+     "net": 2246
+    }
+   },
+   "src_lines": {
+    "from": 53032,
+    "to": 52799
+   },
+   "removed_modules": [
+    "avereth-engine/src/v4/run9_evidence.js"
+   ],
+   "added_modules": [
+    "avereth-engine/src/v4/arrival.js",
+    "avereth-engine/src/v4/quarry.js",
+    "avereth-engine/src/v4/reply_hints.js",
+    "avereth-engine/src/v4/unlisted.js"
+   ],
+   "functions_removed": 65,
+   "functions_added": 96,
+   "removed_functions": [
+    "src/context.js:knownAtUncarded",
+    "src/economy.js:splitCoin",
+    "src/economy.js:formatCoin",
+    "src/economy.js:parseCoin",
+    "src/economy.js:applyCoin",
+    "src/economy.js:coinEvidence",
+    "src/economy.js:coinFromWords",
+    "src/economy.js:coinMentions",
+    "src/v4/catalog.js:knownAt",
+    "src/v4/catalog.js:ancestryIds",
+    "src/v4/commands.js:travelManaEvent",
+    "src/v4/domain.js:populationAt",
+    "src/v4/extract.js:placeRef",
+    "src/v4/extract.js:deltaSchema",
+    "src/v4/extract.js:repairForm",
+    "src/v4/extract.js:softWords",
+    "src/v4/extract.js:softPlace",
+    "src/v4/extract.js:softPlaceRefs",
+    "src/v4/extract.js:softExpected",
+    "src/v4/extract.js:normalizeSoftFields",
+    "src/v4/extract.js:formOnly",
+    "src/v4/extract.js:softSeq",
+    "src/v4/extract.js:fieldRepairHint",
+    "src/v4/extract.js:resolveRepeatedScene",
+    "src/v4/extract.js:deltaEnvelopeKeys",
+    "src/v4/extract.js:containsDeltaList",
+    "src/v4/extract.js:readDeltaEnvelope",
+    "src/v4/extract.js:flatNewPlaceRefs",
+    "src/v4/extract.js:readAsMeant",
+    "src/v4/guild.js:habitatPlace",
+    "src/v4/interpret.js:softMoney",
+    "src/v4/movement.js:reportedEndpoints",
+    "src/v4/movement.js:stepEvidence",
+    "src/v4/movement.js:mapReportPlaces",
+    "src/v4/movement.js:reportPlaceIdentity",
+    "src/v4/movement.js:sectionReport",
+    "src/v4/movement.js:reportsEndpoint",
+    "src/v4/movement.js:reportPlaces",
+    "src/v4/movement.js:localStepFor",
+    "src/v4/movement.js:habitatParents",
+    "src/v4/movement.js:gateAlias",
+    "src/v4/movement.js:allowedArrival",
+    "src/v4/movement.js:otherShop",
+    "src/v4/movement.js:stepsAllow",
+    "src/v4/movement.js:onTheWay",
+    "src/v4/movement.js:thresholdBar",
+    "src/v4/movement.js:standsAtMark",
+    "src/v4/movement.js:approachEnd",
+    "src/v4/movement.js:atApproachEnd",
+    "src/v4/movement.js:localEnd",
+    "src/v4/movement.js:stepCondition",
+    "src/v4/narration_evidence.js:visualDetail",
+    "src/v4/narration_evidence.js:forcedRelocation",
+    "src/v4/narration_evidence.js:narratedPresence",
+    "src/v4/narration_evidence.js:narratedSummary",
+    "src/v4/narration_evidence.js:movementEvidence",
+    "src/v4/ownership.js:amountsCp",
+    "src/v4/population.js:populationsAt",
+    "src/v4/population.js:creatureContract",
+    "src/v4/run9_evidence.js:unbookedDungeonThreat",
+    "src/v4/run9_evidence.js:refusedCreatureInThread",
+    "src/v4/runtime.js:stillAt",
+    "src/v4/runtime.js:unbookedArrival",
+    "src/v4/travel_continuation.js:reportedContinuation",
+    "src/v4/world.js:locationOf"
+   ]
+  },
+  "against_P2": {
+   "from": "ca87eeba",
+   "to": "720e7466",
+   "lines": {
+    "engine": {
+     "added": 4067,
+     "removed": 4733,
+     "files": 46,
+     "net": -666
+    },
+    "docs": {
+     "added": 36,
+     "removed": 2,
+     "files": 2,
+     "net": 34
+    },
+    "tests": {
+     "added": 20836,
+     "removed": 5000,
+     "files": 287,
+     "net": 15836
+    },
+    "tools": {
+     "added": 1238,
+     "removed": 221,
+     "files": 32,
+     "net": 1017
+    }
+   },
+   "src_lines": {
+    "from": 53476,
+    "to": 52799
+   },
+   "removed_modules": [
+    "avereth-engine/src/v4/run9_evidence.js"
+   ],
+   "added_modules": [
+    "avereth-engine/src/v4/arrival.js",
+    "avereth-engine/src/v4/quarry.js",
+    "avereth-engine/src/v4/reply_hints.js",
+    "avereth-engine/src/v4/unlisted.js"
+   ],
+   "functions_removed": 53,
+   "functions_added": 79,
+   "removed_functions": [
+    "src/v4/catalog.js:ancestryIds",
+    "src/v4/commands.js:travelManaEvent",
+    "src/v4/domain.js:populationAt",
+    "src/v4/extract.js:placeRef",
+    "src/v4/extract.js:deltaSchema",
+    "src/v4/extract.js:repairForm",
+    "src/v4/extract.js:softPlace",
+    "src/v4/extract.js:softPlaceRefs",
+    "src/v4/extract.js:softExpected",
+    "src/v4/extract.js:normalizeSoftFields",
+    "src/v4/extract.js:formOnly",
+    "src/v4/extract.js:softSeq",
+    "src/v4/extract.js:fieldRepairHint",
+    "src/v4/extract.js:resolveRepeatedScene",
+    "src/v4/extract.js:deltaEnvelopeKeys",
+    "src/v4/extract.js:containsDeltaList",
+    "src/v4/extract.js:readDeltaEnvelope",
+    "src/v4/extract.js:flatNewPlaceRefs",
+    "src/v4/extract.js:readAsMeant",
+    "src/v4/guild.js:habitatPlace",
+    "src/v4/movement.js:reportedEndpoints",
+    "src/v4/movement.js:stepEvidence",
+    "src/v4/movement.js:mapReportPlaces",
+    "src/v4/movement.js:reportPlaceIdentity",
+    "src/v4/movement.js:sectionReport",
+    "src/v4/movement.js:reportsEndpoint",
+    "src/v4/movement.js:reportPlaces",
+    "src/v4/movement.js:localStepFor",
+    "src/v4/movement.js:habitatParents",
+    "src/v4/movement.js:gateAlias",
+    "src/v4/movement.js:allowedArrival",
+    "src/v4/movement.js:otherShop",
+    "src/v4/movement.js:stepsAllow",
+    "src/v4/movement.js:onTheWay",
+    "src/v4/movement.js:thresholdBar",
+    "src/v4/movement.js:standsAtMark",
+    "src/v4/movement.js:approachEnd",
+    "src/v4/movement.js:atApproachEnd",
+    "src/v4/movement.js:localEnd",
+    "src/v4/movement.js:stepCondition",
+    "src/v4/narration_evidence.js:visualDetail",
+    "src/v4/narration_evidence.js:forcedRelocation",
+    "src/v4/narration_evidence.js:narratedPresence",
+    "src/v4/narration_evidence.js:narratedSummary",
+    "src/v4/narration_evidence.js:movementEvidence",
+    "src/v4/population.js:populationsAt",
+    "src/v4/population.js:creatureContract",
+    "src/v4/run9_evidence.js:unbookedDungeonThreat",
+    "src/v4/run9_evidence.js:refusedCreatureInThread",
+    "src/v4/runtime.js:stillAt",
+    "src/v4/runtime.js:unbookedArrival",
+    "src/v4/travel_continuation.js:reportedContinuation",
+    "src/v4/world.js:locationOf"
+   ]
+  },
+  "against_P34_final": {
+   "from": "5ba2a922",
+   "to": "720e7466",
+   "lines": {
+    "engine": {
+     "added": 414,
+     "removed": 204,
+     "files": 19,
+     "net": 210
+    },
+    "docs": {
+     "added": 12,
+     "removed": 2,
+     "files": 2,
+     "net": 10
+    },
+    "tests": {
+     "added": 14858,
+     "removed": 2684,
+     "files": 47,
+     "net": 12174
+    },
+    "tools": {
+     "added": 1009,
+     "removed": 181,
+     "files": 27,
+     "net": 828
+    }
+   },
+   "src_lines": {
+    "from": 52585,
+    "to": 52799
+   },
+   "removed_modules": [],
+   "added_modules": [],
+   "functions_removed": 2,
+   "functions_added": 7,
+   "removed_functions": [
+    "src/v4/commands.js:coupledPeople",
+    "src/v4/runtime.js:unbookedArrival"
+   ]
+  },
+  "remaining": [
+   "narration_evidence.js narratedEvent (Gruppenerholung, P-naher Pfad)",
+   "Ortszeile mit Funktion guild_hall statt Prosaprüfung der Gildenniederlassung (Prosaprüfung in 5f70921e entfernt; mechanische Voraussetzungen der Auszahlung bleiben)",
+   "die Prüfer- und Fold-Integrität (action_persistence.js) unverändert",
+   "historische Fallbacks für ältere Ereignisse ohne neue Felder (z. B. domain.js soldUnder), keine Save-Migration",
+   "Kampfplanner-Systemtext (planner.js plannerSystem fight) unverändert"
+  ],
+  "gen_vocab": "tools/gen_vocab.mjs existiert in keinem der 1.337 Commits des Repositorys (geprüft mit git rev-list --all und ls-tree); content/deltas.json ist die einzige, von Hand gepflegte Vertragsquelle. stronger: Regeltext, Feld der Kreaturenzeile und Zusammenfassung vorhanden, gesichert durch tests/v4/fixes_4_1_5.test.js.",
+  "model_fields_removed": [
+   "Extractormeldungen arrive, enter, person.new/person.named, creature.new, object.new/object.mark, object.move, place.reported, guild.branch, area und der JSON-Umschlag (deltas, scene, seq) → JSON-Lines-Zeilentypen (Paket 4)",
+   "Ortsketten-Populationen, PLACE ANCESTRY, population_at, Ort-Unterorte des Ankunftsmodells, Geschwister/Kinder im gestuften Verzeichnis (Pakete 2/3)",
+   "NOT_ARRIVED_RULES, notReached, unbookedArrival, PREVIOUS ARRIVAL, „Nicht angekommen“ (Paket 5)",
+   "content/rules.json movement (inkl. movement.authority) und die Ankunfts-Endprüfung (Paket 5, 720e7466)",
+   "Kupfer/Silber im Guthaben und in Preisfeldern (price_cp → Gold, Paket 1C)"
+  ]
+ },
+ "context": {
+  "method": {
+   "chain": "tools/replay/context_chain.mjs: Batch-Korpus (10 Läufe, 1.203 Spielerzüge, 1.032 Antworten) vom Kampagnenstart als eigene Kette jedes Stands, aufgezeichnete Modellantworten in Aufrufreihenfolge, Adapter wie replay.mjs (ADAPTED MOCK). Stände A0 851f6278, P1 89a0e855, P2 ca87eeba als git-archive-Export, Endstand 720e7466; dieselben Messwerkzeuge (Worktree).",
+   "fixed_states": "tools/corpus/run.mjs --prompts: die 44 festen Ausgangszustände des Zielkorpus (A0 ohne, sonst mit --gold; zusätzlich --areas).",
+   "units": "Zeichen gemessen. Tokens geschätzt (Zeichen/4, wie der Packer); ein passender Tokenizer ist offline nicht verfügbar. Narrator: Tokens des Engineblocks nach dem Packer.",
+   "not_claimed": "Die Senkung des Extractor-Systemtexts (−38 %) ist keine Gesamtkostenersparnis: Planner und Narrator ändern sich kaum, die Ausgabe-Tokens sind nicht gemessen, und die Anfragezahl hängt vom Spielverlauf ab."
+  },
+  "chain_batch_corpus": {
+   "851f6278": {
+    "engine_root": "851f6278",
+    "extractor_version": "extract-5.33",
+    "gold": false,
+    "player_turns": 1203,
+    "replies": 1032,
+    "errors": 0,
+    "forced": {
+     "dead": 0,
+     "fight": 1,
+     "committed": 0
+    },
+    "deaths": [],
+    "planner_normal": {
+     "requests": 1084,
+     "mean_chars": 58259,
+     "mean_system": 50941,
+     "mean_dynamic": 7318,
+     "est_tokens_mean": 14565,
+     "state_geo_share": 43.8,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner_fight": {
+     "requests": 19,
+     "mean_chars": 26790,
+     "mean_system": 21312,
+     "mean_dynamic": 5478,
+     "est_tokens_mean": 6698,
+     "state_geo_share": 26.1,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner": {
+     "requests": 1103,
+     "mean_chars": 57717,
+     "mean_system": 50431,
+     "mean_dynamic": 7287,
+     "est_tokens_mean": 14430,
+     "state_geo_share": 43.6,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "extractor": {
+     "requests": 1032,
+     "mean_chars": 69409,
+     "mean_system": 58159,
+     "mean_dynamic": 11250,
+     "est_tokens_mean": 17353,
+     "state_geo_share": 36.3,
+     "people_blocks": 59,
+     "people_mean_chars": 311
+    },
+    "narrator": {
+     "blocks": 506,
+     "mean_chars": 10188,
+     "mean_tokens": 2370,
+     "geo_share_tokens": 6.9,
+     "people_blocks": 43,
+     "people_mean_chars": 831
+    },
+    "end_state": {
+     "places": 405,
+     "interiors": 10,
+     "people": 86,
+     "memories": 1055,
+     "facts": 480
+    }
+   },
+   "89a0e855": {
+    "engine_root": "89a0e855",
+    "extractor_version": "extract-5.33",
+    "gold": true,
+    "player_turns": 1203,
+    "replies": 1032,
+    "errors": 0,
+    "forced": {
+     "dead": 0,
+     "fight": 1,
+     "committed": 0
+    },
+    "deaths": [],
+    "planner_normal": {
+     "requests": 1084,
+     "mean_chars": 58416,
+     "mean_system": 50681,
+     "mean_dynamic": 7735,
+     "est_tokens_mean": 14604,
+     "state_geo_share": 39.4,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner_fight": {
+     "requests": 19,
+     "mean_chars": 26801,
+     "mean_system": 21314,
+     "mean_dynamic": 5487,
+     "est_tokens_mean": 6701,
+     "state_geo_share": 26.1,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner": {
+     "requests": 1103,
+     "mean_chars": 57872,
+     "mean_system": 50175,
+     "mean_dynamic": 7696,
+     "est_tokens_mean": 14468,
+     "state_geo_share": 39.2,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "extractor": {
+     "requests": 1032,
+     "mean_chars": 69831,
+     "mean_system": 58186,
+     "mean_dynamic": 11645,
+     "est_tokens_mean": 17458,
+     "state_geo_share": 34,
+     "people_blocks": 58,
+     "people_mean_chars": 312
+    },
+    "narrator": {
+     "blocks": 518,
+     "mean_chars": 10791,
+     "mean_tokens": 2510,
+     "geo_share_tokens": 7.1,
+     "people_blocks": 43,
+     "people_mean_chars": 841
+    },
+    "end_state": {
+     "places": 408,
+     "interiors": 10,
+     "people": 88,
+     "memories": 1078,
+     "facts": 500
+    }
+   },
+   "ca87eeba": {
+    "engine_root": "ca87eeba",
+    "extractor_version": "extract-5.33",
+    "gold": true,
+    "player_turns": 1203,
+    "replies": 1032,
+    "errors": 0,
+    "forced": {
+     "dead": 0,
+     "fight": 1,
+     "committed": 0
+    },
+    "deaths": [],
+    "planner_normal": {
+     "requests": 1084,
+     "mean_chars": 58435,
+     "mean_system": 50681,
+     "mean_dynamic": 7754,
+     "est_tokens_mean": 14609,
+     "state_geo_share": 39,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner_fight": {
+     "requests": 19,
+     "mean_chars": 26801,
+     "mean_system": 21314,
+     "mean_dynamic": 5487,
+     "est_tokens_mean": 6701,
+     "state_geo_share": 26.1,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner": {
+     "requests": 1103,
+     "mean_chars": 57890,
+     "mean_system": 50175,
+     "mean_dynamic": 7715,
+     "est_tokens_mean": 14473,
+     "state_geo_share": 38.8,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "extractor": {
+     "requests": 1032,
+     "mean_chars": 69947,
+     "mean_system": 58321,
+     "mean_dynamic": 11626,
+     "est_tokens_mean": 17487,
+     "state_geo_share": 33.5,
+     "people_blocks": 62,
+     "people_mean_chars": 544
+    },
+    "narrator": {
+     "blocks": 518,
+     "mean_chars": 10827,
+     "mean_tokens": 2519,
+     "geo_share_tokens": 7.2,
+     "people_blocks": 47,
+     "people_mean_chars": 557
+    },
+    "end_state": {
+     "places": 401,
+     "interiors": 5,
+     "people": 86,
+     "memories": 1073,
+     "facts": 501
+    }
+   },
+   "720e7466": {
+    "engine_root": "720e7466",
+    "extractor_version": "extract-6.0-exp-arch4",
+    "gold": true,
+    "player_turns": 1203,
+    "replies": 1032,
+    "errors": 0,
+    "forced": {
+     "dead": 441,
+     "fight": 21,
+     "committed": 0
+    },
+    "deaths": [
+     "b17-rogue#185",
+     "b18-rogue#69",
+     "b18-warrior#125",
+     "b19-warrior#223"
+    ],
+    "planner_normal": {
+     "requests": 406,
+     "mean_chars": 58176,
+     "mean_system": 51150,
+     "mean_dynamic": 7026,
+     "est_tokens_mean": 14544,
+     "state_geo_share": 41.6,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner_fight": {
+     "requests": 277,
+     "mean_chars": 29316,
+     "mean_system": 21314,
+     "mean_dynamic": 8002,
+     "est_tokens_mean": 7329,
+     "state_geo_share": 33.9,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "planner": {
+     "requests": 683,
+     "mean_chars": 46471,
+     "mean_system": 39050,
+     "mean_dynamic": 7422,
+     "est_tokens_mean": 11618,
+     "state_geo_share": 38.2,
+     "people_blocks": 0,
+     "people_mean_chars": null
+    },
+    "extractor": {
+     "requests": 1032,
+     "mean_chars": 45875,
+     "mean_system": 35872,
+     "mean_dynamic": 10003,
+     "est_tokens_mean": 11469,
+     "state_geo_share": 26.1,
+     "people_blocks": 28,
+     "people_mean_chars": 598
+    },
+    "narrator": {
+     "blocks": 876,
+     "mean_chars": 11964,
+     "mean_tokens": 2783,
+     "geo_share_tokens": 4.6,
+     "people_blocks": 17,
+     "people_mean_chars": 625
+    },
+    "end_state": {
+     "places": 442,
+     "interiors": 13,
+     "people": 123,
+     "memories": 939,
+     "facts": 793
+    }
+   }
+  },
+  "target_corpus_fixed_states": {
+   "A0 851f6278": {
+    "n": {
+     "planner": 44,
+     "narrator": 42,
+     "extractor": 42
+    },
+    "planner": {
+     "state": 6989,
+     "geo": 1965,
+     "rules": 50942,
+     "rules_geo": 20978,
+     "share": 28.1
+    },
+    "narrator": {
+     "tokens": 2640,
+     "geo": 151,
+     "share": 5.7
+    },
+    "extractor": {
+     "state": 11393,
+     "geo": 2490,
+     "rules": 58160,
+     "rules_geo": 35692,
+     "share": 21.9
+    },
+    "people": {
+     "narrator_cases": 3,
+     "narrator_chars": 1647,
+     "extractor_cases": 3,
+     "extractor_chars": 762,
+     "cases": [
+      "P1-persoenliche-zahlung",
+      "W-abwesenheit-positiv",
+      "R-leiche-tragen"
+     ]
+    },
+    "full_chars_est": 138044,
+    "full_geo_est": 61729
+   },
+   "P1 89a0e855": {
+    "n": {
+     "planner": 44,
+     "narrator": 42,
+     "extractor": 42
+    },
+    "planner": {
+     "state": 7000,
+     "geo": 1966,
+     "rules": 50682,
+     "rules_geo": 20980,
+     "share": 28.1
+    },
+    "narrator": {
+     "tokens": 2673,
+     "geo": 151,
+     "share": 5.6
+    },
+    "extractor": {
+     "state": 11371,
+     "geo": 2489,
+     "rules": 58187,
+     "rules_geo": 35692,
+     "share": 21.9
+    },
+    "people": {
+     "narrator_cases": 3,
+     "narrator_chars": 1647,
+     "extractor_cases": 3,
+     "extractor_chars": 762,
+     "cases": [
+      "P1-persoenliche-zahlung",
+      "W-abwesenheit-positiv",
+      "R-leiche-tragen"
+     ]
+    },
+    "full_chars_est": 137932,
+    "full_geo_est": 61731
+   },
+   "P2 ca87eeba": {
+    "n": {
+     "planner": 44,
+     "narrator": 42,
+     "extractor": 42
+    },
+    "planner": {
+     "state": 7000,
+     "geo": 1966,
+     "rules": 50682,
+     "rules_geo": 20980,
+     "share": 28.1
+    },
+    "narrator": {
+     "tokens": 2668,
+     "geo": 151,
+     "share": 5.7
+    },
+    "extractor": {
+     "state": 11375,
+     "geo": 2489,
+     "rules": 58322,
+     "rules_geo": 36391,
+     "share": 21.9
+    },
+    "people": {
+     "narrator_cases": 3,
+     "narrator_chars": 903,
+     "extractor_cases": 3,
+     "extractor_chars": 903,
+     "cases": [
+      "P1-persoenliche-zahlung",
+      "W-abwesenheit-positiv",
+      "R-leiche-tragen"
+     ]
+    },
+    "full_chars_est": 138051,
+    "full_geo_est": 62430
+   },
+   "final 720e7466": {
+    "n": {
+     "planner": 44,
+     "narrator": 42,
+     "extractor": 42
+    },
+    "planner": {
+     "state": 6889,
+     "geo": 1857,
+     "rules": 51151,
+     "rules_geo": 21448,
+     "share": 27
+    },
+    "narrator": {
+     "tokens": 2572,
+     "geo": 85,
+     "share": 3.3
+    },
+    "extractor": {
+     "state": 9967,
+     "geo": 1508,
+     "rules": 35873,
+     "rules_geo": 17294,
+     "share": 15.1
+    },
+    "people": {
+     "narrator_cases": 3,
+     "narrator_chars": 903,
+     "extractor_cases": 3,
+     "extractor_chars": 903,
+     "cases": [
+      "P1-persoenliche-zahlung",
+      "W-abwesenheit-positiv",
+      "R-leiche-tragen"
+     ]
+    },
+    "full_chars_est": 114168,
+    "full_geo_est": 42447
+   },
+   "final --areas": {
+    "n": {
+     "planner": 44,
+     "narrator": 42,
+     "extractor": 42
+    },
+    "planner": {
+     "state": 7319,
+     "geo": 1909,
+     "rules": 51151,
+     "rules_geo": 21448,
+     "share": 26.1
+    },
+    "narrator": {
+     "tokens": 2673,
+     "geo": 176,
+     "share": 6.6
+    },
+    "extractor": {
+     "state": 10367,
+     "geo": 1551,
+     "rules": 35873,
+     "rules_geo": 17294,
+     "share": 15
+    },
+    "people": {
+     "narrator_cases": 3,
+     "narrator_chars": 903,
+     "extractor_cases": 3,
+     "extractor_chars": 903,
+     "cases": [
+      "P1-persoenliche-zahlung",
+      "W-abwesenheit-positiv",
+      "R-leiche-tragen"
+     ]
+    },
+    "full_chars_est": 115402,
+    "full_geo_est": 42906
+   }
+  },
+  "chain_note": "Die Anfragezahlen der Ketten sind nicht vergleichbar. A0, P1 und P2 scheitern in ihrer Kette oft am Planner (536/525/525 Ausfälle), der Endstand seltener (180) und spielt dadurch Kämpfe, die die anderen nicht erreichen. In vier Läufen endet die Endstand-Kette mit Alarics Tod (b17-rogue#185, b18-rogue#69, b18-warrior#125, b19-warrior#223, 441 Züge über die Todesroute); danach fragt sie den Planner nicht mehr. Alle vier Gegner stammen aus einem Brett-Populationsfenster [4,7]. In drei Fällen hatten sie auch im Original Stufe 5–7, die Kette spielt den Kampf nur mit anderer Vorgeschichte (Alarics Stufe, HP, Würfe). Neu ist allein b18-rogue: Das Original vergab den Schildkröten Stufe 1, weil die gemeldete Art im Singular nicht der Population im Plural zugeordnet wurde; die Engine ordnet sie jetzt zu (Paket 3, takeOver) und gibt Stufe 5–7 aus dem Fenster des Auftrags „Cull the Millpond Snapping Turtles“ (Novice, Stufe 4, vom Brettmodell so erzeugt). Am aufgezeichneten Vorzustand (Batch) bleibt Stufe 1. Je Anfrage gemittelt und nach Plannervariante getrennt sind die Werte vergleichbar."
+ },
+ "target_values": [
+  {
+   "kennzahl": "unmittelbar erfolgreich ≥ 95 %",
+   "kostenlos_belegt": false,
+   "gemessen": "21 von 28 bewertbaren legitimen Zielkorpusfällen (75 %) auf aufgezeichneten Antworten; 14 weitere nicht messbar",
+   "anmerkung": "Die Ursachen liegen überwiegend in alten aufgezeichneten Planner-/Extractorantworten; engine-bedingt 2 Fälle. Der Zielwert ist erst in natürlichen Läufen (Stufe 5) messbar."
+  },
+  {
+   "kennzahl": "Wiederherstellung ≥ 99 %",
+   "kostenlos_belegt": false,
+   "gemessen": "6 von 9 messbaren Gelegenheiten im Zielkorpus; Fehlerinjektion (Stufe 3) vollständig grün",
+   "anmerkung": "Die deterministischen Wiederaufnahmepfade sind belegt, die Quote nur in Stufe 5."
+  },
+  {
+   "kennzahl": "korrekte Ablehnung 100 % im Schutzkorpus",
+   "kostenlos_belegt": true,
+   "gemessen": "alle Schutzprüfungen grün (test:release 4.250/4.250); Zielkorpus 2/2 korrekte Ablehnungen",
+   "anmerkung": "natürlich gesondert in Stufe 5"
+  },
+  {
+   "kennzahl": "keine ungewählte oder falsche P-Buchung",
+   "kostenlos_belegt": false,
+   "gemessen": "Zielkorpus: 4 P-Fehlbuchungen, davon 1 engine-bedingt (W-rueckkehr-npc-identitaet: Zeit 60 statt Pauschale); 3 aus aufgezeichneten Plannerantworten",
+   "anmerkung": "offener Befund, Korrekturkriterium „jede P-Fehlbuchung“ nach §13.10.4 erfüllt"
+  },
+  {
+   "kennzahl": "kein produktbedingter Kampagnenabbruch",
+   "kostenlos_belegt": "teilweise",
+   "gemessen": "Release, Ketten und Host ohne Abbruch; die vier Tode der Endstand-Kette sind Kampfausgänge, kein Abbruch",
+   "anmerkung": "natürlich erst in Stufe 5"
+  },
+  {
+   "kennzahl": "keine wiederkehrende Kette über zwei Züge",
+   "kostenlos_belegt": "teilweise",
+   "gemessen": "Zielkorpus: eine Kette (P1-bestellung-uebergabe, Ursache aufgezeichnete Erzählung)",
+   "anmerkung": "Wiederkehr erst in Stufe 5 messbar"
+  },
+  {
+   "kennzahl": "Wiederverwendung etablierter NPCs ≥ 90 %",
+   "kostenlos_belegt": false,
+   "gemessen": "2 von 4 Rückkehrfällen im Zielkorpus; die zwei anderen aus aufgezeichneter Planner-/Extractorantwort (einer zugleich engine-bedingte Zeitbuchung)",
+   "anmerkung": "Stufe 5"
+  },
+  {
+   "kennzahl": "Host-Revisionsfälle 100 %",
+   "kostenlos_belegt": true,
+   "gemessen": "Revisionsfälle alle grün (results.host.revision_cases). Kampagne 72/72; Module Standard 398/400, Failsoft 403/406; Handel 46/46; Narrator-Streaming 59/59. Rot nur die Altbefunde R2 (2 Prüfungen je Modus, auf A0 rot) und im Failsoft-Lauf der bekannte Autosave-Seitenfehler (TECH-17).",
+   "anmerkung": "isolierte Sandbox, nur Mock-Anbieter"
+  }
+ ],
+ "correction_rounds": {
+  "rule": "§13.10.4: höchstens zwei Korrekturrunden; zulässig für eine Zielverfehlung in mindestens zwei unabhängigen Fällen oder für jede P-Fehlbuchung; danach bleibt A0 regulär.",
+  "used": 0,
+  "applied": "Die Korrekturen in Paket 5 (GPT-P34-01 bis -07 aus dem Gegenreview, Kategorie-A-Regressionen aus dem Einzelabgleich der Tests, die Zeitkorrektur aus der erweiterten P-Prüfung) gehören zur Umsetzung der Pakete; eine Korrekturrunde nach §13.10.4 folgt einer Abnahme mit Zielverfehlung, und Stufe 5 hat nicht stattgefunden. Zwei engine-bedingte Befunde blieben bewusst offen: W-rueckkehr-npc-identitaet (P-Zeitfehlbuchung, erfüllt das Kriterium) und P1-unterkunft-folge (falsche Ablehnung, Einzelfall, erfüllt das Kriterium nicht). Ob sie Runde 1 bilden, entscheidet der Nutzer nach den Reviews. W-rueckkehr-npc-identitaet bleibt damit abweichend von §9 des Auftrags („gezielte Korrektur“) unkorrigiert: Der Fall entsteht nur zusammen mit einer alten Plannerantwort, eine Korrektur änderte die in Paket 5 schon siebenmal korrigierte Zeitbuchung der Ankunft und erforderte erneut Referenzen, Kontextkette und Host-Abnahme; begründet im Bericht Paket 5, Abschnitt 9."
+ },
+ "limitations": [
+  "Keine natürlichen Modellläufe (Stufe 5), kein persönlicher Test, Providerbudget 0 USD.",
+  "Alle Korpusprüfungen spielen alte aufgezeichnete Antworten; alte Extractorantworten laufen über tools/extract_adapter.mjs (ADAPTED MOCK). Ein Fehler des Adapters wäre ein Testartefakt.",
+  "Historische Jagden aus Aufzeichnungen vor dem Gebietsmodell zählen im Batch 0; die Gebietsgegenprobe steht je Fall im Beleg.",
+  "Tokens sind geschätzt; die Kettenmessung ist je Anfrage vergleichbar, nicht in der Zahl der Anfragen.",
+  "Die Zielwertquoten des Zielkorpus beruhen auf 28 bewertbaren Fällen und alten Antworten; sie sind keine Erfolgsquoten des neuen Vertrags.",
+  "Die Schutzkorpus-Zuordnung nach Bereichen ist eine Schlagwortzuordnung der Testtitel."
+ ],
+ "risks": [
+  "W-rueckkehr-npc-identitaet: ein naher Weg zu einem neuen Ort mit späterer Ortszeile außerhalb des Gebiets bucht 60 Minuten statt der Pauschale (§13.4.3); offen.",
+  "P1-unterkunft-folge: Der Schlaf derselben Nachricht wird abgelehnt, wenn der Zimmerpreis erst aus der Antwort kommt; im Folgezug wiederhergestellt; offen.",
+  "Halt ohne Aufbruch: Ein Halt des Adapters ohne Minuten ohne vorherigen Aufbruch bucht die halbe Pauschale und setzt ihn unterwegs (b16-rogue-sale#58, b17-rogue#228, b19-warrior#332); Adapter- oder Enginefrage, offen.",
+  "Modern ak-235#71: erweiterte P-Größe, offener Befund.",
+  "Brett-Populationsfenster: Kreaturen einer Brettpopulation bekommen jetzt auch bei Singular/Plural-Abweichung deren Stufenfenster (b18-rogue: Stufe 5–7 statt 1). Die Fenster selbst kommen vom Brettmodell; ob ein Novice-Auftrag Stufe 4–7 tragen soll, ist eine Balancefrage außerhalb dieses Auftrags.",
+  "64 gelöschte movement_chain-Tests sicherten neben der aufgegebenen Ankunftsprüfung auch D/V-Einzelheiten der alten Ankunftskette; je Test dokumentiert, keine P-Zusicherung darunter.",
+  "Die Gebietsüberführung (areaChat) und die Adapter sind Testwerkzeuge; alte Spielstände werden im Produkt nicht migriert (Nutzerentscheidung).",
+  "Autosave-Seitenfehler „Stale origin or records before write“ (TECH-17, bekannt seit E0): ST meldet dem Spieler „Chat could not be saved“, obwohl der aktuelle Stand mit dem nächsten Speichern geschrieben wird; zufällig (in dieser Abnahme 1 von 5 Läufen), Schutzprüfung seit A0 unverändert."
+ ]
+}

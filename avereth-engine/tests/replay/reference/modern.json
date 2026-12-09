@@ -1,20 +1,22 @@
 {
  "format": "avereth-modern-reference-1",
- "sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "sha": "720e746632398adb413a260d5e2518ccc2aea8c3",
  "engine": "4.3.0-c.6.6.287",
+ "gold": true,
  "classes": {
   "reed-251#22": "fachlich_bestätigt",
   "vale-242#24": "bekannter_fehler_akzeptiert",
   "vale-242#34": "bekannter_fehler_akzeptiert"
  },
  "previous": {
-  "sha": "0f3ef322f27c564376176ebaa9c7a9d671284f9a",
+  "sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
   "engine": "4.3.0-c.6.6.287",
   "accepted_by_rule": 0,
-  "accepted_by_case": 5
+  "accepted_by_case": 12,
+  "compared": "path only"
  },
  "notes": {
-  "origin": "Rebase am Abschlussstand .287 mit den GPT-Restkorrekturen (Produkt b4abc8ab, 07.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .287 (0f3ef322) waren 0 offen – 5 mit exaktem Eintrag (GPT-287-01: sage-248#97/#99/#101/#105/#109, das Tagesbrett der Halle, in der er an einem neuen Tag steht, ohne Korpusantwort; Liste modern_accepted.json am Commit b4abc8ab; Begründungen im Abnahmebericht .287, Abschnitt GPT-287). Vorherige Herkunft: Rebase am Abschlussstand .287 (Produkt 0f3ef322, 07.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .286 (851cb84a) waren 0 offen – 126 über Promptregeln (B: extract-5.33), 10 mit exaktem Eintrag (A: Brettzeile des Narrators, READS-Text) und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 4bd8a936; Begründungen im Abnahmebericht .287). Vorherige Herkunft: Rebase am Abschlussstand .286 (Produkt 851cb84a, 05.12.2026): Einträge aller 298 Fälle; gegen die vorherige Referenz .282 (920d1d7b) waren 0 offen – 219 über Promptregeln, 37 mit exaktem Eintrag und die zwei bekannten Fehlerfälle einzeln abgenommen (Liste modern_accepted.json am Commit 634ad0cd; Begründungen der Änderungen .283–.286 dort). Vorherige Herkunft: Erste aktive Modern-Referenz der Repository-Konsolidierung 02.12.2026: Einträge des Produkts .282 mit GPT-282-R1/R2 (920d1d7b), gleich den Einträgen von c31c7847 (0/298 Abweichungen). Die .282-Änderungen gegenüber .281 sind im Abnahmebericht .282 §5.3 nach Ursache geprüft (19 Ausgaben, Prompt-Fingerabdrücke).",
+  "origin": "Erste Gold-Referenz der Architekturtransformation (Paket 5; Experimentbranch experiment/287-architecture-simplification, Produkt 720e7466, 09.12.2026): volle Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) aller 298 Fälle mit Gold-Engine und JSON-Lines-Extractor; die alten Extractorantworten laufen über tools/extract_adapter.mjs (ADAPTED MOCK, Originale unverändert). Gegen die Altmünz-Referenz b4abc8ab nur nach Pfad verglichen (--gold-reference): 0 offen, 12 mit exaktem Eintrag (modern_accepted.json am Commit 720e7466). Die volle P-Prüfung aller 298 Fälle gegen A0 (851f6278) und Paket 2 (ca87eeba) steht in arch5/modern_reconciliation.json: 29 Fälle mit anderem P-Ergebnis, alle einzeln begründet, 4 mit geänderten Buchungen; erweiterte P-Größen 15 Fälle erklärt, offener Befund ak-235#71. Die Herkunft der abgelösten Referenz .287 steht am Commit 720e7466 unter notes.origin.",
   "not_individually_reviewed": "Die hier gelisteten Fälle unterscheiden sich von der zuletzt einzeln geprüften Kette (.269; .270/.275 unverändert). Ihre Änderungen aus .276–.281 sind nicht Fall für Fall abgenommen (Modern-Replay lief in .276–.280 nicht als Abnahme, .281 nur teilweise). Diese Referenz ist für sie ein Beobachtungsstand: sie erkennt jede weitere Änderung, bestätigt aber nicht die bisherige.",
   "changed_since_reviewed_chain": [
    "aa-234#42",
@@ -313,10 +315,8 @@
   ],
   "known_errors": "vale-242#24 und vale-242#34 tragen die Klasse aus .269; ihre Einträge haben sich seitdem verändert und sind nicht erneut bewertet. Jede weitere Änderung verlangt eine Prüfung.",
   "incomplete_physical_paths": [
-   "aa-234#43",
    "ai-235#15",
    "ember-241#15",
-   "quill-244#86",
    "rook-250#7",
    "rook-250#15",
    "sage-248#97",
@@ -325,82 +325,79 @@
    "sage-248#105",
    "sage-248#109"
   ],
-  "incomplete_physical_paths_287": "Seit b4abc8ab (GPT-287-01) fragen sage-248#97/#99/#101/#105/#109 das Tagesbrett der Alderwatch-Halle, in der er an Tag 2 bzw. 3 steht; der Korpus hat dafür keine Antwort (der Lauf stammt von .248). Der Brettaufruf scheitert im Replay, bei #109 verschiebt er zusätzlich die Antwort der Fertigkeitsschmiede (forge, forge_repair unerwartet). Kein Produktfehler; die Einträge erkennen jede weitere Änderung."
+  "incomplete_physical_paths_287": "Seit b4abc8ab (GPT-287-01) fragen sage-248#97/#99/#101/#105/#109 das Tagesbrett der Alderwatch-Halle, in der er an Tag 2 bzw. 3 steht; der Korpus hat dafür keine Antwort (der Lauf stammt von .248). Der Brettaufruf scheitert im Replay, bei #109 verschiebt er zusätzlich die Antwort der Fertigkeitsschmiede (forge, forge_repair unerwartet). Kein Produktfehler; die Einträge erkennen jede weitere Änderung.",
+  "incomplete_physical_paths_arch5": "Seit Paket 4 (§13.7.4) übernimmt der Extractor zeilenweise: aa-234#43 und quill-244#86 brauchen die aufgezeichnete Reparaturabfrage nicht mehr, ihr Pfad ist vollständig (beide unter den 12 angenommenen Fällen am Commit 720e7466). Die übrigen neun bleiben wie bisher unvollständig."
  },
  "cases": {
   "aa-234#42": {
-   "output": "7f23e785256176a53e5a7b0da8aaf6142eb302939003c45dec0e2c84ce7a0ffc",
-   "world": "b84783bfbab4fa36515138ce1e4b73046f6fc0a0c81a238330829daae97fae75",
+   "output": "c3e7fe035b7494307e5b365d76756891ae26c1fa1f472492e9b31d242c804d62",
+   "world": "b72405c483d32a44133825b8cf67845c23029e546c6691057eeefaac2b310797",
    "prompts": [
     [
      "plan",
-     "004b5afe5ab42f9239e2d0d7921662879bf96a71f42a7abcabcfa722b2ebec47"
+     "98784b516488dea531db0e5d90a251f24720684964038961d00a1f6f0ccad18b"
     ],
     [
      "narrator",
-     "62ea0c08560c613c03460b853fb937c7464d39a8171049fd473bc79c09c9513b"
+     "f45751e63277984b3cf078e45b5055eccd36a984b0a9b6cd9010efe4f50e47a5"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "aa-234#43": {
-   "output": "2ff2a6d401380fa1e3f285dc8e5cad2edeb0955c1c4ec8912d215143907412e3",
-   "world": "c3d33fcae99219474c849f746c52b572873dc10ccaaa588e1050f0253104058b",
+   "output": "5d34bc0923d747c3718f347b1ddd1a6986a802aef1846bfe327da89760ca6f63",
+   "world": "39f07c63645f08ff4731597b25d5e6fcee1587653a678db94e29f5b2c9f5fa95",
    "prompts": [
     [
      "extract",
-     "e8c2063acdd77b6e4d119d8b9bdf32faec00a12528b659d6bec077a7012e7cda"
-    ],
-    [
-     "extract_repair",
-     "570b2914f2c772eae8dec0d948488cfaaf33d98fc60f8f15d8f7ede92be4eb6b"
+     "6ca692cf34ace2ecfe7f6c307ce183aad577c450922faf6522c062e801b241fd"
     ]
    ],
    "unused": 0,
-   "unexpected": [
-    "extract_repair"
-   ]
+   "unexpected": [],
+   "adapted": 1
   },
   "aa-234#44": {
-   "output": "314ea3704208609857fefddc442d2f295e1bd0ca3bc15281726c866e2cb320dd",
-   "world": "ea0f993b8310815ebeb2f21ffb41bc1d9981920d9e4f4487a51f3cd8e743bd6e",
+   "output": "58dd225c5c0b8083506e308572626331aba5ab41eb87555408fba54e67ee0ef7",
+   "world": "ac7f2651e0f3613a8c7651aed795284ca3b401af56a0a0155027b8ee730df426",
    "prompts": [
     [
      "plan",
-     "c9d1ef751a47390532be535a67002fdc2e53a154d272b73800cadd611fdd59ff"
+     "779c05adc62887db209465fb44c2198ffbf6a7fa6903641fd4ad872d27887a95"
     ],
     [
      "narrator",
-     "3bbeb5143271657c1b32ed2c11853f66d995fdb79a129823e146b83b42c51803"
+     "aba275025b3ff8496293ac632b5f6c2a1fbc9e1285af351a28faa180786b670a"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "aa-234#45": {
-   "output": "11843b8a56f25c0a8de189e1cfbd1910c9c1e2a203117dc4f625978c584f8fc4",
-   "world": "df67183711e3ab1b319bad627279f7099580239eb42204b4e74d7035d51a58dc",
+   "output": "e91bd63f58776d4433222590140aa2c5d21e2f1ec6c0b0ccc1fa44893cb78cc9",
+   "world": "03339c9b827a1b9ea5b44b38b0d7e55201bc8dac32c18a67c358d19c66d5f909",
    "prompts": [
     [
      "extract",
-     "b32be1c97b99128a32c3ff0787fc24c428bcf64d02f1ac7cb687832fbe168109"
+     "870b46d896e10de3d0d0b434f9a3ea0f3c988284cdb595b1a71edc6988884e48"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ai-235#15": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "plan",
-     "5eb54b4b36a7ebb69ae13fb164bfc60fccf932ba35c9f2f5e5a47adad7cb6196"
+     "e9c08eace6442786491c30723ae6c3910cbb3b49a672f2e9946d5deb2c4a473c"
     ],
     [
      "party_decision",
-     "b5494850e0e1551b32e14dfe9f9fab866b0c185ef069b6b90b5554b7ded3eaaf"
+     "e4f273fd97a4506cfb33f9cb6cfb576f4e3f4c85eacc4ded6d6ef90f0b3fe52c"
     ]
    ],
    "unused": 0,
@@ -409,180 +406,190 @@
    ]
   },
   "ai-235#16": {
-   "output": "b0278613faede0092e040ed72ec88c9298ba6c40b7984a640e7a25bd7c8777e4",
-   "world": "7b0ae812464f0b3a5cadf726205837df6d5090ac833cc54bffcc24d0c5255c05",
+   "output": "1816e21ba10f26356bb73a96bbcea8eb9a0ec6dd04b8470dc362c6614abfa484",
+   "world": "d20fe92175a1f0b2995b392b6dfe4e71d2e93dfcc925d2cba6073a912143b6bc",
    "prompts": [
     [
      "extract",
-     "ce594e3da3aa8619041835100e47722c86ba77b1ebd944488759458d89aef698"
+     "311f15baa9356145a68c3ec70c6bed08fa480a1257db2a16db6f1ffe6ee74848"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ai-235#17": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "b2415c988c98f818092d1e3f4f251ad943a1eaa64829ad4b968d55b5418ab85d",
+   "world": "bf0a7e094fc143759126f4a32c34ef7e75dae83056afecc6c2553f18b0eb19fd",
    "prompts": [
     [
      "plan",
-     "34bfe825150294d61f918a04a3848a9f89f25f31c9999eecb5631bfd35ecc367"
+     "9d104b9c79d60bfb42553cb6d6b22d21d8c5409a34cbea707347b89abe22e354"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "aj-235#19": {
-   "output": "a33d2be87542b3e9cb0fa23a0435145982ef704b11610e95d922ae2f2d7bcd1e",
-   "world": "256bb4341e38c9e4ed5bf33e999fdfbde6f04f00873fb9492fe6cbedb099ddad",
+   "output": "a465f1dcdd7c4c70a39ee918da8b68745e6bd3b257dcbc823617b0b709364c2c",
+   "world": "833ced9e1c7287546fe477d9d4e9b6b3abd5ec853ff1ec558ec56b6faa3e57b2",
    "prompts": [
     [
      "plan",
-     "ec2a65bc4f675c6fc68d69d6a368ded439a4c4a9f755ea56bc2bd7589ea71a11"
+     "d284a79c82887125263bc9704d3281bfdaaac530b1daa92c55001f19d73422d9"
     ],
     [
      "narrator",
-     "547614cc29c52e5cbca8131786e4007c05e46b94b6e9886ec1019a23abb77f85"
+     "f425f864d77514a4c03389e430d97525b8126a4fa2305aa37f4f24bc37371b27"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "aj-235#20": {
-   "output": "48bf2bd9f2a84b8b6fbee958f153ccbce16a1d5396902b80b19db31c13f36aae",
-   "world": "7984ea6653522892bcb2a3f395e199728f3d1be4fba66c2f0ce2da88e36af822",
+   "output": "43eab1d445e992f5a6286884556eb6ea439e559b760c30c62a6f8281c3640b43",
+   "world": "ed6ad7fde69c2229b69f6efe21e8eceadc74c39e45b4c2b568dd324d2f36157f",
    "prompts": [
     [
      "extract",
-     "fcd2425629308e815a5da5a775031a82984a68444fd92bbbf050943e23638f4e"
+     "b451ad0120cd6dea27bc7d2055f1d3e287d2c69bffb872c9084538b780d60e27"
+    ],
+    [
+     "extract_emergency",
+     "898249af6b12de112e4696717a75764da0810b62aeb8c7561aca076151e104da"
     ]
    ],
-   "unused": 1,
-   "unexpected": []
+   "unused": 0,
+   "unexpected": [],
+   "adapted": 2
   },
   "aj-235#21": {
-   "output": "e6e560be2db349ed551e82c6e33a5a965c146ec8a34c2aec27606292375ffaf4",
-   "world": "bebc690634eba2e69aea05c7d1ff4304ca07176513ee785ea6ec5545c1101b54",
+   "output": "df972c100e243d4a349fef261d2bf7099dcf50eec1b4403897040cefa0b9ab83",
+   "world": "14c38dd7289d13b93c5aefff9af5192413a8d6d4698b1e7da40f1c8a57be1565",
    "prompts": [
     [
      "plan",
-     "a456c3902909c4e9726f95fcdd07dadc21c52889ceb3b2a548a71c88c35b79f0"
+     "1c14c5d6b8cbc10fa7ee23438445c9970b5795538ccd2f4b30e255a48dbb01f3"
     ],
     [
      "narrator",
-     "eb1ce478f18bca63622093d3df9575d80b104cfff369afc4d426d74087419e9f"
+     "81549d6da44222f177b0ed2fd3e791ac2d2dc1ef096b7e77f9e0c9aa9a4a127a"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "aj-235#22": {
-   "output": "9a9f6c3c04c6d08adf47083e1a341c83164e59e404a1a49c0968c92ea13c2610",
-   "world": "367859b14894de3abbde91b02f26bd634ef5cb0611633516f50b33a973cfccd1",
+   "output": "827b501b8b9205057c0d0eabad9676d8ff5d114f1f7fba5bf023fafa4dedea94",
+   "world": "7f4ca9ce6896519335770cdb994fada81ef887dc45bbb02778c257da8e56f043",
    "prompts": [
     [
      "extract",
-     "6bbcb608b12b20d763ad4d972e208124237d23e1646388d626b4b151b8096a33"
+     "1160af90df0bbd350af59f0a510186fe1203e37d52120f272c975c9d7e8ee834"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ak-235#70": {
-   "output": "6cc889014eb68e1be2ed7f4e8587c3e595afde37721cc74fba51118ea279e8cb",
-   "world": "cf5cf2569dcb1b4fe408eb4c18397227c0f9a630eb02a15a2029326f11ed978e",
+   "output": "52aeecf418a3d21655e6e56faa74b6c9d765c3aea3f69539f13c0a643b3b7667",
+   "world": "4531c28168438c356b626fa665ebce928025c8c8e3d821d234982e66d9fa1b08",
    "prompts": [
     [
      "plan",
-     "0e766d0aa3d383b6a867e0c9999518de3e1779fb9499e6637062b58da3dab08e"
+     "004f3bfc6ed47c86dbda84d08ef0256f4f6627079d87e334fc7c4d1e5c8b82f0"
     ],
     [
      "narrator",
-     "275b7ae8ba2a299e26eb6bc37000d27ebced2a634726447749f9a09185f81daa"
+     "3bda891fef379dc9d2c5fddb315ead944446e7d2ddd4ce60a96b43ea9fb97beb"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "ak-235#71": {
-   "output": "db1fbc81419b951edb44e332af8e0e28bbc845dc4edc987c5b686df8544bbc4e",
-   "world": "d75b139c92572b44cb3beef51944ed5741eea1550275a273b53736855f2e5385",
+   "output": "262aeaf3fab5f0944dea7608e5294a6300317dc0b64d811cd01ceaa16ff9b904",
+   "world": "7e16c7c07bfbf39bf6fd2fc720026891ae02552257bf96f042bc80b8687e775a",
    "prompts": [
     [
      "extract",
-     "1437bdeb07735c30ce2bc39b34c6745cb0b0fe6e5d3f898440981c534f820ce1"
+     "fa2dc9f8f0ff34dc39d08f0eb05e2193673ea7a5df4741881d2d694c7a86e11a"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ak-235#72": {
-   "output": "220620e9b00a5babf35af4a48176bf4155375e84fdb7f671071b1c350db4e2da",
-   "world": "b33d2f41c717d4907d3d6d4074377a68919994159b1112b3284a54113d766b49",
+   "output": "0dc9dc37123d478d48162f5b1dac968a8d16e59e02af790cdfb52f626e44bbd8",
+   "world": "90cdae79fc7eff1dc1434363a31fe0b7dc547dbb1593f184315730fa63e3f0bb",
    "prompts": [
     [
      "plan",
-     "00550fa33e2b01844422aeeb78ed3985da967653b46acc7249c4675cf2d5fdfa"
+     "aa08faa3382eddb3b5091b822ab9b786ae6028601bba7155f3ce6b4d2ebfb67c"
     ],
     [
      "narrator",
-     "92b0cbe42308bbccecbbbf95e3ab24ee0f605c1a39dca05883bf1e5108b7eac3"
+     "eb8fd4cbd80000f98e88fb5583342b07265e2ea1103f88b2fd23550ef1ce41c8"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "ak-235#73": {
-   "output": "e4c49709923a643f9ce6a3eb06b5f159ae87f7f9e01a6591c5bb5110a205cb66",
-   "world": "8288b37428c00421324932b0e596bdd5c58f1a61217ad682d3030055ca06b57a",
+   "output": "85a42d273f03795736c9ca9e86e620472f426ba307bdff1e134ebf5b5fba46ba",
+   "world": "e22b16ca90fd797f1fd2b577e149b901814cbcbc4a0403d620a617fb49b02304",
    "prompts": [
     [
      "extract",
-     "242848a16cd0c87a203e2165c65cd05835c69def8dc347a1a998697787ca6595"
+     "1214c8f8c740520c556c6f79818f25bfb358f8815ad657a6c8906767897ca7e7"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ak-235#74": {
-   "output": "5af315d7dc0a13b7b79270b048b68e6ef58b1b3b2902c2788217f3d14dfcd16d",
-   "world": "8d458cc5546649af07d74cf3709e7bbe514b77b01b6085943b282127dde449f0",
+   "output": "eba721b9f1f5ff3de120f5f624b7c5e0df44c60ce6923d0a94cc02d08b672ed2",
+   "world": "1de004301cea84e3d19f6c01896d4612a5cc36c57af1acafac7a9370bcd9fab9",
    "prompts": [
     [
      "plan",
-     "360e38fe0a11eb7377d62f244aa475addc5fe17c8697cd8d843e758a1381309c"
+     "7a8ff1c1879fd0ffd8dc7b45e4c68595e4792dac28ae6908eebc320bed6d1e7a"
     ],
     [
      "narrator",
-     "323cd8a6ac3887c0725e45da60a3ef727247f13aa3496801a5c59c7bedd1a4fd"
+     "d8564671255301740226568c8a2a389e2769b7b9a15aefc84b78d638beaa4d59"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "ak-235#75": {
-   "output": "2d7b0adb51557ad7fa0ccaf93b5655c9a41d495e52178ddbcbc3c63459f974b0",
-   "world": "1eb670a5ea00d5bf446e9c242c7fb73e92c38c1c60fd5c55a15b182be3643322",
+   "output": "89b3a5f10093e712dbf1a9ea22d571701b79488ad987ff9be7bc3075488ea96c",
+   "world": "d2752e3988259e3bce1e587e690dd4f76257a7589862a04b39482064113aafa6",
    "prompts": [
     [
      "extract",
-     "a2a4fd6dcd17985bebbca00472cdcba5256c09ca84a727461038c6899923cd3e"
+     "0e648a22735790fb3eb909b339a12799789f4a64fb22723b622bdc1973642e2e"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "ak-235#76": {
    "output": "eaa5afcd555a5a31397419d9a7dd8c07f35f0bedf02f83a7ce9d5b2f085c7746",
-   "world": "e9aaa7cc5f6652a422dfcd130a9904df08efd5946517c6051124e9c9c01e08f0",
+   "world": "d94ddcccea40992cc2c308711eab565f31d4a9f64d3cf38c70949687f3f4bc49",
    "prompts": [
     [
      "plan",
-     "79dc506ee20794826abbf95189fe4717b323440064f26e727b4ac45b7cf23a44"
+     "17b1189b0a48dc09939b5f5d3c5448f9d9b0f6162b4154b85b48794c57d2a954"
     ],
     [
      "plan_repair",
-     "0e0264d26ab2485385d8bb670891812a27f9df4394440edd2c07e7828a5bf8ec"
+     "91b97ad151edd021e43891321d599e41f6af516e2e099f2bbb1552187320df9d"
     ]
    ],
    "unused": 0,
@@ -590,11 +597,11 @@
   },
   "ash-244#15": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "party_decision",
-     "5d78cda9e455925eb77e33ae58d910ffccba8fbf00099cafc155a8faab1a5dee"
+     "e8d107d7749acfa663619f48f1e634083b59f4a2026eddddee7a45d696115ccb"
     ]
    ],
    "unused": 0,
@@ -602,174 +609,179 @@
   },
   "ash-244#17": {
    "output": "e2d7690e82cbbf9886b874c2e18948fe863d209f8b6f3b6f03b9ce5dac68280a",
-   "world": "5d77618079b9173a643769830927e31633d367e6303f3bc4d28eb7d9164df012",
+   "world": "fef1ce9e0a663ca60787a4a15a297371906038c91c8e212e1a676dcf4fd46407",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#77": {
-   "output": "59495d9dbbc27e201d559ba1b4cacc670c5a3b948403c2531a76f26aa756db80",
-   "world": "df3937ade91b1d8efa1823ddb9460ea2cbba7fcc01c2edaa8abf8cba98d950d4",
+   "output": "4f67fc1bbf28c1e574856790b22d8b111ca0a3d63bc711d9efc107c46f1f33ba",
+   "world": "78bb68db49d4764f5d0b9e7611c0c1811a1d30ecab871ceed01b1a56e3ffad20",
    "prompts": [
     [
      "plan",
-     "1657469a8277a042dc58dd5931c2a01ec514db68f0b6af17930e8d32cb040e5b"
+     "2b71b5dda42fb4dbf7bdfc88c1ee06a15c6c4c0d08dceeebe4a26423027dfe2d"
     ],
     [
      "narrator",
-     "91f938da7500f27765f018eee633370004e36c7034d18b34fc3a4139ef19780b"
+     "d9e4f9dee95bed178891627fee209dcc9f25111e7a9171dfd75ba57150235894"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#78": {
-   "output": "2d1d3a00813bcd1f5b54bbe8a52856bf3c4b2a37f744a1c80d59d31327016f9c",
-   "world": "eef0e623bea29b19ed5d280b6c980d64172585f3ecd7eaa290dd10ee5b5cdef5",
+   "output": "78d043843bf7b30674b8f6d93f856f27e79655756cc87f5a2d36b77bcb6c4aed",
+   "world": "06546ae931f4adee234c33d9f920eb9f9fe295cb9f191b9b0fdf8fa74c1243e0",
    "prompts": [
     [
      "extract",
-     "727b98b5312873ddd6ea167fa86ea60432b2e627699e057f0b33a6c9b7e1c40d"
+     "0bf3ab1402d1b2eea1cc36eb9bab2f4034f8a8779544ac52b0b8a75e06b6afe8"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "birch-247#79": {
-   "output": "79fe6bbfebbb5509b4a8c044de10fd37911399f5245a005fbbffdd21fd524334",
-   "world": "62fd431ac2174ad199501551281cca082b3abeb3c723e11f8405ae10a0df668d",
+   "output": "4514ea6d32e2a7a0705b2f172315a83fcf496317c418df28e1719fd8268bb56c",
+   "world": "20067e7acd93f9c2756203a619a5a53ea9861895a64db56e42cf1dfc66a9cc18",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#81": {
-   "output": "315b6a6284875a1f0400452bf1f3ddd67d7577a9df859be9ab0efe609603da31",
-   "world": "d7b3044892b471d5bb85f82a7e67c6b889e400fd888ae18997911688621d5c7c",
+   "output": "80801f3d8745b7d865bcb29bfc1e131e4b6437d6c954b9346c604edca4953061",
+   "world": "6d62cff895054ff24766808ea29a0140868b7de97b922ad8a14a108825acb158",
    "prompts": [
     [
      "plan",
-     "ecf78f59f7b77a6856d80fffc2875a679c681d749623160392eeac7fba36ceac"
+     "b32c859018ef6d61aec7cd6d90346512b207e2285099d67526b5f531eab0327d"
     ],
     [
      "narrator",
-     "1d35125f021868812ae476d63b1c9332638fef53a886c3073e8a15aac85751b0"
+     "e6131f49fb301b770f3a755eca582b5464fb98a18cccdb10ed67b24cb6a33430"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#82": {
-   "output": "66d1af2a7e9a8c195bee7fd51304929ce4ec8c20b4196a91b51a7fae4a51f80e",
-   "world": "0be252884bf8d4838548c748f2c4700711b87bff17afb6fec6216d6cbbd12c9b",
+   "output": "6b5671c0ca04b049fa3043118575dcea6bd455ef647a5e461649126881198176",
+   "world": "9734be7cae05db930870bb684087ffee8e822620871fbf472fd0972fb6dd522c",
    "prompts": [
     [
      "extract",
-     "dc03feac5d9fdbb0159ce7087f4e56ebf88f4d0743b3a46579239562b27d2604"
+     "ea97be7dd1e62f2ed2708539a8040544a0b2f403c8d4b367fe8fbf967d74ddcc"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "birch-247#83": {
-   "output": "481c68ca5baccd1a2adc54e0377e738ecccbd2be87f185647d8b90ba29f283f6",
-   "world": "df383767529dc1ffcd6e3f60baa4bb58fc8994783d480b7232a9a30ac648df81",
+   "output": "8f88476c974999b50932cfd528343b1255cef0b939e31d5fd4d61c95eafa4643",
+   "world": "1f8b8fb12fade923afd28fce59c32570251c7aa09f66cb0c540df02a52d10ee7",
    "prompts": [
     [
      "plan",
-     "258b1c376ec237ebd98480b07c0345bbbe5dd1bb1e26222bf046cb3f12b99467"
+     "c90eb495ebbfc07715c42106ba0c377aeb387316270412ae0e0c9f4b6dc8df2c"
     ],
     [
      "narrator",
-     "4c1f91005b1c3d78e583b86889e7aa9fccfc07d19ca23fb7d48f48e7364d389b"
+     "6839d2cc97a64907993a5299e327a476b9262e88fc9660970f5f124c90d16fbe"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#84": {
-   "output": "a673fe5c680d930700edbaa4abec60d125f5a73a15ac7026ccdc01f7e414e092",
-   "world": "7b21d280f71e681852bf0230b3fbad4760db33f0dcd13a37a76316f8bdd645e5",
+   "output": "aa4d1fc4d46d03d6187e6954ba982584452f5f23f80a376123197b0b524b8a8c",
+   "world": "ec8cf230a39b7e4b2445814409566f94d4c5dd702e3e3ae3988e93dfb2972b6f",
    "prompts": [
     [
      "extract",
-     "ca0bf71c4211a97d0572ef17f4606f313e8f3e26fe876ffd05d2cbfc709a05b0"
+     "056cc1fe42b0d9a2cd0dd59930ed28eb9581b57b20cbf47ac1e8c45a74b5de8f"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "birch-247#85": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "7b21d280f71e681852bf0230b3fbad4760db33f0dcd13a37a76316f8bdd645e5",
+   "world": "ec8cf230a39b7e4b2445814409566f94d4c5dd702e3e3ae3988e93dfb2972b6f",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#86": {
-   "output": "33daeaf570d5be458a5aec4e4720c6950f0737f719156b318cfafc693692e34c",
-   "world": "5dd8b9e8fb21b5f3abd9d8fb9ed9a96b99cbff0d8772e8eaf7d43f247dacd308",
+   "output": "d823afd447750be0406cd020a3cd6506238eabe9e3c598f4dae857514a92d212",
+   "world": "ea5ada7b7becce60ce345375ed793018ff382c8dace92eba7804388f49c822c8",
    "prompts": [
     [
      "extract",
-     "fdd249d43607077c0363e1b2c397685dad6bf5042ea051da5662b5236770c3bf"
+     "8f72fa0d2720eea08833f1d7ffb7ef34405695dd7ca64cfc0193285636eafbdd"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "birch-247#87": {
-   "output": "f894cee4e8642410460f59cc7fe84fd973dc632145bc09767c692a0f44cb99ea",
-   "world": "ad77ae6aa956b383ad822c8134303564fc12dc7c47827b204f150b0ea01aee3e",
+   "output": "f300458467ba1573db217496327b5c71d69d9a2e943436e28cc890c24891fb0a",
+   "world": "eb44f2a1b10bf67453caa5743c0b54650912f25afb80f8aad137941ac09ffac6",
    "prompts": [
     [
      "plan",
-     "ba6c2390b0a95c2054034557ffb7c023391e148d8aba8211bd823183e240161d"
+     "ba6c9251455b85527917d03a5a221531206ef7ceccd8669708e8263d21806008"
     ],
     [
      "narrator",
-     "ac52a61ceeb184ac11d91cedf76e8a24ae2a0ae103d63c7a087fbb9672b296f5"
+     "dc3413aa9c52e56aaf83cce213185b6dbe0c1e266df47453e8984fc9f9bf67a4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "birch-247#88": {
-   "output": "b7720865e0ac6389dcd87bf3235daf321520aafe4dbb5a8b11256ae35c6168f5",
-   "world": "c0bdeab2ab944c1a5860cc46b6ef7060363500abece901c80ec0f7b44b32e853",
+   "output": "ecd8b4f929e209cef5bb24a3a30e91b62b35e32f062693485e8e76e533feb3e1",
+   "world": "685dc9edc110a990883580cc7618e50d533b8f0d4c0e937669302188ae7e69c0",
    "prompts": [
     [
      "extract",
-     "3e0bdaf8dfe4c2905d12a0f358fc24b0efea70e2e4645f2d9cab20d39027d8f4"
+     "e86b8d08d1f0154ca5c349d3a19cb5c6b7d1c719842c5fc0483d5425943d37d3"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "cypress-250#55": {
    "output": "5650209213588bb47195177b4527fa6d4c88d725aa26f389499557a2147ee134",
-   "world": "bd6d5bbd66fee3030114c7e9fea0cd1557c1973ec23c9f178c12f7b453d363a2",
+   "world": "5986a9265ce191c38ccb32415024c1c472bea4dd218e0d60830d0ed5465df2da",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#57": {
-   "output": "3d3d9a0fbebb244b0ecbf11df088df6bbe73d38aa4c25e759cb1245349fd6d47",
-   "world": "5c8655ed750ce982235909ab3a99e2494dd3b48f2c55249b37c809c166354177",
+   "output": "5549c65d0557d380fc2f58c0c44342525731a571edf13e2d5a3b55492f489bde",
+   "world": "b7530bcc81dd0827d9335a865c04d93c70e278825c9607fbd890e1e2ad79ec73",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#59": {
-   "output": "669877ec2e8b49fb7d41195b023c3845e3f3ed167ebd2aca44a25a4826044390",
-   "world": "759a2d8e9ff4a1521ce110caf9c8a5ba49f197166be0169e714184a684a9b344",
+   "output": "81b1929e60d73190486ad7abe39200007daa98a320d4ba5ee574f7e46da62250",
+   "world": "dab7b2caa4acf224b03d83b62b824447a3eff039be3abdb2aea1497bee696b5b",
    "prompts": [
     [
      "plan",
-     "896ac375bc5af0d8799d65faf403e766712f5ef0f08627cecbda730c6739a280"
+     "144bba742eaba57308a4108afae6b95df72d093fe8eccec313964d3717ed7979"
     ],
     [
      "narrator",
-     "a01dd63ed15c7a24b43d9db37da24b2294838eebbef59240e26f03f6b085d36b"
+     "9bbfbbbfe2d90f90361d83ab83c404e5a722df7856250afa29e31f0b5c7edb40"
     ]
    ],
    "unused": 0,
@@ -777,238 +789,247 @@
   },
   "cypress-250#60": {
    "output": "f56888bcaf95a1f42a43c0be5c206eb90ee52062e574e8d649c2f217bc76d091",
-   "world": "b27590086413b10749bbd06e2b56733894924c34ec91cd169ca4fea17fad71a8",
+   "world": "754930f232acb982f7e28695852acc19c07b1369351cf6f0e9ee32278021de22",
    "prompts": [
     [
      "extract",
-     "e5f91ee8ff4a713cadd31acffb1379c67ef790022dd73429cf9aefe88bb8bc69"
+     "c63323c41723d209c77d81a387e77c30b8b5791791ff97f1b28b2b900250349f"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "cypress-250#61": {
-   "output": "cf41a7edc78da9c217ba9e7be9778dcc171bd14067af7a02f6842e404e24fead",
-   "world": "74cccdd85e15bf735af4c5f056aeb175fe97a759ba921afa44ae9d64a48ff879",
+   "output": "e329ce8f470ad77f97ce96c0d3567c6f7e596d55d389727bc1a11cdd1b529ea8",
+   "world": "28d6f80da13af1ee1a4751d0acdbb8a9cd3382aecf9fc4c31fa8f847ab9b2ed4",
    "prompts": [
     [
      "plan",
-     "e4bae477f45133477d94f4fb7576f15cdfb6730c04c0e6057b48607758e09c47"
+     "53059a3e4cb310ffac15f081f9744ab47f2a169ab107b464e575eea1127f43b9"
     ],
     [
      "narrator",
-     "1975677aa4269dcc27b73230123618aac4e1a6976bc75faf606f4f268d002772"
+     "fd296ffc34b2d7d6e3d39f20a3a6649bf9b83d21f28c42d0233bb624ed850af6"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#62": {
-   "output": "ce6670fd31ba4931b73128cdc148cb3f9689f27aab50889e30df145199ea3376",
-   "world": "eba30067ac08bee381c03508c24809c4d0e0cbda457f87b01808b37eb9a79a28",
+   "output": "7cb49dc06ad27070a720b333643fd4703b79cc106dafa8b734f46c58ca8aa3ea",
+   "world": "f2656345ac7d7602d3df6c99587201c13ef839c50a7b8bc3402cc75539a20037",
    "prompts": [
     [
      "extract",
-     "1f268321054fdb23aba0f97f8404f8332aa6d0528459444448be85703502eb5c"
+     "e5deea4efab3c478586147ceea693b3569932d0cf0cd258fdc881b05eebf972c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "cypress-250#63": {
    "output": "1f1c1b7e36ba949a6b41ee90e49df98ba6481eb8b80dfb0e6f8e8a68883bde49",
-   "world": "3dcc643a686bb853f02cba107562275840f1c4b2b84dd26fe22663d205c77d6a",
+   "world": "478c3f629109658fbfab46306f9f5a8e878adc8c4ca1432ece058e2c1bd8de4b",
    "prompts": [
     [
      "plan",
-     "05df0ad6b7d8816175d093daf4b0c9b499a4439b60a2f5ec1ea0003fd0ccb850"
+     "63e676e902864444ce3d63b05b46ffbef4ac66f22dc13e5d23ace1dbe6978c91"
     ],
     [
      "narrator",
-     "6d356bbbb46032e0d1f7d28c92e0cbbb9cb6c81fa64277f47066456819e34f45"
+     "6b4192aa9fdbcbd3017e08512eac7a0b4f5a559cc6116387a615d446567597c0"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#64": {
-   "output": "cc4b800cb03d4a807af118bd5894684e22966a5a335f911268adf8ad3b031631",
-   "world": "a2feeab89343acd4eb053fb187e4f981fdbc454cb8b90184e0a30d996d4e4d42",
+   "output": "b8c510c853fc3401e890d750eafbaa4c1ac8104ef1ae93a01291b66845145265",
+   "world": "83a37a1f635f130dfe1ca21a97346e0afb40a02a1eab5b894b9cb93a2c7e20fd",
    "prompts": [
     [
      "extract",
-     "d5cfd44c0881a53895f4f2c14ba7eef1dd2aa772c1c2b39e78172395447818b5"
+     "6b3c95bcedfab6e2d0e0ba8ca33c0f60fc708c61cdee17e316a5cd7a0eed8cbf"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "cypress-250#65": {
-   "output": "1c54706e18283e5ce76b32051c1048d843a2920ba80b7cba6d00e1050001d637",
-   "world": "4e97cd4f07e8b2a3246bef5602ac2f51916d1ec42672480cf24ce7e3fd4ff42c",
+   "output": "548b4c43b4d105ec44487b9a265e2f58a033a3c0cb04c2fe30900a95e50ec927",
+   "world": "109d3e1d8405c324f5354e29188d3936c9ded2dc06f8278f1a7a1d866772366a",
    "prompts": [
     [
      "plan",
-     "e4d0b3162ec16a6a94e27d7f702469f6f522e614906898471070e0f4228098d2"
+     "919a8336e0cd27065add8c6aee8ddab4cbf02e7a3d1f5033d005a75af4ee414f"
     ],
     [
      "narrator",
-     "5e345c89e68b27573b8951387fdf1dbdc409610a7b646dd9b45b0146fabf80fd"
+     "7056874b5fa8c2d6ee4f37f2da4c6128ed5d0b501498c0de33cb3302ee8039ff"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#66": {
-   "output": "953545f1059bf25fa6590fec2b09f6302eeac0b2997af4745fd42d5f0b5213d2",
-   "world": "a2453b9e88eb223e91c379700f9e9ccbf3d6caee8551df614290b1a49b27b997",
+   "output": "359c16f827201949dded98c16bddf090c36458f85b924bcd72a5e441b331dc0a",
+   "world": "153ba12d2506a403f5c24835bfe22cf10c3e6fa3d497169ebb2f361fde2efc80",
    "prompts": [
     [
      "extract",
-     "70d783ddfee075a5b461e824b5999060fb9920dd9ecf34da48662779b0841d5d"
+     "e8273de8437516707f7c86c070992de2a375c022d51e6148233eadf79bc41d61"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "cypress-250#67": {
-   "output": "f035862d28900221f5ccae960421e9973da045dbc926b9d208b69996e49b4437",
-   "world": "1d0ef876ab3aabc40a93e30dbd021c4b5cc526dc57dffbe110af565aa2c6d257",
+   "output": "d37e19e3fe4a870e28f209d587874861b35f9ba49784c98904a701dd7a961415",
+   "world": "6a604dc106927a8a729bbbd78d8f94274b00c33305a9acafcee8bec583840f74",
    "prompts": [
     [
      "plan",
-     "d9e3c082f57e78fb5e70a56bb81e0468c3e18201ff6ae5a15992d44fe99dc512"
+     "82354126431095a46ac3268a995713fe004920e2fb97021125fe362eaa8bd9d0"
     ],
     [
      "narrator",
-     "c3b693ec8d70ef620215be0c67e57dfb64a11369b30437d3d1079d4d511c6bb3"
+     "667d6a8e76756d33f934f85ed81b217fa0d2f55379a4690b89b0ca4044767c38"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#68": {
-   "output": "2b9eb6270724188cd751db2d66c3691d4ca64a6e883168625241ee5ee28b7b11",
-   "world": "727ffb48b342bc905e646febb06fd86c484edf3d2b30db7411a68e8151b1531c",
+   "output": "4a1bdd2008405a5a1e3915c538020b4e13bf7fcda4b8f036cf9af4fa6b7dc721",
+   "world": "b0e8d4076366247153669d4be58ae6cb520c6e4bc428ec899c0a134cd128e5f6",
    "prompts": [
     [
      "extract",
-     "37961f44ca16c2d6f95e4f9a5f31eb751d474962381c2e80c80db8be43d10fd1"
+     "915fc3bd53bddaa5ddab97d7a57c8dcc07f9b84e401691c142870f80c40d8d68"
+    ],
+    [
+     "extract_emergency",
+     "305ff6898f6669840378add3c6b006ed58d37c7f7ad2de1b9207894f8c2ee503"
     ]
    ],
-   "unused": 1,
-   "unexpected": []
+   "unused": 0,
+   "unexpected": [],
+   "adapted": 2
   },
   "cypress-250#69": {
-   "output": "5cc183821414af81e9a10dbd4068a245053db9d6ea1b7b11ea9121c74c5876e4",
-   "world": "25ed807f659211065f5931a74868456a5d819b494ad205f56c7e814156245db1",
+   "output": "2bc8d5c7ae4acedcd65a9a6c1b9165101b4c35d97bd3406bf55942bf16bbe9e8",
+   "world": "dc18f0c0dd593acfd0d2191505c364b61a1098999f8eeb03d9aa602dbf2505e1",
    "prompts": [
     [
      "plan",
-     "e3dae7aefe221d933a0bc26f5d07a6a33af302fd393768dd73a3daca4569cf41"
+     "d1309ed00225468071750941e48eb0aca4de468a64e5e1582f5c13da9ab52df3"
     ],
     [
      "narrator",
-     "bf651699eebb48abea8de833899ffe3da1db6de60a8bb3b09106023e6ac9de1f"
+     "0d512f9c2ef14dc5808c3e07ff4df7dc2f99b315dee0995a8002a3db5c1c8c1f"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "cypress-250#70": {
-   "output": "7ff01b49ee7d33c833acd5e1fe0dbaaa62e54d7749f1f7897befb2071744bd95",
-   "world": "339814ff69a46d6e99c67561a04e6d77cb1c2b1dee5efaec7d5fb76fc562a572",
+   "output": "3f6579fabceccd19ef2fb6d05d144fe7f99796d0b500f9211dd78044acfa1009",
+   "world": "7af7305902a5118772ddfc4e9468bd876d59969450f55e70e72f5e402a97d278",
    "prompts": [
     [
      "extract",
-     "387f52d489f9a65427f851004c1a17cc1cef7f33bd8971abdfbe4cb31d60fc07"
+     "1521b6dee737cebbffbe6c05b7f3d4339be19a5cf222514c749b770e288b2602"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "elm-250#81": {
-   "output": "15f222e766b742039150242f8bb33def0fc18d61133915b26629c3232d175771",
-   "world": "2d9b099a457c91d9c092a7f52fc85c42104512319f1786e82c01509f1ed10cfd",
+   "output": "d0c88b22ba7006bd35f5dc0cc343bf415654d845b9a86b6c18ca1e92e232d1f7",
+   "world": "d2b56d0c90d1fbf988898322975804a3bb723862560ab0ce0671c7db0242ce80",
    "prompts": [
     [
      "narrator",
-     "e030e0e5c1ae5c1b199cf4b550d9b5ed02c9d4e8a1d68cc2d7a32a07de3b14d6"
+     "e1556b90b01e66a94f9a2fd799207641b5a01533756eb779a27645879090c9e9"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "elm-250#82": {
-   "output": "081a26d725a4d8219ce867775b348370b930600006852bf4576c641142f241d9",
-   "world": "01232a4aef0a6acd2d1a1fb97af493db67c7fd8de9cdae2b4d7d098e32545968",
+   "output": "725244be8a9944340ace17ada164b4aee96f64a58f88c2aefee3ab4953d3170d",
+   "world": "b0254e6354ce2a1f1e0825adf1375421ca025d5aff1dcdf3d413368d7ca103c0",
    "prompts": [
     [
      "extract",
-     "063e5d4ecc6440bda88b6e0d79be3f083b7a0f137d7966f535a86816b6c1e28f"
+     "703169e77fc8a34994f6307b7e96e4862b695ae6eede32ce509ffc4741c746f1"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "elm-250#83": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "2438209d9a2e0fdfc5f90bb2121dce30dbf3fbbd7b5fb9afd9d535a362e2dad4",
+   "world": "c1e28d3eef00806ca061d04c17d93e9b87ac13fcc1f9aa705edc3e3805dad322",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "elm-250#84": {
-   "output": "74a1ec10098e52e58a1be44911c091aa13605c7d479d32650861980cc9f03d4d",
-   "world": "08c1263e742d86055a743005429f41e86f63add12ad58df909f9b2a1a828893c",
+   "output": "43e880c0381bd2a9db0735075762f98b19b7a6edc89986936267d768bc484936",
+   "world": "f7e996699b4ec4fbb8b6ceac8aa118d78cff9c2ebe5efd7993a21f89772ae68c",
    "prompts": [
     [
      "extract",
-     "dff4dc2846c4709b2cdcde78d2289a99ce388176b427c839937c876aaf31d9c7"
+     "9f6cb7f5f675db37bbb13e21813369321673851b86e81f0ee9790ede8f3f7574"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "elm-250#85": {
-   "output": "c3ba0ca69e157c886d5a3c965e3931a68dfd23843ef6e7aa02c7874cd4581c7e",
-   "world": "cd978df4097a11e8294d247d0a6dec6414e97e39051c136d321d1c7c21b48e85",
+   "output": "9487d726d156fd7fac50e0f896e193432264bba48bc688aca86fcc59d75cdb77",
+   "world": "ac1a40b649137adbc69df270d94c72c255dbea484043f509d70bd6b5cdbdfe8f",
    "prompts": [
     [
      "narrator",
-     "f5625b33914741c95a77348013fb37810be3d1d3062f2028623d3cc0b266ffd2"
+     "31e82d838d220aef80225281c27ef6f74e94b8829c0ae3a748602a1b57f9c4ea"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "elm-250#86": {
-   "output": "fae62db5586f3b3e31df5f3b7d8b217b0b760c7107cf8566a5a4362e24a7ee97",
-   "world": "bd433c85576efa8d0704fadc7029084e305a6ab4bfbb5ced4f28917a235e0c6f",
+   "output": "85a26d8e9abc480f8f69dcb4fade7814836ee12121c8f8a294675336a0285985",
+   "world": "d61ac5d5e393f0cd99084c16b6159a4b028ff8f83d463485155d486d3bd70e04",
    "prompts": [
     [
      "extract",
-     "3a8b47b0e031b45b9e40c1b861da690cad3c92e9619b1e500e30c88b5dcc2674"
-    ],
-    [
-     "extract_repair",
-     "7cd51887445f665c0fab3e53d9bb0a4db5b5b62953b4fbed884bab69a77746be"
+     "26b018e15c89d78030b16902f6a572e408487aa3d0d3d409cd673388f0c6a2bd"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "ember-241#15": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "plan",
-     "604a9409f17ed4bd1e4bc5ec6c114e372125a29ffb7504df1e8743d85c9c7571"
+     "dd1e614eaf1592bff0c7cf0fb36eaf3843e09c8ad55ea45e3f0cd1687a17e44c"
     ],
     [
      "party_decision",
-     "5f7e20c892b0a432c95a6e32527832ef9058e59247009a278f71f4e1e71fa51a"
+     "f7f4c53c065f160a659ba3c0ee3fcfe1f5b3a39e213b7a1c782b60e7a91e7594"
     ]
    ],
    "unused": 0,
@@ -1018,27 +1039,27 @@
   },
   "ember-241#17": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "party_decision",
-     "d9c79f6a975cb5733b80ce5a903b005a335687c77ef2563ac9fa50d716fa5a8f"
+     "8d32a73d01d10cbae47b11429a8e513f9141e755b3b9b4082cd7023bf96275ef"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "fern-250#23": {
-   "output": "521fca9e870250b6a4c226b58a3c82309b9af53a63a339d4ae713d63dcd2168b",
-   "world": "3de74867d2e163ff15875ac5ae9172cc27087131fe3472ce87b8b71297a405f3",
+   "output": "a97507eb7c994c459f599a44b86e5bf60ba9282130b32a91ce23254bd8e1ee53",
+   "world": "884e92f9aa94585a2d45406e0b4eb921c0d7db722a10075129de65b626616923",
    "prompts": [
     [
      "plan",
-     "cb9ef9c12d7cdc5b61b2871877381f06c24d6b127d4a68711bc89b3224cf67a9"
+     "beba4158911c0a06ecfb6f654b6065df1ee97a0dd8f57b8b3b1f93d2e296af35"
     ],
     [
      "narrator",
-     "0a1d7950c7ab0441fad7185cbd9d79f2010c5d3db7387ef7593969b78c2b38bf"
+     "88ebf6226dfd5521a3b330e88ca56d470635c9201323a8cf6dae0742e384285f"
     ]
    ],
    "unused": 0,
@@ -1046,59 +1067,57 @@
   },
   "fern-250#24": {
    "output": "357657aeebf45f896665f650e524c59e7e9f3907f3b4dfbae7fe50d862f96166",
-   "world": "ad179032b77406028fed316836f451b6f6c0e549e0b8089e6a34b6fb8c618d70",
+   "world": "1a46322ef991b49c56ecf9bae33a9f6f2e3994d5eaf6764bb23c1eaef58d0d1b",
    "prompts": [
     [
      "extract",
-     "072b1dc82d9f711d8a3938ac0af31c14577b495eff77c9ee6bde0be1f0ea3b83"
+     "3ab09b5591ee7ddd09e8bc554b98aa0f3224633dded7ee4178a757cc4864b48b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "flint-243#43": {
-   "output": "142a4d0d2ff1908c94f756f5d1b89548c52a6f11c9c904b5587662f6f2d7d6f5",
-   "world": "8cc91f668212e4c143311be7802e082b2f96567ba220a2fe423a8598f2ab7698",
+   "output": "dbf3948dcf84d0cef9a34389091b321656db6ab6f9501b9d22a7099f1c06c059",
+   "world": "d3976861cd22bb1bcdec7e0e0dd10aebc71d2887f5364328eb17f8f13889ac2c",
    "prompts": [
     [
      "plan",
-     "66b672b72f46ed8fe26ce7e7bf91457cc2349c2b6e42851c294419cbfdeb4e05"
+     "49299ef585a8ca26830a4889823d5725fff80d07e1e4191914bcbc699e0ee8eb"
     ],
     [
      "narrator",
-     "5a1146b2b8b41dbb40960ccc25c12eb1fb3ddba4a15e551e9abdf92cbdc53b5e"
+     "ad9df225da393d5f1e3018eaba617e29a8bf3c9704e2f2a6e62209c5c3f7cd88"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "flint-243#44": {
-   "output": "ec7b202e8e93c1ddffb3318f4a866143ff233873f142b92104d70df35a39d9c6",
-   "world": "0da89c26e793099ca36e77d4ab1cbdb62f0083438413358905a3da99ce5b7fc1",
+   "output": "6757fa7b8f04e3ef5fec2c3360aaf6a153f61710d2b735ea73b94e508794051d",
+   "world": "c955bd7b13273c32c237b9478552b30412c3924eb7aba8ea0736902b5ed0a529",
    "prompts": [
     [
      "extract",
-     "6855c785ac4ad2c78afb2cfeb5e949a5d72ee23ffccfe4fe0a996b12b2a433de"
-    ],
-    [
-     "extract_repair",
-     "feb36bb79de92a8f73d75e8a3d060a1c04fd15a0db3c3e3b4e9756410984c07d"
+     "f08ac345c7194cdb5bd38c7877a8e429aa8c1a8702102d7a5112c341963a54fe"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "flint-243#45": {
-   "output": "baf28c54c3ceffebef6c2af97117f93ce09f7c8d36ebed4fde21462a09520b45",
-   "world": "93819c5bac4cb5b6a8c62a48cd53fbc349100113b258e7e11683a49f820092a0",
+   "output": "4e2e1a7e1334638a34ee80e7e65a9d7b9f918eb0529dd6779372e67d29fa42eb",
+   "world": "517e21e22b451462f678918e8480518081182c0b159ac6b00119a269fcff3df3",
    "prompts": [
     [
      "plan",
-     "2d9faf1ab4bf1a2c6691d0934ad9e9c5238faccef823837b4a51f290eda0de72"
+     "1219ef88c2290ac12bac986260f5d38a3d3256d1c1b837cedd66399c2b41d0b9"
     ],
     [
      "narrator",
-     "28b11f92887b1b703ad6e7d543e161c457d71274114434d957ed4e3d515353ad"
+     "c7306977a589568a34926cd78712dded46625c35aeaf673dbcb1aed29a8ac09a"
     ]
    ],
    "unused": 0,
@@ -1106,313 +1125,319 @@
   },
   "flint-243#46": {
    "output": "1c675cd73cd381969cb69893d15662ae24b345092cda7cb1635742fc0332f02a",
-   "world": "154c69d9d78b5b7d4a60701dd25155ea84c465b77bdf27feeaa4406cbd3d72a7",
+   "world": "63db6a4725280b8e0c1d5d06fdd193279f80e4ae797d97a0f0a4f364e41a9053",
    "prompts": [
     [
      "extract",
-     "ea2141f8571f41565cae46b14ce84930bb80d3e07da3f409c4be0c0f3cee8c0e"
+     "bca02cf1ba4227f3f966be6601c1508c407408e5f25fb23e9f0a76a6a6360111"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hazel-248#15": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "plan",
-     "e0fa36ab2e000b0f46d356015ac1af75d672dde43d64eea7cbdaed89024604b2"
+     "5848e13d71fb1c4f22e839e4d448e34cf32fc2850a9bb7dbd6328eda969acaa5"
     ],
     [
      "plan_repair",
-     "730f28c4671c3c8efeb0421d505c59e318ab26ab8613e4cfeeb428f6a48c31aa"
+     "e1a36aa98ed6ed4197c252d0ab4be3d0b05f310ad1574c2c4c2b08db9a9fad92"
     ],
     [
      "party_decision",
-     "d970b209080f6a8811c90ae9c2e948d32a77d6f3e78b96c8a0af7a98025bb415"
+     "b5ec36b7eca1713268bb985a1fa50762366d73111e01d5dc825fee107ec344b0"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hazel-248#16": {
-   "output": "9e450308316bbac4a3681e420388ffa16a927cb2e45c56c5b1c61bcfcee3b60c",
-   "world": "4c4294dcdb60e322454267fc1a6a056e6e3e5982f1a6a70b21361cca6c1f0cae",
+   "output": "6215908b6165691bd8f046f7154b186833ac03d18a4da05136855542e03e8159",
+   "world": "2c0e1f50d429d9e700a2d26c8717999a8574a18dc8baff7377901213a147cfe0",
    "prompts": [
     [
      "extract",
-     "783e3cc09e9f5b53de253335faa30aa8c7bff31fafd8c3a489de30e4420e4715"
+     "d662d624d964b405cee7466fcecc8c0d7fd777f2e52c00841e16233a140b8d53"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hazel-248#17": {
-   "output": "f1e53b6c8517abe10c38dc95a2c87281f4c3101d8c491df2602dd4ea8b7ab450",
-   "world": "6eaa4758f82a0f6a72c4b4fdf0c4f827ed88214a4e8bd0e1fc5f18d7f07a2f39",
+   "output": "2f22fc71a7d13a256e0f93cc84820d77068580fcce8c4255b05b0ac42229aac7",
+   "world": "691db8869283d7c5dae4208fe2ea203da51b43492e6d6bab6504f8e102f7c9ce",
    "prompts": [
     [
      "plan",
-     "e92e1aa0a136af603ca97a25540af1971496a1fbb831fd662079ae10a45fa47f"
+     "2432aff017d84af9353990f81a1be058d258aa565c726fd8349dc94c837ab48e"
     ],
     [
      "narrator",
-     "ad1fd3dccaf8d00306fa8003942bc968744f046247e864ad6eee16ad3481f9fe"
+     "6a5531d4936ce8d87be2174fd500938cf3f69774a187cf2bb74a8de4f884f271"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hazel-248#18": {
-   "output": "386e33a05e7ce5abe181dfb13c20b29c63fd33cc4413dc764328bf2c2937d1da",
-   "world": "0bb143f8848fc926f88fdf1d725f20ac2cd984f34120a2f228082c02b2b94d27",
+   "output": "4428f2e3a3833e1d5a79cce3dd2f47bda9baf7766f8e9212d68d36dfe3b644a2",
+   "world": "6a4d156f18b2b1ce47ec6e7091c8e3929cfc1ae13ba17f5118cf693501b9b948",
    "prompts": [
     [
      "extract",
-     "af327cd5c73a3c0fadb9eeda8bd210e93717106efbcc00047029288f7b69be88"
+     "945061c341ee07da893b1892c31a4ebf597aa9710a2bbf131011973187a2105f"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hazel-248#19": {
-   "output": "21779524d8997f51a223c36a1a777872890b5958d828a46a163935c5a729adb2",
-   "world": "dc74fae54228ca5fbd78db779280eefcb18920a07ee0bb58caddf9bfd674f1c7",
+   "output": "6c2d56ef1b2473945861ee0de73cb8b8e1e98f2ac63d7b50fa4da61e86c58a3f",
+   "world": "a7d3463fbe474bb5f4265593ada53adca1365f5989de0354a830257d488ca02a",
    "prompts": [
     [
      "plan",
-     "7ffb13236b0258f0c0d7ada49d7823551957268f3f7ce8be5428cfd34bd22c33"
+     "67fc195f6b0a6ecd2d76ae3b2eda60efcf651bc909967738f2933dd858bb4136"
     ],
     [
      "narrator",
-     "99c798b09b8f3e53238edd58d1d153cf9de83d644d4f280a22d05d802fbd395c"
+     "102b6f9417d603967dedb6fd2160dd3be21535c84ce3b344530e25278e4f65e9"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hazel-248#20": {
-   "output": "7a52280b4ffa2af2827bcdc8256d0c50bc057c17c482f5b3758495e9bc21096e",
-   "world": "107cc0eb4391418041011488fec82459d9999439b75753eb0d809e78b7e6869e",
+   "output": "a34ec69cd97fa2130b898575fae38a95632b4d0693e8839d19414a9fd16788e0",
+   "world": "c3fc46de1438dfdc7eb385fed291e5a24c181dc50a4871e81ff38e1c442eab50",
    "prompts": [
     [
      "extract",
-     "f9ca91132cba5ed139c2b363a270165579282e022b697257ffc123347ddf872d"
+     "97788899cc8d60600f61f6734a6541b3624f2ea9d17da848c85a4a2b48cf4490"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hazel-248#21": {
-   "output": "7eb5a3a22d0fa61c35cac7c66b27eede6e79b311db309accb97f85bb20ed481d",
-   "world": "6ac54b8ed607dfdd7792481e74b1e4ac938f9e3f720a0c8c009f4617bad09f35",
+   "output": "3c13500171327a62041821f7d08d6414d31cf29f2bd0abb996b2d7e7ef01252f",
+   "world": "639a33237389f2ad1e000a27e99188686e58a157d85009b58632d56444bca0c7",
    "prompts": [
     [
      "plan",
-     "147f90450f14ea4ebb390d93688da3c291c5d9709dc2aa27f64070935e086bc5"
+     "f06d30a5710f0378ae3aa7294a8838da7af299494f6862efe4456b498fc49d40"
     ],
     [
      "narrator",
-     "6efeae004884cb9e5720a88a22ea693756786dd2bf8b670572a44a2d8cbb37b1"
+     "aaac1642d70371365489a9fdf2ea9f46c4d12b522d928c734b1986dee9375ced"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hazel-248#22": {
-   "output": "3bb82a4a53408de363b55f9a94788c11ae6b40e14484402d8a67ec43a3651a7c",
-   "world": "8b7a7d0c5c7a3bfbac9992f4510811a997d7dce11f42dd94f0e9e2ec4cf16082",
+   "output": "6c9ffb858c4871263cb37d4d6ba53d690b0855c8badcc8305ed6d068e769157e",
+   "world": "fa00596773056448d1be3b0504d7d3aea013bf26759ee2f1019aaaa46b336e3c",
    "prompts": [
     [
      "extract",
-     "45aa2f9c3b424438f2f95ae97db50b3ba941934dbed31caf02bb04e5ce70f02a"
+     "30737323144f63af593eb38fce264d95797cec03aa186d20228d32c5c50d8442"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hazel-248#23": {
-   "output": "7ca496154218a2ec08139b823d69d619cd70891b2bb075ee25695b1f0191f708",
-   "world": "b854d46cee8b47f29dc66eea4c74514a4c2e9cb52cf7855b73e4eb07db21c4a3",
+   "output": "85e06ba7724a9bea8860ffbe0a49b517289196086ec1b309ed4c4a93179734f6",
+   "world": "5388c8f1be2d2a353cefe3b5ae720b1f66c7bc155b74f6ff6c3c38f81dd0ec92",
    "prompts": [
     [
      "plan",
-     "60eadb06c24921b0b8127dca8cf66882ac05c2edbe1f8865b2e28be12cd836fd"
+     "6259454b667769e42fb16dd8d038876d14d3dbb341da7f319d34baf5a0ffe4d7"
     ],
     [
      "narrator",
-     "5bba4e1ae20c3d492c2d152e047fc6b187393401e5823371dab6cb4677cb965a"
+     "ab12f80f636b94f3920ce13309d9be619686a08b19857325c072ee928ec95911"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hazel-248#24": {
-   "output": "475bd2937c6eece79196cd2cd2e82239be7d18004044c6b67efc8039397ad847",
-   "world": "04bad3ba05bfbe157277de664b78758d41dee6f0a9caebac520fdd0078e29965",
+   "output": "edde02f729b970ec55f8a36c245913436879e8de03128390a056607b8dd54d0c",
+   "world": "f8fbaeb67064cd1b7d329bb187d63c12a62c7404f3948ec1cf5ff006e05ff071",
    "prompts": [
     [
      "extract",
-     "04771abfde97702a029153ab0e1e2c872716608e367a6021f6bc12c7bb39abd5"
+     "a830fb942ba15e219897eb094ca4c3d9bc83253782f949a684a889df5b4c6834"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#53": {
-   "output": "7696d22e2afaa1c1a9edb47c73c059c91e022e909263b02851ceb63b7338dbe2",
-   "world": "02c5585e41fff4b222daa6a7e7d7e9d668012ae3da082307db281aab753c3f14",
+   "output": "090079e8c9e7dd80545595ee373c038f3e8014fcafcbe3b17d77298d6f435c64",
+   "world": "5b04c4d3b778a482004af6d5e819354f96fd4d0282bb06ed868aca9397b62690",
    "prompts": [
     [
      "plan",
-     "e18af24d27d1ee016843e4b6bae1cbc678fadba11c4b641fcb2ac25b9d8e5454"
+     "ab13613b7cd1f5cbf2084a98c170eb8a5f6f307249dda4539d926c4f95ee1783"
     ],
     [
      "narrator",
-     "4850f4d63a0258a393eca555dc94e2a879dd4656992d38dd4e7d548a84c2f300"
+     "91ce1474bbe496bf632370bdf7cf7e7201da38cf645ad0cf1fb3fc9be40137c8"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#54": {
-   "output": "98cb067cddd1e4cda131af3dc0d9f4c480daa3a8b5c70539455f77b6837ac97e",
-   "world": "3c0ed708521d2680da1bc1b3d711bb3f9e3bd5ae59cbdf98aa75fe50418b6580",
+   "output": "1624873a5dc48b242ea0d02d963581b62e81334999e4f875dddf42345436c234",
+   "world": "d7fa205538dca19d0a7275d84090abddf0ae93b90fae410943d5facf6a20f343",
    "prompts": [
     [
      "extract",
-     "78d1c334cf8b74b563cffd0af32c64dc8b44222610698ab74e099e08d5f1416c"
-    ],
-    [
-     "extract_repair",
-     "2756a11f900c2084440658042ee21119d26f35f866824e2e1b722dedda0c6e6e"
+     "213463eaa10249bf356c5bea67a0d35d178aef900678ab81a221f2ae78345db6"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#55": {
-   "output": "175ad445095817e8fd0b36585bb2564cc7c534c7f61bdd309d9f5b0afe76c57a",
-   "world": "0c3fad7cc9b959f6a24fe1826ccb902b39183f182be3121a6f5e9cb28acd7b6e",
+   "output": "a8f1676e190d10c78bda55db7def0605f0cc54b943e1386371cf4d117ff4e618",
+   "world": "c3d11366b0cd9c8a816ff8e04ec4202132bfd2d36e5920a360f2b0702344c08b",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#57": {
-   "output": "3cfeeeb4a95021cda3ff433e0f035ae4bfce0bd0e5fd2df7122d730419924c58",
-   "world": "6313bf9733942bedbde9ffc18f9f18064d5ed2c9d7eed1fd98a835b0e3ac267f",
+   "output": "a8abaa980d009a65e1b2b964fd0524c314df6cfe2e992ced4d8d89161b2e1509",
+   "world": "fda1172e0574989bd6882315574a1df4181540db8820b8c97f60e92812f510e1",
    "prompts": [
     [
      "plan",
-     "d32fccbb61b6c4bb0ec9a7a888a33927b70c475c22df6a814edc5f3705717b5f"
+     "7319bcda1ef562a92b806130a51f28fb028ff79e878bd2ae143ac289a674759b"
     ],
     [
      "narrator",
-     "9022e1ef814c6b1e266e347c50563e902e976212dd06d8f5e5496fa8f2d85c01"
+     "394f02267c2890a976102650e625c553faec45356f7727d6acdf75c4301be8d7"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#58": {
-   "output": "a7f3d9d0e7e6cf1506b8de34cbc2fe852b7f93ac86d171f0f57e4e7c4dd40db6",
-   "world": "17cc15be91c82e1aec118fd37b34bb6285b4f12d5c02a1382fab3d4b63382e88",
+   "output": "e31b0352d6aaa4ed4c1045fe5fdbe5bf2901a2aa35abac58467ce1514a6b73c1",
+   "world": "224be382d85807aa31e96584f78d22848ab9f48617164a70059d3918dd6b965a",
    "prompts": [
     [
      "extract",
-     "1abca94c53bc0cfb992be7adc0ad4d0db973b7cbdc90c41c1dd6f7606cf375f9"
+     "01a92d9d91e1f3fb0c740e7120fc035fa0a6a165d771eecea21c4dd5d4201d42"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#59": {
-   "output": "658b4e1c7c4015290b1d0b061159f81b842b215fde1da64a9efbb453ae4d847a",
-   "world": "4aaedb323f8bddaf72a41834610d9092de3aa287edfc7d347681f36d3c8f2a5a",
+   "output": "bd7263c087f4f6d29cc1401c7ef9e03a1c60aa2975677a582eba7a5f3f1a38f0",
+   "world": "ca80b1ff336196c184dd353ace95448560bf139e3c6324f51ad107d81bf9b9a5",
    "prompts": [
     [
      "plan",
-     "af164afdd225c0f5adc97f701176ba1a7b8c39d751d3e745bdc4a813514c5ab6"
+     "2576bd10c691120a96932bdd5ef17d36729929c372a53b205ed5186576f4f35f"
     ],
     [
      "narrator",
-     "0cfcf29a247ca847655c8f1d625bf8f5f97ab556d20f876e77eb5ddfda0db8c8"
+     "b4844af0f56158028a07fe3e720b3b5bb9896f764e03b8dca16fb7481e39af2e"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#60": {
-   "output": "4ca586287445137992ab476bb2adca530fe61f0ca9c6ab00dcd5bb44a2a953ba",
-   "world": "577f9c067f21e7bc820a79f8c20c46fb4ea349156d2389876a508825e43ba09c",
+   "output": "c3b550b721812fe1855a73f30e3310a8f5dfd4162726788034d948372a1746da",
+   "world": "ebf7eac91ec6d95fd708d01a48b5ded6df7eeb82ee5ec902e5d9a888f92120e5",
    "prompts": [
     [
      "extract",
-     "f01e18932eb183f37c510f497c88a98937fc238261cc5edde6b4644c7d726637"
+     "0ccb17bc4ce8eaea90249631ad6ded82a4c19491551f9c50435a8f17b9e773f2"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#61": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "15d8df1046bb3d046040a5fc16f438522363703e872f287ee0791efed5d72c73",
+   "world": "7865bd16f0cc3ee9f7e69ff9d0e2733fc4619b6ed2360c61e7ad09bbbc2be549",
    "prompts": [
     [
      "plan",
-     "1d1ca9d7e90b579707b27684c58b2713dc42dc01a048c31318017d32d4816cee"
+     "6d1977e777ca5ca9e2399156d7b4e7dce594eb6879a5608b2d91a4eff3153797"
     ],
     [
      "plan_repair",
-     "69147cde26847d140abd371ff4ec9628ceb892f68a66700395e939054f3eb662"
+     "7284ba82afdb5654d256bbb0f5e9ef8e026f144ff10aa33f95cc81d55f8504e6"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#63": {
-   "output": "94944499b50a850d6e1b23c428f2e3aab356196e7278d8f6f36f3ade3e5a37cf",
-   "world": "f9ee37ae56d60c3c681f56a250e3ec731dfa8bf43416f15dfdd641431458f081",
+   "output": "211913f6327df1af45b628f4e305c3db848eba3c6a0ae8d26437c27966fe409f",
+   "world": "a8bb98792658d78525134ad951e9528ce05f9768da2bf0b9cd40aab4e6123111",
    "prompts": [
     [
      "plan",
-     "61fa739c9d5d494ff40b1d29691d455e463b063a5d9d7d15cd918a92c84f76f9"
+     "e92d227ab4a1ba40c50b9c796de2998a398440d77aa3ec26f4b5a82dfcbe5463"
     ],
     [
      "narrator",
-     "95146460d9c820814e44e86edf2a159282e97e4a998d0368b5e47fcab7e993d3"
+     "bfa002ea37f740908a373ddc9fc80649070f8a52f9b8aa326451bdf7416d82f7"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#64": {
-   "output": "e1a1033ca373732855be30616c48228520e8c554f2319737e1fc7aa71d3f8ed0",
-   "world": "4daa8badf630039521569df91d50ba4509da5b0155010de302eb6cd9d9bb814a",
+   "output": "56770d88ab8c8cb58f915c8886c7b51811ac76c5fbe00f514f3485c768e59449",
+   "world": "a9015ba54c398ae3dd7bfccedec1ebbf042809cdc5c7935cb494683e17559276",
    "prompts": [
     [
      "extract",
-     "88da991ca7190a4a34fb314f8e1df83ebd2dabca964c134c9e39b6aba4cb6403"
+     "db286ffa29d0a06dce7177d6aac26c0edd6cc8c8537fc2acc7ea0c8ba84a305a"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#65": {
-   "output": "07872dee7f024f431acc9d21af43f9adae07ac3f2fe27c84e09d5e9aeb30bac1",
-   "world": "0ff003360db0ce94881194ec7169d1c6b6f445d0186adc8d8cbda53c5adde767",
+   "output": "53428c5725fc6302f5a3f326e408fc7a77e99e1c6f5d410449ace038f88d3674",
+   "world": "02b5da1045a6187681aa9007a55849b46c8f814c64daf0d76da1167416242a2e",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#67": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "0ff003360db0ce94881194ec7169d1c6b6f445d0186adc8d8cbda53c5adde767",
+   "world": "02b5da1045a6187681aa9007a55849b46c8f814c64daf0d76da1167416242a2e",
    "prompts": [
     [
      "plan",
-     "0d8cdf312a7e90146e423c2aaf2e06bf19934b43a5a11a098cbd7d45970c8114"
+     "e771887c4c1007fba2c6f18be016b632af6e9dcb18a8633402a8ad82a65b7c31"
     ]
    ],
    "unused": 0,
@@ -1420,247 +1445,250 @@
   },
   "hearth-243#69": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "0ff003360db0ce94881194ec7169d1c6b6f445d0186adc8d8cbda53c5adde767",
+   "world": "02b5da1045a6187681aa9007a55849b46c8f814c64daf0d76da1167416242a2e",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#71": {
-   "output": "f49e710499fc7820f560e2eaacee55a481916ac8795bf369939702b7f579a969",
-   "world": "d06435f65da5c070d92de563ab6e85132476ce1e4bb31d853914549f9f7eb19b",
+   "output": "aab3a1636d4fb960effb60023478afe3d79b38416b34d40d06e86e80659d771a",
+   "world": "a594fca030d2c19532917518997616ce28cec5ec03c7a00f7379421142f0d289",
    "prompts": [
     [
      "plan",
-     "a19bc0969a18baa42dcdc9c98475faa4e084ad07f7bad03573493b5fe8652525"
+     "f917041989fa75e90cfbecce4df263aae196a490b0d6ee35c89f2d59a0470406"
     ],
     [
      "narrator",
-     "0056f5e4675f19bdbee66c1efa5385f9c827ce25a6d15a42b67058f001b7400d"
+     "a77af27b5c7dc12523a7770570b14e0e10ba54798625063d4059cb9e5ef00bb4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#72": {
-   "output": "a5504e4a9a74ee46fe795a1952be5c779d158d1027b5badf422b4f4f7d78775e",
-   "world": "1b922daefc4cdcd8971cf09aeefa86ea2880adcb3b4751666d0d81f26ac01f50",
+   "output": "a8f235ff64baa6add19a7a6f74ffca01af392f1cb68f579ab5a2a877601f1cb9",
+   "world": "24a78934e99e3d28bf0ba5a9feadbbf162abd84fcf95528adb56c174e4038a87",
    "prompts": [
     [
      "extract",
-     "e2a0613fc853468bb17774939fbb772cd291e66611acd26a5011501685c41b84"
+     "5e72524e56bb2de913666e9941cb9c52615223ebeb1711f964ac08592b2b760b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#73": {
-   "output": "fa78a08335a86c6c2f302e84be3e8cd953cf4a16a872d4d863c72d8bf1041fdc",
-   "world": "5093cb517fde556033c8ef76aff5535d8cc0c28404a7ebad79029143819f30ba",
+   "output": "54b9e121f8358bac188b500ee483603b9eb95bfbf76efa65734bee848889872f",
+   "world": "8d11aa8a6285e2a90f005f96aaad1f1c18da487bac6044c3e1df2742a5b6855a",
    "prompts": [
     [
      "plan",
-     "c2d5dc6579a9731f7da81e76ae4af680779fac8b8aea59f23103a1094aec1bf5"
+     "05b6769311ec50f4dce45d0095175c4ecc1babe08cbe01805627cc8788e84b3c"
     ],
     [
      "narrator",
-     "12c74ce068c1daec46a5af5fec995eaecec36783d8f983429b224714b32fae7f"
+     "a5298139ce5ce977b34d77c0154c5564ecd33fb8932b6368f1cd068f9e028bd1"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#74": {
-   "output": "43a1b65633537756fbbc381166a597291cd09aeb411c63e0ee3ab784a81dee9b",
-   "world": "3d2e37fb3c61b322e9bcf0a3ad2d86dd6f33cbe9c3c7c8346566bad81514eaa3",
+   "output": "1388916f47cbc07923a4f5cb52df679bb59f693759a342ee5fb53e0d457f57ae",
+   "world": "d17c5ce7ea5a13704ea8a42076565b753c65be2145b1cf687b31e4a06d751e1f",
    "prompts": [
     [
      "extract",
-     "a80fe4a85d41f305dd42f56d9e14c88f93fa9afe2049fbe6930efe20799eecd2"
+     "e2f65d99c58ca41d17a46eabfd0c26ec4e0765f5b7a0148ef8baa5305089bfbf"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#75": {
-   "output": "831a00ce457b0cb7545eca760b9622cf85871a4e226b57111a95abe0c3ff0eb0",
-   "world": "fc624820e9abd379b547a4df97bd9e0685e05d2501203e1186bfde0c393896cd",
+   "output": "877a1320022b046fede5f2f31773b984f5b68f812ce73fef734de6cad1e86a1d",
+   "world": "6eedd4e8d42739de525d8ed34adfab9eb44dfab2ea9a196f0dc05a6e637e7ada",
    "prompts": [
     [
      "plan",
-     "6504fec675b550b0ef627d8e26a5e699e300d41a4ed69f85531cea6339d64bde"
+     "1d2b2675a7df3ba6540997f60a36cc6045e26a2a7c88a1338290be3950f55341"
     ],
     [
      "narrator",
-     "88849cc2a11d77dbfdf3c3f83d2b8233d78983dfd0c60dd53e28f601802e1f00"
+     "e13dff3ab44bbdbaedc8aeb38d1ab85d67c2f495524a422a94bf3ae0dbb2c985"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#76": {
-   "output": "bfabc1613303c87c7ed3d8983421d7699bf4001299676b2a3d85336819c02f40",
-   "world": "dc3c7c193e0afeb4cfb3d6ad7fdd8b99628c51b290fde39da1f5d1a8140edbea",
+   "output": "c5445a504d2791e8602503153d1cc21180c367f07a673ab0c5a5a082ffc22649",
+   "world": "12207eaedeac30d53d3a24ae983ef0c9616fe48c60ba100c842c3a4d75481156",
    "prompts": [
     [
      "extract",
-     "d547ca05f896a7db212f2ccda640e884f8d4edd509c1973c8ff773e0c9143366"
+     "0a27eb17198d52d2a7709430b351eb0e7a19a435c246ddd33b810e718da9632b"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#77": {
-   "output": "5a9b47d624187f17e9ddc83e06f1f221f549982b1032afbbb60764ffe675bac8",
-   "world": "df3937ade91b1d8efa1823ddb9460ea2cbba7fcc01c2edaa8abf8cba98d950d4",
+   "output": "ac464a00ab2006ffe7887d0bf73e21aacd8bc549367e89e35943f48228937da6",
+   "world": "78bb68db49d4764f5d0b9e7611c0c1811a1d30ecab871ceed01b1a56e3ffad20",
    "prompts": [
     [
      "plan",
-     "1657469a8277a042dc58dd5931c2a01ec514db68f0b6af17930e8d32cb040e5b"
+     "2b71b5dda42fb4dbf7bdfc88c1ee06a15c6c4c0d08dceeebe4a26423027dfe2d"
     ],
     [
      "plan_repair",
-     "3ddfd21fe6f0053450dbc3eef245bbe9c1d693d1cda9ee9dff7355bd88dc75a3"
+     "247b3bb777589eacc9389c9eaf07bbd874275a16754373c42d826cae91a14e21"
     ],
     [
      "narrator",
-     "91f938da7500f27765f018eee633370004e36c7034d18b34fc3a4139ef19780b"
+     "d9e4f9dee95bed178891627fee209dcc9f25111e7a9171dfd75ba57150235894"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#78": {
-   "output": "79e1b98400a5bc3719af883e30db7dcccf70a78cdff98eaadbc13f7224760295",
-   "world": "8a876369fc09eac47d5890fbcf5f3e278ee6736965a0154c4f675eb752dc533f",
+   "output": "8da108b84e66e6cc3f0b5dc690ed6754ece1e59fefa0d27d602e8a3980be91fb",
+   "world": "f5adf466119969f8f9fe9837b39bc00cbb32213c426ac34b7a3c487b61f25a75",
    "prompts": [
     [
      "extract",
-     "d3ea2c726ec2a8af8f872c757fafa2a2577cd4c2a22dc5832f5383a319d44e84"
+     "c931e43d7f6a4d8136b97e398d1fbef1b81a0592d3eba88b548015c6d71757ff"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#79": {
-   "output": "79fe6bbfebbb5509b4a8c044de10fd37911399f5245a005fbbffdd21fd524334",
-   "world": "29e585c7c9724b8d27606825b4331c4efefbfea2e86673335abf871b4de6e728",
+   "output": "4514ea6d32e2a7a0705b2f172315a83fcf496317c418df28e1719fd8268bb56c",
+   "world": "368d8a3795b1f930c9b90e6adcd842d027e782c7591e2f8b26fd9825e4364699",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#81": {
-   "output": "87823227fe07818433e5837c4e751fbd6c176ae7e0777922a82182b98fac392d",
-   "world": "66f8991c955af1f8ebf164371340a1e662dd5ce023ed891e6ceb40ab32e840d1",
+   "output": "5bf3419021aa730e5428a58a63b239c1d98fdd09af6abc093293709d959a9d6c",
+   "world": "7c5a42697317570ec2a3b75b98e19e79944e1a29aa8f8867c9b805d54429b341",
    "prompts": [
     [
      "plan",
-     "e51d181c4e2a6a78be2b51bd81c0c7b6f6fe051234cb4de695064c923087dd03"
+     "ee387db6cd505ae03175aa22e835a99f1a3e859e32d95b519a773f50cbd840b9"
     ],
     [
      "narrator",
-     "54823d7454a6043ce3f522c4026c5f26188e75fb40541e02680b87bad1280d4e"
+     "16527fee7d9811feb06154ebecb59d3705898dd6fe1b77ec4a031eb696b0309c"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#82": {
-   "output": "70868be90748022ad41f361082dd93393f5aaa7423e490be27270fee3e80f3b6",
-   "world": "4db7bca15641ea3330059d436a344131f42e30babf64ee97939affab3448740e",
+   "output": "c3f636dfdf1d6ffe8736c7da5fd7322f94dc27bb62ee8040bbc99ca91ac5bb70",
+   "world": "da74d90fec84b57b0cec93e4165b59b708bde16953d96f47995815a5260c17e4",
    "prompts": [
     [
      "extract",
-     "1cb1c0d6e21ebe5074584b5aaa0ae8deb2b71471d92b677db6a2dbdc35d0e54e"
-    ],
-    [
-     "extract_repair",
-     "ef09666d99c15591b0ab119ae02b5fb91f9a6fb18898fb97fb93b5dcd7fb8ba9"
+     "29ee1228ac0c6cd870d601081b30da6fdf6d330b0054055290ad41aaf2b95d56"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#83": {
-   "output": "9093c7ff8c8ed686aab0c70770e41a65f1b0c00bf3a7bb9de03b083f8a51903b",
-   "world": "3d91289a4526fc9a88a704ad3b4eace4b06ba4d59b16a2ad257bb5ea4c425e2a",
+   "output": "940dc304fd1baa0d5c5c714b21e28fc9d74dd20a3dd1c94f882a6ddcc1f74f29",
+   "world": "9009af2c5c18606cc88a0e17637b0b6e929941548f7f0b4d1b1582778b8e0742",
    "prompts": [
     [
      "plan",
-     "398a9fb53417830294e0550d091a42cdd351c94ab4d3ebcafa6e7f2a03afac5d"
+     "2823ad0476c63d08bb1db26b38476864976a40ebeb4ecc1373e1d30deb83a675"
     ],
     [
      "narrator",
-     "74e7b0da70635f354dc0dc0f7bdda6c9e79aa0b5f8e0fb21ec858ac68fbe25c9"
+     "27b7e26f23301eb68d2d2e7c78f156eb5faf40a9dbd07e2d233231be7decf9e4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#84": {
-   "output": "33a2c720b14a6fc3725ed529e7dcfee369cbe3ccd07a23e5f8a0bf1f66124a3d",
-   "world": "df10866fb1f47c00d82f66b88129f106b3e1c9c926cd7a6878bd85f2e94a3b2b",
+   "output": "4ecf90cfaefe69580a12027dea2e980008532acffab0a91c63d371865669ea11",
+   "world": "b2af65051666902418579ee751ac7e0617270fc5ebd70825a0ee4504ce09ae2e",
    "prompts": [
     [
      "extract",
-     "b4311064ad02a493cfdefaf2f6232f7147db6a3089f833fe05f17a7613c8ed5d"
+     "f36aacb9842373cb824f9f18d7841ace05f0bfc8c2b2bf7e0a40d50d76583315"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#85": {
-   "output": "6ef2ffb7b77f340e371b458df744499e903945ba40265477070933b2cc98cd72",
-   "world": "3c1d80290984a5fce017695321b42c1bdfe846bd7c6577468aa4408739263f59",
+   "output": "72f5d851e6b171d069ba91cae6bf193900e1fdec8f9c1cb9cbd7105a6c37ac7f",
+   "world": "02e3eb9593f8b3f5263cbfde4a7ed5f7971f6dace31b0cbc79c17b9b5e12ed3b",
    "prompts": [
     [
      "plan",
-     "aaf296cdc5c4cca74c601f0f2e38f4ea8156aded991da3fe2d017e4fa37eb7e0"
+     "a09b4123dac1e35750218bc10af52c9e8d569fcf837ad60ba5a8a3787190ed80"
     ],
     [
      "narrator",
-     "8c261ddb681b573cb2a86ef73113426edcf5fb04e0e656b344175a003294be14"
+     "d59208e1c374818eb8992a58f85f802b8452c3b5c40227379f405fabc8806f04"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "hearth-243#86": {
-   "output": "cc866f6abd0e21a3368c3eef1d86b1eb1a36bfaf899e509b996ac52897817795",
-   "world": "0f0bf939ed41f3ffdd58a2aa23066d800677bf411b16a9de6f6f767e6915b779",
+   "output": "2ff9ace50dae63e1893820af34f9080c89aca154ecee94f3a9685268883142d5",
+   "world": "002e347ec6560eaca182023e2c98854d7ed54ff6a7ffef410aafb62009978219",
    "prompts": [
     [
      "extract",
-     "990e7632313010d8bb58e98743418df2fe49c442bcb54489dfceaf7e74f4413d"
+     "0b65553935ede05887731b8c6fe9030d881d80dd67d44475a6506c13fe57844c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "hearth-243#87": {
-   "output": "b7f85e56778a89da723d187c91374bfb971a2130e8e8473f6919357fffbb4d60",
-   "world": "0939782319b118d6f1fb138f37353c24589e8f95f06f14eb0dcbdaea92b8b613",
+   "output": "38087194978b6b65ee818c1fe0af690d1d83c7a5442a9d2423f0e8da2d4ede7e",
+   "world": "4ae1d9b22a48cbf836cadbf4945018d4e355a0cfd6b6699f935d8142300b4e42",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "heron-250#111": {
    "output": "5a3a91172b6868e1b25f542352d7fddd026aea53e3db92cc96201704fa3cf800",
-   "world": "208b2747ef2465d16f2459e0daaa3842aa95d41decd06bae019e8e0e94f8457b",
+   "world": "f2063496cef7b0e7d366e83d5b49e9fa1d905e67929cf20793934aece36bd8e5",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "heron-250#113": {
    "output": "ecf74703f2ae5721c2f2feb836714f68c5f729c2b633adc13f5a5a346da66d8e",
-   "world": "2e06034cef29e6fb203990968d276c93fa5e9561231061d80e4ce42e70105081",
+   "world": "20ee8c9e1b44358aa42049a5f44d35548c4e07995a50d2c5ab6e7c14d9c55ea8",
    "prompts": [
     [
      "plan",
-     "5daaad885a4b52431a65e3f22b79c5ff0354f301cd3b1f2e6d088453bfaabee5"
+     "6e66888e5b0816a48dfbdb338a628b1f32f396a79ecd7b0d4e7f62b7d4241a75"
     ],
     [
      "narrator",
-     "457b1619746949188db2f27214a315c6d0b24647e5702eff7a1e3e0270684ebd"
+     "deb94808373fd5020569bf0d39dd87621a96440dd1a58b5c9610597fe468e635"
     ]
    ],
    "unused": 0,
@@ -1668,31 +1696,32 @@
   },
   "heron-250#114": {
    "output": "73ee9d59ba1dd5101e07979e4828544f3d533e1f260c32062bf4e549a733dc9e",
-   "world": "0934b34edf4da8f809434b1c3879c844290c2f2295bcbe301659023b1e6886dd",
+   "world": "3d7949178fc1dca8c3eea87bd2452c5eca427447989f6e15df316b75386206cd",
    "prompts": [
     [
      "extract",
-     "2bb2d0be0e591e111ff338c1b0bd6b6d54c0730007093ca85cf68a64ee095197"
+     "46aea76467e3a291765ba5f32c5aa4c5b8cb791f5d47fab3c9b46d2a4e0ecd5f"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#115": {
-   "output": "5bc7a01d7984c508b79fbc6332be6865d3f7acc99147535e37820bef6a6ac0c3",
-   "world": "7dd58a4caf2adbfd9128d33a97b01f989d361940b7eb5975e1180eb1ef774092",
+   "output": "6e062511f4b732db760d552c25a9bfa1f621dfe14a95bb25ec4c169d7d771009",
+   "world": "851e42aa10a4aa5b7e3e7474d61a154c204131b1b6ad397c6aac6dfc37664538",
    "prompts": [
     [
      "plan",
-     "cb14acb5ed4930c6b13a26826c29328a07e20944bcd318cb7a01fc7bec07c1fd"
+     "63bd6fd32eefdc95620a6bbe7655c75e10cec72c3fdf514a2e1b4fd2442a93bf"
     ],
     [
      "board",
-     "e3eb9bddcfed2d04bf78c38bf2c6fd62011ddb01413b229a51d22f06bb4a2b93"
+     "551b04851873522a65357a831b178d5e33604016bb630f67c46118cfd16c2f56"
     ],
     [
      "narrator",
-     "eb7c89fa3727d9a1926a29b9873d926a67af0ecf46e1385a17724dc339900383"
+     "8af7181b2be6c793e22627fc87590e0d2c92763094670bda07ed93164edacd3a"
     ]
    ],
    "unused": 1,
@@ -1700,27 +1729,28 @@
   },
   "heron-250#116": {
    "output": "56307939effa58f0e16374e3d657f589d68bc1aa8583ff7bea98bd3a9d1e4df8",
-   "world": "fd9c038fc06113d800796f0f03191c4495e05904598ac649999676ecb5ba6180",
+   "world": "7164f195ece993da99f84cb5777eacc4eb1d7d6e6cff93b5f376ae5811c573dc",
    "prompts": [
     [
      "extract",
-     "bce8beeb18ba3a1e65cc2c729db9549602e4216ab2973bdf8d970ed10d029d32"
+     "1aed9d4edb0d3797b773e8d5189011c156359c2f8221e340575d5cf5cef9ea4d"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#117": {
-   "output": "06daac8b493d356744d52bf24eafdf12c2479da6e908e608740cb17129f94cfc",
-   "world": "6367d0cce5790a4746d0d47cb0fea29fd9f65f172b048711f9e147c0e5ebcf74",
+   "output": "c4c379a6c329f741193ff9220e58269659cc8cb0a4f8b8e0af7b9d05d684a2b8",
+   "world": "8dcfbcdeb8dfd447f24a1afb21c2815e43ce486f88796a5156d1acd37cc7e55f",
    "prompts": [
     [
      "plan",
-     "456d2c0f6ac7b69f32330c2adb4258f0fd2deb371d1d7017778cdd2bbc0e6c55"
+     "40bff9df7b541e2dbd053d93eb5f56cd1560500277c91bc4237ffdb534eb052f"
     ],
     [
      "narrator",
-     "6b6ca40ade3921bb9a59a6c2ebd600989d21022ac8b845901b3d93375bf6acfb"
+     "afa83a3e3d789e73aa5f7b89e8c7155c8fb0df908c3d79243ab33dba42a70dc1"
     ]
    ],
    "unused": 0,
@@ -1728,83 +1758,86 @@
   },
   "heron-250#118": {
    "output": "e56b20459a9572127efa27b01d97740c96c2e9193748e8b14c99d30e7fd3dd4a",
-   "world": "82602dac1de96748f72e3d78199800c5dd573e36fcb94d6ea159f77d52f0eaf8",
+   "world": "56a38d5c619d36025e614487f7e640cc8b5e143017f63c79ff6084dcad759c93",
    "prompts": [
     [
      "extract",
-     "06391acc75b931c6951d014404831a00bc67c90f1868fbf43c1e1d0a236d108d"
+     "0285257d1fff243e533ec933f5c587d75ebdd0c483c7b9f93947194f475771a5"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#119": {
-   "output": "a26bf7dc710bea461bb900d41431c7f26f7381fdc95f61db7196340ebee01988",
-   "world": "588c5fbf7c1165ac8386ca89e8c7d16af71d0c23b989c8b1ffe716dc1688cdc4",
+   "output": "a4453c28a97ecdd17c42b34154248c1a3bcc71d5effe8761c5c67739c34ff6a5",
+   "world": "2a883b8a3a583f6659c7d92609a1a51faeaced77eeb1c7383e95be5aa9fc1dbb",
    "prompts": [
     [
      "plan",
-     "8b41351f6733cf39692e97a6183c03dcbeb2fb927208ecf5b30a370eef2dee8e"
+     "d8efb3dd0e85360f9ed5ae77533a7ddd6509c7732289d7d947dc3bbd640cb593"
     ],
     [
      "narrator",
-     "30e0fcd3426df3198ccf3fbb2048e333bfdc4b9b2522c542286436d4f9ca9b65"
+     "242fe6278bcfcff6e4df447c07ed0accc81a92d288acf74fbbc3b729b4b9e4e3"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "heron-250#120": {
-   "output": "95819d653da782a3f72e90fc378d658e8d69e04a86f6f229abaf79983fff425d",
-   "world": "7136ef5d73fe7c5cfe464692cfa983c05231709bfc3c41ed63df0a48f8107cab",
+   "output": "3c4541ceb1bfb60f6e08fe7f3fc10a1b0d667dd916e94da4e2d615837924f477",
+   "world": "d7ad39451a1912b9cad379b5b69fa325ca289f98dc0e2fd212bad1515bcc38e1",
    "prompts": [
     [
      "extract",
-     "163cbeb994a02193ba9840a8f9781b5e168859d39e5095c0223de5ca4497d5a5"
+     "9426b683a91f2298fe9a7de5abe077442b7fde7364ec131e8380d6c84a903bc7"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#121": {
-   "output": "d618b7d6ca3149deec71172cdd17ba184c37fef21c90a55cfef278b647eac971",
-   "world": "b919074f6dcf628b4978461e6faa496358ecaee58a18739d76a679a48bcaaf94",
+   "output": "c4787f9558d9a7a24bd3f9a2248f5f79941d267fdae605db6d8bba12ce0259e9",
+   "world": "d54dc4235bbb0338c3577b9b355092e34016106ab1f327a4854a748bdfc7070a",
    "prompts": [
     [
      "plan",
-     "12b1082f51efdefc4a4f37cbe38f605908e3c6031d61cf72ab8bf979eef68912"
+     "348c465f63571b5b30cb53677cd9dbe3d82f3256f9d7a5a381577dfd444713c3"
     ],
     [
      "narrator",
-     "261eb99bdff1a75a5ad22bb52de50c149c3ff62c5bb8e4cbe3db297e2ff3214c"
+     "7f9be538c38fa021e8c99675e16d0da7ccff4da7ccace72ba286c75cd4e9d87f"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "heron-250#122": {
-   "output": "e2c321acf778853c402d5be4c024ddff9e58e8e6657a93a14bb8a5ff4a48e41b",
-   "world": "e061422db3eabefb0205242a4e5b4e713fd2f407fe8038b728500e1ac8c269e8",
+   "output": "62709a6b7babe0ed843116f026a925a9a1c16da27bfdd20bff55a138d996dad1",
+   "world": "58dda461c72a6cd75acd23e6e069d8954294ac61d8d9c26c190e0bc69984ac60",
    "prompts": [
     [
      "extract",
-     "24eda4cbdde687ad222e80281452d6e7dfedd6be68582a0f061c5fbb6cb9c2e7"
+     "7d53f511dafe80f3df0f1255560f6b6c97c781e0d476a8ec106c67c8f47e2788"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#123": {
-   "output": "52a0c389c0c76b0d2db043ba2777ac6db7253e986eafb63e2ca8b552a90f692d",
-   "world": "bac9d0eae56836ea39ed7a2fe8bda936fcfcf2ed61f0e43d288102c1dfd04558",
+   "output": "c1cfda8843225cd172abef49450589fc6772ef0cc3fd705443a690316fd0cab6",
+   "world": "e8fc8d803ddb58e3f54203facfc8f2964e696470552afa61f07ad5974cd05564",
    "prompts": [
     [
      "plan",
-     "e38e42033c41a1ad08c3a065589a93bab929fdb2126fe59dfaf8dda06d97d17c"
+     "38ae132b8f48f0446a45eaae6f13c88c083fe90a7da96ea6c4b1da63e60c3d48"
     ],
     [
      "narrator",
-     "e9855223080f41a99aba5c1aa40d131097304027643898ff317d1295eacb4fce"
+     "2a86718ac92a4935c2997b058701cec4c15aad09184b77520cade834b6f22216"
     ]
    ],
    "unused": 0,
@@ -1812,27 +1845,28 @@
   },
   "heron-250#124": {
    "output": "f17dead8bb799af69a42f8f0a24211f2c9ba0472daae1e515e05d59a312e3388",
-   "world": "cfbc439b4ed4a1853d41ce13c4006aa565d42fa739655036d8f5c59270059730",
+   "world": "a1d9a3700fedfbb521e17f861b25670cc9a19753f562b90fab6d8b89c845746a",
    "prompts": [
     [
      "extract",
-     "f1edefe0e008d880271767099a4b1651c4892f026e24cd2e9ae075bf21fc366e"
+     "d5a64c1e68b213a1b447750d20d0dbf452d27fc9eb41e930dc1c19609ddd2074"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "heron-250#125": {
-   "output": "34027ba517c5b61aa67564785604740931caae89b696789d44f163a57a6f034b",
-   "world": "3a50a53c89bb80516935eb28c7bf70353755e535f16097ce236887a63fd76c1d",
+   "output": "b5408ebb175be46d3aadb274d10535838ef0ea0eb64480aefc37336a461c665f",
+   "world": "eeec147171bdbce5b524f543797e27ef76fd664ac69abbfd692c70ccd81ccf4f",
    "prompts": [
     [
      "plan",
-     "167d88d895d31cb2778a983b73d9f724229cd8cdf76014ce639afb631318500c"
+     "9c10fe8e5413f8c919e825e7f069c2e3d2d4a55ea42881e715931fa0273d5279"
     ],
     [
      "narrator",
-     "9158d66e3889b0da27ae1e8c1659ee09f3d85cb7897ac863d3159e19864cbfc5"
+     "06d6987ea78893886a4098b42f9dae0a17e40358af021042989e230b6ce94ea9"
     ]
    ],
    "unused": 0,
@@ -1840,530 +1874,540 @@
   },
   "heron-250#126": {
    "output": "e04e189ab87c2079a0dd5fd285a73acbab34fd096f5abb19f71e7abe1ed41c78",
-   "world": "81d11b2aa73ef2f1543b3c9bd9a76f275a02174d218354d5e4568f95e0b2fcbb",
+   "world": "f836f3fd784919e32f74e8a1414098e2e02f9432de5db4466be969219293913c",
    "prompts": [
     [
      "extract",
-     "9b21f09a39772ada5a94755d2c15e4216f0e3927be2d784f131efa2d0cef3208"
+     "e989408bd5211edde351bbfb51ea03fbcd713eca6d89014632fc70eb1224ef64"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "juniper-249#77": {
-   "output": "ddd1c8c47d9eaeadc93c7ecddcfec464fde68dbdbe0f60e5d325e6db83d4379d",
-   "world": "f386bf6c2a861e1841b5d4e7f458fbf752122af2392b6a5521011059e37374fc",
+   "output": "8347842b4d70521f3960d7185b34bcc3681731474836a260a99572c88b5ba7ca",
+   "world": "9cbf99ab04275c2d2f59ef7c1de795719ea017915969c189756a01d233da6924",
    "prompts": [
     [
      "plan",
-     "1657469a8277a042dc58dd5931c2a01ec514db68f0b6af17930e8d32cb040e5b"
+     "2b71b5dda42fb4dbf7bdfc88c1ee06a15c6c4c0d08dceeebe4a26423027dfe2d"
     ],
     [
      "narrator",
-     "91f938da7500f27765f018eee633370004e36c7034d18b34fc3a4139ef19780b"
+     "d9e4f9dee95bed178891627fee209dcc9f25111e7a9171dfd75ba57150235894"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#78": {
-   "output": "d47e76a04551a34e0c2f188319ae57a70badca0d3abf8e4146d98e6063185e47",
-   "world": "eeeb1e935eac8357438244e3a9c3acde1ccc29eff682db0d95d2c194e437c62c",
+   "output": "38d9c3ed2696a3237762d3a919d6de50d689d059811632aaaa7d2120aaab76de",
+   "world": "55b9377fd5c29e23101ef5ebd75f5b63b8db3634262aff9f4917df402a6264bf",
    "prompts": [
     [
      "extract",
-     "45bdefd485b5f28421684649c0b2560a1c73577191799fa63d03e180f1c8ecce"
+     "df8b8db15e45e64960b64a89726af41a0b4f54a3c74ee96dedb491ed005de2ca"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "juniper-249#79": {
-   "output": "e082660af715120e78c7233eea98c77b5c0a501da89502a1797d770bfacb3276",
-   "world": "206bf5dc9e352f04c51df502134e998301be0bc82b4c4cf76a6d19d88f3f4fde",
+   "output": "260c9302b2f7a9d59719cf531e06ae93c6f0571a7883d01907aa2944d08f393f",
+   "world": "44d000d713ad9494552ef5462e7c7e16d8c4d5bb15163442535f00b330ed174f",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#81": {
-   "output": "336cfa797df1984882d470932618176f9e4fa8b423e82301a4fc277918672032",
-   "world": "84c02386167d699cfcc1869cd1cb8f2f9c5c70975bc0691e6b435c9cfab1d1fd",
+   "output": "063321b54c4279a67eec2bb3ab7605f179c89853a5361ef86282f23e8d2aadc8",
+   "world": "505241b443bf1575db7526235dbb6d8cb4778dfb44b3f21e457781294be7835d",
    "prompts": [
     [
      "plan",
-     "00a3f97ce0983c83c1ca9417cd5ff11d5a3b076648d0038f93c4715f12a6a808"
+     "0a00f2f4b8027f6763a1400e342dc007410af51fdca6a274e3eec3bc756f114b"
     ],
     [
      "narrator",
-     "2472f57c9a8c85f1868eecbfc9ad4c5cf22ac339d6e28dfef31904c17789ae00"
+     "a62f6c8fc95404594c5512b36a5c5065074068ad4fb686b82040a635aed602c0"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#82": {
-   "output": "9915a46049860c15c9fa9a50165c47ffc692d7114206aca09acb368d3aea19d5",
-   "world": "f74669835e6adc30bfb9bab22792fb4c9f2fa65e162fae3175ad66f10d35a246",
+   "output": "58400e511e7ef990f017e52ff30e5a0adb8ce0e78b2c6e38532f064cb536050c",
+   "world": "c27c975be59c60c8647869f591e332d82ccf8b558e2178f5a42d56704be7d592",
    "prompts": [
     [
      "extract",
-     "b64217283de4eba34ea76dc2ab4dcf926adb1a32755af9e73ff1bfc7ebe9f9b1"
-    ],
-    [
-     "extract_repair",
-     "988ebf5117e720e2c4a0c2564349a5711429fa2179368357618e29769940b3ce"
+     "ac94e30a560ed243195ba3bb8510958ee0034edb12f5395241362958fe1681de"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "juniper-249#83": {
-   "output": "481c68ca5baccd1a2adc54e0377e738ecccbd2be87f185647d8b90ba29f283f6",
-   "world": "81af18b838e70b9e10185f82a9343da5aad80a3a741d3b3d0a08f85b7111f78b",
+   "output": "8f88476c974999b50932cfd528343b1255cef0b939e31d5fd4d61c95eafa4643",
+   "world": "0fe829023656b9599930219323eed4edefa00b505d4bd63fc9080ea8e574345a",
    "prompts": [
     [
      "plan",
-     "657f07cef55b10bae2d63621bd6c66008a4ff550d58fb954eb2b7d4bee7e2ccd"
+     "9e9c5cb4f5509b3c6b237e75fa6f4ff6529e9bfc14204a9f832f4b55c86f1604"
     ],
     [
      "narrator",
-     "7608cfc7c9eda1962df8e5c9f3071d81f4629817a2969c5898e23f0108a7d626"
+     "7935713eee385d298d1480332101c213fefe0af136e201f85d6f04fccffae806"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#84": {
-   "output": "6dfa525e9809c30d384c52b63a85c7f37de6960c3ed018c7eb5517eaf11d7a98",
-   "world": "5573006a9cb620ac9d6a5f9234499720ad75b5829e25c9caf87576fc765ff1e6",
+   "output": "c9e92dd4628b9c47ca56c19458a3e8c78a1f03b85018360db72672ffe01f071b",
+   "world": "f472f00b0bb000c408b856e3193fe4e8d5b03acc8094f49fda0fe895ff624f41",
    "prompts": [
     [
      "extract",
-     "94808fdea7a3c387e8c758a60e38a42975306ab640f7af4371b62f3bbaf9d2fa"
+     "af8a9891347c536d93913cf297980ac717d5f9102aa3c6eba088a3bbfa64f706"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "juniper-249#85": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "5573006a9cb620ac9d6a5f9234499720ad75b5829e25c9caf87576fc765ff1e6",
+   "world": "f472f00b0bb000c408b856e3193fe4e8d5b03acc8094f49fda0fe895ff624f41",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#86": {
-   "output": "9844852b9bbed0326bc93a798e43257b4c695cd61292175813f9a48036987695",
-   "world": "56a5331aae035b20c8ad4e11f1fd0ea043ab93939795bd84bc00ba3d1c3472a1",
+   "output": "2a1098e033c5a5f916e1836b24eea8041d6134097c5ea8ea524bc4305989c519",
+   "world": "f063f9a19538371dbc4b47883887de28ecfe3b02498d0413fe879f533da448c2",
    "prompts": [
     [
      "extract",
-     "a38f90a9c618afdc99ad0c009501f6d407c27bfef5115bdb9f3592b8db66e566"
+     "1f7c7853a30dc8e9a938b2d298b00f9e2e2f2d7c74232c34634e9e4bd1ece8d5"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "juniper-249#87": {
-   "output": "db4ebb10a583ac3d7d38d6adef1755ffa6afb9cd03e5a25d7edd8fff3f12a2b1",
-   "world": "5156666eda2c285463d250d4e729db88f3c63ef5cee4fdb6170a0e59ec7cbbc2",
+   "output": "65f5ae0223e1ab526551c72dd70ff9c5557ef32008bcdba10d8415dc6fdbde49",
+   "world": "65a0d08718873fe703ac27c1294feb48e415555084d2a421217fc2376a2bf5c8",
    "prompts": [
     [
      "plan",
-     "48d4ba494ef5d139b101fa84bf18ccfbb47da16a51aeaa757bf7aed15da78008"
+     "bb128b8d8c01b8175f4c8028438a3da171a7e7791673d42abe9bc879c87da391"
     ],
     [
      "narrator",
-     "83648035196b6521ac46f7a549fb2ab4e4271ecfd50df86e848ba41f38408f58"
+     "c4a902f18df04f5a655c987ae94448f33bba908c6a6393373def27f72b33b0c5"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "juniper-249#88": {
-   "output": "1f420e7454b7a65d2b91af52b3336a71cfd4cdf775520b289577f3c3fd90a74f",
-   "world": "40a2812e359c5d41b28d07cb2ce68aa15bc3c29f99f9d0c504a41872c7b038ee",
+   "output": "d54124f46ec5e0c8cfa0cf3648b88cf1270c4fa87168b599e36229ad0d64e983",
+   "world": "c10402cbac7315999a1252726bb8cd7afb6552790a56caa3ee084e4c2e30829c",
    "prompts": [
     [
      "extract",
-     "00c49ebcf0235c169f60dd07c4c150b55022ed3f87fddd5ee48d7eea57422e33"
-    ],
-    [
-     "extract_repair",
-     "49407e4b3c4c13c93e4cd62139573ae3665254755f7bbc40fccee5fedacce22a"
+     "1f751c134d7b8db06581068ab1f2030ec2efedb00fcd63f75635186a2fe8bae4"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "kestrel-250#1": {
    "output": "296203dc33cd9cbbf1685deb6392175f8e76032e5776692e195934b8f29be959",
-   "world": "212c6322f794bcb6506de30b0e06279c1cfbf62b6baaf2997a8c0f3f1769ddee",
+   "world": "d7f7a73553dce4cc8471fab453bccf3b04ac4852aa68e9f597bf244d7458a4c1",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "kestrel-250#3": {
    "output": "4bf8b41ddc4d53a78cf72cc455cd12faeebe13e2125a3ae24da274720542318a",
-   "world": "9dfd14196ecb29214b6d723c2ebca5976e5658285cfbd1657a739155fb3fa9ac",
+   "world": "537fe606afcaa390a259f4f44dbf946ad86c2ab63b435ae4236a7c3aa400b14f",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "lantern-244#79": {
-   "output": "fb80bc5bfb49a1f37097ecdb1b20a91cb89ab39b8532da29cd32ca9dbc423132",
-   "world": "4074a577e294c7a1ecc63ae8a4c147359dfd0398f4bd9201290b3e595cc0a13f",
+   "output": "6796bc907fc9d1a5e8ae38045a202640b7b8579f63ffdb35a2f6ac71c52491ef",
+   "world": "cbf61bc8bd0c778319924ef61bf50e7f15096b2af5f5c61003cce82da711e07b",
    "prompts": [
     [
      "plan",
-     "dd15e70acea2240c3df1666fddf6d6a4c75dd32accc368e050aa62051ceaa0d4"
+     "8ae6eebc67196dc43760f1037127655f8e6ca2cc74b3488020921ee8f1b7f20a"
     ],
     [
      "narrator",
-     "4647df29b75d7d61c19b9fa969b6039faa4c059fdcc34af8b287e22ee3dc3a12"
+     "83abca7a5bb3cecc474fca8227584cdb37ae253552903cdd2cab7a9dc189c3d4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "lantern-244#80": {
-   "output": "1cc89179973ec1efaea613b32dfaeaaba4599b710c533e068b73aa5bad968f00",
-   "world": "adbe5e7dbe3010366da24eb8584d7baf0bda70ac35bb729600b4bc56f8da58da",
+   "output": "be5cfd8425ac4b31171b7d58fe569b68ca213e3d9b5c4dbccf4d62736b84d300",
+   "world": "89a0d69f4ea50ca109a4ba293f64cc710daa6b6b50a3875b9eacd2318f1ea6ad",
    "prompts": [
     [
      "extract",
-     "1a619a4009e4fba68a90bffd39f5fe389cd9d5849b6412d5905f032af092745b"
+     "37fe7a4b1865aa3c1bd9d6892c41f2f23bb1fd4d9031090dbf04c6f51923ff9f"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "lantern-244#81": {
-   "output": "8307067f8de78ea1d47683dea36588ff8cc673affe96b1e4f9815d7714106e75",
-   "world": "4f9beb0dced66e3b8a0dd93f12cf923aaa5f32d1363a77633cf505ddd1b7e91e",
+   "output": "ab5704568bbb01414b0b91f97f21bbe990bab1ea3d5abb38d74e257c0efc41dd",
+   "world": "96caf079eabb5cc1cb59a4033acd72272aa7cd97f88945edec1d9e69a599c981",
    "prompts": [
     [
      "plan",
-     "2d6aa509e15b39e5fe236f84fbc36d31ed5cf10564cf93cce3b7fdd99a0e59ca"
+     "c59ab8ac7bf3f69976eb00ba11fd039060ab57332f7cd089d5cd1c86d55799ec"
     ],
     [
      "narrator",
-     "e2ff0be950aa93b3965a5d6e9f7463887bb814679e129783efe40d165fce0e14"
+     "168155466a5a2c95f0fda428541a1a06b9e8daedcdc05841433c89c9f4c50e17"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "lantern-244#82": {
-   "output": "20d68420713ce0fc5b91f06613fd4d601f0db6145f89e79bbadbb3a5be7c8788",
-   "world": "2bf8486ed0fbf1d39ecc5f00130e28a8e756e673a7ff7a957edc8ab59f726c98",
+   "output": "049b1311424db367de780a629c6350ccd6be2e331d85d952f807faa4d563dacd",
+   "world": "fc6c24a4deebb97826de9a57748a4c1085543de2daa892fd4af60a2ad7794226",
    "prompts": [
     [
      "extract",
-     "b2cd32eb0af2ab79bf91b8354420fee9c504be90688238ff1be8b6935b7daa33"
+     "0f7217b043d1fb89453d24fe65ed78606f23c98f58c77d8066de5880c05b1563"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "lantern-244#83": {
-   "output": "6b940eb324f7badb0acd50b9c3a390cdcd85adf3ef3c213f456112fcacc1fa6c",
-   "world": "81a8abdc44ee9c630c39d6c628d91f1553035c28d03b59d67ef958952319459d",
+   "output": "d5b6354fb3ab8c2dea16cf688c0abf336a649f18d9dbd484b954b78a0a5ddeb3",
+   "world": "0bd64c1f909c599be2fc88bac5e2b81d3926b3886314c09f1a03527bd8674890",
    "prompts": [
     [
      "plan",
-     "8ba0be9fa221f0738a1861b0f9ec759263f1f6769cb2ecd7b6c3842457001600"
+     "7333591f8762e906bec7e6c2baae331b2c616efb5afc8d5f98a22aac70aa29b0"
     ],
     [
      "narrator",
-     "96fbac4b7f8d02891162fc2f1871ff7d9e46c2a27599eff6ee94dadae4358220"
+     "cce176ef1a1c739877992ef0b3ea349b72953d8a2a44468d4f5e733597c8413b"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "lantern-244#84": {
-   "output": "ed780d24b4cef9fc753a8dc2c005cc6d8afa31b5c398e78c99d1200a18649b2c",
-   "world": "f9fc71af6d5af0b75e8232284144f2d11ab5ab82137ed184b5527c44642fd816",
+   "output": "7e877216efa262df63dc1bff5c0b57a92c9815bb8e6d8b1ea967273d52ff2bc5",
+   "world": "00ea85d7fa6b9aec9f38044048d6e42386f8eebabd0fa83aec70bb242c55df66",
    "prompts": [
     [
      "extract",
-     "227c3f0e80a190225442674b88d2f809db26980c6339101a830b9dd7dfa5b934"
+     "dac452e6b9c46cc48394bc707b423426651e80335475ff57af02b2c73d2b5024"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "lantern-244#85": {
-   "output": "fbcbc3fea8b13424e38e3add8112ce50ae2c36e47051064254ca6da037842e02",
-   "world": "14ca3a5b62f02a599ab72103c063e90bb4e0353b0273321c887f1f1769ccb79f",
+   "output": "575347a104e007b31cdd13c7bd2702dea73c225759db8ae3205bb8c1e7f7c4ed",
+   "world": "d83c872cd094a2e144130ce586e3e54d8c2d11d0bb3db004757e644e4e20f4f6",
    "prompts": [
     [
      "plan",
-     "f166954ea66c89bcdd0f604e77316d924c26d3671731fdbb91b13896a0d03880"
+     "18dca776ef65afb26600c53b4fc7842128cf3dbdfddf6090360d8217fba34e39"
     ],
     [
      "narrator",
-     "b1fb877751860d10ee01e0c6ddd6040be38524ef4e0744377a60081f96d5ee5c"
+     "28c296ee28679c45893697a4cdb33a55c27c7a926508731a73eb86ee86f6e0eb"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "lantern-244#86": {
-   "output": "b5d7c75e8995ee336a108582f46bfc97ce4f2de9eb118b4106c503e07e191410",
-   "world": "1c01e3a2306361c433bb482f5230cb9b42d8b02ceb5190cc71f09a3284177ece",
+   "output": "eca3dc01590447292a256283d71d0058068195f392374044f1c665790659f5cb",
+   "world": "d1e295073c50a49e5ca6aa7008718cf047097664dfef287bd76e206bf927e587",
    "prompts": [
     [
      "extract",
-     "2ec7c5ad672f9008ec087a358487949ab4844593c277aa9607420daf746532d1"
+     "c8276e0e0c0325cda9da6a53a8bf9fcfed421cb1f880fd29ea38233dfa45b63a"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "linden-246#77": {
-   "output": "56180a70310f47c996c7b8e4dfbf0cae9f87c0d00015daf4c490999d2eb1c3ec",
-   "world": "df3937ade91b1d8efa1823ddb9460ea2cbba7fcc01c2edaa8abf8cba98d950d4",
+   "output": "a74381fe286fd5b556457270da0556829ac95d63605ae721ec37c7ef3099c426",
+   "world": "78bb68db49d4764f5d0b9e7611c0c1811a1d30ecab871ceed01b1a56e3ffad20",
    "prompts": [
     [
      "plan",
-     "1657469a8277a042dc58dd5931c2a01ec514db68f0b6af17930e8d32cb040e5b"
+     "2b71b5dda42fb4dbf7bdfc88c1ee06a15c6c4c0d08dceeebe4a26423027dfe2d"
     ],
     [
      "narrator",
-     "91f938da7500f27765f018eee633370004e36c7034d18b34fc3a4139ef19780b"
+     "d9e4f9dee95bed178891627fee209dcc9f25111e7a9171dfd75ba57150235894"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "linden-246#78": {
-   "output": "15b828099076d72c201829634bd38a212681a1e9c6a06d47105d982b97e7a0eb",
-   "world": "0dc6feabc1a63778fa6654b16eb4982daa34dca74f5557dc71663134f20d2467",
+   "output": "c46a7d62c54e43c66a701d8c5d062fba02e781d1927f3e67ecf2a08f82e8ce06",
+   "world": "bd4502d09facfff3d2c7e5a352df22df53e96db27eebc0549c4b12c1b651572f",
    "prompts": [
     [
      "extract",
-     "c8d73c9ee15434dd8fed25429f620796027687be2fd687b69fb35dabb12f2114"
+     "fe6c937db0aa0dfd578524f0d810add999531a638b0f4e4c56d0555eb64ca58e"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "martin-251#7": {
-   "output": "99681648de8a44701fc2680e09c65445f8e6ba90038cc5b4d8f8fa407b78eca5",
-   "world": "755fef4d1cdceb22e033e35ddc05b432e8230617d2bbd2251f43c8406e602746",
+   "output": "7c196798510667a7291379570ec0d45fd45fe6e41558cf6783827323c3972604",
+   "world": "19fb0f9b0d2e4973fbd296ac6683ca704ce229b6acbb6ee4503175baa747cc89",
    "prompts": [
     [
      "plan",
-     "e2a6a032d62a942cf23db00a166ff0911c9544b15991a05ca7275094adbeb86b"
+     "3dee2df665d45697d4ed5e4299ef230a5ecc78d08d639279061a981515c2517e"
     ],
     [
      "narrator",
-     "edc099a181c8d34238e17fb9990819f9990e1102721ec463372e04926ac103bc"
+     "0bbaf343bd471cf61cc7dabc46d6457edb11f97619ce3fcfc347b127566ff3c9"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "martin-251#8": {
-   "output": "69a343e1add78243779e0b485940806e713a561a8ac77a49a9105c1c3b961f65",
-   "world": "09f75873e8ba6a938bf0ce4247c5fba5ba0219f692f0a207632c4ee1c5f4e01b",
+   "output": "16ff44c1e90ac2d34fa6b3380a945994dbd682f6ba10ff97b3427b6ca583509b",
+   "world": "52b9e650ff341699fd151a35242c3f60b76b7ce9558b4b0364612d874a25699a",
    "prompts": [
     [
      "extract",
-     "295d1d78ad3786ec5fca278299b5a6fc2156c558e488e54abe4b7cea5afeb3e7"
+     "df590393c4462952fc0ac3366b772dc5b81c9441adc29404eccb1534d5ff720b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "martin-251#9": {
-   "output": "55ffbe4a6dd3b82dc2f196c31944d1488c77d06beca9e7d1dbdb200ec32d4e86",
-   "world": "9cbd296808a6073f3825c563c07e277cba991ab9439fe88b025b74f96f6c3d49",
+   "output": "ca7b0528871c19d88fc225e1b6d9a66a1468b3a580bcb83270dc9a8ee40a8a87",
+   "world": "acc293b23402bf21b2cc0ba4020a0bc4f392db97ad51051371c1343397c1c9bc",
    "prompts": [
     [
      "plan",
-     "b7ea77b5c3c7da2d5672361dc8e5b3b767d0664648187d2dc29ce84a60dab7db"
+     "12946288011a28baa40773fb4d677ca3b65aef53f4badc7c74a95347a8d8a1d2"
     ],
     [
      "narrator",
-     "6307194dec1ba3f8883f13e000a47a3d1394434d2ae34480174cd39611333d3b"
+     "1a7271f79917f75d7aa9af15064fe8585f50a582f9c19ab50c526c1513168a85"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "martin-251#10": {
-   "output": "f28130ab57dbea6850bf935672b2efab2cf0872a25a34ef41ff3cceefef149b5",
-   "world": "67c22d341bc4576b3eb1e40fd15a013c12eafd5b84777eeedf01ce75be35f70a",
+   "output": "f5c726e5e8a6438ae269f6e0cd574e30f4d1ff814c406c89af12bf3fc2cc5432",
+   "world": "7de5389aacb7e6165d1e37fbebe4870aec414871ebfca2878b1e48bed1e1fb2d",
    "prompts": [
     [
      "extract",
-     "c49c1f4f5b619c6243b49d1588fe6de0bece9250906356ac61ce2baccac53fda"
+     "d1a5158c569357a6ee0774b425b523ee8b436cf88e280a0080a04d25e2f6f8de"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "martin-251#11": {
-   "output": "31564880f8b323f95449e0d6378b85b76a69791892b16c144afa13c957bd840e",
-   "world": "93b23052cd39e96e418e897552231760bf3472b55c164e6935e4f635f74c8e08",
+   "output": "1017f90d4f5925b4495ab23b6770f95c75d2d6de4e3616233b7bba8d118b97fd",
+   "world": "d713663a2df18bbe6f80b24a07846966a3e69d72fff11bb66dc86d5c36710d5c",
    "prompts": [
     [
      "plan",
-     "7c077dbd44ffce0e1e587b3baaca3ceac54a309312f700f49e354c21d27c6fa1"
+     "75ee0d799464c75e56b6b5e4f638072c0bc95bde13b048ab6735617d381089ef"
     ],
     [
      "narrator",
-     "6aa8cfb8ee91bc3346669e22cc2ec7db9ade2121e7548ff902cb1346e3b50148"
+     "1fdbdd998d6af00fd8ffd6b076de3c65c73a3014eb7693bbec592cf4206886ca"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "martin-251#12": {
-   "output": "a708a8aefd34c8b3e766fb503ae2f4f202af6785a8928be1816cb3f12767e11c",
-   "world": "281748726f83245d154bf725899476ff5df9f57b660d09b2a0f23752443f00b2",
+   "output": "9a03a1705aa357c78f4d9c8b4c74ba2ab45a74b2afeb1efa6cc9c05d57aaf1a0",
+   "world": "d0352aa8ef337a97bea71cf081b54e9b971ed367d754e5857effc7cfe6c041a2",
    "prompts": [
     [
      "extract",
-     "855a50724022edce46facab59896353a4c2fbb2c8aae527ec76ad5598237dff3"
+     "bc0011bc3925317af474701593e9d46512d41468e051e9ef9154bc283de1bb62"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "martin-251#13": {
-   "output": "cac00a3c0895f3f34b525b79b76d8752214d73e3aba3d4d3648f47834b23600e",
-   "world": "1d2eac78a77511897846bd560750c3e6b555ead23ebafb225bfc18bd46787df4",
+   "output": "c8283ee6bced64c3bf369d7eaf27e4104405ea23871987895110a6cba4e47e25",
+   "world": "45459b6073763e09542e3ae52f8ec36597e8eb11456b991f780fbb2deabe37f4",
    "prompts": [
     [
      "plan",
-     "a558cba9c14ca6fd8d208eb16af64c919d6f7df65af1d9ed4b84210144a7be4e"
+     "efb5029b3f1d06ee512d02e9985198300f6ea8a3a46568836e3c092b7105fe74"
     ],
     [
      "narrator",
-     "57c2a2ce61efbd07f570f0eef4b9e60257221f1640cec69e95a0a41922f2c1dd"
+     "d9894ff8dc866210e6b86ab6ecf005e5f019b2d62cf7433c99f0b75145fc9b83"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "martin-251#14": {
-   "output": "0c7a0021522e206dc689e2de499a23086d9ea51a1ec05f94d5e676655edfe899",
-   "world": "ace286a5409d2bf20bd819a2a62103201ed0d05479e96ec938954b1857b0e4bd",
+   "output": "7ee44330a2f1834811d3a897880bead78a08878a14304be650186a7a6102e70d",
+   "world": "e3053087e36670937038a0d61149e4545f6114fd24e792aaece389d3b1714228",
    "prompts": [
     [
      "extract",
-     "16ae926bc23111f744598e67e118d7b3155e68e9b9c72714efee0c9f7c8ec44f"
+     "1e214852ff8518596df0757718c54e61433e7601a5bc80754de38c9c99ce8c7a"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "martin-251#15": {
-   "output": "299452e1fdd4e4d11c9857c59ae6269f1c92bd37fac708d75d1d4b35bbd54a95",
-   "world": "74128cf8eb9b30eb1504a41703eb68d13ec455224b50302b6fcb044853f1764f",
+   "output": "85a5bb89be8c8fe1bce5b79d62a08fa8c0655cd4bbebbee839b6ee063ec78718",
+   "world": "6cef509b0e862331ab19425742a68b9a05e5ff2fe9110b98a79a3763a1b642af",
    "prompts": [
     [
      "plan",
-     "4a33fbb82fa3773f661bb7a989b95c62b9c23691762702c58718a9af9bf3074a"
+     "41a0ded312ac64c78e713bba1236b2841a8457a1e8c47fba8b0c749893eae120"
     ],
     [
      "narrator",
-     "0b519e86f9ee2c89b073c4541c2320d39861a43e278c2a3b54c9616817b14612"
+     "05436c893b906d69c1a1f9cae8dbca9f6c82df11121ba56ceffd92c1bba8c33e"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "martin-251#16": {
-   "output": "062e49a25d9e41d0df8a1c1c0381aafda91cb821b9fb166b98b51766c6e83e0d",
-   "world": "9537963d4aedc6424f2a6e4911e96c2e5efa1b2c291801a5d7f37af2d3746c81",
+   "output": "417471fb1b0f5a77bae6f56a385879143071ff97a42a33127f28db867045dafc",
+   "world": "362a5ce384bbb4bb742dd37bbbfd7b6f3d682c4dd6661ad79223cf72672583bf",
    "prompts": [
     [
      "extract",
-     "e44dec207fe5601baaeea24e973e4cadb63548f803ad7148add01c38577cc9ea"
+     "a2f21e65f8e5446ec52b0bbdccc5ee51eae847be5b08ee21c6716a02d837359f"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#45": {
-   "output": "4a9068e4bfa40458de3aaae1773c633663155d6ad5783027e2c02ceca13081c8",
-   "world": "7b59cb92a2dc89c48d174eb1a0cd392cdda7a184b54af26119141deaf834c52c",
+   "output": "810454e3655b6c61161794e288644338cad2d5e08aacfaf1ec06280a8350d788",
+   "world": "f52771a63a896252748ca44d8725cb1aa669c65cc08b40be712981ab63edee63",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#47": {
-   "output": "c8dc6959144f8acef3d9abf2d3cdd6d98e499882aed146a4f44705777e4d374f",
-   "world": "60068def157fbf641a3aeccfb888772e6f4b139599e021a5c80b365ca3a7f81d",
+   "output": "ebe4996f94f734d0b433d105b4a6a219bdae932da323714d9d2dc294578cb6d7",
+   "world": "5dc185598bdc71d5fe20f4e0184869af81fa6bbee7259dc0e5f6bbb165091532",
    "prompts": [
     [
      "plan",
-     "921f232cfa6bd98ffa1ed3f2f29359120340bc45762c6ba3a333913f60993f95"
+     "17a536c3e7bbd081689a1d1051373d5014a8882866e22559fd02f2c9157337fd"
     ],
     [
      "narrator",
-     "e570d6c644cc68e22410af6f9060f4a330a071abdc58fa169d5ed2d48d4bf608"
+     "b997b9470a149d62d2e083456a4712ff3cc52b147a4038e5ab00231909d2cdc2"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#48": {
-   "output": "3e9ba10d11b129ba457e7db4f0a0746fd580eddd6958236caf821d6c8393f99a",
-   "world": "4c3ca30eee30d7bd3ee56909b9206493cee4c82579642bdc18d9872ce04445df",
+   "output": "cb568e86fd81d5bfc1e6de42cbaa09cb724613abee0aff30e98ebfb5d5431261",
+   "world": "84554494695048aa3bd01a3db81661a2a344dcc85ffcd0082e1960be32d002a6",
    "prompts": [
     [
      "extract",
-     "437c3f8df4f6240565f65d5f6de87b4b780db16771d303725cc5f8daf52be9bc"
+     "08d98e09322e1136899604c1dfe25f6ed03ef85da4e6971b0052f836b3ff6776"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#49": {
    "output": "bda3bcbf0cec852b67aa2cffebdcc9222d36788d4cb0c4a101f6705bbf36afd1",
-   "world": "e4816c0623c1a36a3873d4334ae1185fcec39feb56a9133eb7102f0e42ccef04",
+   "world": "e60b8dc675a5b07bcbece507c047cce620e089c9b09bd40fa7eced7c34626ea9",
    "prompts": [
     [
      "plan",
-     "1e8ba0bc4f85b67cce15d39cea8507f9fe7f146a4fd8587ebfecca00d151e5ab"
+     "cc0e2810ead68fb348c656497d3efec6ab5d10346e0bc6a86ace5fd795e51db3"
     ],
     [
      "narrator",
-     "22cfbbfdc2c90df969502a83138f38d9b0d52d275f3015213d2d6364c75a3321"
+     "3ae258e751aa9e05895e7e2865bd9658237560479e8ebd2d0b40993e55443dfd"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#50": {
-   "output": "332f01c2b27e063ab7c1b1af9aa2423292564644b61549778cc548b37ce99efd",
-   "world": "399ab18ec4951dd647ce24cd804cb0ba601380fd8ce1341dfabceb33c6bbb789",
+   "output": "068e4290172c6201b7941a2f0cb4a7366bc7e937ba9dc42cff02fff249d4d9b6",
+   "world": "1db38487436957167eaf99cdb7ceadb4ecf26cee1afad2f6d8dfb31dd63b3f53",
    "prompts": [
     [
      "extract",
-     "2279ae1384d26450e169776148572bc0765e494ca9b9749324bf02a1f9867cdb"
+     "c0021a286e79368434515365a52333a9c6c0d1549e0335f0c8a4e0e63c5d52c2"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#51": {
-   "output": "027345f3d1bca6bcdd50d20a35aec01042be1c5d1943204d4a112bb1ce9b2f2d",
-   "world": "9bbd9dfe2884c45c46b23e97bacf980d82026e0cae28066de6a2637ed251713b",
+   "output": "7444ef1ef922070c99f0ac953f5ac3ab4bf734bc379935c82f13d9bdd59396eb",
+   "world": "21b9f4b85c21e82fc4f466fc11365e1d487b7458c0bd2cf8f4351d158f34906b",
    "prompts": [
     [
      "plan",
-     "e484a255aa4b28f01b97042896b2b22c3a829aa03a3c7c7c8388ee0fd4fc538a"
+     "3af8ec286864f09c2d3ce2ff3c19cfa804298843b621290453017d1bcb285e8b"
     ],
     [
      "narrator",
-     "a27dd0a54a5f38ce18cfa3a94d19a9b0d352e66d4b85f7ec58ee9f2a2b1120ba"
+     "67b27bbe648d6d77a062d726a7b0e7f7af6d750b494bba58e1a18fd9d75d5abe"
     ]
    ],
    "unused": 0,
@@ -2371,118 +2415,122 @@
   },
   "moss-242#52": {
    "output": "d69d43cbe5dff9e1c7c1a04d0d0ed3f01bc827f2b4601de71547098b72a768fa",
-   "world": "17a9ecfcef40e8fa1b1d9dee6cc7399e61cbc985a3afd742334c7293995f1c99",
+   "world": "e28659ee06dc2888e504dfdc0541222b082d052959ca9aa5adc40ef28d6e47d5",
    "prompts": [
     [
      "extract",
-     "f298ee095f63700567db6266502098a1b060597888d075eb5cc1cc5961e53c17"
+     "3ab5dce8dbf976cbc77a6baa4542435046a4dda569fe861bd2a30d4215e96544"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#53": {
-   "output": "b4e95153090636f21034476acabda3a328f7d165360d5957ad1372829d4c2b5f",
-   "world": "7308e0cef7cf285b3abe153f6a00c3c9201a994adef7df8055f8c122cecfa106",
+   "output": "a147dc7cc3e65e8237bb165e5e05f37fda609c27fbcf8bbddb951fdb1692e066",
+   "world": "b4e812ced9d7592b404dc7b31a7fd5ef365feb0b6bf7cfe6371f1443b7eb9ac2",
    "prompts": [
     [
      "plan",
-     "b0ba4a78ff3c8faae211d4bcf7e74f392a7aa493bf8b10235daecb05d67dfa38"
+     "cbb97870b337c218e23eda003e7564dd9b8021aabaea01bcf2843169be80d5fd"
     ],
     [
      "narrator",
-     "8b88091157f821c2d8b6a4f02fdf693a8a086d4dfa5618ebcd75dd165d9ef291"
+     "e359c909d77173e02c58685f6e0e18d5e6a62b5cecef99070557ba43a00388cd"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#54": {
-   "output": "9da5f1245cdf67b3033b24884948af4c09df919f970d00b7890becdd4ff4b158",
-   "world": "173a0498e0fd876b5e0d83a82902bda75cb0004818a9dd3d9ef72c3bfd29d18d",
+   "output": "da30f7c5778cf5b8e4f2d9d3dc44f410da4d948315466e9ce6b1c6969b28b488",
+   "world": "13369334affdd4603f2196294e2a91e40a2240a74887d273785c56ca6893ca45",
    "prompts": [
     [
      "extract",
-     "3d0bd1a8d119118cefc6123f33cbe90c835fbfa2c2b6af99305e92d56c0d37fd"
+     "60e79dc24757be31e82db5df366dcc49d045ec40390e413b4e3c7ed387ad0586"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#55": {
-   "output": "24ad6915f5a761ba7059b2546948f59bddc8a6be94b3d976123bf55e4be8c135",
-   "world": "15e8f7ae8ab5590ee5c7cdafa18c4c07671d609637d42710be0719738cac7ece",
+   "output": "2ad3e623dde5d3d0129d2c79373be7c79706385ec2cf3423a47ebbdbc4cb909c",
+   "world": "38428b03a8bdeea1516b3debe6e4a7546cc42c2de9278270c9b0dec1b9103c18",
    "prompts": [
     [
      "plan",
-     "c8bd9a79fe6f1074ad66b0a24b4cd3d8ce38053abc15ee2dace4b645f9913747"
+     "e86339b206253bb0bd86f167afe61862d18645de43f1eb639b2b73524abf93e4"
     ],
     [
      "narrator",
-     "c372ca1169d7a205c86e8e5181581f2b866fc3d4f8527b3c37ba08f3531654c6"
+     "bdf46df95d2b44f98e2ed784975add8ee18ac1623f13d3245a5352b5afefa0f4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#56": {
-   "output": "3704d5ae488edb08310276b65e18966dc128b8c381313c3065b494fa885010f2",
-   "world": "c7b6b434bc19c9421be9918a3971d13a8b6e851e257ff1623b0b652cc6f21df8",
+   "output": "0225325360f1137fb6bdb23a8962ddb2e23868b871e33cee34eb3beaa7455d0a",
+   "world": "eb79e058ac6d56338bc73fd88490721c3c0e597dc1a896208df5c6b07e2eb566",
    "prompts": [
     [
      "extract",
-     "5d1f0f5d1419e543edd45ccbfffd9822132d600d20e490cb8fc06b6617f4eafc"
+     "7d5a11235f792f1f3680c6b9838afa88e46e6591196c531703174296d9348e3d"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#57": {
    "output": "703022e7b07e88681dab52e0e0108ec306939158e55c85132628f96c125c083e",
-   "world": "5d269b5b83ed63f25f5b6eaa4c27018263f4fd86bd9ce21047079756a856f03b",
+   "world": "1b6bb7915d3bd16484896581626deb527c7510432867d98710f1f077ab5f3277",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#59": {
-   "output": "0e55c4e4658b01bb2a1afaa7528b0ef34e4ff81ac5e6ba75aceb3899effce33d",
-   "world": "533972e0f167c24961c0088abc6f92194a1720196981477c1af0baedd78d421c",
+   "output": "cd7c7e11359293ae03057b97feb972cccdad81d192087d6337857d9794c4c25d",
+   "world": "d02c71627767ee398cdf418c7b5108fc4f0336392ab695c08415fb8ae679e6f2",
    "prompts": [
     [
      "plan",
-     "8beb07cf48ebce05828fb70efae70a0e135f0c86c7dd556effacf018b37d995c"
+     "28f2ae8f15415448907f25291aa7f7adf88ded65c0f3ab92e9c727e14c0c8244"
     ],
     [
      "plan_repair",
-     "797fa5fd257cd0af2cc2bd80b9d361bfe2cf96d8786bd0b0de7e31eedd3cf4a1"
+     "ee4ffce123b5a40e1a589a5519e970575010649150bee4b49cb194ac895aadb4"
     ],
     [
      "narrator",
-     "65e57df9d5f29b95b5dfdf564dc6ba18d111a5c52a81c6dc419eb534ad0285ea"
+     "611075ce60706d5e98893324ed4cf831047f6633ee7be68c751f0def9121660d"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "moss-242#60": {
-   "output": "3a82f2f4f3b1364b756d94d762bf671907c8c695e2b0374145ac936a30ef1fbe",
-   "world": "b9357320742ea313ecbb028ed018d983d56c51a991692253ef1f37141d6b65b3",
+   "output": "409d3ca6c133db51e48095c5d6e90eb24bd6c09a06bb4d3dcdd1f4eb4b425fa3",
+   "world": "059c233f86dd27fdb3913c890e5061ac484709d8ad9935b9f326993bc3efdbc1",
    "prompts": [
     [
      "extract",
-     "4eaec00ba87f09371deb20a1e5dc59e2e6683f3f8a87fcb17a1ad543b91ad251"
+     "543182f4a41acd5fa8b803abc26c0e54f376efcbadd98c8a7b5b764bf05a7245"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#61": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "d59ce5ef99ffd6a5bc8dca4a03f2f4dd3489d6f13e6a559719f84ba8b8bb3a1a",
+   "world": "f9be533e501634970a3a9c7064c2fa6ac4ea1ffc3176a4f667d85f3040fd0b8b",
    "prompts": [
     [
      "plan",
-     "6c2878e0c64eba73e55d2601dc630ea0005e2f829f6c2feddb4277d534933ba3"
+     "f8fc9e947ee258ed77c19b13df75e686849857e6d40776641ddc3c21c8936acc"
     ]
    ],
    "unused": 0,
@@ -2490,11 +2538,11 @@
   },
   "moss-242#63": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "d59ce5ef99ffd6a5bc8dca4a03f2f4dd3489d6f13e6a559719f84ba8b8bb3a1a",
+   "world": "f9be533e501634970a3a9c7064c2fa6ac4ea1ffc3176a4f667d85f3040fd0b8b",
    "prompts": [
     [
      "plan",
-     "6c2878e0c64eba73e55d2601dc630ea0005e2f829f6c2feddb4277d534933ba3"
+     "f8fc9e947ee258ed77c19b13df75e686849857e6d40776641ddc3c21c8936acc"
     ]
    ],
    "unused": 0,
@@ -2502,11 +2550,11 @@
   },
   "moss-242#65": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "d59ce5ef99ffd6a5bc8dca4a03f2f4dd3489d6f13e6a559719f84ba8b8bb3a1a",
+   "world": "f9be533e501634970a3a9c7064c2fa6ac4ea1ffc3176a4f667d85f3040fd0b8b",
    "prompts": [
     [
      "plan",
-     "6c2878e0c64eba73e55d2601dc630ea0005e2f829f6c2feddb4277d534933ba3"
+     "f8fc9e947ee258ed77c19b13df75e686849857e6d40776641ddc3c21c8936acc"
     ]
    ],
    "unused": 0,
@@ -2514,15 +2562,15 @@
   },
   "moss-242#67": {
    "output": "5d51a0b09a800a8d6b568ebbbd3959ab7dc720008830e7006d9ac5affa750191",
-   "world": "a0fa5d58fee3c7db29463bc8cf2d99401ff0d6a0ae947191205304be1cd7baf7",
+   "world": "37164ff2b975510e2f5a75547392fc6332d55e3207c963d64e0ebe06f361c6cf",
    "prompts": [
     [
      "plan",
-     "6c2878e0c64eba73e55d2601dc630ea0005e2f829f6c2feddb4277d534933ba3"
+     "f8fc9e947ee258ed77c19b13df75e686849857e6d40776641ddc3c21c8936acc"
     ],
     [
      "narrator",
-     "fcd44edc313374c785e3cf12b53ce6814a1a04a48f3a9b628295afdd96167476"
+     "0e087074469c7693142b92736ed277ee6d399577a429d3ada98820d6c2a61642"
     ]
    ],
    "unused": 0,
@@ -2530,27 +2578,28 @@
   },
   "moss-242#68": {
    "output": "2885a89a5f5ca6bb6fae43aaecb98244977ad478eb8624d53e487d4c3e1b3edb",
-   "world": "7114683bc2a2a6365c8c6ef55ad8c49e2dd796b37467385103e2f3e227962f01",
+   "world": "c0eb76c8b7e54b75d6bb26ee7882149baac51e656e13346cdc39a74b5394293f",
    "prompts": [
     [
      "extract",
-     "20cbce6ed6241d0f35dc87eb4c9c022b341e36bd34e725f61c7617419c76ded4"
+     "669287dfc0fd676eb5ad21f160a9786906c48a173db17e69dd3ea936bee5ff50"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#69": {
    "output": "4a6896dc92a2c9ad93746c7cdd5cf9932f2fb89c3a8a07d0cc7da5a0c1827837",
-   "world": "3f42ab1bebf43f07da40fb88062ce2fab71da9d5de5b1a1e2924f6ffd6a3ef0f",
+   "world": "b442c7f720ae0fbac147e83ecc193185114e1665ca277163199aedc3728f8162",
    "prompts": [
     [
      "plan",
-     "244f75e2dc42fe7f74674ce5845574301d1b135259809e312ab360dd5215ae93"
+     "61b466c5b11be339f2a50496e07324dca7f6fed2e1aca444c4dc009cc3cd791e"
     ],
     [
      "narrator",
-     "0eb3c29b5436b11c6f4e5e707c2399d1c59b9e5ca50220e58f773350f8869697"
+     "81db3cef70c9c49e9915048e310afcd085d0517453dbf62e47bdb517b5fbc690"
     ]
    ],
    "unused": 0,
@@ -2558,27 +2607,28 @@
   },
   "moss-242#70": {
    "output": "17d04561a87abeda1afdc13554b0891565c52b55a00a483a15a4e0d11ca2cbe1",
-   "world": "4743fda20fd9c021437bd7019776dcaa5283345fe0bdcafb122b3edaa23eaf74",
+   "world": "3528d652691c975ce3f048dbafac83e25d739e48b9a0fdd94b585813205e3d1b",
    "prompts": [
     [
      "extract",
-     "2147ef0bd18e6a4a4177688bd261ca345fda3d768264095fc04e184d30768542"
+     "ea136548bafbfae9d5de56907a8d10e878f30e7f61119ae08eed92ec803a4b62"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#71": {
    "output": "56c8829a8b6492fc9659210688f9167ba2e9f1a8c77af7f6d7ad4ae7fb69812d",
-   "world": "2942d33bb69d282a9fa8f24cdac0ac2ac9e45f1fb020ff24cf87d9239b9e6b36",
+   "world": "b5ef52feb90ac1bf805f46d9dba145a25fb1479953e41a0bb8e8896274c9d22b",
    "prompts": [
     [
      "plan",
-     "7a486d5f8dd5be9ecaf2196476b2b25f1208cc7cc44c2f38c807d89df7046ee9"
+     "d86955457dc28488ef57758cddcb163b3bf4520db7462572555c283f2e6c24ca"
     ],
     [
      "narrator",
-     "1d8cc05f71a73657490c3c1a2cd3a1046beab33b08f815e8369f97465680cda0"
+     "e27a2899ac3ee3005b9fa4bfbdfc4b97bd541ae5b10a520e82857a2d0d9252e8"
     ]
    ],
    "unused": 0,
@@ -2586,27 +2636,28 @@
   },
   "moss-242#72": {
    "output": "17d04561a87abeda1afdc13554b0891565c52b55a00a483a15a4e0d11ca2cbe1",
-   "world": "2942d33bb69d282a9fa8f24cdac0ac2ac9e45f1fb020ff24cf87d9239b9e6b36",
+   "world": "b5ef52feb90ac1bf805f46d9dba145a25fb1479953e41a0bb8e8896274c9d22b",
    "prompts": [
     [
      "extract",
-     "ec225db7f2c5d490156a95aecb0cf608c98fb93d212ebd97b4b595d6372a7b0d"
+     "4b4952e1ced18321615b46ca1e14d2d7b6a6c59620f0a7834b474682b282724c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#73": {
-   "output": "b2c6e9c3d0bb7c905dc94acef837a1b7cd1858f8428e094f20fdaa26b22da081",
-   "world": "c8555b2c6214d69b9405979d2759a6aa508839b531a76eadbfb435f2c69d92a3",
+   "output": "62144f68578ab3f72948b073a6a2ad772b7e51192590c0b82f95dcd47a70020d",
+   "world": "e7eaee908a1b31123a8fc6f743f0b520cad0f13e959731d13343b29bea6706d1",
    "prompts": [
     [
      "plan",
-     "493ded81ab1df3a9e36394996eb331dcfeb498df902b7489e9bb2ff35e3526d3"
+     "e4fc017f6ff1902cb4932588a7627381414be9743f8ab0ca01b0dcb17cffdb9d"
     ],
     [
      "narrator",
-     "b1fa8214a06a2219344d85cad289df18d6a9892af53f7bca71d542fac9d24e1d"
+     "0bda25f1b9eafe3a8b4dcaa609e3f6352eb19fc5842bcddc791972aa81d80c70"
     ]
    ],
    "unused": 0,
@@ -2614,27 +2665,28 @@
   },
   "moss-242#74": {
    "output": "17d04561a87abeda1afdc13554b0891565c52b55a00a483a15a4e0d11ca2cbe1",
-   "world": "c8555b2c6214d69b9405979d2759a6aa508839b531a76eadbfb435f2c69d92a3",
+   "world": "3e2da092f8c7988a3221fd1898456d8cccf1dc5bce1a8f1f9d784380b9fec46f",
    "prompts": [
     [
      "extract",
-     "ffcadcf894c66727a467a2090ad304d4ae68e4490af9256489ba6421780d8cdf"
+     "199e626e3888d9eaa8716cd44c615558a8b8693ea1347dd0f229ff20537660e2"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "moss-242#75": {
-   "output": "9deed0bcb8025e79aefe235298bc82f17fa10a281f1c4220e991cdc7ac657c09",
-   "world": "2142c92fb4969d645f54ac3bc235f8ab2f721ce02945232996f5215a8f64209b",
+   "output": "fa8b918e08bdfe0ed3149a20fe04c63b298b0b54110c4e84c677e446c32911ff",
+   "world": "46c453fd20367d5d900e07f4d6cd21583cad1f24cc24046441047814fa705292",
    "prompts": [
     [
      "plan",
-     "e5931d42e3d46e35a4c99bd025f4c69d6ebb22c0407ff84dec9ce8bbab54d103"
+     "f25e76b8529c2ea3613d17d1091fd7b930301c5f12db45caa737cf01322fc955"
     ],
     [
      "narrator",
-     "c7bbf721d5417aeae78f95811387fd10240e297c4062099ddd0b4bd032b10c0e"
+     "6e2e7a1b5f51976e28dd1f186f131f760e416b1aa19ff74c25ee9ce7e30f3e93"
     ]
    ],
    "unused": 0,
@@ -2642,27 +2694,28 @@
   },
   "moss-242#76": {
    "output": "8e56c414bd4a1195f46204b130f5c85376621764569f8f0087af6b5716e76401",
-   "world": "6b2fcec06fe10534f987b986e8c6d8774801017dbb8e1108f866c158f95bfbd7",
+   "world": "ec7dd4784ff67ac5b98b1aa00ff8cf277aaa714a93e8e4fc4754a4a37412f056",
    "prompts": [
     [
      "extract",
-     "045fa4210f41a532f52ecc6cf98909034cf1f99a661e18f471ee975b0489f347"
+     "084bda101a38f4879a1369a6f74068e0a389dd7313019e8e55b5e9779834b49a"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "oriole-251#71": {
-   "output": "18cbd051b547bd822f186d23b40a16431b18796d154684cafa378782abe0cbeb",
-   "world": "fb5c4ed072ff55a4600ea764f1a8aaf177ed4208983d6df782c9bf2baca87ee2",
+   "output": "4827f58b872b53062f9f8179387f956b218d5843bbbf53e25fa4d739a41f1475",
+   "world": "4e6988b1a312d7228dcdd4c72a4fde88346288217e99139dfcdf19f9df9fa7f8",
    "prompts": [
     [
      "plan",
-     "f5766b52af04742a019a175bb3cbaf9f1113441ff5c44e8b423e8baf06b4b8b7"
+     "9608d251ff496941d234541f749a00ebca81f65117f488735a4d9d5eed93d749"
     ],
     [
      "narrator",
-     "6740e132d8847972eed68368f61d8a3a3ba93689c06b445992238fab360fc318"
+     "77e5852107e4227f806a739284c9a8bef208ad81096ee5b27b2d578c1fe740c6"
     ]
    ],
    "unused": 0,
@@ -2670,223 +2723,225 @@
   },
   "oriole-251#72": {
    "output": "ec93633cad477682ecf58e10046c9446b64b2eec2bcd2408e323c5ad58199747",
-   "world": "b24e62a2afa075619bcf256ce326a23ef97945b82acc097d0c41c586d4ba2898",
+   "world": "71eacfad166dc32d118bc20cb64434bfd0a157c80cb12ff2333837f2ebd9ab69",
    "prompts": [
     [
      "extract",
-     "3721dfc3531940ab764079a32b475d28bb4648201a95cb58f61476a824dae928"
+     "2cf813d1b0dd505d70dc21395555924ee69ae198e126fdda33ca1807594ef628"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "oriole-251#73": {
-   "output": "bb4b842f297a28649caca5e0fcf6fc7df248aa46e3d14d03adc10a55b684b4cf",
-   "world": "a65aa440a5b4bfdb0770f42b8e7b94bcc8edd614c0301a4c4eee3c66522c8187",
+   "output": "bc7c4721c853285c9ebd94b348c5b3825f73c971b9985c133a9af9173511abc5",
+   "world": "980052c8b4ef688d0ccd44472e90b5792b7ff47c36b73a6c78c1a218978723b5",
    "prompts": [
     [
      "plan",
-     "6d21880ad1eec293e4d39c04616786aa10cd66064a14dee13c9d8f700612f905"
+     "e91b8ed7d0f37cbfa6781bcc22699f9abf1c875458f7ac8d428604097d06f6a2"
     ],
     [
      "narrator",
-     "507cb04a65ffd2b2a5ab7654fbb49908f2513e7bcb78dc97a56ca686aecf8648"
+     "c0ecaaae5081a3bfa65b8f5ec6bd25abe94bbadc3d0e4747c499d1d12356a68f"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#74": {
-   "output": "3a3befd1eef557da0309ec2b88c2e703a50a0c5be8d6d972bd6cee849f25e585",
-   "world": "6955416713a646d9e77e9841ac888688bad32c358164af3e8e5d9ad38d9385bb",
+   "output": "a15e2e387602e5d1770b37b6414cc452c5e6c111e4bff99b72da367144b752e3",
+   "world": "11c6cfdfb9f615548bc286c731d0b8303d243d523c7f4a94b1d9fef038bf2c63",
    "prompts": [
     [
      "extract",
-     "85837df627f503155ea0063ee172fdc66c7f2d62aee4601b409c43df4858d2d7"
+     "704512989f303418fbfc5a8271640da79bccb146dd84217e06581339b942fbf5"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "oriole-251#75": {
-   "output": "203f5c92708a15cee28206de4de18d53798d79b7d9fed4c4fc98ced4ec2d7947",
-   "world": "cdde18a25cbd408bec01b82fd455c73f7c01c5f6a207b700f1f936bf2f3cb735",
+   "output": "4cd83c9231122ec58fcb21e26922093e819f464a34ad328ca85c7774ec766c02",
+   "world": "82e6ef97dc2bde95984a67be0862b88675f8b08e977cb09988ea52d7bb65c26a",
    "prompts": [
     [
      "plan",
-     "2109c64c50c4f63f1fd139ec83765f5f2d9f08b3bd966f58c652f82bece13d64"
+     "8fbde1ed6df164ea471a1bf29c49a65cb30eaab73422758bb10ea86a0803bb63"
     ],
     [
      "narrator",
-     "03d5a2362bcf410aaf76aca5f88621d8d8616dc20ccf250a0ddb9be843d2f50d"
+     "4177dd579c54bba792cc7072ab10b67be1c681ed81b87f3720709d0fc6992039"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#76": {
-   "output": "0e47d9df24feeef965e8afb421711a66eab62e27f1af3969081ac1e1231af82f",
-   "world": "a3cb1cc89489d107112a880ee817a0730778d095cd479d32920f817d88d2868f",
+   "output": "3e7ea35ddcffccd1e712d026e7cd891b06256a8331594f68a42c8d6a31c477d9",
+   "world": "babb129c0effbf432b89a4c4198cdd56715c654e6e88b719c3cdd011051635d3",
    "prompts": [
     [
      "extract",
-     "5b96b83528f95d73040346518dc6421b937e23df97a63d20aaaff06bc54c1cf4"
+     "817d3a4cd6cc1303cc7fef3fc63412afe6d9dc260bc55499f0835dcc2c8b586c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "oriole-251#77": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "a3cb1cc89489d107112a880ee817a0730778d095cd479d32920f817d88d2868f",
+   "world": "babb129c0effbf432b89a4c4198cdd56715c654e6e88b719c3cdd011051635d3",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#78": {
-   "output": "e58c5279982fcc428c342f6511f144e6542f9a7e6fe8fe554795c86ecd61b384",
-   "world": "aaba6892c8b3daddcc03e51dba7215c8efe6f0b5cb4dbfe27fc1ebad7822380b",
+   "output": "262aecc2ec954c7813671dec8cbcd3de2d7b80617a86f2251c5ab82a33c2f98c",
+   "world": "03d6437611b4350e69cdc05c0e64a1ff0c46889f0da210ed92823d44efa0d740",
    "prompts": [
     [
      "extract",
-     "fd770e74d460a3de6011c5608247d9b70a474247b0e0c013e31ca561aa4bafdc"
+     "94421360fedb044332b4221c4210c9288f0f14d3adbdbf46484daf9c963721a7"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "oriole-251#79": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "aaba6892c8b3daddcc03e51dba7215c8efe6f0b5cb4dbfe27fc1ebad7822380b",
+   "world": "03d6437611b4350e69cdc05c0e64a1ff0c46889f0da210ed92823d44efa0d740",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#81": {
-   "output": "07b8196ec321d1d46756795e96b6ff54ca0aa75437a8434b3a810ff99deb5f50",
-   "world": "79895728fb2068c1d928d5b40b2db563de4cafd6c6ab84ef96e944840c4b4cbd",
+   "output": "c50353791021f0dcd3c5065cd6c063c0b5b6735f8cf2d55e49fdf720a1af67de",
+   "world": "ad9536fd8bcf9ab9620c479a615ce8e13ad5441c347ea91d349d5f368b2d2356",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#83": {
-   "output": "b241572cff3d49b780363fbc15a6218cee167198b9bf95a24f2ab1ac944c2170",
-   "world": "ebdfbf251116af0ce758e0efe4747808ede226b06e48412f11bbfa2ba49e0933",
+   "output": "751ad069abe2be2b286def5c9961cc370fb834e28737d4a686fd6239ff052981",
+   "world": "d07e1c2b05533fef09c1abdda71a6f38e3ac465420f157ebe30da919ac1c1343",
    "prompts": [
     [
      "plan",
-     "811af127272c3d5e88474b4e46493fa7a60853712f935bc7716c5a56db3f3558"
+     "7a6026bb17a63b9f99a21dbae60ae4d81e4b9ae5fde87a84eab4d817acb95ec0"
     ],
     [
      "narrator",
-     "a1bebfffbb88768f1032323cc7c23851f2bbda89aa3eb423e4925d65c7ba1aa4"
+     "0bd9a90117ee4c6b007081ec9d0dfd06c908500645a26d58fa7cd0dff569dbe6"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "oriole-251#84": {
-   "output": "fba9f3cb67b79c38b9459cf2511ec29edb62fbf5baed246d5c0c67791f4c6e1b",
-   "world": "6ac4cf0fc818eda853cdf96340615b7e97e63ac5ba55e11a9142e22e06a09920",
+   "output": "a016f9e18c2114f9da097004ca3c3762d17e8745383166e446bbf6ac632652e3",
+   "world": "61c7f843e07c127b25d328b98aab825bb7d59d2186c8a590c719671e86f65858",
    "prompts": [
     [
      "extract",
-     "54cfc60a24f837151cbc6cdc51a8908b888eb663cb3fdae0ae5a9da9fcbc13bd"
+     "5e2dc356c2d0329f3e0ed752b08e266418346691041209374ee9eccd6c3ba067"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "quill-244#83": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "e2e51351c7641a7dc118ce7e8af7827e6945fd3b4b6018dd5d080323f05da36f",
+   "world": "879bdb5b6489f5f98efe84603628c47f3e0af1089b7c59893ba5898d2a86c9b6",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "quill-244#84": {
-   "output": "5f16f46193ed45cda7d74a57341fc3615eae6584e07bda69defee02773334a4b",
-   "world": "a89c725b0ee5b8f5686aa79b216757f90357920431802516d1f075c0d284c610",
+   "output": "b5bfe2106db16a4431af082438ee9d484967bf6dc6c0554eaefeddb1129a213c",
+   "world": "cc6050a8433fdcb59f172af218bc6ea83bca4169fbfbe55554ce54f8f7600d65",
    "prompts": [
     [
      "extract",
-     "536adc8ae53a7ee9397128084de1e13ebd008685a67614bfc8c711ca277eaaea"
+     "868ccc68c3a83407fd70b8f5fc4c9d3ebc1e87b67f32cf576e3b13bc02273f18"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "quill-244#85": {
-   "output": "8bb9be713860bd26970c5fb290703b3a07e7a45356462474110d819aec965553",
-   "world": "b0945caaea7307b09e033f816ca199f8745ecca4955694fc1c304ee50d2cd1dc",
+   "output": "6f55d505773cfc0187af8b626f5684d02a4a79b9d699b8050fde2bf4de75d4ce",
+   "world": "3ea8cf958f345f88b301da766d1269b551d3a47a73bcf6d5a94d03a3e4486d59",
    "prompts": [
     [
      "plan",
-     "5ed73cc99f8cb5723ca5cb518bba72472fc470d54273a0d1e8b2d226b6fd8e90"
+     "bf2f434c8b2d34047bba99afef1399b926daaa62a12340832bd6c2602cfa9287"
     ],
     [
      "narrator",
-     "47df6724878218ff49c4d328ce53645ad7519ce588eac2dac22c987daa814263"
+     "7f5594239afcc299defa8a92c9e2b8fca78e833e232bee142662fb21f5eb01a3"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "quill-244#86": {
-   "output": "0b37f260893663285e681e73794a6eb9dfcfa5bfc3ecae890117da6d4c7b4efc",
-   "world": "ee9c62b5e18e5a9941626763486d4fa6a799d432568f6003c20601006624420b",
+   "output": "5a4afdac21eae9c6ee7e7e9eace5747adb461d80849b8c0961e599a06597d2e2",
+   "world": "19f6d0819ea81df6e3ed4e18a4267fd4e9b185dac96d0fa14c03b58d1706f6e0",
    "prompts": [
     [
      "extract",
-     "df13df489818d218c769a9e831555c1c3407cb39350dcfbea3f5412176475d3a"
-    ],
-    [
-     "extract_repair",
-     "4218dfa7a46d7ce3ecfd5bd74358ed59be746d2a411488cf2238d3cafbd9aeb0"
+     "71d78bcd8f7143eadce99d72040db8fe1a3093847ddc894df6f0ee1d933f26bc"
     ]
    ],
    "unused": 0,
-   "unexpected": [
-    "extract_repair"
-   ]
+   "unexpected": [],
+   "adapted": 1
   },
   "quill-244#87": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "61a95dc9b080ed35f2d3d78ae6d3ea24f44bb54541c29b49e9f210cb2c0956ac",
+   "world": "60383d406e81c5cf7c0ff49ba0f679928a405a7a3ce1599e1402a76b3e060e20",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "quill-244#88": {
-   "output": "143eb82c5a795dcfd1a53143d8615de21b623322a00e52c74ceb835a1934aed2",
-   "world": "9dc6dcd30d472ceb82db8a3c2b7b805ef7ab9d9c8c88caa837968023a4e315fb",
+   "output": "4b29f88eb5580fb41d58ef50b9c8b0343cdbf2f8ca396a61df23e94c92253d2d",
+   "world": "f376fc97d03ded5295385245ad1fd5eb585963d44b4c2a425dbd255432b8a935",
    "prompts": [
     [
      "extract",
-     "e508c79a13ab6fad2b09cd8ab4aeaf1402ed8464c6a513cd97ada9b8a1bf9ecc"
+     "5a93a713cd67f7dd44153376ab054b090c95cbee4d01f1d8e4a48b2834bd7f6c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "quill-244#89": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "9dc6dcd30d472ceb82db8a3c2b7b805ef7ab9d9c8c88caa837968023a4e315fb",
+   "world": "f376fc97d03ded5295385245ad1fd5eb585963d44b4c2a425dbd255432b8a935",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "quill-244#91": {
-   "output": "71a496a4f161007c2a0949094c10f6a986b5defad51746f46d3b618ba9af258d",
-   "world": "28d417c2a125be77d75ff98bbf6b2e4ac9e57280f6e92ed7b727254b345dd435",
+   "output": "9f17155c6ba769df936841ab73a74b79d304d38bab6b02d5bcc772a741e51f15",
+   "world": "5a2c0aab346f1977cbb2d9427466b078433ca6267a38e37fc8b12ea4683efef7",
    "prompts": [
     [
      "plan",
-     "2f29a2c9355797f8b3f64bba2cfb21ad027cc4f73f604ce378b234a953ca2167"
+     "88fdce77e1d0244988301655b8ceaf26c24a59e0bc2704a302c7db70b5678c87"
     ],
     [
      "narrator",
-     "f289823f69e1ee92ccf8b255c8cc4c1a98158f63a9c53f7606f8ee9fcb4760fa"
+     "f8a43cb9e22052b586e8cb1230a4241cc7e89c4c3ab8492c127ad572e4a0819d"
     ]
    ],
    "unused": 0,
@@ -2894,27 +2949,28 @@
   },
   "quill-244#92": {
    "output": "ba46c010106ff4eb0ab49d14ec217eb606d0b4834c2015aed6daf78ab7d4cbfb",
-   "world": "ebaf90b60f1ed5ef82c63a42eac8e9435b90afd13579da7bb63eb9e95910234b",
+   "world": "e667ecafa8b768d8de45ebf2d2d7fef6ae5bf4e5b7ce02e365315a510757c235",
    "prompts": [
     [
      "extract",
-     "5d390670e38292d19ba5611a68690ced05aff41e49b096ec15145b84c3545231"
+     "71f8c7a98cf2719b3e09f66c28e5bda599a3c9e49f23fd151c8f53b875a73265"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "reed-251#17": {
-   "output": "5586ee01a9471b1970b864b254295e84c579444c7e12ba181ea2f71a06dd1066",
-   "world": "b981728e7de9781a90e1c90b0bb85d25b057d367f3cb8a517e6801f5e6f2ea9f",
+   "output": "b85301832e5c3a78faa4b4ffefdf409fafbd53a9e8be4ad8ca4ab1cddcb02a99",
+   "world": "676146e55c0677cf5c91b62af2a74a0a270cda2c8e84b56c0be0d1ec7cbb753c",
    "prompts": [
     [
      "plan",
-     "825238e1cbadd55ebca51fdc1ad23895d0bb959ef169b4bb352420ef4948a101"
+     "29aa6c296cdd3f8c964a2fbbb19ac5a6c64fc5f4c287bad1dfc514deab9aab8b"
     ],
     [
      "narrator",
-     "7fced768aec5a9c0b8c0797cde372c93fa2e6d993e5b0b5987ab9d5b3b7869d5"
+     "35cfe3010e5b90c1d647ae416b8170068dc0dc80a075946b0f25f11fd7b26183"
     ]
    ],
    "unused": 0,
@@ -2922,94 +2978,97 @@
   },
   "reed-251#18": {
    "output": "cff0433102fee03e62c764e9c1c6b3ac33c4eb301905f7ae6e239bbebb928833",
-   "world": "39fd9a8f82b56f50c7f42247ea2d1828d4eaa85672492f611edd19dee8a14293",
+   "world": "f8bbdd1752d23c1f94c09eb485bd66c91743d0f0fec297870c93337d807823e9",
    "prompts": [
     [
      "extract",
-     "b26cb698dbc05f59b6060f3e370bbc50549e815dd5de25387d6dc38fd37918ae"
+     "bccb46a51136e4ae9e55f5af28ce7b3b1f344c35bae51040b74da52ecd91b6ec"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "reed-251#19": {
-   "output": "ca63480e6f2af0f0b9a4cd706791be985393740ee2502494c844ef139de98f15",
-   "world": "053f8115bfc748652b1b299447d226861df3946c12edff91cf890e098564d628",
+   "output": "da573e8f2559ce4460e49dd47c9eda5013458b87cd305544102b28b117909b4b",
+   "world": "d896fcd3c8bfa2f7bf14874a7b8645ee1564c948f37293fbb1eae9b7165c3ed3",
    "prompts": [
     [
      "plan",
-     "52d177af18d6f88977421f8423615dc9bf38e743e51df7a59ef388a941372787"
+     "b87c06165c404e4e06ef7c2ea4f64951078ba619e0197e213b65321932a671f1"
     ],
     [
      "narrator",
-     "51a83e82221d5f22a6447c3ae6ee66842af66f9c246e9bdc16dd4d36af3ae1e3"
+     "b45181aec1429dfd8b5df2db925455743d9cc568b86a86c8c8ef114995456b53"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "reed-251#20": {
-   "output": "d06ac72faa878bb9844e2050b0acfdc8a83dbd6cc2e92e9d9acb320f3c44b6e0",
-   "world": "a8753d5b63bd1061bed99d771bc08fbddd95cfd90c007b89066780f287e838be",
+   "output": "67c7ddf6373df3130815e35dcc3f2600dc2953dcea9ea79fec57118567ca35c4",
+   "world": "d8ac1060dd934cbe10107d005577ad8bd9554c24713711075e764c8eb086dabc",
    "prompts": [
     [
      "extract",
-     "5ca0d0d164e340dba82fb9732fe32e2bf54d34d95306eacc1a7a0b22e54c837a"
+     "685347811164cd6000c0524cc2dc8f73dcaab35c6c52500a3e22350586b529c2"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "reed-251#21": {
-   "output": "684e6690c94faa6ce0f8559a6fc5c4c8958baefe603ff83e100a6d361acdd078",
-   "world": "5b85c3c49686b2d862abff12e1c2b8bc98574c7dea203324c41b3bcbb6f39614",
+   "output": "03b46874650deb04ca665917b6fe68c52e1e71b3a14ad3e32b8d2e97ea805358",
+   "world": "cd5a30f647f5f52f00364c4d9734b2271fa986e0f94500e5c9a0f5d2f642f747",
    "prompts": [
     [
      "plan",
-     "005ca125b6b3760a2d0c303a15caf72cab3438a58dfdf54c7836c523a7db64eb"
+     "0caee6dfd6a5cc2c3041506bd01dbc81fe51aede7294afb7dd20307ecc9883df"
     ],
     [
      "narrator",
-     "7097c5467bf2f3abbd9bcf150b1c951de6db36e1dd6e0268768fb4c11b870f7a"
+     "2efd4de3779b65867bae99bfd20fe2f0ec54c9e2953f5da38af5be19434ecd09"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "reed-251#22": {
-   "output": "3a62e2988503de9df3b50f955f85accbb67045317613085778db1d04d9d2da24",
-   "world": "6363786f96dcd65c5a3c4d5d9a7fd0b8b37db80f3fca640346e11006eaa5c4f3",
+   "output": "95a95532e3d3676142a3cb7fd1d70b48bb2b906af1468e4508ce87dad4ad0b6c",
+   "world": "5443a0b162fba6ff4423c075da77adcf3a6fe5737076f8fad5c47eb3da0dcf3d",
    "prompts": [
     [
      "extract",
-     "045900384912f9fb8a7c6efc40cfd3ea74c8ebacdabdac782a6928c126a9d10b"
+     "8c84d689b896fc67b007d65ab6aa2a60196cd1739659cacfd5f05474a59bdffe"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rook-250#5": {
    "output": "978f8a4d63e830bb1987dbfc09b37ed672415d846994378cdb90cc56c0d32b9b",
-   "world": "c3f25e579b9dd09536cb8ec84d06e03edf82c80ee3d10884b5da9e613ae0ac9f",
+   "world": "d6785c5f42276a3846d34c74ae0c33d2aaca6d33675d0b685d104fb2f97fc0b0",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "rook-250#7": {
-   "output": "861837f31556cde1240d5cf95bfff661b84c0dc66f59aa6f782352ef1b2a38d1",
-   "world": "b4a5b94774604cf4b17e7330fe7a532a244787720942ac7fdeca5586c0b002da",
+   "output": "deb93c867f15a4b8f18b18b926b47d0db2f7a5e5c4da322ed93975086057b40f",
+   "world": "9a3804f82919e43debaedbf77623acbd4775ba89bc1d8341dd3ec0f0fc0ce391",
    "prompts": [
     [
      "plan",
-     "e2a6a032d62a942cf23db00a166ff0911c9544b15991a05ca7275094adbeb86b"
+     "3dee2df665d45697d4ed5e4299ef230a5ecc78d08d639279061a981515c2517e"
     ],
     [
      "plan_repair",
-     "87ff0f6240d36fb9b5d2845ef4343dfb2af3d8605b9f0c2a1b8c7c7b17a81a6b"
+     "cec8184f6dc9872f5f0f7fb2e8cf62b090cb2aa6678d78de0798c5bb2c87947e"
     ],
     [
      "narrator",
-     "705769f19fa285d76903e7258a0b9866fa8efe9c919115b53e56134fcfb3eda8"
+     "6b7061df9ab8f6d006c9f9304403abfc3175aedd26dcaddd0a1a5b77805cee24"
     ]
    ],
    "unused": 0,
@@ -3018,28 +3077,29 @@
    ]
   },
   "rook-250#8": {
-   "output": "f571e3b1080cd32c6fe506426770a183bcb9776d6e3990d4bcabf7bf15d53b26",
-   "world": "437865d944a5c4302f13230212f60b4b6e9700b7c295ee9ab5ccdc6862e7b672",
+   "output": "e56db95698466af2c22b58100d83caf14c2e3650f503358e39591866ce1cf776",
+   "world": "5e60aaf0f3dd6bf939a057ddec1a450de5eb16e05d998263179d78ea270b3f80",
    "prompts": [
     [
      "extract",
-     "76ace705c94bef0ce4521e9776e6f304ae4e1e7d3e23c222d37b03bd937d4077"
+     "6bfbd9193d547b25b5f33101840f1af78f18c8132a659a7656d09d96811e6a6c"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rook-250#9": {
-   "output": "bd657ab0be2687b4209df275387e7d818a61415d0ad71cb1678449742066bd9f",
-   "world": "c47660c2ea62c859b7d280dc71ef45b9f4ba79503d18b9a3423aac98b6baed72",
+   "output": "3d285f36332e657b512e87a164f497e850d6f8e7ad30cdbecdc2ce66e796e481",
+   "world": "6eb3e2f2c9a273b60f1edcfff350c8e56c1dc9c4e38541c64e0375c81023fe02",
    "prompts": [
     [
      "plan",
-     "5ab5508fceff4124fa9f4c1578535e60e0a036097b780b71dcde27b57131cbc3"
+     "06923e75fa1cd43e301515cecbf9e147d7ff487ab1c7d4ce19196a3c36a59cda"
     ],
     [
      "narrator",
-     "f6522d125ba3b1af436407c4407ddf68daee12a699a28c4793268ebcf612dd61"
+     "f65fea22aab33c163b68a24ced59bf3ec67a0e19718369f844b31bf7d5b27633"
     ]
    ],
    "unused": 0,
@@ -3047,55 +3107,57 @@
   },
   "rook-250#10": {
    "output": "012b43f5c0e40cac2fd488d7d1ef61cc48053cbfefd325416a0917fe6d918f5b",
-   "world": "9a888b9aaa969bb178b03e82ed655c63600c0727fe3058cae596633e749610de",
+   "world": "dc2612c082ef62961fb4d7a6fa6bb5d05a18a93282749e9cc2e19dc2828f067f",
    "prompts": [
     [
      "extract",
-     "1db9a82cdb0e40bd7ce204d39d8b9b6bb78e84be37221b5b88ce0d2b177b05f0"
+     "448b2d7b8a8f1e6e859a5c4e421c572ddc34967494d68c1bdb3ea0ebd2d2ea62"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rook-250#11": {
-   "output": "7d5d46af6fd6ceb10b333fee0322a4573fea7a49073b2df1d1a46cef3600eaf9",
-   "world": "06cc6514f50d9e6c1c6a4bbf99cada8dc2945898644cafd8e03e8865a5b0f587",
+   "output": "898601b69a6718059408bc3ae05a7653ba4704168afc37222bac721cdb7b0411",
+   "world": "6ff000cd8d91e99569e86682fc908b69a5b57cad8b6e59b947a9bcfe9b8a9f8f",
    "prompts": [
     [
      "plan",
-     "c46f00f9003e8cd21199a101ddc4802db5a1d92c7a1458e59fc4c30a92a209c7"
+     "2f2b48e5fd4d0cbec97ad75fb098a0718556e565ef3c6e5eaf811720c98feb18"
     ],
     [
      "narrator",
-     "55021a963e11e48d623aef8aa2ff9c8b0824dbc3d45c4d769153790f4dce8a2d"
+     "d75140f894be0af7e7f6e60c043f5514e4091407890b71723bf37baf4d569b5a"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rook-250#12": {
-   "output": "bf8b78628208130bf4fde2f4dd2ea2bdaf6cafcb7f995f6ef84150d7ec9a40cd",
-   "world": "6581d270509f9da2bc071e9f7fc616fc2469a46f0a3deb4c2c791efbf4377493",
+   "output": "493b032c3e7efb418df9a1f703f83e9ac0843b6047d4c500476705555f19c46f",
+   "world": "cb356cb57107b31388fb8bf88dd5833528af7c3a57fce68c00c1fdd556cb3340",
    "prompts": [
     [
      "extract",
-     "801a47511a1dbc5f1ec6e6fd0abb2ff81e42c6ad80a6c8861002eb589f603754"
+     "073a56930fd4fc52149320ed44668a379ed2a5a4b5b95c86ca901ee79be22509"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rook-250#13": {
-   "output": "9e1883c5025bfaf530a51ef8fbf7ff6c0068877d9072c5e61e3f1688c461356c",
-   "world": "0a4d81510a652ced522737a805daebdbd94d130a88954979d408b469a0353f5e",
+   "output": "c2cd6aaf392cef5bdd164b03643612472522c410ffae5191ab88b6cda162e2f3",
+   "world": "d22856219d1661f11dcb3aff402e8c1fa7a18054bafb30b8a3172590e83081e3",
    "prompts": [
     [
      "plan",
-     "a0d27e5960364dde8574af778166a77e61736f264458de103a59b2d55c4d88b7"
+     "331ac0db1857cc77cf39c8a29370dce9c5d9ed1213fa9eb45f44e5aa0e648d4f"
     ],
     [
      "narrator",
-     "60a54ced3a866cc7d15b1dcd462e2b5413c5eb227d52232cd9b50ef7c3693e7c"
+     "5d1d8343079026662f95eb656c838c690098f75803be623acec4b306a0eb9d8c"
     ]
    ],
    "unused": 0,
@@ -3103,31 +3165,32 @@
   },
   "rook-250#14": {
    "output": "d9c2c4bbad8c5aadeae57adfeb816f82a6f51fb6b96b818099f6e2973a4ffb65",
-   "world": "096ae0aec8c3fe490b0688ac4dadaced8319e6f861c44e5deb8411d08feb0b2d",
+   "world": "d7c04ba1228b480c9697a486a194a77451aa7692e16e1f3d70f91b4a158048f4",
    "prompts": [
     [
      "extract",
-     "d1b4ba538554979b947b2fc5ff9747cc8e04f0146e5b6479765d41b860ca2aae"
+     "fca39a823df420bf155acc04d976bc6bee46e3a5f8b6830027611c3e06b7a964"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rook-250#15": {
-   "output": "de8ea8cdfa78127dbe92be643a7e00b0f18d07214750b91b2cbe4571e0528251",
-   "world": "292e548cab747b50f8861707dc7d0bded7d7db3134f035ffb7069e4ea6fa7684",
+   "output": "dfe90fe55541fd1a9a67934c2ae98206a124b927a08415a3de38bc24619f4b44",
+   "world": "4c2e1680127e8299a7bc17e48856262c628f54da026af2105d65f5bbd47ebf59",
    "prompts": [
     [
      "plan",
-     "bd2fab93dd4a4fab4436ff5690e7d3de0d9ab22bff845ff9f699df0a7432ee23"
+     "1f57de8e159fb64c9f859abf2b737f9a2dd9258c09c1b3ea0d0959e9db2bb4bd"
     ],
     [
      "plan_repair",
-     "dc3ffb3b9a38c8aedb76d0f7f486c46f5ebf235020c0fdf4f8f6f9fc26bc1727"
+     "ad54d47409e211583af9a3e8e8606dfe96929201b667543243c15b5e41fff9b6"
     ],
     [
      "narrator",
-     "744ff3fa9a1139abe89ce8141ebf505b4044e3483988cd95192734fcf81f7394"
+     "96bbf6c4a98af62e66bcd47ffbbb5e60fd207e273d0ffaeeaffe3730fc0f84ec"
     ]
    ],
    "unused": 0,
@@ -3136,427 +3199,436 @@
    ]
   },
   "rook-250#16": {
-   "output": "c4ecd91ce4f7f8f15294181cea596eccf2ef86854be4558eb3f717b77e092f26",
-   "world": "57105f60ef02b71ad90c5e5a16e4feb3ae68890a31a2a0b270dd0cac80c9eb41",
+   "output": "757f4d0206801a38d70ed98646fe0d490f9215ce2dca5d738b865baa0d0b292b",
+   "world": "5cb1135e592cef532d4752856be3430b5928ea3d2a09a02b127301c027a09c62",
    "prompts": [
     [
      "extract",
-     "73c0592aed03aa29b2a103449d75e2f364067fa298b0d442ea03ccc4d539439a"
-    ],
-    [
-     "extract_repair",
-     "430c152a36d4df8848a32be22423c2f5912cc0b3d5147acee06249423abb5a4f"
+     "203c1872f400cc3edfd32eb39e68d3e476368cdf6e83fe4d8250e2499d36dc71"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#61": {
-   "output": "5ba2bb3626817998fb0fed379afe1c3647d8e3c7cd8a5fbc395ee7120c0747fa",
-   "world": "8ac26303db2b85699fdc8998ad78465f0414fd2e5178427c86d8524f5cbd62a3",
+   "output": "77f1d716694562b8528db166344e74a4ef3256671f275ca5ff04e86583853e46",
+   "world": "e3d998465054bb9376edc866776686cb8a970e00d5a6dae565d2fed97e5afc79",
    "prompts": [
     [
      "plan",
-     "1d1ca9d7e90b579707b27684c58b2713dc42dc01a048c31318017d32d4816cee"
+     "6d1977e777ca5ca9e2399156d7b4e7dce594eb6879a5608b2d91a4eff3153797"
     ],
     [
      "plan_repair",
-     "8f889aeced634d86ab6dcbbae6e0b39e27fa08998e87062773211918718c1c21"
+     "9fc28480830353acb64914cbb08bcc46bdef8bcffe96976cf4adc90edda01c33"
     ],
     [
      "narrator",
-     "9600d6ae600e4d54f03027b32faf5ef01d73e10eb4933a7feac0105120d5e09f"
+     "53946eac5f7f968c4f587ad7304b5ec762e1b1293462b3376a567ecf6761f871"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#62": {
-   "output": "9c56a4cb70e18dcf5d3a806690572420e11ced3a45c4d229b76a26658b0ee17e",
-   "world": "401307a7eba6f54245039694db54ca5eaac065204188f62be5f2e3369b60799e",
+   "output": "be4fbfdbff17ea81ee60bb2aa92379f2a95425b2d2f6351ce61aa2547c47ae1d",
+   "world": "0393b74e0a219456be43fdb0582c3377276c93d903f35f9e9ad422d880c06064",
    "prompts": [
     [
      "extract",
-     "cae0d6f6ba3a65d444f0f030954b883b13ef843b28e5465c181b9ce6b8dfcd55"
+     "bd2fdf27b62719f2fcae5e715e0ebc4c39bdae4ec6f904fcfdd1ea30b95ac76d"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#63": {
-   "output": "9efc1ac34e013f38b5729e3ddc519aa258ad9f9c306728740903311afa73e6cb",
-   "world": "fbb9225c0aec55a003d590b14a3dd06a0f6a1ab17c0c2b315ad606d075f784e0",
+   "output": "795416b8c3097c225a18be7b24b926e30d2096993b8579c2cf76a91932a22562",
+   "world": "1e0d4f33a8839719cb59a004612e7dad8385cdf99797c60d65b992588b4acb60",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#65": {
-   "output": "07872dee7f024f431acc9d21af43f9adae07ac3f2fe27c84e09d5e9aeb30bac1",
-   "world": "77943719e7ec49f0f44e4f2e3c79efc375765fa2e47657d9773b7f36492e5318",
+   "output": "53428c5725fc6302f5a3f326e408fc7a77e99e1c6f5d410449ace038f88d3674",
+   "world": "a3dc82eb16827f6450ae1104c77d1c81a9cbef7d6b02ffa96a27e9c993b50438",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#67": {
-   "output": "cccd1c2a68cbeb4b179da79bf3a7705420175d9a9511d54337d4029849884edb",
-   "world": "c26cf6b8c180eebba75509b925a436fc51cbfd5f875c6ddcbbc89bb3bb2ec2d8",
+   "output": "9361ba9f3337e72e6f0490d54568b2796c8094c66f692217fa56b677cd53cf2f",
+   "world": "96ec030e1a16898be0aaf3ee4fcfdada43df8c5a2c2eabd9076adadb7fd94647",
    "prompts": [
     [
      "plan",
-     "502e212feb9b69825d5bd9e71f13463aafbbe23d7aa35d8037751428b096d4f5"
+     "b53ca726451ae8619c2a3a23d3440bf29e63902e02b618cbf872d8b6e78b23b9"
     ],
     [
      "narrator",
-     "0264d799eb849f612d15f1180fca9983fae46fdfde864057fe45c9b60db41528"
+     "2424bf38629eeaf4569fee83035fa2144c3c4da3926d3bc24222f3e13b844648"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#68": {
-   "output": "48a216d3591cffeeb4c655342a3410b04c1de52e3d0fe58e4c58d78f64303dc0",
-   "world": "39e826510458e58da35ee5c5f17befb22634248a7ce51ac82372ec59a74357e8",
+   "output": "77cc011968f0e83193226d1b2facb2c82626da0162cc37fc8eaa4e9bda3cc867",
+   "world": "088ecd8e2bd4ef359c501c6e760777fd8f59518fec83a7625e8da85e8b36bee9",
    "prompts": [
     [
      "extract",
-     "04a7b5a8cf473a4691a658255420c0b879fe5bd94bf75143c31eb0f75ef3faf1"
+     "432f721ca4c4ecaf33ed15cff5972069cc964bc9959a9f96584b9c9054bcb1a7"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#69": {
-   "output": "f88bc5e9f7e0ee00f3a0d9c34403960b1fe23aae46f8d86c0bd9f8f6af6b93ea",
-   "world": "97b080feae72350780a2f14db56645b75f45d89e834f0313bb787bd15e7aaa4b",
+   "output": "6162a47e4cfdd209870349c364a51e23c86caa04d1a190f05d63c6d91aaba2e6",
+   "world": "68fa33819a6396d24efc5664fd424e389edbd36b472b39ad06d7361c2cdcf331",
    "prompts": [
     [
      "plan",
-     "2f1bb574a02c8b506e4d53822a67a068de04e613f2a0cd5efa70d1486f863cbf"
+     "22656de49d6815a21d3dea2900b7a8a6abee8ad8edc585adb3a7cc9af80bec5d"
     ],
     [
      "narrator",
-     "e9c191ad3d26754d0854928fb03f076c41a3e4467fa65aa32e9cc01700cf8b7e"
+     "f866d1183796a30476c00edb4b04afe0f1adb891e7c241bcab15ae6a5d966d0f"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#70": {
-   "output": "8db16abb153d3064948a3b4d5535eb175fb94f0f17ca82718898f29e98b2222f",
-   "world": "3556c6dd59dd5d39759a2df264aa0e9e96021245fd09841e9dbcd022602d77ee",
+   "output": "53a5d4ab7e079f660f4a02ba0e6b9c9efd1f6763bdd0cef7d326f362ca6aecdc",
+   "world": "48547cafbe323d09b0ae5e47e9b09236ec2c215027ffde69e24ba933c9e2405b",
    "prompts": [
     [
      "extract",
-     "5a6fe18238a6a69622d2fe5f02d6399bffde70224d23b013c07aa6d4a89b8edb"
+     "46fc18a8d7c9f641fd9106eb4ad99cee2a7dd9f60a192018a6d1ca0282dd158b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#71": {
-   "output": "49d8426af0ca03da6f8c724f31e3579831ad14e0502fa86501d123269c5b524b",
-   "world": "1f93cf75a1dfbbbf02cdbdb4280056a764f554d49f4def991ddad5fa8bf8e27d",
+   "output": "27d051f2c1d69c2faa3382c6e03cf775191d5882164159822768d71552d8aa2d",
+   "world": "ff09815e7f89bbd6cf0411cc8215468c8e1fce92225f96823b0c1cdec15d498a",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#73": {
-   "output": "79e5fcd8f5ace03903b7c26d11c2c34640228cbaa8872b199f7249a44644bd6d",
-   "world": "b6dd1161154c6f3f632e4e4fa9d546182d95d7eb336f7daee0a15be6808ec30c",
+   "output": "9bccc0c2ebe477eb6cb8b95029fa3c9c355c17d046b90e99a25e9802689290ba",
+   "world": "859d96a4a8a0e52479b408112e395d641e8ec4a8ae5228a12bf2d411baff9d80",
    "prompts": [
     [
      "plan",
-     "f2f4e75c12f247af650fdcad04bd67c12c3fea23d0764a85f080af567de68452"
+     "b096c78c847f6b0a99db97a8bf5858fc942a07dd27778605d814575a714787ac"
     ],
     [
      "plan_repair",
-     "5beb93673a9b4fd089a239e77f8cb7a9433fe719dfd6f5cae0fdd6680e420fc9"
+     "537391269fc9d64d72b626aaa20b9ce01eb59cef87b0175cf8a2018a62e8b6db"
     ],
     [
      "narrator",
-     "0050fb93fb894f8333279d98c6f6a87452f8a69e0c2b06a6ae486c0db27f83af"
+     "49c380ea46058d8af458c14b4be2fc013a1b181543677ab058fffdd9a5814c21"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#74": {
-   "output": "97cb0b840e1b19f659bc17ed40daab2b87cff59e38cbea390a8f60e8a3e611d4",
-   "world": "53a62c936ad597b554495c01b7aee9cbe889fdf676d292cc0a6e16c4b3d466a6",
+   "output": "0d4df68cdc2e39cf52854225c0d1e917ca4d052ea91178d988c9556422896fa8",
+   "world": "35c062e394dc93ae8c6eb8116f3e2fdc28ec5f08e8f21af6fb87acd5229f2a57",
    "prompts": [
     [
      "extract",
-     "9f36592337de07c885bd5c25ebd1988c38a39585ffff8c2341b30dd0ae708f47"
+     "198b1b57471b2cf5ec57a197f743540a10253d61a83c19e8dbeeb543d6e9407e"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#75": {
-   "output": "b7be35b8aac0a74da7b38dc1fb758aabe1bc95ff01eb81f8808634f354a9a377",
-   "world": "a1bb51f6257ac4391347361b9a2af92f3826d7aaf3343559660372e3e8444801",
+   "output": "a0d770d3618f3711b0bbe25bf298905407f05ed29b6559d936fb46d4be3247a2",
+   "world": "1b8a496affafcb3401b446e13d428d5afaa3edbd436502940ba17a2a294b6aee",
    "prompts": [
     [
      "plan",
-     "76770cefa4211a39215f261112da5f436c482860002ee7fdb0aedbf8e83046d7"
+     "81e9ad255f3a29a3b59f31fbb11d2d847b9417d7eff07739691f4e980efc7470"
     ],
     [
      "narrator",
-     "d687b9e6117df14a3c28875fb3250f76d8d6d19a9054271350e3ec05327b6790"
+     "ee4da74a13f32ee35870e0f3f227698319f39bdec2a7b80c3578f921d88ba15d"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#76": {
-   "output": "a4aab5cd90f72cf807935e81df88be23e2a20ea532a9814038de6b93b50bb993",
-   "world": "270edd9ee994e98962aa88b294fc0d057e8fc5f3f4579f8390299f84505be953",
+   "output": "0c82604c8109438785a8c4a11542007184285c2ef17b925c5e9a1e4f8d5e47be",
+   "world": "6b29f263b3610e7bff47c58bc4f6182091491785f19a549f685bfb1c44965677",
    "prompts": [
     [
      "extract",
-     "8c778ab6eb88ad9a6fc66843db4feb03923bc60273ca929cdb5b74abe88c5559"
+     "5b98ee7b258154a5d49d54cbd2840aa5d076dc2e926da31145fbf0a5e1f8f348"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#77": {
-   "output": "19484d78de619b5efae4c15de2ad72e032e1b540fb264b390441291036357232",
-   "world": "dab7e806f9e85f40fefb64a5cba09823148571a118d4bf3d5d062bd940647ee0",
+   "output": "c2725a94d0583f0163f560ab88a81c49b81ab3a405072fc4e2fefba52038275c",
+   "world": "ecbed2173087a43fea87c2d809ad70e2489b6bb26b6870b3e53f9a35bf3e9ac4",
    "prompts": [
     [
      "plan",
-     "59dff2d417823acde39fa28553a76170cf564b99885d83b7accb6059ed043eeb"
+     "72ab929d458b56edcfaa3d7a693872ae9b97adbccde271dd0f34b2e2ec40a649"
     ],
     [
      "narrator",
-     "fdbaabc8ae62b64d7454f453d501ad19ad8ce7499eff59533afbd0c448dd7564"
+     "4d133bcf2022972a57ab58d249ac7bda119fb53619bbd0dd476b02ff4d17ead7"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#78": {
-   "output": "cd9483a9fc0ed19c2b62848161af0e51aa81d54be540fab073618b8b68d5834a",
-   "world": "4a5f941cb689c45fa0b901697d53b9219543518a1507aa1a56e1e8fda0da6872",
+   "output": "ae31327d2d8f63adaa2b980a3efc4603806a3112632e906e2422fea1490cb3f7",
+   "world": "847b6ae7bdc2ef40afe80ebcf7857f0f4afee77bf0a7a8c765bfc7edd052275e",
    "prompts": [
     [
      "extract",
-     "d5b63b7c8a0a3e65d0c085b04a19bcbcad2f68fd049db1dbfc5653e739cf151c"
+     "bdc8eb29a49ccedf5de44cae72f3b86f50ce65b9a79b986b6cfb21de3ace74c8"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#79": {
-   "output": "e561789605a27893e6838c426ceb2928e6058d7f31a040faa18095d7ee9be947",
-   "world": "2bc4621082d475ab40987b17fe64803ebd53701700ee7cc7d407ed6ca0de5623",
+   "output": "1d0dba0a75e9905bbbe6b48ed19b6295e0ffa3f16bf7120b51f139faa130bccb",
+   "world": "92d6dc1f17199b5c3b8d17ca9ee2f9e020110f2b1160c0f2bb68d32a21242a2f",
    "prompts": [
     [
      "plan",
-     "540c1e524a6334aa86cc21ccf09bd032fadc614ac20ea50d8cf279bc1f095e7a"
+     "bae945b61a9110ac7686c2d1041bc75d6d8314c74cc5b07a8133ac031dca340f"
     ],
     [
      "narrator",
-     "48fe2fb0fd0ac9e292e82e9fbc41bf399d3023d4a8e9c9ba6d101bad9d86170a"
+     "133960f3a1ce3687fca35335f1feb02bacb3a44e6718d6a2780936cf7543acd5"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#80": {
-   "output": "a6d2cf1bd74ddc80b5ee7cedc2221bd2ef7299ee78dd05314cd67cbafddc0b07",
-   "world": "9dff63ad68e6e92346ae8154b790c32e67b4569f8994efe31c251e8c366b0b8b",
+   "output": "0358e14a07093ca35525bebfab3c55538962a24eb456f478a20ae3543f9f7d60",
+   "world": "6d4525bd319a00a01e32c70df90cca3f8d2506322a2bdfe493a60540e813b852",
    "prompts": [
     [
      "extract",
-     "db8f5cfb1612064546fb545eb9c1793c752b96e257cc5d2b318dec1d81128c47"
+     "2833013c266295fad78f1000537c8d610978d78ceb017cd8f49368338d4e7727"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#81": {
-   "output": "c840025c51cfad734577dd35176c9b395aa09559a95c7b11b9eb58faf67eeff0",
-   "world": "e153d3274a3f2b955a5f588f0146ac0922c4c78f543f92c1ebd337e5e80e8adc",
+   "output": "7db780c1efc99a61c8a256381a34381e04d6df80afbaefd80609d154fb78f5c5",
+   "world": "72735cda9a2469c0a6247ef9cdd1e0ca49371ef242dab84017415d30937ec62e",
    "prompts": [
     [
      "plan",
-     "ac06e669678fa425881b0999be64154d813db32010558fca4299e5bda7d8ae26"
+     "a7f78c180938f7fe8a5b82862cdc5e8e2f1848d656a45cb36ee6509dcfae9158"
     ],
     [
      "narrator",
-     "df2e06e59f6c590142aa027612438cff3c06c910b31b17c82e751816b3e55803"
+     "d0daed023fca622243e4776ade36d7b6edeab319807ba22149095bb5083555d8"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#82": {
-   "output": "348610bc63268fd31d65049aa6916a40bb136b9b530ed695d54a1b6052727e7b",
-   "world": "b458ed02a7ceaec8bb49619de6bba0acc976d9ed474d18b56e0608187bfe9613",
+   "output": "1e7fb16cbbe0b5cca83b0a3bf4f9e642852bf6d71a5d316879e3132320ca0811",
+   "world": "165a25dc9bae72701fbd4fefe966aff1201dfd82b42e769584fbcbc58ba536a9",
    "prompts": [
     [
      "extract",
-     "42c8f0371aff1c7872b37d73901edf3b7b05f012fe10f44f2b303110c3116bb8"
+     "dba7d142419203c81ce77b0c4071e1c24acb845e9e67b853cd9bc551767fed6a"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "rowan-244#83": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "e2e51351c7641a7dc118ce7e8af7827e6945fd3b4b6018dd5d080323f05da36f",
+   "world": "879bdb5b6489f5f98efe84603628c47f3e0af1089b7c59893ba5898d2a86c9b6",
    "prompts": [
     [
      "plan",
-     "c82fbaf6f784a826d7671f490ba48b6f21a621e3bcce6fb3ca5c4d1bbe43dd55"
+     "d7a5f71d0369f5eeaad614b5e965d1b013c3fa1738ae9ed2c11dbedfdb70eac7"
     ],
     [
      "plan_repair",
-     "8dfe8e4c7c8502d0ca1e0eb95f879ca8b7e6ce11c6b432873b784853d455fcd3"
+     "487177131e6d683e18040996b7fc47e92f5d8deb90fa065ea4003c5b4a0a5ac3"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#85": {
-   "output": "f0a97ce3c404c777ad004663da0c3157faaf13c843db33cc63058ed636f42feb",
-   "world": "d27fd3cf3a2abcaae88ef9d75a6f40bf14ffd7bd9dfbeccea565e5763da96e92",
+   "output": "8288a2cebf2aaf172da1a76981b175e5713643abdc95610a82763d8ecb3f74dd",
+   "world": "d9d90ece24697169c0bedb0997beddb1518794e1a07175b046301898ea5e1c9a",
    "prompts": [
     [
      "plan",
-     "84c34c132be1785af001ac7e60c2733b71e2c14c5afebcd8656bf944956b5989"
+     "0084913ffa3745404a76b324bb1767e502b4b3373406c95f7c12bca06a01fa38"
     ],
     [
      "narrator",
-     "e27b04a52c71a2578a1d8e1e16f160240addab55aa590e18ef536e6798d261f0"
+     "311b34df2f6c295f261315677dcfff72033ef87a956a61e4cf4d3dab91e36280"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "rowan-244#86": {
-   "output": "2ecb09f026c83dad892eb983e2916e3baec995f29e11b192afa8d2943613a7a0",
-   "world": "37e9c9f5d0255cf847ac21da7b63b46f0e78f1ede310aaba69256669947896dd",
+   "output": "050d8900ab6a77e33ca5dc5763de8e451519b27683ae9e85ac0867e71089a1ee",
+   "world": "6d5f8eb0ab07734eb65505914d2e80fe9e40f5b54a59d64f380584ee4e522c5e",
    "prompts": [
     [
      "extract",
-     "61e4efbd0d5519791ca9bea0839a275e582ae8addedfb318c93095b09b9e7317"
+     "cc9424a38dd5738a60f1726515f74ab2f834332bfac3a79e828ba6a49b692f08"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "s-232#109": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "71b1205a56ac9d87f39e39061606027f2ddc3f144ccfe963a65f2e6cd5b6e09d",
+   "world": "c54a0c76af40c3f6139f5422326376e2dc1d57d458f6e463bde7bf734f664c75",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "s-232#111": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "71b1205a56ac9d87f39e39061606027f2ddc3f144ccfe963a65f2e6cd5b6e09d",
+   "world": "c54a0c76af40c3f6139f5422326376e2dc1d57d458f6e463bde7bf734f664c75",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "s-232#113": {
-   "output": "05a08b5b7434ea4c79ad10d85271325cd8f91f3ef6b24e2876ff562d2806ae39",
-   "world": "50b59b2e763c1df3b7890c7344da1558647059c1e39ebfd0be95ec75270c058b",
+   "output": "f2e7a2f00ba912f9a3333f6bb82c183917cff9562628c94503d2e1ef483f0646",
+   "world": "4b7865240a638d60e65a17cad6f84c6f317626ebcdc8578e7afa37c221b7d141",
    "prompts": [
     [
      "plan",
-     "0d687662a0c036a6360715e5bf7c5ece69fb114ba7aaabc488bf85713e327c32"
+     "75bd4397b28330dd6427d9031f24d4560f455b8d82535018d0b7a88c76e9c8c8"
     ],
     [
      "narrator",
-     "74dcea2ec0c0654d42663d8919a7540d182d236a484890eb5a0a2a9677702576"
+     "d4c096eb09e51fe2da3d0e2e1195994f5eeaec3c4b0177a869fda9db8f43ce24"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "s-232#114": {
-   "output": "c1d0962e64b6b22453dab94a6900d8f1327f646f7726a0cf89e0ef81a7f72b70",
-   "world": "a6def0f8ba5fa93ab64227717330f64819d0b2f2eb1e95a026dd6e70e99c3dbd",
+   "output": "9f0b5e90b49644143623c34263a956bf71a9c7ae7eff9d8774c9c906a8f6176a",
+   "world": "21dc7c14ac39e775fc3475e823e7982bad6bedfcf46cb52a686f51d9eee18692",
    "prompts": [
     [
      "extract",
-     "11c8a737dcb318cde66b8bdc04e7371f455fab4364635c474cc6636f7887cab5"
+     "c8e4731000a758bb9295941d2e9e86b859b9e03ee8b3badffaa56572229745d9"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "s-232#115": {
-   "output": "8da044c2d2a4de47cbbe5e116e18e06bd54cbfa9ac754a628fe85e657e0e3d57",
-   "world": "7a8d277149ee0abc919d6d17898aa8dfc567079cc404cff6422e7a8e3ea1ac37",
+   "output": "2a17a871b42ebd7915a6befb1037127858c689f52c7cadf79ba5505d8adddfaf",
+   "world": "b320cfd95c49292f539cbd4a27ba0ad87e5ca18f81ed1813b664a5f973a6030f",
    "prompts": [
     [
      "plan",
-     "2d6bbeefaf898f247892c9b3b270daf207926f30670e892ce9d3474e8f539ad0"
+     "4acf1969757b43027ce4b4bb9e7ea0b34a8ca0ce11603a776ff40db27d757ca9"
     ],
     [
      "narrator",
-     "b5bc1be504d237aed7fd2c1d846a3207333856602703eb5374d81bb767e2ca75"
+     "9782e57f94eea4d79845bdb77a184d5e845ccb34c69a1ba6221d671b74ee170d"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "s-232#116": {
-   "output": "1b9e0def4485e96336e1ab26d2289575998fb9ec46498679717d3a60687a4368",
-   "world": "971371ac8b4aab296a81bb6b5105c39d3ef58dc7dfe15a79b8e3adfccfd06f77",
+   "output": "c6df4da5bf6afab49b6ec71141061354da651db41a29273c20b7fe0171dc21db",
+   "world": "1813590c74d8a76e7d4575153c99708548bd185726b17f34316837e6240ff7f9",
    "prompts": [
     [
      "extract",
-     "bddf60c0aca64ebac02ac2a3b0750262d0ab82ccd4de806288a1b7b3a8217fad"
+     "d37095c0eb3a376755d602b78dc27bd81712dda1507293604876e985dfc4a143"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "s-232#117": {
-   "output": "161fb6175cfc32a2374dcbce65fd961d0ffc9ed5916ba2dde633b1901514fab5",
-   "world": "d110162c0982afe4aad788e071b7e095412257757c64d6d4e575d35e79f68ac2",
+   "output": "af82b50992fab907fb72040d91639f5e5ec827e83f355ffd9be3fd1c97ba2536",
+   "world": "1353f33078dc020efc66134b4da0228cad186809c980c45027b476265e10ec6a",
    "prompts": [
     [
      "plan",
-     "2c95f06d758fa7878d6f9ae3c86854bc03034b2b0529feca91535eb502458d54"
+     "6a0e8318a2b0d72e21d0bb5f576aaa1627eca764788ac404991c468bcf8a1b3a"
     ],
     [
      "narrator",
-     "e6ba4fe52ddd4607ea94085ec7294b3859f7e0bf8d4e911ed68922cfa6778772"
+     "a6e0b4e565b62fdd4cfd2d0c1bb0055d0435c5d81a22c17f3c0cb9d266cf405d"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "s-232#118": {
-   "output": "2d58f6b2098eb67579960a3770a866533f7656b919c1ba17b2aa39af3ab7274a",
-   "world": "1d00823fb0003f08eb5eb45c2a90a4770c42d50019e983afee0334f49ded1aa2",
+   "output": "94b752a728aca7c728698e71aa75403f36ad1b1d5d2086da83e979e4d5e44e40",
+   "world": "ac5ddf19e4a45f0138b4d4ac01eedcd51d5789841573a1f5f72031b83dcc6162",
    "prompts": [
     [
      "extract",
-     "34933293efee3911434a368d154bab6bfcfaad54f44193b4c844908e6df1db30"
+     "de98845db70226d1099f667b73183e1b516e70419881b77f0b6474dc5450756e"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#93": {
-   "output": "9cd36f36de271b37218200df09b2b71570511600e22f2a887708aba0ee137f38",
-   "world": "d85eab8cebba2031b56a78b108810426752a938294d9dc02d5b19b385da655a3",
+   "output": "cc2ea763c1c65e0e1962efff1584f35deda8b8f3e8a5fc4e2d9ec99c4ba666f5",
+   "world": "36f53a29dc9613ae29e0ee9c14a8b87857030e4f16a3a97049a92dcd2911b7cf",
    "prompts": [
     [
      "plan",
-     "917ddf34f88176ed973dc13d5a419524d59cdc52b7725121fb85a3321ead011a"
+     "ae917d19d7e5acd0bf7a99dcaef7a34417e839d87fb4cafe344b3250cf521823"
     ],
     [
      "narrator",
-     "5b61aa2e602376dc256e0f9a3930f5f31fbb0ecd6edc071746acd6b2754bdfdd"
+     "62b956f397cb5d234f128916bc3bb6cd78a929d62350348aa95d04578d88871a"
     ]
    ],
    "unused": 0,
@@ -3564,59 +3636,61 @@
   },
   "sage-248#94": {
    "output": "eed2e0d0e27a79a86b52b6858945277e207fd7da6f7fa30730606bbe7be1cd08",
-   "world": "af489fc52bcb22563e70757f33cdbd597113d9a4329450791d8e6554c8801795",
+   "world": "c3c5e93b6c2af58c9aa6ea71803f986288a0f55c86decf68bfefb2ed11cda92d",
    "prompts": [
     [
      "extract",
-     "180994bad241afa9147a4b0ffa517e9b9b37bcbb1efe9c3064c1855fd8c7a251"
+     "4f6e1daed8535fb2c6c629b3cef4a275aa17ede5828133b086fef06b5953c3fd"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#95": {
-   "output": "f364522625709c4b6a0fce74965c90bed7474f84000fda6bd2864089988af287",
-   "world": "65d4fb7f7133c039cf8cdf4d5d76860412056ae519518df14e33bef118520933",
+   "output": "e61c1e68e848d771d7917ece031497bacc9c3719763db6f10f184071d8317def",
+   "world": "203985264b5f60b9441f951e04c79e0833f2c14202bd0620d6654351019d2e6e",
    "prompts": [
     [
      "plan",
-     "754e2af9b6b293e1a5fb1dd435e10dec88bad996b80966e050942c3d196ce0ea"
+     "5113a96151a4a5b7ca1723ada271bffc040962bdcf31e5aedd11fdb3c21cb2aa"
     ],
     [
      "narrator",
-     "0173ab8aeadb96d3fbd9bda2cbc899bdb58c431526502d4605b92095e59e5cbf"
+     "5f8e00010987d26b0446d0f5e877505cf2f0b6dac24296343e6de10d39b35e49"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "sage-248#96": {
-   "output": "b0bfa3b48324dc5756c3fffebe9ff891ff2c23a07ca50be0b0e2a6870ac9e3b4",
-   "world": "b191c1c7626ac19c5df91cc7450e9ba068f06b448fdb0f2e48eba59005ff11ec",
+   "output": "219aa72d1c4edc97e6e987c9efc134dc7370e658a5f829295a62b4263dd5f4c9",
+   "world": "e73f3993d085e67221ac47e1c9f6177616c9e3cb46694d40af9140cb0f45949d",
    "prompts": [
     [
      "extract",
-     "0c8c4bdaee50e75266613b99fe1d3308b2bb82cb39ff2cb2ceea89dec3b0abb4"
+     "b663d78815874fb8833d9ee7a612217ed6cf56de49542cf6487488e6d52eda2b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#97": {
-   "output": "5dc0cf2e0d52fcb3e80520774368331f22792a7383b58307ff16c3a9044d5829",
-   "world": "c5a7c742e6298af02f696073a4399d4eb8e4fabf78598ff0ec4796f574de88e3",
+   "output": "2fda18215cf3c352ac4feabd691a3094861823171fec798f21e59af4c9691958",
+   "world": "0d1b4e48ba62641000eadaa39d32fd4efcca9569595a9ff6245b1044c0edcb21",
    "prompts": [
     [
      "plan",
-     "1bf7f83cadc722c9635bb2f3d78cc74b611a95fcf6e0a126822bc0ca6ba43e82"
+     "1459c05d946c95850d33fe703ad217bc76bee2c0b311369983a604741736e0ae"
     ],
     [
      "board",
-     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
+     "c9f79105c7a98937ac75b006c46a5a5269e0d2d9456d1d1466e144fbb6fe919f"
     ],
     [
      "narrator",
-     "2e6f2ca99e4b02267008c84d33eabbbbc9183a8ccfce3e6ad19f77d504824aa9"
+     "b6c4670b944c60727580f9654670ac4443b137fa3e1c445c4f8e13bb6d20a593"
     ]
    ],
    "unused": 0,
@@ -3626,31 +3700,32 @@
   },
   "sage-248#98": {
    "output": "8e125be7f467dad390d439489b70ba87ffb39eea3d7c8eab328e40f9a34646d0",
-   "world": "14a8a0fb10a266ddbf5e895f5cec891d451f51b3cbb806c281cde28ce294ca8c",
+   "world": "a555c711a3ebb42482644d965906b4d7a3b475f99ae1f886453136f7ab68f28e",
    "prompts": [
     [
      "extract",
-     "8aeb98eb265f9f6f8838e08bc5cb6750ff210467b6fd373443ddd66f80d79dda"
+     "3f5063d0e29239fc1b4850e7fca841442591007e5aca8d3a2cf9c4a519ffddc3"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#99": {
-   "output": "494c09879cdfcab8b1d42d49a7106bf37a53cf48fc44a9976aa1907f5168db0b",
-   "world": "b133f3e66b8ce9625b0f5ab4eb6cbb7b6edba7d8bb7ef9a65df2fe781e72225b",
+   "output": "f8b8873307d8f7e076b582adc803160978d5c4e04bb89a47784172d2dd827569",
+   "world": "4441f1022ec1f0fcb4d6d2b4048f45c091bea5c1f1c6911bce5b98169efcb726",
    "prompts": [
     [
      "plan",
-     "e488cf0e4973c9e6a2292ef64ffafd581a1f0d55fc05b1b2f334f6b3a2d100dd"
+     "995238e826aa7aa8f594cc3bc553d04d5cadf8d1ee99ea272d524e9f730a97d2"
     ],
     [
      "board",
-     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
+     "c9f79105c7a98937ac75b006c46a5a5269e0d2d9456d1d1466e144fbb6fe919f"
     ],
     [
      "narrator",
-     "4a9f6dfb4941f25d98b5cda5087f14dbe18e08d900c41e0bc60be6c4c5e15972"
+     "d7027ee169ce9b9a748d450a11e6d086f01bd78677a0b76028196efea0cac475"
     ]
    ],
    "unused": 0,
@@ -3660,31 +3735,32 @@
   },
   "sage-248#100": {
    "output": "ade4ae45375ded9d87f60c04da1f26f0be91d8588dde6df205f2ea3cc588e48f",
-   "world": "e2b95e9c2caa95ca7c181e3be1ee8451b8f0bad42bb13c4f3b2a890b795b260f",
+   "world": "55a71b68bc5ce72a3b03eab78556f8c6fb260e84629c602373650b282677744d",
    "prompts": [
     [
      "extract",
-     "e6f05de7983b56d3f94f3424a4373a0998b764a66c01cef0124498db66ec9afb"
+     "8cefe243dba95445873bf6df0c83f5cfdbcd453587423e16bba1c477231a2fc7"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#101": {
-   "output": "776545abb07c1a3fae003cbeda8dcf199931152f52d83d4e2d20faa92b7eef26",
-   "world": "4cb6a43d72ec6b05182f8fd652703a9ac6a404426dca5ab0f9069ea50ca1fe2e",
+   "output": "284c4a1786fdc43450d22ce8fd6c185907ce7019a4198cc6e5b18000661159bf",
+   "world": "ddb7da9c856e9038920ca745c1eb2e67ebd323672e6e0b9dc588c23ae5b0192e",
    "prompts": [
     [
      "plan",
-     "35e30e6dfe314060629f7a94d7d757a197e4a7101827951697f6d415f931f7e8"
+     "00382327a1b7dff38035fceb1a5a7c34704945987429ad6c2025dbe4aa0dc5e6"
     ],
     [
      "board",
-     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
+     "c9f79105c7a98937ac75b006c46a5a5269e0d2d9456d1d1466e144fbb6fe919f"
     ],
     [
      "narrator",
-     "e12b360c2e9af1ffe4640e3986903f6aa99029bf336d7c7599aa3364bd275095"
+     "c14cfd62c7278565545c11780ddff845505c784e7736f327ed080d430e4acfe1"
     ]
    ],
    "unused": 0,
@@ -3693,39 +3769,40 @@
    ]
   },
   "sage-248#102": {
-   "output": "fd2c4814ae6dddcda5c13e5f12647a8d639d2dbe6a06a3a884afd9fb27f48c2a",
-   "world": "860ec86cf2ef1fa10552a55edf88581e4729b9f265d7e8ea848fd55cc3f38b34",
+   "output": "2e684a61b2b3fc7f49b66f89921350f2bf23558cf9948c381588f11e3c5b5f65",
+   "world": "7bd23d876958be907167b3b14d93ebb88b6e213a702816dce0ad881e52c55cb2",
    "prompts": [
     [
      "extract",
-     "a8a9364d9fed5a1d99456247a8f8e152706d87fdf7dd2469bbb1426dbdfbf2de"
+     "c72560eb0b0a1398d085ffbef892448c5a2415224f85e4695f90d4095db4c493"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#103": {
-   "output": "e148c881bfd83d6c79f664dae7ec62480eed3e7e0f730905d99b7ac13c5e4d4f",
-   "world": "740e24d33a899c6759cabe3d0ceff2cdf0d8aa4b55d0ad154856eb03a5c2d428",
+   "output": "3c3f83b3275ce6e7294edd61d95326767a9a378fdfcf8dcb7350a6dafe68da34",
+   "world": "66a340d3c3d29b28e39e965009b8844a797a9cbc15910c489106e49097efc521",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "sage-248#105": {
-   "output": "6d2cf6b9b956f71cb192f8d3eb3f73a921d3f8e0d50642a328ef1fa685076eb6",
-   "world": "58f70725da4d7b4c2339d5391a183d9293298dc1d6ba5f3b877f8337591dd0e9",
+   "output": "731d533c9a7284443abcced6b9422bf5d0e570f9202c8e63d58bc81c8151f6a6",
+   "world": "26d1ab265831aa513755f99d6621f676e306b23a46cc4445c27b4e0f3e38f63d",
    "prompts": [
     [
      "plan",
-     "ad782dc0f347ab2e11752c5bdb2890874739a7123326627d37d76cf9875e5eae"
+     "5ea3f3251e4b26827f244ec97a01dcc75fab03e3da60971fceef85b34ecc600e"
     ],
     [
      "board",
-     "98356caf4c50b43267d31c7b109409f4f1d5e19ed389b552a9f3c0d14dff2ade"
+     "c9f79105c7a98937ac75b006c46a5a5269e0d2d9456d1d1466e144fbb6fe919f"
     ],
     [
      "narrator",
-     "5c6df91b310515c872d8e5b1b747fa48fd70300cebfeeb691feba33d560b9b22"
+     "27550b9173b134dd6e8cd0fe975ab3869dbf92de40308aee32024546a9499bf0"
     ]
    ],
    "unused": 0,
@@ -3735,34 +3812,35 @@
   },
   "sage-248#106": {
    "output": "1fa77998f0b89ac3376d62db03eabaff85a224b967a250bf4105c2dd501356df",
-   "world": "4e065da69f8140a13e5603cc9bb198625c5b477e67d8b6d061606301fba1fd92",
+   "world": "a1d71582f31e2d5506a452d0399d7e0ee7fa3540533c202081d511c26488c32f",
    "prompts": [
     [
      "extract",
-     "52bb14ef75096af44d01523a3b0cd8eb5bb1c1cf01b91f655e62444f1439370b"
+     "6c22b9d3bb80be235517871bd4a7eba10dc9d5d5cc20e102d23a8b119415d264"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "sage-248#107": {
-   "output": "b1859a22d82c4ece26cb359983e9d582e927e9c2b3637b4204168bbf5d1c5f33",
-   "world": "0a62b9923d479f8e09371bcc30ac57437f80e3b36f6d12c145f665810f1d7cca",
+   "output": "0997bd56f1ed7117bcb07b73235145c26b060475b042263d979c353da3fcd032",
+   "world": "c0acc0889f52fc7bad3164142b6dff79f61233ce2bf6b371c66cc5e7ef3d4c42",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "sage-248#109": {
-   "output": "98515f9e8658faadc1393e7e28ca26acad7f9ccd21c366d3df0b731000a89d25",
-   "world": "087a0be40b097f2891f8c300b82eef5215ad1405dcd7ff5988e70271f6031437",
+   "output": "d5acf8bbe02bedb71490b475419817c5f048f869de78d2337b17c53d4033b63e",
+   "world": "ee5463e6a1550958ce97faa220c3824c30fb98b250cc60166d5d5924aef15ae4",
    "prompts": [
     [
      "plan",
-     "46cfb28d026e6856a0fb11b1eb7e97d5a2b39a1b8b2d052e82ce5554f2c3a44d"
+     "4dfefc993e4df0bb4d5e8862d7b375c47897a4ca76ae49b700d0c1f1b9cba137"
     ],
     [
      "board",
-     "e3eb9bddcfed2d04bf78c38bf2c6fd62011ddb01413b229a51d22f06bb4a2b93"
+     "551b04851873522a65357a831b178d5e33604016bb630f67c46118cfd16c2f56"
     ],
     [
      "forge",
@@ -3774,7 +3852,7 @@
     ],
     [
      "narrator",
-     "4d4bfa4f961629ea49ae60e8ecc4790d8600e91ef67a71123a2f00395cfa6b66"
+     "51450a9e1ffa014eb3b5b4446c12a7e6f036bc1cac342a2d779ff89d9d49be9e"
     ]
    ],
    "unused": 0,
@@ -3786,69 +3864,71 @@
   },
   "sage-248#110": {
    "output": "bcc33fb7fd3d6fd80334f70b78887bfaec11fe4beffc5921927a00f7979a4e6d",
-   "world": "9d7a3aa1e81d0c8b407b952848da5e2ecfed8f8c2a8637425e8eb9bccfa1f325",
+   "world": "d512c3893ab332690cbee6c4c66e614022ab6b59f5ab884efa4259738a8606cd",
    "prompts": [
     [
      "extract",
-     "8acc4489468a2cc71ea16dd8b319d3cfa40efd9a0d71eadf447441ff358976b5"
+     "d61f6373ef2bc669dbb8464b7b20d935724485757b1d23489b036e068fef4423"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "slate-242#43": {
-   "output": "314273ee91520effef734dd2fa301016f8c8f43649d20f7d59094444f7c594ee",
-   "world": "eef72a76f1c52289aa8746b2d8da05d89b1304f4a986e744f1f27a38edbe012a",
+   "output": "ad72dba56cf17731d323a4dacc16eee991b2784debae86e4e32ef5c12d178aa0",
+   "world": "964a3b5aa1b553c5b7e28149b94e4894046bf7d8be6f682d6f3d7706380973ef",
    "prompts": [
     [
      "plan",
-     "66b672b72f46ed8fe26ce7e7bf91457cc2349c2b6e42851c294419cbfdeb4e05"
+     "49299ef585a8ca26830a4889823d5725fff80d07e1e4191914bcbc699e0ee8eb"
     ],
     [
      "narrator",
-     "5a1146b2b8b41dbb40960ccc25c12eb1fb3ddba4a15e551e9abdf92cbdc53b5e"
+     "ad9df225da393d5f1e3018eaba617e29a8bf3c9704e2f2a6e62209c5c3f7cd88"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "slate-242#44": {
-   "output": "86f642103f2ce3ec3a83f0120009b49e72c894cec96c76128cb619075faca899",
-   "world": "3b9712d04904efb0f3968e49a217e920954c61c1f35a5b14eb8e136d3f26dba1",
+   "output": "d78a97348745383b160cd43e90240b0f8030d4e39d61be26e72a03b0359f9b3d",
+   "world": "e6f429d4237b9351cad0792ca6015dc3b07a2c4b087cf3d4942f384283c39c77",
    "prompts": [
     [
      "extract",
-     "572ab5b73941df5fed2e012f9f761e16994ea77a2e0fe7dfca1a453d1f3c52ee"
+     "66504383520ae4ed60c8ff244c5707dfc08888cb009d5175906eac4272746738"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "swift-250#1": {
    "output": "94e5f460aa2785f0e61007fd956294e69743e2e930fd3ca5c899d7533349e9a5",
-   "world": "ed2a52c7a658523a40491be34c14cfd5ae3145a1015e685084ecf995f20279ef",
+   "world": "bc2741dc953a3da6cac30bced1d5218112d599333cf8f329f7b1de78cff75d34",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "swift-250#3": {
    "output": "a53e556b3ebbf07a0b42dffeffb219cadd64cb0889321bbb1f29e8c674e1315f",
-   "world": "6ca1726a77ff1a6bbdf07f0dbfb684a4f6827e9ee729eefa7174040aba3be087",
+   "world": "64a525216269b920e29d9496a0184bb4e17472fc560ad7551e1740faf973ecd2",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#15": {
    "output": "2a984300d21bab8a7f4d0f109a8fe923f29a9afe0b77e1550177af6e26100116",
-   "world": "bfad4e749c3a02058f0e4b05c0facf2f1f0bb5ebdd8f9273d903c4f18bf0ca04",
+   "world": "367820a996eae684bddfb733f725179207036623e9024f5340b6917fbd996dc4",
    "prompts": [
     [
      "plan",
-     "604a9409f17ed4bd1e4bc5ec6c114e372125a29ffb7504df1e8743d85c9c7571"
+     "dd1e614eaf1592bff0c7cf0fb36eaf3843e09c8ad55ea45e3f0cd1687a17e44c"
     ],
     [
      "party_decision",
-     "5f7e20c892b0a432c95a6e32527832ef9058e59247009a278f71f4e1e71fa51a"
+     "f7f4c53c065f160a659ba3c0ee3fcfe1f5b3a39e213b7a1c782b60e7a91e7594"
     ]
    ],
    "unused": 0,
@@ -3856,169 +3936,174 @@
   },
   "vale-242#17": {
    "output": "d19faeafb2c4d6d1eb3eb83121ee0cfd55995a80a43e3783d493fed2ec4dc55d",
-   "world": "416b6d87e59e093e1418561d2e575cf819ebe02b7141c5a237fed06223440ece",
+   "world": "0e771cada934dc86b513c6dba720eb3a67ab6c21436c5e1f3a44c24f4e729438",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#19": {
-   "output": "50b498877274c414295faa1c69bd2e07d85de463ec9d2fdd99e4d9fe6311d6ce",
-   "world": "1a3909fba1a2f326023598c1659f6cdca60fcc474cb5c6a716a2f3c51faf42aa",
+   "output": "9d99775b701bf665fbae408183903683525be5c4e93daa588842fb8825c5e950",
+   "world": "ef35a57f1a9fe4592182bf390ca033e3134f3cc983971fc6ec2d1f627c4084f2",
    "prompts": [
     [
      "plan",
-     "b7083e7ddbf4e5d1670fc00f3b96f5cb2077fc42efdd8ee3b84c28b04e95d3c1"
+     "0a88f6193ea3d7cbbb8461db0d5f4311eecf04c255cb38aa5afa06edaee595de"
     ],
     [
      "narrator",
-     "d1c0b805034480d937b0295c617c6fcb8a4f646dae2f2c6473601fab3a31e196"
+     "da92f38cc308dedf2df073ff07e28fc0f0daa6f9b922e2cf16c6c259bd2ebdbf"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#20": {
-   "output": "713dd07e1d40543592386724bba5a392e10cf5e09c405887c319d846f2798a69",
-   "world": "c32beb090bbcfeeacab52ed10e7a3e78a073b2677dde7f136cad745272042c8d",
+   "output": "849dea8b7ba92fa077c3ec8b2380e61bc519c7c3de4d5be4ef4a8920ad504ef9",
+   "world": "7b55a7b316bb6b099be7531c3ad3ff9661238d08e833b1300c622431323d14f0",
    "prompts": [
     [
      "extract",
-     "4685285c03cb5d661dbfbf19ac74605d69876345f8fb35d338428c6812ff839a"
+     "a1f7400945d67dfc81065c8c39733767a9080e4075507e0b5d6c688c282d57de"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#21": {
-   "output": "880fbe637f1fa24d0c0c0e5883f4cc830e5719bc419a226fc08ead64da6f81f1",
-   "world": "fc4ce0ed9ad64a89f126e8d5c3690151019b37ef527151d16fe555f7276eee01",
+   "output": "b70d9ebee7810a7984971a06df7d77ece4bb65f0cb11927468bcc0edaa3cc196",
+   "world": "043a885da72b0d8303d846794d8797b3a10cca69ab7a8268d30c6a33f9e8338f",
    "prompts": [
     [
      "plan",
-     "30b5014492d476a1a92eb6f0db9cbc027cb05a7c4f8fb360650b3aab7b518ce9"
+     "edc7e2a4aed8fc7a3873e22187dabcb1a27a15b89a9284fe66cb98846597d63d"
     ],
     [
      "narrator",
-     "8278ecfad4676cfaa06f84441bc6de13220b4c5223b4b3e98a2cf295ef74d092"
+     "20bce7201e22a63922ef0c2ae6b3340e05c5cbe431f76ee8a49d0271b2b2425c"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#22": {
-   "output": "58a052d67fe6256ddc03cae1575a6312e619d6f1671d64daeec71a7d06602e86",
-   "world": "432ee1c92bead3d987cfd77f3d5fb725aa75992cfd9716028351d0ee6e599516",
+   "output": "bc3e2f4e6862546b96c95d998dd40008f607f06225da9c2f157a77fb5ef9aa1f",
+   "world": "e7eb4a295d771628540f2fccc62cb4e484d4a4e9bcc4d56f8c878ef968b60b9e",
    "prompts": [
     [
      "extract",
-     "18cacaa186d2393dc0cc577a58b71e41d1a56a90f34c3bd2f177829e0542331c"
+     "5f3f7946be2381e4f41a655bb69096d719e6e6e955676d5fe8d9e97826af4b82"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#23": {
-   "output": "30d257b6e3735351dbd68fb73fa8be3b58b198e1b94e0dc0bcc11787cb73d0e5",
-   "world": "dcb6048862a3026a50d9437fde2e3470bba5372e8f78077a642ec8ff70ea4f0f",
+   "output": "fff7e7417f34edea17f5a23f7ce878c47b8a7df58b8fa111b218f0a68e99487b",
+   "world": "917683b1c3a22066193b023f8d0500a0df3ec8914227871d731a4de94b144c51",
    "prompts": [
     [
      "plan",
-     "333ac4429fd84f3c13c564d4d5c53e693f6c8a17cdf3d4f9b5902dbf3e44b49d"
+     "e557196de940e083919c67a6d45ccb462b9c4470f7053ecd953438241faffca6"
     ],
     [
      "narrator",
-     "f7fb3b86cdd4acc20ce79c1a27da6f109a1f34b5c2d485989dc516525e1d1110"
+     "e76506aa835f4f3c9c382e0d52364eb30cff47b99653bcc2bce0b3a84d7d935f"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#24": {
-   "output": "f9d8f75df8f0dcff706f58efd419934223c0a009228ed86a3a714d7e85264d10",
-   "world": "e0e8bc3cc2ce330e1abcd9e3c699a5461d131f62eea5ce5aadfac140bf31c2f4",
+   "output": "1d9c66d2e506790247ff40a0c3ecbadaacb051413be118dab1ced3942b89e331",
+   "world": "dd928c1b3bd5a6583157fa3d5b368eb82adbce304c979c6fbbf2f0727f86d9d9",
    "prompts": [
     [
      "extract",
-     "e21e92aa8fc2cd6125b236fb6ec42b6009b1e3001c7cf649ff2c813bca405c24"
+     "358430f1d9b83657e3f0c7ec9e0c037b4b7d326708f6f4efe670e9e5bf42db52"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#25": {
-   "output": "cfbb072cbb0d0304df5e2fa41877faf04b4c6f8646b566d992dfd0bbffae9388",
-   "world": "8bf1dc4d2e0d914e79e1e90907e57baf47c8b44ffee5726e049f6403dad050ba",
+   "output": "6e758c92a997ea4ba840b91e7cfe20f9dfdab008b24d63db452969a0ec2e5654",
+   "world": "052eb337a5c3a7beefc376567011a7096a2e6734506585526f89664463cf99fe",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#27": {
-   "output": "80861d61616a88d8304c7946ce81622417f770b02b5a332e07b246ce91fa67cc",
-   "world": "c687ef3e48b20a3d91f828701868d9603bc5cc28798f49429e1e2e21883587a5",
+   "output": "3733d6d5786c2cbcf4b984e40a3970bcc17fc83972be918be60319c40d7a8930",
+   "world": "546d64a115598eaa663a5e41c04cbc2fa77df3e40fae2fa63417ebe0146ba665",
    "prompts": [
     [
      "plan",
-     "16560f64f23641afe1b8baf012054699ef0c008c637f46f9dd02f8a39b058fe7"
+     "475c42a3a4a32ab549cd48a026ef44cbc94c0b5df749f9e1142d4d23eb472d59"
     ],
     [
      "narrator",
-     "5b1c487134ab709e344b78b8ad47186601c0b87fb9b4975e1df8628bb003515b"
+     "fd280a29ab3f7f3fb1d2fde0024deca1947288a4e0d6cf5539dcd9a655516836"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#28": {
-   "output": "345a765f7d08fe4549947c06ebdc6cecf141eac6497265db85f7a6ec70b96547",
-   "world": "e501f9cfa5e08bb694ea6e143ffc0721b2fafa2c57d42801879fb165bcdde9c4",
+   "output": "499e277ba993d09339c30649f4b83f7056f21b9e54c251ae4e16205a09cea135",
+   "world": "ce40971c7dcc2bda22d4437aa0693be304b38b77e00327771b329b4d37ece894",
    "prompts": [
     [
      "extract",
-     "5bfd67a72921582ac3bf9581379885dcb5be598392837c39cf7d5afab9dcc61b"
+     "5e66d14cf3054bc9abd2c6be915239a4d83e5c626093f983443765ba20e725e5"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#29": {
-   "output": "09b25c7dc665c5e8eddb38167b8c0ffe917e8f2dfdc5a3280748c1c61f9b6ced",
-   "world": "e118ad4219cb3d9452dfd986c325a9cbc0f3a4f8de8554ab20f78965f3e1484a",
+   "output": "31c182f8adb873053b7a3a2b0fadd9df6bd6a8268178ea5f51dc22add1aab849",
+   "world": "60759b1d7f7fa8f30752c40fba320e909bae54808374575dead30ab3a8629f8f",
    "prompts": [
     [
      "plan",
-     "356e8b7da2b8dd370941bebda8af55d1dff8c4e1ba55182981b983db20664e20"
+     "9510f320fe4a15191b1939385e160bfe635e47cc8d97db71ffc22c4973e44d49"
     ],
     [
      "narrator",
-     "0cdd1c7bd433b5da4b1d4ace68ed5dde7fa628a2b0781fd571fd72ee6cc6cbd9"
+     "0c552f48dfbb049425c228486e7e7b03eb81a4fb01ac7be2438c0e20469483d9"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#30": {
-   "output": "e261cff470181be4c5bc755070c4c178e440e306b3d700c4b2c64dca88efc103",
-   "world": "286385b0e1f180f8d8f3a501c79c39f44db354f0965734dcf902914711fb7253",
+   "output": "43309cb016ae1a821fb5622103d98138114761f6cf3a0273441c4ab9363d32b6",
+   "world": "946d7897f7692f143fa90a22d6de3f45b984c7abe3c4c504d9dc8e9fbfac6105",
    "prompts": [
     [
      "extract",
-     "1d514059daa5dd89edccf3fbcef645f544df330d1f6ebe3ef9314807276ca27f"
+     "8deb95f136fd78ff3a1ca0b18eed9aa85af7de772aa775e4658683f9ff7a54f4"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#31": {
-   "output": "08425339d06e3b2ce24e742d99dc9cfd5d029dfba783c9bea8b5c3e2f96213bb",
-   "world": "aec0ddb1a2a013bb90061727320f3cad6f56f16683ef63daaa646ced0bc13b5d",
+   "output": "e0b35d9a713f3595cfaf3a45de2bc53ffaa0269f9e20247e3b3f8c1e037ed18d",
+   "world": "a4a39ad1dcb13e70400bd317aca1af865ab06af5dc4671cef40040ad20aefc50",
    "prompts": [
     [
      "plan",
-     "e294217410c76726474c1c6db57c5f593513a1e6ca7ad0231887428581dc8928"
+     "7dd49fc24891bb39442ae37a38c9dacb399e3504943ad55812cb0990472ea479"
     ],
     [
      "narrator",
-     "e565d45bacd2f9824e0b2dab7daa69752bed1167281a9ce30f43dd9a938dff77"
+     "b13db628bc18f815cd7354f1ee46805918f8a424bc7e87aa4196dabe06e84492"
     ]
    ],
    "unused": 0,
@@ -4026,257 +4111,263 @@
   },
   "vale-242#32": {
    "output": "0dfc1e7a90d3fdbe6ad7ce1d63722454540980d7b3d166240b2526b96fcdef04",
-   "world": "59b590f469531504ae6ef8bf79613ced8e610beaae34b9c04adaf40ea30a72bc",
+   "world": "eb28f173836221455ce49bc061f3ae393e6261f0b6d4a582a78ab7bfd69f8426",
    "prompts": [
     [
      "extract",
-     "40e5ef7e8fe3b20cb5f4916f3ace3d032abea2cf75b93678f16f00ca06d5dccf"
+     "02091488b563719aa2648368b3bc09f4b55758da7c859d1bac3e80417329fdd3"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#33": {
-   "output": "7418824fc266dc36d0d5f1cbb10c73c06627da054f0e1f2f3f063220a7331d66",
-   "world": "d3eef325101ce93de96800f9fb735b8365d0c011bfa96bf131bb20d557c8100f",
+   "output": "7ef059128e5554e45ff55d37536e3552d533b042dd32175e57488da4163a78fd",
+   "world": "faafae8e256c64995a6c3531e7289d2724cd815f9b49ccafb87bff6423b08348",
    "prompts": [
     [
      "plan",
-     "2c790d1a07e078e580fa6e600aba0f0d3b5993d48a5291bf9f25d70cd767b3cf"
+     "0380fcef0528c350dda0589ffe05cdb32df45629896f1eb2c36047b58bddbb2f"
     ],
     [
      "narrator",
-     "aa377fa506f6a7a1a048f9fcea0fe986aeb0679eeb0990646666b6813b7174e6"
+     "eb0bc8b4012c5a4c1fdfead3def613c5c7568b53994371bf4c392bb5426e3f37"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#34": {
-   "output": "6dd379d36eedcb9de4bc8143866cd3a2c77ca1e7400c457b9bb6f95008fed24e",
-   "world": "a6f8ec10944aa5d310c6f78b4df9a631fdfa6fd8d317235e4fe8a5f4ef387a20",
+   "output": "363256440a739645b9a45671052fcb3c9a216793d3f3a342c3b0de0aabcfa982",
+   "world": "c6814fbbbb8b56063f770924a95d1d3c0d340e3fcac40a14fa03408c8e8c7763",
    "prompts": [
     [
      "extract",
-     "6a12a36353a107bf5d43323cca5b4f45499dcc50e1b9af52d1a3aa992edd7fa1"
+     "635447b6443e675ec1743e68b4051fd42ef2c82ca4baa8aefa4507cfa65bc9cd"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#35": {
    "output": "44c88b7d56a2483846701f26bb00faa882a57c335dcdb3bb53b0a8d3c7968457",
-   "world": "cdb3908e0e6ea84e3239c8e78b2753152b56bc14a93a18fc2818fa2ce9dbccdc",
+   "world": "bab5432d877549281b2f74a892ea12611b9c54204dfa648e0d5f882efb7e2b35",
    "prompts": [
     [
      "plan",
-     "d371b3139964e3a119f18803ec9be1acd9585514dd8b8a3ec1ff89004a6e3b5e"
+     "9b91403e16c52a78e24df676a8c29fc74d036a43b34926110e0a1585554fdb91"
     ],
     [
      "narrator",
-     "775245e4b5154b2fb411ed16c8bca2aeedfcb26337a7aaf28eec18a8c6017338"
+     "f3cc6ed76ee7b5532e1f387f285e78f5efbfd920d33369ba1ed3011b6bb8c9b0"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#36": {
-   "output": "95992edfd0b08ac3c94cf94f562c8490066649920678f24e97aefe678300ef7f",
-   "world": "1a6a72f4b28d982be3facf8503fdc2bcaf836b06d47973a9f2abfcd663997fa1",
+   "output": "dda4032f0ff37087f35f1c3db4c620edb83cf1113ddd01ea85f73f3cb7fd4c2d",
+   "world": "5b334c439dbf86f595f801de2dad434b364032eab0db33514bb19086849e87a0",
    "prompts": [
     [
      "extract",
-     "8ced86a2076bd85033cd9a3fc3837c04e6bc033ca7ce30fc5f115b4d70c0229e"
+     "7e02fa1db6af3d1e53a02e5f70c756275d5cab08599d620017b471df77492710"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#37": {
    "output": "aa1c623f5cc511e7f5ae7ba86d009e3ae4f4d57f949d8125d3a8c301ab352463",
-   "world": "48a314e0168266df84a771fc49e3f07324a5b63cb1b35193041c50c825fdde9f",
+   "world": "000a37c85481e8a1cf949c59b300764689222e062845895ec00f0d523eccf5ad",
    "prompts": [
     [
      "plan",
-     "3b0edf03531472f9be91501ff64cfca6165bc1458cbc2f2a3ce6dd29584dc5f5"
+     "20515c4bec97b482a9dd6e8a865c3b41438e5adcaadcef00d780f1a67bab57ef"
     ],
     [
      "narrator",
-     "671e7290ae026ee321957c18cfe2e8442d697dfdacc7549fce137be965d50998"
+     "6c61298dcc55186794a1f87896f3eae6d32c7f852fdac85c109e33f857021fe4"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#38": {
-   "output": "b3b062f3c11d7600a373f99e677851f33d70b673b70816b5a6dcec0f52cbc6cd",
-   "world": "58a5f88772740df9111fcc7c845c4adf3696a36749739a0fa7fce19a587c5425",
+   "output": "02b65778922bc660144896425e4b4ee581449835d116be21e5e4c21dd7065caa",
+   "world": "6fd6668be504c922f68b5ca033930369e45bcaf3223d6d1ee7d884db0c6d223e",
    "prompts": [
     [
      "extract",
-     "ca53ef4f630e0854c326cb753c7f9456a5d3418b4a783261d4b7b5b3d6a9a753"
+     "48b2491bc6cce37da079f01d368a301e8abc531ae4153efedf8613f58a169e5a"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#39": {
-   "output": "a05cfd32cdad2678134ddfd86c9c073c1ba5ba37ca526b41f1b81533cee8265f",
-   "world": "731166503ccc5886bcf31d5ba19b5d42051fd04f504d3db261a163fadf7262ba",
+   "output": "475610e1f4ffb11f303a30d9809b039c08d9d74ee07a5460c0a3c54c6c636f45",
+   "world": "005903b6418ae2054d5e2a972590d47e5056c564bdc798d3f2805cd2c7f4ecc5",
    "prompts": [
     [
      "plan",
-     "75e2ab3a13d8bcfca491ae4857c267e9a770a12a01fba7487433c5a11f2dd831"
+     "fa729d69855f51402b1412fc7ce8de983e807d826730a5bfa5a118b5f8b69a33"
     ],
     [
      "narrator",
-     "a37c7d0a6113bf37e836619c34c1c9fa640998b8828b97455ad66f12ad4ca491"
+     "d90bff05eb84120b93469f5d903c8e693bf66f66a1a5654e29f992a604953095"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#40": {
-   "output": "60b848771e58467b81a9242ff663d051f60ce93bcf3f6ffc98d2ebb1518ec2bc",
-   "world": "6d333a9263082ffa160490f86233c10748711b07fd2d9b1ba252426640ff35b2",
+   "output": "dd92c1954d3476d184c794c82dca860bb5445e5d517443bf3f1dc7c577b34b5a",
+   "world": "64da003bf2ba4f0e7787bc5ea53f31d2a4be4e3700e9142ab77f3fb25712d830",
    "prompts": [
     [
      "extract",
-     "f5f0adaf39b8951aaa169e5580b3f03553ed9d463aef61df24a6a2ae9cc9c509"
+     "a5b26466482a68f3eb41f48f8abf0f889e8ba36629037f0bc2dcd0d239612dfe"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#41": {
-   "output": "47aebb0d4e0efbbe67862571efbfa82e36d20e501166277c978c9ad3650aaea9",
-   "world": "4206caf1723cd1eef57d59bf796cd2f80a9f7d5b711a9abd805c046e162a7ebb",
+   "output": "5cb8090b8f69bd11c9ea75135ec1dd15aa52b25b347358b4947578869353d998",
+   "world": "bcfb0fd5d5ebb779f9a0915694c53903ebf29bb03b5b3eca0cee51304b33015c",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#42": {
-   "output": "9062e5f3d7b7fb1612c35f834fa16c8f1145d69e692387246c2c131bb95379a0",
-   "world": "b22dcc6abe298f2044c32fd3108e562a6b2bb762e09a777d2d6cdb2eb0d44b99",
+   "output": "b96cfb776bfe8bde6e7b42fcdbdfcb06a78327907d9da4f80161d49cb0d0dd6d",
+   "world": "810bd8ce08cb3d3273a8e5b3f0d760c88342dd8433f79bdd424193ececfa06b0",
    "prompts": [
     [
      "extract",
-     "e8ec84f03ba977651955f184f546bcdc70581af77af40125c9fb40d18957e9d3"
+     "8db2c3acebaa13374e5418f1fefc2e49cdaa9dff953710fa1e4b54e91981e34b"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "vale-242#43": {
-   "output": "7901ff0d1ab93b9a511d5e33e9f246b9436601576f3599c1b421bfabb3727289",
-   "world": "eec9218fa789f323f58452136b3e019e6cf9b0d4172cf8f8e0de3a7ba10851e1",
+   "output": "04ebd19a35d577088afb3cf04ee188cd7e50b86ed76e83f2f470435782766f09",
+   "world": "b3f633728ef97d785f9b0143bfaadd01a26104f25320df634a1c54ef2330f26a",
    "prompts": [
     [
      "plan",
-     "b4e7c7c34e7db033defc6268062d5ad8286ff8cfba4d793a3fa21a882ac01139"
+     "abe038ce073b1aa9a058340f4f0162bc8f788cea4732bcb6488f42e1c38474f9"
     ],
     [
      "narrator",
-     "b7a4c48a90df22f7aedf0288604981e0db337acb5ec3129b64fe7b229d43abfc"
+     "48276275f9c8d545c46cab10a4091b772eb7ef8f3e6b728138f5f784833861a0"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "vale-242#44": {
-   "output": "769a3c26c814eb11362cd212f3c10f4c3e8b658bba330a8fb89986c7f4b9cea1",
-   "world": "0642ab85989ff691a118a4839ee39923ceae36288106873891ec9b7080866f68",
+   "output": "d895b88247a3ab36d1a80039dea3301c767a1b111670a26c9782b695defec51d",
+   "world": "88a8204ded5e85ec2a2a0f6561d027518b87022dfab003d1e16125cc00d04bdc",
    "prompts": [
     [
      "extract",
-     "e41cd72bbe886adad039c5b342f4d3bab9ca01fc936936bd0fc8df4bce463485"
-    ],
-    [
-     "extract_repair",
-     "7b01f611a04883bed64e3f2ec509150f5852fd03342e3c2a338635ed4771d72a"
+     "8da203532fb8f95e8ff746dc2152339622ccc6023261e4a2dd192669faa8cd39"
     ]
    ],
-   "unused": 0,
-   "unexpected": []
+   "unused": 1,
+   "unexpected": [],
+   "adapted": 1
   },
   "willow-247#79": {
-   "output": "db6d0ed8c66fc7c094e67a6967cd1811680f53eddd00ae7252967877bbf02131",
-   "world": "b294c67a0d9b5e193753d73b3e3ea1640fd37a28e723f3ffaba35aa3f6e233bf",
+   "output": "b720c15741665148903424bdd12b9795311249785e6ff11f47db6b93b09d051c",
+   "world": "eca0add6fd1515e84f2eaed1c49f7934ab8b8156f7238ba51bd74c696a62d8ad",
    "prompts": [
     [
      "narrator",
-     "a9ca624bf7526d1b0da95f592c602e2e6987f65d963249f6f65db90978fdc1a1"
+     "da3d7534bac11f53ba77f21af9598b7f866966b9dffa6b3c159e0021b4d1c6fb"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "willow-247#80": {
-   "output": "e62dc83066b8a0b387e5f54c4a2f7a46d46b31d134d6ec54a3815be052400153",
-   "world": "d9b149f01d919177d86a318c7f1fec35b648f542401a9565debcb073f94d22ed",
+   "output": "c488f3947a18553cd2056341283e2f943f656e68b213084dd0fcad25c2c85a1b",
+   "world": "ea44fbb3f680c362889319bd93f939f1cac91fba8f21485bb2871f4ae1d8c5fb",
    "prompts": [
     [
      "extract",
-     "afeceadfbdb15e45f7a95ea72ed18a84d2e0bb42ed25a79db708ee5605c1798b"
+     "2b9c32ed4bc5807c7df1c0f6f81559720a6ae0f435867f57d9cb41834384daa0"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "willow-247#81": {
    "output": "12a4e633641c32da1e0c4744ec308c3cfb8f12a8c99bfaf7e3089c5ac08024eb",
-   "world": "f29367fdb404408a02f2ffed4b4bdfe68f1444bb3151ecae7462484b37014e32",
+   "world": "265028236d53adbde559eb85affa4cf88e475abde883ba250b138234b9b10cd2",
    "prompts": [],
    "unused": 0,
    "unexpected": []
   },
   "willow-247#82": {
-   "output": "8f30d4d19aca8fcb9c4ae80d2a7577ad74d7757c44686e6523622b28b884edb3",
-   "world": "20e89bcf161060058b5115631d54ada2e82e61516934fa96da4be5eb78ff4dfc",
+   "output": "e14c9f5791fb7d400b39f47b3b57fc230b31240a6283af2befb923f71164a2cb",
+   "world": "06c92056ec03590942dc05d1c74adaf71abfecff8c084accf59fb8ec23988dce",
    "prompts": [
     [
      "extract",
-     "1d6ddab2717b5dbf62502d8ffc8d3fa8d177f5ebbd5177e7262fd7fe075e9bd3"
+     "232ada3d5371b7311b3819837b6036f1228a2e559ae2dd4b49c03f2f76350a8b"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "willow-247#83": {
-   "output": "c050fc2da68d5d83976bce8feece3d328047bde2fe7d19d2d519e9f5594f19fc",
-   "world": "29b3d5cddbc35c6b84583c4dd289c077bf1f2acc90f55e0dd660fc822c19edc9",
+   "output": "3f3410abe5dd4c221071980f7cab77e0f0207fc7534cd30fbd67e769c2dc4eb1",
+   "world": "f25aa2db7d3b3819cc9cfa3139570eab7c6ea07890d8a6a8ed4439cda2a0a088",
    "prompts": [
     [
      "narrator",
-     "c4b01c3297dce4cd0d00ddd9aaa3ca7934cabe3b4e6ebedc27e71fcb180b9215"
+     "c6fd6fb75386a76ebb935f9718181fc694870838cb9177efe9ad963ef3161bb9"
     ]
    ],
    "unused": 0,
    "unexpected": []
   },
   "willow-247#84": {
-   "output": "70dd65165edba0d7f888fd50fff00c6508095c4a00a987eebac3cdf16321505f",
-   "world": "2f09617efba08f6c7df1474b9a7be07cd780967af619e875680f041d3f2bedba",
+   "output": "462f7039f0ca8660e75a0cadca3b9c25e2d6bece4dcc42833f13cd1b4734f05d",
+   "world": "942b563828a10f5f139d1a65b7e5e09984c87275d4fa4b6ef3c359002f977341",
    "prompts": [
     [
      "extract",
-     "25f345360bc76e92a9bb6c0af9b0ec5e9ee92372faa4115949c59dfa041e4300"
+     "df52133cccfa5b09733ebf5fb5ff12a901d793059b2108601ac1191926979a47"
     ]
    ],
    "unused": 1,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "y-234#39": {
-   "output": "c29c227e900cbd58c2548f8efe91e9961167df0e40ae48c8a42e9ee021e0f49f",
-   "world": "fecdc2cea2890f4ccada8bf5e341dbe570570970c7a86b120d443509c59b0a92",
+   "output": "a7521a18ef8e767ce8bd7912eeb129395daac8d682ff602435bea67d1cd482e3",
+   "world": "8cba467d820546adcacc603324f2ceb6ba3fafca80aaa6ea16a905959a0a69a5",
    "prompts": [
     [
      "plan",
-     "539b7b73b32cd6c3c9e3d10417dcc18ea7538b86da190d38533d44f4a7e218be"
+     "dcd2189834290e3d16808f3ce162b35286e4eb590ce180b2201641fa88388a17"
     ],
     [
      "narrator",
-     "9d6581f7bc9af54cdb78bd9d9ce01aeebc8111097b08cb83fd0a42b4e199804f"
+     "4db50057d28f47349c48f31dcf128d89419d4050bf6f3dcdbfb5c422b90497bf"
     ]
    ],
    "unused": 0,
@@ -4284,27 +4375,28 @@
   },
   "y-234#40": {
    "output": "17d04561a87abeda1afdc13554b0891565c52b55a00a483a15a4e0d11ca2cbe1",
-   "world": "233cd4a31a014a22b99e2fefc5e45b1ed4acdea7e36977ad881bf9c905690479",
+   "world": "7f0e9d5adb958344c7d067542be36b5607e7bbec2f5e60fafd7cf13b781773c8",
    "prompts": [
     [
      "extract",
-     "513403783314e10c9ccd3a4e6c5d203703cefd0ee0e0ba16b07d0dd4d32d86ee"
+     "d1bc1bee1e883ea65a5c4fe4d531ad5ae57f233c3d3ef695387158cc6dac451e"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   },
   "y-234#41": {
-   "output": "422c1625c5811d1b79c4e3a8d8b0add31a361090e8648a2a36e742cdb0382c7d",
-   "world": "3cc41181d9b11c1f1c06b0f6144895319c906c316624ae1fb33963d13f8cb84e",
+   "output": "e4f9da5d1de20fdc1e8f18dcc97c0464aabca5f5589fb6297429c9b9b16222ae",
+   "world": "fb0c3bbcbe31ebb9cf4d43a26e97543a6e55f93739532146b8551e73c5629557",
    "prompts": [
     [
      "plan",
-     "019a81ea20eb1f3ddd1fbe11c9ea240b08fd879d16554019d0513852045cc4cf"
+     "66c2829e27ea8e2d6acf125c7e806a23a9f688fc335b7c918f02f91c1ba705b7"
     ],
     [
      "narrator",
-     "ff5e01bbcc1ff0abc7b20898f7d7fde8d973779496f30e338c75b68d2d378a04"
+     "a18a3f6aa0bfd06f81a2ebb4d12da02fe6d95dfd35472ff015ad7c111c6bc029"
     ]
    ],
    "unused": 0,
@@ -4312,15 +4404,16 @@
   },
   "y-234#42": {
    "output": "6a78430d9e080aedf849350fa193cc8260e4843719a26851a6e9f0d150181785",
-   "world": "32edc5a154444a49d934226e24041b9107df8522248abf827ec6e1863fdbf64f",
+   "world": "4f1d83321d166542e74dbbf8f80ba776d3f20eb3a64ed43ae970ca2ada60f0fb",
    "prompts": [
     [
      "extract",
-     "986ad9c9471ff22578d4a15b236c5d4e3cacfb7b1736196c051f5a91bc21def6"
+     "2690512f8c6f55421a81746f2c7d86ce754fb3fc17b94e36efc2d48b2a5c8882"
     ]
    ],
    "unused": 0,
-   "unexpected": []
+   "unexpected": [],
+   "adapted": 1
   }
  }
 }

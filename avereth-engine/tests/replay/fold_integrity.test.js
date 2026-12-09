@@ -183,7 +183,13 @@ test('A2: after loading a valid state the same turn and reply are processed exac
     const x = await runExtraction(reply, BOARD_REPLY, content, counting(run.answers[BOARD_REPLY]).llm);
     assert.equal(x.applied, true);
     assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), recordOutput(rec(ctl[BOARD_REPLY]), { kind: 'reply' }));
-    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_REPLY}`], 'the reply (no creature) as in the reference');
+    // Arch-P5 (category D, rebase at 720e7466): the reference of the reply also holds the replay's own bookkeeping of the
+    // recorded extractor answer it played as JSON Lines (adapted, tools/extract_adapter.mjs, ADAPTED MOCK) – like
+    // unused_answers no part of the product's record
+    const { adapted, unused_answers: unusedReply, ...replyRef } = baseline.runs['b19-mage'].cases[`b19-mage#${BOARD_REPLY}`];
+    assert.equal(adapted, 1, 'the recorded extractor answer is played as JSON Lines');
+    assert.equal(unusedReply, undefined);
+    assert.deepEqual(recordOutput(rec(reply[BOARD_REPLY]), { kind: 'reply' }), replyRef, 'the reply (no creature) as in the reference');
 });
 
 test('A2 review: a command panel not yet posted is neither posted nor marked on a broken record', async () => {

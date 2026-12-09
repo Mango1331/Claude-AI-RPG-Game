@@ -4,6 +4,7 @@
 |---|---|
 | [BUILD_284_SPEICHERFORM.md](BUILD_284_SPEICHERFORM.md) | Kompakte Kampagnenanzeigen, Rückleseprüfung, Browserprobe und Messung |
 | [TESTS.md](TESTS.md) | Testprofile, Replay-Referenz, Hostintegration: welche Befehle es gibt |
+| [ARCH5_ABNAHME.json](ARCH5_ABNAHME.json) | Experiment Architekturtransformation: Abnahmebelege von Paket 5 (Referenzen, Prüfkommandos, Ergebnisse, Gegenproben, Rückbau, Kontextmessung, Zielwerte, Risiken), maschinenlesbar |
 | [ST_SMOKE_ISOLATED.md](ST_SMOKE_ISOLATED.md) | isolierte SillyTavern-Sandbox mit Mockprovider |
 | [LIVE_RUNNER.md](LIVE_RUNNER.md) | natürliche Läufe gegen einen echten Provider; nur nach ausdrücklicher Freigabe |
 | [BUILD_283_IMM.md](BUILD_283_IMM.md) | Paketprotokoll des aktuellen Builds .283 (Fachplan IMM, M0–M6) |

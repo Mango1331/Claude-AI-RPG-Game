@@ -34,10 +34,12 @@ test('reference: the corpus holds every recorded engine call; the reference name
     const runs = loadCorpus();
     assert.deepEqual(runs.map((r) => r.source.label).sort(), Object.keys(reference.runs).sort());
     assert.equal(reference.format, 'avereth-replay-baseline-1');
-    assert.equal(reference.sha, 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb');
+    // Arch-P5 (§6.3): the rebase after the reconciliation of all 1.348 differences against .287 (accepted.json at 720e7466)
+    assert.equal(reference.sha, '720e746632398adb413a260d5e2518ccc2aea8c3');
     assert.equal(reference.engine, '4.3.0-c.6.6.287');
+    assert.equal(reference.gold, true, 'outputs of the gold engine');
     assert.deepEqual(reference.ignored, IGNORED);
-    assert.deepEqual(reference.previous, { sha: '0f3ef322f27c564376176ebaa9c7a9d671284f9a', engine: '4.3.0-c.6.6.287', differing: 55, accepted: 55, by_rule: 0 });
+    assert.deepEqual(reference.previous, { sha: 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb', engine: '4.3.0-c.6.6.287', differing: 1348, accepted: 1348, by_rule: 0 });
     assert.equal(Object.values(reference.runs).reduce((n, r) => n + Object.keys(r.cases).length, 0), 2235);
     // the accepted list belongs to this reference and starts empty after each rebase
     assert.equal(ACCEPTED.reference_sha, reference.sha);
@@ -170,12 +172,17 @@ test('rules: a reasoned rule accepts only protocol and diagnostic differences, n
 
 test('modern: the reference names its product commit, the incomplete physical paths and the cases not reviewed one by one', () => {
     assert.equal(MODERN.format, 'avereth-modern-reference-1');
-    assert.equal(MODERN.sha, 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb');
+    // Arch-P5 (§6.3): the first gold reference, compared with the old-coin reference b4abc8ab by path only (12 accepted one by one,
+    // modern_accepted.json at 720e7466); the P check of every case against A0 and Paket 2 is arch5/modern_reconciliation.json
+    assert.equal(MODERN.sha, '720e746632398adb413a260d5e2518ccc2aea8c3');
     assert.equal(MODERN.engine, '4.3.0-c.6.6.287');
-    assert.deepEqual(MODERN.previous, { sha: '0f3ef322f27c564376176ebaa9c7a9d671284f9a', engine: '4.3.0-c.6.6.287', accepted_by_rule: 0, accepted_by_case: 5 });
+    assert.equal(MODERN.gold, true);
+    assert.deepEqual(MODERN.previous, { sha: 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb', engine: '4.3.0-c.6.6.287', accepted_by_rule: 0, accepted_by_case: 12, compared: 'path only' });
     assert.equal(Object.keys(MODERN.cases).length, 298);
-    // .287 GPT-287-01: five sage-248 turns in the hall on a new day ask the day's board, the corpus (.248) has no answer for it
-    assert.deepEqual(MODERN.notes.incomplete_physical_paths, ['aa-234#43', 'ai-235#15', 'ember-241#15', 'quill-244#86', 'rook-250#7', 'rook-250#15', 'sage-248#97', 'sage-248#99', 'sage-248#101', 'sage-248#105', 'sage-248#109']);
+    // .287 GPT-287-01: five sage-248 turns in the hall on a new day ask the day's board, the corpus (.248) has no answer for it;
+    // Arch-P4 (§13.7.4): aa-234#43 and quill-244#86 need no recorded repair call any more – their paths are whole
+    assert.deepEqual(MODERN.notes.incomplete_physical_paths, ['ai-235#15', 'ember-241#15', 'rook-250#7', 'rook-250#15', 'sage-248#97', 'sage-248#99', 'sage-248#101', 'sage-248#105', 'sage-248#109']);
+    for (const id of MODERN.notes.incomplete_physical_paths) assert.ok(MODERN.cases[id].unexpected.length, id);
     assert.equal(MODERN.notes.changed_since_reviewed_chain.length, 293, 'a Beobachtungsstand, no silent acceptance');
     assert.deepEqual(MODERN.classes, { 'reed-251#22': 'fachlich_bestätigt', 'vale-242#24': 'bekannter_fehler_akzeptiert', 'vale-242#34': 'bekannter_fehler_akzeptiert' });
 });

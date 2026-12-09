@@ -1,6 +1,6 @@
 # Tests der Avereth Engine: Profile und Abnahmeumfang
 
-Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen und aktive Replay-Referenz Stand Build .287. Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen und aktive Replay-Referenz auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Architekturtransformation Paket 5 (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
 
 ## Profile
 
@@ -9,21 +9,21 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 | Befehl | Inhalt | Dateien | Zweck |
 |---|---|---|---|
 | `npm run test:quick -- <Filter> …` | Dateien aus core, ui, replay und host, deren Pfad einen Filter enthält | nach Filter | gezielte Tests der geänderten Funktion, Rot/Grün |
-| `npm test` | core + ui + replay | 410 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
-| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 362 | Mechanik, Zustand, Fold, Save, Revision |
+| `npm test` | core + ui + replay | 430 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
+| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 381 | Mechanik, Zustand, Fold, Save, Revision |
 | `npm run test:ui` | HUD, Darstellung, Bedienung, Projektionen | 36 | kosmetische und UI-Änderungen |
-| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 12 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
+| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 13 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
 | `npm run test:host` | Sandbox-Schutztests | 1 | danach gezielt `npm run smoke:st:isolated` |
-| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 411 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
+| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 431 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
 | `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 37 | nur bei Änderungen an diesen Werkzeugen |
 | `npm run test:legacy` | historische V3-Testrun-Fixtures (Testruns 1–11, Runtime V3) | 12 | nur bei Änderungen am V3-Hostpfad (`src/host.js` `prepareGeneration`/`processReply`, `src/engine.js`, `src/intent.js`, `src/commands.js`) |
-| `npm run test:all` | alle Klassen | 460 | nur bei konkretem Bedarf |
+| `npm run test:all` | alle Klassen | 480 | nur bei konkretem Bedarf |
 
 `npm run test:… -- --list` zeigt die Dateien eines Profils, ohne sie auszuführen. Der Ausgangsstand vor der Konsolidierung: `npm test` führte alle 437 Dateien mit 4.301 Einzeltests in rund 95 s Wandzeit aus (4 Kerne). Korpusvergleiche und Hostläufe kamen jeweils als eigene, oft wiederholte Läufe hinzu.
 
 ## Replay
 
-- Aktive Referenz: `tests/replay/reference/` (Produkt .287 mit den GPT-Restkorrekturen, `b4abc8ab`; zuvor .287, `0f3ef322`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
+- Aktive Referenz: `tests/replay/reference/`. Auf dem Experimentbranch ist es seit Paket 5 der Stand `720e7466` (erste Gold-Referenz der Architekturtransformation, Batch und Modern); die reguläre .287 behält `b4abc8ab` (Produkt .287 mit den GPT-Restkorrekturen; zuvor .287, `0f3ef322`); Herkunft, Einordnung der Abweichungen (`state:mechanical`, `state:narrative`, `diagnostic`, `protocol`, `structure`), Regeln und `--rebase`: [README](../tests/replay/reference/README.md).
 - `npm run replay:check` vergleicht den Batch-Korpus (2.235 Fälle, rund 75 s); `npm run replay:modern` den Modern-Korpus (298 Fälle, rund 15 s).
 - Nach einem Patch mit beabsichtigten Änderungen schreibt `--rebase` am Abschlussstand die nächste Referenz. Das geht nur, wenn nichts offen oder veraltet ist. Danach beginnt die Abnahmeliste leer; es entsteht keine Kette.
 - Die historische Vollprüfung gegen .126 mit allen Abnahmelisten bleibt am Commit `920d1d7b` verfügbar (Befehl in der README) und ist keine reguläre Pflicht.
@@ -104,3 +104,24 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
   - Modern: Eine Engine mit JSON-Lines-Vertrag spielt die alten Extractorantworten über `tools/extract_adapter.mjs` (ADAPTED MOCK, Originale unverändert). Ihre eine Notfallwiederholung antwortet anstelle einer aufgezeichneten Reparatur. 12 Fälle ändern dadurch nur den Pfad und sind einzeln angenommen (`modern_accepted.json`).
   - Die P-Prüfung aller 298 Modern-Fälle gegen A0 (`851f6278`, mit A0s eigenen Werkzeugen) und Paket 2 steht in `arch5/modern_reconciliation.json`. 29 Fälle haben ein anderes P-Ergebnis, alle begründet; 4 davon ändern Buchungen. Erweiterte P-Größen: 15 Fälle, erklärt, ein offener Befund (`ak-235#71`). Das ergänzt den bisherigen reinen Pfadvergleich um eine volle P-Zustandsprüfung, bevor die erste Gold-Referenz geschrieben wird.
 - **Einzelabgleich der Testklasse** (`arch5/replay_class_reconciliation.json`): Die seit `5ba2a922` roten Replay-, Core- und UI-Prüfungen sind einzeln eingeordnet, 164 Einträge, Kategorien mit Mehrfachnennung: A 9 (Engine-Regression behoben), B 111 (aufgegebene Beschränkung entfällt; je Eintrag die P-Relevanz und die erhaltene Zusicherung), C 33 (Erwartung ans neue Modell angepasst), D 30 (Mock oder Fixture, gekennzeichnet ADAPTED MOCK), 16 ohne Kategorie (unverändert grün bzw. neue Wächtertests der Fehlerinjektion). Keine Prüfung ist übersprungen; geschützte P-Zusicherungen bleiben.
+- **Neue Referenzen** (Rebase am Commit `720e7466`, Herkunft in `tests/replay/reference/README.md`): `batch.json.gz` ist eine Gold-Referenz mit `previous` `b4abc8ab` (1.348 abweichend, 1.348 angenommen). `modern.json` ist die erste Gold-Referenz des Modern-Korpus; `previous` `b4abc8ab` wurde nur über den Pfad verglichen. `accepted.json` und `modern_accepted.json` beginnen leer; die Annahmelisten der Konsolidierung liegen am Commit `720e7466`. `fold_integrity` A2 trennt die Replay-Buchführungsfelder `adapted` und `unused_answers` vom Produktdatensatz.
+- **Zielkorpus** (`tests/corpus/target/assessment_arch5.json`, Stand `720e7466`): 44 Fälle, 28 bewertbar legitim. Davon 21 sofort erfolgreich, 2 korrekte und 3 falsche Ablehnungen (eine engine-bedingt: `P1-unterkunft-folge`), 4 P-Fehlbuchungen (eine engine-bedingt: `W-rueckkehr-npc-identitaet`, Zeit), 14 nicht messbar. Wiederherstellung: 6 von 9 messbaren Gelegenheiten. NPC-Rückkehr: 2 von 4 wiederverwendet. Die übrigen Ursachen liegen in aufgezeichneten Planner- und Extractorantworten (je Fall `ursache`).
+- **Kontextmessung** (§8):
+  - Werkzeuge: `tools/replay/context_chain.mjs` (Batch-Korpus als eigene Kette jedes Stands) und `tools/corpus/run.mjs --prompts` (feste Zustände des Zielkorpus). Die Abschnittszählung steht in `tools/corpus/context_metrics.mjs`. Korrigiert ist, dass einzeilige Abschnitte über 400 Zeichen (`PRESENT: …`, `PLACES: …` des JSON-Lines-Extractors) eigene Abschnitte sind; Test: `tests/replay/context_metrics.test.js`.
+  - Zeichen sind gemessen. Tokens sind geschätzt (Zeichen/4 wie der Packer), ein passender Tokenizer ist offline nicht verfügbar.
+  - Kette A0 → Endstand, je Anfrage:
+    - Extractor: 69.409 → 45.875 Zeichen, System 58.159 → 35.872, Geo-Anteil des Zustands 36,3 % → 26,1 %.
+    - Normaler Planner: 58.259 → 58.176 Zeichen, System 50.941 → 51.150, Geo 43,8 % → 41,6 %.
+    - Kampfplanner: 26.790 → 29.316 Zeichen.
+    - Narrator-Block: 2.370 → 2.783 Tokens, Geo 6,9 % → 4,6 %.
+  - Feste Zustände A0 → Endstand: Narrator 2.640 → 2.572 Tokens, Geo 5,7 % → 3,3 %. Voller Aufruf je Zug (Planner + Extractor + Narrator, Tokens × 4 geschätzt): 138.044 → 114.168 Zeichen.
+  - Die Anfragezahl der Ketten ist nicht vergleichbar. Die Endstand-Kette scheitert seltener am Planner (180 statt 536 Ausfälle) und spielt dadurch Kämpfe, die A0 und P2 nicht erreichen. In vier Läufen endet sie mit Alarics Tod (b17-rogue#185, b18-rogue#69, b18-warrior#125, b19-warrior#223); danach fragt sie den Planner nicht mehr.
+- **Rückbaunachweis** (Produkt = `src/`, `content/`, `index.js`, `lorebook/`, `presets/`, `regex/`, `manifest`; `git diff --numstat`):
+  - Gegen A0: +5.536/−5.763 Zeilen (netto −227); `src/` 53.032 → 52.799 Zeilen.
+  - Gegen P2 (`ca87eeba`): +4.067/−4.733 (netto −666).
+  - Getrennt davon gegen A0: Tests netto +36.351 (536 Dateien), Werkzeuge netto +2.246.
+  - Entfernt: das Modul `run9_evidence.js` und 65 Funktionen. Neu: 4 Module (`arrival.js`, `quarry.js`, `reply_hints.js`, `unlisted.js`) und 96 Funktionen.
+  - Einzeln: `docs/ARCH5_ABNAHME.json` `rueckbau`.
+- **Vokabelquelle** (§4): Eine Datei `tools/gen_vocab.mjs` gibt es in keinem Commit des Repositorys. Die Angabe im Bericht der Pakete 3/4 bezog sich auf kein Repository-Werkzeug. `content/deltas.json` ist die einzige, von Hand gepflegte Quelle des Extractorvertrags. Die `stronger`-Regel und das Feld der Kreaturenzeile sichert `tests/v4/fixes_4_1_5.test.js`.
+- **Abnahme (Commit 4):** `npm run test:release` 431 Dateien, 4.250/4.250 Tests (nichts übersprungen, kein `todo`), Batch 2.235 Fälle 0 abweichend, Modern 298 Fälle 0 offen (334 s). `npm run test:tools` 249/249. Isolierter Host (SillyTavern 1.19.1, nur Mock-Anbieter): `npm run smoke:st:isolated` 72/72; `node tools/st_live/isolated.mjs --mode both` Standard 398/400 und Failsoft 403/406; `--mode trade_hud` 46/46; `--mode narrator_streaming` 59/59. Alle Revisionsfälle sind grün (Speichern/Laden, Edit, Swipe, Regenerate, „Erneut übernehmen“, injizierte Speicherfehler). Rot sind nur Altbefunde: pilot01 R2 (zwei Prüfungen je Modus, schon auf A0 rot, s. Commit `5f70921e`) und im Failsoft-Lauf einmal der Seitenfehler „Stale origin or records before write“. Er entsteht, wenn STs verzögerte Bearbeitungsspeicherung einen Schnappschuss schickt, den die Engine inzwischen überholt hat; die seit A0 unveränderte Schutzprüfung in `src/v4/action_persistence.js` weist ihn ab, ST zeigt „Chat could not be saved“, und das nächste Speichern schreibt den aktuellen Stand (Ideenregister TECH-17, bekannt seit E0). Der Release-Lauf lief nach allen Code-, Test- und Referenzänderungen dieses Commits, danach änderte sich nur die Dokumentation. `test:tools` lief vor der letzten Änderung an `tools/replay/context_chain.mjs`, einem Messwerkzeug ohne eigene Tests. `src/` und `content/` sind seit `720e7466` unverändert.
+- **Belege für die Reviews:** `docs/ARCH5_ABNAHME.json` (Referenzen, Prüfkommandos, Ergebnisse, Gegenproben, Klassifikation der geänderten Schutztests, Herkunft der angepassten Mocks, Kontextmessung, Rückbau, Zielwerte, Einschränkungen, Risiken) und `tests/replay/reference/arch5/`.

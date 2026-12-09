@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { reply191, player191, run191, before191, rejectedOf, eventsOf, E } from './batch191_lib.js';
 import * as evidence from '../../src/v4/run9_evidence.js';
 import { slotForNew, contextLines } from '../../src/v4/living.js';
+import { areaChat } from '../helpers/area_model.js';
 
 // (a namespace import: the red run on the unchanged .191 code fails per test, not at loading)
 const refusedCreatureInThread = (...a) => { assert.equal(typeof evidence.refusedCreatureInThread, 'function', 'refusedCreatureInThread'); return evidence.refusedCreatureInThread(...a); };
@@ -95,25 +96,36 @@ const siteAs = (where) => (a, purpose) => {
     return a;
 };
 const created = (record, name) => eventsOf(record, 'place.created').map((e) => e.d.place).find((p) => p.name === name);
+// ADAPTED (Arch-P3, area model): the runs were recorded before the area model (no Umland around Ashbridge); the board is
+// played on their state carried over to it (tests/helpers/area_model.js), so a site of the town hunts in its Umland
+const AREA = { r191: areaChat(run191('r191').chat, (c) => E.host.foldChat(c, c.length), 13), w191: areaChat(run191('w191').chat, (c) => E.host.foldChat(c, c.length), 11) };
+const UMLAND = 'loc.ashbridge.umland';
 
 test('P2 R T7 original board: "Millrace Row culvert, Ashbridge" is a place of Ashbridge with its population and hunt; the other hunt sites stay in the realm', async () => {
-    const p = await player191('r191', 13, (a,purpose)=>purpose==='board'?JSON.parse(serpentBoard):a);
+    const p = await player191('r191', 13, (a,purpose)=>purpose==='board'?JSON.parse(serpentBoard):a, { chat: AREA.r191 });
     const culvert = created(p.record, 'Millrace Row culvert, Ashbridge');
     assert.equal(culvert.id, CULVERT);
     assert.equal(culvert.parent, 'loc.ashbridge');
-    assert.deepEqual(culvert.population, { anchor: 'serpent', species: 'ditch serpent', levels: [1, 1] });
+    // ADAPTED (Arch-P3, area model): the population hangs on the area the site lies in (Ashbridge's Umland), the hunt
+    // names that area, its species and window; the site stays the hunt's destination
+    assert.equal(culvert.population, undefined);
+    const umland = eventsOf(p.record, 'place.updated').filter((e) => e.d.id === UMLAND).map((e) => e.d.set.populations).at(-1);
+    assert.deepEqual(umland, [{ anchor: 'serpent', species: 'ditch serpent', levels: [1, 1] }]);
     const quest = eventsOf(p.record, 'quest.created').map((e) => e.d.quest).find((q) => q.id === 'quest.slay_the_ditch_serpent');
-    assert.deepEqual(quest.hunt, { at: CULVERT, age: 'adult' });
+    assert.deepEqual(quest.hunt, { at: CULVERT, area: UMLAND, species: 'ditch serpent', anchor: 'serpent', age: 'adult', levels: [1, 1] });
     for (const name of ['reed-bank paths of the Reed Flats', 'Windmill Gully', 'Thornwood Edge charcoal camps']) assert.equal(created(p.record, name).parent, 'realm.duskreach', name);
-    // W T6 original board: sites "south of Ashbridge" are out in the realm
-    const w = await player191('w191', 11);
-    for (const name of ['the old quarry track east of Ashbridge', 'the millpond hamlet fields south of Ashbridge']) assert.equal(created(w.record, name).parent, 'realm.duskreach', name);
+    // W T6 original board: sites "south of Ashbridge" are out of the town
+    // ADAPTED (Arch-P3, area model): a named landscape of its own in Ashbridge's Umland, no longer straight under the land
+    const w = await player191('w191', 11, null, { chat: AREA.w191 });
+    for (const name of ['the old quarry track east of Ashbridge', 'the millpond hamlet fields south of Ashbridge']) assert.equal(created(w.record, name).parent, UMLAND, name);
 });
 
 test('P2 negative: a direction, a road or another town keeps a hunt site in the realm; only the address form of the Guild\'s town is in town', async () => {
-    for (const [where, parent] of [['the old quarry track east of Ashbridge', 'realm.duskreach'], ['the north road culvert, Ashbridge', 'realm.duskreach'],
+    // ADAPTED (Arch-P3, area model): a direction or a road of the Guild's town is a landscape of its own in the town's
+    // Umland (out of the town all the same); another town's site stays in the land
+    for (const [where, parent] of [['the old quarry track east of Ashbridge', UMLAND], ['the north road culvert, Ashbridge', UMLAND],
         ['Tanner cellar, Glassmere', 'realm.duskreach'], ['the Millrace Row culvert, the Ashbridge', 'loc.ashbridge']]) {
-        const p = await player191('r191', 13, siteAs(where));
+        const p = await player191('r191', 13, siteAs(where), { chat: AREA.r191 });
         assert.equal(created(p.record, where)?.parent, parent, where);
     }
 });
@@ -128,7 +140,8 @@ test('P2 an existing save keeps its hunt site where it was: a site of that name 
 
 test('P2 R T7–T22 chained on the corrected board: the walks in Ashbridge are local (no realm journey, no 45/50 minutes, no road halt), the hunt is credited and paid', async () => {
     const { chain191 } = await import('./batch191_lib.js');
-    const chat = await chain191('r191', 13, 43, (t) => (t===run191('r191').answers[13].find(a=>a.purpose==='board').content?serpentBoard:t).split(OLD_CULVERT).join(CULVERT));
+    // ADAPTED (Arch-P3, area model): the chain starts on the recording carried over to the area model (AREA)
+    const chat = await chain191('r191', 13, 43, (t) => (t===run191('r191').answers[13].find(a=>a.purpose==='board').content?serpentBoard:t).split(OLD_CULVERT).join(CULVERT), { base: AREA.r191 });
     const out = (i) => chat[i].extra.avereth;
     const gos = (i) => (out(i).events.find((e) => e.t === 'outcome.recorded')?.d.outcome.auth?.gos || []).map((g) => g.mode);
     for (const i of [17, 27, 35, 39]) assert.deepEqual(gos(i), ['local'], `#${i}`);
@@ -206,7 +219,9 @@ test('P4 W T47: no booked GO distinguishes chosen continuation from a proposal o
 // place authority; what has no place of its own is at the place he has reached, judged by its own rules (the ambient
 // newcomer stays refused as such)
 test('P5 W T12 original (.285 V2): after the arrival in the long house its told facts and thread stand there; no scene refusal from the global parent scene', async () => {
-    const r = await reply191('w191', 24);
+    // ADAPTED (Arch-P3, area model): the hamlet pens hold a population of the old model (a site with population, an area
+    // until Paket 3); carried over to the area model (a named landscape under the land) the long house hangs in it
+    const r = await reply191('w191', 24, null, { chat: areaChat(run191('w191').chat, (c) => E.host.foldChat(c, c.length), 24) });
     const s = r.state();
     assert.equal(s.scene.at, 'loc.the_long_house_by_the_mill');
     assert.deepEqual(r.record.rejected.filter((x) => x.rule === 'scene_context').map((x) => x.type), []);

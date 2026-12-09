@@ -26,6 +26,7 @@ import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, onEditedV4, arrivalBoard, boardFor, generateBoard } from '../../src/v4/runtime.js';
 import { boardRequest, parseBoard } from '../../src/v4/guild.js';
 import { today, boardKey } from '../../src/v4/domain.js';
+import { areaChat } from '../helpers/area_model.js';
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const U24 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url)))).chat.slice(1);
@@ -33,6 +34,10 @@ const U24B = JSON.parse(fs.readFileSync(new URL('./fixtures/user24_283_board_ans
 const answer = (k) => F.answers[k].content;
 const json = (text) => JSON.parse(text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
 const BOARD = { purpose: 'board', content: answer(15) }; // U26 M11's first board answer (at .286 refused, repaired by 16)
+// ADAPTED (Arch-P3, area model): User26 was recorded before the area model (no Umland around Ashbridge); its board is
+// played on the recording carried over to it (tests/helpers/area_model.js), so the serpent hunt at the verge (a site of
+// the town) hunts in Ashbridge's countryside
+const F5 = areaChat(F.chat, (c) => foldChat(c), 5).slice(0, 5);
 const QUIET = { open: false };
 const HALL = 'loc.alderwatch.guild_hall';
 const VERGE = 'loc.alderwatch.verge';
@@ -67,7 +72,7 @@ const readBoard = (g, text = '*I read the board*') => say(g, text, { type: 'boar
 test('A1/A2 as played (U26 M5–M13): the HUD journey posts the board before the story, unread and honest to the narrator; the reading shows it without a second generation (until d847e975)', async () => {
     // M5 "Reise: Adventurers' Guild hall, Ashbridge": one generator call (A2: the first answer, refused at .286 for its
     // habitat copies, is valid), before the narrator
-    const t5 = await playTurn(F.chat.slice(0, 5), F.chat[5], F.chat[6], { plan: [BOARD] });
+    const t5 = await playTurn(F5, F.chat[5], F.chat[6], { plan: [BOARD] }); // ADAPTED (Arch-P3, area model): F5
     assert.deepEqual(t5.asked.plan, ['board'], 'until d847e975: no board on the way (and at .286 a repair call for the habitat copies)');
     const r5 = rec(t5.chat[5]);
     assert.equal(r5.board.arrival, true);
@@ -109,7 +114,7 @@ test('A1/A2 as played (U26 M5–M13): the HUD journey posts the board before the
 });
 
 test('A2: habitat copies of the hunting site and an empty or repeated species_id are dropped; another site, species id or field still refuses (U26 M11, until d847e975)', async () => {
-    const s = foldChat(F.chat, 5).state;
+    const s = foldChat(F5).state; // ADAPTED (Arch-P3, area model): F5
     const need = arrivalBoard(s, content, { auth: { gos: [{ seq: 1, to: 'loc.ashbridge.guild_hall', hall: true }], timeCap: 120 } });
     assert.ok(need);
     const original = json(answer(15));

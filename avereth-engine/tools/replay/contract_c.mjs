@@ -9,14 +9,14 @@ import {gearContract} from './contract_d.mjs';
 //     body plan not compared), else "independent"; a remote sighting without a known place, a place inside a true
 //     Dungeon: "independent" (.126 bound neither);
 //   - anchor: a member takes its population's body plan (.126 world.newEntity did the same).
+// Arch-Paket 3 (§13.4.5, §13.8): creature.new reports no population any more (the engine places every creature in the area it
+// is met in and takes the area population's body plan itself: population.js takeOver); the conversion keeps only the
+// life stage, and a population an old answer stated is dropped (the current protocol has no such field).
 // A field the answer already states is kept (null is what the parser's normalization fills in, not a statement). The
 // archive and the recorded answers stay unchanged; the conversion runs on the copy handed to the engine
 // (tools/replay/replay.mjs) and on scripted test answers (tests/v4/harness.js).
 import { extractJsonObject } from '../../src/v4/json.js';
-import { placeKey } from '../../src/v4/place_refs.js';
-import { reportPlaces } from '../../src/v4/movement.js';
-import { populationAt, namesYoung } from '../../src/v4/domain.js';
-import { trueDungeonOf } from '../../src/v4/dungeon.js';
+import { namesYoung } from '../../src/v4/domain.js';
 
 // Build .142: the one conversion of a recorded answer to the current protocol also translates the finance fields of
 // answers written before delta-1.13 (tools/replay/contract_f.mjs: the old contract's meaning, evidence only where the
@@ -27,7 +27,7 @@ import { hasFinanceContract, financeAnswer } from './contract_f.mjs';
 const gearVocab = (vocab) => /^delta-1\.(?:1[2-9]|[2-9]\d)(?:-[a-z0-9-]+)?$/.test(vocab?.version || '');
 
 /** Does this vocabulary hold the contract (the engine under test is from .132 on)? */
-export const hasContract = (vocab) => !!vocab?.deltas?.find((d) => d.type === 'creature.new')?.fields?.population;
+export const hasContract = (vocab) => !!vocab?.deltas?.find((d) => d.type === 'creature.new')?.fields?.life_stage;
 
 /** The answer object with population and life_stage on every creature.new; null in, null out. */
 export function contractValue(value, state, content, { prose = null } = {}) {
@@ -35,23 +35,10 @@ export function contractValue(value, state, content, { prose = null } = {}) {
     // Build .142: and the finance translation, with the reply it reports when known (contract_f.mjs)
     if (hasFinanceContract(content.deltaVocab)) value = financeAnswer(value, state, content, { prose });
     const v = gearVocab(content.deltaVocab) ? gearContract(value, content) : structuredClone(value);
-    // places are read as the engine reads them: a new local place inside a player-authorized hunting site is the
-    // site's (the step's scope: I5 of movement.js reportPlaces, applied by the parser and World before anything else)
-    const scoped = reportPlaces(structuredClone(v), state).deltas;
-    let stepAt = state.scene?.at || null;
-    const ordered = v.deltas.map((d, i) => ({ d, place: scoped[i] })).filter((x) => x.d && typeof x.d === 'object').sort((a, b) => (a.d.seq ?? 0) - (b.d.seq ?? 0));
-    for (const { d, place } of ordered) {
-        if (d.type === 'arrive') stepAt = placeKey(state, place.at, content);
-        if (d.type !== 'creature.new' && d.type !== 'creature') continue;
+    for (const d of v.deltas) {
+        if (!d || typeof d !== 'object' || (d.type !== 'creature.new' && d.type !== 'creature')) continue;
         if (d.life_stage == null) d.life_stage = namesYoung(content, d.species || '') ? 'young' : 'adult';
-        if (d.population != null) continue;
-        const named = d.scene != null && d.scene !== 'here' ? placeKey(state, place.scene, content) : null;
-        let at = d.present === false ? named : named || stepAt;
-        if (typeof at === 'string' && at.startsWith('[')) { try { at = JSON.parse(at)[2]; } catch { at = null; } }
-        const known = at && state.places?.[at] && !trueDungeonOf(state, at) ? at : null;
-        const p = known ? populationAt(state, known, d, content, { matchAnchor: false }) : null;
-        d.population = p ? p.id : 'independent';
-        if (p && d.anchor !== p.population.anchor) d.anchor = p.population.anchor;
+        delete d.population;
     }
     return v;
 }

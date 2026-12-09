@@ -6,7 +6,8 @@ import { loadProductContent, scriptedDice } from '../helpers.js';
 import { playerTurn } from '../../src/engine.js';
 import { initEncounter, attackAction } from '../../src/combat.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, withAreas } from '../helpers/area_model.js';
 import { goalText } from '../../src/v4/guild.js';
 import { worldPanel } from '../../src/display.js';
 const content = await loadProductContent();
@@ -58,7 +59,8 @@ test('full cover, another band, insufficient MP and active encounter do not drag
     if (r.state.encounter) assert.ok(!strikeIds(act(r.state)).includes('npc.brenna'));
 });
 test('reported hunt danger separates four total kills from the visible six-boar group', () => {
-    const s = structuredClone(f.warrior.before), q = s.quests['quest.thin_the_boar_sounder_in_the_tallowwood'];
+    // ADAPTED MOCK (Arch-P3): the recorded hunt predates areas; carried over (tests/helpers/area_model.js)
+    const s = withAreas(structuredClone(f.warrior.before)), q = s.quests['quest.thin_the_boar_sounder_in_the_tallowwood'];
     const text = goalText(s, content, q, { board: true, danger: true });
     assert.match(text, /4 kills? total/i);assert.match(text, /reported.*L4[–-]7/i);assert.match(text, /group|encounter/i);assert.match(text, /level 2/i);
     const visible = worldPanel(s, content, { state: s, events: [] });

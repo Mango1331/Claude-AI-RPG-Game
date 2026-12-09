@@ -30,6 +30,7 @@ import { itemEffectOf, rulesetOf, skillOf } from '../content.js';
 import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
 import { restoreOf } from './items.js';
 import { settlementOf, placeName, lineage } from './domain.js';
+import { populationsOf } from './population.js';
 import { dungeonOf, roomKnown } from './dungeon.js';
 import { settlementArea } from './movement.js';
 import { extractJsonObject } from './json.js';
@@ -437,7 +438,9 @@ export function planContext(state, content, catalog) {
  * outside a fight and a dungeon, where 7c and EXITS say it) and whether he stands at a dungeon's access.
  */
 function planC05Context(state, fight) {
-    const habitat = lineage(state, state.scene.at).find(id => state.places[id].population);
+    // Arch-Paket 3 (§13.4.5): CURRENT HABITAT is the area around him that holds populations (population.js), for his step
+    // within it (within: nothing is booked, commands.js)
+    const habitat = lineage(state, state.scene.at).find(id => populationsOf(state, id).length) || null;
     const town = settlementArea(state, null, state.scene.at);
     const reach = fight || dungeonOf(state, state.scene.at) || state.dungeons?.[state.scene.at] ? null : { here: placeName(state, state.scene.at), town: town ? placeName(state, town) : null };
     return { reach, atDungeonGate: !!state.dungeons?.[state.scene.at], habitat };

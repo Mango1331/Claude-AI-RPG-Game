@@ -15,7 +15,8 @@ import { Dice } from '../../src/rng.js';
 const content = await loadProductContent();
 const realm = 'realm.valedorn_crown';
 function places(s) {
-    s.places['loc.wood'] = { id: 'loc.wood', name: 'Hartwood', kind: 'wilderness', parent: realm, realm, tags: [], population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } };
+    // ADAPTED (Arch-P3, area model): the population hangs on its area (populations)
+    s.places['loc.wood'] = { id: 'loc.wood', name: 'Hartwood', kind: 'wilderness', parent: realm, realm, tags: [], populations: [{ species: 'wild boar', anchor: 'boar', levels: [4, 7] }] };
     s.places['loc.wood.glade'] = { id: 'loc.wood.glade', name: 'Oak glade', kind: 'site', parent: 'loc.wood', realm, tags: [] };
     s.scene.at = 'loc.wood.glade'; s.scene.present = ['pc'];
     return s;
@@ -28,7 +29,10 @@ function turn(s0, commands, input) {
     s.last.outcome = outcome;
     return { s, ctx, events, envelope: buildContext(s, content, { outcome }).text.split('\n').filter((x) => /Nobody new|Someone new/.test(x)).join('\n') };
 }
-const boar = { seq: 1, type: 'creature.new', ref: 'boar', species: 'wild boar', anchor: 'boar', desc: [], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: 'loc.wood', life_stage: 'adult' };
+// ADAPTED (Arch-P3, area model): the reply names no population; a population is named by its key (area#species)
+const boar = { seq: 1, type: 'creature.new', ref: 'boar', species: 'wild boar', anchor: 'boar', desc: [], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, life_stage: 'adult' };
+const WOOD = 'loc.wood#wild boar';
+const BOAR_HUNT = { at: 'loc.wood', area: 'loc.wood', species: 'wild boar', anchor: 'boar', age: 'adult', levels: [4, 7] };
 const attack = (s, deltas = [boar, { seq: 2, type: 'hostile', by: ['boar'] }], prose = 'A wild boar bursts out and charges him.') =>
     applyWorld(s, content, { scene: 'here', expected: {}, deltas }, { msg: 50, prose });
 const fight = (r) => !!r.state.encounter || !!(r.state.pending_combat || []).length;
@@ -54,7 +58,7 @@ test('.163 R2: a search seeks a kind only by whole words: boar tracks yes, broke
     assert.equal(focusNames(content, 'a hound', 'feral dogs', content.anchors.get('dog')), true, 'the content\'s kind words hold');
     // the contract branch: the named creature, never any word of the objective
     const s = await base();
-    delete s.places['loc.wood'].population;
+    delete s.places['loc.wood'].populations; // ADAPTED (Arch-P3, area model)
     s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Defeat wild boar', objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 1 }] };
     assert.deepEqual(searchSought(s, content, 'wild herbs'), []);
     assert.deepEqual(searchSought(s, content, 'boar tracks'), [{ contract: 'quest.boar' }]);
@@ -74,7 +78,7 @@ test('.163 R2: a successful search for broken boards at the boar habitat is no b
         assert.doesNotMatch(boards.envelope, /Exception he sought himself/);
         // the positive control: boar tracks
         const tracks = turn(s, [SEARCH('boar tracks')], 'I search for boar tracks.');
-        assert.deepEqual(tracks.ctx.auth.pulse.sought, [{ population: 'loc.wood' }]);
+        assert.deepEqual(tracks.ctx.auth.pulse.sought, [{ population: WOOD }]);
         assert.equal(fight(attack(tracks.s)), true);
     }));
 });
@@ -95,7 +99,7 @@ test('.163 R1: the narrator hears the sought exception the firewall allows: succ
 
 test('.163 R1: an active hunt with a closed window: the narrator hears the hunt exception; other kinds and people are not named', async () => {
     const s = await base();
-    s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', hunt: { at: 'loc.wood' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 1 }] };
+    s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', hunt: BOAR_HUNT, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 1 }] };
     await withForce({ open: false }, async () => {
         const t = turn(s, [], 'I lure the boar by tapping the tree.');
         assert.equal(t.ctx.auth.pulse.rolled, true);
@@ -106,7 +110,7 @@ test('.163 R1: an active hunt with a closed window: the narrator hears the hunt 
 
 test('.163 R1: a population he seeks and hunts is named once', async () => {
     const s = await base();
-    s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', hunt: { at: 'loc.wood' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 1 }] };
+    s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', hunt: BOAR_HUNT, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 1 }] };
     await withScores(0.0001, async () => {
         const t = turn(s, [SEARCH('boar tracks')], 'I search for boar tracks.');
         assert.equal((t.envelope.match(/wild boar/g) || []).length, 1, t.envelope);
@@ -123,7 +127,7 @@ test('.163 R1: a leg to the habitat: the exception holds only once he has actual
     assert.doesNotMatch(plain.envelope, /Exception/);
     // danger window with a sought contact (built directly: a scene where both apply)
     const both = await base();
-    const ctx = { c: true, kind: 'v4', actions: [], extra: [], resolutions: [], auth: { c: true, gos: [], pulse: { v: 1, governs: true, rolled: true, open: true, kind: 'danger', exposure: 'scene', sought: [{ population: 'loc.wood' }] } }, expected_keys: {} };
+    const ctx = { c: true, kind: 'v4', actions: [], extra: [], resolutions: [], auth: { c: true, gos: [], pulse: { v: 1, governs: true, rolled: true, open: true, kind: 'danger', exposure: 'scene', sought: [{ population: WOOD }] } }, expected_keys: {} };
     both.last.outcome = ctx;
     const text = buildContext(both, content, { outcome: ctx }).text;
     assert.match(text, /Someone new in this reply attacks Alaric only as the ONE hostile group the PULSE line names.*Exception he sought himself: the wild boar of Hartwood/);

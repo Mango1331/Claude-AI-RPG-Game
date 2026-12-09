@@ -272,7 +272,11 @@ test('S2 after P0, --vocab v4: the product extractor and its firewall; a forbidd
         assert.equal(v11.score_raw.forbidden_hits.length, 1);
         assert.equal(v11.score.forbidden_hits.length, 0);
         assert.deepEqual(v11.refused.map((x) => x.rule), ['guild_payout']);
-        assert.equal(a.records.reduce((n, r) => n + r.score.critical_found, 0), 63, 'the firewall keeps every critical gold delta');
+        // Arch-P3 (rewritten, removed restriction): the 18 gold arrive deltas are no longer the extractor's (the engine books
+        // the arrival); every other of the 63 critical gold deltas is kept by the firewall
+        const expressible = s2turns.reduce((n, t) => n + (t.gold.critical || []).filter((p) => product.deltas.some((d) => d.type === p.type)).length, 0);
+        assert.equal(expressible, 63 - 18);
+        assert.equal(a.records.reduce((n, r) => n + r.score.critical_found, 0), expressible, 'the firewall keeps every critical gold delta');
         assert.ok(!fs.existsSync(path.join(out, 'decision.json')), 'D2 is decided; the product run writes no decision');
         await assert.rejects(() => s2main(['--out', out, '--vocab', 'v4', '--variant', 'b'], { ...quiet, provider, decision: null }), /nur für Variante A/);
     } finally {

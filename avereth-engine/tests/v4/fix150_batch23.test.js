@@ -11,7 +11,8 @@ import { interpreterSchema } from '../../src/v4/interpret.js';
 import { validate } from '../../src/v4/schema.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { trueDungeonOf } from '../../src/v4/dungeon.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { findQuote, priceEvidence } from '../../src/v4/finance_evidence.js';
 import { Chat4 } from './harness.js';
 import { say, walk, delve, inject, living, slotDelta } from './patch8_lib.js';

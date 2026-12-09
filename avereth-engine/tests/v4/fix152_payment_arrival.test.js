@@ -5,7 +5,8 @@ import { loadProductContent } from '../helpers.js';
 import { campaign, say, walk } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/batch25_payment_arrival.json', import.meta.url)));

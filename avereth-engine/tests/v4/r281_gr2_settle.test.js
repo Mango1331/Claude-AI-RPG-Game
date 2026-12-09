@@ -24,6 +24,8 @@ import * as Guild from '../../src/v4/guild.js';
 import { goalState } from '../../src/v4/objectives.js';
 import * as Party from '../../src/party_rewards.js';
 import * as Validate from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recording's hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded } from '../helpers/area_model.js';
 import { validateActionSelection } from '../../src/action_input.js';
 import { questsModel } from '../../src/ui/model/panes.js';
 import { questsHtml } from '../../src/ui/view/hub.js';
@@ -100,7 +102,7 @@ test('Nr. 1 (Fachplan D §3.6, §10.2; ENT-121 O5-C): a story quest.ready of a c
     const was = Party.questEntitlement(Object.values(v1.party.claims).filter((x) => x.source === Q && x.who === DORAN));
     Party.settleQuest(v1, (e) => applyEvent(v1, e), v1.quests[Q], 25);
     assert.equal(Party.questEntitlement(Object.values(v1.party.claims).filter((x) => x.source === Q && x.who === DORAN)), was);
-    assert.deepEqual(Validate.validateState(v1, content), []);
+    assert.deepEqual(validateRecorded(v1, content), []);
 });
 
 // ------------------------------------------------------------------------------------------------ host path (seal contract)
@@ -149,7 +151,7 @@ function whole(g, label) {
         if (i <= g.from) for (const e of events) E.state.applyEvent(s, e);
         else Pruefer.checkRecord(E, s, events, `${label}#${i}`);
     }
-    assert.deepEqual(Validate.validateState(g.state(), content), []);
+    assert.deepEqual(validateRecorded(g.state(), content), []);
     assert.deepEqual(foldChat(structuredClone(g.chat)).state, g.state(), 'save and reload: the fold of the chat is the state');
 }
 

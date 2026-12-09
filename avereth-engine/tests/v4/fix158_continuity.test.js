@@ -61,7 +61,8 @@ import { runExtraction, processReplyAny } from '../../src/v4/runtime.js';
 import { movementEvidence } from '../../src/v4/narration_evidence.js';
 import { floorRefusal, levelVia } from '../../src/v4/dungeon.js';
 import { makeResolver } from '../../src/delta.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { assertOwnership } from '../../src/v4/world.js';
 test('158 I50 empty recovery rechecks contradictory scene once and books only confirmed arrival',async()=>{
  const c=structuredClone(chat.slice(0,50));c.push({mes:chat[50].mes,is_user:false,extra:{}});

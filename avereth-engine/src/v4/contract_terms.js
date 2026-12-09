@@ -13,7 +13,8 @@
 // thing in the search area of a named place, with an optional REACH of that place). No person anchors, no search for
 // people, no delivery or escort, no deeds, no follow-up work, no item reward (Fachplan D §14 D1a "nicht enthalten").
 import { normText, slug } from '../util.js';
-import { lineage, realmOf, hallOfSettlement } from './domain.js';
+import { lineage, realmOf, hallOfSettlement, umlandOf } from './domain.js';
+import { isArea, populationsOf } from './population.js';
 import { questXp } from '../progression.js';
 import { SITE, findAnchor, anchorAt, questAnchorId, establishAnchorEvents, goneForGood } from './anchors.js';
 import { placeLabel } from './place_book.js';
@@ -82,7 +83,12 @@ function siteOf(s, need, a) {
     if (!realm) return { why: 'the board has no land' };
     const name = String(a.name || '').trim();
     if (!name) return { why: `anchor ${a.key}: a site has a name` };
-    const named = placesNamed(s, realm, name);
+    // Arch-Paket 3 (§13.4.5, the Codex toll-house counter-probe): a parent the notice names explicitly bounds the search by
+    // name to its own places (and a settlement's countryside); a place of that name elsewhere in the land is another one
+    const given = a.parent != null && s.places[a.parent] ? a.parent : null;
+    const countryside = given && s.places[given].kind === 'settlement' ? umlandOf(s, given) : null;
+    const under = (p) => !given || lineage(s, p.id).includes(given) || (!!countryside && lineage(s, p.id).includes(countryside));
+    const named = placesNamed(s, realm, name).filter(under);
     if (named.length > 1) return { why: `anchor ${a.key}: "${name}" names several places of this land` };
     const hall = hallOfSettlement(s, need.branch) || need.branch;
     if (named.length) {
@@ -102,13 +108,15 @@ function siteOf(s, need, a) {
 }
 
 /**
- * The established danger of the place a notice sends him to (Fachplan D §5.4, E-W3): the levels of a population at the
- * place or above it, else the area's encounter levels; null where none is established.
+ * The established danger of the place a notice sends him to (Fachplan D §5.4, E-W3): the levels of the populations of an
+ * area at the place or above it, else the area's encounter levels; null where none is established.
  */
 function dangerSpan(s, place) {
     for (const id of lineage(s, place)) {
         const p = s.places[id];
-        if (Array.isArray(p?.population?.levels)) return { levels: p.population.levels, from: id, population: true };
+        // Arch-Paket 3 (§13.4.5): the populations of an area at the place or above it, their whole span
+        const pops = isArea(s, id) ? populationsOf(s, id) : [];
+        if (pops.length) return { levels: [Math.min(...pops.map((x) => x.levels[0])), Math.max(...pops.map((x) => x.levels[1]))], from: id, population: true };
         if (Array.isArray(p?.encounter_levels) && p.encounter_levels.length === 2) return { levels: p.encounter_levels, from: id, population: false };
     }
     return null;

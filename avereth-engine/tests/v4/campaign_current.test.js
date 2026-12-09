@@ -147,7 +147,9 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         const intro = listed.filter((q) => q.level === 1 && q.qtype === 'minor' && q.objectives?.some((o) => o.verb === 'DEFEAT' && o.qty === 1) && q.hunt);
         assert.equal(intro.length, 1, `one introductory hunt (${listed.map((q) => q.title).join('; ')})`);
         const hunt = intro[0];
-        assert.deepEqual(s.places[hunt.hunt.at].population.levels, [1, 1], 'a weak level-1 individual where it is');
+        // ADAPTED (Arch-P3, area model): the population hangs on the hunt's area (populations), of the hunt's species
+        const popOf = (h) => s.places[h.area].populations.find((p) => p.species === h.species);
+        assert.deepEqual(popOf(hunt.hunt).levels, [1, 1], 'a weak level-1 individual where it is');
         assert.equal(listed.filter((q) => /^Thin the boar sounder/.test(q.title)).length, 2, 'in place of one boar notice');
         const seal = listed.find((q) => q.terms_v === 2);
         assert.deepEqual([seal.title, seal.tiers?.partial?.name], ['The Lost Survey Seal', 'the hut reached']);
@@ -158,7 +160,7 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         const terms = structuredClone(g.state().quests[seal.id].settle);
 
         // ---- 3. the hunt: a solo fight (relative bands); his sprint and the wolf's are each a whole turn of two bands (S2)
-        const at = hunt.hunt.at, pop = s.places[at].population;
+        const at = hunt.hunt.at, pop = popOf(hunt.hunt); // ADAPTED (Arch-P3, area model): the area's population
         const there = s.places[at].name;
         await act(g, `I walk out to ${there}.`, GO(at, `I walk out to ${there}`));
         await answer(g, `Alaric reaches ${there}; two ${pop.species}s bare their teeth.`, { expected: { 1: { arrived: true, at, with: null } },

@@ -118,8 +118,9 @@ test('.181 P2-2 Warrior T27 against: an intermediate place the extractor reports
 // world applier (applyWorld): the two steps the host runs for a player turn and its reply.
 async function alderwatch() {
     const s = structuredClone((await campaign(content)).state());
-    s.places[ALLOT] = { id: ALLOT, name: 'Millbrook allotments', kind: 'wilderness', parent: VC, realm: VC, tags: [], population: { species: 'feral tomcat', anchor: 'feline', levels: [1, 3] } };
-    s.quests['quest.tomcat'] = { id: 'quest.tomcat', status: 'active', taker: 'pc', title: 'Cull the feral tomcat of Millbrook', hunt: { at: ALLOT }, objectives: [{ verb: 'DEFEAT', what: 'feral tomcat', qty: 1 }] };
+    // ADAPTED (Arch-P3, area model): the population hangs on its area; the hunt names its area and species
+    s.places[ALLOT] = { id: ALLOT, name: 'Millbrook allotments', kind: 'wilderness', parent: VC, realm: VC, tags: [], populations: [{ species: 'feral tomcat', anchor: 'feline', levels: [1, 3] }] };
+    s.quests['quest.tomcat'] = { id: 'quest.tomcat', status: 'active', taker: 'pc', title: 'Cull the feral tomcat of Millbrook', hunt: { at: ALLOT, area: ALLOT, species: 'feral tomcat', anchor: 'feline', age: 'adult', levels: [1, 3] }, objectives: [{ verb: 'DEFEAT', what: 'feral tomcat', qty: 1 }] };
     s.scene.at = HALL; s.scene.present = ['pc'];
     return s;
 }
@@ -135,8 +136,9 @@ function reply(s, deltas, prose, expected = NOT_THERE) {
     for (const e of r.events) applyEvent(s, e);
     return r;
 }
-const DOGS = { type: 'creature.new', ref: 'dogs', species: 'feral dog', anchor: 'wolf', desc: ['lean feral dog'], count: 2, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: 'independent', life_stage: 'adult' };
-const TOMCAT = { type: 'creature.new', ref: 'tomcat', species: 'feral tomcat', anchor: 'feline', desc: ['scarred tomcat'], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: ALLOT, life_stage: 'adult' };
+// ADAPTED (Arch-P3, area model): the reply names no population; the engine places a creature in the area it is met in
+const DOGS = { type: 'creature.new', ref: 'dogs', species: 'feral dog', anchor: 'wolf', desc: ['lean feral dog'], count: 2, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, life_stage: 'adult' };
+const TOMCAT = { type: 'creature.new', ref: 'tomcat', species: 'feral tomcat', anchor: 'feline', desc: ['scarred tomcat'], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, life_stage: 'adult' };
 const GO_ALLOT = { type: 'go', to: ALLOT, quote: 'I head out to the Millbrook allotments' };
 
 test('.181 P2-2 Rogue T36: two feral dogs of the open danger window meet him on the Valedorn road, not in the Alderwatch Guild hall; the hunt and its population stay as they are', async () => {
@@ -149,7 +151,7 @@ test('.181 P2-2 Rogue T36: two feral dogs of the open danger window meet him on 
     const dogs = created(r.events, 'creature');
     assert.equal(dogs.length, 2, JSON.stringify(r.rejected));
     assert.ok(dogs.every((id) => s.scene.present.includes(id)), JSON.stringify(r.rejected));
-    assert.ok(dogs.every((id) => !s.entities[id].population_at), 'no population of the habitat on the road');
+    assert.ok(dogs.every((id) => !s.entities[id].habitat), 'no population of the habitat on the road'); // ADAPTED (Arch-P3, area model): habitat
     assert.ok(s.encounter || (s.pending_combat || []).length, `the danger group may attack, where he is: ${s.mode} ${JSON.stringify(r.rejected)} ${JSON.stringify(r.corrections)}`);
     assert.deepEqual(moves(r.events), [VC]);
     assert.equal(s.quests['quest.tomcat'].status, 'active');
@@ -160,14 +162,14 @@ test('.181 P2-2 Rogue T36 → T44/T47: on the road a tomcat claiming the habitat
     await withForce(OPEN('meeting', 'allotments'), () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments.'));
     reply(s, [TOMCAT], 'By a gate on the lane a scarred tomcat watches him.');
     assert.equal(s.scene.at, VC);
-    assert.ok(!Object.values(s.entities).some((e) => e.population_at === ALLOT), 'credit stays with the habitat (populationAt by where he is)');
+    assert.ok(!Object.values(s.entities).some((e) => e.habitat === ALLOT), 'credit stays with the habitat (by where he is)'); // ADAPTED (Arch-P3, area model): habitat
     // .180 T48 "already at the Guild hall": he goes on from the road
     const on = await withForce(CLOSED('allotments'), () => playerTurn(s, [{ ...GO_ALLOT, quote: 'I go on to the allotments' }], 'I go on to the allotments.'));
     assert.equal(on.ctx.resolutions[0].status, 'authorized');
     const r = reply(s, [{ type: 'arrive', at: ALLOT, with: null, forced_by: null }, { ...TOMCAT, ref: 'tomcat2', desc: ['big ginger tomcat'] }], 'Among the bean rows a big ginger tomcat hisses at him.', { 1: { arrived: true, at: ALLOT, with: null } });
     assert.equal(s.scene.at, ALLOT);
     const cat = created(r.events, 'creature').at(-1);
-    assert.equal(s.entities[cat].population_at, ALLOT, JSON.stringify(r.rejected));
+    assert.equal(s.entities[cat].habitat, ALLOT, JSON.stringify(r.rejected)); // ADAPTED (Arch-P3, area model): habitat
 });
 
 test('.181 P2-2 Rogue T32: the person of an open meeting window on the way to Ashbridge is met on the road, not at the hall; arriving later leaves them there', async () => {

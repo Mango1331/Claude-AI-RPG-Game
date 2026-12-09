@@ -21,12 +21,19 @@ import { runCommands } from '../../src/commands.js';
 import { defeatTally } from '../../src/v4/guild.js';
 import { searchGoesOn } from '../../src/v4/pulse.js';
 import { searchedBefore } from '../../src/v4/features.js';
+import { areaChat } from '../helpers/area_model.js';
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const answer = (k) => F.answers[k].content;
 const VERGE = 'loc.ashbridge.verge';
 const CULVERT = 'loc.ashbridge.verge.culvert_where_the_ditch_deepens';
 const HUNT = 'quest.thin_the_ditch_serpents_by_the_verge';
+// ADAPTED (Arch-P3, area model): User26 was recorded before the area model (the serpents a population of the verge site,
+// the hunt by place, no Umland around Ashbridge); its turns are played on the recording carried over to it
+// (tests/helpers/area_model.js): the verge lies in Ashbridge's countryside, the area the serpents live and are counted in
+const UMLAND = 'loc.ashbridge.umland';
+const F23 = areaChat(F.chat, (c) => foldChat(c), 23).slice(0, 23);
+const F25 = areaChat(F.chat, (c) => foldChat(c), 25).slice(0, 25);
 const FOCUS = 'more ditch serpents along the ditch'; // the planner's search of M23 (answer 31): "i continue looking for more"
 const state = (chat) => foldChat(chat).state;
 const outcome = (t) => rec(t.chat[t.u]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
@@ -48,7 +55,7 @@ async function scores(moderate, fn) {
 const SURE = 0.0001;
 const NEVER = 1e9;
 /** M23/M24 played again from the chat as saved up to M22 (Alaric at the culvert, serpent A dead): serpent B is booked (Paket B). */
-const playM24 = () => playTurn(F.chat.slice(0, 23), F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(answer(33))] });
+const playM24 = () => playTurn(F23, F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(answer(33))] });
 /** Basic attacks from the HUD until the creature is dead. */
 async function kill(chat, id) {
     for (let k = 0; k < 12 && state(chat).entities[id].status !== 'dead'; k++) {
@@ -61,11 +68,11 @@ async function kill(chat, id) {
     return chat;
 }
 /** A third serpent the story shows further along the bank, of the verge's population. */
-const third = { seq: 2, type: 'creature.new', ref: 'mon.ditch_serpent_3', species: 'ditch serpent', across: 'a thin grey serpent lies coiled in the reeds', anchor: 'serpent', desc: ['thin and grey, coiled in the reeds'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, population: VERGE, life_stage: 'adult', scene: VERGE };
+const third = { seq: 2, type: 'creature.new', ref: 'mon.ditch_serpent_3', species: 'ditch serpent', across: 'a thin grey serpent lies coiled in the reeds', anchor: 'serpent', desc: ['thin and grey, coiled in the reeds'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE }; // ADAPTED (Arch-P3, area model): no population named
 const THIRD = 'He keeps searching the bank. Further along, a thin grey serpent lies coiled in the reeds.';
 
 test('C1 as played (U26 M24 → next turn): the find the story claimed and the engine did not book is not used up – "I continue looking for more" ten minutes later rolls again (until d847e975)', async () => {
-    const base = F.chat.slice(0, 25); // M24 as archived: the second serpent refused, the search recorded as a success
+    const base = F25; // M24 as archived: the second serpent refused, the search recorded as a success
     const s = state(base);
     assert.equal(s.scene.at, CULVERT);
     assert.deepEqual(living(s).map((e) => e.id), [], 'nothing booked from the claimed find');
@@ -80,7 +87,7 @@ test('C1 as played (U26 M24 → next turn): the find the story claimed and the e
 test('C2 several animals of the population one after another: B found and killed, the same search later finds a third that is booked from the verge\'s population; the contract keeps its count and its one objective', async () => {
     let chat = (await playM24()).chat;
     const b = living(state(chat))[0];
-    assert.equal(b?.population_at, VERGE);
+    assert.equal(b?.habitat, UMLAND); // ADAPTED (Arch-P3, area model): its habitat, the area
     chat = await kill(chat, b.id);
     const q0 = structuredClone(state(chat).quests[HUNT]);
     assert.deepEqual(defeatTally(state(chat), content, q0).map((x) => [x.done, x.qty]), [[2, 3]], 'A and B count');
@@ -89,7 +96,7 @@ test('C2 several animals of the population one after another: B found and killed
     const s = state(t.chat);
     const c = living(s);
     assert.equal(c.length, 1, 'the third serpent is booked');
-    assert.equal(c[0].population_at, VERGE);
+    assert.equal(c[0].habitat, UMLAND); // ADAPTED (Arch-P3, area model): its habitat, the area
     assert.ok(s.scene.present.includes(c[0].id));
     assert.ok(availableActions(s, content).targets.some((x) => x.id === c[0].id || x.target === c[0].id || /Ditch Serpent/.test(x.label)));
     chat = await kill(t.chat, c[0].id);
@@ -101,11 +108,11 @@ test('C2 several animals of the population one after another: B found and killed
     assert.doesNotMatch(actions(t2), /SEARCHED ALREADY/);
     const after = state(t2.chat);
     assert.deepEqual(after.quests[HUNT].objectives, q0.objectives);
-    assert.deepEqual(Object.keys(after.quests).sort(), Object.keys(q0 && state(F.chat.slice(0, 25)).quests).sort(), 'no new contract');
+    assert.deepEqual(Object.keys(after.quests).sort(), Object.keys(q0 && state(F25).quests).sort(), 'no new contract');
 });
 
 test('C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt searched without minutes in the reply takes the engine\'s minimum, so the next goes on; the same search twice in one message is no free roll (until fc7a5c4d: the second without minutes locked the third)', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const t1 = await scores(NEVER, () => more(base, 15));
     assert.match(actions(t1), /→ FAILURE/);
     assert.equal(state(t1.chat).clock.minute, state(base).clock.minute + 15, 'the failed search took its time, nothing on top');
@@ -129,7 +136,7 @@ test('C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt sear
 });
 
 test('GPT-287-02: no minutes for a search not done – a static search again (searched already), a search held for an arrival the reply does not bring; the minimum is never on top of the reply\'s own minutes', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const look = (chat, minutes) => playTurn(chat, '*i search the culvert for anything hidden*', 'He searches the culvert.', { plan: [{ purpose: 'plan', content: search('the culvert for anything hidden', 'i search the culvert for anything hidden') }], extract: [EXTRACT(report(minutes))] });
     // a static search is no hunt: no minimum of the engine for it (the reply's minutes as before)
     const t1 = await look(base, 0);
@@ -153,7 +160,7 @@ test('GPT-287-02: no minutes for a search not done – a static search again (se
 });
 
 test('C1 a static search stays Patch 6\'s: a carter coming by changes nothing at the culvert – the same search for something hidden there is no new roll; the hunt is no way round it', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const look = (chat) => playTurn(chat, '*i search the culvert for anything hidden*', 'He searches the culvert.', { plan: [{ purpose: 'plan', content: search('the culvert for anything hidden', 'i search the culvert for anything hidden') }], extract: [EXTRACT(report(10))] });
     const t1 = await look(base);
     assert.equal(checks(t1).length, 1);
@@ -166,7 +173,7 @@ test('C1 a static search stays Patch 6\'s: a carter coming by changes nothing at
 });
 
 test('C1 a hunt that goes on finds only what it seeks: a hidden snare at the culvert stays hidden (another search there still finds it)', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const snare = { seq: 1, type: 'feature', feature: 'old wire snare in the reeds', name: 'old wire snare in the reeds', kind: 'hazard', hidden: true, status: null, trigger: 'touch', stat: 'AGI', difficulty: null, harm: null };
     // the story tells of the snare he does not see
     const t0 = await playTurn(base, '*i look around*', 'Reeds, mud and the culvert; he does not see the old wire snare in the reeds.', { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [] }) }], extract: [EXTRACT({ expected: {}, deltas: [snare] })] });
@@ -189,7 +196,7 @@ test('C1 a hunt that goes on finds only what it seeks: a hidden snare at the cul
 });
 
 test('GPT-287-03: a hunt is one from its first try – a new search for the serpents at the changed culvert finds no hidden snare; one that names the snare beside them finds it; a search for what is hidden there finds it (until fc7a5c4d: the first try found the snare)', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const snare = { seq: 1, type: 'feature', feature: 'old wire snare in the reeds', name: 'old wire snare in the reeds', kind: 'hazard', hidden: true, status: null, trigger: 'touch', stat: 'AGI', difficulty: null, harm: null };
     const t0 = await playTurn(base, '*i look around*', 'Reeds, mud and the culvert; he does not see the old wire snare in the reeds.', { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [] }) }], extract: [EXTRACT({ expected: {}, deltas: [snare] })] });
     const wire = Object.values(state(t0.chat).features || {}).find((f) => /snare/.test(f.name));
@@ -210,7 +217,7 @@ test('GPT-287-03: a hunt is one from its first try – a new search for the serp
 });
 
 test('C1 the rule itself: a population its words name and time since; never in a true Dungeon, never for what no population or contract is, never without time', async () => {
-    const t = await more(F.chat.slice(0, 25), 10);
+    const t = await more(F25, 10);
     const s = state(t.chat.slice(0, t.u)); // before the follow-up: the archived M24 search, ten minutes ago
     const prior = searchedBefore(s, CULVERT, FOCUS);
     assert.ok(prior, 'the M24 search, the place unchanged');
@@ -225,7 +232,7 @@ test('C1 the rule itself: a population its words name and time since; never in a
 });
 
 test('C1 save and revision: the search memory and its minutes fold the same after a save round trip; a revision of the hunt turn takes its search and its minutes with it', async () => {
-    const base = F.chat.slice(0, 25);
+    const base = F25;
     const t1 = await scores(NEVER, () => more(base, 10));
     const t2 = await scores(NEVER, () => more(t1.chat, 0));
     const saved = JSON.parse(JSON.stringify(t2.chat));

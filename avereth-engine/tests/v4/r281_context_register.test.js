@@ -137,7 +137,8 @@ test('F5 register (GR1): every head line of the planner\'s and the extractor\'s 
             }
         }
     }
-    for (const h of ['CATALOG', 'HERE', 'PRESENT', 'ALARIC', 'PLACES', 'GEAR MARKET', 'PLACE ANCESTRY', 'KNOWN PERSON CONTINUITY']) assert.ok(seen.has(h), h);
+    // ADAPTED (Arch-P3): PLACE ANCESTRY is removed (§13.8)
+    for (const h of ['CATALOG', 'HERE', 'PRESENT', 'ALARIC', 'PLACES', 'GEAR MARKET', 'KNOWN PERSON CONTINUITY']) assert.ok(seen.has(h), h);
 });
 
 test('F5a register: a section of an unregistered source is never silently lost: it is kept as mandatory and diagnosed', () => {
@@ -344,12 +345,14 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // OUTPUT line (gold the only coin, also for small sums; its own allowance, so nothing is displaced) and the currency lore
 // text where it is picked (b16-rogue-sale#1/#9). With that sentence removed and the old lore text all 26 blocks of the 1D
 // state are met again byte for byte apart from the token counters (checked), so nothing else of a block changed
+// ADAPTED (Arch-P3, area model): the b17 recordings' hunts predate areas; their QUESTS lines no longer name a place
+// population (the population is its area's: catalog.js/context.js), so these eight digests were taken anew
 const LEGACY = {
     'b16-rogue-sale#1@1400': '3653867721c83289', 'b16-rogue-sale#1@600': 'ddc173e0f64bc2c4', 'b16-rogue-sale#5@1400': '615aea5a8c82f5c8', 'b16-rogue-sale#5@600': '184509f57c5393ff', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
     'b16-rogue-sale#7@1400': 'edcf5e86d123cc71', 'b16-rogue-sale#7@600': '6cbd44fe609d8978', 'b16-rogue-sale#9@1400': '4bf8b31bb38c76d8', 'b16-rogue-sale#9@600': 'ee7ed7a4e198cd54',
     'b16-rogue-sale#35@1400': 'f14c7835462a5a38', 'b16-rogue-sale#35@600': '2691e26d29d1a00e', 'b16-rogue-sale#71@1400': '7ada9b5f72b8d000', 'b16-rogue-sale#71@600': '4352fce9577e3d68',
-    'b17-mage#33@1400': '0e98a1a150b8de48', 'b17-mage#33@600': 'ef59b26a9de534a8', 'b17-mage#87@1400': '16eb8bea6c7319be', 'b17-mage#87@600': '107cc8632c16ea64',
-    'b17-mage#109@1400': 'fb3ebf3b57d02308', 'b17-mage#109@600': 'b183f05236e4ed41', 'b17-rogue#19@1400': '8612491d10521fc4', 'b17-rogue#19@600': 'a4f5486514e6b36b',
+    'b17-mage#33@1400': 'c3bb88d57739295a', 'b17-mage#33@600': '663fd895bc54f1bf', 'b17-mage#87@1400': '4c215ee2a636da4c', 'b17-mage#87@600': '4502a26de40c0c35',
+    'b17-mage#109@1400': '97e69dc67f43cc66', 'b17-mage#109@600': '35cee413d407ad0f', 'b17-rogue#19@1400': '0cb8c447d08f6961', 'b17-rogue#19@600': '5393771a597fb919',
     'user21#25@1400': '003745880c264b71', 'user21#25@600': 'cb2d11922f0f0fe8', 'user21#49@1400': '6bd9e719d61b7fac', 'user21#49@600': 'db5a35318f6cda55',
     'user21#57@1400': 'a2c1fa2bbc277a08', 'user21#57@600': '95112b21cc1fdad5',
 };

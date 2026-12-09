@@ -11,7 +11,7 @@ import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { nativeAction } from './native_actions.js';
-import { ordinaryChoice, localApproach } from './travel_continuation.js';
+import { localApproach } from './travel_continuation.js';
 import { worldVocab } from './extract.js';
 // Runtime V4 on a chat transcript (docs/RUNTIME_V4_PLAN.md §3): the host side of a V4 campaign. The same message
 // records as V3 (src/host.js): the events of a player message on that message, the events of a reply on its swipe. The
@@ -49,7 +49,7 @@ import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
+import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks, placeName } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
@@ -62,6 +62,7 @@ import { PLANNER_VERSION, MECH_TYPES, planContext, withContentSkills, plannerReq
 import { crowdCount, personWords, bystanderEvents } from './settlement.js';
 import { combatChronicle, chronicleLine } from './combat_truth.js';
 import { skillOf, rulesetOf } from '../content.js';
+import { huntOwed } from './pulse.js';
 
 export const RECORD_V4 = 3;
 // 4.3.0-c.6.6.51 (live 23.10.2026 11:07): the planner's reasoning used up its 900 tokens on a message of three steps, in
@@ -1271,28 +1272,22 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
         : o.kind === 'combat' ? 'COMBAT — the engine resolved this round (attacks, damage, movement); report only what else the reply established.'
             : o.kind === 'check' ? `CHECK — the engine resolved: ${o.check?.label || 'a check'}, ${o.check?.success ? 'success' : 'failure'}.`
                 : 'NOTHING TO BOOK — Alaric decided nothing the engine resolves.';
-    if (typeof o.auth?.continuation === 'object' && o.auth.continuation) actions += '\nChosen possible continuation: '+JSON.stringify(o.auth.continuation)+'. Report arrive only after the actual movement, with its participants. If conditional, after quotes its concrete subject in the actual fulfilled prerequisite before arrival; evidence quotes the PC at the stop. No fulfillment or no agreement means no move.';
-    else if (o.auth?.c && !o.auth.gos?.length && ordinaryChoice(state,player,o.auth.continuation)?.assisted)
-        actions += '\nVoluntary assistance: if he was actually carried to the requested place, report arrive with the participants and forced_by:null. A request or promise alone is not an arrival.';
-    // Fachplan Reise/Ort/Szene §4.6/6 (E3): a step of the planner that waits for a prerequisite or a guide is booked only with
-    // that evidence in the report (movement.js stepCondition); the receipt says which. The report gives the arrival the reply
-    // tells either way (§3.6): World decides, and an arrival it refuses is named at the turn end (§4.9), never left untold
-    for (const g of [...(o.auth?.gos || []), ...(o.auth?.local || [])].filter((x) => x.after || x.guide))
-        actions += `\nStep ${g.seq} waits for ${[g.after ? `"${g.after}"` : null, g.guide ? `${g.guide} to lead him` : null].filter(Boolean).join(' and ')}: report its arrive where the reply tells the actual movement${g.after ? '; after quotes the fulfilled prerequisite as the reply tells it, before the arrival' : ''}${g.guide ? `; with lists ${g.guide} when ${g.guide} goes along` : ''}. The engine decides whether it stands.`;
+    // Arch-Paket 3 (§13.4.1): a step that waits for a prerequisite or a guide arrives by default like any way of his; the report
+    // stops it only with its halt
+    for (const g of (o.auth?.gos || []).filter((x) => (x.after || x.guide) && !x.booked))
+        actions += `\nStep ${g.seq} waits for ${[g.after ? `"${g.after}"` : null, g.guide ? `${g.guide} to lead him` : null].filter(Boolean).join(' and ')}: when the reply does not show him get there, report halt with step ${g.seq}.`;
     for (const line of travelTargetLines(state,content,o)) actions += '\n'+line;
     for (const go of o.auth?.gos || []) {
         if (!go.section) continue;
         const {id, from, name} = go.section;
-        actions += '\nGO '+go.seq+' from '+from+' to '+name+': if the reply takes him there, use the engine room ID "'+id+'" in arrive.at. The final scene may then use the same ID. If still at the departure point answer arrived:false.';
+        actions += '\nGO '+go.seq+' from '+from+' to '+name+': the engine room ID "'+id+'" is where he is when he gets there (the final scene may use it); if he is still at the departure point, report halt with step '+go.seq+'.';
     }
-    if (approachingHere(state) && Object.values(o.expected_keys || {}).includes('approach'))
-        actions += '\nAfter recording the standpoint, separately account for what is visible: individually distinguishable creatures at the threshold must be addressable via creature.new with across, desc per individual and band. A fact about the observer cannot record the individuals. For signs or voices alone use ordinary observations.';
     if (o.booked?.registration) actions += '\nThe measuring stone is part of the completed in-hall service. Report no arrival or escort for its routine movements; separate authorized travel still uses normal arrivals.';
     if (o.auth?.roam && o.search_checks?.some(check => check.success)) {
         // .286 (OPT D2): a search held for the place his way goes to began there (review K4, finding 9). .287 (V1): only then;
         // a search where he stands needs no line (local deltas without scene belong to his current stop, FORMAT_RULES)
         const began = o.search_checks.find((check) => check.success)?.at;
-        if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival. At the sighting, use only a population established there or in its ancestry; otherwise independent.`;
+        if (began && began !== state.scene.at) actions += `\nSearch began at ${began}. Set scene on evidence observed there before an arrival.`;
     }
     if (state.encounter || o.kind === 'combat') actions += `\n${chronicleLine(combatChronicle(chat.slice(0, id), messageEvents))}`;
     const expectedKeys = o.expected_keys || {};
@@ -1372,7 +1367,10 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
                 { sceneRequired: req.sceneRequired, startScene: req.startScene, state: req.state, content, explicitArrivals: req.sceneRequired, reply: chat[id].mes, previous: parsed?.value });
             if (p.discardedRoot) response.call.discarded_root = p.discardedRoot;
             if (emptyAnswers && p.issues?.some(x => req.expectedKeys?.[x.seq] === 'go')) movementReviewed = true;
-            if (p.valid && (!parsed || ((p.issues?.length || 0) <= (parsed.issues?.length || 0)
+            // Arch-P3: a repair that fixes no issue but loses deltas to the schema does not replace the earlier answer (the
+            // removed arrival issue used to break this tie by accident)
+            const lostMore = parsed && (p.issues?.length || 0) === (parsed.issues?.length || 0) && (p.errors?.length || 0) > (parsed.errors?.length || 0);
+            if (p.valid && !lostMore && (!parsed || ((p.issues?.length || 0) <= (parsed.issues?.length || 0)
                 && (p.complete || p.missing.length < parsed.missing.length)))) parsed = p;
             if (p.valid && p.complete && !p.issues?.length) break;
             error = [...p.errors, ...(p.issues || []).map(x => x.why)].join('; ').slice(0, 200);
@@ -1428,6 +1426,12 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     const { state } = fold;
     if (!parsed?.valid) {
         const events = extractionFailedEvents(error || 'no valid answer', ms);
+        // K1 (GPT-K-02, ported in Arch-Paket 3): a hunt he searched takes its minimum also when the world never received the
+        // reply (pulse.js huntOwed, the applied reply's rule); a search held for an arrival this reply did not apply has no
+        // record and takes none
+        const auth = state.last?.outcome?.auth;
+        const owed = errorKind !== 'engine' && auth?.c && !state.encounter ? huntOwed(state, content, { used: auth.booked_min || 0, cap: auth.timeCap ?? content.rules.time.default_cap_min }) : 0;
+        if (owed > 0) events.unshift({ t: 'time.advanced', d: { minutes: owed, why: 'search' } });
         const view = errorKind === 'engine' ? {} : display(msg, content, state, { failed: `the extractor gave no valid answer (${String(error || 'no answer').slice(0, 80)})`, state }, hud);
         setRec(msg, { ...r, events, ...(errorKind === 'model' ? {continuation:{kind:'world_not_applied', reason: 'model'}} : {}), extraction: { status: 'failed', error_kind:errorKind, version: EXTRACTOR_VERSION, ms, repaired, ...(recovery ? { recovery } : {}), error: String(error || '').slice(0, 200), ...(calls.length ? { llm: calls } : {}) }, corrections: [FAILED_CORRECTION, ...(stillAt(state) ? [stillAt(state)] : [])], ...view });
         return { changed: true, applied: false, failed: error || 'no valid answer' };

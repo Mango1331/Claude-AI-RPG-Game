@@ -21,7 +21,7 @@ import { campaign, say, inject, GO } from './patch8_lib.js';
 import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
 import { catalogText, catalogIds } from '../../src/v4/interpret.js';
 import { gearBases, gearMarketText } from '../../src/v4/items.js';
-import { resolvePlaceRef } from '../../src/v4/place_book.js';
+import { resolvePlaceRef, knownPlaceIds } from '../../src/v4/place_book.js';
 import { resolvePersonRef } from '../../src/v4/identity.js';
 import { DIRECTORY_CAPS, DIRECTORIES } from '../../src/context_sources.js';
 import { prepareGenerationAsync, extractionRequest, processReplyAny } from '../../src/v4/runtime.js';
@@ -83,18 +83,22 @@ test('Verzeichnisse (F5b §3.3.5): protected tier always, ranked tier up to the 
     const c = tiered(s);
     const text = catalogText(c);
     // the register holds the directories with the plan's starting caps (§3.3.5, §3.7)
-    assert.deepEqual(DIRECTORY_CAPS, { places: 24, ancestry: 24, objects: 16, quests: 6, present: 12 });
+    // ADAPTED (Arch-P3): PLACE ANCESTRY and its directory are removed (§13.8)
+    assert.deepEqual(DIRECTORY_CAPS, { places: 24, objects: 16, quests: 6, present: 12 });
     for (const d of DIRECTORIES) for (const k of ['roles', 'klasse', 'perspektive', 'kappe', 'wachstum', 'geschuetzt', 'gereiht', 'rest']) assert.ok(d[k], `${d.id}.${k}`);
     // PLACES: 24 shown. Protected: the town and its hall, a known place of another realm his message names (no candidate
     // of the list otherwise), Ember Yard the last reply names. Ranked: the visited Bramble Yard first, the town's newest
     // places, the realm's capital, the Dungeon near, then never visited yards in the order of the list
+    // ADAPTED (Arch-P3, §13.3.4/§13.8): the flat world lists no siblings or children of the place he is at; the yards of the
+    // town come in only as the town's newest places or as named; the rest he reaches by name (M-R below). The cap is not
+    // reached in this scene any more
     const places = entries(line(text, 'PLACES: '));
-    assert.equal(places.length, 24);
-    for (const id of ['loc.alderwatch', 'loc.alderwatch.guild_hall', 'loc.glassmere.glass_pier', 'loc.alderwatch.yard_28', 'loc.alderwatch.yard_25',
-        'loc.alderwatch.yard_39', 'loc.alderwatch.yard_35', 'loc.crownheart', 'loc.old_crown_catacombs', 'loc.alderwatch.yard_11']) assert.ok(places.includes(id), id);
+    assert.equal(places.length, 11);
+    for (const id of ['loc.alderwatch', 'loc.alderwatch.guild_hall', 'loc.glassmere.glass_pier', 'loc.alderwatch.yard_28',
+        'loc.alderwatch.yard_39', 'loc.alderwatch.yard_35', 'loc.crownheart', 'loc.old_crown_catacombs']) assert.ok(places.includes(id), id);
     // (of the town's six newest places one is the Sunken Vault he has not learned of: five come in)
     for (const id of ['loc.alderwatch.yard_12', 'loc.alderwatch.yard_27', 'loc.alderwatch.yard_34']) assert.ok(!places.includes(id), `${id}: a never visited yard of the ranked tier gives way`);
-    assert.match(line(text, 'PLACES: '), / · and 21 more places he knows, not listed here: name one in his words; the engine finds a known place by its name$/);
+    assert.doesNotMatch(line(text, 'PLACES: '), /more places he knows/); // ADAPTED (Arch-P3): the cap is not reached here
     // OBJECTS: 16 in full (his equipment, the named compass, the contract's parcel, his newest things), the rest short
     const full = entries(line(text, 'OBJECTS: ')), short = entries(line(text, 'OBJECTS (more held by Alaric, short): '));
     assert.equal(full.length, 16);
@@ -119,9 +123,9 @@ test('Verzeichnisse (F5b §3.3.5): protected tier always, ranked tier up to the 
     // the extractor: the same tiers; PLACE ANCESTRY: the chain of here and of this turn's destination, then the places
     // shown with a population
     const x = extractorCatalog(s, content, { c: true, known: true, extraPlaces: ['loc.glassmere.glass_pier'], input: `${PLAYER}\n${REPLY}` });
-    assert.equal(entries(line(x.text, 'PLACES: ')).length, 25, 'and the realm itself');
-    const ancestry = line(x.text, 'PLACE ANCESTRY: ').replace('PLACE ANCESTRY: ', '').split(' · ').map((e) => e.split(' ')[0]);
-    assert.deepEqual(ancestry, ['loc.alderwatch.verge', 'loc.alderwatch', 'realm.valedorn_crown', 'loc.glassmere.glass_pier', 'loc.glassmere', 'realm.caelreth', 'loc.alderwatch.yard_2']);
+    assert.equal(entries(line(x.text, 'PLACES: ')).length, 12, 'and the realm itself'); // ADAPTED (Arch-P3): no sibling listing
+    // ADAPTED (Arch-P3): PLACE ANCESTRY is removed (§13.8); the extractor catalog has no such line
+    assert.doesNotMatch(x.text, /PLACE ANCESTRY/);
     assert.deepEqual(new Set(x.places), new Set(extractorCatalog(s, content, { c: true, known: true, caps: false, extraPlaces: ['loc.glassmere.glass_pier'] }).places));
     assert.deepEqual(x.objects, c.objects.map((o) => o.id));
 });
@@ -150,7 +154,8 @@ test('Schalter "Verzeichniskappen" aus: the directories of .280, also in the pla
     const users = asked.filter((r) => r.purpose === 'plan').map((r) => r.messages.find((m) => m.role === 'user').content);
     assert.equal(users.length, 2);
     assert.match(users[0], /GEAR MARKET — compact/);
-    assert.match(users[0], /more places he knows/);
+    // ADAPTED (Arch-P3): the places cap is not reached in this scene any more (no sibling listing); the compact GEAR
+    // MARKET above shows the caps on
     assert.ok(users[1].includes(gearMarketText(content, false, 'catalog')));
     assert.doesNotMatch(users[1], /more places he knows/);
     // and the extractor's
@@ -162,7 +167,7 @@ test('Schalter "Verzeichniskappen" aus: the directories of .280, also in the pla
     const on = extractionRequest(g.chat, id, content).messages.at(-1).content, offX = extractionRequest(g.chat, id, content, { catalogCaps: false }).messages.at(-1).content;
     assert.match(on, /GEAR MARKET — compact \(no trade before this reply\)/);
     assert.ok(offX.includes(gearMarketText(content, false, 'catalog')));
-    assert.match(on, /more places he knows/);
+    // ADAPTED (Arch-P3): the places cap is not reached in this scene any more (no sibling listing); the compact GEAR MARKET shows the caps on
     assert.doesNotMatch(offX, /more places he knows/);
 });
 
@@ -206,8 +211,9 @@ test('M-R (ENT-267, ENT-334): every known place a cap leaves out is reached by i
     const s = g.state();
     const c = tiered(s);
     const shown = new Set(c.directory.places.shown);
-    const left = c.places.filter((p) => !shown.has(p.id));
-    assert.equal(left.length, 21);
+    // ADAPTED (Arch-P3, §13.3.4/§13.8): no sibling listing; every known place the catalog does not show is reached by name
+    const left = knownPlaceIds(s).filter((id) => id.startsWith('loc.alderwatch.yard_') && !shown.has(id)).map((id) => ({ id }));
+    assert.ok(left.length >= 21, String(left.length));
     // the place book finds each by its name (100 %, no new place)
     for (const p of left) assert.deepEqual(resolvePlaceRef(s, { new: s.places[p.id].name }), { existing: p.id }, p.id);
     // the product path: the planner names one he does not see as {new}; the GO goes to the known place, no duplicate

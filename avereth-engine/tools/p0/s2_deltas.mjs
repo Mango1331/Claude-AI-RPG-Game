@@ -212,12 +212,14 @@ export function goldAnswer(turn, vocab) {
     const expected = {};
     for (const [k, t] of Object.entries(turn.expected_keys)) {
         const g = concrete(turn.gold.expected[k] || {});
-        if (t === 'go') expected[k] = { arrived: g.arrived ?? true, ...(vocab.expected?.go?.shape?.at !== undefined ? {at: g.at === undefined ? null : placeFor(g.at, turn.catalog)} : {}), ...(vocab.expected?.go?.shape?.with !== undefined ? { with: g.with ?? null } : {}), ...(vocab.expected?.go?.shape?.met !== undefined ? { met: g.met ?? null } : {}) };
+        // Arch-P3 (delta-1.24): a vocabulary whose go shape has no arrived answers nothing about the arrival
+        if (t === 'go') expected[k] = { ...(vocab.expected?.go?.shape && !('arrived' in vocab.expected.go.shape) ? {} : { arrived: g.arrived ?? true }), ...(vocab.expected?.go?.shape?.at !== undefined ? {at: g.at === undefined ? null : placeFor(g.at, turn.catalog)} : {}), ...(vocab.expected?.go?.shape?.with !== undefined ? { with: g.with ?? null } : {}), ...(vocab.expected?.go?.shape?.met !== undefined ? { met: g.met ?? null } : {}) };
         else if (t === 'activity') expected[k] = { minutes: g.minutes ?? 60, done: g.done ?? false };
         else if (t === 'take') expected[k] = { taken: g.taken ?? true };
         else expected[k] = vocab.expected?.[t]?.shape?.taken_anyway !== undefined ? { priced: g.priced ?? false, taken_anyway: g.taken_anyway ?? false } : { priced: g.priced ?? false };
     }
-    const deltas = (turn.gold.critical || []).map((p, i) => concreteDelta(p, i + 1, vocab, turn.catalog));
+    // Arch-P3: a gold delta type the vocabulary no longer has (arrive: the engine books the arrival) is not answered
+    const deltas = (turn.gold.critical || []).filter((p) => vocab.deltas.some((d) => d.type === p.type)).map((p, i) => concreteDelta(p, i + 1, vocab, turn.catalog));
     const sceneContext = vocab.deltas.some(d => d.fields?.depends_on);
     return { ...(sceneContext ? { scene: 'here' } : {}), expected, deltas: sceneContext ? deltas.map(d => ({ scene: null, ...d })) : deltas };
 }

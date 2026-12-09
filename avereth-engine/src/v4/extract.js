@@ -1,8 +1,7 @@
-import { tokenize, normText } from '../util.js';
-import { movementEvidence, visualDetail } from './narration_evidence.js';
+import { normText } from '../util.js';
 import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
-import { journeySection, reportPlaces, reportedEndpoints, reportsEndpoint, approachEnd, atApproachEnd, approachOf, standsAtMark } from './movement.js';
+import { journeySection, reportPlaces } from './movement.js';
 import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
 import { PLAN_PARTS } from '../threads.js';
@@ -16,11 +15,9 @@ import { PLAN_PARTS } from '../threads.js';
 // valid answer decides the domain/authority firewall (src/v4/firewall.js), not this module.
 import { O, S, B, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
-import { findQuote } from './finance_evidence.js';
 import { purchaseLines } from './trade.js';
 
 
-import { creatureContract } from './population.js';
 
 /** Preserve the historical wire vocabulary; new campaigns have only Guild quests. */
 export function worldVocab(vocab, state) {
@@ -49,6 +46,8 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // (found by their names), PLACE ANCESTRY with the chain of here and this turn's destinations and the places with a
 // population, OBJECTS of his beyond the cap as a short line, QUESTS beyond six as a short line; GEAR MARKET in full in a
 // trade, else a compact line with BASES and QUALITY. The answer format, the schema and the rules are unchanged.
+// Arch-Paket 3 (§13.4.5, §13.8): PLACE ANCESTRY, the area delta, its AREA LEVELS rule and creature.new population are gone;
+// the engine gives every creature its habitat (src/v4/population.js), the report names no population.
 // Note extended in .281 Gegenreview 1 (ENT-334): a known place the reply or his message names by a word of its own name
 // that no other known place carries is protected in PLACES too (before, only by its whole name); nothing else changed.
 // Note extended in .281 Etappe 11 (Fachplan C stage C-1, §4.1, §4.3; ENT-88, ENT-143): the delta vocabulary's attitude
@@ -78,7 +77,10 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // delta vocabulary say more – getting into or out of a building, room or yard, or across to another place, is an arrival at
 // that place, a known place is given by its id only when the reply shows that very place; a known person the reply shows at
 // the reached place is entered after the arrive. No field, schema or answer format changed.
-export const EXTRACTOR_VERSION = 'extract-5.33';
+// Arch-Paket 3 (§13.4.1–13.4.4; delta-1.24): his ways arrive by default – no arrive delta (an old one is dropped unread),
+// the halt delta for a way the reply shows not reaching its destination, place.reported alaric_here for a new place he goes
+// into; expected.go asks no arrival (with/met stay), no approach receipt; the arrival repair issues are gone.
+export const EXTRACTOR_VERSION = 'extract-5.34-exp-arch3';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -136,14 +138,14 @@ function fieldSchema(spec, refs) {
 const EXPECTED_SHAPES = {
     // NPC E2-A: met (who of KNOWN AT the reply shows there, with its own words) and handled_by (the Guild person the
     // reply shows handling a desk step) are checked by World; a missing or malformed one is null (never a repair)
-    go: (refs, supplied = {}) => O({ arrived:B(),
+    // Arch-Paket 3: no arrival receipt (his ways arrive by default); an old answer's arrived/at is read as nothing
+    go: (refs, supplied = {}) => O({
+        ...(Object.hasOwn(supplied,'arrived') ? {arrived:N(B())} : {}),
         ...(Object.hasOwn(supplied,'at') ? {at:N(refs.place)} : {}),
         ...(Object.hasOwn(supplied,'with') ? {with:N(A(S()))} : {}),
         ...(Object.hasOwn(supplied,'met') ? {met:N(A(O({who:S(),evidence:S()})))} : {}),
     }),
     desk: () => O({ handled_by: N(S()) }),
-    // .285 (Fachplan Reise/Ort/Szene §3.6): the separate place an approach reached (optional, never required)
-    approach: (refs, supplied = {}) => O({ standpoint: N(S()), ...(Object.hasOwn(supplied, 'at') ? { at: N(refs.place) } : {}) }),
     activity: () => O({ minutes: I(0), done: B() }),
     take: () => O({ taken: B() }),
     buy: () => O({ priced: B(), taken_anyway: B() }),
@@ -201,19 +203,18 @@ const fieldList = (d) => Object.entries(d.fields).map(([k, spec]) => `${k}:${fie
 // 26 % valid, with them 100 %
 const FORMAT_RULES = [
     'Fields shown with |null may be omitted when unknown; the engine fills them with null before validation. Other fields are required unless the delta description says otherwise.',
-    'Report physical stops with arrive in story order. Local deltas without scene belong to the current stop, or the starting place before any arrival. Name scene only for a different location, including a remote sighting. In a Living Dungeon use the authorized section.',
+    'His ways arrive by default: the engine books every authorized GO before this report is applied. Report halt only when the reply shows a way of his NOT reaching its destination (stopped on the way, turned back, still on the road at its end). Local deltas without scene belong to where his ways took him (or where a halt stopped him). Name scene only for a different location, including a remote sighting or what happened before he set out. In a Living Dungeon use the authorized section.',
     // .285 (Fachplan Reise/Ort/Szene §3.6, E1): the side of an arrival, an anchor's place, the step of an arrival, no global scene
-    'An arrive at a building, room or interior only when the reply has him inside it; at its door he is at the surrounding place. A new place that is what a MARKS entry showed: realizes = that id. A dungeon\'s access is the dungeon\'s own id. Each stop with arrive in story order; when the reply has several movement steps, give step. Leave the top-level scene null; a delta\'s scene only for a place other than his current stop.',
+    'A new place he goes into or reaches in this reply (a shop, a back room, a clearing) is place.reported {"new": …} with alaric_here true; moving within the place he is at (to the counter, by the fire, up to his room) needs no delta. A dungeon\'s access is the dungeon\'s own id. Leave the top-level scene null; a delta\'s scene only for a place other than where he is.',
     'SALES: Report an actual buyer price with bid (buyer, exact item ids and quantities, price, said). expected.sold is only a summary, never an independent payment. A current minimum-price instruction can accept a matching bid; a promise or appraisal is not an actual final bid.',
     'Trade evidence: said is required for every NEW financial claim, including each offer line and coin.gift; missing or unlocatable said leaves it unverified. pricing.quote/money.quote must occur inside its own said, never in unrelated narration. For offer/bid said copy one continuous clause from the party who actually offers, with the total, without ellipses. Report conditions only for prerequisites that must still be met before the offer binds. Explanations about resale or demand and the customer’s choice are compatible with a firm offer. Third-party price advice is fact/place.reported, not an offer or bid of the speaker. Price ranges, possible future prices and unaccepted discounts are not fixed prices. A price binds only as ONE total for exactly the line or the whole bid, in the reply\'s own words; a price per piece for several pieces, part prices without their sum or a count the reply leaves open is no binding price (pricing unknown, phase unclear). Never compute a total yourself. Never invent a seller commitment from a recommendation.',
     'string[] is always a JSON array, even when it contains only one value.',
     `place-ref is an exact known place id from the CATALOG, or {"new":{"name":"...","kind":"...","parent":...}}. For a new place, kind must be exactly one of: ${PLACE_KINDS.join(', ')}. Use settlement for a city, town, village or hamlet; site for a building, inn or Guild hall; interior for a room; wilderness for natural outdoor terrain.`,
-    'AREA LEVELS: when an outdoor area’s danger is actually established, report area once with a fixed supported {ranks} window. Copy existing area/population levels from the catalog; never adapt to Alaric, overwrite them, or use a mere rumour. A local population’s body plan is authoritative over a free species-name guess. A newly reached local part keeps its genuine geographic parent; never infer a remote relationship merely to inherit levels.',
     'LOCAL HUNT EXPLORATION is an authorized continuation inside an existing habitat: a newly reached den, quarry hollow or other part keeps the stated habitat id as parent, not the realm. A separate journey does not inherit a population just because its species sounds similar.',
     'When the CATALOG already contains the place, quest or object, copy its id exactly. Never rewrite an id, invent another id for it, or substitute its title/name.',
     'quest-ref and object-ref mean the exact matching CATALOG id; use {"new":"..."} only when the thing is genuinely new and that reference type permits it.',
     'A real handover or return of an existing item uses object.move with its catalog ID at the transfer scene, even for a loan or a shorter spoken name. For a requested loan or gift set expected.taken true only on receipt and move that ID. For an offer alone omit the receipt or report false, and no move. Record voluntary receipt, actual quantity and holder; identify a different source for a second namesake. A TAKE boolean alone does not identify a loan. For a newly created object use object.new {name:"bread",holder:"npc.giver",...} then object.move {object:{new:"bread"},to:"pc",...}. object.new has no ref field. Never invent an obj.* id. The new-name reference must identify exactly one earlier created object; otherwise distinguish the actual objects by their established descriptions.',
-    'In a multi-place reply use the existing per-delta scene explicitly for events before the last arrival. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:"bread"} to pc there; arrive at the authorized destination. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric.',
+    'In a multi-place reply use the existing per-delta scene explicitly for events before he set out. Example: enter known npc.giver at the starting place; create bread on that giver there; move {new:"bread"} to pc there. present means co-presence at that step. Known return: enter with catalog ID/evidence. leave means the NPC departs, not Alaric.',
     'person-ref is a person id from PRESENT or the CATALOG, or the ref of a person.new/creature.new earlier in the same answer.',
     'offer_line is {"what":string,"kind":"goods"|"service","service":"lodging"|"bath"|"laundry"|"meal"|"healing"|"training"|"other"|null,"qty":integer>=1,"price_gold":integer>=0,"said":string|null (the reply\'s words for the price),"effect":"heal"|"restore_mp"|"restore_sta"|null (only for a potion, draught or tonic that restores HP, MP or STA; the engine fixes how much),"teaches":teaches|null,"equipment":boolean|null,"base":string|null,"quality":string|null,"phase":"firm"|"conditional"|"unclear","condition":string|null,"pricing":pricing}.',
     'pricing names the reply\'s words that carry a price: {"basis":"total","quote":"the exact money words that are the price of the whole line or bid"} or {"basis":"unknown"} when the reply names no such total (only a price per piece for several pieces, only part prices, no price). Quote only money words that carry their own coin word ("fifty-six gold", "one hundred fifty gold"); gold is the only coin: a sum in silver or copper is no price (unknown), never converted. A bare number ("fifty-six the lot") or an added part ("two more") is no binding total: unknown. A price per piece is the total only of one piece (qty 1). An explicit price for everything ("one hundred fifty for the lot") is the total even after line prices.',
@@ -414,15 +415,15 @@ function normalizeSoftFields(value, vocab) {
             && Object.keys(wrapped).every(k => Object.hasOwn(spec.fields || {}, k));
         const x = objectEnvelope ? { scene: null, seq: d.seq, type: d.type, ...wrapped } : { scene: null, ...d };
         for (const [k, f] of Object.entries(spec.fields || {})) if (x[k] === undefined && f.nullable) x[k] = null;
-        if (d.type === 'arrive') for (const key of ['evidence','after']) {
-            if (Object.hasOwn(spec.fields, key) && typeof x[key] !== 'string') x[key] = null;
-        }
         // Harmless persistence defaults: their omission should not trigger another LLM call.
         if (d.type === 'person.new' && x.desc === undefined) x.desc = [];
         // 4.3.0-c.6.6.53 (live 23.10.2026 20:56: the repair of a Dungeon entry was right but for role ["camp man"], and
         // the whole entry was refused): a person's free words given as a list of words are those words, joined
         if (d.type === 'person.new') for (const k of ['role', 'armed']) if (Array.isArray(x[k]) && x[k].length && x[k].every((w) => typeof w === 'string')) x[k] = x[k].join(', ');
         if (d.type === 'creature.new') {
+            // Arch-Paket 3 (§13.4.5): the report names no population any more (the engine places the creature in its
+            // area); one still given from habit decides nothing and refuses nothing: it is dropped
+            delete x.population;
             if (x.desc === undefined) x.desc = [];
             if (x.count === undefined) x.count = 1;
         }
@@ -519,43 +520,13 @@ function softSeq(deltas) {
     if (before + 1 < after) missing[0].seq = before + 1;
 }
 
-export const localSceneDelta = d => !['time', 'arrive', 'overreach', 'place.reported', 'dungeon', 'area', 'guild.branch'].includes(d.type)
+export const localSceneDelta = d => !['time', 'halt', 'overreach', 'place.reported', 'dungeon', 'area', 'guild.branch'].includes(d.type)
     && !(['person.new', 'creature.new'].includes(d.type) && d.present === false);
-// Keep the extractor's sequence numbers as audit and dependency identities. For a single visit,
-// explicitly located observations immediately preceding their own arrival belong after that arrival.
-// A time change, a transaction, an unnamed scene or a second visit makes that inference ambiguous.
-const arrivalObservations = new Set(['enter', 'person.new', 'fact', 'learn', 'memory']);
-export function sceneSteps(deltas, start, state, content, explicit) {
-    const steps = (Array.isArray(deltas) ? deltas : []).map((d, i) => ({d, i}))
+// Keep the extractor's sequence numbers as audit and dependency identities: the deltas in story order (Arch-P3: no arrival
+// steps to reorder observations around any more; the arrival is the engine's, booked before the deltas).
+export function sceneSteps(deltas) {
+    return (Array.isArray(deltas) ? deltas : []).map((d, i) => ({d, i}))
         .filter(x => x.d && typeof x.d === 'object').sort((a, b) => (a.d.seq ?? 0) - (b.d.seq ?? 0));
-    if (!explicit || !steps.some(x => x.d.type === 'arrive') ||
-        steps.some((x, i) => !Number.isInteger(x.d.seq) || (i > 0 && steps[i - 1].d.seq === x.d.seq))) return steps;
-
-    const visits = new Map();
-    for (const {d} of steps) if (d.type === 'arrive') {
-        const at = placeKey(state, d.at, content);
-        visits.set(at, (visits.get(at) || 0) + 1);
-    }
-    for (let i = 1; i < steps.length; i++) {
-        const arrival = steps[i].d;
-        if (arrival.type !== 'arrive') continue;
-        const at = placeKey(state, arrival.at, content);
-        if (!at || at === start || visits.get(at) !== 1) continue;
-        let first = i;
-        while (first > 0) {
-            const d = steps[first - 1].d;
-            // .270 (G3): a new person's place is its at (as the World reads it, sceneOf), else its scene
-            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
-            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
-                || placeKey(state, told, content) !== at) break;
-            first--;
-        }
-        if (first < i) {
-            const [step] = steps.splice(i, 1);
-            steps.splice(first, 0, step);
-        }
-    }
-    return steps;
 }
 
 // Repair diagnostics only: never resolve an ID, change the report, or relax its schema.
@@ -585,20 +556,6 @@ function fieldRepairHint(error, d, i, ids = {}, spec) {
         }
     }
     return '';
-}
-
-// User05 I34: an identical full reference is already supplied by both the expected GO and arrival.
-// Only resolve that repeated name; no inferred parent/kind, no extra arrival, no multi-stop inference.
-export function resolveRepeatedScene(value, ids, expectedKeys) {
-    const short=value?.scene;
-    if(!short || Object.keys(short).length!==1 || typeof short.new!=='string')return value;
-    const keys=Object.keys(expectedKeys || {});
-    if(keys.length!==1 || expectedKeys[keys[0]]!=='go')return value;
-    const expected=value.expected?.[keys[0]],arrivals=Array.isArray(value.deltas)?value.deltas.filter(d=>d?.type==='arrive'):[];
-    if(expected?.arrived!==true || arrivals.length!==1)return value;
-    const full=arrivals[0].at;
-    if(full?.new?.name!==short.new || (expected.at!=null && JSON.stringify(full)!==JSON.stringify(expected.at)) || validate(full,placeRef(ids.places || [])).length)return value;
-    return {...value,scene:JSON.parse(JSON.stringify(full))};
 }
 
 // JSON.parse keeps the last of two equal member names. Check the original object before
@@ -675,18 +632,18 @@ function readDeltaEnvelope(answer, expectedKeys) {
 
 /**
  * .269 (User19 M16): person.new.at written flat, {new:"name", kind, parent}, instead of {new:{name, kind, parent}}.
- * Only that unambiguous, otherwise complete shape is rewritten: to the place reference of this answer's arrive when
- * exactly one arrive names the same place (same kind and parent where both say), else to the nested form of the
- * same fields. No other field, no partial or ambiguous reference and no other delta type is touched.
+ * Only that unambiguous, otherwise complete shape is rewritten: to the place reference of this answer's place.reported
+ * of a place he is at (alaric_here) when exactly one names the same place (same kind and parent where both say), else to
+ * the nested form of the same fields. No other field, no partial or ambiguous reference and no other delta type is touched.
  */
 export function flatNewPlaceRefs(value, state = null) {
     if (!value || !Array.isArray(value.deltas)) return value;
     const flatRef = (at) => at && typeof at === 'object' && !Array.isArray(at) && typeof at.new === 'string' && at.new.trim()
         && typeof at.kind === 'string' && typeof at.parent === 'string' && Object.keys(at).every((k) => ['new', 'kind', 'parent'].includes(k));
-    const arrivals = value.deltas.filter((d) => d?.type === 'arrive' && d.at).map((d) => {
-        const n = d.at?.new && typeof d.at.new === 'object' ? d.at.new : null;
-        const name = n ? n.name : typeof d.at === 'string' ? state?.places?.[d.at]?.name : null;
-        return { at: d.at, name: typeof name === 'string' ? normText(name) : null, kind: n?.kind ?? state?.places?.[d.at]?.kind ?? null, parent: n?.parent ?? state?.places?.[d.at]?.parent ?? null };
+    const arrivals = value.deltas.filter((d) => d?.type === 'place.reported' && d.alaric_here === true && d.place).map((d) => {
+        const n = d.place?.new && typeof d.place.new === 'object' ? d.place.new : null;
+        const name = n ? n.name : typeof d.place === 'string' ? state?.places?.[d.place]?.name : null;
+        return { at: d.place, name: typeof name === 'string' ? normText(name) : null, kind: n?.kind ?? state?.places?.[d.place]?.kind ?? null, parent: n?.parent ?? state?.places?.[d.place]?.parent ?? null };
     });
     for (const d of value.deltas) {
         if (d?.type !== 'person.new' || !flatRef(d.at)) continue;
@@ -713,7 +670,9 @@ function readAsMeant(value, state) {
 export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequired = false, startScene = null, state = null, content = null, explicitArrivals = sceneRequired, reply = null, previous = null } = {}) {
     const parsed = readDeltaEnvelope(answer, expectedKeys);
     const { error, raw } = parsed;
-    const resolved=flatNewPlaceRefs(resolveRepeatedScene(softPlaceRefs(parsed.value,vocab),ids,expectedKeys),state);
+    // Arch-Paket 3: the arrive delta is gone – one of an older answer is dropped unread (his ways arrive by default)
+    if (Array.isArray(parsed.value?.deltas) && parsed.value.deltas.some((d) => d?.type === 'arrive')) parsed.value.deltas = parsed.value.deltas.filter((d) => d?.type !== 'arrive');
+    const resolved=flatNewPlaceRefs(softPlaceRefs(parsed.value,vocab),state);
     const moves = {};
     const value = state ? reportPlaces(normalizeSoftFields(resolved, vocab), state, [], content, moves) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
@@ -746,19 +705,12 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         // .281 F0: an "or null" field of the step's answer left out (approach standpoint, sell price_gold) is null
         softExpected(exp[k], t, exp[k]);
     }
-    // A new dungeon section already has an engine ID in the authorized step. Its
-    // name becomes a place reference in this report only alongside its reported arrival.
+    // A dungeon section of an authorized step already has an engine ID: the World makes it at his arrival (Arch-Paket 3: by
+    // default), so the report may name it
     for (const go of state?.last?.outcome?.auth?.gos || []) {
-        const first = journeySection(state,go);
-        if (first && expectedKeys?.[go.seq] === 'go' && Array.isArray(value.deltas) && value.deltas.some(d=>d?.type==='arrive' && d.at===first))
-            ids = {...ids, places:[...(ids.places || []), first]};
-        const section = go.section, at = exp[go.seq]?.at || section?.id;
-        if (!section || !exp[go.seq]?.arrived || expectedKeys?.[go.seq] !== 'go') continue;
-        if (at !== section.id && !(at?.new?.kind === 'interior' && at.new.parent === section.root)) continue;
-        if (Array.isArray(value.deltas) && value.deltas.some(d =>
-            d?.type === 'arrive' && placeKey(state, d.at, content) === placeKey(state, at, content))) {
-            ids = {...ids, places:[...(ids.places || []), section.id]};
-        }
+        if (expectedKeys?.[go.seq] !== 'go') continue;
+        const extra = [journeySection(state, go), go.section?.id].filter((x) => typeof x === 'string' && !(ids.places || []).includes(x));
+        if (extra.length) ids = {...ids, places:[...(ids.places || []), ...extra]};
     }
     const entrance = thresholdSlot(state);
     if (entrance && Array.isArray(value.deltas)) {
@@ -795,11 +747,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     }
     value.expected = exp;
     if (invalid.size) value.deltas = value.deltas.filter((_,index) => !invalid.has(index));
-    // Optional receipts participate in strict validation. Keep legacy arrival/event payloads identical afterwards.
-    if (!errors.length) for (const d of value.deltas) if (d.type === 'arrive') {
-        if (d.evidence === null) delete d.evidence;
-        if (d.after === null) delete d.after;
-    }
+    // Optional receipts participate in strict validation. Keep legacy event payloads identical afterwards.
     if (!errors.length) for (const d of value.deltas) if (d.type === 'thread') {
         if (d.recall_at === null) delete d.recall_at;
         if (d.player_words === null) delete d.player_words;
@@ -810,84 +758,8 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
         if (d.type === 'creature.new' && d.across === null) delete d.across;
     }
     const semanticIssues = [];
-    let stepAt = startScene;
-    if (!errors.length && sceneRequired && state?.meta?.ruleset >= 2) for (const d of [...value.deltas].sort((a,b) => a.seq-b.seq)) {
-        if (d.type === 'arrive') stepAt = placeKey(state,d.at,content);
-        // The local stealth action needs actual observers. Keep the existing threshold
-        // receipt repair when dropping this sighting would also drop the booked check.
-        const approach = approachOf(state.last?.outcome?.auth);
-        if (approach?.stealth && expectedKeys?.[approach.seq] === 'approach' && entrance &&
-            d.type === 'creature.new' && d.ref === entrance.ref && d.present &&
-            (!d.across || (reply && (findQuote(reply,d.across).state !== 'found' || (d.desc || []).some(label => !visualDetail(reply,label)))))) {
-            semanticIssues.push({seq:approach.seq,why:'For the booked stealth approach, report the actual threshold observers with across and individual desc copied from the reply. If only heard, report a clue.'});
-        }
-        // Package C (.132): population and life stage of a new creature, at the place of its event (a remote sighting:
-        // the place its scene names, else none), by the rule World enforces (src/v4/population.js)
-        if (d?.type === 'creature.new') {
-            const named = d.scene != null && d.scene !== 'here' ? placeKey(state, d.scene, content) : null;
-            const at = d.present === false ? named : named || stepAt;
-            // a place this report creates is validated at its known parent (its own population cannot exist yet)
-            const parent = typeof at === 'string' && at.startsWith('[') ? (() => { try { return JSON.parse(at)[2]; } catch { return null; } })() : null;
-            // A repair of the same reported animal must not erase an asserted
-            // membership just to pass validation. Revalidate it at the reported site.
-            if (d.population === 'independent' && previous) {
-                const prior = previous.deltas.filter(x => x.type === d.type && x.ref === d.ref &&
-                    x.species === d.species && x.anchor === d.anchor && x.present === d.present);
-                if (prior.length === 1 && prior[0].population &&
-                    (prior[0].population === d.species || state.places[prior[0].population]?.population))
-                    d.population = prior[0].population;
-            }
-            const c = creatureContract(state, content, state.places[at] ? at : state.places[parent] ? parent : null, d);
-            if (!c.why && c.population) d.population = c.population;
-        }
-    }
-    if (!errors.length && sceneRequired) {
-        const arrivals = value.deltas.filter(d => d.type === 'arrive' && !d.forced_by);
-        const used = new Set();
-        const ends = state ? reportedEndpoints(value,state,content,[...invalid.values()]) : new Map();
-        // the movement steps of the message an arrive.step may name (§3.6: an unknown number is ignored)
-        const movers = new Set([...(state?.last?.outcome?.auth?.gos || []), ...(state?.last?.outcome?.auth?.local || [])].map((x) => String(x.seq)));
-        for (const [key,type] of Object.entries(expectedKeys || {})) {
-            if (type !== 'go') continue;
-            const g = state?.last?.outcome?.auth?.gos?.find(g => String(g.seq) === key) || {seq:key};
-            const end = ends.get(key) || exp[key]?.at;
-            // Fachplan Reise/Ort/Szene §3.1 (E3): a local way (reach, enter: auth.local) has no endpoint before World decides its
-            // ends (movement.js localEnd); an arrival of the reply answers its receipt. Review round 2: only a local reach or entry
-            // asks a go receipt (a search of the same seq is no way), and only an arrival of its own answers it – the one the report
-            // gives that step (arrive.step, §4.2 rule 1), else one that is no other step's endpoint
-            const local = !end ? (state?.last?.outcome?.auth?.local || []).find((x) => String(x.seq) === key && ['reach', 'enter'].includes(x.relation)) : null;
-            const named = (d) => Number.isInteger(d.step) && movers.has(String(d.step));
-            const own = (d) => (named(d) ? String(d.step) === key : ![...ends].some(([k, ref]) => k !== key && placeKey(state, d.at, content) === placeKey(state, ref, content)));
-            const match = arrivals.find(d => !used.has(d) && (local ? own(d) : reportsEndpoint(state,g,end,d.at,content)));
-            if (match && exp[g.seq]?.arrived === true) used.add(match);
-            // A free goal involving a known contact can have competing place identities.
-            // Preserve the old continuity repair only when it can change that booked endpoint.
-            if (match && !g.to && end?.new && g.newName) {
-                const goalWords = tokenize(g.newName);
-                for (const d of value.deltas) {
-                    if (d.type !== 'person.new' || d.present === false || placeKey(state,d.at,content) !== placeKey(state,end,content)) continue;
-                    const known = state.entities[d.ref];
-                    const name = tokenize(d.name);
-                    if (known?.kind === 'npc' && known.at && !state.scene.present.includes(known.id) &&
-                        name.length && name.every(word => goalWords.includes(word)) &&
-                        !value.deltas.some(x => x.type === 'enter' && x.who === known.id)) {
-                        semanticIssues.push({seq:g.seq, why:`Check the GO destination against the established site of ${known.id} at ${known.at}. Preserve the known contact or report their actual arrival at the new site.`});
-                        break;
-                    }
-                }
-            }
-            // §3.2 (E3): a local way to a focus no sign identifies may end where he is, at it (the counter he walked up to): reached
-            // without a place of its own; a way to a shown sign reaches its place, which the report gives. Review round 2: so does an
-            // approach he chose to a building whose planned end is where he is (its front or a place out in the open within it, or
-            // the building he is in holds it)
-            const front = approachEnd(state, content, g);
-            if (exp[g.seq]?.arrived === true && !match && !(local && (!local.mark || standsAtMark(state, content, local))) && !(front && atApproachEnd(state, content, front, state?.scene?.at)))
-                semanticIssues.push({seq:g.seq,why:`GO ${g.seq} reports its objective reached without its corresponding arrive delta. Use the chosen target ${g.to || g.newName || end || g.seq} for its established access. If the reply stopped short, report that actual stop and arrived:false.`});
-            else if (!arrivals.length && exp[g.seq]?.arrived === false && reply && movementEvidence(reply) &&
-                value.scene && placeKey(state,value.scene,content) !== startScene && value.scene !== 'here')
-                semanticIssues.push({seq:g.seq,why:'The reply describes movement to another scene. Report its actual stop or confirm that no travel occurred.'});
-        }
-    }
+    // Arch-Paket 3: no population or life stage of a new creature is read from the report (population.js habitatOf: the
+    // engine's area); no stealth-approach observers (the local approach is gone)
     // .185 (Z3.1; natural batch 13.11.2026, Rogue T38: "four copper the pair" answered priced: true with no offer, the
     // stew could never be bought; Mage T24 the same for the bunk): a buy answered as priced, with no offer in the answer
     // and none open here for it, asks the one bounded repair for the seller's offer – or priced false. Nothing is made up

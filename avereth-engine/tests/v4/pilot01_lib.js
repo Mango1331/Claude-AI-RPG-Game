@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { foldChat, rec } from '../../src/host.js';
 import { processReplyAny, runExtraction, prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the pilot recording's hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 export const pilot = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/pilot01_npc_pulse.json.gz', import.meta.url))));
 

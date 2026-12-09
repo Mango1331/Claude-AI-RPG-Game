@@ -11,7 +11,8 @@ import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { playerTurn } from '../../src/engine.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { worldPanel } from '../../src/display.js';
 
 const content = await loadProductContent();

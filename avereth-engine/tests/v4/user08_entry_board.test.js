@@ -140,7 +140,17 @@ test('User08 first board answer books the original five contracts and ten events
     // none: the engine's single wolf at the ferry road takes the place of the wolf pack there (its own kind, its own site);
     // every other event and contract is the original's
     const PACK = 'quest.cull_the_ferry_road_wolf_pack', FERRY = 'realm.valedorn_crown.the_south_ferry_road_and_its_verges';
-    const expected = boardEvents(original).map(r1).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: w3a(e.d.quest) } } : e));
+    // ADAPTED (Arch-P3, area model): a fresh hunting ground is booked as a named landscape (kind wilderness, an area)
+    // whose population is set by a following place.updated (not a place.created field), and the hunt names its area and
+    // that population's species, anchor and levels. Everything else of the original booking is unchanged
+    const pops = new Map(boardEvents(original).filter((e) => e.t === 'place.created' && e.d.place.population).map((e) => [e.d.place.id, e.d.place.population]));
+    const asArea = (e) => {
+        if (e.t !== 'place.created' || !e.d.place.population) return e;
+        const { population, ...place } = e.d.place;
+        return { ...e, d: { ...e.d, place: { ...place, kind: 'wilderness' } } };
+    };
+    const areaHunt = (q) => (q.hunt && pops.has(q.hunt.at) ? { ...q, hunt: { ...q.hunt, area: q.hunt.at, ...pops.get(q.hunt.at) } } : q);
+    const expected = boardEvents(original).map(r1).map(asArea).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: areaHunt(w3a(e.d.quest)) } } : e));
     assert.equal(expected.filter((e) => e.t === 'quest.created' && e.d.quest.clear).length, 1, 'one clearance on the board');
     const now = boardEvents(replay.chat);
     const other = (e) => !(e.t === 'quest.created' && /wolf/.test(e.d.quest.id)) && !(e.t === 'place.created' && e.d.place.id === FERRY) && e.t !== 'board.refreshed';
@@ -148,10 +158,11 @@ test('User08 first board answer books the original five contracts and ten events
     const intro = now.find((e) => e.t === 'quest.created' && e.d.quest.level === 1).d.quest;
     assert.deepEqual([intro.qtype, intro.objectives[0].what, intro.objectives[0].qty, intro.objectives[0].where, intro.payout_gold], ['minor', 'wolf', 1, 'the south ferry road and its verges', 30]);
     assert.ok(!now.some((e) => e.t === 'quest.created' && e.d.quest.id === PACK));
-    assert.deepEqual(now.find((e) => e.t === 'place.created' && e.d.place.id === FERRY).d.place.population, { species: 'wolf', anchor: 'wolf', levels: [1, 1] });
+    // ADAPTED (Arch-P3, area model): the ferry road's wolves are a population of that area (its populations list)
+    assert.deepEqual(folded(replay.chat).places[FERRY].populations, [{ species: 'wolf', anchor: 'wolf', levels: [1, 1] }]);
     assert.equal(Object.keys(folded(replay.chat).quests).length, 5);
     const quests = folded(replay.chat).quests;
-    for (const [id, q] of Object.entries(folded(original).quests)) if (id !== PACK) assert.deepEqual(quests[id], w3a(q), id);
+    for (const [id, q] of Object.entries(folded(original).quests)) if (id !== PACK) assert.deepEqual(quests[id], areaHunt(w3a(q)), id);
 });
 
 test('an ambiguous species is never auto-corrected; publish only independently valid notices', async () => {

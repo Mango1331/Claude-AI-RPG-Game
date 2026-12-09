@@ -7,7 +7,8 @@ import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyEvent } from '../../src/state.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { entranceOf } from '../../src/v4/living.js';
-import { placeIdentity, placeParent } from '../../src/v4/place_refs.js';
+import { placeIdentity, placeParent, localKind } from '../../src/v4/place_refs.js';
+import { habitatOf } from '../../src/v4/population.js';
 import { parseExtraction } from '../../src/v4/extract.js';
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
@@ -60,12 +61,16 @@ test('101 World: elapsed travel time alone does not move the party before a loca
     const onRoad = apply(s, a); assert.equal(onRoad.state.scene.at, road);
     assert.ok(Object.values(onRoad.state.objects).some(o => o.name === 'Fresh travel apple' && o.holder?.entity === 'pc'));
 });
-test('101 World: a wilderness part stays under its fixed population site; comparison cannot create places', () => {
+// ADAPTED (Arch-P3, area model): no place carries a population of its own; the hunting ground is an area (a named
+// landscape holding its populations), and a wilderness part named in it is a site of that area, its creatures' habitat
+test('101 World: a wilderness part stays in its hunting area; comparison cannot create places', () => {
     const s = base(), id = 'loc.test_habitat';
-    s.places[id] = { id, name: 'Reed habitat', kind: 'site', parent: 'realm.valedorn_crown', realm: 'realm.valedorn_crown', population: { anchor: 'wolf', species: 'wolf', levels: [1, 2] } };
+    s.places[id] = { id, name: 'Reed habitat', kind: 'wilderness', parent: 'realm.valedorn_crown', realm: 'realm.valedorn_crown', populations: [{ anchor: 'wolf', species: 'wolf', levels: [1, 2] }] };
     const turn = go(s, id), ref = { new: { name: 'Northern reeds', kind: 'wilderness', parent: id } };
     const r = apply(turn, { scene: ref, expected: { 1: { arrived: false, at: null, with: [] } }, deltas: [arrival(ref)] });
     assert.equal(r.state.places[r.state.scene.at].parent, id);
+    assert.equal(r.state.places[r.state.scene.at].kind, 'site');
+    assert.equal(habitatOf(r.state, r.state.scene.at), id);
     const before = structuredClone(turn);
     parse(turn, { scene: ref, expected: {}, deltas: [person(ref)] }); assert.deepEqual(turn, before);
 });
@@ -87,11 +92,15 @@ test('101 places: exact known gate alias is realm-scoped and ambiguity fails clo
     const other = 'loc.other_gate'; s.places[other] = {...s.places[root], id: other, name: 'Second Vault'}; s.dungeons[other] = structuredClone(s.dungeons[root]);
     assert.equal(entranceOf(s, content, ref(realm)), null);
 });
-test('101 places: nested habitat sections retain their ancestor; ordinary building wilderness still normalizes', () => {
+// ADAPTED (Arch-P3, area model): the population ancestry of a nested section is gone; open country named in a section of
+// a hunting area is a site of that area (place_refs.js localKind), climbing to the area itself (flat world)
+test('101 places: a section of a hunting area keeps its area; ordinary building wilderness still normalizes', () => {
     const s = base(), realm = 'realm.valedorn_crown';
-    s.places['loc.habitat'] = {id:'loc.habitat', kind:'site', parent:realm, population:{anchor:'wolf'}};
-    s.places['loc.section'] = {id:'loc.section', kind:'site', parent:'loc.habitat'};
-    s.places['loc.ordinary'] = {id:'loc.ordinary', kind:'site', parent:realm};
-    assert.equal(placeParent(s, 'wilderness', 'loc.section', true), 'loc.section');
+    s.places['loc.habitat'] = {id:'loc.habitat', kind:'wilderness', parent:realm, realm, populations:[{anchor:'wolf', species:'wolf', levels:[1, 2]}]};
+    s.places['loc.section'] = {id:'loc.section', kind:'site', parent:'loc.habitat', realm};
+    s.places['loc.ordinary'] = {id:'loc.ordinary', kind:'site', parent:realm, realm};
+    assert.equal(localKind(s, 'wilderness', 'loc.section', true), 'site');
+    assert.equal(placeParent(s, 'site', 'loc.section', true), 'loc.habitat');
+    assert.equal(localKind(s, 'wilderness', 'loc.ordinary', true), 'wilderness');
     assert.equal(placeParent(s, 'wilderness', 'loc.ordinary', true), realm);
 });

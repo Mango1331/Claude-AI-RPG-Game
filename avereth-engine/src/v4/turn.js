@@ -31,11 +31,8 @@ export function routeTurn(state, content, text) {
 
 function serializableAuth(auth) {
     return {
-        // E4a (§3.1): auth.approach is set only where no local step carries the approach (Ruleset 1, Runtime V4-A); the readers
-        // take either through movement.js approachOf. auth.tradeWalk is written no more (the step's search, §3.1)
-        go: auth.go, gos: auth.gos, ...(auth.approach ? { approach: auth.approach } : {}), roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
-        // Fachplan Reise/Ort/Szene §3.1 (E1): his local steps (approach, search) beside the ways in gos, swipe-stable as they
-        ...(auth.local?.length ? { local: auth.local } : {}),
+        // Arch-Paket 3 (§13.4.3): no local steps (approach, search) any more – a step within the place books nothing
+        go: auth.go, gos: auth.gos, roam: auth.roam, take: auth.take, takeNames: auth.takeNames || {},
         // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
         ...(auth.takeQty ? { takeQty: auth.takeQty } : {}), gather: auth.gather,
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
@@ -84,6 +81,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         events.push(e);
     };
     const input = String(text ?? '');
+    // Arch-Paket 3 (K3 port): a successful search whose reply the extractor never read last turn is resumed, not rolled anew
+    const unreceived = c && state.last?.extract_error ? (state.last.outcome?.search_checks || []).filter((x) => x.search && x.success) : [];
     emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: hash32(input), input: input.slice(0, 240) } });
     emit({ t: 'cmd.interpreted', d: {
         version: interp.version || INTERPRETER_VERSION, source: interp.source || 'json', ms: interp.ms ?? null, failed: !!interp.failed,
@@ -95,7 +94,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const freeLook = c && !interp.failed && !commands.length && !dropped.length && /^\s*\*?(?:I (?:look|inspect|survey|examine|search)|what (?:is|lies))\b/i.test(input)
         && !/["“”]|\b(?:and|then)\b/i.test(input) && campInspection(s, input);
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
-    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, frame: c ? interp.travel_frame ?? null : null });
+    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot, panelUnlessOpen, unreceived, frame: c ? interp.travel_frame ?? null : null });
     if (c) syncEvents(s, content, emit);
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
     // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js

@@ -9,7 +9,8 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { tradeObject, heldUnits, saleUnits, bookSale } from '../../src/v4/trade.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch26_gear_alias.json.gz', import.meta.url))));

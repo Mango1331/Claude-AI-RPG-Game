@@ -63,9 +63,11 @@ export const eventsOf = (record, t) => (record.events || []).filter((e) => e.t =
  * (not the original ones), with every recorded model answer passed through rewrite(text) (a disclosed translation,
  * e.g. an id the corrected engine names differently). Returns the chat with the new records.
  */
-export async function chain191(label, from, to, rewrite = (t) => t) {
+// ADAPTED (Arch-P3, area model): base, a recorded chat carried over to the area model (tests/helpers/area_model.js
+// areaChat) whose messages before `from` the chain starts on
+export async function chain191(label, from, to, rewrite = (t) => t, { base } = {}) {
     const run = run191(label);
-    const chat = run.chat.slice(0, from).map((m) => structuredClone(m));
+    const chat = (base || run.chat).slice(0, from).map((m) => structuredClone(m));
     for (let i = from; i <= to; i++) {
         const m = structuredClone(run.chat[i]);
         const r = m.extra?.avereth;

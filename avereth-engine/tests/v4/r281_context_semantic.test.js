@@ -26,6 +26,7 @@ import { resolveCommands } from '../../src/v4/commands.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { guardContext, buildCatalog } from '../../src/v4/catalog.js';
 import { loadRun } from '../../tools/replay/replay.mjs';
+import { areaChat } from '../helpers/area_model.js';
 
 const CS = await import('../../src/context_sources.js').catch(() => ({})); // absent on 502b4c76
 const content = await loadProductContent();
@@ -40,7 +41,10 @@ const AB = { 'v2 2400': V2, 'v2 1400': { contextBudget: 1400 }, 'alt 1400': { co
 const optsOf = (st) => ({ contextPlan: st.contextPlan, budget: st.contextPlan === false ? st.budget : st.contextBudget, rulesBudget: st.rulesBudget });
 
 /** A recorded corpus turn, as the host builds it (its outcome, corrections and settings). */
-const turn = (label, u) => (st) => turnBlock(chatOf(label), u, content, st);
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (a population on the hunting site, hunts by place);
+// the turn is built on the recording carried over to the area model (tests/helpers/area_model.js), so a contract's count
+// is its area's, as the engine counts it now
+const turn = (label, u) => (st) => turnBlock(areaChat(chatOf(label), (c) => foldChat(c), u), u, content, st);
 /** Arch-Paket 2: the player turn u run again on this build with its recorded commands, then its narrator block. */
 const replayed = (label, u) => (st) => {
     const chat = structuredClone(chatOf(label)).slice(0, u + 1);

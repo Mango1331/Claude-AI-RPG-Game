@@ -40,6 +40,8 @@ const allEvents = (g) => g.chat.flatMap((m) => rec(m)?.events || []);
 const PAY = { type: 'offer.accept', offer: GATE_OFFER, lines: ['l1'], qty: null, quote: 'i pay 10 gold' };
 const ENTER = { type: 'go', to: { new: 'into the dungeon' }, quote: 'walk into the dungeon' };
 const into = (name = 'First Gallery of Glimmerdeep') => ({ 1: { arrived: true, at: { new: { name, kind: 'interior', parent: GROTTO } }, with: null } });
+// ADAPTED MOCK (Arch-P3): the reply's way into the first part is the new place he is at (place.reported alaric_here), no arrive
+const intoHere = (name = 'First Gallery of Glimmerdeep') => ({ seq: 1, type: 'place.reported', place: { new: { name, kind: 'interior', parent: GROTTO } }, how: 'told', by: null, alaric_here: true });
 
 // ------------------------------------------------------------------------------------------------ A. the gate (§1-3)
 
@@ -102,7 +104,7 @@ test('8.1 gate 3: "pay the fee" pays only (he stays at the gate); "enter" afterw
     await say(g, '*i walk into the gate*', ENTER);
     assert.match(linesOf(g), /GOES — /);
     assert.doesNotMatch(linesOf(g), /ENTRY FEE/);
-    await g.reply('He walks in.', { expected: into(), deltas: [] });
+    await g.reply('He walks in.', { expected: {}, deltas: [intoHere()] }); // ADAPTED MOCK (Arch-P3)
     assert.notEqual(g.state().scene.at, GROTTO);
     assert.equal(coin(g), before - 10, 'one fee');
     assert.equal(allEvents(g).filter((e) => e.t === 'coin.changed' && e.d.delta === -10).length, 1);
@@ -164,7 +166,7 @@ test('8.1 gate 6 (§3): a Guild contract for work in this Dungeon (its q.dungeon
     await say(g, '*i walk into the gate*', ENTER);
     assert.ok(lastUser(g).events.some((e) => e.t === 'offer.closed' && e.d.id === GATE_OFFER && e.d.status === 'expired'));
     assert.match(linesOf(g), /GOES — /);
-    await g.reply('He walks in.', { expected: into(), deltas: [] });
+    await g.reply('He walks in.', { expected: {}, deltas: [intoHere()] }); // ADAPTED MOCK (Arch-P3)
     assert.equal(coin(g), before);
     assert.notEqual(g.state().scene.at, GROTTO);
 });

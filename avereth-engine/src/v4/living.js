@@ -1344,12 +1344,12 @@ export function catalogLines(s, { extractor = false } = {}) {
         const slot = thresholdSlot(s);
         if (!slot) return [];
         if (slot.entities.length) return ['Previously seen across this threshold: '+encounterRoster(s,slot)+'. Reuse these identities.'];
-        return ['If individually visible across the threshold: creature.new ref "'+slot.ref+'", anchor "'+slot.anchor+'", count '+slot.count+', present:true, population "independent", life_stage "adult" unless juvenile, across: one verbatim clause showing them, desc: one short contiguous quote per individual, band: observed distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
+        return ['If individually visible across the threshold: creature.new ref "'+slot.ref+'", anchor "'+slot.anchor+'", count '+slot.count+', present:true, life_stage "adult" unless juvenile, across: one verbatim clause showing them, desc: one short contiguous quote per individual, band: observed distance. This reserved ref is never an independent remote group. Sounds alone are clues.'];
     }
     const mine = Math.max(1, floorAt(s, s.scene.at));
     const L = [floorText(s, x, mine)];
     if (extractor) {
-        L.push('If an authorized advance reaches a new chamber, use {new:{name,kind:"interior",parent:"'+root+'"}} in arrive.at. The departure room ID means the party stayed there. A glimpse alone is no arrival.');
+        L.push('If he goes on into a new chamber the engine named no ID for, report place.reported {new:{name,kind:"interior",parent:"'+root+'"}} with alaric_here true. A glimpse alone is no arrival.');
     } else {
         L.push('Entering the first chamber from the threshold or walking onward on this level is go with to:{new:"on"}. Descending to a LOWER level requires the actual stairs.');
     }

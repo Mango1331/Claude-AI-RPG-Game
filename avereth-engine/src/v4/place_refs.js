@@ -5,6 +5,7 @@ import { dungeonOf, trueDungeonOf, roomByName } from './dungeon.js';
 import { knownByName } from './known.js';
 import { entranceOf } from './living.js';
 import { resolvePlaceRef } from './place_book.js';
+import { isArea } from './population.js';
 
 /**
  * .286 (OPT G1; CM-s285 T147, C2-s286 T151, T55): a piece of open country the report hangs in a place of a settlement (the mud
@@ -16,6 +17,9 @@ export function localKind(s, kind, parent, c = false) {
     if (!c || kind !== 'wilderness' || !parent || !s.places?.[parent]) return kind;
     // Arch-Paket 2 (§13.3.4): open country hung in a settlement's surroundings (its Umland or a place of it) is a place there
     if (lineage(s, parent).some((id) => s.places[id]?.umland_of)) return 'site';
+    // Arch-Paket 3 (§13.4.5): open country named in a hunting area (an area that holds populations) or in a place of it is
+    // a part of that area, a site there, never a landscape of its own beside it: its creatures keep that area as habitat
+    if (lineage(s, parent).some((id) => isArea(s, id) && s.places[id].populations?.length)) return 'site';
     return ['site', 'district', 'interior'].includes(s.places[parent].kind) && settlementOf(s, parent) ? 'site' : kind;
 }
 
@@ -23,9 +27,9 @@ export function localKind(s, kind, parent, c = false) {
  * Arch-Paket 2 (§13.3.1, flat world): where a new place of the planner path hangs. The scaffold is realm, area (an Umland,
  * a named landscape) and settlement; a persistent place (a local, a landmark, a quest site, a Dungeon) has exactly one
  * settlement or one area as its parent, never another place; an area or a settlement lies in its realm. A local reported
- * as an inside (the bookshop, an interior hung in the town) is such a place. A place that carries a population (a Guild
- * hunting ground) counts as an area here until Paket 3 makes it one. A site out on the road, beyond any area, stays in
- * the realm as before (open travel, Paket 3). Rooms of a Dungeon are not decided here.
+ * as an inside (the bookshop, an interior hung in the town) is such a place. Arch-Paket 3 (§13.4.5): a Guild hunting
+ * ground is an area itself (a named landscape) or lies in one; no place carries a population of its own. A site out on
+ * the road, beyond any area, stays in the realm as before. Rooms of a Dungeon are not decided here.
  */
 const FLAT_PARENTS = {
     region: ['realm'],
@@ -36,21 +40,18 @@ const FLAT_PARENTS = {
     interior: ['settlement', 'region', 'wilderness'],
 };
 export function placeParent(s, kind, id, c = false, flatWorld = c) {
-    // A named part of an established habitat keeps that population's ancestry.
-    if (c && kind === 'wilderness' && s.places[id]?.kind === 'site'
-        && lineage(s, id).some(p => s.places[p].population)) return id;
     const flat = c && flatWorld && FLAT_PARENTS[kind];
     const allowed = flat || [...(PLACE_PARENTS[kind] || []), ...(c && kind === 'interior' ? ['wilderness'] : []), ...(c && kind === 'site' ? ['realm'] : [])];
-    for (let i = 0; i < 8 && id && !allowed.includes(s.places[id]?.kind) && !(flat && ['site', 'interior'].includes(kind) && s.places[id]?.population); i++) id = s.places[id]?.parent;
+    for (let i = 0; i < 8 && id && !allowed.includes(s.places[id]?.kind); i++) id = s.places[id]?.parent;
     return id;
 }
 
 /**
- * The scaffold as an inside reads it: a realm, an area, a settlement or a quarter of it, or a hunting ground with its
- * population (an area until Paket 3); an inside hung there is a local, not a room.
+ * The scaffold as an inside reads it: a realm, an area (an Umland, a named landscape, a hunting ground), a settlement or
+ * a quarter of it; an inside hung there is a local, not a room.
  */
 const SCAFFOLD = new Set(['realm', 'region', 'wilderness', 'settlement', 'district']);
-const scaffold = (s, id) => SCAFFOLD.has(s.places[id]?.kind) || !!s.places[id]?.population;
+const scaffold = (s, id) => SCAFFOLD.has(s.places[id]?.kind);
 /**
  * Arch-Paket 2 (§13.3.3): outside a Dungeon the world keeps no rooms. The place a narrated inside belongs to (the back
  * room, the cellar, his room at the inn, a chamber of a cave): the first place of the chain that is no room, or the local

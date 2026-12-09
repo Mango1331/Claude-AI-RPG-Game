@@ -7,6 +7,7 @@ import { buildContext, npcCues } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
 import { setFactEvents } from '../../src/knowledge.js';
 import { estimateTokens } from '../../src/util.js';
+import { withAreas } from '../helpers/area_model.js';
 
 export const WAT = 'npc.wat', BRENNA = 'npc.npcglassmere_clerk';
 export const MANNER = 'always straightens his cuffs before answering and then folds his arms';
@@ -14,7 +15,9 @@ export const INTEREST = 'knows the local marsh birds and collects their feathers
 export const VOICE = 'boastful pride in being right, settling matters with a spit';
 export const content = E.content;
 export const u1 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user01_e2b172.json.gz', import.meta.url)))).chat;
-export const original = (label, i) => E.host.foldChat(run191(label).chat.slice(0, i + 1), i + 1).state;
+// ADAPTED MOCK (Arch-P3): the recorded states hold the old hunting model; carried over to the area model (the hunts of the
+// w191 board on their areas) as the board would have booked them, so their hunt sections render as they do today
+export const original = (label, i) => withAreas(E.host.foldChat(run191(label).chat.slice(0, i + 1), i + 1).state);
 export function fact(s, id, p, o, extra = {}) {
     for (const e of setFactEvents(s, { s: id, p, o, ...extra })) applyEvent(s, e);
 }
@@ -107,7 +110,7 @@ export function scenarios() {
     add('system', wat(), '#system', { systemQuery: true });
     // Real historical combat; no fabricated combatant shape.
     const chat = run191('w191').chat;
-    for (let i = 10; i < chat.length; i++) { const s = E.host.foldChat(chat.slice(0, i + 1), i + 1).state; if (s?.encounter) { add('combat', s, 'attack'); break; } }
+    for (let i = 10; i < chat.length; i++) { const s = E.host.foldChat(chat.slice(0, i + 1), i + 1).state; if (s?.encounter) { add('combat', withAreas(s), 'attack'); break; } } // ADAPTED MOCK (Arch-P3): see original
     add('tight_budget', wat(), 'Wat and Hedwin birds', { budget: 600 });
     return all;
 }

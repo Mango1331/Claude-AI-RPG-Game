@@ -2,6 +2,7 @@ import { skillDetails } from './commands.js';
 import { skillOfferLines } from './v4/skill_growth.js';
 import { partyView } from './party.js';
 import { questVisible } from './content.js';
+import { populationsAround, populationOf } from './v4/population.js';
 import { className } from './v4/class_growth.js';
 // Player HUD (Runtime V3, docs/RUNTIME_V3.md): the Character and World panels the player sees under each reply,
 // rendered from the canonical state and nothing else. It replaces the tracker blocks the narrator used to write
@@ -148,10 +149,11 @@ export function worldRows(state, content) {
     const local = lineage(state, state.scene.at).map(id => state.places[id]);
     const area = local.find(place => place.encounter_levels);
     if (area) rows.push(['Known danger', `${area.name}: L${area.encounter_levels.join('–')}`]);
-    for (const p of local.filter(place => place.population)) {
-        const seen = state.scene.present.filter(id => state.entities[id]?.population_at === p.id && statusOf(state, id) !== 'dead');
-        const contract = Object.values(state.quests).some(q => questVisible(state,q) && q.hunt?.at === p.id);
-        if (seen.length || contract) rows.push(['Known population', `${p.population.species}${contract ? ' · L'+p.population.levels.join('–') : ''}${seen.length ? ' · visible '+seen.length : ''}`]);
+    // Arch-Paket 3 (§13.4.5): the populations of the area he is in
+    for (const p of populationsAround(state, state.scene.at)) {
+        const seen = state.scene.present.filter(id => populationOf(state, state.entities[id])?.key === p.key && statusOf(state, id) !== 'dead');
+        const contract = Object.values(state.quests).some(q => questVisible(state,q) && q.hunt?.area === p.area && q.hunt.species === p.species);
+        if (seen.length || contract) rows.push(['Known population', `${p.species}${contract ? ' · L'+p.levels.join('–') : ''}${seen.length ? ' · visible '+seen.length : ''}`]);
     }
     const weather = truth(state, state.scene.location, 'weather')[0];
     if (weather) rows.push(['Weather', weather.o]);

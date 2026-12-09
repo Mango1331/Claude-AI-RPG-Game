@@ -18,10 +18,14 @@ import { payCard } from './pay_card.js';
 import { fold } from '../../src/state.js';
 import { paidLodging } from '../../src/v4/trade.js';
 import { pauseSafety } from '../../src/v4/pulse.js';
+import { withAreas } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/or282_originals.json.gz', import.meta.url)))).records;
 const at = (key) => structuredClone(R[key].state);
+// ADAPTED MOCK (Arch-P3): the C03 states hold the wolf hunt of the old model (a population on its site, the hunt by
+// place); carried over to the area model (tests/helpers/area_model.js), the engine counts its kills as it does now
+const atArea = (key) => withAreas(at(key));
 const coin = (s) => s.entities.pc.sheet.gold;
 const player = (s, msg, text, commands) => playerTurnV4(s, content, text, { msg, commands, c: true, skipPulse: true });
 const lines = (t) => (t.outcome.actions || []).join('\n');
@@ -64,11 +68,11 @@ test('C01: the package he ordered is bought once at its total and is the bed he 
 test('C03: a turn-in on arrival names the shares the engine pays; the next turn knows the share is settled; a further payment is still his to make', () => {
     // M269: back to the hall and turn the contract in there; M270: arrival, the Guild pays 70 cp, Corren's 35 cp at once;
     // M271: "I slide half the stack … across to Corren" (the original planner's free pay card)
-    const t269 = player(at('c269'), 269, R.c269.mes, R.c269.commands);
+    const t269 = player(atArea('c269'), 269, R.c269.mes, R.c269.commands);
     assert.match(lines(t269), /on actual arrival the Guild pays 70 gold\. From it the engine pays the shares at once on his arrival: Corren 35 gold; Alaric keeps 35 gold/, 'until 6699fb75: only the gross payout');
-    const w = applyWorld(at('c270'), content, R.c270.raw, { msg: 270, prose: R.c270.mes });
+    const w = applyWorld(atArea('c270'), content, R.c270.raw, { msg: 270, prose: R.c270.mes });
     assert.deepEqual(w.system.filter((x) => x.startsWith('TURNED IN')), ['TURNED IN — Thin the Downs Wolves: the Guild paid 70 gold. Paid now: Corren 35 gold. Alaric retains 35 gold from the payout; wallet 109 gold. No outstanding shares.']);
-    const s271 = at('c271');
+    const s271 = atArea('c271');
     assert.match(catalogOf(s271), /Already settled: npc\.corren's share of Thin the Downs Wolves \(35 gold\) was paid by the engine at its turn-in; nothing of it is due\./);
     const t271 = player(s271, 271, R.c271.mes, R.c271.commands);
     assert.match(lines(t271), /NOT PAID — payment card .* Corren's share of "Thin the Downs Wolves" \(35 gold\) was already paid by the engine at its turn-in; this card would be an additional payment\./);
@@ -79,10 +83,10 @@ test('C03: a turn-in on arrival names the shares the engine pays; the next turn 
 });
 
 test('C03 protection: the direct turn-in keeps its line; an absent member\'s share stays outstanding and is no settled share', () => {
-    const desk = at('c269'); desk.scene.at = 'loc.glassmere.guild_hall';
+    const desk = atArea('c269'); desk.scene.at = 'loc.glassmere.guild_hall';
     const direct = player(desk, 269, 'I turn in the wolf contract.', [{ seq: 1, type: 'quest.turn_in', quest: 'quest.thin_the_downs_wolves', quote: 'I turn in the wolf contract.' }]);
     assert.match(lines(direct), /pays 70 gold\. Paid now: Corren 35 gold\. Alaric retains 35 gold from the payout; wallet 109 gold\. No outstanding shares\./);
-    const alone = at('c270'); alone.scene.present = alone.scene.present.filter((x) => x !== 'npc.corren');
+    const alone = atArea('c270'); alone.scene.present = alone.scene.present.filter((x) => x !== 'npc.corren');
     const raw = structuredClone(R.c270.raw); for (const d of raw.deltas) if (d.type === 'arrive') d.with = [];
     const w = applyWorld(alone, content, raw, { msg: 270, prose: R.c270.mes });
     assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. .* Outstanding: Corren 35 gold/);

@@ -164,8 +164,8 @@ export function catalogPlaces(state, extra = [], { hidden = false } = {}) {
 }
 
 // .281 Etappe 9 Teil B (F5b, Fachplan F §3.3.5): the groups of the ranked tier of PLACES, in the order a free place goes
-// to them (a visited place goes first by its last visit, whatever its group; never visited siblings and children last)
-const KIN = 9;
+// to them (a visited place goes first by its last visit, whatever its group). Arch-Paket 3 (§13.3.4, §13.8): the flat
+// world lists no siblings or children of the place he is at; they are found by their names (the place book)
 /**
  * The place ids worth naming from here (catalogPlaces) and, for the tiered directory, which of them are protected and
  * which group of the ranked tier the others are in. mentions (tiered only): the known places his message or the last
@@ -206,10 +206,14 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null } 
     if (outside && state.places[outside] && !ids.includes(outside)) { ids.push(outside); tier.set(outside, 'p'); }
     const here = state.places[at];
     add(here?.parent);
+    // the untiered list (a campaign without the place book's contract) names every place a model may refer to: there the
+    // places beside and below him stay; the tiered directory (Arch-Paket 3, §13.3.4) finds them by their names instead
+    if (!mentions) {
+        for (const c of childrenOf(state, at)) add(c);
+        if (here?.parent) for (const c of childrenOf(state, here.parent)) add(c);
+    }
     // .281 Etappe 9 (§3.3.5): the Dungeon of the room he is in is protected in the tiered directory
     if (mentions) add(mine);
-    for (const c of childrenOf(state, at)) add(c, false, KIN);
-    if (here?.parent) for (const c of childrenOf(state, here.parent)) add(c, false, KIN);
     const town = settlementOf(state, at);
     add(town);
     add(town && hallOfSettlement(state, town));
@@ -356,7 +360,8 @@ function questInfo(state, content, q, { c = false } = {}) {
     if (q.kind === 'guild_contract') {
         const progress = (q.progress || []).slice(-3).map((p) => `${p.objective}: ${p.status}`).join('; ');
         return ['Guild contract', q.status, q.rank, q.payout_gold !== null && q.payout_gold !== undefined ? `${q.payout_gold} gold` : null,
-            q.hunt && state.places[q.hunt.at]?.population ? `target population: ${state.places[q.hunt.at].population.species} at ${q.hunt.at} (${state.places[q.hunt.at].name}), body-plan ${state.places[q.hunt.at].population.anchor}, levels ${state.places[q.hunt.at].population.levels.join('-')}; kills elsewhere are not this contract` : null,
+            // Arch-Paket 3 (§13.4.5): the contract's population is of its area
+            q.hunt?.area && state.places[q.hunt.area] ? `target population: ${q.hunt.species} of ${q.hunt.area} (${state.places[q.hunt.area].name})${q.hunt.at && q.hunt.at !== q.hunt.area ? `, hunting ground ${q.hunt.at}` : ''}, body-plan ${q.hunt.anchor}, levels ${(q.hunt.levels || []).join('-')}${q.hunt.age === 'young' ? ', the young' : ''}; kills elsewhere are not this contract` : null,
             c && goalText(state, content, q, { danger: true }) ? `goal${goalText(state, content, q, { danger: true }).replace(/^ — | \(/, ': ').replace(/\)$/, '')}` : null,
             q.count_rule ? `fixed count rule: ${q.count_rule}; no narrative second condition or substitute; turn in explicitly at the Guild` : null,
             q.desired_end_state ? `desired outcome: ${q.desired_end_state}` : null,
@@ -624,24 +629,6 @@ function passiveCatalog(state, content) {
     };
 }
 
-/**
- * .281 Etappe 9 Teil B (F5b, Fachplan F §3.3.5): PLACE ANCESTRY of the tiered extractor catalog. Protected: the chain of
- * the place he is at and of this turn's destinations (only places he knows); ranked up to the cap: the places PLACES
- * shows that have a population, area levels or a hunt of an active contract (the levels and habitats a reply copies).
- */
-function ancestryIds(state, c, extra) {
-    const known = (id) => id === c.here.id || extra.includes(id) || state.places[id]?.kind === 'realm' || knownPlace(state, id);
-    // .282 K11 (E9-05): the places of his active contracts (a hunt's site, a delivery's target) keep their chain before
-    // the ranked history: population, geography and area levels of a pursued goal are not capped away
-    const pursued = [...new Set(Object.values(state.quests || {}).filter((q) => q.status === 'active').flatMap((q) => [q.hunt?.at, ...(q.objectives || []).map((o) => o.where)])
-        .filter((id) => typeof id === 'string' && state.places[id] && knownPlace(state, id)))];
-    const kept = [...new Set([c.here.id, ...lineage(state, c.here.id), ...[...extra, ...pursued].flatMap((id) => [id, ...lineage(state, id)])])].filter((id) => state.places[id] && known(id));
-    const hunts = new Set(contracts(state).filter((q) => q.status === 'active' && q.hunt?.at).map((q) => q.hunt.at));
-    const shown = new Set(c.directory.places.shown);
-    const ranked = c.places.map((p) => p.id).filter((id) => shown.has(id) && !kept.includes(id) && (state.places[id]?.population || state.places[id]?.encounter_levels || hunts.has(id)));
-    return [...kept, ...ranked.slice(0, Math.max(0, c.directory.caps.ancestry - kept.length))];
-}
-
 /** The catalog as text, and the ids the extractor's schema may use. */
 export function extractorCatalog(state, content, opts = {}) {
     // .281 Etappe 9 (F5b): the names the reply read and his message carry come into the protected tiers
@@ -686,7 +673,7 @@ export function extractorCatalog(state, content, opts = {}) {
     const anchorText = things.length ? `\nANCHORS HERE (a contract's thing that may be found here, not found yet): ${things.map((a) => `${a.reserved} = ${a.name}`).join(' · ')}. Only when the reply shows Alaric finding this very thing here: object.new with anchor:<that id>; a thing merely like it is an ordinary thing (anchor:null).` : '';
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     return {
-        text: catalogText(c) + laterText + historyText + anchorText + `\nPLACE ANCESTRY: ${(c.directory ? ancestryIds(state, c, opts.extraPlaces || []) : [c.here, ...c.places].map((x) => x.id)).map(id => state.places[id]).filter(Boolean).map(p => `${p.id} [${p.kind}, parent:${p.parent || 'none'}${p.encounter_levels ? `, area levels ${p.encounter_levels.join('–')}` : ''}${p.population ? `, population:${JSON.stringify(p.id)}, species:${p.population.species}, body-plan:${p.population.anchor}, levels ${p.population.levels.join('-')}` : ''}]`).join(' · ')}` + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
+        text: catalogText(c) + laterText + historyText + anchorText + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],

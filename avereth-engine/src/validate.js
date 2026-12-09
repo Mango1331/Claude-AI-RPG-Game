@@ -1,4 +1,5 @@
 import { validEncounterLevels, validPopulationLevels, questStep } from './v4/domain.js';
+import { isArea, populationsOf } from './v4/population.js';
 import { anchorProblems } from './v4/anchors.js';
 import { termsProblems } from './v4/contract_terms.js';
 import { classDefErrors, classOffer } from './v4/class_growth.js';
@@ -181,12 +182,12 @@ export function validateState(state, content) {
         }
         for (const d of state.decisions || []) if (d.kind === 'payment' && d.state === 'needs_confirmation' && !(Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.seller)) p.push(`payment proposal ${d.id} without payee or amount`);
         for (const place of Object.values(state.places)) if (place.encounter_levels && !validEncounterLevels(content, place.encounter_levels)) p.push(`invalid ${content.outdoorRanks} area levels at ${place.id}`);
-        for (const place of Object.values(state.places)) if (place.population) {
-            const pop = place.population;
-            if (!content.anchors.has(pop.anchor) || typeof pop.species !== 'string' || !pop.species.trim()
+        // Arch-Paket 3 (§13.4.5): populations hang on areas only, and a hunt names one of its area
+        for (const place of Object.values(state.places)) for (const pop of place.populations || []) {
+            if (!isArea(state, place.id) || !content.anchors.has(pop.anchor) || typeof pop.species !== 'string' || !pop.species.trim()
                 || !validPopulationLevels(content, pop.levels)) p.push(`invalid ${content.outdoorRanks} population at ${place.id}`);
         }
-        for (const q of Object.values(state.quests)) if (q.hunt && !state.places[q.hunt.at]?.population) p.push(`quest ${q.id} has no hunting population`);
+        for (const q of Object.values(state.quests)) if (q.hunt && !populationsOf(state, q.hunt.area).some((x) => x.species === q.hunt.species)) p.push(`quest ${q.id} has no hunting population`);
         for (const q of Object.values(state.quests)) if (q.count_rule != null && (q.kind !== 'guild_contract'
             || !['killed', 'killed_or_fled'].includes(q.count_rule) || q.objectives?.length !== 1
             || q.objectives[0].verb !== 'DEFEAT' || !isInt(q.objectives[0].qty) || q.objectives[0].qty < 1)) p.push(`quest ${q.id} has invalid fixed count rule`);

@@ -11,6 +11,7 @@ import { templateFor } from '../content.js';
 import { deriveCharacter } from '../derived.js';
 import { truth, statusOf } from '../knowledge.js';
 import { sceneHandle } from './scene_handles.js';
+import { populationByKey } from './population.js';
 
 export const ENVELOPE_VERSION = 'envelope-1';
 
@@ -165,12 +166,13 @@ function soughtException(state, pulse) {
     for (const x of [...(pulse.sought || []), ...(pulse.hunts || [])]) {
         if (x.hunt && seeking.has(x.population)) continue; // the same population: named once, as what he seeks now
         if (x.population) {
-            const p = state.places?.[x.population];
-            if (!p?.population) continue;
-            const where = p.name || x.population;
+            // Arch-Paket 3 (§13.4.5): a population of an area, by its key (population.js)
+            const pop = populationByKey(state, x.population);
+            if (!pop) continue;
+            const where = state.places[pop.area]?.name || pop.area;
             const text = x.hunt
-                ? `the ${p.population.species} of his hunt in ${where}, while he is in their habitat`
-                : `the ${p.population.species} of ${where} he is seeking${travel ? `, only once he has actually reached ${where} (never on the way there)` : ', where he actually is'}`;
+                ? `the ${pop.species} of his hunt in ${where}, while he is in their habitat`
+                : `the ${pop.species} of ${where} he is seeking${travel ? `, only once he has actually reached ${where} (never on the way there)` : ', where he actually is'}`;
             if (!parts.includes(text)) parts.push(text);
         } else if (x.contract) {
             const q = state.quests?.[x.contract];

@@ -16,13 +16,22 @@ import { hash32 } from '../../src/util.js';
 import { campaign, inject, say } from './patch8_lib.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
+import { withAreas } from '../helpers/area_model.js';
+import { populationOf } from '../../src/v4/population.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run21_habitat_catalog.json', import.meta.url)));
 const site = 'realm.caelreth.the_mill_road_treeline_east_of_barrowford';
 const quest = 'quest.thin_the_mill_road_wolves';
 const copy = structuredClone;
-const world = sample => applyWorld(copy(sample.state), content, contractValue(copy(sample.answer), copy(sample.state), content), { msg: sample.i, prose: sample.prose });
+// ADAPTED MOCK (Arch-P3): the recorded states hold the old hunting model (the treeline site with its own population);
+// carried over to the area model (the treeline a named landscape holding the wolves) as the board would have booked it
+const areaState = (st) => withAreas(copy(st));
+// ADAPTED MOCK (Arch-P3): the board booked the population as "wolf" and the story named "gray wolf"; the area model counts
+// a creature of a population by its species (domain.js sameSpecies), so the story's wolves are named by the population's
+// species here (the recorded file is unchanged; the first test also plays the answer as recorded)
+const asPopulation = (answer) => ({ ...answer, deltas: answer.deltas.map((d) => (d.type === 'creature.new' && d.species === 'gray wolf' ? { ...d, species: 'wolf' } : d)) });
+const world = sample => applyWorld(areaState(sample.state), content, contractValue(asPopulation(copy(sample.answer)), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
 const on = (s, events = []) => e => { events.push(copy(e)); applyEvent(s, e); };
 
 for (const sample of f.world) test(`Run21 i${sample.i}: original gray wolves inherit the outdoor habitat despite rooms:true`, () => {
@@ -33,21 +42,30 @@ for (const sample of f.world) test(`Run21 i${sample.i}: original gray wolves inh
     for (const id of ids) {
         const e = r.state.entities[id];
         assert.ok(e.profile.level >= 4 && e.profile.level <= 7, `${id}: level ${e.profile.level}`);
-        assert.equal(e.population_at, site);
+        assert.equal(e.habitat, site); // ADAPTED (Arch-P3, area model): its habitat, the area
+    }
+    // ADAPTED (Arch-P3, area model): as recorded ("gray wolf" beside the area's "wolf") they are met in the area, of no population
+    const asTold = applyWorld(areaState(sample.state), content, contractValue(copy(sample.answer), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
+    for (const id of asTold.events.filter(e => e.t === 'entity.created' && e.d.entity.kind === 'creature').map(e => e.d.entity.id)) {
+        assert.equal(asTold.state.entities[id].habitat, site);
+        assert.equal(populationOf(asTold.state, asTold.state.entities[id]), null);
     }
 });
 
 test('Run21 habitat kills count once through movement, replay and reload; fixed profiles stay fixed', () => {
     const sample = f.world[1], r = world(sample), s = r.state, events = [...r.events];
     const id = 'mon.monfeeding_gray_wolf', profile = copy(s.entities[id].profile), emit = on(s, events);
-    assert.equal(s.entities[id].population_at, site);
+    assert.equal(s.entities[id].habitat, site); // ADAPTED (Arch-P3, area model): its habitat, the area
     emit({ t: 'entity.updated', d: { id, set: { at: 'loc.barrowford', left: { at: 'loc.barrowford', turn: s.turn } } } });
     s.entities.pc.sheet.level = 14;
     materialise(s, content, Dice.from(s), emit, id);
     assert.deepEqual(s.entities[id].profile, profile);
-    setFactEvents(s, { s: id, p: 'status', o: 'dead', source: { kind: 'engine' } }).forEach(emit);
+    // ADAPTED (Arch-P3): only an end of the engine's combat is credited; booked as the engine books it (its status, the
+    // log's order mark, and its fact with the encounter)
+    emit({ t: 'entity.status', d: { id, status: 'dead' } });
+    setFactEvents(s, { s: id, p: 'status', o: 'dead', source: { kind: 'engine', encounter: 'enc.test' } }).forEach(emit);
     assert.equal(defeatTally(s, content, s.quests[quest])[0].killed, 1);
-    const replay = copy(sample.state);
+    const replay = areaState(sample.state); // ADAPTED (Arch-P3, area model): the same carried-over start
     for (const e of JSON.parse(JSON.stringify(events))) applyEvent(replay, e);
     assert.equal(defeatTally(replay, content, replay.quests[quest])[0].killed, 1);
     assert.deepEqual(replay.entities[id], s.entities[id]);
@@ -57,8 +75,9 @@ test('Run21 habitat guard preserves true Dungeons, foreign species, explicit wea
     const base = world(f.world[1]).state;
     for (const variant of ['true dungeon', 'foreign species', 'elsewhere', 'explicit weak', 'already fixed']) {
         // B1 (.130): a campaign without the F flags is no variant of its own any more (refused by its start build)
+        // ADAPTED (Arch-P3, area model): the probe is of the population's species (asPopulation)
         const s = copy(base), id = 'mon.guard_probe';
-        const e = { id, kind: 'creature', species: 'gray wolf', anchor: 'wolf', met_at: site, status: 'alive' };
+        const e = { id, kind: 'creature', species: 'wolf', anchor: 'wolf', met_at: site, status: 'alive' };
         if (variant === 'true dungeon') s.places[site].dungeon = { real: true, rank: { min: 'F', max: 'F' }, levels: {}, hidden: [], heard: [] };
         if (variant === 'foreign species') { e.species = 'rat'; e.anchor = 'rat'; }
         if (variant === 'elsewhere') e.met_at = 'loc.barrowford';
@@ -67,7 +86,10 @@ test('Run21 habitat guard preserves true Dungeons, foreign species, explicit wea
         s.entities[id] = e;
         const before = copy(e.profile);
         materialise(s, content, Dice.from(s), on(s), id);
-        assert.equal(e.population_at, undefined, variant);
+        // ADAPTED (Arch-P3, area model): membership is the habitat's population of its species (population.js
+        // populationOf), never of a true Dungeon or of another place; an explicit level and a fixed profile still win
+        if (variant === 'explicit weak') assert.equal(e.profile.level, 1, variant);
+        else if (variant !== 'already fixed') assert.equal(populationOf(s, e), null, variant);
         if (before) assert.deepEqual(e.profile, before);
     }
 });

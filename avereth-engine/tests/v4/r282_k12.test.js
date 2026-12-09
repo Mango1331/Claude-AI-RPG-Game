@@ -20,13 +20,16 @@ import { clone } from '../../src/util.js';
 const content = await loadProductContent();
 const REALM = 'realm.valedorn_crown';
 const WOOD = 'loc.r282_wood', GLADE = 'loc.r282_wood.glade';
+// ADAPTED (Arch-P3, area model): the population hangs on its area (populations) and is named by its key (area#species);
+// a creature is of it by its habitat and species
+const BOARS = `${WOOD}#wild boar`;
 function wood(s) {
-    s.places[WOOD] = { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } };
+    s.places[WOOD] = { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], populations: [{ species: 'wild boar', anchor: 'boar', levels: [4, 7] }] };
     s.places[GLADE] = { id: GLADE, name: 'Oak glade', kind: 'site', parent: WOOD, realm: REALM, tags: [] };
     s.scene.at = GLADE;
     return s;
 }
-const boar = (id, status, threat = false) => ({ id, kind: 'creature', name: null, species: 'wild boar', descriptors: ['wild boar'], status, threat, population_at: WOOD, created: { turn: 1, minute: 0 } });
+const boar = (id, status, threat = false) => ({ id, kind: 'creature', name: null, species: 'wild boar', descriptors: ['wild boar'], status, threat, habitat: WOOD, life_stage: 'adult', created: { turn: 1, minute: 0 } });
 /** The population labels an open window of this kind offers, over every roll. */
 function populationLabels(s, kind) {
     const out = new Set();
@@ -72,10 +75,10 @@ test('E10-05: an ordinary arrival (Market Square, a carter there) and an unchang
 
 test('E10-06: the motif line steps back for the hint actually chosen, not for a diagnostic anchor beside another hint', async () => {
     const s = wood(clone((await campaign(content)).state()));
-    s.pulse = { v: 1, misses: 0, recent: [{ turn: s.turn - 2, frame: 'wild', kind: 'trace', motif: 'wild boar', motif_ref: `population:${WOOD}` }] };
-    const w = { open: true, kind: 'trace', frame: 'wild', exposure: 'scene', anchor: { type: 'population', ref: WOOD } };
+    s.pulse = { v: 1, misses: 0, recent: [{ turn: s.turn - 2, frame: 'wild', kind: 'trace', motif: 'wild boar', motif_ref: `population:${BOARS}` }] };
+    const w = { open: true, kind: 'trace', frame: 'wild', exposure: 'scene', anchor: { type: 'population', ref: BOARS } };
     assert.equal(motifLine(s, w), null, 'the window\'s own evidence: the same matter');
-    assert.equal(motifLine(s, w, { type: 'anchor', id: WOOD }), null, 'its hint is that evidence');
+    assert.equal(motifLine(s, w, { type: 'anchor', id: BOARS }), null, 'its hint is that evidence');
     assert.match(motifLine(s, w, { type: 'thread', id: 'thread.t7.1' }) || '', /wild boar/, 'until .282: null although the hint chosen is another matter');
 });
 

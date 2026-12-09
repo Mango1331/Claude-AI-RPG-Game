@@ -53,7 +53,8 @@ test('User10 publishes the first four immediately; the next day rotates unaccept
     // refused with the repair instruction, the four valid listings meet the board's minimum, no second quarry place exists.
     assert.equal(gen.listings.length,4);
     assert.deepEqual(gen.refused.map(r=>r.title),['Quarry Track Wolves']);
-    assert.match(gen.refused[0].why,/^habitat conflicts with an established population; at old quarry track east of Ashbridge/);
+    // ADAPTED (Arch-P3, area model): the repair names the area that holds the population ("in <area>"), not a site ("at")
+    assert.match(gen.refused[0].why,/^habitat conflicts with an established population; in old quarry track east of Ashbridge/);
     const renewed=playerTurnV4(next,content,'I read the board',{c:true,commands:read,board:gen}).state;
     assert.deepEqual(renewed.quests[take.quest],next.quests[take.quest]);
     assert.equal(Object.values(renewed.quests).filter(q=>q.status==='listed').length,4);

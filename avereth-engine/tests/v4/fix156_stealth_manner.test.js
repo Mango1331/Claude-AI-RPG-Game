@@ -10,7 +10,8 @@ import { buildCatalog } from '../../src/v4/catalog.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { prepareGenerationAsync, processReplyAny, runExtraction, onEditedV4 } from '../../src/v4/runtime.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user01_stealth.json.gz', import.meta.url))));

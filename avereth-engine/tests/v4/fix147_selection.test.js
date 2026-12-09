@@ -6,7 +6,8 @@ import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { acceptanceWhy } from '../../src/v4/trade.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch22_fix147.json.gz', import.meta.url))));

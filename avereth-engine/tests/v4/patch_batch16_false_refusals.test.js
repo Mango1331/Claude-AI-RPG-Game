@@ -6,7 +6,8 @@ import { applyWorldLegacy as applyWorld } from './finance_legacy.js'; // Build .
 import { offerAdvice } from '../../src/v4/trade.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const original = JSON.parse(fs.readFileSync(new URL('./fixtures/batch16_false_refusals.json', import.meta.url)));

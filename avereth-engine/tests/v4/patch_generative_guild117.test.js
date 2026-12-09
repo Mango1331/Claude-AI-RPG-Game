@@ -7,14 +7,16 @@ import { applyWorld } from '../../src/v4/world.js';
 import { resolveCommands } from '../../src/v4/commands.js';
 import { hallOf, hallOfSettlement, guildDestination, boardKey } from '../../src/v4/domain.js';
 import { boardNeed, bookBoard } from '../../src/v4/guild.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, withAreas, areaEvents } from '../helpers/area_model.js';
 import { parseExtraction } from '../../src/v4/extract.js';
 const content = await loadProductContent();
 const original = JSON.parse(fs.readFileSync(new URL('./fixtures/batch13_branch117.json', import.meta.url)));
 const hallRef = original.answer.expected['1'].at;
 const evidence = 'a front desk where a broad-shouldered clerk with spectacles pushed up into grey hair was sorting slips into a ledger';
 const branch = (place = hallRef, quote = evidence, seq = 7) => ({seq, type:'guild.branch', place, evidence:quote});
-const base = () => fold(original.events);
+// ADAPTED MOCK (Arch-P3): the recording predates the area model; its hunting state is carried over (tests/helpers/area_model.js)
+const base = () => withAreas(fold(original.events));
 function plan(s, commands = original.commands, text = original.input) {
     const events = [], emit = e => {events.push(e); applyEvent(s, e);};
     const ctx = resolveCommands(s, content, structuredClone(commands), emit, {c:true, text});
@@ -129,7 +131,7 @@ test('117 return to an established branch reuses the same id and cannot repay a 
 test('117 original input through Planner, guard, World extraction, saved record and swipe books once',async()=>{
     const {prepareGenerationAsync,processReplyAny,runExtraction}=await import('../../src/v4/runtime.js');
     const {foldChat,rec}=await import('../../src/host.js');
-    const chat=[{mes:'Earlier recorded campaign',is_user:false,extra:{avereth:{v:3,events:original.events}}},
+    const chat=[{mes:'Earlier recorded campaign',is_user:false,extra:{avereth:{v:3,events:[...original.events,...areaEvents(fold(structuredClone(original.events)))]}}}, // ADAPTED MOCK (Arch-P3)
         {mes:original.input,is_user:true,is_system:false,extra:{}}];
     const calls=[];const llm=async req=>{calls.push(req.purpose);if(req.purpose==='plan')return JSON.stringify({commands:original.commands});throw Error(req.purpose);};
     const prepared=await prepareGenerationAsync(chat,content,{llm,settings:{planner:true}});

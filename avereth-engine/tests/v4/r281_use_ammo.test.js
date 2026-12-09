@@ -122,7 +122,7 @@ test('TAKE_USE_BINDUNG (B1, B15, S2, B13): the USE of what his own TAKE got him 
 test('TAKE_USE_BINDUNG (B13, delta-1.20): an object exists at least once, in whole units, in the contract and in the applier', async () => {
     const spec = content.deltaVocab.deltas.find((d) => d.type === 'object.new').fields.qty;
     assert.equal(spec.min, 1);
-    assert.ok(['delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1'].includes(content.deltaVocab.version), 'delta-1.20; delta-1.21 (.282 K5: person.new distinct_from a list) and delta-1.23-exp-arch1 (Paket 1C: whole gold) keep qty >= 1');
+    assert.ok(['delta-1.20', 'delta-1.21', 'delta-1.22', 'delta-1.23-exp-arch1', 'delta-1.24-exp-arch3'].includes(content.deltaVocab.version), 'delta-1.20; delta-1.21 (.282 K5: person.new distinct_from a list) and delta-1.23-exp-arch1 (Paket 1C: whole gold) keep qty >= 1');
     assert.match(content.deltaVocab.note, /delta-1\.20 \(Build \.281/);
     // until .280: the applier booked a thing of 0 units (in no inventory, "used up" again later)
     const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });

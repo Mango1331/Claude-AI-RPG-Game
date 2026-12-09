@@ -144,7 +144,9 @@ function measure(x) {
 // .199's empty presence section sometimes left one leading newline on the next block.
 const normalizedHash = new Map();
 const digest = s => createHash('sha256').update(s).digest('hex');
-const withoutPresence = blocks => blocks.filter(b => !/^(CURRENT INTERLOCUTORS|ARRIVING AT|HERE NOW|KNOWN PEOPLE|ACTIVE SCENE)/.test(b.first))
+// ADAPTED (Arch-P3, area model): the world_area block (AREA LEVELS, OUTDOOR DANGER) of a scene in a carried-over hunting
+// ground is left out too (SOCIAL)
+const withoutPresence = blocks => blocks.filter(b => !/^(CURRENT INTERLOCUTORS|ARRIVING AT|HERE NOW|KNOWN PEOPLE|ACTIVE SCENE|AREA LEVELS|OUTDOOR DANGER)/.test(b.first))
     .map(b => normalizedHash.get(b.hash) || b.hash);
 const base = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/npc_e3_compact199.json.gz', import.meta.url)))).cases;
 const cases = scenarios();
@@ -252,7 +254,10 @@ test('B13: routine memory below significance threshold creates no meaningful mom
 // KNOWN PEOPLE with its own social share), and with them what else of the lower priorities fits the budget (a named
 // absent person, lore, retrieval). Everything else must stay as captured: every other section present with the same size
 // and nothing else dropped
-const SOCIAL = new Set(['npc_compact', 'npc_arrival', 'roster', 'companions', 'present', 'npc_continuity', 'named', 'relevant', 'lore', 'private_recall']);
+// ADAPTED (Arch-P3, area model): the w191 hunting grounds carried over to the area model (npc_e3_compact_lib.js original)
+// are named landscapes, areas of kind wilderness; a scene in one shows the outdoor AREA LEVELS line (world_area) the .199
+// capture of the old site could not have. It is no part of the people's measure; it is left out on both sides.
+const SOCIAL = new Set(['npc_compact', 'npc_arrival', 'roster', 'companions', 'present', 'npc_continuity', 'named', 'relevant', 'lore', 'private_recall', 'world_area']);
 // .286: the narrator's OUTPUT line (context.js V4_OUTPUT_LINE, section report) carries the sentence of the shared prompt patch A2
 // (no line of the engine's own, no mechanical result against the block): 56 tokens more than the captured .199 measure
 const REPORT_GROWTH = 56;

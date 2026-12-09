@@ -6,7 +6,8 @@ import {loadProductContent} from '../helpers.js';
 import {foldChat,rec} from '../../src/host.js';
 import {processReplyAny,runExtraction,extractionRequest,prepareGenerationAsync} from '../../src/v4/runtime.js';
 import {parseExtraction,worldVocab} from '../../src/v4/extract.js';
-import {validateState} from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 const content=await loadProductContent();
 const f=JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch27_repair.json.gz',import.meta.url))));
 const short='obj.loot.wolf.fang.f',full=short+'.enc_t51';

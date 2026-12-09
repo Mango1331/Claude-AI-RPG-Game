@@ -19,7 +19,8 @@ import { parseExtraction } from '../../src/v4/extract.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { campaign, say } from './patch8_lib.js';
 import { Chat4 } from './harness.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { applyWorld } from '../../src/v4/world.js';
 
 const content = await loadProductContent();
@@ -95,7 +96,8 @@ const parse = (answer, s = S0) => {
 };
 const GO1 = { 1: { arrived: true, at: AHALL, with: null } };
 const CLERK = { type: 'person.new', ref: 'clerk', name: null, role: 'Guild clerk', desc: ['clerk with ink-stained cuffs'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
-const RAT = { type: 'creature.new', ref: 'rat', species: 'cellar rat', anchor: 'rat', desc: ['a fat cellar rat'], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: null, population: 'independent', life_stage: 'adult' };
+// ADAPTED (Arch-P3, area model): creature.new reports no population any more (the engine places it in its area)
+const RAT = { type: 'creature.new', ref: 'rat', species: 'cellar rat', anchor: 'rat', desc: ['a fat cellar rat'], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: null, life_stage: 'adult' };
 const answer = (...deltas) => ({ scene: AHALL, expected: GO1, deltas: [{ seq: 1, type: 'arrive', at: AHALL, forced_by: null, with: null }, ...deltas] });
 const errorsOf = (a) => parse(a).errors;
 

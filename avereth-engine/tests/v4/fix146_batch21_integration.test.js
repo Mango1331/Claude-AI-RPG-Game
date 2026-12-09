@@ -5,7 +5,8 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, withAreas } from '../helpers/area_model.js';
 import { applyWorld } from '../../src/v4/world.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { processReplyAny, runExtraction, extractionRequest } from '../../src/v4/runtime.js';
@@ -16,6 +17,8 @@ import { personLabel } from '../../src/v4/catalog.js';
 
 const content = await loadProductContent();
 const original = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch21_integration146.json.gz', import.meta.url))));
+// ADAPTED MOCK (Arch-P3): the recorded board states predate the area model; their hunting state is carried over
+for (const b of Object.values(original.boards)) withAreas(b.state);
 const source = t => structuredClone(original.turns[t]);
 const tx = r => r.events.filter(e => e.t === 'transaction.completed');
 function replay(before, r) {

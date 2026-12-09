@@ -14,12 +14,17 @@ import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import * as recovery from '../../src/v4/narrator_recovery.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
+import { withAreas } from '../helpers/area_model.js';
 const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/batch10_followup.json', import.meta.url)));
+// ADAPTED MOCK (Arch-P3): the recorded states hold the old hunting model (a population on the hunting site itself, hunts
+// by place); carried over to the area model as the board would have booked them (tests/helpers/area_model.js)
+const boardState = withAreas(structuredClone(fixture.board.state));
+const habitats = fixture.habitats.map((f) => ({ ...f, state: withAreas(structuredClone(f.state)) }));
 
 for (const answer of fixture.board.answers) {
     test(`original board C${answer.call}: a forbidden-floor warning is not a second target`, () => {
-        const p = parseBoard(answer.text, c, fixture.board.need, fixture.board.state);
+        const p = parseBoard(answer.text, c, fixture.board.need, boardState);
         // .120 rejects the independent dog notice: that counted population already has an active hunt.
         // The original Dungeon warning must still be accepted as a warning, not a second E-floor target.
         assert.equal(p.listings.length, 4, JSON.stringify(p.refused));
@@ -30,10 +35,10 @@ for (const answer of fixture.board.answers) {
     test(`original board C${answer.call}: a real E objective stays forbidden`, () => {
         const value = JSON.parse(answer.text.replace(/^```(?:json)?\s*|\s*```$/g, '').trim());
         value.listings.find(l => l.title.includes('Mossback')).objectives[0].where = 'Mossback Warrens, level 2';
-        assert.ok(parseBoard(JSON.stringify(value), c, fixture.board.need, fixture.board.state).refused.some(x => /Rank E/.test(x.why)));
+        assert.ok(parseBoard(JSON.stringify(value), c, fixture.board.need, boardState).refused.some(x => /Rank E/.test(x.why)));
     });
 }
-for (const [i, f] of fixture.habitats.entries()) {
+for (const [i, f] of habitats.entries()) {
     test(`original habitat ${i}: authorized local scope keeps levels, identity and replay`, () => {
         const habitat = f.state.quests[f.quest].hunt.at;
         const before = structuredClone(f.state);
@@ -42,7 +47,8 @@ for (const [i, f] of fixture.habitats.entries()) {
         const creatures = r.events.filter(e => e.t === 'entity.updated' && e.d.set?.profile);
         assert.ok(creatures.length >= 3);
         // Package C (.132): membership is recorded when the creature is created, not with its profile
-        assert.ok(creatures.every(e => r.state.entities[e.d.id].population_at === habitat));
+        // ADAPTED (Arch-P3, area model): its habitat, the hunting area the den lies in (the habitat place is that area)
+        assert.ok(creatures.every(e => r.state.entities[e.d.id].habitat === habitat));
         assert.ok(creatures.every(e => e.d.set.profile.level >= 4 && e.d.set.profile.level <= 7));
         const replay = structuredClone(before);
         for (const e of [...turn.events, ...r.events]) applyEvent(replay, JSON.parse(JSON.stringify(e)));
@@ -52,7 +58,10 @@ for (const [i, f] of fixture.habitats.entries()) {
     test(`original habitat ${i}: unrelated departure is not assigned to the hunt`, () => {
         const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [f.command] });
         const r = applyWorld(turn.state, c, contractValue(f.answer, turn.state, c), { prose: f.prose, msg: 500 });
-        assert.ok(r.events.filter(e => e.t === 'entity.updated' && e.d.set?.profile).every(e => !r.state.entities[e.d.id].population_at));
+        // ADAPTED (Arch-P3, area model): every creature has a habitat now; the den out in the land is none of the hunt's area
+        const area = f.state.quests[f.quest].hunt.area;
+        assert.ok(area);
+        assert.ok(r.events.filter(e => e.t === 'entity.updated' && e.d.set?.profile).every(e => r.state.entities[e.d.id].habitat !== area));
     });
 }
 test('original purchase: cot plus box bed is not consent for box bed plus stew', () => {

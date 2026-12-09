@@ -9,12 +9,14 @@ import { extractorCatalog, guardContext } from '../../src/v4/catalog.js';
 import { guardCommands } from '../../src/v4/agency.js';
 import { hallOf, hallOfSettlement } from '../../src/v4/domain.js';
 import { goldFromWords } from '../../src/economy.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, withAreas, areaEvents } from '../helpers/area_model.js';
 import { contractReady } from '../../src/v4/guild.js';
 const content = await loadProductContent();
 const fx = JSON.parse(fs.readFileSync(new URL('./fixtures/batch14_integrity119.json', import.meta.url)));
+// ADAPTED MOCK (Arch-P3): the recordings predate the area model; their hunting state is carried over (tests/helpers/area_model.js)
 const states = Object.fromEntries(Object.entries(fx).filter(([, v]) => v.events).flatMap(([profile, data]) =>
-    Object.entries(data.cases).map(([name, c]) => [name, fold(data.events.slice(0, c.before))])));
+    Object.entries(data.cases).map(([name, c]) => [name, withAreas(fold(data.events.slice(0, c.before)))])));
 const source = name => Object.values(fx).find(x => x.cases?.[name]).cases[name];
 function plan(s, commands, text) {
     const events = [], emit = e => { events.push(e); applyEvent(s, e); };
@@ -175,6 +177,7 @@ test('119 original plan and extraction through Runtime, JSON reload and swipe pr
     const { foldChat, rec } = await import('../../src/host.js');
     const c = source('branch'), events = structuredClone(fx.mage.events.slice(0, c.before));
     events.find(e => e.t === 'quest.created' && e.d.quest.id === c.commands.at(-1).quest).d.quest.objectives[0].qty = 3;
+    events.push(...areaEvents(fold(structuredClone(events)))); // ADAPTED MOCK (Arch-P3): carried over to the area model
     const chat = [{ mes: 'Recorded earlier campaign', is_user: false, extra: { avereth: { v: 3, events } } },
         { mes: c.input, is_user: true, is_system: false, extra: {} }];
     const calls = [], llm = async req => {

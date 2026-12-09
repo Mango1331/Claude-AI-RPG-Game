@@ -36,8 +36,9 @@
 //
 // A hint is never presence, never a booking, never a reason for anyone to act: it is a line the narrator may use or
 // ignore. Natural reactions of the people present are not limited by it (ENT-135, GPT-B-04).
-import { lineage, placeName } from './domain.js';
+import { placeName } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
+import { habitatOf, populationsOf, populationOf } from './population.js';
 import { livingOf, wanderSlot, instanceOf } from './living.js';
 import { featuresAt } from './features.js';
 import { areaOf, threadCurrent, LOCAL_KINDS } from '../threads.js';
@@ -66,38 +67,39 @@ const clip = (t, n = 80) => { const x = String(t || '').replace(/\s+/g, ' ').tri
 const speciesOf = (sl) => (Array.isArray(sl?.species) ? sl.species[0] : sl?.species) || null;
 
 /**
- * The established populations a window may point to: out in the land only (travel, wild), on the places of the area: where
- * he stands, and for a leg its start and its target (the road leaves the one and enters the other). A population is
- * established state (places[].population: its species, never a new one; its levels stay the area's and are not named).
- * Only of a place he knows (a world place he has not learned of is no hint, Fachplan B §1.2 K3), or that he is in.
+ * The established populations a window may point to: out in the land only (travel, wild), of the areas of the window
+ * (Arch-Paket 3, §13.4.5: populations hang on areas): where he stands, and for a leg its start and its target (the road
+ * leaves the one and enters the other). A population is established state (an area's populations: its species, never a
+ * new one; its levels are not named). Only of an area he knows (a world place he has not learned of is no hint, Fachplan
+ * B §1.2 K3), or that he is in.
  */
 function populationCandidates(s, d, exposure) {
     if (!['travel', 'wild'].includes(d.frame)) return [];
-    const here = lineage(s, s.scene.at);
+    const here = habitatOf(s, s.scene.at);
     const ends = d.exposure === 'travel' ? [d.at, typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null] : [d.at];
-    const ids = [...new Set(ends.filter(Boolean).flatMap((at) => lineage(s, at)))];
+    const areas = [...new Set(ends.filter(Boolean).map((at) => habitatOf(s, at)).filter(Boolean))];
     const out = [];
-    for (const id of ids) {
-        const p = s.places[id];
-        if (!p?.population?.species) continue;
-        if (['unknown', 'false'].includes(p.known) && !here.includes(id)) continue;
-        // its members the record holds (met or killed): the version of its evidence and whether it is shown harmless
-        const members = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.population_at === id);
-        const dead = members.filter((e) => e.status === 'dead').length;
-        // .282 K12 (GPT-281-E10-04, A-klein): "harmless" only from living ones the record shows harmless; dead or
-        // historical individuals say nothing of how new ones behave: a neutral motif, no claim that they do not attack
-        const living = members.filter((e) => e.status !== 'dead');
-        const harmless = living.length > 0 && members.every((e) => e.threat === false);
-        const historic = !harmless && members.length > 0 && !living.length && members.every((e) => e.threat === false);
-        // meeting: only a population the record shows harmless (it does not attack: the firewall), or one known only
-        // from such individuals (neutral); danger: never a harmless one
-        if (d.kind === 'meeting' && !harmless && !historic) continue;
-        if (d.kind === 'danger' && harmless) continue;
-        if (!['trace', 'meeting', 'danger'].includes(d.kind)) continue;
-        const where = placeName(s, id);
-        out.push({ type: 'population', ref: id, key: `anchor:population:${id}@${members.length}.${dead}`,
-            label: clip(harmless ? `the harmless ${p.population.species} of ${where} (they do not attack)` : `the ${p.population.species} known around ${where}`, 110),
-            ...(harmless ? { harmless: true } : {}) });
+    for (const area of areas) {
+        if (['unknown', 'false'].includes(s.places[area]?.known) && area !== here) continue;
+        for (const pop of populationsOf(s, area)) {
+            // its members the record holds (met or killed): the version of its evidence and whether it is shown harmless
+            const members = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && populationOf(s, e)?.key === pop.key);
+            const dead = members.filter((e) => e.status === 'dead').length;
+            // .282 K12 (GPT-281-E10-04, A-klein): "harmless" only from living ones the record shows harmless; dead or
+            // historical individuals say nothing of how new ones behave: a neutral motif, no claim that they do not attack
+            const living = members.filter((e) => e.status !== 'dead');
+            const harmless = living.length > 0 && members.every((e) => e.threat === false);
+            const historic = !harmless && members.length > 0 && !living.length && members.every((e) => e.threat === false);
+            // meeting: only a population the record shows harmless (it does not attack: the firewall), or one known only
+            // from such individuals (neutral); danger: never a harmless one
+            if (d.kind === 'meeting' && !harmless && !historic) continue;
+            if (d.kind === 'danger' && harmless) continue;
+            if (!['trace', 'meeting', 'danger'].includes(d.kind)) continue;
+            const where = placeName(s, area);
+            out.push({ type: 'population', ref: pop.key, key: `anchor:population:${pop.key}@${members.length}.${dead}`,
+                label: clip(harmless ? `the harmless ${pop.species} of ${where} (they do not attack)` : `the ${pop.species} known around ${where}`, 110),
+                ...(harmless ? { harmless: true } : {}) });
+        }
     }
     return out;
 }
@@ -498,8 +500,8 @@ export function hintUsed(hint, events, s = null) {
         const [root, instance, slot] = String(hint.id || '').split('/');
         return ev.some((e) => e.t === 'dungeon.slot' && e.d?.id === root && e.d.slot === slot && (e.d.instance == null || e.d.instance === instance) && e.d.set?.entities?.length);
     }
-    // a creature of the reply that belongs to the population (its membership is set right after its creation)
-    if (key.startsWith('anchor:population:')) return ev.some((e) => e.t === 'entity.created' && (e.d?.entity?.population_at ?? s?.entities?.[e.d?.entity?.id]?.population_at) === hint.id);
+    // a creature of the reply that belongs to the population (its habitat is set right after its creation)
+    if (key.startsWith('anchor:population:')) return ev.some((e) => e.t === 'entity.created' && !!s?.entities?.[e.d?.entity?.id] && populationOf(s, s.entities[e.d.entity.id])?.key === hint.id);
     if (key.startsWith('anchor:place:')) {
         if (String(hint.id || '').startsWith('m.')) return null;
         return ev.some((e) => (e.t === 'feature.set' && e.d?.feature?.id === hint.id) || (e.t === 'check.recorded' && e.d?.feature === hint.id));

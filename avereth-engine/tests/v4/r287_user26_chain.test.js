@@ -16,12 +16,17 @@ import { content, playTurn, EXTRACT } from '../helpers/movement_chain.js';
 import { foldChat, rec } from '../../src/host.js';
 import { availableActions } from '../../src/action_input.js';
 import { defeatTally, contractReady } from '../../src/v4/guild.js';
+import { areaChat } from '../helpers/area_model.js';
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const answer = (k) => F.answers[k].content;
 const VERGE = 'loc.ashbridge.verge';
 const HALL = 'loc.ashbridge.guild_hall';
 const Q = 'quest.thin_the_ditch_serpents_by_the_verge';
+// ADAPTED (Arch-P3, area model): User26 was recorded before the area model (the serpents a population of the verge site,
+// the hunt by place, no Umland around Ashbridge); the chain starts on the recording carried over to it
+// (tests/helpers/area_model.js): the verge lies in Ashbridge's countryside, the area the serpents live and are counted in
+const UMLAND = 'loc.ashbridge.umland';
 const state = (chat) => foldChat(chat).state;
 const record = (t, i) => rec(t.chat[i]);
 const actions = (t) => record(t, t.u).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.actions.join('\n');
@@ -45,7 +50,7 @@ async function kill(chat, id) {
 
 test('GPT-287-04: User26 played through on its own state – three searches, three fights, the count 3/3, a save round trip and the turn-in at the desk (until fc7a5c4d: the third search took no time)', async () => {
     // 1. the start before M17: on the verge, the contract taken, nothing hunted or searched yet
-    const start = F.chat.slice(0, 17);
+    const start = areaChat(F.chat, (c) => foldChat(c), 17).slice(0, 17); // ADAPTED (Arch-P3, area model): see UMLAND
     let s = state(start);
     assert.equal(s.scene.at, VERGE);
     assert.deepEqual([s.quests[Q].status, tally(s).done, tally(s).qty], ['active', 0, 3]);
@@ -78,7 +83,7 @@ test('GPT-287-04: User26 played through on its own state – three searches, thr
     s = state(m24.chat);
     assert.equal(s.clock.minute, state(m22.chat).clock.minute + 10);
     const [b] = living(s);
-    assert.ok(b && s.scene.present.includes(b.id) && b.population_at === VERGE, 'serpent B, of the verge\'s population, in his scene');
+    assert.ok(b && s.scene.present.includes(b.id) && b.habitat === UMLAND, 'serpent B, of the verge\'s population, in his scene'); // ADAPTED (Arch-P3, area model)
     assert.deepEqual(targets(s), ['Ditch Serpent B@MEDIUM']);
 
     // 5. the second fight (SCRIPTED: the archive ends with M24)
@@ -87,7 +92,7 @@ test('GPT-287-04: User26 played through on its own state – three searches, thr
 
     // 6. the third search: the same words, the REUSED planner answer 31; SCRIPTED story and report – a third serpent of the
     // verge, no minutes told: the hunt goes on (no lock, no wait turn) and takes the engine's minimum (GPT-287-02)
-    const third = { seq: 1, type: 'creature.new', ref: 'mon.ditch_serpent_3', species: 'ditch serpent', across: 'a thin grey serpent lies coiled in the reeds', anchor: 'serpent', desc: ['thin and grey, coiled in the reeds'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, population: VERGE, life_stage: 'adult', scene: VERGE };
+    const third = { seq: 1, type: 'creature.new', ref: 'mon.ditch_serpent_3', species: 'ditch serpent', across: 'a thin grey serpent lies coiled in the reeds', anchor: 'serpent', desc: ['thin and grey, coiled in the reeds'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE }; // ADAPTED (Arch-P3, area model): no population named
     const before3 = state(chat);
     const s3 = await playTurn(chat, '*i continue looking for more*', 'He keeps searching the bank. Further along, a thin grey serpent lies coiled in the reeds.', { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT({ expected: {}, deltas: [third] })] });
     assert.doesNotMatch(actions(s3), /SEARCHED ALREADY/);
@@ -95,7 +100,7 @@ test('GPT-287-04: User26 played through on its own state – three searches, thr
     s = state(s3.chat);
     assert.equal(s.clock.minute, before3.clock.minute + content.rules.time.engine_clock.go_min_same_settlement, 'until fc7a5c4d: no minutes');
     const [c] = living(s);
-    assert.ok(c && c.population_at === VERGE && s.scene.present.includes(c.id));
+    assert.ok(c && c.habitat === UMLAND && s.scene.present.includes(c.id)); // ADAPTED (Arch-P3, area model)
 
     // 7. the third fight (SCRIPTED) and the contract's count: three of three, ready at the desk
     chat = await kill(s3.chat, c.id);

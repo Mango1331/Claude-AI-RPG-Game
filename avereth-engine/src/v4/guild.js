@@ -6,19 +6,19 @@
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
 import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
 import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
-import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt } from './living.js';
+import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt, sinceTaken } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
 import { formatGold } from '../economy.js';
 import { settleQuest } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
-import { lifeStageOf } from './population.js';
+import { lifeStageOf, isArea, habitatOf, populationsOf, populationFor, popKey } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
-import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey } from './domain.js';
+import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
@@ -158,10 +158,13 @@ function huntTargets(s, content, q, branch = q.source?.branch) {
     if (!s || deliveryRuleset(s) < 2 || (q.kind && q.kind !== 'guild_contract') || clearOf(s, q)) return new Set();
     const objectives = (q.objectives || []).filter(o => KILL_WORK.has(o.verb) && Number.isInteger(o.qty) && o.qty > 0);
     if (!objectives.length) return new Set();
-    if (q.hunt?.at) return new Set([`population:${q.hunt.at}`]);
+    // Arch-Paket 3 (§13.4.5): a hunt's target is its population, its area and its species
+    if (q.hunt?.area) return new Set([`population:${popKey(q.hunt.area, q.hunt.species)}`]);
     if (q.habitat) {
-        const where = objectives[0].where || '', p = habitatPlace(s, { branch }, where)[0];
-        return new Set([p ? `population:${p.id}` : `new:${realmOf(s, branch)}:${normText(where)}`]);
+        const where = objectives[0].where || '', ground = huntGround(s, { branch }, where);
+        // the species as the area's population names it (singular, plural, a general name): one population, one target
+        const pop = ground.area && !ground.fresh ? populationFor(s, ground.area, q.habitat.species || '') : null;
+        return new Set([ground.area && !ground.fresh ? `population:${popKey(ground.area, pop ? pop.species : q.habitat.species || '')}` : `new:${realmOf(s, branch)}:${normText(where)}:${normText(q.habitat.species || '')}`]);
     }
     const targets = new Set();
     // .281 (ENT-348): an encounter's key is its floor instance and its slot (until .280 its ref, a text that encodes them)
@@ -296,21 +299,9 @@ export function defeatTally(s, content, q) {
     // (wolves along the way to the den are the same hunt; a wolf of another realm is not). Only beings met in his own
     // story count: the companies of a Living Dungeon never make entities, so what they kill never fills his count
     const area = areaOf(s, q);
-    // Package C (.132): a world hunt counts the members of its population (population_at, fixed when the creature was
-    // met), of the age the contract allows, inside the population's level window: an explicitly weaker grown member
-    // stays a member but earns no credit; the individual's own name decides nothing
-    const pop = q.hunt ? s.places[q.hunt.at]?.population : null;
-    // a contract booked before .132 carries no age: its grown animals, and the young too where its objective names them
-    // (the earlier cullKind reading)
-    const ageOk = !q.hunt ? null : q.hunt.age ? (st) => st === q.hunt.age
-        : ((q.objectives || []).some((o) => o.verb === 'DEFEAT' && namesYoung(content, `${o.what} ${o.unit || ''}`)) ? () => true : (st) => st === 'adult');
-    // the window is the grown animals' (src/engine.js materialise): a young member of it is credited by membership and age
-    const member = q.hunt ? (e) => {
-        const stage = lifeStageOf(e, namesYoung(content, `${e.species || ''} ${e.name || ''}`));
-        const windowed = stage === 'adult' || (pop && namesYoung(content, pop.species));
-        return e.kind === 'creature' && e.population_at === q.hunt.at && ageOk(stage)
-            && (!windowed || !pop || !e.profile || (e.profile.level >= pop.levels[0] && e.profile.level <= pop.levels[1]));
-    } : null;
+    // Arch-Paket 3 (§13.4.5): a world hunt counts by its contract's conditions alone (huntCredit)
+    const credit = q.hunt ? huntCredit(s, content, q) : null;
+    const member = q.hunt ? (e) => credit(e) : null;
     return (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0).map((o) => {
         if (member) {
             const killed = dead.filter(member).length;
@@ -332,12 +323,43 @@ export function defeatTally(s, content, q) {
 }
 
 /**
+ * Arch-Paket 3 (§13.4.5, Questmechanik unverändert): may this being's end be credited to a world hunt? Only when ALL hold:
+ * a creature of the contract population's species (sameSpecies, not merely its body plan); of its life stage (the
+ * engine's quarry carries it, a narrated one is adult unless stated young); its level in the contract's window (the
+ * grown animals' window: a young one of an adult population is not windowed); its habitat the contract's area; its end
+ * an outcome of the engine's combat (a death the engine booked in a fight, or a flight from it where the contract's
+ * count rule allows driving off: the caller's), after the contract went active (living.js sinceTaken: the order of the
+ * log), with the party's creditable share (its fight; a party fight resolved by the party). A corpse found, a kill by
+ * others and a death the story tells outside a fight are never credited. Each being is counted once (the caller filters
+ * the dead and the fled apart). Returns e => boolean.
+ */
+export function huntCredit(s, content, q) {
+    const h = q.hunt;
+    const after = sinceTaken(s);
+    const windowed = (stage) => stage === 'adult' || namesYoung(content, h.species || '');
+    const engineEnd = (e) => {
+        const f = truth(s, e.id, 'status')[0];
+        if (f?.o === 'dead') return f.source?.kind === 'engine' && !!f.source.encounter;
+        return !!e.fled?.encounter;
+    };
+    const party = (e) => !e.party_resolution || (e.party_resolution.members || []).length > 0 || !!e.party_resolution.observedAfterFlight;
+    return (e) => {
+        if (e?.kind !== 'creature' || !h?.area || e.habitat !== h.area || !sameSpecies(e.species || '', h.species || '')) return false;
+        const stage = lifeStageOf(e);
+        if (stage !== (h.age || 'adult')) return false;
+        const levels = Array.isArray(h.levels) && h.levels.length === 2 ? h.levels : null;
+        if (windowed(stage) && levels && !(e.profile && e.profile.level >= levels[0] && e.profile.level <= levels[1])) return false;
+        return engineEnd(e) && party(e) && after(q, e.id);
+    };
+}
+
+/**
  * Patch 8: the area a contract's kills count in (coarse on purpose): the Dungeon (and level) it is to clear, else the
  * land of the branch that posted it. A being with no known place counts (an older campaign's).
  */
 function areaOf(s, q) {
-    // New world-bound hunts count this population, never an arbitrary weak member of its broad body plan elsewhere.
-    if (q.hunt) return e => e.population_at === q.hunt.at;
+    // A world hunt counts its population in its area alone (huntCredit), never a member of its body plan elsewhere.
+    if (q.hunt) return (e) => !!q.hunt.area && e.habitat === q.hunt.area;
     const clear = clearOf(s, q);
     const where = (e) => e.met_at || e.left?.at || e.at || e.location || null;
     if (clear) return (e) => { const p = where(e); return !p || !s.places[p] || trueDungeonOf(s, p) === clear.dungeon; };
@@ -359,7 +381,7 @@ function areaOf(s, q) {
 
 /** Public contract reports, not exact individual combat knowledge or a promise of a solo encounter. */
 export function huntDangerText(s, q) {
-    const levels = q.hunt?.at ? s.places[q.hunt.at]?.population?.levels : null;
+    const levels = q.hunt?.levels || null;
     const pcLevel = s.entities.pc.sheet.level;
     return [levels?.length === 2 ? `reported individuals L${levels[0]}–${levels[1]}` : null,
         'kills are a total contract goal, not encounter group size; groups may be dangerous',
@@ -958,13 +980,76 @@ function townSite(s, branch, where) {
     const site = m[1].trim();
     return site && !OUT_OF_TOWN.test(site) && normText(site) !== normText(town.name) ? { site } : null;
 }
-function habitatPlace(s, need, where) {
-    const realm = realmOf(s, need.branch);
-    // .281 F4a (validateState S1, .277 E1-B): the hunt site of a later notice is the place of that name, compared as the
-    // place book compares names ("the Hollow Gorge cliff nests" is Hollow Gorge cliff nests); until .280 the article
-    // made a second place of the same name in the realm (fixture batch26_gear_alias, M5/M93 and M47/M147)
-    return Object.values(s.places).filter(p => placeLabel(p.name) === placeLabel(where) && realmOf(s, p.id) === realm);
+const PARENT_WORD = /\s+(?:(?:north|south|east|west|north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest)(?:\s+of)?|outside|beyond|near|around|past|below|above|behind|by)\s+(?:the\s+)?/gi;
+/**
+ * Arch-Paket 3 (§13.4.5, the Codex toll-house counter-probe): the settlement of this land a hunt's where names explicitly as
+ * its parent place – the address form "<site>, <town>" or "<site> east of / near / outside <town>" – or null. Every comma
+ * and every such word is a possible split; the rest after it must be a town's name (a site's own "by the river" stays part
+ * of its name). Returns {town, site, inTown}: inTown for the address form with no word that puts the site out of the town
+ * (townSite).
+ */
+function namedParent(s, realm, where) {
+    const towns = Object.values(s.places || {}).filter((p) => p.kind === 'settlement' && realmOf(s, p.id) === realm);
+    const town = (name) => towns.find((t) => placeLabel(t.name) === placeLabel(name)) || null;
+    const split = (re) => {
+        for (const m of where.matchAll(re)) {
+            const site = where.slice(0, m.index).trim();
+            const t = town(where.slice(m.index + m[0].length));
+            if (t && site) return { t, site };
+        }
+        return null;
+    };
+    const comma = split(/,\s*(?:the\s+)?/g);
+    if (comma) return { town: comma.t.id, site: comma.site, inTown: !!townSite(s, comma.t.id, where) };
+    const near = split(PARENT_WORD);
+    return near ? { town: near.t.id, site: near.site, inTown: false } : null;
 }
+/**
+ * Arch-Paket 3 (§13.4.5): the hunting ground a notice's DEFEAT where names, resolved to an area (src/v4/population.js). A
+ * place of this land of that name, compared as the place book compares names (.281 F4a); an explicitly named parent
+ * settlement bounds that search to its own places and countryside, so a place of a similar name elsewhere is never
+ * taken for it. An existing place hunts in its area (an area itself, else the area that holds it); a new one is a site of
+ * the town for the address form inside it (its Umland the area, natural batch .191), else a named landscape (an area of
+ * its own) in the named town's Umland or, without a parent, in the land. A site out on the open road, in no area,
+ * becomes a named landscape (become: its new kind). Returns {at, area, become?} | {fresh: {id, place}, at, area} | {why}.
+ */
+export function huntGround(s, need, where) {
+    const realm = realmOf(s, need.branch);
+    const label = String(where || '').trim();
+    if (!realm || !label) return { why: 'habitat needs a precise DEFEAT destination in where' };
+    const parent = namedParent(s, realm, label);
+    const countryside = parent ? umlandOf(s, parent.town) : null;
+    const within = (p) => !parent || settlementOf(s, p.id) === parent.town || (!!countryside && lineage(s, p.id).includes(countryside));
+    // the whole label is the place's own name (its parent words are part of it); the site's name alone is bounded by
+    // the parent it names
+    const named = (p) => placeLabel(p.name) === placeLabel(label) || (!!parent && placeLabel(p.name) === placeLabel(parent.site) && within(p));
+    const hits = Object.values(s.places || {}).filter((p) => p.id !== realm && realmOf(s, p.id) === realm && named(p));
+    if (hits.length > 1) return { why: 'habitat.place is ambiguous in this land' };
+    if (hits.length) {
+        const p = hits[0];
+        if (trueDungeonOf(s, p.id) || ['realm', 'settlement', 'district'].includes(p.kind)) return { why: 'habitat must be a hunting ground, not a whole town, land or Dungeon' };
+        const area = isArea(s, p.id) ? p.id : habitatOf(s, p.id);
+        if (area) return { at: p.id, area };
+        // a site out in the land, in no area (on the open road): the hunting ground becomes a named landscape, an area
+        if (p.kind === 'site' && s.places[p.parent]?.kind === 'realm') return { at: p.id, area: p.id, become: 'wilderness' };
+        return { why: `habitat: ${p.name} lies in no hunting area (name the land or the countryside around it)` };
+    }
+    if (parent?.inTown) {
+        if (!countryside) return { why: `habitat: ${s.places[parent.town].name} has no countryside to hunt in` };
+        let id = `${parent.town}.${slug(parent.site)}`;
+        for (let i = 2; s.places[id]; i++) id = `${parent.town}.${slug(label)}_${i}`;
+        return { fresh: { id, kind: 'site', parent: parent.town }, at: id, area: countryside };
+    }
+    const up = countryside || realm;
+    let id = `${up}.${slug(label)}`;
+    for (let i = 2; s.places[id]; i++) id = `${up}.${slug(label)}_${i}`;
+    return { fresh: { id, kind: 'wilderness', parent: up }, at: id, area: id };
+}
+/** The populations of the area a hunt's where resolves to (none for a new or unresolved ground). */
+const groundPopulations = (s, need, where) => {
+    const g = huntGround(s, need, where);
+    return g.area && !g.fresh ? populationsOf(s, g.area) : [];
+};
 const introAnchor = a => !!a && a.hp <= 35 && a.atk <= 10;
 const introAnchors = content => [...content.anchors.values()].filter(introAnchor).map(a => a.id);
 /** Targeted repair guidance uses the same eligibility rule as the validator and generator. */
@@ -1015,16 +1100,20 @@ function habitatWhy(s, content, need, l) {
     if (named && named.id !== h.anchor) return ANCHOR_CONFLICT;
     if (l.level === 1 && o.qty === 1 && l.qtype === 'minor' && (h.max_level !== 1 || !introAnchor(anchor)))
         return INTRO_HABITAT;
-    const places = habitatPlace(s, need, o.where);
-    if (places.length > 1) return 'habitat.place is ambiguous in this land';
-    const p = places[0];
-    if (p && (trueDungeonOf(s, p.id) || ['realm', 'region', 'settlement', 'district'].includes(p.kind))) return 'habitat must be a small hunting site, not a whole region, town or Dungeon';
-    if (p?.population && (!sameSpecies(p.population.species, h.species) || p.population.anchor !== h.anchor
-        || p.population.levels[0] !== h.min_level || p.population.levels[1] !== h.max_level))
-        return `habitat conflicts with an established population; at ${p.name} use species ${JSON.stringify(p.population.species)}, anchor ${p.population.anchor}, min_level ${p.population.levels[0]}, max_level ${p.population.levels[1]}`;
-    if (p?.population) h.species = p.population.species;
-    if (p && !p.population && Object.values(s.entities).some(e => (e.at === p.id || e.met_at === p.id) && (e.profile || e.sheet)))
-        return 'habitat already has established individuals; do not relabel its population';
+    // Arch-Paket 3 (§13.4.5): the hunting ground is an area; a population of the same species established there is
+    // binding (its species, body plan and window), another species of the same area is a population of its own
+    const ground = huntGround(s, need, o.where);
+    if (ground.why) return ground.why;
+    // a species of the same kind under another name ("red boars" beside the area's "boars") is that population, never a
+    // second one of its kind there
+    const head = kindOf(h.species, { species: true }).head;
+    const known = ground.fresh ? null : populationFor(s, ground.area, h.species)
+        || populationsOf(s, ground.area).find((p) => head && kindOf(p.species, { species: true }).head === head) || null;
+    if (known && (!sameSpecies(known.species, h.species) && !populationFor(s, ground.area, h.species)))
+        return `habitat conflicts with an established population; in ${placeName(s, ground.area)} use species ${JSON.stringify(known.species)}, anchor ${known.anchor}, min_level ${known.levels[0]}, max_level ${known.levels[1]}`;
+    if (known && (known.anchor !== h.anchor || known.levels[0] !== h.min_level || known.levels[1] !== h.max_level))
+        return `habitat conflicts with an established population; in ${placeName(s, ground.area)} use species ${JSON.stringify(known.species)}, anchor ${known.anchor}, min_level ${known.levels[0]}, max_level ${known.levels[1]}`;
+    if (known) h.species = known.species;
     return null;
 }
 
@@ -1184,7 +1273,7 @@ export function boardRequest(s, content, need, repair = null) {
             ...(need.rank === 'Novice' ? [`- Intro eligible body-plan ids (ordinary level 1, calculated from Content): ${introAnchors(content).join(', ')}. Species names must still fit their body plan.`,
             `- Supported body-plan ids: ${[...content.anchors.keys()].join(', ')}. The DEFEAT objective where is the one canonical hunting-site label (no duplicate place field in habitat); use the same species/kind. A weak introduction has one ordinary level-1 animal/Monster, anchor HP <=35 and ATK <=10, no hidden group/elite/boss. Never relabel an incompatible species or weaken its fixed stats to meet these requirements.`] : [`- Supported body plans: ${[...content.anchors.keys()].join(', ')}. Use the actual site and species.`]),
             '- A world hunt is for the grown animals of its population (habitat.life_stage "adult" or null). Only a notice whose DEFEAT objective names the young of the kind (pups, cubs, yearlings ...) is a hunt of the young: habitat.life_stage "young". The engine counts only members of the hunted population of that age within its level window.',
-            `- Established populations below are binding. New sites and species names are welcome, but never rename, move or upscale a known population. Do not locate several incompatible populations at the same small site. Clearly warn of stronger groups and high-${content.rules.guild.rank_power[need.rank]} work; availability never means safe for the reader.`,
+            `- Established populations below are binding. New sites and species names are welcome, but never rename, move or upscale a known population. An area holds one population per species; a hunt of a known species there uses that population. Clearly warn of stronger groups and high-${content.rules.guild.rank_power[need.rank]} work; availability never means safe for the reader.`,
         ] : []),
         ...(profile ? [
             `- FIXED BOARD: ${profile.hunt} monster hunts, ${profile.delivery} deliveries, ${profile.dungeon} Dungeon clearance${profile.variable ? ' in "listings", plus the variable contract in "variable" and one fallback hunt in "fallback_hunt" (below)' : ''}. Escort is not generated on this board. When no suitable known Dungeon exists, its slot is another hunt; never invent a Dungeon to fill the quota. Existing notices count towards these totals on a partial refill.`,
@@ -1226,7 +1315,7 @@ export function boardRequest(s, content, need, repair = null) {
     const user = [
         `BRANCH: ${town?.name || need.branch}${realm ? `, ${realm}` : ''} (${town?.sub || 'settlement'})`,
         ...(need.c && deliveryRuleset(s) >= 2 ? [`ACTIVE HUNTS (already assigned counted targets): ${Object.values(s.quests).filter(q => q.status === 'active' && (q.taker || 'pc') === 'pc' && huntTargets(s, content, q).size).map(q => `${q.id}: ${(q.objectives || []).filter(o => KILL_WORK.has(o.verb)).map(o => `${o.what} at ${q.hunt?.at ? placeName(s, q.hunt.at) : o.where}`).join('; ')}`).join(' · ') || 'none'}`] : []),
-        ...(progressive(content, need) ? [`ESTABLISHED HUNTING SITES: ${Object.values(s.places).filter(p => p.population && realmOf(s, p.id) === realmOf(s, need.branch)).slice(-20).map(p => `${p.name}: ${p.population.species}, anchor ${p.population.anchor}, levels ${p.population.levels.join('-')}`).join(' | ') || 'none yet; new sites may be established by these contracts'}`] : []),
+        ...(progressive(content, need) ? [`ESTABLISHED HUNTING SITES: ${Object.values(s.places).filter(p => isArea(s, p.id) && realmOf(s, p.id) === realmOf(s, need.branch)).flatMap(p => populationsOf(s, p.id)).slice(-20).map(p => `${s.places[p.area].name}: ${p.species}, anchor ${p.anchor}, levels ${p.levels.join('-')}`).join(' | ') || 'none yet; new sites may be established by these contracts'}`] : []),
         ...(dungeons.length ? [`KNOWN DUNGEONS NEAR THIS BRANCH (the Guild's records): ${dungeons.join(' · ')}. ${up ? (profile ? 'A Dungeon clearance is already listed: add no second clearance; numbered hunts in suitable parts remain allowed.' : 'A Dungeon job is on the board already: write no other work in them.') : `At most one listing may be clearance work in one of them, and only in a part whose danger Rank is ${fits.join(' or ')} (this board's work; ${order.filter((r) => !fits.includes(r)).length ? 'deeper or stronger parts are not this board\'s' : 'any part'}): name the Dungeon exactly as written, the part (a level, a gallery) and its concrete outcome; ${profile ? 'this is the separate Dungeon slot, and numbered hunts there do not consume it' : 'it counts as one of the culling jobs'}.${levelRule}`}`] : []),
         // .281 D1a (board-5.6): the known places of this land a site of the variable contract may be or lie in
         ...(profile?.variable ? [`PLACES OF THIS LAND (a site of the variable contract is one of these by its exact name, or a new site whose parent is one of these ids): ${landPlaces(s, need).map((p) => `${p.id}: ${p.name}`).join(' · ') || 'none known yet; parent null puts a new site in the land itself'}`] : []),
@@ -1493,7 +1582,7 @@ export function parseInitialBoard(answer, content, need, s, opts = {}) {
     if (!proof) return final(answer, parsed);
     const anchor = proof[1];
     const evidence = [...matches, ...speciesMatches(content, target.what), ...speciesMatches(content, target.unit)];
-    if (evidence.some(([, id]) => id !== anchor) || habitatPlace(s, need, target.where).some(p => p.population)) return final(answer, parsed);
+    if (evidence.some(([, id]) => id !== anchor) || groundPopulations(s, need, target.where).some(p => sameSpecies(p.species, listing.habitat.species))) return final(answer, parsed);
     listing.habitat.anchor = anchor;
     const checked = parseBoard(JSON.stringify(board), content, need, s);
     return checked.listings?.length === need.missing && !checked.refused.length ? final(JSON.stringify(board), checked) : final(answer, parsed);
@@ -1553,10 +1642,12 @@ function introSubstitute(s, content, need, { listings, answers, check, ok, quota
     for (const site of sites) {
         const replaces = site.mode === 'replace' ? site.l : null;
         if (site.mode === 'replace' && !replaces) continue;
-        const known = habitatPlace(s, need, site.where)[0]?.population;
+        const there = groundPopulations(s, need, site.where);
         // the site's own kind first, where it is one of them
         for (const plan of [...plans.filter((x) => x.id === site.own), ...plans.filter((x) => x.id !== site.own)]) {
-            if (known && (known.anchor !== plan.id || known.levels[0] !== 1 || known.levels[1] !== 1)) continue;
+            // Arch-Paket 3: a population of this body plan in the ground's area is binding (its species, level 1 only)
+            const known = there.find((p) => p.anchor === plan.id) || null;
+            if (known && (known.levels[0] !== 1 || known.levels[1] !== 1)) continue;
             const species = known?.species || plan.species;
             const l = { title: `Cull one ${species} at ${site.where}`, client: String(site.client || 'the Guild').slice(0, 80), rank: need.rank, level: 1, qtype: 'minor', payout_gold: guide,
                 task: `Cull one ${species} at ${site.where}.`, desired_end_state: `The ${species} at ${site.where} is defeated.`,
@@ -1766,6 +1857,7 @@ function bookVariable(s, content, need, listing, id, emit, guide) {
 /** Book validated listings: quest.created (listed) for each, and the board. The payout is fixed from here on. */
 export function bookBoard(s, content, need, listings, emit) {
     const ids = [];
+    const booked = new Map(); // Arch-Paket 3: the places this booking created or gave a population, as it leaves them
     const guide = content.rules.guild.board?.payout_guide_gold?.[need.rank];
     for (const l of listings) {
         // the generator never names ids (its schema has none); a fixture's own id (tests) is kept when it is free
@@ -1787,28 +1879,38 @@ export function bookBoard(s, content, need, listings, emit) {
         if (progressive(content, need) && l.habitat) {
             const h = l.habitat;
             const where = l.objectives.find(o => o.verb === 'DEFEAT').where.trim();
-            let p = habitatPlace(s, need, where)[0];
+            // Arch-Paket 3 (§13.4.5): the hunting ground is an area (huntGround: an existing place and its area, a site of
+            // the town in its Umland, or a named landscape of its own); the population hangs on the area, one per species
+            const ground = huntGround(s, need, where);
             const population = { anchor: h.anchor, species: h.species.trim(), levels: [h.min_level, h.max_level] };
-            if (!p) {
-                // natural batch on .191 (Rogue T7–T20, main: testrun_10b/npc-20261115-103140Z/GEGENREVIEW_OPUS.md): a
-                // site the notice gives as a place of the Guild's own town ("Millrace Row culvert, Ashbridge") lies in
-                // that town; every other hunt site (the old quarry track east of Ashbridge, Windmill Gully) stays out
-                // in the realm, as before
-                const town = townSite(s, need.branch, where);
-                const parent = town ? need.branch : realmOf(s, need.branch) || need.branch;
-                let pid = `${parent}.${slug(town ? town.site : where)}`;
-                for (let i = 2; s.places[pid]; i++) pid = `${parent}.${slug(where)}_${i}`;
-                // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): the hunting ground is the world's from its
-                // publication, not his knowledge: it becomes known by the Guild's written notice when a reading is confirmed
-                // (board.shown with known.js boardPlaceEvents, in event order; a board read on arriving at its hall only if
-                // the reply reaches the hall), or by a legitimate report. Until .280 it was "reported" from its booking,
-                // also when the reply never reached the hall
-                p = { id: pid, name: where, kind: 'site', parent, realm: realmOf(s, need.branch), tags: [], known: 'unknown', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute }, population };
-                emit({ t: 'place.created', d: { place: p } });
-            } else if (!p.population) emit({ t: 'place.updated', d: { id: p.id, set: { population } } });
-            // Package C (.132): the age the hunt allows, fixed at publication as the generator stated it (habitatWhy checked
-            // it against the objective): a hunt of the young only when stated, else of the grown animals
-            quest.hunt = { at: p.id, age: h.life_stage === 'young' ? 'young' : 'adult' };
+            // the notice was validated against this land (habitatWhy); a ground it no longer resolves books no hunt. The
+            // places of this booking are read as it leaves them (booked: its events may be applied after the whole board)
+            const fresh = ground.fresh && !booked.has(ground.fresh.id) ? ground.fresh : null;
+            if (!ground.why) {
+                if (fresh) {
+                    // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): the hunting ground is the world's from its
+                    // publication, not his knowledge: it becomes known by the Guild's written notice when a reading is confirmed
+                    // (board.shown with known.js boardPlaceEvents, in event order), or by a legitimate report
+                    const place = { id: fresh.id, name: where, kind: fresh.kind, parent: fresh.parent, realm: realmOf(s, need.branch), tags: [], known: 'unknown', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute } };
+                    emit({ t: 'place.created', d: { place } });
+                    booked.set(place.id, place);
+                }
+                if (ground.become && (booked.get(ground.area) || s.places[ground.area]).kind !== ground.become) {
+                    emit({ t: 'place.updated', d: { id: ground.area, set: { kind: ground.become } } });
+                    booked.set(ground.area, { ...(booked.get(ground.area) || s.places[ground.area]), kind: ground.become });
+                }
+                const area = booked.get(ground.area) || s.places[ground.area];
+                const known = area ? populationFor({ ...s, places: { ...s.places, [ground.area]: area } }, ground.area, population.species) : null;
+                if (!known && area) {
+                    const populations = [...(area.populations || []), population];
+                    emit({ t: 'place.updated', d: { id: ground.area, set: { populations } } });
+                    booked.set(ground.area, { ...area, populations });
+                }
+                const pop = known || population;
+                // Package C (.132): the age the hunt allows, fixed at publication as the generator stated it (habitatWhy
+                // checked it against the objective): a hunt of the young only when stated, else of the grown animals
+                quest.hunt = { at: ground.at, area: ground.area, species: pop.species, anchor: pop.anchor, age: h.life_stage === 'young' ? 'young' : 'adult', levels: [...pop.levels] };
+            }
         }
         // Patch 8: a level of a Dungeon to clear, booked with the contract (src/v4/living.js)
         const clear = need.c ? clearTarget(s, quest) : null;

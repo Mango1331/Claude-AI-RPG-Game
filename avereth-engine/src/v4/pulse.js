@@ -39,6 +39,7 @@ import { featuresAt, keyOf } from './features.js';
 import { following } from '../party.js';
 import { detectionScore, resolveCheck } from '../checks.js';
 import { anchorFor } from './hint_slot.js';
+import { habitatOf, isArea, populationsOf, populationByKey, populationOf } from './population.js';
 
 export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
 const PHASES = ['day', 'evening', 'night'];
@@ -311,7 +312,8 @@ export function pulseReleaseLeg(ctx, go) {
 
 /**
  * §5.8: a contact he actively sought, registered only by a handler that authorized the GO or resolved the search with
- * success: {population: place id} or {contract: quest id}. Raw planner intent registers nothing.
+ * success: {population: key (population.js popKey: its area and species)} or {contract: quest id}. Raw planner intent
+ * registers nothing.
  */
 export function pulseSought(ctx, entry) {
     const P = ctx.pulse;
@@ -319,17 +321,24 @@ export function pulseSought(ctx, entry) {
     if (!P.sought.some((x) => x.population === entry.population && x.contract === entry.contract)) P.sought.push(entry);
 }
 
-/** The populations and contracts an authorized GO seeks: a local hunt exploration, a habitat, a hunt's place. */
+/**
+ * The populations and contracts an authorized GO seeks: a local hunt exploration, a named hunting land, a hunt's ground.
+ * Arch-Paket 3 (§13.4.5): populations are the areas'; the Umland of a town is the country around it, no hunt by itself.
+ */
 export function goSought(s, go, c) {
     const out = [];
-    if (c.within && s.places[c.within]?.population) out.push({ population: c.within });
+    const add = (key) => { if (key && !out.some((x) => x.population === key)) out.push({ population: key }); };
+    const named = (id) => isArea(s, id) && !s.places[id].umland_of ? populationsOf(s, id) : [];
+    // a step within the area he is in (c.within, nothing booked) seeks its land's populations
+    if (c.within) for (const p of named(c.within)) add(p.key);
     const to = typeof c.to === 'string' ? c.to : null;
     if (to) {
-        // §5.8: the habitat itself, or a place within the habitat of a hunt he has taken on; never every place below a
-        // population (going to a farm in the orchard country is no hunt)
-        if (s.places[to]?.population) out.push({ population: to });
+        // §5.8: the hunting land itself, or a place within the ground of a hunt he has taken on; never every place of an
+        // area (going to a farm in the orchard country is no hunt)
+        for (const p of named(to)) add(p.key);
         const line = lineage(s, to);
-        for (const q of Object.values(s.quests || {})) if (q.status === 'active' && (q.taker || 'pc') === 'pc' && q.hunt?.at && line.includes(q.hunt.at) && !out.some((x) => x.population === q.hunt.at)) out.push({ population: q.hunt.at });
+        for (const q of Object.values(s.quests || {})) if (q.status === 'active' && (q.taker || 'pc') === 'pc' && q.hunt?.area && line.includes(q.hunt.at))
+            add(populationsOf(s, q.hunt.area).find((p) => p.species === q.hunt.species)?.key);
     }
     return out;
 }
@@ -340,9 +349,9 @@ export function goSought(s, go, c) {
  * neither blocks this turn's window nor covers anyone else.
  */
 export function huntsHere(s) {
-    const here = lineage(s, s.scene.at);
-    return Object.values(s.quests || {}).filter((q) => q.status === 'active' && (q.taker || 'pc') === 'pc' && q.hunt?.at && here.includes(q.hunt.at))
-        .map((q) => ({ population: q.hunt.at, hunt: q.id }));
+    const area = habitatOf(s, s.scene.at);
+    return Object.values(s.quests || {}).filter((q) => q.status === 'active' && (q.taker || 'pc') === 'pc' && q.hunt?.area && q.hunt.area === area)
+        .map((q) => ({ population: populationsOf(s, area).find((p) => p.species === q.hunt.species)?.key, hunt: q.id })).filter((x) => x.population);
 }
 
 /**
@@ -361,13 +370,12 @@ export function focusNames(content, focus, kind, anchor = null) {
     return (anchor?.kinds || []).some((k) => words.has(one(kindWords(k, { species: true }).head)));
 }
 
-/** What a successful search seeks: a population of this place (or above) its words name, a contract's target kind. */
+/** What a successful search seeks: a population of the area here its words name, a contract's target kind. */
 export function searchSought(s, content, focus, at = s.scene.at) {
     const out = [];
     if (!normText(focus)) return out;
-    for (const id of lineage(s, at)) {
-        const pop = s.places[id]?.population;
-        if (pop && focusNames(content, focus, pop.species, content.anchors.get(pop.anchor))) out.push({ population: id });
+    for (const pop of populationsOf(s, habitatOf(s, at))) {
+        if (focusNames(content, focus, pop.species, content.anchors.get(pop.anchor))) out.push({ population: pop.key });
     }
     for (const q of Object.values(s.quests || {})) {
         if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt) continue;
@@ -390,7 +398,7 @@ export const huntSearch = (s, content, place, focus) => !trueDungeonOf(s, place)
  */
 export function besidesSought(s, content, focus, place) {
     const kinds = searchSought(s, content, focus, place).flatMap((x) => {
-        if (x.population) { const pop = s.places[x.population].population; return [{ kind: pop.species, anchor: content.anchors.get(pop.anchor) }]; }
+        if (x.population) { const pop = populationByKey(s, x.population); return pop ? [{ kind: pop.species, anchor: content.anchors.get(pop.anchor) }] : []; }
         return (s.quests[x.contract]?.objectives || []).filter((o) => KILL.has(o.verb) && o.what).map((o) => ({ kind: o.what, anchor: null }));
     });
     const own = new Set(kinds.flatMap((k) => keyOf(k.kind)));
@@ -403,6 +411,19 @@ export function besidesSought(s, content, focus, place) {
  * Such a repeat finds only the beings it seeks, no hidden feature, way or thing (commands.js); everything else stays
  * Patch 6's: no dice until something there has changed. GPT-287-02: every hunt he searched takes time (world.js).
  */
+/**
+ * K1 (GPT-K-02, ported in Arch-Paket 3): the incidental minimum a hunt he searched in this turn still owes – a search for
+ * living beings (huntSearch) or one the engine chose a quarry for, rolled here or booked on his arrival – where no time
+ * passed after it: one rule for the applied reply (world.js) and the reply the world never received (runtime.js), so the
+ * same hunt goes on later and is never a free roll. None for a search not done (refused, searched already, held for an
+ * arrival that did not come: no record).
+ */
+export function huntOwed(s, content, { used = 0, cap = Infinity } = {}) {
+    const hunt = (s.searches || []).filter((x) => x.turn === s.turn && (x.quarry || huntSearch(s, content, x.at, (x.focus || []).join(' ')))).at(-1);
+    if (!hunt || s.clock.minute > hunt.minute) return 0;
+    return Math.min(content.rules.time.engine_clock.go_min_same_settlement, Math.max(0, cap - used));
+}
+
 export function searchGoesOn(s, content, prior, place, focus) {
     return !!prior && (prior.minute ?? s.clock.minute) < s.clock.minute && huntSearch(s, content, place, focus);
 }
@@ -414,10 +435,11 @@ export function searchGoesOn(s, content, prior, place, focus) {
 export function soughtMatch(s, content, sought, id) {
     const e = s.entities[id];
     if (!e || e.kind !== 'creature' || !(sought || []).length) return false;
-    const here = lineage(s, s.scene.at);
+    const area = habitatOf(s, s.scene.at);
+    const member = populationOf(s, e);
     for (const x of sought) {
-        if (x.population && e.population_at === x.population && here.includes(x.population)) return true;
-        if (x.contract && !e.population_at) {
+        if (x.population && member?.key === x.population && member.area === area) return true;
+        if (x.contract && !member) {
             const q = s.quests?.[x.contract];
             const anchor = content.anchors.get(e.anchor || e.profile?.anchor);
             if (q?.status === 'active' && (q.objectives || []).some((o) => KILL.has(o.verb) && namesKind(o.what, e.species, anchor, sameKinds(content)))) return true;
@@ -460,7 +482,7 @@ function kindOf(s, content, frame, phase, exposure, recent, dz = null) {
         if (!dz.companies.length) delete w.meeting;
     } else if (w.danger) {
         const line = lineage(s, s.scene.at);
-        const backed = line.some((id) => s.places[id]?.population || Array.isArray(s.places[id]?.encounter_levels));
+        const backed = populationsOf(s, habitatOf(s, s.scene.at)).length > 0 || line.some((id) => Array.isArray(s.places[id]?.encounter_levels));
         if (!backed) w.danger = Math.floor(w.danger / 2);
     }
     const last = recent.at(-1)?.kind;
@@ -893,7 +915,7 @@ export function motifOf(s, events, before = null) {
     const who = ev.find((e) => e.t === 'entity.created' && ['npc', 'creature'].includes(e.d?.entity?.kind) && !(arrivedAt.size && e.d.entity.kind === 'npc'))?.d.entity;
     if (!who) return null;
     if (who.kind !== 'creature') return of(who.descriptors?.[0] || who.role || who.name, `person:${who.id}`);
-    // a creature's population is set right after its creation (world.js), so the state holds it
-    const pop = who.population_at ?? s?.entities?.[who.id]?.population_at ?? null;
-    return of(who.species || who.descriptors?.[0] || who.name, pop ? `population:${pop}` : `creature:${who.id}`);
+    // a creature's habitat is set right after its creation (world.js), so the state holds it: its population by its key
+    const pop = s?.entities?.[who.id] ? populationOf(s, s.entities[who.id]) : null;
+    return of(who.species || who.descriptors?.[0] || who.name, pop ? `population:${pop.key}` : `creature:${who.id}`);
 }

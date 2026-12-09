@@ -34,9 +34,11 @@ test('outdoor windows and subranges, area schema, board bounds and extractor wor
         assert.equal(validPopulationLevels(c,[13,22]), false);
         assert.equal(validEncounterLevels(c,[2,6]), false);
         assert.equal(validPopulationLevels(c,[2,6]), true);
-        assert.equal(c.deltaVocab.deltas.find(d=>d.type==='area').fields.max_level.max, enabled?23:29);
+        // ADAPTED (Arch-P3, area model): the area delta is removed; the extractor vocabulary has no level fields of its own
+        assert.equal(c.deltaVocab.deltas.find(d=>d.type==='area'), undefined);
         assert.equal(JSON.stringify(listingSchema(c)).includes('"maximum":23'), enabled);
-        assert.equal(extractorSystem(c.deltaVocab).includes('12-14,22-23'), enabled);
+        // ADAPTED (Arch-P3, area model): the windows were words of the removed area delta; the extractor names none now
+        assert.equal(extractorSystem(c.deltaVocab).includes('12-14,22-23'), false);
     }
 });
 test('a synthetic board requires its own guild profile and the configured power-rank windows', () => {

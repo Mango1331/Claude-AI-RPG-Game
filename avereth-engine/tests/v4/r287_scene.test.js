@@ -18,6 +18,7 @@ import { foldChat, rec } from '../../src/host.js';
 import { extractionRequest, processReplyAny } from '../../src/v4/runtime.js';
 import { availableActions, validateActionSelection } from '../../src/action_input.js';
 import { sceneRelation } from '../../src/v4/movement.js';
+import { areaChat } from '../helpers/area_model.js';
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const answer = (k) => F.answers[k].content;
@@ -26,6 +27,10 @@ const CULVERT = 'loc.ashbridge.verge.culvert_where_the_ditch_deepens';
 const rejected = (o) => (o.record?.rejected || []).map((x) => `${x.type}:${x.rule}`);
 const created = (o) => (o.record?.events || []).filter((e) => e.t === 'place.created').map((e) => e.d.place.id);
 const serpents = (s) => Object.values(s.entities).filter((e) => e.kind === 'creature' && /serpent/.test(e.species || ''));
+// ADAPTED (Arch-P3, K3 quarry port): the serpent his successful hunt search came upon is the engine's, booked with the roll
+// before the story (src/v4/quarry.js, source engine/hunt) and present whatever the story tells; the protections below are
+// about the serpent the story reports
+const told = (s) => serpents(s).filter((e) => !(e.source?.kind === 'engine' && e.source.why === 'hunt'));
 const targets = (s) => availableActions(s, content).targets.map((t) => `${t.label}@${t.band}`);
 /** The archived M24 extractor answer with its creature (and what follows it) changed. */
 const m24 = (change = (d) => d, extra = []) => {
@@ -35,11 +40,16 @@ const m24 = (change = (d) => d, extra = []) => {
     a.deltas.forEach((d, i) => { d.seq = i + 1; });
     return a;
 };
+// ADAPTED (Arch-P3, area model): User26 was recorded before the area model (the serpents a population of the verge site,
+// no Umland around Ashbridge); M24 is played on the recording carried over to it (tests/helpers/area_model.js): the verge
+// lies in Ashbridge's countryside, the serpents' area
+const UMLAND = 'loc.ashbridge.umland';
+const F23 = areaChat(F.chat, (c) => foldChat(c), 23).slice(0, 23);
 /** M23/M24 played again from the chat as saved up to M22 (Alaric at the culvert, serpent A dead). */
-const playM24 = (report = answer(33)) => playTurn(F.chat.slice(0, 23), F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(report)] });
+const playM24 = (report = answer(33)) => playTurn(F23, F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(report)] });
 
 test('B1 as played (U26 M24): the second serpent at the open verge around the culvert is booked where he stands; nobody moves (until d847e975)', async () => {
-    const before = foldChat(F.chat, 23).state;
+    const before = foldChat(F23).state; // ADAPTED (Arch-P3, area model): see UMLAND
     assert.equal(before.scene.at, CULVERT);
     assert.deepEqual(sceneRelation(before, content, VERGE), { dir: 'above', scene: true });
     const t = await playM24();
@@ -51,7 +61,7 @@ test('B1 as played (U26 M24): the second serpent at the open verge around the cu
     assert.ok(second && o.state.scene.present.includes(second.id), 'the found serpent is in the scene');
     assert.deepEqual(targets(o.state), ['Ditch Serpent B@MEDIUM']);
     assert.equal(o.state.scene.awareness?.[second.id] ?? o.state.entities[second.id].awareness ?? 'unaware', 'unaware');
-    assert.equal(second.population_at, VERGE);
+    assert.equal(second.habitat, UMLAND); // ADAPTED (Arch-P3, area model): its habitat, the area
     assert.ok(!o.corrections.some((l) => /serpent|not added|not reached/i.test(l)), o.corrections.join(' | '));
     assertAK1(o);
     assertAK2(o);
@@ -64,7 +74,7 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
         const t = await playM24(m24((d) => ({ ...d, scene })));
         const o = await observe(t.chat, t.x);
         assert.ok(rejected(o).includes('creature.new:scene_context'), `${scene}: ${rejected(o).join(', ')}`);
-        assert.ok(!serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id)), scene);
+        assert.ok(!told(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id)), scene);
     }
     // a sighting (present false) is no presence by itself; an awareness told at his scene brings it in at the open verge
     // around him exactly as at the culvert itself (src/delta.js: a report that places someone here brings them in, as
@@ -72,7 +82,7 @@ test('B1 protections: dungeon, Guild hall and settlement stay refused, a remote 
     const presentAfter = async (scene, aware) => {
         const t = await playM24(m24((d) => d.type === 'creature.new' ? { ...d, present: false, scene } : aware ? { ...d, scene } : { ...d, who: 'nobody' }));
         const o = await observe(t.chat, t.x);
-        return serpents(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id));
+        return told(o.state).some((e) => e.status !== 'dead' && o.state.scene.present.includes(e.id));
     };
     assert.equal(await presentAfter(VERGE, false), false, 'a sighting is not presence');
     assert.equal(await presentAfter(VERGE, true), await presentAfter(CULVERT, true), 'the open verge around him is his scene, like his own place');

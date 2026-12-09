@@ -30,6 +30,7 @@ import * as Runtime from '../../src/v4/runtime.js';
 import * as Validate from '../../src/validate.js';
 import { applyEvent } from '../../src/state.js';
 import { today } from '../../src/v4/domain.js';
+import { habitatOf } from '../../src/v4/population.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
@@ -521,10 +522,14 @@ test('The board profile switch only for new offers: a contract v2 published with
 test('.287 GPT-287-03: a hunt at the place of a contract thing finds the beings it seeks, not the thing, from its first try; a search that names the thing beside them still finds it (until fc7a5c4d: the hunt found the seal)', async () => {
     built();
     await withForce(QUIET, async () => {
-        const g = await member(board(SEAL));
+        // ADAPTED (Arch-P3, area model): a population hangs on an area, never on a place of its own; the hut of this notice
+        // lies in Alderwatch's countryside (its Umland), where the serpents live (the notice names that parent)
+        const g = await member(board({ ...SEAL, anchors: [site('the collapsed tally hut', 'loc.alderwatch.umland'), SEAL.anchors[1]] }));
         const { q, at } = await takenAndThere(g);
         // ditch serpents live in the ruin of the hut (a population of this place)
-        inject(g, [{ t: 'place.updated', d: { id: at, set: { population: { anchor: 'serpent', species: 'ditch serpent', levels: [1, 3] } } } }]);
+        const area = habitatOf(g.state(), at);
+        assert.equal(area, 'loc.alderwatch.umland');
+        inject(g, [{ t: 'place.updated', d: { id: area, set: { populations: [...(g.state().places[area].populations || []), { anchor: 'serpent', species: 'ditch serpent', levels: [1, 3] }] } } }]);
         const was = content.rules.checks.difficulty_scores.moderate;
         content.rules.checks.difficulty_scores.moderate = 0.0001; // every search succeeds
         try {

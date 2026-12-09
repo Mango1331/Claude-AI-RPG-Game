@@ -161,7 +161,7 @@ export const SOURCES = Object.freeze([
     // 'occasions' (after the hint, before the motif line: the motif line gives way to it)
     { id: 'settlement_character', klasse: 'K', perspektive: 'welt', kappe: { tokens: 160 }, wachstum: 'eine Zeile je Ankunft in einer Siedlung mit Eigenart (Erstbesuch voll, sonst Kurzform); zählt zu den höchstens 2 Anlasszeilen je Zug (mit occasions)', situationen: w({ default: 2, travel: 3, combat: 0, system: 0 }), rolle: 'SETTLEMENT character line on arrival (G-K2)' },
     { id: 'world_area', klasse: w({ travel: 'S', explore: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest', situationen: w({ default: 1, travel: 3, explore: 3 }), rolle: 'AREA LEVELS' },
-    { id: 'world_populations', klasse: w({ travel: 'S', explore: 'S', guild: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 260, entries: 6 }, wachstum: 'Jagdverträge, Ortskette', situationen: w({ default: 1, travel: 3, explore: 3, guild: 3 }), rolle: 'ESTABLISHED WORLD POPULATIONS' },
+    { id: 'world_populations', klasse: w({ travel: 'S', explore: 'S', guild: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 260, entries: 6 }, wachstum: 'Jagdverträge, Gebietspopulationen', situationen: w({ default: 1, travel: 3, explore: 3, guild: 3 }), rolle: 'ESTABLISHED WORLD POPULATIONS' },
     // written only where equipment is traded this turn (context.js K3): its own trigger is the situation that requires it
     { id: 'gear_market', klasse: 'R', perspektive: 'welt', kappe: { tokens: 900 }, wachstum: 'Inhalt je Build', situationen: ALWAYS, rolle: 'GEAR MARKET rules and retail' },
     // .281 Teil B: the trade here now (positions with what is left, counterparty, bids, his limits; ENT-354ff.): mandatory
@@ -221,12 +221,10 @@ export const REGISTER = new Map(SOURCES.map((s, i) => [s.id, { ...s, index: i, r
  * Kept apart from SOURCES: these are no sections of the narrator's block and take no part in its packing or order.
  */
 export const DIRECTORIES = Object.freeze([
-    { id: 'places', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 24 }, wachstum: 'bekannte Orte (Geschwister und Kinder)',
+    { id: 'places', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 24 }, wachstum: 'bekannte Orte (Arch-Paket 3: ohne Geschwister- und Kinderlisten)',
         geschuetzt: 'aktueller Ort, Ausgänge, Dungeons der RECENT ROUTE, aktive Jagdorte, Ort vor dem Dungeon, Elternort, Dungeon des Raums, Siedlung und Halle, Ziele dieses Zuges, genannte bekannte Orte',
-        gereiht: 'zuletzt besuchte zuerst; dann neue Orte der Siedlung, Realmstädte und Hallen, Dungeons, berichtete Orte; nie besuchte Geschwister und Kinder zuletzt',
+        gereiht: 'zuletzt besuchte zuerst; dann neue Orte der Siedlung, Realmstädte und Hallen, Dungeons, berichtete Orte',
         rest: 'über Namen auflösbar (Ortsbuch resolvePlaceRef); jede bekannte Orts-ID bleibt gültig (valid_places)' },
-    { id: 'ancestry', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 24 }, wachstum: 'gelistete Orte mit Population',
-        geschuetzt: 'Kette des aktuellen Ortes und der Ziele dieses Zuges', gereiht: 'gezeigte Orte mit Population, Gebietsstufen oder Jagdbezug', rest: 'PLACES ohne Populationsbezug' },
     { id: 'objects', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 16 }, wachstum: 'Inventar',
         geschuetzt: 'Ausgerüstetes, eben Erhaltenes oder Benutztes, Genanntes, Vertragsgegenstände, Dinge hier und bei Anwesenden',
         gereiht: 'übrige gehaltene Dinge, neueste zuerst', rest: 'Kurzzeile id (Name, Menge); jede ID bleibt gültig' },
@@ -287,7 +285,6 @@ export const CATALOG_HEADS = Object.freeze([
     // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here (not
     // found yet), by their reserved id, for the extractor's typed field object.new anchor; only in their search area
     { head: 'ANCHORS HERE', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'ungebundene Gegenstandsanker aktiver Verträge v2 mit diesem Ort im Suchbereich' }, wachstum: 'aktive Verträge v2' },
-    { head: 'PLACE ANCESTRY', directory: 'ancestry' },
     { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
     { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },
     { head: 'KNOWN PERSON CONTINUITY', roles: ['X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'bekannte Personen (npcContinuity)' },

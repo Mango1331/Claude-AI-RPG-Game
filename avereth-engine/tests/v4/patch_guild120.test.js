@@ -8,9 +8,11 @@ import { resolveCommands } from '../../src/v4/commands.js';
 import { guildDestination, hallOfSettlement, today } from '../../src/v4/domain.js';
 import { acceptContract, parseBoard, boardRequest, goalText, defeatTally, contractReady, COUNT_BOARD_PROFILE } from '../../src/v4/guild.js';
 import { validateState } from '../../src/validate.js';
+import { withAreas, areaEvents, validateRecorded } from '../helpers/area_model.js';
 const content = await loadProductContent();
 const fx = JSON.parse(fs.readFileSync(new URL('./fixtures/batch15_guild120.json', import.meta.url)));
-const bases = Object.fromEntries(Object.entries(fx.cases).map(([k, c]) => [k, fold(fx.events.slice(0, c.before))]));
+// ADAPTED MOCK (Arch-P3): the recording predates the area model; its hunting state is carried over (tests/helpers/area_model.js)
+const bases = Object.fromEntries(Object.entries(fx.cases).map(([k, c]) => [k, withAreas(fold(fx.events.slice(0, c.before)))]));
 const A = 'quest.cull_bog_striders_at_the_reed_flats_eel_weirs_2';
 const B = 'quest.thin_the_bog_striders_at_the_reed_flats_eel_weirs';
 const VIPER = 'quest.cull_the_mud_viper_at_the_mill_wheel_shallows_2';
@@ -157,7 +159,8 @@ test('120 original T141 through Planner, Runtime, extraction, Reload and Swipe p
     const { prepareGenerationAsync, processReplyAny, runExtraction } = await import('../../src/v4/runtime.js');
     const { foldChat, rec } = await import('../../src/host.js');
     const c = fx.cases.turnin, chat = [
-        { mes: 'Recorded earlier campaign', is_user: false, extra: { avereth: { v: 3, events: structuredClone(fx.events.slice(0, c.before)) } } },
+        // ADAPTED MOCK (Arch-P3): the recorded prefix carried over to the area model (tests/helpers/area_model.js)
+        { mes: 'Recorded earlier campaign', is_user: false, extra: { avereth: { v: 3, events: [...structuredClone(fx.events.slice(0, c.before)), ...areaEvents(fold(fx.events.slice(0, c.before)))] } } },
         { mes: c.input, is_user: true, is_system: false, extra: {} },
     ];
     const calls = [], llm = async req => {
@@ -186,7 +189,8 @@ for (const status of ['completed', 'abandoned']) test('120 a ' + status + ' hunt
 });
 test('120 another world population remains independent', () => {
     const s = structuredClone(bases.accept), q = s.quests[B];
-    q.hunt.at = 'loc.different_hunting_population'; assert.equal(accept(s, q).result.ok, true);
+    // ADAPTED (Arch-P3, area model): a population is its area's; another area is another population
+    q.hunt.at = q.hunt.area = 'loc.different_hunting_population'; assert.equal(accept(s, q).result.ok, true);
 });
 function dungeonContracts(s) {
     const q = structuredClone(s.quests[B]); delete q.hunt;
@@ -209,7 +213,8 @@ test('120 already active historical duplicates keep their original completed pay
     const s = fold(JSON.parse(JSON.stringify(fx.events)));
     assert.equal(s.quests[A].status, 'completed'); assert.equal(s.quests[B].status, 'completed');
     for (const id of [A, B]) assert.equal(fx.events.filter(e => e.t === 'transaction.completed' && e.d.quest === id).length, 1);
-    assert.deepEqual(validateState(s, content), []);
+    // ADAPTED (Arch-P3, area model): the recording's own hunts predate areas (no migration of old saves); excepted exactly
+    assert.deepEqual(validateRecorded(s, content), []);
 });
 test('120 Ruleset 1 keeps its previous acceptance semantics', () => {
     const s = structuredClone(bases.accept); s.meta.ruleset = 1;

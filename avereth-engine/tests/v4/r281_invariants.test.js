@@ -16,6 +16,7 @@ import { engineAt, loadCorpus, goldEngine } from '../../tools/replay/replay.mjs'
 import { recording } from '../../tools/gold/convert.mjs';
 import * as Prüfer from '../../tools/replay/mechanical_invariants.mjs';
 import * as Validate from '../../src/validate.js';
+import { validateRecorded, areaChat } from '../helpers/area_model.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
@@ -25,7 +26,8 @@ import { hash32 } from '../../src/util.js';
 
 const content = await loadProductContent();
 const E = await engineAt();
-const { validateState } = Validate;
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+const validateState = validateRecorded;
 const missing = (name) => () => { throw new Error(`${name} is not in this build`); };
 const checkChat = Prüfer.checkChat || missing('checkChat');
 const createLogScan = Validate.createLogScan || missing('createLogScan');
@@ -33,7 +35,7 @@ const stateHints = Validate.stateHints || (() => []);
 const scanChat = Validate.scanChat || missing('scanChat');
 
 const root = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
-const u22 = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
+const u22Recorded = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
 function corpora() {
     const chats = loadCorpus().map((r) => [`replay:${r.source.label}`, r.chat]);
     const dir = path.join(root, 'tests/replay/modern'), gz = (n) => JSON.parse(gunzipSync(fs.readFileSync(path.join(dir, `${n}.json.gz`))));
@@ -41,7 +43,7 @@ function corpora() {
     // Arch P1C: the modern corpus is recorded in the old coins; an engine of gold reads it value-equally adapted on load
     const adapt = goldEngine(E.content) ? recording : (chat) => chat;
     for (const arm of Object.keys(JSON.parse(fs.readFileSync(path.join(dir, 'sources.json'))))) chats.push([`modern:${arm.split('20261127-')[1]}`, adapt(gz(arm).messages.map((k) => pool[k]))]);
-    chats.push(['user22', u22]);
+    chats.push(['user22', u22Recorded]);
     return chats;
 }
 
@@ -65,7 +67,7 @@ test('F4a Stufe 1: the replay corpus, the modern corpus and User22 pass the line
 });
 
 test('F4a S1–S7: each region names its broken state; the whole state of a fight names nothing', () => {
-    const s = structuredClone(foldChat(u22, 28).state); // User22 M27: the fight enc.t12 runs, Dole beside him
+    const s = structuredClone(foldChat(u22Recorded, 28).state); // User22 M27: the fight enc.t12 runs, Dole beside him
     const foe = Object.keys(s.encounter.combatants).find((id) => s.encounter.combatants[id].side === 'hostile');
     s.encounter.line = { lo: -3, hi: 3, x: Object.fromEntries(Object.keys(s.encounter.combatants).map((id, i) => [id, id === 'pc' ? 0 : i % 3])) };
     assert.deepEqual(validateState(s, content), [], 'a whole fight with its line');
@@ -92,7 +94,7 @@ test('F4a S1–S7: each region names its broken state; the whole state of a figh
         assert.ok(found.some((p) => p.startsWith(message)), `until .280: ${what} not named (${found.join(' | ') || 'no problem'})`);
     }
     // S3 a following member who is elsewhere is a hint, never an integrity problem (a real separation exists)
-    const apart = structuredClone(foldChat(u22, 54).state);
+    const apart = structuredClone(foldChat(u22Recorded, 54).state);
     apart.scene.present = apart.scene.present.filter((id) => id !== 'npc.dole');
     delete apart.scene.positions['npc.dole'];
     apart.party.members['npc.dole'].mode = 'follow';
@@ -137,15 +139,15 @@ test('F4a log scan: a once-only key in two active messages is a second booking; 
 });
 
 test('F4a career.recorded: a second record of a source still counts once, no longer silently; the Prüfer refuses it', () => {
-    const s = structuredClone(foldChat(u22, 30).state); // User22 M29 recorded fight:enc.t12
-    const again = messageEvents(u22[29]).find((e) => e.t === 'career.recorded');
+    const s = structuredClone(foldChat(u22Recorded, 30).state); // User22 M29 recorded fight:enc.t12
+    const again = messageEvents(u22Recorded[29]).find((e) => e.t === 'career.recorded');
     const before = structuredClone(s.career);
     applyEvent(s, again);
     const { repeated, ...counted } = s.career;
     assert.deepEqual(counted, before, 'counted once: stats, feats and style unchanged');
     assert.deepEqual(repeated?.map((r) => r.source), [again.d.source], 'until .280: a repetition left no trace');
     assert.deepEqual(stateHints(s), [`career source ${again.d.source} recorded again at turn ${s.turn} (counted once)`]);
-    assert.throws(() => Prüfer.checkEvents(E, foldChat(u22, 30).state, [again], 'r281'), /career source recorded twice/, 'until .280: the Prüfer let it pass');
+    assert.throws(() => Prüfer.checkEvents(E, foldChat(u22Recorded, 30).state, [again], 'r281'), /career source recorded twice/, 'until .280: the Prüfer let it pass');
 });
 
 test('F4a S1 at its producer: a later Guild notice at "the X" hunts at the established X, never a second place of its name', () => {
@@ -171,6 +173,9 @@ test('F4a S1 at its producer: a later Guild notice at "the X" hunts at the estab
 });
 
 test('F4a #audit: the integrity of the record on command only, as a display; nothing is booked', async () => {
+    // ADAPTED MOCK (Arch-P3): the audit shows the engine's own validation; the User22 recording is carried over to the
+    // area model first (its hunts predate areas: tests/helpers/area_model.js), the recorded file stays as it is
+    const u22 = areaChat(u22Recorded, foldChat);
     const chat = structuredClone(u22);
     chat.push({ is_user: true, mes: '#audit', extra: {} });
     const r = await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async () => { throw new Error('no model for a command'); } });

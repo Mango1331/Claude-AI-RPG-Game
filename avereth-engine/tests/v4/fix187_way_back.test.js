@@ -15,7 +15,8 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat, rec } from '../../src/host.js';
 import { mapPlan } from '../../src/v4/planner.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { Chat4 } from './harness.js';
 import { say, sayRepaired, outcomeOf, linesOf } from './patch8_lib.js';
 import { ineffectiveMoves } from '../../src/v4/planner.js';

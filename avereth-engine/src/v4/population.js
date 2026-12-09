@@ -1,58 +1,89 @@
-// Architecture package C (.132, patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md §5): explicit population
-// membership and life stage of a new creature, one rule for the extractor's parser (a semantic issue it may repair) and
-// for World (which refuses the creature when the repair did not settle it). Membership is the extractor's statement,
-// validated at the confirmed place of the event and its ancestors; it is never derived from a name, never from a level,
-// and it puts no creature anywhere (membership is no presence).
-import { lineage } from './domain.js';
+// Arch-Paket 3 (§13.4.5): populations hang on areas, not on places or place chains. An area is a scaffold node: the
+// Umland of a settlement (umland_of) or a named landscape (kind region or wilderness); a true Dungeon is its own (its
+// creatures are the engine's, src/v4/living.js). The engine gives every creature it creates or takes over from the story
+// its habitat (the area it is met in) and its life stage (young only when stated); the extractor names no population.
+// A creature is a member of a population of its habitat by its species (sameSpecies); membership puts it nowhere.
+import { normText } from '../util.js';
+import { lineage, umlandOf, sameSpecies, kindOf } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 
-export const INDEPENDENT = 'independent';
 export const LIFE_STAGES = ['adult', 'young'];
+const AREA_KINDS = new Set(['region', 'wilderness']);
 
-/** The populations a creature met at this place may belong to: the place itself and its ancestors; none in a Dungeon. */
-export function populationsAt(state, at) {
-    if (!at || !state.places?.[at] || trueDungeonOf(state, at)) return [];
-    return lineage(state, at).filter((id) => state.places[id]?.population);
+/** An area: a settlement's Umland or a named landscape (region, wilderness); never a true Dungeon. */
+export function isArea(s, id) {
+    const p = id ? s.places?.[id] : null;
+    return !!p && (!!p.umland_of || AREA_KINDS.has(p.kind)) && !trueDungeonOf(s, id);
 }
 
 /**
- * Validate a creature.new's population and life_stage at the place of its event (at: a known place id, or null when the
- * report establishes none: a remote sighting without its place). Returns { why } for a semantic issue, else the values
- * World stores: { population: place id | null (independent), life_stage, anchor: the canonical body plan or null }.
+ * The habitat of a creature met at a place: in a true Dungeon its root; else the place itself when it is an area, the
+ * area that holds the persistent place, or the Umland of the settlement it lies in; none on the open road of the realm
+ * (or for a campaign without an Umland).
  */
-export function creatureContract(state, content, at, d) {
-    const stage = d.life_stage ?? null;
-    let pop = d.population ?? null;
-    const dungeon = at && state.places?.[at] ? trueDungeonOf(state, at) : null;
-    const badStage = { why: `life_stage must be "adult" or "young" (the reply's age of ${d.species || d.ref || 'this creature'}; "young" only for juveniles: young, cubs, pups, yearlings ...)` };
-    if (dungeon) {
-        // a true Dungeon's creatures belong to no outdoor population: missing or independent mean just that; its
-        // encounters keep their own identity, body plan and level (src/v4/living.js), so no age is required there
-        if (stage !== null && !LIFE_STAGES.includes(stage)) return badStage;
-        if (pop === null || pop === INDEPENDENT) return { population: null, life_stage: stage, anchor: null };
-        return { why: `population: ${pop} is an outdoor population; a creature inside the Dungeon ${state.places[dungeon]?.name || dungeon} belongs to none (use "${INDEPENDENT}")` };
+export function habitatOf(s, at) {
+    if (!at || !s.places?.[at]) return null;
+    const dungeon = trueDungeonOf(s, at);
+    if (dungeon) return dungeon;
+    for (const id of lineage(s, at)) {
+        if (isArea(s, id)) return id;
+        if (s.places[id].kind === 'settlement') return umlandOf(s, id);
     }
-    if (!LIFE_STAGES.includes(stage)) return badStage;
-    const valid = populationsAt(state, at);
-    const options = [...valid.map((id) => `${id} (${state.places[id].population.species}, ${state.places[id].population.anchor})`), `"${INDEPENDENT}"`].join(', ');
-    if (pop === null) return { why: `population is required for a creature met outside a Dungeon: the id of the population it belongs to at this place or above it, else "${INDEPENDENT}" (here: ${options})` };
-    if (pop === INDEPENDENT) return { population: null, life_stage: stage, anchor: null };
-    // An explicitly supplied, exact species value can identify one local record.
-    // Missing membership, visitors, similar names and an ambiguous lineage stay distinct.
-    if (!valid.includes(pop) && pop === d.species) {
-        const matches = valid.filter(id => {
-            const p = state.places[id].population;
-            return p.species === pop && p.anchor === d.anchor;
-        });
-        if (matches.length === 1) pop = matches[0];
-    }
-    if (!valid.includes(pop)) return { why: `population: ${pop} is no population of ${at ? state.places[at]?.name || at : 'an established sighting place'} or its ancestors (here: ${options}); a creature that belongs to none is "${INDEPENDENT}"` };
-    // the population's body plan is canonical for its members; the report's own body plan must be that one (a giant
-    // boar reported into a turtle population is no member: GiantBoar ≠ Turtle)
-    const population = state.places[pop].population;
-    if (d.anchor !== population.anchor) return { why: `population: ${pop} holds ${population.species} (body plan ${population.anchor}); ${d.species || d.ref} (body plan ${d.anchor}) is no member of it: give its own population or "${INDEPENDENT}"` };
-    return { population: pop, life_stage: stage, anchor: population.anchor };
+    return null;
 }
 
-/** The life stage of a creature: its stored one; an entity of an older record has none (namesYoung decides there). */
-export const lifeStageOf = (e, young) => e?.life_stage || (young ? 'young' : 'adult');
+/** The identity of one population: its area and its species. */
+export const popKey = (area, species) => `${area}#${normText(species)}`;
+
+/** The populations an area holds ({species, anchor, levels}), each with its area and key. */
+export function populationsOf(s, area) {
+    if (!isArea(s, area)) return [];
+    return (s.places[area].populations || []).map((p) => ({ ...p, area, key: popKey(area, p.species) }));
+}
+
+/** A population by its key (popKey), or null. */
+export function populationByKey(s, key) {
+    const i = String(key || '').lastIndexOf('#');
+    return i > 0 ? populationsOf(s, key.slice(0, i)).find((p) => p.key === key) || null : null;
+}
+
+/** The populations of the area a place lies in (habitatOf). */
+export const populationsAround = (s, at) => populationsOf(s, habitatOf(s, at));
+
+/**
+ * The population of an area a reported kind is: the one of the same species; else the one population whose species the
+ * report names more generally ("wolf" in a land of grey wolves, the same head noun, no word of its own). Else null.
+ */
+export function populationFor(s, area, species) {
+    const pops = populationsOf(s, area);
+    if (!pops.length || !normText(species)) return null;
+    const same = pops.find((p) => sameSpecies(p.species, species));
+    if (same) return same;
+    const k = kindOf(species, { species: true });
+    if (!k.head) return null;
+    const general = pops.filter((p) => {
+        const w = kindOf(p.species, { species: true });
+        return w.head === k.head && [...k.words].every((x) => w.words.has(x));
+    });
+    return general.length === 1 ? general[0] : null;
+}
+
+/** The population of its habitat a creature is a member of: the one of its species, or null. */
+export function populationOf(s, e) {
+    if (!e?.habitat || e.kind !== 'creature') return null;
+    return populationsOf(s, e.habitat).find((p) => sameSpecies(p.species, e.species || '')) || null;
+}
+
+/** The life stage of a creature: young only when stated (the engine's quarry carries the contract's), else adult. */
+export const lifeStageOf = (e) => (e?.life_stage === 'young' ? 'young' : 'adult');
+
+/**
+ * The engine's take-over of a creature the story reports (world.js), at the place of its event (null: a remote sighting
+ * without its place): its habitat, its life stage (young only when stated) and the population of that area it is of
+ * its species (its species and body plan are then the population's). Never a refusal.
+ */
+export function takeOver(s, at, d) {
+    const habitat = habitatOf(s, at);
+    const population = habitat && !trueDungeonOf(s, habitat) ? populationFor(s, habitat, d.species || '') : null;
+    return { habitat, life_stage: d.life_stage === 'young' ? 'young' : 'adult', population };
+}

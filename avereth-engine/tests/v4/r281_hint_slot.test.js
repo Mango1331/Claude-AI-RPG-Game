@@ -30,11 +30,14 @@ import { Dice } from '../../src/rng.js';
 const content = await loadProductContent();
 const REALM = 'realm.valedorn_crown';
 const WOOD = 'loc.r281_wood', GLADE = 'loc.r281_wood.glade', BROOK = 'loc.r281_wood.brook';
+// ADAPTED (Arch-P3, area model): the Hartwood's population hangs on the area (populations) and is named by its key
+// (area#species); a creature is of it by its habitat and species; the reply names no population
+const BOARS = `${WOOD}#wild boar`;
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 const TRACE = { open: true, kind: 'trace' };
 const LOOK = (n = '') => ({ type: 'other', what: 'look around', quote: `I look around${n}` });
 const placed = (s) => {
-    s.places[WOOD] = { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } };
+    s.places[WOOD] = { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], populations: [{ species: 'wild boar', anchor: 'boar', levels: [4, 7] }] };
     s.places[GLADE] = { id: GLADE, name: 'Oak glade', kind: 'site', parent: WOOD, realm: REALM, tags: [] };
     s.places[BROOK] = { id: BROOK, name: 'Brook bend', kind: 'site', parent: WOOD, realm: REALM, tags: [] };
     s.scene.at = GLADE;
@@ -63,9 +66,9 @@ test('2F/2A: one window per eligible turn, its world evidence from booked state 
             // all once the population is locked (no free evidence: today's text)
             assert.deepEqual(auth.pulse.anchor, d.anchor, `turn ${n}`);
             if (d.anchor) assert.ok(['population', 'atmosphere'].includes(d.anchor.type), JSON.stringify(d.anchor));
-            else assert.ok(s.hint_recent?.[`anchor:population:${WOOD}`], 'no evidence only once the one candidate is locked');
+            else assert.ok(s.hint_recent?.[`anchor:population:${BOARS}`], 'no evidence only once the one candidate is locked');
             if (d.anchor?.type === 'population') {
-                assert.equal(d.anchor.ref, WOOD);
+                assert.equal(d.anchor.ref, BOARS); // ADAPTED (Arch-P3, area model): the population by its key
                 assert.match(d.anchor.label, /wild boar known around Hartwood/, 'the established population, its species only');
                 assert.doesNotMatch(d.anchor.label, /\d/, 'no levels or counts');
             }
@@ -87,7 +90,7 @@ test('2F/2A: one window per eligible turn, its world evidence from booked state 
     });
     assert.equal(seen.size, 1, 'the one population was offered once in twelve turns (the lock)');
     // the PULSE window itself is unchanged by the slot: chance, kind and roll of the same turn without any population
-    const bare = clone(s0); delete bare.places[WOOD].population;
+    const bare = clone(s0); delete bare.places[WOOD].populations;
     await withForce(null, () => {
         for (let n = 1; n <= 8; n++) {
             const a = story(s0, [LOOK()], `*I look around the glade ${n}*`), b = story(bare, [LOOK()], `*I look around the glade ${n}*`);
@@ -120,7 +123,7 @@ test('2F: a halt or a closed window has no hint; a meeting points only to a popu
     const meeting = { open: true, kind: 'meeting', roll: 0 };
     assert.equal(anchorFor(s0, { ...meeting, frame: 'wild', exposure: 'scene', at: GLADE }), null, 'no evidence: none');
     const tame = clone(s0);
-    tame.entities['cr.r281_boar'] = { id: 'cr.r281_boar', kind: 'creature', species: 'wild boar', population_at: WOOD, threat: false, status: 'alive' };
+    tame.entities['cr.r281_boar'] = { id: 'cr.r281_boar', kind: 'creature', species: 'wild boar', habitat: WOOD, threat: false, status: 'alive' };
     const m = anchorFor(tame, { ...meeting, frame: 'wild', exposure: 'scene', at: GLADE });
     assert.equal(m.type, 'population');
     assert.match(m.label, /harmless wild boar of Hartwood \(they do not attack\)/);
@@ -145,7 +148,7 @@ test('2F: a halt or a closed window has no hint; a meeting points only to a popu
 test('2F lock (ENT-142): an unchanged occasion stays locked after more than eight other hints and a change of room; a new version of its evidence offers it again', async () => {
     const g = await campaign(content);
     let s = placed(clone(g.state()));
-    const key = `anchor:population:${WOOD}@0.0`;
+    const key = `anchor:population:${BOARS}@0.0`;
     await withForce(TRACE, () => {
         let n = 0;
         while (!s.hint_recent?.[hintIdentity(key)] && n < 12) s = story(s, [LOOK()], `*I study the ground ${++n}*`).state;
@@ -162,14 +165,14 @@ test('2F lock (ENT-142): an unchanged occasion stays locked after more than eigh
             s = t.state;
         }
         // a new member of the population is booked (a new version of its evidence): the occasion may come again
-        applyEvent(s, { t: 'entity.created', d: { entity: { id: 'cr.r281_boar', kind: 'creature', name: null, species: 'wild boar', population_at: WOOD, threat: true, status: 'alive', descriptors: ['wild boar'] } } });
+        applyEvent(s, { t: 'entity.created', d: { entity: { id: 'cr.r281_boar', kind: 'creature', name: null, species: 'wild boar', habitat: WOOD, threat: true, status: 'alive', descriptors: ['wild boar'] } } });
         const again = [];
         for (let i = 1; i <= 10; i++) {
             const t = story(s, [LOOK()], `*I look about the bend again ${i}*`);
             if (offeredKey(t)) again.push(offeredKey(t));
             s = t.state;
         }
-        assert.deepEqual(again, [`anchor:population:${WOOD}@1.0`], 'the new version once, then locked again');
+        assert.deepEqual(again, [`anchor:population:${BOARS}@1.0`], 'the new version once, then locked again');
     });
 });
 
@@ -198,7 +201,7 @@ const ASK = (g, settings, text, ...commands) => {
     return prepareGenerationAsync(g.chat, g.content, { type: 'normal', settings: { planner: true, ...settings }, llm: g.llm });
 };
 const WOOD_EVENTS = [
-    { t: 'place.created', d: { place: { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], by: 'story', population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } } } },
+    { t: 'place.created', d: { place: { id: WOOD, name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], by: 'story', populations: [{ species: 'wild boar', anchor: 'boar', levels: [4, 7] }] } } },
     { t: 'place.created', d: { place: { id: GLADE, name: 'Oak glade', kind: 'site', parent: WOOD, realm: REALM, tags: [], by: 'story' } } },
 ];
 /**
@@ -223,7 +226,7 @@ test('2F switch (settings.hintSlot): off takes out only the optional hint line; 
     const on = await inWood();
     const off = await inWood({ hintSlot: false }, on.looks);
     const [a, b] = [lastUser(on), lastUser(off)];
-    assert.equal(outcomeOf(on).auth.hint?.key, `anchor:population:${WOOD}@0.0`, 'this seed and turn: the population is the evidence');
+    assert.equal(outcomeOf(on).auth.hint?.key, `anchor:population:${BOARS}@0.0`, 'this seed and turn: the population is the evidence');
     assert.equal(outcomeOf(off).auth.hint, undefined, 'off: no hint chosen');
     // every event but the outcome's hint is the same: the window and its evidence (diagnosis) included
     // (.282: the interpreter's measured time, cmd.interpreted.ms, is a diagnostic the replay ignores too; a run of 1 ms
@@ -269,7 +272,7 @@ test('2F revision: swipe and regenerate keep the hint with the record; an edit o
     assert.equal(g.state().hint_recent[hintIdentity(first.hint.key)].key, first.hint.key);
     // the reply brings a boar of the Hartwood: the motif of the window and the hint used (diagnosis only)
     const r = await g.reply('Fresh rooting marks lead to a young boar snuffling at the roots.', { expected: {}, deltas: [
-        { seq: 1, type: 'creature.new', ref: 'boar', species: 'wild boar', anchor: 'boar', desc: ['young boar'], count: 1, present: true, band: 'MEDIUM', cluster: null, stronger: null, threat: false, more: null, population: WOOD, life_stage: 'young' }] });
+        { seq: 1, type: 'creature.new', ref: 'boar', species: 'wild boar', anchor: 'boar', desc: ['young boar'], count: 1, present: true, band: 'MEDIUM', cluster: null, stronger: null, threat: false, more: null, life_stage: 'young' }] });
     const outcome = r.record.events.find((e) => e.t === 'pulse.outcome')?.d;
     assert.equal(outcome.hint, first.hint.key);
     assert.equal(outcome.hint_used, true);

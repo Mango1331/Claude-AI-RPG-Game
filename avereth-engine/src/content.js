@@ -53,14 +53,8 @@ export function indexContent(pack) {
     const windows = outdoor.flatMap(([, profile]) => profile.windows);
     c.outdoorMax = Math.max(...windows.map(([, hi]) => hi));
     if (c.deltaVocab) {
-        const deltas = c.deltaVocab.deltas.map(d => {
-            if (d.type !== 'area') return d;
-            const fields = { ...d.fields };
-            for (const key of ['min_level', 'max_level']) fields[key] = { ...fields[key], max: c.outdoorMax };
-            const summary = d.summary.replace('{ranks}', c.outdoorRanks)
-                .replace('{windows}', windows.map(pair => pair.join('-')).join(','));
-            return { ...d, fields, summary };
-        });
+        // Arch-Paket 3 (§13.4.5, §13.8): the area delta and its level fields are gone; populations are the board's
+        const deltas = c.deltaVocab.deltas;
         c.deltaVocab = { ...c.deltaVocab, outdoorRanks: c.outdoorRanks, marketRank: Object.keys(c.gear.instances.market_factors).join('/'), deltas };
     }
     for (const cls of pack.classes.classes) c.classes.set(cls.id, cls);

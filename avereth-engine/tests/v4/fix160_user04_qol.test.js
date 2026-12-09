@@ -10,7 +10,8 @@ import { buildContext } from '../../src/context.js';
 import { playerTurnV4, replyTurnV4 } from '../../src/v4/turn.js';
 import { sealRefusal } from '../../src/v4/living.js';
 import { boardView } from '../../src/hud.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, withAreas } from '../helpers/area_model.js';
 
 const content = await loadProductContent();
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user04_qol159.json.gz', import.meta.url))));
@@ -19,7 +20,8 @@ const root = 'loc.old_crown_catacombs';
 const lower = `${root}.sloping_worn_passage`;
 const text = (s, input = 'I examine the passage.') => buildContext(s, content, { input, outcome: s.last.outcome, budget: 1400 }).text;
 const sourceContext = i => turnBlock(f.chat, i - 1, content, { budget: 1400, rulesBudget: 800, recentTurns: 4, engineLore: false }).context;
-const boardRead = () => playerTurnV4(before(71), content, f.chat[71].mes, { msg: 71, c: true,
+// ADAPTED MOCK (Arch-P3): the recorded hunting sites predate areas; carried over before the board is read again
+const boardRead = () => playerTurnV4(withAreas(before(71)), content, f.chat[71].mes, { msg: 71, c: true,
     commands: rec(f.chat[71]).events.find(e => e.t === 'cmd.interpreted').d.commands, board: f.board });
 
 test('160 original first fight control and new-base counterfactual retain the intended lethal difference', () => {

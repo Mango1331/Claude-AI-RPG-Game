@@ -13,7 +13,8 @@ import { loadProductContent } from '../helpers.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Prüfer from '../../tools/replay/mechanical_invariants.mjs';
 import { foldChat, foldBlock, messageEvents, rec } from '../../src/host.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState } from '../helpers/area_model.js';
 import { onEditedV4, onSwipedV4, refreshRevisionDisplay, prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { hash32 } from '../../src/util.js';
 

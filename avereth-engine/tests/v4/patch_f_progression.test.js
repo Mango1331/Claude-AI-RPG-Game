@@ -21,6 +21,8 @@ import { runCommands } from '../../src/commands.js';
 import { campaign, say, inject, outcomeOf } from './patch8_lib.js';
 import { boardPlaceEvents } from '../../src/v4/known.js';
 
+import { populationsOf, populationOf } from '../../src/v4/population.js';
+import { huntCredit } from '../../src/v4/guild.js';
 const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
 const copy = structuredClone;
@@ -120,7 +122,7 @@ test('F progression: booking fixes a reported world population without spawning 
     // his knowledge; the confirmed reading of the board makes it known by the Guild's notice (board.shown with
     // boardPlaceEvents, in event order). Until .280 it was 'reported' from the booking on
     assert.equal(p.name, 'Mire Pasture 2'); assert.equal(p.known, 'unknown');
-    assert.deepEqual(p.population.levels, [8, 11]);
+    assert.deepEqual(populationsOf(s, quests[2].hunt.area)[0].levels, [8, 11]); // ADAPTED (Arch-P3, area model): the population is its area's
     assert.ok(events.some(e => e.t === 'place.created'));
     for (const e of boardPlaceEvents(s, quests.map((q) => q.id))) applyEvent(s, e);
     assert.equal(s.places[quests[2].hunt.at].known, 'reported');
@@ -130,7 +132,7 @@ test('F progression: matching creatures use their local population and stay fixe
     const { s, emit, quests } = booked();
     const e = beast(s, emit, quests[2].hunt.at);
     assert.ok(e.profile.level >= 8 && e.profile.level <= 11);
-    assert.equal(e.population_at, quests[2].hunt.at);
+    assert.equal(e.habitat, quests[2].hunt.area); // ADAPTED (Arch-P3, area model): membership is the habitat (area)
     const profile = copy(e.profile); s.entities.pc.sheet.level = 14;
     materialise(s, c, Dice.from(s), emit, e.id);
     assert.deepEqual(e.profile, profile);
@@ -150,14 +152,15 @@ test('F progression: only the contracted population counts, not same-kind kills 
     const right = beast(s, emit, q.hunt.at, 'mon.right');
     const elsewhere = beast(s, emit, quests[0].hunt.at, 'mon.elsewhere');
     const weak = beast(s, emit, q.hunt.at, 'mon.weak', { level: 1 });
-    for (const e of [right, elsewhere, weak]) setFactEvents(s, { s: e.id, p: 'status', o: 'dead', source: { kind: 'engine' } }).forEach(emit);
+    // ADAPTED (Arch-P3, area model): only an end of the engine's combat (its encounter) is credited
+    for (const e of [right, elsewhere, weak]) setFactEvents(s, { s: e.id, p: 'status', o: 'dead', source: { kind: 'engine', encounter: 'enc.test' } }).forEach(emit);
     assert.equal(defeatTally(s, c, q)[0].killed, 1);
 });
 test('F progression: published populations cannot be overwritten by a later board', () => {
     const { s, quests } = booked(), ls = listings();
     ls[2].habitat.min_level = 4; ls[2].habitat.max_level = 7; ls[2].level = 5;
     assert.ok(parse(s, ls).refused.some(x => /established|population|habitat/i.test(x.why)));
-    assert.deepEqual(s.places[quests[2].hunt.at].population.levels, [8, 11]);
+    assert.deepEqual(populationsOf(s, quests[2].hunt.area)[0].levels, [8, 11]); // ADAPTED (Arch-P3, area model)
 });
 test('F progression: JSON event replay preserves populations, contracts and creature levels', () => {
     const { s, base, events, emit, quests } = booked(); beast(s, emit, quests[3].hunt.at);
@@ -233,7 +236,7 @@ test('F progression: actual arrival and extraction bind a creature to the report
         { seq: 2, type: 'creature.new', ref: 'cre.mire_pack', species: 'feral wolf', anchor: 'wolf', desc: ['feral wolves'], count: 2, present: true, band: 'MEDIUM', more: true, scene: at, population: at, life_stage: 'adult' },
     ] }, { msg: 20, prose: 'Alaric reaches the pasture. Two feral wolves circle the trough.' });
     assert.equal(r.state.scene.at, at);
-    const foes = Object.values(r.state.entities).filter(e => e.population_at === at);
+    const foes = Object.values(r.state.entities).filter(e => e.kind === 'creature' && e.habitat === q.hunt.area); // ADAPTED (Arch-P3, area model)
     assert.equal(foes.length, 2, JSON.stringify(r.record?.rejected));
     assert.ok(foes.every(e => e.profile.level >= 4 && e.profile.level <= 7));
     assert.deepEqual(validateState(r.state, c), []);
@@ -271,7 +274,9 @@ test('F progression: a returned kill cannot be paid twice; historical hunts reta
     const { s, emit, quests } = booked(), q = quests[0], hall = s.scene.at;
     resolveCommands(s, c, [{ seq: 1, type: 'quest.accept', quest: q.id, quote: 'I accept this contract.' }], emit, { c: true });
     const e = beast(s, emit, q.hunt.at);
-    setFactEvents(s, { s: e.id, p: 'status', o: 'dead', source: { kind: 'engine' } }).forEach(emit);
+    // ADAPTED (Arch-P3): an engine combat end, booked as the engine books it (its status, the log's order mark, and its fact)
+    emit({ t: 'entity.status', d: { id: e.id, status: 'dead' } });
+    setFactEvents(s, { s: e.id, p: 'status', o: 'dead', source: { kind: 'engine', encounter: 'enc.test' } }).forEach(emit);
     s.scene.at = hall;
     s.last.outcome = { c: true, auth: { c: true, gos: [] }, expected_keys: {} };
     const ready = applyWorld(s, c, { scene: hall, expected: {}, deltas: [{ seq: 1, type: 'quest.ready', quest: q.id, note: 'The feral wolf is defeated.', depends_on: [] }] }, { msg: 40 });
@@ -326,7 +331,7 @@ test('F progression: a reported creature enters under its canonical ID and gets 
     ] }, { msg: 62 });
     assert.equal(Object.keys(next.state.entities).length, Object.keys(first.state.entities).length);
     materialise(next.state, c, Dice.from(next.state), event => applyEvent(next.state, event), e.id);
-    assert.equal(next.state.entities[e.id].population_at, at); assert.ok(next.state.entities[e.id].profile.level >= 8);
+    assert.equal(next.state.entities[e.id].habitat, quests[2].hunt.area); assert.ok(next.state.entities[e.id].profile.level >= 8); // ADAPTED (Arch-P3, area model)
 });
 
 test('F progression: P2 display and a real Bolt agree at exactly nine available MP', async () => {
@@ -358,7 +363,7 @@ test('Proven board read binds the approved E population to each published outdoo
     const emit = event => applyEvent(s,event);
     bookBoard(s,c,n,result.listings,emit);
     for (const q of Object.values(s.quests).filter(q=>q.rank==='Proven' && q.status==='listed')) {
-        assert.ok(s.places[q.hunt.at].population.levels[0]>=15);
+        assert.ok(populationsOf(s,q.hunt.area)[0].levels[0]>=15); // ADAPTED (Arch-P3, area model)
         const enemy=beast(s,emit,q.hunt.at,'mon.'+q.id);
         assert.ok(enemy.profile.level>=15 && enemy.profile.level<=29);
     }
@@ -374,9 +379,11 @@ test('an exceptional adult beside its F pack has its own fixed profile and no po
     const ids=r.events.filter(e=>e.t==='entity.created').map(e=>e.d.entity.id);
     assert.equal(ids.length,3,JSON.stringify(r.record?.rejected));
     for(const id of ids) materialise(r.state,c,Dice.from(r.state),e=>applyEvent(r.state,e),id);
-    assert.deepEqual(ids.slice(0,2).map(id=>r.state.entities[id].population_at),[at,at]);
+    // ADAPTED (Arch-P3, area model): the pack is of the area's population; the exceptional adult is taken over by no population
+    assert.deepEqual(ids.slice(0,2).map(id=>populationOf(r.state,r.state.entities[id])?.area),[q.hunt.area,q.hunt.area]);
     const alpha=r.state.entities[ids[2]];
-    assert.ok(!alpha.population_at && alpha.profile.level>=15 && alpha.profile.level<=29,JSON.stringify(alpha));
+    assert.ok(alpha.profile.level>=15 && alpha.profile.level<=29,JSON.stringify(alpha));
+    assert.equal(huntCredit(r.state,c,{...q,status:'active'})({...alpha,status:'dead'}),false,'no population credit');
     assert.ok(ids.slice(0,2).every(id=>r.state.entities[id].profile.level<=7));
 });
 test('a retired merchant with established E experience keeps profession, fixed sheet and trained skill across PC levels',()=>{

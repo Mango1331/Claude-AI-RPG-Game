@@ -6,10 +6,14 @@ import { boardFor, generateBoard, prepareGenerationAsync } from '../../src/v4/ru
 import { parseInitialBoard } from '../../src/v4/guild.js';
 import { foldChat, rec } from '../../src/host.js';
 import { loadProductContent } from '../helpers.js';
+import { withAreas } from '../helpers/area_model.js';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user12_initial_board.json.gz',import.meta.url))));
 const content = await loadProductContent();
-const before = foldChat(fixture.prefix).state;
+// ADAPTED (Arch-P3, area model): the recording has no Umland around Ashbridge, so the millrace pike (a site of the town)
+// would lie in no hunting area. Carried over to the area model (tests/helpers/area_model.js) the board sees the countryside
+// the town has under it, and the three bad listings are diagnosed as before
+const before = withAreas(foldChat(fixture.prefix).state);
 const need = boardFor(before,content,fixture.cmds,{c:true});
 
 test('the first User12 board diagnoses all three bad listings and can use one bounded repair', async () => {

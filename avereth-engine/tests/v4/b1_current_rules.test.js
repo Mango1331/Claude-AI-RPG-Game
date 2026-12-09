@@ -102,7 +102,8 @@ test('B1: a flagless campaign plays the current values (AoE starter pool, F bala
     const burst = await campaign(content, { cls: 'Mage', skills: 'Arcane Burst + Arcane Bolt' });
     assert.equal(burst.state().entities.pc.sheet.skills?.['mage.arcane_burst'], undefined, 'Arcane Burst is no starting choice');
     assert.deepEqual([1, 2, 3].map((c) => promotionPp(content, { complexity: c }, s)), [50, 75, 100]);
-    assert.ok(worldVocab(content.deltaVocab, s).deltas.some((d) => d.type === 'area'));
+    // ADAPTED (Arch-P3, area model): the area classification delta is removed (populations hang on areas the board books)
+    assert.ok(!worldVocab(content.deltaVocab, s).deltas.some((d) => d.type === 'area'));
     assert.equal(namesYoung(content, 'thorn-backed boar yearling'), true, 'a yearling is the young of its kind');
 });
 

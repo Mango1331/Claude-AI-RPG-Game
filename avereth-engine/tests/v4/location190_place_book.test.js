@@ -12,7 +12,8 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat, playerFacingLines } from '../../src/host.js';
 import { extractorCatalog } from '../../src/v4/catalog.js';
 import { resolvePlaceRef, knownPlaceIds, usualPersonNamed } from '../../src/v4/place_book.js';
-import { validateState } from '../../src/validate.js';
+// ADAPTED (Arch-P3, area model): the recordings' hunts predate areas (no migration of old saves); exactly they are excepted
+import { validateRecorded as validateState, areaChat } from '../helpers/area_model.js';
 import { Chat4 } from './harness.js';
 import { say, linesOf, campaign, walk } from './patch8_lib.js';
 
@@ -43,6 +44,9 @@ test('.190 place book .188 Rogue #80 (original answer): a visited hunting site o
 
 test('.190 place book .188 Rogue #81/#82 (original plan and report): "the tannery rows" is the known Tannery Rows; no second place, Meister Ostrek one person and named on the card', async () => {
     const g = chatAt(rogue, 81);
+    // ADAPTED MOCK (Arch-P3): the Tannery Rows were a hunting site with its own population (the old model); carried over,
+    // the Guild's hunting ground is an area of its own, the rendering shed a place of it (tests/helpers/area_model.js)
+    g.chat = areaChat(g.chat, foldChat);
     await say(g, rogue.chat[81].mes, JSON.parse(rogue.answers.n123_plan).commands[0]);
     const outcome = JSON.stringify(g.chat.at(-1).extra.avereth.events.find((e) => e.t === 'outcome.recorded'));
     // Arch-Paket 2 (§13.5): PEOPLE OF in place of KNOWN AT; a person of a legacy part (no home: where he last saw them)

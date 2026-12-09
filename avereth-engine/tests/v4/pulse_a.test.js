@@ -282,7 +282,8 @@ test('PULSE A: a # command and a clarify panel roll nothing and keep the streak'
 function world() {
     const s = emptyState();
     for (const e of startCampaign(content, { runtime: 'v4', ruleset: 2, planner: true, seed: 7 })) applyEvent(s, e);
-    const place = (id, name, kind, parent, population) => { s.places[id] = { id, name, kind, parent, realm: REALM, tags: [], ...(population ? { population } : {}) }; };
+    // ADAPTED (Arch-P3, area model): a population hangs on its area (populations), not on a place of a chain
+    const place = (id, name, kind, parent, population) => { s.places[id] = { id, name, kind, parent, realm: REALM, tags: [], ...(population ? { populations: [population] } : {}) }; };
     place('loc.wood', 'Hartwood', 'wilderness', REALM, { species: 'wild boar', anchor: 'boar', levels: [4, 7] });
     place('loc.wood.glade', 'Oak glade', 'site', 'loc.wood');
     place('loc.moor', 'Red moor', 'wilderness', REALM);
@@ -291,7 +292,12 @@ function world() {
     return s;
 }
 const withAuth = (s, pulse, extra = {}) => { s.last.outcome = { c: true, kind: 'v4', auth: { c: true, gos: [], ...extra, pulse }, expected_keys: {} }; return s; };
-const boar = (ref = 'boar', more = {}) => ({ type: 'creature.new', ref, species: 'wild boar', anchor: 'boar', desc: [], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, population: 'loc.wood', life_stage: 'adult', ...more });
+// ADAPTED (Arch-P3, area model): the reply names no population (the engine places a creature in the area it is met in);
+// a population is named by its key, its area and species (population.js popKey)
+const boar = (ref = 'boar', more = {}) => ({ type: 'creature.new', ref, species: 'wild boar', anchor: 'boar', desc: [], count: 1, present: true, band: 'SHORT', cluster: null, stronger: null, threat: true, more: true, life_stage: 'adult', ...more });
+const WOOD = 'loc.wood#wild boar';
+const HARTWOOD = { id: 'loc.wood', name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], populations: [{ species: 'wild boar', anchor: 'boar', levels: [4, 7] }] };
+const BOAR_HUNT = { at: 'loc.wood', area: 'loc.wood', species: 'wild boar', anchor: 'boar', age: 'adult', levels: [4, 7] };
 const bandits = (ref = 'bandits', seq) => ({ seq, type: 'person.new', ref, name: null, role: 'bandit', desc: ['armed bandit'], present: true, relevant: true, threat: true, at: null, band: 'SHORT' });
 const apply = (s, deltas, prose, expected = {}) => applyWorld(s, content, { scene: 'here', expected, deltas: deltas.map((d, i) => ({ seq: i + 1, ...d })) }, { msg: 50, prose });
 const QUIET = { v: 1, governs: true, rolled: true, open: false, exposure: 'scene' };
@@ -306,7 +312,7 @@ test('PULSE A5: quiet scene: a new attacker is refused (rule pulse) with a corre
     assert.ok(!d.rejected.some((r) => r.rule === 'pulse'), JSON.stringify(d.rejected));
     assert.ok(d.state.encounter || d.state.pending_combat.length, `the danger group's attack stands ${JSON.stringify(d.rejected)}`);
     const two = apply(withAuth(world(), DANGER), [
-        boar('boars', { population: 'independent' }), { type: 'hostile', by: ['boars'] },
+        boar('boars'), { type: 'hostile', by: ['boars'] }, // ADAPTED (Arch-P3, area model): the moor holds no population
         bandits('bandits'), { type: 'hostile', by: ['bandits'] },
     ], 'A boar charges him; then the bandits attack him too.');
     assert.equal(two.rejected.filter((r) => r.rule === 'pulse').length, 1, JSON.stringify(two.rejected));
@@ -333,12 +339,12 @@ test('PULSE A5: someone present before follows the envelope as ever (no PULSE ru
 });
 
 test('PULSE A6 (§14/§16): sought contact only by an authorized/successful action and only where he actually is; the quiet road no longer blocks it after a confirmed arrival', () => {
-    const SOUGHT = (exposure) => ({ ...QUIET, exposure, sought: [{ population: 'loc.wood' }] });
+    const SOUGHT = (exposure) => ({ ...QUIET, exposure, sought: [{ population: WOOD }] });
     // (1) on the way, not arrived: the habitat's boar cannot be booked here at all / is no exception
     const way = apply(withAuth(world(), SOUGHT('travel'), { road: 'quiet' }), [boar('boar'), { type: 'hostile', by: ['boar'] }], 'A boar bursts out and charges him.');
     assert.equal(way.state.encounter, null);
     assert.ok(way.rejected.some((r) => ['population', 'road'].includes(r.rule)), JSON.stringify(way.rejected));
-    assert.ok(!Object.values(way.state.entities).some((e) => e.kind === 'creature' && e.population_at === 'loc.wood' && way.state.scene.present.includes(e.id) && way.state.encounter), 'no ambush on the way');
+    assert.ok(!Object.values(way.state.entities).some((e) => e.kind === 'creature' && e.habitat === 'loc.wood' && way.state.scene.present.includes(e.id) && way.state.encounter), 'no ambush on the way');
     // (2) arrival confirmed in this reply, then the sought boar: allowed before the road rule
     const s2 = withAuth(world(), SOUGHT('travel'), { road: 'quiet', gos: [{ seq: 1, to: 'loc.wood.glade', name: 'Oak glade' }] });
     const arrive = apply(s2, [{ type: 'arrive', at: 'loc.wood.glade', with: null, forced_by: null }, boar('boar'), { type: 'hostile', by: ['boar'] }],
@@ -346,7 +352,7 @@ test('PULSE A6 (§14/§16): sought contact only by an authorized/successful acti
     assert.equal(arrive.state.scene.at, 'loc.wood.glade', JSON.stringify(arrive.rejected));
     assert.ok(!arrive.rejected.some((r) => ['road', 'pulse'].includes(r.rule)), JSON.stringify(arrive.rejected));
     const b = Object.values(arrive.state.entities).find((e) => e.kind === 'creature' && e.species === 'wild boar');
-    assert.equal(b?.population_at, 'loc.wood');
+    assert.equal(b?.habitat, 'loc.wood'); // ADAPTED (Arch-P3, area model): its habitat, the area it is met in
     assert.ok(arrive.state.encounter || arrive.state.pending_combat.length, `the sought boar's attack stands: a fight opens ${JSON.stringify(arrive.rejected)}`);
     // (3) arrived, but strangers (bandits) attack: PULSE/road as ever
     const s3 = withAuth(world(), SOUGHT('travel'), { road: 'quiet', gos: [{ seq: 1, to: 'loc.wood.glade', name: 'Oak glade' }] });
@@ -365,38 +371,39 @@ test('PULSE A6 (§14/§16): sought contact only by an authorized/successful acti
 });
 
 test('PULSE A6: at the habitat of a world hunt he has taken on, that population\'s creatures may answer his waiting or luring; strangers and other kinds stay under PULSE; the window still rolls there', async () => {
-    const hunt = (s) => { s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: { at: 'loc.wood', age: 'adult' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] }; s.scene.at = 'loc.wood.glade'; return s; };
-    const HUNTS = { ...QUIET, hunts: [{ population: 'loc.wood', hunt: 'quest.boar' }] };
+    // ADAPTED (Arch-P3, area model): the contract's hunt names its area and species
+    const hunt = (s) => { s.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: BOAR_HUNT, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] }; s.scene.at = 'loc.wood.glade'; return s; };
+    const HUNTS = { ...QUIET, hunts: [{ population: WOOD, hunt: 'quest.boar' }] };
     const lured = apply(withAuth(hunt(world()), HUNTS), [boar('boar'), { type: 'hostile', by: ['boar'] }], 'He bangs his sword on a trunk; the boar charges him.');
     assert.ok(!lured.rejected.some((r) => r.rule === 'pulse'), JSON.stringify(lured.rejected));
     assert.ok(lured.state.encounter || lured.state.pending_combat.length);
     const strangers = apply(withAuth(hunt(world()), HUNTS), [bandits('bandits'), { type: 'hostile', by: ['bandits'] }], 'Bandits step out and attack him.');
     assert.ok(strangers.rejected.some((r) => r.rule === 'pulse'));
-    const other = apply(withAuth(hunt(world()), HUNTS), [boar('wolf', { species: 'grey wolf', anchor: 'wolf', population: 'independent' }), { type: 'hostile', by: ['wolf'] }], 'A grey wolf leaps at him.');
+    const other = apply(withAuth(hunt(world()), HUNTS), [boar('wolf', { species: 'grey wolf', anchor: 'wolf' }), { type: 'hostile', by: ['wolf'] }], 'A grey wolf leaps at him.');
     assert.ok(other.rejected.some((r) => r.rule === 'pulse'), JSON.stringify(other.rejected));
     // the turn itself: the hunt marks the firewall's exception, not an exclusion of the window
     const g = await base();
     const s = hunt(clone(g.state()));
-    s.places['loc.wood'] = { id: 'loc.wood', name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } };
+    s.places['loc.wood'] = { ...HARTWOOD }; // ADAPTED (Arch-P3, area model): the population on its area
     s.places['loc.wood.glade'] = { id: 'loc.wood.glade', name: 'Oak glade', kind: 'site', parent: 'loc.wood', realm: REALM, tags: [] };
     const t = turn(s, [], { input: 'I wait by the glade and talk to myself' });
     assert.equal(t.pulse.rolled, true);
-    assert.deepEqual(t.pulse.hunts, [{ population: 'loc.wood', hunt: 'quest.boar' }]);
+    assert.deepEqual(t.pulse.hunts, [{ population: WOOD, hunt: 'quest.boar' }]);
 });
 
 test('PULSE A6: the seeking is registered only by what the engine authorized or resolved with success', async () => {
     const g = await base();
     const s = clone(g.state());
-    s.places['loc.wood'] = { id: 'loc.wood', name: 'Hartwood', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], population: { species: 'wild boar', anchor: 'boar', levels: [4, 7] } };
+    s.places['loc.wood'] = { ...HARTWOOD }; // ADAPTED (Arch-P3, area model): the population on its area
     s.places['loc.wood.glade'] = { id: 'loc.wood.glade', name: 'Oak glade', kind: 'site', parent: 'loc.wood', realm: REALM, tags: [] };
     // a GO to the habitat, authorized: sought (it is the leg as well); a refused GO beside it adds nothing
     const t = turn(s, [GO('loc.nowhere', 'to nowhere'), GO('loc.wood', 'I head into the Hartwood to hunt boar')]);
-    assert.deepEqual(t.pulse.sought, [{ population: 'loc.wood' }]);
+    assert.deepEqual(t.pulse.sought, [{ population: WOOD }]);
     // a place below the habitat is no hunt by itself; it is within a hunt he has taken on
     assert.equal(turn(s, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, undefined);
     const hunting = clone(s);
-    hunting.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: { at: 'loc.wood', age: 'adult' }, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] };
-    assert.deepEqual(turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, [{ population: 'loc.wood' }]);
+    hunting.quests['quest.boar'] = { id: 'quest.boar', status: 'active', taker: 'pc', title: 'Boar cull', hunt: BOAR_HUNT, objectives: [{ verb: 'DEFEAT', what: 'wild boar', qty: 2 }] };
+    assert.deepEqual(turn(hunting, [GO('loc.wood.glade', 'I walk to the oak glade')]).pulse.sought, [{ population: WOOD }]);
     const refused = turn(s, [GO('loc.nowhere', 'to the boar wood')]);
     assert.equal(refused.pulse.sought, undefined);
     // a failed search registers nothing; a successful one at the habitat does (and has no window: his seeking is the event)
@@ -412,7 +419,7 @@ test('PULSE A6: the seeking is registered only by what the engine authorized or 
         scores.moderate = 0.0001; // every search succeeds
         const ok = turn(x, SEARCH);
         assert.equal(ok.ctx.searchChecks[0].success, true);
-        assert.deepEqual(ok.pulse.sought, [{ population: 'loc.wood' }]);
+        assert.deepEqual(ok.pulse.sought, [{ population: WOOD }]);
         assert.equal(ok.pulse.reason, 'sought');
         assert.equal(pulseEvents(ok.events).length, 0);
     } finally { scores.moderate = was; }

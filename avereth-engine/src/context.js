@@ -28,10 +28,11 @@ import { goalLines } from './v4/intents.js';
 import { featuresAt, featureText } from './v4/features.js';
 import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitText, roomLabel, wayBetween } from './v4/dungeon.js';
 import { sectionExits } from './v4/sections.js';
-import { travelTargetLines, approachOf } from './v4/movement.js';
+import { travelTargetLines } from './v4/movement.js';
 import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
+import { habitatOf, populationsOf } from './v4/population.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES, questNotes } from './v4/guild.js';
 import { isV2 } from './v4/contract_terms.js';
@@ -1190,10 +1191,12 @@ export function buildContext(state, content, opts = {}) {
         if (area) add('world_area', `AREA LEVELS — ${area.name}: ${area.encounter_levels.join('–')}. Fixed world default for suitable new outdoor foes, never PC scaling. Specific local populations and existing individual profiles take priority.`, 0);
         else if (lineage(state, state.scene.at).some(id => ['region', 'wilderness'].includes(state.places[id].kind)))
             add('world_area', Object.values(content.monsters.outdoor).map(profile => profile.danger).join(' '), 0);
-        const relevant = new Set([...lineage(state, state.scene.at), ...(opts.outcome?.auth?.gos || []).map(g => g.to),
-            ...Object.values(state.quests).filter(q => q.status === 'active' && q.hunt).map(q => q.hunt.at)]);
-        const populations = Object.values(state.places).filter(p => p.population && relevant.has(p.id)).slice(0, 6);
-        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${p.name}: ${p.population.species}, body-plan ${p.population.anchor}, individual levels ${p.population.levels.join('-')}; count and risk follow the actual encounter/contract, not his level.`).join('\n')}`, 0);
+        // Arch-Paket 3 (§13.4.5): the populations of the areas that matter now – where he is, where this turn's ways go, and
+        // the areas of his active hunts
+        const areas = new Set([habitatOf(state, state.scene.at), ...(opts.outcome?.auth?.gos || []).map(g => habitatOf(state, g.to)),
+            ...Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area).map(q => q.hunt.area)].filter(Boolean));
+        const populations = [...areas].flatMap(id => populationsOf(state, id)).slice(0, 6);
+        if (populations.length) add('world_populations', `ESTABLISHED WORLD POPULATIONS — fixed independently of Alaric; do not rescale, rename or replace them to make a contract easy. New individuals there use this supported kind, not unrelated weak wildlife. No mandatory attack or automatic spawn.\n${populations.map(p => `${state.places[p.area].name}: ${p.species}, body-plan ${p.anchor}, individual levels ${p.levels.join('-')}; count and risk follow the actual encounter/contract, not his level.`).join('\n')}`, 0);
     }
 
     // K3 (pilot 01 B2, .176): the equipment rules (priority 0) come where equipment is traded THIS turn: a present
@@ -1718,15 +1721,11 @@ function whereLines(state, input, opts, content, notHere = null) {
     };
     const frame = opts.outcome?.auth?.continuation;
     const ordinary = ordinaryChoice(state,input,frame);
-    // Fachplan Reise/Ort/Szene §6.1 B, §3.7: his local search (outcome.auth.local) may end where its own line says (SEARCHES,
-    // FINDS); the WHERE head does not keep him in place against it
-    // (a search that may lead somewhere: its SEARCHES line, or his search for a trade; inside a Dungeon or a building it keeps
-    // him where he is)
+    // Arch-Paket 3 (§13.4.3): his search (its SEARCHES or FINDS line) may take him to a new place of the area the story shows
+    // him go into (place.reported alaric_here); the WHERE head does not keep him in place against it
     const searchLine = (opts.outcome?.extra || []).some((l) => /^SEARCHES — /.test(String(l)));
-    const search = (opts.outcome?.auth?.local || []).find((x) => x.relation === 'search' && (searchLine || x.search?.trades));
-    const approach = approachOf(opts.outcome?.auth);
-    const unbooked = approach ? `approach ${approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
-        : search ? `his search from ${here} (step ${search.seq}) may end where its SEARCHES or FINDS line under PLAYER ACTIONS says; otherwise he keeps his established place`
+    const search = searchLine || (opts.outcome?.resolutions || []).some((r) => r.type === 'activity' && r.reason === 'ordinary trade');
+    const unbooked = search ? `his search from ${here} may end where its SEARCHES or FINDS line under PLAYER ACTIONS says; otherwise he keeps his established place`
         : ordinary?.assisted ? `he asks to be carried: ${ordinary.choice}. If an available helper agrees and can reach the destination, carry it out as voluntary assistance`
         : frame === 'stay' ? `he stays at ${here} as requested`
         : frame && frame !== 'local' ? `chosen continuation: ${frame.choice}; ${frame.with ? 'only if '+entityLabel(state,frame.with)+' agrees; ' : ''}${frame.after ? 'only once '+frame.after+' is fulfilled; ' : ''}no trip is booked yet`

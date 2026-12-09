@@ -46,7 +46,8 @@ async function crowded() {
 // ------------------------------------------------------------------------------------------------ catalog
 test('E8-06/E9-05/C.3: the manual of his open goal, an active delivery\'s target with its chain, no refuted place; caps unchanged', async () => {
     const s = (await crowded()).state();
-    assert.deepEqual(DIRECTORY_CAPS, { places: 24, ancestry: 24, objects: 16, quests: 6, present: 12 });
+    // ADAPTED (Arch-P3): PLACE ANCESTRY and its directory are removed (§13.8)
+    assert.deepEqual(DIRECTORY_CAPS, { places: 24, objects: 16, quests: 6, present: 12 });
     const c = buildCatalog(s, content, { known: true, c: true, mentions: '*I study my primer for an hour*', player: '*I study my primer for an hour*' });
     const text = catalogText(c);
     const full = entries(line(text, 'OBJECTS: '));
@@ -55,7 +56,8 @@ test('E8-06/E9-05/C.3: the manual of his open goal, an active delivery\'s target
     // the delivery's target in PLACES and its chain with its population in PLACE ANCESTRY (until .282 neither)
     assert.ok(entries(line(text, 'PLACES: ')).includes('loc.alderwatch.old_ferry'));
     const x = extractorCatalog(s, content, { c: true, known: true, input: '*I look around*' });
-    assert.match(line(x.text, 'PLACE ANCESTRY: '), /loc\.alderwatch\.old_ferry \[site, parent:loc\.alderwatch, population/);
+    // ADAPTED (Arch-P3): PLACE ANCESTRY is removed (§13.8); the target stays a valid place reference of the extractor
+    assert.ok(x.places.includes('loc.alderwatch.old_ferry'));
     // a place whose report proved false is no candidate (until .282 in PLACES as one of his places)
     assert.ok(!c.places.some((p) => p.id === 'loc.alderwatch.false_well'));
 });

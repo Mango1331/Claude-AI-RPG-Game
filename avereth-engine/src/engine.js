@@ -33,7 +33,8 @@ import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { goldFromWords } from './economy.js';
 import { clone, hash32, normText, uniq, hasTrackerBlocks, stripTrackerBlocks, roundHalfUp, ENGINE_VERSION, bandIndex, bandName } from './util.js';
-import { seedPlaces, lineage, populationAt, encounterArea, namesYoung } from './v4/domain.js';
+import { seedPlaces, lineage, encounterArea, namesYoung } from './v4/domain.js';
+import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
 import { syncEvents, levelSpan, livingOf } from './v4/living.js';
 import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sideOf, burstCaught, skillAreaTarget } from './v4/scene_handles.js';
@@ -426,17 +427,17 @@ export function materialise(s, content, dice, emit, id) {
         const local = lineage(s, at).map(p => truth(s, p, 'danger')[0]?.o || s.places[p]?.danger).find(Boolean);
         const area = local || truth(s, s.scene.location, 'danger')[0]?.o
             || (lineage(s, at).some(p => s.places[p].kind === 'wilderness') ? 'wilderness' : 'unknown');
-        // Package C (.132): a creature of the planner path carries its validated membership (population_at) and life
-        // stage from its creation; an adult takes its population's window, a young one never the adults' window. An
-        // older record's creature (no life stage) keeps the earlier reading by name, room-by-room navigation (a den
-        // inside a hunting site) being no true Dungeon population
+        // Arch-Paket 3 (§13.4.5): a creature carries its habitat and life stage from its creation (world.js takeOver, the
+        // engine's quarry); an adult member of a population of its habitat (the same species) takes the population's
+        // window, a young one never the adults' window. One without a habitat yet (an older path) is the area's where it
+        // is met, and gets that habitat now
         const stated = !!e.life_stage;
-        const population = stated ? (e.population_at && s.places[e.population_at]?.population ? s.places[e.population_at] : null)
-            : !trueDungeonOf(s, at) ? populationAt(s, at, e, content, { matchAnchor: false }) : null;
+        const habitat = e.habitat !== undefined ? e.habitat : habitatOf(s, at);
+        const population = e.habitat !== undefined ? populationOf(s, e) : !trueDungeonOf(s, at) ? populationFor(s, habitat, e.species || '') : null;
         const young = stated ? e.life_stage === 'young' : namesYoung(content, `${e.species || ''} ${e.name || ''}`);
         // a young one takes its population's window only where the population itself is one of young animals
-        const populationLevels = population && (!young || namesYoung(content, population.population.species)) ? population.population.levels : null;
-        const anchor = content.anchors.get(population?.population.anchor || e.anchor) || anchorFor(content, [e.species, ...(e.descriptors || [])].join(' '));
+        const populationLevels = population && (!young || namesYoung(content, population.species)) ? population.levels : null;
+        const anchor = content.anchors.get(population?.anchor || e.anchor) || anchorFor(content, [e.species, ...(e.descriptors || [])].join(' '));
         if (!anchor) throw new Error(`creature ${id} has no valid body-plan anchor`);
         const areaLevels = !young && !trueDungeonOf(s, at) && e.threat !== false ? encounterArea(s, at)?.encounter_levels : null;
         const rank = !e.level ? rankAt(s, at) : null;
@@ -448,7 +449,6 @@ export function materialise(s, content, dice, emit, id) {
         // Species identity alone does not assign adult habitat levels to an explicitly young individual.
         const band = span || populationLevels || areaLevels;
         const level = e.level || (band ? dice.int(band[0], band[1], 'creature level') : lo && hi ? dice.int(lo.min, hi.max, 'creature level') : chooseCreatureLevel(area, content, dice));
-        const belongs = !stated && population && level >= population.population.levels[0] && level <= population.population.levels[1];
         const profile = scaleCreature(anchor, level, e.type || 'normal', content, e.variation || null);
         // Monster A2 (.186): a humanoid's weapon, fixed with its profile; a melee weapon names its attack (values unchanged)
         const gear = creatureGear(s, content, e, anchor);
@@ -456,7 +456,7 @@ export function materialise(s, content, dice, emit, id) {
             profile.gear = gear;
             if (gear.weapon?.attack) profile.attack = { ...profile.attack, name: gear.weapon.attack, weapon: true };
         }
-        emit({ t: 'entity.updated', d: { id, set: { ...(population ? { anchor: anchor.id } : {}), profile, ...(belongs ? { population_at: population.id } : {}), ...(dungeonOf(s, at) && !e.met_at ? { met_at: at } : {}) } } });
+        emit({ t: 'entity.updated', d: { id, set: { ...(population ? { anchor: anchor.id } : {}), profile, ...(e.habitat === undefined && habitat ? { habitat } : {}), ...(dungeonOf(s, at) && !e.met_at ? { met_at: at } : {}) } } });
         return;
     }
     const training = s.party?.members?.[id]?.combat ? truth(s,id,'occupation').map(f=>String(f.o).replace(/\bbows\b/gi,'bow')) : [];

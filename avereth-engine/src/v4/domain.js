@@ -538,23 +538,6 @@ export function lineage(state, id) {
     return out;
 }
 
-/** A population fixed at a small hunting site; other species there keep their own world context. No spawning. */
-export function populationAt(state, at, entity, content, { matchAnchor = true } = {}) {
-    // Species labels are noun phrases: "snapping" modifies "turtle", not an objective's action clause.
-    // Ignore established individual suffixes, never replace the species with a shared adjective such as "giant".
-    const same = sameKinds(content);
-    const qualifiers = new Set([...(content.monsters.kind_words?.individual || []), ...(content.monsters.kind_words?.young || [])].map(stem));
-    const head = text => {
-        const words = [...kindOf(text, { species: true }).phrase];
-        while (words.length > 1 && qualifiers.has(words.at(-1))) words.pop();
-        const h = words.at(-1); return same?.get(h) || h;
-    };
-    const species = head(entity.species || '');
-    return lineage(state, at).map(id => state.places[id]).find(p => p.population
-        && (!matchAnchor || p.population.anchor === (entity.anchor || entity.profile?.anchor))
-        && species && head(p.population.species) === species) || null;
-}
-
 /** An area takes an authored window; a population may occupy a subrange of one supported rank. */
 export const validEncounterLevels = (content, levels, rank) => Array.isArray(levels) && levels.length === 2
     && Object.entries(content.monsters.outdoor).some(([key, profile]) => (!rank || key === rank)

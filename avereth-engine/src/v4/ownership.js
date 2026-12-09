@@ -124,7 +124,7 @@ export function eventKind(e, s = null) {
 
 /** Events that record a turn and change no game state. */
 export const AUDIT_EVENTS = new Set([
-    'campaign.started', 'turn.begun', 'outcome.recorded', 'delta.rejected', 'report.missing', 'report.requested', 'check.recorded', 'note',
+    'campaign.started', 'turn.begun', 'outcome.recorded', 'delta.rejected', 'report.missing', 'report.requested', 'check.recorded', 'search.quarry', 'note',
     'cmd.interpreted', 'cmd.resolved', 'cmd.completed', 'cmd.expired', 'extract.applied', 'extract.failed', 'overreach.noted',
     'pulse.rolled', 'pulse.pause', 'pulse.outcome',
 ]);
@@ -224,16 +224,8 @@ export const DELTA_WRITES = {
     party: { writes:['entities','objects','trade'], gates:{party:'owner.party_decision',
         'pc.inventory':'owner.party_decision','pc.coin':'owner.party_decision'} },
     time: { writes: ['time'] },
-    // an arrival moves him and the people with him, may create the place, starts a journey, carries or closes open
-    // decisions, and fires the turn-in his own command made conditional on arriving at a Guild hall (with the engine's
-    // own record of it: the fact "completed_contract" and what its witnesses remember; the trophies it consumes take
-    // their quest ties with them); Prototype C (4.3.0-c.5): also the contract he takes and the board he reads at that
-    // hall, which take a listing off its board and show the board
-    // Patch 2: and reaches a goal of his there (player.goal: the place his own goal leads to)
-    // Patch 8: and counts a new part of a Living Dungeon toward its level (dungeons)
-    // .286 (OPT D2): and books the search of the place his way went to, held for his arrival there (its contract thing's binding:
-    // anchors, through the conditional gate)
-    arrive: { writes: ['features', 'pc.location', 'scene', 'entities', 'places', 'quests', 'trade', 'knowledge', 'facts', 'memory', 'objects'], gates: { party:'conditional', 'pc.vitals': 'conditional', dungeons: 'dungeon.part', intents: 'player.goal', 'quest.status': 'conditional', 'pc.coin': 'conditional', 'pc.progress': 'conditional', 'pc.inventory': 'conditional', 'guild.standing': 'conditional', 'guild.board': 'conditional', anchors: 'conditional' } },
+    // Arch-P3 (§13.4.1): the report's halt is read before the deltas (World books the way on the way there); it writes nothing
+    halt: { writes: [] },
     'person.new': { writes: ['entities', 'scene', 'facts', 'places', 'knowledge'], gates: { skills: 'npc.signature' } },
     'person.named': { writes: ['entities'] },
     // Patch 8: a creature of the encounter the engine placed ahead is that slot's individual (dungeons)
@@ -259,7 +251,6 @@ export const DELTA_WRITES = {
     passage: { writes: ['places'] },
     // review of Patch 7: a true Dungeon's classification (theme, Rank, levels, control), as the world establishes it
     dungeon: { writes: ['places'] },
-    area: { writes: ['places'] },
     recover: { writes: ['entities','trade'], gates: { 'pc.vitals': 'player.rest' } },
     // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3, §7.3): a thing the reply brings into the story as an anchor's (its
     // field anchor) is bound only through the engine's binding check (anchors.js bindAnchorEvents: 'anchor.bind')

@@ -1,0 +1,21 @@
+{
+ "b17-rogue#171": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b17-warrior#77": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b17-warrior#83": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b17-warrior#185": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b17-warrior#187": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b19-warrior#333": "Paket 5 (GPT-P34-02): eine Mahlzeit ist je Portion bepreist, ihre Menge ist kein bestätigter Vorrat; die Mahlzeit-Position bleibt nach dem Kauf offen. transaction.completed, Gold und Waren sind gleich, nur offer.closed fehlt bzw. nennt nur die Bett-Position.",
+ "b19-warrior#112": "Paket 5 (GPT-P34-04): \"common longsword\" ist Standardware zum Marktpreis (80 Gold) statt kreativ zu 10 Gold; die alte Umpreisung von offer.t86.5 auf 10 Gold entfällt.",
+ "b17-warrior#118": "Paket 5 (GPT-P34-04): Standardware mit abweichend erzähltem Preis wurde abgelehnt, jetzt ein Angebot zum Marktpreis (der Motorpreis braucht keine Worte); nichts gebucht.",
+ "b17-warrior#258": "Paket 5 (GPT-P34-04): Standardware mit abweichend erzähltem Preis wurde abgelehnt, jetzt ein Angebot zum Marktpreis (der Motorpreis braucht keine Worte); nichts gebucht.",
+ "b19-rogue#40": "Paket 5 (GPT-P34-04): Standardware mit abweichend erzähltem Preis wurde abgelehnt, jetzt ein Angebot zum Marktpreis (der Motorpreis braucht keine Worte); nichts gebucht.",
+ "b18-warrior#315": "Paket 5 (GPT-P34-03): der gekoppelte Weg bucht seine Ankunft, nie die Anwesenheit dessen, zu dem er geht; kein scene.entered des Schmieds mehr.",
+ "b18-rogue#36": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b18-warrior#38": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b18-warrior#170": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b18-warrior#316": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b19-rogue#38": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b19-warrior#46": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b19-warrior#86": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\").",
+ "b19-warrior#320": "Paket 5 (GPT-P34-04): dieselben Angebote unter dem Standardnamen der Marktware (\"fine F-Rank longsword\" statt \"fine longsword\")."
+}

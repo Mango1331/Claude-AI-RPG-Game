@@ -1,6 +1,56 @@
 {
  "format": "avereth-modern-accepted-1",
  "reference_sha": "b4abc8abb76923c8e0ed48a9bd0db388770a26eb",
+ "note": "Architekturtransformation Paket 5 (§6.3): Pfadvergleich der Gold-Engine gegen die Altmünz-Referenz mit dem Extractoradapter (ADAPTED MOCK, tools/replay/modern.mjs); die vollständige P-Prüfung gegen A0 und ca87eeba steht in arch5/modern_reconciliation.json",
  "rules": [],
- "cases": {}
+ "cases": {
+  "aa-234#43": {
+   "entry": "32bee75cce31c2d044039844867d9d606bd51842980d4d42ba09c0973564663e",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "aj-235#20": {
+   "entry": "75a1dcb19e7d5973d042e30b48ca9db87866afee50350f31dfd2fcc493399178",
+   "reason": "Unvollständige Übernahme (GPT-P34-06, §13.7.4): der aufgezeichneten Antwort fehlt eine erfragte Antwortzeile; die eine Notfallwiederholung (extract_emergency) liest die bisher unbenutzte zweite Aufzeichnung (ADAPTED). P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "cypress-250#68": {
+   "entry": "75a1dcb19e7d5973d042e30b48ca9db87866afee50350f31dfd2fcc493399178",
+   "reason": "Unvollständige Übernahme (GPT-P34-06, §13.7.4): der aufgezeichneten Antwort fehlt eine erfragte Antwortzeile; die eine Notfallwiederholung (extract_emergency) liest die bisher unbenutzte zweite Aufzeichnung (ADAPTED). P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "elm-250#86": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "flint-243#44": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "hearth-243#54": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "hearth-243#82": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "juniper-249#82": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "juniper-249#88": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "quill-244#86": {
+   "entry": "32bee75cce31c2d044039844867d9d606bd51842980d4d42ba09c0973564663e",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "rook-250#16": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "vale-242#44": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  }
+ }
 }

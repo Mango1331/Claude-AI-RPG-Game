@@ -130,8 +130,10 @@ function scripted(answers = [], convert = null) {
     return { llm, asked, left: () => queue.length, adapted: () => adapted };
 }
 
-/** Replay one corpus run with the engine at `root`. */
-export async function replayRun(E, run) {
+/** Replay one corpus run with the engine at `root`. only: the case ids to replay (all when null); convert(chat, i): the
+ * recorded chat before case i as a counter-check reads it (Arch-P5: tests/helpers/area_model.js areaChat, ADAPTED; never
+ * for a reference or a check). */
+export async function replayRun(E, run, { only = null, convert = null } = {}) {
     const { host, runtime, content, util } = E;
     const chat = run.chat;
     const cases = {};
@@ -142,8 +144,9 @@ export async function replayRun(E, run) {
         const r = m.extra?.avereth;
         if (!r) continue;
         const id = `${run.source.label}#${i}`;
+        if (only && !only.has(id)) continue;
         // only the message under test is copied: the product writes nothing into earlier messages here
-        const copy = chat.slice(0, i + 1);
+        const copy = convert ? convert(chat.slice(0, i + 1), i) : chat.slice(0, i + 1);
         const own = structuredClone(m);
         delete own.extra.avereth;
         copy[i] = own;
@@ -209,17 +212,22 @@ export function foldCheck(E, run) {
     const { state: st, validate, content, host } = E;
     const s = st.emptyState();
     const problems = [];
-    let events = 0;
+    let events = 0, historic = 0;
     for (let i = 0; i < run.chat.length; i++) {
         const evs = host.messageEvents(run.chat[i]);
         if (!evs.length) continue;
         for (const e of evs) {
             try { st.applyEvent(s, e); events += 1; } catch (err) { problems.push(`#${i} ${e.t}: ${err.message}`); }
         }
-        if (s.meta.started) for (const p of validate.validateState(s, content)) problems.push(`#${i}: ${p}`);
+        if (!s.meta.started) continue;
+        // ADAPTED (Arch-P5, §13.4.5): the corpus was recorded before the area model; a hunt of the old model has no area
+        // and is reported by validateState on every record. Exactly these are counted apart (no save migration is
+        // wanted; tests/helpers/area_model.js validateRecorded does the same in the tests); every other problem stays one
+        const old = new Set(Object.values(s.quests || {}).filter((q) => q.hunt && !q.hunt.area).map((q) => `quest ${q.id} has no hunting population`));
+        for (const p of validate.validateState(s, content)) { if (old.has(p)) historic += 1; else problems.push(`#${i}: ${p}`); }
     }
     const whole = host.foldChat(run.chat);
-    return { events, problems: problems.slice(0, 20), problem_count: problems.length, fold_errors: whole.errors.length };
+    return { events, problems: problems.slice(0, 20), problem_count: problems.length, fold_errors: whole.errors.length, ...(historic ? { historic_hunts: historic } : {}) };
 }
 
 /** Original stored events against replayed events (informative build drift; not an acceptance criterion). */
@@ -426,7 +434,7 @@ function summary(result) {
     for (const [label, run] of Object.entries(result.runs)) {
         const c = run.coverage;
         const errors = Object.values(run.cases).filter((x) => x.error).length;
-        lines.push(`${label}: player ${c.player} (board ${c.player_board}, forge ${c.player_forge}, control ${c.player_control}, planner failed ${c.player_failed}) · reply ${c.reply} (extraction failed ${c.reply_failed}, empty ${c.reply_skipped_empty}) · skipped ${JSON.stringify(c.skipped)} · replay errors ${errors} · fold ${run.fold.events} events, ${run.fold.fold_errors} fold errors, ${run.fold.problem_count} validation problems · vs original build ${run.drift.same} same / ${run.drift.different} different`);
+        lines.push(`${label}: player ${c.player} (board ${c.player_board}, forge ${c.player_forge}, control ${c.player_control}, planner failed ${c.player_failed}) · reply ${c.reply} (extraction failed ${c.reply_failed}, empty ${c.reply_skipped_empty}) · skipped ${JSON.stringify(c.skipped)} · replay errors ${errors} · fold ${run.fold.events} events, ${run.fold.fold_errors} fold errors, ${run.fold.problem_count} validation problems${run.fold.historic_hunts ? ` (+${run.fold.historic_hunts} of historic hunts, counted apart)` : ''} · vs original build ${run.drift.same} same / ${run.drift.different} different`);
     }
     return lines.join('\n');
 }

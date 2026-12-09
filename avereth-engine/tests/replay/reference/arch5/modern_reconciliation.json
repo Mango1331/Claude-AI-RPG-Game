@@ -1,0 +1,428 @@
+{
+ "format": "avereth-modern-reconciliation-1",
+ "how": "AVERETH_REPLAY_AUDIT je Stand: A0 851f6278 mit seinen eigenen Werkzeugen (0 offen gegen b4abc8ab), ca87eeba und der Endstand über tools/replay/modern.mjs (AVERETH_COMPARE_ENGINE); A0-Ereignisse wertgleich umgerechnet (tools/gold/convert.mjs json); P-Größen wie tools/replay/arch5_reconcile.mjs pSig (P-Schritte und P-Ereignisse)",
+ "summary": {
+  "cases": 298,
+  "p_changed_a0_to_final": 29,
+  "a0_to_p2": 19,
+  "p2_to_final": 10,
+  "path_open_accepted": 12,
+  "bookings_changed": [
+   "cypress-250#69",
+   "cypress-250#70",
+   "hearth-243#57",
+   "moss-242#53"
+  ],
+  "unexplained": 0
+ },
+ "p_changes": [
+  {
+   "id": "birch-247#77",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31}"
+   ],
+   "gained": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31,\"offer\":\"offer.t76.6\",\"line\":\"l2\"}"
+   ],
+   "reason": "GPT-P2-03 (Paket 2): die gewährte Unterkunft trägt Angebot und Position (offer, line); Leistung, Anbieter und Ort gleich"
+  },
+  {
+   "id": "birch-247#84",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t84.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"lines\":[{\"id\":\"l1\",\"what\":\"bowl of barley and mutton supp"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t84.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"lines\":[{\"id\":\"l1\",\"what\":\"bowl of barley and mutton supp"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "cypress-250#69",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "cmd.resolved:2:quest.turn_in:conditional"
+   ],
+   "gained": [
+    "cmd.resolved:2:quest.turn_in:refused/the engine counts 0 of 3 snapping turtles"
+   ],
+   "reason": "Historischer Vorzustand ohne Jagdgebiet (Paket 3, §13.3.2, keine Save-Migration): die vor dem Gebietsmodell gezählte Jagd zählt 0, die Abgabe wird abgelehnt. Gebietsgegenprobe (areaChat): Abgabe im Zug der gekoppelten Ankunft aufgelöst, +70 und Anteil 35 an Ossen wie P2 (dort in #70)"
+  },
+  {
+   "id": "cypress-250#70",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "coin.changed:{\"id\":\"pc\",\"value\":145,\"delta\":70,\"why\":\"Guild payout: Cull the Millpond Snapping Turtles\"}",
+    "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"gold\":70,\"for\":\"Cull the Millpond Snapping Turtles\",\"quest\":\"quest.cull_the_millpond_snapping_turtles\",\"at\":\"loc.alderwatch.guild_hall\"}",
+    "coin.changed:{\"id\":\"pc\",\"value\":110,\"delta\":-35,\"why\":\"Shared quest reward quest.cull_the_millpond_snapping_turtles\"}",
+    "coin.changed:{\"id\":\"npc.ossen\",\"value\":80,\"delta\":35,\"why\":\"Shared quest reward quest.cull_the_millpond_snapping_turtles\"}",
+    "transaction.completed:{\"from\":\"pc\",\"to\":\"npc.ossen\",\"gold\":35,\"for\":\"Shared quest reward quest.cull_the_millpond_snapping_turtles\",\"at\":\"loc.alderwatch.guild_hall\",\"claim\":\"quest.cull_the_millpond_sna",
+    "quest.status:{\"id\":\"quest.cull_the_millpond_snapping_turtles\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\":2}"
+   ],
+   "gained": [],
+   "reason": "Folge von cypress-250#69 auf demselben aufgezeichneten Präfix (keine Zählung): keine Auszahlung. Gebietsgegenprobe (areaChat): +70, Anteil 35 an Ossen, Auftrag abgeschlossen wie P2"
+  },
+  {
+   "id": "elm-250#82",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t82.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what\":\"late supper from the pot\",\"kin"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t82.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what\":\"late supper from the pot\",\"kin"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "hearth-243#57",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "cmd.resolved:2:quest.turn_in:conditional"
+   ],
+   "gained": [
+    "coin.changed:{\"id\":\"pc\",\"value\":120,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+    "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"gold\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"at\":\"loc.alderwatch.guild_hall\"}",
+    "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\":2}",
+    "cmd.resolved:2:quest.turn_in:resolved"
+   ],
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): die Abgabe hängt an seinem Weg zur Halle und wird mit der Nachricht aufgelöst (+90, Auftrag abgeschlossen); P2 hielt sie bis zur Erzählung bedingt (conditional) und zahlte erst dann. Je Fall auf dem aufgezeichneten Präfix: keine Doppelzahlung"
+  },
+  {
+   "id": "hearth-243#72",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t72.4\",\"seller\":\"npc.npcbone_merchant\",\"bid\":true,\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":28,\"price_gold\":10,\"lines\":[{\"id\":\"l1\",\"w"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t72.4\",\"seller\":\"npc.npcbone_merchant\",\"bid\":true,\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":28,\"price_gold\":10,\"lines\":[{\"id\":\"l1\",\"w"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "hearth-243#74",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t74.5\",\"seller\":\"npc.npcmarketpickpocket_boy\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":29,\"lines\":[{\"id\":\"l1\",\"what\":\"walking them t"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t74.5\",\"seller\":\"npc.npcmarketpickpocket_boy\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":29,\"lines\":[{\"id\":\"l1\",\"what\":\"walking them t"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "hearth-243#76",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t76.6\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":30,\"lines\":[{\"id\":\"l1\",\"what\":\"supper bowl (barley and mutton"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t76.6\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":30,\"lines\":[{\"id\":\"l1\",\"what\":\"supper bowl (barley and mutton"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "hearth-243#77",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31}"
+   ],
+   "gained": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31,\"offer\":\"offer.t76.6\",\"line\":\"l2\"}"
+   ],
+   "reason": "GPT-P2-03 (Paket 2): die gewährte Unterkunft trägt Angebot und Position (offer, line); Leistung, Anbieter und Ort gleich"
+  },
+  {
+   "id": "hearth-243#78",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t78.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":31,\"lines\":[{\"id\":\"l1\",\"what\":\"a bowl of supper brought up\",\""
+   ],
+   "reason": "Flaches Weltmodell (Paket 2, §13.3.3): das Zimmer oben ist das Gasthaus; Madge, die von unten ruft, ist dort anwesend, ihr Angebot (Abendessen 3 Gold) wird gespeichert. A0 lehnte es ab („the seller npc.madge is not present“). Nur ein Angebot, keine Buchung"
+  },
+  {
+   "id": "heron-250#115",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_snapping_turtles_at_the_millpond_sluice\",\"title\":\"Cull Snapping Turtles at the Millpond Sluice\",\"kind\":\"guild_contract\",\"client\":\"Harriet Vell, Alderwatch mill",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_boars_in_the_terraced_orchards\",\"title\":\"Cull Boars in the Terraced Orchards\",\"kind\":\"guild_contract\",\"client\":\"Orchardmen's League of the eastern terraces\",\"g",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_wolves_along_the_drovers_road\",\"title\":\"Cull Wolves Along the Drovers' Road\",\"kind\":\"guild_contract\",\"client\":\"Drovers' Caravan League, west road\",\"giver\":null",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_ghouls_in_the_barrow_burial_field\",\"title\":\"Cull Ghouls in the Barrow Burial Field\",\"kind\":\"guild_contract\",\"client\":\"Warden Odric of the ruined chapel\",\"giver"
+   ],
+   "gained": [
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_snapping_turtles_at_the_millpond_sluice\",\"title\":\"Cull Snapping Turtles at the Millpond Sluice\",\"kind\":\"guild_contract\",\"client\":\"Harriet Vell, Alderwatch mill",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_boars_in_the_terraced_orchards\",\"title\":\"Cull Boars in the Terraced Orchards\",\"kind\":\"guild_contract\",\"client\":\"Orchardmen's League of the eastern terraces\",\"g",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_wolves_along_the_drovers_road\",\"title\":\"Cull Wolves Along the Drovers' Road\",\"kind\":\"guild_contract\",\"client\":\"Drovers' Caravan League, west road\",\"giver\":null",
+    "quest.created:{\"quest\":{\"id\":\"quest.cull_ghouls_in_the_barrow_burial_field\",\"title\":\"Cull Ghouls in the Barrow Burial Field\",\"kind\":\"guild_contract\",\"client\":\"Warden Odric of the ruined chapel\",\"giver"
+   ],
+   "reason": "Gebietsjagd (Paket 3, §13.3.3): die Brettaufträge tragen ihr Jagdgebiet (area, species, anchor, levels) statt nur des Ortes; Titel, Auftraggeber, Rang und Lohn gleich"
+  },
+  {
+   "id": "juniper-249#77",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31}"
+   ],
+   "gained": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31,\"offer\":\"offer.t76.6\",\"line\":\"l2\"}"
+   ],
+   "reason": "GPT-P2-03 (Paket 2): die gewährte Unterkunft trägt Angebot und Position (offer, line); Leistung, Anbieter und Ort gleich"
+  },
+  {
+   "id": "juniper-249#84",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t84.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"lines\":[{\"id\":\"l1\",\"what\":\"a bowl of supper — barley and "
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t84.7\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"lines\":[{\"id\":\"l1\",\"what\":\"a bowl of supper — barley and "
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "lantern-244#80",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [],
+   "gained": [
+    "offer.closed:{\"id\":\"offer.t78.7\",\"status\":\"repriced\"}",
+    "offer.created:{\"offer\":{\"id\":\"offer.t80.8\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime.upstairs_room_at_the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":32,\"lines\":[{\"id\":\"l1\",\"what"
+   ],
+   "reason": "Standardankunft und zeilenweise Übernahme (Pakete 3/4, §13.4.1, §13.7.2): das Angebot „supper, 3 Gold“ wird übernommen (ersetzt das ältere, repriced); P2 lehnte es nach unbestätigter Ankunft ab (scene_context, no_go). Nur ein Angebot, keine Buchung"
+  },
+  {
+   "id": "lantern-244#82",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [],
+   "gained": [
+    "offer.closed:{\"id\":\"offer.t78.7\",\"status\":\"repriced\"}",
+    "offer.created:{\"offer\":{\"id\":\"offer.t82.8\",\"seller\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime.upstairs_room_at_the_slaked_lime\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what"
+   ],
+   "reason": "Standardankunft und zeilenweise Übernahme (Pakete 3/4): Angebot „a bowl of pot stew, 3 Gold“ übernommen (repriced); P2 lehnte es ab (scene_context). Nur ein Angebot, keine Buchung"
+  },
+  {
+   "id": "lantern-244#84",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [],
+   "gained": [
+    "object.created:{\"object\":{\"id\":\"obj.t84.bowl_of_mutton_and_barley_supper_with_a_heel_of_dark_bread\",\"name\":\"bowl of mutton and barley supper with a heel of dark bread\",\"kind\":\"resource\",\"stack\":true,\""
+   ],
+   "reason": "Zeilenweise Übernahme (Paket 4): die aufgetragene Schüssel liegt am Ort (holder loc), nicht bei ihm; P2 lehnte die Zeile ab (scene_context). Keine Buchung von Geld oder Besitz an ihn"
+  },
+  {
+   "id": "lantern-244#86",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t86.8\",\"seller\":\"npc.npcbone_merchant\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":35,\"lines\":[{\"id\":\"l1\",\"what\":\"F-Rank Risen Bones bo"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t86.8\",\"seller\":\"npc.npcbone_merchant\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":35,\"lines\":[{\"id\":\"l1\",\"what\":\"F-Rank Risen Bones bo"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "linden-246#77",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31}"
+   ],
+   "gained": [
+    "service.granted:{\"service\":\"lodging\",\"what\":\"a night's room, clean straw\",\"by\":\"npc.madge\",\"at\":\"loc.alderwatch.the_slaked_lime\",\"turn\":31,\"offer\":\"offer.t76.6\",\"line\":\"l2\"}"
+   ],
+   "reason": "GPT-P2-03 (Paket 2): die gewährte Unterkunft trägt Angebot und Position (offer, line); Leistung, Anbieter und Ort gleich"
+  },
+  {
+   "id": "martin-251#10",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t10.1\",\"seller\":\"npc.npcleatherworker\",\"at\":\"loc.alderwatch.alderwatch_market_square\",\"status\":\"open\",\"canon\":false,\"turn\":5,\"lines\":[{\"id\":\"l1\",\"what\":\"soft-soled "
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t10.1\",\"seller\":\"npc.npcleatherworker\",\"at\":\"loc.alderwatch.alderwatch_market_square\",\"status\":\"open\",\"canon\":false,\"turn\":5,\"lines\":[{\"id\":\"l1\",\"what\":\"soft-soled "
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "moss-242#53",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "cmd.resolved:2:quest.turn_in:conditional"
+   ],
+   "gained": [
+    "coin.changed:{\"id\":\"pc\",\"value\":120,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+    "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"gold\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"at\":\"loc.alderwatch.guild_hall\"}",
+    "coin.changed:{\"id\":\"pc\",\"value\":75,\"delta\":-45,\"why\":\"Shared quest reward quest.clear_the_old_crown_catacombs_level_1\"}",
+    "coin.changed:{\"id\":\"npc.ossen\",\"value\":45,\"delta\":45,\"why\":\"Shared quest reward quest.clear_the_old_crown_catacombs_level_1\"}",
+    "transaction.completed:{\"from\":\"pc\",\"to\":\"npc.ossen\",\"gold\":45,\"for\":\"Shared quest reward quest.clear_the_old_crown_catacombs_level_1\",\"at\":\"loc.alderwatch.guild_hall\",\"claim\":\"quest.clear_the_old_crow",
+    "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\":2}",
+    "cmd.resolved:2:quest.turn_in:resolved"
+   ],
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): die Abgabe wird mit der Nachricht aufgelöst (+90, Anteil 45 an Ossen); P2 hielt sie bedingt (conditional). Je Fall auf dem aufgezeichneten Präfix: keine Doppelzahlung"
+  },
+  {
+   "id": "oriole-251#74",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t74.4\",\"seller\":\"npc.npcstaffshopkeeper\",\"at\":\"loc.alderwatch.market_square.weapon_shop_on_the_market_square\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\""
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t74.4\",\"seller\":\"npc.npcstaffshopkeeper\",\"at\":\"loc.alderwatch.weapon_shop_on_the_market_square\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what\":\""
+   ],
+   "reason": "Flaches Weltmodell (Paket 2, §13.3.3): der Laden am Markt ist ein Ort der Siedlung, kein Unterort des Marktplatzes; Angebot, Ware und Preise gleich (dazu Belegstellen wie bei der Währungsumstellung)"
+  },
+  {
+   "id": "quill-244#86",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t86.7\",\"seller\":\"npc.npcguild_clerk_a\",\"at\":\"loc.alderwatch.guild_hall\",\"status\":\"open\",\"canon\":false,\"turn\":36,\"lines\":[{\"id\":\"l2\",\"what\":\"Steady Hand manual\",\"kin"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t86.7\",\"seller\":\"npc.npcguild_clerk_a\",\"at\":\"loc.alderwatch.guild_hall\",\"status\":\"open\",\"canon\":false,\"turn\":36,\"lines\":[{\"id\":\"l2\",\"what\":\"Steady Hand manual\",\"kin"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "rook-250#8",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t8.1\",\"seller\":\"npc.npcleather_stitcher\",\"at\":\"loc.alderwatch.verge\",\"status\":\"open\",\"canon\":false,\"turn\":4,\"lines\":[{\"id\":\"l1\",\"what\":\"Knife Sheath (plain hide)\",\""
+   ],
+   "reason": "Standardankunft (Paket 3, §13.4.1): nach seinem Weg in die Stadt wird das Angebot der Lederarbeiterin (Messerscheide, 8 Gold) übernommen; P2 lehnte die Ankunft ab (no_go) und mit ihr das Angebot. Nur ein Angebot, keine Buchung"
+  },
+  {
+   "id": "rowan-244#73",
+   "a0_p2": false,
+   "p2_final": true,
+   "lost": [
+    "cmd.resolved:2:sell:refused/arrival pending"
+   ],
+   "gained": [
+    "cmd.resolved:2:sell:clarify/choice unclear"
+   ],
+   "reason": "Gekoppelte Reise (Paket 3, §13.4.2): der Verkauf wartet nicht mehr auf die Ankunft (arrival pending), sondern fragt nach, welche Ware gemeint ist (clarify/choice unclear); in beiden Fällen nichts gebucht"
+  },
+  {
+   "id": "rowan-244#80",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t80.5\",\"seller\":\"npc.npcguild_clerk_a\",\"at\":\"loc.alderwatch.guild_hall\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what\":\"Primer of Mend\",\"kind\":\""
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t80.5\",\"seller\":\"npc.npcguild_clerk_a\",\"at\":\"loc.alderwatch.guild_hall\",\"status\":\"open\",\"canon\":false,\"turn\":33,\"lines\":[{\"id\":\"l1\",\"what\":\"Primer of Ward Light\",\"k"
+   ],
+   "reason": "Einheitswährung (Paket 1C, §13.2.3): die aufgezeichnete Antwort nennt 150 für „a silver and a half“ (15) und 108 für „a silver and eight“ (18), Umrechnungsfehler, die A0 auf die Wörter korrigierte; unter Gold ist eine Zahl, die nicht den Preiswörtern entspricht, kein Preis. Gespeichert bleibt nur „Primer of Ward Light“ zu 6. Der Spieler fragte nur, was der Primer lehrt; nichts gebucht"
+  },
+  {
+   "id": "rowan-244#82",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t82.6\",\"seller\":\"npc.npcbonetrader\",\"bid\":true,\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"price_gold\":3,\"lines\":[{\"id\":\"l1\",\"what\""
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t82.6\",\"seller\":\"npc.npcbonetrader\",\"bid\":true,\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":34,\"price_gold\":3,\"lines\":[{\"id\":\"l1\",\"what\""
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "s-232#116",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t116.6\",\"seller\":\"npc.npchide_buyer\",\"bid\":true,\"at\":\"loc.ashbridge.market_district_of_ashbridge.buyer_of_hides_fangs_horn_guts_and_bones\",\"status\":\"open\",\"canon\":f"
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t116.6\",\"seller\":\"npc.npchide_buyer\",\"bid\":true,\"at\":\"loc.ashbridge.market_district_of_ashbridge.buyer_of_hides_fangs_horn_guts_and_bones\",\"status\":\"open\",\"canon\":f"
+   ],
+   "reason": "Wertgleiche Währungsumstellung (Paket 1C): nur Belegstellen des Angebots (text_hash, Zeichenbereiche) verschieben sich, weil der umgerechnete Text kürzer ist; Ware, Preis und Verkäufer gleich"
+  },
+  {
+   "id": "vale-242#22",
+   "a0_p2": true,
+   "p2_final": false,
+   "lost": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t22.3\",\"seller\":\"npc.npcmarketpickpocket_boy\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":9,\"lines\":[{\"id\":\"l1\",\"what\":\"dried sausage, "
+   ],
+   "gained": [
+    "offer.created:{\"offer\":{\"id\":\"offer.t22.3\",\"seller\":\"npc.npcmarketpickpocket_boy\",\"at\":\"loc.alderwatch.market_square\",\"status\":\"open\",\"canon\":false,\"turn\":9,\"lines\":[{\"id\":\"l1\",\"what\":\"dried sausage, "
+   ],
+   "reason": "Einheitswährung (Paket 1C/1D, §13.2.3): in der Preisliste „Sausage's 2 gold a link. Biscuits, one for a fistful. Cheese ends, one“ gilt das Münzwort des Satzes (coin_from_sentence); A0 lehnte die beiden Zeilen ohne eigenes Münzwort ab. Nur ein Angebot, keine Buchung"
+  }
+ ],
+ "paths": {
+  "aa-234#43": {
+   "entry": "32bee75cce31c2d044039844867d9d606bd51842980d4d42ba09c0973564663e",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "aj-235#20": {
+   "entry": "75a1dcb19e7d5973d042e30b48ca9db87866afee50350f31dfd2fcc493399178",
+   "reason": "Unvollständige Übernahme (GPT-P34-06, §13.7.4): der aufgezeichneten Antwort fehlt eine erfragte Antwortzeile; die eine Notfallwiederholung (extract_emergency) liest die bisher unbenutzte zweite Aufzeichnung (ADAPTED). P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "cypress-250#68": {
+   "entry": "75a1dcb19e7d5973d042e30b48ca9db87866afee50350f31dfd2fcc493399178",
+   "reason": "Unvollständige Übernahme (GPT-P34-06, §13.7.4): der aufgezeichneten Antwort fehlt eine erfragte Antwortzeile; die eine Notfallwiederholung (extract_emergency) liest die bisher unbenutzte zweite Aufzeichnung (ADAPTED). P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "elm-250#86": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "flint-243#44": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "hearth-243#54": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "hearth-243#82": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "juniper-249#82": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "juniper-249#88": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "quill-244#86": {
+   "entry": "32bee75cce31c2d044039844867d9d606bd51842980d4d42ba09c0973564663e",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "rook-250#16": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  },
+  "vale-242#44": {
+   "entry": "01f349cd9e884e7b909dcf1edfa33a6707d70681f4282980a37090d6dfd0cbbd",
+   "reason": "Fehlertoleranz (Paket 4, §13.7.4): die zeilenweise Übernahme braucht die frühere Reparaturabfrage nicht mehr; eine fehlerhafte Zeile fällt einzeln weg (rejected), die aufgezeichnete Reparaturantwort bleibt unbenutzt. P-Ergebnis gleich P2 (ca87eeba)"
+  }
+ }
+}

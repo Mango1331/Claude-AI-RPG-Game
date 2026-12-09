@@ -7,7 +7,8 @@
   "Originale unverändert aus main (Prüfsummen in originals/*.json.gz). a0 = Blindlesung bzw. Codex-Gegenprüfung des natürlichen Laufs; der A0-Nachbau steht in a0_baseline.json.",
   "money: Fall enthält Münzwörter des bisherigen Systems; für den Stand nach der Einheitswährung wird er mit --gold wertgleich neu annotiert (1 cp = 1 Gold), Original bleibt.",
   "Halt (offene Reise, erzählte Unterbrechung): in den natürlichen A0/K-Läufen kein eindeutiger Originalfall gefunden; Paket 3 ergänzt ihn aus tests/replay/movement.",
-  "check (Arch-Paket 2, GPT-P1-05): Maschinenprüfung der P-Folgen eines Falls (tools/corpus/run.mjs assessment), nur wo expect eindeutig ist; Beträge in Gold (1 cp = 1 Gold). Fälle ohne check gelten in der Auswertung ausdrücklich als nicht messbar, bis ihr Paket eine Prüfung ergänzt."
+  "check (Arch-Paket 2, GPT-P1-05): Maschinenprüfung der P-Folgen eines Falls (tools/corpus/run.mjs assessment), nur wo expect eindeutig ist; Beträge in Gold (1 cp = 1 Gold). Fälle ohne check gelten in der Auswertung ausdrücklich als nicht messbar, bis ihr Paket eine Prüfung ergänzt.",
+  "check-Korrektur (Arch-Paket 5): P1-verkauf-besitz prüfte keeps \"hide\"; der Gegenstand heißt \"F-Rank Adder Skin\" (A0-24046), die Prüfung lief deshalb nie (\"he held no hide\"). Jetzt keeps \"skin\"; die Fallbewertung steht in assessment_arch5.json."
  ],
  "runs": {
   "A0-24041": {
@@ -175,7 +176,7 @@
    "money": true,
    "check": {
     "coin": 0,
-    "keeps": "hide"
+    "keeps": "skin"
    }
   },
   {

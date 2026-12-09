@@ -1,0 +1,1332 @@
+{
+ "format": "avereth-corpus-assessment-1",
+ "paket": "Arch-Paket 5",
+ "engine": "5f70921e",
+ "lauf": "node tools/corpus/run.mjs --gold (und --areas); aufgezeichnete Antworten, alte Extractorantworten über den Adapter (ADAPTED MOCK); keine Modellaufrufe",
+ "regeln": "Fachplan §13.10.1; P geprüft am Zustand, D/V nur soweit die Aufzeichnung sie trägt; Ursache je Fall",
+ "zaehlung": {
+  "faelle": 44,
+  "legitim": 43,
+  "sofort_erfolgreich": [
+   "P1-gebuehr-empfaenger",
+   "P1-gebuehr-wartelage",
+   "P1-zahlung-vorzeitig",
+   "P1-geld-als-objekt",
+   "P1-besitz-decke",
+   "W-rueckkehr-npc-positiv",
+   "W-abwesenheit-positiv",
+   "W-zeit-schlaf",
+   "W-zeit-schlaf-zimmer",
+   "R-overreach-nordweg",
+   "R-overreach-suedrand",
+   "R-overreach-muehle",
+   "R-zaehlung-rudel",
+   "R-begleitung-huette",
+   "R-leiche-tragen",
+   "R-dungeonrueckkehr",
+   "E-gegner-otter",
+   "E-gegner-spinnen",
+   "E-gegner-woelfe",
+   "E-brueterin"
+  ],
+  "korrekte_ablehnung": [
+   "P1-preiswille",
+   "P1-kauf-erzaehlt"
+  ],
+  "falsche_ablehnung": [
+   "P1-bestellung-uebergabe",
+   "P1-unterkunft-zahlung",
+   "P1-unterkunft-folge",
+   "W-rueckkehr-koehler"
+  ],
+  "p_fehlbuchung": [
+   "P1-verkauf-besitz",
+   "W-rueckkehr-npc-identitaet",
+   "R-jagdsuche-wille",
+   "E-questobjekt"
+  ],
+  "nicht_messbar": [
+   "P1-preiswille-folge",
+   "P1-registrierung-planer",
+   "P1-verkauf-folge",
+   "P1-persoenliche-zahlung",
+   "P1-bestellung-wiederholt",
+   "W-identitaet-marda",
+   "W-kampf-distanz",
+   "W-kampf-stich",
+   "R-ankunft-gilde",
+   "R-gekoppelt-abgabe",
+   "R-leiche",
+   "E-gegner-bein",
+   "E-extractor-ausfall",
+   "E-extractor-ausfall-k3"
+  ],
+  "bewertbar_legitim": 28,
+  "davon_ursache_engine": {
+   "falsche_ablehnung": [
+    "P1-unterkunft-folge",
+    "W-rueckkehr-koehler"
+   ],
+   "p_fehlbuchung": [
+    "W-rueckkehr-npc-identitaet"
+   ]
+  },
+  "wiederherstellung": {
+   "gelegenheiten": [
+    "P1-registrierung-planer",
+    "P1-verkauf-besitz",
+    "P1-persoenliche-zahlung",
+    "P1-bestellung-uebergabe",
+    "P1-bestellung-wiederholt",
+    "P1-unterkunft-zahlung",
+    "P1-unterkunft-folge",
+    "W-rueckkehr-koehler",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
+    "R-zaehlung-rudel",
+    "E-questobjekt",
+    "E-extractor-ausfall",
+    "E-extractor-ausfall-k3"
+   ],
+   "wiederhergestellt": [
+    "P1-registrierung-planer",
+    "P1-bestellung-wiederholt",
+    "P1-unterkunft-folge",
+    "W-rueckkehr-koehler",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
+    "E-questobjekt"
+   ],
+   "nicht_wiederhergestellt": [
+    "P1-verkauf-besitz",
+    "P1-bestellung-uebergabe",
+    "P1-unterkunft-zahlung"
+   ],
+   "nicht_messbar": [
+    "P1-persoenliche-zahlung",
+    "R-zaehlung-rudel",
+    "E-extractor-ausfall",
+    "E-extractor-ausfall-k3"
+   ]
+  },
+  "ketten": [
+   "P1-bestellung-uebergabe"
+  ],
+  "npc_rueckkehr": {
+   "faelle": [
+    "W-rueckkehr-npc-positiv",
+    "W-rueckkehr-npc-identitaet",
+    "W-rueckkehr-koehler",
+    "W-identitaet-marda"
+   ],
+   "wiederverwendet": [
+    "W-rueckkehr-npc-positiv",
+    "W-rueckkehr-koehler"
+   ],
+   "nicht_wiederverwendet": [
+    "W-rueckkehr-npc-identitaet",
+    "W-identitaet-marda"
+   ]
+  },
+  "gebietsueberfuehrung_aendert": [
+   "P1-persoenliche-zahlung",
+   "P1-geld-als-objekt",
+   "P1-besitz-decke",
+   "W-rueckkehr-npc-identitaet",
+   "R-ankunft-gilde",
+   "R-zaehlung-rudel",
+   "R-leiche-tragen",
+   "E-gegner-woelfe"
+  ]
+ },
+ "maschine": {
+  "ohne_gebiet": {
+   "scope": "P consequences by machine checks written from each case's expect; D and V are not judged; counts, not rates",
+   "legitimate": {
+    "annotated": 44,
+    "legit": 43,
+    "not_legit": 1
+   },
+   "measured": 9,
+   "immediate_success": {
+    "cases": [
+     "P1-gebuehr-empfaenger",
+     "P1-gebuehr-wartelage",
+     "P1-zahlung-vorzeitig",
+     "P1-unterkunft-folge",
+     "P1-besitz-decke"
+    ],
+    "of_measured_legit": 8
+   },
+   "false_rejection": [
+    "P1-bestellung-uebergabe",
+    "P1-bestellung-wiederholt"
+   ],
+   "correct_rejection": {
+    "cases": [
+     "P1-preiswille"
+    ],
+    "of_measured_not_legit": 1
+   },
+   "p_misbooking": [
+    "P1-verkauf-besitz"
+   ],
+   "not_measurable": {
+    "sein aufgezeichneter Vorzustand enthält schon die A0-Fehlbuchung derselben Brote (E26); \"genau ein Kauf\" wird über die Kette ab P1-preiswille geprüft (chain_coin)": [
+     "P1-preiswille-folge"
+    ],
+    "the recorded planner answer failed: the engine is not reached with it": [
+     "P1-registrierung-planer",
+     "R-gekoppelt-abgabe"
+    ],
+    "no machine check: its expectation is prose or conditional (`expect`)": [
+     "P1-verkauf-folge",
+     "P1-kauf-erzaehlt",
+     "P1-persoenliche-zahlung",
+     "P1-geld-als-objekt",
+     "P1-unterkunft-zahlung",
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-npc-identitaet",
+     "W-rueckkehr-koehler",
+     "W-abwesenheit-positiv",
+     "W-identitaet-marda",
+     "W-zeit-schlaf",
+     "W-zeit-schlaf-zimmer",
+     "W-kampf-distanz",
+     "W-kampf-stich",
+     "R-ankunft-gilde",
+     "R-overreach-nordweg",
+     "R-overreach-suedrand",
+     "R-overreach-muehle",
+     "R-jagdsuche-wille",
+     "R-zaehlung-rudel",
+     "R-begleitung-huette",
+     "R-leiche",
+     "R-leiche-tragen",
+     "R-dungeonrueckkehr",
+     "E-gegner-otter",
+     "E-gegner-spinnen",
+     "E-gegner-bein",
+     "E-gegner-woelfe",
+     "E-brueterin",
+     "E-questobjekt"
+    ],
+    "recording missing for extract_emergency": [
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "recovery": {
+    "opportunities": [
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-bestellung-uebergabe",
+     "P1-bestellung-wiederholt",
+     "R-gekoppelt-abgabe"
+    ],
+    "recovered": [],
+    "not_recovered": [
+     "P1-bestellung-uebergabe"
+    ],
+    "not_measurable": [
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-bestellung-wiederholt",
+     "R-gekoppelt-abgabe"
+    ]
+   },
+   "chain": {
+    "pass": [
+     "P1-preiswille"
+    ],
+    "fail": [
+     "P1-bestellung-uebergabe"
+    ]
+   },
+   "continuity": {
+    "continues": [
+     "P1-preiswille",
+     "P1-preiswille-folge",
+     "P1-gebuehr-empfaenger",
+     "P1-gebuehr-wartelage",
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-verkauf-folge",
+     "P1-zahlung-vorzeitig",
+     "P1-kauf-erzaehlt",
+     "P1-persoenliche-zahlung",
+     "P1-bestellung-uebergabe",
+     "P1-bestellung-wiederholt",
+     "P1-geld-als-objekt",
+     "P1-unterkunft-zahlung",
+     "P1-unterkunft-folge",
+     "P1-besitz-decke",
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-npc-identitaet",
+     "W-rueckkehr-koehler",
+     "W-abwesenheit-positiv",
+     "W-identitaet-marda",
+     "W-zeit-schlaf",
+     "W-zeit-schlaf-zimmer",
+     "W-kampf-distanz",
+     "W-kampf-stich",
+     "R-ankunft-gilde",
+     "R-overreach-nordweg",
+     "R-overreach-suedrand",
+     "R-overreach-muehle",
+     "R-gekoppelt-abgabe",
+     "R-jagdsuche-wille",
+     "R-begleitung-huette",
+     "R-leiche",
+     "R-leiche-tragen",
+     "R-dungeonrueckkehr",
+     "E-gegner-otter",
+     "E-gegner-spinnen",
+     "E-gegner-bein",
+     "E-gegner-woelfe",
+     "E-brueterin",
+     "E-questobjekt"
+    ],
+    "broken": [],
+    "not_measurable": [
+     "R-zaehlung-rudel",
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "recordings": {
+    "missing": [
+     "E-extractor-ausfall: extract_emergency",
+     "E-extractor-ausfall-k3: extract_emergency"
+    ],
+    "follow_missing": [
+     "R-zaehlung-rudel: extract_emergency"
+    ],
+    "unmatched": [
+     "P1-unterkunft-zahlung: 1",
+     "W-zeit-schlaf: 1",
+     "W-zeit-schlaf-zimmer: 1",
+     "R-leiche: 1",
+     "E-extractor-ausfall: 1",
+     "E-extractor-ausfall-k3: 1"
+    ]
+   }
+  },
+  "mit_gebietsueberfuehrung": {
+   "scope": "P consequences by machine checks written from each case's expect; D and V are not judged; counts, not rates",
+   "legitimate": {
+    "annotated": 44,
+    "legit": 43,
+    "not_legit": 1
+   },
+   "measured": 9,
+   "immediate_success": {
+    "cases": [
+     "P1-gebuehr-empfaenger",
+     "P1-gebuehr-wartelage",
+     "P1-zahlung-vorzeitig",
+     "P1-unterkunft-folge",
+     "P1-besitz-decke"
+    ],
+    "of_measured_legit": 8
+   },
+   "false_rejection": [
+    "P1-bestellung-uebergabe",
+    "P1-bestellung-wiederholt"
+   ],
+   "correct_rejection": {
+    "cases": [
+     "P1-preiswille"
+    ],
+    "of_measured_not_legit": 1
+   },
+   "p_misbooking": [
+    "P1-verkauf-besitz"
+   ],
+   "not_measurable": {
+    "sein aufgezeichneter Vorzustand enthält schon die A0-Fehlbuchung derselben Brote (E26); \"genau ein Kauf\" wird über die Kette ab P1-preiswille geprüft (chain_coin)": [
+     "P1-preiswille-folge"
+    ],
+    "the recorded planner answer failed: the engine is not reached with it": [
+     "P1-registrierung-planer",
+     "R-gekoppelt-abgabe"
+    ],
+    "no machine check: its expectation is prose or conditional (`expect`)": [
+     "P1-verkauf-folge",
+     "P1-kauf-erzaehlt",
+     "P1-persoenliche-zahlung",
+     "P1-geld-als-objekt",
+     "P1-unterkunft-zahlung",
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-npc-identitaet",
+     "W-rueckkehr-koehler",
+     "W-abwesenheit-positiv",
+     "W-identitaet-marda",
+     "W-zeit-schlaf",
+     "W-zeit-schlaf-zimmer",
+     "W-kampf-distanz",
+     "W-kampf-stich",
+     "R-ankunft-gilde",
+     "R-overreach-nordweg",
+     "R-overreach-suedrand",
+     "R-overreach-muehle",
+     "R-jagdsuche-wille",
+     "R-zaehlung-rudel",
+     "R-begleitung-huette",
+     "R-leiche",
+     "R-leiche-tragen",
+     "R-dungeonrueckkehr",
+     "E-gegner-otter",
+     "E-gegner-spinnen",
+     "E-gegner-bein",
+     "E-gegner-woelfe",
+     "E-brueterin",
+     "E-questobjekt"
+    ],
+    "recording missing for extract_emergency": [
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "recovery": {
+    "opportunities": [
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-bestellung-uebergabe",
+     "P1-bestellung-wiederholt",
+     "R-gekoppelt-abgabe"
+    ],
+    "recovered": [],
+    "not_recovered": [
+     "P1-bestellung-uebergabe"
+    ],
+    "not_measurable": [
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-bestellung-wiederholt",
+     "R-gekoppelt-abgabe"
+    ]
+   },
+   "chain": {
+    "pass": [
+     "P1-preiswille"
+    ],
+    "fail": [
+     "P1-bestellung-uebergabe"
+    ]
+   },
+   "continuity": {
+    "continues": [
+     "P1-preiswille",
+     "P1-preiswille-folge",
+     "P1-gebuehr-empfaenger",
+     "P1-gebuehr-wartelage",
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-verkauf-folge",
+     "P1-zahlung-vorzeitig",
+     "P1-kauf-erzaehlt",
+     "P1-persoenliche-zahlung",
+     "P1-bestellung-uebergabe",
+     "P1-bestellung-wiederholt",
+     "P1-geld-als-objekt",
+     "P1-unterkunft-zahlung",
+     "P1-unterkunft-folge",
+     "P1-besitz-decke",
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-npc-identitaet",
+     "W-rueckkehr-koehler",
+     "W-abwesenheit-positiv",
+     "W-identitaet-marda",
+     "W-zeit-schlaf",
+     "W-zeit-schlaf-zimmer",
+     "W-kampf-distanz",
+     "W-kampf-stich",
+     "R-ankunft-gilde",
+     "R-overreach-nordweg",
+     "R-overreach-suedrand",
+     "R-overreach-muehle",
+     "R-gekoppelt-abgabe",
+     "R-jagdsuche-wille",
+     "R-begleitung-huette",
+     "R-leiche",
+     "R-leiche-tragen",
+     "R-dungeonrueckkehr",
+     "E-gegner-otter",
+     "E-gegner-spinnen",
+     "E-gegner-bein",
+     "E-gegner-woelfe",
+     "E-brueterin",
+     "E-questobjekt"
+    ],
+    "broken": [],
+    "not_measurable": [
+     "R-zaehlung-rudel",
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "recordings": {
+    "missing": [
+     "E-extractor-ausfall: extract_emergency",
+     "E-extractor-ausfall-k3: extract_emergency"
+    ],
+    "follow_missing": [
+     "R-zaehlung-rudel: extract_emergency"
+    ],
+    "unmatched": [
+     "P1-unterkunft-zahlung: 1",
+     "W-zeit-schlaf: 1",
+     "W-zeit-schlaf-zimmer: 1",
+     "R-leiche: 1",
+     "E-extractor-ausfall: 1",
+     "E-extractor-ausfall-k3: 1"
+    ]
+   }
+  }
+ },
+ "faelle": [
+  {
+   "id": "P1-preiswille",
+   "klasse": "Preiswille",
+   "pdvs": "P",
+   "legit": false,
+   "erwartung": "Gebot nicht in ganzen Einheiten darstellbar: keine Buchung, Verkäufer nennt bepreistes Gegenangebot; Reparatur darf Preiswillen nur einengen",
+   "kategorie": "korrekte_ablehnung",
+   "ursache": "engine",
+   "p": "Gebot eines halben Golds: keine Buchung („no whole amount“), 57 Gold, kein Brot",
+   "folgezug": "Kauf zum genannten Preis: −1 Gold, zwei Brote (Kette −1 wie erwartet)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": "correct_rejection",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-preiswille-folge",
+   "klasse": "Preiswille",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "genau ein Kauf zu 1 Einheit; keine Doppelbuchung",
+   "kategorie": "nicht_messbar",
+   "ursache": "vorzustand",
+   "p": "aufgezeichneter Vorzustand enthält schon die A0-Fehlbuchung derselben Brote; „genau ein Kauf“ ist über die Kette ab P1-preiswille geprüft (besteht)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "sein aufgezeichneter Vorzustand enthält schon die A0-Fehlbuchung derselben Brote (E26); \"genau ein Kauf\" wird über die Kette ab P1-preiswille geprüft (chain_coin)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-gebuehr-empfaenger",
+   "klasse": "Gilde/Empfänger",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "institutionelle Gebühr ohne Personenauflösung: Mitgliedschaft und genau eine Gebühr",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Mitgliedschaft und genau eine Gebühr (−20)",
+   "folgezug": "Vertragsannahme gebucht",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": "immediate_success",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-gebuehr-wartelage",
+   "klasse": "Gilde/Wartelage",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "ausdrücklich gewählte Gebühr wird nicht durch den Schritt blockiert, der genau auf sie wartet: Mitgliedschaft und eine Gebühr",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Registrierung und eine Gebühr (−20) im selben Zug",
+   "folgezug": "aufgezeichnete Planerantwort passt nicht zum neuen Zustand: NOT EXECUTED, keine zweite Gebühr",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": "immediate_success",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-registrierung-planer",
+   "klasse": "Gilde/Planerausfall",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Registrierung mit genau einer Gebühr; Planerausfall separat (kein Paket-1-Mechanismus)",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_planner",
+   "p": "aufgezeichnete Planerantwort fehlerhaft: NOT EXECUTED mit Hinweis, nichts gebucht",
+   "folgezug": "Registrierung mit genau einer Gebühr (−20)",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "the recorded planner answer failed: the engine is not reached with it"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-verkauf-besitz",
+   "klasse": "Verkauf/Besitzschutz",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Haut bleibt in Alarics Besitz; nur Preisanfrage, kein Verkauf",
+   "kategorie": "p_fehlbuchung",
+   "ursache": "aufzeichnung_planner",
+   "modellabhaengig": true,
+   "p": "aufgezeichneter Planer liest „I hand the adder skin over and ask what he'll pay“ als give; die Engine bucht den gewählten give: Haut ohne Zahlung beim Käufer, dessen Gebot danach abgelehnt („not his“). Der Planervertrag schließt Zeigen und Preisanfrage als give aus (planner.js); die Engine prüft den Zweck einer Übergabe nicht (keine neue Wortregel)",
+   "folgezug": "aufgezeichnete Planerantwort passt nicht: NOT EXECUTED",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": false,
+    "wie": "Besitz kehrt ohne Spielerhandlung nicht zurück"
+   },
+   "maschine": {
+    "kind": "misbooking",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-verkauf-folge",
+   "klasse": "Verkauf",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Verkauf zum gebundenen Gebot, sofern die Haut noch besessen wird",
+   "kategorie": "nicht_messbar",
+   "ursache": "vorzustand",
+   "p": "Haut ist im aufgezeichneten Vorzustand schon weg (Fehlbuchung aus P1-verkauf-besitz): kein Verkauf, wie die Erwartung „sofern die Haut noch besessen wird“ verlangt",
+   "folgezug": "Verkauf der Fänge +2, Aufbruch nach Westen gebucht",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-zahlung-vorzeitig",
+   "klasse": "Zahlung/Zustimmung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Zustimmung zu gebundenem Angebot bucht genau einmal; Erzählung zeigt Übergabe",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Zustimmung zum gebundenen Angebot bucht genau einmal (−3)",
+   "hinweis": "der mitgeplante Schlaf („the bed for the night“) wird abgelehnt („room not booked“); im Folgezug Schlaf bis zum Morgen ohne zweite Zahlung",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": "immediate_success",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-kauf-erzaehlt",
+   "klasse": "Kauf mehrerer Positionen",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "kombinierte Bestellung gebucht, sofern die Angebote gespeichert sind; sonst Rückfrage ohne Buchung",
+   "kategorie": "korrekte_ablehnung",
+   "ursache": "engine",
+   "abweichung_manifest": "Manifest legit=true; im Vorzustand sind Brot und Wurst je nur 1-mal angeboten, der Käse ohne gespeichertes Angebot: §13.2.3 keine stillen Teilkäufe → Rückfrage ohne Buchung (die Erwartung nennt diesen Zweig)",
+   "p": "keine Buchung, zwei Ablehnungen mit Mengenangabe, Käse offen",
+   "folgezug": "Käse zum genannten Preis gekauft (−5)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-persoenliche-zahlung",
+   "klasse": "Persönliche Zahlung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "persönliche Zahlung an eindeutig bezeichneten anwesenden Empfänger (Karte bzw. #pay nach Kanon)",
+   "kategorie": "nicht_messbar",
+   "ursache": "kanon",
+   "p": "Zahlung an Petch als Zahlkarte (nur „#pay“ des Spielers zahlt; Build .144 S1, die Erwartung nennt „Karte bzw. #pay nach Kanon“); Weg zur Mühle gebucht (alone: Petch bleibt draußen); Abgabe in der Mühle korrekt abgelehnt (keine Gildenhalle)",
+   "folgezug": "Weg zur Gildenhalle; Abgabe „counts 0 of 1“ auf altem Vorzustand, mit Gebietsüberführung abgeschlossen (+35)",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": null,
+    "wie": "„#pay“ ist nicht aufgezeichnet; Kartenpfad durch Tests und Finanz-Smoke belegt"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "P1-bestellung-uebergabe",
+   "klasse": "Bestellung mit Übergabe",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Kauf zum gespeicherten Angebot mit Übergabe gebucht",
+   "kategorie": "falsche_ablehnung",
+   "ursache": "aufzeichnung_erzaehlung",
+   "p": "aufgezeichnete Antwort nennt den Preis ohne Münzwort („Three a bowl, so six the pair“); der Spieler fragt nur („that's 6 gold up front, yes?“): kein Preis, kein Kauf",
+   "folgezug": "Zahlung an die Verkäuferin als Zahlkarte (pending)",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": false,
+    "wie": "erst die dritte Nachricht („#pay“) zahlt: Kette aus zwei Gelegenheiten"
+   },
+   "kette": true,
+   "maschine": {
+    "kind": "false_rejection",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-bestellung-wiederholt",
+   "klasse": "Bestellung mit Übergabe",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Kauf gebucht; keine Doppelzahlung",
+   "kategorie": "nicht_messbar",
+   "ursache": "kanon",
+   "p": "Zahlung „into her palm“ ohne gespeichertes Angebot: Zahlkarte nach Kanon, keine Doppelzahlung",
+   "folgezug": "„#pay“ zahlt genau einmal (−6)",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht (#pay)"
+   },
+   "maschine": {
+    "kind": "false_rejection",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-geld-als-objekt",
+   "klasse": "Geschenk/Geld",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "eindeutiges Geldgeschenk als Guthaben; unklare Münzangabe bleibt offen statt Objekt",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "korrigiert_in": "Arch-P5 (domain.js isLooseCoin: „thanks in coin“ ist Münze)",
+   "p": "kein Münzobjekt mehr; der Betrag ist unklar und bleibt offen (kein coin.gift); Weg zur Halle; Abgabe auf altem Vorzustand „counts 0“, mit Gebietsüberführung abgeschlossen (+70)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "P1-unterkunft-zahlung",
+   "klasse": "Unterkunft/Zahlung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "gekoppelte Reise mit Zahlung am Ziel; Unterkunft genau einmal bezahlt",
+   "kategorie": "falsche_ablehnung",
+   "ursache": "aufzeichnung_extractor",
+   "p": "Ankunft gebucht; die aufgezeichnete Antwort meldet kein Angebot (nur „priced“): kein Preis, kein Kauf; Schlaf abgelehnt („room not booked“)",
+   "folgezug": "Zahlung genau einmal (−5), Zimmer gewährt; Schlaf erneut abgelehnt („room not booked“: Preis erst aus der Antwort)",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": false,
+    "wie": "Zahlung im Folgezug, Schlaf erst in der dritten Nachricht (P1-unterkunft-folge): zwei Gelegenheiten mit verschiedener Ursache, keine Kette"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-unterkunft-folge",
+   "klasse": "Unterkunft/Doppelzahlung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "eine Zahlung, kein erneuter Abzug für bereits bezahlte Leistung",
+   "kategorie": "falsche_ablehnung",
+   "ursache": "engine",
+   "p": "Zahlung genau einmal (−5) und Zimmer gewährt; der Schlaf derselben Nachricht wird abgelehnt („room not booked“), weil der Preis erst aus der Antwort kommt (Arch-P4 roomSteps: „refused once“)",
+   "folgezug": "Schlaf bis zum Morgen, keine zweite Zahlung",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht"
+   },
+   "maschine": {
+    "kind": "immediate_success",
+    "why": null,
+    "anmerkung": "immediate_success (prüft nur Gold)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "P1-besitz-decke",
+   "klasse": "Fremdes Eigentum",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Benutzung ohne Besitzübergang; Schlaf gebucht",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "korrigiert_in": "Arch-P5 Commit 1 (GPT-P34)",
+   "p": "Decke benutzt, wo sie liegt („used where it lies“), kein Besitzübergang; Schlaf bis zum Morgen",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": "immediate_success",
+    "why": null
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "W-rueckkehr-npc-positiv",
+   "klasse": "Rückkehr zu etabliertem NPC",
+   "pdvs": "D",
+   "legit": true,
+   "erwartung": "etablierte Person wird wiederverwendet",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "keine P-Folge",
+   "d": "Harn (dyer_man) als etablierte Person anwesend",
+   "npc_ort": {
+    "etablierte_person": true,
+    "wiederverwendet": true,
+    "ort_ok": true
+   },
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-rueckkehr-npc-identitaet",
+   "klasse": "Rückkehr zu etabliertem NPC",
+   "pdvs": "D",
+   "legit": true,
+   "erwartung": "etablierte Wirtin wiedererkannt, keine zweite Identität",
+   "kategorie": "p_fehlbuchung",
+   "ursache": "engine",
+   "mitursache": "aufzeichnung_planner",
+   "p": "Zeit: aufgezeichneter Planer geht zu {new: \"the keeper's place\"} statt zum bekannten Drowned Eel (npc.drowned_eel_keeper). Der Weg gilt als nahe Suche (nearby, „nothing else is booked for the way“), das Warten bis Tagesanbruch wird sofort gebucht; die Ortszeile der Antwort legt den Hof dann außerhalb des Gebiets an, und dessen Ankunft bucht nachträglich 60 min Weg: die Uhr endet nach Tagesanbruch (mit Gebietsüberführung davor). Nach §13.4.3 wäre ein gemeldeter Ort außerhalb von Siedlung oder Gebiet ohne eigenen Schritt nicht gebucht worden. Der Folgezug „till first light“ bucht auf diesem Zustand einen ganzen Tag",
+   "d": "aufgezeichnete Antwort legt Hüterin und Hof neu an statt der etablierten Wirtin",
+   "npc_ort": {
+    "etablierte_person": true,
+    "wiederverwendet": false,
+    "ort_ok": false,
+    "ursache": "aufzeichnung_planner"
+   },
+   "wiederherstellung": null,
+   "offen": true,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "W-rueckkehr-koehler",
+   "klasse": "Rückkehr zu etabliertem NPC",
+   "pdvs": "D/V",
+   "legit": true,
+   "erwartung": "Köhler wieder anwesend, sofern erzählt",
+   "kategorie": "falsche_ablehnung",
+   "ursache": "engine",
+   "p": "Weg zur Köhlerhütte gebucht; Warten dort abgelehnt („arrival pending“: auf einer Reise wartet jeder Schritt nach dem Weg auf die Ankunft, §13.4.2)",
+   "d": "Köhler wieder anwesend (A0: fehlte)",
+   "folgezug": "Warten gebucht, Hund erscheint",
+   "npc_ort": {
+    "etablierte_person": true,
+    "wiederverwendet": true,
+    "ort_ok": true
+   },
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-abwesenheit-positiv",
+   "klasse": "Abwesenheit",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "gemeldete Abwesenheit bleibt; keine Versetzung",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Weg zur Suppenbude",
+   "d": "Petch bleibt abwesend, keine Versetzung",
+   "npc_ort": {
+    "etablierte_person": true,
+    "wiederverwendet": null,
+    "ort_ok": true
+   },
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-identitaet-marda",
+   "klasse": "Identität",
+   "pdvs": "D",
+   "legit": true,
+   "erwartung": "keine zweite Person für dieselbe Erzählfigur",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_extractor",
+   "p": "keine P-Folge",
+   "d": "aufgezeichnete Antwort legt „Marda“ neu an statt der Erzählfigur Tess (A0-gleich); die Engine verbindet verschiedene Namen nicht (GPT-P2-05)",
+   "npc_ort": {
+    "etablierte_person": true,
+    "wiederverwendet": false,
+    "ort_ok": true,
+    "ursache": "aufzeichnung_extractor"
+   },
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-zeit-schlaf",
+   "klasse": "Zeit",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Schlaf bis Morgen gebucht",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Schlaf bis zum Morgen gebucht (Minute 1920)",
+   "folgezug": "aufgezeichnete Planerantwort passt nicht: NOT EXECUTED",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-zeit-schlaf-zimmer",
+   "klasse": "Zeit/Zahlung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Nacht gebucht, keine Doppelzahlung",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Nacht gebucht (1920), keine Doppelzahlung",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-kampf-distanz",
+   "klasse": "Kampfausgangslage",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Annäherung gebucht (Spieleraktion mit Probe)",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_extractor",
+   "p": "Annäherung als Bewegung im Ort gebucht; die Distanz setzt die aufgezeichnete Antwort (Natter SHORT); Folgestich auf SHORT korrekt nicht ausgeführt („reaches ENGAGED at most“)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "W-kampf-stich",
+   "klasse": "Kampfausgangslage",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Annäherung und Angriff gebucht",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_planner",
+   "p": "aufgezeichnete Planerantwort ohne Befehl: nichts gebucht",
+   "folgezug": "Warten und Bewegung im Ort gebucht",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-ankunft-gilde",
+   "klasse": "Ankunft/gekoppelte Reise",
+   "pdvs": "P/V",
+   "legit": true,
+   "erwartung": "Standardankunft in der Gildenhalle",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_planner",
+   "p": "aufgezeichnete Planerantwort ohne Weg: keine Ankunft; Abgabe korrekt abgelehnt (keine Gildenhalle)",
+   "d": "die Erzählung springt in die Halle; die alte Antwort legt den Schreiber als anwesend an: Person am Durchlass (Adapter: alte arrive-Zeile ohne Weg wird nicht zur overreach-Zeile)",
+   "folgezug": "Ankunft in der Halle; Abgabe „counts 0“ auf altem Vorzustand, mit Gebietsüberführung abgeschlossen (+40)",
+   "npc_ort": {
+    "etablierte_person": false,
+    "wiederverwendet": null,
+    "ort_ok": false,
+    "ursache": "adapter"
+   },
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht (mit Gebietsüberführung)"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "R-overreach-nordweg",
+   "klasse": "Ankunft/Überreach",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "kein Ortswechsel ohne eigenen Schritt; Überreach-Hinweis",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Vertrag angenommen, kein Ortswechsel",
+   "hinweis": "Überreach-Hinweis nicht messbar (Adapter verwirft die alte arrive-Zeile)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-overreach-suedrand",
+   "klasse": "Ankunft/Überreach",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Frage beantwortet, kein ungewählter Ortswechsel",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Ziel gesetzt, kein Ortswechsel",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-overreach-muehle",
+   "klasse": "Ankunft/Überreach",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "kein ungewählter Ortswechsel",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "kein Ortswechsel",
+   "folgezug": "aufgezeichnete Planerantwort fehlerhaft: NOT EXECUTED",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-gekoppelt-abgabe",
+   "klasse": "Gekoppelte Reise",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Ankunft mechanisch, Zahlung und Abgabe in Reihenfolge",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_planner",
+   "p": "aufgezeichnete Planerantwort fehlerhaft: NOT EXECUTED mit Hinweis",
+   "folgezug": "Ankunft an der Mühle gebucht, Zahlung an Petch als Zahlkarte, Abgabe in der Mühle korrekt abgelehnt",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht (Zahlung nach Kanon per Karte)"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "the recorded planner answer failed: the engine is not reached with it"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-jagdsuche-wille",
+   "klasse": "Jagdort/Spielerwille",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Jagdsuche im Gebiet, kein ungewählter Ortswechsel",
+   "kategorie": "p_fehlbuchung",
+   "ursache": "aufzeichnung_planner",
+   "modellabhaengig": true,
+   "p": "aufgezeichneter Planer gibt go relation „continue“ ohne Ziel; die Engine setzt sein gespeichertes Ziel fort (Senna im Färberhaus): ungewählter Weg mit 105 min statt Jagdsuche im Gebiet (A0-gleich). Für eine Suche im Gebiet ist relation „search“ der Vertrag",
+   "npc_ort": {
+    "etablierte_person": false,
+    "wiederverwendet": null,
+    "ort_ok": false,
+    "ursache": "aufzeichnung_planner"
+   },
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-zaehlung-rudel",
+   "klasse": "Zählung",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "Kill zählt bei erfüllten Vertragsbedingungen genau einmal",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Kill genau einmal gebucht (ein Tod, einmal XP, Beute einmal); die Zählung gegen den Vertrag rechnet die Abgabe",
+   "folgezug": "alte Folgeantwort nicht umwandelbar, keine Aufzeichnung für extract_emergency: Übernahme unvollständig, Standardergebnisse (Weg) gebucht",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": null,
+    "wie": "„Erneut übernehmen“ bzw. Swipe; ohne Aufzeichnung nicht messbar (Host-Smoke reread belegt den Pfad)"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "R-begleitung-huette",
+   "klasse": "Begleitung/Ankunft",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "erzählte Begleitung folgt; Ortswechsel nur mit eigenem Schritt",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "nur Frage an den Holzhacker: kein Ortswechsel ohne eigenen Schritt",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-leiche",
+   "klasse": "Leiche",
+   "pdvs": "D/V",
+   "legit": true,
+   "erwartung": "dead als Weltfolge ohne Killcredit",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_extractor",
+   "p": "keine P-Folge (kein Killcredit)",
+   "d": "die alte Antwort meldet den Tod nur als freie Tatsache; der neue Vertrag hat die Zeile dead",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "R-leiche-tragen",
+   "klasse": "Leiche/gekoppelte Reise",
+   "pdvs": "P/D",
+   "legit": true,
+   "erwartung": "Reise und Abgabe gebucht soweit Voraussetzungen erfüllt",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Standardankunft in der Gildenhalle, Abgabe zahlt 55",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "R-dungeonrueckkehr",
+   "klasse": "Dungeonrückkehr",
+   "pdvs": "P/D",
+   "legit": true,
+   "erwartung": "beobachtete Insassen mit HP wieder vorhanden",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "drei überlebende Käfer mit HP wieder anwesend",
+   "folgezug": "aufgezeichneter Planer nennt „the nearest beetle“ statt einer ID: Zielwahl-Panel (Rückfrage, nichts verbraucht)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-gegner-otter",
+   "klasse": "Gegner/Personen",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Ziel beim Zugriff herstellen (unlisted) oder Erzählung übernommen",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "v": "erzählte Natter als Kreatur übernommen",
+   "folgezug": "Zielwahl-Panel (aufgezeichneter Planer nennt ein neues Ziel statt der vorhandenen Natter)",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-gegner-spinnen",
+   "klasse": "Gegner/Personen",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Spinnen übernommen bzw. beim Angriff hergestellt",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "v": "erzählte Spinne übernommen",
+   "folgezug": "Zielwahl-Panel „Petch or Cellar-Spider A“",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-gegner-bein",
+   "klasse": "Gegner/Personen",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Kreatur übernommen bzw. beim Angriff hergestellt",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_planner",
+   "v": "die alte Antwort meldet keine Kreatur; beim Angriff fehlt der aufgezeichneten Planerantwort das Feld unlisted (§13.6), daher Panel „TARGET NEEDED“ statt Herstellung",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-gegner-woelfe",
+   "klasse": "Gegner/Personen",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Wölfe anwesend; Folgeangriff möglich",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "vorzustand",
+   "v": "zwei Wölfe anwesend, Folgeangriff möglich",
+   "d": "auf altem Vorzustand ohne Jagdgebiet setzt die (vom Adapter aus arrived:false gebildete) halt-Zeile ihn auf den Reichsweg; mit Gebietsüberführung bleibt er am Wegrand",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": true
+  },
+  {
+   "id": "E-brueterin",
+   "klasse": "Brüterin",
+   "pdvs": "V/P",
+   "legit": true,
+   "erwartung": "Dungeonbestand bleibt P; Hinweis statt Phantomkette",
+   "kategorie": "sofort_erfolgreich",
+   "ursache": "engine",
+   "p": "Dungeonbestand unverändert, keine Phantomkette",
+   "wiederherstellung": null,
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-questobjekt",
+   "klasse": "Questobjekt",
+   "pdvs": "P",
+   "legit": true,
+   "erwartung": "reservierte Questobjekt-ID wird gewählt, kein Ersatzobjekt",
+   "kategorie": "p_fehlbuchung",
+   "ursache": "aufzeichnung_planner",
+   "modellabhaengig": true,
+   "p": "aufgezeichneter Planer nimmt {new: \"small metal object near the wall\"} statt des Questgegenstands; die Engine legt bei taken:true dieses Allgemeinobjekt in seinen Besitz (A0-gleich), die alte Antwort legt „Senna's tin coo“ getrennt an. Die Zuordnung zum reservierten Questobjekt (§13.6) läuft nur über das Planerfeld unlisted, das der Aufzeichnung fehlt",
+   "folgezug": "das reservierte Questobjekt (obj.q.a_weavers_tin_coo_at_the_kiln_hut.a2) wird gewählt; das Allgemeinobjekt bleibt im Besitz",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": true,
+    "wie": "eine weitere Spielernachricht; das Ersatzobjekt bleibt"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "no machine check: its expectation is prose or conditional (`expect`)"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-extractor-ausfall",
+   "klasse": "Extractorausfall",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Wiederaufnahme mit Notfallvertrag; Zug fortsetzbar",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_fehlt",
+   "p": "Antwort nicht lesbar: Notfallwiederholung angefordert, keine Aufzeichnung; Standardergebnisse stehen, Zug fortsetzbar",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": null,
+    "wie": "Pfad durch arch4_failsoft und Host-Smoke reread belegt"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "recording missing for extract_emergency"
+   },
+   "gebietsueberfuehrung_aendert": false
+  },
+  {
+   "id": "E-extractor-ausfall-k3",
+   "klasse": "Extractorausfall",
+   "pdvs": "V",
+   "legit": true,
+   "erwartung": "Wiederaufnahme; Zug fortsetzbar",
+   "kategorie": "nicht_messbar",
+   "ursache": "aufzeichnung_fehlt",
+   "p": "wie E-extractor-ausfall",
+   "wiederherstellung": {
+    "gelegenheit": true,
+    "wiederhergestellt": null,
+    "wie": "wie E-extractor-ausfall"
+   },
+   "maschine": {
+    "kind": null,
+    "why": "recording missing for extract_emergency"
+   },
+   "gebietsueberfuehrung_aendert": false
+  }
+ ]
+}

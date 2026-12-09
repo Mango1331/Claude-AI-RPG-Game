@@ -9,6 +9,26 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 | `modern.json` | Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks |
 
+## Architekturtransformation Paket 5: Abgleich vor dem Rebase
+
+Der Experimentbranch `experiment/287-architecture-simplification` weicht in 1.348 Batch-Fällen von `b4abc8ab` ab. Jede Abweichung ist abgenommen, bevor die Referenz neu geschrieben wird (der Rebase folgt im Abnahmecommit).
+
+| Datei | Inhalt |
+|---|---|
+| `accepted.json` | alle 1.348 Fälle: Fingerabdruck, Kategorie (500 mechanisch, 177 semantisch, 671 Protokoll), Ursachenschlüssel (Text einmal unter `causes`), Beleg und P-Begründung; 0 ungeklärt |
+| `arch5/reconciliation.json.gz` | Beleg je Fall: Klasse am echten Vorzustand, Zustandspfade, verlorene und gewonnene Ereignisse, P-Größen gegen `b4abc8ab` und gegen `ca87eeba` (Paket 2 mit Restkorrekturen), Gebietsgegenprobe der 150 Fälle mit geändertem P-Ergebnis |
+| `arch5/notes_annexB.json`, `notes_p34.json`, `notes_p5.json` | Einzelbegründungen der P-Änderungen gegen `ca87eeba`: Anhang B des Berichts Pakete 3/4 (112), GPT-P34-Restkorrekturen (19), Paket-5-Einzelprüfung (26) |
+| `modern_accepted.json` | 12 Modern-Fälle, deren Pfad sich durch die zeilenweise Übernahme ändert (keine Reparaturabfrage mehr; eine Notfallwiederholung), je mit exaktem Eintrag |
+| `arch5/modern_reconciliation.json` | P-Prüfung aller 298 Modern-Fälle gegen A0 (`851f6278`, eigene Werkzeuge, Ereignisse wertgleich umgerechnet) und `ca87eeba`: 29 Fälle mit anderem P-Ergebnis, alle einzeln begründet; 4 davon ändern Buchungen |
+
+Erzeugt mit:
+
+```bash
+node tools/replay/arch5_reconcile.mjs --p2 <Export von ca87eeba> --out <reconciliation.json> --accepted tests/replay/reference/accepted.json --notes tests/replay/reference/arch5/notes_annexB.json,tests/replay/reference/arch5/notes_p34.json,tests/replay/reference/arch5/notes_p5.json
+```
+
+`tools/replay/modern.mjs` spielt alte Extractorantworten einer JSON-Lines-Engine über `tools/extract_adapter.mjs` (ADAPTED MOCK, wie `replay.mjs` seit Paket 4). Die Modern-P-Prüfung zeichnet jeden Stand mit `AVERETH_REPLAY_AUDIT` auf.
+
 ## Herkunft der Referenz .287 mit den GPT-Restkorrekturen
 
 - **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha b4abc8ab…` am Produktstand `b4abc8ab`. Gegen die Referenz `0f3ef322`: 2.235 Fälle, 55 abweichend, alle 55 mit exaktem Fingerabdruck und Begründung abgenommen, 0 offen, 0 veraltet. 54 Fälle tragen ein `board.failed` mehr, das in `guild.tried` gefaltet wird (GPT-287-01, Tagesbrett der Halle ohne Korpusantwort); ein Fall ist semantisch (`b18-rogue#243`, GPT-287-03: die Schildkrötenjagd findet die verborgene Untiefe nicht mehr). Die Liste liegt am Commit `b4abc8ab` (`tests/replay/reference/accepted.json`).

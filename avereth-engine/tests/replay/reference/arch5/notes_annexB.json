@@ -1,0 +1,562 @@
+{
+ "b16-rogue-sale#21": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 1 stranglewillow sprout — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b16-rogue-sale#22": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(45),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b16-rogue-sale#67": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 otterhounds — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b16-rogue-sale#68": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-mage#18": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-mage#67": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 fen adders — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-mage#68": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-mage#81": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "3:quest.turn_in refused/road halted → conditional — mit Gebietsüberführung wieder „road halted“ wie vorher: ohne Gebiet zieht der alte Vorzustand keinen Halt im Jagdgebiet"
+ },
+ "b17-mage#82": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(45),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-mage#137": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 fen adder — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-mage#138": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-mage#199": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "3:quest.turn_in refused/not at a Guild hall → refused/road halted — mit Gebietsüberführung wieder „not at a Guild hall“ wie vorher: der Halt entsteht nur aus dem alten Vorzustand ohne Gebiet"
+ },
+ "b17-mage#211": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 6 quarry gnoll — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-mage#212": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(300),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-rogue#21": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "5:quest.turn_in conditional → refused/the engine counts 0 of 1 banded water snake — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-rogue#22": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-rogue#91": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 bog striders — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-rogue#92": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-rogue#115": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "3:quest.turn_in conditional → refused/the engine counts 0 of 1 banded water snake — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-rogue#116": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-rogue#156": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(150),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#113": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 wolf — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-warrior#114": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(150),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#156": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#158": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(35),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#213": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 6 reed wharf-wasp — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-warrior#214": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(160),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#253": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 2 great tusked boars — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-warrior#254": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(300),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#295": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 Barrowfield bramble wolves; 3:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A+B]"
+ },
+ "b17-warrior#296": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b17-warrior#335": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 1 marsh adder — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b17-warrior#336": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(45),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-mage#18": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-mage#20": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-rogue#24": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-rogue#25": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 1 the lone gray wolf — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b18-rogue#26": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#26": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#32": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(45),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#154": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#157": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 tusked quarry boars — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b18-warrior#158": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#253": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 1 banded water serpent — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b18-warrior#254": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b18-warrior#313": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 tusked quarry boar — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b18-warrior#314": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-mage#36": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-mage#126": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost quest.ready — READY fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-mage#129": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 otterhounds — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b19-mage#130": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(150),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-rogue#31": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 1 grey lynx — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b19-rogue#32": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-warrior#38": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(40),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-warrior#157": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "3:quest.turn_in conditional → refused/the engine counts 0 of 4 Thornhollow boar — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b19-warrior#158": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-warrior#309": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "3:quest.turn_in conditional → refused/the engine counts 0 of 3 wild boar — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b19-warrior#310": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(150),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b19-warrior#399": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 3 wild boar — Abgabe läuft am Ziel; auf altem Vorzustand zählt die Gebietsjagd 0, mit Gebietsüberführung Auszahlung [K+A]"
+ },
+ "b19-warrior#400": {
+  "klasse": "K",
+  "titel": "Gebietszählung auf altem Vorzustand (Replay-Artefakt, Gegenprobe mit Gebietsüberführung)",
+  "zeile": "resolution same; lost coin.changed(140),transaction.completed,quest.status — Auszahlung fehlt nur auf altem Vorzustand; mit Gebietsüberführung wieder da"
+ },
+ "b16-rogue-sale#5": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×4 — Brett läuft mit der Standardankunft am Ziel; auf dem alten Vorzustand kann eine der fünf aufgezeichneten Ausschreibungen keinem Gebiet zugeordnet werden (4 statt 5), mit Gebietsüberführung alle 5 [A+B+K]"
+ },
+ "b17-mage#5": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b17-mage#53": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 fen adders — Abgabe läuft am Ziel; alter Vorzustand zählt 0, mit Gebietsüberführung 4 von 5 (also auch dann abgelehnt; die Zählung selbst ist Sache der Gebietsjagd) [A+K]"
+ },
+ "b17-mage#179": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-rogue#5": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b17-rogue#25": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:sell refused/arrival pending → refused/nobody to sell to; 3:sell refused/arrival pending → refused/nobody to sell to — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-rogue#169": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-rogue#221": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:sell refused/arrival pending → pending/no_price; 4:sell refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-rogue#271": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 5 bog strider — Abgabe läuft am Ziel; alter Vorzustand zählt 0, mit Gebietsüberführung 4 von 5 (also auch dann abgelehnt) [A+K]"
+ },
+ "b17-warrior#25": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b17-warrior#145": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:sell refused/arrival pending → refused/he does not hold it; 3:sell refused/arrival pending → refused/he does not hold it — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-warrior#225": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:take refused/arrival pending → authorized — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b17-warrior#261": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b17-warrior#293": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-rogue#5": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b18-rogue#85": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-rogue#189": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:sell refused/arrival pending → refused/nobody to sell to — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-rogue#255": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 snapping turtles — Abgabe läuft am Ziel; Zählung auch mit Gebietsüberführung: counts 0 of 4 snapping turtles "
+ },
+ "b18-rogue#259": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:sell refused/arrival pending → pending/no_price; 3:sell refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-rogue#269": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:quest.turn_in conditional → refused/the engine counts 0 of 4 snapping turtles — Abgabe läuft am Ziel; Zählung auch mit Gebietsüberführung: counts 0 of 4 snapping turtles "
+ },
+ "b18-rogue#315": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-warrior#5": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b18-warrior#59": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-warrior#191": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b18-warrior#235": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-warrior#315": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:sell refused/arrival pending → refused/nobody to sell to; 4:sell refused/arrival pending → refused/nobody to sell to; 5:sell refused/arrival pending → refused/nobody to sell to; 6:sell refused/arrival pending → refused/nobody to sell to; 7:sell refused/arrival pending → refused/nobody to sell to; 8:sell refused/arrival pending → refused/nobody to sell to — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b18-warrior#325": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b19-mage#47": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-mage#131": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-rogue#51": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#75": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#161": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#171": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b19-warrior#243": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#319": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:sell refused/arrival pending → refused/nobody to sell to; 3:sell refused/arrival pending → refused/nobody to sell to; 4:sell refused/arrival pending → refused/nobody to sell to; 5:sell refused/arrival pending → refused/nobody to sell to; 6:sell refused/arrival pending → refused/nobody to sell to; 7:sell refused/arrival pending → refused/nobody to sell to; 8:sell refused/arrival pending → refused/nobody to sell to; 9:sell refused/arrival pending → refused/nobody to sell to; 10:sell refused/arrival pending → refused/nobody to sell to; 11:sell refused/arrival pending → refused/nobody to sell to — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#327": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "2:buy refused/arrival pending → pending/no_price — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis"
+ },
+ "b19-warrior#351": {
+  "klasse": "A",
+  "titel": "Standardankunft/gekoppelte Reise: P-Schritt am Ziel im selben Zug",
+  "zeile": "3:board.read conditional → resolved; lost quest.created×5; gained quest.created×5 — P-Schritt läuft mit der Standardankunft am Ziel im selben Zug und trägt sein eigenes mechanisches Ergebnis [A+B]"
+ },
+ "b17-mage#71": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-mage#141": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-rogue#97": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-rogue#219": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-warrior#11": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-warrior#135": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-warrior#159": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×5; gained quest.created×5 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b17-warrior#217": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×5; gained quest.created×5 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b18-mage#7": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b19-mage#13": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b19-mage#167": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×5; gained quest.created×5 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b19-rogue#13": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×3; gained quest.created×3 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b19-warrior#7": {
+  "klasse": "B",
+  "titel": "Brett nach Gebietsmodell",
+  "zeile": "resolution same; lost quest.created×4; gained quest.created×4 — gleiche Zahl Aufträge, andere Kennungen/Felder: das Brett löst Jagdorte auf Gebiete auf"
+ },
+ "b19-warrior#112": {
+  "klasse": "T",
+  "titel": "Handel: kreative Ausrüstung",
+  "zeile": "resolution same; gained offer.closed(repriced) — „common longsword“ ohne base/quality ist jetzt kreative Ausrüstung zum erzählten Preis (10 Gold, §13.2.3 / GPT-W-01) statt Katalogpreis 80; das ältere Angebot derselben Ware schließt als „repriced“"
+ },
+ "b18-rogue#14": {
+  "klasse": "I",
+  "titel": "nur Kennung",
+  "zeile": "resolution same; lost claim.created; gained claim.created — nur die Kennung des Anspruchs (claim.created) ändert sich mit der Zeilennummer der JSON-Lines-Umsetzung; Inhalt gleich"
+ }
+}

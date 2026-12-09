@@ -22,6 +22,7 @@ import {checkEvents} from './mechanical_invariants.mjs';
 import {engineAt,recordOutput,goldEngine} from './replay.mjs';
 import {recording,json as goldJson} from '../gold/convert.mjs';
 import {changedFields,changedPurposes,promptRuleCovers} from './modern_rules.mjs';
+import {toJsonLines} from '../extract_adapter.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const dir=path.join(root,'tests/replay/modern');
@@ -33,6 +34,12 @@ const acceptedFile=path.join(root,'tests/replay/reference/modern_accepted.json')
 const args=process.argv.slice(2), opt=f=>args.includes(f)?args[args.indexOf(f)+1]:null;
 const engine=path.resolve(process.env.AVERETH_COMPARE_ENGINE || root);
 const E=await engineAt(engine);
+// ADAPTED MOCK (Arch-P5, as tools/replay/replay.mjs since Arch-P4): an engine of the JSON Lines contract (extract-6) plays the
+// recorded extractor answers of the old contract as lines (tools/extract_adapter.mjs), and its one emergency retry answers
+// in the place of a recorded repair or recovery (§13.7.4). The originals stay unchanged; the entry counts the adapted answers
+const {EXTRACTOR_VERSION}=await import(pathToFileURL(path.join(engine,'src/v4/extract.js')));
+const linesEngine=Number(/^extract-(\d+)/.exec(EXTRACTOR_VERSION||'')?.[1]||0)>=6;
+const role=p=>linesEngine?String(p).replace(/_(?:repair|recovery|emergency)$/,''):p;
 const {assertOwnership}=await import(pathToFileURL(path.join(engine,'src/v4/world.js')));
 assertOwnership(true);
 const pool=gz('messages'), results={}, issues=[];
@@ -49,14 +56,20 @@ for(const arm of Object.keys(sources)){
         const copy=structuredClone(chat.slice(0,i+1)), msg=copy[i];
         delete msg.extra.avereth;
         const prompts=[], calls=[], unexpected=[];
+        let adapted=0;
         const llm=async req=>{
             const a=answers[calls.length];
             prompts.push([req.purpose,hash(req.messages)]);
             lengths.push([id,req.purpose,JSON.stringify(req.messages).length]);
             calls.push(req.purpose);
-            if(!a || req.purpose!==a.purpose){
+            if(!a || role(req.purpose)!==role(a.purpose)){
                 unexpected.push(req.purpose);
                 throw Object.assign(new Error('No matching physical response'),{code:'LLM_CANCELLED'});
+            }
+            if(linesEngine && /^extract/.test(req.purpose) && typeof a.content==='string'){
+                const lines=toJsonLines(a.content);
+                if(lines!==a.content) adapted+=1;
+                return lines;
             }
             return a.content;
         };
@@ -84,7 +97,7 @@ for(const arm of Object.keys(sources)){
         // Stored HUD receipts bind input revisions. Mechanical events must survive the same fold from disk.
         if(r) assert.equal(E.host.inputRecordError(msg,i),null,id);
         await checkEvents(E,before.state,r?.events || [],id);
-        const entry={output:hash(output),world:hash(after.state),prompts,unused:Math.max(0,answers.length-calls.length),unexpected};
+        const entry={output:hash(output),world:hash(after.state),prompts,unused:Math.max(0,answers.length-calls.length),unexpected,...(adapted?{adapted}:{})};
         if (process.env.AVERETH_REPLAY_AUDIT)
             fs.appendFileSync(process.env.AVERETH_REPLAY_AUDIT, JSON.stringify({id, entry, output, events:r?.events || []})+'\n');
         results[id]=entry;

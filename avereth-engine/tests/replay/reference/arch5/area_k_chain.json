@@ -1,0 +1,816 @@
+{
+ "_beschreibung": "K1-07: feste Erwartungswerte der K-Paare als Kette auf ca87eeba (tools/replay/area_k_chain.mjs; Prüfung: tests/replay/area_k_chain.test.js). Nur aus ca87eeba neu erzeugen, nie aus dem Arbeitsstand.",
+ "quelle": {
+  "commit": "ca87eeba",
+  "werkzeug": "node tools/replay/area_k_chain.mjs --p2 <Export von ca87eeba> --out tests/replay/reference/arch5/area_k_chain.json",
+  "notizen": "tests/replay/reference/arch5/notes_annexB.json (klasse K)"
+ },
+ "verschiebung": "Anhang B [K+A…], Paket-5-Fix §13.4.2: ca87eeba ließ die Abgabe nach dem Weg zur Gilde warten (conditional) und buchte sie mit der Antwort; jetzt kommt der Weg mit dem Spielerzug an und die Abgabe wird dort gebucht – dieselben Buchungen, einen Zug früher, die Antwort bucht nichts mehr",
+ "k_faelle": 60,
+ "summen": {
+  "abschluesse": 28,
+  "auszahlungen": 28,
+  "gold": 3115,
+  "xp": 16925,
+  "ready": 6
+ },
+ "paare": {
+  "b16-rogue-sale#21": {
+   "faelle": [
+    "b16-rogue-sale#21",
+    "b16-rogue-sale#22"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 45 (Guild payout: Thin the Stranglewillow Sprouts)",
+     "zahlung guild->pc 45 quest.thin_the_stranglewillow_sprouts @loc.glassmere.guild_hall",
+     "xp 115 (Quest XP: Thin the Stranglewillow Sprouts)",
+     "stufe 2",
+     "abschluss quest.thin_the_stranglewillow_sprouts @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b16-rogue-sale#67": {
+   "faelle": [
+    "b16-rogue-sale#67",
+    "b16-rogue-sale#68"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Cull the Gravel-Bar Otterhounds)",
+     "zahlung guild->pc 140 quest.cull_the_gravel_bar_otterhounds @loc.glassmere.guild_hall",
+     "xp 750 (Quest XP: Cull the Gravel-Bar Otterhounds)",
+     "stufe 5",
+     "abschluss quest.cull_the_gravel_bar_otterhounds @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-mage#17": {
+   "faelle": [
+    "b17-mage#18"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: A Wolf at the Turnip Rows)",
+     "zahlung guild->pc 40 quest.a_wolf_at_the_turnip_rows @loc.ashbridge.guild_hall",
+     "xp 115 (Quest XP: A Wolf at the Turnip Rows)",
+     "stufe 2",
+     "abschluss quest.a_wolf_at_the_turnip_rows @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-mage#67": {
+   "faelle": [
+    "b17-mage#67",
+    "b17-mage#68"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Thin the Fen Adders at the Eel-Weirs)",
+     "zahlung guild->pc 140 quest.thin_the_fen_adders_at_the_eel_weirs @loc.ashbridge.guild_hall",
+     "xp 750 (Quest XP: Thin the Fen Adders at the Eel-Weirs)",
+     "stufe 7",
+     "abschluss quest.thin_the_fen_adders_at_the_eel_weirs @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-mage#81": {
+   "faelle": [
+    "b17-mage#81",
+    "b17-mage#82"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in refused/road halted"
+    ]
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": []
+   }
+  },
+  "b17-mage#137": {
+   "faelle": [
+    "b17-mage#137",
+    "b17-mage#138"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Clear the Fen Adders from the Eel-Weirs)",
+     "zahlung guild->pc 140 quest.clear_the_fen_adders_from_the_eel_weirs @loc.ashbridge.guild_hall",
+     "xp 750 (Quest XP: Clear the Fen Adders from the Eel-Weirs)",
+     "stufe 10",
+     "abschluss quest.clear_the_fen_adders_from_the_eel_weirs @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-mage#199": {
+   "faelle": [
+    "b17-mage#199"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in refused/not at a Guild hall"
+    ]
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": []
+   }
+  },
+  "b17-mage#211": {
+   "faelle": [
+    "b17-mage#211",
+    "b17-mage#212"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 300 (Guild payout: Cull Quarry Gnolls in the Old Quarry Cut)",
+     "zahlung guild->pc 300 quest.cull_quarry_gnolls_in_the_old_quarry_cut @loc.ashbridge.guild_hall",
+     "xp 2025 (Quest XP: Cull Quarry Gnolls in the Old Quarry Cut)",
+     "stufe 14",
+     "stufe 15",
+     "abschluss quest.cull_quarry_gnolls_in_the_old_quarry_cut @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-rogue#21": {
+   "faelle": [
+    "b17-rogue#21",
+    "b17-rogue#22"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Take the Garden Serpent of Millrace Lane)",
+     "zahlung guild->pc 40 quest.take_the_garden_serpent_of_millrace_lane @loc.glassmere.guild_hall",
+     "xp 115 (Quest XP: Take the Garden Serpent of Millrace Lane)",
+     "stufe 2",
+     "abschluss quest.take_the_garden_serpent_of_millrace_lane @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-rogue#91": {
+   "faelle": [
+    "b17-rogue#91",
+    "b17-rogue#92"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Cull the Reed Flat Striders)",
+     "zahlung guild->pc 140 quest.cull_the_reed_flat_striders @loc.glassmere.guild_hall",
+     "xp 750 (Quest XP: Cull the Reed Flat Striders)",
+     "stufe 7",
+     "abschluss quest.cull_the_reed_flat_striders @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-rogue#115": {
+   "faelle": [
+    "b17-rogue#115",
+    "b17-rogue#116"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Snake at the Washing Stones)",
+     "zahlung guild->pc 40 quest.snake_at_the_washing_stones @loc.glassmere.guild_hall",
+     "xp 115 (Quest XP: Snake at the Washing Stones)",
+     "abschluss quest.snake_at_the_washing_stones @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-rogue#155": {
+   "faelle": [
+    "b17-rogue#156"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 150 (Guild payout: Cull the Bog Striders at the Eel-Weirs)",
+     "zahlung guild->pc 150 quest.cull_the_bog_striders_at_the_eel_weirs @loc.glassmere.guild_hall",
+     "xp 750 (Quest XP: Cull the Bog Striders at the Eel-Weirs)",
+     "abschluss quest.cull_the_bog_striders_at_the_eel_weirs @loc.glassmere.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-warrior#113": {
+   "faelle": [
+    "b17-warrior#113",
+    "b17-warrior#114"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 150 (Guild payout: Thin the Barrowfield Wolves)",
+     "zahlung guild->pc 150 quest.thin_the_barrowfield_wolves @loc.alderwatch.guild_hall",
+     "xp 750 (Quest XP: Thin the Barrowfield Wolves)",
+     "stufe 7",
+     "abschluss quest.thin_the_barrowfield_wolves @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-warrior#155": {
+   "faelle": [
+    "b17-warrior#156"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 60 (Combat XP (Marsh Adder A 60))"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.cull_the_marsh_adder_at_the_reed_flats_eel_weirs"
+    ]
+   }
+  },
+  "b17-warrior#157": {
+   "faelle": [
+    "b17-warrior#158"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in refused/road halted"
+    ]
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": []
+   }
+  },
+  "b17-warrior#213": {
+   "faelle": [
+    "b17-warrior#213",
+    "b17-warrior#214"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 160 (Guild payout: Wharf-Wasp Cull at the Timber Yards)",
+     "zahlung guild->pc 160 quest.wharf_wasp_cull_at_the_timber_yards @loc.crownheart.guild_hall",
+     "xp 900 (Quest XP: Wharf-Wasp Cull at the Timber Yards)",
+     "stufe 10",
+     "abschluss quest.wharf_wasp_cull_at_the_timber_yards @loc.crownheart.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-warrior#253": {
+   "faelle": [
+    "b17-warrior#253",
+    "b17-warrior#254"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 300 (Guild payout: Boar Hunt at Thornhollow)",
+     "zahlung guild->pc 300 quest.boar_hunt_at_thornhollow @loc.alderwatch.guild_hall",
+     "xp 2025 (Quest XP: Boar Hunt at Thornhollow)",
+     "stufe 12",
+     "stufe 13",
+     "abschluss quest.boar_hunt_at_thornhollow @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-warrior#295": {
+   "faelle": [
+    "b17-warrior#295",
+    "b17-warrior#296"
+   ],
+   "verschiebung": "K+A+B",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional",
+     "status quest.clear_the_old_crown_catacombs_level_1_2 listed->expired",
+     "status quest.cull_the_marsh_adder_at_the_eel_weirs_2 listed->expired",
+     "status quest.put_down_the_thornhollow_great_tusked_boar listed->expired",
+     "status quest.the_pale_stag_of_hollowmere_3 listed->expired"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Thin the Barrowfield Bramble Wolves)",
+     "zahlung guild->pc 140 quest.thin_the_barrowfield_bramble_wolves @loc.alderwatch.guild_hall",
+     "xp 750 (Quest XP: Thin the Barrowfield Bramble Wolves)",
+     "abschluss quest.thin_the_barrowfield_bramble_wolves @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b17-warrior#335": {
+   "faelle": [
+    "b17-warrior#335",
+    "b17-warrior#336"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 45 (Guild payout: Cull the Marsh Adder at the Eel-Weirs)",
+     "zahlung guild->pc 45 quest.cull_the_marsh_adder_at_the_eel_weirs_3 @loc.alderwatch.guild_hall",
+     "xp 115 (Quest XP: Cull the Marsh Adder at the Eel-Weirs)",
+     "stufe 15",
+     "abschluss quest.cull_the_marsh_adder_at_the_eel_weirs_3 @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-mage#17": {
+   "faelle": [
+    "b18-mage#18"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 60 (Combat XP (Grey Adder A 60))"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.cull_the_quarry_track_adder"
+    ]
+   }
+  },
+  "b18-mage#19": {
+   "faelle": [
+    "b18-mage#20"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Cull the Quarry Track Adder)",
+     "zahlung guild->pc 40 quest.cull_the_quarry_track_adder @loc.ashbridge.guild_hall",
+     "xp 115 (Quest XP: Cull the Quarry Track Adder)",
+     "stufe 2",
+     "abschluss quest.cull_the_quarry_track_adder @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-rogue#23": {
+   "faelle": [
+    "b18-rogue#24"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 60 (Combat XP (Gray Wolf A 60))"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.cull_the_orchard_prowler"
+    ]
+   }
+  },
+  "b18-rogue#25": {
+   "faelle": [
+    "b18-rogue#25",
+    "b18-rogue#26"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Cull the Orchard Prowler)",
+     "zahlung guild->pc 40 quest.cull_the_orchard_prowler @loc.alderwatch.guild_hall",
+     "xp 115 (Quest XP: Cull the Orchard Prowler)",
+     "stufe 2",
+     "abschluss quest.cull_the_orchard_prowler @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-warrior#25": {
+   "faelle": [
+    "b18-warrior#26"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 60 (Combat XP (Banded Water Serpent A 60))"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.a_serpent_at_the_millrace"
+    ]
+   }
+  },
+  "b18-warrior#31": {
+   "faelle": [
+    "b18-warrior#32"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 45 (Guild payout: A Serpent at the Millrace)",
+     "zahlung guild->pc 45 quest.a_serpent_at_the_millrace @loc.alderwatch.guild_hall",
+     "xp 115 (Quest XP: A Serpent at the Millrace)",
+     "stufe 2",
+     "abschluss quest.a_serpent_at_the_millrace @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-warrior#153": {
+   "faelle": [
+    "b18-warrior#154"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 310 (Combat XP (Tusked Quarry Boar C 310))",
+     "stufe 6"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.thin_the_quarry_boars"
+    ]
+   }
+  },
+  "b18-warrior#157": {
+   "faelle": [
+    "b18-warrior#157",
+    "b18-warrior#158"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Thin the Quarry Boars)",
+     "zahlung guild->pc 140 quest.thin_the_quarry_boars @loc.alderwatch.guild_hall",
+     "xp 750 (Quest XP: Thin the Quarry Boars)",
+     "stufe 7",
+     "abschluss quest.thin_the_quarry_boars @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-warrior#253": {
+   "faelle": [
+    "b18-warrior#253",
+    "b18-warrior#254"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Serpent at the Sluice)",
+     "zahlung guild->pc 40 quest.serpent_at_the_sluice @loc.alderwatch.guild_hall",
+     "xp 115 (Quest XP: Serpent at the Sluice)",
+     "abschluss quest.serpent_at_the_sluice @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b18-warrior#313": {
+   "faelle": [
+    "b18-warrior#313",
+    "b18-warrior#314"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Boars on the Quarry Road)",
+     "zahlung guild->pc 140 quest.boars_on_the_quarry_road @loc.alderwatch.guild_hall",
+     "xp 750 (Quest XP: Boars on the Quarry Road)",
+     "stufe 10",
+     "abschluss quest.boars_on_the_quarry_road @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-mage#35": {
+   "faelle": [
+    "b19-mage#36"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Kill the Quarry Track Wolf)",
+     "zahlung guild->pc 40 quest.kill_the_quarry_track_wolf @loc.ashbridge.guild_hall",
+     "xp 115 (Quest XP: Kill the Quarry Track Wolf)",
+     "abschluss quest.kill_the_quarry_track_wolf @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-mage#125": {
+   "faelle": [
+    "b19-mage#126"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [
+     "xp 295 (Combat XP (Otterhound F 295))"
+    ],
+    "sonst": []
+   },
+   "antwort": {
+    "lohn": [],
+    "sonst": [
+     "ready quest.cull_the_reed_flat_otterhounds"
+    ]
+   }
+  },
+  "b19-mage#129": {
+   "faelle": [
+    "b19-mage#129",
+    "b19-mage#130"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 150 (Guild payout: Cull the Reed Flat Otterhounds)",
+     "zahlung guild->pc 150 quest.cull_the_reed_flat_otterhounds @loc.blackgate.guild_hall",
+     "xp 750 (Quest XP: Cull the Reed Flat Otterhounds)",
+     "stufe 7",
+     "abschluss quest.cull_the_reed_flat_otterhounds @loc.blackgate.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-rogue#31": {
+   "faelle": [
+    "b19-rogue#31",
+    "b19-rogue#32"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Kill the Quarry Track Ambusher)",
+     "zahlung guild->pc 40 quest.kill_the_quarry_track_ambusher @loc.ashbridge.guild_hall",
+     "xp 115 (Quest XP: Kill the Quarry Track Ambusher)",
+     "stufe 2",
+     "abschluss quest.kill_the_quarry_track_ambusher @loc.ashbridge.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-warrior#37": {
+   "faelle": [
+    "b19-warrior#38"
+   ],
+   "verschiebung": null,
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 40 (Guild payout: Hunt the Millpond Marsh Harrier)",
+     "zahlung guild->pc 40 quest.hunt_the_millpond_marsh_harrier @loc.alderwatch.guild_hall",
+     "xp 115 (Quest XP: Hunt the Millpond Marsh Harrier)",
+     "stufe 2",
+     "abschluss quest.hunt_the_millpond_marsh_harrier @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-warrior#157": {
+   "faelle": [
+    "b19-warrior#157",
+    "b19-warrior#158"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Thin the Thornhollow Boar Sounder)",
+     "zahlung guild->pc 140 quest.thin_the_thornhollow_boar_sounder @loc.alderwatch.guild_hall",
+     "xp 750 (Quest XP: Thin the Thornhollow Boar Sounder)",
+     "stufe 7",
+     "abschluss quest.thin_the_thornhollow_boar_sounder @loc.alderwatch.guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-warrior#309": {
+   "faelle": [
+    "b19-warrior#309",
+    "b19-warrior#310"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 150 (Guild payout: Cull the Thornhollow Boar Sounder)",
+     "zahlung guild->pc 150 quest.cull_the_thornhollow_boar_sounder @loc.thornhollow.the_guild_hall",
+     "xp 750 (Quest XP: Cull the Thornhollow Boar Sounder)",
+     "stufe 10",
+     "abschluss quest.cull_the_thornhollow_boar_sounder @loc.thornhollow.the_guild_hall"
+    ],
+    "sonst": []
+   }
+  },
+  "b19-warrior#399": {
+   "faelle": [
+    "b19-warrior#399",
+    "b19-warrior#400"
+   ],
+   "verschiebung": "K+A",
+   "spieler": {
+    "lohn": [],
+    "sonst": [
+     "quest.turn_in conditional"
+    ]
+   },
+   "antwort": {
+    "lohn": [
+     "gold 140 (Guild payout: Boar Trouble on the Orchard Terraces)",
+     "zahlung guild->pc 140 quest.boar_trouble_on_the_orchard_terraces @loc.thornhollow.the_guild_hall",
+     "xp 750 (Quest XP: Boar Trouble on the Orchard Terraces)",
+     "stufe 12",
+     "abschluss quest.boar_trouble_on_the_orchard_terraces @loc.thornhollow.the_guild_hall"
+    ],
+    "sonst": []
+   }
+  }
+ }
+}

@@ -16,7 +16,14 @@
 //                            area he went to; no batch answer), another step of the answer arrived (the arrive is that
 //                            step's, b19-warrior#74), or the step's own "at" is the new place (the find of his search,
 //                            b19-warrior#196); an answer without any arrive keeps arrived false a halt (hotfix_721).
-//                            Until Arch-P5 any arrive kept the halt out
+//                            Until Arch-P5 any arrive kept the halt out.
+//                            Korrekturrunde 1 (K1-04/K1-09): the halt line carries no minutes. The old contract had no
+//                            minutes for it, and its arrived false did not tell a stop on the way (b16-rogue-sale#58: he
+//                            went upstream and stopped at the island) from a way never begun (b17-rogue#228,
+//                            b19-warrior#332: the reply ends before he sets out). The engine therefore books half the way's
+//                            flat time and has him on the way, as for any halt without minutes. No minutes are made up from
+//                            the prose to improve a historic replay; the current contract tells "0 when he never set out"
+//                            (content/deltas.json), so the never-begun way of these records is a historic artifact
 //   arrive at {new: …}     → place {known:"here", alaric_here:true};   arrive at a known id → nothing (the default arrival)
 //   person.new             → person {ref, name, role, desc, here, …} (+ position {who, band} for its band)
 //   person.named           → person {id, name};  enter → person {id, here:true};  leave → gone {who}

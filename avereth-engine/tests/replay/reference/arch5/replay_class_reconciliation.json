@@ -1,5 +1,5 @@
 {
- "about": "Arch-Paket 5: Einzelabgleich der seit 5ba2a922 roten Replay-, Core- und UI-Prüfungen. Je Eintrag Datei, Prüfung, Kategorie (A Engine-Regression behoben, B aufgegebene Beschränkung entfällt, C Prämisse/Erwartung an das neue Modell angepasst, D Mock/Fixture angepasst, ADAPTED MOCK; „-“ ohne Kategorie: unverändert grün geprüft bzw. neuer Wächtertest der Fehlerinjektion), P-Relevanz (§13.1) mit der geschützten Zusicherung, Maßnahme und Planbezug. Originalaufzeichnungen unverändert.",
+ "about": "Arch-Paket 5: Einzelabgleich der seit 5ba2a922 roten Replay-, Core- und UI-Prüfungen. Je Eintrag Datei, Prüfung, Kategorie (A Engine-Regression behoben, B aufgegebene Beschränkung entfällt, C Prämisse/Erwartung an das neue Modell angepasst, D Mock/Fixture angepasst, ADAPTED MOCK; „-“ ohne Kategorie: unverändert grün geprüft bzw. neuer Wächtertest der Fehlerinjektion), P-Relevanz (§13.1) mit der geschützten Zusicherung, Maßnahme und Planbezug. Originalaufzeichnungen unverändert. Korrekturrunde 1 (K1-08/K1-09, CLAUDE-ARCH-R07/R10): die früheren Zeilenangaben „now L…“ stimmten nicht mehr; sie sind als „L… Stand K1“ auf tests/replay/movement_chain.test.js im Stand des K1-Commits 3 gesetzt (je über die Zusicherung im genannten Test gefunden). Die Teständerungen der Korrekturrunde stehen getrennt unter korrekturrunde_1 (die Zählung oben bleibt die des Pakets 5).",
  "entries": [
   {
    "file": "chain.test.js",
@@ -155,9 +155,13 @@
     "B",
     "C"
    ],
-   "p": "ja, erhalten: Hindernis bleibt aktiv, geschlossene Einrichtung sperrt, kein Dungeonteil aus erzähltem Seitenweg, PULSE-Halt auf der Straße",
+   "p": "ja, erhalten: Hindernis bleibt aktiv, kein Dungeonteil aus erzähltem Seitenweg, PULSE-Halt auf der Straße",
    "action": "umgeschrieben unter der einen Regel; Regelnamen dungeon_way/road_halt nicht mehr geprüft",
-   "plan": "§13.1, §13.4.1, §13.8"
+   "plan": "§13.1, §13.4.1, §13.8",
+   "k1": {
+    "test_now": "mechanics under the one rule: an obstacle's state (the den's slab), a Dungeon side way, the PULSE road halt",
+    "change": "K1-08 (CLAUDE-ARCH-R07): Behauptung „geschlossene Einrichtung sperrt“ gestrichen – die Antwort der Probe (altes SHOP-Envelope: arrive an bekannter Id = Standardankunft, Aktivitätsantwort als answer:schema verworfen) ließ ihn tags wie nachts draußen, die Prüfung lief leer; mit gültiger Ortszeile ist er tags wie nachts im Laden. Keine verbindliche P-Regel sperrt eine geschlossene Einrichtung (Öffnungszeiten: Nutzerfrage, Auftrag K1 §14), keine neue Mechanik; „kein Handel ohne eigenen Schritt“ prüft E4a"
+   }
   },
   {
    "file": "r286_open_authority.test.js",
@@ -1113,7 +1117,11 @@
    ],
    "p": "ja: kein Handel, kein Geld, nichts genommen (geschlossenes Geschäft, Abendform)",
    "action": "Positionssperre geschlossener Geschäfte und Ausschnitt nach Glassmere waren Endprüfungen des Handelswegs (entfernt); Handel las Öffnungszeiten weder bei ca87eeba noch jetzt",
-   "plan": "§13.8, §13.4.3; zur Bestätigung im Bericht"
+   "plan": "§13.8, §13.4.3; zur Bestätigung im Bericht",
+   "k1": {
+    "test_now": "E4a trade walk protections over the step's ends (§3.2 P1, §3.5/2): at night the story's place line has him in the closed shop – no trade, no money, nothing taken without his own step (no bar on a closed business, K1-08); …",
+    "change": "K1-08: nur der Titel berichtigt (er behauptete noch „a closed business is barred – cut out into Glassmere“); die P-Zusicherung (kein Handel, kein Geld, nichts genommen ohne eigenen Schritt) prüft die gültige Ortszeile shopLines und bleibt"
+   }
   },
   {
    "file": "tests/replay/movement_chain.test.js",
@@ -1151,7 +1159,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: slab obstacle (AGI) and overhang hazard at the den stay active (real obstacle state) (now L89)",
+   "p": "ja: slab obstacle (AGI) and overhang hazard at the den stay active (real obstacle state) (L91 Stand K1)",
    "action": "B: the den mouth booked as his place under the hunting ground, bound to the sign, was a standpoint and anchor binding (a micro place of the area, removed); he stays in the hunting ground, where the story tells the den; B: no arrive/time/feature/passage/thread refusal was the removed rejection bookkeeping .286: the way into the den's interior was known (a link). Arch-Paket 2 (Fachplan §13.3.3, §13.8): the den is one persistent place with a told inside; the slab (obstacle) and the overhang (hazard) are its features wi…",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1173,7 +1181,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: with capacity 0 he stays at the gate, not inside (Dungeon capacity) (now L284); no part of the Dungeon is made (now L285); no dungeon.part event (no entry) (now L286)",
+   "p": "ja: with capacity 0 he stays at the gate, not inside (Dungeon capacity) (L290 Stand K1); no part of the Dungeon is made (L291 Stand K1); no dungeon.part event (no entry) (L292 Stand K1)",
    "action": "B: the correction \"he did not go in\" and the WHERE bridge \"did not get to part 1 of level 1\" were arrival correction texts (removed); the capacity protection above stays",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1184,7 +1192,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: consent: the story's walk to the Drowned Mill is not booked without a step of his (Ruleset 1) (now L355)",
+   "p": "ja: consent: the story's walk to the Drowned Mill is not booked without a step of his (Ruleset 1) (L365 Stand K1)",
    "action": "B: the refusal name arrive:no_go is removed; that the told walk is not booked is checked above",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1195,7 +1203,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: consent/no town change: his search does not put him in Alderwatch (now L366)",
+   "p": "ja: consent/no town change: his search does not put him in Alderwatch (L376 Stand K1)",
    "action": "B: \"no wolf of the den with him\" was the global-scene attribution behind a refused arrival (removed: who is present follows the narration, §13.1 V); B: end.missed \"area\" was the removed endpoint check's bookkeeping",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1206,7 +1214,7 @@
    "cat": [
     "C"
    ],
-   "p": "ja: travel time booked once per leg, no double booking (now L440; amounts adapted to §13.4.4 as category C: 15 + 15, the told 10 minutes not added)",
+   "p": "ja: travel time booked once per leg, no double booking (L450 Stand K1; amounts adapted to §13.4.4 as category C: 15 + 15, the told 10 minutes not added)",
    "action": "C: time is still booked exactly once per leg, but by the plan's rule (§13.4.4: in a travel turn the engine's travel time per edge replaces the told way time) each local leg books the town's flat way time (15), the told 10 minutes are not added (was: the told 10 and the town standard's remaining 5)",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1217,10 +1225,14 @@
    "cat": [
     "B"
    ],
-   "p": "ja: the closed physiker's shop in the evening is barred: his search does not end inside it (now L602)",
+   "p": "nein (Behauptung gestrichen, siehe k1)",
    "action": "B: the TRAVEL THIS TURN line on where his search may end was the removed endpoint frame; B: opened(b.o, 'chosen') was the .286 open authority's c_open diagnosis (removed); B: end.missed \"blocked\" was the removed endpoint check's bookkeeping; the barring is checked above",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
-   "status": "green"
+   "status": "green",
+   "k1": {
+    "test_now": "E2 review: his local trade search ends on a new open square by the reply's open mark (§3.6), .286 also without it (diagnosis)",
+    "change": "K1-08 (CLAUDE-ARCH-R07): Behauptung „geschlossene Einrichtung sperrt“ gestrichen – die Antwort der Probe (altes SHOP-Envelope: arrive an bekannter Id = Standardankunft, Aktivitätsantwort als answer:schema verworfen) ließ ihn tags wie nachts draußen, die Prüfung lief leer; mit gültiger Ortszeile ist er tags wie nachts im Laden. Keine verbindliche P-Regel sperrt eine geschlossene Einrichtung (Öffnungszeiten: Nutzerfrage, Auftrag K1 §14), keine neue Mechanik; „kein Handel ohne eigenen Schritt“ prüft E4a"
+   }
   },
   {
    "file": "tests/replay/movement_chain.test.js",
@@ -1228,7 +1240,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: slab obstacle and overhang hazard at the den stay active (now L673); no encounter started (now L679)",
+   "p": "ja: slab obstacle and overhang hazard at the den stay active (L760 Stand K1); no encounter started (L766 Stand K1)",
    "action": "B: the den mouth booked as his place under the hunting ground, bound to the sign (realizes), was the removed standpoint/anchor binding (a micro place of the area): his step within the hunting ground leaves him there; B: \"no refusals\" was the old rejection bookkeeping of the old envelope's den-mouth arrival Arch-Paket 2 (Fachplan §13.3.3): no way in to a room of the den (.286: a link barred by the slab); the slab and the overhang stay the den's obstacle and hazard; B: the local step (auth.local reach with its mark) was the removed local approach to a standpoint; B: the GOES line and TRAVEL THIS TURN \"up to what was shown before … or in through its way\" were the removed local approach's endpoint frame",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1239,7 +1251,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: a question is dropped by the agency guard (rule \"question\") (now L726); consent: a question is no step – he stays in the bath (now L727); consent: an NPC's consent is no step – he stays (now L731); no way authorized from the NPC's consent (now L732)",
+   "p": "ja: a question is dropped by the agency guard (rule \"question\") (L819 Stand K1); consent: a question is no step – he stays in the bath (L820 Stand K1); consent: an NPC's consent is no step – he stays (L824 Stand K1); no way authorized from the NPC's consent (L825 Stand K1)",
    "action": "B: end.missed \"not_chosen\" was the removed endpoint check's refusal name; that he stays is checked above",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1250,7 +1262,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: the conditional way draws the same PULSE leg (travel) at authorization as the plain way (now L749,750); the same time is booked as on the plain way (now L754)",
+   "p": "ja: the conditional way draws the same PULSE leg (travel) at authorization as the plain way (L904,905 Stand K1); the same time is booked as on the plain way (L909 Stand K1)",
    "action": "B: \"no arrival without its prerequisite shown first\" and end.missed \"condition\" were the removed arrival gate of the step's condition (his way arrives by default unless the report has a halt, §13.4.1); B: end.missed \"unconfirmed\" and the panel's \"Not reached … (his arrival there is not confirmed)\" were the removed endpoint check and its arrival correction text (the report's halt is said as a stop on the way now)",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1261,7 +1273,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: guild registration offer runs (now L825)",
+   "p": "ja: guild registration offer runs (L1006 Stand K1)",
    "action": "B: the local step (auth.local reach with the focus \"the counter\") was the removed local approach; B: his standpoint \"the counter\" (scene.focus) was the removed standpoint inside the hall; B: the original form's standpoint_evidence refusal belonged to the removed standpoints",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1272,7 +1284,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: plain way: the PULSE window books his point on the realm road (now L944); PULSE halt/passing decided at authorization (now L947)",
+   "p": "ja: plain way: the PULSE window books his point on the realm road (L1135 Stand K1); PULSE halt/passing decided at authorization (L1138 Stand K1)",
    "action": "B: \"he did not set out\" rested on the removed arrival gate of the step's condition (his way is drawn and the report's halt leaves him on the realm road, §13.4.1); end.missed \"unconfirmed\" and the history mark \"did not reach\" were the removed endpoint check and arrival correction text",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1284,7 +1296,7 @@
     "B",
     "C"
    ],
-   "p": "ja: one search makes exactly one check.recorded (now L1051)",
+   "p": "ja: one search makes exactly one check.recorded (L1242 Stand K1)",
    "action": "C: the go to null for search is his search of the hunting ground he is in, authorized and told as a search (SEARCHES, its one check below), no way; the local step entry it was booked as (auth.local search) went with the removed local steps (was: auth.local [['search', HABITAT]]); B: the end compared without the refusal list – the refusals were the old rejection bookkeeping (the told way time of the old answer is refused as time authority on this path); place, realizes, clock and dice stay compared",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1295,7 +1307,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: a put-off, refused or asked walk (planner stay frame) authorizes no way (now L1085); consent: he stays out in Glassmere, the told walk into the shop is not his (now L1086)",
+   "p": "ja: a put-off, refused or asked walk (planner stay frame) authorizes no way (L1276 Stand K1); consent: he stays out in Glassmere, the told walk into the shop is not his (L1277 Stand K1)",
    "action": "B: the refusal name arrive:no_go and end.missed \"not_chosen\" are removed; that the told walk is not booked is checked above",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1307,7 +1319,7 @@
     "B",
     "C"
    ],
-   "p": "ja: PULSE halt/passing decided at authorization (now L1108)",
+   "p": "ja: PULSE halt/passing decided at authorization (L1299 Stand K1)",
    "action": "C: the step's condition no longer holds him at the hall (its arrival gate is removed): his way is drawn, and the report's halt leaves him on the realm road, \"on the way\" (§13.4.1) (was: HALL25); B: \"what the reply told at the hall is there, with him\" rested on the removed condition gate keeping him at the hall; end.missed \"unconfirmed\", NOT ARRIVED, the WHERE \"He did not get to\" and the history mark were the removed endpoint check and arrival correction texts; C: no condition refusal any more – the danger halt PULSE decided at authorization stops him on the realm road although the report tells the arrival past it (was: HALL25, refused for the condition); B: end.missed \"condition\" was the removed endpoint check of the step's condition; C: the condition no longer holds him at the hall: the report's halt leaves him on the realm road at the halt (was: HALL25); B: the refusals arrive:passage ",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1318,7 +1330,7 @@
    "cat": [
     "C"
    ],
-   "p": "ja: a way elsewhere from the gate never takes a Dungeon section (no step past the gate) (now L1159); an entry (catalog form or the Dungeon itself) enters part l1_s1 (now L1169)",
+   "p": "ja: a way elsewhere from the gate never takes a Dungeon section (no step past the gate) (L1350 Stand K1); an entry (catalog form or the Dungeon itself) enters part l1_s1 (L1360 Stand K1)",
    "action": "C: the default arrival's wording (§13.4.4): a way to a place not known yet is told as his finding it (was \"to the old watermill by the ford (…\"); still his way there, never \"on into part 1 of level 1\"",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1330,7 +1342,7 @@
     "B",
     "C"
    ],
-   "p": "ja: a PULSE passing (meeting) is no halt: the end equals the quiet-road control (now L1191)",
+   "p": "ja: a PULSE passing (meeting) is no halt: the end equals the quiet-road control (L1382 Stand K1)",
    "action": "B: endpoint check removed (end.missed \"limit\" of the approach); C: a stop the report tells is its halt line now (an arrive at the realm road beside the hall's arrive is no stop any more: the default arrival); the report says arrived false at the stop on the road, which the adapter makes the halt line (ADAPTED MOCK via toJsonLines); was: [stop, warden, inHall] with…",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1341,7 +1353,7 @@
    "cat": [
     "B"
    ],
-   "p": "ja: PULSE danger halt decided at authorization (now L1425); he stops on the realm road at the halt (now L1426); without a told arrival he is also at the road stop (now L1433)",
+   "p": "ja: PULSE danger halt decided at authorization (L1633 Stand K1); he stops on the realm road at the halt (L1634 Stand K1); without a told arrival he is also at the road stop (L1641 Stand K1)",
    "action": "B: the narrated standpoint (scene.focus) and its refusal expected:standpoint_evidence in Ruleset 1 – standpoints removed (§13.3.3); B: the refusal name arrive:road_halt (arrival refusals removed; the halt itself is checked above); B: the reply's global scene no longer places what it tells (presence follows the narration): the wolves told at the halt are with him at the stop (was: told at the hall the scene names)",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1366,7 +1378,7 @@
     "C",
     "D"
    ],
-   "p": "ja: Ruleset 1: the story's walk to the Drowned Mill is not booked without a step of his (stays in the hall) (now L1508)",
+   "p": "ja: Ruleset 1: the story's walk to the Drowned Mill is not booked without a step of his (stays in the hall) (L1727 Stand K1)",
    "action": "D: ADAPTED MOCK: the old envelopes told the removed standpoint ({1: {standpoint}}), which converted became an answer to a step the planner did not ask (a step within the place he is in is no way): refused as schema with the emergency retry. In JSON Lines the counter's report is the explicit nothing, the walk to the…; B: Ruleset 2's local approach to the counter's standpoint (auth.local) – no longer recorded (Paket 3: a way within the place he is in books nothing, standpoints removed); Ruleset 1's approach of before (auth.approach.focus \"the counter\", a standpoint) – removed; C: a way within the place he is in books nothing (§13.4.3) and the open authority's end of his step is removed: the walk the story tells away from the counter is not his – he stays in the hall (was: at the Drowned Mill); C: the mill is the place the story told, not where he is (was: the parent of his place); B: the .",
    "plan": "§13.3.3, §13.4.1–13.4.4, §13.7.1, §13.8 (Agentenbericht mc_rewrite)",
    "status": "green"
@@ -1688,5 +1700,147 @@
    "A": 9,
    "-": 16
   }
- }
+ },
+ "korrekturrunde_1": [
+  {
+   "file": "tests/replay/area_k_chain.test.js",
+   "test": "K1-07 (4 Prüfungen): die 60 K-Fälle als Kette auf dem Gebietsmodell gegen feste Erwartungswerte aus ca87eeba",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: Questfortschritt, READY, Abschluss, Auszahlung, XP, Stufen, Buchungszug (akzeptierte [K+A]-Verschiebung), keine Doppelzahlung, Summen",
+   "action": "neu (CLAUDE-ARCH-R06); Erwartungswerte tests/replay/reference/arch5/area_k_chain.json nur aus ca87eeba (tools/replay/area_k_chain.mjs); Gegenproben rot: gekoppelte Ankunft aus, Auszahlung +1, Zahlung doppelt, ohne Gebietsüberführung",
+   "plan": "§13.4.2, §13.4.5, §13.10"
+  },
+  {
+   "file": "tests/replay/movement_chain.test.js",
+   "test": "A16 contract P – follow someone to a place (U11 M17), Korrekturrunde 1 (K1-01/K1-08): an open way, her lead said; its arrival the reply's – with her, without her and no halt, a halt",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: Weg mit Nicht-Party-Führerin ist offen (nichts vor der Erzählung gebucht), ihre Bedingung steht in der GOES-Zeile; Ankunft mit ihr, ohne sie (Standardankunft), Halt hält ihn",
+   "action": "Ersatz der mit Arch-P5 gelöschten Prüfung „A16 contract P – follow someone to a place“ (GPT-P5-03, CLAUDE-ARCH-R01) unter dem Vertrag von K1-01; grün auf e8b14676 und jetzt (Schutz)",
+   "plan": "§13.4.1, §13.4.2"
+  },
+  {
+   "file": "tests/replay/movement_chain.test.js",
+   "test": "A16 contract P, what he does there (K1-01/K1-08): his payment at the physiker's on top of following her stays NOT DONE – also with her shown there; no coin moves",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: abhängige Zahlung am Ziel bleibt NOT DONE (way conditional), auch wenn die Antwort die Führerin am Ziel zeigt; kein Gold bewegt",
+   "action": "neu; rot auf e8b14676 (Zahlung gebucht), grün mit K1-01",
+   "plan": "§13.4.2 letzter Absatz"
+  },
+  {
+   "file": "tests/replay/movement_chain.test.js",
+   "test": "A16 contract P, his own limit (K1-08): \"up to the physiker's door, I wait outside\" – the approach keeps him out of the shop on the place level, also where the story has him led in",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: ausdrücklich gewählte Bewegungsgrenze (relation approach) hält ihn auf Ortsebene draußen; Gegenprobe reach führt hinein; keine Standpunkt-/Mikrogeografie geprüft",
+   "action": "neu (Schutz, grün auf e8b14676 und jetzt)",
+   "plan": "§13.4.3, Planervertrag RELATION_RULE"
+  },
+  {
+   "file": "tests/replay/movement_chain.test.js",
+   "test": "E3 alone, continued (K1-08): journey.continue {alone:true} takes his halted way up again without his follower – she stays at the bath; with alone false she goes along",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: allein fortgesetzte Reise; die zurückgelassene Begleiterin bleibt an ihrem Ort; Gegenprobe alone false nimmt sie mit",
+   "action": "neu (CLAUDE-ARCH-R09); keine Produktänderung; rot, wenn alone wirkungslos ist (Mutationsprobe)",
+   "plan": "§13.4.2, Planervertrag alone"
+  },
+  {
+   "file": "tests/v4/arch5_gegenproben.test.js",
+   "test": "Gegenprobe D – Handel und Leistungen",
+   "cat": [
+    "D"
+   ],
+   "p": "ja: zusätzlich – die Ortszeile wird angenommen (kein place:schema), er ist in der Alderwatch Chandlery, der Kauf geschieht dort",
+   "action": "K1-08 (CLAUDE-ARCH-R08): Ortszeile gültig (known \"here\", function \"other\"); mit der alten Zeile (known null, function \"shop\") rot",
+   "plan": "§13.2, Extractorvertrag place"
+  },
+  {
+   "file": "tests/replay/movement_chain.test.js",
+   "test": "E3 review B1: the way that waits for its guide … (Korrekturrunde 1 (K1-01): what was to follow at its end – the turn-in, a way on – waits)",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: Führer nur auf go 2 – Schutz wie archiviert (ein Spring, Puls travel 2); Führer auf allen Wegen: go 2 und Abgabe NOT DONE (way conditional)",
+   "action": "K1-01: Erwartung revidiert (Commit 29fe8a4a)",
+   "plan": "§13.4.2 letzter Absatz"
+  },
+  {
+   "file": "tests/replay/r286_continuity.test.js",
+   "test": "D1 (revidiert)",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: Schlaf nach einem Weg {new} wartet (arrival pending, keine Zeit); after → way conditional",
+   "action": "K1-02/R05 und K1-01: Erwartung revidiert (Commit 29fe8a4a)",
+   "plan": "§13.4.2, §13.8"
+  },
+  {
+   "file": "tests/v4/c6651_lodging.test.js",
+   "test": ".51 (4) und .51 review (7)",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: Schlaf an einem Ort, dessen Ankunft erst die Erzählung bucht, wartet (arrival pending); nie wegen eines nur erfragten Zimmers",
+   "action": "K1-02/R05: [go resolved, sleep resolved] → sleep refused (arrival pending) (Commit 29fe8a4a)",
+   "plan": "§13.8"
+  },
+  {
+   "file": "tests/v4/patch_prebatch99.test.js",
+   "test": "W-rueckkehr-npc-identitaet (Warten bis zur Nacht am neuen Ort)",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: kein Warten vor der Ankunft; Schritt 4 NOT DONE (arrival pending)",
+   "action": "K1-02/R05 (Commit 29fe8a4a)",
+   "plan": "§13.8"
+  },
+  {
+   "file": "tests/v4/fix181_pulse_road_stop.test.js",
+   "test": ".181 P2-2 Mage T44",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: Reisezeit bis zum Halt höchstens die autorisierte Dauer (60), der Rest erzählte Zeit, einmal (180 gesamt)",
+   "action": "K1-04: ['180 travel'] → ['60 travel', '120 narration'] (Commit 29fe8a4a)",
+   "plan": "§13.4.4"
+  },
+  {
+   "file": "tests/v4/patch5.test.js",
+   "test": "patch 5 (2, 4): a day on the road",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: Reisezeit bis zum Halt höchstens die autorisierte Dauer; nur sie regeneriert MP",
+   "action": "K1-04: [40, 48] → [40, 23] (Commit 29fe8a4a)",
+   "plan": "§13.4.4"
+  },
+  {
+   "file": "tests/v4/patch_batch10_followup.test.js",
+   "test": "original habitat i: a find from the hunting area stays in it (K1-03)",
+   "cat": [
+    "C"
+   ],
+   "p": "ja: der Fund aus dem Jagdgebiet bleibt im Gebiet (Einrasten diagnostiziert); Habitatbedingung erfüllt durch den autorisierten Ort",
+   "action": "K1-03/R11: „unrelated departure“ → Fund im Gebiet (Commit 29fe8a4a)",
+   "plan": "§13.4.3, §13.4.5"
+  },
+  {
+   "file": "tests/v4/k1_korrektur.test.js, tests/v4/k1_dienste.test.js, tests/v4/k1_questobjekt.test.js",
+   "test": "K1-01 bis K1-06 (30 + 8 + 9 Prüfungen)",
+   "cat": [
+    "neu"
+   ],
+   "p": "ja: je Befund rot/grün-Gegenproben über den Hostpfad",
+   "action": "neu (Commits 29fe8a4a, 6a352d6b); rote Läufe auf e8b14676 belegt",
+   "plan": "§13.2, §13.4, §13.6"
+  }
+ ]
 }

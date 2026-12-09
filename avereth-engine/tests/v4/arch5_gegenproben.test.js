@@ -132,9 +132,15 @@ test('Gegenprobe D – Handel und Leistungen: Angebot, stehender Preis, Kauf, Ve
     await withForce(QUIET, async () => {
         const g = await newCampaign();
         await act(g, 'I walk over to the Alderwatch Chandlery.', GO({ new: 'Alderwatch Chandlery' }, 'I walk over to the Alderwatch Chandlery'));
-        await answer(g, 'Alaric enters the Alderwatch Chandlery. Tam, the chandler, nods.', J(
-            JSON.stringify({ type: 'place', ref: 'chandlery', name: 'Alderwatch Chandlery', kind: 'site', known: null, alaric_here: true, parent: 'loc.alderwatch', function: 'shop', by: null, how: null, where: null, false: null }),
+        // Korrekturrunde 1 (K1-08, CLAUDE-ARCH-R08): a valid place line (known "here", function "other" – the contract's enums);
+        // until now known null and function "shop" dropped it as place:schema and the trade ran outside the shop
+        const entered = await answer(g, 'Alaric enters the Alderwatch Chandlery. Tam, the chandler, nods.', J(
+            JSON.stringify({ type: 'place', ref: 'chandlery', name: 'Alderwatch Chandlery', kind: 'site', known: 'here', alaric_here: true, parent: 'loc.alderwatch', function: 'other', by: null, how: null, where: null, false: null }),
             PERSON({ ref: 'Tam', name: 'Tam', role: 'chandler' })));
+        assert.deepEqual((entered.record.rejected || []).filter((x) => x.type === 'place'), [], 'the place line is taken, not dropped as schema');
+        const shop = g.state().scene.at;
+        assert.equal(g.state().places[shop]?.name, 'Alderwatch Chandlery', 'he is in the chandlery');
+        assert.equal(g.state().places[shop]?.parent, 'loc.alderwatch');
         const tam = who(g, 'Tam');
         assert.ok(tam);
         await act(g, 'What do you have for the road?');
@@ -147,6 +153,7 @@ test('Gegenprobe D – Handel und Leistungen: Angebot, stehender Preis, Kauf, Ve
         const coin = gold(g);
         await act(g, 'I buy the lamp oil.', { type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: null, quote: 'I buy the lamp oil' });
         assert.equal(gold(g), coin - 9, 'at the standing price');
+        assert.equal(g.state().scene.at, shop, 'the trade takes place in the chandlery');
         const oil = Object.values(g.state().objects).find((o) => o.holder?.entity === 'pc' && /lamp oil/.test(o.name));
         assert.equal(oil?.qty, 3);
         await answer(g, 'Tam wraps the bottles; Alaric pays 9 gold.');

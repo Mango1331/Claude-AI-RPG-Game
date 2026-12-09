@@ -96,15 +96,16 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     assert.match(a, /\n- journey\.continue: Alaric clearly agrees/);
     assert.doesNotMatch(a, /relation|MARKS id he goes to|what must happen first|guide:|alone:|travel_frame/);
     assert.equal(interpreterSystem(vocab), interpreterSystem(vocab, { plan: false }));
-    assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [19855, 19688], 'E2 with its money in gold (Paket 1C; until A0 20127 and 19960): 19855 and 19688 characters (with and without private quests)');
+    assert.deepEqual([a.length, interpreterRequest(vocab, { ...catalog, privateQuests: false }, 'x').system.length], [19881, 19714], 'E2 with its money in gold (Paket 1C; until A0 20127 and 19960) and the activity line "dusk or sunset = evening" (Korrekturrunde 1, K1-09; until then 19855 and 19688): 19881 and 19714 characters (with and without private quests)');
     // §8 E3 "Promptzuwachs kompensiert": no planner prompt is longer than with plan-c0.5 (E2: story 51004, without private
     // quests 50441, fight 21344 and 20948 characters). .286: plus the one sentence block of the shared prompt patch A2 in the
     // relation rule (every message in which he himself changes where he is has its go; measured in the ABC2 and OPT runs),
     // 500 characters in the story prompts, none in a fight's
     const sizes = [plannerSystem(vocab), plannerSystem(vocab, { privateQuests: false }), plannerSystem(vocab, { fight: true }), plannerSystem(vocab, { fight: true, privateQuests: false })].map((p) => p.length);
     // Arch-Paket 4 (§13.6): plus the unlisted rule (UNLISTED_RULE and its blank line, 469 characters) in the story prompts,
-    // none in a fight's
-    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469, 50941 + 469, 21344, 20948][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    // none in a fight's. Korrekturrunde 1 (K1-09, the time contract the round asks for): plus "; dusk or sunset = evening"
+    // in the activity line (26 characters) in every prompt that lists it, the fight's included (until then 21340 and 20944)
+    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26, 50941 + 469 + 26, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {
@@ -354,7 +355,9 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
     }
     // Paket 1C: the same prompt but its money in gold (rule 11, the max/min/amount/agreed field names, the bed and ferry examples):
     // until A0 [51004, 50441, 21344, 20948]
-    assert.deepEqual(sizes, [50744, 50181, 21346, 20950], 'E2: story and fight, with and without private quests (P1)');
+    // Korrekturrunde 1 (K1-09): the activity line names "dusk or sunset = evening" (+26 characters each); until then
+    // [50744, 50181, 21346, 20950]
+    assert.deepEqual(sizes, [50770, 50207, 21372, 20976], 'E2: story and fight, with and without private quests (P1)');
     // the user message: the catalog lines of plan-c0.5, as they were worked out (OR282-B03/C05, User24); Ruleset 2 has none (P2)
     const r1 = (st) => { st.meta.ruleset = 1; return st; };
     const HABITAT = 'realm.valedorn_crown.the_wooded_bends_of_the_millbrook_road_east_of_alderwatch';

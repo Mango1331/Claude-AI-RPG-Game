@@ -668,7 +668,7 @@ test('E2 review: behind a V6 cut what the reply told inside falls – Arch-Paket
     }
 });
 
-test('E2 review: his local trade search ends on a new open square by the reply\'s open mark (§3.6), .286 also without it (diagnosis); a closed shop is barred (endClass)', async () => {
+test('E2 review: his local trade search ends on a new open square by the reply\'s open mark (§3.6), .286 also without it (diagnosis)', async () => {
     const out = await outInGlassmere();
     assert.equal(out.o.state.scene.at, GLASSMERE);
     const knot = (open) => ({ scene: null, expected: { 1: { minutes: 10, done: true } }, deltas: [{ seq: 1, type: 'arrive', at: { new: { name: 'the Knot', kind: 'site', parent: GLASSMERE } }, open, evidence: 'He came out on the Knot, where five lanes met' }] });
@@ -679,17 +679,16 @@ test('E2 review: his local trade search ends on a new open square by the reply\'
     hard(a.o, knot(true));
     const b = await ways(out.t.chat, '*i look for a merchant to sell my loot to*', prose, [LOOK], knot(null));
     // .285: without the mark a site of the town is a building, and one that is no business is no end (he stayed); .286: the
-    // Knot the story has him on stands, the business check is the diagnosis; the closed shop below stays barred
+    // Knot the story has him on stands, the business check is the diagnosis
     assert.equal(b.o.state.places[b.o.state.scene.at]?.name, 'the Knot');
     // Arch-P5 (category B): opened(b.o, 'chosen') was the .286 open authority's c_open diagnosis (removed)
     hard(b.o, knot(null));
-    // in the evening the physiker's shop is closed: on his local search it is barred, as on the trade walk
-    const late = structuredClone(out.t.chat);
-    late.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: 150, why: 'test' } });
-    const c = await ways(late, '*i look for a merchant to sell my loot to*', "He walked down Tanner's Row. He pushed open the physiker's door and stepped inside.", [LOOK], SHOP);
-    assert.equal(c.o.state.scene.at, GLASSMERE);
-    // Arch-P5 (category B): end.missed "blocked" was the removed endpoint check's bookkeeping; the barring is checked above
-    hard(c.o, SHOP);
+    // Korrekturrunde 1 (K1-08, CLAUDE-ARCH-R07): "in the evening the physiker's shop is closed: on his local search it is
+    // barred" is struck. Its report (the old envelope SHOP: an arrive at the known shop and an activity answer) left no line the
+    // engine reads (the arrive at a known id is the default arrival, the answer dropped as answer:schema), so he stayed in
+    // Glassmere by day and by night alike and the assertion checked nothing; with a valid place line he is in the shop by day
+    // and by night. No binding P rule bars a closed business (Fachplan §13; opening hours are a user question, §14 of the
+    // Korrekturrunde) and none is introduced; the P content – no trade, no money without his own step – is E4a's below
 });
 
 test('E2 review: a fall into the den and the crawl back out – Arch-Paket 2: one place throughout, the slab untouched (B16)', async () => {
@@ -827,6 +826,68 @@ test('A16 protection: a question and an NPC\'s consent are no step – the told 
     hard(consent.o, toPhysiker());
 });
 
+// Korrekturrunde 1 (K1-08; GPT-P5-03, CLAUDE-ARCH-R01): "A16 contract P – follow someone to a place" (U11 M17) was deleted
+// with Arch-P5 – its "without her he stays" was the removed arrival gate of a step's condition. What it protected, under the
+// contract of K1-01 (Fachplan §13.4.2, last paragraph; tests/v4/k1_korrektur.test.js for the Guild chain): following a
+// non-party guide is an open way – her lead said to the story, nothing of it booked before it, its arrival the reply's (with
+// her; without her and no halt the default arrival; a halt keeps him) – and what he does there on top is a P step of his next
+// turn (NOT DONE, also with her shown at the physiker's). A limit he chose himself (relation approach, "up to the door") keeps
+// him outside the shop on the place level, whatever the report tells; no standpoint or micro place is asserted.
+const FOLLOW = 'i follow the bath worker to the physiker';
+const followWorker = (extra = {}) => ({ seq: 1, type: 'go', to: PHYSIKER, relation: 'reach', guide: WORKER, quote: FOLLOW, ...extra });
+// the reply's report in the line contract (SYNTHETIC): step 1 answered (his way arrives by default) and the worker there with him
+// (who is there follows the story's person line, §13.1; an old envelope's arrive.with of a non-party person is no presence)
+const WITH_HER = [JSON.stringify({ type: 'answer', step: '1' }), JSON.stringify({ type: 'person', ref: 'the worker', id: WORKER, name: null, role: 'bathhouse worker', desc: null, here: true, away: null, home: null, home_change: null, armed: null, individual_rank: null, threat: false, relevant: true, unseen: false })].join('\n');
+
+test('A16 contract P – follow someone to a place (U11 M17), Korrekturrunde 1 (K1-01/K1-08): an open way, her lead said; its arrival the reply\'s – with her, without her and no halt, a halt (synthetic P/X)', async () => {
+    const a = await ways(pre24(), `*${FOLLOW}*`, GUIDED_PROSE, [followWorker()], WITH_HER);
+    assert.deepEqual(a.t.asked, ONE_CALL);
+    const out = outcomeOf(a.t);
+    assert.ok(out.actions.some((l) => /Only with the bathhouse worker leading him: if the bathhouse worker does not go with him in this reply, he stays at bathhouse by the old laundry weir\./.test(l)), out.actions.join(' | '));
+    assert.ok(!out.auth.gos[0].booked, 'an open way: nothing of it booked before the story');
+    assert.equal(a.o.state.scene.at, PHYSIKER);
+    assert.ok(a.o.state.scene.present.includes(WORKER), 'she led him there');
+    hard(a.o, WITH_HER);
+    // without her in the report and no halt: the open way's default arrival (§13.4.1); she is not moved by his way
+    const alone = "He walked down Tanner's Row and into the physiker's shop.";
+    const b = await ways(pre24(), `*${FOLLOW}*`, alone, [followWorker()], toPhysiker({ evidence: alone }));
+    assert.equal(b.o.state.scene.at, PHYSIKER);
+    assert.ok(!b.o.state.scene.present.includes(WORKER), 'she stays where she was');
+    hard(b.o, toPhysiker({ evidence: alone }));
+    // a halt: she would not lead him, he never set out
+    const halt = JSON.stringify({ type: 'halt', step: 1, reason: 'the worker would not leave her pools', minutes: 0 });
+    const c = await ways(pre24(), `*${FOLLOW}*`, 'The worker shook her head; she could not leave the pools. Alaric stayed by the warm water.', [followWorker()], halt);
+    assert.equal(c.o.state.scene.at, BATH);
+    assert.deepEqual(timeOf(c.o), []);
+});
+
+test('A16 contract P, what he does there (K1-01/K1-08): his payment at the physiker\'s on top of following her stays NOT DONE – also with her shown there; no coin moves (synthetic P/X)', async () => {
+    const cmds = [followWorker(), { seq: 2, type: 'pay', to: WORKER, amount_gold: 2, for: 'the way', money: { quote: '2 gold' }, recipient_quote: 'her', quote: 'pay her 2 gold there for the way' }];
+    const coin = foldChat(pre24()).state.entities.pc.sheet.gold;
+    const a = await ways(pre24(), `*${FOLLOW} and pay her 2 gold there for the way*`, GUIDED_PROSE, cmds, WITH_HER);
+    assert.deepEqual(a.t.asked, ONE_CALL);
+    const out = outcomeOf(a.t);
+    assert.deepEqual(out.resolutions.map((r) => [r.seq, r.type, r.status, r.reason ?? null]), [[1, 'go', 'authorized', null], [2, 'pay', 'refused', 'way conditional']]);
+    assert.ok(out.actions.some((l) => /^2\. NOT DONE — "pay her 2 gold there for the way"/.test(l)), out.actions.join(' | '));
+    assert.equal(a.o.state.scene.at, PHYSIKER, 'the arrival is taken over');
+    assert.ok(a.o.state.scene.present.includes(WORKER));
+    assert.equal(a.o.state.entities.pc.sheet.gold, coin, 'her lead shown at the physiker\'s books nothing of his payment');
+    assert.ok(!(a.o.record.events || []).some((e) => ['coin.changed', 'transaction.completed'].includes(e.t)));
+    hard(a.o, WITH_HER);
+});
+
+test('A16 contract P, his own limit (K1-08): "up to the physiker\'s door, I wait outside" – the approach keeps him out of the shop on the place level, also where the story has him led in (synthetic P/X)', async () => {
+    const quote = "i follow the bath worker up to the physiker's door and wait outside";
+    const a = await ways(pre24(), `*${quote}*`, GUIDED_PROSE, [followWorker({ relation: 'approach', quote })], WITH_HER);
+    assert.deepEqual(a.t.asked, ONE_CALL);
+    assert.equal(outcomeOf(a.t).auth.gos[0].relation, 'approach');
+    assert.equal(a.o.state.scene.at, GLASSMERE, 'outside the shop he did not choose to enter');
+    hard(a.o, WITH_HER);
+    // the counter-check: the same way without his limit (reach) takes him in
+    const b = await ways(pre24(), `*${FOLLOW}*`, GUIDED_PROSE, [followWorker()], WITH_HER);
+    assert.equal(b.o.state.scene.at, PHYSIKER);
+});
+
 test('E3 after: its way is drawn as any before the reply; the arrival waits for its prerequisite in the report (arrive.after); without it he stays, said in the same turn – also where the prerequisite did not happen (synthetic P/X)', async () => {
     const go = [{ seq: 1, type: 'go', to: PHYSIKER, relation: 'reach', after: 'my boots', quote: 'once the worker brings my boots i walk to the physiker' }];
     const prose = "The worker came back with his boots, still warm from the stove. Once he had pulled them on he walked down Tanner's Row and into the physiker's shop.";
@@ -881,6 +942,32 @@ test('E3 alone: the planner\'s alone keeps his follower back where his words do 
     const b = await ways(pre24(true), '*i leave Bren at the bath and walk to the physiker*', prose, go(null), report);
     assert.equal(outcomeOf(b.t).auth.gos[0].solo, false, 'his words alone ("leave Bren") are no "alone" of the old adapter');
     assert.ok(b.o.state.scene.present.includes('npc.bren'));
+});
+
+// Korrekturrunde 1 (K1-08, CLAUDE-ARCH-R09): the check of journey.continue {alone:true} ran only over the planner's parsing and
+// was deleted with Arch-P5; the product's behaviour was right (review counter-check). Its behaviour, over the full data path:
+// he takes his way up again alone – Bren, whom he leaves at the bath, stays there; with alone false she goes with him
+test('E3 alone, continued (K1-08): journey.continue {alone:true} takes his halted way up again without his follower – she stays at the bath; with alone false she goes along (synthetic P/X)', async () => {
+    const halt = JSON.stringify({ type: 'halt', step: 1, reason: 'the rain', minutes: 0 });
+    const first = await ways(pre24(true), '*i walk to the physiker*', 'Alaric lingered at the bathhouse door with Bren, watching the rain, and did not go out yet.', [{ seq: 1, type: 'go', to: PHYSIKER, relation: 'reach', quote: 'i walk to the physiker' }], halt);
+    assert.equal(first.o.state.scene.at, BATH, 'the halt keeps him at the bath');
+    assert.ok(first.o.state.scene.present.includes('npc.bren'));
+    const go = (alone) => ways(first.t.chat, '*i go on to the physiker alone, Bren stays at the bath*', "He left Bren by the bath and walked down Tanner's Row and into the physiker's shop.",
+        [{ seq: 1, type: 'journey.continue', relation: 'continue', alone, quote: 'i go on to the physiker alone' }], JSON.stringify({ type: 'answer', step: '1' }));
+    const a = await go(true);
+    assert.deepEqual(a.t.asked, ONE_CALL);
+    const out = outcomeOf(a.t);
+    assert.deepEqual(out.resolutions.map((r) => [r.type, r.status]), [['journey.continue', 'authorized']]);
+    assert.equal(out.auth.gos[0].solo, true, 'he goes alone');
+    assert.equal(a.o.state.scene.at, PHYSIKER, 'he arrives');
+    assert.ok(!a.o.state.scene.present.includes('npc.bren'), 'Bren is not with him');
+    assert.equal(a.o.state.entities['npc.bren'].at, BATH, 'Bren stays at the bath');
+    hard(a.o, null);
+    // the counter-check: the planner's alone false (the field decides, not the word "alone" of his quote) takes his follower along
+    const b = await go(false);
+    assert.equal(outcomeOf(b.t).auth.gos[0].solo, false);
+    assert.equal(b.o.state.scene.at, PHYSIKER);
+    assert.ok(b.o.state.scene.present.includes('npc.bren'), 'without alone she goes with him');
 });
 
 test('E3 gate or entry by the relation (§7.2): on the road an approach ends at the catacombs\' gate and an entry crosses it, whatever his words; at the gate an approach keeps him outside (synthetic P/X)', async () => {
@@ -1347,7 +1434,7 @@ const ORIG61 = () => JSON.parse(U24[61].extra.avereth.plan.raw[0]).commands; // 
 const X62 = (expected = null) => { const r = archivedReport(U24[62]); if (expected) r.expected = expected; return r; };
 const LATE = 160; // minutes after M61's 17:23: the physiker's shop is closed by 20:00 (r283 R3), the inns are open
 
-test('E4a trade walk protections over the step\'s ends (§3.2 P1, §3.5/2): a closed business is barred – cut out into Glassmere, named; .286 a private house and a known non-trader (no business) are the diagnosis of an end that stands, also as a second arrival; his follower goes with him; the approach form\'s standpoint out there stands (synthetic X)', async () => {
+test('E4a trade walk protections over the step\'s ends (§3.2 P1, §3.5/2): at night the story\'s place line has him in the closed shop – no trade, no money, nothing taken without his own step (no bar on a closed business, K1-08); .286 a private house and a known non-trader (no business) are the diagnosis of an end that stands, also as a second arrival; his follower goes with him; the approach form\'s standpoint out there stands (synthetic X)', async () => {
     const house = { new: { name: 'a narrow private house', kind: 'site', parent: GLASSMERE } };
     const late = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'time.advanced', d: { minutes: LATE, why: 'test' } }); return c; };
     const tam = () => { const c = pre24(); c.at(-1).extra.avereth.events.push({ t: 'entity.created', d: { entity: { id: 'npc.tam', kind: 'npc', name: 'Tam', descriptors: ['a stooped beggar'], traits: '', status: 'alive', at: GLASSMERE, created: { turn: 1, minute: 0 }, card: {} } } }); return c; };

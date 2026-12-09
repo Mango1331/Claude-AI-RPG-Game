@@ -548,6 +548,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const bought = cPath ? (outcome.booked?.goods || []).map((g) => ({ ...g, left: g.units })) : [];
     const refusedDuplicateTake = new Set();
     const takenByStep = new Map(); // .281 Etappe 5 (B15): a TAKE step's fallback object of a bare confirmation
+    // Korrekturrunde 1 (K1-06): the contract's things this reply put in his hands that no TAKE of his names (bindReported:
+    // found and bound where he is): no bare confirmation of a TAKE of a new thing makes an ordinary piece beside them
+    const foundNotTaken = [];
     // .281 GR1 (ENT-358): what a purchase booked in this reply handed him (bookPurchase, the one booking boundary) came
     // to him by that purchase, never by a TAKE: no USE waiting for a TAKE uses it, and it is no arrival of his TAKE
     const boughtIds = new Set();
@@ -2589,6 +2592,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // .281 Etappe 9 (U5): what he already holds is no source of a TAKE of a new thing (takeSources)
             if (name && cPath && rulesetOf(s) >= 2 && (refusedDuplicateTake.has(k) || (s.scene.at === state.scene.at && takeSources(state, name).length))) {
                 if (!refusedDuplicateTake.has(k)) openP({ seq: Number(k), type: 'expected' }, 'TAKE needs the existing object ID; no second copy was established');
+            } else if (name && cPath && rulesetOf(s) >= 2 && foundNotTaken.length) {
+                // Korrekturrunde 1 (K1-06, GPT-P5-05; E-questobjekt): the reply put the contract's thing in his hands, found
+                // here, and his TAKE's words do not name it ("the tin cup" for Senna's tin coo): it lies here, found and his
+                // to take by its id; no ordinary piece of his words is made beside or instead of it (until K1: "tin cup" in
+                // his hands, the contract's thing on the floor). Which thing the reply meant is not guessed: nothing of the
+                // TAKE is booked, another thing the reply shows in his hands has its own object line
+                openP({ seq: Number(k), type: 'expected' }, `the reply showed him finding ${foundNotTaken.join(', ')}, which lies here now; no other piece was made in its stead: a TAKE of it by its id takes it`);
             } else if (name && !isLooseCoin(name)) {
                 // .281 Etappe 5 (B15, ENT-358): as many as his TAKE step took (commands.js take: auth.takeQty), and the
                 // object is that step's own (the USE that waits for it reads it, below)
@@ -4145,6 +4155,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const takes = holder.entity === 'pc' && takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k));
         const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;
+        if (holder.entity === 'pc' && !takes) foundNotTaken.push(anchorName(s, a));
         const contract = Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
         const r = bindAnchorEvents(s, id, { how: 'object.new', at: s.scene.at, turn: s.turn, seq: events.length, evidence: d.name, halted: haltedNow(), holder: where, contract });
         if (r.error) {

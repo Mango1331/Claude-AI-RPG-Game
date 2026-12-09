@@ -29,7 +29,7 @@ import { belongsAt, placeName, settlementOf, umlandOf, encounterArea, isLooseCoi
 import { holderOf as placeHolder, placeBoundHome } from './place_refs.js';
 import { trueDungeonOf } from './dungeon.js';
 import { witnessedOccupants } from './living.js';
-import { anchorsOf } from './anchors.js';
+import { anchorsOf, anchorsHere } from './anchors.js';
 import { sameGoods, keyWords } from './trade.js';
 import { itemTraits, freeObjectId } from './items.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -210,6 +210,16 @@ function thingDecision(s, content, c, u, recent) {
     if (ground.length > 1) return { result: { status: 'clarify', reason: 'which one', line: `CLARIFY — ${quoted(c)}: which one does he mean, ${ground.map((o) => `${o.name} (${o.id})`).join(' or ')}? Nothing is taken.` } };
     // §13.6: a contract's thing never comes from here; its reserved id is in the catalog once its find condition is met
     const quest = contractThing(s, u.name);
+    // Korrekturrunde 1 (K1-06, GPT-P5-05; E-questobjekt): where a thing of his active contract may be found and is not found
+    // yet (anchors.js anchorsHere: its search area holds this place), a thing he takes that lies nowhere here yet is no
+    // restoration either: neither the contract's thing nor an ordinary one is made by the engine. His TAKE of the new thing
+    // goes to the story (take: "if it is there"); its reply binds the contract's thing by its reserved id (the extractor's
+    // ANCHORS HERE, world.js bindReported) or tells another thing. Until K1 the story's own words for it ("a small engraved
+    // tin cup", its description) made an ordinary "tin cup" here at once, his instead of the contract's thing (the
+    // replacement of E-questobjekt), and its name ("Senna's tin coo") was refused as not found where it may be found. A
+    // name of the last reply stays needed for any other thing (not in the scene otherwise); nothing is compared for likeness
+    const findable = anchorsHere(s, s.scene.at, { audience: 'narrator' }).filter((a) => a.kind === 'object' && !a.bound);
+    if (findable.length && (findable.some((a) => a.id === quest?.id) || (u.here && namedIn(u.name, recent)))) return null;
     if (quest) {
         const ref = quest.bound?.self?.ref;
         if (ref && s.objects[ref]?.holder?.loc === s.scene.at) return { command: { ...c, object: ref } };

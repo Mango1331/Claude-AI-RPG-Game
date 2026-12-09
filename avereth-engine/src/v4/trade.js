@@ -696,9 +696,14 @@ export function claimsGiven(before, s, events) {
     for (const g of given) {
         let units = g.units;
         while (units > 0) {
-            const best = owed.filter((c) => c.left > 0 && g.by.includes(c.x.by) && g.fits(keyWords(c.what), c))
-                .map((c) => ({ c, n: shared(g.text, keyWords(c.what)) })).sort((a, b) => b.n - a.n)[0]?.c;
+            const ranked = owed.filter((c) => c.left > 0 && g.by.includes(c.x.by) && g.fits(keyWords(c.what), c))
+                .map((c) => ({ c, n: shared(g.text, keyWords(c.what)) })).sort((a, b) => b.n - a.n);
+            const best = ranked[0]?.c;
             if (!best) break;
+            // Korrekturrunde 1 (K1-05, GPT-P5-04): two different works of one provider that fit it equally well (a plain dagger,
+            // the dagger with his crest and the one with a wolf-head pommel both owed) are no choice: both stay owed (no pick by
+            // their order). Identical claims (the same work of the same provider on its offer line) are one choice: the oldest
+            if (ranked.some((r) => r.c !== best && r.n === ranked[0].n && !(r.c.x.by === best.x.by && normText(r.c.what) === normText(best.what)))) break;
             const n = Math.min(units, best.left);
             units -= n;
             best.left -= n;

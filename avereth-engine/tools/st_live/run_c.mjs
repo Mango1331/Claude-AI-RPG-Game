@@ -13,6 +13,7 @@ import { campaign278Smoke, campaign278Response, CAMPAIGN278_FORCE } from './camp
 import { line279Smoke, line279Response } from './line279_smoke.mjs';
 import { campaignBaseResponse, CAMPAIGN_BASE_FORCE } from './campaign_base_smoke.mjs';
 import { PLANNER_VERSION } from '../../src/v4/planner.js';
+import { toJsonLines } from '../extract_adapter.mjs';
 import { campaignCurrentSmoke, CAMPAIGN_CURRENT_FORCE } from './campaign_current_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
@@ -222,6 +223,10 @@ const mock = http.createServer(async (req, res) => {
         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
     }
     text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
+    // ADAPTED MOCK (Arch-P4, Fachplan §13.7.1): the scripted extractor answers above are old-contract objects; the engine
+    // reads JSON Lines only, so the answer is converted on its way out (tools/extract_adapter.mjs). The scripts themselves
+    // stay unchanged; garbage, empty answers and answers already in lines pass as they are.
+    if (purpose === 'extract' && typeof text === 'string') text = toJsonLines(text);
     // Lorebook probe (v0.15, tools/lorebook_st_check.mjs): AVERETH_LOREBOOK_PROBE names a JSON list of sentences; the k-th
     // narrator answer ends with sentence k (round robin), so the next request's World Info scan meets their keys. Only for
     // that check: the smoke's own text checks may then fail.
@@ -823,7 +828,10 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     keyAddedBySillyTavern: calls.length > 0 && calls.every((c) => c.auth === `Bearer ${DUMMY_KEY}`),
     keyNeverInBrowser: keyInBrowser.length === 0,
     keyNotInChatFile: chatText.length > 0 && !chatText.includes(DUMMY_KEY),
-    areaWindowCommitted: JSON.stringify(S('burrow').state?.areaLevels) === '[1,3]' && /AREA LEVELS.*1–3/.test(S('burrow').look.next?.display || ''),
+    // Arch-P3 (adapted expectation, Fachplan §13.4.5): the extractor's `area` report is removed (no line type of the current
+    // contract; tools/extract_adapter.mjs drops it). A level window the reply narrates for a new place is no longer taken
+    // over: encounter levels come from the world's areas only. Was areaWindowCommitted ([1,3] from the scripted report).
+    areaWindowNotFromReply: S('burrow').state?.areaLevels == null && !/AREA LEVELS.*1–3/.test(S('burrow').look.next?.display || ''),
     fightOpened: S('burrow').state?.encounter === true && S('burrow').state.foes.length === 3,
     // 1 alias: Flame Lance on B, booked by the engine; A's own reading (kept in the record) was a Basic Attack
     aliasBooksFlameLance: S('alias').look.pcSteps[0]?.skill === 'mage.flame_lance' && S('alias').look.pcSteps[0]?.target === B && S('alias').state.mp === S('burrow').state.mp - 16

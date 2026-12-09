@@ -8,7 +8,7 @@ import { loadContent, ROOT, Game } from '../helpers.js';
 import { applyEvent } from '../../src/state.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { firewall } from '../../src/v4/firewall.js';
-import { seedPlaces } from '../../src/v4/domain.js';
+import { seedPlaces, settlementOf } from '../../src/v4/domain.js';
 import { contractReady, completeContract, slipMarks } from '../../src/v4/guild.js';
 import { tacticalHere } from '../../src/v4/scene_handles.js';
 import { plannerSystem, HANDOVER_RULES } from '../../src/v4/planner.js';
@@ -207,7 +207,9 @@ test('c.6.6.2 road: an hour spent looking for an inn in town leaves the hall, no
     await say(g, '*i go look for an inn to spend the night*', { type: 'go', to: { new: 'an inn' }, quote: 'i go look for an inn' });
     await g.reply('He spent more than an hour in the lanes of Ashbridge; two inns were full. He stood outside, deciding.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 75 }] });
     const s = g.state();
-    assert.equal(s.scene.at, 'loc.ashbridge');
+    // Arch-P3/4 (§13.4.3, §13.4.1): the halt of a search for a place not known yet in his town is local (no realm road):
+    // exact 'loc.ashbridge' → still in Ashbridge (the hall he set out from, or the town itself)
+    assert.equal(settlementOf(s, s.scene.at), 'loc.ashbridge');
     assert.ok(!/On the way/.test(s.scene.place));
 });
 

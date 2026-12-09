@@ -76,15 +76,21 @@ test('KURZNAME_OHNE_BELEG (ENT-323, ENT-333): a call name or surname binds a met
     // his (as on .280): Alaric does not come to "know" her full name
     let g = await world([['npc.dole', 'Dole Merrow', { known: '', at: null }]]);
     r = await turn(g, 'He wondered about the herbalist from the market. Nobody here had ever spoken of her.', [{ seq: 1, type: 'person.named', who: 'Merrow', name: 'Dole Merrow Ashby' }], '*I sit by the fire and think about the herbalist.*');
-    assert.deepEqual([r.s.entities['npc.dole'].name, r.s.entities['npc.dole'].known_name, r.refused], ['Dole Merrow', '', ['person.named:world_rule']]);
+    // Arch-P3/4 (§13.5, §13.8): old → refused 'person.named:world_rule'; new → person.named is gone (a person line under
+    // another name is another person): no refusal, her name and the name he knows stay
+    assert.deepEqual([r.s.entities['npc.dole'].name, r.s.entities['npc.dole'].known_name, r.refused], ['Dole Merrow', '', []]);
     // protection (r281_resolution, User22 "Dole"): the name he knows her by, her return to her place, a typed return
+    // Arch-P3/4 (§13.5, §13.8 npc_continuity removed): old → refused 'person.new:npc_continuity', she stayed away; new → the
+    // name he knows her by binds her (no second Dole) and her presence follows the reply
     r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]), 'Dole walked over.', [P('Dole')]);
-    assert.deepEqual([r.fresh, r.present, r.refused], [[], [], ['person.new:npc_continuity']]);
+    assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);
     r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole Merrow', at: null }]]), 'Dole walked over.', [P('Dole')]);
-    assert.deepEqual([r.fresh, r.refused], [[], ['person.new:npc_continuity']], 'the call name of the full name he knows');
+    assert.deepEqual([r.fresh, r.refused], [[], []], 'the call name of the full name he knows');
     r = await turn(await world([['npc.embla', 'Embla Ivers', { known: '' }]]), 'The herb woman came back and nodded to Alaric.', [P('Embla')]);
     assert.deepEqual([r.fresh, r.present, r.s.entities['npc.embla'].known_name], [[], ['npc.embla'], '']);
-    r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole Merrow', at: null }]]), 'Merrow came back in from the road.', [{ seq: 1, type: 'enter', who: 'Merrow' }]);
+    // ADAPTED MOCK (Arch-P3/4, §13.7.2 enter → person): the typed enter by her surname is gone; the person line of her
+    // return names her id (a surname alone of someone elsewhere is a namesake, (1)); assertion unchanged
+    r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole Merrow', at: null }]]), 'Merrow came back in from the road.', [{ seq: 1, type: 'enter', who: 'npc.dole' }]);
     assert.deepEqual([r.fresh, r.present], [[], ['npc.dole']], 'enter by her surname: a typed return');
     // a present person keeps her own short name (as before, by id in PRESENT: distinct_from sets a namesake apart)
     r = await turn(await world([['npc.dole', 'Dole Merrow', { present: true }]]), 'Merrow nodded.', [P('Merrow')]);
@@ -96,8 +102,9 @@ test('NAMENSWISSEN_AUS_AUFLOESUNG (Kanon §2, ENT-323): person.named of a person
     // Arch-P3/4 (§13.5, §13.8): old → person.named of a named person grows her name in the world ("Dole Merrow Ashby") and
     // the name he knows by the source model ("Dole Ashby", "Dole Merrow", null when said in full); new → person.named is
     // gone, a person line names a known person by her id, and a named person keeps her name (another name is another
-    // person; the name-knowledge source model is reduced to learn): neither her name nor the name he knows changes, and
-    // nobody new is made of it. ADAPTED MOCK (Arch-P3/4): (1)–(3) named her by her call name "Dole" in "who"; the person
+    // person): her name does not change, nobody new is made of it, and the name he knows follows the source model as before
+    // (Arch-P4 Abschlusskorrektur, Kanon §2: once per reply, whatever lines it holds) – of her name "Dole Merrow" only what
+    // the reply or his message says. ADAPTED MOCK (Arch-P3/4): (1)–(3) named her by her call name "Dole" in "who"; the person
     // line takes a known person by id (the adapter would make "Dole" a ref of a new person), so they give npc.dole
     const SAME = (r, known) => {
         assert.deepEqual(r.fresh, [], 'nobody new');
@@ -122,7 +129,7 @@ test('NAMENSWISSEN_AUS_AUFLOESUNG (Kanon §2, ENT-323): person.named of a person
     SAME(r, 'Dole');
     g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
     r = await turn(g, 'The innkeeper said it plainly: Dole Merrow Ashby.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I ask about Dole.*');
-    SAME(r, 'Dole'); // old: said in full, all of it (null)
+    SAME(r, null); // said in full ("Dole Merrow" in "Dole Merrow Ashby"): all of it (null), as before Arch-P4
 });
 
 // ------------------------------------------------------------------------------------------------ OBJEKT_ZWEITES_STUECK

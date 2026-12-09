@@ -83,12 +83,14 @@ test('Run19 Hall aliases preserve real interiors; an unstaffed new hall has no b
  // Arch-P3/4 (§13.4.2, §13.4.3): the record of message 149 resolved his GO to Asterhall's hall with the turn-in conditional
  // on arrival (gone: coupled steps book at the command); replayed under the default arrival it moves him there and pays.
  // ADAPTED MOCK (Arch-P3/4): the recorded plan of case 75 (kept) is resolved anew by the engine: the GO is the search for
- // a new place of Marrowbridge, the turn-in is refused at the command ("not at a Guild hall") instead of left open
+ // a new place of Marrowbridge, the turn-in waits for its Guild hall (conditional, see below)
  const x=f.cases[75],chat=Array.from({length:x.i+1},()=>({mes:'',extra:{},is_user:false}));
  for(const q of f.records)if(q.i<x.i)setRec(chat[q.i],{events:structuredClone(q.events)});
  chat[x.i]={mes:x.input,is_user:true,extra:{}};
  await prepareGenerationAsync(chat,content,{settings:{planner:true},llm:async()=>JSON.stringify(x.plans[0])});
- assert.deepEqual(rec(chat[x.i]).events.filter(e=>e.t==='cmd.resolved').map(e=>[e.d.type,e.d.status,e.d.reason]),[['go','resolved','place not known yet'],['quest.turn_in','refused','not at a Guild hall']]);
+ // Arch-P3/4 (§13.4.2, §13.4.3, A item F7): the turn-in waits for the Guild hall his nearby GO looks for (conditional
+ // arrive_guild_hall, guild candidate) – no longer refused at the command ("not at a Guild hall")
+ assert.deepEqual(rec(chat[x.i]).events.filter(e=>e.t==='cmd.resolved').map(e=>[e.d.type,e.d.status,e.d.reason]),[['go','resolved','place not known yet'],['quest.turn_in','conditional',undefined]]);
  assert.ok(!rec(chat[x.i]).events.some(e=>e.t==='coin.changed'));
  const r=applyWorld(foldChat(chat).state,content,x.answer,{msg:x.i+1,prose:x.prose});assert.equal(r.events.some(e=>e.t==='coin.changed'&&e.d.delta===90),false);assert.equal(hallOf(r.state,r.state.scene.at),null);
  // .190 (A2, scope is no destination): his step goes to Asterhall's hall; a "Marrowbridge Guild hall" told as reached is
@@ -96,7 +98,7 @@ test('Run19 Hall aliases preserve real interiors; an unstaffed new hall has no b
  // the story has him enter ("I enter the Marrowbridge Guild hall") stands as a place of Marrowbridge, never a Guild branch
  // (no branch status above, no payout): the canon of the Guild is the engine's, the place only the story's
  assert.equal(r.state.places[r.state.scene.at].name,'Marrowbridge Guild hall');assert.equal(r.state.places[r.state.scene.at].parent,'loc.marrowbridge');
- // Arch-P3/4: the turn-in left open (cOpen) → refused at the command: the contract stays active, nothing paid
+ // Arch-P3/4: the conditional turn-in finds no Guild branch where the reply has him: the contract stays active, nothing paid
  assert.equal(hallOf(r.state,r.state.scene.at),null);assert.equal(r.state.quests['quest.cull_the_bog_striders_at_the_reed_flats_eel_weirs'].status,'active');
  assert.equal(r.state.entities.pc.sheet.gold,foldChat(chat).state.entities.pc.sheet.gold);
 });

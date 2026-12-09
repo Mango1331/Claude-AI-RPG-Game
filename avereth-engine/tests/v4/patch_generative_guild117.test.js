@@ -37,18 +37,22 @@ function visit({mark = true, noArrival = false} = {}) {
 // (arrive {new}); tools/extract_adapter.mjs merges both into one place line known 'told' with alaric_here, which the parser
 // reads without the arrival (alaric_here only with known 'here'). This adapted copy reports the hall he reached as known
 // 'here' (§13.4.3: a new nearby place with alaric_here); everything else is the converted original.
+// Arch-P3/4 (§13.4.3, §13.7): also the converted lines alone (hereLines) and, as visit(), the state before and the command events
+const hereLines = (answer) => toJsonLines(answer).split('\n').filter(l => l.trim()).map(l => JSON.parse(l))
+    .map(x => x.type === 'place' && x.alaric_here ? {...x, known:'here'} : x).map(x => JSON.stringify(x)).join('\n');
 function visitHere({mark = true} = {}) {
-    const s = base(); plan(s);
+    const s = base(); const before = structuredClone(s); const pl = plan(s);
     const answer = structuredClone(original.answer);
     if(mark) answer.deltas.push(branch());
-    const lines = toJsonLines(answer).split('\n').filter(l => l.trim()).map(l => JSON.parse(l))
-        .map(x => x.type === 'place' && x.alaric_here ? {...x, known:'here'} : x).map(x => JSON.stringify(x)).join('\n');
+    const lines = hereLines(answer);
     const ids = {places:Object.keys(s.places), objects:Object.keys(s.objects), quests:Object.keys(s.quests)};
     const p = parseExtraction(lines, worldVocab(content.deltaVocab, s), ids, s.last.outcome.expected_keys || {}, {state:s});
-    return applyWorld(s, content, asParsed(p.value), {prose:original.prose, msg:28, invalid:p.rejected});
+    const r = applyWorld(s, content, asParsed(p.value), {prose:original.prose, msg:28, invalid:p.rejected});
+    return {...r, before, planned:s, commandEvents:pl.events};
 }
 test('117 original Stonebrook GO + READY handover pays only after established branch and arrival', () => {
-    const r = visit(); const s = r.state; const qid = 'quest.slay_the_lamb_rending_wolf_of_stonebrook';
+    // Arch-P3/4 (§13.4.3, §13.7): visit() → visitHere() (ADAPTED MOCK: the converted arrival kept)
+    const r = visitHere(); const s = r.state; const qid = 'quest.slay_the_lamb_rending_wolf_of_stonebrook';
     assert.ok(hallOfSettlement(s,'loc.stonebrook')); assert.equal(hallOf(s,s.scene.at),hallOfSettlement(s,'loc.stonebrook'));
     assert.equal(s.quests[qid].status,'completed'); assert.equal(s.entities.pc.sheet.gold,70);
     assert.equal(r.events.filter(e=>e.t==='transaction.completed'&&e.d.quest===qid).length,1);
@@ -145,7 +149,9 @@ test('117 original input through Planner, guard, World extraction, saved record 
     assert.ok(rec(chat[1]).events.some(e=>e.t==='cmd.resolved'&&e.d.type==='quest.turn_in'&&e.d.status==='conditional'));
     chat.push({mes:original.prose,is_user:false,is_system:false,extra:{}});processReplyAny(chat,2,content);
     const answer=structuredClone(original.answer);answer.deltas.push(branch());
-    const extract=async req=>{calls.push(req.purpose);return JSON.stringify(answer);};
+    // Arch-P3/4 (§13.4.3, §13.7): the old envelope is no answer of the JSON Lines contract → its converted lines with the
+    // reached hall known 'here' (hereLines, ADAPTED MOCK as visitHere)
+    const extract=async req=>{calls.push(req.purpose);return hereLines(answer);};
     await runExtraction(chat,2,content,extract);
     assert.equal(rec(chat[2]).extraction.status,'applied');
     const reload=JSON.parse(JSON.stringify(chat)),state=foldChat(reload);

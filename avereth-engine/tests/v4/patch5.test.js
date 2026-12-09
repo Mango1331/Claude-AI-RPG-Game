@@ -774,13 +774,17 @@ test('a healer search ends at its confirmed stop, independently of later travel'
     const town = {new:{name:'Harrowby',kind:'settlement',parent:'realm.duskreach'}};
     const stop = {seq:1,type:'arrive',at:town,with:null,forced_by:null};
     const home = {seq:2,type:'arrive',at:'realm.duskreach',with:null,forced_by:null};
+    // Arch-P3/4 (§13.4.1, §13.4.3, §13.8): variants 1, 5, 6 asserted the removed arrival chronology (an arrived:false beside
+    // the arrive, a later arrive home after it). In the line contract each of those answers is the place line of Harrowby
+    // with alaric_here (the adapter writes no halt beside an arrive, nothing for an arrive at a known id): he went into it,
+    // so the search ends there (old → new: not done → done at loc.harrowby); variants 2–4 unchanged
     for (const [receipt, deltas, done] of [
-        [{arrived:false}, [stop], false],
+        [{arrived:false}, [stop], true],
         [{arrived:true}, [stop], true],
         [{arrived:true}, [], false],
         [{arrived:true,at:town}, [stop,home], true],
-        [{arrived:true}, [stop,home], false],
-        [{arrived:true}, [stop,{...home,at:33}], false],
+        [{arrived:true}, [stop,home], true],
+        [{arrived:true}, [stop,{...home,at:33}], true],
     ]) {
         g.chat = structuredClone(prefix);
         await g.reply('Alaric follows the road.',{expected:{1:receipt},deltas});

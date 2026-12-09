@@ -13,6 +13,10 @@ import { contractValue } from '../../tools/replay/contract_c.mjs';
 const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run18_entry.json', import.meta.url)));
 const ROOT = 'loc.old_crown_catacombs';
+// ADAPTED MOCK, Arch-P3/4 (§13.4.3, §13.7.2): T57's recorded arrive at the known root has no line under the contract (the
+// adapter writes none for a known id; its GO "the nearest branching gallery" names no place); the reply's arrival there is
+// the contract's place line of the root by its id, alaric_here
+f.steps[1].answer.deltas = f.steps[1].answer.deltas.map(d => d.type === 'arrive' && d.at === ROOT ? { scene: null, seq: d.seq, type: 'place.reported', place: ROOT, alaric_here: true } : d);
 const copy = x => structuredClone(x);
 const created = r => r.events.filter(e => e.t === 'entity.created' && e.d.entity.kind === 'creature');
 const rejected = r => r.events.filter(e => e.t === 'delta.rejected' && e.d.rule === 'dungeon_foe');

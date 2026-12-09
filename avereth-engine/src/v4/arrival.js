@@ -8,6 +8,7 @@ import { normText } from '../util.js';
 import { truth } from '../knowledge.js';
 import { settlementOf, sameSettlement, placeName } from './domain.js';
 import { dungeonOf, trueDungeonOf } from './dungeon.js';
+import { habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): arrivalFloor's area
 import { visitEvents } from './known.js';
 import { reachedEvents } from './intents.js';
 
@@ -36,7 +37,12 @@ export function travelManaEvent(s, content, minutes, id) {
 export function arrivalFloor(s, content, from, to) {
     const t = content.rules.time.engine_clock;
     if (s.scene?.approaching && s.scene.approaching === to) return 0;
-    return settlementOf(s, from) && settlementOf(s, from) === settlementOf(s, to) ? t.go_min_same_settlement : t.go_min_elsewhere;
+    // Arch-P3/4 fix (§13.4.3, §13.4.4 edge time unchanged): both in one settlement, or both outside any yet each in an area
+    // or a Dungeon (population.js habitatOf: a short move within the wilds, a Dungeon's sections) is local; a way into or
+    // out of a settlement, or to or from a place on the realm's open road (no area), is elsewhere
+    const sf = settlementOf(s, from);
+    const local = sf ? sf === settlementOf(s, to) : !settlementOf(s, to) && !!habitatOf(s, from) && !!habitatOf(s, to);
+    return local ? t.go_min_same_settlement : t.go_min_elsewhere;
 }
 
 /** The time of a way's travel (time.advanced why travel) with the travellers' mana on the road. */

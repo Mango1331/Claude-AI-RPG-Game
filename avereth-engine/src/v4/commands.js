@@ -2,6 +2,7 @@ import { chosenQuarry, findIndividual, quarryTrail } from './quarry.js';
 import { knownRouteTarget } from './known_routes.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, travelManaEvent, nearbyNewPlace } from './arrival.js';
 import { withUnlisted } from './unlisted.js';
+import { resolvePersonRef } from './identity.js';
 
 /**
  * .280 (Fable F2): a leg the road stopped short of its known target stays a journey he can take up again ("I continue"):
@@ -339,7 +340,10 @@ function pickQuest(s, ref, statuses, kind = null) {
  * The Guild hall an earlier GO of this message leads to. He is not there yet (the reply decides whether he arrives), so
  * what is done at its desk waits for the arrival: a conditional the world applier books there (src/v4/world.js).
  */
-const hallAhead = (ctx, c, candidate = false) => openGos(ctx).filter((g) => (g.hall || (candidate && g.guild_candidate)) && g.seq < c.seq).at(-1) || null;
+// Arch-P3/4 fix (§13.4.2, §13.4.3): a GO to a Guild hall not known yet is found nearby (go.nearby), yet still the way his
+// hand-over waits for: a guild candidate counts here, so the turn-in stays a conditional the World settles (candidateHallReached)
+const hallAhead = (ctx, c, candidate = false) => ctx.auth.gos.filter((g) => !g.booked && (!g.nearby || (candidate && g.guild_candidate))
+    && (g.hall || (candidate && g.guild_candidate)) && g.seq < c.seq).at(-1) || null;
 
 /** .281 Etappe 12 Teil C (D1a; Fachplan D §8.3): the desk's words for a reached partial tier he has not chosen to settle. */
 const partialOption = (o, content) => `The clerk names his option: its partial tier "${o.name}" is reached; settled at his explicit choice it pays ${formatGold(o.pay_gold)} and ${o.xp} Quest XP and ends the contract as partially fulfilled (no full payout, no item, no promotion credit).`;
@@ -472,8 +476,18 @@ function coupledStep(ctx, c) {
 function coupledPeople(s, ctx, c, to) {
     const ids = new Set();
     for (const x of (ctx.env?.commands || []).filter((y) => (y.seq ?? 0) > (c.seq ?? 0) && COUPLED_STEPS.includes(y.type)))
-        for (const v of [x.to, x.from, x.who, x.seller, x.recipient, x.giver]) if (typeof v === 'string') ids.add(v);
+        for (const v of [x.to, x.from, x.who, x.seller, x.recipient, x.giver]) {
+            if (typeof v === 'string') ids.add(v);
+            // Arch-P3/4 fix (§13.5): a known person stays resolvable by name ({new:"Marta"}), not only by id
+            else if (knownPersonNamed(s, v)) ids.add(knownPersonNamed(s, v));
+        }
     return [...ids].filter((id) => s.entities[id]?.kind === 'npc' && s.entities[id].status !== 'dead' && s.entities[id].at === to && !s.scene.present.includes(id));
+}
+/** Arch-P3/4 fix (§13.5): the one known person a step's {new: name} names by name (identity.js resolvePersonRef), or null. */
+function knownPersonNamed(s, v) {
+    if (typeof v?.new !== 'string' || !v.new.trim()) return null;
+    const r = resolvePersonRef(s, v.new);
+    return r.existing && s.entities[r.existing]?.kind === 'npc' ? r.existing : null;
 }
 /** Arch-Paket 3: the ways of the message the World still decides (not booked at command time, not a place found nearby). */
 const openGos = (ctx) => ctx.auth.gos.filter((g) => !g.booked && !g.nearby);
@@ -1257,6 +1271,11 @@ const HANDLERS = {
             if (entry?.root === c.within && entry.level === 1 && entry.k === 1 && (chosen === 'enter' || c.wayIn || (chosen !== 'approach' && entersThisDungeon(c.quote, placeName(s, c.within)))))
                 c = { ...c, within: null };
         }
+        // Arch-P3/4 fix (§13.1 Dungeon access, §13.8 Dungeon unchanged): at a Dungeon's gate its scope is no area of his: a new
+        // place "within" it that the rule above did not take as the way in (other words, or a step after one elsewhere) is
+        // refused, never an entry into its first part
+        if (envx?.c && rulesetOf(s) >= 2 && c.within != null && !known && c.within === s.scene.at && s.places[c.within]?.dungeon?.real)
+            return { status: 'refused', reason: 'invalid local habitat scope', line: `CANNOT GO — past the gate of ${placeName(s, c.within)} he goes only by entering it as the first step of his message; "${String(c.to?.new || 'there').slice(0, 80)}" is no part of it he can go to from here. Nothing moved.` };
         // Arch-Paket 3 (§13.4.3, §13.4.5): a new part of the area he is in is his step within it (go.within → go.nearby below,
         // nothing booked); a scope he is not in is no scope – the step is an ordinary one by its name (no refusal)
         if (c.within != null && (!envx?.c || rulesetOf(s) < 2 || known || !lineage(s, s.scene.at).includes(c.within))) c = { ...c, within: null };
@@ -1834,6 +1853,9 @@ const HANDLERS = {
         return { status: 'resolved', line: `DROPS — ${o.name}${qty ? ` (${qty})` : ''}${off ? ' (taken off first: no longer equipped)' : ''}; it stays here, not his gear until he takes it again.` };
     },
     give(s, content, c, ctx, emit, envx) {
+        // Arch-P3/4 fix (§13.5): the recipient he names by name is that known person (Marta at the Weary Ox, met there by his
+        // coupled way: coupledPeople), never "no such person"; custody, presence and the hand-over checks below stay
+        if (envx?.c && knownPersonNamed(s, c.to)) c = { ...c, to: knownPersonNamed(s, c.to) };
         const text = envx?.text || (env(ctx).commands || []).map(x => x.quote || '').join(' ');
         const commerce = /\b(?:pay me|sell\w*|what (?:it|they)(?:'s| is| are) worth)\b/i;
         const bid = Object.values(s.offers).some(o => o.status === 'open' && o.bid && o.seller === c.to && o.lines.some(l => l.object === c.object));

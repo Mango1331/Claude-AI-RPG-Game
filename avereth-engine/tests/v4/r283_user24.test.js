@@ -135,8 +135,10 @@ test('R2 exterior variant: an arrival out in the town or on a street is kept; th
     const alone = await reply62(base, OUTSIDE, { scene: null, expected: {}, deltas: [] }); // Arch-P3/4: no standpoint (ADAPTED MOCK)
     assert.equal(alone.state.scene.at, BATH);
     assert.equal(alone.state.scene.focus ?? null, null, 'until 606540fb: the street standpoint is kept in the bathhouse');
-    assert.deepEqual(alone.rejected, ['expected:standpoint_evidence']);
-    assert.match(alone.corrections.join('\n'), /^Alaric is still at bathhouse by the old laundry weir: the last reply's way out into Glassmere is not confirmed by an arrival there/m);
+    // Arch-P3/4 (§13.4.1, §13.8 "Standpunkte innerhalb eines Ortes", "Ankunftsbelege"): ['expected:standpoint_evidence'] and the
+    // correction "Alaric is still at bathhouse …: the last reply's way out into Glassmere is not confirmed by an arrival there"
+    // are gone with the standpoint and its arrival evidence → nothing refused, no correction (he is in the bath)
+    assert.deepEqual([alone.rejected, alone.corrections], [[], []]);
     assert.doesNotMatch(alone.corrections.join('\n'), /did not voluntarily travel/);
 });
 
@@ -185,38 +187,48 @@ test('R3 counter-checks: an explicit stay and a limit hold; a fixed shop is the 
     const fixedText = "*i leave the bath and go to the lantern-stone seller's shop to sell my loot*";
     const fixedGo = scripted(fixedText, fixed, X62L, INSIDE); // Arch-P3/4: X62 → X62L (ADAPTED MOCK)
     assert.equal(fixedGo.t.outcome.auth.tradeWalk, undefined);
-    const openWhy = (r) => (r.w.cOpen || []).map((x) => x.why).join('\n');
     assert.deepEqual([fixedGo.at, fixedGo.merchant], [SHOP, true]);
-    assert.match(openWhy(fixedGo), /^physiker's shop on Tanner's Row is another shop than lantern-stone seller's shop/m);
+    // Arch-P3/4 (§13.4.1, §13.8 "arrive mit Endpunkt-, Umfang-, Tor- und Chronologieprüfung"): the .286 diagnosis (cOpen "physiker's
+    // shop on Tanner's Row is another shop than lantern-stone seller's shop") is gone with the endpoint check → the story's end
+    // stands, nothing refused, no correction
+    assert.deepEqual([fixedGo.rejected, fixedGo.corrections], [[], []]);
     const fixedArrived = scripted(fixedText, fixed, { ...X62L, expected: { 1: { arrived: true } } }, INSIDE); // Arch-P3/4: X62L
     assert.deepEqual([fixedArrived.at, fixedArrived.merchant], [SHOP, true]);
-    assert.match(openWhy(fixedArrived), /^physiker's shop on Tanner's Row is not where his step goes/m);
+    // Arch-P3/4 (§13.4.1, §13.8): the cOpen diagnosis "… is not where his step goes" is gone → nothing refused, no correction
+    assert.deepEqual([fixedArrived.rejected, fixedArrived.corrections], [[], []]);
     // the same fixed shop as a focus: no open search, the old local approach; his own way is named, not "did not travel"
     const fixedFocus = scripted("*i leave the bath and go to the lantern-stone seller's shop to sell my loot*", [{ seq: 1, type: 'go', to: { scene: "out of the bathhouse, to the lantern-stone seller's shop in Glassmere" }, quote: "i leave the bath and go to the lantern-stone seller's shop" }, search('a store to sell my loot at', 'to sell my loot')], X62L, INSIDE); // Arch-P3/4: X62L
     assert.equal(fixedFocus.t.outcome.auth.tradeWalk, undefined);
     // .285 (Fachplan Reise/Ort/Szene §3.2, §4.9): the approach out of the bath is a local step of his own; another shop was no
     // end of it (the turn end named it). .286: its end is where the story has him (diagnosis), never "did not voluntarily travel"
     assert.deepEqual([fixedFocus.at, fixedFocus.merchant], [SHOP, true]);
-    assert.ok(fixedFocus.w.cOpen?.length, JSON.stringify(fixedFocus.w.end));
+    // Arch-P3/4 (§13.4.3, §13.8): its search in the town lets the shop line put him there; the cOpen diagnosis is gone (nothing refused)
+    assert.deepEqual(fixedFocus.rejected, []);
     assert.doesNotMatch(fixedFocus.corrections.join('\n'), /did not voluntarily travel/);
     // a smith: .285 (Fachplan §3.2 N2, V5): any open business he is met in ends his search – the physiker's shop is booked
     const smith = scripted('*i leave the bath and look for a smith to sell my loot to*', [orig[0], search('a smith to sell my loot to', 'look for a smith to sell my loot to')], X62L, INSIDE); // Arch-P3/4: X62L
     // .285 E4a (§3.1): the trades and the open state are the step's search (until E4a: auth.tradeWalk)
-    assert.equal(smith.t.outcome.auth.local.find((x) => x.relation === 'approach').search.trades.join(), 'smith');
+    // Arch-P3/4 (§13.4.3, §13.8 "Szenenfokus, lokale GO zu Mikroorten"): auth.local (the approach carrying the search) is gone →
+    // the search is its own FINDS, naming the trade he looks for
+    assert.match(smith.lines, /^2\. FINDS — Glassmere \(city\) has: blacksmith \/ armorer\./m);
     assert.deepEqual([smith.at, smith.merchant, smith.rejected], [SHOP, true, []]);
     // in the evening only the inns are open: the shop is closed now
     const evening = scripted(T, orig, X62L, INSIDE, { clock: Math.floor(s61().clock.minute / 1440) * 1440 + 20 * 60 });
-    assert.deepEqual(evening.t.outcome.auth.local.find((x) => x.relation === 'approach').search.open, ['inn']);
-    assert.deepEqual([evening.at, evening.merchant], [TOWN, false]);
-    assert.ok(evening.rejected.includes("arrive:passage:physiker's shop on Tanner's Row is closed now"));
+    // Arch-P3/4 (§13.4.3, §13.8 "world.js passage-Ablehnungen", "lokale GO zu Mikroorten"): auth.local's search.open ['inn'] → the
+    // FINDS tells the narrator what is open; the closed-shop refusal "arrive:passage:physiker's shop on Tanner's Row is closed now"
+    // and [TOWN, false] are gone with the arrive checks → his search ends where the story has him, nothing refused
+    assert.match(evening.lines, /^2\. FINDS — .*Most fronts are closing for the evening; inns and taverns stay open\./m);
+    assert.deepEqual([evening.at, evening.merchant, evening.rejected], [SHOP, true, []]);
     // .285 (Fachplan §3.2 R1, V5): a search without a stated way out is its own way out of the bath into an open business;
     // a way out without a search keeps the old approach
     assert.equal(scripted('*i look for a store to sell my loot at*', [search('a store to sell my loot at', 'look for a store to sell my loot at')], X62L, INSIDE).at, SHOP); // Arch-P3/4: X62L
     const only = scripted('*i leave the bath*', [orig[0]], X62L, INSIDE); // Arch-P3/4: X62L
     assert.equal(only.t.outcome.auth.tradeWalk, undefined);
     // .286: until .285 he stayed in the bath (the old approach's end); now his way out ends where the story has him (diagnosis)
-    assert.equal(only.at, SHOP);
-    assert.ok(only.w.cOpen?.length);
+    // Arch-P3/4 (§13.4.3 "innerhalb eines Ortes: nichts gebucht", §13.8 .286 diagnosis removed): SHOP and cOpen → the way out is a
+    // MOVES within the bath, no way of his and no search: the shop line moves nobody (as the well in r282 B03/C05), he stays in the
+    // bath, nothing refused
+    assert.deepEqual([only.at, only.rejected, only.corrections], [BATH, [], []]);
 });
 
 // ------------------------------------------------------------------------------------------------ H1

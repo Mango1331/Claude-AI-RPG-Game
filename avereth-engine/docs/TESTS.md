@@ -80,4 +80,17 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
   - `unlisted` im Planeraufruf (`src/v4/unlisted.js`, plan-c0.8-exp-arch4): `tests/v4/arch4_unlisted.test.js`.
   - Fehlertoleranz (`runtime.js`: eine Notfallwiederholung, keine Reparaturrunde, kein 6000-Token-Wiederaufruf; `src/v4/reply_hints.js`: Hinweise und Korrekturblock nur P): `tests/v4/arch4_failsoft.test.js`.
   - Handel (`trade.js` claimsGiven/tradeContradictions, `items.js` creativeGearProfile): `tests/v4/arch4_trade.test.js`.
-  - Alte Aufzeichnungen mit dem früheren JSON-Umschlag laufen im Test über `tools/extract_adapter.mjs` (gekennzeichnet „ADAPTED MOCK“; Originale unverändert). Die roten Tests wurden einzeln abgeglichen (Kategorien A Engine-Regression, B entfernte Beschränkung, C geänderte Erwartung nach Plan, D alte Mockantwort); P-Tests nur A oder C.
+  - Alte Aufzeichnungen mit dem früheren JSON-Umschlag laufen im Test über `tools/extract_adapter.mjs` (gekennzeichnet „ADAPTED MOCK“; Originale unverändert). Die roten Tests wurden einzeln abgeglichen (Kategorien A Engine-Regression, B entfernte Beschränkung, C geänderte Erwartung nach Plan, D alte Mockantwort). Eine P-Prüfung wurde nur über A oder C geändert; trägt eine P-Zeile zusätzlich B oder D, betrifft das nur D/V-Regeln oder die Form der Mockantwort.
+- **Abschlusskorrekturen und Endstand (Experiment, Pakete 3/4):**
+  - **Profile:** core 3793/3793, ui 279/279, tools 249/249; nichts übersprungen, nichts als `todo` markiert.
+  - **Enginekorrekturen:** Die beim Einzelabgleich gefundenen Regressionen (Kategorie A) sind behoben:
+    - Reise und Halt, Zeit, Gildenhalle in der Nähe, Questbereitschaft, Dungeonzugang;
+    - Personen- und Kreaturenzuordnung, leere Antwort bei Schaltertritten;
+    - die `stronger`-Regel in `content/deltas.json`.
+  - **Namenswissen** (Kanon §2): Den Teil eines Namens, den Antwort oder Nachricht sagt, lernt er jetzt einmal je Antwort (`delta.js` `heardNameEvents`). Neu ist `tests/v4/arch4_names.test.js`. `r281_gr1_context` „NAMENSWISSEN_AUS_AUFLOESUNG“ hat für den ganz gesagten Namen wieder die ursprüngliche Erwartung `null`.
+  - **`patch82` bench 1:** an `ca87eeba` grün, an `8df0b65b` rot. Die Log-Antwort steht jetzt in JSON Lines (ADAPTED MOCK), und die Zeitdrift ist eine angepasste Erwartung (Minute 742 statt 727); kein P-Unterschied.
+  - **`user05_qol`:** an `8df0b65b` nicht ladbar, jetzt einzeln abgeglichen (15/15).
+  - **Replay-Check gegen die Referenz .287:** nicht neu angenommen; 1360 offen, Rebase in Paket 5.
+    - Gegen `ca87eeba` haben 112 Fälle ein geändertes P-Ergebnis, jeder einzeln erklärt: 60 Gebietszählung auf altem Vorzustand, 37 Standardankunft oder gekoppelte Reise, 13 Brett im Gebietsmodell, 1 kreative Ausrüstung, 1 nur Kennung.
+  - **Zielkorpus:** 14/44 exakt gegen A0 (an `ca87eeba` 38/44), 0 Fehler. Der Rückgang ist erwartet, denn „exakt“ misst gegen die alte Architektur. Die mechanische P-Bewertung ist gegenüber `ca87eeba` unverändert, außer drei Fällen, für deren Notfallwiederholung (`extract_emergency`) es keine Aufzeichnung gibt. `R-leiche-tragen`, `W-zeit-schlaf` und `W-zeit-schlaf-zimmer` erfüllen jetzt ihre Erwartung. In `P1-geld-als-objekt`, `R-ankunft-gilde` und `P1-persoenliche-zahlung` bleibt eine Jagdabgabe aus oder wird abgelehnt. Das kommt von der Gebietszählung auf altem Vorzustand; mit Gebietsüberführung zahlt sie wie vorher.
+  - **Isolierter Host-Smoke:** 72/72 (`npm run smoke:st:isolated`, Modus `campaign_current`, nur Mock-Anbieter). Der Mock-Extractor antwortet über `tools/extract_adapter.mjs` (ADAPTED MOCK). Drei Prüfungen sind auf die entfernten Strukturen angepasst und gekennzeichnet: Lehrling `away`, Populationsstufen am Gebiet, `areaWindowNotFromReply`.

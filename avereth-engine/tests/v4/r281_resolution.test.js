@@ -139,8 +139,10 @@ test('PERSON_AUFLOESUNG (Kanon §2, ENT-323, Fachplan F §3.5): the resolution i
     // Arch-P3/4 (§13.5, §13.7.2): input only – the old enter by her name → its person line (assertions unchanged)
     // ADAPTED MOCK (Arch-P3/4): tools/extract_adapter.mjs writes enter.who as the line's id; a name is the line's name in the
     // line contract, derived from the original enter
+    // Arch-P3/4 (§13.5, §13.7.2): the typed return is the person line by her id ("a known one by id"); a call name with
+    // here alone is no typed return (it binds no met person elsewhere: r281_gr1 KURZNAME) → the line names npc.embla
     const old = { seq: 1, type: 'enter', who: 'Embla' };
-    r = await turn(await world([['npc.embla', 'Embla Ivers', { known: '', at: null }]]), 'The herb woman came back in.', JSON.stringify({ type: 'person', name: old.who, here: true }));
+    r = await turn(await world([['npc.embla', 'Embla Ivers', { known: '', at: null }]]), 'The herb woman came back in.', JSON.stringify({ type: 'person', id: `npc.${old.who.toLowerCase()}`, here: true }));
     assert.deepEqual([r.fresh, r.present, r.s.entities['npc.embla'].known_name], [[], ['npc.embla'], '']);
     // (3) the call name he knows stays the name he knows (never her full name from the resolution)
     r = await turn(await world([['npc.dole', 'Dole Merrow', { known: 'Dole' }]]), 'Dole walked over.', [P('Dole')]);

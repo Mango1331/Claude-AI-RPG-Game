@@ -829,7 +829,7 @@ test('patch 7 review A2: a room known only by report, with no way to it, is not 
     // ADAPTED MOCK (Arch-P3/4): the old answer's arrive at the known crypt has no line (the adapter writes nothing for a
     // known id); the reply's arrival there is the contract's place line, a known place by its id as ref, alaric_here
     await g.reply('Behind a pillar a stair goes down; at its foot, the crypt.', `${toJsonLines(JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: crypt, with: null } }, deltas: [way(crypt, { name: 'stair down', dir: 'down' })] }))}
-${JSON.stringify({ type: 'place', ref: crypt, known: 'here', alaric_here: true })}`);
+${JSON.stringify({ type: 'place', ref: crypt, name: 'Crypt', known: 'here', alaric_here: true })}`); // Arch-P3/4 (§13.7.2): the line's name is required
     let s = g.state();
     assert.equal(s.scene.at, crypt, 'by the way the reply showed');
     assert.equal(s.places[crypt].level, 2);

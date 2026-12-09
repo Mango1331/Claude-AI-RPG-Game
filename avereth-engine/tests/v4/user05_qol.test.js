@@ -22,7 +22,8 @@ test('User05 precombat labels and inventory aliases use existing canonical ident
 });
 
 import {validateActionSelection,actionBands,actionPrefix,normalizeHudBinding} from '../../src/action_input.js';
-import {parseExtraction,resolveRepeatedScene} from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import {parseExtraction} from './adapted/extract.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+import {toJsonLines} from '../../tools/extract_adapter.mjs';
 import {actionStatusView} from '../../src/action_status.js';
 import {createWorldJobs} from '../../src/v4/world_jobs.js';
 import {hash32} from '../../src/util.js';
@@ -79,18 +80,14 @@ test('User05 typed quest acceptance uses original handler, no planner, one booki
  assert.match(ctx.text,/morning's walk north of Glassmere/);
 });
 
-test('User05 I34 only reuses an identical fully supplied scene reference',()=>{
- const value=JSON.parse(fixture.extraction.answer),ids={places:Object.keys(fixture.states[33].places)},expected=fixture.extraction.expected;
- const fixed=resolveRepeatedScene(value,ids,expected);assert.deepEqual(fixed.scene,value.expected['1'].at);
+// Arch-Paket 4 (§13.7.1, removed mechanism): resolveRepeatedScene completed the old envelope's "scene" from a repeated
+// expected.at; JSON Lines carry no scene key (his place is the default arrival or a place line with alaric_here), so the
+// function and its assertions are gone with it (a denied arrival is a halt line now: arch4_lines, arch4_snapping). What
+// stays: the recorded I34 answer (ADAPTED MOCK) is read as valid.
+test('User05 I34 the recorded answer with its repeated scene reference is read as valid (adapted)',()=>{
+ const ids={places:Object.keys(fixture.states[33].places)},expected=fixture.extraction.expected;
  const parsed=parseExtraction(fixture.extraction.answer,content.deltaVocab,ids,expected,{sceneRequired:true,startScene:fixture.states[33].scene.at,state:fixture.states[33],content,reply:fixture.extraction.reply});
  assert.equal(parsed.valid,true,parsed.errors.join('; '));
- for(const mutate of [v=>v.expected['1'].arrived=false,v=>v.expected['1'].at.new.parent='elsewhere',v=>v.deltas.push({seq:4,type:'arrive',at:'loc.glassmere'}),v=>delete v.deltas[0].at.new.parent,v=>v.scene.new='some other room']){
-  const v=structuredClone(value);mutate(v);assert.equal(resolveRepeatedScene(v,ids,expected),v);
- }
- assert.equal(resolveRepeatedScene(value,ids,{'1':'go','2':'go'}),value);
- for(const deltas of [null,{},'bad',[null]]){const v={...value,deltas};assert.equal(resolveRepeatedScene(v,ids,expected),v);}
- const negative={...value,expected:{'1':{...value.expected['1'],arrived:false}},deltas:[]};
- assert.equal(resolveRepeatedScene(negative,ids,expected),negative,'denied arrival never becomes a positive world change');
 });
 
 // Arch-Paket 4 (§13.7.4): adapted expectation – a failed world takeover blocks nothing any more (removed restriction); an
@@ -117,9 +114,12 @@ test('User05 I34 original first extraction closes the real world job without a f
  const {processReplyAny,runExtraction}=await import('../../src/v4/runtime.js');
  const chat=structuredClone([...fixture.prefixes[33],...fixture.extraction.frame]);
  chat[34].extra={};processReplyAny(chat,34,content);let calls=0;
- const result=await runExtraction(chat,34,content,async()=>{calls++;return fixture.extraction.answer;});
+ // ADAPTED MOCK (Arch-P4): the recorded answer converted to JSON Lines (tools/extract_adapter.mjs)
+ const result=await runExtraction(chat,34,content,async()=>{calls++;return toJsonLines(fixture.extraction.answer);});
  assert.equal(calls,1);assert.equal(result.changed,true);assert.equal(rec(chat[34]).extraction.status,'applied');
- assert.equal(foldChat(chat).state.places[foldChat(chat).state.scene.at].name,'the low hollow');
+ // Arch-P3/4 (adapted expectation, Fachplan §13.3: Dungeon sections are the engine generator's): going deeper books the
+ // Living Dungeon's next part; the narrated "low hollow" is no place of its own there (rejected as dungeon_way)
+ const st=foldChat(chat).state;assert.equal(st.scene.at,'loc.glimmerdeep_grotto.l1_s3');assert.equal(st.places[st.scene.at].by,'dungeon');
 });
 
 test('world completion waits for native save/readback and rechecks Stop before mutation',async()=>{
@@ -135,7 +135,8 @@ test('world completion waits for native save/readback and rechecks Stop before m
    if(!saved.length){entered();await gate;}return Response.json(saved);
   }});
   const native=adapter.save(c);const observed=native.then(()=>null,e=>e.message);await inRead;
-  const world=runExtraction(chat,34,content,async()=>{calls++;return fixture.extraction.answer;},{isCurrent:()=>current,commit:async apply=>{await native;return apply();}});
+  // ADAPTED MOCK (Arch-P4): the recorded answer converted to JSON Lines (tools/extract_adapter.mjs)
+  const world=runExtraction(chat,34,content,async()=>{calls++;return toJsonLines(fixture.extraction.answer);},{isCurrent:()=>current,commit:async apply=>{await native;return apply();}});
   await new Promise(r=>setTimeout(r,5));
   const during=rec(chat[34]).extraction.status;if(stop)current=false;release();
   const error=await observed;const result=await world;

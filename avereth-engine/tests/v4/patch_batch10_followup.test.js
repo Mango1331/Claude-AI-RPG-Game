@@ -136,7 +136,10 @@ test('local habitat scope cannot be supplied from another place or for a known o
     }
 });
 test('scope does not fabricate an unconfirmed arrival or relocate a known creature', () => {
-    const f = fixture.habitats[0], habitat = f.state.quests[f.quest].hunt.at;
+    // Arch-P3/4 (§13.4.5, ADAPTED MOCK): fixture.habitats[0] → habitats[0], the recording carried over to the area model
+    // (withAreas, as the original habitat tests above): on the raw state the quarry track is a plain site, no area, so the
+    // engine gives the wolves no habitat
+    const f = habitats[0], habitat = f.state.quests[f.quest].hunt.at;
     const turn = playerTurnV4(f.state, c, f.input, { c: true, commands: [{ ...f.command, within: habitat }] });
     const answer = structuredClone(f.answer);
     answer.expected['1'].arrived = false;

@@ -394,15 +394,20 @@ test('escort readiness: only a refused journey before the claim, with no applied
     assert.equal(later.state.quests['quest.cart'].ready, true, 'a refused move after the applied arrival');
     const stranger = run(s, [{ seq: 1, type: 'arrive', at: MILL, forced_by: null, with: ['npc.driver', 'the flock-hand'] }, ready(2)]);
     assert.equal(stranger.state.quests['quest.cart'].ready, true, 'an unknown companion is no refused journey');
-    assert.deepEqual(rules(stranger), ['world_rule']);
+    // Arch-P3/4 (§13.4.2, §13.5, §13.8 arrive removed): ['world_rule'] (arrive.with: unknown person) → []: the arrive and its with
+    // are gone (the place line names no companions; who comes along follows the story, person … here), nothing is refused
+    assert.deepEqual(rules(stranger), []);
     const there = run(s, [{ seq: 1, type: 'arrive', at: MILL, forced_by: null, with: ['npc.driver'] }]).state;
     const hall = run(there, [{ seq: 1, type: 'arrive', at: { new: { name: 'wool hall', kind: 'site', parent: null } }, forced_by: null, with: null }, ready(2)], {});
-    assert.deepEqual(rules(hall), ['no_go']);
+    // Arch-P3/4 (§13.4.3, §13.8 arrive removed): ['no_go'] → []: the place line (alaric_here) without a way of his moves nobody,
+    // nothing is refused for it
+    assert.deepEqual(rules(hall), []);
     assert.equal(hall.state.quests['quest.cart'].ready, true, 'a refused step inside the town he is in');
     const first = run(s, [ready(1), { seq: 2, type: 'arrive', at: MILL, forced_by: null, with: null }], {});
     assert.equal(first.state.quests['quest.cart'].ready, true, 'the claim came before the refused journey');
     const refused = run(s, [{ seq: 1, type: 'arrive', at: MILL, forced_by: null, with: null }, ready(2)], {});
-    assert.deepEqual(rules(refused), ['no_go', 'quest_dependency'], 'the live case of 30.09. stays refused');
+    // Arch-P3/4 (§13.8 arrive removed): the no_go of the arrive is gone; the claim's P refusal stays
+    assert.deepEqual(rules(refused), ['quest_dependency'], 'the live case of 30.09. stays refused');
     assert.notEqual(refused.state.quests['quest.cart'].ready, true);
 });
 

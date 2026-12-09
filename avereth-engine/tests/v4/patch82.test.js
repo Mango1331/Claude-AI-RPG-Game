@@ -229,7 +229,9 @@ function serverLog(ids) {
         const body = { messages: req.messages, model: 'zai-org/GLM-5.3-Flash', temperature: 0.1, max_tokens: 2500, stream: false, clear_thinking: true, reasoning_effort: 'low' };
         const raw = rec(fx.messages[id]).extraction?.raw;
         parts.push(`Chat Completion request: ${JSON.stringify(body)}`);
-        parts.push(`Chat Completion response: ${JSON.stringify({ id: `r${id}`, choices: [{ message: { role: 'assistant', content: raw ? JSON.stringify(raw) : '' }, finish_reason: raw ? 'stop' : 'length' }], usage: usage(8500, 7000, raw ? 300 : 2500) })}`);
+        // ADAPTED MOCK (Arch-P4, §13.7.1): the logged answer is the recorded old-contract answer converted to JSON Lines
+        // (tools/extract_adapter.mjs), as a log of this build would carry it; the fixture itself is unchanged
+        parts.push(`Chat Completion response: ${JSON.stringify({ id: `r${id}`, choices: [{ message: { role: 'assistant', content: raw ? toJsonLines(raw) : '' }, finish_reason: raw ? 'stop' : 'length' }], usage: usage(8500, 7000, raw ? 300 : 2500) })}`);
         // A physical repair request with a missing response must remain visible as a gap.
         parts.push(`Chat Completion request: ${JSON.stringify({ ...body, messages: [...req.messages, { role: 'user', content: 'Your previous answer was empty.' }] })}`);
     }
@@ -247,7 +249,10 @@ test('8.2 bench 1: the logged requests are found, mapped to their replies (missi
         assert.equal(r.identical, true, `request of message ${r.id}`);
         assert.equal(r.judged.valid, true);
         // .203 keeps the beetles' narrated traits and normalizes the scene of rejected items.
-        const drift = {12:[],22:[1,2,3].map(n=>'entities.mon.glimmerdeep_grotto_c1_l1_e1_'+n),24:['last.rejected']};
+        // Arch-P4 (adapted expectation, historical difference as in bench 4): the recorded arrival is booked with its
+        // travel minutes now, so the gallery's fact and the beetles' meeting time (social.from) carry minute 742 where the
+        // live record has 727; no P difference
+        const drift = {12:[],22:[...[1,2,3].map(n=>'entities.mon.glimmerdeep_grotto_c1_l1_e1_'+n),'facts.f.t11.m22.d2.1','social.from'],24:['last.rejected']};
         assert.deepEqual(r.judged.diff, drift[r.id]);
     }
 });

@@ -185,7 +185,9 @@ async function afterContract(h) {
     // own kept as it is, or (S14 board) the engine's in place of one notice
     const answer = JSON.parse(BOARD), own = answer.listings.filter(introJob).map((l) => l.title);
     if (S14) checks.s14AnswerWithoutIntro = !own.length && !introJob(answer.fallback_hunt);
-    const intro = await state("return Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.hunt && q.level === 1 && q.qtype === 'minor' && (q.objectives || []).some((o) => o.verb === 'DEFEAT' && o.qty === 1)).map((q) => ({ id: q.id, title: q.title, status: q.status, levels: s.places[q.hunt.at]?.population?.levels || null }));");
+    // Arch-P3 (adapted read, Fachplan §13.4.5): populations lie at the area, not along the place chain (place.population is
+    // removed); the levels are those of the hunt's population in its area (q.hunt.area, species). The check is unchanged.
+    const intro = await state("return Object.values(s.quests).filter((q) => q.kind === 'guild_contract' && q.hunt && q.level === 1 && q.qtype === 'minor' && (q.objectives || []).some((o) => o.verb === 'DEFEAT' && o.qty === 1)).map((q) => ({ id: q.id, title: q.title, status: q.status, levels: (s.places[q.hunt.area]?.populations || []).find((p) => p.species === q.hunt.species)?.levels || null }));");
     const card = intro.length ? await page.evaluate((id) => {
         const b = [...document.querySelectorAll('#chat :is(.avereth-board,.custom-avereth-board)')].at(-1);
         return { cards: b?.querySelectorAll('article').length || 0, text: b?.querySelector(`[data-avereth-quest="${id}"]`)?.closest('article')?.textContent.replace(/\s+/g, ' ').trim() || null };

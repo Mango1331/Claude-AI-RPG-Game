@@ -17,6 +17,7 @@ import { campaign, inject, say } from './patch8_lib.js';
 // Package C (.132): original answers predate the population contract; the documented conversion (tools/replay/contract_c.mjs)
 import { contractValue } from '../../tools/replay/contract_c.mjs';
 import { toJsonLines } from '../../tools/extract_adapter.mjs';
+import { asParsed } from './adapted/answer.js'; // Arch-P3/4 (§13.7.1): an answer the parser already read passes unchanged
 import { withAreas } from '../helpers/area_model.js';
 import { populationOf } from '../../src/v4/population.js';
 
@@ -109,7 +110,8 @@ test('Run21 T90: the active visited hunt site is a valid shared Planner/Extracto
     const p = parseExtraction(JSON.stringify(foundAt(f.t90.answer263)), content.deltaVocab, { places: extractor.places, quests: extractor.quests, objects: extractor.objects }, s.last.outcome.expected_keys, { startScene: s.scene.at, sceneRequired: true });
     assert.equal(p.valid, true, p.errors.join('; '));
     assert.equal(p.complete, true);
-    const r = applyWorld(s, content, contractValue(p.value, s, content), { msg: 180, prose: f.t90.prose });
+    // Arch-P3/4 (§13.7.1): input only – the lines the parser read above are not converted a second time (asParsed)
+    const r = applyWorld(s, content, asParsed(contractValue(p.value, s, content)), { msg: 180, prose: f.t90.prose, invalid: p.rejected });
     assert.equal(r.state.scene.at, site);
     assert.equal(r.events.filter(e => e.t === 'scene.moved').length, 1);
     assert.equal(r.events.some(e => e.t === 'quest.ready' || e.t === 'coin.changed' || e.t === 'xp.changed'), false);

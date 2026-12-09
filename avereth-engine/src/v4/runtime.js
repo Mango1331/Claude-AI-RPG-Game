@@ -1374,7 +1374,9 @@ export async function runExtraction(chat, id, content, llm, { hud = 'closed', co
         if (!response.ok && response.error !== 'no answer') return { error: response.error, retryable: !!response.retryable, kind: 'transport' };
         // Arch-P4 (§13.7.1): an empty answer is a clean report of nothing when no step asks an answer line and it was not
         // cut off at the token limit; otherwise it has no usable line (the emergency retry's case)
-        if (!response.content?.trim() && (req.negotiation || Object.keys(req.expectedKeys || {}).length || response.call?.finish === 'length'))
+        // Arch-P3/4 fix (§13.7.1, §13.7.4): a desk step's answer line is optional (extract.js answers a missing one handled_by
+        // null, never a reason for a repair): an empty answer while only desk steps are asked is no case for the emergency retry
+        if (!response.content?.trim() && (req.negotiation || Object.values(req.expectedKeys || {}).some((t) => t !== 'desk') || response.call?.finish === 'length'))
             return { error: 'no JSON text in extractor response', retryable: true, kind: 'empty' };
         const p = req.negotiation ? parseNegotiation(req.state,content,response.content,chat[id].mes)
             : parseExtraction(response.content, req.vocab, req.ids, req.expectedKeys,

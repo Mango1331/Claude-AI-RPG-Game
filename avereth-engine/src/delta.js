@@ -1036,14 +1036,27 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         accepted.push(`${id} is ${full}`);
     }
     // a name the story says now ("Sergeant Hobb says it back flat"): the player's views use it from here on
-    for (const e of Object.values(state.entities)) {
-        if (e.known_name === undefined || e.known_name === null || !e.name) continue;
-        const part = namePart(e.name, e.known_name);
-        if (part === e.known_name) continue;
-        events.push({ t: 'entity.updated', d: { id: e.id, set: { known_name: part } } });
-        accepted.push(`${e.id}: the story names ${part ?? e.name}`);
+    for (const e of heardNameEvents(state, told)) {
+        events.push(e);
+        accepted.push(`${e.d.id}: the story names ${e.d.set.known_name ?? state.entities[e.d.id].name}`);
     }
     return { events, accepted, rejected, corrections, unidentified, unplaced };
+}
+
+/**
+ * The part of each name Alaric knows that this text (a reply and his message) now says: one entity.updated per person whose
+ * known part grows (known_name: '' none yet, the part said so far, null all of it; heardNamePart). Arch-P4 fix (Kanon §2
+ * Namenswissen): the end of reportToEvents and, once per reply whatever lines it holds, src/v4/world.js applyWorld.
+ */
+export function heardNameEvents(state, told) {
+    const out = [];
+    for (const e of Object.values(state.entities)) {
+        if (e.known_name === undefined || e.known_name === null || !e.name) continue;
+        const part = heardNamePart(e.name, e.known_name, told);
+        if (part === e.known_name) continue;
+        out.push({ t: 'entity.updated', d: { id: e.id, set: { known_name: part } } });
+    }
+    return out;
 }
 
 function bandOf(b) {

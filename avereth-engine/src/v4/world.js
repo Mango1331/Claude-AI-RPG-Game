@@ -29,7 +29,7 @@ import { clone, normText, slug, hash32, formatClock } from '../util.js';
 import { goldFromWords, goldMentions, numbersIn } from '../economy.js';
 import { trainingOfferWhy } from './growth.js';
 import { deriveCharacter } from '../derived.js';
-import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart } from '../delta.js';
+import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, heardNameEvents } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
@@ -44,14 +44,14 @@ import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies,
 } from './domain.js';
-import { takeOver } from './population.js';
+import { takeOver, isArea } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
-import { reportPlace, boardPlaceEvents } from './known.js';
+import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
@@ -491,15 +491,27 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `"${q.title}" is NOT READY for turn-in yet: ${why}. Do not tell it as done or ready; the contract and its goal stay as they are.`;
         if (!corrections.includes(correction)) corrections.push(correction);
     };
+    // Arch-P3/4 fix (§13.4.3, §13.2.1 (1)): a place line alaric_here whose move the engine did not book (no way or search of
+    // his goes there, a PULSE halt, a fight) is no accepted step a quest claim can cite (depends_on); the arrivals of this
+    // reply in line order, booked (ok) or not (away: into another settlement or area), for an escort's or delivery's readiness
+    const notMoved = new Set();
+    const travel = [];
     const acceptStep = d => {
-        if (!pendingSteps.has(d) && !rejected.some(x => x.seq === d.seq && x.type === d.type)) acceptedSteps.add(String(d.seq));
+        if (!pendingSteps.has(d) && !notMoved.has(d) && !rejected.some(x => x.seq === d.seq && x.type === d.type)) acceptedSteps.add(String(d.seq));
     };
     let leg = null; // .281 (GPT-280-01): the one leg of this reply, derived once below (before the reply's steps)
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, GPT-D-01): where in this reply's events a halt was booked (the stop of a
     // halted leg); the latch of the contracts' objectives reads this reply's events in order up to it (objectives.js),
     // run before every step that depends on it (the turn-in on arriving at a hall, the deferred turn-in, the slip marks)
     let haltIndex = null;
-    const haltedNow = () => haltIndex !== null || events.some(isHalt);
+    // Arch-P3/4 fix (§13.4.1, §13.4.3): a halt that left him where he was (a way in his settlement, area or Dungeon) has no
+    // point on the way of its own
+    let haltStays = false;
+    // Arch-P3/4 fix (§13.4.3, §13.7.3): one he set out on from the open streets of his town or the land of his area (not
+    // from inside a place of it, not in a Dungeon) stopped him out there: a place of it the reply puts him in is where he
+    // stopped (.181 P2-2); from inside a place, a place line he "enters" there is known, not his position (Arch-P4 snapping)
+    let haltOpen = false;
+    const haltedNow = () => (haltIndex !== null && !haltOpen) || events.some(isHalt);
     const latch = () => {
         const prev = step;
         step = { kind: 'engine' };
@@ -595,13 +607,32 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const activities = actions.filter(r => r.type === 'activity');
     // Arch-P3 (§13.4.4): a turn with a way of his – the engine's flat travel time per arrival stands for the told way
     const journeyTime = explicitTravel && !s.encounter && (auth.gos || []).length > 0;
-    function bookRoadTime(minutes, travellers) {
-        if (!minutes) return;
+    // Arch-P3/4 fix (§13.4.4): the time the reply tells of the way itself (a span during travel; an untagged span of a turn
+    // with no activity and nothing booked before the reply), as before Arch-P3 (roadSpan); the halt's share of the way
+    const roadSpan = (d) => d.during === 'travel' || (d.during == null && !activities.length && !booked);
+    const toldRoad = fw.accept.filter((d) => d?.type === 'time' && Number.isInteger(d.minutes) && d.minutes > 0 && roadSpan(d)).reduce((n, d) => n + d.minutes, 0);
+    // Arch-P3/4 fix (§13.4.4): whether the engine timed a way of this turn (a coupled way at command time, an arrival or a
+    // halt here): its time replaces the told way time; and the told way time booked before any such timing (a way on the
+    // land to a place not known yet, a search nearby), which a later timing of the same way counts first (no double booking)
+    let roadMeasured = (auth.gos || []).some((g) => g.booked);
+    let toldWay = 0;
+    // Arch-P3/4 fix (§13.4.4; pre-P3 alreadyMeasured): whether a told way span of this reply already went against that
+    // timing – only then is a further anonymous span no way time (the first is, credited first and capped)
+    let wayTold = false;
+    function roadEvents(minutes, travellers) {
         const owner = step;
         step = {kind:'engine'};
         for (const e of travelTimeEvents(s, content, minutes, travellers)) emit(e);
         step = owner;
         timeUsed += minutes;
+    }
+    function bookRoadTime(minutes, travellers) {
+        roadMeasured = true;
+        const credit = Math.min(toldWay, minutes || 0);
+        toldWay -= credit;
+        minutes = (minutes || 0) - credit;
+        if (!minutes) return;
+        roadEvents(minutes, travellers);
         // the reply's own time for the same way is credited against it first (case 'time')
         bookedLeft += minutes;
     }
@@ -910,6 +941,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 return [];
             }
             hit = slotForNew(s, content, d, s.scene.at, prose);
+            // Arch-P3/4 fix (§13.7.3, §13.8 witnessedOccupants): the individuals of a met encounter of this level that his
+            // arrival already brought back here (living.js witnessedOccupants) are what the story shows by their kind, the
+            // same individuals with their HP (slotForNew reads only those not here yet); never new ones beside them
+            const root = !hit && dungeon && d.present !== false && d.more !== true && d.threat !== false && livingOf(s, dungeon) ? dungeon : null;
+            if (root) {
+                const floor = floorAt(s, s.scene.at);
+                const open = (s.dungeons[root].run.floors[floor]?.slots || [])
+                    .filter((sl) => slotMet(sl) && !resolved(s, sl) && (sl.anchor === d.anchor || (!!d.species && normText(sl.species) === normText(d.species))))
+                    .map((sl) => ({ sl, ids: sl.entities.filter((id) => s.scene.present.includes(id) && statusOf(s, id) !== 'dead' && !s.entities[id]?.expired) }))
+                    .filter((o) => o.ids.length);
+                const named = open.filter((o) => normText(d.ref) === normText(o.sl.ref) || (o.sl.name && normText(d.ref) === normText(o.sl.name)));
+                const one = named.length === 1 ? named[0] : open.length === 1 ? open[0] : null;
+                if (one) hit = { root, floor, slot: one.sl, existing: true, ids: one.ids };
+            }
         }
         if (hit?.existing) {
             // .281 (ENT-346): by its roster at this place (hit.ids), else the whole encounter's
@@ -1215,17 +1260,37 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the land); a way that stays in his settlement or Dungeon stops where he is. Who goes with him: the way's own charge and the
      * report's "with" of it, whoever joins him in this reply by the party's own rules, its followers unless he goes alone.
      */
-    const bookOnTheWay = (g, said = []) => {
+    const bookOnTheWay = (g, said = [], { halt = true, minutes = 0 } = {}) => {
         if (s.encounter) return false;
         const start = s.scene.at;
         const road = realmOf(s, start);
-        const local = typeof g.to === 'string' && !!s.places[g.to] && ((!!settlementOf(s, start) && sameSettlement(s, g.to, start))
-            || (!!dungeonOf(s, start) && dungeonOf(s, start) === dungeonOf(s, g.to)));
-        if (haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
+        // Arch-P3/4 fix (§13.4.1, §13.4.3): a way that stays in his settlement, his area or the Dungeon he is at (a known place
+        // of it, a place not known yet nearby, a part of that Dungeon from its gate) and, but for PULSE's stop out on the road,
+        // any way out of a Dungeon he is inside stops where he is: never on the realm road, never past rooms (and their traps)
+        // he did not reach. A find from his settlement whose way the reply tells beyond the turn's ordinary frame went out on
+        // the land (Patch 5: "follow the northern road until I find a village"); so did one from a place out on the land of no
+        // area that was no search within where he stood (E198: from the smith's yard toward the Warrens). A find is nearby
+        // where its authorization found it so (go.nearby); a way without that verdict (an older ruleset or record) is, unless
+        // it names a place he knows outside his town (fix150: "the Mossback Warrens" from the inn is a journey)
+        const dun = dungeonOf(s, start);
+        const outOfTown = !!settlementOf(s, start) && !dun && minutes > content.rules.time.default_cap_min;
+        const sought = typeof g.to === 'string' ? null : knownByName(s, String(g.newName || g.name || '').replace(/^(?:the|a|an)\s+/i, ''), s.places[start]?.realm || s.scene.location);
+        const nearby = g.nearby ?? (findsNearby(g) && !(sought && settlementOf(s, sought.id) !== settlementOf(s, start)));
+        const nearLocal = !!nearby && (!!g.within || (!!settlementOf(s, start) && !outOfTown) || lineage(s, start).some((id) => isArea(s, id)));
+        const local = (typeof g.to === 'string' && !!s.places[g.to] && ((!!settlementOf(s, start) && sameSettlement(s, g.to, start))
+            || (!!dun && dun === dungeonOf(s, g.to))))
+            || nearLocal || (!!dun && ((start !== dun && g.halt !== 'road') || g.section?.root === dun || g.enter?.dungeon === dun));
+        // Arch-P3/4 fix (§13.4.1): only a halt (PULSE's, the report's) stops the latch; a way on to a place not known yet out
+        // on the land is no halt (the report's place line may still put him there)
+        if (halt && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
+        if (halt && local) haltStays = true;
+        if (halt && local && !dun && (s.places[start]?.kind === 'settlement' || isArea(s, start))) haltOpen = true;
         if (local || !road || s.places[road]?.kind !== 'realm' || (auth.gos || []).some((x) => x.to === road)) return false;
         const previousStep = step;
         step = { kind: 'engine' };
-        if (road !== start) {
+        // Arch-P3/4 fix (§13.4.1; Patch 5): a further leg on the road he is already on moves on as well where the reply tells
+        // time on it (an hour or more): whoever does not go with him (the last leg's creatures, the dead) stays behind
+        if (road !== start || minutes >= content.rules.time.engine_clock.go_min_elsewhere) {
             // .286 (OPT A4): who joins or follows him in this reply by the engine's own party rules walks the road with him
             const joiners = (answer?.deltas || []).filter((x) => x?.type === 'party' && ['accept', 'follow'].includes(x.act) && typeof x.who === 'string')
                 .filter((x) => { const id = idOf(x.who); return id && !said.includes(id) && s.entities[id]?.kind === 'npc' && state.scene.present.includes(id) && s.scene.present.includes(id)
@@ -1261,13 +1326,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const openFind = () => (auth.gos || []).some((g) => !g.booked && typeof g.to !== 'string' && !g.section);
     const inArea = (id) => lineage(s, id).includes(s.scene.at) || (!!areaOf(id) && areaOf(id) === areaOf(s.scene.at))
         || (!!s.places[id]?.parent && s.places[id].parent === s.places[s.scene.at]?.parent && !['realm', 'region'].includes(s.places[s.places[id].parent]?.kind));
-    const hereByReport = () => openFind() || !!auth.roam || (auth.gos || []).some((g) => typeof g.to === 'string' && s.places[g.to] && inArea(g.to));
+    // Arch-P3/4 fix (§13.4.3): a movement or search of his own this turn (a go he made in this settlement or area, a search: its
+    // FINDS or SEARCHES step) lets a place of this settlement or area be where the report puts him – not when his stated
+    // frame is to stay (directions only)
+    // Arch-P3/4 fix (§13.4.3 "innerhalb eines Ortes: nichts gebucht"): a MOVES within the place he is at (to a standpoint, up
+    // to a door) is no way of his – it lets no place line move him (B03/C05: the well behind the hall)
+    const ownMove = () => auth.continuation !== 'stay' && actions.some((r) => (r.type === 'go' && r.reason !== 'within the place')
+        || (r.type === 'activity' && (r.kind === 'search' || (outcome.actions || []).some((x) => typeof x === 'string' && (x.startsWith(`${r.seq}. FINDS`) || x.startsWith(`${r.seq}. SEARCHES`))))));
+    const hereByReport = () => openFind() || !!auth.roam || ownMove() || (auth.gos || []).some((g) => typeof g.to === 'string' && s.places[g.to] && inArea(g.to));
+    // Arch-P3/4 fix (§13.4.3): the open find of this message a place line alaric_here ends – the first one not reached yet
+    // and not halted (its go answer's with and met are read at that arrival)
+    const placeRoute = () => (auth.gos || []).find((g) => !g.booked && typeof g.to !== 'string' && !g.section && g.halt !== 'road'
+        && reportHalt?.g !== g && !reachedGoals.has(String(g.seq))) || null;
+    // Arch-P3/4 fix (§13.4.3, §13.7.3): whether the reply reports where a find of his ends (a place line alaric_here)
+    const findReported = (answer.deltas || []).some((x) => x?.type === 'place.reported' && x.alaric_here === true);
     /** The default arrival of way `g` (the place it goes to: its stop, its Living Dungeon section, its gate); false where none. */
     const arriveOnWay = (g, i) => {
         let to = g.stop || (typeof g.to === 'string' ? g.to : null);
         if (g.section) to = sectionPlace(g.section) || to;
         if (!to || !s.places[to]) return false;
-        if (to === s.scene.at) { reachedGoals.set(String(g.seq), to); return true; }
+        // Arch-P3/4 fix (§13.4.1): a stop short of the way's place (the trap that caught him) is no goal reached and ends the
+        // walk: the turn's end names the place he did not reach, and the people of that place are not met at the stop
+        const short = !!g.stop && g.stop !== g.to;
+        if (to === s.scene.at) { if (!short) reachedGoals.set(String(g.seq), to); return !short; }
         // a Living Dungeon's gate that turns him back (its fee, who may enter, how many are inside): he reached the gate
         const root = trueDungeonOf(s, to);
         const shut = root && to !== root && trueDungeonOf(s, s.scene.at) !== root ? gateRefusal(to) : null;
@@ -1286,13 +1367,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const party = companions(said, { seq: g.seq, type: 'expected' }, [g, ...(auth.gos || []).slice(i + 1).filter((x) => x.along)], to);
         arriveThrough(to, party);
         if (s.scene.at === from) return false;
-        reachedGoals.set(String(g.seq), s.scene.at);
+        if (!short) travel.push({ seq: 0, ok: true }); // Arch-P3/4 fix (§13.4.1): an arrival applied before the reply's lines
+        if (!short) reachedGoals.set(String(g.seq), s.scene.at);
         for (const id of metAtArrival) admitPresence(id, { seq: g.seq, type: 'expected' });
         // NPC E2-A (R1): the known people the report shows at this way's place are there with him
-        for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+        if (!short) for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
         // §13.4.4: the flat travel time of this arrival (the report's own time for the way is credited against it)
         if (auth.c) bookRoadTime(arrivalFloor(s, content, from, s.scene.at), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
-        return true;
+        return !short;
+    };
+    let openFindGoal = null; // Arch-P3/4 fix (§13.4.1): the way on to a place not known yet that left him on the road
+    // Arch-P3/4 fix (§13.4.4): the reply's time for the part of a way he did not finish – the halt's own minutes, else the told
+    // way time not yet covered by the engine's travel of this turn – at most a leg's cap; null where it tells none
+    const wayShare = (h) => {
+        const told = Number.isInteger(h?.minutes) && h.minutes > 0 ? h.minutes : toldRoad > bookedLeft ? toldRoad - bookedLeft : null;
+        return told === null ? null : Math.min(told, content.rules.time.travel_cap_min);
     };
     // a way already behind him: the last open way of the outcome ends where he stands and is no way back (the GO handler
     // refuses a way to where he is) – its ways were booked when this outcome was first applied; nothing arrives twice
@@ -1303,20 +1392,47 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const behindHim = !!lastOpen && typeof lastOpen.to === 'string' && (lastOpen.to === s.scene.at || (movedOn && !!s.places[lastOpen.to] && lineage(s, s.scene.at).includes(lastOpen.to)))
         && !lastOpen.back && !lastOpen.stop && !lastOpen.section;
     if (behindHim) for (const g of auth.gos || []) reachedGoals.set(String(g.seq), g.to ?? s.scene.at);
+    // Arch-P3/4 fix (§13.4.2): the last way of the message after a step of it that waits for this reply where he stands (a
+    // purchase or sale here, before the way by its seq) sets out once that step is settled: its default arrival follows it
+    let waitingWay = null;
+    const waitsHere = (g) => explicitTravel && (s.decisions || []).some((x) => ['purchase', 'sale'].includes(x.kind) && x.turn === s.turn
+        && x.at === s.scene.at && Number.isInteger(x.seq) && x.seq < g.seq);
+    const setOut = () => {
+        const w = waitingWay;
+        waitingWay = null;
+        if (s.encounter) return; // a fight the reply began there keeps him (no default arrival in a fight)
+        const was = step;
+        step = { kind: 'engine' };
+        try { arriveOnWay(w.g, w.i); } finally { step = was; }
+        if (stealthGos.length) { stealthGo = arrivalManner(); stealthAt = stealthGo ? s.scene.at : null; }
+    };
     if (!s.encounter && !behindHim) for (const [i, g] of (auth.gos || []).entries()) {
-        if (g.booked) { reachedGoals.set(String(g.seq), g.to); continue; }
+        if (g.booked) {
+            reachedGoals.set(String(g.seq), g.to);
+            // Arch-P3/4 fix (§13.4.2, §13.5): a coupled way booked at its command still has its report's met: the known people
+            // the reply shows at its place are there with him (as at a default arrival)
+            if (typeof g.to === 'string' && s.scene.at === g.to)
+                for (const m of expected[String(g.seq)]?.met || []) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+            continue;
+        }
         if (g.halt === 'road') {
             // .278 B1 (1A): the PULSE halt of this leg, decided at authorization: his stop on the road (no arrival beyond it)
-            const at = bookOnTheWay(g, leg.with) ? s.scene.at : null;
+            const share = wayShare(halts.find((h) => haltWay(h) === g) || null);
+            // Arch-P3/4 fix (§13.4.4): the way up to PULSE's stop is travel time, booked once as at the report's halt, for him
+            // and the followers who set out with him (as before Arch-P3)
+            const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
+            const at = bookOnTheWay(g, leg.with, { minutes: share ?? 0 }) ? s.scene.at : null;
             leg.booked.stop = at;
+            const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : content.rules.time.engine_clock.go_min_elsewhere;
+            if (auth.c) bookRoadTime(share ?? Math.floor(floor / 2), [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
             break;
         }
         if (reportHalt?.g === g) {
             // §13.4.1 (b): the report's halt: on the way to it, only the part of the way up to the stop is booked (case 'time')
-            const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []);
+            const told = wayShare(reportHalt.h);
+            const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { minutes: told ?? 0 });
             if (out) goOnGoal(g);
             const t = content.rules.time;
-            const told = Number.isInteger(reportHalt.h.minutes) && reportHalt.h.minutes > 0 ? Math.min(reportHalt.h.minutes, t.travel_cap_min) : null;
             const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : t.engine_clock.go_min_elsewhere;
             if (auth.c) bookRoadTime(told ?? Math.floor(floor / 2), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
             moves.halt = (moves.halt || 0) + 1;
@@ -1325,10 +1441,31 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (typeof g.to !== 'string' && !g.section) {
             // a place not known yet: inside his settlement or area the way resolves (the report's place.reported alaric_here
             // puts him there); outside it he is on his way to find it (the journey of a quest, a goal with no place yet)
-            if (findsNearby(g)) continue;
-            if (bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [])) goOnGoal(g);
+            if (findsNearby(g)) {
+                // Arch-P3/4 fix (§13.4.3, §13.7.3): a reply that reports no place of it (no place line alaric_here) leaves
+                // him where he stands, which is as far as the world knows the find's place: the people its go answer has
+                // him meet are here (a person with another place snaps to the current one)
+                if (!findReported && (expected[String(g.seq)]?.met || []).length) {
+                    reachedGoals.set(String(g.seq), s.scene.at);
+                    snap({ seq: g.seq, type: 'expected' }, 'place', 'no place of the find was reported: who he met there is where he is');
+                    for (const m of expected[String(g.seq)].met) admitPresence(m.who, { seq: g.seq, type: 'expected', met: m });
+                }
+                continue;
+            }
+            // Arch-P3/4 fix (§13.4.1, §13.4.4): on his way to find it is no halt; the time the reply tells of that way is his time
+            // on the road (a place line that ends the find counts it toward that arrival's time: bookRoadTime). The goal of
+            // finding it is his only where the reply does not end the find (after the reply's lines, below)
+            const share = wayShare(null);
+            const out = bookOnTheWay(g, Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : [], { halt: false, minutes: share ?? 0 });
+            if (out) openFindGoal = g;
+            if (out && share && auth.c) {
+                roadEvents(share, ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
+                bookedLeft += share;
+                toldWay += share;
+            }
             break;
         }
+        if (i === auth.gos.length - 1 && waitsHere(g)) { waitingWay = { g, i }; break; } // Arch-P3/4 fix (§13.4.2): waits
         if (!arriveOnWay(g, i)) break;
     }
     // the way of his with a stealthy manner whose place he reached (the arrival's opposed Stealth check, turn end)
@@ -1406,7 +1543,27 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     break;
                 }
                 const incidental = content.rules.time.engine_clock.go_min_same_settlement;
-                if (explicitTravel && want > 0 && !s.encounter && !journeyTime && !timedAction && !ordinaryAction &&
+                // Arch-P3/4 fix (§13.4.4; pre-P3 onRoad/localWay): in a travel turn the engine's time of a way replaces the told
+                // way time: a span told as the way's (during travel) adds nothing beyond it; the reply's first anonymous span is
+                // credited against it and only its rest added, as narration, within the cap (wayPath); a further span after it
+                // needs an activity or event of its own like any time. The told way time is travel only where the engine timed no
+                // way of this turn (onRoad), and for a search nearby, up to the turn's ordinary frame (localWay); a later arrival
+                // of that way counts it first (bookRoadTime)
+                const nearbyWay = journeyTime && (auth.gos || []).some((g) => !g.booked && (g.nearby || findsNearby(g)));
+                // (minutes booked at command time for a way of his alone – a coupled way, no activity – are that way's time)
+                const waySpan = roadSpan(d) || (d.during == null && !activities.length && (auth.gos || []).some((g) => g.booked));
+                const wayPath = journeyTime && waySpan && (!roadMeasured || (!wayTold && d.during == null)) && !nearbyWay;
+                const onRoad = wayPath && !roadMeasured;
+                if (waySpan && !separateSpan && covered > 0) wayTold = true;
+                const localWay = nearbyWay && !booked && want <= content.rules.time.default_cap_min;
+                // the told way time of a travel turn whose cap the way's time already used up: beyond what the turn allows
+                if (want > 0 && journeyTime && roadSpan(d) && cap - timeUsed <= 0) {
+                    reject(d, 'time_cap', `${d.minutes} min exceed what this turn allows (${cap} min); 0 applied`);
+                    break;
+                }
+                // a span told as the way's own (during travel) where the engine timed the way: replaced by it, nothing refused
+                if (want > 0 && journeyTime && d.during === 'travel' && roadMeasured && !nearbyWay) break;
+                if (explicitTravel && want > 0 && !s.encounter && !wayPath && !timedAction && !ordinaryAction && !localWay &&
                     (d.during === 'travel' || (want > incidental && !(want <= cap && eventTime)))) {
                     reject(d, 'time_authority', 'No chosen activity or established event accounts for this elapsed time.');
                     break;
@@ -1414,9 +1571,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const room = Math.max(0, cap - timeUsed);
                 const m = Math.min(want, room);
                 if (m < want) reject(d, 'time_cap', `${d.minutes} min exceed what this turn allows (${cap} min${auth.go ? '' : ' without travel or an activity'}); ${m} applied`);
-                if (m > 0) {
+                if (m > 0 && onRoad) {
+                    roadEvents(m, ['pc', ...following(s).filter((x) => s.scene.present.includes(x.who)).map((x) => x.who)]);
+                    toldWay += m;
+                } else if (m > 0) {
                     emit({ t:'time.advanced', d:{ minutes:m, why:eventTime ? 'event' : 'narration' } });
                     timeUsed += m;
+                    if (localWay && !eventTime) toldWay += m;
                 }
                 break;
             }
@@ -1474,7 +1635,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const id = d.who;
                 const e = s.entities[id];
                 const name = String(d.name || '').trim().slice(0, 60);
-                if (!e || e.kind !== 'npc' || !name || e.name) break;
+                if (!e || e.kind !== 'npc' || !name || (e.name && !expandsName(e.name, name))) break;
                 // .281 Gegenreview 1 (ENT-323, Kanon §2 Namenswissen): the name Alaric knows of her grows by the source model
                 // alone (the words of it he knew or this reply and his message say: delta.js heardNamePart)
                 const knownName = heardNamePart(name, (e.known_name == null ? e.name : e.known_name) || '', `${prose}\n${s.last?.input || ''}`);
@@ -1526,8 +1687,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     refs.set(normText(d.ref), own);
                     namedHere.add(own);
                     if (d.present !== false && statusOf(s, own) !== 'dead' && !s.scene.present.includes(own)) {
-                        if (trueDungeonOf(s, s.scene.at)) snap(d, 'presence', `${own} stays where the Dungeon has it`);
-                        else emit({ t: 'scene.entered', d: { id: own, band: 'MEDIUM' } });
+                        // Arch-P3/4 fix (§13.5, §13.8 Dungeon kept): the line by its id is its entrance (the old enter: a pursuit
+                        // into the next room too); only an individual of a Dungeon level renewed since (expired) stays out
+                        if (s.entities[own].expired) snap(d, 'presence', `${own} stays where the Dungeon has it`);
+                        else {
+                            emit({ t: 'scene.entered', d: { id: own, band: 'MEDIUM' } });
+                            // Arch-P3/4 fix (§13.4.5): one reported without its area (a remote sighting) and not yet met is taken
+                            // over into the area it is met in (its local profile follows from there when encountered)
+                            const e = s.entities[own];
+                            const area = !e.habitat && !e.profile ? takeOver(s, s.scene.at, { species: e.species || '' }).habitat : null;
+                            if (area) emit({ t: 'entity.updated', d: { id: own, set: { habitat: area } } });
+                        }
                     }
                     break;
                 }
@@ -1711,7 +1881,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const anchorP = explicitTravel && s.entities[subject]?.kind === 'npc' && typeof object === 'string'
                     ? (ANCHOR_PREDICATES.has(named) ? named : !fighting ? anchorPredicate(d.p) : null) : null;
                 if (anchorP) {
-                    const no = anchorRefusal(s, subject, anchorP, object, anchored);
+                    // Arch-P3/4 fix (§13.4.1, §13.8): one with him when the reply began whom its way left behind was with him
+                    // during the message (the default arrival is booked before the lines): read on the reply's start
+                    const behind = s.scene.at !== state.scene.at && !s.scene.present.includes(subject) && state.scene.present.includes(subject);
+                    const no = anchorRefusal(behind ? state : s, subject, anchorP, object, anchored);
                     if (no) { reject(d, no.rule, no.why); break; }
                     anchored.add(`${subject}|${anchorP}`);
                 }
@@ -1934,28 +2107,66 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .190 (B5): the parts of a Living Dungeon are the engine's sections; a part told of is no place
                 const told = livingPartTold(d.place);
                 if (told) { reject(d, 'dungeon_way', told); break; }
+                // Arch-P3/4 fix (§13.4.3, c.6.6 onward): a new place in the scene (known here) whose stated parent is the settlement
+                // this reply took him out of lies where he is now
+                const ref = d.how === 'seen' ? onward(d.place) : d.place;
                 // Arch-Paket 3 (§13.4.3): a new place the reply shows him go into is where he is – after a way or a search of his
                 // in this settlement or area, or a way of his to a place he did not know yet; otherwise it is only recorded
                 // Arch-P4 (§13.7.3): a place beyond the PULSE halt of this reply snaps to the halt point (he stays there; the
                 // place is known by report, below)
                 if (d.alaric_here === true && haltedNow()) snap(d, 'halt', 'he stopped on the way (PULSE halt): the place is known, he is at the halt point');
-                else if (d.alaric_here === true && d.place && typeof d.place === 'object' && !s.encounter && hereByReport()) {
-                    const r = resolvePlace(s, d.place, emit, 0, { c: cPath });
+                // Arch-P3/4 fix (§13.4.3, §13.7.2): a known place by its id (the contract's ref) as well as a new one
+                else if (d.alaric_here === true && ref && (typeof ref === 'object' || !!s.places[ref]) && !s.encounter && hereByReport()) {
+                    // Arch-P3/4 fix (§13.3.1, §13.4.3, §13.4.5): a new place a find scoped within an area (go within) ends at lies
+                    // in that area – one the line hangs outside it (a den in the realm beside the hunting area) snaps into it (no
+                    // new area of its own: the hunt's area stays his habitat)
+                    const within = placeRoute();
+                    const scope = within?.within || null;
+                    const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
+                    const outside = !!scope && !!s.places[scope] && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !lineage(s, n.parent).includes(scope);
+                    if (outside) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, scope)}, where his way went, not in ${placeName(s, n.parent)}`);
+                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : ref, emit, 0, { c: cPath });
                     if (r.error) { snap(d, 'place', r.error); break; }
+                    if (r.id === s.scene.at && placeRoute()) {
+                        // Arch-P3/4 fix (§13.4.3, §13.3.3): the place it names is where he stands (a room of a place is the place
+                        // that holds it): the find ends here, and the people its go answer has him meet are here
+                        const found = placeRoute();
+                        reachedGoals.set(String(found.seq), s.scene.at);
+                        for (const m of expected[String(found.seq)]?.met || []) admitPresence(m.who, { seq: found.seq, type: 'expected', met: m });
+                        break;
+                    }
                     if (r.id !== s.scene.at && s.places[r.id] && (openFind() || inArea(r.id))) {
                         // a Dungeon's own rules stand: its gate (fee, who may enter, how many are inside) and a way it bars.
                         // Arch-P4 (§13.7.3): a Dungeon interior he has no access to snaps to its gate
                         const root = trueDungeonOf(s, r.id);
                         const shut = root && r.id !== root && (trueDungeonOf(s, s.scene.at) !== root || s.scene.at === root) ? gateRefusal(r.id) : null;
-                        const to = shut ? root : r.id;
+                        // Arch-P3/4 fix (§13.7.3, §13.8): a part of a Dungeon not yet Living, named from outside it, is reached at
+                        // its gate (no way of the story leads in past it; the gate itself is no way inside to refuse)
+                        const unopened = !shut && root && r.id !== root && trueDungeonOf(s, s.scene.at) !== root && !livingOf(s, root);
+                        const to = shut || unopened ? root : r.id;
                         if (shut) snap(d, 'gate', shut);
-                        if (to === s.scene.at || wayRefused(to, d)) break;
+                        else if (unopened) snap(d, 'gate', `${placeName(s, r.id)} lies in ${s.places[root].name}: he comes to its gate`);
+                        if (to === s.scene.at || (!unopened && wayRefused(to, d))) break;
                         const previousStep = step;
                         step = { kind: 'engine' };
                         const from = s.scene.at;
                         const route = (auth.gos || []).filter((g) => !g.booked && typeof g.to !== 'string' && g.followers).at(-1) || null;
-                        const party = route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who);
+                        // Arch-P3/4 fix (§13.4.3, §13.7.2): the way of this message the place line ends (its first open find not
+                        // reached yet): its go answer's with comes along (companions), its met is there, the way is reached
+                        const found = placeRoute();
+                        const said = found && Array.isArray(expected[String(found.seq)]?.with) ? expected[String(found.seq)].with : null;
+                        metAtArrival.clear();
+                        // Arch-P3/4 fix (§13.4.3, Patch 5 escort): the charge of the journey under way comes along also when its go
+                        // answer names no one (companions takes the along go's with)
+                        const joined = found ? companions(said || [], { seq: found.seq, type: 'expected' }, [found, ...(auth.gos || []).filter((x) => x.seq > found.seq && x.along)], to) : [];
+                        const party = [...new Set([...joined, ...(route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who))])];
                         bookArrival(to, party, true, route);
+                        if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });
+                        if (found && s.scene.at === to) {
+                            reachedGoals.set(String(found.seq), to);
+                            for (const id of metAtArrival) admitPresence(id, { seq: found.seq, type: 'expected' });
+                            for (const m of expected[String(found.seq)]?.met || []) admitPresence(m.who, { seq: found.seq, type: 'expected', met: m });
+                        }
                         // what he set off to find is found
                         const name = normText(s.places[r.id].name || '');
                         for (const i of Object.values(s.intents || {}).filter((x) => ['active', 'paused'].includes(x.status) && !x.place && x.seek)) {
@@ -1965,13 +2176,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (auth.c) bookRoadTime(arrivalFloor(s, content, from, to), ['pc', ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)]);
                         moves.alaric_here = (moves.alaric_here || 0) + 1;
                         step = previousStep;
-                    }
+                    } else if (r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id);
                     break;
                 }
                 // Patch 2: a place someone tells of, a map shows or a rumour names: a known place by report, not a
                 // place in the world as the story has shown it (src/v4/known.js)
-                const r = reportPlace(s, d, emit, { by: d.by ? idOf(d.by) || null : null, place: (ref) => resolvePlace(s, ref, emit, 0, { c: cPath, reported: true }) });
+                const r = reportPlace(s, ref === d.place ? d : { ...d, place: ref }, emit, { by: d.by ? idOf(d.by) || null : null, place: (x) => resolvePlace(s, x, emit, 0, { c: cPath, reported: true }) });
                 if (r.error) snap(d, 'place', r.error);
+                else if (d.alaric_here === true && r.id !== s.scene.at && s.places[r.id]) placeNotBooked(d, r.id, { halted: haltedNow() });
                 break;
             }
             case 'feature': {
@@ -2200,9 +2412,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         acceptStep(d);
         if (acceptedSteps.has(String(d.seq)) && ['enter', 'person.new'].includes(d.type)) settleCanonicalPurchases();
+        if (waitingWay && !waitsHere(waitingWay.g)) setOut(); // Arch-P3/4 fix (§13.4.2): the step it waited for is settled
     }
     // a hand-over whose offer never came to be (refused) stands as the story told it
     settleDeferred();
+    // Arch-P4 fix (Kanon §2 Namenswissen, §13.7.2): the part of a name this reply or his message says is what Alaric knows of
+    // it, whatever lines the answer holds. The pass at the end of reportToEvents runs only where a line goes through it (v3);
+    // a reply of other lines alone (a person met elsewhere, answer, place or time lines) learned nothing, so "Hild and I set
+    // off west" left her a stranger to him. Once here after the lines; where v3 already ran it, nothing is left to learn
+    { const was = step; step = { kind: 'delta', type: 'person', seq: 0, granted: new Set() };
+        for (const e of heardNameEvents(s, `${prose}\n${s.last?.input || ''}`)) emit(e);
+        step = was; }
 
     // Patch 7 (the open point of the Patch 6 review): a feature that a hazard is part of (on), that stands in a way or
     // holds a thing, named before the same report established it: found now by its name where it was named, once,
@@ -2214,6 +2434,22 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (!target) continue;
         if (r.kind === 'on' && s.features[r.id] && !s.features[r.id].on && target !== r.id) emit(featureEvent({ ...s.features[r.id], on: target }));
         if (r.kind === 'way' && s.links[r.id] && !s.links[r.id].feature) emit(linkEvent({ ...s.links[r.id], feature: target }));
+    }
+    // Arch-P3/4 fix (§13.4.1, §13.4.3): a way on to a place not known yet that the reply did not end (no place line took him
+    // into it: he is still on the road) leaves him the goal of finding it; a stopover the reply ended leaves none
+    if (openFindGoal && transit && s.scene.at === transit) goOnGoal(openFindGoal);
+    // Arch-P3/4 fix (Patch 5 seek, as before Arch-P3): one the reply ended (a place line took him into a place) is found there:
+    // the goal with no place he went on with (its intent, or the one of its words) is done at that place
+    else if (openFindGoal && arrived && arrived !== transit && s.places[arrived]) {
+        const g = openFindGoal;
+        const i = Object.values(s.intents || {}).find((x) => ['active', 'paused'].includes(x.status) && x.seek && !x.place && (x.id === g.intent || normText(x.seek) === normText(g.newName || '')));
+        if (i) {
+            const previousStep = step;
+            step = { kind: 'engine' };
+            grant('player.goal');
+            emit({ t: 'intent.set', d: { intent: { ...i, place: arrived, status: 'done', updated: { turn: s.turn, minute: s.clock.minute }, why: `he found it: ${placeName(s, arrived)}` } } });
+            step = previousStep;
+        }
     }
 
     // 3. what the extractor answered about the player's commands
@@ -2323,6 +2559,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         for (const dec of s.decisions.filter(x => ['purchase', 'sale'].includes(x.kind)))
             emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
     }
+    // Arch-P3/4 fix (§13.4.2): a way that waited for a purchase or sale here sets out once it is settled or lapsed
+    if (waitingWay) setOut();
 
     // 4. what waited for the reply and did not happen
     step = { kind: 'conditional' };
@@ -2553,7 +2791,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // .279 (GPT-278-01): halted where he already stood on the road, that is the stop
             ...(pulse.exposure === 'travel' && pulse.halt ? { stop: leg.booked.stop ?? (leg.halted && s.places[s.scene.at]?.kind === 'realm' ? s.scene.at : null) } : {}),
             // Arch-P3: a passing event happens on the way; his way arrives by default (no point on the way is booked)
-            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: null, arrived_after_passing: !!arrived && s.scene.at === arrived } : {}),
+            // Arch-P3/4 fix (§13.4.1): the engine's point on the way where a halt left him is no arrival
+            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: null, arrived_after_passing: !!arrived && arrived !== transit && s.scene.at === arrived } : {}),
             ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
             ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }
                 : pulse.watch ? { watch: { who: pulse.watch } } : {}),
@@ -2654,7 +2893,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const steps = [...(auth.gos || [])];
         // Arch-P3 (§13.4.1): the goal of each way of his that did not arrive – stopped on the way (a trap, an encounter, the
         // road's halt, the report's halt) or turned back by a Dungeon's rules – and a later way refused before the reply
-        const haltClass = (g) => ((g?.stop && here === g.stop) || g?.halt === 'road' || reportHalt?.g === g || (transit && here === transit) ? 'halt' : 'unconfirmed');
+        // Arch-P3/4 fix (§13.4.1): the report's halt of a way that left him where an earlier way of this reply took him has no
+        // point on the way: the card names where he is now (E4: the same whether a trap beyond him was rolled or not)
+        const haltClass = (g) => ((g?.stop && here === g.stop) || g?.halt === 'road' || (reportHalt?.g === g && !(haltStays && here !== startAt)) || (transit && here === transit) ? 'halt' : 'unconfirmed');
         const goalOf = (g) => (g?.to && s.places[g.to] ? g.to : (g?.name || g?.newName) ? { name: g.name || g.newName } : null);
         const haltAt = (outcome.conditionals || []).find((c) => c.kind === 'spring' && c.success === false)?.at ?? null;
         const firstGo = Math.min(...steps.map((g) => g.seq).filter(Number.isInteger));
@@ -2759,6 +3000,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // the readiness note is story memory too: the contract's status, payout, XP or rank stay the engine's
         const ownNote = q.kind === 'guild_contract' && d.note ? stripOwned(d.note, { store: 'note', quest: q }).kept.join(' ') : d.note;
         const claimed = String(ownNote || q.desired_end_state || '');
+        // Arch-P3/4 fix (§13.2.1 (1), §13.4.3; P quest readiness): an escort or delivery is ready where it arrives – a change
+        // into another settlement or area the engine did not book (a place line alaric_here without a step of his), with no
+        // arrival applied before this claim, has not taken it there; a step inside the place he is in, or one after an
+        // applied arrival, does not undo where the engine has him
+        const before = travel.filter((t) => t.seq < (d.seq ?? 0));
+        if (before.some((t) => !t.ok && t.away) && !before.some((t) => t.ok) && (q.objectives || []).some((o) => ['ESCORT', 'DELIVER'].includes(o.verb))) {
+            reject(d, 'quest_dependency', 'the escort/delivery destination was not reached in this reply: the engine booked no arrival there');
+            const correction = `"${q.title}" is still IN PROGRESS: the destination arrival in the previous reply was not authorized or booked, so the Guild Quest is not ready to turn in yet.`;
+            if (!corrections.includes(correction)) corrections.push(correction);
+            return;
+        }
         // a count the engine keeps is not the story's to settle: fewer defeated than the objective names is ready
         // only when the story says how the outcome was reached otherwise (alternative); trophies are no count
         const short = q.kind === 'guild_contract' ? countShort(s, content, q) : [];
@@ -2890,11 +3142,25 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         for (const k of [d.ref, d.id, d.name]) if (typeof k === 'string' && k.trim()) refs.set(normText(k), id);
         const out = [];
-        if (d.name && !s.entities[id].name) out.push({ ...base, type: 'person.named', who: id, name: d.name });
+        if (d.name && (!s.entities[id].name || (expandsName(s.entities[id].name, d.name) && shownHere(id, d)))) out.push({ ...base, type: 'person.named', who: id, name: d.name });
         if (d.here === true && !s.scene.present.includes(id)) out.push({ ...base, type: 'enter', who: id });
         else if (away) out.push({ ...base, type: 'leave', who: id, where: d.away?.where ?? null });
         out.push({ ...base, type: 'person', who: id, role: d.role ?? null, home: d.home ?? null, home_change: d.home_change ?? null, armed: d.armed ?? null });
         return out;
+    }
+
+    /**
+     * Arch-P3/4 fix (§13.5 "ergänzen, nie ersetzen"): a fuller name that begins with the whole known one ("Brast" → "Brast
+     * Wenlock"); it completes the name only of one this reply shows here (who introduces himself), never from hearsay of
+     * someone elsewhere (a named person keeps that name; the name he knows grows by learn)
+     */
+    function expandsName(known, name) {
+        const k = normText(String(known || '')), n = normText(String(name || ''));
+        return !!k && n.startsWith(`${k} `);
+    }
+    function shownHere(id, d) {
+        return d.here === true || s.scene.present.includes(id) || steps.some(({ d: x }) => allowed.has(x) && x.type === 'person' && x.here === true
+            && [x.id, x.ref].some((k) => typeof k === 'string' && k.trim() && (k === id || refs.get(normText(k)) === id)));
     }
 
     /** Arch-P4 (§13.5): the known person a person line means, or null (a new person). Never a replacement of anyone. */
@@ -2910,7 +3176,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (name) {
             // the one person the name means (identity.js resolvePersonRef: the whole name, or the call name or surname of the
             // one person Alaric has met who bears it); the one person here known without a name whose handle holds it
-            const met = cPath && rulesetOf(s) >= 2 ? resolvePersonRef(s, name, { returning: d.here === true }) : null;
+            // Arch-P3/4 fix (§13.5, ENT-323/333): a line that has someone here by a name is no typed return (a known person's
+            // return names her id); the equal call name or surname alone never binds a met person elsewhere (a namesake)
+            const met = cPath && rulesetOf(s) >= 2 ? resolvePersonRef(s, name, { returning: false }) : null;
             if (met?.existing && s.entities[met.existing]?.kind === 'npc') return met.existing;
             if (met?.ambiguous) return null;
             const unnamed = ownNamed(name);
@@ -2920,7 +3188,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return null;
         }
         // no name of their own: the one established living person of the role at this place or home; several: none
-        if (d.role) return roleBound(d.role);
+        if (d.role) return roleBound(d.role, d);
         const id = typeof d.ref === 'string' ? idOf(d.ref) : null;
         return id && id !== 'pc' && s.entities[id]?.kind === 'npc' && !bornHere.has(id) ? id : null;
     }
@@ -2930,10 +3198,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the place Alaric last saw them) is this place; several share a role: none (a new person). Never someone this reply
      * brought in, never a historical group entity.
      */
-    function roleBound(role) {
+    function roleBound(role, line = null) {
         const headOf = (x) => { const w = normText(x).split(' '); const end = w.findIndex((y) => RELATION_WORDS.has(y)); return (end < 0 ? w : w.slice(0, end)).at(-1); };
         const want = headOf(String(role || ''));
         if (!want) return null;
+        // Arch-P3/4 fix (§13.5, GPT-P2-05): several distinct nameless lines of this role in one answer (five bandits beside
+        // Rask) cannot all be the one established person, and which of them is would be an arbitrary choice: none binds
+        const key = (x) => normText(String(x.ref ?? x.id ?? ''));
+        if (line && steps.some(({ d: x }) => x !== line && allowed.has(x) && x.type === 'person' && !x.who && !x.snapped
+            && !(typeof x.name === 'string' && x.name.trim()) && x.role && headOf(String(x.role)) === want && key(x) !== key(line)
+            && ![x.id, x.ref].some((k) => typeof k === 'string' && s.entities[k]?.kind === 'npc' && !bornHere.has(k)))) return null;
         const here = hereIds();
         const bound = Object.values(s.entities).filter((e) => e.kind === 'npc' && statusOf(s, e.id) !== 'dead' && !bornHere.has(e.id) && !isGroupPerson(e)
             && (s.scene.present.includes(e.id) || here.includes(belongsAt(e)) || (!!e.home && here.includes(e.home)))
@@ -2972,6 +3246,29 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!out.includes(id)) out.push(id);
         }
         return [...new Set(out)];
+    }
+
+    /**
+     * 4.3.0-c.6.6: a new place he reaches after this reply has taken him out of the settlement it began in does not lie
+     * in that settlement (live 07.10.2026: "arrive Thornwick", then "arrive Thornwick chapel infirmary" in a chapel the
+     * extractor parented to Ashbridge, the town he had left). Its stated parent there becomes where he is now. Prototype C.
+     * Arch-P3/4 fix (§13.4.3, §13.7.2): restored for the place line (known here, or alaric_here) and its parent lines.
+     */
+    function onward(ref) {
+        const from = settlementOf(s, startAt);
+        const now = settlementOf(s, s.scene.at);
+        if (!cPath || !from || now === from || !ref || typeof ref !== 'object') return ref;
+        const fix = (r) => {
+            const n = r?.new;
+            if (!n || typeof n !== 'object' || ['realm', 'region', 'wilderness', 'settlement'].includes(n.kind)) return r;
+            // Arch-P3/4 fix (.190 place book): a place he knows under that name is that place wherever the line hangs it
+            // ("the Tannery Rows" under Ashbridge is the visited Rows he went to, .188 Rogue #82): only a new place moves
+            if (placeIdentity(s, r, null, { c: cPath })) return r;
+            if (n.parent && typeof n.parent === 'object') return { new: { ...n, parent: fix(n.parent) } };
+            if (typeof n.parent === 'string' && s.places[n.parent] && settlementOf(s, n.parent) === from) return { new: { ...n, parent: now || s.scene.at } };
+            return r;
+        };
+        return fix(ref);
     }
 
     /**
@@ -3198,13 +3495,32 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         return p.id;
     }
+    /**
+     * Arch-P3/4 fix (§13.4.3, §13.7.3): a place line alaric_here the engine did not book (no way or search of his goes there,
+     * a PULSE halt, a fight): he stays where he is (snap); the line is no step a quest claim can cite (notMoved); a change into
+     * another settlement or area without a step of his is an overreach hint, unless the reply's own overreach line says so.
+     */
+    function placeNotBooked(d, id, { halted = false } = {}) {
+        if (lineage(s, s.scene.at).includes(id)) return;
+        notMoved.add(d);
+        const away = !inArea(id);
+        travel.push({ seq: d.seq ?? 0, ok: false, away });
+        if (halted) return;
+        snap(d, 'place', `no way or search of his this turn goes to ${placeName(s, id)}: he stays at ${placeName(s, s.scene.at)}`);
+        if (away && !(answer.deltas || []).some((x) => x?.type === 'overreach' && x.kind === 'travel'))
+            overreach('travel', `the reply took Alaric to ${placeName(s, id)} without a step of his`);
+    }
     /** .190 (B5): why a place told of is no place: a part of a Living Dungeon, or null. */
     function livingPartTold(ref) {
         const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
-        if (!explicitTravel || oldSteps || !n || !['interior', 'site'].includes(n.kind)) return null;
+        if (!explicitTravel || !n || !['interior', 'site'].includes(n.kind)) return null;
         const parent = typeof n.parent === 'string' && s.places[n.parent] ? n.parent : n.parent == null ? s.scene.at : null;
         const root = parent ? trueDungeonOf(s, parent) : null;
-        return livingOf(s, root) && parent ? `the parts of ${s.places[root].name} are the engine's sections, reached by going on; one told of is no place` : null;
+        // Arch-P3/4 fix (§13.3.1, §13.7.3): from outside a Dungeon (Living or not yet) a part the story tells is no place
+        // either, for steps of any build: its way in is its gate (story rooms of the old rules only inside it)
+        const outside = !!root && trueDungeonOf(s, s.scene.at) !== root;
+        if (oldSteps && !outside) return null;
+        return (livingOf(s, root) || outside) && parent ? `the parts of ${s.places[root].name} are the engine's sections, reached by going on; one told of is no place` : null;
     }
     /** Patch 8: the passage of this answer into a room of this name (its way and direction), or null. */
     function passageInto(id) {

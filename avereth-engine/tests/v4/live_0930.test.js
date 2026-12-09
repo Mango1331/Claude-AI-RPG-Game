@@ -20,12 +20,21 @@ import { Chat4 } from './harness.js';
 import { validateState } from '../../src/validate.js';
 import { questXp, defeatXp } from '../../src/progression.js';
 import { currentFacts } from '../../src/knowledge.js';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): ARRIVED below
 
 const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_0930.json'), 'utf8'));
 const ESCORT = 'quest.shepherd_cart_to_millbrook';
 // the answer the interpreter's request asks for now: the catalog of message 51 shows JOURNEY READY (the run's had none)
 const NOW = { 51: [{ seq: 1, type: 'journey.continue', quote: 'we continue' }] };
+// ADAPTED MOCK (Arch-P3/4, §13.4.3, §13.7.1): two recorded arrivals tools/extract_adapter.mjs loses – #44 has the scree
+// only in expected.1 (no arrive delta, so no place line), #58 an arrive at the known ford (dropped as a default arrival,
+// but his GO named no known place). In the JSON Lines contract both are the reached place as a place line alaric_here.
+const FORD = 'loc.ford_narrows_on_the_river_road';
+const ARRIVED = {
+    44: (a) => ({ ...a, deltas: [...a.deltas, { seq: 99, type: 'arrive', at: a.expected['1'].at, forced_by: null }] }),
+    58: (a) => `${toJsonLines(JSON.stringify(a))}\n${JSON.stringify({ type: 'place', ref: FORD, name: 'Ford Narrows on the River Road', kind: 'wilderness', known: 'here', alaric_here: true })}`,
+};
 
 async function replay() {
     const g = settledLand(new Chat4(content, { seed: fx.seed, greeting: fx.greeting, listings: fx.listings }));
@@ -51,7 +60,7 @@ async function replay() {
             at[t.i].state = g.state();
             check(t.i);
         } else if (story) {
-            at[t.i] = { rec: (await g.reply(t.reply, answerOf(t))).record };
+            at[t.i] = { rec: (await g.reply(t.reply, ARRIVED[t.i] ? ARRIVED[t.i](answerOf(t)) : answerOf(t))).record }; // Arch-P3/4: ARRIVED (ADAPTED MOCK)
             at[t.i].state = g.state();
             check(t.i);
         }

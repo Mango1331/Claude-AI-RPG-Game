@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { openPane, closePane } from './hub_helpers.mjs';
+import { toJsonLines } from '../extract_adapter.mjs';
 
 const BOARD = fs.readFileSync(new URL('./campaign277_board.json', import.meta.url), 'utf8');
 const HALL = 'loc.alderwatch.guild_hall', CATA = 'loc.old_crown_catacombs';
@@ -153,6 +154,15 @@ export async function campaignBaseSmoke({ page, idle, calls, send, getDriver, se
             'At the door a young apprentice with ink-stained fingers catches his sleeve and asks him to bring back a rubbing of the chapel stones. Then they set off west. On the road fresh cart tracks turn off into the heather; by noon they reach the ruined chapel above the catacombs.',
             [{ seq: 1, type: 'person.new', ref: 'p.apprentice', name: null, role: 'apprentice', desc: ['young apprentice with ink-stained fingers'], armed: null, present: true, relevant: true, threat: false, at: HALL, band: 'SHORT', distinct_from: null },
                 { seq: 2, type: 'arrive', at: CATA, with: null, forced_by: null }], { 1: { arrived: true, at: CATA, with: null } });
+        // ADAPTED MOCK (Arch-P4, Fachplan §13.7.1): the old answer above gives the apprentice met at the door before he set out
+        // his place with at: the hall (present: true, the .280 rule for a reply with a GO). The line contract says this with
+        // here: false and away {where} (content/deltas.json person; world.js books such a newcomer at that place).
+        // tools/extract_adapter.mjs does not carry `at` of a present person, so the answer served is the converted one with
+        // that person line (and without its band, which is only for someone in the scene) written as the current contract
+        // has it. The old answer stays unchanged; the check below is unchanged.
+        replies.extract = toJsonLines(replies.extract).split('\n').map((l) => JSON.parse(l))
+            .filter((o) => !(o.type === 'position' && o.who === 'p.apprentice'))
+            .map((o) => JSON.stringify(o.type === 'person' && o.ref === 'p.apprentice' ? { ...o, here: false, away: { where: HALL } } : o)).join('\n');
         await send(TO_CATA);
         await idle();
         const there = await look();

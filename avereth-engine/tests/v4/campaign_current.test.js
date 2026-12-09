@@ -31,7 +31,6 @@ import { PLANNER_VERSION } from '../../src/v4/planner.js';
 import { hasFinanceContract, financeText } from '../../tools/replay/contract_f.mjs';
 import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
-import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): deskAnswered below
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
 const content = await loadProductContent();
@@ -83,11 +82,6 @@ async function only(g, purposes, fn) {
 }
 const act = (g, text, ...commands) => only(g, ['plan'], () => say(g, text, ...commands));
 const answer = (g, prose, report = { expected: {}, deltas: [] }) => only(g, ['extract'], () => g.reply(prose, report));
-// ADAPTED MOCK (Arch-P3/4): an old answer that leaves the desk steps out (expected {}, the old parser answered them
-// handled_by null) converts to an empty text, which the line contract reads as no usable line when a step asks an answer
-// line (§13.7.4: the emergency retry, a second extractor call). The adapted answer is the original's converted lines plus
-// the answer line of each such step, handled_by null as the old parser read it. The original report stays as it was.
-const deskAnswered = (report, ...steps) => [toJsonLines(report), ...steps.map((step) => JSON.stringify({ type: 'answer', step: String(step), handled_by: null }))].filter((l) => l.trim()).join('\n');
 function nextPlan(g, text, ...commands) {
     const plan = JSON.stringify({ commands: commands.map((c, i) => ({ seq: i + 1, ...c, quote: c.quote || text })) });
     g.plans = [hasFinanceContract(g.content.deltaVocab) ? financeText(plan, 'plan', null, g.content) : plan];
@@ -161,8 +155,7 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         assert.deepEqual([seal.title, seal.tiers?.partial?.name], ['The Lost Survey Seal', 'the hut reached']);
         await act(g, 'I take the single-wolf hunt and the survey seal contract.',
             { type: 'quest.accept', quest: hunt.id, quote: 'I take the single-wolf hunt' }, { type: 'quest.accept', quest: seal.id, quote: 'the survey seal contract' });
-        // Arch-P3/4 (§13.7.4): old answer {expected: {}, deltas: []} → the same answer with the two desk steps' answer lines (ADAPTED MOCK, above)
-        await answer(g, 'Maren logs both contracts and hands him the slips.', deskAnswered({ expected: {}, deltas: [] }, 1, 2));
+        await answer(g, 'Maren logs both contracts and hands him the slips.', { expected: {}, deltas: [] }); // Arch-P5: the original answer again (the desk mock is gone, GPT-P34-06)
         assert.deepEqual([g.state().quests[hunt.id].status, g.state().quests[seal.id].status], ['active', 'active']);
         const terms = structuredClone(g.state().quests[seal.id].settle);
 

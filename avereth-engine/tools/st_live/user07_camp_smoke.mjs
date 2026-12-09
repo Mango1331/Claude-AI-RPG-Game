@@ -10,7 +10,9 @@ const again = 'I inspect the camp equipment once more.';
 const pot = {seq:2,type:'object.new',name:'dented copper cooking pot',kind:'item',qty:1,unit:null,holder:'here',for_quest:null};
 export const campTurns = [
     {key:'u07campview',player:inspect,plan:{commands:[{seq:1,type:'activity',kind:'search',what:'camp equipment',quote:inspect}]},
-        reply:'Alaric walks down to the goblin camp. A cooking pot of dented gold, worth little but real.',
+        // Arch-P5: the camp pot's material as at A0 ("dented copper"); the gold conversion of Arch-P1C (a4d9b096) read it as money
+        // and made it "dented gold", a precious thing no camp stock admits (tools/gold/convert.mjs keeps material words)
+        reply:'Alaric walks down to the goblin camp. A cooking pot of dented copper, worth little but real.',
         answer:{scene:target,expected:{1:{arrived:true,at:target}},deltas:[{seq:1,type:'arrive',at:target},pot]}},
     {key:'u07camptake',player:take,plan:{commands:[{seq:1,type:'take',object:{new:'dented cooking pot'},quote:take}]},
         reply:'Alaric lifts the dented cooking pot from beside the cold hearth and puts it in his pack.',

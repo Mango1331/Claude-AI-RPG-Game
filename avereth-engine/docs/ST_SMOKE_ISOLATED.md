@@ -9,7 +9,7 @@ npm run smoke:st:isolated   # Sandbox bei Bedarf anlegen, dann die Standardkampa
 npm run smoke:st:clean      # Sandbox entfernen (nur eine markierte, nie während eines Laufs)
 ```
 
-Gezielt: `node tools/st_live/isolated.mjs --mode <Modus>[,<Modus>…]` (Modi in `isolated.mjs` `MODES`, z. B. `hub272,ops273`). Die 22 historischen Modul-Smokes in Standard **und** Failsoft (`--mode both`, einzeln `standard`/`failsoft`) laufen seit der Repository-Konsolidierung vom 02.12.2026 nur noch auf ausdrückliche Anforderung, etwa bei breiten Hoständerungen; bis dahin waren sie der Standard. Teststrategie: [TESTS.md](TESTS.md). Andere Sandbox: `AVERETH_ST_SANDBOX=/abs/neuer/ordner` (neu, leer oder schon markiert).
+Gezielt: `node tools/st_live/isolated.mjs --mode <Modus>[,<Modus>…]` (Modi in `isolated.mjs` `MODES`, z. B. `hub272,ops273`). Die 23 Modul-Smokes (22 historische und seit Arch-P5 `reread`, „Erneut übernehmen“) in Standard **und** Failsoft (`--mode both`, einzeln `standard`/`failsoft`) laufen seit der Repository-Konsolidierung vom 02.12.2026 nur noch auf ausdrückliche Anforderung, etwa bei breiten Hoständerungen; bis dahin waren sie der Standard. Teststrategie: [TESTS.md](TESTS.md). Andere Sandbox: `AVERETH_ST_SANDBOX=/abs/neuer/ordner` (neu, leer oder schon markiert).
 
 ## Voraussetzungen
 

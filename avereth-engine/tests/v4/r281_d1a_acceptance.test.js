@@ -58,11 +58,6 @@ async function newCampaign() {
     return g;
 }
 const act = (g, text, ...commands) => { g.turns.say++; return say(g, text, ...commands); };
-// ADAPTED MOCK (Arch-P3/4): the settling turn asks the answer line of its desk step (handled_by); the old empty answer
-// {expected: {}, deltas: []} converts to an empty text, which the runtime reads as no answer where a step asks one (one
-// emergency call more). The same answer with that step's line, handled_by null (nobody named), derived from the original
-const deskAnswered = (g, original = { expected: {}, deltas: [] }) => ({ ...original, expected: { ...Object.fromEntries(Object.entries(g.state().last.outcome.expected_keys || {})
-    .filter(([, t]) => t === 'desk').map(([k]) => [k, { handled_by: null }])), ...original.expected } });
 const atHall = (g, prose) => g.reply(prose, { expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [] });
 /** The whole chat: log keys, the Prüfer from the end of the precondition, validateState at every player boundary, the fold. */
 function whole(g, label) {
@@ -169,7 +164,7 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         const choice = () => act(g, '*I settle for the part I did*', { type: 'quest.turn_in', quest: q.id, partial: true, quote: 'I settle for the part I did' });
         await choice();
         assert.deepEqual(eventsOf(g).filter((e) => e.t === 'xp.changed').map((e) => [e.d.amount, e.d.quest]), [[fixed.settle.partial.xp, q.id]]);
-        await g.reply('The clerk counts out the coins for the part.', deskAnswered(g)); // ADAPTED MOCK (Arch-P3/4): see deskAnswered
+        await g.reply('The clerk counts out the coins for the part.', { expected: {}, deltas: [] }); // Arch-P5: the original answer again (the desk mock is gone, GPT-P34-06)
         s = g.state();
         q = s.quests[q.id];
         assert.deepEqual([q.status, q.result, q.tier], ['completed', 'partial', 'the hut reached']);
@@ -183,13 +178,13 @@ test('T16 (D1a acceptance): a new campaign reads the board, takes the contract v
         g.chat.pop();
         assert.deepEqual(settledOf(g.state()), ['completed', 'partial', coin + 45], 'the settlement is the message\'s, not the reply\'s');
         await prepareGenerationAsync(g.chat, content, { type: 'regenerate', settings: { planner: true }, llm: g.llm });
-        await g.reply('The clerk counts out the coins for the part, once.', deskAnswered(g)); // ADAPTED MOCK (Arch-P3/4): see deskAnswered
+        await g.reply('The clerk counts out the coins for the part, once.', { expected: {}, deltas: [] }); // Arch-P5: the original answer again (the desk mock is gone, GPT-P34-06)
         assert.equal(coinOf(g), coin + 45, 'paid once');
         assert.deepEqual(marks(g.state(), q), [Guild.SLIP_PARTIAL('the hut reached'), Guild.SLIP_SETTLED_PARTIAL], 'the slip marked once');
         g.chat.splice(g.chat.length - 2, 2);
         assert.deepEqual(g.state(), beforeChoice, 'the message taken back: active, unpaid, the latch and the binding as before');
         await choice();
-        await g.reply('The clerk counts out the coins for the part.', deskAnswered(g)); // ADAPTED MOCK (Arch-P3/4): see deskAnswered
+        await g.reply('The clerk counts out the coins for the part.', { expected: {}, deltas: [] }); // Arch-P5: the original answer again (the desk mock is gone, GPT-P34-06)
         assert.equal(coinOf(g), coin + 45);
         assert.equal(g.chat.flatMap((m) => rec(m)?.events || []).filter((e) => e.t === 'proof.checked' && e.d.ok).length, 1, 'settled once');
 

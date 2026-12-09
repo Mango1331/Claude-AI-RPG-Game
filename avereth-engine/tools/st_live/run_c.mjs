@@ -35,6 +35,7 @@ import { npc169Turns, npc169Smoke } from './npc169_smoke.mjs';
 import { npc172Turns, npc172Smoke } from './npc172_smoke.mjs';
 import { pilot01Turns, pilot01Smoke } from './pilot01_smoke.mjs';
 import { continuityTurns, continuitySmoke, continuityAnswer } from './continuity_smoke.mjs';
+import { rereadTurns, rereadSmoke, rereadAnswer } from './reread_smoke.mjs'; // Arch-P5: "Erneut übernehmen" (§13.7.4)
 // Live SillyTavern smoke for prototype C (docs/PROTOTYPE_C.md): the planner path in a real SillyTavern (tested with
 // 1.19.0), set up as tools/st_live/run_v4.mjs sets up Runtime V4 (card with the V4 contract, preset "Avereth Narrator V4",
 // Lorebook v0.15, Chat Completion source "Custom" in front of a mock provider on port 5001, a dummy key in SillyTavern's
@@ -108,7 +109,7 @@ const turnOf = (text) => TURNS.find((t) => text.includes(`PLAYER MESSAGE:\n${t.p
 const finance = financeTurns(plan);
 const { tradeHudSmoke, tradeTurns } = process.env.AVERETH_SMOKE_TRADE_HUD === '1'
     ? await import(process.env.AVERETH_SMOKE_SCENE221 === '1' ? './user16_scene_smoke.mjs' : './trade_hud_smoke.mjs') : { tradeTurns: [] };
-const allTurns = [...tradeTurns,...actionHudTurns, ...TURNS, ...finance, ...stealthTurns, ...uiTurns, ...continuityTurns, ...board159Turns, ...qol160Turns, ...ui161Turns, ...pulse162Turns, ...pulse164Turns, ...pulse167Turns, ...npc169Turns, ...npc172Turns, ...pilot01Turns, ...bossloot193Turns, ...campTurns];
+const allTurns = [...tradeTurns,...actionHudTurns, ...TURNS, ...finance, ...stealthTurns, ...uiTurns, ...continuityTurns, ...rereadTurns, ...board159Turns, ...qol160Turns, ...ui161Turns, ...pulse162Turns, ...pulse164Turns, ...pulse167Turns, ...npc169Turns, ...npc172Turns, ...pilot01Turns, ...bossloot193Turns, ...campTurns];
 
 // ------------------------------------------------------------------------------------------------ setup (as run_v4.mjs)
 const contract = fs.readFileSync(path.join(ENGINE, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8');
@@ -187,7 +188,7 @@ const mock = http.createServer(async (req, res) => {
     // the planner: its own role in a fight, the interpreter's prompt with the planner's section outside one
     if (system.startsWith('You are the intent planner') || (system.startsWith('You are the command interpreter') && system.includes('Actions with skills, in fights and on things'))) {
         purpose = 'plan';
-        const t = turnOf(users) || [...tradeTurns, ...finance, ...stealthTurns, ...uiTurns, ...continuityTurns, ...board159Turns, ...qol160Turns, ...ui161Turns, ...pulse162Turns, ...pulse164Turns, ...pulse167Turns, ...npc169Turns, ...npc172Turns, ...pilot01Turns, ...bossloot193Turns, ...campTurns].find(t => users.includes(`PLAYER MESSAGE:\n${t.player}`));
+        const t = turnOf(users) || [...tradeTurns, ...finance, ...stealthTurns, ...uiTurns, ...continuityTurns, ...rereadTurns, ...board159Turns, ...qol160Turns, ...ui161Turns, ...pulse162Turns, ...pulse164Turns, ...pulse167Turns, ...npc169Turns, ...npc172Turns, ...pilot01Turns, ...bossloot193Turns, ...campTurns].find(t => users.includes(`PLAYER MESSAGE:\n${t.player}`));
         text = JSON.stringify(actionHudPlan(users) || (t ? t.plan : { commands: [] }));
     } else if (system.startsWith('Decide for the named NPC alone')) {
         purpose='party_decision';
@@ -199,7 +200,7 @@ const mock = http.createServer(async (req, res) => {
     } else if (system.startsWith('You read one reply')) {
         purpose = 'extract';
         const t = allTurns.find((x) => x.reply && users.includes(x.reply.slice(0, 60)));
-        text = continuityAnswer(t) ?? JSON.stringify({ scene: 'here', ...(t?.answer || { expected: {}, deltas: [] }) });
+        text = continuityAnswer(t) ?? rereadAnswer(t) ?? JSON.stringify({ scene: 'here', ...(t?.answer || { expected: {}, deltas: [] }) });
         if (extractor261 && t?.key === 'burrow') {
             const answer = JSON.parse(text);
             answer.memory = null;
@@ -471,14 +472,17 @@ try {
             // .201 deliberately blocks before mechanics when the native first save fails. The old Driver
             // auto-retry of a completed turn cannot stand in for the visible, explicit host recovery anymore.
             await page.fill('#send_textarea','#status');await page.click('#send_but');
-            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent.includes('Speichern offen'));
+            // Arch-P5: the status line is polled by interval; Playwright's default (requestAnimationFrame) polling missed
+            // the text here although it stood (a probe showed it for 12 s while the wait timed out)
+            const statusPoll = { polling: 250 };
+            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent.includes('Speichern offen'),null,statusPoll);
             stopped={ok:false};
             await page.click('#avereth-action-retry');
-            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent.includes('save failed'));
+            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent.includes('save failed'),null,statusPoll);
             if(failedWrites<2)throw new Error('permanent save failure was not exercised');
             rejecting=false;
             await page.click('#avereth-action-retry');
-            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent==='Gespeichert');
+            await page.waitForFunction(()=>document.querySelector('#avereth-action-status')?.textContent==='Gespeichert',null,statusPoll);
             recovered={ok:await driver.verifySaved(await driver.chat(),{complete:true})};
             if(!recovered.ok)throw new Error('explicit save recovery readback differs');
         } finally { await page.unroute('**/api/chats/save',failure); injectingSaveFailure=false; }
@@ -618,6 +622,8 @@ try {
         uiChecks = await uiSmoke({ page, send, idle, out: HERE, onReload: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
         stealthProbeMode = false;
     }
+    let rereadChecks=null;
+    if (process.env.AVERETH_SMOKE_REREAD === '1') { stealthProbeMode=true; rereadChecks=await rereadSmoke({page,send,idle,calls,driver:()=>driver,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}}); stealthProbeMode=false; }
     let continuityChecks=null;
     if (process.env.AVERETH_SMOKE_CONTINUITY === '1') { stealthProbeMode=true; continuityChecks=await continuitySmoke({page,send,idle,calls,driver:()=>driver,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});stealthProbeMode=false; }
     let board159Checks=null;
@@ -733,7 +739,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { rereadChecks, hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -800,6 +806,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.qol160Checks || {}).map(([k, v]) => [`qol160_${k}`, v])),
     ...Object.fromEntries(Object.entries(result.board159Checks || {}).map(([k,v])=>[`board159_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.continuityChecks || {}).map(([k,v]) => [`continuity_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.rereadChecks || {}).map(([k,v]) => [`reread_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.uiChecks || {}).map(([k,v]) => [`ui_${k}`,v])),
     ...(result.stealthChecks ? Object.fromEntries(Object.entries(result.stealthChecks).map(([k,v]) => [`stealth_${k}`, v])) : {}),
     ...(result.saveRecoveryChecks ? Object.fromEntries(Object.entries(result.saveRecoveryChecks).map(([k, v]) => [`save_${k}`, v])) : {}),

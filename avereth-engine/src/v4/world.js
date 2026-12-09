@@ -2667,26 +2667,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
     }
     step = { kind: 'engine' };
-    // The ordinary, accepted local place + present staff data also establish a branch. The optional
-    // guild.branch delta remains useful for remote premises; omitting it cannot break a real local visit.
-    if (cPath && rulesetOf(s) >= 2 && !hallOf(s, s.scene.at)) {
-        const premises = lineage(s, s.scene.at).find(id => ['site', 'interior'].includes(s.places[id].kind)
-            && /\bguild\b.*\b(?:hall|house|office|branch|desk|counter|reception)\b/i.test(s.places[id].name || ''));
-        const staffed = s.scene.present.some(id => {
-            const e = s.entities[id], occupation = truth(s, id, 'occupation')[0]?.o;
-            // V3 introductions keep the structured role as their first descriptor. Older occupation
-            // deltas sometimes resolved "clerk" to that NPC's own id instead of a literal profession.
-            const role = occupation && !s.entities[occupation] ? occupation : e?.descriptors?.[0];
-            return e?.kind === 'npc' && statusOf(s, id) !== 'dead' && (!e.at || e.at === s.scene.at)
-                && /^(?:(?:adventurers['’]?\s+)?guild\s+)?(?:clerk|registrar|receptionist)$/i.test(String(role || '').trim());
-        });
-        // Arch-P4: kept – the Guild's functional status (its desk services, quest pay) is engine-owned; a clerk the reply
-        // only reports (hearsay, future, negation) lends none. No line is refused by it: the person line stands as told.
-        const shown = staffed && String(prose).split(/[.!?\n]+/).some(sentence => /\b(?:clerk|registrar|receptionist)\b/i.test(sentence)
-            && !/\bno\s+(?:\w+[ -]){0,2}(?:clerk|registrar|receptionist)\b/i.test(sentence)
-            && narratedEvent(prose, sentence.trim()).ok);
-        if (premises && shown && settlementOf(s, premises) && !dungeonOf(s, premises)) establishBranch(premises);
-    }
     for (const id of readied) {
         const r = contractReady(s, content, s.quests[id], { c: true });
         const correction = `"${s.quests[id].title}" is NOT READY for turn-in yet: ${r.reason}. Its goal and recipient stay as they are: it is done when he hands it over there (no new recipient, address or condition).`;
@@ -3468,8 +3448,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const exploring = (auth.gos || []).some((g) => !g.to);
         const unseen = events.some((e) => e.t === 'place.created' && e.d.place.id === to)
             || (exploring && !roomKnown(s, to) && !linksAt(s, to, { hidden: true }).length && !visited(s, to));
-        // a room of another dungeon only where he set out for that dungeon (no jump from one ruin into another's room);
-        // .190: under ruleset 2 the movement proof decides this before the way (movement.js allowedArrival)
+        // a room of another dungeon only where he set out for that dungeon (no jump from one ruin into another's room)
         const dTo = dungeonOf(s, to);
         const elsewhere = !explicitTravel && !!dTo && dTo !== to && dTo !== dungeonOf(s, from) && !forced && !(auth.gos || []).some(g => {
             const destination = g.to || (g.newName && placeIdentity(s, { new: { name: g.newName, kind: 'site' } }));
@@ -3556,7 +3535,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return guildDestination(s, go.newName || go.name, town, { allowNew: true })?.id === hall;
     }
 
-    /** Both explicit branch evidence and accepted local staff use the same persistent place identity. */
+    /**
+     * The Guild branch on a persistent place (the place line with the function guild_hall, case 'guild.branch').
+     * Arch-P5 (Rückbau §13.8): the implicit branch from a premises' title word, a present clerk role and a prose sentence
+     * check (sentence heuristic, negation, title word) is gone; the hall is a place with its function, and the content's
+     * Guild settlements have theirs from the start (domain.js). As there, the hall is the institution: who of its people the
+     * story shows at the desk (the desk answer handled_by) learns of it, no condition of the turn-in or its payout.
+     */
     function establishBranch(id) {
         const place = s.places[id], hall = hallOfSettlement(s, settlementOf(s, id));
         if (hall && hall !== id && !lineage(s, id).includes(hall) && !lineage(s, hall).includes(id)) {
@@ -3898,7 +3883,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function objectNew(d, settling = false) {
         // .281 Etappe 5 (B13, ENT-358): a thing exists at least once, in whole units (delta-1.20: object.new qty >= 1)
-        // Refused like a schema error (rejectThrough): no namesake fallback of his TAKE and no move of it by that name
+        // Refused like a schema error: no namesake fallback of his TAKE and no move of it by that name
         if (d.qty != null && !(Number.isSafeInteger(d.qty) && d.qty >= 1)) {
             if (typeof d.name === 'string') {
                 objectsNew.set(normText(d.name), null);

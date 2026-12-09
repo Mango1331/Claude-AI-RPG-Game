@@ -14,10 +14,10 @@ export const DVS_RULES = new Set(['ambient', 'area', 'attitude_social', 'collect
     'guild_branch', 'identity_subject', 'knowledge_source', 'npc_continuity', 'npc_presence', 'object', 'object_identity', 'passage', 'place',
     'plan_evidence', 'plan_people', 'plan_place', 'population', 'scene_context', 'thread_source', 'unknown', 'world_canon', 'world_rule']);
 
-// corrections of a D/V/S refusal that do not repeat its reason (world.js: deniedPresence, the scene a step did not reach)
+// corrections of a D/V/S refusal that do not repeat its reason (world.js: deniedPresence). Arch-P5 (Rückbau §13.8): the
+// scene_context texts (the scene a step did not reach) are no longer written since Arch-Paket 3; their pattern is gone
 const DVS_TEXT = {
     npc_presence: /\bis absent from the confirmed scene\.$/,
-    scene_context: /^(?:Alaric remains at .*The other scene was not reached\b|Part of the last reply took place in a scene the engine did not book\b)/,
 };
 
 /**

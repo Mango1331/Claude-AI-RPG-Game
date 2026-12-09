@@ -2,6 +2,10 @@
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {watchInput,inputTiming} from './safe_input_timing.mjs';
+// ADAPTED MOCK (Arch-P5): the recorded campaigns predate the area model of Arch-Paket 3; their hunting state is carried over
+// as in the tests (tests/helpers/area_model.js areaChat), so the final status line reads no historic hunt as a problem
+import {areaChat} from '../../tests/helpers/area_model.js';
+import {foldChat} from '../../src/host.js';
 
 const f = JSON.parse(gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user08_205_trade.json.gz',import.meta.url))));
 const bid = 'offer.t60.3', seller = 'npc.npchide_buyer', fixed = 'offer.smoke.fixed', service = 'offer.smoke.service';
@@ -21,7 +25,7 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     const timings=[];
     const panel=page.locator('#avereth-trade'),source=panel.getByRole('combobox',{name:'Waren und Gebote'});
     const seed=async(length=f.chat.length, campaign=f.chat)=>{
-        const chat=structuredClone(campaign.slice(0,length)),m=chat.at(-1);
+        const chat=areaChat(campaign.slice(0,length),(c)=>foldChat(c)),m=chat.at(-1);
         if(campaign===f.chat && length===f.chat.length) m.extra.avereth.events.push({t:'offer.created',d:{offer:{id:fixed,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
             {id:'ration',kind:'goods',what:'Rations',qty:5,price_gold:15},{id:'bandage',kind:'goods',what:'Bandages',qty:5,price_gold:25},
         ]}}},{t:'offer.created',d:{offer:{id:service,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
@@ -104,18 +108,23 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     const freeText=await page.inputValue('#send_textarea');
     checks.freeDraft=freeText.includes('21 gold') && freeText.endsWith('Only if the bandages are clean.') && calls.length===n;
     await page.fill('#send_textarea','');
+    // Arch-P5 (host item of Paket 5 §7; failing since .280, also at A0): since .280 (Fable U1, hud.js hudMode) the old
+    // character panel is built into a reply only while "Altes Charakter- und Party-HUD" is on; until then this smoke expected it
+    // in every reply, hidden by .277's default. The setting is turned on before the purchase, so its reply carries the panel
+    const legacy = (on) => page.evaluate((on) => { const el = document.querySelector('#avereth_legacyhud'); if (!el) return false; el.checked = on; el.dispatchEvent(new Event('change', { bubbles: true })); return document.body.classList.contains('av-legacy-hud') === on; }, on);
+    checks.legacyHudShownOnRequest = await legacy(true);
     const bought=await turn(buy,true);
+    // Arch-P5 (P1 note, ENT-360 since .281): 2 of 5 rations and 3 of 5 bandages leave a rest on offer, so the offer stays
+    // open (until .280 a partial purchase closed it as 'accepted'; the old expectation was outdated, the booking is unchanged)
     checks.onePurchase=bought.roles.join(',')==='narrator,extract' && bought.s.coin===99
-        && bought.s.events.filter(e=>e.t==='transaction.completed').length===1 && bought.s.offers[fixed].status==='accepted'
+        && bought.s.events.filter(e=>e.t==='transaction.completed').length===1 && bought.s.offers[fixed].status==='open'
         && ['Rations','Bandages'].every((name,i)=>Object.values(bought.s.objects).some(o=>o.name===name && o.holder?.entity==='pc' && o.qty===i+2));
     const sheet = page.locator('#chat details.avereth-hud, #chat details.custom-avereth-hud');
     checks.persistedSkillOverview = (await sheet.allTextContents()).some(text =>
         /P[1-5] \(\d+\/\d+ PP\).*Rank F.*Raw Power/.test(text));
     const readCount = calls.length;
-    // .277 (decision E4): the old character panel in the answers is hidden by default; the player can show it again with
-    // the setting "Altes Charakter- und Party-HUD" (the same switch a player uses), and its Skill details read as before
-    const legacy = (on) => page.evaluate((on) => { const el = document.querySelector('#avereth_legacyhud'); if (!el) return false; el.checked = on; el.dispatchEvent(new Event('change', { bubbles: true })); return document.body.classList.contains('av-legacy-hud') === on; }, on);
-    checks.legacyHudShownOnRequest = await legacy(true);
+    // .277 (decision E4): the old character panel is hidden by default; the player shows it with the setting "Altes
+    // Charakter- und Party-HUD" (the same switch a player uses, turned on above), and its Skill details read as before
     const skillRow = page.locator('#chat .mes').last().locator('details.avereth-skill-detail,details.custom-avereth-skill-detail').first();
     const skillGroup = skillRow.locator('xpath=ancestor::details[1]');
     if (!await skillGroup.evaluate(e => e.open)) await skillGroup.locator(':scope > summary').click();

@@ -153,11 +153,9 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.deepEqual([s.places[at].kind, s.places[at].parent, s.places[at].known], ['site', REALM, 'reported'], 'the site: a place of this land, known by the reading of the notice');
         await act(g, 'I take the boundary stone contract and the skeletons contract.',
             { type: 'quest.accept', quest: q.id, quote: 'I take the boundary stone contract' }, { type: 'quest.accept', quest: clear.id, quote: 'the skeletons contract' });
-        // Arch-P3/4 (§13.7.1, §13.7.4): an empty envelope → the answer lines of the two desk steps (an empty answer while a
-        // step asks a line is the emergency round's case)
-        // ADAPTED MOCK (Arch-P3/4): the old empty envelope converts to an empty text; the line contract's extractor answers the
-        // asked desk steps (handled_by), one line each
-        await answer(g, 'Maren logs both contracts and hands him the slips.', { expected: { 1: { handled_by: clerk }, 2: { handled_by: clerk } }, deltas: [] });
+        // Arch-P5: the original empty envelope again (the desk mock is gone, GPT-P34-06: it converts to the report of
+        // nothing, and a desk step's missing answer line reads as no handler shown)
+        await answer(g, 'Maren logs both contracts and hands him the slips.', { expected: {}, deltas: [] });
         assert.deepEqual([g.state().quests[q.id].status, g.state().quests[clear.id].status], ['active', 'active']);
         const terms = structuredClone(g.state().quests[q.id].settle);
 

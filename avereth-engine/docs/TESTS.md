@@ -34,7 +34,7 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 - Eine neue Hostfunktion bekommt einen kurzen Haken in `campaign_current_smoke.mjs` oder einen gezielten Modus (`--mode <Modus>`), keine weitere Vollkampagne.
 - Atmosphäre (Build .283, Fachplan IMM): gezielter Modus `node tools/st_live/isolated.mjs --mode atmosphere` (`tools/st_live/atmosphere_smoke.mjs`) mit Kleinstdateien in der Sandbox (8×8-PNG, 1-s-WAV): Bild, Musik und Umgebung nach Ort, Kampf und Rückkehr, fehlende Datei, Dynamic Audio an/aus, Aus, schnelle Wechsel, Autoplay vor dem ersten Klick, Chatwechsel. Die Node-Schutzfälle T1–T11 stehen in `tests/ui/e11_atmosphere_*.test.js` (Profil `ui`).
 - Die Node-Gegenstücke ohne SillyTavern: `tests/v4/campaign_current.test.js` (fortlaufend gepflegt) und `tests/v4/r281_campaign.test.js` laufen in `core`.
-- Historische Vollkampagnen `campaign276` (in `fix276_smoke.mjs`), `campaign277`, `campaign278` und die 22 Modul-Smokes (`--mode both`) bleiben als ausdrückliche Modi erhalten. Ihre einzigartigen Hostprüfanteile sind im Konsolidierungsbericht aufgeführt.
+- Historische Vollkampagnen `campaign276` (in `fix276_smoke.mjs`), `campaign277`, `campaign278` und die 23 Modul-Smokes (`--mode both`; seit Arch-P5 mit `reread`) bleiben als ausdrückliche Modi erhalten. Ihre einzigartigen Hostprüfanteile sind im Konsolidierungsbericht aufgeführt.
 - Nur `smoke:st:isolated`, `smoke:st:check` und `smoke:st:clean` sind für Abnahmen zugelassen. `smoke:st`, `smoke:st:v4` und `smoke:st:c` laufen gegen ein konfiguriertes SillyTavern und löschen dort Testchats.
 
 ## Fixtures und Korpora

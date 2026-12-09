@@ -13,7 +13,7 @@ import { scanChat } from './validate.js';
 import { startCampaign, playerTurn, narratorReply, turnContext } from './engine.js';
 import { loreKeys, reportKeys } from './context.js';
 import { extractReport, tolerantJson } from './delta.js';
-import { turnPanel, NOT_ARRIVED_RULES } from './display.js';
+import { turnPanel } from './display.js';
 import { endHistoryMark, endBridge } from './v4/turn_end.js';
 import { AFTER_TRAVEL_TYPES } from './v4/commands.js';
 import { renderHud } from './hud.js';
@@ -345,8 +345,6 @@ export function turnBlock(chat, u, content, settings = {}) {
         input: r?.own_phase_refused ? '' : chat[u].mes,
         hudSpeech: !!r?.action_input,
         corrections: [...(r?.action_input ? [`INPUT MODE: ${r.action_input.mode === 'hud_roleplay' ? 'HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.' : 'HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.'}`] : []), ...notExecuted, ...paidCards, ...restCut, ...(prev && !prev.system_answer ? (state.meta?.runtime === 'v4' ? pCorrections(prev) : prev.corrections || []) : [])],
-        // .190 (N1): what the last reply put him at that he never reached (its refused arrivals), for the WHERE header
-        notReached: prev && !prev.system_answer && !prev.end ? (prev.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule)).map((x) => x.to).filter(Boolean) : [],
         // Fachplan Reise/Ort/Szene §4.9 (E1, AK3): the turn end of the last story reply, for WHERE and its bridge
         // (src/v4/turn_end.js); a System answer asked in between (about that very line) does not take it away
         lastEnd: lastStoryEnd(chat, p),
@@ -733,17 +731,10 @@ export function projectPromptHistory(messages, { keepTurns = 4, currentInput = n
 }
 
 /**
- * .190 (N4): the engine line a reply carries in the prompt history when its arrival was refused: the places it did not
- * reach and who was not met there; everything else of the reply stands as the engine booked it. Null otherwise.
+ * .190 (N4): the engine line a reply carries in the prompt history when a way of it did not arrive, from its turn end
+ * (Fachplan Reise/Ort/Szene §4.9, E1); null otherwise. Arch-P5 (Rückbau §13.8): the line from refused arrive reports
+ * is gone with them (since Arch-Paket 3 his ways arrive by default).
  */
 export function historyMark(r) {
-    // Fachplan Reise/Ort/Szene §4.9 (E1): a reply with a turn end is marked from it alone, whatever refused or left out its arrival
-    if (r?.end) return endHistoryMark(r.end);
-    const refused = (r?.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule));
-    if (!refused.length) return null;
-    const words = (to) => (typeof to === 'string' ? to.replace(/^(?:loc|realm)\./, '').replace(/[._]/g, ' ') : to?.name || null);
-    const places = [...new Set(refused.map((x) => words(x.to)).filter(Boolean))];
-    const unmet = (r.rejected || []).filter((x) => /^met_/.test(x.rule || '')).length;
-    const moved = (r.events || []).some((e) => e.t === 'scene.moved' && e.d?.at);
-    return `[ENGINE: in this reply Alaric did not reach ${places.length ? places.join(', ') : 'the place it told'}; ${moved ? 'he got only as far as the engine booked' : 'he stayed where he was'}${unmet ? ', and nobody there was met' : ''}. What it told there was not booked; everything else stands as the engine booked it.]`;
+    return r?.end ? endHistoryMark(r.end) : null;
 }

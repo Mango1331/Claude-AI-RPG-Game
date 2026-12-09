@@ -6,6 +6,7 @@ import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Driver } from './live/driver.mjs';
 import { PORTS } from './sandbox.mjs';
+import { toJsonLines } from '../extract_adapter.mjs'; // ADAPTED MOCK (Arch-P5): the scripted extractor answer below
 
 const action = 'I climb down into the old burrow.';
 const draft = '#status';
@@ -34,8 +35,10 @@ export async function scriptedNarratorResponse(res, purpose, request, text, burr
             // The truncated sentence alone can support arrival. Omit all later creatures and combat.
             assert.ok(request.messages.at(-1).content.includes(first));
             await sleep(1200);
-            completion(res, { content: JSON.stringify({ scene: 'here', expected: burrowAnswer.expected,
-                deltas: burrowAnswer.deltas.filter(event => event.type === 'arrive') }) });
+            // ADAPTED MOCK (Arch-P5, P3/4 report §12): the scripted answer is the old envelope; it is delivered as the JSON
+            // Lines of the current contract (tools/extract_adapter.mjs), as run_c.mjs delivers the other scripted answers
+            completion(res, { content: toJsonLines(JSON.stringify({ scene: 'here', expected: burrowAnswer.expected,
+                deltas: burrowAnswer.deltas.filter(event => event.type === 'arrive') })) });
             return true;
         }
         await sleep(900); // plus the runner's standard 300 ms

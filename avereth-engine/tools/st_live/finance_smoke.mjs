@@ -8,19 +8,22 @@ export function financeTurns(plan) {
     const after = 'I wait another minute beside Nell.';
     const travel = 'I leave 2 gold for Nell, then go to the nearby courtyard.';
     const reached = { new: { name: 'nearby courtyard', kind: 'site', parent: 'loc.alderwatch' } };
+    // ADAPTED MOCK (Arch-P5; Arch-Paket 4, §13.7.4): a wait step asks its answer line (minutes, done); the recorded answers
+    // left it out, which the line contract reads as no usable report (the emergency retry, then an incomplete takeover)
+    const waited = { expected: { 1: { minutes: 1, done: true } }, deltas: [] };
     return [
         { key: 'finance_meet', player: meet, plan: wait(meet), reply: 'A roadside porter named Nell walks up to Alaric and stops beside him.',
-            answer: { expected: {}, deltas: [{ seq: 1, type: 'person.new', ref: 'nell', name: 'Nell', role: 'porter', desc: ['roadside porter'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }] } },
+            answer: { expected: waited.expected, deltas: [{ seq: 1, type: 'person.new', ref: 'nell', name: 'Nell', role: 'porter', desc: ['roadside porter'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }] } },
         { key: 'finance_card', player: pay, plan: plan({ type: 'pay', to: null, amount_gold: 5, for: null, quote: pay, money: { quote: '5 gold' }, recipient_quote: 'Nell' }),
             reply: 'Nell waits while Alaric considers the payment. No coins change hands.', answer: { expected: {}, deltas: [] } },
-        { key: 'finance_after', player: after, plan: wait(after), reply: 'Nell acknowledges the 5 gold already received and waits beside Alaric.', answer: { expected: {}, deltas: [] } },
+        { key: 'finance_after', player: after, plan: wait(after), reply: 'Nell acknowledges the 5 gold already received and waits beside Alaric.', answer: waited },
         { key: 'finance_travel', player: travel, plan: plan(
             { type: 'pay', to: null, amount_gold: 2, for: null, quote: 'I leave 2 gold for Nell', money: { quote: '2 gold' }, recipient_quote: 'Nell' },
             { type: 'go', to: { new: 'nearby courtyard' }, quote: 'then go to the nearby courtyard' }),
             reply: 'No further coins change hands. Alaric leaves Nell behind and reaches the nearby courtyard.',
             answer: { expected: { 2: { arrived: true, at: reached, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: reached, with: null, forced_by: null }] } },
         { key: 'finance_travel_after', player: 'I wait one minute in the courtyard.', plan: wait('I wait one minute in the courtyard.'),
-            reply: 'Alaric waits in the courtyard. No coins change hands.', answer: { expected: {}, deltas: [] } },
+            reply: 'Alaric waits in the courtyard. No coins change hands.', answer: waited },
     ];
 }
 
@@ -38,6 +41,10 @@ export async function financeSmoke({ page, send, idle, calls, turns, onReload })
         const row = page.locator(`#chat .mes[mesid="${index}"]`);
         await row.locator('.mes_edit').click({ force: true });
         await row.locator('textarea.edit_textarea').fill(text);
+        // Arch-P5: the engine's notice of the previous edit ("payment input changed; restore its original text …", a toast)
+        // can lie over the edit's check mark, and the forced click then lands on the toast (the edit stays open: the
+        // restore to "#pay …" never reached the chat, already at A0). The notices are taken off the page first
+        await page.evaluate(() => globalThis.toastr?.remove?.());
         await row.locator('.mes_edit_done').click({ force: true });
         await idle();
     };

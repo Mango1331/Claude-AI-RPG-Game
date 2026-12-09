@@ -3,6 +3,7 @@ import {watchInput, inputTiming} from './safe_input_timing.mjs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';import zlib from 'node:zlib';
+import {COMPACT} from '../../src/v4/extract.js';
 const f=JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user03_board158.json.gz',import.meta.url))));
 const user09 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user09_207.json.gz',import.meta.url)))).chat;
 const hazardTurns = [17,21].map(i=>({key:'hazard208_'+i,player:user09[i].mes,plan:JSON.parse(user09[i].extra.avereth.plan.raw[0]),reply:user09[i+1].mes,answer:user09[i+1].extra.avereth.extraction.raw}));
@@ -102,10 +103,15 @@ export async function board159Smoke({page,send,idle,calls,worldTimings,driver,on
    if(arm==='reference')reference=after;
    else if(arm==='slot'){
     const offered=Object.values(after.world.quests).filter(q=>q.status==='listed');
-    checks.partialDayHasFourOriginals=offered.length===4&&offered.every(q=>JSON.stringify(q)===JSON.stringify(reference.world.quests[q.id]));
+    // Arch-P5: since .282 K3 (Startbrett, addd9f5e; before A0) the slot its invalid level-1 hunt leaves is taken by the engine's
+    // own level-1 substitute (guild.js introSubstitute) at a site of the answer; the four other originals stay as published
+    const originals=offered.filter(q=>reference.world.quests[q.id]),substitute=offered.filter(q=>!reference.world.quests[q.id]);
+    checks.partialDayHasFourOriginals=originals.length===4&&originals.every(q=>JSON.stringify(q)===JSON.stringify(reference.world.quests[q.id]))
+     &&substitute.length===1&&substitute[0].level===1&&/^Cull one /.test(substitute[0].title);
    }else checks[arm+'SameWorld']=JSON.stringify(after)===JSON.stringify(reference);
    const expected=arm!=='full'?['plan','board','narrator','extract']:['plan','board','board','narrator','extract'];
-   checks[arm+'ExtractorFormat']=turn.find(c=>c.purpose==='extract')?.messages[0].content.includes('Write compact single-line JSON.') === (arm==='slot');
+   // Arch-P5 (Arch-P4 JSON Lines): the compact instruction is the line contract's own (src/v4/extract.js COMPACT)
+   checks[arm+'ExtractorFormat']=turn.find(c=>c.purpose==='extract')?.messages[0].content.includes(COMPACT) === (arm==='slot');
    checks[arm+'Calls']=JSON.stringify(turn.map(c=>c.purpose))===JSON.stringify(expected) &&
     turn.every(c=>c.stream===(arm==='slot' && c.purpose==='narrator'));
   }

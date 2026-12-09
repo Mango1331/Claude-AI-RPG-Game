@@ -571,7 +571,7 @@ export function placePath(state, id) {
 /**
  * Arch-Paket 2 (§13.5): where a person belongs. A person of a place-bound role (SERVICE_ROLE: the innkeeper, the clerk, the
  * smith) gets a home at creation, the persistent place or settlement they were met at; it serves identity and context
- * (keptHere, PEOPLE OF), never presence. entity.at stays where Alaric last saw them; an older record's person without a home
+ * (the reuse of a known person: world.js roleBound, unlisted.js; PEOPLE OF: catalog.js), never presence. entity.at stays where Alaric last saw them; an older record's person without a home
  * belongs, for these readers, where he last saw them.
  */
 export const belongsAt = (e) => e?.home ?? e?.at ?? null;
@@ -649,7 +649,11 @@ const COIN_AMOUNT = /^(?:the|my|his|her|their|our|some|a|an|of|handful|few|sever
  */
 export function isLooseCoin(name) {
     // the coin itself, not whose it was or where it lies ("the bandit's coins", "the silver on the counter")
-    const phrase = normText(name || '').replace(/^.*\b[a-z]+'s?\s+/, '').split(/\s+(?:in|on|from|at|inside|under|behind|beneath|off)\s+/)[0];
+    const own = normText(name || '').replace(/^.*\b[a-z]+'s?\s+/, '');
+    // Arch-P5 (Korpus P1-geld-als-objekt, A0-24049 #46): a sum given "in coin" is coin ("the fold's thanks in coin"), not a
+    // thing lying in it; a metal after "in" stays a material ("a ring in gold")
+    if (/\sin\s+(?:coins?|money)$/.test(own)) return true;
+    const phrase = own.split(/\s+(?:in|on|from|at|inside|under|behind|beneath|off)\s+/)[0];
     const w = phrase.split(/\s+/).filter((x) => x && !COIN_AMOUNT.test(x));
     return w.length > 0 && w.every((x) => COIN_WORDS.has(x)) && w.some((x) => !['quest', 'guild'].includes(x));
 }

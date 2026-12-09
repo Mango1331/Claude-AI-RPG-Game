@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { foldChat } from '../../src/host.js';
+import { areaChat } from '../../tests/helpers/area_model.js'; // ADAPTED MOCK (Arch-P5, area model; see seed)
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user04_qol159.json.gz', import.meta.url))));
 const commands = (i) => f.chat[i].extra.avereth.ir.acts.map(({ act, source, ...c }) => ({ ...c, type: act }));
 const ROAD = /^THE ROAD — /;
@@ -28,8 +30,12 @@ const engineBlock = (request) => String(request?.messages?.find((m) => String(m.
 const chars = (request) => (request?.messages || []).reduce((n, m) => n + String(m.content || '').length, 0);
 
 export async function pulse162Smoke({ page, send, idle, calls, driver, onReload, out }) {
-    const seed = async (end) => {
-        await page.evaluate(async (prefix) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...prefix); await c.saveChat(); await c.reloadCurrentChat(); }, structuredClone(f.chat.slice(0, end)));
+    const seed = async (end, areas = false) => {
+        // ADAPTED MOCK (Arch-P5; Arch-P3 area model, as tests/v4/pulse_a163.test.js): the hunting population he seeks lives in an
+        // area since Arch-Paket 3; the recording predates it (no migration of old saves), so that turn is played on the
+        // recording carried over (tests/helpers/area_model.js); every other turn on the recording as it is
+        const prefix = areas ? areaChat(f.chat.slice(0, end), foldChat) : structuredClone(f.chat.slice(0, end));
+        await page.evaluate(async (prefix) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...prefix); await c.saveChat(); await c.reloadCurrentChat(); }, prefix);
         onReload();
         await page.waitForTimeout(600);
     };
@@ -45,8 +51,8 @@ export async function pulse162Smoke({ page, send, idle, calls, driver, onReload,
             outcome: (reply?.events || []).find((e) => e.t === 'pulse.outcome')?.d || null, corrections: reply?.corrections || [], extraction: reply?.extraction?.status };
     });
     const checks = {}, evidence = [];
-    const turnOf = async (key, end) => {
-        await seed(end);
+    const turnOf = async (key, end, areas = false) => {
+        await seed(end, areas);
         const n = calls.length;
         const t = pulse162Turns.find((x) => x.key === key);
         await send(t.player); await idle();
@@ -79,7 +85,7 @@ export async function pulse162Smoke({ page, send, idle, calls, driver, onReload,
     const reloaded = await snapshot();
     checks.reloadKeepsStreak = JSON.stringify(reloaded.pulse) === JSON.stringify(before) && !reloaded.errors.length;
     // 3b. .163 (review R1): a sought contact the firewall allows is named in the narrator's envelope rule too
-    const sought = await turnOf('pulse163sought', 79);
+    const sought = await turnOf('pulse163sought', 79, true);
     checks.soughtRegistered = (sought.state.auth?.sought || []).length > 0;
     checks.soughtExceptionInRequest = /Exception he sought himself: the [^.;]+ he is seeking/.test(sought.block) && /Nobody new in this reply|Someone new in this reply/.test(sought.block);
     // 4. an invented ambush by a newcomer in the hall (inside never has DANGER): refused, no fight, a correction

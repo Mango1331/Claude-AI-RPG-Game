@@ -360,7 +360,11 @@ export class Driver {
             user: !!m.is_user, system: !!m.is_system, record: m.extra?.avereth,
             swipe: m.swipe_id ?? 0, swipes: m.swipes, swipe_info: m.swipe_info })));
         if (relevant(chat) !== relevant(await this.chat())) throw new Error('chat changed during saved readback');
-        return saved.length === chat.length && relevant(chat) === relevant(saved);
+        // Arch-P5: the disk holds the persisted view of the chat (src/v4/persist_view.js: an older or swiped-away reply gives
+        // up its derived panel and HUD there, the live message keeps them), so the readback is compared with that view; the
+        // raw live messages differed from it already at A0 ("explicit save recovery readback differs")
+        const {persistView}=await import('../../../src/v4/persist_view.js');
+        return saved.length === chat.length && relevant(persistView(chat)) === relevant(saved);
     }
 
     /** One persistence-only recovery after an HTTP server error has actually finished. No generation or resend. */

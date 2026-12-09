@@ -12,7 +12,6 @@ import { sceneHandle } from '../../v4/scene_handles.js';
 import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
-import { NOT_ARRIVED_RULES } from '../../display.js';
 import { endCardItems } from '../../v4/turn_end.js';
 import { VERB, refusalText } from './system_actions.js';
 import { AFTER_TRAVEL_TYPES } from '../../v4/commands.js';
@@ -125,9 +124,6 @@ export function turnChanges(before, after, player, answer, content) {
         if (r?.status === 'refused' && HALT[r.reason] && !unconfirmed(r)) return; // told with its stop below
         add('where', 'warn', `Weiterreise nicht ausgeführt${quoteOf(r || c) ? `: ${quoteOf(r || c)}` : ''}`);
     });
-    // .276 (review B3): a narrated arrival the world reading refused, also without a journey of the player's own
-    const notArrived = !end && (answer?.events || []).some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive' && NOT_ARRIVED_RULES.has(e.d.rule));
-    if (settled && notArrived && !items.some((i) => i.group === 'where' && i.tone === 'warn')) add('where', 'warn', `Nicht angekommen: bleibt in ${placeName(after, after.scene.at)}`);
     // when
     const dm = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);
     if (dm > 0) add('time', 'dim', `+${dur(dm)} · ${formatClock(after.clock.minute).split(' (')[0]}`);
@@ -224,7 +220,6 @@ export function turnChanges(before, after, player, answer, content) {
         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
         // .279 (K2.1): a share like 60:40 is a discussion, never booked as another share
         else if (t === 'party' && rule === 'party_share') add('note', 'warn', 'Partyabsprache: Anteil wie 60:40 ist nicht buchbar – nichts vereinbart, das Gespräch bleibt offen');
-        else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" or "Nicht angekommen" */ }
         // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
         // coin); a payment, purchase or sale not done is told from its own step above
         // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap

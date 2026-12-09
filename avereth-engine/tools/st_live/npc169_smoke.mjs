@@ -7,6 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+// ADAPTED MOCK (Arch-P5): the User04 recording predates the area model of Arch-Paket 3; its hunting state is carried over
+// as in the tests (tests/helpers/area_model.js areaChat), so the status line reads no historic hunt as a problem
+import { areaChat } from '../../tests/helpers/area_model.js';
+import { foldChat } from '../../src/host.js';
 
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user04_qol159.json.gz', import.meta.url))));
 const HALL = 'loc.alderwatch.guild_hall', BOW = 'npc.npcbench_crossbowman', CLERKS = 'npc.npcguild_clerks';
@@ -19,14 +23,9 @@ met72.expected['1'].met = [{ who: BOW, evidence: 'the stocky man with the crossb
 const older = { seq: 1, type: 'person.new', ref: 'older_clerk', name: null, role: 'clerk', desc: ['older man with ink-stained fingers weighing something on a small brass scale'], armed: null, present: true, relevant: true, threat: false, at: HALL, band: 'SHORT', distinct_from: null, scene: null };
 export const npc169Turns = [
     { key: 'npc169met', player: BACK, plan: { commands: [{ seq: 1, type: 'go', to: HALL, quote: 'I head back over to the adventurers hall', within: null }] }, reply: f.chat[72].mes, answer: met72 },
-    // .170 (GPT review of .169 §2): a departure that already happened names the clerk but shows no presence
-    { key: 'npc170left', player: '*I walk over to the Guild hall once more*', plan: { commands: [{ seq: 1, type: 'go', to: HALL, quote: 'I walk over to the Guild hall once more', within: null }] },
-        reply: 'He walked into the Guild hall. The clerk had left the Guild hall before Alaric arrived. At the benches the stocky man with the crossbow sat over fresh maps again.',
-        answer: { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null, met: [{ who: CLERKS, evidence: 'The clerk had left the Guild hall before Alaric arrived' }, { who: BOW, evidence: 'the stocky man with the crossbow sat over fresh maps again' }] } }, deltas: [arrive] } },
-    // .171 (GPT review of .170 §3): shown at the counter, then gone before he came; the quote is only the first half
-    { key: 'npc171stoodleft', player: '*I go to the Guild hall one more time*', plan: { commands: [{ seq: 1, type: 'go', to: HALL, quote: 'I go to the Guild hall one more time', within: null }] },
-        reply: 'He walked into the Guild hall. The clerk stood behind the counter and left before Alaric arrived. At the benches the stocky man with the crossbow sat over fresh maps again.',
-        answer: { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null, met: [{ who: CLERKS, evidence: 'The clerk stood behind the counter' }, { who: BOW, evidence: 'the stocky man with the crossbow sat over fresh maps again' }] } }, deltas: [arrive] } },
+    // Arch-P5 (Rückbau §13.8): the turns npc170left and npc171stoodleft (.170/.171: a clerk the reply shows leaving before he
+    // came, reported as met, was refused by the engine's reading of the evidence words, met_evidence) are gone with that
+    // language check: who the reply shows there is the report's (§13.5, §13.6), not a sentence reading of the engine
     { key: 'npc169accept', player: f.chat[73].mes, plan: { commands: cmds(73) }, reply: f.chat[74].mes,
         answer: { scene: HALL, expected: { 1: { handled_by: { who: 'older_clerk', evidence: 'The older clerk took it, read the client line, then looked up at Alaric over the top of the slip' } } }, deltas: [older] } },
     { key: 'npc169turnin', player: f.chat[63].mes, plan: { commands: cmds(63) }, reply: f.chat[64].mes,
@@ -37,7 +36,7 @@ const allText = (request) => (request?.messages || []).map((m) => String(m.conte
 export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
     const seed = async (end) => {
         await page.evaluate(async (prefix) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...prefix); await c.saveChat(); await c.reloadCurrentChat(); },
-            structuredClone(f.chat.slice(0, end).map((m) => ({ name: m.is_user ? 'Alaric' : 'Avereth', ...m }))));
+            areaChat(f.chat.slice(0, end), (c) => foldChat(c)).map((m) => ({ name: m.is_user ? 'Alaric' : 'Avereth', ...m })));
         onReload();
         await page.waitForTimeout(600);
     };
@@ -45,12 +44,15 @@ export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
         const { foldChat, rec } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const chat = SillyTavern.getContext().chat, folded = foldChat(chat), s = folded.state;
         const user = chat.findLast((m) => m.is_user), r = chat.at(-1)?.is_user ? null : rec(chat.at(-1));
+        // Arch-P5: a coupled journey books his arrival and its dependent steps with his message (Arch-Paket 3, §13.4.2): the
+        // turn-in at the hall he arrives at is resolved there and then (cmd.resolved), no deferred step completed in the reply
+        const userEvents = (rec(user)?.events || []).filter((e) => ['cmd.resolved', 'cmd.completed', 'quest.status'].includes(e.t)).map((e) => ({ t: e.t, d: e.d }));
         const outcome = rec(user)?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
         return { errors: folded.errors, present: s.scene.present, at: s.scene.at, knowledge: s.knowledge, coin: s.entities.pc.sheet.gold, quests: Object.fromEntries(Object.entries(s.quests).map(([k, q]) => [k, q.status])),
             entities: Object.values(s.entities).filter((e) => e.kind === 'npc').map((e) => ({ id: e.id, traits: e.traits || '' })),
             outcome: outcome ? { known_at: outcome.known_at || null, desk: outcome.desk || null, expected_keys: outcome.expected_keys } : null,
             replyEvents: (r?.events || []).map((e) => ({ t: e.t, d: ['scene.entered', 'knowledge.gained', 'delta.rejected', 'cmd.completed', 'entity.created'].includes(e.t) ? (e.t === 'entity.created' ? { id: e.d.entity.id, traits: e.d.entity.traits } : e.d) : null })),
-            extraction: r?.extraction?.status || null };
+            userEvents, extraction: r?.extraction?.status || null };
     });
     const checks = {}, evidence = [];
     const play = async (key, end) => {
@@ -60,8 +62,8 @@ export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
         const st = await snapshot();
         const extract = calls.slice(n).filter((c) => c.purpose === 'extract');
         const narr = calls.slice(n).findLast((c) => c.purpose === 'narrator');
-        evidence.push({ key, outcome: st.outcome, replyEvents: st.replyEvents.filter((e) => e.d), extractorCalls: extract.length,
-            extractorExpected: allText(extract.at(-1)).split('\n').filter((l) => /^expected — /.test(l)), narratorKnownAt: allText(narr).split('\n').filter((l) => /^KNOWN AT /.test(l)) });
+        evidence.push({ key, outcome: st.outcome, userEvents: st.userEvents, quests: st.quests, replyEvents: st.replyEvents.filter((e) => e.d), extractorCalls: extract.length,
+            extractorExpected: allText(extract.at(-1)).split('\n').filter((l) => /^expected — /.test(l)), narratorPeopleOf: allText(narr).split('\n').filter((l) => /^PEOPLE OF |^- npc\./.test(l)) });
         return { st, before, extract, narr };
     };
     const ev = (st, t) => st.replyEvents.filter((e) => e.t === t);
@@ -69,27 +71,17 @@ export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
     const a = await play('npc169met', 71);
     checks.metKnownAt = JSON.stringify([...(a.st.outcome?.known_at?.['1'] || [])].sort()) === JSON.stringify([CLERKS, BOW].sort());
     checks.metEntered = ev(a.st, 'scene.entered').some((e) => e.d.id === BOW) && a.st.present.includes(BOW) && !a.st.present.includes(CLERKS);
-    checks.metAsked = a.extract.length === 1 && /"met": \[\{"who": id from KNOWN AT/.test(allText(a.extract[0])) && /met: for each person of KNOWN AT this reply shows present/.test(allText(a.extract[0]));
-    // NPC E2-B (.172): the narrator reads both as arrival cards NOT YET SHOWN, its KNOWN AT line points to them; the
-    // extractor keeps the whole KNOWN AT line (this check replaces .169's metNarratorKnownAtUnchanged)
-    checks.metNarratorArrivalCards = /^ARRIVING AT Adventurers' Guild hall, Alderwatch — people known there; NOT YET SHOWN/m.test(allText(a.narr))
-        && /^KNOWN AT Adventurers' Guild hall, Alderwatch \(met there before;.*the people carded under ARRIVING AT$/m.test(allText(a.narr))
-        && allText(a.extract[0]).split('\n').some((l) => /KNOWN AT Adventurers' Guild hall, Alderwatch/.test(l) && l.includes(`(${CLERKS})`) && l.includes(`(${BOW})`));
+    // Arch-P5 (Arch-Paket 2, §13.5): PEOPLE OF <place> in place of KNOWN AT and the arrival cards (catalog.js peopleOf); the
+    // narrator and the extractor read the same block, and the extractor's met names its ids (content/deltas.json go.met)
+    const peopleOf = (text) => /^PEOPLE OF Adventurers' Guild hall, Alderwatch \(known there;/m.test(text) && text.includes(`- ${CLERKS} — `) && text.includes(`- ${BOW} — `);
+    checks.metAsked = a.extract.length === 1 && peopleOf(allText(a.extract[0])) && /id of PEOPLE OF the reply shows there/.test(allText(a.extract[0]));
+    checks.metNarratorPeopleOf = peopleOf(allText(a.narr));
     checks.metApplied = !a.st.errors.length && a.st.extraction === 'applied' && a.st.coin === a.before.coin;
     await page.evaluate(async () => { await SillyTavern.getContext().saveChat(); await SillyTavern.getContext().reloadCurrentChat(); });
     onReload(); await page.waitForTimeout(800);
     const re = await snapshot();
     checks.reloadKeepsPresence = !re.errors.length && JSON.stringify(re.present) === JSON.stringify(a.st.present);
-    // 1b. .170: the clerk who had left stays out (met_evidence), the crossbowman at his maps is met
-    const l = await play('npc170left', 71);
-    checks.leftNotEntered = !ev(l.st, 'scene.entered').some((e) => e.d.id === CLERKS) && !l.st.present.includes(CLERKS)
-        && ev(l.st, 'delta.rejected').some((e) => e.d.rule === 'met_evidence' && e.d.item?.met?.who === CLERKS);
-    checks.leftOtherMet = ev(l.st, 'scene.entered').some((e) => e.d.id === BOW) && !l.st.errors.length && l.st.extraction === 'applied' && l.extract.length === 1;
-    // 1c. .171: the clerk shown, then gone before he came (short quote) stays out; the crossbowman is met
-    const sl = await play('npc171stoodleft', 71);
-    checks.stoodLeftNotEntered = !ev(sl.st, 'scene.entered').some((e) => e.d.id === CLERKS) && !sl.st.present.includes(CLERKS)
-        && ev(sl.st, 'delta.rejected').some((e) => e.d.rule === 'met_evidence' && e.d.item?.met?.who === CLERKS);
-    checks.stoodLeftOtherMet = ev(sl.st, 'scene.entered').some((e) => e.d.id === BOW) && !sl.st.errors.length && sl.st.extraction === 'applied' && sl.extract.length === 1;
+    // (1b/1c of .170/.171, met_evidence: gone, see npc169Turns)
     // 2. I73/I74: the older clerk is a new person who knows the acceptance; the wiry woman stays the bystander
     const b = await play('npc169accept', 73);
     const made = ev(b.st, 'entity.created').map((e) => e.d).find((e) => /older man/.test(e.traits || ''));
@@ -102,8 +94,12 @@ export async function npc169Smoke({ page, send, idle, calls, onReload, out }) {
     const c = await play('npc169turnin', 63);
     const done = c.st.replyEvents.findIndex((e) => e.t === 'cmd.completed' && e.d.seq === 2 && e.d.ok);
     const knew = c.st.replyEvents.findIndex((e) => e.t === 'knowledge.gained' && e.d.who === CLERKS && e.d.about === `f.pc.completed.${CATA}`);
+    // Arch-P5: the turn-in of the coupled journey is resolved with his message (Arch-Paket 3: cmd.resolved and the contract
+    // completed in his record), so before the handler shown in the reply learns of it; a deferred one completes in the reply
+    const doneWithMessage = c.st.userEvents.some((e) => e.t === 'cmd.resolved' && e.d.seq === 2 && e.d.status === 'resolved')
+        && c.st.userEvents.some((e) => e.t === 'quest.status' && e.d.id === CATA && e.d.to === 'completed' && e.d.step === 2);
     checks.turnInDesk = JSON.stringify(c.st.outcome?.desk) === JSON.stringify({ 2: { quest: CATA, kind: 'turn_in' } });
-    checks.turnInHandlerKnows = done >= 0 && knew > done && c.st.quests[CATA] === 'completed';
+    checks.turnInHandlerKnows = knew >= 0 && (doneWithMessage || (done >= 0 && knew > done)) && c.st.quests[CATA] === 'completed';
     checks.turnInApplied = !c.st.errors.length && c.st.extraction === 'applied' && c.extract.length === 1;
     fs.writeFileSync(path.join(out, 'npc169_requests.json'), JSON.stringify(evidence, null, 2));
     return checks;

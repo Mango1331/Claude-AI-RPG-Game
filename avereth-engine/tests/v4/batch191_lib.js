@@ -6,6 +6,7 @@ import { recordedBoardSlot } from '../../tools/replay/contract_board_slot.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineAt, loadRun } from '../../tools/replay/replay.mjs';
+import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P5): recorded extractor envelopes → JSON Lines
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const CORPUS191 = path.join(HERE, '../replay/corpus191');
@@ -13,17 +14,22 @@ export const E = await engineAt();
 const runs = {};
 export const run191 = (label) => (runs[label] ||= loadRun(label, CORPUS191));
 
-/** A scripted model: the recorded answers of message i, each passed through change(json, purpose) when given. */
+/**
+ * A scripted model: the recorded answers of message i, each passed through change(json, purpose) when given.
+ * ADAPTED MOCK (Arch-P5, P3/4 report §12): a recorded extractor answer is the old JSON envelope; it is played as the
+ * JSON Lines of the current contract (tools/extract_adapter.mjs, as tools/replay/replay.mjs does), after change.
+ */
 function scripted(answers, change) {
     const queue = [...(answers || [])];
+    const lines = (text, purpose) => (/^extract/.test(purpose) ? toJsonLines(text) : text);
     return async ({ purpose, messages }) => {
         const next = queue.shift();
         if (!next) throw Object.assign(new Error(`no recorded answer for ${purpose}`), { code: 'LLM_PROVIDER', status: 500, retryable: false });
         if (next.error) throw Object.assign(new Error('replayed provider error'), { code: 'LLM_PROVIDER', status: next.error.status, retryable: false });
-        if (!change) return recordedBoardSlot(next.content, purpose, messages);
+        if (!change) return lines(recordedBoardSlot(next.content, purpose, messages), purpose);
         let json;
-        try { json = JSON.parse(next.content); } catch { return next.content; }
-        return recordedBoardSlot(JSON.stringify(change(json, purpose) ?? json), purpose, messages);
+        try { json = JSON.parse(next.content); } catch { return lines(next.content, purpose); }
+        return lines(recordedBoardSlot(JSON.stringify(change(json, purpose) ?? json), purpose, messages), purpose);
     };
 }
 

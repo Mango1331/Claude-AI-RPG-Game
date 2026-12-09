@@ -3,7 +3,7 @@
 //   npm run smoke:st:check               only check what is needed (no install, no run)
 //   npm run smoke:st:clean               remove the sandbox (only a marked one, never while a run holds it)
 //   node tools/st_live/isolated.mjs --mode <mode>[,<mode>…]   targeted modes (see MODES), e.g. --mode hub272,ops273
-//   node tools/st_live/isolated.mjs --mode both               the 22 historical module smokes in standard AND failsoft:
+//   node tools/st_live/isolated.mjs --mode both               the 23 module smokes (22 historical, Arch-P5 reread) in standard AND failsoft:
 //                                                             only on explicit request (wide host changes)
 // Repository-Konsolidierung 02.12.2026: the default was "both" (all historical modules twice); it is the one standing
 // campaign now, and targeted modes cover a new host feature.
@@ -29,7 +29,7 @@ const flag = (f) => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 
 // the module smokes of run_c.mjs: "standard" is all of them, "failsoft" the same with the failsoft probes
-const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP', 'HOST_CONTRACT'];
+const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP', 'HOST_CONTRACT', 'REREAD'];
 const MODES = {
     party217: {AVERETH_SMOKE_PARTY217:'1'},
     // UI-0 (E0): the host contract over the base turns (tools/st_live/host_contract_smoke.mjs)
@@ -81,6 +81,11 @@ const MODES = {
     action_host: { AVERETH_SMOKE_ACTION_HOST: '1' },
     action_context: { AVERETH_SMOKE_ACTION_HOST:'1', AVERETH_SMOKE_ACTION_HUD:'1', AVERETH_SMOKE_CONTINUITY:'1', AVERETH_SMOKE_NPC172:'1' },
     narrator_streaming: { AVERETH_SMOKE_NARRATOR_STREAMING: '1' },
+    // Arch-P5: the NPC smokes alone (tools/st_live/npc169_smoke.mjs, npc172_smoke.mjs; also part of standard and failsoft)
+    npc: { AVERETH_SMOKE_NPC169: '1', AVERETH_SMOKE_NPC172: '1' },
+    // Arch-P5: "Erneut übernehmen" after an unreadable report, with save and reload (tools/st_live/reread_smoke.mjs; also
+    // part of standard and failsoft)
+    reread: { AVERETH_SMOKE_REREAD: '1' },
     native_world: {AVERETH_SMOKE_NATIVE_WORLD:'1'},
     user05: {AVERETH_SMOKE_USER05:'1'},
     user05_review: {AVERETH_SMOKE_USER05:'1',AVERETH_SMOKE_NATIVE_WORLD:'1',AVERETH_SMOKE_PULSE167:'1',AVERETH_SMOKE_ACTION_REVIEW:'1'},

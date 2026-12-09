@@ -248,3 +248,23 @@ test('An explicitly free hyphenated utensil still matches its extractor label', 
     const s = reply(player(location()).state,[spoon],'An unclaimed bone-handled spoon lies by the ashes.').state;
     assert.deepEqual(local(s).map(o => o.name),[spoon.name]);
 });
+
+test('Arch-P5 (Korrektur einer P3-Regression, §13.4.3): from the lookout his look around the camp below is his approach; the camp the story has him reach gets its ordinary stock', () => {
+    const s=location('rise above the forest camp');
+    s.facts.camp={s:site,p:'camp',o:'the camp below the rise sits empty'};
+    const look=player(s);
+    // the way to the camp not known yet is no way the engine books (place not known yet); it stays his approach
+    assert.equal(look.outcome.camp.approach,true);
+    assert.equal(look.outcome.camp.far,false);
+    const camp={new:{name:'forest camp',kind:'site',parent:site}};
+    const r=replyTurnV4(look.state,content,{scene:camp,expected:{},deltas:[{seq:1,type:'arrive',at:camp},{...bowl,seq:2}]},
+        {prose:'Alaric walks down into the forest camp. '+prose});
+    const at=r.state.scene.at;
+    assert.equal(r.state.places[at].name,'forest camp');
+    assert.ok(!r.rejected.some(x=>x.rule==='camp_stock'),JSON.stringify(r.rejected));
+    const stock=Object.values(r.state.objects).filter(o=>o.holder?.loc===at);
+    assert.equal(stock.length,1); assert.equal(stock[0].qty,2);
+    assert.deepEqual(r.state.places[at].camp_stock,[stock[0].id]);
+    assert.equal(r.state.places[site].camp_stock,undefined,'the lookout gets none');
+    assert.equal(money(r.state),money(s));
+});

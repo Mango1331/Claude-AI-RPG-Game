@@ -156,6 +156,9 @@ test('coin: the other side of a trade the engine books does not give him coin (a
 test('coin: "the bandit\'s coins", "the silver on the counter" are loose coin; a purse or a pouch of coins is a thing', () => {
     for (const t of ['the bandit\'s coins', 'the dead man\'s silver', 'the silver on the counter', 'coins from the chest', 'a pile of coins', '14 gold']) assert.equal(isLooseCoin(t), true, t);
     for (const t of ['a coin purse', 'his purse', 'a pouch of coins', 'the loot', 'Tomas\' purse']) assert.equal(isLooseCoin(t), false, t);
+    // Arch-P5 (Korpus P1-geld-als-objekt): a sum given in coin is coin; a metal after "in" is a material
+    for (const t of ['the fold\'s thanks in coin', 'his wages in coins']) assert.equal(isLooseCoin(t), true, t);
+    for (const t of ['a ring in gold', 'the silver in the chest']) assert.equal(isLooseCoin(t), t === 'the silver in the chest', t);
 });
 
 // ------------------------------------------------------------------------------------------------ 2./3. trade

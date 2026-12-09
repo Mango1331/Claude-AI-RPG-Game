@@ -1700,8 +1700,6 @@ function journeyLine(state, here) {
 function whereLines(state, input, opts, content, notHere = null) {
     const here = placeName(state, state.scene.at);
     const town = state.scene.location && state.places?.[state.scene.location]?.name;
-    const said = (to) => (typeof to === 'string' ? (state.places?.[to] ? placeName(state, to) : null) : to?.name || null);
-    const missed = [...new Set((opts.notReached || []).map(said).filter((n) => n && n !== here))];
     const threshold = thresholdSlot(state);
     const roster = threshold && encounterRoster(state,threshold);
     const steps = (opts.outcome?.actions || []).map((a) => String(a).replace(/^\d+\.\s*/, '')).filter((a) => /^(?:GOES|CONTINUES|RETURNS|DEPARTS)\b/.test(a)).map((a) => a.split(' (')[0]);
@@ -1735,7 +1733,7 @@ function whereLines(state, input, opts, content, notHere = null) {
     // Fachplan Reise/Ort/Szene §4.9 (E1): the last reply's turn end names what he did not get to and bridges to where he is
     const bridge = opts.lastEnd ? endBridge(opts.lastEnd, state) : null;
     return [
-        `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${bridge ? ` ${bridge} Only established observations from here carry forward.` : missed.length ? ` The last reply's ${missed.join(', ')} ${missed.length > 1 ? 'were' : 'was'} not reached. Only established observations from here carry forward.` : ''}`,
+        `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${bridge ? ` ${bridge} Only established observations from here carry forward.` : ''}`,
         state.scene.focus ? `Standpoint at this site: ${state.scene.focus}` : '',
         journeyLine(state, here),
         ...travelTargetLines(state,content,opts.outcome,true),

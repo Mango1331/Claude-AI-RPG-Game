@@ -9,6 +9,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { foldChat } from '../../src/host.js';
+// Arch-P5 (Arch-Paket 2, §13.5): the narrator and the extractor read PEOPLE OF <place> (catalog.js peopleOf) in place of
+// the arrival cards NOT YET SHOWN and KNOWN AT; the checks of those two blocks read it now. ADAPTED MOCK: the recording
+// predates the area model of Arch-Paket 3 and is carried over as in the tests (tests/helpers/area_model.js areaChat)
+import { areaChat } from '../../tests/helpers/area_model.js';
 
 const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user04_qol159.json.gz', import.meta.url))));
 const SEED = 71; // I0–I70: at the inn
@@ -46,7 +50,7 @@ const allText = (request) => (request?.messages || []).map((m) => String(m.conte
 
 export async function npc172Smoke({ page, send, idle, calls, onReload, out }) {
     await page.evaluate(async (prefix) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...prefix); await c.saveChat(); await c.reloadCurrentChat(); },
-        structuredClone(f.chat.slice(0, SEED).map((m) => ({ name: m.is_user ? 'Alaric' : 'Avereth', ...m }))));
+        areaChat(f.chat.slice(0, SEED), (c) => foldChat(c)).map((m) => ({ name: m.is_user ? 'Alaric' : 'Avereth', ...m })));
     onReload();
     await page.waitForTimeout(600);
     const snapshot = () => page.evaluate(async () => {
@@ -67,8 +71,8 @@ export async function npc172Smoke({ page, send, idle, calls, onReload, out }) {
         const narr = calls.slice(n).findLast((c) => c.purpose === 'narrator');
         const nt = allText(narr).split('\n');
         evidence.push({ key, arrival: st.context?.arrivalNpcIds || null, focus: st.context?.focusNpcIds || null,
-            narratorArrival: nt.filter((l) => /^ARRIVING AT |NOT YET SHOWN$|between you/.test(l)), narratorKnownAt: nt.filter((l) => /^KNOWN AT /.test(l)),
-            extractorKnownAt: allText(extract.at(-1)).split('\n').filter((l) => /KNOWN AT /.test(l)).map((l) => l.slice(0, 400)), threads: Object.values(st.threads).filter((t) => t.text === WORD) });
+            narratorPeopleOf: nt.filter((l) => /^PEOPLE OF |between you/.test(l)),
+            extractorPeopleOf: allText(extract.at(-1)).split('\n').filter((l) => /^PEOPLE OF |^- npc\./.test(l)).map((l) => l.slice(0, 400)), threads: Object.values(st.threads).filter((t) => t.text === WORD) });
         return { st, before, extract, narr: nt };
     };
     const word = (st) => Object.values(st.threads).filter((t) => t.text === WORD);
@@ -93,11 +97,13 @@ export async function npc172Smoke({ page, send, idle, calls, onReload, out }) {
     checks.oneCardKeepsInterlocutor = (b.st.context?.arrivalNpcIds || []).length === 1 && (b.st.context?.focusNpcIds || []).includes(CLERKS)
         && b.narr.some((l) => /^ {2}toward Alaric: .*; between you: The clerk promised to put in a word/.test(l));
     const c = await play('npc172back');
-    const head = c.narr.findIndex((l) => l.startsWith('• ') && l.includes(`[${CLERKS}]`) && l.endsWith('; NOT YET SHOWN'));
-    checks.arrivalCard = c.narr.some((l) => l.startsWith("ARRIVING AT Adventurers' Guild hall, Alderwatch — people known there; NOT YET SHOWN")) && head >= 0
-        && /^ {2}toward Alaric: .*; between you: The clerk promised to put in a word/.test(c.narr[head + 1] || '') && (c.st.context?.arrivalNpcIds || []).includes(CLERKS);
-    checks.narratorKnownAtTrimmed = c.narr.filter((l) => l.startsWith('KNOWN AT ')).every((l) => !l.includes(`(${CLERKS})`));
-    checks.extractorKnownAtFull = c.extract.length === 1 && allText(c.extract[0]).split('\n').some((l) => /KNOWN AT /.test(l) && l.includes(`(${CLERKS})`));
+    // Arch-P5: her line of PEOPLE OF with the open agreement (was: her arrival card NOT YET SHOWN), once for the narrator; the
+    // extractor reads the same block (was: the whole KNOWN AT line)
+    const own = (lines) => lines.filter((l) => l.startsWith(`- ${CLERKS} — `));
+    checks.arrivalCard = c.narr.some((l) => l.startsWith("PEOPLE OF Adventurers' Guild hall, Alderwatch (known there;"))
+        && own(c.narr).length === 1 && /between you: The clerk promised to put in a word/.test(own(c.narr)[0]) && (c.st.context?.arrivalNpcIds || []).includes(CLERKS);
+    checks.extractorKnownAtFull = c.extract.length === 1 && allText(c.extract[0]).split('\n').some((l) => l.startsWith("PEOPLE OF Adventurers' Guild hall, Alderwatch (known there;"))
+        && own(allText(c.extract[0]).split('\n')).length === 1;
     // 3. the reply meets her and settles it by its words without who: the parties stay
     checks.settledKeepsParties = word(c.st).length === 1 && word(c.st)[0].status === 'resolved' && JSON.stringify(word(c.st)[0].who) === JSON.stringify(['pc', CLERKS])
         && c.st.present.includes(CLERKS) && c.st.replyEvents.filter((e) => e.t === 'thread.set').length === 1 && !c.st.errors.length && c.st.extraction === 'applied' && c.st.coin === c.before.coin;

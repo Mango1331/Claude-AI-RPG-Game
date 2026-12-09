@@ -38,7 +38,7 @@
       "summary": "For this GO only: nothing to answer about his arrival (the engine books it). Only when a halt stops him on the way, with may name the people of PRESENT on the way with him.",
       "shape": {
         "with": "ids of PRESENT on the way with him (only when a halt stops him), or null",
-        "met": "[{who: id of KNOWN AT the reply shows there, evidence: its words}] or null"
+        "met": "[{who: id of PEOPLE OF the reply shows there, evidence: its words}] or null"
       }
     },
     "activity": {

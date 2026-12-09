@@ -200,7 +200,7 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null } 
     // Active hunting sites are named by id in QUESTS, even after a visit removes them from reportedPlaces.
     // Keep those same ids valid for Planner/Extractor references; add still enforces room visibility.
     for (const q of contracts(state)) if (q.status === 'active' && q.hunt?.at) add(q.hunt.at);
-    // .282 K11 (E9-05): an active delivery's target place too (objective.where a place id), with its chain (PLACE ANCESTRY)
+    // .282 K11 (E9-05): an active delivery's target place too (objective.where a place id)
     for (const q of Object.values(state.quests || {})) if (q.status === 'active') for (const o of q.objectives || []) if (typeof o.where === 'string' && state.places[o.where]) add(o.where);
     const outside = mine && state.places[mine]?.parent;
     if (outside && state.places[outside] && !ids.includes(outside)) { ids.push(outside); tier.set(outside, 'p'); }

@@ -1512,7 +1512,9 @@ const HANDLERS = {
                     return {status:'resolved', line:'The separate travel step decides the route. No camp items are established from this viewpoint.'};
                 }
                 const go = HANDLERS.go(s, content, {seq:c.seq, type:'go', to:{new:view.name}, relation:'reach', quote:c.quote, ...searchTerms(c), ...(c.relation === 'search' && typeof c.alone === 'boolean' ? { alone: c.alone } : {})}, ctx, emit, envx);
-                if (go.status !== 'authorized' || !ctx.auth.gos.length) {
+                // Arch-P5 (Korrektur einer Regression aus Arch-Paket 3, §13.4.3): the way to the camp below, not known yet, is no way
+                // the engine books ('place not known yet'): where the story shows him get there, he is there; it stays his approach
+                if ((go.status !== 'authorized' && go.reason !== 'place not known yet') || !ctx.auth.gos.length) {
                     ctx.camp = {...view, approach:false, far:true, free:false};
                     return go;
                 }

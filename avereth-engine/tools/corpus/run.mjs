@@ -1,7 +1,7 @@
 // Zielkorpus (Fachplan §13.9 Paket 1, §13.10.3 Stufe 1): replay each corpus case on a build, chained with its follow-up
 // input on the state the replayed turn produced, and measure the context the build sends.
 //
-//   node tools/corpus/run.mjs [--engine <avereth-engine dir>] [--case <id>]… [--out <file>] [--prompts <file>] [--gold]
+//   node tools/corpus/run.mjs [--engine <avereth-engine dir>] [--case <id>]… [--out <file>] [--prompts <file>] [--gold] [--areas]
 //
 // The recorded answers (planner, board, narrator, extractor) are fed in call order; nothing is sent to a provider. A
 // case is the original input (`input`) on its recorded prefix and the original next input (`follow`) on the new state.
@@ -15,6 +15,10 @@
 // --gold reads the money words of the bisheriges Münzsystem in the recorded texts and answers value-equally as Gold
 // (1 cp = 1 Gold, tools/gold/convert.mjs); the originals are never changed. Without --engine the build of this
 // checkout runs.
+// Arch-P5: --areas carries each recorded prefix over to the area model of Arch-Paket 3 first (ADAPTED MOCK,
+// tests/helpers/area_model.js areaChat: Umland, hunting area, habitat; no kill, death or flight added), so that a result
+// owed only to a prefix recorded before the area model (a hunt without its area) is told from one of the build. The result
+// says so (`areas`); without the flag the recorded prefix is played as it is.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -27,6 +31,7 @@ const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1
 const many = (name) => args.flatMap((a, i) => (a === name ? [args[i + 1]] : []));
 const engine = path.resolve(opt('--engine') || path.join(HERE, '..', '..'));
 const gold = args.includes('--gold');
+const areas = args.includes('--areas');
 const only = new Set(many('--case'));
 const load = (p) => import(pathToFileURL(path.join(engine, p)));
 
@@ -36,6 +41,7 @@ const { capacityError } = await load('src/v4/request_control.js');
 const { assertOwnership } = await load('src/v4/world.js');
 const { loadProductContent } = await load('tests/helpers.js');
 const { bare } = await load('tests/helpers/movement_chain.js');
+const { areaChat } = areas ? await load('tests/helpers/area_model.js') : {};
 const goldText = gold ? (await import(pathToFileURL(path.join(HERE, '..', 'gold', 'convert.mjs')))) : null;
 // Arch-P4 (§13.7.1): the engine reads only JSON Lines; a recorded extractor answer of the old contract is converted on load
 const { toJsonLines } = await import(pathToFileURL(path.join(HERE, '..', 'extract_adapter.mjs')));
@@ -228,10 +234,12 @@ const prompts = [];
 for (const kase of manifest.cases) {
     if (only.size && !only.has(kase.id)) continue;
     const doc = original(kase.run);
-    const chat = doc.chat.filter((m) => !m.chat_metadata);
-    const users = chat.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
+    const recordedChat = doc.chat.filter((m) => !m.chat_metadata);
+    const users = recordedChat.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
     const u = users[kase.input - 1];
-    const res = { id: kase.id, run: kase.run, input: kase.input, follow: kase.follow, klasse: kase.klasse, pdvs: kase.pdvs, gold, text: chat[u].mes };
+    // --areas: the prefix before this input carried over (ADAPTED MOCK); the input, its reply and what follows stay recorded
+    const chat = areas ? areaChat(recordedChat, (c) => foldChat(c), u) : recordedChat;
+    const res = { id: kase.id, run: kase.run, input: kase.input, follow: kase.follow, klasse: kase.klasse, pdvs: kase.pdvs, gold, ...(areas ? { areas } : {}), text: chat[u].mes };
     let before = null, after = null, followAfter = null;
     try {
         const prefix = foldChat(chat.slice(0, u));
@@ -274,7 +282,7 @@ for (const kase of manifest.cases) {
     process.stderr.write(`${kase.id}: ${res.error ? 'ERROR ' + res.error : `exact=${res.exact} diff=${(res.differences || []).join(',')}`}\n`);
 }
 
-const summary = { engine, gold, cases: results.length, exact: results.filter((r) => r.exact).length, errors: results.filter((r) => r.error).length };
+const summary = { engine, gold, ...(areas ? { areas } : {}), cases: results.length, exact: results.filter((r) => r.exact).length, errors: results.filter((r) => r.error).length };
 const geo = (role) => {
     const rows = prompts.map((p) => p[role]).filter(Boolean);
     const unit = role === 'narrator' ? 'tokens' : 'chars';

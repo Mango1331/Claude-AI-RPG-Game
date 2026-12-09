@@ -30,6 +30,12 @@ function original(name, mutate = () => {}) {
     const p = plan(s, c.commands, c.input); mutate(s, a);
     return { ...applyWorld(s, content, a, { prose: c.prose, msg: c.msg }), planned: s, p };
 }
+// ADAPTED MOCK (Arch-P5, Rückbau §13.8): the Guild hall the original reply narrates at Marsh Hollow, as the current contract
+// reports it: its place line with the function guild_hall (tools/extract_adapter.mjs: guild.branch → place function). Until
+// Arch-P5 the engine inferred that branch itself from the premises' title word, a present clerk role and a prose sentence
+// check; that heuristic is gone, the hall is a place with its function. The payment assertions (P) are unchanged.
+const withHall = (a) => { const hall = a.deltas.find((d) => d.type === 'arrive' && typeof d.at === 'object').at;
+    a.deltas.push({ seq: 8, type: 'guild.branch', place: structuredClone(hall) }); return a; };
 // Build .142 (finance consolidation §4.3/§7): these gifts are written as a fresh answer in the finance contract
 // (delta-1.13) would carry them – phase, relation and the money words given explicitly – because what they test (a
 // separate gift beside a trade pays, a recount never does) is exactly what the old contract could not say; the old
@@ -130,7 +136,7 @@ test('119 original Marsh Hollow plan keeps the handover conditional even when GO
     assert.equal(p.ctx.resolutions.find(x => x.type === 'quest.turn_in').status, 'conditional');
 });
 test('119 untouched Marsh Hollow T117 recognizes the staffed hall but correctly refuses only three of six kills', () => {
-    const r = original('branch'), qid = source('branch').commands.at(-1).quest;
+    const r = original('branch', (s, a) => withHall(a)), qid = source('branch').commands.at(-1).quest;
     assert.equal(r.state.scene.at, 'loc.marsh_hollow.marsh_hollow_guild_hall');
     assert.equal(hallOf(r.state, r.state.scene.at), r.state.scene.at);
     assert.equal(r.state.quests[qid].status, 'active');
@@ -140,7 +146,7 @@ test('119 untouched Marsh Hollow T117 recognizes the staffed hall but correctly 
 });
 test('119 a READY control on the exact Marsh Hollow chain pays once after branch and arrival', () => {
     // Explicit positive control: three kills already exist; change the contract requirement, never fabricate kills.
-    const r = original('branch', s => { s.quests[source('branch').commands.at(-1).quest].objectives[0].qty = 3; });
+    const r = original('branch', (s, a) => { s.quests[source('branch').commands.at(-1).quest].objectives[0].qty = 3; withHall(a); });
     const qid = source('branch').commands.at(-1).quest;
     assert.equal(r.state.quests[qid].status, 'completed');
     assert.equal(r.state.entities.pc.sheet.gold, r.planned.entities.pc.sheet.gold + 140);
@@ -151,15 +157,10 @@ test('119 a READY control on the exact Marsh Hollow chain pays once after branch
     const again = plan(replay, [source('branch').commands.at(-1)], 'I turn in the strider cull.');
     assert.equal(again.events.filter(e => e.t === 'transaction.completed').length, 0);
 });
-for (const prose of [
-    'A sign outside reads Guild hall. The villager said, "A Guild clerk works behind the counter."',
-    'A Guild clerk will staff the counter tomorrow.',
-    'No clerk worked at the Guild counter.',
-]) test('119 even a misreported local clerk cannot establish a branch from hearsay, future or negation: ' + prose, () => {
-    const c = source('branch'), s = structuredClone(states.branch); plan(s, c.commands, c.input);
-    const r = applyWorld(s, content, c.answer, { prose, msg: c.msg });
-    assert.equal(hallOfSettlement(r.state, 'loc.marsh_hollow'), null);
-});
+// Arch-P5 (Rückbau §13.8, "Tests, die aufgegebene Restriktionen sichern"): the three cases "even a misreported local clerk
+// cannot establish a branch from hearsay, future or negation" tested the removed sentence heuristic (hearsay, future,
+// negation of a clerk sentence) and passed without it for no reason of theirs; they are gone with it. No branch without the
+// reported function stays tested below (a sign and no local clerk, absent staff, no player GO, old Ruleset 1).
 test('119 a clerk in an ordinary shop grants no Guild services', () => {
     const r = original('branch', (s, a) => {
         const hall = a.deltas.find(d => d.type === 'arrive' && typeof d.at === 'object').at;
@@ -184,7 +185,7 @@ test('119 original plan and extraction through Runtime, JSON reload and swipe pr
     const calls = [], llm = async req => {
         calls.push(req.purpose);
         if (req.purpose === 'plan') return JSON.stringify({ commands: c.commands });
-        if (req.purpose === 'extract') return toJsonLines(JSON.stringify(c.answer)); // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
+        if (req.purpose === 'extract') return toJsonLines(JSON.stringify(withHall(structuredClone(c.answer)))); // ADAPTED MOCK (Arch-P4/P5): old-contract answer converted (tools/extract_adapter.mjs), with the hall's place line (withHall)
         throw Error(req.purpose);
     };
     await prepareGenerationAsync(chat, content, { llm, settings: { planner: true } });
@@ -206,6 +207,16 @@ test('119 a sign and no local clerk cannot establish a functional branch or pay'
     const r = original('branch', (s, a) => { a.deltas = a.deltas.filter(d => !['person.new', 'aware', 'fact'].includes(d.type)); });
     assert.equal(hallOfSettlement(r.state, 'loc.marsh_hollow'), null);
     assert.equal(r.state.entities.pc.sheet.gold, r.planned.entities.pc.sheet.gold);
+});
+test('119 Arch-P5: the reported hall is the institution (§13.7.2): a READY contract is paid once on his turn-in and arrival there, with or without a clerk line, as at the content halls', () => {
+    // The payout's P conditions are his turn-in, his arrival at the hall and the contract's state; no person line was ever
+    // one of them at a content hall (world.js arrive_guild_hall). Until Arch-P5 a clerk was needed only to infer the branch
+    // itself (the removed title-word heuristic); no new rejection rule takes its place (Paket 5 §2)
+    const qid = source('branch').commands.at(-1).quest;
+    const r = original('branch', (s, a) => { s.quests[qid].objectives[0].qty = 3; withHall(a); a.deltas = a.deltas.filter(d => !['person.new', 'aware', 'fact'].includes(d.type)); });
+    assert.equal(hallOfSettlement(r.state, 'loc.marsh_hollow'), 'loc.marsh_hollow.marsh_hollow_guild_hall');
+    assert.equal(r.state.entities.pc.sheet.gold, r.planned.entities.pc.sheet.gold + 140);
+    assert.equal(r.events.filter(e => e.t === 'transaction.completed' && e.d.quest === qid).length, 1);
 });
 test('119 absent staff and unconfirmed travel cannot lend the destination functional status or pay', () => {
     const r = original('branch', (s, a) => {

@@ -2,7 +2,12 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import path from 'node:path';
+import {foldChat} from '../../src/host.js';
+import {areaChat} from '../../tests/helpers/area_model.js';
 const fixture=JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../../tests/v4/fixtures/user05_202.json.gz',import.meta.url))));
+// ADAPTED MOCK (Arch-P5; Arch-P3 area model, tests/helpers/area_model.js): the recording's four listed hunts predate areas (no
+// migration of old saves), which the status line's integrity counted as four problems; every prefix is played carried over
+for(const [k,p] of Object.entries(fixture.prefixes))fixture.prefixes[k]=areaChat(p,foldChat);
 const narratorContract=fs.readFileSync(new URL('../../content/narrator/Avereth_Narrator_Contract_v4.txt',import.meta.url),'utf8');
 const contractRevision=narratorContract.split(/\r?\n/).find(line=>line.startsWith('Contract revision: '));
 const control={active:false,binding:null};

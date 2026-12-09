@@ -35,12 +35,12 @@ test('B3: a refused turn-in and board reading make a card in plain German, also 
     assert.ok(c.texts.some((t) => /^Brett nicht gelesen: „.+“ – hier hängt kein Gildenbrett$/.test(t)), JSON.stringify(c.texts));
 });
 
-test('B3: a turn-in of a contract already done, a narrated arrival without a journey, a walk refused (archived turns)', () => {
+// Arch-P5 (Rückbau §13.8): the line "Nicht angekommen: bleibt in …" read a refused arrive report of the reply (s01_stadt
+// 73→74, an archived record); arrive reports are gone since Arch-Paket 3 (his ways arrive by default), a way that does not
+// arrive is told from the turn end ("Reise unterbrochen", turn_end.js). That part of the case is gone with its reader.
+test('B3: a turn-in of a contract already done, a walk refused (archived turns)', () => {
     const done = card(SC.s08_handel.chat, 47, 48);
     assert.ok(done.html && done.texts.some((t) => /^Auftrag nicht abgegeben: „.+“ – bereits abgeschlossen$/.test(t)), JSON.stringify(done.texts));
-    const room = card(SC.s01_stadt.chat, 73, 74);
-    const at = foldChat(SC.s01_stadt.chat.slice(0, 75)).state;
-    assert.ok(room.texts.some((t) => t === `Nicht angekommen: bleibt in ${at.places[at.scene.at].name}` || t.startsWith('Nicht angekommen: bleibt in ')), JSON.stringify(room.texts));
     const sealed = card(SC.s07_kampf.chat, 61, 62);
     const go = sealed.texts.find((t) => /^(Weg nicht genommen|Weiterreise nicht ausgeführt)/.test(t));
     assert.ok(go, JSON.stringify(sealed.texts));
@@ -49,14 +49,15 @@ test('B3: a turn-in of a contract already done, a narrated arrival without a jou
     assert.match(go, /^Weiterreise nicht ausgeführt: „.+“$/, 'a later walk of the message, told as with an unconfirmed stop (GPR1)');
 });
 
-test('B3: over every archived turn a refused game step or a refused arrival is never silent, and no raw reason is shown', () => {
+// Arch-P5 (Rückbau §13.8): an archived refused arrive report is no longer read (see above); the turns with a refused game step
+// of his stay the measure
+test('B3: over every archived turn a refused game step is never silent, and no raw reason is shown', () => {
     let refusedTurns = 0, silent = [];
     for (const [name, chat] of [['user20', U20], ...Object.entries(SC).map(([k, v]) => [k, v.chat])]) {
         for (const [u, r] of turnPairs(chat, 9999)) {
-            const o = outcomeOf(rec(chat[u])), answer = rec(chat[r]);
+            const o = outcomeOf(rec(chat[u]));
             const refused = (o?.resolutions || []).filter((x) => x.status === 'refused' && ['quest.turn_in', 'buy', 'sell', 'pay', 'give', 'go', 'quest.accept', 'board.read', 'take', 'activity'].includes(x.type));
-            const notArrived = (answer?.events || []).filter((e) => e.t === 'delta.rejected' && (e.d.item?.type === 'arrive' && ['no_go', 'passage', 'place', 'combat'].includes(e.d.rule)));
-            if (!refused.length && !notArrived.length) continue;
+            if (!refused.length) continue;
             refusedTurns++;
             const c = card(chat, u, r);
             const told = c.texts.filter((t) => /nicht|unterbrochen|Nicht angekommen|erst nach der Ankunft/.test(t));

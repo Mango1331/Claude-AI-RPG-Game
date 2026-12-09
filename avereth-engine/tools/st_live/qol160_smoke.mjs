@@ -11,7 +11,9 @@ export const qol160Turns = [
         answer: { scene: hall, expected: { 1: { arrived: true, at: hall, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: hall, with: null, forced_by: null, scene: hall }] } },
     { key: 'qol160titan', player: f.chat[81].mes, plan: { commands: commands(81) }, reply: 'The lance struck the Titan. Alerted to the attack, it swung toward the cast.', answer: { scene: 'here', expected: {}, deltas: [] } },
     { key: 'qol160clear', player: f.chat[51].mes, plan: { commands: commands(51) }, reply: 'The Warden fell. The guardian seal gave way, leaving access below; Alaric stayed in the hall.', answer: { scene: 'here', expected: {}, deltas: [] } },
-    { key: 'qol160search', player: f.chat[59].mes, plan: { commands: commands(59) }, reply: 'Alaric searched the chamber. The guardian seal remained released, but he stayed on floor one.', answer: { scene: 'here', expected: {}, deltas: [] } },
+    // ADAPTED MOCK (Arch-P5, GPT-P34-06): his search asks its answer line (minutes, done); the scripted answer left it out, which
+    // the line contract reads as an incomplete takeover. The minutes are the recording's own (I60 booked 30). Original: expected {}
+    { key: 'qol160search', player: f.chat[59].mes, plan: { commands: commands(59) }, reply: 'Alaric searched the chamber. The guardian seal remained released, but he stayed on floor one.', answer: { scene: 'here', expected: { 1: { minutes: 30, done: true } }, deltas: [] } },
     { key: 'qol160guild', player: f.chat[65].mes, plan: { commands: [] }, reply: 'Alaric asked about deeper levels. The clerk considered the question.', answer: { scene: 'here', expected: {}, deltas: [] } },
 ];
 let reading = false;
@@ -24,7 +26,9 @@ export async function qol160Smoke({ page, send, idle, calls, driver, onReload, o
         return { at: s.scene.at, awareness: s.scene.awareness, concealed: s.scene.concealed, coin: s.entities.pc.sheet.gold,
             cards: (chat.at(-1)?.extra?.display_text?.match(/class="avereth-board-card"/g) || []).length,
             context: r?.narration?.context, errors: folded.errors, extraction: r?.extraction?.status,
-            boardShown: r?.events?.filter(e => e.t === 'board.shown').length || 0 };
+            // Arch-P5 (Arch-P3 §13.4.2): his way to the hall arrives with his own message, and the board he reads there is shown with
+            // it; counted over the turn (his message and the reply), as before it was counted on the reply alone
+            boardShown: chat.slice(chat.findLastIndex(m => m.is_user)).flatMap(m => m?.extra?.avereth?.events || []).filter(e => e.t === 'board.shown').length };
     });
     const checks = {}, evidence = [];
     for (const [key, end] of [['board', 71], ['titan', 81], ['clear', 51], ['search', 59], ['guild', 65]]) {

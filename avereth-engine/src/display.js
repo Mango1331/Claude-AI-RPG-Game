@@ -1,8 +1,7 @@
-import { encounterArea, placeName } from './v4/domain.js';
+import { encounterArea } from './v4/domain.js';
 import { endPanelLine } from './v4/turn_end.js';
 import { trueDungeonOf } from './v4/dungeon.js';
 import { offerAvailability } from './v4/trade.js';
-export const NOT_ARRIVED_RULES = new Set(['no_go', 'passage', 'place', 'combat']);
 // What the player sees of the mechanics: a System block at the top of a reply, rendered from the engine's own records,
 // so the numbers on screen are exactly the numbers that were rolled and applied (Initiative, Turn order, every roll,
 // HP before - damage = HP after, everyone's HP and distance, Alaric's resources, checks, and what the reply changed:
@@ -317,17 +316,11 @@ export function worldPanel(state, content, reply = {}) {
     };
     const refused = (reply.rejected || []).filter((r) => !flagOnly(r));
     if (refused.length) lines.push(sys(`ENGINE REFUSED ${refused.length} reported change${refused.length > 1 ? 's' : ''} (${[...new Set(refused.map((r) => r.rule))].join(', ')}): see #audit or the event export`));
-    // .190 (N2): the player sees in plain words that a told arrival did not happen (the ENGINE REFUSED line above is
-    // bookkeeping and stays out of his panel): where Alaric is, and the place the reply claimed
-    // Fachplan Reise/Ort/Szene §4.9 (E1): from the reply's turn end, whatever refused or left out the arrival (src/v4/turn_end.js)
+    // Fachplan Reise/Ort/Szene §4.9 (E1): the player sees in plain words from the reply's turn end that a way did not
+    // arrive (src/v4/turn_end.js). Arch-P5 (Rückbau §13.8): the reading of refused arrive reports (NOT ARRIVED, .190 N2)
+    // is gone with them; since Arch-Paket 3 his ways arrive by default and no report of an arrival is refused
     const endLine = reply.end ? endPanelLine(reply.end, reply.state || state) : null;
     if (endLine) lines.push(sys(endLine));
-    const notArrived = !reply.end && (reply.rejected || []).find((r) => r.type === 'arrive' && NOT_ARRIVED_RULES.has(r.rule));
-    if (notArrived && reply.state) {
-        const s = reply.state;
-        const claimed = typeof notArrived.to === 'string' ? (s.places?.[notArrived.to] ? placeName(s, notArrived.to) : null) : notArrived.to?.name || null;
-        lines.push(sys(`NOT ARRIVED — Alaric remains at ${placeName(s, s.scene.at)}; ${claimed ? `${claimed} was not reached` : 'the place the story told was not reached'}.`));
-    }
     if (reply.opened && reply.state) lines.push(...openedLines(reply.state, content, reply.opened));
     // Patch 8.1 (§4): the reply that brings him to a Living Dungeon's gate shows its System card (once, on arrival)
     const at = reply.state && reply.events?.findLast((e) => e.t === 'scene.moved')?.d.at;

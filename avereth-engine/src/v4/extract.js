@@ -95,8 +95,9 @@ function fieldSchema(spec, refs) {
     return spec.nullable ? N(s) : s;
 }
 
-// NPC E2-A: met (who of KNOWN AT the reply shows there, with its own words) and handled_by (the Guild person the reply shows
-// handling a desk step) are checked by World; Arch-Paket 3: a go asks no arrival (his ways arrive by default)
+// NPC E2-A: met (who of PEOPLE OF the reply shows there, with its own words; Arch-P5: the block's name since Arch-Paket 2,
+// until then KNOWN AT) and handled_by (the Guild person the reply shows handling a desk step) are taken by World; Arch-Paket
+// 3: a go asks no arrival (his ways arrive by default)
 const EXPECTED_SHAPES = {
     go: () => O({ with: N(A(S())), met: N(A(O({ who: S(), evidence: S() }))) }),
     desk: () => O({ handled_by: N(S()) }),

@@ -3,7 +3,7 @@ import { thresholdSlot } from './living.js';
 import { journeySection } from './movement.js';
 import { privateQuestsOf } from '../content.js';
 import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
-import { PLAN_PARTS } from '../threads.js';
+import { PLAN_PARTS, threadById } from '../threads.js';
 import { tolerantJson } from '../delta.js';
 import { purchaseLines } from './trade.js';
 // Runtime V4: the world extractor (docs/RUNTIME_V4_PLAN.md §5, D2 = A). After every story reply a separate call reads the
@@ -283,6 +283,16 @@ function softLine(raw, spec, state) {
     if (t === 'creature' && x.count === null) x.count = 1;
     if (t === 'memory' && (x.who === undefined || x.who === null)) x.who = [];
     if (t === 'memory' && x.regard !== null) x.regard = softRegard(x.regard);
+    // Naturtest KR2-07: what a line says nothing new about is the record's own. A place he is in (known here) is the engine's
+    // "seen" (internalLine): its how is not read, and the borrowed "seen" of a Dungeon line no longer loses the place
+    // (P1-B-31003 #3: four places of Ashbridge dropped). A listed thread updated or resolved by its id keeps its words and
+    // kind where the line leaves them out (P1-D-31009 #7, P1-G-31012 #18, P1-H-31014 #10: "status resolved, resolution …")
+    if (t === 'place' && x.known === 'here' && x.how === 'seen') x.how = null;
+    if (t === 'thread' && typeof x.id === 'string' && x.id.trim() && state?.threads) {
+        const known = threadById(state, x.id);
+        if (known && (typeof x.text !== 'string' || !x.text.trim()) && typeof known.text === 'string') x.text = known.text;
+        if (known && typeof x.kind !== 'string' && typeof known.kind === 'string') x.kind = known.kind;
+    }
     if (t === 'thread') {
         if (x.window != null) x.window = softWindow(x.window);
         if (x.mode != null && !['concrete', 'habit', 'possibility'].includes(x.mode)) x.mode = null;

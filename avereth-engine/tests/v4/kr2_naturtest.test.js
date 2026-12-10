@@ -359,3 +359,41 @@ test('KR2-06 the reading: coin handed with a thing, and the present of the act; 
         'I hand it back with a question: is twenty gold the fee?', 'I hand it back and ask if twenty gold is fair.', 'I hand it back with twenty gold worth of gems.'])
         assert.equal(PAY(t, 20, 'twenty gold', t.replace(/[.?]$/, '')).act, 'unclear', t);
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-07
+// The extractor's lines that said nothing wrong, only less than the schema asks: P1-B-31003 #3 four places of Ashbridge
+// he saw (known here, how "seen" – the Dungeon line's word) dropped whole, the inn among them; P1-D-31009 #7, P1-G-31012
+// #18, P1-H-31014 #10 listed threads resolved by their id ("status resolved, resolution …") dropped for want of text and
+// kind. What the line leaves out is the record's own: the how of a place he is in is not read, a listed thread keeps its
+// words and kind. A told place's how, a new thread and an unknown id are read as before.
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
+function parsed(state, lines) {
+    const ids = { places: Object.keys(state.places), quests: Object.keys(state.quests), objects: Object.keys(state.objects) };
+    return parseExtraction(lines.map((l) => JSON.stringify(l)).join('\n'), worldVocab(content.deltaVocab, state), ids, {}, { state });
+}
+const SEEN = { type: 'place', ref: 'loc.alderwatch.broken_spear', name: 'the Broken Spear', kind: 'site', known: 'here', alaric_here: false, parent: 'loc.alderwatch', function: 'other', where: 'near the market square', how: 'seen' };
+
+test('KR2-07 a place he sees here with how "seen" and a listed thread resolved by its id are read', async () => {
+    const g = await newCampaign();
+    const s = structuredClone(g.state());
+    s.threads['thread.t6.1'] = { id: 'thread.t6.1', text: 'Return at the noon bell for the countersign', kind: 'request', status: 'open', who: ['pc'] };
+    const p = parsed(s, [SEEN, { type: 'thread', id: 'thread.t6.1', status: 'resolved', resolution: 'Alaric returned at the noon bell', who: ['pc'] }]);
+    assert.deepEqual(p.rejected || [], [], JSON.stringify(p.rejected));
+    const deltas = p.value.deltas;
+    assert.ok(deltas.some((d) => d.type === 'place.reported'), 'the seen place is kept (red: how "seen" not in […])');
+    const th = deltas.find((d) => d.type === 'thread');
+    assert.equal(th?.text, 'Return at the noon bell for the countersign');
+    assert.equal(th?.kind, 'request');
+    assert.equal(th?.status, 'resolved');
+});
+
+test('KR2-07 counter-cases: a told place with how "seen", a new thread without words and an unknown thread id stay dropped', async () => {
+    const g = await newCampaign();
+    const s = structuredClone(g.state());
+    const told = parsed(s, [{ ...SEEN, known: 'told', alaric_here: null }]);
+    assert.equal((told.rejected || []).length, 1, 'a told place says how it was told');
+    const fresh = parsed(s, [{ type: 'thread', id: null, kind: 'request', status: 'open', who: ['pc'] }]);
+    assert.equal((fresh.rejected || []).length, 1, 'a new thread needs its words');
+    const unknown = parsed(s, [{ type: 'thread', id: 'thread.t99.9', status: 'resolved', resolution: 'done', who: ['pc'] }]);
+    assert.equal((unknown.rejected || []).length, 1, 'an unknown id brings no words of its own');
+});

@@ -74,6 +74,7 @@ import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOff
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
     promotion, takenByOthers, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
+    guildSide,
 } from './guild.js';
 import { goalState } from './objectives.js';
 
@@ -2259,7 +2260,8 @@ const HANDLERS = {
         if (ctx.auth.c && rulesetOf(s) >= 2) {
             const units = o.bid ? rateUnits(o.lines, (id) => s.objects[id]) : (pickLines(o, c.lines, c.qty ?? null).picks || []).reduce((n, p) => n + p.units, 0) || 1;
             if (unitOnly(c, 'agreed_gold', content, ctx, units)) return unitAsk('AGREED', o.lines.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), c.price_evidence.quote);
-            const why = acceptanceWhy(c, o, personLabel(s, content, o.seller), o.bid ? rateUnits(o.lines, (id) => objectOf(s, content, id)) : null);
+            // GELD-02: a Guild offer is sold through the people at its desk (guild.js guildSide)
+            const why = acceptanceWhy(c, o, personLabel(s, content, o.seller), o.bid ? rateUnits(o.lines, (id) => objectOf(s, content, id)) : null, { side: o.canon ? guildSide(s) : null });
             if (why) return { status: 'refused', reason: why, line: `NOT AGREED — ${why}. Nothing changes hands; clarify the party or price.` };
         }
         if (o.bid) return acceptBid(s, content, c, ctx, emit, o);

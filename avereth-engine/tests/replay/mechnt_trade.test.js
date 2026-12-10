@@ -99,3 +99,38 @@ test('P1-GELD-01 natural counter-case M3-W-32041 turn 19 (Phase 3 on b2336ed7, b
     assert.ok(![...r.events, ...r.replyEvents].some((e) => e.t === 'object.created'));
     assert.deepEqual(Object.values(r.after.objects || {}).filter((o) => /gold/i.test(o.name || '')), []);
 });
+
+// Mechanik-Naturtest GELD-02 (M3-M-32045 #4–#6, Phase 3 on K2, Mage): "I pay the clerk and sign the slip", "the 20 gold
+// registration fee to the clerk", "from the Guild Registration Clerk at the counter": the registration is the Guild's offer,
+// and "counterparty the clerk is not Guild" made three generic trade clarifications; the fee was paid at #10. The Guild sells
+// its own offers through the people at its desk: words naming the Guild, a desk role or one of them name its side.
+const M45 = 'tests/replay/fixtures/mechnt/M3-M-32045.json.gz';
+const gold = (s) => s.entities.pc.sheet.gold;
+test('GELD-02 M3-M-32045 turns 4–6: the registration fee paid to the clerk is the Guild\'s; booked, no clarification', async () => {
+    for (const t of [4, 5, 6]) {
+        const r = await replayTurn(E, M45, t, { reply: false });
+        assert.deepEqual(r.errors, [], `turn ${t}`);
+        assert.equal(r.action, 'context', `turn ${t}: no clarification panel`);
+        assert.equal(gold(r.after), gold(r.before) - 20, `turn ${t}`);
+    }
+});
+
+test('GELD-02 guard: another person is not the Guild\'s side; the clerk is no counterparty of someone else\'s offer', async () => {
+    const { acceptanceWhy } = await import('../../src/v4/trade.js');
+    const guild = await import('../../src/v4/guild.js');
+    const r = await replayTurn(E, M45, 4, { reply: false });
+    const side = guild.guildSide?.(r.before) ?? null;
+    const fee = r.before.offers['offer.registration'];
+    const c = (party_words) => ({ type: 'offer.accept', offer: fee.id, lines: ['l1'], party_words, agreed_gold: 20, quote: 'I pay the fee' });
+    assert.match(acceptanceWhy(c('the farmer'), fee, 'guild', null, { side }) || '', /counterparty the farmer is not guild/);
+    const inn = { id: 'o', seller: 'npc.tam', lines: [{ id: 'l1', what: 'room', price_gold: 3, qty: 1, terms: 'firm' }] };
+    assert.match(acceptanceWhy({ type: 'offer.accept', offer: 'o', lines: ['l1'], party_words: 'the clerk', quote: 'I take the room' }, inn, 'Tam, innkeeper') || '', /counterparty the clerk is not Tam/);
+});
+
+test('GELD-02 the Guild\'s side: the Guild, a desk role or the clerk by her look; no one else', async () => {
+    const { guildSide } = await import('../../src/v4/guild.js');
+    const r = await replayTurn(E, M45, 4, { reply: false });
+    const side = guildSide(r.before);
+    assert.deepEqual(['the clerk', 'Guild Registration Clerk', 'the Guild', 'the registrar', 'woman of fifty or so'].map(side), [true, true, true, true, true]);
+    assert.deepEqual(['the farmer', 'Tam', 'the innkeeper'].map(side), [false, false, false]);
+});

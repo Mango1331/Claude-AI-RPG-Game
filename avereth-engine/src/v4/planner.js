@@ -32,6 +32,7 @@ import { restoreOf } from './items.js';
 import { settlementOf, placeName, lineage } from './domain.js';
 import { populationsOf } from './population.js';
 import { dungeonOf, roomKnown } from './dungeon.js';
+import { guildSide } from './guild.js';
 import { settlementArea } from './movement.js';
 import { extractJsonObject } from './json.js';
 import { validate } from './schema.js';
@@ -438,7 +439,10 @@ export function planContext(state, content, catalog) {
     const bidUnits = Object.fromEntries(Object.values(state.offers || {}).filter((o) => o.bid && o.status === 'open').map((o) => [o.id, rateUnits(o.lines, (id) => state.objects[id])]));
     // Arch-Paket 4 (§13.6): the known people and creatures not here, whose id a command may keep with unlisted (parsePlan)
     const absentIds = rulesetOf(state) >= 2 ? new Set(Object.values(state.entities).filter((e) => e.id !== 'pc' && ['npc', 'creature'].includes(e.kind) && !state.scene.present.includes(e.id)).map((e) => e.id)) : new Set();
-    return { absentIds, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
+    // GELD-02: the counterparty of a Guild offer: the Guild or a person at its desk (guild.js guildSide)
+    const guildSides = Object.values(state.offers || {}).some((o) => o.canon && o.status === 'open') ? guildSide(state) : null;
+    const sides = Object.fromEntries(Object.values(state.offers || {}).filter((o) => o.canon && o.status === 'open').map((o) => [o.id, guildSides]));
+    return { absentIds, sides, journeyTarget: state.scene.approaching, negotiationStage:state.encounter?.negotiation?.stage, negotiationText:fight ? negotiationPlanText(state,content) : '', presentIds:state.scene.present, bidUnits, tradeChecks: rulesetOf(state) >= 2, ruleset: rulesetOf(state), privateQuests: privateQuestsOf(state), fight, skills, known, basic, weapon, opponents, facts, route: route.slice(-12), catalog, cls: sheet.class || null, learning, techniques, disciplines: disciplineTags(content), aspects: skillAspects(content), jobs, ...c05 };
 }
 
 /**
@@ -783,7 +787,7 @@ export function parsePlan(answer, vocab, ctx, message) {
                 // became a clarification three times in a row). The step stays; its handler answers NOT AGREED with the reason
                 // and the story lets the other side name a binding price.
                 if (offer && !tradeTermsWhy(offer, c.lines)) {
-                    const why = acceptanceWhy(c, offer, offer.seller, ctx.bidUnits?.[offer.id] ?? null);
+                    const why = acceptanceWhy(c, offer, offer.seller, ctx.bidUnits?.[offer.id] ?? null, { side: ctx.sides?.[offer.id] ?? null });
                     // Build .138 (batch 20 T59–T77: a stored 4 gold bid against his 56 gold showed only "Do you buy or sell
                     // …?"): the mechanical facts of a known price conflict, for the safe clarification
                     const differs = why?.match(/^agreed price (\d+) gold differs from this offer's (\d+) gold$/);

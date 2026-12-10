@@ -125,6 +125,22 @@ function deskStaff(s) {
     });
 }
 
+/**
+ * Mechanik-Naturtest GELD-02 (M3-M-32045 #4–#6: "I pay the clerk and sign the slip", "the 20 gold registration fee to the
+ * clerk", "from the Guild Registration Clerk at the counter": "counterparty the clerk is not Guild", three generic trade
+ * clarifications; the fee was paid at #10): the Guild sells its own offers through the people at its desk. Words name the
+ * Guild's side of a Guild offer where they name the Guild, a desk role (clerk, registrar, receptionist, desk) or one of the
+ * people at its desk by a name or a look of theirs (deskStaff).
+ */
+export function guildSide(s) {
+    const flat = (t) => ` ${normText(String(t ?? '')).replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    const staff = deskStaff(s).map((id) => { const e = s.entities[id]; return flat([e.name, truth(s, id, 'occupation')[0]?.o, e.traits, ...(e.descriptors || [])].filter(Boolean).join(' ')); });
+    return (words) => {
+        const w = flat(String(words ?? '').replace(/^\s*the\s+/i, ''));
+        return w.trim() !== '' && (/\bguild\b/i.test(w) || DESK_ROLE.test(w) || staff.some((x) => x.includes(w)));
+    };
+}
+
 // ------------------------------------------------------------------------------------------------ contracts
 export const slipId = (q) => `obj.slip.${q.id.replace(/^quest\./, '')}`;
 

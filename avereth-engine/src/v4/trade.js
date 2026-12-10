@@ -111,13 +111,15 @@ export function wordsChoose(quote, offer, selected) {
 }
 
 /** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
-export function acceptanceWhy(c, offer, party, units = null) {
+export function acceptanceWhy(c, offer, party, units = null, { side = null } = {}) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
     const terms = tradeTermsWhy(offer, c.lines);
     if (terms) return terms;
     const addressed = String(c.quote || '').match(/\b(?:[Dd]one|[Dd]eal|[Yy]es|[Ff]ine|[Aa]greed|[Tt]hanks),\s+([A-Z][a-z'-]*(?:\s+[A-Z][a-z'-]*){0,2})(?=[.!?]|$)/);
     for (const [named, directName] of [[c.party_words, false], [addressed?.[1], true]]) {
         if (!named) continue;
+        // GELD-02: the words name the side of a Guild offer (guild.js guildSide)
+        if (side?.(named)) continue;
         // The offer already identifies its party. Descriptive words may name that person's known look/role;
         // a direct "Done, Tam" still has to address the name, not someone mentioned in a description.
         const label = directName ? party.split(',')[0] : party;

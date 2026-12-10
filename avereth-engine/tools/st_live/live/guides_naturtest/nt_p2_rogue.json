@@ -1,0 +1,28 @@
+{
+ "id": "nt_p2_rogue",
+ "title": "Naturtest Phase 2: free campaign (Rogue)",
+ "openRun": {
+  "minTurns": 82
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: start a new Level-1 adventurer and play the campaign freely for about 80 inputs, as an ordinary RPG player would. Make your own way as a new adventurer: register at the Adventurers' Guild, take contracts that suit a novice from the actual board, travel to where they lead, explore, talk with the people you meet, help them when it makes sense, sell loot for gold, buy useful gear, supplies, meals and rooms, rest when you are tired or hurt, and follow what interests you. Mix these naturally; do not stay on one thing for too long, and come back to people and places you already know when it fits. Take reasonable risks, not reckless ones. Play naturally: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Play the campaign freely over the remaining inputs (about 80 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 82,
+  "maxMinutes": 300,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Rogue: a careful, practical adventurer who scouts first, haggles and watches every coin."
+ ]
+}

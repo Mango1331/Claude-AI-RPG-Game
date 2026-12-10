@@ -1,13 +1,13 @@
 # Avereth – Kanonentwurf der neuen Architektur
 
-**ENTWURF · 09.12.2026 · Architekturtransformation Paket 5 · ersetzt nicht den gültigen [Design-Kanon](../02_DESIGN_KANON.md).**
+**ENTWURF · 10.12.2026 · Architekturtransformation Paket 5, ergänzt nach Korrekturrunde 1 · ersetzt nicht den gültigen [Design-Kanon](../02_DESIGN_KANON.md).**
 
-- **Geltung:** Der Entwurf fasst zusammen, was der Experimentbranch `experiment/287-architecture-simplification` nach den Paketen 1–5 umsetzt. Er ordnet es den beschlossenen Regeln zu.
+- **Geltung:** Der Entwurf fasst zusammen, was der Experimentbranch `experiment/287-architecture-simplification` nach den Paketen 1–5 und der Korrekturrunde 1 umsetzt. Er ordnet es den beschlossenen Regeln zu. Was die Korrekturrunde 1 geändert hat, ist mit **(K1-xx)** markiert.
 - **Grundlage:** Allein maßgeblich bleiben [§13 Abschlussfassung](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans), die [Nutzerentscheidungen §14](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) und ENT-409–417.
 - **Kanonbereinigung:** Sie folgt nach ENT-415 erst nach erfolgreicher Gesamtumsetzung, natürlicher Spielabnahme und ausdrücklicher Nutzerannahme. Bis dahin gilt `02_DESIGN_KANON.md` unverändert. Das gilt auch für Core #22 und Lore #15 (Währung).
 - **Keine neuen fachlichen Entscheidungen:** Wo die Umsetzung eine Regel auslegen musste, ist das als **[Auslegung]** gekennzeichnet. Die Auslegungen stehen gesammelt in §9 zur Bestätigung durch Nutzer und GPT.
 
-Belege zur Umsetzung: [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Pakete 3/4](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) · [Paket 2](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md) · [Paket 1](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md). Codeverweise beziehen sich auf `avereth-engine/` des Experimentbranches.
+Belege zur Umsetzung: [Bericht Korrekturrunde 1](AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md) · [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Pakete 3/4](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) · [Paket 2](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md) · [Paket 1](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md). Codeverweise beziehen sich auf `avereth-engine/` des Experimentbranches.
 
 ## 1. Zuständigkeiten P/D/V/S
 
@@ -52,7 +52,10 @@ Alle Klassen liegen im selben Eventlog und Fold, ohne parallele Datenbank. Die K
 
 - **Heimat (`home`):** Sie wird beim Anlegen einer Person mit ortsgebundener Rolle gesetzt. Sie ändert sich nur durch eine ausdrückliche Zeile (Umzug, Stellenwechsel), wenn die alte Heimat leer ist, oder durch Tod.
   - Sie dient der Identitätsauflösung und der Kontextauswahl, **nie der Anwesenheit**.
-- **Anwesenheit:** Sie folgt der Erzählung (`person … here`, `gone`). Eine gemeldete Abwesenheit (`away {where?, since}`) bleibt, bis die Erzählung die Person wieder zeigt.
+- **Anwesenheit:** Sie folgt der Erzählung (`person … here`, `gone`).
+  - **Gewöhnliche Rückkehr:** Eine gemeldete Abwesenheit (`away {where?, since}`) bleibt, bis die Erzählung die Person wieder zeigt. Dann ist sie ohne weiteren Nachweis wieder anwesend; der Eintritt beendet `away`. Es gibt keine Ankunfts- oder Anwesenheitsbeweisführung.
+  - **Mechanisch gebundene Abwesenheit:** Ein Partymitglied, das an einem anderen Ort wartet, ein Toter und eine anderswo im Kampf gebundene Person werden durch eine Erzählzeile nicht versetzt. Die Zeile rastet ein (Hinweis `presence`), der Rest des Zuges gilt.
+  - Ein wartendes Partymitglied kommt nur durch einen eigenen Schritt zurück: Alaric geht zu ihm, oder es folgt ihm über die Partymechanik. Geht Alaric allein weiter (`alone`, auch beim Fortsetzen einer unterbrochenen Reise), bleibt die wartende Begleitung, wo sie ist (K1-08).
 - **Wiederaufruf „PEOPLE OF <Ort>“** (`catalog.js` `peopleOf`):
   - bis zu 4 gewöhnliche Kurzzeilen (`PEOPLE_OF_CAP`) mit dem Hinweis „may or may not be here now“;
   - ungedeckelt sind geschützte Einträge: genannt, Plan für diesen Ort, offene Abrede, Questgeber, wartender Begleiter.
@@ -63,24 +66,36 @@ Alle Klassen liegen im selben Eventlog und Fold, ohne parallele Datenbank. Die K
   - eine Person anderswo (gemeldet abwesend, eigene Reise, wartendes Partymitglied) wird nie versetzt;
   - bei mehreren Kandidaten folgt eine Rückfrage;
   - angelegt wird nur, was die letzte Antwort zeigt.
-  - Questobjekte entstehen nie über `unlisted`.
+  - Questobjekte entstehen nie über `unlisted`. Am Fundort eines noch nicht gefundenen Questobjekts wird auch kein gewöhnliches Ersatzstück aus den Worten der Antwort angelegt (K1-06).
+  - Nennt sein TAKE das Questobjekt nicht, entsteht kein Ersatzstück in seiner Hand. Der TAKE bleibt offen, bis die Antwort das Objekt mit seiner reservierten Kennung bindet (K1-06).
 
 ## 4. Reise, lokale Bewegung, Zeit und Jagd
 
 - **Offene Reise (§13.4.1):** Das Standardergebnis ist die Ankunft. Eine erzählte Unterbrechung meldet der Extractor als `halt`, dann gilt die anteilige Zeit. Es gibt keine Ankunftsnachweise und keine Endpunktprüfung.
+  - **Halt ohne Aufbruch (K1-04):** `halt` mit `minutes: 0` heißt „nie aufgebrochen“. Der Ausgangsort bleibt; es gibt keine Reisezeit, keinen Straßenzustand und kein Ziel dieses Weges. Der Extractorvertrag nennt das ausdrücklich („0 when he never set out“).
+  - **Maximale Haltzeit (K1-04):** Die bis zum Halt gebuchte Zeit ist höchstens die autorisierte Dauer des Weges: bei einem bekannten Ziel dessen Pauschale, bei einem noch unbekannten Ziel die Obergrenze einer Etappe (`travel_cap_min`). Was die Erzählung darüber hinaus nennt, ist Erzählzeit.
+  - Ein Halt ohne Minutenangabe bucht die halbe Pauschale und lässt ihn unterwegs.
 - **Gekoppelte Reise (§13.4.2):**
   - Abhängige P-Schritte nach dem Weg (Kauf, Abgabe, Dungeonzutritt, Aufnahme am Ziel) führt die Engine in ihrer Reihenfolge vor der Erzählung aus.
   - Die Ankunft ist dann mechanische Tatsache. Ein erzählter Widerspruch erscheint als Hinweis mit Swipe.
-  - Hängt die Reise an Zustimmung oder Begleitung eines Nicht-Party-NPC, ist sie offen.
+- **Bedingte Reise (§13.4.2, letzter Punkt; K1-01):**
+  - Ein Weg ist offen, wenn er an Führung, Zustimmung oder Begleitung eines Nicht-Party-NPC (`guide`) oder an einer ausdrücklichen Vorbedingung (`after`) hängt.
+  - Alle davon abhängigen P-Schritte am Ziel macht die Engine dann nicht vorab. Das gilt für Kauf, persönliche Zahlung, Questannahme und -abgabe, Dungeonzutritt, Aufnahme und einen weiteren Weg. Sie bleiben NOT DONE („way conditional“) und sind eine eigene Spielerentscheidung im nächsten Zug.
+  - Das gilt auch, wenn die Antwort den Begleiter mit ankommen lässt: Eine erzählte Ankunft ist keine Buchung.
+  - Schlaf und Rast, die auf einem offenen oder bedingten Kauf oder auf der Ankunft an einem noch nicht bekannten Ort aufbauen, warten ebenso (K1-02). Ein bezahltes Zimmer und Schlaf am Feuer bleiben möglich.
 - **Lokale Bewegung (§13.4.3):**
   - Ein bekannter Ort derselben Siedlung bzw. desselben Gebiets wird mit Standardankunft und Pauschalzeit erreicht.
   - Ein neuer Ort wird über die Ortszeile `alaric_here` gefunden, wenn der Zug eine Bewegung oder Suche dort war.
   - Innerhalb eines Ortes wird nichts gebucht.
   - Ein Wechsel in eine andere Siedlung ohne eigenen Schritt wird nie gebucht.
+  - **Geschützte Grenze der nahen Suche (K1-03):** Eine Suche bleibt in der Siedlung bzw. dem Gebiet, in dem er steht, oder ausdrücklich in deren Umland.
+    - Meldet die Antwort den Fund außerhalb, rastet die Ortszeile in den erlaubten Bereich ein, ohne ungewählte Bewegung und ohne Reisezeit.
+    - Ein bekannter Ort anderswo wird so nie erreicht; dorthin führt nur ein eigener Weg. Die Gildenhalle einer anderen Siedlung ist ein Weg, keine nahe Suche.
+    - **Rahmen eines Weges (K1-10, Nachkorrektur zu K1-03):** Nennt der Plan für einen noch unbekannten Ort ausdrücklich ein bekanntes Gebiet oder eine Siedlung anderswo (`within`), ist das kein Suchbereich in der Nähe, sondern das Ziel seines gewählten Weges. Der Fund liegt in diesem Rahmen, mit der Wegzeit dorthin, und rastet nicht in die Siedlung ein, von der er aufbricht (`go.frame`; Kette b19-warrior #93).
 - **Zeit (§13.4.4):** Die Engine bucht Reisezeit je Kante, mit Pauschale 15 Minuten in derselben Siedlung bzw. demselben Gebiet und 60 sonst (`rules.json` `engine_clock`), und Handlungszeit je Typ. Reise- und erzählte Zeit werden nie doppelt gebucht:
   - Eine erzählte Spanne wird zuerst auf die im Zug gebuchte Reise- und Handlungszeit angerechnet.
   - Ein ausdrücklich gesondertes Ereignis unterwegs (`during: event`) zählt eigens.
-  - Beim Halt gilt nur die anteilige Zeit bis zum Haltpunkt.
+  - Beim Halt gilt nur die anteilige Zeit bis zum Haltpunkt, höchstens die autorisierte Wegdauer (K1-04).
 - **[Auslegung, Paket 5] Zuordnung erzählter Spannen:**
   - Die erste anonyme Spanne eines Reisezuges gilt als Wegzeit; jede weitere braucht eine eigene Tätigkeit oder ein Ereignis.
   - Die beantworteten Minuten einer Tätigkeit stehen neben der Reisezeit.
@@ -107,6 +122,7 @@ Alle Klassen liegen im selben Eventlog und Fold, ohne parallele Datenbank. Die K
   - Gespeichert werden Identität, Preis, Zustimmung und Zahlung; die Erbringung ist eine gesonderte Weltfolge.
   - Bezahlte Führung ist keine Ankunft, Unterricht kein automatischer Skillgewinn.
   - Ein bestehender bezahlter Anspruch schützt gegen erneute Abbuchung.
+  - Eine Lieferung erfüllt nur einen eindeutig zugeordneten Anspruch (K1-05). Passt sie gleich gut zu verschiedenen Ansprüchen desselben Anbieters, bleibt die Erfüllung offen; die Reihenfolge der Bestellungen entscheidet nicht. Gleiche Ansprüche (gleicher Anbieter, gleiche Leistung) sind eine Wahl, der älteste zuerst.
 - **Gebühren und Zahlungen (§13.2.2 b):**
   - Institutionelle Gebühren verlangen nur gewählte Leistung, bekannten Preis und anwesendes Personal. Ein ausdrücklich genannter Empfänger bleibt bindend (ENT-413).
   - Zahlungen an eine Person brauchen eine eindeutige Bezeichnung im Spielerzitat.
@@ -180,9 +196,12 @@ Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind ke
 | Punkt | Umsetzung | Quelle |
 |---|---|---|
 | Pauschalzeiten | 15 Minuten in Siedlung/Gebiet, 60 anderswo, je Ankunft | §13.4.4 „Reisezeit je Kante“; Werte vorläufig aus `engine_clock` |
-| Halt ohne Minutenangabe | halbe Pauschale des Weges; `minutes: 0` bucht nichts | §13.4.4 „anteilige Reisezeit“ |
-| Halt ohne Aufbruch, Position | er gilt als „unterwegs nach X“, auch wenn die Erzählung ihn nicht aufbrechen lässt (V; Restrisiko im Bericht) | §13.4.1 |
+| Halt ohne Minutenangabe | halbe Pauschale des Weges; `minutes: 0` bucht nichts; erzählte Haltzeit höchstens die autorisierte Wegdauer, bei unbekanntem Ziel die Etappenobergrenze `travel_cap_min` (K1-04) | §13.4.4 „anteilige Reisezeit“ |
+| Halt ohne Aufbruch, Position | `minutes: 0`: Er bleibt am Ausgangsort (K1-04, Satz im Extractorvertrag). Ein Halt ohne Minuten lässt ihn unterwegs. Historische Antworten kennen keine Minuten: Der Testadapter überträgt `arrived:false` als Halt ohne Minuten und erfindet keine (`tools/extract_adapter.mjs`) | §13.4.1, §13.4.4 |
 | Erzählte Spannen eines Reisezuges | erste anonyme Spanne = Wegzeit; weitere brauchen eine eigene Tätigkeit; Tätigkeitsspannen stehen neben dem Weg | §13.4.4 |
+| Umfang abhängiger Schritte einer bedingten Reise | alle P-Schritte am Ziel einschließlich persönlicher Zahlung und weiterem Weg; Schlaf und Rast warten auf offenen Kauf oder unbekannte Ankunft (K1-01, K1-02) | §13.4.2 letzter Punkt, §14 Nr. 2 |
+| Grenze der nahen Suche | die Siedlung bzw. das Gebiet, in dem er steht, oder ausdrücklich deren Umland; Fund außerhalb rastet ein (K1-03). Ein ausdrücklich genanntes bekanntes Gebiet anderswo ist der Rahmen seines Weges, kein naher Suchbereich (K1-10) | §13.4.3 |
+| Rückkehr einer Person | gemeldete Abwesenheit endet mit der erzählten Anwesenheit; wartende Partymitglieder, Tote und anderswo Kampfgebundene nur durch eigenen Schritt | §13.5, GPT-P2-06 |
 | PEOPLE OF | 4 gewöhnliche Zeilen, geschützte ungedeckelt | §13.5 |
 | `recentText` des Planners | 1.000 Zeichen | §13.6 (Vorschlag) |
 | Alte Spielstände | laden ohne Migration; Legacy-Teile bleiben lesbar | §13.8, keine Save-Migration vor Beta |

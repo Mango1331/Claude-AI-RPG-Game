@@ -1,0 +1,290 @@
+{
+ "run": "P1-F-31010",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk from the verge into Alderwatch and find the market district",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Engine: \"GOES — to Alderwatch\"; world: \"moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.alderwatch_market_square ... moved → loc.alderwatch.alderwatch_market_square · time +15 (travel)\"; 09:00 → 09:30."
+  },
+  {
+   "turn": 4,
+   "intent": "Approach the hunter's exchange and ask what they sell and at what prices",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the hunter's exchange ..., within Alderwatch market square\"; price question booked nothing (gold 50 → 50); offer.t8.1 recorded, but the engine replaced the narrated gear prices (knife \"for 8 gold\", spear \"for 12 gold\", \"Bow, that's 15 gold\") with its retail price: \"PRICE CONFIRMED — common F-Rank bow: 80 gold for 1. The engine price is binding\" (same for knife and spear)."
+  },
+  {
+   "turn": 5,
+   "intent": "Haggle: twelve gold for the bow, snares and cord at five as a package",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\" (a bid, not an acceptance; correct). Trader now: \"It's eighty gold, and that's what it cost the caravan man, near enough\" (t4: \"Bow, that's 15 gold\") – narrator retcon to the engine's binding 80; arrows stored as conditional offer.t10.2 (\"if Alaric takes the bow\")."
+  },
+  {
+   "turn": 6,
+   "intent": "Buy snares and cord (5), the bow (80) and a dozen arrows as one lot ('ninety-seven for the lot')",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "insufficient gold for the chosen lot (85 resp. 97 gold, 50 held); arrows had no binding total",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOT BOUGHT — a coil of tarred snare cord and a set of three iron snares, common F-Rank bow: 85 gold needed; he has 50 gold, 35 gold short.\" / \"WANTS — a dozen arrows; no price is known.\"; gold 50 → 50. Narrator arithmetic slip: \"Eighty-five for snares, cord, bow and the dozen arrows together\"."
+  },
+  {
+   "turn": 7,
+   "intent": "Buy only the snares and cord at the five gold the trader set",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — a coil of tarred snare cord and a set of three iron snares for 5 gold; he pays the trader.\" P: \"transaction.completed {offer.t8.1, l2, gold 5} · coin pc -5 · object.created obj.t13... holder pc\"; gold 50 → 45."
+  },
+  {
+   "turn": 8,
+   "intent": "Thank the traders and ask around the square for a leatherworker or smith who takes custom work",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; extractor: \"entity+ npc.bram Bram ... entity+ npc.rynna Rynna ... place+ loc.alderwatch.rynnas_leather_shop\"; the 20 narrated minutes of asking around were dropped (\"REJECTED time:time_authority\")."
+  },
+  {
+   "turn": 9,
+   "intent": "Walk to Rynna's leather shop and ask about custom work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Rynna (npc.rynna, created in t8 from the porter's directions, met here after the scene change)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Rynna's leather shop\"; \"moved → loc.alderwatch.rynnas_leather_shop ... time +15 (travel) · scene.entered {\"id\":\"npc.rynna\"}\"; present [\"Rynna[npc.rynna]\"]; pulse npc_reentries 1."
+  },
+  {
+   "turn": 10,
+   "intent": "Ask Rynna what a sheath fitted to his blade with a belt loop would cost",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; gold 45 → 45; offer.t20.3 recorded from \"Two gold. One and a half if you're not in a hurry\" – the 1.5-gold line stored as price_gold 1 (\"coin_from_sentence\") and conditional (record only, nothing booked)."
+  },
+  {
+   "turn": 11,
+   "intent": "Haggle the slow-fit sheath down to one gold (proposal plus question)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Rynna: \"One gold the sheath, fitted to your blade, belt loop stitched on. Not before tomorrow. Say it back if that's the deal, and leave the knife with me\"; offer.t22.4 1 gold, terms conditional (\"he leaves the knife with her; work not before tomorrow\")."
+  },
+  {
+   "turn": 12,
+   "intent": "Accept Rynna's one-gold slow-fit terms (paid on collection) and leave the dagger on her counter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read: 'Deal' to Rynna's named 1-gold terms not read as acceptance (planner sent 'buy' without a limit in his own words instead of accepting offer.t22.4, which was stored as conditional/non-binding); the dagger hand-over was chained to that failed step",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"1. NOT AGREED IN ADVANCE — ... the limit of 1 gold is not carried by his own words in this message ... / 2. NOT DONE — \\\"I leave the dagger on her counter.\\\": it was to follow step 1, which did not happen\"; panel \"NOT A BINDING OFFER — sheath fitted to the dagger ... (1 gold): it is conditional\"; gold 45 → 45."
+  },
+  {
+   "turn": 13,
+   "intent": "Restate the full bargain (one gold, paid on collection) and hand Rynna the dagger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: give of the equipped starter dagger refused although the engine's own object list shows 'item.starter_dagger_r2 (Starter Dagger, held by Alaric, equipped: weapon)'; Rynna's 'One gold, the whole of it' stored as conditional ('he must say the total back'), so the conditional buy expired; narrator shows the hand-over anyway (narrator_contradiction)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"1. BUYS — ... if the price is at most 1 gold ... / 2. CANNOT GIVE — he does not hold that.\"; prose \"'One gold,' Rynna said, and reached across the counter and took the dagger up in her hand\" ... \"Say the total back and it's a bargain\"; decision dec.t13.1 \"expired\"; gold 45 → 45."
+  },
+  {
+   "turn": 14,
+   "intent": "Say the total back to seal the sheath bargain (one gold on collection, dagger stays with Rynna)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "dagger hand-over never booked (extractor object.move rejected as 'unknown object' item.starter_dagger_r2); the deal exists only as a promise thread, the offer stays non-binding",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DOES — ... It books nothing\"; \"REJECTED object.move:object\" (\"unknown object\") for \"swept the dagger off the scrap of hide and tucked it through the fold of her apron\"; thread.set \"Rynna is making a sheath for Alaric's dagger; ready by tomorrow at latest, one gold due on collection\"; panel \"NOT A BINDING OFFER — sheath for his dagger (1 gold)\"."
+  },
+  {
+   "turn": 15,
+   "intent": "Leave Rynna's shop for a general goods store and ask the price of rations, waterskin and bedroll together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (F5): the shopkeeper npc.goods_merchant was set 'at loc.alderwatch' before the move into the store, so nobody is present there",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — out into Alderwatch\" / \"GOES — to find a general goods store\"; \"entity+ npc.goods_merchant ... entity.updated {\"id\":\"npc.goods_merchant\",\"set\":{\"at\":\"loc.alderwatch\"}} · moved → loc.alderwatch.general_goods_store · time +15 (travel)\"; present []. Rynna's promise thread survives the move (HUD \"Here: Rynna is making a sheath ...\")."
+  },
+  {
+   "turn": 16,
+   "intent": "Pick two-day rations, the middle waterskin and the wool-lined bedroll and ask one bundle price",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (F5): bundle offer dropped because the shopkeeper is not present in state",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"That's fifty for the bundle. Call it forty-eight if you take it all today\"; \"REJECTED offer:offer\" (\"the seller loc.alderwatch.general_goods_store.clerk is not present\"); HUD \"Present: nobody besides Alaric\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Buy the bundle at forty-eight, counting out 'the forty-eight silver'",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "insufficient gold (48 asked, 45 held) and payment named in silver; the engine's own reason was 'no price' because the shopkeeper's offer was dropped again (person_before_place)",
+   "npc_return": null,
+   "watch": [
+    "other_currency:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — two-day rations, a waterskin and a bedroll; no price is known.\"; shopkeeper: \"Silver's what spoons and bridle bits are made of ... It's forty-eight gold, friend\"; \"REJECTED offer:offer\" (\"the seller general goods store keeper is not present\"); gold 45 → 45."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    12,
+    13,
+    14
+   ],
+   "cause": "sheath commission never bound and dagger hand-over never booked (Rynna's pay-on-collection offer always stored as conditional; equipped item.starter_dagger_r2 not resolvable: 'needs step 1' → 'he does not hold that' → 'unknown object')",
+   "length": 3
+  },
+  {
+   "turns": [
+    15,
+    16,
+    17
+   ],
+   "cause": "person_before_place (F5): general-store keeper left at loc.alderwatch, bundle offer rejected twice ('seller ... is not present')",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Engine price canon vs story: in t4 the trader named knife 8, spear 12 and bow 15 gold. The engine stored all three at its F-rank retail price of 80 gold (\"PRICE CONFIRMED ... The engine price is binding\"), and in t5 the narrator changed the bow to 80. No coin moved, but the haggle over the bow became pointless and the player was visibly confused (observations t4/t5). Rynna's \"one and a half\" gold was also stored as 1 gold (t10, record only).",
+  "Custom/come-back-later path (t12–t14) failed mechanically although the story tells it as done. It took three inputs, and the result is only a promise thread (\"one gold due on collection\"). In state the dagger is still Alaric's equipped weapon while the story has it in Rynna's apron. Nothing was misbooked, but state and story disagree, which would matter in any fight or at collection. Root: the engine lists the starter dagger as a held object, but give/object.move cannot resolve it.",
+  "person_before_place (F5) at the general store: the shopkeeper was created at loc.alderwatch before the move, the HUD showed \"Present: nobody besides Alaric\", and both bundle quotes were dropped. The final purchase was unaffordable anyway (45 < 48) and phrased in silver; the narrator refused the silver in-world without booking anything.",
+  "Only one booking in the whole run (snares and cord, 5 gold, t7), and it was correct; no misbookings. Not achieved: several goods at once, room and sleep, and a paid service to collect later. The run ended at the 17-input limit (end \"done\"), not a product abort.",
+  "Positives: NPC identities stayed stable (Trader A/B; Rynna reused from t8 to t9), street navigation was coherent, and the narrator handled the coin shortfall and the silver payment in-world. Minor: t6 narrator arithmetic (\"Eighty-five ... together\" for a 97-gold lot), garbled engine line \"12 a dozen arrows\", and t4 'approach the exchange' kept at the market square while the prose goes inside the shop."
+ ]
+}

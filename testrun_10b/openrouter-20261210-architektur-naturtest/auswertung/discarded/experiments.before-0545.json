@@ -1,0 +1,494 @@
+{
+ "note": "Experimentregister Architektur-Naturtest 10.12.2026 (Auftrag §18: 15 Felder je Änderung). Ausgangsstand N0 = 875d765e (Produkt = 0b51b0e1 + Laborrunner). Entscheidungen erst nach Messung.",
+ "fields": [
+  "id",
+  "base_commit",
+  "origin",
+  "original_behaviour",
+  "hypothesis",
+  "change",
+  "files",
+  "probes_free",
+  "probes_paid",
+  "benefits",
+  "drawbacks",
+  "regressions",
+  "complexity_context_calls",
+  "decision",
+  "reason",
+  "ref"
+ ],
+ "experiments": [
+  {
+   "id": "KR2-01",
+   "base_commit": "875d765e",
+   "origin": "natürlicher Fehler (P1-A-31001 #9, Endprüfung des Runners und Statuszeile)",
+   "original_behaviour": "Ein bedientes Mahlzeitangebot (service meal, qty 1) bleibt nach GPT-P34-02 absichtlich offen (Preis je Portion). Die Integritätsprüfung validate.js zählte es nach einem Kauf als '1 of a lot of 1 bought and still open': Statuszeile 'integrity: 1 problem(s)', Runner-Endgrund integrity_failed bei legitimer Kampagne.",
+   "hypothesis": "Eine einzige Lesart der Portionsregel (servedLine) für Kaufgrenze und Integritätsprüfung beseitigt den Fehlalarm, ohne echte Losverletzungen zu verdecken.",
+   "change": "src/v4/trade.js exportiert servedLine(line) (bisher inline in purchaseQuantityLimit); src/validate.js offers() nimmt bediente Mahlzeiten ohne Objekt von der Losgrenze aus, prüft die Portionenzahl aber weiter als ganze Zahl ≥ 0.",
+   "files": [
+    "avereth-engine/src/v4/trade.js",
+    "avereth-engine/src/validate.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Rot/Grün tests/v4/kr2_naturtest.test.js KR2-01 (Original P1-bestellung-uebergabe mit Fischeintopf: zwei Portionen, kein Integritätsproblem; rot ohne Änderung: '2 of a lot of 1 bought and still open'); Gegenfälle: Warenlos, Mahlzeit als gezeigter Gegenstand, kaputte Zählungen (-1, 1.5, '2'), Unterkunft ist keine Mahlzeit. Bestehender r281_trade-Invariantentest unverändert grün.",
+   "probes_paid": "Gegenproben X (7 Läufe auf 0158f8ef): Endzustand ohne Integritätsproblem; dieselben Endzustände am Basisstand 90c59755: X-C-31106 3 Fehlalarme. Phase-1-Endgründe integrity_failed (P1-A-31001, P1-C-31006-T1, P1-D-31007-T1) am Kandidaten 0 Probleme.",
+   "benefits": "keine falschen integrity_failed-Abbrüche legitimer Kampagnen",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (core, Replay 2235 + 298 ohne Abweichung)",
+   "complexity_context_calls": "keine zusätzlichen Modellaufrufe, kein Kontext; eine exportierte Hilfsfunktion",
+   "decision": "übernommen",
+   "reason": "eine Lesart der Portionsregel; echte Losverletzungen bleiben Fehler (Gegenfälle)",
+   "ref": "371949c2 (experiment/287-architecture-simplification)"
+  },
+  {
+   "id": "KR2-02",
+   "base_commit": "875d765e",
+   "origin": "natürlicher Fehler (P1-A-31001 #16, falsche Ablehnung im Kernpfad Gilde)",
+   "original_behaviour": "'Twenty gold the once — done. I'll register, sign your rolls, and take the astrolabe contract after.' (Plan: guild.register, pay 20 money 'Twenty gold the once', quest.accept needs 2) → 'REGISTERS — pending … he has not agreed to pay' / 'NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed' / 'NOT DONE'. Der Narrator erzählte die Registrierung trotzdem, der Folgezug erfand eine Begründung ('the stone read flat').",
+   "hypothesis": "§13.2.2 (b): institutionelle Leistung = Leistung gewählt, Preis bekannt, Personal anwesend. Seine eigene Zustimmung zu genau der Gebühr in seinen Worten ('X gold — done/deal', 'Done — X gold', 'X gold? Done.') wählt die Zahlung wie 'I pay'. Registrierung allein, Frage, Ablehnung, Bedingung, anderer Betrag zahlen weiterhin nichts.",
+   "change": "src/v4/finance_evidence.js agreesToAmount(message, moneyQuote): Zustimmung zum Betrag im eigenen Satz; src/v4/commands.js pay: feeAgreed nur für die Registrierungsgebühr (registrationFee, theFee, Betrag belegt = Gebühr), danach unverändert über offer.accept der kanonischen Registrierung (Gold, Ort, Mitgliedschaft, Empfängerbedingung werden dort bzw. davor geprüft).",
+   "files": [
+    "avereth-engine/src/v4/finance_evidence.js",
+    "avereth-engine/src/v4/commands.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Kostenlose Reproduktion am Originalpräfix P1-A-31001 (Zustand vor #16, Originalplan): vorher pending/NOT REGISTERED, nachher registriert, 20 Gold, Vertrag aktiv. Hostpfad-Test (prepareGenerationAsync) rot/grün; Gegenfälle: nur Registrierung, Frage, 'no deal', anderer Betrag, Bedingung, Empfängerbedingung Gildenmeister, zu wenig Gold, zweite Zustimmung zahlt nicht erneut; Lesetest agreesToAmount.",
+   "probes_paid": "X-D-31103 #4: genannte Gildengebühr 20 Gold in einem Zug bezahlt und registriert.",
+   "benefits": "Kernpfad Gilde: Zustimmung zur genannten Gebühr zahlt",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (core, Replay ohne Abweichung)",
+   "complexity_context_calls": "keine zusätzlichen Modellaufrufe, kein Kontext; eine Lesefunktion (~25 Zeilen)",
+   "decision": "übernommen",
+   "reason": "setzt §13.2.2 (b) um; Frage, Ablehnung, Bedingung, anderer Betrag zahlen weiter nichts",
+   "ref": "371949c2 (experiment/287-architecture-simplification)"
+  },
+  {
+   "id": "KR2-03",
+   "base_commit": "371949c2",
+   "origin": "natürlicher Fehler (P1-B-31003 #17, Planerfehler mit Folgeprüfung)",
+   "original_behaviour": "Der Planer zitierte die Preisworte des Erzählers als Beleg des Spielers ('a gold, and I'm being friendly'). Die eine Reparatur lieferte wieder Preisworte, die den Betrag nicht tragen. Ergebnis 'NOT EXECUTED — planner failed': die ganze Nachricht ging verloren, obwohl nur der Preisbeleg fehlte.",
+   "hypothesis": "Bleibt nach der Reparatur ausschließlich der Preisbelegfehler, ist der Plan als offene Kaufbitte ohne bewiesenen Preis lesbar (NOT AGREED IN ADVANCE): nichts wird gebucht, keine Grenze, keine Zustimmung, aber die übrigen Teile der Nachricht laufen.",
+   "change": "src/v4/interpret.js amountErrors(..., {unproven}) setzt unbewiesene price_evidence auf null statt zu fehlern; src/v4/planner.js reicht ctx.unprovenEvidence durch; src/v4/runtime.js liest den Reparaturplan ein zweites Mal mit unprovenEvidence, wenn alle Fehler Preisbelegfehler (PRICE_WORDS_ERROR) sind; recovery 'unproven_price' im Planergebnis.",
+   "files": [
+    "avereth-engine/src/v4/interpret.js",
+    "avereth-engine/src/v4/planner.js",
+    "avereth-engine/src/v4/runtime.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Rot/Grün KR2-03 (Originalworte am Stand: plan.failed false, recovery unproven_price, Kauf pending, Gold unverändert; rot ohne Änderung: planner failed). Gegenfälle: bewiesene Preisworte binden weiter (keine Abschwächung, recovery undefined); unbekannter Verkäufer bleibt Planfehler; max_gold 5 gegen Worte 'three gold' bucht keinen der beiden Beträge.",
+   "probes_paid": "keine gezielte; in X kein 'planner failed' wegen Preisworten (0 von 115 Eingaben).",
+   "benefits": "eine Nachricht geht nicht mehr ganz verloren, wenn nur der Preisbeleg fehlt",
+   "drawbacks": "ein unbewiesener Preis bindet nichts (gewollt)",
+   "regressions": "core 3875/3875, replay 151/151 + Korpusvergleiche unverändert",
+   "complexity_context_calls": "keine zusätzlichen Modellaufrufe; ein zweites lokales Parsen derselben Reparaturantwort nur im Fehlerfall",
+   "decision": "übernommen",
+   "reason": "nichts wird gebucht, was nicht belegt ist; nur der Verlust der übrigen Teile entfällt",
+   "ref": "c2ec5bf5"
+  },
+  {
+   "id": "KR2-04",
+   "base_commit": "c2ec5bf5",
+   "origin": "natürlicher Fehler (P1-B-31003 #4, Ursache der Frühstückskette #4–#10)",
+   "original_behaviour": "Die Weltübernahme meldete die Person (Wirt, here: true) vor der Ortszeile der Broken Spear (alaric_here: true). Der Ortswechsel setzte die Szene neu (reset_present), der Wirt blieb auf der Straße, sein Frühstücksangebot wurde verworfen ('the seller … is not present'); Folgezüge scheiterten an fehlendem Angebot/Anwesenheit.",
+   "hypothesis": "Nach Vertrag heißt here 'jetzt bei Alaric'. Wer durch diese Antwort in die Szene kam, zu Beginn nicht da war, nicht in ihr geht und dessen Zeile keinen anderen Ort nennt, ist am erreichten Ort bei ihm – unabhängig von der Zeilenreihenfolge.",
+   "change": "src/v4/world.js: cameInReply (id → Ort der Zeile, relevant) aus person.new/enter; nach bookArrival im alaric_here-Zweig von place.reported: wer durch diese Antwort kam, zu Beginn nicht da war, nicht geht und keinen anderen Ort hat, wird (a) bei relevant: true sofort am Ziel zugelassen (04c), sonst (b) als leftByMove gemerkt und nur zugelassen, wenn er dort mit ihm handelt (offerLines, Engine-Schritt über admitPresence, 04b). Erste Fassung e7563511 (jeder here-Gemeldete geht mit) verworfen.",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original P1-B-31003 T4 (Wirt + Frühstücksangebot offer.t8.1 entsteht; vorher present [pc], kein Angebot), P1-F-31013 T16 (Angebot nach Ortswechsel) und P1-F-31010 T15 (relevanter Ladenbesitzer, 04c) nachgestellt: behoben. Rot/Grün: drei Tests (Wirt mit Angebot; relevant ohne Angebot; Szenenfarbe mit Angebot). Gegenfälle: b19-Form (Person relevant:false vor Ortszeile, kein Angebot) bleibt zurück; Ortszeile zuerst; als fern gemeldete Person; gone-Zeile; zu Beginn anwesende Person. Erste Fassung im Replay-Korpus widerlegt (b19-warrior#252: Wirtin an der Feuerstelle ging mit zur Gilde).",
+   "probes_paid": "Gegenproben X (115 Eingaben): Ursache person_before_place 0-mal (P1: 10 in 4 Läufen); verwandt 1-mal persons_left_behind (X-H-31101 #12: Personen bleiben beim Gang in einen Unterort am Elternort; anderer Pfad).",
+   "benefits": "behebt person_before_place (F5) in 3 von 4 betroffenen Läufen des Grundlaufs (B-31003 #4, F-31010 #15, F-31013 #16); C-31006-T1 #15 (Wirt auf Stadtebene) ist eine andere Form (kein Ortswechsel im selben Zug).",
+   "drawbacks": "Vertraut dem Vertragssinn von here/relevant. Eine fälschlich relevant gemeldete, am alten Ort zurückgelassene Person geht mit; eine zurückgelassene Szenenfigur geht mit, wenn ein Angebot ihr am Ziel zugeschrieben wird.",
+   "regressions": "e7563511: 1 Replay-Abweichung (b19-warrior#252) → durch 04b/04c ersetzt; Endstand 0 Abweichungen (2235 + 298), core 3881/3881",
+   "complexity_context_calls": "keine Modellaufrufe, kein Kontext; zwei Maps, eine Schleife im Ankunftszweig, eine Zeile in offerLines",
+   "decision": "übernommen (04b+04c); Fassung e7563511 verworfen",
+   "reason": "behebt eine häufige Kettenursache ohne Replay-Abweichung; die verworfene Fassung widersprach dem Korpus",
+   "ref": "e7563511 (verworfen, im Verlauf belassen), 9fde4917 (04b), e0e6923b (04c)"
+  },
+  {
+   "id": "KR2-05",
+   "base_commit": "9fde4917",
+   "origin": "natürlicher Fehler (P1-A-31001 #10, Folgezüge #11/#12)",
+   "original_behaviour": "Merrick nannte 'two gold the pair'. Der Extraktor setzte das Verkaufszitat (said) mit Auslassung zusammen; ein Teil war das Preiszitat selbst. commercialAnchor nahm nur einen längeren Teil um das Preiszitat als Anker, fand keinen und verwarf das Angebot als 'a price the reply does not name'.",
+   "hypothesis": "Ist ein Teil des gekürzten said genau das Preiszitat und trägt kein längerer Teil es, ist dieser Teil die Handelsstelle des Angebots; Reihenfolge, Fundstelle und Preisworte bleiben geprüft.",
+   "change": "src/v4/finance_evidence.js commercialAnchor: 'quoted' = Teil gleich pricing.quote (nur Angebote, nicht Gebote); Rückgabe anchor || quoted || missing.",
+   "files": [
+    "avereth-engine/src/v4/finance_evidence.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original A-31001 T10: offer.t20.3 (2 Bündel, 2 Gold, fest) entsteht. Experiment im Worktree x05 (e3a7ab6a), dann übernommen. Rot/Grün: drei Tests (Einheit; Gegenfälle Reihenfolge, fehlender Teil, ganzes said, Gebot; Weltebene Merrick-Paar zu 2 Gold, ein berichteter Preis 3 wird nie zu 3 angeboten).",
+   "probes_paid": "keine eigenen",
+   "benefits": "ein wörtlich genannter Preis geht nicht mehr verloren; Kette A-31001 #10–#12 entfällt",
+   "drawbacks": "keine erkannt; Gebote behalten die strengere Lesart",
+   "regressions": "keine (core 3880/3880, Replay 0 Abweichungen)",
+   "complexity_context_calls": "eine Variable in commercialAnchor; keine Aufrufe",
+   "decision": "übernommen",
+   "reason": "allgemeine Lesart, enger Gegenfallschutz",
+   "ref": "7b3de23e (aus e3a7ab6a)"
+  },
+  {
+   "id": "KR2-06",
+   "base_commit": "e0e6923b",
+   "origin": "natürliche Fehler (P1-D-31009 #4 Gildengebühr; P1-B-31004 #7)",
+   "original_behaviour": "#4 'I sign the form as Alaric and hand it back with twenty gold for the registration.' → 'NOT REGISTERED — no free payment was proposed'; zwölf Eingaben bis zum Auftrag, D-31009 #15 buchte dann die Gebühr ohne gewählte Zahlung. #7 'I pay her the four gold now' → 'NOT PAID — no hand-over'.",
+   "hypothesis": "Münze zusammen mit einem Ding desselben Akts (dasselbe Gebeverb, ein kurzes Objekt, with/along with/and) und die Gegenwart des Akts nach dem Geld (now, right away, at once) sind seine Übergabe; without, später, Bedingung und Geld als Bestandteil anderer Dinge bleiben unklar.",
+   "change": "src/v4/finance_evidence.js payArgument: Muster ALONG; Grenze nach dem Geld erlaubt ein optionales now/right away/at once/straight away/immediately/here and now.",
+   "files": [
+    "avereth-engine/src/v4/finance_evidence.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original D-31009 T4: registriert, zahlt 20. B-31004 T7: jetzt bedingter Kauf ≤ 4 Gold (Angebot fehlte, Extraktorfrage). Rot/Grün: zwei Tests (Originalworte über den Host-Pfad; Lesetabelle mit 10 Positiv- und 10 Negativfällen).",
+   "probes_paid": "keine eigenen",
+   "benefits": "Kernpfad Gilde und Bezahlung in natürlicher Sprache",
+   "drawbacks": "Musterlesart bleibt eng; weitere Formen möglich",
+   "regressions": "keine (core 3883/3883, Replay 0)",
+   "complexity_context_calls": "ein Regex, eine Grenzerweiterung",
+   "decision": "übernommen",
+   "reason": "behebt 2 falsche Ablehnungen und eine Folgefehlbuchung ohne Gegenfallverlust",
+   "ref": "583eea33"
+  },
+  {
+   "id": "KR2-07",
+   "base_commit": "583eea33",
+   "origin": "natürliche Fehler (Extraktor-Schemaabweisungen: P1-B-31003 #3, P1-D-31009 #7, P1-G-31012 #18, P1-H-31014 #10, P1-E-31008 #17)",
+   "original_behaviour": "Ortszeilen 'known: here' mit how 'seen' (Wort der Dungeonzeile) wurden ganz verworfen (B-31003 #3: vier Orte von Ashbridge, darunter die Herberge). Fadenzeilen, die einen gelisteten Faden per id erledigen ('status resolved, resolution …'), wurden mangels text/kind verworfen.",
+   "hypothesis": "Was eine Zeile auslässt, gehört dem Datensatz: das how eines Ortes, an dem er ist, wird nicht gelesen; ein gelisteter Faden behält Wortlaut und Art.",
+   "change": "src/v4/extract.js softLine: place known here + how seen → how null; thread mit bekannter id ergänzt fehlenden text/kind aus threadById.",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Verworfene Zeilen Grundlauf → Kandidat: B-31003 T3 5→1, D-31009 T7 2→0, G-31012 T18 1→0, H-31014 T10 3→2, E-31008 T17 2→1. Rot/Grün: zwei Tests; Gegenfälle told-Ort mit how seen, neuer Faden ohne Wortlaut, unbekannte id bleiben verworfen.",
+   "probes_paid": "keine eigenen",
+   "benefits": "weniger extractor_dropped (häufigste Ursache, 18 in 11 Läufen)",
+   "drawbacks": "keine erkannt",
+   "regressions": "keine (core 3885/3885, Replay 2235 + 298, 0)",
+   "complexity_context_calls": "sechs Zeilen in softLine",
+   "decision": "übernommen",
+   "reason": "verlustfreie Normalisierung ohne neue Lesart",
+   "ref": "3c35747a"
+  },
+  {
+   "id": "KR2-08",
+   "base_commit": "3c35747a",
+   "origin": "natürlicher Fehler (P1-D-31007-T1 #4, Kernpfad Gilde)",
+   "original_behaviour": "'I pay the twenty gold and sign the registration form.' Der Planer zitierte das Geld samt Verb ('I pay the twenty gold'). payArgument las den Akt nur vor dem Zitat (leer) → unclear → 'NOT REGISTERED — no free payment was proposed'. Erzählt wurden Zahlung und Plakette; danach wurde jede Auftragsannahme als Nichtmitglied abgelehnt: kein Auftrag, keine Jagd.",
+   "hypothesis": "Ein Geldzitat, das sein Gebeverb vor der Münze trägt, ist zu lesen wie die bloße Münze (Akt um die Münze selbst); ein Zitat ohne Verb behält seine Grenzen.",
+   "change": "src/v4/finance_evidence.js payArgument.moneyAct: steht vor der einen Münze des Zitats ein Gebeverb (GIVING), werden before/after um die Münze gelesen.",
+   "files": [
+    "avereth-engine/src/v4/finance_evidence.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original D-31007-T1 T4: PAYS 20, registriert. Erste Fassung (immer um die Münze lesen) verworfen: F-31013 #13 'the two gold deposit' wäre unclear geworden. Endfassung: alle 16 Geldzitate der Phase-1-Pläne gegen Basis gelesen, nur D-31007-T1 #4 ändert sich. Rot/Grün: zwei Tests (Host-Pfad Registrierung; Lesetabelle mit tomorrow/if/into my purse/pay me/whether und deposit-Fall).",
+   "probes_paid": "keine eigenen",
+   "benefits": "Kernpfad Gilde bei Verb-Zitat",
+   "drawbacks": "Verneinung wird nicht hier, sondern vom Agency-Wächter (negated) geprüft – wie beim bloßen Geldzitat",
+   "regressions": "erste Fassung: F-31013 #13 wäre unclear geworden (vor Commit verworfen); Endfassung core 3887/3887, Replay 2235 + 298, 0 Abweichungen",
+   "complexity_context_calls": "drei Zeilen",
+   "decision": "übernommen",
+   "reason": "behebt eine falsche Ablehnung im Kernpfad Gilde; Lesung aller Phase-1-Geldzitate sonst unverändert",
+   "ref": "99950616"
+  },
+  {
+   "id": "KR2-09",
+   "base_commit": "99950616",
+   "origin": "natürlicher Fehler (P1-C-31006-T1 #17)",
+   "original_behaviour": "'I pay the innkeep three gold for the room and supper.' Planer: offer.accept mit party_words 'the innkeep'. acceptanceWhy fand kein ganzes Wort 'innkeep' in 'innkeeper, keeps the painted stag inn at Thornford' → 'NOT AGREED — counterparty the innkeep is not innkeeper'.",
+   "hypothesis": "Die kurze Täterform einer Rolle (innkeep, barkeep, shopkeep) nennt die Rolle ihrer -er-Form; Wortteile, andere Wörter und die direkte Anrede bleiben streng.",
+   "change": "src/v4/trade.js acceptanceWhy: beschreibende Parteiworte passen auch, wenn das Label sie mit angehängtem 'er' enthält (nicht für die direkte Anrede).",
+   "files": [
+    "avereth-engine/src/v4/trade.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original C-31006-T1 T17: ACCEPTS, 3 Gold, Zimmer und Abendessen gebucht. 'innkeep' kommt in den Phase-1-Digests 15-mal vor. Rot/Grün: zwei Tests (innkeep/barkeep/shopkeep; Gegenfälle inn, keep, fishmonger, fremdes Label, direkte Anrede 'Done, Innkeep.').",
+   "probes_paid": "kein Wiederauftreten in X; keine neue Fehlannahme fremder Parteien (0 Fehlbuchungen dieser Art).",
+   "benefits": "eine falsche Ablehnung im Kauf-/Unterkunftspfad",
+   "drawbacks": "ein Wort mit 'er'-Endung, das nicht die Täterform ist, könnte in seltenen Fällen passen (z. B. 'the bak' → 'baker'); Planer-Parteiworte sind ganze Wörter seiner Rede",
+   "regressions": "keine (core 3889/3889, Replay 2235 + 298, 0)",
+   "complexity_context_calls": "zwei Zeilen",
+   "decision": "übernommen",
+   "reason": "häufige Kurzform der Spielersprache, enger Gegenfallschutz",
+   "ref": "371a6871"
+  },
+  {
+   "id": "KR2-10",
+   "base_commit": "371a6871",
+   "origin": "natürlicher Fehler (P1-H-31017 #5, #15, #16; Folge #6–#17)",
+   "original_behaviour": "Wege zu einem noch unbekannten Ort im Freiland ('the wooded hills' von der Reichsstraße) kamen nie an: world.js beendet einen solchen Suchweg nur mit einer Ortszeile alaric_here (openFindGoal, §13.4.3), der Extraktor erhielt aber für jedes GO 'nothing to answer about his arrival (the engine books it)'. Er meldete keinen Ort; 'On the way to …', 0 Reiseminuten, Uhr 13:00 von #4 bis #16, NOT ARRIVED mit falschem Grund 'stopped on the way'.",
+   "hypothesis": "Erhält der Bericht für genau diesen Weg den zutreffenden Vertrag (die Engine kann diese Ankunft nicht buchen; Ortszeile alaric_here, sonst halt), meldet er den erreichten Ort, und der Weg endet nach §13.4.1/§13.4.3.",
+   "change": "src/v4/runtime.js extractionRequest: extraktorseitiger ACTIONS-Zusatz für jedes nicht gebuchte GO mit unbekanntem Ziel, ohne Abschnitt, nicht nearby (go.nearby, nearbyNewPlace). Kein neues Protokollfeld, GO-Antworttext unverändert, Erzähler sieht nichts davon.",
+   "files": [
+    "avereth-engine/src/v4/runtime.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Extraktoranfragen aller 254 Phase-1-Antworten neu erzeugt: Hinweis genau in H-31017 #4, #5, #8, #15, #16 (die fünf Suchwege ins Freiland), sonst nirgends. Rot/Grün: zwei Tests (Suchweg von der Reichsstraße erhält den Hinweis, GO-Antwort unverändert; Gegenfälle bekannter Ort und Suche in der Stadt ohne Hinweis).",
+   "probes_paid": "X-H-31101 #4: Extractor meldet halt 'still on the road' (unterwegs, korrekt); #5: Ortszeile mit alaric_here → angekommen an der neuen Furt (90 min). X-H-31102 #9: Suchweg ins Unbekannte kommt an (Ort fälschlich als Ort der Stadt mit 15 min abgelegt – Reisezeit-/Einordnungsfrage, flaches Weltmodell). Ursache travel_not_arrived in X 0-mal (P1: 4, alle H-31017).",
+   "benefits": "erwartet: Ankunft an im Freiland gesuchten Orten, Reisezeit, keine falschen NOT ARRIVED",
+   "drawbacks": "wirkt nur über das Modell (V-Pfad); ein Extraktor, der den Hinweis übergeht, verhält sich wie vorher. Prompt wächst nur in diesen Zügen um eine Zeile.",
+   "regressions": "keine (core 3891/3891, Replay 2235 + 298, 0)",
+   "complexity_context_calls": "eine Schleife, ~60 Tokens nur bei Suchwegen ins Freiland; keine zusätzlichen Aufrufe",
+   "decision": "übernommen",
+   "reason": "Wirkung in bezahlten Gegenproben bestätigt; nur Extractor-Anfrage, keine Engine-Regel",
+   "ref": "0158f8ef"
+  },
+  {
+   "id": "KR2-11",
+   "base_commit": "0158f8ef",
+   "origin": "natürlicher Fehler (P1-E-31008 #16, Fehlbuchung)",
+   "original_behaviour": "'I sheathe my sword and call out to the spear goblin' → Planer: unequip item.starter_longsword_r2 → 'UNEQUIPS — Starter Longsword': Waffenplatz im Goblinbau geleert, ungewählte Ausrüstungsänderung.",
+   "hypothesis": "Die eigene Befehlsdefinition ('Not sheathing or slinging the weapon he keeps') wird im Agency-Wächter umgesetzt: sheathe/sling/holster ohne take off/remove/stow/unequip in denselben Worten ist kein unequip.",
+   "change": "src/v4/agency.js guardCommands: Regel keeps_weapon für unequip.",
+   "files": [
+    "avereth-engine/src/v4/agency.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Original E-31008 T16: NOTHING TO BOOK statt UNEQUIPS. Phase-1-Pläne enthalten nur diese zwei unequip-Befehle (beide dieser Zug: Plan und Reparatur). Rot/Grün: zwei Tests (sheathe, sling, in die Scheide; Gegenfälle take off, sheathe+stow, remove the sheath, take off the belt, unequip).",
+   "probes_paid": "keine (deterministische Wächterregel)",
+   "benefits": "eine Fehlbuchung weniger; schützt Kampfbereitschaft",
+   "drawbacks": "Wortliste; 'sling' als Substantiv ('my sling') mit unequip ohne Lemma würde verworfen – dann bleibt die Waffe angelegt (Spieler kann 'take off' sagen)",
+   "regressions": "keine (core 3893/3893, Replay 2235 + 298, 0)",
+   "complexity_context_calls": "eine Bedingung",
+   "decision": "übernommen",
+   "reason": "setzt die bestehende Befehlsdefinition um, keine neue Semantik",
+   "ref": "7682d321"
+  },
+  {
+   "id": "KR2-12",
+   "base_commit": "d75211ce",
+   "origin": "natürlicher Fehler (X-D-31103 #9, #13, #20: drei von der Engine gebuchte Kampftode zählen 0 von 1)",
+   "original_behaviour": "Gildenaushang 'one large adder …' mit Population species 'adder' (Gebiet loc.glassmere.umland); Erzählung/Planer nennen das Tier 'large adder', Engine-Übernahme (takeOver/populationFor) und ungelistete Erzeugung behalten 'large adder'; huntCredit verlangt sameSpecies → Vertrag nie zahlbar, drei falsche Abgabeverweigerungen.",
+   "hypothesis": "Ein Bericht, der die ganze Populationsart mit eigenen Vorwörtern nennt ('large adder' bei 'adder'), ist bei genau einer Population dieses Kopfnomens im Gebiet deren Mitglied (wie das Brett gleiche Kopfnomen auf die bekannte Population zwingt).",
+   "change": "v1: population.js populationFor um 'specific'-Zweig erweitert; unlisted.js creatureEvents übernimmt die Populationsart.",
+   "files": [
+    "avereth-engine/src/v4/population.js",
+    "avereth-engine/src/v4/unlisted.js"
+   ],
+   "probes_free": "Gezielte Tests: tests/v4/patch_run21_habitat_catalog.test.js i62/i74 ROT – die Zusicherung 'as recorded (\"gray wolf\" beside the area\\'s \"wolf\") … of no population' widerspricht der Variante. Archivierter Diff: eval/discarded/KR2-12v1_population_specific_name.diff.",
+   "probes_paid": "keine",
+   "benefits": "hätte Jagdverträge mit qualifizierten Tiernamen zahlbar gemacht",
+   "drawbacks": "ändert die Populationszugehörigkeit nach Namensähnlichkeit; §13.4.5 hält die Art-Regel (bestehendes sameSpecies) als unveränderte Questmechanik fest, Grundsatz 3: 'Ähnlichkeit, Typ oder Name erfüllen nichts'",
+   "regressions": "2 bestehende Schutzzusicherungen rot (Run21 i62, i74)",
+   "complexity_context_calls": "klein, aber Semantikänderung",
+   "decision": "verworfen (vor Commit, Arbeitsbaum zurückgesetzt)",
+   "reason": "bestehende Schutzzusicherung und §13.4.5 widersprechen; Zusicherungen werden nicht abgeschwächt. Als Entscheidungsfall zurückgestellt.",
+   "ref": "eval/discarded/KR2-12v1_population_specific_name.diff"
+  },
+  {
+   "id": "KR2-13",
+   "base_commit": "d75211ce",
+   "origin": "natürlicher Fehler Phase 2 (P2-R-24046 #63, Nachricht 125): P-Fehlbuchung, 'the eighteen coins' als Gegenstand",
+   "original_behaviour": "Spieler: 'I sweep the eighteen coins into my purse' nach dem engine-gebuchten Verkauf (18 Gold). Planer: take {new:'the eighteen coins'}. isLooseCoin (domain.js) kannte die Zahlwörter thirteen..nineteen (außer fifteen), 'dozen' und Bindestrichzahlen nicht → generische TAKES-Zeile, P-Ereignis object.created obj.t126.the_eighteen_coins (kind item) im Gepäck; Gold korrekt 190.",
+   "hypothesis": "Die Lose-Münz-Lesung nutzt eine eigene, unvollständige Zahlwortliste; mit den gemeinsamen Zahlwörtern aus economy.js (NUMBER_WORDS) ist jeder Betrag vor einem Münznomen lose Münze, ohne neue Sprachregel.",
+   "change": "domain.js: COIN_AMOUNT aus NUMBER_WORDS (+ hundred, thousand), Bindestrichbetrag ('twenty-five') und gruppierte Ziffern ('1,200'); Münznomenliste unverändert.",
+   "files": [
+    "avereth-engine/src/v4/domain.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Rot/Grün: 9 neue Münzfälle (vorher false), 18 Gegenfälle unverändert (a coin purse, the purse of coins, a ring in gold, eighteen arrows, the eighteen-gold sword, a seventeen-year-old coin, a pair of small gold pieces …). Originalreproduktion: Replay von P2-R-24046 (134 Fälle) an d75211ce und am Fix: genau 2 Fälle verschieden – #125 Münzzeile statt generischer TAKES-Zeile, #126 kein object.created obj.t126.the_eighteen_coins; keine Goldbuchung (Verkauf war engine-gebucht).",
+   "probes_paid": "gekennzeichnete Gegenproben am Kandidaten K13: P2-K13-R-24061, P2-K13-W-24063 (Gruppe p2k13, nicht Teil der P2-Vergleichsgruppe)",
+   "benefits": "kein Phantom-Münzgegenstand bei ausgeschriebenen Beträgen 13–19, 'a dozen', Bindestrichzahlen",
+   "drawbacks": "keine erkennbaren; die Lesung bleibt auf Münznomen beschränkt",
+   "regressions": "keine: Kern 385 Testdateien OK, Batch-Replay 2235 Fälle / 0 verschieden, Modern-Replay 298 / 0 offen, Prompt-Fingerabdrücke unverändert",
+   "complexity_context_calls": "eine Regex aus vorhandener Liste; kein Kontext, keine Aufrufe",
+   "decision": "übernommen (Kandidat K13 = 2d7332ea); Gegenproben in eigener Gruppe",
+   "reason": "§13.10.4: jede P-Fehlbuchung erlaubt eine Korrektur; Ursache allgemein (Liste), Korrektur klein",
+   "ref": "2d7332ea; Reproduktion eval/kr2_13_repro/"
+  },
+  {
+   "id": "KR2-14",
+   "base_commit": "2d7332ea",
+   "origin": "natürliche Zielverfehlung Phase 2, mehrfach: P2-R-24053-T1 #43–#44 (Kette 2) und #56–#58 (Kette 3, Ort und Uhr standen), dazu P2-R-24046, P2-M-24042, P2-M-24059, P1-A-31002, P1-C-31005, P2-W-24049, X-H-31101",
+   "original_behaviour": "Von einem Ort im Freiland (Stelle des Umlands, kein Ort einer Siedlung, kein Dungeon) ist jede Suche nach einem unbekannten Ort eine 'Suche in der Nähe' (go.nearby): 'GOES — to find …, here in Gill's Point'. Sie endet nur durch die Ortszeile des Berichts (world.js findScope). Der KR2-10-Hinweis an den Extraktor schloss jede Suche in der Nähe aus; der Bericht meldete keinen Ort, Alaric blieb stehen. Messung über alle 779 aufgezeichneten Antworten: 31 solche Züge in 8 Läufen, davon 23 ohne Ankunft (Suchen im Ort: 39/62 angekommen).",
+   "hypothesis": "Dieselbe Ursache wie KR2-10 (der Bericht weiß nicht, dass nur seine Ortszeile den Weg beendet); derselbe Hinweis für genau diese Suchen genügt, ohne Änderung der GO-Antwort, der Erzählerzeile oder der Weltregel.",
+   "change": "arrival.js nearbyOnTheLand (Suche in der Nähe ohne eigenen Rahmen within, Start in keiner Siedlung und keinem Dungeon); runtime.js extractionRequest: Hinweis 'GO n goes to find X, a place not known yet near <Ort>: the engine cannot book this arrival …' für genau diese Suchen. KR2-10-Text unverändert.",
+   "files": [
+    "avereth-engine/src/v4/arrival.js",
+    "avereth-engine/src/v4/runtime.js",
+    "avereth-engine/tests/v4/kr2_naturtest.test.js"
+   ],
+   "probes_free": "Rot/Grün (Suche von Gill's Point: Hinweis; Gegenfälle Suche in der Stadt und Suche mit within: kein Hinweis). Neu erzeugte Extraktoranfragen aller 779 aufgezeichneten Antworten an K13 und am Fix: Hinweis neu in 31 Zügen (8 Läufe), alle KR2-10-Hinweise unverändert (verglichen wurden die Hinweiszeilen; die Änderung fügt nur diese eine Zeile an, eval/kr2_14_repro/). Ankunft ohne Modellaufruf nicht reproduzierbar (die Ortszeile ist Modellantwort).",
+   "probes_paid": "gekennzeichnete Gegenproben am Kandidaten K14: P2-K14-R-24067, P2-K14-M-24069 (Gruppe p2k14)",
+   "benefits": "erwartet: Ankunft bei Suchen im Freiland, keine stehende Uhr",
+   "drawbacks": "der Bericht kann bei einer Suche innerhalb eines Gebäudes im Freiland ('the room upstairs' an einem Wegort) eine Ortszeile melden; die Weltregel ordnet einen Raum seinem Ort zu (r.id === scene.at).",
+   "regressions": "keine: Kern 385 Testdateien OK, Batch-Replay 2235 / 0 verschieden, Modern-Replay 298 / 0 offen",
+   "complexity_context_calls": "ein Hinweissatz in genau diesen Extraktoranfragen (~60 Tokens), kein zusätzlicher Aufruf",
+   "decision": "übernommen (Kandidat K14 = 11d7ab1b); Gegenproben in eigener Gruppe p2k14",
+   "reason": "§13.10.4: Zielverfehlung in mindestens zwei unabhängigen Fällen (8 Läufe); Erweiterung eines bestehenden, bezahlt bestätigten Mechanismus (KR2-10)",
+   "ref": "11d7ab1b; eval/kr2_14_repro/"
+  }
+ ],
+ "deferred": [
+  {
+   "finding": "Dungeon-Richtung (P1-E-31008 #19, #22): go {new} im Dungeon wird stets als nächster Abschnitt gebucht; 'hinaus/zurück zum Eingang' als {new} geplant → tiefer statt hinaus (2 Fehlbuchungen).",
+   "why_not_now": "Korrektur wäre eine Klarstellung in Planerregel 7c; sie ändert den Planer-Fingerabdruck aller 298 Referenzfälle (begründete Prompt-Regel nötig) und braucht eine bezahlte Dungeon-Ausstiegsprobe; ein Vorkommen in Phase 1.",
+   "proposal": "7c ergänzen: Hinaus, zurück zum Eingang oder hinauf ist go mit der id, die eine EXITS- oder RECENT-ROUTE-Zeile für diesen Weg nennt; {new} nur für weiter hinein.",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Weitergabe nach im selben Zug erzählter Aufnahme (P1-G-31015 #17: take {new} + give mit needs) → 'CANNOT GIVE — he does not hold that'; Holz blieb im Gepäck.",
+   "why_not_now": "bräuchte einen neuen bedingten Pfad (give, condition taken) in der Weltübernahme wie bei use; keine kleine Korrektur.",
+   "proposal": "conditional give nach take analog use (Patch 3).",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Übergabe der angelegten Startwaffe (P1-F-31010 #13 'Here's the knife.') → CANNOT GIVE: Ausrüstung ist kein Weltobjekt.",
+   "why_not_now": "Umwandlung Ausrüstung → Objekt mit Rückgabe; Mechanikerweiterung.",
+   "proposal": "eigene Entscheidung",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Flache Reisezeit zwischen Städten (P1-C-31005 #4, #9, #14; G-31015 #21): 60 + 15 min für 'half a day' bis 'three days'.",
+   "why_not_now": "Regel des Flachweltmodells (§13.4.4: Engine-Reisezeit ersetzt erzählte Wegzeit); der Auftrag hält das Flachweltmodell fest.",
+   "proposal": "Entfernungsklassen zwischen Siedlungen (Produktentscheidung)",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "PULSE-Gegnerstufen weit über Novize (H-31017: Bogenschütze L13; E-31011: vier Glaskäfer L1–5 in Raum 1, Tod in T13).",
+   "why_not_now": "Kampf-/Begegnungsbalance; der Auftrag schließt ein Kampf-Rebalancing aus.",
+   "proposal": "eigene Entscheidung",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Extraktor: Personen doppelt angelegt (B-31004, E-31008, C-31006-T1, D-31007-T1), Überreichweite einer gesehenen Ladenzeile (B-31004 #15).",
+   "why_not_now": "V-Pfad des Modells; keine allgemeine kleine Engine-Korrektur erkennbar.",
+   "proposal": "beobachten",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Jagdzählung bei qualifiziertem Tiernamen (X-D-31103): Aushang 'one large adder', Population 'adder'; erzählte und ungelistete Tiere heißen 'large adder' und gehören keiner Population an → Kampftode zählen nicht, Vertrag unerfüllbar.",
+   "why_not_now": "Eine Korrektur über Namensnähe widerspricht §13.4.5 (sameSpecies unverändert) und der bestehenden Run21-Zusicherung ('gray wolf' neben 'wolf' gehört keiner Population an). Braucht eine Projektentscheidung.",
+   "proposal": "Entweder Brettregel: DEFEAT.what nennt die Art genau wie habitat.species (kein Vorwort), oder dem Extractor/Planer die Populationsarten des Gebiets nennen (Prompt-Regel), oder bewusste Erweiterung von §13.4.5.",
+   "watch": "Phase 2 (Gildenjagden)"
+  },
+  {
+   "finding": "Geldleser: 'a pair of small gold pieces' / 'two small gold pieces' ist kein Betrag (X-H-31101 #13, Geschenk von 2 Gold nicht gebucht).",
+   "why_not_now": "ein einziges Vorkommen in allen 379 Eingaben (Scan); Erweiterung des zentralen Geldlesers wäre eine Sprachregel mit Breitenwirkung.",
+   "proposal": "falls gehäuft: ein Adjektiv zwischen Zahl und 'gold pieces/coins' und 'a pair of' = 2 zulassen, nur vor Münznomen.",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Gesamtpreis für zwei Waren (X-B-31105 #9–#11): Extractor meldet Teilpreise ohne Münzwort statt 'Nine gold the pair'; im Folgezug priced:true ohne Angebotszeile; die alte Reparaturfrage (extract.js .185 Z3.1) wird seit §13.7 nicht mehr gestellt, weil die Antwortzeile allein lesbar ist.",
+   "why_not_now": "Extractor-Auslassung (V-Rest); eine Korrektur wäre eine neue Reparaturkaskade (§13.7 entfernt sie) oder eine Prompt-Regel. Gebucht im dritten Zug (#12).",
+   "proposal": "Extractor-Anweisung: bei priced:true die Angebotszeile mit der einen Summe für genau diese Waren melden; Messung in Phase 2.",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Losgesamtpreis auf einen Einzelkauf übertragen (X-C-31106 #7, Fehlbuchung 6 statt 5 Gold): 'stew, bread and a small beer for five gold' – Planer teilt in Annahme des 4-Gold-Angebots und Bierkauf; die Reparaturgrenze narrowConsent setzt die Grenze des Bierkaufs auf die Worte 'five gold' (5) statt der ersten Zahl 1; Bier für 2 Gold nach der Antwort gebucht.",
+   "why_not_now": "narrowConsent folgt bewusst den Worten der ersten Lesung statt ihrer Zahl (Test arch1_p_errors 'a misread number of the first answer is corrected to what its own words give', b17-warrior#269). min(Zahl, Worte) würde diese Zusicherung brechen. Wurzel ist die Aufteilung eines Loses durch den Planer (Regel 8: ein Handel = ein Befehl).",
+   "proposal": "Preisworte, die weitere Waren als die des Befehls nennen, binden keinen Einzelkauf (Losprüfung in priceEvidence mit goods) – eigene Projektentscheidung, da Sprachregel.",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Zahlbefehl ohne eigenes quote (X-D-31104 #4 'I sign the form and pay the twenty gold to register'): Schemafehler plus Folgefehler 'no single amount (no_action_anchor) … or null when he names none'; die Reparatur ließ die Zahlung fallen → Registrierung offen. 5 von 482 Planerbefehlen ohne quote (3 davon Geldbefehle).",
+   "why_not_now": "Planerauslassung; die Folgefehlermeldung ändern wäre eine Prompt-/Reparaturtextänderung mit Fingerabdruckwirkung und ohne kostenfreien Wirkungsnachweis.",
+   "proposal": "amountErrors: bei fehlendem eigenem quote keinen zusätzlichen Geldfehler melden (der Schemafehler nennt die Ursache).",
+   "watch": "Phase 2 (Gildenregistrierung)"
+  },
+  {
+   "finding": "Doppelte Gegenstände: Gildenplakette als Erzählobjekt vor der Registrierung + Engineplakette danach (X-D-31104 #4/#5); gekaufter Umhang als neues Objekt neben dem ausgestellten (X-F-31107 #6/#8, 'take' nahm den unbezahlten Ausstellungsumhang).",
+   "why_not_now": "Identitätsbindung Erzählobjekt ↔ Engineobjekt; keine kleine Korrektur, betrifft Kauf- und Übergabepfad.",
+   "proposal": "Kauf eines im Laden gezeigten Objekts bindet dessen ID; Registrierung übernimmt eine bereits gehaltene Plakette.",
+   "watch": "Phase 2"
+  },
+  {
+   "finding": "Phase 2: Jagdzählung bei qualifiziertem Tiernamen, zweiter unabhängiger Fall (P2-R-24046: Aushang/Population 'stag', erlegt 'young stag' – nicht gezählt). Zusammen mit X-D-31103 formal ≥2 Fälle (§13.10.4). Dritter unabhängiger Fall P2-W-24057-T1 (Vergleichsstand d75211ce): Vertrag 'serpent', Population '…#serpent'; alle 26 erzählten Tiere legt der Extraktor als 'reed serpent', 'reed serpent yearling' oder 'reed snake' an, keines gehört einer Population an (sameSpecies('reed serpent','serpent') = false). Richtige Tötungen #14, #26, #49, #50 zählen nicht, jede Abgabe abgewiesen, Vertrag 66 Eingaben lang bei 0/1; der Erzähler erfindet Regeln, um das zu erklären (#19, #62). Damit eine wiederkehrende Blockade. Vierter unabhängiger Fall P2-K14-M-24069 (Kandidat K14): Vertrag 'arthropod' L1, die erzählten Tiere am Damm heißen 'grey-green shell dam arthropod' (L2, L3); beide Tötungen (#19, #27) zählen nicht, der Vertrag bleibt 0/1 ohne Hinweis; #quests zeigt den Extraktorhinweis statt der Zahl (#21). Ursache im Zusammenspiel (geprüft an P2-W-24057-T1 #14): Der Extraktorvertrag verlangt für eine Kreaturzeile ausdrücklich den erzählten Namen ('species is the creature's actual in-world name … may be newly invented fantasy fauna … Do not force the creative species name to equal an anchor'), obwohl der Katalog im selben Aufruf 'target population: serpent … body-plan serpent' nennt; §13.4.5 zählt nur bei exakt gleicher Art (sameSpecies). Ein Tier, das die Erzählung von sich aus bringt (Warten, Hinterhalt, Annäherung an ein gesehenes Tier), kann den Vertrag damit nie erfüllen; nur der Suchwurf der Engine erzeugt Tiere mit dem Populationsnamen. Der Extraktor meldete in #14 sogar quest.ready, die Engine zählte 0.",
+   "why_not_now": "Die einzige gefundene allgemeine Korrektur (KR2-12 v1) bricht bestehende Schutzzusicherungen (Run21 i62/i74: 'gray wolf' neben 'wolf' ist keine Population) und widerspricht §13.4.5; Zusicherungen werden nicht abgeschwächt. Nach dem dritten Fall unverändert: jede Korrektur über Namensnähe widerspricht §13.4.5 und der Schutzzusicherung Run21 i62/i74; nach §13.10.4 und dem Auftrag werden Schutzzusicherungen nicht geschwächt. Für eine bezahlte Gegenprobe reicht das Budget nicht mehr.",
+   "proposal": "Nutzerentscheidung nötig (schwerster verbleibender Befund, 4 Läufe): (a) Extraktorhinweis nur im Jagdgebiet eines angenommenen Vertrags: ein Tier, das die Antwort als die gesuchte Art zeigt, erhält den Artnamen der Population (der erzählte Name geht in desc); kein Fingerabdruck außerhalb dieser Fälle, aber eine Änderung von §13.1 Nr. 3 in der Wirkung und ein P-Risiko (Vertragslohn), braucht Gegenfälle 'Rohraal neben Schlange'; (b) Planer: Warten/Auflauern/Annähern an die Vertragsbeute im Jagdgebiet als Suche (Engine-Wurf) planen; (c) Engine: Kopfnomen gleich Populationsart im Vertragsgebiet zählt – widerspricht §13.4.5 und Run21 i62/i74 (neue Zusicherung nötig). Empfehlung: (a) mit strengen Gegenfällen oder (b); beide vor einem persönlichen Test entscheiden.",
+   "watch": "Jagdverträge im Featherless-Test (Erfüllbarkeit)"
+  },
+  {
+   "finding": "Phase 2: Ortsidentität Brett ↔ Extraktor (P2-M-24042 #13): Extraktor legt 'old peat-cutting caves' unter der Millhollow-Landschaft an, das Brett sucht nur im Umland der genannten Stadt und legt einen zweiten Ort gleichen Namens an (Questort doppelt, Kette #34–#40).",
+   "why_not_now": "Einzelfall in Phase 2; die passende Korrektur K3 (ac67d8aa) liegt auf dem anderen Experimentbranch und gehört nicht zu diesem Stand.",
+   "proposal": "K3 (ac67d8aa, experiment/287-codex-ab-control-optimisation) portieren und am Korpus prüfen.",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2: Gegnernamen aus Erzählfragmenten ('rising off the stone shelves joint by jo…', P2-W-24041) in Planer-/Extraktor-/Erzählerfakten; nie im Spielerbildschirm.",
+   "why_not_now": "kosmetisch für das Modell, keine Buchung betroffen; Einzelfall.",
+   "proposal": "Namensquelle der Präsenz auf Nominalphrasen begrenzen.",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2: Erzähler gibt Ausrüstung, die nicht gehalten wird (P2-R-24046 Phantom-Bogen); Widersprüche in Höhlenszene (P2-W-24049).",
+   "why_not_now": "Erzählqualität des Modells (S/V), keine Engine-Buchung.",
+   "proposal": "beobachten; Ausrüstungszeile im Erzählerkontext prüfen.",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2: 'NOT TAKEN — the prototype resolves one kind of action per message' (P2-W-24049 #34, #36); clarify_trade bei exaktem Zimmer+Abendessen 6+2=8 Gold (#45/#46), Schlaf danach nicht gebucht (#47).",
+   "why_not_now": "bekannte Prototypgrenze (eine Aktionsart je Nachricht) bzw. Einzelfall der Losbildung; keine kleine allgemeine Korrektur.",
+   "proposal": "Losangebot mit Summe als Gesamtpreis lesen (vgl. X-B-31105).",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2: Personen doppelt (P2-M-24042 1×, P2-R-24046 Schreiber), wie in Phase 1.",
+   "why_not_now": "V-Pfad des Modells, siehe Phase-1-Eintrag.",
+   "proposal": "beobachten",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2 P2-M-24059 #20–#37: Jagdvertrag 'Boars in the Barley' (Jagdgebiet realm.valedorn_crown.the_barley_fields_of_the_alderwatch_countryside) – der Planer plante go {new:\"Marla Tetch's barley fields\"} statt des bekannten Jagdgebiets, die Engine las einen neuen Ort 'here in Alderwatch', die Szene blieb in der Stadt; drei von der Engine gebuchte Keilertötungen zählten 0 von 3, Abgabe #37 abgewiesen (falsche Ablehnung). Weitere Fälle derselben Klasse 'Tötung außerhalb des Jagdgebiets' (habitat = Umland statt Vertragsgebiet): P2-K13-W-24063 (Erzählung verlegt die Luchsjagd auf Wilkins' Hof, beide Tötungen #51, #59 mit habitat loc.alderwatch.umland, Abgaben #60/#62 korrekt abgewiesen) und P2-M-24051-T1 (Furt als Ort in Ashbridge gebucht, bezahlte Überfahrt zu den Schilfbänken nicht übernommen #7/#9; drei Schlangentötungen #14, #20, #38 ungezählt, erst #65 nach Nennung der Schilfbänke gezählt und bezahlt). Zusammen 3 Läufe mit verschiedenen Auslösern (Planer {new}, Erzählung verlegt den Ort, Überfahrt nicht übernommen), gemeinsame Wirkung: das Spiel steht im Umland, die Engine zählt nur im Vertragsgebiet.",
+   "why_not_now": "Drei verschiedene Auslöser, keine gemeinsame kleine Korrektur: die Wirkung liegt in der Gebietsidentität (Jagdgebiet ↔ Umland ↔ Szene) des flachen Ortsmodells (§13.4.5 'habitat = Jagdgebiet'). Eine Lockerung des Gebietskriteriums wäre eine Änderung der Questbedingungen; für eine bezahlte Gegenprobe reicht das Budget nicht.",
+   "proposal": "Nutzerentscheidung zusammen mit der Artfrage: (a) Brett und Anzeige nennen das Jagdgebiet als festen Ort, zu dem 'go' führt (bekannter Ort statt {new}); (b) Hinweis im Questpanel, wenn eine Tötung außerhalb des Vertragsgebiets nicht zählt (heute erfahren Spieler und Erzähler den Grund nicht und erfinden Regeln); (c) Umland der Vertragsstadt als Teil des Jagdgebiets, wenn das Brett das Gebiet 'outside <Stadt>' nennt.",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Phase 2 P2-M-24059 #62: freie Zahlung an Wat (2 Gold) wird wie vorgesehen eine Zahlkarte (Build .144 S1: freie Zahlungen nur per '#pay'); dieselbe Nachricht enthält einen Ortswechsel, die Karte verfällt (Beobachtungspunkt payment_card_lost).",
+   "why_not_now": "Entwurfsregel des Finanzpfads (S1); der Testspieler schickt kein '#pay'. Keine Buchung falsch.",
+   "proposal": "Karte bei Ortswechsel im selben Zug erst nach der Bestätigungsfrist verfallen lassen (Produktentscheidung).",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Münzübergabe an ihn abgewiesen (coin_evidence): P2-M-24059 #71 (Extractor setzt 'Three gold. For the watch, as agreed.' aus zwei Prosastücken zusammen), dazu P1-G-31015, X-H-31101, P1-B-31004 (letzterer korrekt: anderthalb). Lohn 3 Gold nie gebucht; #81/#82 plante der Planer die Lohnzahlung umgekehrt, der Spieler bestätigte die Karte per #pay (gewählt, daher keine Fehlbuchung nach Raster).",
+   "why_not_now": "4 Abweisungen in rund 650 Eingaben mit drei verschiedenen Textursachen; die Regel schützt gegen erfundene Zahlungen (P). Eine Lockerung wäre eine Schwächung der Schutzzusicherung.",
+   "proposal": "Belegprüfung: ein aus zwei wörtlichen Prosastücken desselben Sprechers in derselben Szene zusammengesetztes Zitat als Beleg zulassen (Produktentscheidung, Schutzkorpus erweitern).",
+   "watch": "Featherless-Test"
+  },
+  {
+   "finding": "Planer schreibt 'sprint': false in einen move-Befehl; das Schema verlangt true oder null und schickt den Planer in die Reparatur. 7 Abweisungen in 5 Läufen (P2-R-24046 ×2, P2-W-24049 ×2, P2-W-24041, P2-R-24053-T1, P2-K13-W-24063). Sechsmal gelang die Reparatur; in P2-K13-W-24063 #78 traf die Reparatur auf eine 429-Welle und dann auf die Gruppengrenze p2k13 des Labors (Lauf endet planner_failed).",
+   "why_not_now": "Keine Zielverfehlung im Sinn von §13.10.4: die Reparatur führte in jedem messbaren Fall zum richtigen Plan; das eine Ende ist ein Labor-/Transportende. Kostet je Fall einen zusätzlichen Planeraufruf (rund 0,003 USD und 1–10 s).",
+   "proposal": "Planerparser: 'sprint': false wie null lesen (dieselbe Bedeutung: kein Sprint), mit Test. Kleine Schemaduldung, kein Prompttext.",
+   "watch": "Reparaturquote des Planers im Featherless-Test"
+  },
+  {
+   "finding": "Besitzfehlbuchungen aus Planer-Fehllesungen, Klasse über Phase 2: ein Verb ohne Nehmen wird als TAKES (oder USES) geplant und bucht ein Szenending ins Gepäck. P2-W-24057-T1 #6 ('touch the measuring stone' → Messstein der Gilde im Gepäck), #30 ('grab the rope' → Seil der Kahnleute); P2-K13-R-24061 #28 ('I drink the hot water' → Krug der Herberge), #49 (Scherbe hinablassen → verbraucht); P2-M-24051-T1 #43 ('drag the dead serpent to the gravel bank' → Gegenstand 'the dead serpent'). 5 Fälle in 3 Läufen; kein Geld betroffen.",
+   "why_not_now": "Formal korrigierbar (P-Fehlbuchung, mehrfach). Jede wirksame Korrektur ist entweder eine Planerregel (Fingerabdruck aller 298 Referenzfälle) oder eine neue Engineprüfung für das Nehmen fremder Szenendinge (neue P-Regel mit Schutzfällen); beide brauchen eine bezahlte Gegenprobe, für die das Budget nach Phase 2 nicht mehr reicht. Daher ausdrücklich offen.",
+   "proposal": "Nächste Runde: (a) Engine: TAKES eines Szenendings, das erkennbar einer Einrichtung oder Person gehört (Herberge, Gilde, Kahnleute), nur mit ausdrücklichem Nehmen im Zitat ('take', 'pocket', 'keep'), sonst Gebrauch ohne Besitzwechsel; (b) Planerregel 'trinken aus, berühren, ziehen, schleifen ist kein take'. Mit Gegenfällen aus diesen fünf Originalen.",
+   "watch": "Besitzbuchungen im Featherless-Test"
+  },
+  {
+   "finding": "Gegenprobe P2-K14-M-24069 #30: Tod in einer einzigen Spielernachricht. Räuber C (L2, 90 HP) handelt vor ihm (Initiative 12 gegen 7) und nach ihm (zweiter Ausfall), 45 → 17 → 0 HP; ein Fluchtangebot erscheint nie, weil der Kampf erst mit seiner Nachricht beginnt und in ihr endet. Gegnerstufen und -HP waren nicht sichtbar; ein Stufenaufstieg auf 2 (#10) erschien nicht im Panel (10 freie Stat Points ungenutzt).",
+   "why_not_now": "Kampf- und Begegnungsbalance sowie Kampfablauf sind vom Auftrag ausgeschlossen; Buchungen korrekt; gewähltes Risiko (Zoll oder Beutel waren angeboten).",
+   "proposal": "Für die Balanceplanung: erste Gegnerrunde vor der ersten Spielerentscheidung als eigener Zug mit Fluchtangebot; Hinweis auf nicht verteilte Stat Points.",
+   "watch": "Beobachtungspunkt novice_enemy_level"
+  }
+ ],
+ "lab_events": [
+  {
+   "at": "2026-12-10T03:22Z..03:35Z",
+   "what": "Sandbox-Vorfall: isolierter Host-Smoke parallel zu Live-Läufen schrieb settings.json/Karte der Import-Sandbox; behoben, verifiziert, dokumentiert (abnahme/sandbox_incident/README.md). Regel: kein Host-Smoke parallel zu Live-Läufen."
+  },
+  {
+   "at": "2026-12-10T03:39:55Z",
+   "what": "Transportpolitik: ausdrücklicher Wafer-429 vor Generierung (server_overloaded, shared pool) bis zu 9 Wiederholungen statt 5, 4..20 s, je eigene Reservierung, gleiche Route; Original abnahme/wafer-queue.before-0339.mjs."
+  },
+  {
+   "at": "2026-12-10T04:06Z",
+   "what": "KR2-13 → Kandidat K13; Gegenproben in eigener Gruppe p2k13, P2-Vergleichsgruppe bleibt d75211ce."
+  },
+  {
+   "at": "2026-12-10T04:48Z",
+   "what": "P2-K13-W-24063 endet in #78 planner_failed: erste Planerantwort mit sprint:false, Reparatur 3 × HTTP 429, dann Ablehnung durch die Gruppengrenze p2k13 (0,3997 + 0,0031 ≥ 0,40 USD; der Wächter hält jede 429-Anfrage mit ihrer Schätzung, 31 × in diesem Lauf). Labor-/Transportende, kein Produktende; Gruppengrenze nicht nachträglich erhöht."
+  },
+  {
+   "at": "2026-12-10T04:50Z",
+   "what": "Budgetlage: Kosten 2,037 USD, Halte für 193 abgewiesene 429-Anfragen 0,404 USD (nicht freigegeben), gezählt 2,454 USD, Rest bis 2,95 0,496 USD. K14-Warteschlange neu gestartet mit Budgetprüfung: ein Lauf startet nur bei gezähltem Rest ≥ 0,22 USD."
+  },
+  {
+   "at": "2026-12-10T04:49Z",
+   "what": "Abnahme K14 (11d7ab1b) in .wt/FA: test:release 436 Dateien + 2 Korpusvergleiche, 4.335/4.335, Batch 2.235/0, Modern 298/0 offen; test:tools 250/250 (eval/abnahme_k14)."
+  }
+ ]
+}

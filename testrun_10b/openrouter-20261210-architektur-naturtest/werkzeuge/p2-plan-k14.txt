@@ -1,0 +1,4 @@
+# Naturtest Phase 2, labelled counter-probes of candidate K14 (K13 + KR2-14, extractor hint for a find nearby out on the
+# land): fresh seeds, own group p2k14, never mixed into the P2 comparison group (d75211ce) or the K13 probes
+nt_p2_rogue 24067 Alderwatch P2-K14-R-24067 0.30
+nt_p2_mage 24069 Glassmere P2-K14-M-24069 0.30

@@ -1,8 +1,8 @@
 # Avereth Engine – aktueller Projektstand
 
-**10.12.2026 · Architekturtransformation: Korrekturrunde 1 (1 von höchstens 2) auf dem Experimentbranch umgesetzt und ohne Modellkosten technisch wieder abgenommen; keine Produktfreigabe.** Als Nächstes folgt ausschließlich die gezielte GPT-Restabnahme der tatsächlich vorgenommenen Korrekturen; danach legt der Nutzer Testmodell und Budget der natürlichen Modelltests fest. Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
+**10.12.2026 · Architektur-Naturtest abgeschlossen: Zielwerte §13.10.2 nicht erreicht, beide Korrekturrunden genutzt; nach §13.10.4 bleibt A0 regulär. NO-GO für den persönlichen Featherless-Test im jetzigen Stand; die Befunde gehen zur Nutzerentscheidung.** Der empfohlene Stand des Experimentbranches ist K14 `11d7ab1b`; er ist voll abgenommen, aber keine Produktübernahme. Als Nächstes entscheidet der Nutzer über Jagdzählung, Kampfeinstieg und Besitzfehllesungen. Reguläre .287 bleibt auf `851f6278`; K0–K3 und B3 sind abgeschlossene Experimente, keine Produktübernahme. Letzter persönlicher Originalrun User26 (.286).
 
-[Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) · [User26 Originale und Reviews](testrun_10b/user-20261207-020724-286/README.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
+[Abschlussbericht Naturtest](recherche/AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md) · [Abnahme .287](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) · [User26 Originale und Reviews](testrun_10b/user-20261207-020724-286/README.md) · [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Kanon](02_DESIGN_KANON.md) · [Register](ideenregister/REGISTER.md)
 
 ## Beschlossene Entwicklungsrichtung
 
@@ -12,7 +12,7 @@ Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtu
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich (10.12.2026): main vor dieser Dokumentation `bcc02ac0` (technischer Abschlussreview Claude), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287), Architektur-Experimentbranch `experiment/287-architecture-simplification` auf `0b51b0e1` (Korrekturrunde 1). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (10.12.2026): main vor dieser Dokumentation `4c93e325` (Naturtest Phase 1, korrigierte Wiederherstellungsquote), fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287), Architektur-Experimentbranch `experiment/287-architecture-simplification` auf `11d7ab1b` (Kandidat K14 des Naturtests; Referenz Korrekturrunde 1 `0b51b0e1`). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
@@ -28,6 +28,7 @@ Remote-Abgleich (10.12.2026): main vor dieser Dokumentation `bcc02ac0` (technisc
 | Historische Vergleichsstände | .284 `0fe1ba53`, .285 `fcb0343e`, C-offen2 `caff68c4`, K2 `337acff1`; [Branchrollen](05_BRANCH_HISTORIE_UND_ARCHIVBEWERTUNG.md) |
 | K0–K3 und B3 | K0 `2d12cdd2`, K1 `3eed710d`, K2 `561deb9a`, K3 `ac67d8aa`; B3 `e4215721`. K3 Release 4299/4299, ST isoliert 72/72, Codex unabhängig Release/Replays bestätigt; 22 natürliche Läufe, 1170 Eingaben, keine belastbare Gesamtüberlegenheit, konkrete Regressionen. Keine unveränderte Übernahme. [Gemeinsamer Bericht](recherche/AVERETH_CODEX_REGULAERE_ARCHITEKTUR_KONSOLIDIERUNG.md) |
 | Architekturtransformation (Experiment) | `experiment/287-architecture-simplification` ab A0 `851f6278`. Paket 1 `89a0e855`/`a8bd4cb7`, Paket 2 `3afc89f8`/`ca87eeba`, Pakete 3/4 `ac79312e`/`8df0b65b`/`5ba2a922`, Paket 5 `dd8336f7`–`e8b14676` (letzte Produktänderung `720e7466`). Release 4.250/4.250 mit neuer Batch-/Modern-Referenz `720e7466`, `test:tools` 249/249, ST isoliert 72/72, Module 398/400 und 403/406 (rot nur Altbefunde R2 und TECH-17), Handel 46/46, Streaming 59/59. Korrekturrunde 1 (1 von höchstens 2) `29fe8a4a`, `6a352d6b`, `b1436de0`, `b7e4dc9a` (letzte Produktänderung), `0b51b0e1`: CLAUDE-ARCH-R01/R02/R11 und GPT-P5-01–05 behoben, Gebietsreplayprobe, Schutztests, Vertrag, Zielkorpus ohne Quote; neue Batch-/Modern-Referenz `b7e4dc9a`, Release 4.306/4.306 (435 Dateien; Batch 0 abweichend, Modern 0 offen), `test:tools` 249/249, ST isoliert 72/72, keine engine-bedingte P-Fehlbuchung im Zielkorpus. Keine natürlichen Läufe, kein persönlicher Test, keine Versionsanhebung. [Bericht Korrekturrunde 1](recherche/AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md) · [Bericht Paket 5](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) · Pakete [1](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md), [2](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md), [3/4](recherche/AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) |
+| Architektur-Naturtest (Experiment) | OpenRouter GLM-Flash über `wafer/us`, 2,312 von 3,00 USD verbraucht. **Phase 1:** 263 Eingaben in 8 Startlagen × 2 Seeds, dazu 115 in Gegenproben. **Korrekturrunde 2 (2 von 2):** KR2-01–11 (Produkt `7682d321`, Phase-2-Stand `d75211ce`), KR2-13 (K13 `2d7332ea`), KR2-14 (K14 `11d7ab1b`); KR2-12 verworfen. **Phase 2:** 15 Kampagnen-IDs, 776 Eingaben, sechs Läufe mit 76–80 Eingaben, 0 produktbedingte Abbrüche. Am Vergleichsstand sofort erfolgreich 80,4 %, wiederhergestellt 38,0 %, 9 P-Fehlbuchungen, NPC-Wiederverwendung 91,5 %. Wiederkehrende Blockaden: Jagdzählung (Art und Gebiet) und Kampfeinstieg mit Annäherung und Angriff. **Endabnahme K14:** Release 4.335/4.335, Batch 0 abweichend, Modern 0 offen, Tools 250/250, ST isoliert 72/72, Revisionsprobe 2.142/2.142 über 39 natürliche Läufe. **NO-GO** für den persönlichen Test. [Abschlussbericht](recherche/AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md) · [Phase 1](recherche/AVERETH_ARCHITEKTUR_NATURTEST_PHASE_1.md) · [Änderungsindex](recherche/AVERETH_ARCHITEKTUR_NATURTEST_AENDERUNGSINDEX.md) · [Archiv](testrun_10b/openrouter-20261210-architektur-naturtest/README.md) |
 | main | Dokumentation, Projektverwaltung und Originalarchive, kein Produktcode |
 
 <a id="stand"></a>
@@ -42,8 +43,13 @@ Remote-Abgleich (10.12.2026): main vor dieser Dokumentation `bcc02ac0` (technisc
 
 ## Nächste Schritte
 
-1. **Gezielte GPT-Restabnahme der Korrekturrunde 1:** nur die tatsächlich vorgenommenen Korrekturen K1-01–10 anhand des [Berichts](recherche/AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md) und `avereth-engine/docs/ARCH5_ABNAHME.json`; keine weitere allgemeine Architekturprüfung. Korrekturrunde 2 ist nicht beauftragt.
-2. **Danach Nutzerentscheidung** über Testmodell, Providerbudget und die natürliche Spielabnahme (Stufe 5). Bis dahin keine kostenpflichtigen Aufrufe, kein persönlicher Test, keine Versionsanhebung, keine Übernahme des Experimentbranches.
+1. **Nutzerentscheidung zum Architektur-Naturtest** ([Abschlussbericht §11](recherche/AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md#11-empfohlener-stand-und-entscheidung-nach-13104)):
+   - Jagdzählung bei erzählten Tieren mit Zusatznamen und bei Tötungen außerhalb des Vertragsgebiets; Varianten in §5.1.
+   - Kampfeinstieg mit Annäherung und Angriff in einer Nachricht (§5.2).
+   - Besitzfehlbuchungen aus Planer-Fehllesungen (§5.6).
+   - Ob danach eine weitere Korrektur mit neuer natürlicher Gegenprobe beauftragt wird; dafür ist ein neues Budget nötig.
+   Nach §13.10.4 bleibt A0 regulär.
+2. **Kein persönlicher Featherless-Test vor diesen Entscheidungen** ([NO-GO, §12](recherche/AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md#12-gono-go-für-den-persönlichen-featherless-test)). Keine Versionsanhebung, keine Übernahme des Experimentbranches. Ein ausdrücklich erkundender Test mit den bekannten Grenzen wäre nur auf K14 `11d7ab1b` sinnvoll.
 3. **Kanon:** Der [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) ersetzt `02_DESIGN_KANON.md` nicht. Die Bereinigung erfolgt erst nach natürlicher Spielabnahme und ausdrücklicher Nutzerannahme (ENT-415). Atlas und größere Welterweiterung später (ENT-416).
 4. .287-Installationshinweise bleiben in der [Abnahme §14](recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md#14-commit-verträge-installation); Lorebook v0.15 ist Basis von .287, User26 spielte v0.14. IMM-Medienprüfung, Wartezeiten und andere noch offene Beobachtungen bleiben erhalten. E4b bleibt gesperrt. Spätere Testuploads nach [01](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) behandeln.
 

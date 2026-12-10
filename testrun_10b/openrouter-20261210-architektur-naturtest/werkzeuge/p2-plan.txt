@@ -1,0 +1,7 @@
+# guide seed city id share
+nt_p2_warrior 24041 Alderwatch P2-W-24041 0.30
+nt_p2_mage 24042 Glassmere P2-M-24042 0.30
+nt_p2_rogue 24046 Ashbridge P2-R-24046 0.30
+nt_p2_warrior 24049 Glassmere P2-W-24049 0.30
+nt_p2_mage 24051 Ashbridge P2-M-24051 0.30
+nt_p2_rogue 24053 Alderwatch P2-R-24053 0.30

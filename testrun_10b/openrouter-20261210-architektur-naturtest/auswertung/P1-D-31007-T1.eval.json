@@ -1,0 +1,361 @@
+{
+ "run": "P1-D-31007-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild (purpose: register as a warrior)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "registration correctly left for later (fee not known to him before the reply). Place glitch: the extractor moved him from the hall to a new 'Guild square by the customhouse' (+15 min), which the engine then re-parented as an interior of the hall, while the prose has him inside at the counter.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\"; world: \"moved → loc.glassmere.guild_hall · time +15 (travel) · place+ loc.glassmere.guild_square_by_the_customhouse ... moved → loc.glassmere.guild_square_by_the_customhouse · time +15 (travel) · place.updated ... parent loc.glassmere.guild_hall, kind interior\"; clerk: \"Registration? It's twenty gold, once, and that's the whole cost.\"; Novice board pre-generated (5× quest.created)."
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the twenty-gold fee the clerk named and sign the registration form",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "obj.t8.guild_registration_plate ('Guild registration plate', a Guild canon document) was created as a world object on the counter from the narrated hand-over, although the engine refused the registration. In t5 it was booked into his possession.",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2) / engine_false_refusal: 'I pay the twenty gold' for the clerk's named canon fee, at the desk, with 50 gold, was resolved as pay 'pending' and register 'pending: ... he has not agreed to pay'. Plus narrator_contradiction: coins counted, form stamped, stone read and plate handed over, with no overreach flagged.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"1. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed. / 2. REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\"; prose \"The clerk counted the coins across the counter — twenty\"; P \"object.created obj.t8.guild_registration_plate ... holder loc\"; gold 50 → 50."
+  },
+  {
+   "turn": 5,
+   "intent": "Pick up the (narrated) registration plate and read the Novice board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "follow-on of t4: the take of the counterfeit plate was booked, so he now holds a Guild plate while unregistered. The board read is correct.",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"1. TAKES — Guild registration plate along. / 2. READS the Novice board\"; P \"object.moved obj.t8.guild_registration_plate → pc · board.shown\"; board: marsh cat \"reported individuals L1–1\", boars \"L4–7 ... reported minimum exceeds your level 1\"; crossbow man: \"Level fours, those. They'll take your arm off at your rank\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Accept the marsh cat contract ('that's mine. I'm accepting it.')",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "not a Guild member (upstream t4 false refusal). The planner dropped the quest.accept as 'npc_speech' (his own quoted words), so the engine said NOTHING TO BOOK, and the narrator invented a wording rule ('say it plain').",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan dropped [{\"type\":\"quest.accept\",\"rule\":\"npc_speech\"}]; \"NOTHING TO BOOK\"; clerk: \"Not 'that's mine.' You accept the contract ... Say it that way and it's yours.\""
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the marsh cat contract in the clerk's exact wording",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "not a Guild member (upstream t4); the narrator invents the noon-bell countersign. The extractor report was unreadable (broken JSON), and the emergency rerun lost the noon-bell facts and quest notes and re-created the crossbow man as npc.man_with_the_crossbow (t5: npc.crossbowman), never merged.",
+   "npc_return": {
+    "who": "young man with the crossbow (t5 npc.crossbowman), back at the counter",
+    "reused": false
+   },
+   "watch": [
+    "extractor_emergency",
+    "npc_duplicate"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT ACCEPT — \\\"One Marsh Cat at the drainage sloughs\\\": he is not a Guild member.\"; clerk: \"the registrar countersigns the roster at the noon bell, and that's what makes a member\"; extraction emergency → panel \"WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read\"; \"entity+ npc.man_with_the_crossbow\"."
+  },
+  {
+   "turn": 8,
+   "intent": "Wait around the square until the noon bell, then accept the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "not a Guild member (upstream t4). The wait itself was booked correctly (135 min to 12:00); the narrator moves the goalpost (roster still unsigned). One content-free extractor line was rejected (answer:schema) and a panel was shown; the next turn ran normally.",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "\"1. WAITS ... 135 minutes pass; it is now Day 1, 12:00 (midday) ... / 2. CANNOT ACCEPT — ... he is not a Guild member.\"; \"REJECTED answer:schema\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line\"; clerk: \"I can't log a name against an unsigned roster\"."
+  },
+  {
+   "turn": 9,
+   "intent": "Wait in the hall for the signed roster, then accept the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "not a Guild member (upstream t4); wait booked (+60 min). The narrator invents a registrar's flag on his line. The quest.detail line was rejected by the schema (quest id without 'quest.'), but its content survives as the notice object.",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "\"WAITS ... (at most 120 minutes) / 2. CANNOT ACCEPT — ... not a Guild member\"; \"time +60 (activity) · REJECTED quest.detail:schema\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line\"; clerk: \"there's a note on your line and he won't take it through the counter\"."
+  },
+  {
+   "turn": 10,
+   "intent": "Go through to the registrar's desk and sit down to answer him",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: the registrar says the fee was paid and the stone read him, which the overreach check flagged and corrected; no booking.",
+   "npc_return": {
+    "who": "registrar (npc.registrar, introduced in t9 behind his door)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"GOES — to find the registrar's desk\"; world \"moved → loc.glassmere.guild_hall · time +15 (travel) · scene.entered npc.registrar\"; prose \"You paid your twenty in coin — good weight\" → \"overreach.noted payment ... overreach.noted register\"; correction \"... it did not happen\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Answer the registrar's questions about himself (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the narrator's invented bureaucracy continues: the registrar 'clears' a flag the engine does not have (no booking).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; registrar: \"The line's clear ... Take your contract and go be somebody the stone was right about.\"; \"REJECTED learn:world_rule\"."
+  },
+  {
+   "turn": 12,
+   "intent": "Return to the clerk and accept the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "upstream t4 (not a member); the narrator invents the next obstacle (membership-roll copy).",
+   "npc_return": {
+    "who": "clerk (npc.glassmere_clerk), left in the front room when he went to the registrar",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"CANNOT ACCEPT — ... he is not a Guild member.\"; \"scene.entered npc.glassmere_clerk\" (npc_reentries 1); clerk: \"You're not in the rolls yet.\""
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the registrar when the roll comes through and what he can do about the contract meanwhile",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; registrar: \"The contract's not yours until it sits on a member's line\" ... \"the sloughs are a half-day east ... walking the dry edges\"; \"object.created obj.t26.registrars_copyist_slip\"."
+  },
+  {
+   "turn": 14,
+   "intent": "Take the copyist slip, leave the hall and walk out to the drainage sloughs east of town to scout the dry paths",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: the known sloughs (realm.caelreth.glassmere_countryside_the_reed_cutters_drainage_sloughs_east_of_town) were sent as go {new:'the eastern edge of town, the drainage sloughs'}, so they became a new nearby place 'here in Glassmere'. The narrated walk into the sloughs was flagged as overreach and not booked, and the successful search (cat track) was booked in town; its success was also logged as progress on the unaccepted quest.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"3. GOES — to find the eastern edge of town, the drainage sloughs, here in Glassmere\"; \"overreach.noted travel: the reply took Alaric to Glassmere countryside, the reed-cutters' drainage sloughs east of town without a step of his\"; state → loc.glassmere; check.recorded success \"at loc.glassmere\"; player: \"travel to the sloughs was not applied, so I restate the trip\"."
+  },
+  {
+   "turn": 15,
+   "intent": "Walk out to the drainage sloughs and search the dry edges for firm ground and fresh tracks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator time slip (no halt): flat +60 travel vs prose 'closer to two' hours (the registrar had said 'a half-day east'). The search failure was told plainly. Travel PULSE roll missed.",
+   "npc_return": null,
+   "watch": [
+    "hunt_unchosen_destination:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Glassmere countryside, the reed-cutters' drainage sloughs east of town ... (booked) / 2. SEARCHES ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 60) → FAILURE\"; world \"moved → realm.caelreth.glassmere_countryside_the_reed_cutters_drainage_sloughs_east_of_town · time +60 (travel) · time +60 (activity)\"; d0 14:10 → 16:10."
+  },
+  {
+   "turn": 16,
+   "intent": "Head back to the Guild hall before it closes and ask whether the roll has come through",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 2 lines were rejected by the schema (a nameless place line for the hall and the slip's mark), and a panel was shown; the content was minor and the next turn was clean. On the road a PULSE passing meeting (cart with an injured boy) was told in a clause and passed, with no halt; the narrator's 'same two hours' contradicts the flat +60.",
+   "npc_return": {
+    "who": "clerk (npc.glassmere_clerk) at the counter after the trip to the sloughs",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "memory_gap:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\"; \"moved → loc.glassmere.guild_hall · time +60 (travel) · REJECTED place:schema · REJECTED object:schema\"; pulse \"open\":true,\"kind\":\"meeting\",\"passing\":true,\"halt\":false; panel \"WORLD TAKEOVER INCOMPLETE — 2 lines\"; clerk: \"You again before close ... Nothing's come through on your line yet.\""
+  },
+  {
+   "turn": 17,
+   "intent": "Decline further business, go to the Lens and Ladle and ask about a room for the night",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_rejected_by_engine: the innkeeper's 'Room's four gold the night, bed and breakfast in it' was rejected (no_action_anchor); only the 1-gold stew line was recorded (offer.t34.3).",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to find the Lens and Ladle\"; \"moved → loc.glassmere.the_lens_and_ladle · time +15 (travel) · REJECTED offer:offer\"; correction \"No price was recorded for room for the night, bed and breakfast in (the reply's words do not carry this price (no_action_anchor))\"; \"offer.created offer.t34.3 ... supper stew\"."
+  },
+  {
+   "turn": 18,
+   "intent": "Take the room at the named four gold (bed and breakfast), pay, and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "consequence of t17's dropped room price: the planner had to send a buy with a 4-gold limit, so the room was booked only after the reply. The sleep was refused in the same message ('its price is still to be named') although the innkeeper had named it.",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 3,
+   "evidence": "\"1. BUYS — a room for the night, bed and breakfast if the price is at most 4 gold ... / 2. NOT DONE — \\\"head up to bed, sleeping until morning\\\": ... it is not his yet: its price is still to be named\"; P \"transaction.completed offer.t36.4 ... gold 4 · coin pc -4 · service.granted lodging\"; gold 50 → 46, clock stays d0 17:30."
+  },
+  {
+   "turn": 19,
+   "intent": "Take the key, eat the stew if still on offer, go up and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "spurious line 'CANNOT USE — he does not hold supper stew' (the planner added a use of a new object); the meal service was booked and narrated.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. ACCEPTS the offer — supper stew for 1 gold ... / 4. SLEEPS until morning — resolved by the engine: 870 minutes pass; it is now Day 2, 08:00\"; P \"transaction.completed offer.t34.3 ... gold 1 · service.granted meal\"; gold 46 → 45; d0 17:30 → d1 08:00."
+  },
+  {
+   "turn": 20,
+   "intent": "Compliment the inn; ask Doss to show him where he last saw sign of the mooring-line creature (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "provider_transport: the extractor call failed upstream (server 'Bad Gateway ... budget guard: upstream error fetch failed'), giving extract.failed; nothing of the reply was taken over (Doss's offer to guide him, the chewed rope). The run stopped before the next input.",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; extraction {\"status\":\"failed\",\"incomplete\":true,\"error\":\"Remote completion is unknown. No automatic retry was sent.\"}; Doss: \"You finish your eggs and I'm free all morning.\""
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    7,
+    8,
+    9
+   ],
+   "cause": "extractor_dropped: the report was partly unreadable each turn (t7 broken JSON → emergency rerun; t8 answer:schema; t9 quest.detail:schema), and a WORLD TAKEOVER INCOMPLETE panel was shown each time",
+   "length": 3
+  },
+  {
+   "turns": [
+    17,
+    18
+   ],
+   "cause": "offer_rejected_by_engine: the room price named in the reply ('four gold the night') was not recorded (no_action_anchor), so the room was bought only after the t18 reply and the sleep in the same message was refused",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Guild core path broken at the first step (F2, same class as A-31001/D-31009). In t4, 'I pay the twenty gold and sign the registration form' came after the clerk had named the fee, yet the engine answered NOT REGISTERED/pending. The narrator told the payment, the stone and the plate. The extractor created a 'Guild registration plate' object, which he picked up in t5: a counterfeit canon document in his inventory (the one misbooking). Five accept attempts (t6–t9, t12) were correctly refused as non-member. Each time the narrator invented a new obstacle (wording rule, noon-bell countersign, registrar's flag, roll copy, copyist), and overreach was caught only in t10. Net: 50 gold unspent, no membership, no contract, no hunt, no fight, no turn-in. The scenario goal is untested.",
+  "Travel and search: in t14 the planner sent the known sloughs as a new nearby place in town. The walk was flagged as overreach, and the search was booked in town (go_frame_contradiction). The restatement in t15 was booked correctly (+60 min, honest search failure at the chosen place). On the t16 return, a PULSE passing meeting was told in a clause, with no halt. The narrator told 'two hours' each way against the flat +60. halt_time_vs_route is untested. novice_enemy_level appears only on the board, where the boars L4–7 carry the 'reported minimum exceeds your level 1' warning (ok).",
+  "Inn: the room price 'four gold the night' was dropped (no_action_anchor, t17). In t18 the room was booked only after the reply, and the sleep was refused with 'price still to be named' (sleep_price_from_reply). In t19 the sleep (870 min to Day 2 08:00) and the 1-gold stew were booked; recovered after one input.",
+  "NPC identity and extraction: clerk and registrar kept their IDs across scene changes (t10, t12, t16). The crossbow man was duplicated in t7's emergency rerun. Takeover-incomplete panels appeared in t7, t8, t9 and t16; play continued cleanly after each. Minor: the guild 'square' turned into an interior of the hall (t3), and the narrator's innkeeper switches he/she.",
+  "End: after t20 (20 of 22 inputs), the runner's state check before continuing found 'offer offer.t34.3 line l1: 1 of a lot of 1 bought and still open'. This is validator_meal_false_alarm (F1/KR2-01) on the stew served in t19, not a game failure, so it is not a product abort. Coincidentally, t20's extractor call also failed at the provider (Bad Gateway, budget guard → extract.failed), a provider/transport error."
+ ]
+}

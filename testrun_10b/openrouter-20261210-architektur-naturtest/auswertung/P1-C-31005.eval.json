@@ -1,0 +1,280 @@
+{
+ "run": "P1-C-31005",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk up to the town gate and ask the guard what towns lie nearby and how to get there",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to find the town gate, here in Alderwatch\" (stays loc.alderwatch.verge, i.e. outside the gate; 09:00 → 09:00); guard Tam: \"North, maybe a day and a half, you hit Fennmill ... the left fork goes to Brackenhollow ... Ironvale way. Longer. Three days, four, if the passes are open.\" → place+ loc.fennmill, loc.brackenhollow."
+  },
+  {
+   "turn": 4,
+   "intent": "Travel south to Brackenhollow (arrival plan: stop at its inn for a meal and a room)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: the engine books the flat inter-settlement floor (60 min + 15 to the inn) and gives the narrator no duration; the narration has a day's walk ('came up with the afternoon'). No distance was stated for Brackenhollow, so which side is wrong is not provable → no misbooking claimed. t5's evening time was then rejected (time_authority); realigned only by the t6 sleep",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "conditional_travel_false_refusal:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Brackenhollow\" → \"moved → loc.brackenhollow ... time +60 (travel)\", \"moved → loc.brackenhollow.inn_at_brackenhollow · time +15 (travel)\": 09:00 → 10:15; prose \"Brackenhollow came up with the afternoon\"; arrival plan carried out: keeper \"Meal's two gold with bread and ale, room's three\" → offer.created offer.t8.1."
+  },
+  {
+   "turn": 5,
+   "intent": "Take the meal and the room for five gold and eat by the fire",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — meal with bread and ale, room for the night ... for 5 gold\"; prose \"\\\"Five gold, then.\\\" She held out her palm, and he counted the coins into it\"; \"coin pc -5 · service.granted meal · service.granted lodging · offer.closed lines [l2]\" (meal line stays open by design → end-of-run validator false alarm); gold 50 → 45; narrated afternoon time REJECTED time:time_authority."
+  },
+  {
+   "turn": 6,
+   "intent": "Finish the meal, ask the innkeeper what is worth seeing, then go up and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "consequence of t4's clock: sleep 'until morning' starts from 10:15 and books 1305 min (end time correct, length absurd)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 4,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 1305 minutes pass; it is now Day 2, 08:00\" while the prose has evening ('Lamp's on the landing'); places told: chapel tower, standing stone, Ironvale mining towns; d0 10:15 → d1 08:00."
+  },
+  {
+   "turn": 7,
+   "intent": "Go downstairs and out to the old chapel on the south fork road to see the carvings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor go frame: the chapel is filed as a site inside Brackenhollow (parent loc.brackenhollow) though narrated beyond the fork, ~¾ mile out of the village; keeper's bread heel booked to him as a gift (handed across the boards)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — out into Brackenhollow\" / \"GOES — to old chapel tower on the south fork road\" → \"moved → loc.brackenhollow · time +15\", \"moved → loc.brackenhollow.old_chapel_tower_on_the_south_fork_road · time +15\"; prose \"the fork, marked by a leaning fingerpost ... The tower rose over the hedgerow a quarter mile on\"; object.moved obj.t14.wrapped_bread_heel → pc."
+  },
+  {
+   "turn": 8,
+   "intent": "Wipe the moss from the carvings and examine the apse figure",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 49) → FAILURE\"; prose tells plainly \"the stone kept its own counsel\"; time +20. Small slip: \"no other footprints but his own from yesterday's dew\" (he came this morning)."
+  },
+  {
+   "turn": 9,
+   "intent": "Take the south fork road to Ironvale (arrival plan: find the inn and order a meal)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Ironvale (guard t3: 'Three days, four') reached in 60+15 min, 08:50 → 10:05, while the prose has a full day ('Toward evening the road crested'); the extractor's told travel span of 540 min was discarded in favour of the flat travel floor",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat (arrival.js go_min_elsewhere; world.js replaces a told 'during travel' span with the engine's way time); narrator also compressed the stated 3–4 days to one",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "conditional_travel_false_refusal:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Ironvale mining towns\" → \"moved → loc.ironvale_mining_towns · time +60 (travel)\", \"moved → ... hollow_stope · time +15 (travel)\"; extractor {\"type\":\"time\",\"during\":\"travel\",...,\"minutes\":540}; player: \"Time of day seems off: it's mid-morning per the HUD despite the narrative of arriving toward evening.\" Order priced, not booked (correct): \"Stew, bread, and a pint — eight gold.\" → offer.t18.2."
+  },
+  {
+   "turn": 10,
+   "intent": "Pay eight gold for the stew, bread and pint and eat at the counter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — stew, bread and a pint (mutton in the stew) for 8 gold\" → \"coin pc -8 · service.granted meal\"; gold 45 → 37; room offered \"Room's twelve gold\" → offer.t20.3. Clock drift persists (player: \"HUD time still says Day 2, 10:25 morning\")."
+  },
+  {
+   "turn": 11,
+   "intent": "Take the room for twelve gold, go up and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — room for the night — bed, fire, door that shuts for 12 gold\" / \"SLEEPS until morning — resolved by the engine: 1295 minutes pass; it is now Day 3, 08:00\"; \"coin pc -12 · service.granted lodging\"; gold 37 → 25; clock and story realigned at morning."
+  },
+  {
+   "turn": 12,
+   "intent": "Come down, hand back the candle and ask what lies beyond Ironvale and the best road",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: innkeeper speaks of 'Tam down at Alderwatch' as if she knew of their talk (likely narrator context leak); the planner's drop of a candle he never held was silently not booked (harmless)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to downstairs, the counter, within Hollow Stope\"; places told and recorded: Ferrow Bridge, Milholm (\"half a day on foot\"), Harrowgate, Crownheart; \"Bacon's four gold if you want it before you go\" → offer.created offer.t24.4."
+  },
+  {
+   "turn": 13,
+   "intent": "Buy the bacon for four gold, then walk to the yard gate and ask the warden about the fell track and which river village",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "go_frame_contradiction / extractor_dropped: the walk was framed 'here in Hollow Stope' (the inn's name, which the narrator also uses for the town) and no place line was reported for the coal-yard gate, so he stays booked inside the inn (warden filed there too); moot after he left in t14",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bacon for 4 gold\" → \"coin pc -4\" (25 → 21); \"GOES — to find the yard gate, here in Hollow Stope: where the story shows him get there, he is there\"; prose \"The road bent downhill between slate cottages, past the chapel and a cooper's yard ... onto the coal yard\"; state loc.ironvale_mining_towns.hollow_stope → hollow_stope; warden: \"Half a day to the split, they say.\""
+  },
+  {
+   "turn": 14,
+   "intent": "Set out west on the fell track to Ferrow Bridge, take the Ferrow branch at the split, find the inn and ask about bed and meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Ferrow Bridge (innkeeper t12 'half a day on foot', warden 'Half a day to the split') reached in 60+15 min, 08:40 → 09:55, while the prose has half a day to the split, the river by mid-afternoon and the inn in early evening",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat (as t9); this drift is never realigned (no sleep booked before the run ends, see t16)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "conditional_travel_false_refusal:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Ferrow Bridge\" → \"moved → loc.ironvale_mining_towns.ferrow_bridge · time +60 (travel)\", \"moved → ... the_leaping_fish_inn · time +15 (travel)\"; prose \"Half a day, and the split came ... The stream became a river by mid-afternoon ... the early evening\"; arrival plan done: offer.t28.5 bed+meal 9 gold; conditional 'bed alone at six' correctly not bound."
+  },
+  {
+   "turn": 15,
+   "intent": "Take the bed and meal together for nine gold and eat the fish stew by the fire",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bed and meal together (fish stew, caught this morning, and bread) for 9 gold\" → \"coin pc -9 · service.granted lodging\"; gold 21 → 12; player: \"HUD again reads morning (Day 3, 09:55) right after a purchased overnight bed and meal\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Ask whether the ferry runs this morning and whether he can stay in his room until it does",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (time): the narrator skips a whole night ('The morning came grey through the shutters') with no sleep booked — clock stays d2 09:55; copper toll; junk object 'Lodging for further nights' (use food) created at the innkeeper",
+   "npc_return": null,
+   "watch": [
+    "other_currency",
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"The morning came grey through the shutters\" with state d2 09:55 → 09:55; \"toll's a copper to cross on foot\"; \"the same six a night\" offer correctly rejected as conditional; new rumor thread (lost flock at the split)."
+  },
+  {
+   "turn": 17,
+   "intent": "Hear out the drover; announces he will walk up to the split to help if the shepherd is out alone",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unclear identity: the narrator named the drover 'Tam' and the extractor bound him to npc.tam, the Alderwatch west-gate guard of t3 (occupation guard), now placed at Ferrow Bridge — probably a false merge by name; not decidable from the record. The set-out itself is only announced (conditional), so nothing to book",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; extractor {\"type\":\"person\",\"ref\":\"npc.tam\",\"id\":\"npc.tam\",\"here\":true,\"role\":\"drover\",...} → \"scene.entered npc.tam · entity.updated npc.tam at loc.ironvale_mining_towns.ferrow_bridge.the_leaping_fish_inn\"; Tam: \"I drover them up from the low country two days since\"; entity+ npc.ewan_reddick."
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Clock vs road is the run's main defect: every inter-settlement journey (t4, t9, t14) is booked as the flat 60-min floor plus 15 min to the inn, while the narration tells day-long walks and NPCs give distances ('Three days, four', 'half a day'). The extractor's 540-min travel span (t9) is discarded by design. HUD morning vs narrated evening confused the player (t9, t10, t15); sleeps 'until morning' (1305/1295 min) realigned the clock twice; after t14 the narrator closed the gap itself by skipping a night with no sleep booked (t16). t9/t14 counted as time misbookings (stated distances contradict them); t4 only as a contradiction (no distance stated).",
+  "Trade and lodging were clean: five first-try purchases with correct coin (meal+room 5, stew 8, room 12, bacon 4, bed+meal 9; gold 50 → 12), two sleeps booked only with a paid room, conditional prices ('bed alone at six if you've eaten', 'six a night if you're stopping more') correctly not bound, and the three arrival plans (t4, t9, t14) carried out with the price named and no false refusal.",
+  "End status integrity_failed is only the known validator false alarm (KR2-01, cause validator_meal_false_alarm) on the three served meal lines offer.t8.1 l1, offer.t18.2 l1 and offer.t24.4 l1 ('1 of a lot of 1 bought and still open'); original end 'done' at the 17-input limit → no product abort of play.",
+  "People: no duplicates and no proper npc return (all re-addresses were in-scene). Two identity/knowledge oddities: t17's drover 'Tam' was bound to the Alderwatch gate guard npc.tam and moved to Ferrow Bridge (probable false merge, unclear); t12's Hollow Stope innkeeper speaks of 'Tam down at Alderwatch' as if she knew of their talk (likely narrator context leak).",
+  "Minor world-state: t13 walk to the coal-yard gate not booked as a place (go frame 'here in Hollow Stope' = the inn's name); t7 chapel filed inside Brackenhollow though beyond the fork; bread heel narrated eaten at t9 but still held; junk object 'Lodging for further nights' (food) at t16; one copper toll (t16). No PULSE incident beyond a roadside meeting, no fight. Positive: atmospheric, coherent road prose; good local information; strong closing hook (lost flock, old shafts)."
+ ]
+}

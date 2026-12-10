@@ -1,0 +1,383 @@
+{
+ "run": "X-D-31103",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Go to the Adventurers' Guild hall in Glassmere to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (1 content-free 'answer' line for step 2 rejected by the schema: 'answer for step \"2\" that was not asked'; the arrival, the fee offer and the clerk were recorded)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"moved → loc.glassmere.guild_hall · time +15\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold\"; \"SHOP — Guild: Guild registration fee · 1 for 20 gold\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"."
+  },
+  {
+   "turn": 4,
+   "intent": "Sign the book and pay the twenty gold to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: \"PAYS — the Guild registration fee, 20 gold\" → \"PURCHASE COMPLETE · -20 gold\", \"COIN: 50 → 30 gold\", \"guild.registered … Novice … power_rank F\". The fix for agreement to a named fee worked. The extra \"NOT A DECISION … (guild.register: redundant)\" did no harm."
+  },
+  {
+   "turn": 5,
+   "intent": "Read the Novice board for a hunting contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: \"SYSTEM — GUILD BOARD · Novice\": Viper at the Verge L1–1, 35 gold; the wolf, weaver and harrier rows carry \"reported minimum exceeds your level 1\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Accept the Viper at the Verge contract at the desk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: creature_misplaced (the narrator jumped ahead to the adder at the third milestone outside, and the extractor filed mon.cradder_verge as entering the scene in the Guild hall)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"quest.status … listed → active\", slip handed over; \"entity+ mon.cradder_verge\", \"scene.entered\" at the hall; state after: present includes the adder next to the clerk."
+  },
+  {
+   "turn": 7,
+   "intent": "Head out the east gate to the milestones and attack the large adder there with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (the plan had only the go; the Heavy Slash attack was dropped) – upstream, adder A was still filed in the Guild hall, and its hostile line was rejected (attack_commitment)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "plan [go loc.glassmere.verge] only; \"moved → loc.glassmere.verge · time +15\"; \"REJECTED hostile:attack_commitment\"; correction \"the a low gleaming heap like oiled leather i has not committed an attack\" (broken entity name); prose ends \"He raised the blade and stepped up onto the gravel with Heavy Slash.\" with no attack booked; present []."
+  },
+  {
+   "turn": 8,
+   "intent": "Attack the large adder's head with Heavy Slash",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "creature_misplaced (adder A from t6 was still filed in the Guild hall, so the engine created a duplicate 'Large Adder B' at the default band MEDIUM; out of reach for Heavy Slash with no declared move)",
+   "npc_return": null,
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"entity+ mon.large_adder\" (source engine, why \"unlisted\"), \"scene.entered … band MEDIUM\"; panel \"COMBAT — not possible: Large Adder B is at MEDIUM; Heavy Slash reaches ENGAGED at most and no declared movement brings it into range. Nothing spent, nothing rolled.\" The prose agrees: \"The adder's head lay a full stride past his reach\". The duplicate is a creature (A was never used again)."
+  },
+  {
+   "turn": 9,
+   "intent": "Step up to the coils and attack the adder's head with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (an engine-booked kill of the contract adder at the verge was not credited; the extractor's quest.ready was rejected (quest_count). Likely root: hunt species 'adder' vs creature species 'large adder') + narrator_contradiction (the slip's seal 'shifting – the mark of work made real')",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"Alaric: moves closer\", \"Heavy Slash → Large Adder B … 29 damage … DEFEATED\", \"+60 XP\", loot. \"REJECTED quest.ready:quest_count\" (\"the engine counts 0 of 1\"); panel \"WORLD TAKEOVER INCOMPLETE\" (slip mark line without name, schema). Prose: \"its wax seal shifting — the mark of work made real\"."
+  },
+  {
+   "turn": 10,
+   "intent": "Return to the Guild hall and turn in Viper at the Verge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (the turn-in was refused because the t9 kill was not counted; the go was booked)",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"quest.turn_in (refused: the engine counts 0 of 1 one large adder nesting in the sunny gravel by the milestones on the roadside verge)\"; the clerk: \"It hasn't set … The seal's still showing active\" and \"something else may be nesting out there under its name\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Take the slip, go back to the milestones and search for the adder the contract wants",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO DO — he holds Guild contract slip\"; \"moved → loc.glassmere.verge · time +15\"; SEARCH \"d100 81 → FAILURE\" (+30). The correction \"action 2; the engine treats it as not done\" came although the arrival was booked. The player is now hunting a second adder that only the refusal suggested."
+  },
+  {
+   "turn": 12,
+   "intent": "Dig through the nesting hollow for the adder the contract still counts as alive",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "SEARCH \"d100 14 → SUCCESS\"; \"entity+ mon.crenest_adder\" (\"Large Adder C\"); the prose adds \"Not the one he'd killed.\", making it a second, bigger adder in the same nest."
+  },
+  {
+   "turn": 13,
+   "intent": "Strike Large Adder C's head with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (second engine-booked adder kill at the verge, still 0 of 1) + narrator_contradiction",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"Heavy Slash → Large Adder C … DEFEATED\", \"+75 XP\", \"LEVEL UP → Level 2\"; \"REJECTED … (quest_count)\"; correction \"still IN PROGRESS: the engine counts 0 of 1\"; prose \"The Guild's seal … would be reading this as done.\""
+  },
+  {
+   "turn": 14,
+   "intent": "#assign VIT 3 WIL 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] VIT +3 -> 9 / WIL +2 -> 7 / Free Stat Points left: 0\"."
+  },
+  {
+   "turn": 15,
+   "intent": "Return to the Guild hall and turn in the contract after killing Large Adder C",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (turn-in refused again, 0 of 1 after two kills)",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"quest.turn_in (refused: the engine counts 0 of 1 …)\"; the clerk: \"The adder by the milestones is still showing on the roll as alive\"; \"Slip stays with you.\""
+  },
+  {
+   "turn": 16,
+   "intent": "#quest Viper at the Verge",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: narrator inventions stored as quest notes",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // QUEST] … Only engine-recorded kills of this population count.\" The notes list the story's retcons: \"the first adder killed was not the nesting one; a second, larger adder shares the nest and a burrow runs deeper toward the ditch bank\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Go back to the verge and follow the deep burrow toward the ditch bank for the true nesting adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"moved → loc.glassmere.verge · time +15\"; SEARCH \"d100 71 → FAILURE\" (+60), told plainly."
+  },
+  {
+   "turn": 18,
+   "intent": "Search the sunny gravel by the milestones again, lifting the nest bowl lid",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "SEARCH \"d100 28 → SUCCESS\" (+25); \"entity+ mon.crenesting_adder_hen\" (\"Large Adder D\"), the third adder at the same nest."
+  },
+  {
+   "turn": 19,
+   "intent": "Attack Large Adder D",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"COMBAT START\"; \"Basic Attack → Large Adder D … 22 damage … HP 24 - 22 = 2\"; round 2 bite; \"Next: Alaric's Turn (Round 2)\"."
+  },
+  {
+   "turn": 20,
+   "intent": "Finish the adder with Heavy Slash, then check whether the contract kill is recorded",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (third engine-booked kill, still 0 of 1) + narrator_contradiction (the slip is shown reading READY)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"Heavy Slash → Large Adder D · … DEFEATED\", \"+75 XP\"; \"ENGINE REFUSED 1 reported change (quest_count)\"; prose: \"the enchanted surface re-formed around a single impressed word: **READY**\"; the engine still says IN PROGRESS."
+  },
+  {
+   "turn": 21,
+   "intent": "The slip reads READY: go to the Guild hall and turn in Viper at the Verge for 35 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_kill_not_counted (turn-in refused a third time) + narrator_contradiction (the clerk explains the READY seal away: 'enchanted face … not the roll'); the extractor's answer line was schema-rejected",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 1,
+   "evidence": "\"quest.turn_in (refused: the engine counts 0 of 1 …)\"; the clerk: \"That's the enchanted face reading the contract's own terms, not the roll … I can't pay 35\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"."
+  },
+  {
+   "turn": 22,
+   "intent": "Go back to the verge and search the stony slope past the second milestone for the true nesting adder's den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 2,
+   "evidence": "ok: \"moved → loc.glassmere.verge · time +15\"; SEARCH \"d100 57 → FAILURE\" (+60); the run ends here with the contract still IN PROGRESS."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    9,
+    10
+   ],
+   "cause": "hunt_kill_not_counted: the engine-booked kill of Large Adder B at the verge was not credited to the hunt (0 of 1), so the turn-in was refused",
+   "length": 2
+  },
+  {
+   "turns": [
+    20,
+    21
+   ],
+   "cause": "hunt_kill_not_counted: the third adder kill was again not credited; the narrator showed the slip as READY and the turn-in was refused",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Core failure: the hunt never counted a kill. Three engine-booked adder kills at the contract verge (t9 B, t13 C, t20 D; all L1, +60/+75/+75 XP, loot) left Viper at the Verge at 'the engine counts 0 of 1', and three turn-ins were falsely refused (t10, t15, t21). Likely root cause: the hunt population species is 'adder' while every killed creature has species 'large adder' (or 'Large Adder'), so the species match fails. The 35-gold contract was never paid.",
+  "Narrator and refusal text then sent the player on a wild-goose chase. 'Not the one he'd killed', 'a second, larger adder shares the nest', 'the true nesting adder', and a slip shown as READY (t20) that the clerk then explained away (t21). Those retcons were stored as quest notes (#quest t16). With hunts in between, the same refusal took 13 inputs (t9–t21). Chains were judged strictly, so #assign at t14 and #quest at t16 break them, and t13 and t15 count as single recovery opportunities.",
+  "Creature placement. In t6 the narrator jumped outside and the contract adder was filed as present in the Guild hall. In t7 the planner dropped the attack. In t8 the engine created a duplicate creature (Large Adder B) at the default band MEDIUM, and the correct out-of-range refusal cost another turn. The t7 correction showed a broken entity name ('the a low gleaming heap like oiled leather i').",
+  "Positive: registration with the named 20-gold fee in one turn (t4; the fee fix worked), clear board warnings for over-level contracts, clean combat panels and a level-up with #assign, and extractor emergencies (t3, t9, t21) recovered cleanly in the next turn.",
+  "The run ended by the player's 'done' at 22 turns with integrity OK. It is not a product abort, even though the scenario goal (paid contract) was blocked by the product. There was no other currency and no misbooking."
+ ]
+}

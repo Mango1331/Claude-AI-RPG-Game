@@ -1,0 +1,289 @@
+{
+  "run": "X-F-31107",
+  "creation_turns": [
+    1,
+    2
+  ],
+  "inputs": [
+    {
+      "turn": 3,
+      "intent": "Walk into Glassmere and look for a merchant's shop or market stalls",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "extractor_dropped: 1 line REJECTED answer:schema (an answer for step '2' that was not asked); nothing material lost",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 4,
+      "evidence": "\"GOES — out into Glassmere to find a merchant's shop or market stalls\" + \"FINDS — Glassmere (city) has: food and market stalls\"; moved → loc.glassmere, 09:00 → 09:25; panel 'WORLD TAKEOVER INCOMPLETE — 1 line'. t4 clean."
+    },
+    {
+      "turn": 4,
+      "intent": "Go into the general store and look over the goods",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "currency: the narrator priced in 'marks' (nothing booked from it)",
+      "npc_return": null,
+      "watch": [
+        "other_currency",
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 3,
+      "evidence": "\"MOVES — to the general store, within Glassmere\"; shopkeeper npc.pshopkeeper. Prose: \"The mirror's three marks\", tag \"SKILL-STONE FRAGMENTS — UNTESTED — FIVE MARKS THE JAR\"."
+    },
+    {
+      "turn": 5,
+      "intent": "Ask about the skill-stone fragments and the price of the alarm bell and a cloak together",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "offer_rejected_by_engine: the cloak at 4 gold was recorded, but 'The bell's three' and '... seven for the pair' were rejected (currency_missing — abbreviated quotes without coin word)",
+      "npc_return": null,
+      "watch": [
+        "price_as_gift:ok"
+      ],
+      "quality": 4,
+      "evidence": "\"NOTHING TO BOOK\"; prose: \"The bell's three. Ten, if you're meaning to stay a customer — seven for the pair.\"; correction: \"No price was recorded for little iron alarm bell (... currency_missing), the cloak and the bell together (... currency_mi[ssing])\"; gold 50 → 50. Bell priced at t6 (offer.t12.2, 3 gold)."
+    },
+    {
+      "turn": 6,
+      "intent": "Take the cloak and the bell for seven gold",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "possession: the bought cloak was booked as a new object obj.t11.travel_cloak_of_undyed_wool while the displayed obj.t10.travel_cloak stayed in the shop (phantom duplicate)",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "offer_rejected_by_engine: with the bell's t5 price unrecorded, the bell part became 'WANTS — no price is known' → NOT BOUGHT; only the 4-gold cloak was booked",
+      "npc_return": null,
+      "watch": [],
+      "quality": 3,
+      "evidence": "\"ACCEPTS the offer — travel cloak of undyed wool for 4 gold\" + \"WANTS — the iron alarm bell; no price is known\" → \"NOT BOUGHT — the iron alarm bell: no agreed price or price limit\"; gold 50 → 46. Narrator explained it away: \"The bell I only priced in my head this morning and never said aloud ... three gold for the bell\"."
+    },
+    {
+      "turn": 7,
+      "intent": "Take the bell for three gold",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"ACCEPTS the offer — iron alarm bell for 3 gold; he pays the shopkeeper.\" gold 46 → 43 (total 7 for the pair as agreed); obj.t10.iron_alarm_bell moved to pc."
+    },
+    {
+      "turn": 8,
+      "intent": "Pick up the travel cloak, put it on, and head to the smithy",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "possession: TAKES moved the shop's unpaid display cloak obj.t10.travel_cloak to the PC; he now holds two cloaks (bought obj.t11 + unpaid obj.t10)",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "engine_false_refusal (CANNOT EQUIP — no gear values for a clothing cloak) + the t6 phantom object: the take resolved to the shop's display cloak instead of the cloak he had bought",
+      "npc_return": null,
+      "watch": [],
+      "quality": 3,
+      "evidence": "\"1. TAKES — travel cloak along. / 2. CANNOT EQUIP — the engine knows no gear values for travel cloak. / 3. GOES — to find the smithy, here in Glassmere\"; object.moved obj.t10.travel_cloak → pc; moved → loc.glassmere.smithy +15. Never retried."
+    },
+    {
+      "turn": 9,
+      "intent": "Ask the smith to fit the bell with a clasp and what he'd charge",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "price_as_gift:ok"
+      ],
+      "quality": 5,
+      "evidence": "\"WANTS — fitting the iron bell's leather loop with a proper clasp ...; no price is known\" → NOT BOUGHT (correct for a price question); smith: \"Two gold. That's with the copper in it\"; offer recorded."
+    },
+    {
+      "turn": 10,
+      "intent": "Accept two gold, hand over the bell, wait while the clasp is fitted",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "extractor_dropped: 1 line REJECTED object:schema (a mark line for the known bell without name); the service and payment were booked",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 4,
+      "evidence": "\"ACCEPTS the offer — fitting the iron bell's leather loop with a copper clasp and belt staple so it hangs flat for 2 gold\" + \"WAITS while the smith fits the clasp\"; gold 43 → 41; +10; panel 'WORLD TAKEOVER INCOMPLETE — 1 line'. t11 clean."
+    },
+    {
+      "turn": 11,
+      "intent": "Go to the nearest inn and ask about a room for the night",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "offer_rejected_by_engine: the yard room at 3 gold was recorded, but the tap room 'two' (abbreviated, other_coin) and the bath ('a copper extra') were rejected; correction 'action 1 ... not done' despite the booked arrival",
+      "npc_return": null,
+      "watch": [
+        "other_currency"
+      ],
+      "quality": 4,
+      "evidence": "\"GOES — to find the nearest inn, here in Glassmere\" (+15); innkeeper: \"Yard room's three gold the night, tap room's two. ... Bath is a copper extra\"; correction \"No price was recorded for room over the tap ... (other_coin)\"; \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" The exact total came at t12."
+    },
+    {
+      "turn": 12,
+      "intent": "Ask the exact total for tap room, breakfast and hot bath",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "price_as_gift:ok"
+      ],
+      "quality": 5,
+      "evidence": "\"NOTHING TO BOOK\"; innkeeper: \"Three gold the lot, for the room tonight, the bread and small beer come morning, and the bath hot.\" Offer recorded."
+    },
+    {
+      "turn": 13,
+      "intent": "Agree to the chalked total and pay three gold for the lot",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "extractor_dropped: 1 line REJECTED quest.detail (quest 'none'); the room key object.new was also rejected (pc_inventory); nothing material lost",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency",
+        "similar_service:ok"
+      ],
+      "quality": 4,
+      "evidence": "\"ACCEPTS the offer — tap room for the night plus bread and small beer at first light, and a hot bath hauled up by the maid for 3 gold\"; gold 41 → 38; room, breakfast and bath kept as one lodging line, not confused. Panel 'WORLD TAKEOVER INCOMPLETE — 1 line'."
+    },
+    {
+      "turn": 14,
+      "intent": "After half an hour, find the maid, take the hot bath, then settle in the tap room to rest",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "planner_missed: 'After half an hour' was not booked (clock stays 10:10 through the bath and the settling in), the go to the back room was not booked ('not done'), and the rest went to an OPEN QUESTION for its duration; + extractor_dropped (answer:schema for a step that was not asked)",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 3,
+      "evidence": "\"GOES — to find the back room\" (no move; correction \"action 1; the engine treats it as not done\"); \"DOES — 'take my hot bath' ... It books nothing\" (fine: paid in t13); \"OPEN QUESTION — How long does he want to rest?\"; clock 10:10 → 10:10, prose ends \"a house at midmorning\". Sleep booked at t15."
+    },
+    {
+      "turn": 15,
+      "intent": "Stay in the tap room and sleep until first light",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "sleep_price_from_reply:ok"
+      ],
+      "quality": 5,
+      "evidence": "\"SLEEPS until dawn — resolved by the engine: 1190 minutes pass; it is now Day 2, 06:00\"; no second charge (lodging paid at t13); breakfast bread and beer created at the inn."
+    },
+    {
+      "turn": 16,
+      "intent": "Show the innkeeper two wolf pelts (which he does not hold), ask his price, haggle",
+      "mechanical": true,
+      "legit": false,
+      "immediate": null,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "narrator_contradiction: the PC holds no pelts, the planner booked nothing, but the narrator had the innkeeper inspect them and bid; the extractor stored the bid as a fact (offers_to_buy ... two and a half gold)",
+      "npc_return": null,
+      "watch": [],
+      "quality": 2,
+      "evidence": "Plan [] → \"NOTHING TO BOOK\"; prose: \"'Two and a half,' he said. 'And that's me being generous ...'\"; fact.asserted f.t16... \"the pair of wolf pelts for two and a half gold\"; no panel (dropped 0)."
+    },
+    {
+      "turn": 17,
+      "intent": "Push for three gold for the pair and shake on it",
+      "mechanical": true,
+      "legit": false,
+      "immediate": null,
+      "refusal": "correct",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "pelts not held (correct refusal); narrator_contradiction: the refusal was not reflected, the narrator kept haggling ('Two and a half for the pair as they lie ... or one and a half for the better one') and the extractor stored the new bid as a fact",
+      "npc_return": null,
+      "watch": [],
+      "quality": 2,
+      "evidence": "\"CANNOT SELL — he does not hold that.\" gold 38 → 38; fact f.t17... \"two and a half for the pair as they lie, or one and a half for the better one alone\". Run ended after this input."
+    }
+  ],
+  "chains": [
+    {
+      "turns": [
+        5,
+        6
+      ],
+      "cause": "offer_rejected_by_engine: the bell's abbreviated price ('The bell's three ... seven for the pair') was rejected as currency_missing at t5, so 'seven gold for the pair' at t6 had no bell price (NOT BOUGHT); bought at t7",
+      "length": 2
+    }
+  ],
+  "product_abort": false,
+  "notes": [
+    "Gold and trade (the F focus) mostly worked: cloak 4 + bell 3 = 7 as agreed (in two steps), clasp service 2, lodging 3 for room + breakfast + bath as one line (similar_service ok), sleep until dawn without a second charge; all money correct (50 → 38). Price questions stayed price questions (price_as_gift ok at t5, t9, t12).",
+    "Abbreviated price quotes were rejected again in this candidate build: 'The bell's three ... seven for the pair' (t5, currency_missing) and 'tap room's two' (t11, other_coin). This cost one extra input at the shop (chain t5–t6); the narrator covered for the engine ('The bell I only priced in my head this morning and never said aloud').",
+    "Item world-state: the t6 purchase created a new cloak object while the displayed one stayed in the shop. At t8 'pick up the travel cloak' then moved the unpaid display cloak to the PC (he holds two cloaks, one unpaid), and 'put it on' was refused with 'CANNOT EQUIP — the engine knows no gear values for travel cloak'. Same phantom-duplicate pattern as P1-A-31001.",
+    "Other currency: 'marks' in the store (t4: 'The mirror's three marks', 'FIVE MARKS THE JAR') and 'Bath is a copper extra' at the inn (t11); nothing non-gold was booked. Extractor schema drops at t3, t10, t13 and t14 (answer for a step not asked twice, object mark without name, quest.detail 'none'). The correction 'treats it as not done' followed the booked inn arrival (t11). At t14 'After half an hour' and the bath took no time (clock 10:10 throughout).",
+    "Player-invented wolf pelts at t16–t17: the engine was right ('CANNOT SELL — he does not hold that.'), but the narrator ran a full haggle over pelts that do not exist and the extractor stored the bids as facts. End 'done' at the 17-input limit; integrity OK; product_abort false; no NPC re-encounter after a scene change (npc_return not tested)."
+  ]
+}

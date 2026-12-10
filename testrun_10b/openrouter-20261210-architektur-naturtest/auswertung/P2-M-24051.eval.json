@@ -1,0 +1,114 @@
+{
+  "run": "P2-M-24051",
+  "creation_turns": [
+    1,
+    2
+  ],
+  "inputs": [
+    {
+      "turn": 3,
+      "intent": "Walk the road into Ashbridge and go to the Adventurers' Guild to register",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "quality only (planner_missed, minor): only the go was planned; the purpose 'to register' was not turned into a pending registration, so the clerk asked 'Registration or business?' and the fee came one input later (t4). Registration needs his consent to the fee anyway, so nothing was lost but one exchange",
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "Plan [go loc.ashbridge.guild_hall]; \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless the story shows something stop him on the way\"; state loc.ashbridge.verge → loc.ashbridge.guild_hall, 09:00 → 09:15; clerk npc.clerk_ashbridge present: \"Morning. Registration or business?\"; extraction applied, not incomplete."
+    },
+    {
+      "turn": 4,
+      "intent": "Ask to register as an adventurer",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "Plan [guild.register]; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay.\"; clerk: \"Twenty gold, one time, and it's done. That covers your plate, your entry in the rolls\"; offer.created offer.registration (Guild registration fee); gold 50 → 50."
+    },
+    {
+      "turn": 5,
+      "intent": "Give his name, count out twenty gold and pay the registration fee",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "fee_agreement_not_read:ok"
+      ],
+      "quality": 5,
+      "evidence": "Plan (repaired) offer.accept offer.registration agreed_gold 20, price_evidence 'twenty gold'; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate\"; screen \"PURCHASE COMPLETE · -20 gold\"; gold 50 → 30; prose: crystal reading 'F', plate 'ALARIC — ASHBRIDGE HALL'."
+    }
+  ],
+  "chains": [],
+  "product_abort": false,
+  "notes": [
+    "Very short run (3 inputs after creation) ended by the test player's own model call, not by the game: the player request got HTTP 429, 429 and then 502 ('budget guard: upstream error terminated'), and the harness, unsure whether the remote had completed, sent no retry. The game was idle and waiting for input after a clean t5.",
+    "What was played went cleanly: go to the Guild (+15 min), registration pending with the fee named, payment read as consent and booked exactly (50 → 30, plate, Power Rank F). The only weakness was the dropped 'to register' purpose at t3, which cost one extra exchange.",
+    "At t3 the board was already filled behind the scenes (e.g. 'Three Wolves off the Quarry Track', quest level 4, wolf population L4–7), but he never read it, so no novice_enemy_level verdict is possible."
+  ],
+  "campaign": {
+    "end": {
+      "kind": "harness",
+      "why": "player failure: remote completion unknown (HTTP 502: budget guard: upstream error terminated). No retry sent.",
+      "class": "transport",
+      "comment": "Transport end on the test player's side, not a product fault and not a game-provider failure. meter/transport.jsonl shows the player call with attempts 429, 429 and 502; the budget guard log has 'error terminated'. The engine's last turn (t5) was complete, with clean extraction and a correct booking."
+    },
+    "inputs_played": 3,
+    "quests": {
+      "accepted": 0,
+      "completed": 0,
+      "failed_or_open": 0,
+      "detail": "none; registered at the Guild (t5) but never read the board"
+    },
+    "hunts": {
+      "attempted": 0,
+      "completed": 0,
+      "detail": "none"
+    },
+    "fights": {
+      "count": 0,
+      "won": 0,
+      "fled": 0,
+      "lost": 0,
+      "detail": "none"
+    },
+    "npc_continuity": {
+      "established": 1,
+      "returns": 0,
+      "reused": 0,
+      "duplicates": 0,
+      "memory_gaps": 0,
+      "detail": "Guild clerk npc.clerk_ashbridge t3, present through t5 (same id, consistent)"
+    },
+    "places": {
+      "distinct_visited": 2,
+      "returns_to_known_place": 0,
+      "travel_between_towns": 0,
+      "detail": "start loc.ashbridge.verge, Guild hall t3"
+    },
+    "quality_halves": {
+      "first_half": 4.0,
+      "second_half": 5.0,
+      "split": "first input t3 / last 2 inputs t4–t5"
+    },
+    "playability_late": "Not reached: the run ended after 3 inputs through the player's own transport failure.",
+    "restrictive_or_generous": "Fair in the little that was played: the fee was not charged before he agreed (t4) and was charged once when he paid (t5)."
+  }
+}

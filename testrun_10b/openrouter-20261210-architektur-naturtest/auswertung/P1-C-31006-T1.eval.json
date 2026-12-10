@@ -1,0 +1,289 @@
+{
+ "run": "P1-C-31006-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk back into Ashbridge and ask a local which towns or villages lie nearby and which road leads there",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Engine: \"GOES — to Ashbridge\"; world: \"moved → loc.ashbridge · time +15 (travel)\"; hide-stacker: \"West o' the bridge you've got Millbrook, a village up the river about half a day ... north there's Thornford, small market town, a day's walk along the forest road\" → place+ loc.millbrook / loc.thornford with reported routes, Blackgate updated. Minor: \"place+ loc.ashbridge.harrow_fen (site, parent loc.ashbridge)\" for a waystation halfway down the two-day Blackgate road."
+  },
+  {
+   "turn": 4,
+   "intent": "Pick Millbrook ('I'll head up the river road' — announced) and ask what to watch for and where the road starts",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOAL NOTED — \\\"head up the river road to Millbrook\\\" (Millbrook): his own decision, remembered; nothing happens until he acts on it.\" Answer: \"cross at the water gate ... the river road starts right after ... Half a day, walking\"; threads t4.1 (feral pigs past the narrows) and t4.2 (narrows/shrine) recorded."
+  },
+  {
+   "turn": 5,
+   "intent": "Follow the river road to Millbrook; on arrival go to the village inn and order a meal (price not yet known)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator time slip (no halt): the engine books its flat way time (+60 per settlement-to-settlement arrival, §13.4.4) for a route reported as 'about half a day'; prose has midday washerwomen and an afternoon arrival while the clock reads 10:30. Meal correctly left open (no price before the reply). Travel PULSE roll missed (p 10, roll 79.23).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"CONTINUES — toward Millbrook, his own goal\"; world: \"moved → loc.millbrook ... time +60 (travel) ... moved → loc.millbrook.the_inn_at_millbrook_spread_eagle_sign · time +15 (travel)\", d0 09:15 → 10:30; prose \"Millbrook came on him with the afternoon slanting gold\" / \"Gone noon for food ... That'll be 2 gold\" → offer.t10.1. Player: \"Time shows morning 10:30 though arrival read as afternoon\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Buy the stew, bread and ale at the named 2 gold and sit by the window",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — stew and this morning's bread (ale in with it if wanted) for 2 gold; he pays the innkeeper.\" P: \"transaction.completed ... gold 2 · coin pc -2 · service.granted meal\"; gold 50 → 48. (offer.t10.1 is the served meal later flagged by the end-of-run validator.)"
+  },
+  {
+   "turn": 7,
+   "intent": "Finish the meal; ask the innkeeper whether she has a room for the night and what it costs",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; innkeeper: \"One at the back ... for 5 gold. Or the front room, bigger bed and the road noise with it, for 3 ... a pie going in the oven toward evening, and that'd be 2 gold more\" → offer.t14.2; correction: pie \"is not binding: it is conditional: pie not ready until toward evening\"; gold 48 → 48."
+  },
+  {
+   "turn": 8,
+   "intent": "Take the front room at the named 3 gold and pay (coming back for the pie at supper only announced)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — front room, bigger bed, with road noise for 3 gold; he pays the innkeeper.\" P: \"transaction.completed ... gold 3 · coin pc -3 · service.granted lodging\"; gold 48 → 45; prose \"3 gold for the front room, done.\""
+  },
+  {
+   "turn": 9,
+   "intent": "Spend the afternoon looking round Millbrook (ford, mill yard), come back to the inn at the supper bell and order the pie for the named 2 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed + extractor_dropped: no wait/activity was planned for 'spend the afternoon ... when the supper bell rings'; the extractor's 360-minute afternoon was rejected (time_authority) and its report gave no arrival back at the inn (answer step 3 'met': null). So he stayed at the mill yard at 11:00, and the pie 'BUYS AT DESTINATION' failed (pie priced at 2 gold in t7, conditional on evening, which never came in state).",
+   "npc_return": null,
+   "watch": [
+    "conditional_travel_false_refusal"
+   ],
+   "quality": 2,
+   "evidence": "\"3. RETURNS — to the inn at Millbrook (spread-eagle sign) after the steps before (the story decides whether he gets back). / 4. BUYS AT DESTINATION — the pie for supper\"; prose \"the bell rang out ... The tap room was fuller at the bell ... at his place for the 2 gold\"; \"REJECTED time:time_authority\"; correction \"NOT BOUGHT — the pie for supper: the seller named no binding total for it in this reply\"; state → loc.millbrook.the_mill_yard_at_millbrook, d0 10:30 → 11:00, gold 45 → 45."
+  },
+  {
+   "turn": 10,
+   "intent": "Take the pie the narrator put at his place and pay the innkeeper 2 gold",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "upstream t9: in state he stands at the mill yard at 11:00 with the carter, the innkeeper is not present and no binding pie offer exists; the planner dropped the pay (rule not_paying). The narrator then snapped back to the morning mill yard without addressing the pie (contradicts its own t9 prose).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The morning stayed warm and ordinary. Carts on the far bank, waiting.\"; present [\"carter[npc.ford_carter]\"]; player: \"the narrator jumped from supper back to Day 1, 11:00 morning — a time contradiction\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Offer the stuck carter to wade the ford and check the washed-out gravel (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_emergency: the first report was unreadable (every line ended in a broken '\"}'), the emergency rerun recorded Wat, the probing pole and a halt; the carter's permission, the ford notes and the Old-Wat memory were lost. Next turn ran clean (pole taken).",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "Extraction {\"status\":\"applied\",\"emergency\":true,\"calls\":[\"extract\",\"extract_emergency\"]}; panel \"WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read\"; object.created obj.t22.probing_pole at the mill yard; carter: \"There's a stick leaning by the third ramp — probing pole.\""
+  },
+  {
+   "turn": 12,
+   "intent": "Take the probing pole, wade in at the near edge and probe the ford bottom for hard and washed-out ground",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "innkeeper (npc.mill_innkeeper, left at the inn since t9) comes down to the ford via a PULSE meeting and recognises him",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "memory_gap:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"1. TAKES — probing pole along. / 2. MOVES — to the near edge of the ford ... / 3. SEARCHES ... SEARCH CHECK (PER 6 vs 6): 50% (d100 37) → SUCCESS\"; P: \"object.moved obj.t22.probing_pole → pc · check.recorded success\"; \"time +20 (activity)\"; \"scene.entered npc.mill_innkeeper\" (pulse meeting, npc_reentries 1); innkeeper: \"You're the gent from the tap room.\""
+  },
+  {
+   "turn": 13,
+   "intent": "Report the ford findings to the carter (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; carter: \"Whoever walks me out and shows me the hard line first, that's who I'll believe.\"; thread.t9.1 updated (carter ready to try his empty cart if someone walks the line)."
+  },
+  {
+   "turn": 14,
+   "intent": "Walk the hard line ahead of the carter's empty cart across the ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the hard line ahead of the carter's cart at the ford, within the mill yard at Millbrook: he stays at the mill yard\"; carter: \"It holds! Stone's there, the gent's right!\"; thread.t14.1 (innkeeper's paid well-steps job) recorded; \"REJECTED time:time_authority\" (clock stays 11:20)."
+  },
+  {
+   "turn": 15,
+   "intent": "Decline the well-steps job and travel the north road to Thornford; on arrival go to the inn and take a room and a meal (price not yet known)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (F5): the innkeep's line came before the inn's arrival line, so npc.thornford_innkeep was set 'at loc.thornford' and is not present at the inn; his room-and-supper quote was dropped (REJECTED offer:offer). Also narrator time slip (no halt): flat +60 for a route reported as 'a day's walk', prose 'by early evening' vs clock 12:35; prose puts the river-road shrine and Ashbridge's bridge beam on the Millbrook–Thornford road. Travel PULSE roll missed (p 11, roll 23.36).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"GOES — to Thornford\"; world: \"moved → loc.thornford · time +60 (travel) ... entity.updated npc.thornford_innkeep set at loc.thornford · moved → loc.thornford.the_inn_at_thornford_painted_stag_over_the_door · time +15 (travel) · REJECTED offer:offer\"; present []; innkeep: \"Room's two gold, supper's one more\"; player: \"HUD puts me at Thornford at 12:35 despite narration of an early-evening arrival\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Take the room and supper for the named three gold and pay the innkeep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal downstream of F5: with no innkeep present the planner sent buy from {new:'the innkeep'} (limit 3 gold); the purchase decision kept that unresolved seller, so the 3-gold total the reply named (offer.t32.3) never matched the order. The extractor re-created the innkeep as npc.pcinnkeepthornford_stag (duplicate of npc.thornford_innkeep).",
+   "npc_return": {
+    "who": "Thornford innkeep (t15 npc.thornford_innkeep, dropped from the scene by F5)",
+    "reused": false
+   },
+   "watch": [
+    "sleep_price_from_reply",
+    "npc_duplicate"
+   ],
+   "quality": 2,
+   "evidence": "\"BUYS — a room for the night and supper if the price is at most 3 gold\"; prose \"Three gold the lot, then ... Two for the room, one for the supper\"; \"offer.created offer.t32.3 seller npc.pcinnkeepthornford_stag\"; correction \"NOT BOUGHT — a room for the night and supper: the seller named no binding total for it in this reply\"; gold 45 → 45."
+  },
+  {
+   "turn": 17,
+   "intent": "Pay the innkeep three gold for the room and supper",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "engine_false_refusal (party-word check): 'the innkeep' is not a whole word of the seller label 'innkeeper, keeps the painted stag inn at Thornford', so the acceptance of the open 3-gold offer.t32.3 was refused although the seller was present and he held 45 gold. Run ended after this input.",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — counterparty the innkeep is not innkeeper, keeps the painted stag inn at Thornford. Nothing changes hands; clarify the party or price.\"; prose \"Three gold, whole coin, and you'd have the key.\"; gold 45 → 45."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    15,
+    16
+   ],
+   "cause": "person_before_place (F5): the Thornford innkeep was left at loc.thornford and his room-and-supper quote dropped; the follow-up buy aimed at {new:'the innkeep'} never matched the re-created (duplicate) innkeep's 3-gold offer",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Travel core worked first time. One question produced three settlements with reported distances (t3). Both journeys were booked in one message each, including the step into the inn (Ashbridge → Millbrook t5, Millbrook → Thornford t15). But the engine books a flat 60 minutes per settlement-to-settlement arrival (§13.4.4), whatever the reported distance ('about half a day', 'a day's walk'). The narrator told midday, afternoon and early-evening arrivals, and the player flagged both clocks (10:30, 12:35). Both travel PULSE rolls missed (p 10/11), so there was no road event, halt or companion; halt_time_vs_route is untested.",
+  "Millbrook inn path: the meal (t6, 2 gold) and the room at the price named in the reply (t8, 3 gold; sleep_price_from_reply ok) were booked correctly. The conditional supper failed. In t9 the afternoon and the return to the inn were not booked (no wait/activity planned, the extractor's 360 minutes rejected, no arrival reported), so he stayed at the mill yard at 11:00 and the pie was NOT BOUGHT. In t10 the narrator snapped back to the morning without mentioning the pie. The narrated supper and pie are contradicted by the state for the rest of the run.",
+  "Thornford inn failed three times in a row. person_before_place (F5) dropped the innkeep and his quote (t15). In t16 the buy with an unresolved {new} seller did not match the 3-gold total the reply named, and a duplicate innkeep was created. In t17 the acceptance was refused because 'innkeep' did not match 'innkeeper'. With a named 3-gold price and 45 gold, the room and supper were never booked, and the run ended there.",
+  "Positive: the ford episode (t11–t14) was lively and coherent. The search succeeded and was told concretely, the innkeeper was re-met with the same ID and remembered him, and the carter's thread carried through. One extractor emergency (t11, broken JSON) recovered cleanly. There were no misbookings, and no currency other than gold.",
+  "End: the player reported 'done' at the guide's 17-input limit. integrity_failed is the post-run validator_meal_false_alarm (F1/KR2-01) on offer.t10.1 (the stew served in t6, 'line l1: 1 of a lot of 1 bought and still open'). It is not a product abort."
+ ]
+}

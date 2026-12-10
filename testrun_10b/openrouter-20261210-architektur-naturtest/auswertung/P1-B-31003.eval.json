@@ -1,0 +1,292 @@
+{
+ "run": "P1-B-31003",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge and look for an inn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 4 place lines rejected by the schema ($.how \"seen\" not allowed) and 1 line was invalid JSON, so the Broken Spear, River's Rest, market square and bridge were not recorded; the Broken Spear was created on arrival in t4",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — out into Ashbridge to find an inn (step 2)\" / \"FINDS — Ashbridge (city) has: inns and taverns\"; \"moved → loc.ashbridge · time +15 (travel)\"; panel \"WORLD TAKEOVER INCOMPLETE — 5 lines of the report could not be read\"; \"REJECTED place:schema\" ×4 (\"$.how: \\\"seen\\\" not in [\\\"told\\\",\\\"map\\\",\\\"rumor\\\",\\\"written\\\",null]\")."
+  },
+  {
+   "turn": 4,
+   "intent": "Go into the Broken Spear and ask the innkeeper about room and breakfast prices",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (F5): the innkeeper line came before the arrival line, so npc.innkeeperbrokenspear was put at loc.ashbridge and never entered the scene; his price list (breakfast 1, bed 3, dinner 1, stabling 2 gold) was rejected because 'the seller ... is not present'",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "ok: the place lost in t3 was created on arrival (\"place+ loc.ashbridge.broken_spear ... moved → loc.ashbridge.broken_spear · time +15\"). But \"entity.updated {\\\"id\\\":\\\"npc.innkeeperbrokenspear\\\",\\\"set\\\":{\\\"at\\\":\\\"loc.ashbridge\\\"}}\" and \"REJECTED offer:offer\" (\"the seller innkeeper.brokenspear is not present\"); present []. Prose: \"Breakfast's 1 gold ... A bed's 3 gold a night\"."
+  },
+  {
+   "turn": 5,
+   "intent": "Order breakfast and pay the named 1 gold now; ask which market stalls sell what",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (t4 price list rejected, innkeeper missing from the recorded scene) plus planner set max_gold null despite 'I'll pay the 1 gold now', so the engine saw no price; narrator_contradiction (coin and meal told as done)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"WANTS — breakfast; no price is known.\" / \"NOT BOUGHT — breakfast: no agreed price or price limit\"; prose \"The coin crossed the counter ... 'Sit anywhere. I'll bring it hot.'\"; gold 50 → 50; player: \"Narrator showed the coin being taken and food served, yet the engine booked the purchase as failed\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Confirm breakfast at the 1 gold the innkeeper named, and eat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (seller still not in the present list; the extractor returned only an answer line 'priced:true' and no offer), so no binding total was found although the reply says 'breakfast for one gold'; narrator then demanded the coin first",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"BUYS — breakfast if the price is at most 1 gold ...\"; prose \"One gold it is, then — breakfast for one gold.\"; correction \"NOT BOUGHT — breakfast: the seller named no binding total for it in this reply\"; \"CANNOT USE — he does not hold breakfast\"; gold 50 → 50."
+  },
+  {
+   "turn": 7,
+   "intent": "Put one gold on the counter for the breakfast, then sit and eat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (innkeeper never placed at the Broken Spear) led to 'not here'; the narrator covered it with a trip to the kitchen, and the extractor created a duplicate innkeeper (npc_duplicate) carrying a new conditional offer",
+   "npc_return": {
+    "who": "Broken Spear innkeeper (t4 npc.innkeeperbrokenspear), back from the kitchen",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT PAY — the one he means to pay is not here.\" Prose: \"the innkeeper had gone through into the kitchen\" ... \"came back out\"; \"entity+ npc.locashbridgebroken_spearinnkeeper innkeeper runs the broken spear\" (t4: npc.innkeeperbrokenspear); offer.t14.1 \"conditional: Alaric must say the word\"; gold 50 → 50."
+  },
+  {
+   "turn": 8,
+   "intent": "Say the word and hand over one gold for the breakfast ('Take it and I'll eat')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed / engine_false_refusal: the open offer offer.t14.1 (1 gold, condition 'say the word') was not accepted; the planner sent pay, and the engine wanted a hand-over verb ('Take it' was not read as one)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT PAID — the breakfast: his words name the money but the engine finds no hand-over of it to the seller now\"; narrator repriced: \"offer.closed {\\\"id\\\":\\\"offer.t14.1\\\",\\\"status\\\":\\\"repriced\\\"}\" → offer.t16.2 firm 1 gold; gold 50 → 50."
+  },
+  {
+   "turn": 9,
+   "intent": "Put the coin in the innkeeper's hand and take the plate",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — breakfast (bacon, eggs, bread and small ale) for 1 gold; he pays the innkeeper.\" P: \"transaction.completed ... coin pc -1 · service.granted\" (meal); gold 50 → 49. offer.t16.2 is the meal the validator later flags."
+  },
+  {
+   "turn": 10,
+   "intent": "Eat the paid breakfast; ask where the nearest smithy is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Planner read \"I eat the breakfast\" as a second offer.accept → spurious \"CANNOT BUY null — nothing of breakfast (bacon, eggs, bread and small ale) is left on offer.\" (nothing booked; meal already granted); eating told fine; innkeeper names Harrow's and the Ducker smithy (place+ loc.ashbridge.ducker_family_smithy)."
+  },
+  {
+   "turn": 11,
+   "intent": "Thank the innkeeper and walk to the Ducker smithy by the north wall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Ducker family smithy: he arrives there\"; \"moved → loc.ashbridge.ducker_family_smithy · time +15 (travel)\"; entity+ npc.old_ducker present."
+  },
+  {
+   "turn": 12,
+   "intent": "Ask Old Ducker what a good belt knife costs and whether he does sharpening",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: \"NOTHING TO BOOK\"; offer.t24.3 knife \"eight gold\" (conditional: two days) and sharpening \"A blade like that one you're carrying, a gold\" (firm); gold 49 → 49. Engine audit: \"8 gold for a common F-Rank weapon (ATK 10) is far below the guideline of about 80 gold\"."
+  },
+  {
+   "turn": 13,
+   "intent": "Buy the sharpening for one gold while he waits, and hand over the coin",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — sharpening the blade he carries, while he waits for 1 gold; he pays Old Ducker.\" P: transaction.completed, \"coin pc -1\", service.granted; gold 49 → 48."
+  },
+  {
+   "turn": 14,
+   "intent": "Stay out of the quarrel and take back the sharpened dagger",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"'There,' he said, and handed it across, hilt first.\"; quarrel resolves on its own (Dunny runs); time +15 (09:55 → 10:10)."
+  },
+  {
+   "turn": 15,
+   "intent": "Take the dagger, leave for the east-end traders' benches to find Manfrey",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to find the market or traders' benches in the east end, here in Ashbridge\"; \"moved → loc.ashbridge.east_end_market_square · time +15 (travel)\"; entity+ npc.manfrey, thread.t5.1 resolved. But the correction sent on reads \"Your last reply left open what happened to: action 1; the engine treats it as not done.\""
+  },
+  {
+   "turn": 16,
+   "intent": "Ask Manfrey the price of clean wolf teeth by weight and of one jar of teeth",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_superseded: the reply's two Manfrey offers were recorded as offer.t32.4 (jar, 1 gold) and offer.t32.5 (fangs, 9 gold the dozen); the second closed the first as 'repriced', so the jar price was lost",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "ok: \"NOTHING TO BOOK\" for the price questions. Prose \"a gold, and I'm being friendly\" / \"nine gold for, the dozen\"; P: \"offer.created offer.t32.4 ... offer.closed {\\\"id\\\":\\\"offer.t32.4\\\",\\\"status\\\":\\\"repriced\\\"} · offer.created offer.t32.5\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Buy the cheap jar of teeth for the one gold Manfrey named",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_price_words (F4): with no open jar offer (t16) the planner fell back to buy and failed on 'at the gold you named' (its first try quoted the narrator's words); run ended at the input limit",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT EXECUTED — planner failed: the engine could not safely understand this input.\" Planner issue: \"the price words \\\"at the gold you named\\\" are not a complete amount\"; gold 48 → 48."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "cause": "person_before_place (F5): innkeeper left at loc.ashbridge and his price list rejected in t4, then 'no price is known' (t5), 'no binding total' (t6) and 'not here' (t7)",
+   "length": 4
+  },
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "cause": "offer_superseded: jar offer closed as 'repriced' in t16, so t17 had no offer to accept and the planner then failed on price words (F4)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Stop at turn 17, which is the guide's 17-input limit. t17's planner failure (F4) sent the runner into its soft-continuation check, and that check failed state validation only on the known meal false alarm (offer.t16.2 breakfast: \"1 of a lot of 1 bought and still open\", cause validator_meal_false_alarm). Not a product abort of play; t17's purchase stays unrecovered because the run was over.",
+  "Breakfast took five inputs (t5–t9) for a 1-gold meal whose price was named in t4. Sequence: F5 at t4 (innkeeper created before the arrival line, so he was placed at loc.ashbridge and his menu rejected); false refusals in t5, t6 and t7; the narrator told coin and food as done in t5, then had the innkeeper step into the kitchen in t7, and the extractor created a duplicate innkeeper; t8 failed again on hand-over wording (pay instead of offer.accept); t9 booked. In t10 a spurious \"CANNOT BUY null\" came from reading \"I eat the breakfast\" as a purchase.",
+  "Extractor: t3 dropped 5 lines (places with how:\"seen\", one invalid JSON), so the inns, market square and bridge seen on entry were never recorded. The Broken Spear was rebuilt on arrival in t4. The t16 market is narratively the square crossed in t3 but was recorded as a new place.",
+  "Smithy path was clean and lively: go to the known place id (t11), price list captured (t12; the engine audit flagged the 8-gold knife as far below the ~80-gold guideline), sharpening booked at 1 gold (t13), a self-resolving purse quarrel with the dagger returned (t14). Manfrey, a rumour from t5, was found and the thread resolved (t15). No non-gold currency anywhere.",
+  "Guide goal only partly met: several establishments visited and one concrete purchase made (sharpening). The 'return to a place already visited' and the jar purchase were not reached before the input limit. Minor: the t15 correction says \"the engine treats it as not done\" although the arrival was booked."
+ ]
+}

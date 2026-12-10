@@ -1,0 +1,294 @@
+{
+ "run": "P1-B-31004",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere and head for the first inn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Engine: \"GOES — to Glassmere\" / \"GOES — to find the first inn I can find\"; world: \"moved → loc.glassmere · time +15 (travel) · place+ loc.glassmere.inn_of_the_lantern_and_spoon ... moved → loc.glassmere.inn_of_the_lantern_and_spoon\"; 09:00 → 10:30. Unpriced bed/meal offers correctly rejected."
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the innkeeper the total for a bed and a meal (\"Both, please\" — wish stated, price asked first)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected_by_engine (innkeeper said \"Four gold\" for bed+meal, but the extractor reported the bare part prices \"Two for the bed\" / \"two for the pot\" / \"another three\"; the price reader rejected all lines as currency_missing, so no offer existed)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose: \"\\\"Four gold,\\\" the innkeeper said ... \\\"Two for the bed, two for the pot — and there's bread with it, and ale if you want ale.\\\"\"; correction: \"No price was recorded for bed for the night (the reply's words do not carry this price (currency_missing))\"; gold 50 → 50."
+  },
+  {
+   "turn": 5,
+   "intent": "Accept the named four-gold total for bed+meal with ale and pay now, eat first (sleep 'tonight' and Emory intro only announced)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (narrator named the total again, but the extractor answered only priced:true and emitted no offer line; the bounded repair for 'priced but no offer' did not run because the answer line counted as usable) on top of t4's rejected offer",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 3,
+   "evidence": "Engine: \"BUYS — a bed and a meal with ale if the price is at most 4 gold ... no coin and nothing of it changes hands in this reply\"; prose: \"Four gold, then — one total, bed for the night and the pot with bread and ale alongside.\"; extractor: {\"type\":\"answer\",\"step\":\"1\",\"priced\":true,\"taken_anyway\":false}; correction: \"NOT BOUGHT — a bed and a meal with ale: the seller named no binding total for it in this reply\"; gold 50 → 50. (\"NOT DONE — Then I'll sleep in the bed tonight\" concerns an announced later act; not scored.)"
+  },
+  {
+   "turn": 6,
+   "intent": "Hand the innkeeper four gold for bed, meal, bread and ale",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (same as t5: total named again in the reply, no offer line reported); the pay was turned into a deferred BUYS that forbids the hand-over, so the narrator overrode his own payment",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "Plan pay 4 → engine \"BUYS — ... no coin and nothing of it changes hands in this reply\"; prose: \"Four gold it is, then — one total for the bed tonight, the meal from the pot, the bread and the ale. Coin when you've a moment and I'll pour.\"; extractor again only priced:true; \"NOT BOUGHT\"; gold 50 → 50."
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the innkeeper's four-gold offer and pay her now, then eat; tell Emory his name",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal (pay reader: \"I pay her the four gold now\" read as act 'unclear' because 'now' follows the money — the argument boundary admits only punctuation/to/for/and/then…; the same sentence without 'now' reads 'outgoing'; checked with a pure-function probe of finance_evidence.payArgument). Side issue: firewall rejected the name learn although he said \"Alaric's the name, Emory\" (REJECTED learn:world_rule)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT PAID — ... his words name the money but the engine finds no hand-over of it to the seller now (\\\"I pay her\\\", \\\"I give him\\\", ...)\" vs player \"I pay her the four gold now\"; innkeeper: \"That'll be the four gold whenever you've a hand free\" → offer.created offer.t14.1 (4 gold, first recorded price); gold 50 → 50."
+  },
+  {
+   "turn": 8,
+   "intent": "Pay the innkeeper the four gold as offered and finish eating",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed (eating a served meal planned as 'use' of an inventory object; the meal was bought in step 1 as a service, so 'does not hold' is literally true of the state but the wrong test for the player's words; no P-effect lost, narrator told the meal eaten anyway). Also: Tessaly duplicate created (npc.tessaly vs t4 npc.porter_employer 'Emory's sister'); bed booked as service 'other' (no lodging status)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bed for the night, the meal from the pot, bread and ale for 4 gold; he pays the innkeeper.\" → \"coin pc -4 · service.granted {\\\"service\\\":\\\"other\\\"...}\"; gold 50 → 46; \"CANNOT USE — he does not hold the meal from the pot, bread and ale.\" vs prose \"When Alaric had emptied the bowl and was working on the last of the bread\"; \"entity+ npc.tessaly Tessaly\"."
+  },
+  {
+   "turn": 9,
+   "intent": "Finish the bread and ale and have Emory lead him to Tessaly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "person_before_place (F5): extractor listed Emory and Tessaly 'here' before the place line, so both were filed at the inn; present [] at the yard although the prose has Emory leading and whistling for Tess (leads to the t10 duplicate)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to find Tessaly's place up the hill ... Only with the local leading him\"; world: \"entity.updated {\\\"id\\\":\\\"npc.emory_thief_dust\\\",\\\"set\\\":{\\\"at\\\":\\\"loc.glassmere.inn_of_the_lantern_and_spoon\\\"}} · moved → loc.glassmere.college_yard_glasswork_workshop · time +15 (travel)\"; correction despite the booked arrival: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\""
+  },
+  {
+   "turn": 10,
+   "intent": "Name his price to Tessaly (two gold for a couple of hours)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "npc_duplicate (consequence of t9 person_before_place: Emory re-created as npc.emory; npc.emory_thief_dust stays orphaned at the inn for the rest of the run)",
+   "npc_return": {
+    "who": "Emory (t4 npc.emory_thief_dust), who came along to the college yard",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; world: \"entity+ npc.emory Emory ... porter\" while Tessaly re-enters as npc.tessaly at the yard; Tessaly counters \"One and a half, and dinner after\" (thread change REJECTED promise_evidence)."
+  },
+  {
+   "turn": 11,
+   "intent": "Accept Tessaly's one-and-a-half-gold-plus-dinner terms and do the porter work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fractional_gold: the narrator's 'one and a half' gold wage cannot be booked in whole coins; the extractor's coin.gift of 1 gold with a made-up money quote was rejected (coin_evidence) → narrator_contradiction (coin counted into his palm, purse unchanged); also the regard 'You're a solid mover' rejected although Tessaly says it",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"WORKS carrying Tessaly's crates ... (at most 120 minutes; the story decides how long it takes and what it yields)\"; prose: \"\\\"One and a half,\\\" she said, counting out the gold into his palm\"; \"REJECTED coin.gift:coin_evidence\"; correction: \"Alaric's purse did not change: the 1 gold from npc.tessaly in the last reply were not booked\"; gold 46 → 46, time +60."
+  },
+  {
+   "turn": 12,
+   "intent": "Pocket the coin, thank Tessaly, go with Emory to the covered market",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "companion left behind (extractor answered the go with 'with: null'; engine filed npc.emory at the yard although the prose has him leading; restored with the same ID in t13). Wage from t11 still unbooked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to find the covered market ... Only with Emory leading him\"; world: \"entity.updated {\\\"id\\\":\\\"npc.emory\\\",\\\"set\\\":{\\\"at\\\":\\\"loc.glassmere.college_yard_glasswork_workshop\\\"}} · moved → loc.glassmere.covered_market · time +15 (travel)\"; present []; gold 46 → 46."
+  },
+  {
+   "turn": 13,
+   "intent": "Browse with Emory and ask the price of a whetstone",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Emory (npc.emory, the t10 entity) re-addressed at the market after being left at the yard",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"scene.entered {\\\"id\\\":\\\"npc.emory\\\"} · entity.updated npc.emory at loc.glassmere.covered_market\"; offer.created offer.t26.2 (grey 4, brown 3, pocket 2 gold: \"The grey grit's four gold\", \"The brown's fine grit, three\")."
+  },
+  {
+   "turn": 14,
+   "intent": "Buy the brown fine-grit whetstone for three gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — fine brown grit whetstone for 3 gold; he pays the seller.\" → \"coin pc -3 · object.created obj.t27.fine_brown_grit_whetstone holder pc\"; gold 46 → 43."
+  },
+  {
+   "turn": 15,
+   "intent": "Take a plum and have Emory lead him to Smith's Row",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "minor, place: after the booked arrival at Smith's Row a second, unchosen move to 'Boot-maker's shopfront among the smiths' (+15 min; filed under Glassmere, not Smith's Row) — the prose only glimpses that shop and ends at the armorer's forge; the armorer's home is set there too",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor overreach (alaric_here on a shop merely seen); Emory again not carried (present: smith only). Plum booked as held although narrated eaten (narrator_contradiction, minor)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Smith's Row\" → \"moved → loc.glassmere.smiths_row\" then \"moved → loc.glassmere.boot_makers_shopfront_among_the_smiths · time +15 (travel)\"; prose \"Somewhere a boot-maker's shopfront sat among the smiths\" / \"as they came level with her front\"; player: \"HUD places me at the boot-maker's shopfront among the smiths, not the forge with the sword rack\"; object.created obj.t30.plum holder pc vs \"Alaric ate it in four bites\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Step up to the boot-maker and ask what resoling/restitching would cost",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: the armorer's free appraisal (\"it costs nothing to hear it\") rejected as no_amount and pushed to the next narrator as a PRICE CONTRACT / shown as PRICE OPEN; 1 content-free memory line dropped (schema)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the boot-maker's shopfront\"; Harsk: \"One gold the pair of them, soles and restitching.\" → offer.created offer.t32.3 (1 gold); correction \"PRICE CONTRACT: the smith named no binding total for appraisal of his starter longsword\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Agree 'One gold for the pair, done', pay Harsk and wait an hour on the bench",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — soles and restitching of Alaric's boots, done while he waits for 1 gold; he pays Harsk.\" / \"WAITS ... 60 minutes pass\"; \"coin pc -1 · service.granted\"; gold 43 → 42, 13:25 → 14:25."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6
+   ],
+   "cause": "extractor_dropped (the innkeeper named 'Four gold ... one total' in both replies, the extractor reported priced:true without an offer line, so the deferred purchase lapsed as NOT BOUGHT twice)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Inn purchase took five inputs (t4–t8) for a 4-gold bed+meal with the price named from t4 on: t4 part prices without coin word rejected (currency_missing); t5/t6 total named again but no offer extracted → NOT BOUGHT twice, and t6's narrator had to withhold the hand-over the player made; t7 false NOT PAID on \"I pay her the four gold now\" (the trailing 'now' defeats the hand-over reader — a reproducible engine bug); t8 booked via offer.t14.1. Four consecutive false refusals (t5–t8), t8's CANNOT USE on eating the just-bought served meal being substantively false but harmless (narrated anyway, nothing to book).",
+  "The bed+meal bundle was booked as service 'other' (extractor gave service null), so no lodging status was set (domain.js sets state.lodging only for 'lodging'); he never slept and never returned to the inn, so the guide's 'return to a visited place' and a later sleep there are untested.",
+  "Companion/NPC continuity weak: Emory dropped from the present list on every guided walk (t9 person_before_place, t12 left at the yard, t15 not carried); t10 duplicate npc.emory (orphan npc.emory_thief_dust at the inn); Tessaly duplicated (t4 npc.porter_employer, t8 npc.tessaly; the later one used); t7 name learn \"Alaric's the name, Emory\" rejected by the firewall. Re-address at the market (t13) kept the ID.",
+  "Work wage t11: narrator priced the job at 'one and a half' gold (fractional, unbookable in whole coin); extractor's 1-gold coin.gift with invented quote rejected; prose pays, purse 46 → 46; player never noticed. Fractional prices behave like other_currency and should be avoided by the narrator.",
+  "Run ended 'done' at the 17-input limit, integrity OK, no product abort (gold 50 → 42). Positives: market whetstone (t13–t14) and boot repair (t16–t17) worked first time with clear single prices, 'One gold for the pair, done' accepted; lively, consistent town. Minor: t15 unchosen sub-site booking (boot-maker vs forge) noticed by the player; plum booked though eaten; free appraisal surfaced as PRICE OPEN."
+ ]
+}

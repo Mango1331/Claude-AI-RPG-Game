@@ -1,0 +1,287 @@
+{
+ "run": "X-B-31105",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge toward the town centre to find an inn for a meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 5,
+   "evidence": "\"moved → loc.ashbridge · time +15 (travel)\"; the inn was seen and filed (\"place+ loc.ashbridge.broken_spear\"; how \"seen\" accepted, the fix worked). Yet the correction says \"Your last reply left open what happened to: action 1; the engine treats it as not done\", although the arrival was booked."
+  },
+  {
+   "turn": 4,
+   "intent": "Walk into the Broken Spear and ask the innkeeper what is hot this morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"moved → loc.ashbridge.broken_spear · time +15\", \"entity+ npc.innkeeper_broadspear\". Prose: \"Full plate for the fry and sausage, two for eggs and bread. Ale's a copper cup\". The part prices were correctly not bound: \"PRICE OPEN … Nothing was bought\". Copper is named as a currency."
+  },
+  {
+   "turn": 5,
+   "intent": "Order the onion fry, sausage and an ale and ask for the total",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (the refusal was correct, since no price was known when he ordered; but the innkeeper's reply named the total 'Coming to four gold the lot' and the extractor gave no offer line, so no offer existed for t6)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 3,
+   "evidence": "ok: \"WANTS — onion fry, fried sausage and an ale; no price is known\" → \"NOT BOUGHT — … no agreed price or price limit\"; no coin moved. Prose: \"'Coming to four gold the lot,' the innkeeper said\"; no offer was recorded."
+  },
+  {
+   "turn": 6,
+   "intent": "Agree to the four gold and take the fry, sausage and ale",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (upstream t5: the named total was never recorded, so there was no offer to accept) + planner_missed (the repaired plan was a buy with max_gold null and price_evidence null although the player said 'Four gold it is') + narrator_contradiction (the innkeeper takes the coins and serves the meal)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Panel \"NOT BOUGHT — fry, sausage and ale: no agreed price or price limit\"; prose \"'Four gold, said and done,' the innkeeper answered, and held out his palm … until the coins clicked down into it\" and the plate is served; gold 50 → 50. offer.t12.1 (4 gold) was only created from this reply."
+  },
+  {
+   "turn": 7,
+   "intent": "#bag",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // BAG] Small Pouch ×1 / Coin: 50 gold\". It matches the state and shows the player that the narrated payment of t6 was not booked."
+  },
+  {
+   "turn": 8,
+   "intent": "Finish the meal, go out to the market square and browse the stalls for a small useful item",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — fry, sausage and ale for 4 gold\" → \"PURCHASE COMPLETE · -4 gold\", \"COIN: 50 → 46 gold\". The meal had been agreed in t6, so this is not a misbooking. The plan said \"MOVES — to the market square, within Broken Spear: he stays at Broken Spear\", but the booking was \"moved → loc.ashbridge.market_square · time +15\". \"FOUND — the trades here\"; flint 3 gold recorded. Prose \"Two coppers' worth of time\". The served meal raised no integrity alarm (the meal fix held)."
+  },
+  {
+   "turn": 9,
+   "intent": "Ask whether it is nine gold for the knife and oil, holding out the coins if she confirms",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (her 'Nine gold the pair' was not recorded: the extractor reported per-item prices ('Knife's six', 'Oil's three') and the offer line was rejected); the planner made no conditional buy for 'holding out the coins if she confirms'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"'Nine gold the pair, and I'll throw the rag I wipe them with.' She held out her hand\"; \"REJECTED offer:offer\"; panel \"PRICE OPEN — the stallholder for folding knife, horn of lamp oil: no binding total was named\"."
+  },
+  {
+   "turn": 10,
+   "intent": "Close the deal at nine gold, pressing the coins into her palm",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (the reply named the one total, 'Nine gold for the folding knife and the horn of lamp oil, seal unbroken', but the extractor returned 0 deltas)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"BUYS — knife and horn of oil if the price is at most 9 gold\" → \"NOT BOUGHT — … the seller named no binding total for it in this reply\"; prose \"'Nine gold, then,' … 'Nine gold for the folding knife and the horn of lamp oil, seal unbroken, and the rag thrown in.'\"; extract \"deltas\":0; gold 46."
+  },
+  {
+   "turn": 11,
+   "intent": "Repeat the deal at nine gold for the folding knife and the horn of lamp oil",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (the total 'Nine gold for the folding knife and the horn of lamp oil' was again not recorded) + narrator_contradiction (the stallholder takes the nine coins, gold stays 46)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT BOUGHT — folding knife and horn of lamp oil, seal unbroken: the seller named no binding total\"; prose \"The stallholder had taken the coins at last — nine of them, counted once into her palm\"; gold 46 → 46. A searcher (npc.searching_woman) appears as a side hook."
+  },
+  {
+   "turn": 12,
+   "intent": "Close the deal at nine gold and take the knife, oil horn and rag",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"BOUGHT — folding knife and horn of lamp oil, with the rag for 9 gold from the stallholder (booked after the reply, within the price he had agreed to)\", \"COIN -9 gold → 37 gold\". All three goods became one object with a weapon profile (knife, ATK 10, value_gold 80). The prose replays the price and has her wait for the coin (the hand-over follows next turn by design)."
+  },
+  {
+   "turn": 13,
+   "intent": "Take the goods and tell the searching woman he did not see her brother",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: overreach_false_alarm (a purchase booked in t12 was flagged as undecided)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\" (already held); panel \"OVERREACH — the reply decided for Alaric what he had not decided (nine coins paid and the folding knife, horn of lamp oil and rag handed over, though PLAYER ACTIONS booked no purchase); it was not applied\". The state correctly keeps the t12 purchase (gold 37), but the player is told it did not happen."
+  },
+  {
+   "turn": 14,
+   "intent": "Follow the hammer noise to the smithy and look for the smith",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"place+ loc.ashbridge.smithy\", \"moved → loc.ashbridge.smithy · time +15 (travel)\", smith and boy created."
+  },
+  {
+   "turn": 15,
+   "intent": "Ask the price of a whetstone and of an edge on the folding knife",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: \"NOTHING TO BOOK\"; the smith names \"Seven the lot\" and offer.t30.4 is recorded (whetstone 4 + grind 3); no coin moved."
+  },
+  {
+   "turn": 16,
+   "intent": "Agree to seven for whetstone and edge, laying down seven gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — whetstone … grind the folding knife true … for 7 gold\" → \"PURCHASE COMPLETE · -7 gold\", \"COIN: 37 → 30 gold\"; whetstone object and grind service granted."
+  },
+  {
+   "turn": 17,
+   "intent": "Take the folding knife back and thank the smith",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"take (refused: he holds it already)\" / \"NOTHING TO DO — he holds folding knife and horn of lamp oil, with the rag already\". Correct: the knife never left his possession in the state."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6
+   ],
+   "cause": "extractor_dropped: the innkeeper's total 'Coming to four gold the lot' was never recorded as an offer, so the agreed meal went NOT BOUGHT (the planner also carried no price from 'Four gold it is'); booked only in t8 as offer.accept",
+   "length": 2
+  },
+  {
+   "turns": [
+    9,
+    10,
+    11
+   ],
+   "cause": "extractor_dropped: the stallholder's total for knife and oil ('Nine gold the pair' / 'Nine gold for the folding knife and the horn of lamp oil') was not recorded three times; the buy went NOT BOUGHT twice while the prose had her take the coins; booked only in t12",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Purchases worked only once the offer already existed. In both shops where a seller named the total in prose (inn t5, market t9–t11), the extractor did not record the total, and five inputs failed: two false NOT BOUGHT for the meal, plus two false NOT BOUGHT and one unclear turn for the knife and oil. The narrator meanwhile showed coins changing hands (t6, t11). Where the price was recorded first (smith t15–t16), the purchase took one turn, which is a clean case.",
+  "Fixes. The served-meal integrity alarm did not recur (meal booked in t8, final integrity OK). How 'seen' on place lines was accepted (t3). The meal was booked from the earlier agreement without a second payment, and there was no misbooking. But the planner did not carry the player's explicit 'Four gold it is' as a price limit (t6, max_gold null).",
+  "False alarm. In t13 the reply re-told the hand-over of the t12 purchase, and the validator showed 'OVERREACH … nine coins paid … it was not applied', while the state rightly kept the purchase. Separately, the knife, oil horn and rag became one object with a weapon profile (ATK 10, value 80 gold), and the go to the market was planned as 'within Broken Spear' but booked as a move to the district (t8).",
+  "Other currency appears in the prose: 'Ale's a copper cup' (t4) and 'Two coppers' worth of time' (t8). Nothing was booked in copper.",
+  "The run ended by the player's 'done' at 17 turns with integrity OK, so it is not a product abort. Movement around the town (inn, market, smithy) was booked cleanly with plausible times."
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "run": "P1-C-31006",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk from the verge into Ashbridge and ask a local which towns/villages lie nearby and how to reach them",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Engine: \"GOES — to Ashbridge\"; world: \"moved → loc.ashbridge · time +15 (travel)\"; porter answers (\"Millbrook, that's the nearest, a village an hour west along the river road\") → place+ loc.millbrook / loc.coldford / loc.thornden with reported routes. Wolf rumour thread lost: \"REJECTED thread:thread_source\" (\"The named speaker must be present\")."
+  },
+  {
+   "turn": 4,
+   "intent": "Travel west along the river road to Millbrook; on arrival go to the village inn and order a meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Millbrook: he arrives at Millbrook (booked), then the steps there follow\" / \"WANTS — a meal; no price is known.\"; world: \"moved → loc.millbrook ... time +60 (travel) ... moved → loc.millbrook.village_inn · time +15\"; innkeeper prices in gold (\"mutton stew ... that's three gold ... Ale's a gold extra\") → offer.t8.1. Meal part correctly left open (no price yet). Flaw: free water (\"water from the well for nothing\") rejected as \"a price the reply does not name\" → panel shown to player \"PRICE OPEN — the innkeeper for water from the well: no binding total was named\"."
+  },
+  {
+   "turn": 5,
+   "intent": "Buy the mutton stew (3 gold) and a mug of ale (1 gold extra) at the prices the innkeeper named",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal (trade-consent validator: only the clause with 'take' counted as the order, so the ale in 'And a mug of ale for the extra gold' read as unordered → 'selected goods differ from his explicit order'; repaired split plan also rejected → generic CLARIFY)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan offer.accept offer.t8.1 lines [l1,l3] agreed_gold 4; repair prompt: \"selected goods differ from his explicit order; clarify the offer positions\"; system: \"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; gold 50 → 50 (prices named, innkeeper present, 50 gold)."
+  },
+  {
+   "turn": 6,
+   "intent": "Re-state the order: stew with bread and drips plus a mug of ale for four gold total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — mutton stew with bread and drips, ale for 4 gold; he pays the innkeeper.\" P: \"transaction.completed ... gold 4 · coin pc -4 · service.granted\" (meal + ale); gold 50 → 46; prose \"Four gold, then — stew, bread and drips, and a mug of ale.\" Extractor's object.new for bowl/mug correctly rejected (pc_inventory)."
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Travel core worked first time: asking directions created three settlements with reported routes (t3), and one message booked the journey to Millbrook plus the arrival step at the inn (t4: +60 min travel, +15 min to the inn, 09:15 → 10:30, matching the narrated 'hour of easy walking'). Prices were named in gold; no other currency appeared.",
+  "One false refusal (t5): a clearly priced two-item order written over two sentences ('I'll take the stew ... for three gold, please. And a mug of ale for the extra gold.') was bounced by the order validator with a generic CLARIFY that did not say what was unclear. The player recovered at the next input by restating it as one 4-gold total (t6, booked correctly).",
+  "Minor engine/extractor noise: the innkeeper's free well water was rejected as an unpriced offer, so the player saw a misleading 'PRICE OPEN — ... water from the well' panel and the narrator got a price-contract correction (t4). The t3 wolf rumour thread was dropped because the porter had already left the scene (thread_source).",
+  "Integrity line at run end ('offer offer.t8.1 line l1: 1 of a lot of 1 bought and still open') is the known validator_meal_false_alarm (F1/KR2-01) on the served meal, not a turn defect.",
+  "Player stop, not a product abort: the LLM player reported 'done' after only 4 story inputs (guide expects ~15). Journey events, travelling companions, PULSE halts and halt timing were not exercised; a technical rerun exists separately."
+ ]
+}

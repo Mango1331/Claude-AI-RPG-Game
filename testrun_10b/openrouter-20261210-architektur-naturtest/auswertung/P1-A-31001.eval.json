@@ -1,0 +1,297 @@
+{
+ "run": "P1-A-31001",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Travel from the verge into Glassmere and look for an inn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "Engine: \"GOES — to Glassmere\"; world: \"moved → loc.glassmere · time +15 (travel)\"; inn seen (place+ loc.glassmere.lens_and_ladle). Prose currency slip: \"Six silver in that purse\"."
+  },
+  {
+   "turn": 4,
+   "intent": "Step in and defuse the purse dispute (talk only)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; driver agrees: \"Side street, then\". Prose currency slip: \"three coppers in a twist of cloth\"."
+  },
+  {
+   "turn": 5,
+   "intent": "Walk down the side lane, question the slumped man, search the gutters for the purse",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "npc_duplicate (extractor created npc.glassmeredrunk for the ragged man already created in t4 as npc.vagrant; the 3 dropped lines themselves were content-free: answer/quest 'purse found'/regard_note skip)",
+   "npc_return": {
+    "who": "ragged man slumped at the doorpost (t4 npc.vagrant, later 'Wendel')",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the slumped man ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 89) → FAILURE\" (narrated: \"no purse showed itself\"); panel \"WORLD TAKEOVER INCOMPLETE — 3 lines of the report could not be read\"; t4 \"entity+ npc.vagrant ... ragged man slumped against a doorpost\" vs t5 \"entity+ npc.glassmeredrunk beggar red-eyed, forty-some drunk slumped again\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Lead the group (driver, stallholder, boy, drunk) to the Lens and Ladle, trade names",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Osric, Merrick, Tam, Wendel (carried from the lane into the inn)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Lens and Ladle\"; \"moved → loc.glassmere.lens_and_ladle ... time +15 (travel)\", same IDs named (npc.personglassmerecart_driver → Osric etc.). But the correction sent to the next narrator says \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" although the arrival was booked."
+  },
+  {
+   "turn": 7,
+   "intent": "Pay for a round of ale and bread (and Wendel's mug up front); ask Osric about the roads",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "no price named yet (engine correctly asks); narrator then priced in copper → currency",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — a round of ale and bread for the table, plus a mug of ale for Wendel paid up front; no price is known.\" Narrator: \"eleven coppers the round\"; gold 50 → 50."
+  },
+  {
+   "turn": 8,
+   "intent": "Pay the innkeeper the eleven coppers she named; keep chatting about the north road",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "currency (payment in a non-existent currency, induced by the narrator's t7 copper price; engine correctly booked nothing; narrator repriced in gold)",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS TO PAY — the innkeeper for the round of drinks ...; the amount is not known.\" Narrator: \"The coppers never got that far ... A gold the round\" → offer.created offer.t16.1 (1 gold); gold 50 → 50."
+  },
+  {
+   "turn": 9,
+   "intent": "Accept the innkeeper's one-gold round and pay; ask Merrick about herb prices",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — a round of drinks ... for 1 gold; he pays the innkeeper.\" P: \"transaction.completed ... coin pc -1 · service.granted\"; gold 50 → 49. Merrick: \"a silver or two a bundle\"."
+  },
+  {
+   "turn": 10,
+   "intent": "Ask Merrick to sell a bundle or two of common herb; promise Tam to come back to the inn",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected_by_engine (Merrick's named total 'two gold the pair' rejected by the price reader: no_action_anchor; only the 1-bundle line was recorded)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"WANTS — a bundle or two of the common herb ...; no price is known.\" Prose: \"I'll say two gold the pair and throw in a twist of yarrow\"; \"REJECTED offer:offer\" (\"a price the reply does not name\"); panel \"PRICE OPEN — Merrick for 2 dried nettle ...: no binding total was named\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Accept Merrick's two-gold pair + yarrow deal and pay, collect at the stall later",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected_by_engine (consequence of t10: pair offer missing → engine sees only 1 bundle); narrator then retconned Merrick's offer to one bundle, conditional on visiting the stall",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT BOUGHT — only 1 of dried nettle, a bundle is on offer; nothing more of it is for sale.\" Narrator: \"One bundle's what I've got to sell this morning\"; gold 49 → 49."
+  },
+  {
+   "turn": 12,
+   "intent": "Walk with Merrick to his stall and buy the one bundle + yarrow for the gold he named",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "conditional offer not bound after travel (planner sent 'buy' without price evidence instead of accepting offer.t22.3; engine kept the stall-conditional 1-gold offer non-binding after arrival)",
+   "npc_return": {
+    "who": "Merrick (also Osric, Tam) at Merrick's stall",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal"
+   ],
+   "quality": 3,
+   "evidence": "\"1. GOES — to find the stall by the fountain ... / 2. WANTS — one dried nettle bundle with the twist of yarrow; no price is known.\" Prior offer: \"it is conditional: Alaric must come by the stall, fountain side, three streets east, before noon\"; moved → loc.glassmere.merricks_stall 09:58; gold 49 → 49."
+  },
+  {
+   "turn": 13,
+   "intent": "Pay Merrick one gold for the nettle bundle and yarrow",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — one dried nettle bundle with a twist of yarrow for 1 gold\"; panel \"COIN: 49 → 48 gold\"; object.created obj.t25 holder pc. Prose slips: \"forty-eight less than it started\", \"Six silver the one\"; stall's display object obj.t24 stays at the stall."
+  },
+  {
+   "turn": 14,
+   "intent": "Go to the Guild hall and look for road/escort work (read the board)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives ... (booked)\"; \"READS the Novice board\" → 5× quest.created + board.shown; Novice notice \"reported individuals L4–7 · ... reported minimum exceeds your level 1\". Prose glitch \"cork and钉— cork and nails\"."
+  },
+  {
+   "turn": 15,
+   "intent": "Take the astrolabe contract and ask the way to the shepherd's shelter",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "not a Guild member (correct refusal); extraction partial: quest.detail dropped (schema) – a quest.detail for the same contract was recorded in t16",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"CANNOT ACCEPT — \\\"The Apprentice's Astrolabe at the Shepherd's Shelter\\\": he is not a Guild member.\" Clerk: \"Twenty gold the once\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Agree to the 20-gold fee, register, then take the astrolabe contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (agreement 'Twenty gold the once — done' not read as will to pay the canon fee) + narrator_contradiction (registration, fee and plate narrated as done)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\" / \"NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.\" / \"NOT DONE\"; prose \"The fee went to the counter first ... Alaric signed\" while gold 48 → 48; plate/memory deltas rejected (pc_inventory, engine_owned_memory)."
+  },
+  {
+   "turn": 17,
+   "intent": "Have the clerk make the astrolabe contract active",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "upstream engine_false_refusal (t16) leaves him unregistered; narrator retcon ('the stone read flat') stored by the extractor as facts",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"CANNOT ACCEPT — ... he is not a Guild member.\" Prose: \"Then the rolls can't take you. Registration's not done, no plate, and I've not touched your coin\"; fact.asserted \"refused_registration ... the measuring stone read flat on him\"."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11
+   ],
+   "cause": "offer_rejected_by_engine (Merrick's 'two gold the pair' offer rejected as unanchored, so the acceptance in t11 hit 'only 1 on offer')",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Currency: the narrator used silver/copper in t3, t4, t5, t7, t9 and t13. The engine never booked a non-gold amount. The round took three inputs (t7 no price → copper price, t8 copper payment → gold reprice, t9 booked at 1 gold); by the rubric t7/t8 are correct non-bookings, not recovery opportunities.",
+  "Guild core path broken: t15 correct refusal with the clear 20-gold fee; t16 false refusal of 'Twenty gold the once — done' (48 gold, at the desk, canon fee) while the narrator told a complete registration with plate; the firewall correctly rejected plate/memory; t17 the narrator explained it away ('the stone read flat'), the extractor stored that as facts/memory (a fabricated obstacle for later registration). Net: player misled, no membership, no contract, 20 gold unspent.",
+  "Trade path t10–t13: three consecutive recovery opportunities (t10–t11 same cause, t12 different) before a 1-gold purchase at t13; the narrator bent Merrick's earlier 2-bundle offer to fit the engine (t11). Item world-state: the PC received new obj.t25 while the displayed bundle obj.t24 stayed at the stall (phantom duplicate).",
+  "NPC identity: one duplicate (ragged man t4 npc.vagrant → t5 npc.glassmeredrunk, orphan never merged). Otherwise IDs stayed stable across scene changes (inn t6, stall t12) and in every in-scene re-address (t4, t7–t11, t13, t15–t17; not counted as npc_return). npc_return counted only for re-encounters after a scene change or with the person absent from the present list. The recurring 'woman in academy blue' hook (t4, t8–t10) was rejected as ambient each time.",
+  "Run ended at the guide's 17-input limit (original end 'done'); integrity_failed is the post-run validator false alarm on the served meal offer (KR2-01), not a product abort. The intended return to the inn never happened, so the guide's main return test is untested. Minor: t6 correction 'treats it as not done' sent to the next narrator despite the booked arrival; prose glitches t13 'forty-eight less than it started', t14 stray '钉'. Positive: lively, responsive scenes; names learned and kept; travel and board read worked first time."
+ ]
+}

@@ -1,0 +1,5280 @@
+{
+ "checks": {
+  "capacityAtMostFour": true,
+  "campaign_current_freshCampaign": true,
+  "campaign_current_arrivalPostsBoardOnce": true,
+  "campaign_current_atGuildHall": true,
+  "campaign_current_k1NameFromHimself": true,
+  "campaign_current_k1NoProxy": true,
+  "campaign_current_narratedTurnThreeCalls": true,
+  "campaign_current_readingWithoutBoardCall": true,
+  "campaign_current_contractTaken": true,
+  "campaign_current_v2OnTheBoard": true,
+  "campaign_current_v2OneBoardCall": true,
+  "campaign_current_v2TakenByBoardCard": true,
+  "campaign_current_v2InContractPane": true,
+  "campaign_current_s14AnswerWithoutIntro": true,
+  "campaign_current_s14IntroHuntOnTheStartBoard": true,
+  "campaign_current_e3cStartCityOnce": true,
+  "campaign_current_k2SixtyIsTalk": true,
+  "campaign_current_k2TurnNote": true,
+  "campaign_current_k2FiftyIsInvitation": true,
+  "campaign_current_gpt02ApprenticeStaysAtHall": true,
+  "campaign_current_arrivedPastThePassingEvent": true,
+  "campaign_current_travelTurnThreeCalls": true,
+  "campaign_current_enteredWithHer": true,
+  "campaign_current_fightOpened": true,
+  "campaign_current_k4LineInPanel": true,
+  "campaign_current_k4TacticInDraft": true,
+  "campaign_current_hudTurnNoPlan": true,
+  "campaign_current_s2SprintOffered": true,
+  "campaign_current_s2SprintThroughPanel": true,
+  "campaign_current_s2SprintNoPlannerCall": true,
+  "campaign_current_fightEnded": true,
+  "campaign_current_fightRecorded": true,
+  "campaign_current_playedConsistent": true,
+  "campaign_current_reloadSameState": true,
+  "campaign_current_continuedAfterReload": true,
+  "campaign_current_swipeNewVersion": true,
+  "campaign_current_swipeNoNewPurpose": true,
+  "campaign_current_swipeBackSameState": true,
+  "campaign_current_revisionSavedAndReloaded": true,
+  "campaign_current_compactSwipeReceipt": true,
+  "campaign_current_regenerateNewReply": true,
+  "campaign_current_regenerateNoPlannerCall": true,
+  "campaign_current_regenerateSameState": true,
+  "campaign_current_editTakesTheMessageBack": true,
+  "campaign_current_editedMessagePlayedOnce": true,
+  "campaign_current_editSavedAndReloaded": true,
+  "campaign_current_seedPinned": true,
+  "startStatsFive": true,
+  "campaignV4AtGreeting": true,
+  "plannerOnByDefault": true,
+  "campaignPinnedToC": true,
+  "creationWithoutPlanner": true,
+  "runnerSeparatesVisibleEngine": true,
+  "onePlanPerMessage": true,
+  "extractPerReply": true,
+  "planCallParams": true,
+  "fightPromptInFight": true,
+  "keyAddedBySillyTavern": true,
+  "keyNeverInBrowser": true,
+  "keyNotInChatFile": true,
+  "areaWindowNotFromReply": true,
+  "fightOpened": true,
+  "aliasBooksFlameLance": true,
+  "aliasA0WasBasicAttack": true,
+  "typoAsks": true,
+  "worldUseBooked": true,
+  "swipeReusesPlan": true,
+  "searchNotTaken": true,
+  "bandAreaOnce": true,
+  "proseOnlyRequests": true,
+  "statusLine": true,
+  "noPageErrors": true
+ },
+ "toggle": {
+  "before": {
+   "exists": true,
+   "checked": true,
+   "setting": true
+  },
+  "after": {
+   "exists": true,
+   "checked": true,
+   "setting": true
+  }
+ },
+ "steps": {
+  "burrow": {
+   "look": {
+    "u": 5,
+    "record": {
+     "route": "v4",
+     "ir": {
+      "route": "v4",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "story",
+      "ms": 16,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the old burrow\"},\"quote\":\"I climb down into the old burrow\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 16,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v4",
+       "kind": "narrative",
+       "skill": null,
+       "target": null
+      },
+      "dropped": [],
+      "notes": [],
+      "mapped": "v4"
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 3,
+        "input_hash": "4ffbcbb2",
+        "input": "I climb down into the old burrow."
+       }
+      },
+      {
+       "t": "cmd.interpreted",
+       "d": {
+        "version": "plan-c0.8-exp-arch4",
+        "source": "json",
+        "ms": 16,
+        "failed": false,
+        "commands": [
+         {
+          "seq": 1,
+          "type": "go",
+          "to": {
+           "new": "the old burrow"
+          },
+          "quote": "I climb down into the old burrow",
+          "within": null
+         }
+        ],
+        "dropped": []
+       }
+      },
+      {
+       "t": "cmd.resolved",
+       "d": {
+        "seq": 1,
+        "type": "go",
+        "status": "resolved",
+        "reason": "place not known yet",
+        "quote": "I climb down into the old burrow"
+       }
+      },
+      {
+       "t": "pulse.rolled",
+       "d": {
+        "v": 2,
+        "turn": 3,
+        "at": "loc.alderwatch.verge",
+        "exposure": "scene",
+        "frame": "street",
+        "phase": "day",
+        "base": 5,
+        "region": "settlement",
+        "misses_before": 0,
+        "p": 5,
+        "roll": 66.1,
+        "open": true,
+        "kind": "danger",
+        "leg": null,
+        "forced": true
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "v4",
+         "actions": [
+          "1. GOES — to find the old burrow, here in Alderwatch: where the story shows him get there, he is there; nothing else is booked for the way."
+         ],
+         "extra": [
+          "PULSE (the engine's; day, in the street) — ONE concrete thing happens around him that he notices: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its strength is the land's (AREA LEVELS, populations), never his; nobody else joins it. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens."
+         ],
+         "resolutions": [
+          {
+           "seq": 1,
+           "type": "go",
+           "status": "resolved",
+           "reason": "place not known yet",
+           "quote": "I climb down into the old burrow"
+          }
+         ],
+         "expected_keys": {
+          "1": "go"
+         },
+         "auth": {
+          "go": {
+           "seq": 1,
+           "to": null,
+           "name": "the old burrow",
+           "hall": false,
+           "newName": "the old burrow",
+           "mode": "travel",
+           "enter": null,
+           "scope": null,
+           "nearby": true
+          },
+          "gos": [
+           {
+            "seq": 1,
+            "to": null,
+            "name": "the old burrow",
+            "hall": false,
+            "newName": "the old burrow",
+            "mode": "travel",
+            "enter": null,
+            "scope": null,
+            "nearby": true
+           }
+          ],
+          "roam": false,
+          "take": [],
+          "takeNames": {},
+          "gather": false,
+          "rest": false,
+          "timeCap": 720,
+          "pulse": {
+           "v": 2,
+           "governs": true,
+           "rolled": true,
+           "exposure": "scene",
+           "eligible": true,
+           "frame": "street",
+           "phase": "day",
+           "p": 5,
+           "roll": 66.1,
+           "misses": 0,
+           "open": true,
+           "kind": "danger"
+          },
+          "c": true,
+          "booked_min": 0,
+          "recovered": false
+         },
+         "conditionals": [],
+         "booked": {
+          "registration": false,
+          "grants": [],
+          "turnIns": [],
+          "accepted": [],
+          "sellers": [],
+          "goods": []
+         },
+         "board": null,
+         "search_checks": [],
+         "check_die": null,
+         "interp_failed": false,
+         "present_at_start": [
+          "pc"
+         ],
+         "scene_at": "loc.alderwatch.verge",
+         "dropped": []
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [],
+    "planNotes": [],
+    "outcomeKind": "v4",
+    "next": {
+     "system": false,
+     "mes": "Alaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.",
+     "display": "<div class=\"avereth-system-panel avereth-system-combat\"><div class=\"avereth-system-line\">VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.</div><div class=\"avereth-system-line avereth-system-state\">ACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT</div><div class=\"avereth-system-line avereth-system-state\">ACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT</div><div class=\"avereth-system-line avereth-system-state\">ACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT</div><div class=\"avereth-system-line avereth-system-heading\">COMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric</div><div class=\"avereth-system-line avereth-system-info\">Initiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric</div><div class=\"avereth-system-line avereth-system-heading\">— Round 1 —</div><div class=\"avereth-system-line\">Barkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  8 damage → Alaric HP 80 - 8 = 72</div><div class=\"avereth-system-line\">Barkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  5 damage → Alaric HP 72 - 5 = 67</div><div class=\"avereth-system-line\">Barkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  6 damage → Alaric HP 67 - 6 = 61</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div></div>\n\nAlaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 1 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 61/80 · MP 72/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">34/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_2\">Barkscorpion B</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_3\">Barkscorpion C</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> Barkscorpion C <span class=\"avereth-turn-arrow\">›</span> Barkscorpion B <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 1,
+     "shown": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT\nACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT\nACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT\nCOMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric\nInitiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\n— Round 1 —\nBarkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric\n8 damage → Alaric HP 80 - 8 = 72\nBarkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric\n5 damage → Alaric HP 72 - 5 = 67\nBarkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric\n6 damage → Alaric HP 67 - 6 = 61\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\nAlaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.\n\n⚔ COMBAT · Round 1 · Alaric's turn\n\nAlaric · HP 61/80 · MP 72/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion B\n24/24\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 72,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 24
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 9,
+   "screen": "[YOU]\nMage\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7\nChoose exactly 2 Skills from the Mage Base Pool (for example \"Arcane Bolt + Arcane Ward\"):\n- Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK\n- Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\n- Flame Lance [Offensive] | Cost 16 MP | Range LONG | Raw = 16 + INT × 2.375 + MATK\n- Arcane Wave [Offensive] | Cost 14 MP | Range MEDIUM AREA chosen band | opponents only, plus explicitly attacked NPC targets; bystanders spared | Raw = 8 + INT × 1.25 + MATK | Effect: Choose a visible target within range. Resolve damage separately against opponents and explicitly attacked NPC targets in that target's Range Band after declared movement; bystanders are spared; no cluster or direction restriction. Other bands are not hit.\n- Blink [Utility] | Cost 8 MP | Effect: instantly reposition by up to 1 Range Band to a plausible visible unoccupied position. No attack is included.\n- Focused Ward [Defensive] | Cost 14 MP | Effect: create a Barrier with Barrier HP equal to: 10 + (WIL × 2.00). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.\nStarter Gear, equipped when Step 2 is complete: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3).\n\n[YOU]\nFlame Lance + Arcane Wave\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n\n[YOU]\nI climb down into the old burrow.\n\n[ENGINE RESULT]\nVISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT\nACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT\nACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT\nCOMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric\nInitiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\n— Round 1 —\nBarkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric\n8 damage → Alaric HP 80 - 8 = 72\nBarkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric\n5 damage → Alaric HP 72 - 5 = 67\nBarkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric\n6 damage → Alaric HP 67 - 6 = 61\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nAlaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.\n\n[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]\n⚔ COMBAT · Round 1 · Alaric's turn\n\nAlaric · HP 61/80 · MP 72/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion B\n24/24\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 6,
+    "user": false,
+    "system": false,
+    "name": "Avereth V4",
+    "text": "Alaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.",
+    "engine": "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT\nACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT\nACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT\nCOMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric\nInitiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\n— Round 1 —\nBarkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric\n8 damage → Alaric HP 80 - 8 = 72\nBarkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric\n5 damage → Alaric HP 72 - 5 = 67\nBarkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric\n6 damage → Alaric HP 67 - 6 = 61\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage"
+   }
+  },
+  "alias": {
+   "look": {
+    "u": 7,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 14,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"mage.flame_lance\",\"target\":\"mon.barkscorpion_2\",\"quote\":\"I Fire Lance Barkscorpion B\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 14,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "attack",
+       "skill": "mage.basic_attack",
+       "target": "mon.barkscorpion_2"
+      },
+      "dropped": [],
+      "notes": [],
+      "mapped": {
+       "kind": "attack",
+       "skill": "mage.flame_lance",
+       "target": "mon.barkscorpion_2",
+       "target_how": "planner",
+       "move": null,
+       "move_target": null
+      }
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 4,
+        "input_hash": "6cb63218",
+        "input": "I Fire Lance Barkscorpion B"
+       }
+      },
+      {
+       "t": "encounter.updated",
+       "d": {
+        "encounter": {
+         "id": "enc.t3r",
+         "phase": "ACTIVE",
+         "round": 2,
+         "order": [
+          "mon.barkscorpion_1",
+          "mon.barkscorpion_3",
+          "mon.barkscorpion_2",
+          "pc"
+         ],
+         "turn_index": 3,
+         "current": "pc",
+         "combatants": {
+          "pc": {
+           "id": "pc",
+           "name": "Alaric",
+           "side": "pc",
+           "model": "character",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "class": "mage",
+            "stats": {
+             "STR": 5,
+             "VIT": 5,
+             "AGI": 5,
+             "INT": 6,
+             "PER": 5,
+             "WIL": 6
+            },
+            "max_hp": 80,
+            "max_mp": 72,
+            "max_sta": 100,
+            "atk": 0,
+            "matk": 10,
+            "def": 3,
+            "mdef": 4,
+            "init": 7,
+            "type": "normal",
+            "actions": {
+             "mage.basic_attack": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.flame_lance": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.arcane_wave": {
+              "prof": 1,
+              "pp": 0
+             }
+            },
+            "weapon_family": "focus",
+            "temperament": null,
+            "sapient": true
+           },
+           "current": {
+            "hp": 46,
+            "mp": 56,
+            "sta": 100,
+            "ammo": {},
+            "band": null,
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           }
+          },
+          "mon.barkscorpion_1": {
+           "id": "mon.barkscorpion_1",
+           "name": "Barkscorpion A",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 3,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 34,
+            "atk": 12,
+            "def": 3,
+            "mdef": 0,
+            "init": 9,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 180
+           },
+           "current": {
+            "hp": 34,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion A"
+          },
+          "mon.barkscorpion_2": {
+           "id": "mon.barkscorpion_2",
+           "name": "Barkscorpion B",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion B"
+          },
+          "mon.barkscorpion_3": {
+           "id": "mon.barkscorpion_3",
+           "name": "Barkscorpion C",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 24,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion C"
+          }
+         },
+         "pc_rank": "F",
+         "pending_xp": 60,
+         "defeated": [
+          "mon.barkscorpion_2"
+         ],
+         "escaped": [],
+         "trigger": {
+          "actor": "mon.barkscorpion_1",
+          "target": "pc"
+         },
+         "log": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "opening": null,
+         "started": {
+          "turn": 3,
+          "minute": 600
+         },
+         "intents": {},
+         "ambush": false,
+         "ambush_reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+         "round_marker": 2.03,
+         "pp": {
+          "used": {
+           "mage.flame_lance": "an attack on a foe"
+          },
+          "wait": null,
+          "threatened": true,
+          "trial": {
+           "start": 100,
+           "low": 57,
+           "foes": [
+            "mon.barkscorpion_1",
+            "mon.barkscorpion_3",
+            "mon.barkscorpion_2"
+           ],
+           "taken": {
+            "physical": 34,
+            "magical": 0
+           }
+          },
+          "guarding": null,
+          "last": "mage.flame_lance",
+          "answer": "mage.flame_lance",
+          "marks": {
+           "mage.flame_lance": [
+            "crowd",
+            "riposte"
+           ]
+          },
+          "offense": {
+           "mage.flame_lance": true
+          }
+         },
+         "career": {
+          "damage": {
+           "mon.barkscorpion_2": 24
+          },
+          "personal": {
+           "mon.barkscorpion_2": 24
+          }
+         }
+        }
+       },
+       "rng_to": 10
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "hp",
+        "value": 46
+       }
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "mp",
+        "value": 56
+       }
+      },
+      {
+       "t": "entity.status",
+       "d": {
+        "id": "mon.barkscorpion_2",
+        "status": "dead"
+       }
+      },
+      {
+       "t": "fact.asserted",
+       "d": {
+        "fact": {
+         "id": "f.mon.barkscorpion_2.status.t4",
+         "s": "mon.barkscorpion_2",
+         "p": "status",
+         "o": "dead",
+         "since": {
+          "turn": 4,
+          "minute": 600
+         },
+         "until": null,
+         "visibility": "public",
+         "importance": 0.9,
+         "hard": true,
+         "source": {
+          "kind": "engine",
+          "encounter": "enc.t3r"
+         }
+        }
+       }
+      },
+      {
+       "t": "knowledge.gained",
+       "d": {
+        "who": "pc",
+        "about": "f.mon.barkscorpion_2.status.t4",
+        "stance": "knows",
+        "source": "witnessed",
+        "turn": 4,
+        "minute": 600
+       }
+      },
+      {
+       "t": "knowledge.gained",
+       "d": {
+        "who": "mon.barkscorpion_1",
+        "about": "f.mon.barkscorpion_2.status.t4",
+        "stance": "knows",
+        "source": "witnessed",
+        "turn": 4,
+        "minute": 600
+       }
+      },
+      {
+       "t": "knowledge.gained",
+       "d": {
+        "who": "mon.barkscorpion_3",
+        "about": "f.mon.barkscorpion_2.status.t4",
+        "stance": "knows",
+        "source": "witnessed",
+        "turn": 4,
+        "minute": 600
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "combat",
+         "started": {
+          "reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+          "order": "Barkscorpion A > Barkscorpion C > Barkscorpion B > Alaric",
+          "ambush": false,
+          "previewed": true
+         },
+         "records": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "shown": 3,
+         "illegal": null,
+         "next": "Alaric's Turn (Round 2)",
+         "board": {
+          "round": 2,
+          "order": [
+           {
+            "id": "mon.barkscorpion_1",
+            "init": 9
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "init": 8
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "init": 8
+           },
+           {
+            "id": "pc",
+            "init": 7
+           }
+          ],
+          "hp": [
+           {
+            "id": "mon.barkscorpion_1",
+            "hp": 34,
+            "max": 34,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "hp": 24,
+            "max": 24,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "pc",
+            "hp": 46,
+            "max": 80,
+            "state": null
+           }
+          ],
+          "labels": {
+           "mon.barkscorpion_1": "Barkscorpion A",
+           "mon.barkscorpion_2": "Barkscorpion B",
+           "mon.barkscorpion_3": "Barkscorpion C"
+          },
+          "pc": {
+           "mp": 56,
+           "max_mp": 72,
+           "sta": 100,
+           "max_sta": 100,
+           "arrows": 0
+          }
+         },
+         "c": true
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [
+     {
+      "round": 1,
+      "actor": "pc",
+      "kind": "attack",
+      "target": "mon.barkscorpion_2",
+      "opening": false,
+      "cost": {
+       "resource": "mp",
+       "amount": 16,
+       "before": 72,
+       "after": 56
+      },
+      "skill": "mage.flame_lance",
+      "skill_name": "Flame Lance",
+      "raw": 40.25,
+      "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+      "strikes": [
+       {
+        "target": "mon.barkscorpion_2",
+        "power": 40.25,
+        "defense": 0,
+        "post_def": 40.25,
+        "variance": 1.05,
+        "final": 42,
+        "absorbed": 0,
+        "hp_before": 24,
+        "hp_after": 0,
+        "steps": [
+         "Raw 40.25",
+         "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+         "×1.05 variance = 42.2625",
+         "round once = 42"
+        ],
+        "defeated": true
+       }
+      ],
+      "pending_xp_added": 60
+     }
+    ],
+    "planNotes": [],
+    "outcomeKind": "combat",
+    "next": {
+     "system": false,
+     "mes": "A lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.",
+     "display": "<div class=\"avereth-system-panel avereth-system-combat\"><div class=\"avereth-system-line\">VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.</div><div class=\"avereth-system-line avereth-system-heading\">— Round 1 —</div><div class=\"avereth-system-line\">Alaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56</div><div class=\"avereth-system-line\">  42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED</div><div class=\"avereth-system-line avereth-system-heading\">— Round 2 —</div><div class=\"avereth-system-line\">Barkscorpion A: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  10 damage → Alaric HP 61 - 10 = 51</div><div class=\"avereth-system-line\">Barkscorpion C: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  5 damage → Alaric HP 51 - 5 = 46</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div></div>\n\nA lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 2 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 46/80 · MP 56/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">34/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_3\">Barkscorpion C</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> Barkscorpion C <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 1,
+     "shown": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 1 —\nAlaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56\n42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED\n— Round 2 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 61 - 10 = 51\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 51 - 5 = 46\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\nA lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.\n\n⚔ COMBAT · Round 2 · Alaric's turn\n\nAlaric · HP 46/80 · MP 56/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 56,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 10,
+   "screen": "[YOU]\nFlame Lance + Arcane Wave\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CHARACTER CREATION COMPLETE]\nSKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)\nSTARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nAlaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage\nHP 80/80 | MP 72/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0\nATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))\nActive Effects: none | Domain: NOT YET UNLOCKED\nEquipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)\nCarried: Small Pouch | Coin 50 gold\nThe story begins with your next message: write what Alaric does.\n\n[YOU]\nI climb down into the old burrow.\n\n[ENGINE RESULT]\nVISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT\nACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT\nACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT\nCOMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric\nInitiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\n— Round 1 —\nBarkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric\n8 damage → Alaric HP 80 - 8 = 72\nBarkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric\n5 damage → Alaric HP 72 - 5 = 67\nBarkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric\n6 damage → Alaric HP 67 - 6 = 61\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nAlaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.\n\n[YOU]\nI Fire Lance Barkscorpion B\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 1 —\nAlaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56\n42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED\n— Round 2 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 61 - 10 = 51\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 51 - 5 = 46\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nA lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.\n\n[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]\n⚔ COMBAT · Round 2 · Alaric's turn\n\nAlaric · HP 46/80 · MP 56/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 8,
+    "user": false,
+    "system": false,
+    "name": "Avereth V4",
+    "text": "A lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.",
+    "engine": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 1 —\nAlaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56\n42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED\n— Round 2 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 61 - 10 = 51\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 51 - 5 = 46\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage"
+   }
+  },
+  "typo": {
+   "look": {
+    "u": 9,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 13,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":null,\"target\":\"mon.barkscorpion_1\",\"quote\":\"I flame lnace the one that stung me\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 13,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "narrative",
+       "skill": null,
+       "target": null
+      },
+      "dropped": [],
+      "notes": [],
+      "hint": "\"flame\" points at Flame Lance",
+      "mapped": "panel"
+     },
+     "events": []
+    },
+    "pcSteps": [],
+    "planNotes": [],
+    "outcomeKind": null,
+    "next": {
+     "system": true,
+     "mes": "```\n[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.\n```",
+     "display": "",
+     "swipes": 1,
+     "shown": "[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.\n"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 56,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 11,
+   "screen": "[YOU]\nI climb down into the old burrow.\n\n[ENGINE RESULT]\nVISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nACTIVE SCENE — Barkscorpion A · HP 34/34 · SHORT\nACTIVE SCENE — Barkscorpion B · HP 24/24 · SHORT\nACTIVE SCENE — Barkscorpion C · HP 24/24 · SHORT\nCOMBAT START — Barkscorpion A, Barkscorpion B, Barkscorpion C attack Alaric\nInitiative: Barkscorpion A 9 · Barkscorpion C 8 · Barkscorpion B 8 · Alaric 7 → Turn order: Barkscorpion A › Barkscorpion C › Barkscorpion B › Alaric\n— Round 1 —\nBarkscorpion A (moves SHORT → ENGAGED): Bite/Sting → Alaric\n8 damage → Alaric HP 80 - 8 = 72\nBarkscorpion C (moves SHORT → ENGAGED): Bite/Sting → Alaric\n5 damage → Alaric HP 72 - 5 = 67\nBarkscorpion B (moves SHORT → ENGAGED): Bite/Sting → Alaric\n6 damage → Alaric HP 67 - 6 = 61\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nAlaric lowers himself into the burrow. The burrow is a nearby low-danger wilderness. Three barkscorpions skitter out of the dark and rush at him, pincers raised.\n\n[YOU]\nI Fire Lance Barkscorpion B\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 1 —\nAlaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56\n42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED\n— Round 2 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 61 - 10 = 51\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 51 - 5 = 46\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nA lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.\n\n[YOU]\nI flame lnace the one that stung me\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.\n\n[YOUR CHARACTER AND THE WORLD — the HUD of an EARLIER reply, NOT updated since: the System answer above is newer and what it says counts]\n⚔ COMBAT · Round 2 · Alaric's turn\n\nAlaric · HP 46/80 · MP 56/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 10,
+    "user": false,
+    "system": true,
+    "name": "Avereth System",
+    "text": "[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.",
+    "engine": ""
+   }
+  },
+  "world": {
+   "look": {
+    "u": 11,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 13,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"ability_world\",\"skill\":\"mage.flame_lance\",\"target\":{\"new\":\"the cracked floor\"},\"target_words\":\"the cracked floor\",\"goal\":\"drop them into the hollow\",\"quote\":\"I Flame Lance the cracked floor to drop them into the hollow\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 13,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "ambiguous_target",
+       "skill": "mage.flame_lance",
+       "target": null
+      },
+      "dropped": [],
+      "notes": [],
+      "mapped": {
+       "kind": "ability_world",
+       "skill": "mage.flame_lance",
+       "target_id": null,
+       "target_text": "the cracked floor",
+       "goal": "drop them into the hollow"
+      }
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 5,
+        "input_hash": "08cf5a66",
+        "input": "I Flame Lance the cracked floor to drop them into the hollow"
+       }
+      },
+      {
+       "t": "encounter.updated",
+       "d": {
+        "encounter": {
+         "id": "enc.t3r",
+         "phase": "ACTIVE",
+         "round": 3,
+         "order": [
+          "mon.barkscorpion_1",
+          "mon.barkscorpion_3",
+          "mon.barkscorpion_2",
+          "pc"
+         ],
+         "turn_index": 3,
+         "current": "pc",
+         "combatants": {
+          "pc": {
+           "id": "pc",
+           "name": "Alaric",
+           "side": "pc",
+           "model": "character",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "class": "mage",
+            "stats": {
+             "STR": 5,
+             "VIT": 5,
+             "AGI": 5,
+             "INT": 6,
+             "PER": 5,
+             "WIL": 6
+            },
+            "max_hp": 80,
+            "max_mp": 72,
+            "max_sta": 100,
+            "atk": 0,
+            "matk": 10,
+            "def": 3,
+            "mdef": 4,
+            "init": 7,
+            "type": "normal",
+            "actions": {
+             "mage.basic_attack": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.flame_lance": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.arcane_wave": {
+              "prof": 1,
+              "pp": 0
+             }
+            },
+            "weapon_family": "focus",
+            "temperament": null,
+            "sapient": true
+           },
+           "current": {
+            "hp": 31,
+            "mp": 40,
+            "sta": 100,
+            "ammo": {},
+            "band": null,
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           }
+          },
+          "mon.barkscorpion_1": {
+           "id": "mon.barkscorpion_1",
+           "name": "Barkscorpion A",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 3,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 34,
+            "atk": 12,
+            "def": 3,
+            "mdef": 0,
+            "init": 9,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 180
+           },
+           "current": {
+            "hp": 34,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion A"
+          },
+          "mon.barkscorpion_2": {
+           "id": "mon.barkscorpion_2",
+           "name": "Barkscorpion B",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion B"
+          },
+          "mon.barkscorpion_3": {
+           "id": "mon.barkscorpion_3",
+           "name": "Barkscorpion C",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 24,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion C"
+          }
+         },
+         "pc_rank": "F",
+         "pending_xp": 60,
+         "defeated": [
+          "mon.barkscorpion_2"
+         ],
+         "escaped": [],
+         "trigger": {
+          "actor": "mon.barkscorpion_1",
+          "target": "pc"
+         },
+         "log": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "opening": null,
+         "started": {
+          "turn": 3,
+          "minute": 600
+         },
+         "intents": {},
+         "ambush": false,
+         "ambush_reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+         "round_marker": 3.03,
+         "pp": {
+          "used": {
+           "mage.flame_lance": "an attack on a foe"
+          },
+          "wait": null,
+          "threatened": true,
+          "trial": {
+           "start": 100,
+           "low": 38,
+           "foes": [
+            "mon.barkscorpion_1",
+            "mon.barkscorpion_3",
+            "mon.barkscorpion_2"
+           ],
+           "taken": {
+            "physical": 49,
+            "magical": 0
+           }
+          },
+          "guarding": null,
+          "last": "mage.flame_lance",
+          "answer": null,
+          "marks": {
+           "mage.flame_lance": [
+            "crowd",
+            "riposte"
+           ]
+          },
+          "offense": {
+           "mage.flame_lance": true
+          }
+         },
+         "career": {
+          "damage": {
+           "mon.barkscorpion_2": 24
+          },
+          "personal": {
+           "mon.barkscorpion_2": 24
+          }
+         }
+        }
+       },
+       "rng_to": 13
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "hp",
+        "value": 31
+       }
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "mp",
+        "value": 40
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "combat",
+         "started": null,
+         "records": [
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "illegal": null,
+         "next": "Alaric's Turn (Round 3)",
+         "board": {
+          "round": 3,
+          "order": [
+           {
+            "id": "mon.barkscorpion_1",
+            "init": 9
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "init": 8
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "init": 8
+           },
+           {
+            "id": "pc",
+            "init": 7
+           }
+          ],
+          "hp": [
+           {
+            "id": "mon.barkscorpion_1",
+            "hp": 34,
+            "max": 34,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "hp": 24,
+            "max": 24,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "pc",
+            "hp": 31,
+            "max": 80,
+            "state": null
+           }
+          ],
+          "labels": {
+           "mon.barkscorpion_1": "Barkscorpion A",
+           "mon.barkscorpion_2": "Barkscorpion B",
+           "mon.barkscorpion_3": "Barkscorpion C"
+          },
+          "pc": {
+           "mp": 40,
+           "max_mp": 72,
+           "sta": 100,
+           "max_sta": 100,
+           "arrows": 0
+          }
+         },
+         "c": true
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [
+     {
+      "round": 2,
+      "actor": "pc",
+      "kind": "ability_world",
+      "skill": "mage.flame_lance",
+      "skill_name": "Flame Lance",
+      "target_text": "the cracked floor",
+      "goal": "drop them into the hollow",
+      "cost": {
+       "resource": "mp",
+       "amount": 16,
+       "before": 56,
+       "after": 40
+      },
+      "check_die": 35
+     }
+    ],
+    "planNotes": [],
+    "outcomeKind": "combat",
+    "next": {
+     "system": false,
+     "mes": "Fire pours into the cracked floor. Resin hisses in the seams, and the ground groans under the scorpions.",
+     "display": "<div class=\"avereth-system-panel avereth-system-combat\"><div class=\"avereth-system-line\">VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.</div><div class=\"avereth-system-line avereth-system-heading\">— Round 2 —</div><div class=\"avereth-system-line\">Alaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35</div><div class=\"avereth-system-line avereth-system-heading\">— Round 3 —</div><div class=\"avereth-system-line\">Barkscorpion A: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  10 damage → Alaric HP 46 - 10 = 36</div><div class=\"avereth-system-line\">Barkscorpion C: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  5 damage → Alaric HP 36 - 5 = 31</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div></div>\n\nFire pours into the cracked floor. Resin hisses in the seams, and the ground groans under the scorpions.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 3 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 31/80 · MP 40/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">34/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_3\">Barkscorpion C</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> Barkscorpion C <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 1,
+     "shown": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\nFire pours into the cracked floor. Resin hisses in the seams, and the ground groans under the scorpions.\n\n⚔ COMBAT · Round 3 · Alaric's turn\n\nAlaric · HP 31/80 · MP 40/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 40,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 12,
+   "screen": "[YOU]\nI Fire Lance Barkscorpion B\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 1 —\nAlaric: Flame Lance → Barkscorpion B · MP 72 - 16 = 56\n42 damage → Barkscorpion B HP 24 - 42 → 0 DEFEATED\n— Round 2 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 61 - 10 = 51\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 51 - 5 = 46\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nA lance of flame leaves Alaric's palm and bores into Barkscorpion B. Its bark plates blacken and split.\n\n[YOU]\nI flame lnace the one that stung me\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.\n\n[YOU]\nI Flame Lance the cracked floor to drop them into the hollow\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nFire pours into the cracked floor. Resin hisses in the seams, and the ground groans under the scorpions.\n\n[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]\n⚔ COMBAT · Round 3 · Alaric's turn\n\nAlaric · HP 31/80 · MP 40/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 12,
+    "user": false,
+    "system": false,
+    "name": "Avereth V4",
+    "text": "Fire pours into the cracked floor. Resin hisses in the seams, and the ground groans under the scorpions.",
+    "engine": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage"
+   }
+  },
+  "swipe": {
+   "look": {
+    "u": 11,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 13,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"ability_world\",\"skill\":\"mage.flame_lance\",\"target\":{\"new\":\"the cracked floor\"},\"target_words\":\"the cracked floor\",\"goal\":\"drop them into the hollow\",\"quote\":\"I Flame Lance the cracked floor to drop them into the hollow\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 13,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "ambiguous_target",
+       "skill": "mage.flame_lance",
+       "target": null
+      },
+      "dropped": [],
+      "notes": [],
+      "mapped": {
+       "kind": "ability_world",
+       "skill": "mage.flame_lance",
+       "target_id": null,
+       "target_text": "the cracked floor",
+       "goal": "drop them into the hollow"
+      }
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 5,
+        "input_hash": "08cf5a66",
+        "input": "I Flame Lance the cracked floor to drop them into the hollow"
+       }
+      },
+      {
+       "t": "encounter.updated",
+       "d": {
+        "encounter": {
+         "id": "enc.t3r",
+         "phase": "ACTIVE",
+         "round": 3,
+         "order": [
+          "mon.barkscorpion_1",
+          "mon.barkscorpion_3",
+          "mon.barkscorpion_2",
+          "pc"
+         ],
+         "turn_index": 3,
+         "current": "pc",
+         "combatants": {
+          "pc": {
+           "id": "pc",
+           "name": "Alaric",
+           "side": "pc",
+           "model": "character",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "class": "mage",
+            "stats": {
+             "STR": 5,
+             "VIT": 5,
+             "AGI": 5,
+             "INT": 6,
+             "PER": 5,
+             "WIL": 6
+            },
+            "max_hp": 80,
+            "max_mp": 72,
+            "max_sta": 100,
+            "atk": 0,
+            "matk": 10,
+            "def": 3,
+            "mdef": 4,
+            "init": 7,
+            "type": "normal",
+            "actions": {
+             "mage.basic_attack": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.flame_lance": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.arcane_wave": {
+              "prof": 1,
+              "pp": 0
+             }
+            },
+            "weapon_family": "focus",
+            "temperament": null,
+            "sapient": true
+           },
+           "current": {
+            "hp": 31,
+            "mp": 40,
+            "sta": 100,
+            "ammo": {},
+            "band": null,
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           }
+          },
+          "mon.barkscorpion_1": {
+           "id": "mon.barkscorpion_1",
+           "name": "Barkscorpion A",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 3,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 34,
+            "atk": 12,
+            "def": 3,
+            "mdef": 0,
+            "init": 9,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 180
+           },
+           "current": {
+            "hp": 34,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion A"
+          },
+          "mon.barkscorpion_2": {
+           "id": "mon.barkscorpion_2",
+           "name": "Barkscorpion B",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion B"
+          },
+          "mon.barkscorpion_3": {
+           "id": "mon.barkscorpion_3",
+           "name": "Barkscorpion C",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 24,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion C"
+          }
+         },
+         "pc_rank": "F",
+         "pending_xp": 60,
+         "defeated": [
+          "mon.barkscorpion_2"
+         ],
+         "escaped": [],
+         "trigger": {
+          "actor": "mon.barkscorpion_1",
+          "target": "pc"
+         },
+         "log": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "opening": null,
+         "started": {
+          "turn": 3,
+          "minute": 600
+         },
+         "intents": {},
+         "ambush": false,
+         "ambush_reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+         "round_marker": 3.03,
+         "pp": {
+          "used": {
+           "mage.flame_lance": "an attack on a foe"
+          },
+          "wait": null,
+          "threatened": true,
+          "trial": {
+           "start": 100,
+           "low": 38,
+           "foes": [
+            "mon.barkscorpion_1",
+            "mon.barkscorpion_3",
+            "mon.barkscorpion_2"
+           ],
+           "taken": {
+            "physical": 49,
+            "magical": 0
+           }
+          },
+          "guarding": null,
+          "last": "mage.flame_lance",
+          "answer": null,
+          "marks": {
+           "mage.flame_lance": [
+            "crowd",
+            "riposte"
+           ]
+          },
+          "offense": {
+           "mage.flame_lance": true
+          }
+         },
+         "career": {
+          "damage": {
+           "mon.barkscorpion_2": 24
+          },
+          "personal": {
+           "mon.barkscorpion_2": 24
+          }
+         }
+        }
+       },
+       "rng_to": 13
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "hp",
+        "value": 31
+       }
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "mp",
+        "value": 40
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "combat",
+         "started": null,
+         "records": [
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "illegal": null,
+         "next": "Alaric's Turn (Round 3)",
+         "board": {
+          "round": 3,
+          "order": [
+           {
+            "id": "mon.barkscorpion_1",
+            "init": 9
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "init": 8
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "init": 8
+           },
+           {
+            "id": "pc",
+            "init": 7
+           }
+          ],
+          "hp": [
+           {
+            "id": "mon.barkscorpion_1",
+            "hp": 34,
+            "max": 34,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "hp": 24,
+            "max": 24,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "pc",
+            "hp": 31,
+            "max": 80,
+            "state": null
+           }
+          ],
+          "labels": {
+           "mon.barkscorpion_1": "Barkscorpion A",
+           "mon.barkscorpion_2": "Barkscorpion B",
+           "mon.barkscorpion_3": "Barkscorpion C"
+          },
+          "pc": {
+           "mp": 40,
+           "max_mp": 72,
+           "sta": 100,
+           "max_sta": 100,
+           "arrows": 0
+          }
+         },
+         "c": true
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [
+     {
+      "round": 2,
+      "actor": "pc",
+      "kind": "ability_world",
+      "skill": "mage.flame_lance",
+      "skill_name": "Flame Lance",
+      "target_text": "the cracked floor",
+      "goal": "drop them into the hollow",
+      "cost": {
+       "resource": "mp",
+       "amount": 16,
+       "before": 56,
+       "after": 40
+      },
+      "check_die": 35
+     }
+    ],
+    "planNotes": [],
+    "outcomeKind": "combat",
+    "next": {
+     "system": false,
+     "mes": "Alaric drives the lance into the floor. The cracks glow red and widen with a dry snap.",
+     "display": "<div class=\"avereth-system-panel avereth-system-combat\"><div class=\"avereth-system-line\">VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.</div><div class=\"avereth-system-line avereth-system-heading\">— Round 2 —</div><div class=\"avereth-system-line\">Alaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35</div><div class=\"avereth-system-line avereth-system-heading\">— Round 3 —</div><div class=\"avereth-system-line\">Barkscorpion A: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  10 damage → Alaric HP 46 - 10 = 36</div><div class=\"avereth-system-line\">Barkscorpion C: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  5 damage → Alaric HP 36 - 5 = 31</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div></div>\n\nAlaric drives the lance into the floor. The cracks glow red and widen with a dry snap.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 3 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 31/80 · MP 40/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">34/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_3\">Barkscorpion C</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> Barkscorpion C <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 2,
+     "shown": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\nAlaric drives the lance into the floor. The cracks glow red and widen with a dry snap.\n\n⚔ COMBAT · Round 3 · Alaric's turn\n\nAlaric · HP 31/80 · MP 40/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 40,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 12
+  },
+  "search": {
+   "look": {
+    "u": 13,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 12,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"a way out\",\"minutes\":null,\"until\":null,\"quote\":\"I look for a way out\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 12,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "narrative",
+       "skill": null,
+       "target": null
+      },
+      "dropped": [],
+      "notes": [
+       "searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\""
+      ],
+      "mapped": {
+       "kind": "narrative",
+       "flags": {},
+       "plan_notes": [
+        "searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\""
+       ]
+      }
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 6,
+        "input_hash": "b2c1a0ec",
+        "input": "I look for a way out"
+       }
+      },
+      {
+       "t": "encounter.updated",
+       "d": {
+        "encounter": {
+         "id": "enc.t3r",
+         "phase": "ACTIVE",
+         "round": 3,
+         "order": [
+          "mon.barkscorpion_1",
+          "mon.barkscorpion_3",
+          "mon.barkscorpion_2",
+          "pc"
+         ],
+         "turn_index": 3,
+         "current": "pc",
+         "combatants": {
+          "pc": {
+           "id": "pc",
+           "name": "Alaric",
+           "side": "pc",
+           "model": "character",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "class": "mage",
+            "stats": {
+             "STR": 5,
+             "VIT": 5,
+             "AGI": 5,
+             "INT": 6,
+             "PER": 5,
+             "WIL": 6
+            },
+            "max_hp": 80,
+            "max_mp": 72,
+            "max_sta": 100,
+            "atk": 0,
+            "matk": 10,
+            "def": 3,
+            "mdef": 4,
+            "init": 7,
+            "type": "normal",
+            "actions": {
+             "mage.basic_attack": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.flame_lance": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.arcane_wave": {
+              "prof": 1,
+              "pp": 0
+             }
+            },
+            "weapon_family": "focus",
+            "temperament": null,
+            "sapient": true
+           },
+           "current": {
+            "hp": 31,
+            "mp": 40,
+            "sta": 100,
+            "ammo": {},
+            "band": null,
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           }
+          },
+          "mon.barkscorpion_1": {
+           "id": "mon.barkscorpion_1",
+           "name": "Barkscorpion A",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 3,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 34,
+            "atk": 12,
+            "def": 3,
+            "mdef": 0,
+            "init": 9,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 180
+           },
+           "current": {
+            "hp": 34,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion A"
+          },
+          "mon.barkscorpion_2": {
+           "id": "mon.barkscorpion_2",
+           "name": "Barkscorpion B",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion B"
+          },
+          "mon.barkscorpion_3": {
+           "id": "mon.barkscorpion_3",
+           "name": "Barkscorpion C",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 24,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion C"
+          }
+         },
+         "pc_rank": "F",
+         "pending_xp": 60,
+         "defeated": [
+          "mon.barkscorpion_2"
+         ],
+         "escaped": [],
+         "trigger": {
+          "actor": "mon.barkscorpion_1",
+          "target": "pc"
+         },
+         "log": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          }
+         ],
+         "opening": null,
+         "started": {
+          "turn": 3,
+          "minute": 600
+         },
+         "intents": {},
+         "ambush": false,
+         "ambush_reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+         "round_marker": 3.03,
+         "pp": {
+          "used": {
+           "mage.flame_lance": "an attack on a foe"
+          },
+          "wait": null,
+          "threatened": true,
+          "trial": {
+           "start": 100,
+           "low": 38,
+           "foes": [
+            "mon.barkscorpion_1",
+            "mon.barkscorpion_3",
+            "mon.barkscorpion_2"
+           ],
+           "taken": {
+            "physical": 49,
+            "magical": 0
+           }
+          },
+          "guarding": null,
+          "last": "mage.flame_lance",
+          "answer": null,
+          "marks": {
+           "mage.flame_lance": [
+            "crowd",
+            "riposte"
+           ]
+          },
+          "offense": {
+           "mage.flame_lance": true
+          }
+         },
+         "career": {
+          "damage": {
+           "mon.barkscorpion_2": 24
+          },
+          "personal": {
+           "mon.barkscorpion_2": 24
+          }
+         }
+        }
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "combat",
+         "started": null,
+         "records": [],
+         "illegal": null,
+         "next": "Alaric's Turn (Round 3)",
+         "board": {
+          "round": 3,
+          "order": [
+           {
+            "id": "mon.barkscorpion_1",
+            "init": 9
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "init": 8
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "init": 8
+           },
+           {
+            "id": "pc",
+            "init": 7
+           }
+          ],
+          "hp": [
+           {
+            "id": "mon.barkscorpion_1",
+            "hp": 34,
+            "max": 34,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "hp": 24,
+            "max": 24,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "pc",
+            "hp": 31,
+            "max": 80,
+            "state": null
+           }
+          ],
+          "labels": {
+           "mon.barkscorpion_1": "Barkscorpion A",
+           "mon.barkscorpion_2": "Barkscorpion B",
+           "mon.barkscorpion_3": "Barkscorpion C"
+          },
+          "pc": {
+           "mp": 40,
+           "max_mp": 72,
+           "sta": 100,
+           "max_sta": 100,
+           "arrows": 0
+          }
+         },
+         "plan_notes": [
+          "searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\""
+         ],
+         "c": true
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [],
+    "planNotes": [
+     "searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\""
+    ],
+    "outcomeKind": "combat",
+    "next": {
+     "system": false,
+     "mes": "Alaric keeps his eyes on the pincers in front of him.",
+     "display": "<div class=\"avereth-system-panel\"><div class=\"avereth-system-line\">VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div><div class=\"avereth-system-line avereth-system-warning\">NOT TAKEN — searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\"</div></div>\n\nAlaric keeps his eyes on the pincers in front of him.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 3 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 31/80 · MP 40/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">34/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_3\">Barkscorpion C</button></span><span class=\"avereth-combat-hp\">24/24</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> Barkscorpion C <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 1,
+     "shown": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\nNOT TAKEN — searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\"\n\nAlaric keeps his eyes on the pincers in front of him.\n\n⚔ COMBAT · Round 3 · Alaric's turn\n\nAlaric · HP 31/80 · MP 40/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 40,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 34
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 24
+     }
+    ]
+   },
+   "plans": 13,
+   "screen": "[YOU]\nI flame lnace the one that stung me\n\n[SYSTEM (Avereth System)]\n[SYSTEM // CLARIFY]\nWhich skill does Alaric use for \"I flame lnace the one that stung me\"? (\"flame\" points at Flame Lance)\nOptions: Basic Attack · Flame Lance · Arcane Wave\nNothing was spent or rolled; answer and send your message again.\n\n[YOU]\nI Flame Lance the cracked floor to drop them into the hollow\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nAlaric drives the lance into the floor. The cracks glow red and widen with a dry snap.\n\n[YOU]\nI look for a way out\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\nNOT TAKEN — searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\"\n\n[NARRATOR (Avereth V4)]\nAlaric keeps his eyes on the pincers in front of him.\n\n[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]\n⚔ COMBAT · Round 3 · Alaric's turn\n\nAlaric · HP 31/80 · MP 40/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n34/34\nENGAGED\n—\naware\nBarkscorpion C\n24/24\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Barkscorpion C › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 14,
+    "user": false,
+    "system": false,
+    "name": "Avereth V4",
+    "text": "Alaric keeps his eyes on the pincers in front of him.",
+    "engine": "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\nNOT TAKEN — searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\""
+   }
+  },
+  "area": {
+   "look": {
+    "u": 15,
+    "record": {
+     "route": "v3",
+     "ir": {
+      "route": "v3",
+      "reason": "planner"
+     },
+     "plan": {
+      "version": "plan-c0.8-exp-arch4",
+      "mode": "fight",
+      "ms": 14,
+      "repaired": false,
+      "failed": false,
+      "raw": [
+       "{\"commands\":[{\"seq\":1,\"type\":\"use_skill\",\"skill\":\"mage.arcane_wave\",\"target\":\"mon.barkscorpion_1\",\"quote\":\"I cast Arcane Wave at Barkscorpion A\"}]}"
+      ],
+      "llm": [
+       {
+        "purpose": "plan",
+        "ms": 14,
+        "finish": "stop",
+        "prompt": 1,
+        "completion": 1
+       }
+      ],
+      "a0": {
+       "route": "v3",
+       "kind": "attack",
+       "skill": "mage.arcane_wave",
+       "target": "mon.barkscorpion_1"
+      },
+      "dropped": [],
+      "notes": [],
+      "mapped": {
+       "kind": "attack",
+       "skill": "mage.arcane_wave",
+       "target": "mon.barkscorpion_1",
+       "target_how": "planner",
+       "move": null,
+       "move_target": null
+      }
+     },
+     "events": [
+      {
+       "t": "turn.begun",
+       "d": {
+        "turn": 7,
+        "input_hash": "77b1999f",
+        "input": "I cast Arcane Wave at Barkscorpion A"
+       }
+      },
+      {
+       "t": "encounter.updated",
+       "d": {
+        "encounter": {
+         "id": "enc.t3r",
+         "phase": "ACTIVE",
+         "round": 4,
+         "order": [
+          "mon.barkscorpion_1",
+          "mon.barkscorpion_3",
+          "mon.barkscorpion_2",
+          "pc"
+         ],
+         "turn_index": 3,
+         "current": "pc",
+         "combatants": {
+          "pc": {
+           "id": "pc",
+           "name": "Alaric",
+           "side": "pc",
+           "model": "character",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "class": "mage",
+            "stats": {
+             "STR": 5,
+             "VIT": 5,
+             "AGI": 5,
+             "INT": 6,
+             "PER": 5,
+             "WIL": 6
+            },
+            "max_hp": 80,
+            "max_mp": 72,
+            "max_sta": 100,
+            "atk": 0,
+            "matk": 10,
+            "def": 3,
+            "mdef": 4,
+            "init": 7,
+            "type": "normal",
+            "actions": {
+             "mage.basic_attack": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.flame_lance": {
+              "prof": 1,
+              "pp": 0
+             },
+             "mage.arcane_wave": {
+              "prof": 1,
+              "pp": 0
+             }
+            },
+            "weapon_family": "focus",
+            "temperament": null,
+            "sapient": true
+           },
+           "current": {
+            "hp": 22,
+            "mp": 26,
+            "sta": 100,
+            "ammo": {},
+            "band": null,
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           }
+          },
+          "mon.barkscorpion_1": {
+           "id": "mon.barkscorpion_1",
+           "name": "Barkscorpion A",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 3,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 34,
+            "atk": 12,
+            "def": 3,
+            "mdef": 0,
+            "init": 9,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 180
+           },
+           "current": {
+            "hp": 9,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": false,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion A"
+          },
+          "mon.barkscorpion_2": {
+           "id": "mon.barkscorpion_2",
+           "name": "Barkscorpion B",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion B"
+          },
+          "mon.barkscorpion_3": {
+           "id": "mon.barkscorpion_3",
+           "name": "Barkscorpion C",
+           "side": "hostile",
+           "model": "creature",
+           "fixed": {
+            "level": 1,
+            "rank": "F",
+            "type": "normal",
+            "body_plan": "Arthropod / insectoid",
+            "max_hp": 24,
+            "atk": 8,
+            "def": 2,
+            "mdef": 0,
+            "init": 8,
+            "attack": {
+             "name": "Bite/Sting",
+             "damage_type": "physical",
+             "range": "ENGAGED"
+            },
+            "temperament": "aggressive",
+            "sapient": false,
+            "defeat_xp": 60
+           },
+           "current": {
+            "hp": 0,
+            "band": "ENGAGED",
+            "cover": "none",
+            "effects": [],
+            "defeated": true,
+            "escaped": false,
+            "surrendered": false
+           },
+           "label": "Barkscorpion C"
+          }
+         },
+         "pc_rank": "F",
+         "pending_xp": 120,
+         "defeated": [
+          "mon.barkscorpion_2",
+          "mon.barkscorpion_3"
+         ],
+         "escaped": [],
+         "trigger": {
+          "actor": "mon.barkscorpion_1",
+          "target": "pc"
+         },
+         "log": [
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 0.93,
+             "final": 8,
+             "absorbed": 0,
+             "hp_before": 80,
+             "hp_after": 72,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×0.93 variance = 8.37",
+              "round once = 8"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.9,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 72,
+             "hp_after": 67,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.9 variance = 4.5",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "mon.barkscorpion_2",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "move": {
+            "bands": 1,
+            "from": "SHORT",
+            "to": "ENGAGED"
+           },
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.1,
+             "final": 6,
+             "absorbed": 0,
+             "hp_before": 67,
+             "hp_after": 61,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.1 variance = 5.5",
+              "round once = 6"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 1,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_2",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 72,
+            "after": 56
+           },
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "raw": 40.25,
+           "raw_text": "16 + INT 6×2.375 + MATK 10 = 40.25",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_2",
+             "power": 40.25,
+             "defense": 0,
+             "post_def": 40.25,
+             "variance": 1.05,
+             "final": 42,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 40.25",
+              "MDEF 0: max(40.25-0, 40.25×0.10) = 40.25",
+              "×1.05 variance = 42.2625",
+              "round once = 42"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.06,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 61,
+             "hp_after": 51,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.06 variance = 9.54",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 1.05,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 51,
+             "hp_after": 46,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×1.05 variance = 5.25",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 2,
+           "actor": "pc",
+           "kind": "ability_world",
+           "skill": "mage.flame_lance",
+           "skill_name": "Flame Lance",
+           "target_text": "the cracked floor",
+           "goal": "drop them into the hollow",
+           "cost": {
+            "resource": "mp",
+            "amount": 16,
+            "before": 56,
+            "after": 40
+           },
+           "check_die": 35
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.07,
+             "final": 10,
+             "absorbed": 0,
+             "hp_before": 46,
+             "hp_after": 36,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.07 variance = 9.63",
+              "round once = 10"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "mon.barkscorpion_3",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 8,
+           "raw_text": "natural attack Raw = ATK 8",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 8,
+             "defense": 3,
+             "post_def": 5,
+             "variance": 0.97,
+             "final": 5,
+             "absorbed": 0,
+             "hp_before": 36,
+             "hp_after": 31,
+             "steps": [
+              "Raw 8",
+              "DEF 3: max(8-3, 8×0.10) = 5",
+              "×0.97 variance = 4.85",
+              "round once = 5"
+             ]
+            }
+           ]
+          },
+          {
+           "round": 3,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_1",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 40,
+            "after": 26
+           },
+           "skill": "mage.arcane_wave",
+           "skill_name": "Arcane Wave",
+           "area_band": "ENGAGED",
+           "raw": 25.5,
+           "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_1",
+             "power": 25.5,
+             "defense": 0,
+             "post_def": 25.5,
+             "variance": 0.98,
+             "final": 25,
+             "absorbed": 0,
+             "hp_before": 34,
+             "hp_after": 9,
+             "steps": [
+              "Raw 25.5",
+              "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+              "×0.98 variance = 24.99",
+              "round once = 25"
+             ]
+            },
+            {
+             "target": "mon.barkscorpion_3",
+             "power": 25.5,
+             "defense": 0,
+             "post_def": 25.5,
+             "variance": 1.04,
+             "final": 27,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 25.5",
+              "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+              "×1.04 variance = 26.52",
+              "round once = 27"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 4,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.02,
+             "final": 9,
+             "absorbed": 0,
+             "hp_before": 31,
+             "hp_after": 22,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.02 variance = 9.18",
+              "round once = 9"
+             ]
+            }
+           ]
+          }
+         ],
+         "opening": null,
+         "started": {
+          "turn": 3,
+          "minute": 600
+         },
+         "intents": {},
+         "ambush": false,
+         "ambush_reason": "Barkscorpion A attacks openly; its trigger action waits for its Turn",
+         "round_marker": 4.03,
+         "pp": {
+          "used": {
+           "mage.flame_lance": "an attack on a foe",
+           "mage.arcane_wave": "an attack on a foe"
+          },
+          "wait": null,
+          "threatened": true,
+          "trial": {
+           "start": 100,
+           "low": 27,
+           "foes": [
+            "mon.barkscorpion_1",
+            "mon.barkscorpion_3",
+            "mon.barkscorpion_2"
+           ],
+           "taken": {
+            "physical": 58,
+            "magical": 0
+           }
+          },
+          "guarding": null,
+          "last": "mage.arcane_wave",
+          "answer": "mage.arcane_wave",
+          "marks": {
+           "mage.flame_lance": [
+            "crowd",
+            "riposte"
+           ],
+           "mage.arcane_wave": [
+            "crowd",
+            "riposte"
+           ]
+          },
+          "offense": {
+           "mage.flame_lance": true,
+           "mage.arcane_wave": true
+          },
+          "pairs": [
+           "mage.arcane_wave+mage.flame_lance"
+          ]
+         },
+         "career": {
+          "damage": {
+           "mon.barkscorpion_2": 24,
+           "mon.barkscorpion_1": 25,
+           "mon.barkscorpion_3": 24
+          },
+          "personal": {
+           "mon.barkscorpion_2": 24,
+           "mon.barkscorpion_1": 25,
+           "mon.barkscorpion_3": 24
+          }
+         }
+        }
+       },
+       "rng_to": 16
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "hp",
+        "value": 22
+       }
+      },
+      {
+       "t": "resource.changed",
+       "d": {
+        "id": "pc",
+        "resource": "mp",
+        "value": 26
+       }
+      },
+      {
+       "t": "entity.status",
+       "d": {
+        "id": "mon.barkscorpion_3",
+        "status": "dead"
+       }
+      },
+      {
+       "t": "fact.asserted",
+       "d": {
+        "fact": {
+         "id": "f.mon.barkscorpion_3.status.t7",
+         "s": "mon.barkscorpion_3",
+         "p": "status",
+         "o": "dead",
+         "since": {
+          "turn": 7,
+          "minute": 600
+         },
+         "until": null,
+         "visibility": "public",
+         "importance": 0.9,
+         "hard": true,
+         "source": {
+          "kind": "engine",
+          "encounter": "enc.t3r"
+         }
+        }
+       }
+      },
+      {
+       "t": "knowledge.gained",
+       "d": {
+        "who": "pc",
+        "about": "f.mon.barkscorpion_3.status.t7",
+        "stance": "knows",
+        "source": "witnessed",
+        "turn": 7,
+        "minute": 600
+       }
+      },
+      {
+       "t": "knowledge.gained",
+       "d": {
+        "who": "mon.barkscorpion_1",
+        "about": "f.mon.barkscorpion_3.status.t7",
+        "stance": "knows",
+        "source": "witnessed",
+        "turn": 7,
+        "minute": 600
+       }
+      },
+      {
+       "t": "outcome.recorded",
+       "d": {
+        "outcome": {
+         "kind": "combat",
+         "started": null,
+         "records": [
+          {
+           "round": 3,
+           "actor": "pc",
+           "kind": "attack",
+           "target": "mon.barkscorpion_1",
+           "opening": false,
+           "cost": {
+            "resource": "mp",
+            "amount": 14,
+            "before": 40,
+            "after": 26
+           },
+           "skill": "mage.arcane_wave",
+           "skill_name": "Arcane Wave",
+           "area_band": "ENGAGED",
+           "raw": 25.5,
+           "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+           "strikes": [
+            {
+             "target": "mon.barkscorpion_1",
+             "power": 25.5,
+             "defense": 0,
+             "post_def": 25.5,
+             "variance": 0.98,
+             "final": 25,
+             "absorbed": 0,
+             "hp_before": 34,
+             "hp_after": 9,
+             "steps": [
+              "Raw 25.5",
+              "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+              "×0.98 variance = 24.99",
+              "round once = 25"
+             ]
+            },
+            {
+             "target": "mon.barkscorpion_3",
+             "power": 25.5,
+             "defense": 0,
+             "post_def": 25.5,
+             "variance": 1.04,
+             "final": 27,
+             "absorbed": 0,
+             "hp_before": 24,
+             "hp_after": 0,
+             "steps": [
+              "Raw 25.5",
+              "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+              "×1.04 variance = 26.52",
+              "round once = 27"
+             ],
+             "defeated": true
+            }
+           ],
+           "pending_xp_added": 60
+          },
+          {
+           "round": 4,
+           "actor": "mon.barkscorpion_1",
+           "kind": "attack",
+           "target": "pc",
+           "opening": false,
+           "skill_name": "Bite/Sting",
+           "raw": 12,
+           "raw_text": "natural attack Raw = ATK 12",
+           "strikes": [
+            {
+             "target": "pc",
+             "power": 12,
+             "defense": 3,
+             "post_def": 9,
+             "variance": 1.02,
+             "final": 9,
+             "absorbed": 0,
+             "hp_before": 31,
+             "hp_after": 22,
+             "steps": [
+              "Raw 12",
+              "DEF 3: max(12-3, 12×0.10) = 9",
+              "×1.02 variance = 9.18",
+              "round once = 9"
+             ]
+            }
+           ]
+          }
+         ],
+         "illegal": null,
+         "next": "Alaric's Turn (Round 4)",
+         "board": {
+          "round": 4,
+          "order": [
+           {
+            "id": "mon.barkscorpion_1",
+            "init": 9
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "init": 8
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "init": 8
+           },
+           {
+            "id": "pc",
+            "init": 7
+           }
+          ],
+          "hp": [
+           {
+            "id": "mon.barkscorpion_1",
+            "hp": 9,
+            "max": 34,
+            "state": null,
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_3",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "mon.barkscorpion_2",
+            "hp": 0,
+            "max": 24,
+            "state": "defeated",
+            "band": "ENGAGED",
+            "cover": "none"
+           },
+           {
+            "id": "pc",
+            "hp": 22,
+            "max": 80,
+            "state": null
+           }
+          ],
+          "labels": {
+           "mon.barkscorpion_1": "Barkscorpion A",
+           "mon.barkscorpion_2": "Barkscorpion B",
+           "mon.barkscorpion_3": "Barkscorpion C"
+          },
+          "pc": {
+           "mp": 26,
+           "max_mp": 72,
+           "sta": 100,
+           "max_sta": 100,
+           "arrows": 0
+          }
+         },
+         "c": true
+        },
+        "situations": []
+       }
+      }
+     ]
+    },
+    "pcSteps": [
+     {
+      "round": 3,
+      "actor": "pc",
+      "kind": "attack",
+      "target": "mon.barkscorpion_1",
+      "opening": false,
+      "cost": {
+       "resource": "mp",
+       "amount": 14,
+       "before": 40,
+       "after": 26
+      },
+      "skill": "mage.arcane_wave",
+      "skill_name": "Arcane Wave",
+      "area_band": "ENGAGED",
+      "raw": 25.5,
+      "raw_text": "8 + INT 6×1.25 + MATK 10 = 25.5",
+      "strikes": [
+       {
+        "target": "mon.barkscorpion_1",
+        "power": 25.5,
+        "defense": 0,
+        "post_def": 25.5,
+        "variance": 0.98,
+        "final": 25,
+        "absorbed": 0,
+        "hp_before": 34,
+        "hp_after": 9,
+        "steps": [
+         "Raw 25.5",
+         "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+         "×0.98 variance = 24.99",
+         "round once = 25"
+        ]
+       },
+       {
+        "target": "mon.barkscorpion_3",
+        "power": 25.5,
+        "defense": 0,
+        "post_def": 25.5,
+        "variance": 1.04,
+        "final": 27,
+        "absorbed": 0,
+        "hp_before": 24,
+        "hp_after": 0,
+        "steps": [
+         "Raw 25.5",
+         "MDEF 0: max(25.5-0, 25.5×0.10) = 25.5",
+         "×1.04 variance = 26.52",
+         "round once = 27"
+        ],
+        "defeated": true
+       }
+      ],
+      "pending_xp_added": 60
+     }
+    ],
+    "planNotes": [],
+    "outcomeKind": "combat",
+    "next": {
+     "system": false,
+     "mes": "The wave strikes the barkscorpions in the chosen Range Band.",
+     "display": "<div class=\"avereth-system-panel avereth-system-combat\"><div class=\"avereth-system-line avereth-system-heading\">— Round 3 —</div><div class=\"avereth-system-line\">Alaric: Arcane Wave → Barkscorpion A · MP 40 - 14 = 26</div><div class=\"avereth-system-line\">  Barkscorpion A: 25 damage → Barkscorpion A HP 34 - 25 = 9</div><div class=\"avereth-system-line\">  Barkscorpion C: 27 damage → Barkscorpion C HP 24 - 27 → 0 DEFEATED</div><div class=\"avereth-system-line avereth-system-heading\">— Round 4 —</div><div class=\"avereth-system-line\">Barkscorpion A: Bite/Sting → Alaric</div><div class=\"avereth-system-line\">  9 damage → Alaric HP 31 - 9 = 22</div><div class=\"avereth-system-line avereth-system-info\">Alaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage</div></div>\n\nThe wave strikes the barkscorpions in the chosen Range Band.\n\n<details class=\"avereth-hud avereth-combat-hud\" open><summary>⚔ COMBAT · Round 4 · Alaric's turn</summary><div class=\"avereth-combat-body\">\n<div class=\"avereth-combat-resources\"><strong>Alaric</strong> · HP 22/80 · MP 26/72 · STA 100/100</div>\n<div class=\"avereth-combat-table\"><div class=\"avereth-combat-row avereth-combat-head\"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div><div class=\"avereth-combat-row\"><span class=\"avereth-combat-name\"><button type=\"button\" data-avereth-select-target=\"mon.barkscorpion_1\">Barkscorpion A</button></span><span class=\"avereth-combat-hp\">9/34</span><span class=\"avereth-combat-range\"><span class=\"avereth-range avereth-range-engaged\">ENGAGED</span></span><span class=\"avereth-combat-cover\">—<small class=\"avereth-awareness\">aware</small></span></div></div>\n<div class=\"avereth-combat-meta\"><strong>Turn order</strong> · Barkscorpion A <span class=\"avereth-turn-arrow\">›</span> <strong>Alaric</strong></div>\n\n<div class=\"avereth-combat-meta\"><strong>Attack</strong> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.basic_attack\" data-avereth-skill-reach=\"2\">Basic Attack</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span></span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.flame_lance\" data-avereth-skill-reach=\"3\">Flame Lance</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-long\">LONG</span></span> <span class=\"avereth-skill-cost\">(16 MP)</span></span> · <span class=\"avereth-skill\"><button type=\"button\" data-avereth-select-skill=\"mage.arcane_wave\" data-avereth-skill-reach=\"2\">Arcane Wave</button> <span class=\"avereth-skill-range\"><span class=\"avereth-range avereth-range-medium\">MEDIUM</span> AoE</span> <span class=\"avereth-skill-cost\">(14 MP)</span></span></div>\n</div></details>",
+     "swipes": 1,
+     "shown": "— Round 3 —\nAlaric: Arcane Wave → Barkscorpion A · MP 40 - 14 = 26\nBarkscorpion A: 25 damage → Barkscorpion A HP 34 - 25 = 9\nBarkscorpion C: 27 damage → Barkscorpion C HP 24 - 27 → 0 DEFEATED\n— Round 4 —\nBarkscorpion A: Bite/Sting → Alaric\n9 damage → Alaric HP 31 - 9 = 22\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\nThe wave strikes the barkscorpions in the chosen Range Band.\n\n⚔ COMBAT · Round 4 · Alaric's turn\n\nAlaric · HP 22/80 · MP 26/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n9/34\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)"
+    },
+    "mp": null
+   },
+   "state": {
+    "areaLevels": null,
+    "mp": 26,
+    "encounter": true,
+    "foes": [
+     {
+      "id": "mon.barkscorpion_1",
+      "hp": 9
+     },
+     {
+      "id": "mon.barkscorpion_2",
+      "hp": 0
+     },
+     {
+      "id": "mon.barkscorpion_3",
+      "hp": 0
+     }
+    ]
+   },
+   "plans": 14,
+   "screen": "[YOU]\nI Flame Lance the cracked floor to drop them into the hollow\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\n— Round 2 —\nAlaric: Flame Lance on the cracked floor · MP 56 - 16 = 40 — check die d100 35\n— Round 3 —\nBarkscorpion A: Bite/Sting → Alaric\n10 damage → Alaric HP 46 - 10 = 36\nBarkscorpion C: Bite/Sting → Alaric\n5 damage → Alaric HP 36 - 5 = 31\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nAlaric drives the lance into the floor. The cracks glow red and widen with a dry snap.\n\n[YOU]\nI look for a way out\n\n[ENGINE RESULT]\nVISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\nNOT TAKEN — searching is not possible during a fight (not resolved by the engine yet): \"I look for a way out\"\n\n[NARRATOR (Avereth V4)]\nAlaric keeps his eyes on the pincers in front of him.\n\n[YOU]\nI cast Arcane Wave at Barkscorpion A\n\n[ENGINE RESULT]\n— Round 3 —\nAlaric: Arcane Wave → Barkscorpion A · MP 40 - 14 = 26\nBarkscorpion A: 25 damage → Barkscorpion A HP 34 - 25 = 9\nBarkscorpion C: 27 damage → Barkscorpion C HP 24 - 27 → 0 DEFEATED\n— Round 4 —\nBarkscorpion A: Bite/Sting → Alaric\n9 damage → Alaric HP 31 - 9 = 22\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage\n\n[NARRATOR (Avereth V4)]\nThe wave strikes the barkscorpions in the chosen Range Band.\n\n[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]\n⚔ COMBAT · Round 4 · Alaric's turn\n\nAlaric · HP 22/80 · MP 26/72 · STA 100/100\nTarget\nHP\nRange\nCover / awareness\nBarkscorpion A\n9/34\nENGAGED\n—\naware\nTurn order · Barkscorpion A › Alaric\nAttack · Basic Attack MEDIUM · Flame Lance LONG (16 MP) · Arcane Wave MEDIUM AoE (14 MP)\n\nAusweichen (−25 % Distanzschaden bis zum nächsten Zug)\nFlucht (ganzer Zug)\nNäher gehen\nZurückweichen\nSprint heran (ganzer Zug, zwei Bänder)\nSprint weg (ganzer Zug, zwei Bänder)",
+   "visible": {
+    "mesid": 16,
+    "user": false,
+    "system": false,
+    "name": "Avereth V4",
+    "text": "The wave strikes the barkscorpions in the chosen Range Band.",
+    "engine": "— Round 3 —\nAlaric: Arcane Wave → Barkscorpion A · MP 40 - 14 = 26\nBarkscorpion A: 25 damage → Barkscorpion A HP 34 - 25 = 9\nBarkscorpion C: 27 damage → Barkscorpion C HP 24 - 27 → 0 DEFEATED\n— Round 4 —\nBarkscorpion A: Bite/Sting → Alaric\n9 damage → Alaric HP 31 - 9 = 22\nAlaric's attacks vs Barkscorpion A: Basic Attack 19–24 · Flame Lance 36–44 damage"
+   }
+  }
+ },
+ "status": "Avereth Engine 4.3.0-c.6.6.287 | runtime v4 (LLM: custom endpoint) | turn 7 | mode combat | events 76 | integrity: OK | last block ~1186 tokens | history: 3 older message(s) left out, 0 tracker block(s) removed | lore: World Info (Avereth World Lore v0.15) | narrator contract: current | last turn: engine 0.0 s (1 folds, 1 ms) · planner 0.0 s · narrator 0.1 s · extractor 0.3 s",
+ "calls": [
+  {
+   "purpose": "board",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.6,
+   "max_tokens": 3000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "ADY: nothing\nWRITE: 4 new listings, the variable contract and the fallback hunt."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 8,
+   "lastUser": "Reise: Adventurers' Guild hall, Alderwatch"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "counter.\n\nPLAYER MESSAGE:\nI'm Alaric. Register me, please; here are the 20 gold."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 10,
+   "lastUser": "I'm Alaric. Register me, please; here are the 20 gold."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": " and slides a Guild plate across the counter.\n\nPLAYER MESSAGE:\nI read the board."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 12,
+   "lastUser": "I read the board."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 302,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": " to the board.\n\nPLAYER MESSAGE:\nI take the contract \"Clear Old Crown Catacombs\"."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 14,
+   "lastUser": "I take the contract \"Clear Old Crown Catacombs\"."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 2,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "Annehmen: Is the boundary stone still standing?"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "to it.\n\nPLAYER MESSAGE:\nI ask Hild whether she would walk the Catacombs with me."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I ask Hild whether she would walk the Catacombs with me."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 303,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 2,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "tacombs with you,\" Hild says.\n\nPLAYER MESSAGE:\nSplit fifty-fifty and we team up."
+  },
+  {
+   "purpose": "party_decision",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.3,
+   "max_tokens": 200,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "tone still standing?\",\"gold\":20}],\"history\":\"met D1 at Adventurers' Guild hall\"}"
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "Hild says.\n\nPLAYER MESSAGE:\nHild and I set off west for the Old Crown Catacombs."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "Hild and I set off west for the Old Crown Catacombs."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "Reise: Eintreten: Old Crown Catacombs"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "hm am Zug möglich: Restless Skeleton A, Restless Skeleton B, Restless Skeleton C"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 302,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "Sprint weg (ganzer Zug, zwei Bänder)"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "Flame Lance → Restless Skeleton B · 16 MP"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 302,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "ht goes on in the gallery.\n\nPLAYER MESSAGE:\nI thank Hild for holding the niches."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I thank Hild for holding the niches."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I thank Hild for holding the niches."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 300,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I thank Hild for holding the niches."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 300,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "t goes on in the gallery.\n\nPLAYER MESSAGE:\nI thank Hild for holding the gallery."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I thank Hild for holding the gallery."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "Class (Warrior, Mage, Rogue).\n\nPLAYER MESSAGE:\nI climb down into the old burrow."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 8,
+   "lastUser": "I climb down into the old burrow."
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 1,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 3,
+   "lastUser": "rk and rush at him, pincers raised.\n\nPLAYER MESSAGE:\nI Fire Lance Barkscorpion B"
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 10,
+   "lastUser": "I Fire Lance Barkscorpion B"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 3,
+   "lastUser": "k plates blacken and split.\n\nPLAYER MESSAGE:\nI flame lnace the one that stung me"
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 3,
+   "lastUser": "t.\n\nPLAYER MESSAGE:\nI Flame Lance the cracked floor to drop them into the hollow"
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 12,
+   "lastUser": "I Flame Lance the cracked floor to drop them into the hollow"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 12,
+   "lastUser": "I Flame Lance the cracked floor to drop them into the hollow"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 3,
+   "lastUser": "cracks glow red and widen with a dry snap.\n\nPLAYER MESSAGE:\nI look for a way out"
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 14,
+   "lastUser": "I look for a way out"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  },
+  {
+   "purpose": "plan",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 2000,
+   "auth": "Bearer <dummy>",
+   "n": 3,
+   "lastUser": "e pincers in front of him.\n\nPLAYER MESSAGE:\nI cast Arcane Wave at Barkscorpion A"
+  },
+  {
+   "purpose": "narrator",
+   "mockMs": 0,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.9,
+   "max_tokens": 1200,
+   "auth": "Bearer <dummy>",
+   "n": 13,
+   "lastUser": "I cast Arcane Wave at Barkscorpion A"
+  },
+  {
+   "purpose": "extract",
+   "mockMs": 301,
+   "finished": true,
+   "stream": false,
+   "temperature": 0.1,
+   "max_tokens": 4000,
+   "auth": "Bearer <dummy>",
+   "n": 2,
+   "lastUser": "his reply, a quest.ready line is required; a fact or memory alone is not enough."
+  }
+ ],
+ "keyInBrowser": [],
+ "pageErrors": [],
+ "injectedSaveErrors": []
+}

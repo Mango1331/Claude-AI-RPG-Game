@@ -1,0 +1,9 @@
+# Phase 1, candidate N0 with lab runner 90c59755 (product unchanged); technical reruns -T1 of runs aborted by lab/transport causes
+nt_f_trade 31010 Alderwatch P1-F-31010 0.09
+nt_f_trade 31013 Ashbridge P1-F-31013 0.09
+nt_g_object 31012 Glassmere P1-G-31012 0.11
+nt_g_object 31015 Ashbridge P1-G-31015 0.11
+nt_h_encounter 31014 Alderwatch P1-H-31014 0.09
+nt_h_encounter 31017 Glassmere P1-H-31017 0.09
+nt_d_hunt 31007 Glassmere P1-D-31007-T1 0.11
+nt_c_travel 31006 Ashbridge P1-C-31006-T1 0.09

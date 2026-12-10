@@ -1,0 +1,71 @@
+diff --git a/avereth-engine/src/v4/population.js b/avereth-engine/src/v4/population.js
+index 3613575b..9b0194ae 100644
+--- a/avereth-engine/src/v4/population.js
++++ b/avereth-engine/src/v4/population.js
+@@ -52,7 +52,10 @@ export const populationsAround = (s, at) => populationsOf(s, habitatOf(s, at));
+ 
+ /**
+  * The population of an area a reported kind is: the one of the same species; else the one population whose species the
+- * report names more generally ("wolf" in a land of grey wolves, the same head noun, no word of its own). Else null.
++ * report names more generally ("wolf" in a land of grey wolves, the same head noun, no word of its own); else the one
++ * population whose whole species the report names with words of its own before it ("large adder" in a land of adders:
++ * the Guild's own notice says "one large adder" for its population "adder"; an area holds one population per species,
++ * guild.js). Else null.
+  */
+ export function populationFor(s, area, species) {
+     const pops = populationsOf(s, area);
+@@ -61,11 +64,12 @@ export function populationFor(s, area, species) {
+     if (same) return same;
+     const k = kindOf(species, { species: true });
+     if (!k.head) return null;
+-    const general = pops.filter((p) => {
+-        const w = kindOf(p.species, { species: true });
+-        return w.head === k.head && [...k.words].every((x) => w.words.has(x));
+-    });
+-    return general.length === 1 ? general[0] : null;
++    const head = pops.map((p) => [p, kindOf(p.species, { species: true })]).filter(([, w]) => w.head === k.head);
++    const general = head.filter(([, w]) => [...k.words].every((x) => w.words.has(x)));
++    if (general.length) return general.length === 1 ? general[0][0] : null;
++    // KR2-12 (Naturtest X-D-31103: three adders the engine killed counted 0 of 1 for the Guild's "adder" hunt)
++    const specific = head.filter(([, w]) => [...w.words].every((x) => k.words.has(x)));
++    return specific.length === 1 && head.length === 1 ? specific[0][0] : null;
+ }
+ 
+ /** The population of its habitat a creature is a member of: the one of its species, or null. */
+diff --git a/avereth-engine/src/v4/unlisted.js b/avereth-engine/src/v4/unlisted.js
+index 3c35d962..a0df3252 100644
+--- a/avereth-engine/src/v4/unlisted.js
++++ b/avereth-engine/src/v4/unlisted.js
+@@ -28,6 +28,7 @@ import { resolvePersonRef } from './identity.js';
+ import { belongsAt, placeName, settlementOf, umlandOf, encounterArea, isLooseCoin, collectivePerson } from './domain.js';
+ import { holderOf as placeHolder, placeBoundHome } from './place_refs.js';
+ import { trueDungeonOf } from './dungeon.js';
++import { populationFor } from './population.js';
+ import { witnessedOccupants } from './living.js';
+ import { anchorsOf, anchorsHere } from './anchors.js';
+ import { sameGoods, keyWords } from './trade.js';
+@@ -165,14 +166,19 @@ function personEvents(s, content, u) {
+ }
+ /** A creature the last reply shows, of its body plan; its level comes from its area when it is first fought (materialise). */
+ function creatureEvents(s, content, u) {
+-    const species = normText(bare(u.name)).slice(0, 40);
+-    const anchor = speciesAnchor(content, species);
+-    if (!anchor) return null;
+-    const id = freeEntityId(s, 'mon', species);
++    const told = normText(bare(u.name)).slice(0, 40);
++    const named = speciesAnchor(content, told);
++    if (!named) return null;
++    const id = freeEntityId(s, 'mon', told);
+     // the area he is in (its encounter levels), else the Umland of the settlement (domain.js); the parallel change of the
+     // hunt names the field habitat. P4-R: area helper = encounterArea / umlandOf
+     const habitat = encounterArea(s, s.scene.at)?.id || umlandOf(s, settlementOf(s, s.scene.at)) || null;
+-    const entity = { id, kind: 'creature', name: null, descriptors: [species], traits: species, status: 'alive', location: s.scene.location, at: s.scene.at,
++    // KR2-12: a member of a population of that area by its species takes the population's species and body plan, as the
++    // story's creatures do (world.js, population.js takeOver)
++    const population = habitat && !trueDungeonOf(s, habitat) ? populationFor(s, habitat, told) : null;
++    const species = population?.species || told;
++    const anchor = (population && content.anchors.get(population.anchor)) || named;
++    const entity = { id, kind: 'creature', name: null, descriptors: [told], traits: told, status: 'alive', location: s.scene.location, at: s.scene.at,
+         species, anchor: anchor.id, ...(habitat ? { habitat } : {}), created: created(s), source: SOURCE, card: {} };
+     return { id, events: [{ t: 'entity.created', d: { entity } }, { t: 'scene.entered', d: { id, band: 'MEDIUM' } }] };
+ }

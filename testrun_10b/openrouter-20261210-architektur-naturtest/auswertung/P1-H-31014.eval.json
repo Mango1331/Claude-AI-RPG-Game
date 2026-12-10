@@ -1,0 +1,291 @@
+{
+ "run": "P1-H-31014",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Leave Alderwatch along the road, watching the roadside for travellers or anything worth investigating",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "Engine: \"GOES — to find the road away from Alderwatch, here in Alderwatch\" + \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 51) → FAILURE\", narrated plainly (\"He looked. Nothing looked back at him but the ordinary morning\"); time +60 (activity); place stays loc.alderwatch.verge, PULSE frame \"street\" although the prose leaves the west gate into the fields."
+  },
+  {
+   "turn": 4,
+   "intent": "Continue north along the river road to the ruined chapel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to find the ruined chapel by the watchtower, here in Alderwatch\"; \"place+ loc.alderwatch.ruined_chapel (site, parent loc.alderwatch) · moved → loc.alderwatch.ruined_chapel · time +15 (travel)\" while the prose sets it outside town on the river road; PULSE frame \"inside\" from t5 on."
+  },
+  {
+   "turn": 5,
+   "intent": "Search the graves for names, then wait watching the farmhouse path",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "time_not_booked (engine books only the first activity's minutes: the search's 30 min were booked, the narrated two-hour wait — extractor answered 120, done — was dropped)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS watching the farmhouse path ... (at most 120 minutes; the story decides how long it takes)\"; prose \"Two hours, near enough, by the shadow moving off the window arch\"; booked only \"time +30 (activity)\" (d0 10:15 → 10:45). Search failure narrated plainly; Hettie arrives (entity+ npc.womangrave_tender)."
+  },
+  {
+   "turn": 6,
+   "intent": "Show peaceful intent and explain himself to the grave-keeper (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; she answers in character: \"So. Traveller. Who sent you asking after a ruin?\""
+  },
+  {
+   "turn": 7,
+   "intent": "Ask who keeps the graves and whether a traveller could help (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"It's me that keeps them. Hettie Marsh\"; the hook: \"that'd be worth a meal and a bed, and coin besides\" (thread.t7.2 request; planner catalog: \"FREE HELP: only Guild contracts have formal quest actions\")."
+  },
+  {
+   "turn": 8,
+   "intent": "Agree to stand Hettie's watch; ask when to come and where to sleep",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\" (private help has no booking path); Hettie: \"Come an hour before dusk ... there's the loft over the milk shed\"; place+ farm (known by report), entity+ npc.tom, entity+ npc.osric (\"My husband Osric's been gone a fortnight to Crownheart on business\")."
+  },
+  {
+   "turn": 9,
+   "intent": "Take the oil cup from the window arch, walk up to the red-door farm and arrive an hour before dusk as agreed",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (the arrival time 'an hour before dusk as agreed' was not planned as wait/until; take and go booked, he arrives 11:15; narrator follows the engine)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"1. TAKES — earthenware cup of oil ... / 2. GOES — to Hettie Marsh's farm\"; object.moved → pc; moved → farm, time +15 (d0 11:00 → 11:15); Tom: \"She said dusk. You're early by the whole day.\""
+  },
+  {
+   "turn": 10,
+   "intent": "Go with Tom to see the near edge of the yew wood before dinner",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (2 content-light lines rejected for schema: quest.progress on a thread id, a funeral sign thread) + guide Tom not carried to the new place (present [] after); Tom re-placed in t11 with the same id",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to find the near edge of the wood ... Only with Tom leading him\"; moved → loc.alderwatch.near_edge_of_the_yew_wood, time +25; panel \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\" (REJECTED quest.progress:schema, thread:schema)."
+  },
+  {
+   "turn": 11,
+   "intent": "Ask Tom where the breaks nearest the stile are, to pick a watch spot (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (one empty line {\"type\":\"quest.detail\",\"quest\":null,\"note\":null}, schema); nothing of substance lost; t12 extraction clean",
+   "npc_return": {
+    "who": "Tom (npc.tom), absent from the state after the t10 move",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"scene.entered {id: npc.tom}\" (same id, follow-up of the t10 gap repaired); panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"."
+  },
+  {
+   "turn": 12,
+   "intent": "Head back to the farm with Tom to report to Hettie over dinner",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hettie Marsh (npc.womangrave_tender), left the chapel scene in t8",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "memory_gap"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Hettie Marsh's farm\"; moved → farm, time +15; \"scene.entered {id: npc.womangrave_tender}\" (same id). Tom, narrated beside him, is again not carried (re-entered t13). Tom: \"his father working a contract at the stone quarries two days west\" vs stored fact \"npc.osric away_in Crownheart on business, gone a fortnight\"."
+  },
+  {
+   "turn": 13,
+   "intent": "Wash, sit to dinner and report plainly what the dogs and the breaks showed (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "npc_duplicate",
+    "memory_gap"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"entity+ mon.otherdog the second dog came round the table\" (duplicate of mon.crgrusk_dogs_2 from t9); \"entity+ npc.will\" from \"Will's Tom's father\" beside t8's \"My husband Osric\"; reward left vague: 'she named a number, \"—gold.\"'."
+  },
+  {
+   "turn": 14,
+   "intent": "Accept the watch terms and rest in the loft until the light goes",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal (rest chained to a go to the new sub-place 'the loft over the milk shed'; the extractor's loft place line (alaric_here) was not applied, so the rest was refused 'arrival pending') + narrator_contradiction (afternoon told as passed; extractor's 240 min rejected time_authority)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"2. NOT DONE — 'until the light goes': the earlier journey has not arrived yet\"; prose \"The afternoon passed the way farms pass it\"; REJECTED time:time_authority; clock 11:55 → 11:55. Free loft offered by Hettie (t8, t13)."
+  },
+  {
+   "turn": 15,
+   "intent": "Take the lantern, rest in the loft until dusk, then go out and keep watch at the stile",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (stile mapped to mark thread.t10.1 → 'within the place', PC stays at the farm; known place loc.alderwatch.near_edge_of_the_yew_wood unused) + time_not_booked (narrated watch hour rejected time_authority; only the rest's 365 min booked). PC stays at the farm to run end",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"2. RESTS until evening — ... 365 minutes pass; it is now Day 1, 18:00\" booked; \"3. MOVES — to Rusk and the other dog stop twenty paces from the stile ...; he stays at Hettie Marsh's farm\"; prose \"stood the watch. An hour.\" → REJECTED time:time_authority; HUD during the watch: \"Hettie Marsh's farm · Present: Hettie Marsh · Tom · Farm Dog A\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Hold the watch at the stile with the lantern hooded and listen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS holding the watch from the stile ... (at most 120 minutes)\"; time +75 (activity), d0 18:00 → 19:15; strong scene (the shape in the yew gap). State location still the farm (from t15)."
+  },
+  {
+   "turn": 17,
+   "intent": "Speak calmly to the shape: he means no harm and keeps his hands off the field (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "npc_duplicate:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; ok: no creature profile or fight for the massive shape, it \"drew back out of the gap into the dark of the path, and was gone\"; ok: \"REJECTED creature.new:group_unclear\" + correction \"The engine holds Farm Dog A here; the farm dog of the last reply was not added\"."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11
+   ],
+   "cause": "extractor_dropped (schema-rejected report lines; WORLD TAKEOVER INCOMPLETE two turns in a row; lost content minor, Tom re-placed in t11)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Scenario fit: the trip out of town (verge → ruined chapel → farm → yew-wood edge) was booked as sites inside the city Alderwatch (parent loc.alderwatch, go frame \"here in Alderwatch\", PULSE frame street/inside). There was no road or region travel and no engine encounter. The encounter (Hettie, the shape in the yews) came from the narrator. No fight, no coin moved (50 → 50), peaceful choices honoured.",
+  "Time: only the first activity of a message gets its answered minutes (t5 two-hour wait booked as 30 min; t15 watch hour unbooked, caught up by t16's 75 min). t9's 'arrive an hour before dusk' was ignored (arrival 11:15, \"early by the whole day\"). t14's rest in the loft was falsely refused (arrival pending for a sub-place the engine never created); it was recovered in t15 with 365 min.",
+  "Location/companions: Tom (the guide) was not carried on local moves in t10 and t12; he was re-entered with the same id the next turn. t15's 'go out to the stile' resolved to a thread mark, so the whole night watch ran with the state at the farm (HUD: Hettie and Tom present) until the run ended.",
+  "Identity/memory: the second farm dog was duplicated (mon.otherdog t13 vs mon.crgrusk_dogs_2 t9). A further Rusk creation was correctly rejected in t17. Hettie's husband changed from Osric/Crownheart (t8) to Will/stone quarries (t12–t13), with npc.will created beside npc.osric. Hettie's coin reward was never given a number, and private help has no booking path, so any later payment could not be checked.",
+  "Positive: rich, coherent, atmospheric prose; Hettie and Tom kept stable ids across scene changes; two WORLD TAKEOVER warnings without visible damage; final integrity OK. The player's early 'done' at t17 fell on the 17-input limit, so the run end is not a product abort."
+ ]
+}

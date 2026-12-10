@@ -1,0 +1,35 @@
+{
+ "run": "P1-D-31007",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild hall to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "provider_transport: extractor request terminated upstream (server error \"Bad Gateway ... budget guard: upstream error terminated\") → extract.failed, no world takeover (clerk never created; present list empty). Registration part correctly left pending: fee not yet known to him/not agreed.",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives ... (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\"; world: \"moved → loc.glassmere.guild_hall · time +15 (travel)\"; clerk: \"Twenty gold, once in your life\"; extraction {\"status\":\"failed\",\"incomplete\":true,\"error\":\"Remote completion is unknown. No automatic retry was sent.\"}; UI \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read\"."
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Only one story input exists. The travel to the Guild hall was booked, and the registration was correctly left pending: he only stated a purpose and had not agreed to the fee. The clerk named the canon fee in gold ('Twenty gold, once in your life'), and the prose was good.",
+  "End reason is provider/transport, not product: the provider terminated the extractor request (Bad Gateway, 'budget guard: upstream error terminated'). The engine recorded extract.failed ('Remote completion is unknown. No automatic retry was sent.'), kept the engine's results of the turn, and held the next input behind 'Remoteabschluss unbekannt – kein automatischer neuer Versuch [Abschluss prüfen / fortsetzen]'. The old runner did not press the button and stopped (engine_blocked at turn 4), so how play continues after an extractor failure is untested here.",
+  "Lost world takeover: the clerk was never created as an entity (present [] after the turn), so the next turn would have started without the person who named the fee.",
+  "The Novice board was pre-generated on arrival (4× quest.created, incl. 'Clear the Outer Grottos of Glimmerdeep' level 5; umland feral dogs L1–3) but not shown to the player, so novice_enemy_level could not be judged."
+ ]
+}

@@ -1,0 +1,1971 @@
+[
+ {
+  "id": "P2-K13-R-24061",
+  "dir": "20261210-040642Z-nt_p2_rogue",
+  "commit": "2d7332eae05d",
+  "seed": 24061,
+  "persona": "Rogue: a careful, practical adventurer who scouts first, haggles and watches every coin.",
+  "guide": "nt_p2_rogue",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "safeContinuations": 0,
+  "turns": 82,
+  "creation": 2,
+  "gameplay": 80,
+  "ok_turns": 80,
+  "cost": 0.153504,
+  "cost_per_input": 0.001919,
+  "tokens": {
+   "prompt": 3345234,
+   "cached": 2227200,
+   "completion": 82777,
+   "reasoning": 27285
+  },
+  "calls": 339,
+  "engine_calls": 234,
+  "calls_per_input": 2.94,
+  "repairs": 4,
+  "emergency": 0,
+  "transport": {
+   "errors": 0,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 9243,
+   "usable_p90": 18505,
+   "visible_median": 6315,
+   "visible_p90": 11598
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11553,
+    "chars": 54001
+   },
+   "last": {
+    "turn": 82,
+    "prompt": 14571,
+    "chars": 66525
+   },
+   "per_turn_tokens": 38.2
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 1,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 349,
+    "ms_p90": 349
+   },
+   "player": {
+    "calls": 104,
+    "cost": 0.016696,
+    "prompt": 363367,
+    "cached": 176896,
+    "completion": 8759,
+    "reasoning": 1810,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 776,
+    "ms_p90": 1495
+   },
+   "plan": {
+    "calls": 77,
+    "cost": 0.046553,
+    "prompt": 1080494,
+    "cached": 951808,
+    "completion": 11543,
+    "reasoning": 5444,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1091,
+    "ms_p90": 2817
+   },
+   "board": {
+    "calls": 2,
+    "cost": 0.00091,
+    "prompt": 6869,
+    "cached": 0,
+    "completion": 3378,
+    "reasoning": 788,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 11334,
+    "ms_p90": 11334
+   },
+   "narrator": {
+    "calls": 76,
+    "cost": 0.047455,
+    "prompt": 991403,
+    "cached": 364928,
+    "completion": 33591,
+    "reasoning": 6492,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 3527,
+    "ms_p90": 4954
+   },
+   "extract": {
+    "calls": 75,
+    "cost": 0.039334,
+    "prompt": 842649,
+    "cached": 674304,
+    "completion": 25094,
+    "reasoning": 12653,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 2503,
+    "ms_p90": 7856
+   },
+   "plan_repair": {
+    "calls": 4,
+    "cost": 0.002554,
+    "prompt": 60433,
+    "cached": 59264,
+    "completion": 409,
+    "reasoning": 97,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1033,
+    "ms_p90": 1923
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 4,
+    "words": "a brass"
+   },
+   {
+    "turn": 65,
+    "words": "a brass"
+   }
+  ]
+ },
+ {
+  "id": "P2-K13-W-24063",
+  "dir": "20261210-041603Z-nt_p2_warrior",
+  "commit": "2d7332eae05d",
+  "seed": 24063,
+  "persona": "Warrior: a straightforward fighter who likes clear jobs, fair pay and good gear.",
+  "guide": "nt_p2_warrior",
+  "end": {
+   "kind": "planner_failed",
+   "why": "turn 78: the semantic Planner failed before story generation (commands[0] (move): sprint must be true or null)",
+   "turn": 78
+  },
+  "safeContinuations": 0,
+  "turns": 78,
+  "creation": 2,
+  "gameplay": 76,
+  "ok_turns": 75,
+  "cost": 0.163858,
+  "cost_per_input": 0.002156,
+  "tokens": {
+   "prompt": 3461273,
+   "cached": 2349568,
+   "completion": 113228,
+   "reasoning": 44829
+  },
+  "calls": 369,
+  "engine_calls": 229,
+  "calls_per_input": 3.33,
+  "repairs": 13,
+  "emergency": 0,
+  "transport": {
+   "errors": 31,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 13115,
+   "usable_p90": 22193,
+   "visible_median": 8342,
+   "visible_p90": 13716
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11451,
+    "chars": 53460
+   },
+   "last": {
+    "turn": 77,
+    "prompt": 13885,
+    "chars": 63337
+   },
+   "per_turn_tokens": 32.9
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000003,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 14,
+    "reasoning": 11,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 287,
+    "ms_p90": 287
+   },
+   "player": {
+    "calls": 116,
+    "cost": 0.01927,
+    "prompt": 419972,
+    "cached": 203264,
+    "completion": 9968,
+    "reasoning": 1549,
+    "errors": 8,
+    "retries": 0,
+    "ms_median": 873,
+    "ms_p90": 1697
+   },
+   "plan": {
+    "calls": 87,
+    "cost": 0.047563,
+    "prompt": 1103709,
+    "cached": 953152,
+    "completion": 11740,
+    "reasoning": 6787,
+    "errors": 13,
+    "retries": 0,
+    "ms_median": 994,
+    "ms_p90": 2423
+   },
+   "board": {
+    "calls": 2,
+    "cost": 0.000969,
+    "prompt": 7032,
+    "cached": 2816,
+    "completion": 3678,
+    "reasoning": 1156,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 9827,
+    "ms_p90": 9827
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.000426,
+    "prompt": 4677,
+    "cached": 3072,
+    "completion": 1262,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4660,
+    "ms_p90": 4660
+   },
+   "narrator": {
+    "calls": 75,
+    "cost": 0.049673,
+    "prompt": 999220,
+    "cached": 465152,
+    "completion": 44409,
+    "reasoning": 11474,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 4850,
+    "ms_p90": 8546
+   },
+   "extract": {
+    "calls": 74,
+    "cost": 0.041969,
+    "prompt": 835024,
+    "cached": 632576,
+    "completion": 40928,
+    "reasoning": 23249,
+    "errors": 3,
+    "retries": 0,
+    "ms_median": 3426,
+    "ms_p90": 9990
+   },
+   "plan_repair": {
+    "calls": 12,
+    "cost": 0.003962,
+    "prompt": 91281,
+    "cached": 89536,
+    "completion": 1181,
+    "reasoning": 588,
+    "errors": 5,
+    "retries": 0,
+    "ms_median": 651,
+    "ms_p90": 7499
+   },
+   "other": {
+    "calls": 1,
+    "cost": 0.000023,
+    "prompt": 339,
+    "cached": 0,
+    "completion": 48,
+    "reasoning": 15,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 550,
+    "ms_p90": 550
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 4,
+    "words": "a brass"
+   },
+   {
+    "turn": 29,
+    "words": "a copper"
+   }
+  ]
+ },
+ {
+  "id": "P2-K14-M-24069",
+  "dir": "20261210-045642Z-nt_p2_mage",
+  "commit": "11d7ab1b51db",
+  "seed": 24069,
+  "persona": "Mage: a curious scholar-adventurer who explores, asks questions and uses magic with care.",
+  "guide": "nt_p2_mage",
+  "end": {
+   "kind": "defeat",
+   "why": "turn 30: he died"
+  },
+  "safeContinuations": 1,
+  "turns": 30,
+  "creation": 1,
+  "gameplay": 29,
+  "ok_turns": 29,
+  "cost": 0.05203,
+  "cost_per_input": 0.001794,
+  "tokens": {
+   "prompt": 1128627,
+   "cached": 761600,
+   "completion": 29288,
+   "reasoning": 9657
+  },
+  "calls": 123,
+  "engine_calls": 80,
+  "calls_per_input": 2.79,
+  "repairs": 3,
+  "emergency": 0,
+  "transport": {
+   "errors": 0,
+   "retries": 0,
+   "queue_wait_ms_max": 0
+  },
+  "latency": {
+   "usable_median": 8760,
+   "usable_p90": 14050,
+   "visible_median": 5651,
+   "visible_p90": 11253
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11557,
+    "chars": 54009
+   },
+   "last": {
+    "turn": 30,
+    "prompt": 13023,
+    "chars": 59383
+   },
+   "per_turn_tokens": 54.3
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000003,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 13,
+    "reasoning": 11,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1309,
+    "ms_p90": 1309
+   },
+   "player": {
+    "calls": 42,
+    "cost": 0.006298,
+    "prompt": 138780,
+    "cached": 76032,
+    "completion": 2963,
+    "reasoning": 744,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 695,
+    "ms_p90": 1303
+   },
+   "plan": {
+    "calls": 26,
+    "cost": 0.015076,
+    "prompt": 353018,
+    "cached": 309952,
+    "completion": 3038,
+    "reasoning": 1143,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 879,
+    "ms_p90": 1859
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.000411,
+    "prompt": 3319,
+    "cached": 2816,
+    "completion": 1489,
+    "reasoning": 217,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 8569,
+    "ms_p90": 8569
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.000424,
+    "prompt": 4650,
+    "cached": 3072,
+    "completion": 1259,
+    "reasoning": 11,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 6114,
+    "ms_p90": 6114
+   },
+   "narrator": {
+    "calls": 25,
+    "cost": 0.015667,
+    "prompt": 320407,
+    "cached": 118272,
+    "completion": 12655,
+    "reasoning": 2767,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 3488,
+    "ms_p90": 6431
+   },
+   "extract": {
+    "calls": 25,
+    "cost": 0.012873,
+    "prompt": 278583,
+    "cached": 224128,
+    "completion": 7593,
+    "reasoning": 4659,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 2067,
+    "ms_p90": 5662
+   },
+   "plan_repair": {
+    "calls": 2,
+    "cost": 0.001278,
+    "prompt": 29851,
+    "cached": 27328,
+    "completion": 278,
+    "reasoning": 105,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4328,
+    "ms_p90": 4328
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 6,
+    "words": "A Brass"
+   },
+   {
+    "turn": 21,
+    "words": "A Brass"
+   }
+  ]
+ },
+ {
+  "id": "P2-K14-R-24067",
+  "missing": true
+ },
+ {
+  "id": "P2-M-24042",
+  "dir": "20261210-031149Z-nt_p2_mage",
+  "commit": "d75211cebfd5",
+  "seed": 24042,
+  "persona": "Mage: a curious scholar-adventurer who explores, asks questions and uses magic with care.",
+  "guide": "nt_p2_mage",
+  "end": {
+   "kind": "ui",
+   "why": "turn 66: no reply after the message"
+  },
+  "safeContinuations": 0,
+  "turns": 66,
+  "creation": 2,
+  "gameplay": 64,
+  "ok_turns": 63,
+  "cost": 0.121786,
+  "cost_per_input": 0.001903,
+  "tokens": {
+   "prompt": 2616140,
+   "cached": 1641152,
+   "completion": 73636,
+   "reasoning": 27313
+  },
+  "calls": 265,
+  "engine_calls": 181,
+  "calls_per_input": 2.91,
+  "repairs": 3,
+  "emergency": 1,
+  "transport": {
+   "errors": 5,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 12527,
+   "usable_p90": 21582,
+   "visible_median": 7943,
+   "visible_p90": 13322
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11557,
+    "chars": 54009
+   },
+   "last": {
+    "turn": 66,
+    "prompt": null,
+    "chars": 60645
+   },
+   "per_turn_tokens": -183.4
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 298,
+    "ms_p90": 298
+   },
+   "player": {
+    "calls": 79,
+    "cost": 0.012561,
+    "prompt": 271847,
+    "cached": 125696,
+    "completion": 6898,
+    "reasoning": 1408,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 980,
+    "ms_p90": 2404
+   },
+   "plan": {
+    "calls": 61,
+    "cost": 0.037844,
+    "prompt": 876289,
+    "cached": 707392,
+    "completion": 9497,
+    "reasoning": 5130,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 1700,
+    "ms_p90": 4282
+   },
+   "board": {
+    "calls": 2,
+    "cost": 0.000819,
+    "prompt": 6852,
+    "cached": 1984,
+    "completion": 2900,
+    "reasoning": 709,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 13554,
+    "ms_p90": 13554
+   },
+   "board_repair": {
+    "calls": 2,
+    "cost": 0.0008,
+    "prompt": 9378,
+    "cached": 6784,
+    "completion": 2246,
+    "reasoning": 55,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 8447,
+    "ms_p90": 8447
+   },
+   "narrator": {
+    "calls": 59,
+    "cost": 0.036919,
+    "prompt": 763533,
+    "cached": 305408,
+    "completion": 28022,
+    "reasoning": 6837,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 4855,
+    "ms_p90": 6379
+   },
+   "extract": {
+    "calls": 59,
+    "cost": 0.031918,
+    "prompt": 667985,
+    "cached": 479488,
+    "completion": 23601,
+    "reasoning": 12984,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 4162,
+    "ms_p90": 9370
+   },
+   "plan_repair": {
+    "calls": 1,
+    "cost": 0.000616,
+    "prompt": 14632,
+    "cached": 14400,
+    "completion": 84,
+    "reasoning": 7,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 7443,
+    "ms_p90": 7443
+   },
+   "extract_emergency": {
+    "calls": 1,
+    "cost": 0.000306,
+    "prompt": 5605,
+    "cached": 0,
+    "completion": 385,
+    "reasoning": 183,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4899,
+    "ms_p90": 4899
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 31,
+    "words": "a copper"
+   },
+   {
+    "turn": 37,
+    "words": "1\ncopper"
+   }
+  ]
+ },
+ {
+  "id": "P2-M-24051",
+  "dir": "20261210-033410Z-nt_p2_mage",
+  "commit": "d75211cebfd5",
+  "seed": 24051,
+  "persona": "Mage: a curious scholar-adventurer who explores, asks questions and uses magic with care.",
+  "guide": "nt_p2_mage",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 502: budget guard: upstream error terminated). No retry sent."
+  },
+  "safeContinuations": 0,
+  "turns": 5,
+  "creation": 2,
+  "gameplay": 3,
+  "ok_turns": 3,
+  "cost": 0.006565,
+  "cost_per_input": 0.002188,
+  "tokens": {
+   "prompt": 142614,
+   "cached": 87168,
+   "completion": 3600,
+   "reasoning": 669
+  },
+  "calls": 34,
+  "engine_calls": 11,
+  "calls_per_input": 5.33,
+  "repairs": 1,
+  "emergency": 0,
+  "transport": {
+   "errors": 16,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 15607,
+   "usable_p90": 29921,
+   "visible_median": 13809,
+   "visible_p90": 25555
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11632,
+    "chars": 54483
+   },
+   "last": {
+    "turn": 5,
+    "prompt": 12163,
+    "chars": 56578
+   },
+   "per_turn_tokens": 265.5
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 1,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 403,
+    "ms_p90": 403
+   },
+   "player": {
+    "calls": 18,
+    "cost": 0.000682,
+    "prompt": 14660,
+    "cached": 7680,
+    "completion": 400,
+    "reasoning": 113,
+    "errors": 12,
+    "retries": 0,
+    "ms_median": 212,
+    "ms_p90": 862
+   },
+   "plan": {
+    "calls": 4,
+    "cost": 0.001755,
+    "prompt": 42073,
+    "cached": 38400,
+    "completion": 142,
+    "reasoning": 9,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 612,
+    "ms_p90": 765
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.000397,
+    "prompt": 3341,
+    "cached": 0,
+    "completion": 1396,
+    "reasoning": 220,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 15233,
+    "ms_p90": 15233
+   },
+   "narrator": {
+    "calls": 4,
+    "cost": 0.001737,
+    "prompt": 35915,
+    "cached": 256,
+    "completion": 1241,
+    "reasoning": 104,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 6222,
+    "ms_p90": 11685
+   },
+   "extract": {
+    "calls": 4,
+    "cost": 0.00138,
+    "prompt": 31951,
+    "cached": 26496,
+    "completion": 352,
+    "reasoning": 222,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 1667,
+    "ms_p90": 4248
+   },
+   "plan_repair": {
+    "calls": 1,
+    "cost": 0.000613,
+    "prompt": 14655,
+    "cached": 14336,
+    "completion": 66,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 555,
+    "ms_p90": 555
+   },
+   "undefined": {
+    "calls": 1,
+    "cost": 0,
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0,
+    "reasoning": 0,
+    "errors": 1,
+    "retries": 0
+   }
+  },
+  "other_coin_words": []
+ },
+ {
+  "id": "P2-M-24051-T1",
+  "dir": "20261210-043007Z-nt_p2_mage",
+  "commit": "d75211cebfd5",
+  "seed": 24051,
+  "persona": "Mage: a curious scholar-adventurer who explores, asks questions and uses magic with care.",
+  "guide": "nt_p2_mage",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "safeContinuations": 3,
+  "turns": 82,
+  "creation": 1,
+  "gameplay": 81,
+  "ok_turns": 81,
+  "cost": 0.173019,
+  "cost_per_input": 0.002136,
+  "tokens": {
+   "prompt": 3675493,
+   "cached": 2427264,
+   "completion": 114542,
+   "reasoning": 43057
+  },
+  "calls": 404,
+  "engine_calls": 244,
+  "calls_per_input": 3.21,
+  "repairs": 11,
+  "emergency": 0,
+  "transport": {
+   "errors": 44,
+   "retries": 0,
+   "queue_wait_ms_max": 6
+  },
+  "latency": {
+   "usable_median": 12998,
+   "usable_p90": 18494,
+   "visible_median": 7984,
+   "visible_p90": 11988
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11558,
+    "chars": 54138
+   },
+   "last": {
+    "turn": 82,
+    "prompt": 15177,
+    "chars": 69260
+   },
+   "per_turn_tokens": 45.8
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 355,
+    "ms_p90": 355
+   },
+   "player": {
+    "calls": 144,
+    "cost": 0.019932,
+    "prompt": 431773,
+    "cached": 203008,
+    "completion": 10874,
+    "reasoning": 2132,
+    "errors": 28,
+    "retries": 0,
+    "ms_median": 805,
+    "ms_p90": 1871
+   },
+   "plan": {
+    "calls": 83,
+    "cost": 0.050628,
+    "prompt": 1179441,
+    "cached": 1030464,
+    "completion": 11534,
+    "reasoning": 6500,
+    "errors": 3,
+    "retries": 0,
+    "ms_median": 1177,
+    "ms_p90": 3593
+   },
+   "board": {
+    "calls": 3,
+    "cost": 0.001286,
+    "prompt": 10552,
+    "cached": 1792,
+    "completion": 4590,
+    "reasoning": 1228,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 7956,
+    "ms_p90": 15443
+   },
+   "narrator": {
+    "calls": 76,
+    "cost": 0.050778,
+    "prompt": 1037847,
+    "cached": 387840,
+    "completion": 41177,
+    "reasoning": 8573,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 4508,
+    "ms_p90": 5704
+   },
+   "extract": {
+    "calls": 86,
+    "cost": 0.043512,
+    "prompt": 859463,
+    "cached": 652096,
+    "completion": 43838,
+    "reasoning": 24129,
+    "errors": 12,
+    "retries": 0,
+    "ms_median": 4326,
+    "ms_p90": 7454
+   },
+   "plan_repair": {
+    "calls": 10,
+    "cost": 0.006535,
+    "prompt": 151884,
+    "cached": 148736,
+    "completion": 1653,
+    "reasoning": 489,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1550,
+    "ms_p90": 2163
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.000347,
+    "prompt": 4514,
+    "cached": 3328,
+    "completion": 873,
+    "reasoning": 6,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 3197,
+    "ms_p90": 3197
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 51,
+    "words": "a copper"
+   }
+  ]
+ },
+ {
+  "id": "P2-M-24059",
+  "dir": "20261210-034807Z-nt_p2_mage",
+  "commit": "d75211cebfd5",
+  "seed": 24059,
+  "persona": "Mage: a curious scholar-adventurer who explores, asks questions and uses magic with care.",
+  "guide": "nt_p2_mage",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "safeContinuations": 0,
+  "turns": 82,
+  "creation": 2,
+  "gameplay": 80,
+  "ok_turns": 80,
+  "cost": 0.161847,
+  "cost_per_input": 0.002023,
+  "tokens": {
+   "prompt": 3449484,
+   "cached": 2147264,
+   "completion": 103893,
+   "reasoning": 43076
+  },
+  "calls": 356,
+  "engine_calls": 235,
+  "calls_per_input": 2.95,
+  "repairs": 4,
+  "emergency": 1,
+  "transport": {
+   "errors": 6,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 11832,
+   "usable_p90": 20744,
+   "visible_median": 7235,
+   "visible_p90": 12020
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11692,
+    "chars": 54588
+   },
+   "last": {
+    "turn": 81,
+    "prompt": 14613,
+    "chars": 66359
+   },
+   "per_turn_tokens": 37.4
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000004,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 19,
+    "reasoning": 17,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 2194,
+    "ms_p90": 2194
+   },
+   "player": {
+    "calls": 120,
+    "cost": 0.018951,
+    "prompt": 410937,
+    "cached": 200832,
+    "completion": 10286,
+    "reasoning": 2067,
+    "errors": 6,
+    "retries": 0,
+    "ms_median": 957,
+    "ms_p90": 1802
+   },
+   "plan": {
+    "calls": 78,
+    "cost": 0.047479,
+    "prompt": 1105221,
+    "cached": 904768,
+    "completion": 10675,
+    "reasoning": 5798,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1104,
+    "ms_p90": 2441
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.000347,
+    "prompt": 3328,
+    "cached": 0,
+    "completion": 1124,
+    "reasoning": 335,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 25017,
+    "ms_p90": 25017
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.000359,
+    "prompt": 4451,
+    "cached": 0,
+    "completion": 936,
+    "reasoning": 159,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 16277,
+    "ms_p90": 16277
+   },
+   "narrator": {
+    "calls": 76,
+    "cost": 0.050074,
+    "prompt": 1028846,
+    "cached": 376576,
+    "completion": 39340,
+    "reasoning": 9428,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4071,
+    "ms_p90": 7923
+   },
+   "extract": {
+    "calls": 74,
+    "cost": 0.042369,
+    "prompt": 846424,
+    "cached": 622592,
+    "completion": 40444,
+    "reasoning": 24908,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 3824,
+    "ms_p90": 8942
+   },
+   "plan_repair": {
+    "calls": 3,
+    "cost": 0.001974,
+    "prompt": 45378,
+    "cached": 42496,
+    "completion": 601,
+    "reasoning": 260,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1699,
+    "ms_p90": 5211
+   },
+   "extract_emergency": {
+    "calls": 1,
+    "cost": 0.00027,
+    "prompt": 4558,
+    "cached": 0,
+    "completion": 425,
+    "reasoning": 99,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 2933,
+    "ms_p90": 2933
+   },
+   "other": {
+    "calls": 1,
+    "cost": 0.000021,
+    "prompt": 322,
+    "cached": 0,
+    "completion": 43,
+    "reasoning": 5,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 548,
+    "ms_p90": 548
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 16,
+    "words": "a bronze"
+   },
+   {
+    "turn": 44,
+    "words": "a copper"
+   }
+  ]
+ },
+ {
+  "id": "P2-R-24046",
+  "dir": "20261210-031219Z-nt_p2_rogue",
+  "commit": "d75211cebfd5",
+  "seed": 24046,
+  "persona": "Rogue: a careful, practical adventurer who scouts first, haggles and watches every coin.",
+  "guide": "nt_p2_rogue",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+  },
+  "safeContinuations": 1,
+  "turns": 70,
+  "creation": 2,
+  "gameplay": 68,
+  "ok_turns": 68,
+  "cost": 0.141019,
+  "cost_per_input": 0.002074,
+  "tokens": {
+   "prompt": 3047266,
+   "cached": 2017472,
+   "completion": 81798,
+   "reasoning": 31916
+  },
+  "calls": 332,
+  "engine_calls": 204,
+  "calls_per_input": 3.22,
+  "repairs": 7,
+  "emergency": 0,
+  "transport": {
+   "errors": 26,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 13267,
+   "usable_p90": 20333,
+   "visible_median": 8555,
+   "visible_p90": 13763
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11595,
+    "chars": 54146
+   },
+   "last": {
+    "turn": 70,
+    "prompt": 12922,
+    "chars": 59759
+   },
+   "per_turn_tokens": 19.8
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 1,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 785,
+    "ms_p90": 785
+   },
+   "player": {
+    "calls": 113,
+    "cost": 0.016282,
+    "prompt": 354497,
+    "cached": 188160,
+    "completion": 8594,
+    "reasoning": 2294,
+    "errors": 12,
+    "retries": 0,
+    "ms_median": 855,
+    "ms_p90": 1855
+   },
+   "plan": {
+    "calls": 76,
+    "cost": 0.04155,
+    "prompt": 969724,
+    "cached": 839872,
+    "completion": 9032,
+    "reasoning": 4886,
+    "errors": 10,
+    "retries": 0,
+    "ms_median": 1377,
+    "ms_p90": 3256
+   },
+   "board": {
+    "calls": 2,
+    "cost": 0.000847,
+    "prompt": 6865,
+    "cached": 2944,
+    "completion": 3054,
+    "reasoning": 660,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 23757,
+    "ms_p90": 23757
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.000438,
+    "prompt": 4845,
+    "cached": 3328,
+    "completion": 1292,
+    "reasoning": 65,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 10084,
+    "ms_p90": 10084
+   },
+   "narrator": {
+    "calls": 67,
+    "cost": 0.04229,
+    "prompt": 870910,
+    "cached": 313856,
+    "completion": 32747,
+    "reasoning": 8176,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 4540,
+    "ms_p90": 6810
+   },
+   "extract": {
+    "calls": 66,
+    "cost": 0.035656,
+    "prompt": 748053,
+    "cached": 578752,
+    "completion": 26178,
+    "reasoning": 15495,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 3541,
+    "ms_p90": 8031
+   },
+   "plan_repair": {
+    "calls": 6,
+    "cost": 0.003953,
+    "prompt": 92353,
+    "cached": 90560,
+    "completion": 898,
+    "reasoning": 339,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 1305,
+    "ms_p90": 2226
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 3,
+    "words": "a brass"
+   }
+  ]
+ },
+ {
+  "id": "P2-R-24053-T1",
+  "dir": "20261210-034907Z-nt_p2_rogue",
+  "commit": "d75211cebfd5",
+  "seed": 24053,
+  "persona": "Rogue: a careful, practical adventurer who scouts first, haggles and watches every coin.",
+  "guide": "nt_p2_rogue",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "safeContinuations": 1,
+  "turns": 82,
+  "creation": 2,
+  "gameplay": 80,
+  "ok_turns": 80,
+  "cost": 0.171102,
+  "cost_per_input": 0.002139,
+  "tokens": {
+   "prompt": 3571643,
+   "cached": 2329088,
+   "completion": 127294,
+   "reasoning": 53226
+  },
+  "calls": 353,
+  "engine_calls": 237,
+  "calls_per_input": 3,
+  "repairs": 4,
+  "emergency": 0,
+  "transport": {
+   "errors": 6,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 13091,
+   "usable_p90": 22928,
+   "visible_median": 7749,
+   "visible_p90": 12850
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11864,
+    "chars": 55393
+   },
+   "last": {
+    "turn": 82,
+    "prompt": 13731,
+    "chars": 63131
+   },
+   "per_turn_tokens": 23.6
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 801,
+    "ms_p90": 801
+   },
+   "player": {
+    "calls": 113,
+    "cost": 0.019501,
+    "prompt": 421115,
+    "cached": 178368,
+    "completion": 10831,
+    "reasoning": 1558,
+    "errors": 4,
+    "retries": 0,
+    "ms_median": 985,
+    "ms_p90": 2222
+   },
+   "plan": {
+    "calls": 82,
+    "cost": 0.050628,
+    "prompt": 1172538,
+    "cached": 1011712,
+    "completion": 13004,
+    "reasoning": 7453,
+    "errors": 2,
+    "retries": 0,
+    "ms_median": 1180,
+    "ms_p90": 2415
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.000403,
+    "prompt": 3328,
+    "cached": 0,
+    "completion": 1430,
+    "reasoning": 294,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 36608,
+    "ms_p90": 36608
+   },
+   "narrator": {
+    "calls": 77,
+    "cost": 0.052553,
+    "prompt": 1050537,
+    "cached": 435456,
+    "completion": 48186,
+    "reasoning": 13558,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4513,
+    "ms_p90": 8308
+   },
+   "extract": {
+    "calls": 75,
+    "cost": 0.045519,
+    "prompt": 865056,
+    "cached": 645696,
+    "completion": 53437,
+    "reasoning": 30299,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4937,
+    "ms_p90": 11376
+   },
+   "plan_repair": {
+    "calls": 4,
+    "cost": 0.002496,
+    "prompt": 59050,
+    "cached": 57856,
+    "completion": 403,
+    "reasoning": 64,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 945,
+    "ms_p90": 1182
+   }
+  },
+  "other_coin_words": []
+ },
+ {
+  "id": "P2-W-24041",
+  "dir": "20261210-031119Z-nt_p2_warrior",
+  "commit": "d75211cebfd5",
+  "seed": 24041,
+  "persona": "Warrior: a straightforward fighter who likes clear jobs, fair pay and good gear.",
+  "guide": "nt_p2_warrior",
+  "end": {
+   "kind": "defeat",
+   "why": "turn 29: he died"
+  },
+  "safeContinuations": 0,
+  "turns": 29,
+  "creation": 2,
+  "gameplay": 27,
+  "ok_turns": 27,
+  "cost": 0.051219,
+  "cost_per_input": 0.001897,
+  "tokens": {
+   "prompt": 1116473,
+   "cached": 644160,
+   "completion": 27016,
+   "reasoning": 7876
+  },
+  "calls": 117,
+  "engine_calls": 82,
+  "calls_per_input": 3.07,
+  "repairs": 2,
+  "emergency": 0,
+  "transport": {
+   "errors": 0,
+   "retries": 0,
+   "queue_wait_ms_max": 0
+  },
+  "latency": {
+   "usable_median": 10519,
+   "usable_p90": 14293,
+   "visible_median": 6692,
+   "visible_p90": 8715
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11342,
+    "chars": 53077
+   },
+   "last": {
+    "turn": 29,
+    "prompt": 13111,
+    "chars": 59973
+   },
+   "per_turn_tokens": 68
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000005,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 22,
+    "reasoning": 19,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 860,
+    "ms_p90": 860
+   },
+   "player": {
+    "calls": 34,
+    "cost": 0.005088,
+    "prompt": 111297,
+    "cached": 45504,
+    "completion": 2496,
+    "reasoning": 384,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 756,
+    "ms_p90": 1700
+   },
+   "plan": {
+    "calls": 27,
+    "cost": 0.015405,
+    "prompt": 358368,
+    "cached": 276096,
+    "completion": 3420,
+    "reasoning": 1636,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 979,
+    "ms_p90": 1836
+   },
+   "narrator": {
+    "calls": 26,
+    "cost": 0.016308,
+    "prompt": 337087,
+    "cached": 89600,
+    "completion": 12172,
+    "reasoning": 2350,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 4095,
+    "ms_p90": 6085
+   },
+   "extract": {
+    "calls": 26,
+    "cost": 0.012955,
+    "prompt": 286796,
+    "cached": 215424,
+    "completion": 6113,
+    "reasoning": 3247,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 3246,
+    "ms_p90": 7415
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.00041,
+    "prompt": 3372,
+    "cached": 0,
+    "completion": 1458,
+    "reasoning": 210,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 15524,
+    "ms_p90": 15524
+   },
+   "board_repair": {
+    "calls": 1,
+    "cost": 0.00042,
+    "prompt": 4666,
+    "cached": 2944,
+    "completion": 1232,
+    "reasoning": 30,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 8452,
+    "ms_p90": 8452
+   },
+   "plan_repair": {
+    "calls": 1,
+    "cost": 0.000629,
+    "prompt": 14868,
+    "cached": 14592,
+    "completion": 103,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 789,
+    "ms_p90": 789
+   }
+  },
+  "other_coin_words": [
+   {
+    "turn": 5,
+    "words": "two brass"
+   }
+  ]
+ },
+ {
+  "id": "P2-W-24049",
+  "dir": "20261210-031949Z-nt_p2_warrior",
+  "commit": "d75211cebfd5",
+  "seed": 24049,
+  "persona": "Warrior: a straightforward fighter who likes clear jobs, fair pay and good gear.",
+  "guide": "nt_p2_warrior",
+  "end": {
+   "kind": "planner_failed",
+   "why": "turn 48: the semantic Planner failed before story generation (Remote completion is unknown. No automatic retry was sent.)",
+   "turn": 48
+  },
+  "safeContinuations": 0,
+  "turns": 48,
+  "creation": 2,
+  "gameplay": 46,
+  "ok_turns": 45,
+  "cost": 0.089955,
+  "cost_per_input": 0.001956,
+  "tokens": {
+   "prompt": 1964681,
+   "cached": 1406976,
+   "completion": 48070,
+   "reasoning": 17947
+  },
+  "calls": 218,
+  "engine_calls": 136,
+  "calls_per_input": 3.17,
+  "repairs": 11,
+  "emergency": 0,
+  "transport": {
+   "errors": 19,
+   "retries": 0,
+   "queue_wait_ms_max": 1
+  },
+  "latency": {
+   "usable_median": 14509,
+   "usable_p90": 25500,
+   "visible_median": 7532,
+   "visible_p90": 12831
+  },
+  "context": {
+   "first": {
+    "turn": 3,
+    "prompt": 11638,
+    "chars": 54490
+   },
+   "last": {
+    "turn": 47,
+    "prompt": 13321,
+    "chars": 61408
+   },
+   "per_turn_tokens": 38.3
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000017,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 89,
+    "reasoning": 86,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 764,
+    "ms_p90": 764
+   },
+   "player": {
+    "calls": 72,
+    "cost": 0.009605,
+    "prompt": 210558,
+    "cached": 106368,
+    "completion": 4715,
+    "reasoning": 744,
+    "errors": 9,
+    "retries": 0,
+    "ms_median": 856,
+    "ms_p90": 1788
+   },
+   "plan": {
+    "calls": 52,
+    "cost": 0.026117,
+    "prompt": 608067,
+    "cached": 533184,
+    "completion": 6038,
+    "reasoning": 2885,
+    "errors": 8,
+    "retries": 0,
+    "ms_median": 1365,
+    "ms_p90": 4048
+   },
+   "board": {
+    "calls": 1,
+    "cost": 0.000353,
+    "prompt": 3319,
+    "cached": 3264,
+    "completion": 1181,
+    "reasoning": 69,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 8525,
+    "ms_p90": 8525
+   },
+   "narrator": {
+    "calls": 41,
+    "cost": 0.025414,
+    "prompt": 529641,
+    "cached": 249856,
+    "completion": 18581,
+    "reasoning": 4089,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 4602,
+    "ms_p90": 6056
+   },
+   "extract": {
+    "calls": 40,
+    "cost": 0.021848,
+    "prompt": 461547,
+    "cached": 365696,
+    "completion": 15372,
+    "reasoning": 8848,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 5677,
+    "ms_p90": 11889
+   },
+   "plan_repair": {
+    "calls": 11,
+    "cost": 0.006601,
+    "prompt": 151530,
+    "cached": 148608,
+    "completion": 2094,
+    "reasoning": 1226,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 1028,
+    "ms_p90": 10124
+   }
+  },
+  "other_coin_words": []
+ },
+ {
+  "id": "P2-W-24057",
+  "dir": "20261210-033729Z-nt_p2_warrior",
+  "commit": "d75211cebfd5",
+  "seed": 24057,
+  "persona": "Warrior: a straightforward fighter who likes clear jobs, fair pay and good gear.",
+  "guide": "nt_p2_warrior",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent."
+  },
+  "safeContinuations": 0,
+  "turns": 0,
+  "creation": 0,
+  "gameplay": 0,
+  "ok_turns": 0,
+  "cost": 0.000004,
+  "cost_per_input": null,
+  "tokens": {
+   "prompt": 19,
+   "cached": 0,
+   "completion": 17,
+   "reasoning": 15
+  },
+  "calls": 12,
+  "engine_calls": 0,
+  "calls_per_input": null,
+  "repairs": 0,
+  "emergency": 0,
+  "transport": {
+   "errors": 11,
+   "retries": 0,
+   "queue_wait_ms_max": 0
+  },
+  "latency": {
+   "usable_median": null,
+   "usable_p90": null,
+   "visible_median": null,
+   "visible_p90": null
+  },
+  "context": null,
+  "roles": {
+   "preflight": {
+    "calls": 6,
+    "cost": 0.000004,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 17,
+    "reasoning": 15,
+    "errors": 5,
+    "retries": 0,
+    "ms_median": 266,
+    "ms_p90": 906
+   },
+   "player": {
+    "calls": 6,
+    "cost": 0,
+    "prompt": 0,
+    "cached": 0,
+    "completion": 0,
+    "reasoning": 0,
+    "errors": 6,
+    "retries": 0,
+    "ms_median": 157,
+    "ms_p90": 164
+   }
+  },
+  "other_coin_words": []
+ },
+ {
+  "id": "P2-W-24057-T1",
+  "dir": "20261210-041847Z-nt_p2_warrior",
+  "commit": "d75211cebfd5",
+  "seed": 24057,
+  "persona": "Warrior: a straightforward fighter who likes clear jobs, fair pay and good gear.",
+  "guide": "nt_p2_warrior",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0302 USD left for run P2-W-24057-T1 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "safeContinuations": 0,
+  "turns": 80,
+  "creation": 2,
+  "gameplay": 78,
+  "ok_turns": 78,
+  "cost": 0.153992,
+  "cost_per_input": 0.001974,
+  "tokens": {
+   "prompt": 3292548,
+   "cached": 2213760,
+   "completion": 97384,
+   "reasoning": 42713
+  },
+  "calls": 374,
+  "engine_calls": 220,
+  "calls_per_input": 3.23,
+  "repairs": 5,
+  "emergency": 0,
+  "transport": {
+   "errors": 44,
+   "retries": 0,
+   "queue_wait_ms_max": 0
+  },
+  "latency": {
+   "usable_median": 11860,
+   "usable_p90": 23224,
+   "visible_median": 7943,
+   "visible_p90": 16473
+  },
+  "context": {
+   "first": {
+    "turn": 5,
+    "prompt": 11590,
+    "chars": 54123
+   },
+   "last": {
+    "turn": 80,
+    "prompt": 13577,
+    "chars": 61921
+   },
+   "per_turn_tokens": 26.5
+  },
+  "roles": {
+   "preflight": {
+    "calls": 1,
+    "cost": 0.000001,
+    "prompt": 19,
+    "cached": 0,
+    "completion": 3,
+    "reasoning": 0,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 521,
+    "ms_p90": 521
+   },
+   "player": {
+    "calls": 122,
+    "cost": 0.017802,
+    "prompt": 388522,
+    "cached": 198912,
+    "completion": 9144,
+    "reasoning": 1932,
+    "errors": 13,
+    "retries": 0,
+    "ms_median": 929,
+    "ms_p90": 2166
+   },
+   "plan": {
+    "calls": 89,
+    "cost": 0.046381,
+    "prompt": 1074931,
+    "cached": 886080,
+    "completion": 11524,
+    "reasoning": 6324,
+    "errors": 14,
+    "retries": 0,
+    "ms_median": 1174,
+    "ms_p90": 3600
+   },
+   "board": {
+    "calls": 2,
+    "cost": 0.000984,
+    "prompt": 6996,
+    "cached": 5120,
+    "completion": 3780,
+    "reasoning": 1247,
+    "errors": 0,
+    "retries": 0,
+    "ms_median": 10774,
+    "ms_p90": 10774
+   },
+   "narrator": {
+    "calls": 80,
+    "cost": 0.046011,
+    "prompt": 950036,
+    "cached": 454912,
+    "completion": 35674,
+    "reasoning": 9324,
+    "errors": 10,
+    "retries": 0,
+    "ms_median": 4112,
+    "ms_p90": 6895
+   },
+   "extract": {
+    "calls": 75,
+    "cost": 0.040074,
+    "prompt": 811407,
+    "cached": 609472,
+    "completion": 35896,
+    "reasoning": 22886,
+    "errors": 6,
+    "retries": 0,
+    "ms_median": 3192,
+    "ms_p90": 7450
+   },
+   "plan_repair": {
+    "calls": 5,
+    "cost": 0.002738,
+    "prompt": 60637,
+    "cached": 59264,
+    "completion": 1363,
+    "reasoning": 1000,
+    "errors": 1,
+    "retries": 0,
+    "ms_median": 1452,
+    "ms_p90": 7354
+   }
+  },
+  "other_coin_words": []
+ }
+]

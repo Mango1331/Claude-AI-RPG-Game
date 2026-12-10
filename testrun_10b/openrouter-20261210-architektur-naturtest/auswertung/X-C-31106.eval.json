@@ -1,0 +1,294 @@
+{
+  "run": "X-C-31106",
+  "creation_turns": [
+    1,
+    2
+  ],
+  "inputs": [
+    {
+      "turn": 3,
+      "intent": "Ask the first traveller on the road out of Alderwatch which town lies nearby and which road leads there",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"NOTHING TO BOOK\"; PULSE life → carter (npc.carter_fenholt): \"Fenholt's the closest — a village, west along this road, two hours if your legs are willing.\" +5 min."
+    },
+    {
+      "turn": 4,
+      "intent": "Set out west along the road to Fenholt (inn and meal only announced)",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "none",
+      "misbooking": "time: carter told 'two hours if your legs are willing', the leg was booked as 60 min (09:05 → 10:05)",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "travel_time_flat: inter-town leg booked flat at 60 min against the told two hours; no PULSE halt on the road",
+      "npc_return": null,
+      "watch": [
+        "halt_time_vs_route"
+      ],
+      "quality": 4,
+      "evidence": "\"GOES — to Fenholt: he arrives there unless the story shows something stop him\"; moved → loc.fenholt, +60. Prose: \"Somewhere past the first hour the walls of Alderwatch sank out of sight\" ... \"The sun was high and warm on his shoulders when ... the village appeared\". The window woman was created as npc.innkeeper."
+    },
+    {
+      "turn": 5,
+      "intent": "Enter The Mill Dam and order a warm meal from the woman in the apron (any price)",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "offer_rejected_by_engine: the 4-gold stew-and-bread line was recorded (offer.t10.1), the 'Five if you're wanting the beer on top of it' line was rejected (currency_missing — abbreviated quote without coin word), and the any-price buy expired → NOT BOUGHT",
+      "npc_return": {
+        "who": "woman in the apron at The Mill Dam (seen at t4 as npc.innkeeper, re-created inside as npc.milldam_innkeeper)",
+        "reused": false
+      },
+      "watch": [
+        "npc_duplicate"
+      ],
+      "quality": 3,
+      "evidence": "\"GOES — to The Mill Dam\" (+15) then \"BUYS — a warm meal at any price\"; narrator: \"Stew and bread's four gold,\" she said. \"Five if you're wanting the beer on top of it.\" Correction: \"No price was recorded for barley stew with rabbit, bread and small ... (currency_missing)\"; \"NOT BOUGHT — a warm meal: the seller's price was not recorded\". gold 50 → 50."
+    },
+    {
+      "turn": 6,
+      "intent": "Take the stew, bread and small beer for five gold",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "offer_rejected_by_engine → planner_failed: the validator refused offer.accept because 'agreed price 5 gold differs from this offer's 4 gold; clarify instead of substituting an offer' and found no anchor for the abbreviated 'Five if you're wanting the beer on top o[f it]' (quote_not_found) → NOT EXECUTED",
+      "npc_return": null,
+      "watch": [],
+      "quality": 2,
+      "evidence": "\"NOT EXECUTED — planner failed\"; repair reason: \"commands[0] (offer.accept): agreed price 5 gold differs from this offer's 4 gold; clarify instead of substituting an offer ...\"; nothing booked, gold 50 → 50. Engine turn count shifts by one from here (engine status 'turn 16' at the end)."
+    },
+    {
+      "turn": 7,
+      "intent": "Order stew, bread and small beer for five gold again",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "none",
+      "misbooking": "gold: 6 paid (4 stew-and-bread + 2 beer) instead of the agreed 5; the beer was booked after the reply although the narration only offered it ('Say the word and it's yours')",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "planner_price_words (downstream of offer_rejected_by_engine): the validator forced the beer buy limit to 5 ('max_gold 1 is not what his price words ... give (5 gold)'), so the 2-gold jug was bought after the reply on top of the 4-gold offer",
+      "npc_return": null,
+      "watch": [],
+      "quality": 3,
+      "evidence": "\"ACCEPTS the offer — barley stew with rabbit and fresh bread for 4 gold\" + \"BUYS — a small beer if the price is at most 5 gold\"; narrator: \"Two gold the jug ... Say the word and it's yours.\"; correction \"BOUGHT AFTER THE LAST REPLY — Alaric paid the innkeeper 2 gold for small beer\"; gold 50 → 44. Player: \"the beer was bought despite the 'settle later' phrasing in narration.\""
+    },
+    {
+      "turn": 8,
+      "intent": "Eat the stew and bread, drink the beer, ask the miller about other towns",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "planner_missed: the eat/drink was dropped as a 'question' → NOTHING TO BOOK for a clear consumption",
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; +15 (10:20 → 10:35); miller names Harrowden and widow Maren at the Hollow (npc.maren created). Booked at t9 (EATS)."
+    },
+    {
+      "turn": 9,
+      "intent": "Finish the meal; ask the miller about the road and where Maren's cottage is",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"EATS — 1 portion of barley stew with rabbit and fresh bread; none left.\""
+    },
+    {
+      "turn": 10,
+      "intent": "Set out west toward Harrowden; stop at widow Maren's cottage at the Hollow",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "travel_time_flat + go_frame_contradiction: the cottage between Fenholt and Harrowden was filed as a site of Fenholt (loc.fenholt.marens_cottage) and reached in a flat 15 minutes, while the prose walked 'the first hour' to the ford and beyond",
+      "npc_return": {
+        "who": "widow Maren (npc.maren, named by the miller at t8), met at her cottage",
+        "reused": true
+      },
+      "watch": [
+        "halt_time_vs_route",
+        "go_frame_contradiction"
+      ],
+      "quality": 3,
+      "evidence": "\"GOAL NOTED — 'travel west to Harrowden'\" + \"GOES — to Maren's cottage\"; moved → loc.fenholt.marens_cottage, +15 (10:35 → 10:50). Prose: \"The first hour was easy walking — hedgerows, a hawk circling the mill meadow ...\"."
+    },
+    {
+      "turn": 11,
+      "intent": "Talk with Maren from the road about the wolves",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "extractor_dropped: 1 line REJECTED memory:schema ('$.text: expected string' — a regard-only memory without text), so Maren's change of regard was lost; t12 was again incomplete",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 4,
+      "evidence": "\"NOTHING TO BOOK\"; panel 'WORLD TAKEOVER INCOMPLETE — 1 line'; conversation itself coherent."
+    },
+    {
+      "turn": 12,
+      "intent": "Thank Maren and walk on west to Harrowden (inn and meal announced)",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "none",
+      "misbooking": "time: the miller (t8) told 'Two, three hours' walk' from Fenholt to Harrowden (stored in place.updated report), the remaining leg was booked +60 (whole Fenholt → Harrowden 75 min); clock 12:10 while the prose shows evening; the extractor also moved him into the Cracked Pot (+15) on the announced inn",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "travel_time_flat + narrator_contradiction (evening prose at 12:10) + extractor_dropped (2 lines: quest.detail and quest.ready with 'intent.3' as a string)",
+      "npc_return": null,
+      "watch": [
+        "halt_time_vs_route",
+        "extractor_emergency",
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 3,
+      "evidence": "\"GOES — to Harrowden\"; clock 10:50 → 12:10, END loc.harrowden.the_cracked_pot. Miller at t8: \"Two, three hours' walk, though most folk take a cart a full half-day\". Prose: \"by the time the light lay flat and gold across the fields Harrowden was in front of him\", \"a fire lit against the evening, a half-dozen villagers over their suppers\". Panel 'WORLD TAKEOVER INCOMPLETE — 2 lines'."
+    },
+    {
+      "turn": 13,
+      "intent": "Order mutton and barley with bread and an ale for five gold and pay",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 4,
+      "evidence": "Narrator: \"Four gold for either, bread's in it, ale's a gold more.\"; \"ACCEPTS the offer — mutton and barley ... ale with the meal for 5 gold\"; gold 44 → 39; +20."
+    },
+    {
+      "turn": 14,
+      "intent": "Walk to the church, read the notice, ask the curate",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "\"GOES — to find the church, here in Harrowden\"; moved → loc.harrowden.harrowden_church +15; correction \"action 1; the engine treats it as not done\" despite the booked move. The curate resynced the clock in-story (\"it wants midday\"). Bounty and ledger thread lines rejected for unknown thread ids."
+    },
+    {
+      "turn": 15,
+      "intent": "Take up the wolf bounty with the curate; ask the widow where her brother's ledger was last seen",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "extractor_dropped: 1 line REJECTED quest.detail with quest null; the ledger request itself was kept as thread.t14.1",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 4,
+      "evidence": "\"NOTHING TO BOOK\" (no engine contract for the church bounty); panel 'WORLD TAKEOVER INCOMPLETE — 1 line'; t16 continued cleanly."
+    },
+    {
+      "turn": 16,
+      "intent": "Set out west toward the Hollow and search the roadside for the widow's ledger",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "narrator_contradiction (geography): the Hollow with Maren's cottage lies east, between Fenholt and Harrowden, but a second 'the Hollow' was created west of Harrowden (loc.harrowden.the_hollow); the player had the direction wrong and the world followed him",
+      "npc_return": null,
+      "watch": [
+        "go_frame_contradiction",
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 3,
+      "evidence": "\"GOES — to find the Hollow, here in Harrowden\" (+15) + \"SEARCHES the roadside near the Hollow ... SEARCH CHECK (PER 5 vs 6)\" failure (+80); clock 12:50 → 14:25; place line: \"the Hollow ... a shallow fold of land west of Harrowden: willow-lined stream, footbridge\"."
+    },
+    {
+      "turn": 17,
+      "intent": "Continue past the bridge to Will Carter's fold and ask about the tracks and his lamb",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "\"GOES — to Will Carter's fold\"; +15 (14:25 → 14:40); entity+ npc.will_carter; the curate's \"The bridge is a good hour's walk yet\" roughly fits the 95 min of t16 plus this leg."
+    }
+  ],
+  "chains": [
+    {
+      "turns": [
+        5,
+        6,
+        7
+      ],
+      "cause": "the 5-gold total for stew, bread and beer was never recorded ('Five if you're wanting the beer on top of it' rejected as currency_missing): t5 NOT BOUGHT, t6 planner failed on 5 vs 4 gold, t7 overcharged 6 gold",
+      "length": 3
+    }
+  ],
+  "product_abort": false,
+  "notes": [
+    "Travel between towns: every road leg arrived, but times were flat (Alderwatch → Fenholt 60 min against 'two hours'; Fenholt → Maren's cottage 15 min filed under Fenholt; cottage → Harrowden 60 min, so Fenholt → Harrowden 75 min against the miller's 'Two, three hours' walk'). travel_time_flat appeared again in this candidate build. The prose at t12 had evening at 12:10; the curate resynced it two inputs later ('it wants midday').",
+    "PULSE: the carter at t3 worked well, but no PULSE halt happened on any road leg (all travel rolls missed), so halt-vs-route itself was not tested. The defects recorded under halt_time_vs_route are flat leg times.",
+    "Meal purchase at The Mill Dam (t5–t7, chain of 3): the abbreviated price 'Five if you're wanting the beer on top of it' was rejected (currency_missing), the planner then failed on '5 vs 4 gold', and the third try booked 6 gold (4 + a 2-gold jug bought after the reply). The price-words / abbreviated-quote pattern appeared again in this candidate build. The second meal at the Cracked Pot (t13) was booked cleanly at 5 gold.",
+    "World consistency: the Fenholt innkeeper duplicate (t4 npc.innkeeper → t5 npc.milldam_innkeeper; NPC reuse 1/2, Maren reused); two 'Hollows' (east one by Maren's cottage, new loc.harrowden.the_hollow west of Harrowden, t16); extractor schema drops at t11 (memory without text), t12 (2 quest lines with 'intent.3' as a string) and t15 (quest.detail null); the correction 'treats it as not done' was sent after the booked church move (t14).",
+    "End: 'done' at the 17-input limit (engine status 'turn 16' because t6 was a NOT EXECUTED planner failure); safeContinuations 1; product_abort false. Positive: atmospheric road scenes, consistent people (carter, miller, Maren, curate, widow), sensible directions; no other-currency slips in C."
+  ]
+}

@@ -1,0 +1,383 @@
+{
+ "run": "P1-E-31008",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge to the Guild hall and read the board for a novice dungeon contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (1 content-free 'answer' line rejected by schema; travel and board read were booked, next turn ran clean)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge: he arrives ... (booked)\" / \"READS the Novice board\" → 5× quest.created + board.shown; \"REJECTED answer:schema\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\". Board card: \"Clear Mossback Warrens — Level 1 · Novice · quest level 5\"."
+  },
+  {
+   "turn": 4,
+   "intent": "Accept the Mossback Warrens contract at the desk",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "not a Guild member (correct refusal; clerk names the 20-gold fee)",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"CANNOT ACCEPT — \\\"Clear Mossback Warrens — Level 1\\\": he is not a Guild member.\" Clerk: \"Registration's twenty gold, one time.\""
+  },
+  {
+   "turn": 5,
+   "intent": "Register with the Guild and pay the 20 gold fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (quality finding: the clerk tells the Warrens contract as 'Marked active' although no quest.accept was booked; the engine correction followed, but the player never re-accepted)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice\"; coin pc -20, gold 50 → 30, obj.guild_plate. Prose: \"Warrens contract. Give it here.\" ... \"Marked active.\" Correction: \"still LISTED on the Guild board: Alaric has not accepted it\"."
+  },
+  {
+   "turn": 6,
+   "intent": "Travel east along the quarry track to the Mossback Warrens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator time slip (no halt): prose 'Past noon' / 'afternoon' while the clock was booked to 10:20",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Mossback Warrens\"; \"moved → loc.mossback_warrens · time +60 (travel)\", d0 09:20 → 10:20; prose \"Past noon the ruts climbed\" ... \"the afternoon getting fat\"."
+  },
+  {
+   "turn": 7,
+   "intent": "Enter the Warrens through the palisade gap, sword drawn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — on into part 1 of level 1 of Mossback Warrens\"; lookouts set level 1 and level 2 (HP 45/54); card \"ACTIVE SCENE — Goblin Lookout A · HP 45/45 · ENGAGED\". Correction: \"no attack or damage was booked\"."
+  },
+  {
+   "turn": 8,
+   "intent": "Attack Goblin Lookout A with Heavy Slash, closing on it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (empty plan: planner applied 'Attacks ... are handled elsewhere: no command' although use_skill exists; target was ENGAGED on the card); narrator turned the swing into a parley",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan [[]]; \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; planner reasoning: \"Rules say \\\"Attacks, sneaking and # commands are handled elsewhere: no command.\\\" So empty list.\" Prior card: \"Goblin Lookout A · HP 45/45 · ENGAGED\"."
+  },
+  {
+   "turn": 9,
+   "intent": "Half-lower the sword and parley: offer to show the Guild paper",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; goblin: \"Paper says Mossback not hunted ... Which? Paper, or no paper?\""
+  },
+  {
+   "turn": 10,
+   "intent": "Show the contract slip to the horn goblin",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"Chief's paper says Mossback salt-trade, iron-trade, no hunt. Two papers cannot both be true.\""
+  },
+  {
+   "turn": 11,
+   "intent": "Withdraw from the warrens and walk back to Ashbridge to ask the Guild clerk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "go_frame_contradiction (booked loc.ashbridge, prose continues into the Guild hall at the counter; clerk, crossbow man and farmwoman were relocated from the hall to loc.ashbridge instead of moving the PC — hall-bound actions such as accept/turn-in are no longer possible in state)",
+   "npc_return": {
+    "who": "clerk, crossbow man, farmwoman (npc.pashbridge_clerk, npc.pcrossbow_man, npc.pfarmwoman_ashbridge)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Ashbridge\"; \"moved → loc.mossback_warrens · time +15\" / \"moved → loc.ashbridge · time +60\"; prose \"The Guild hall was cooler, lamplit at the counter ... The clerk was there\"; \"entity.updated {\\\"id\\\":\\\"npc.pashbridge_clerk\\\",\\\"set\\\":{\\\"at\\\":\\\"loc.ashbridge\\\"}}\"."
+  },
+  {
+   "turn": 12,
+   "intent": "Put the slip on the counter and ask the clerk which paper is valid",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner_unchosen_action (quest.turn_in read from 'I set the Guild contract slip on the counter'; engine refused it, nothing booked, conversation carried the turn)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan quest.turn_in; \"CANNOT TURN IN — \\\"Clear Mossback Warrens — Level 1\\\" is listed.\" Clerk: \"There *is* a standing trade acknowledgment on the Mossback warren.\""
+  },
+  {
+   "turn": 13,
+   "intent": "Declare the contract stands and go back to clear level 1 of the Warrens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (clerk: 'your name goes against the contract as taken' while the quest stays listed; 'I'll take the job as posted' was not planned as quest.accept — and in state he stood at loc.ashbridge, not the hall) + prose time slip (sunset at 13:05)",
+   "npc_return": {
+    "who": "Goblin Lookouts A/B at the warren mouth",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"GOES — to Mossback Warrens\"; moved → loc.mossback_warrens.l1_s1, d0 11:50 → 13:05; \"scene.entered {\\\"id\\\":\\\"mon.mossback_warrens_c1_l1_e1_1\\\"...}\". Prose: \"your name goes against the contract as taken\"; \"the sun had dropped behind the western ridges\"."
+  },
+  {
+   "turn": 14,
+   "intent": "Heavy Slash Lookout A (no movement declared; target at SHORT)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out of range (Heavy Slash ENGAGED only, no declared move); narrator consistent",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"COMBAT — not possible: Goblin Lookout A is at SHORT; Heavy Slash reaches ENGAGED at most and no declared movement brings it into range. Nothing spent, nothing rolled.\""
+  },
+  {
+   "turn": 15,
+   "intent": "Step in and Heavy Slash Lookout A",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (declared movement 'I step in' not planned as move closer; combat.js allows one declared closer band SHORT → ENGAGED before the skill); narrator explained it as goblins backing off",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan only use_skill warrior.heavy_slash (no move); \"COMBAT — not possible: Goblin Lookout A is at SHORT; Heavy Slash reaches ENGAGED at most and no declared movement brings it into range.\" Prose: \"the lookouts would not let the distance die\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Sheathe the sword and call for talks with the chief",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Starter Longsword unequipped (weapon slot emptied) for 'I sheathe my sword' — unchosen gear change",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_misread (planner rule: unequip is 'Not sheathing or slinging the weapon he keeps'); also npc_duplicate: chief created as npc.goblin_chief (t15) and again as npc.mossback_chief",
+   "npc_return": null,
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "Plan unequip (reasoning \"Sheathe = unequip sword\"); \"UNEQUIPS — Starter Longsword.\"; \"item.equipped {\\\"id\\\":\\\"pc\\\",\\\"slot\\\":\\\"weapon\\\",\\\"item\\\":null}\"; t15 \"entity+ npc.goblin_chief\" / t16 \"entity+ npc.mossback_chief Mossback Chief\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Show the contract to the chief and open the paper dispute",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (2 thread lines rejected by schema: chief's question and treaty thread update; never re-recorded)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"REJECTED thread:schema · REJECTED thread:schema\"; panel \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\"."
+  },
+  {
+   "turn": 18,
+   "intent": "Answer the chief, refuse to kill on disputed ground, ask to leave in peace",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (thread schema again: resolution of threat thread.t14.1 lost, thread stays open)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"REJECTED thread:schema\" (thread.t14.1 status resolved); panel \"WORLD TAKEOVER INCOMPLETE — 1 line\". Chief: \"You go up out of our ground, no blood ... The horn walks you to the edge of our mark.\""
+  },
+  {
+   "turn": 19,
+   "intent": "Accept the chief's terms; follow the horn goblin to the edge of the mark and leave level 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "moved deeper into part 2 of level 1 (loc.mossback_warrens.l1_s2) instead of out of the warrens",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner/engine dungeon direction: go {new:'the edge of the warren mark'} inside the dungeon booked as 'the engine's next part' (exit link.1 out was listed); narrator bent the story to the booking; horn goblin re-created as npc.horn_goblin",
+   "npc_return": {
+    "who": "horn goblin (one of the part-1 lookouts mon.mossback_warrens_c1_l1_e1_x)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "novice_enemy_level",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — on into part 2 of level 1 of Mossback Warrens (the engine's next part ...)\"; prose \"The door out is behind. You walk ahead, you walk deeper.\"; \"entity+ npc.horn_goblin\"; Goblin Spearman A level 5, \"HP 81/81\" (ATK 21) for an L1 novice, no fight."
+  },
+  {
+   "turn": 20,
+   "intent": "Lay the sword down and tell the spearmen he will not fight",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "follow-on of t16: 'unbuckle my scabbard' answered NOTHING TO DO because the sword was already unequipped; the drop itself was booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"1. NOTHING TO DO — he has nothing like that equipped. / 2. DROPS — Starter Longsword; it stays here\"; item.changed qty -1 dropped, obj.t39.starter_longsword at l1_s2."
+  },
+  {
+   "turn": 21,
+   "intent": "Take the sword back, buckle it on, walk out under the chief's word",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_clarify_danger_on_way (only way out runs through part 1 where the truce lookouts were 'left'; the truce is not modelled) — take/equip booked; narrator walked him toward part 1 anyway",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"TAKES — Starter Longsword along. / EQUIPS — Starter Longsword\"; \"ACTION NEEDS CLARIFICATION — \\\"I walk out now ...\\\" → go: danger on the way | QUESTION — the way he knows to Mossback Warrens leads back through part 1 of level 1 ... does he go there?\""
+  },
+  {
+   "turn": 22,
+   "intent": "Follow the horn goblin past the two lookouts, then take the stair up and out toward Ashbridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "moved deeper into part 3 of level 1 (l1_s3, unvisited) instead of back through part 1 to the exit",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_misread dungeon direction (go {new:'on'} for 'toward the two lookouts' who stood at part 1) → engine next part; exit and journey steps NOT DONE as conditional on it; narrator retold ('It did not climb', 'Stair is not near yet', 'different goblins'); run ended here",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"GOES — on into part 3 of level 1\"; \"NOT DONE — \\\"I take the first stair up and out of the warrens\\\"\"; moved → loc.mossback_warrens.l1_s3; prose \"It did not climb.\" / \"Stair is not near yet\"."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    17,
+    18
+   ],
+   "cause": "extractor_dropped (thread lines rejected by schema two turns running; chief's question and the threat-thread resolution never recorded)",
+   "length": 2
+  },
+  {
+   "turns": [
+    21,
+    22
+   ],
+   "cause": "dungeon_exit_not_booked (t21 danger-on-the-way question for the only way out; t22 'toward the lookouts' booked as next part deeper, exit NOT DONE)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Combat never happened: t8 attack dropped by the planner (empty plan, 'NOTHING TO BOOK') with the target ENGAGED; t14 correct range refusal; t15 'I step in and attack' refused because the planner dropped the declared step (engine allows one closer band). Each time the narrator covered it as goblin parley/retreat, and the player moved to diplomacy. The guide goal (fight, pull back, return) went untested.",
+  "Contract never accepted: t4 correct refusal (not a member); t5 registration correct but the narrator told the slip 'Marked active' (engine correction issued); t12 turn-in refused 'listed'; t13 narrator 'your name goes against the contract as taken'. The whole dungeon visit ran with the quest still listed, so the player was misled.",
+  "Dungeon exit is broken. The player tried to leave three times (t19, t21, t22) and ended deeper each time (l1_s1 → l1_s2 → l1_s3). {new:...}/'on' moves inside a dungeon always become 'the engine's next part'; the only way out was gated by a danger-on-the-way question about lookouts under a narrated truce. The narrator bent the fiction to the bookings ('You walk ahead, you walk deeper', 'Stair is not near yet').",
+  "World-state slips: t16 'sheathe' booked as unequip (the planner rule says not), so t20 'unbuckle' became NOTHING TO DO. NPC duplicates: chief (npc.goblin_chief t15 / npc.mossback_chief t16) and horn goblin (lookout → npc.horn_goblin t19). t11: prose at the Guild-hall counter while the PC was booked to loc.ashbridge, and the hall NPCs were moved into the town. Clock vs prose: half-day trips booked as +60 min, with 'past noon' at 10:20 and sunset at 13:05.",
+  "Positive: an emergent, coherent treaty storyline (goblin 'paper' vs Guild contract, clerk's ledger check, chief keeps the slip) with stable IDs for the Ashbridge NPCs and lookouts across scene changes. Part 2 held a level-5 Goblin Spearman (HP 81, ATK 21) on 'level 1 · Rank F' for an L1 novice, warned only by 'quest level 5' and the risk line; no fight. Ended normally at 22 inputs; no product abort."
+ ]
+}

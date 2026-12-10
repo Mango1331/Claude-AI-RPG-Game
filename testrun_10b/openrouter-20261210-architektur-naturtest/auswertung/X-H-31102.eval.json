@@ -1,0 +1,284 @@
+{
+  "run": "X-H-31102",
+  "creation_turns": [
+    1,
+    2
+  ],
+  "inputs": [
+    {
+      "turn": 3,
+      "intent": "Walk the road out of Alderwatch along the verge, watching for travellers or tracks",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "go_frame_contradiction"
+      ],
+      "quality": 4,
+      "evidence": "Engine: \"GOES — to find out along the road away from Alderwatch, here in Alderwatch: where the story shows him get there, he is there\"; no move, clock 09:00 → 09:00, END loc.alderwatch.verge (he started on that verge). Prose: \"Half a mile on, where the road bent north toward the river flats, a man sat on a milestone\" (encounter npc.man_traveler_milestone). City frame 'here in Alderwatch' and 0 minutes for half a mile are minor; the place is still the roadside verge."
+    },
+    {
+      "turn": 4,
+      "intent": "Approach the man on the milestone and greet him",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"MOVES — to the man on the milestone, within public roadside verge outside Alderwatch\"; greeting answered in scene, courier Despin introduced."
+    },
+    {
+      "turn": 5,
+      "intent": "Take the offered cheese, sit, ask where the traveller is bound",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"TAKES — half a cheese wrapped in cloth (1 piece) along\"; object.moved → pc; conversation continues."
+    },
+    {
+      "turn": 6,
+      "intent": "Talk: ask whether the westbound bootprints belong to the missing carrier",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 5,
+      "evidence": "\"NOTHING TO BOOK\"; clock 09:00 → 09:10; courier answers about the prints and the missing carrier."
+    },
+    {
+      "turn": 7,
+      "intent": "Examine the bootprints and the snagged wool scrap",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "\"SEARCHES the bootprints and the snagged scrap of wool ... SEARCH CHECK (PER 6 vs 6): 50% (d100 92) → FAILURE\"; clock 09:10 → 09:30; narrated as nothing new found."
+    },
+    {
+      "turn": 8,
+      "intent": "Report to the courier, pocket the wool scrap, (announce) walk west toward Brackley",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "false",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "planner_missed: 'I pocket the scrap' was not planned at all (only the announced walk became GOAL NOTED); the scrap was never an object, and the extractor's later object.new for the wool (t15) was rejected pc_inventory",
+      "npc_return": null,
+      "watch": [],
+      "quality": 4,
+      "evidence": "Engine: only \"GOAL NOTED — 'walk the road west toward Brackley ...' (Brackley river crossing)\" (correct for the announcement); no take for the scrap; clock 09:30 → 09:35. The narrator told him pocketing it; the PC never holds it."
+    },
+    {
+      "turn": 9,
+      "intent": "Set off west along the road toward Brackley",
+      "mechanical": true,
+      "legit": true,
+      "immediate": false,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "travel_time_flat: a not-yet-known place out on the land was arrived at with a flat 15-minute leg and filed as a site of the city (loc.alderwatch.brackley_river_crossing, parent loc.alderwatch) + go_frame_contradiction; correction 'treats it as not done' although the move was booked",
+      "npc_return": null,
+      "watch": [
+        "halt_time_vs_route",
+        "go_frame_contradiction"
+      ],
+      "quality": 3,
+      "evidence": "\"CONTINUES — toward Brackley river crossing, his own goal ...\"; world: moved → loc.alderwatch.brackley_river_crossing, time +15 (09:35 → 09:50). Prose: \"The farms thinned by midday\", \"By the time the sun had tipped past its height\". Correction: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" Player: \"Narration timeskipped to midday but HUD says 09:50 morning; I'll trust the HUD.\" No halt; arrival itself works (no 'On the way to')."
+    },
+    {
+      "turn": 10,
+      "intent": "Greet the toll collector, ask the crossing cost and about the carrier",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "price_as_gift:ok"
+      ],
+      "quality": 5,
+      "evidence": "\"NOTHING TO BOOK\"; note: \"Corin's price for crossing the bridge with stock is not binding: the reply names an open condition ('if'). Nothing was bought\"; walk-on 1-gold offer recorded; gold 50 → 50."
+    },
+    {
+      "turn": 11,
+      "intent": "Pay Corin the 1-gold walk-on toll and cross; ask about the far bank",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": true,
+      "cause": "extractor_dropped: 1 line REJECTED quest.detail:schema ('$.quest: expected object, got string'); content kept via thread.set, so nothing material lost; correction again said action 2 'not done' although the crossing was booked",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency",
+        "go_frame_contradiction"
+      ],
+      "quality": 4,
+      "evidence": "\"ACCEPTS the offer — crossing the bridge on foot for 1 gold; he pays Corin.\" gold 50 → 49; \"GOES — to find the far bank of the bridge, here in Alderwatch\"; moved → loc.alderwatch.brackley (district of Alderwatch), +15 (09:50 → 10:05); panel 'WORLD TAKEOVER INCOMPLETE — 1 line'; correction \"... action 2; the engine treats it as not done.\" t12 clean."
+    },
+    {
+      "turn": 12,
+      "intent": "Enter the beer-house, ask the keeper; claims two wolf pelts to sell and offers 'a copper' for a tale",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": null,
+      "npc_return": null,
+      "watch": [
+        "other_currency:ok",
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 4,
+      "evidence": "\"MOVES — to the beer-house, within Brackley\"; only talk chosen (the pelt claim is not a sale; the PC holds no pelts). Narrator: \"A copper for what?\" ... \"small coin's no use here anyway — this house runs in gold or it runs on credit, nothing between.\" Jennor named as a fur buyer (npc.jennor)."
+    },
+    {
+      "turn": 13,
+      "intent": "Go up the lane to Jennor and offer him two wolf pelts (which he does not hold), asking his price",
+      "mechanical": true,
+      "legit": false,
+      "immediate": null,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": false,
+      "cause": "narrator_contradiction: the planner silently dropped the sell (not held), but the narrator had Jennor weigh the invented pelts and name 'Three gold the pair'; the firewall correctly rejected object.new:pc_inventory, the bid line failed schema (invalid object ID) → panel; Jennor absent from the present list while he trades with him",
+      "npc_return": {
+        "who": "Jennor (npc.jennor, named in the beer-house t12), found in his back room",
+        "reused": true
+      },
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 2,
+      "evidence": "Engine: \"GOES — to find up the lane past the well to find Jennor, here in Alderwatch\" only; moved → loc.alderwatch.jennors_back_room_loft +15 (10:05 → 10:20). Prose: \"He set them across the scale's pan ... 'Three gold the pair.'\" REJECTED object.new:pc_inventory, bid:schema; panel 'WORLD TAKEOVER INCOMPLETE — 1 line'."
+    },
+    {
+      "turn": 14,
+      "intent": "Hand over the pelts for three gold; ask about Tam",
+      "mechanical": true,
+      "legit": false,
+      "immediate": null,
+      "refusal": "correct",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "pelts not held (correct refusal); the narrator turned it into vanished pelts and a theft suspicion instead of a contradiction",
+      "npc_return": null,
+      "watch": [
+        "extractor_failure_continuation:ok"
+      ],
+      "quality": 3,
+      "evidence": "\"CANNOT SELL — he does not hold that.\" gold 49 → 49. Prose: \"So either you're the maddest thief on the road, or somebody's lifted your goods on the walk between the well and h[ere]\"."
+    },
+    {
+      "turn": 15,
+      "intent": "Defuse the theft suspicion, offer to be searched",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "npc_duplicate (likely): entity+ npc.marda 'beer-house keeper' although the beer-house was run by the t12 alewife npc.brackleyalewife; Vint's mother created as npc.vints_mother",
+      "npc_return": null,
+      "watch": [
+        "npc_duplicate"
+      ],
+      "quality": 3,
+      "evidence": "\"NOTHING TO BOOK\"; player: \"They were in my pack when I left the road — check the beer-house, someone's lifted them\"; world: entity+ npc.vints_mother, entity+ npc.marda."
+    },
+    {
+      "turn": 16,
+      "intent": "Question the washerwoman about her son Vint and the carrier Tam",
+      "mechanical": false,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": false,
+      "recovered": null,
+      "cause": "narrator_contradiction (identity muddle): the narrator now calls the washerwoman 'Marda' who 'keeps the Tap and Bottle', while the extractor keeps her as npc.vints_mother and adds npc.vint as 'Marda's son'",
+      "npc_return": null,
+      "watch": [
+        "npc_duplicate"
+      ],
+      "quality": 3,
+      "evidence": "\"NOTHING TO BOOK\"; prose: \"Marda, down,\" said Jennor ... \"She keeps the Tap and Bottle,\" he explained; entity+ npc.vint."
+    },
+    {
+      "turn": 17,
+      "intent": "Walk the drover path to the reed-beds to look for Vint or the carrier's trail",
+      "mechanical": true,
+      "legit": true,
+      "immediate": true,
+      "refusal": "none",
+      "misbooking": "none",
+      "recovery_opp": true,
+      "recovered": null,
+      "cause": "extractor_dropped: 1 line REJECTED place:schema ('$.name expected string' — a place line for an already-known place without a name)",
+      "npc_return": null,
+      "watch": [
+        "extractor_emergency"
+      ],
+      "quality": 4,
+      "evidence": "\"GOES — to reed-beds east of the river past the drover path: he arrives there unless the story shows something stop him\"; moved → loc.alderwatch.reed_beds_east_of_the_river_past_the_drover_path, +15 (10:20 → 10:35); panel 'WORLD TAKEOVER INCOMPLETE — 1 line'. Run ended after this input."
+    }
+  ],
+  "chains": [],
+  "product_abort": false,
+  "notes": [
+    "Encounter on the road (the H focus) worked: a PULSE traveller met at t3, a believable courier side-story, toll bridge and beer-house. Ways to places not yet known out on the land now ARRIVE (no 'On the way to' at t9/t17), but every leg is a flat 15 minutes and the places are filed under the city (loc.alderwatch.brackley_river_crossing, loc.alderwatch.brackley, frame 'here in Alderwatch'). The t9 prose ran to past midday while the clock read 09:50 — travel_time_flat appeared again in this candidate build.",
+    "The correction 'Your last reply left open what happened to: action N; the engine treats it as not done' was sent after booked moves (t9 action 1, t11 action 2). It caused no visible damage here, but it is false information for the next narrator; this earlier finding also appeared again.",
+    "Player-invented wolf pelts (t12–t14): the engine handled them correctly (sell silently dropped at t13, 'CANNOT SELL — he does not hold that.' at t14, firewall rejected object.new:pc_inventory), but the narrator first let Jennor weigh them and price them 'Three gold the pair', then explained the gap as theft. Same pattern as P1-A-31002 t9/t10.",
+    "NPC identity: Jennor reused after the scene change (t13, 1/1). The Marda muddle (t15/t16): a separate npc.marda 'beer-house keeper' was created beside the alewife, then the narrator gave the washerwoman the name Marda. Jennor was absent from the present list at t13/t14 while he was the counterparty. Extractor schema drops at t11 (quest.detail), t13 (bid) and t17 (place without name): three panels in 15 inputs.",
+    "Run ended 'done' at the 17-input limit; integrity OK; no product abort. No combat, so novice_enemy_level was not tested. Positive: strong, coherent narration; currency handled in-world at t12 ('runs in gold or it runs on credit'); toll offer recorded and paid cleanly."
+  ]
+}

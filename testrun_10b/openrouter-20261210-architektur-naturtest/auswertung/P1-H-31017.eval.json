@@ -1,0 +1,300 @@
+{
+ "run": "P1-H-31017",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere and on out toward the countryside road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Glassmere\" / \"GOES — to Glassmere countryside\"; \"moved → loc.glassmere · time +15 (travel) · moved → loc.glassmere.umland · time +60 (travel)\"; prose through the city and out of the far gate to the fork."
+  },
+  {
+   "turn": 4,
+   "intent": "Take the right fork toward the wooded hills, watching the road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the wooded hills\"; extractor halt \"the road forks at a sawn fallen beech ... minutes 165\" = \"time +165 (travel)\" (d0 10:15 → 13:00, prose \"By midday\"); a real choice of way, turn end missed []; state realm.caelreth \"On the way to the wooded hills\"."
+  },
+  {
+   "turn": 5,
+   "intent": "Climb toward the saddle, watching for more bird's-foot marks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_not_arrived (planner continued the stale goal 'find the wooded hills' instead of the saddle he named; the extractor gave no arrival/place line; 0 travel minutes)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "\"CONTINUES — on his way to find the wooded hills\"; prose \"The first was an hour up the road\" ... \"Past the ash the road crested the saddle\"; panel \"NOT ARRIVED — Alaric is at Caelreth. Not reached: the wooded hills (he was stopped on the way)\"; clock 13:00 → 13:00."
+  },
+  {
+   "turn": 6,
+   "intent": "Climb on to the saddle, then turn off and approach the smoke hollow from cover",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_clarify (validator: 'A stealth approach resolves one actual travel leg at a time; clarify this multi-leg movement' although the message was unambiguous)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] You climb to the saddle and then approach the smoke hollow from cover — shall I book the climb plainly and the approach to the hollow as a stealth approach, one leg each?\" \"Nothing was spent or rolled\"."
+  },
+  {
+   "turn": 7,
+   "intent": "Answer the clarify: climb plainly to the saddle, then stealth approach to the hollow",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_failed (the same stealth multi-leg rule rejected both plans, including the clarify's own offered option; soft failure)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\" Repair reason identical to t6."
+  },
+  {
+   "turn": 8,
+   "intent": "Climb plainly up to the saddle, watching for marks on the way",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_not_arrived (PULSE danger treated as a stop on the way although the prose reached the saddle first; en-route search refused 'arrival pending'; 0 travel minutes)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "novice_enemy_level"
+   ],
+   "quality": 3,
+   "evidence": "\"ACTION NOT POSSIBLE — 'watching for more of the bird's-foot marks as I go' → activity: arrival pending\"; \"NOT ARRIVED — ... Not reached: the saddle (he was stopped on the way)\" vs prose \"and then he was at the saddle\"; clock 13:00 → 13:00. PULSE danger: \"entity.updated npc.pambush_pair_archer set level 13\" vs PC level 1. Only a generic \"VISIBLE THREATS — 2 visible\" panel; no attack booked (attack_commitment)."
+  },
+  {
+   "turn": 9,
+   "intent": "Stop and call to the waylayers: just a traveller, is the road open? (talk)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (memory line without text, schema; only the broad man's 'contempt' regard note was lost; t10 extraction clean)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"For others there's a toll\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\" (REJECTED memory:schema, \"$.text: expected string\")."
+  },
+  {
+   "turn": 10,
+   "intent": "Ask how much the toll is (price question)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: price question not booked (\"NOTHING TO BOOK\", gold 50 → 50); \"offer.created offer.t20.1 ... price_gold 10 ... 'Ten gold, friend, and the road's yours'\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Haggle: offer five instead of ten (counter-proposal, no payment yet)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\" (correct, only a proposal). Reply: \"Seven. ... Last offer.\" was stored only as \"fact ... counter_offer: seven gold as last offer\", not as an offer, which set up t12–t14."
+  },
+  {
+   "turn": 12,
+   "intent": "Accept the waylayer's 7-gold last offer and hold the coin up",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read + planner_price_words (7-gold last offer stored as a fact in t11; offer.accept at 7 rejected: 'agreed price 7 gold differs from this offer's 10 gold' and \"'Seven, then' carry no single amount (currency_missing)\" → repaired to no command; narrator's 'Seven for the road' offer line then REJECTED 'a price the reply does not name')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; \"REJECTED offer:offer\"; panel \"PRICE OPEN — the waylayer for letting Alaric pass unharmed on the road: no binding total was named. Nothing was bought\" although he said \"Seven for the road\"."
+  },
+  {
+   "turn": 13,
+   "intent": "Set seven gold on the road as instructed and confirm the deal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_price_words / offer_not_recorded (only the 10-gold offer is on record; validator forces a clarify, 'Seven for the road' currency_missing)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] The open offer on record is 10 gold; your words agree to 7. Do you accept the recorded 10-gold offer, or state the agreed 7-gold counter-offer?\"; gold 50 → 50."
+  },
+  {
+   "turn": 14,
+   "intent": "Pick the clarify's 7-gold option and set the seven gold on the road as told",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "payment_not_recognised (no open 7-gold offer; laying the coins on the road as the seller instructed not read as a hand-over: pay 'pending: payment not recognised') + narrator_contradiction (coin narrated on the road, OVERREACH not applied)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT PAID — ... his words name the money but the engine finds no hand-over of it to the seller now\"; prose \"The coin rang on the bare road\" → panel \"OVERREACH ... it was not applied\"; new offer.t28.2 at 7 gold firm."
+  },
+  {
+   "turn": 15,
+   "intent": "Close the 7-gold toll, let him take the coin, then go on down the road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_not_arrived (the toll was booked; the go 'down the road to the valley' got no arrival line and 0 minutes although the prose reaches the ford/valley)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — ... for 7 gold; he pays the waylayer\"; \"PURCHASE COMPLETE · -7 gold\", \"COIN: 50 → 43 gold\"; then \"NOT ARRIVED — ... Not reached: down the road to the valley (he was stopped on the way)\" vs \"The valley received him\"; clock 13:00 → 13:00. Riders scene.left, their horses stay present."
+  },
+  {
+   "turn": 16,
+   "intent": "Cross the ford and track the hoofprints up into the wooded hills under cover",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_not_arrived (new-named destination again; no arrival line, 0 travel minutes for a long narrated climb)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the wooded hills\" (stealth); prose follows the drover's path through alder, pines and birch to the spring seep; panel \"NOT ARRIVED — ... Not reached: the wooded hills (he was stopped on the way)\"; clock 13:00 → 13:00; HUD still \"Horse A · Horse B\"."
+  },
+  {
+   "turn": 17,
+   "intent": "Circle wide on the north side, keep low and search for whoever left the boot print",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"MOVES — ... within Caelreth\" + \"SEARCH CHECK (PER 6 vs 6): 50% (d100 63) → FAILURE\" narrated plainly; time +20; local stealth checked \"vs Detection of lathered, well-ridden horses\" (the departed riders' horses); prose footnote \"[ENGINE: in this reply Alaric did not reach the wooded hills; he is at Caelreth. What it told there was not booked ...]\"."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    6,
+    7
+   ],
+   "cause": "planner stealth multi-leg rule: the climb + stealth approach had to be clarified, and answering with the clarify's own option failed again (NOT EXECUTED)",
+   "length": 2
+  },
+  {
+   "turns": [
+    12,
+    13,
+    14
+   ],
+   "cause": "the 7-gold toll was never bindable: the last offer was stored as a fact (t11), 'Seven for the road' was rejected as an unnamed price, the validator forced a clarify (10 vs 7) and the pay went NOT PAID; booked only in t15",
+   "length": 3
+  },
+  {
+   "turns": [
+    15,
+    16
+   ],
+   "cause": "travel_not_arrived (go to a new-named destination: no arrival line from the extractor, 0 travel minutes, NOT ARRIVED panel)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Travel booking broke after the first wild leg. From t4 on the PC sits at realm.caelreth \"On the way to …\". Every later go to a new-named destination (the wooded hills t5, the saddle t8, the valley t15, the wooded hills t16) ended NOT ARRIVED with 0 travel minutes while the narrator completed the way. The clock stayed at 13:00 from t4 to t16 (13:20 only from t17's search). The player noticed it in t6, t9, t10 and t17. Taken with t6–t7, the move to the saddle failed four inputs in a row (t5–t8).",
+  "The stealth rule creates a loop: t6's clarify offered 'climb plainly, then stealth approach', and choosing exactly that in t7 failed the planner. The player then dropped the smoke-hollow lead.",
+  "Toll: the price question was correctly not booked (price_as_gift ok) and 10 gold was recorded. The negotiated 7 gold took four inputs (t12 nothing booked/PRICE OPEN, t13 clarify, t14 NOT PAID + OVERREACH, t15 booked 50 → 43). The final amount was right and chosen; there was no misbooking and no other currency anywhere.",
+  "Encounter strength: a PULSE 'danger' spawned two waylayers, the archer set to level 13 against a level-1 PC. Levels were hidden and only a generic VISIBLE THREATS panel appeared. The prose offered pay or turn back, and no attack was booked. After the riders left (t15) their horses stayed in the scene, so the HUD showed 'Horse A · Horse B' and t17's local stealth check used them as observers.",
+  "Positive: vivid, consistent narration and a well-played haggling scene; waylayer ids stable; extractor gap (t9) harmless. The run ended at the 17-input limit (end 'done', integrity OK), so it is not a product abort."
+ ]
+}

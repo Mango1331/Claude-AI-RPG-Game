@@ -1,0 +1,279 @@
+{
+ "run": "P1-F-31013",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk along the road into Ashbridge to the market district",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to find the market district, here in Ashbridge\"; \"place+ loc.ashbridge.ashbridge_market_district ... moved → loc.ashbridge.ashbridge_market_district · time +15 (travel)\"."
+  },
+  {
+   "turn": 4,
+   "intent": "Enter the general store and browse its goods",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to find the general store\"; \"moved → loc.ashbridge.general_store · time +15 (travel) · entity+ npc.personstorekeeper ... scene.entered\"; present [\"shopkeeper[npc.personstorekeeper]\"]."
+  },
+  {
+   "turn": 5,
+   "intent": "Put candles, lamp oil and travel bread on the counter and ask the price for the three together",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"bread's a gold, the oil's two, the candles one for the bundle ... Four gold the lot\"; offer.t10.1 (1+2+1 gold) recorded; gold 50 → 50."
+  },
+  {
+   "turn": 6,
+   "intent": "Counter-offer three gold for the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\" (bid); shopkeeper: \"Four's my price and it stands. Three and a half I'll do, and not a copper under\" (half-gold price plus copper); \"REJECTED offer:offer\" for the restated 4-gold lot (currency_missing) while offer.t10.1 (4 gold) stays open."
+  },
+  {
+   "turn": 7,
+   "intent": "Accept three and a half gold for the lot and count it out",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "non-whole price introduced by the narrator in t6 (3.5 gold); gold is counted in whole coins, so the engine correctly booked nothing",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOT DONE — \\\"Three and a half it is — done\\\": 3.5 is no whole number of gold (gold is counted in whole coins). Nothing changes hands\"; shopkeeper: \"Half a gold is no coin at all, friend ... So it's four whole for the lot\"; gold 50 → 50 (his new \"three whole\" subset quote was dropped, currency_missing)."
+  },
+  {
+   "turn": 8,
+   "intent": "Pay four whole gold for the lot (candles, oil, bread)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_price_words (F4): \"the price words 'Four whole gold for the lot, then' are not a complete amount\" plus \"selected goods differ from his explicit order\"",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "System reply \"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\" while offer.t10.1 (4 gold) was open, gold 50, shopkeeper present; booked in t9."
+  },
+  {
+   "turn": 9,
+   "intent": "Pay four gold for candles, oil and bread together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — tallow candles, one bundle, flask of lamp oil, travel bread, wrapped in brown paper for 4 gold\"; P: \"transaction.completed ... coin pc -4 · object.created\" ×3; gold 50 → 46."
+  },
+  {
+   "turn": 10,
+   "intent": "Thank the shopkeeper; ask for a smith or craftsman who takes small custom orders",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; four recommendations stored as facts (Harn's forge, \"Merrit the cutler, two streets toward the gate\", Sera Wen, the joiner)."
+  },
+  {
+   "turn": 11,
+   "intent": "Go to Merrit the cutler and ask about a made-to-measure brass-capped blade",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "person_before_place (F5): Merrit created and set 'at loc.ashbridge.general_store' before the move, so he is not present at his own shop; his 5/7-gold quote dropped ('the seller npc.merrit_cutler is not present')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to find Merrit the cutler near the gate\"; \"entity.updated {\"id\":\"npc.merrit\",\"set\":{\"at\":\"loc.ashbridge.general_store\"}} · moved → loc.ashbridge.merrits_cutlery_shop\"; present []; \"REJECTED offer:offer\". Repaired in t12: \"scene.entered {\"id\":\"npc.merrit\"} · entity.updated ... at loc.ashbridge.merrits_cutlery_shop\"."
+  },
+  {
+   "turn": 12,
+   "intent": "Offer his hand for measuring and counter with four gold, half now and half on collection",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\" (bid); Merrit: \"Three gold ten the pair of us splits the difference, and I'll want the two down now\" – a sub-gold unit, and below the player's own bid of four; stored only as a fact (\"counteroffers custom blade at 'three gold ten ...'\"), no offer."
+  },
+  {
+   "turn": 13,
+   "intent": "Agree to 'three gold ten' and hand over the two-gold deposit Merrit asked for",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner chained the deposit to an unpriceable buy ('needs step 1'); 'three gold ten' is no gold amount (narrator currency); the extractor's blade offer was rejected (gear_offer: 'regular equipment requires a supported base and quality')",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"1. WANTS — custom-made blade to his measure; no price is known. / 2. NOT DONE — \\\"I hand over the two gold deposit\\\": it was to follow step 1, which did not happen\"; Merrit: \"Two gold of it in my hand now, and the rest — one gold ten — the third morning\"; gold 46 → 46."
+  },
+  {
+   "turn": 14,
+   "intent": "Restate the bargain and pay Merrit the two-gold deposit",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "payment_card_confirmation: the free payment is held as card dec.pay.t13.1 until a separate '#pay' message (by design: words do not pay)",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"NOT PAID — payment card dec.pay.t13.1: pay Merrit 2 gold ... Only the player's own message \\\"#pay dec.pay.t13.1\\\", sent on its own, pays exactly this; words do not.\"; thread.set \"... collection price one gold ten over the two-gold deposit\"; gold 46 → 46; paid in t15."
+  },
+  {
+   "turn": 15,
+   "intent": "Confirm the deposit payment card (#pay dec.pay.t13.1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"PAID — 2 gold to Merrit for deposit on a custom blade to his measure (card dec.pay.t13.1). Wallet 46 gold → 44 gold.\"; P: \"coin pc -2 · transaction.completed {\"to\":\"npc.merrit\",\"gold\":2,...,\"native\":true}\"."
+  },
+  {
+   "turn": 16,
+   "intent": "Take leave of Merrit and go to find an inn (asking for a room only announced)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "person_before_place (F5): innkeeper set 'at loc.ashbridge.merrits_cutlery_shop' before the move, so her 'Bed's a gold a night' quote was dropped; also an overreach false alarm (narrator showed the #pay deposit as instructed, engine corrected 'it did not happen')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"GOES — to find an inn in Ashbridge\"; \"entity.updated {\"id\":\"npc.innkeeper_of_the_broken_spear\",\"set\":{\"at\":\"loc.ashbridge.merrits_cutlery_shop\"}} · moved → loc.ashbridge.broken_spear\"; \"REJECTED offer:offer\" (\"seller npc.broken_spear_innkeeper is not present\"); correction \"Your last reply had Alaric decide something he had not decided (two gold for the custom blade paid to Merrit); it did not happen.\" although t15 booked it (gold 44 → 44, no double charge)."
+  },
+  {
+   "turn": 17,
+   "intent": "Take a room at the named one gold plus supper, pay for both, go up and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "person_before_place (F5) continued: innkeeper not present in state, so her named totals were rejected and both purchases expired; sleep refused because the room was not his",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT BOUGHT — a room for the night: the seller's price was not recorded (the seller innkeeper_broken_spear is not present)\"; \"NOT DONE — \\\"sleep until morning\\\": ... it is not his yet\"; prose \"the room's one gold the night — one gold for the room, and two gold for supper\"; gold 44 → 44, clock 10:00 → 10:00."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "cause": "person_before_place (F5): innkeeper left at Merrit's shop, room and supper quotes rejected twice ('seller ... is not present')",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "person_before_place (F5) hit both moves into a shop with a new keeper (t11 Merrit, t16 innkeeper). Each new person was set 'at' the previous place before the move, so state and HUD showed nobody present and that person's quotes were dropped (\"seller ... not present\"). Merrit was restored by his re-entry in t12; the innkeeper was not. As a result the room-and-sleep goal failed in t17 despite a named one-gold price and 44 gold.",
+  "Currency: the narrator twice introduced amounts that are not whole gold. In t6 \"Three and a half ... not a copper under\" led to the correct refusal in t7. In t12–t14 \"three gold ten\"/\"one gold ten\" implied a sub-gold unit, and the player adopted it. The engine never booked a non-whole amount; the full blade price stays unbookable, and only the 2-gold deposit exists in state.",
+  "Deposit path: in t13 the deposit was refused because the planner chained it to a buy with no price. In t14 it became a payment card, and in t15 '#pay' booked it correctly (46 → 44). The narrator was then told \"PAID BEFORE THIS INPUT ... narrate it as given\" and showed the hand-over, but the engine flagged that as overreach and told the next narrator \"it did not happen\". This false correction contradicts the booking, though there was no double charge.",
+  "Positives: the bundle purchase worked once the price words were plain (t9, 4 gold, three objects), and the half-gold refusal was explained well in-world. Recommendations were stored as facts. No misbookings. The run ended at the 17-input limit (end \"done\"), not a product abort.",
+  "Minor: the t8 planner failure on \"Four whole gold for the lot\" (F4) cost one input. Merrit's counter of \"three gold ten ... splits the difference\" is below the player's own bid of four, so the haggling is incoherent. A custom blade is also unrecordable as an offer without base and quality (gear_offer rejection), so the made-to-measure purchase had no booking path even at a valid price."
+ ]
+}

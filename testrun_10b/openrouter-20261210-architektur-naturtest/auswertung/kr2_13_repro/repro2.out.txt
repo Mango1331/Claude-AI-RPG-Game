@@ -1,0 +1,10 @@
+P2 P2-R-24046#125 turn.begun | cmd.interpreted | cmd.resolved | cmd.resolved | pulse.rolled | outcome.recorded
+  actions 1. TAKES — the eighteen coins, if it is there (the story decides whether he gets it).
+  rejected []
+P2 P2-R-24046#126 entity.created | scene.entered | scene.tactical | fact.asserted | fact.asserted | scene.left | entity.updated | thread.set | place.created | entity.updated | entity.updated | scene.moved | scene.entered | entity.updated | time.advanced | fact.asserted | object.created obj.t126.the_eighteen_coins | knowledge.gained | memory.recorded | memory.recorded | pulse.outcome | extract.applied
+  rejected []
+arch P2-R-24046#125 turn.begun | cmd.interpreted | cmd.resolved | cmd.resolved | pulse.rolled | outcome.recorded
+  actions 1. TAKES — the eighteen coins, if it is there; coin counts in his purse (coin the engine already paid him is not counted again).
+  rejected []
+arch P2-R-24046#126 entity.created | scene.entered | scene.tactical | fact.asserted | fact.asserted | scene.left | entity.updated | thread.set | place.created | entity.updated | entity.updated | scene.moved | scene.entered | entity.updated | time.advanced | fact.asserted | knowledge.gained | memory.recorded | memory.recorded | pulse.outcome | extract.applied
+  rejected []

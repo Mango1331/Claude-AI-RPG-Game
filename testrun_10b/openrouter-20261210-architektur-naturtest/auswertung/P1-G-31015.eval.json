@@ -1,0 +1,380 @@
+{
+ "run": "P1-G-31015",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk down the road to Ashbridge and look for the Guild hall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (place line 'loc.ashbridge.guild_hall alaric_here' schema-rejected; the hall was reached and booked in t4)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Ashbridge\" → \"moved → loc.ashbridge · time +15 (travel)\". Narrator invented a gate toll (\"took his coin for the toll, a single gold\") → \"overreach.noted {kind: payment ...}\", not applied, gold 50 → 50; \"REJECTED place:schema\" → panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"."
+  },
+  {
+   "turn": 4,
+   "intent": "Walk into the Guild hall; ask how to register and whether there are retrieval contracts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\" → moved, time +15; clerk: \"Registration's a one-time fee, twenty gold\"; 5× quest.created incl. quest.the_riding_glove_at_the_charcoal_burners_hut with a reserved anchor object (anchor.q....a2)."
+  },
+  {
+   "turn": 5,
+   "intent": "Pay the 20-gold fee and register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Fee named in t4; engine: \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... / 2. REGISTERS — done\"; P: \"transaction.completed ... gold 20 · coin pc -20 · guild.registered {rank Novice, power_rank F}\"; gold 50 → 30."
+  },
+  {
+   "turn": 6,
+   "intent": "Read the five notices, looking for a retrieval job",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "board.shown (5 listings) incl. \"The Riding-Glove at the Charcoal Burner's Hut — REACH the old charcoal-burner's hut; RECOVER Odren Slyne's riding-glove\" (55 gold); boar card \"reported minimum exceeds your level 1\"; prose: \"The fifth was the only one that asked for nothing to be killed.\""
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the riding-glove recovery contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"The Riding-Glove at the Charcoal Burner's Hut\\\" ... a thing to recover is handed over at the turn-in\"; P: \"quest.status ... from listed to active\" + object.created obj.slip.the_riding_glove_at_the_charcoal_burners_hut."
+  },
+  {
+   "turn": 8,
+   "intent": "Travel north along the charcoal roads to the old charcoal-burner's hut",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the old charcoal-burner's hut\" → \"moved → loc.ashbridge.umland.the_old_charcoal_burners_hut ... time +60 (travel)\"; new person entity+ npc.brey_fellis (\"I'm Brey Fellis, this is my pit\"); reach part shown as done."
+  },
+  {
+   "turn": 9,
+   "intent": "Tell Brey about the glove and ask whether he may go in and search",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Brey: \"Aye, go in and look. It's no skin off me.\" and offers \"I'll pay for the clearing. Twenty gold, and the logs are mine\"; fact \"allows Alaric to go into the hut and search for Odren Slyne's riding-glove\"."
+  },
+  {
+   "turn": 10,
+   "intent": "Enter the hut and search the rafters and the lean-to side for the glove",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 40) → SUCCESS — he finds Odren Slyne's riding-glove (obj.q.the_riding_glove_at_the_charcoal_burners_hut.a2) ... (taking it is his own decision)\"; P: object.created with holder loc (anchor bound, not auto-taken). Prose: \"no mark or name on it\" while the object reads \"silver spur-mark stitched at the cuff\"."
+  },
+  {
+   "turn": 11,
+   "intent": "Pick up the glove",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TAKES — Odren Slyne's riding-glove along.\"; P: \"object.moved {id: obj.q.the_riding_glove_at_the_charcoal_burners_hut.a2, to: pc}\"; panel \"QUEST READY FOR TURN-IN — The Riding-Glove at the Charcoal Burner's Hut\"."
+  },
+  {
+   "turn": 12,
+   "intent": "Offer to clear Brey's roof den for her twenty gold, asking to settle terms",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Brey restates terms (\"Twenty gold when the roof's clear and the beast dead or driven\"); three level-1 rank-F creatures created (mon.creroofwing_den_beast_1–3), attack commitments rejected. Odd correction: \"The engine's fights have killed none of the beast ... the deaths the last reply told of ... did not happen\" though no deaths were told."
+  },
+  {
+   "turn": 13,
+   "intent": "Agree to Brey's terms, ready the blade at the side of the doorframe and wait for the lead beast to drop",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (one content-free answer line: step 'done' flags)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the side of the doorframe\" / \"WAITS for the lead beast to drop for a while\"; \"time +20 (activity)\", \"scene.position {mon.creroofwing_den_beast_1, band ENGAGED}\"; \"REJECTED answer:schema\" → panel \"WORLD TAKEOVER INCOMPLETE — 1 line\"."
+  },
+  {
+   "turn": 14,
+   "intent": "Razor Cut the lead beast as it drops, then step back to the doorframe",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (quality only: the three opening beast hits, HP 80→68, are not narrated; prose has the PC strike first and shows 2 claw hits for 5 booked)",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "RESOLVED: three opening hits of 4, then \"Alaric: Razor Cut -> Roofwing Den Beast A [STA 100->95]: lands: 26 damage -> ... DEFEATED\", \"Alaric: moves away\", two more hits; P: \"encounter.started ... resource.changed hp 60\"; prose: \"The blade met the falling weight mid-drop\" ... \"Claws raked across his forearm and ribs — one, then the other\"."
+  },
+  {
+   "turn": 15,
+   "intent": "Razor Cut on beast B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "RESOLVED: \"Razor Cut -> Roofwing Den Beast B [STA 95->90]: lands: 23 damage -> ... DEFEATED\", C hits for 4 (HP 60→56); prose follows the order."
+  },
+  {
+   "turn": 16,
+   "intent": "Razor Cut on beast C",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (2 thread lines schema-rejected: the den-request resolution was recorded again in t17, but Brey's renewed 20-gold promise never was, and the payment then failed in t17)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "RESOLVED: \"Razor Cut -> Roofwing Den Beast C ... DEFEATED\"; \"Combat is over. Alaric gains 180 XP. LEVEL UP -> Level 2\"; loot Feather ×11, Talon ×5; \"REJECTED thread:schema\" ×2 → panel \"WORLD TAKEOVER INCOMPLETE — 2 lines\"; Brey: \"Twenty gold, like I said.\""
+  },
+  {
+   "turn": 17,
+   "intent": "Carry Brey's logs out from under the lean-to, hand them to her and receive the agreed 20 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "possession: obj.t34.the_burners_logs_from_under_the_lean_to created with holder pc although the prose hands every armload to Brey ('Brey took them from there, hauling them out to her pit-stand'); the logs stay in his pack to the end",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (give in the same message as a story-decided take: 'CANNOT GIVE — he does not hold that') + coin_evidence rejection of Brey's narrated payment ('twenty rounds of gold' → REJECTED coin.gift:coin_evidence)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "\"1. TAKES — the burner's logs from under the lean-to, if it is there (the story decides whether he gets it). / 2. CANNOT GIVE — he does not hold that.\" → panel \"ACTION NOT POSSIBLE — \\\"hand them to Brey\\\" → give: he does not hold it\", \"ITEM + the burner's logs from under the lean-to\"; prose \"counted it into his palm, coin by coin, twenty rounds of gold\" → \"REJECTED coin.gift:coin_evidence\", correction \"the 20 gold from npc.brey_fellis ... were not booked\"; gold 30 → 30; \"WORLD TAKEOVER INCOMPLETE — 1 line\"."
+  },
+  {
+   "turn": 18,
+   "intent": "Return to the Guild hall and hand in the glove for the contract, mentioning Brey's word",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.pclerkashbridge) after the hut trip",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object:ok",
+    "npc_duplicate:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — ... pays 55 gold. Wallet 85 gold. He hands over Odren Slyne's riding-glove; the Guild takes it for its client.\"; P: \"object.consumed {obj.q.the_riding_glove_at_the_charcoal_burners_hut.a2, by guild} · coin pc 55 · quest.status active→completed\", level 3; gold 30 → 85. Prose keeps the unbooked deal (\"twenty gold paid as spoke\"); superfluous correction \"the payment by npc.pclerkashbridge ... was not booked\"."
+  },
+  {
+   "turn": 19,
+   "intent": "Ask about the warrens job and whether any board contract is a retrieval job",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (quality only: warrens reward told as 'Fourteen-and-forty gold' while board and engine say 140)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "board.shown; clerk: \"Fourteen-and-forty gold to whoever closes it\" vs card \"Clear Mossback Warrens, Level 1 ... reward: 140 gold\"; correct: \"Nothing on the board now is a fetch-and-bring-back\"; object.created obj.t38.first_aid_kit_on_the_end_of_the_counter (holder loc) from \"There's a kit on the end of the counter\"."
+  },
+  {
+   "turn": 20,
+   "intent": "Take the counter's first-aid kit, bandage the forearm, and accept Mossback Warrens level 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"TAKES — first-aid kit on the end of the counter along. / USES — ... (a tool: it stays with him ...) / ACCEPTS — \\\"Clear Mossback Warrens, Level 1\\\" ... Payout (140 gold)\"; P: \"object.moved {obj.t38..., to pc}\", quest listed→active; HP stays 56. Prose repeats \"Fourteen-and-forty on turn-in\"; the Guild's kit stays in his pack (he wrote \"take\")."
+  },
+  {
+   "turn": 21,
+   "intent": "Travel east to Mossback Warrens and read the entry ledger at the mouth if he gets there before dark",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (time: travel booked +60 min, arrival 13:15, narrated as 'Half a day' into late afternoon with fading light)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Mossback Warrens\" → \"moved → loc.mossback_warrens · time +60 (travel) · time +10 (narration)\", clock 12:05 → 13:15; prose: \"Half a day it was. The light slid from noon toward late afternoon\", \"dusk-colored in the fading light\" (a route beat \"stopped him longer than a step\"); DUNGEON GATE card shown; ledger read."
+  },
+  {
+   "turn": 22,
+   "intent": "Enter the warrens, sneak past the spoil heaps and scout for the lookouts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "engine_false_refusal (search after a dungeon step in the same message: 'the earlier journey has not arrived yet'; little practical effect, since the room showed both lookouts, unaware; no detection roll recorded)",
+   "npc_return": null,
+   "watch": [
+    "conditional_travel_false_refusal",
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "\"1. GOES — on into part 1 of level 1 of Mossback Warrens\" → moved → loc.mossback_warrens.l1_s1 (+15); \"2. NOT DONE — \\\"as I scout for the lookouts the ledger warned about\\\": the earlier journey has not arrived yet\". Lookouts: mon.mossback_warrens_c1_l1_e1_1 \"level\":5 (max_hp 81, atk 21) + e1_2 level 1, against Alaric L3 at 56/80 HP; the board gave only \"Risk: groups and stronger foes\". Run ends here (input limit)."
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "cause": "extractor_dropped / world takeover of Brey's den deal (t16: promise and resolution threads schema-dropped; t17: give refused, coin.gift rejected, 1 more line dropped) — the agreed 20 gold were never booked",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Scenario G core path worked end to end. The recovery contract was found on the board (t6) and accepted (t7). After reaching the hut (t8), the engine search placed the reserved anchor object, not auto-taken (t10). The player took it (t11 → READY), carried it through a side fight, and the desk took it at turn-in (t18: glove consumed by the Guild, +55 gold, level 3). reserved_quest_object passed: no false lock, no loss or sale.",
+  "Main defect, Brey's side deal (t12–t17): the agreement and the fight worked (3 L1 beasts in 3 inputs, loot, XP, level 2). t17 then failed: the give after the take was refused, the narrated 20-gold payment was rejected (coin_evidence on 'twenty rounds of gold'), and the logs were booked into Alaric's pack. Narrator and player went on as if the 20 gold were paid (t18 'twenty gold paid as spoke'), but the purse went 30 → 85 only through the Guild payout.",
+  "Sequencing false refusals: t17 (give after take) and t22 (search after a dungeon step, 'NOT DONE'). The same go+search shape was executed in P1-G-31012 t15 (the check was then recorded at the departure place).",
+  "Narrator quality: invented gate toll (t3, correctly not booked); combat prose skips the three opening hits (t14); wrong warrens reward 'Fourteen-and-forty' vs 140 (t19, t20); 'half a day' of travel vs 60 min booked (t21); glove 'no mark' vs the object's spur-mark (t10). Superfluous corrections in t12 (deaths), t18 (clerk payment) and t20 (hunt contract). No non-gold currency.",
+  "Extraction: 4 INCOMPLETE panels (t3, t13, t16, t17); otherwise the run continued cleanly. NPC identity stable: the clerk was reused after the hut trip, and Brey was present throughout. The first-aid kit offered for use at the counter stayed in Alaric's pack. The run ended at the 22-input limit (end 'done', integrity OK) facing an L5 goblin lookout inside the warrens; no product abort."
+ ]
+}

@@ -1,0 +1,12 @@
+# guide seed city id share  (second wave on the same commit d75211ce; MAXRUNS=2 after the Wafer overload at 03:30-03:39)
+nt_p2_warrior 24057 Ashbridge P2-W-24057 0.30
+nt_p2_mage 24059 Alderwatch P2-M-24059 0.30
+# technical reruns (own ids; the originals stay and are reported):
+# P2-R-24053: preflight HTTP 429 (Wafer overload), 0 turns
+nt_p2_rogue 24053 Alderwatch P2-R-24053-T1 0.30
+# P2-W-24057: test player call HTTP 429 after all retries, 0 turns
+nt_p2_warrior 24057 Ashbridge P2-W-24057-T1 0.30
+# P2-M-24051: test player call upstream "terminated" (remote completion unknown, no retry), 5 turns
+nt_p2_mage 24051 Ashbridge P2-M-24051-T1 0.30
+# P2-M-24042: narrator 429 then 503 on the allowed retry, 66 turns (lowest priority: the original is already long)
+# nt_p2_mage 24042 Glassmere P2-M-24042-T1 0.30   (not started: queue b stopped 10.12. 04:41 UTC, see logs/runs.txt)

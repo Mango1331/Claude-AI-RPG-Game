@@ -2,6 +2,8 @@
 
 Stand: 10. Dezember 2026. Branch `experiment/287-architecture-simplification`; das ist ein Experiment, keine reguläre Engineversion und keine Produktübernahme. Grundlage sind Fachplan §13 und §14, die Abnahme nach §13.10 und die feste Vergleichsreferenz `0b51b0e1`.
 
+**Nachtrag (Abschluss):** Phase 2 ist abgeschlossen. Ergebnisse, Endabnahme und GO/NO-GO stehen im [Abschlussbericht](AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md). Dieser Zwischenbericht bleibt inhaltlich unverändert, bis auf die markierte Korrektur in Abschnitt 3 und die Archivverweise in Abschnitt 4.
+
 **Modell und Route:** `z-ai/glm-5.3-flash` mit Reasoning low über OpenRouter, Route `wafer/us`. Es gab keinen Fallback und keinen Modellwechsel. Featherless wurde nicht verwendet, das persönliche SillyTavern-Profil blieb unberührt.
 
 **Budget:**
@@ -163,7 +165,7 @@ Prompt-Fingerabdrücke änderten sich nicht, mit einer Ausnahme: KR2-10 ergänzt
 - **Mehrfachbefunde:** KR2-01, -02, -04, -06 und -07.
 - **Einzelbefunde mit Präventionswert:** KR2-03, -05, -09 und -10. Der Auftrag erlaubt sie ausdrücklich als Experimente.
 
-Alle Einträge stehen mit den 15 Feldern nach §18 im Experimentregister (Archiv, `evaluation/experiments.json`).
+Alle Einträge stehen mit den 15 Feldern nach §18 im Experimentregister ([`auswertung/experiments.json`](../testrun_10b/openrouter-20261210-architektur-naturtest/auswertung/experiments.json)). Ein kumulativer Änderungsindex aller Korrekturen dieses Auftrags steht in [AVERETH_ARCHITEKTUR_NATURTEST_AENDERUNGSINDEX.md](AVERETH_ARCHITEKTUR_NATURTEST_AENDERUNGSINDEX.md).
 
 ## 5. Bewusst zurückgestellte Befunde
 

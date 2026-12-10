@@ -570,7 +570,10 @@ export function reconcileHudPlan(input,commands,binding) {
         // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false
         if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c))))return refusal('Unbekannte Felder in der Auswahlbindung');
         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
-        if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null)) || c.targets?.length || c.item || c.area)
+        // Mechanik-Naturtest HUD-06 (M3-R-32049 t11): in a chosen combat phase the host runs the selection's own steps, so a
+        // field the plan leaves empty (skill null for "strike at the wolf") changes nothing; a different value still does
+        if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null) && !(input.selection.kind==='phase' && c[k]==null))
+            || c.targets?.length || c.item || c.area)
             return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
     }
     // One trade per structured input. Extra speech and travel can accompany a price enquiry;

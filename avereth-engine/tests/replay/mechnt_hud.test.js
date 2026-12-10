@@ -68,3 +68,36 @@ test('HUD-05 guard: every other mismatch of the binding is refused as before', (
     ]) assert.equal(reconcileHudPlan(input, commands, use(seqs)).ok, false, JSON.stringify(commands));
     assert.equal(reconcileHudPlan(input, [move(1), hit(2)], { id: 'sel', decision: 'conflict', seqs: [] }).ok, false);
 });
+
+// Natural counter-case of HUD-05 and HUD-06 from M3-R-32049 (Rogue, candidate K3; salvaged after a container restart: the
+// last chat SillyTavern saved and the budget meter's request/answer bodies, tools/replay/build_naturtest.mjs salvage path).
+// The HUD's own phase "Näher gehen → Basic Attack → Grey Scrub Wolf A" was refused three times in a row: t10 and t12
+// "Auswahlbindung fehlt oder ist doppelt" (partial binding, HUD-05), t11 "Der Plan hat Ziel, Fähigkeit oder Gegenstand der
+// Auswahl verändert": the plan carried both steps, bound both, but left the attack's skill empty ("skill":null for "strike
+// at the wolf"). In a chosen combat phase the host runs the selection's own steps (src/v4/runtime.js combatChoice), so an
+// empty field changes nothing (HUD-06); a different value still does.
+const R49 = 'tests/replay/fixtures/mechnt/M3-R-32049.json.gz';
+for (const turn of [10, 11, 12]) {
+    test(`HUD-05/06 M3-R-32049 t${turn}: the chosen phase step + Basic Attack goes through – he steps MEDIUM → SHORT`, async () => {
+        const r = await replayTurn(E, R49, turn, { reply: false });
+        assert.deepEqual(r.errors, []);
+        assert.equal(player(r).action_error ?? null, null);
+        const o = outcome(r);
+        assert.deepEqual([o?.approach?.target, o?.approach?.from, o?.approach?.to], ['mon.cgrey_scrub_wolf_crest', 'MEDIUM', 'SHORT'], JSON.stringify(o));
+    });
+}
+
+test('HUD-06 guard: a phase plan that names another skill, or an attack choice (no phase) whose plan leaves the skill empty, is still refused', async () => {
+    const r = await replayTurn(E, R49, 11, { reply: false });
+    const input = structuredClone(r.chat[r.index].extra.avereth_action_input);
+    const sel = input.selection;
+    assert.equal(sel.kind, 'phase');
+    const binding = { id: sel.id, decision: 'use', seqs: [1, 2] };
+    const move = { seq: 1, type: 'move', dir: 'closer', target: 'mon.cgrey_scrub_wolf_crest', sprint: null, quote: 'I step closer' };
+    const hit = (skill) => ({ seq: 2, type: 'use_skill', skill, target: 'mon.cgrey_scrub_wolf_crest', quote: 'strike at the wolf' });
+    assert.equal(reconcileHudPlan(input, [move, hit('rogue.basic_attack')], binding).ok, true);
+    assert.equal(reconcileHudPlan(input, [move, hit('rogue.piercing_thrust')], binding).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+    assert.equal(reconcileHudPlan(input, [move, { ...hit(null), target: 'mon.other_wolf' }], binding).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+    const attack = { ...input, selection: { ...sel.steps[1] } };
+    assert.equal(reconcileHudPlan(attack, [hit(null)], { id: attack.selection.id, decision: 'use', seqs: [2] }).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+});

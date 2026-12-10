@@ -4723,6 +4723,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (!lines.length) return;
         }
         lines = lines.map((l) => (claimOf(l) ? { ...l, anew: true } : l));
+        // Mechanik-Naturtest PAIR-01 (M4-A-31002 #13): "the mutton stew and a mug of the cider — five gold the pair" was
+        // planned as the cider bought at once (1 gold) and the stew ordered within five; Bess's "Five gold the pair, stew
+        // and cider" became a line that answered the order, and the cider was paid twice. A reported line that takes in a
+        // ware he bought from this seller in this message is not offered as it stands, neither charged twice nor cut down
+        // by the engine's arithmetic: the seller names one total for what is still unpaid (as for a paid bed, trade.js
+        // paidAgainWhy)
+        const paidNow = boughtNow(seller);
+        const twice = (l) => paidNow.find((b) => takesIn(l.what, b) && !askedAnew(`${l.what}. ${asked}`, b));
+        const again = lines.filter((l) => twice(l));
+        if (again.length) {
+            for (const l of again) {
+                const why = `${l.what}${Number.isInteger(l.price_gold) ? ` for ${l.price_gold} gold` : ''} takes in ${twice(l)}, which he bought from ${entityLabel(s, seller)} in this message and paid already: it is not offered as it stands, nothing was booked and nothing taken off. The seller names one total in coin for what is still unpaid`;
+                system.push(`NOT OFFERED — ${why}.`);
+                if (!corrections.includes(`NOT OFFERED — ${why}.`)) corrections.push(`NOT OFFERED — ${why}.`);
+            }
+            lines = lines.filter((l) => !again.includes(l));
+            if (!lines.length) return;
+        }
         // OR282-C01 (GPT §15.2): the answer to his order that takes in a standing service position of this seller (that
         // position's words, read as the same position were it not for his order) is that service and more: "loft, stew
         // and bread for two" takes in the loft. Where the reported line names no service kind of its own (other or none),
@@ -4824,6 +4842,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             emit({ t: 'cmd.completed', d: { seq: dec.seq, ok: true } });
             boughtAfter(what, price, seller);
         }
+    }
+
+    /** PAIR-01: what his own steps of this message bought from this seller (an offer.accept the engine resolved): its words. */
+    function boughtNow(seller) {
+        const done = new Set((outcome.resolutions || []).filter((r) => r.type === 'offer.accept' && r.status === 'resolved').map((r) => r.seq));
+        return (planned || []).filter((c) => c?.type === 'offer.accept' && done.has(c.seq) && state.offers?.[c.offer]?.seller === seller && !state.offers[c.offer].bid)
+            .flatMap((c) => { const o = state.offers[c.offer]; return [...(o.lines || []), ...(o.settled || [])].filter((l) => !c.lines?.length || c.lines.includes(l.id)).map((l) => l.what); });
+    }
+    /**
+     * PAIR-01: a line of several things (and, with, plus, a comma: trade.js paidAgainWhy's reading) one of which is that ware:
+     * the head of one of its parts (the last key word before of/from/for) is the ware's own head. A service on the ware
+     * ("sharpening the longsword") or a thing for it ("a scabbard for the longsword and a whetstone") is none.
+     */
+    function takesIn(what, ware) {
+        const head = (t) => keyWords(` ${normText(String(t || '')).replace(/[^a-z0-9]+/g, ' ')} `.split(/\b(?:of|from|for)\b/)[0]).at(-1);
+        const own = head(String(ware || '').split(/\b(?:with)\b|,/i)[0]);
+        const parts = normText(String(what || '')).split(/\b(?:and|with|plus)\b|,|&/).filter((x) => keyWords(x).length);
+        return !!own && parts.length > 1 && parts.some((x) => head(x) === own);
     }
 
     // .185 (Z2; GPT E-1): a purchase he agreed to in advance is booked here, after the reply; the player sees it at once,

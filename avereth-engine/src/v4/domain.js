@@ -682,7 +682,7 @@ export function kindOf(text, { species = false } = {}) {
     const cut = tokens.findIndex((w, i) => PLACE_WORDS.has(w) || (!species && i > 0 && w.length >= 6 && w.endsWith('ing') && !w.includes('-') && !DETERMINERS.has(tokens[i - 1])));
     const words = (list) => list.flatMap((w) => w.split('-')).filter(Boolean).map(stem);
     const phrase = words(cut < 0 ? tokens : tokens.slice(0, cut));
-    return { words: new Set(words(tokens)), phrase: new Set(phrase), head: phrase.at(-1) || null };
+    return { words: new Set(words(tokens)), phrase: new Set(phrase), head: phrase.at(-1) || null, list: phrase };
 }
 
 /** The complete species name, using the existing noun stems; a shared head/body plan alone is not identity. */
@@ -728,6 +728,7 @@ function kindWordsOf(content) {
         kindWords.set(content, {
             same: new Map((k.same || []).flatMap((set) => set.map((w) => [stem(w), stem(set[0])]))),
             young: new Set((k.young || []).map(stem)),
+            individual: new Set((k.individual || []).map(stem)),
         });
     }
     return kindWords.get(content);
@@ -736,6 +737,30 @@ function kindWordsOf(content) {
 export const sameKinds = (content) => (kindWordsOf(content).same.size ? kindWordsOf(content).same : null);
 /** Does a text name the young of a kind ("feral hound pups", "the mudwyrm brood")? */
 export const namesYoung = (content, text) => [...kindOf(text || '').words].some((w) => kindWordsOf(content).young.has(w));
+
+/**
+ * Mechanikrunde nach dem Naturtest (N1 B, ENT-418): the creature family a species name is of – its head noun as the
+ * content's same-kind words hold it (snake = serpent = viper = adder; dog = hound), past trailing words for the young or
+ * the individual ("reed serpent yearling", "boar sow"). No taxonomy and no life stage: the life stage stays the
+ * extractor's (T10), the family is only what kind of animal it is. null for a name without a noun.
+ */
+export function familyOf(content, species) {
+    const k = kindWordsOf(content);
+    const list = kindOf(species || '', { species: true }).list;
+    let i = list.length - 1;
+    while (i > 0 && (k.young.has(list[i]) || k.individual.has(list[i]))) i--;
+    const head = list[i] || null;
+    return head ? k.same.get(head) || head : null;
+}
+/**
+ * N1 B (ENT-418): two creatures of one family: the same head noun (familyOf) and, where both are known, the same body
+ * plan (a wolf and a wild dog share the canid body plan but not the head noun; a serpent and an eel neither). Family is
+ * not population: no area, no level and no identity is read here.
+ */
+export function sameFamily(content, a, b, anchorA = null, anchorB = null) {
+    const fa = familyOf(content, a);
+    return !!fa && fa === familyOf(content, b) && (!anchorA || !anchorB || anchorA === anchorB);
+}
 
 // the NPC templates' words for a person that name no role (content npc_templates.json: commoner): they sit in monster
 // names ("the wolf-man", "a man-eating tiger") and say nothing about whom a contract is against

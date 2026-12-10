@@ -11,6 +11,9 @@
 //   Board: the hunting ground is an area, one population per species there (guild.js bookBoard).
 //   Quarry (quarry.js, K3 simplified): the found animal is the engine's, its habitat the area, its life stage the contract's.
 //   Removed: no PLACE ANCESTRY block, no area delta, no population on a creature.
+//   ADAPTED (Mechanikrunde nach dem Naturtest, ENT-418–420): the species is the hunted family (N1 B: head noun with the
+//   content's same-kind words and the same body plan), the window has only its lower level for grown ones (N3 B), the
+//   habitat is any area of the hunt's countryside (N4 B); each end counts for one contract only (huntAllocation).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
@@ -81,11 +84,16 @@ test('P3-H credit: a boar of the contract population killed in the engine\'s fig
     assert.equal(counted(w).done, 1);
 });
 
-test('P3-H credit, species: the population\'s species (sameSpecies) counts; a more general name, another species or its body plan alone do not', () => {
+test('P3-H credit, species: the hunted family (N1 B) counts – the head noun with its same-kind words and the same body plan; another kind or its body plan alone do not', () => {
     assert.equal(credit({ species: 'wild boar' }), 1);
     assert.equal(credit({ species: 'Wild Boar' }), 1, 'the same words');
-    assert.equal(credit({ species: 'boar' }), 0, 'a more general name is no member');
-    assert.equal(credit({ species: 'tusked boar' }), 0, 'another boar of the same body plan');
+    // ADAPTED (Mechanikrunde N1 B, ENT-418): until K14 a more general name and another boar of the body plan were no member
+    assert.equal(credit({ species: 'boar' }), 1, 'a more general name of the family');
+    assert.equal(credit({ species: 'tusked boar' }), 1, 'another boar of the same body plan');
+    assert.equal(credit({ species: 'wild hog' }), 1, 'a same-kind word (hog = boar)');
+    assert.equal(credit({ species: 'boar sow' }), 1, 'an individual word after the head');
+    assert.equal(credit({ species: 'boar', anchor: 'deer' }), 0, 'the head noun on another body plan');
+    assert.equal(credit({ species: 'wild pig rooter', anchor: 'boar' }), 0, 'the body plan alone');
     assert.equal(credit({ species: 'wolf', anchor: 'wolf' }), 0);
 });
 
@@ -97,16 +105,21 @@ test('P3-H credit, life stage: as the contract states it; a narrated creature is
     assert.equal(credit({ life_stage: 'adult' }, engineKill, { age: 'young' }), 0);
 });
 
-test('P3-H credit, level: within the contract\'s window counts; below or above it does not', () => {
-    for (const level of [4, 5, 7]) assert.equal(credit({ profile: { level, hp: 30, max_hp: 30 } }), 1, `level ${level}`);
-    for (const level of [3, 8]) assert.equal(credit({ profile: { level, hp: 30, max_hp: 30 } }), 0, `level ${level}`);
+test('P3-H credit, level: within the contract\'s window and above it counts; below it does not', () => {
+    // ADAPTED (Mechanikrunde N3 B, ENT-419): a stronger one counts (until K14 level 8 did not)
+    for (const level of [4, 5, 7, 8, 12]) assert.equal(credit({ profile: { level, hp: 30, max_hp: 30 } }), 1, `level ${level}`);
+    for (const level of [1, 3]) assert.equal(credit({ profile: { level, hp: 30, max_hp: 30 } }), 0, `level ${level}`);
     assert.equal(credit({ profile: null }), 0, 'no values: no level in the window');
+    // a hunt of the young keeps its whole window (its own condition)
+    assert.equal(credit({ life_stage: 'young', profile: { level: 8, hp: 30, max_hp: 30 } }, engineKill, { age: 'young' }), 1, 'the young: not windowed by the grown ones\' window');
 });
 
-test('P3-H credit, habitat: only a creature whose habitat is the contract\'s area', () => {
+test('P3-H credit, habitat: a creature whose habitat lies in the hunt\'s countryside (N4 B)', () => {
     assert.equal(credit({ habitat: AREA }), 1);
-    assert.equal(credit({ habitat: OTHER }), 0, 'the boars of the Hartwood are another population, even inside the countryside');
-    assert.equal(credit({ habitat: 'loc.asterhall.umland' }), 0);
+    // ADAPTED (Mechanikrunde N4 B, ENT-420): until K14 the Hartwood's boars were another population's, not this hunt's
+    assert.equal(credit({ habitat: OTHER }), 1, 'the Hartwood lies in the countryside the hunt clears');
+    assert.equal(credit({ habitat: 'loc.asterhall.umland' }), 0, 'another town\'s countryside');
+    assert.equal(credit({ habitat: REALM }), 0, 'the open land');
     assert.equal(credit({ habitat: null }), 0, 'met in no area (a Dungeon, a town)');
 });
 
@@ -145,8 +158,8 @@ test('P3-H credit, drive-off: a boar that fled his fight counts only where the c
     assert.deepEqual([counted(w).done, counted(w).driven], [1, 1]);
     flee(w, creature(w), null);
     assert.equal(counted(w).done, 1, 'gone without a fight of his');
-    flee(w, creature(w, { habitat: OTHER }));
-    assert.equal(counted(w).done, 1, 'not of the population');
+    flee(w, creature(w, { habitat: 'loc.asterhall.umland' }));
+    assert.equal(counted(w).done, 1, 'not of the hunt\'s countryside');
     const kill = world({ count_rule: 'killed' });
     flee(kill, creature(kill));
     assert.equal(counted(kill).done, 0, 'a contract to kill');

@@ -21,7 +21,7 @@ import {
     approachingHere, lineage, belongsAt,
 } from './domain.js';
 import { catalogText } from './interpret.js';
-import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText } from './guild.js';
+import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText, huntRuleText, huntRegion } from './guild.js';
 import { knownNote, reportedPlaces } from './known.js';
 import { spoiled, profileOf, sourceText, gearText, gearMarketText, gearMarketHint } from './items.js';
 import { continueOptions, goalLines } from './intents.js';
@@ -37,6 +37,7 @@ import { passivesOf, passiveSlots, passiveText } from '../passives.js';
 import { passiveOffers } from './passive_growth.js';
 import { skillOffers, developmentText } from './skill_growth.js';
 import { classOffer, classText } from './class_growth.js';
+import { habitatOf } from './population.js';
 
 /** A person or creature as the catalog labels it: name, role, look ("Marta, Guild receptionist"). */
 export function personLabel(state, content, id, { perspective = false } = {}) {
@@ -361,7 +362,8 @@ function questInfo(state, content, q, { c = false } = {}) {
         const progress = (q.progress || []).slice(-3).map((p) => `${p.objective}: ${p.status}`).join('; ');
         return ['Guild contract', q.status, q.rank, q.payout_gold !== null && q.payout_gold !== undefined ? `${q.payout_gold} gold` : null,
             // Arch-Paket 3 (§13.4.5): the contract's population is of its area
-            q.hunt?.area && state.places[q.hunt.area] ? `target population: ${q.hunt.species} of ${q.hunt.area} (${state.places[q.hunt.area].name})${q.hunt.at && q.hunt.at !== q.hunt.area ? `, hunting ground ${q.hunt.at}` : ''}, body-plan ${q.hunt.anchor}, levels ${(q.hunt.levels || []).join('-')}${q.hunt.age === 'young' ? ', the young' : ''}; kills elsewhere are not this contract` : null,
+            // Mechanikrunde (ENT-418–420, T7): the family it counts, anywhere in its countryside, at or above its lower level
+            q.hunt?.area && state.places[q.hunt.area] ? `target population: ${q.hunt.species} of ${q.hunt.area} (${state.places[q.hunt.area].name})${q.hunt.at && q.hunt.at !== q.hunt.area ? `, hunting ground ${q.hunt.at}` : ''}, body-plan ${q.hunt.anchor}, levels ${(q.hunt.levels || []).join('-')}${q.hunt.age === 'young' ? ', the young' : ''}; ${huntRuleText(state, q)} (${huntRegion(state, q.hunt.area)}); kills elsewhere are not this contract` : null,
             c && goalText(state, content, q, { danger: true }) ? `goal${goalText(state, content, q, { danger: true }).replace(/^ — | \(/, ': ').replace(/\)$/, '')}` : null,
             q.count_rule ? `fixed count rule: ${q.count_rule}; no narrative second condition or substitute; turn in explicitly at the Guild` : null,
             q.desired_end_state ? `desired outcome: ${q.desired_end_state}` : null,
@@ -671,10 +673,20 @@ export function extractorCatalog(state, content, opts = {}) {
     // what the reply shows him finding is reported with it (object.new anchor), the engine binds it by its own check
     const things = opts.c && rulesetOf(state) >= 2 ? anchorsHere(state, state.scene.at, { audience: 'extractor' }).filter((a) => a.kind === 'object' && !a.bound && a.reserved) : [];
     const anchorText = things.length ? `\nANCHORS HERE (a contract's thing that may be found here, not found yet): ${things.map((a) => `${a.reserved} = ${a.name}`).join(' · ')}. Only when the reply shows Alaric finding this very thing here: object.new with anchor:<that id>; a thing merely like it is an ordinary thing (anchor:null).` : '';
+    // T9 (Mechanikrunde, Fachplan §6; K14-R #47: the wounded she-wolf came back and was made anew): the living creatures
+    // that left his scene in the area he is in, the latest few, offered by id so a plausible return is that creature
+    // (creature {id}); never a list of the whole land, never a merge of two (world.js creature.new by id)
+    // (the area: the countryside or landscape his area lies in, huntRegion)
+    const regionAt = (at) => { const h = habitatOf(state, at); return h && !trueDungeonOf(state, h) ? huntRegion(state, h) : null; };
+    const area = opts.c ? regionAt(state.scene.at) : null;
+    const gone = area ? Object.values(state.entities).filter((e) => e.kind === 'creature' && !state.scene.present.includes(e.id) && statusOf(state, e.id) !== 'dead'
+        && !e.expired && !e.slot && e.left?.at && regionAt(e.left.at) === area && (e.left.turn ?? -1) >= state.turn - 30)
+        .sort((a, b) => (b.left.turn ?? 0) - (a.left.turn ?? 0)).slice(0, 6) : [];
+    const goneText = gone.length ? `\nKNOWN CREATURES OF THIS AREA (not present, alive; one that comes back is that one: creature {id, …}; else a new line): ${gone.map((e) => `${e.id} [${sceneHandle(state, content, e.id)}] (${e.species || e.name}${e.profile ? `, wounded ${e.profile.hp < e.profile.max_hp ? 'yes' : 'no'}` : ''})`).join(' · ')}` : '';
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature line, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     // Arch-P3/4 fix (§13.7.2; patch2 12, the THREADS budget): the person-line hint of KNOWN PERSON CONTINUITY in fewer words, same meaning
     return {
-        text: catalogText(c) + laterText + historyText + anchorText + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
+        text: catalogText(c) + laterText + historyText + anchorText + deadText + goneText + threadText + `\nKNOWN PERSON CONTINUITY (not present; actual return: person {id, here:true}; naming: person {id, name}):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.gold} gold, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],

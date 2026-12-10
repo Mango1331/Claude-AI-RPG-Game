@@ -1,0 +1,104 @@
+// Mechanikrunde nach dem Naturtest (Paket 0, ENT-426/427): replay one original player turn of a natural OpenRouter run
+// (tests/replay/naturtest/, built by tools/replay/build_naturtest.mjs) through an engine, with the run's recorded planner
+// and extractor answers. The prefix before the turn is the original chat (its recorded events fold as played); the turn
+// itself is run anew: the player message through prepareGenerationAsync, then, when the run has it, the recorded narrator
+// reply through the extraction with its recorded extractor answers. Returns the folded state before and after and the
+// events of both messages. A request the recording does not hold is a visible replay error (REPLAY_UNSCRIPTED).
+//   node tools/replay/naturtest.mjs <run-id> <turn> [--engine <dir>] [--no-reply]   print the turn's events
+import fs from 'node:fs';
+import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { engineAt } from './replay.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+export const NATURTEST_DIR = path.join(root, 'tests/replay/naturtest');
+const cache = new Map();
+/** A run of the corpus: {id, source, sha256, messages, answers}. */
+export function loadNaturtest(id) {
+    if (!cache.has(id)) cache.set(id, JSON.parse(gunzipSync(fs.readFileSync(path.join(NATURTEST_DIR, `${id}.json.gz`)))));
+    return cache.get(id);
+}
+/** The chat index of the n-th player message (the evaluation's turn, 1-based). */
+export function userIndex(run, turn) {
+    const users = run.messages.map((m, i) => (m.is_user ? i : -1)).filter((i) => i >= 0);
+    if (turn < 1 || turn > users.length) throw new Error(`${run.id}: no player turn ${turn}`);
+    return users[turn - 1];
+}
+function scripted(answers = []) {
+    const queue = [...answers];
+    const asked = [];
+    const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
+    const llm = async ({ purpose }) => {
+        asked.push(purpose);
+        const next = queue.shift();
+        if (!next || role(next.purpose) !== role(purpose)) throw Object.assign(new Error(`replay: recorded ${next?.purpose || 'nothing'}, asked ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
+        if (next.error) throw Object.assign(new Error('replayed provider error'), { code: 'LLM_PROVIDER' });
+        return next.content;
+    };
+    return { llm, asked, unused: () => queue.length };
+}
+
+/**
+ * Replay player turn `turn` of run `id` on engine E (tools/replay/replay.mjs engineAt). With `chat` (a chat of an earlier
+ * replay: chain mode) the prefix is that chat instead of the original. Returns {chat, index, before, after, events,
+ * replyEvents, action, asked, errors}.
+ */
+export async function replayTurn(E, id, turn, { reply = true, chat = null } = {}) {
+    const run = loadNaturtest(id);
+    const i = userIndex(run, turn);
+    const prefix = chat ? chat.slice(0, i) : run.messages.slice(0, i);
+    const copy = structuredClone(prefix);
+    const user = structuredClone(run.messages[i]);
+    const command = !!user.extra?.avereth?.command;
+    delete user.extra.avereth;
+    if (command) user.is_system = false;
+    copy.push(user);
+    const errors = [];
+    const plan = scripted(run.answers[i]);
+    let action = null;
+    try { action = (await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm })).action; }
+    catch (e) { errors.push(`plan: ${e.message}`); }
+    const events = E.host.rec(copy[i])?.events || [];
+    let replyEvents = [];
+    const extract = scripted(run.answers[i + 1]);
+    if (reply && run.messages[i + 1] && !run.messages[i + 1].is_user) {
+        const narr = structuredClone(run.messages[i + 1]);
+        delete narr.extra.avereth;
+        copy.push(narr);
+        try { if (E.runtime.processReplyAny(copy, i + 1, E.content).extract) await E.runtime.runExtraction(copy, i + 1, E.content, extract.llm); }
+        catch (e) { errors.push(`extract: ${e.message}`); }
+        replyEvents = E.host.rec(copy[i + 1])?.events || [];
+    }
+    const before = E.host.foldChat(copy, i).state;
+    const folded = E.host.foldChat(copy);
+    if (folded.errors?.length) errors.push(...folded.errors.map((e) => `fold: ${e.message || e}`));
+    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, asked: [...plan.asked, ...extract.asked], errors };
+}
+
+/** Replay player turns from..to in a chain: each on the chat the previous replay left (narrator texts stay the original). */
+export async function replayChain(E, id, from, to, opts = {}) {
+    let chat = null;
+    const turns = [];
+    for (let t = from; t <= to; t++) {
+        const r = await replayTurn(E, id, t, { ...opts, chat });
+        const run = loadNaturtest(id);
+        // keep the rest of the original after this turn's messages so the next prefix has the same shape
+        chat = [...r.chat, ...structuredClone(run.messages.slice(r.chat.length))];
+        turns.push(r);
+    }
+    return turns;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+    const args = process.argv.slice(2);
+    const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : null);
+    const [id, turn] = args;
+    const E = await engineAt(path.resolve(opt('--engine') || root));
+    const r = await replayTurn(E, id, Number(turn), { reply: !args.includes('--no-reply') });
+    const show = (e) => `${e.t} ${JSON.stringify(e.d).slice(0, 220)}`;
+    console.log(`${id} turn ${turn} (chat #${r.index}) engine ${E.version}; asked ${r.asked.join(',')}; errors ${JSON.stringify(r.errors)}`);
+    console.log('-- player message events'); for (const e of r.events) console.log('  ', show(e));
+    console.log('-- reply events'); for (const e of r.replyEvents) console.log('  ', show(e));
+    console.log('-- at', r.before.scene?.at, '->', r.after.scene?.at, 'minute', r.before.clock?.minute, '->', r.after.clock?.minute);
+}

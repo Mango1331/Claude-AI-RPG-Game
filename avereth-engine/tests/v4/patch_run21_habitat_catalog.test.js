@@ -34,6 +34,9 @@ const areaState = (st) => withAreas(copy(st));
 // species here (the recorded file is unchanged; the first test also plays the answer as recorded)
 const asPopulation = (answer) => ({ ...answer, deltas: answer.deltas.map((d) => (d.type === 'creature.new' && d.species === 'gray wolf' ? { ...d, species: 'wolf' } : d)) });
 const world = sample => applyWorld(areaState(sample.state), content, contractValue(asPopulation(copy(sample.answer)), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
+// Mechanikrunde (N1 B, ENT-418): the Run21 family case as recorded – the story's "gray wolf" beside the board's "wolf" is of
+// the hunted family (the same head noun and body plan), of no population of its own (family is not population)
+const asRecorded = sample => applyWorld(areaState(sample.state), content, contractValue(copy(sample.answer), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
 const on = (s, events = []) => e => { events.push(copy(e)); applyEvent(s, e); };
 // ADAPTED MOCK (Arch-P3/4): T90's way is a find (go {new: "the north end of the treeline by the low wall"}, to null) and the
 // recorded answer reports where it took him as an arrive at the KNOWN treeline site; tools/extract_adapter.mjs turns an
@@ -52,16 +55,24 @@ for (const sample of f.world) test(`Run21 i${sample.i}: original gray wolves inh
         assert.ok(e.profile.level >= 4 && e.profile.level <= 7, `${id}: level ${e.profile.level}`);
         assert.equal(e.habitat, site); // ADAPTED (Arch-P3, area model): its habitat, the area
     }
-    // ADAPTED (Arch-P3, area model): as recorded ("gray wolf" beside the area's "wolf") they are met in the area, of no population
-    const asTold = applyWorld(areaState(sample.state), content, contractValue(copy(sample.answer), areaState(sample.state), content), { msg: sample.i, prose: sample.prose });
+    // ADAPTED (Mechanikrunde N1 B, ENT-418): as recorded ("gray wolf" beside the area's "wolf") they are of the area's wolves
+    // by their family – the population's window, their own name (until K14: of no population, Arch-P3)
+    const asTold = asRecorded(sample);
     for (const id of asTold.events.filter(e => e.t === 'entity.created' && e.d.entity.kind === 'creature').map(e => e.d.entity.id)) {
-        assert.equal(asTold.state.entities[id].habitat, site);
-        assert.equal(populationOf(asTold.state, asTold.state.entities[id]), null);
+        const e = asTold.state.entities[id];
+        assert.equal(e.habitat, site);
+        assert.equal(populationOf(asTold.state, e)?.species, 'wolf');
+        assert.equal(e.species, 'gray wolf');
+        assert.ok(e.profile.level >= 4 && e.profile.level <= 7, `${id} as told: level ${e.profile.level}`);
     }
 });
 
 test('Run21 habitat kills count once through movement, replay and reload; fixed profiles stay fixed', () => {
-    const sample = f.world[1], r = world(sample), s = r.state, events = [...r.events];
+    // ADAPTED (Mechanikrunde N1 B, ENT-418): played as recorded ("gray wolf"); until K14 the mock asPopulation renamed the
+    // story's wolves to the population's "wolf", since a gray wolf was no member and its kill was not credited (red)
+    const sample = f.world[1], r = asRecorded(sample), s = r.state, events = [...r.events];
+    assert.equal(s.entities['mon.monfeeding_gray_wolf'].species, 'gray wolf', 'the story\'s name stays');
+    assert.equal(populationOf(s, s.entities['mon.monfeeding_gray_wolf'])?.species, 'wolf', 'the one wolf population of the area, by family');
     const id = 'mon.monfeeding_gray_wolf', profile = copy(s.entities[id].profile), emit = on(s, events);
     assert.equal(s.entities[id].habitat, site); // ADAPTED (Arch-P3, area model): its habitat, the area
     emit({ t: 'entity.updated', d: { id, set: { at: 'loc.barrowford', left: { at: 'loc.barrowford', turn: s.turn } } } });

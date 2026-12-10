@@ -286,6 +286,8 @@ export const CATALOG_HEADS = Object.freeze([
     // found yet), by their reserved id, for the extractor's typed field object.new anchor; only in their search area
     { head: 'ANCHORS HERE', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'ungebundene Gegenstandsanker aktiver Verträge v2 mit diesem Ort im Suchbereich' }, wachstum: 'aktive Verträge v2' },
     { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
+    // T9 (Mechanikrunde, Fachplan §6): lebende Tiere, die seine Szene in diesem Gebiet verlassen haben (Wiederkehr = dasselbe Tier)
+    { head: 'KNOWN CREATURES OF THIS AREA', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { n: 6, regel: 'lebend, im selben Umland/Gebiet verlassen, letzte 30 Züge' }, wachstum: 'Begegnungen im Gebiet' },
     { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },
     { head: 'KNOWN PERSON CONTINUITY', roles: ['X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'bekannte Personen (npcContinuity)' },
     { head: 'RECENT COIN HANDOVERS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'Gutschriften (state.credits: die letzten 6)' },

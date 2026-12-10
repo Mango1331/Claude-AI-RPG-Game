@@ -29,7 +29,7 @@ import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4
 import { groundAccess } from './v4/features.js';
 import { hallOf, settlementOf, lineage } from './v4/domain.js';
 import { hudRows as livingRows, floorAt } from './v4/living.js';
-import { goalText } from './v4/guild.js';
+import { goalText, huntHereText } from './v4/guild.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -154,6 +154,11 @@ export function worldRows(state, content) {
         const seen = state.scene.present.filter(id => populationOf(state, state.entities[id])?.key === p.key && statusOf(state, id) !== 'dead');
         const contract = Object.values(state.quests).some(q => questVisible(state,q) && q.hunt?.area === p.area && q.hunt.species === p.species);
         if (seen.length || contract) rows.push(['Known population', `${p.species}${contract ? ' · L'+p.levels.join('–') : ''}${seen.length ? ' · visible '+seen.length : ''}`]);
+    }
+    // T7 (Mechanikrunde, ENT-418–420): the animals here an active hunt of his counts, and those of its family it does not
+    if (state.meta?.runtime === 'v4') for (const q of Object.values(state.quests).filter(q => q.status === 'active' && q.hunt?.area && (q.taker || 'pc') === 'pc' && questVisible(state, q))) {
+        const line = huntHereText(state, content, q);
+        if (line) rows.push(['Hunt', line]);
     }
     const weather = truth(state, state.scene.location, 'weather')[0];
     if (weather) rows.push(['Weather', weather.o]);

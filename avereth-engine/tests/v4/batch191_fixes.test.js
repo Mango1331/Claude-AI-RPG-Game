@@ -131,7 +131,9 @@ test('P2 R T7 original board: "Millrace Row culvert, Ashbridge" is a place of As
     assert.deepEqual(umland, [{ anchor: 'serpent', species: 'ditch serpent', levels: [1, 1] }]);
     const quest = eventsOf(p.record, 'quest.created').map((e) => e.d.quest).find((q) => q.id === 'quest.slay_the_ditch_serpent');
     assert.deepEqual(quest.hunt, { at: CULVERT, area: UMLAND, species: 'ditch serpent', anchor: 'serpent', age: 'adult', levels: [1, 1] });
-    for (const name of ['reed-bank paths of the Reed Flats', 'Windmill Gully', 'Thornwood Edge charcoal camps']) assert.equal(created(p.record, name).parent, 'realm.duskreach', name);
+    // ADAPTED (Mechanikrunde N4 B, ENT-420): a hunting ground the notice gives no parent lies in the countryside of the
+    // town whose board posts it (until K14 straight under the land)
+    for (const name of ['reed-bank paths of the Reed Flats', 'Windmill Gully', 'Thornwood Edge charcoal camps']) assert.equal(created(p.record, name).parent, UMLAND, name);
     // W T6 original board: sites "south of Ashbridge" are out of the town
     // ADAPTED (Arch-P3, area model): a named landscape of its own in Ashbridge's Umland, no longer straight under the land
     const w = await player191('w191', 11, null, { chat: AREA.w191 });

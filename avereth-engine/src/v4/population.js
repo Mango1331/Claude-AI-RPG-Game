@@ -4,7 +4,7 @@
 // its habitat (the area it is met in) and its life stage (young only when stated); the extractor names no population.
 // A creature is a member of a population of its habitat by its species (sameSpecies); membership puts it nowhere.
 import { normText } from '../util.js';
-import { lineage, umlandOf, sameSpecies, kindOf } from './domain.js';
+import { lineage, umlandOf, sameSpecies, kindOf, sameFamily } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 
 export const LIFE_STAGES = ['adult', 'young'];
@@ -52,9 +52,12 @@ export const populationsAround = (s, at) => populationsOf(s, habitatOf(s, at));
 
 /**
  * The population of an area a reported kind is: the one of the same species; else the one population whose species the
- * report names more generally ("wolf" in a land of grey wolves, the same head noun, no word of its own). Else null.
+ * report names more generally ("wolf" in a land of grey wolves, the same head noun, no word of its own). Mechanikrunde
+ * (N1 B, ENT-418), only with content (a creature's take-over, never the board's identity of a population): else the one
+ * population of its family (domain.js sameFamily: "gray wolf" or "large adder" in a land of wolves or adders), marked
+ * by: 'family' – the creature keeps its own name. Two of its family there: none (no arbitrary choice). Else null.
  */
-export function populationFor(s, area, species) {
+export function populationFor(s, area, species, { content = null, anchor = null } = {}) {
     const pops = populationsOf(s, area);
     if (!pops.length || !normText(species)) return null;
     const same = pops.find((p) => sameSpecies(p.species, species));
@@ -65,13 +68,20 @@ export function populationFor(s, area, species) {
         const w = kindOf(p.species, { species: true });
         return w.head === k.head && [...k.words].every((x) => w.words.has(x));
     });
-    return general.length === 1 ? general[0] : null;
+    if (general.length === 1) return general[0];
+    if (general.length || !content) return null;
+    const family = pops.filter((p) => sameFamily(content, p.species, species, p.anchor, anchor));
+    return family.length === 1 ? { ...family[0], by: 'family' } : null;
 }
 
-/** The population of its habitat a creature is a member of: the one of its species, or null. */
+/**
+ * The population of its habitat a creature is a member of: the one of its species, else the one of its family it joined
+ * when the engine took it over (its population key, N1 B), or null.
+ */
 export function populationOf(s, e) {
     if (!e?.habitat || e.kind !== 'creature') return null;
-    return populationsOf(s, e.habitat).find((p) => sameSpecies(p.species, e.species || '')) || null;
+    return populationsOf(s, e.habitat).find((p) => sameSpecies(p.species, e.species || ''))
+        || (e.population ? populationsOf(s, e.habitat).find((p) => p.key === e.population) || null : null);
 }
 
 /** The life stage of a creature: young only when stated (the engine's quarry carries the contract's), else adult. */
@@ -80,10 +90,11 @@ export const lifeStageOf = (e) => (e?.life_stage === 'young' ? 'young' : 'adult'
 /**
  * The engine's take-over of a creature the story reports (world.js), at the place of its event (null: a remote sighting
  * without its place): its habitat, its life stage (young only when stated) and the population of that area it is of
- * its species (its species and body plan are then the population's). Never a refusal.
+ * its species (its species and body plan are then the population's) or, the one of its family, of that family (N1 B: its
+ * own name stays; the key is kept on it). Never a refusal.
  */
-export function takeOver(s, at, d) {
+export function takeOver(s, at, d, content = null) {
     const habitat = habitatOf(s, at);
-    const population = habitat && !trueDungeonOf(s, habitat) ? populationFor(s, habitat, d.species || '') : null;
+    const population = habitat && !trueDungeonOf(s, habitat) ? populationFor(s, habitat, d.species || '', { content, anchor: d.anchor || null }) : null;
     return { habitat, life_stage: d.life_stage === 'young' ? 'young' : 'adult', population };
 }

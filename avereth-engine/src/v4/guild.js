@@ -18,7 +18,7 @@ import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
-import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf } from './domain.js';
+import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
@@ -300,14 +300,16 @@ export function defeatTally(s, content, q) {
     // (wolves along the way to the den are the same hunt; a wolf of another realm is not). Only beings met in his own
     // story count: the companies of a Living Dungeon never make entities, so what they kill never fills his count
     const area = areaOf(s, q);
-    // Arch-Paket 3 (§13.4.5): a world hunt counts by its contract's conditions alone (huntCredit)
-    const credit = q.hunt ? huntCredit(s, content, q) : null;
-    const member = q.hunt ? (e) => credit(e) : null;
+    // Arch-Paket 3 (§13.4.5): a world hunt counts by its contract's conditions alone (huntCredit); Mechanikrunde (N4 B,
+    // ENT-420): each end goes to one contract only (huntAllocation), so overlapping hunts never count one kill twice
+    const alloc = q.hunt ? huntAllocation(s, content) : null;
+    const member = q.hunt ? (e) => alloc.get(e.id) === q.id : null;
     return (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0).map((o) => {
         if (member) {
             const killed = dead.filter(member).length;
             const driven = fled.filter(member).length;
-            return { what: o.what, qty: o.qty, done: killed + driven, killed, driven };
+            const not = huntMisses(s, content, q, alloc);
+            return { what: o.what, qty: o.qty, done: killed + driven, killed, driven, ...(not.length ? { not } : {}) };
         }
         // animals and monsters by their kind; people by their role ("raiders": a dead brigand counts, review of 4.1.3:
         // 4.1.2 counted creatures only, so five dead bandits made 0 of 5)
@@ -324,19 +326,33 @@ export function defeatTally(s, content, q) {
 }
 
 /**
- * Arch-Paket 3 (§13.4.5, Questmechanik unverändert): may this being's end be credited to a world hunt? Only when ALL hold:
- * a creature of the contract population's species (sameSpecies, not merely its body plan); of its life stage (the
- * engine's quarry carries it, a narrated one is adult unless stated young); its level in the contract's window (the
- * grown animals' window: a young one of an adult population is not windowed); its habitat the contract's area; its end
- * an outcome of the engine's combat (a death the engine booked in a fight, or a flight from it where the contract's
- * count rule allows driving off: the caller's), after the contract went active (living.js sinceTaken: the order of the
- * log), with the party's creditable share (its fight; a party fight resolved by the party). A corpse found, a kill by
- * others and a death the story tells outside a fight are never credited. Each being is counted once (the caller filters
- * the dead and the fled apart). Returns e => boolean.
+ * Mechanikrunde nach dem Naturtest (N4 B, ENT-420): where a general world hunt counts – the whole countryside (Umland) its
+ * hunting ground lies in, else the named landscape that is the ground itself, with every place below it. A true Dungeon
+ * is never part of it (its creatures are the Dungeon's). Board hunts carry no other kind of contract: a Dungeon level
+ * to clear (q.clear) counts there alone, a hunt of the young keeps its age and window.
  */
-export function huntCredit(s, content, q) {
+export function huntRegion(s, area) {
+    return lineage(s, area).find((id) => !!s.places[id]?.umland_of) || area;
+}
+const inRegion = (s, habitat, region) => !!habitat && !!region && !trueDungeonOf(s, habitat) && lineage(s, habitat).includes(region);
+
+/**
+ * Arch-Paket 3 (§13.4.5), changed by the Mechanikrunde (N1 B/N2 A/N3 B/N4 B, ENT-418–420): may this being's end be
+ * credited to a world hunt, and if not, why? It counts only when ALL hold: a creature of the hunted family (sameFamily:
+ * the head noun with the content's same-kind words, and the same body plan – Large Adder for adder, Grey She-Wolf for
+ * grey wolf; never wolf for wild dog, serpent for eel); of the contract's life stage as the creature carries it (the
+ * extractor's statement, else adult – T10: no reading of names); a grown one at or above the window's lower level (a
+ * stronger one counts, a weaker one does not; a hunt of the young keeps its whole window); its habitat in the hunt's
+ * region (huntRegion); its end an outcome of the engine's combat (a death the engine booked in a fight, or a flight
+ * from it where the count rule allows driving off: the caller's), after the contract went active, with the party's
+ * creditable share. A corpse found, a kill by others and a death the story tells outside a fight never count. Returns
+ * e => null (it counts) | a short reason; `family` false for a creature of another kind (no reason worth showing).
+ */
+export function huntWhyNot(s, content, q) {
     const h = q.hunt;
     const after = sinceTaken(s);
+    const region = h?.area ? huntRegion(s, h.area) : null;
+    const where = region ? placeName(s, region) : 'its area';
     const windowed = (stage) => stage === 'adult' || namesYoung(content, h.species || '');
     const engineEnd = (e) => {
         const f = truth(s, e.id, 'status')[0];
@@ -344,14 +360,112 @@ export function huntCredit(s, content, q) {
         return !!e.fled?.encounter;
     };
     const party = (e) => !e.party_resolution || (e.party_resolution.members || []).length > 0 || !!e.party_resolution.observedAfterFlight;
-    return (e) => {
-        if (e?.kind !== 'creature' || !h?.area || e.habitat !== h.area || !sameSpecies(e.species || '', h.species || '')) return false;
+    // alive: what a kill of it now would be (its kind, region, stage and level; its end is not read)
+    const why = (e, { alive = false } = {}) => {
+        if (e?.kind !== 'creature' || !h?.area || !sameFamily(content, h.species || '', e.species || '', h.anchor, e.anchor || e.profile?.anchor)) return { family: false, why: 'another kind' };
+        if (!inRegion(s, e.habitat, region)) return { why: `not in ${where}` };
         const stage = lifeStageOf(e);
-        if (stage !== (h.age || 'adult')) return false;
+        if (stage !== (h.age || 'adult')) return { why: stage === 'young' ? 'a young one (the contract is for grown ones)' : 'a grown one (the contract is for the young)' };
         const levels = Array.isArray(h.levels) && h.levels.length === 2 ? h.levels : null;
-        if (windowed(stage) && levels && !(e.profile && e.profile.level >= levels[0] && e.profile.level <= levels[1])) return false;
-        return engineEnd(e) && party(e) && after(q, e.id);
+        const level = e.profile?.level;
+        if (windowed(stage) && levels && !(Number.isInteger(level) && level >= levels[0] && (stage === 'adult' || level <= levels[1])))
+            return { why: Number.isInteger(level) && level < levels[0] ? `level ${level}, below the contract's level ${levels[0]}` : `level ${level ?? 'unknown'} outside the contract's window` };
+        if (alive) return null;
+        if (!engineEnd(e)) return { why: 'not killed in a fight of his (found dead or only told)' };
+        if (!party(e)) return { why: 'not his fight' };
+        if (!after(q, e.id)) return { why: 'before the contract was taken' };
+        return null;
     };
+    return why;
+}
+/**
+ * T7 (Mechanikrunde): the HUD's line for an active world hunt here – which living animals present a kill of would count
+ * for it, and which of its family would not, with the reason ("Viper at the Verge: counts here — large adder; not: adder
+ * hatchling (a young one …)"). null when none of its family is here.
+ */
+export function huntHereText(s, content, q) {
+    const why = huntWhyNot(s, content, q);
+    const here = (s.scene?.present || []).map((id) => s.entities[id]).filter((e) => e?.kind === 'creature' && truth(s, e.id, 'status')[0]?.o !== 'dead');
+    const yes = [], no = [];
+    for (const e of here) {
+        const r = why(e, { alive: true });
+        if (r?.family === false) continue;
+        (r ? no : yes).push(r ? `${e.species || e.name || e.id} (${r.why})` : e.species || e.name || e.id);
+    }
+    if (!yes.length && !no.length) return null;
+    return `${q.title}: ${yes.length ? `counts here — ${yes.join(', ')}` : 'none here counts'}${no.length ? `; not: ${no.slice(0, 2).join(', ')}` : ''}`;
+}
+/** Arch-Paket 3: huntWhyNot as a test, e => boolean. */
+export function huntCredit(s, content, q) {
+    const why = huntWhyNot(s, content, q);
+    return (e) => !why(e);
+}
+
+/**
+ * Mechanikrunde (N4 B, ENT-420): which world hunt each creditable end goes to – one contract per end, so two active hunts
+ * of one family in one countryside never count the same kill twice and never pay for it twice. Ends in the order of the
+ * log (its end mark); each to a contract it is creditable to that was not yet turned in or ended then: one whose count is
+ * still open first, of those the most specific (its own hunting ground, then its own species name), then the one taken
+ * first. Returns Map(entity id → quest id).
+ */
+export function huntAllocation(s, content) {
+    const hunts = Object.values(s.quests || {}).filter((q) => q.kind === 'guild_contract' && q.hunt?.area && (q.taker || 'pc') === 'pc'
+        && (q.history || []).some((h) => h.status === 'active'));
+    const out = new Map();
+    if (!hunts.length) return out;
+    const need = (q) => (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0).reduce((n, o) => n + o.qty, 0);
+    const endOf = (e) => {
+        const f = truth(s, e.id, 'status')[0];
+        return f?.o === 'dead' ? f.since || null : e.fled ? { turn: e.fled.turn } : null;
+    };
+    const closed = (q) => {
+        const h = q.history || [];
+        const i = h.findLastIndex((x) => x.status === 'active');
+        return h.slice(i + 1).find((x) => x.status !== 'active') || null;
+    };
+    const rows = hunts.map((q) => ({ q, why: huntWhyNot(s, content, q), need: need(q), got: 0, closed: closed(q),
+        taken: (q.history || []).findLast((h) => h.status === 'active') }));
+    const count = (q) => q.count_rule ? q.count_rule === 'killed_or_fled' : drivesOff(content, q);
+    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (truth(s, e.id, 'status')[0]?.o === 'dead' || e.fled))
+        .map((e) => ({ e, end: endOf(e), mark: s.end_marks?.[e.id] ?? Infinity }))
+        .sort((a, b) => a.mark - b.mark || (a.end?.turn ?? 0) - (b.end?.turn ?? 0) || (a.e.id < b.e.id ? -1 : a.e.id > b.e.id ? 1 : 0));
+    for (const { e, end } of ends) {
+        const dead = truth(s, e.id, 'status')[0]?.o === 'dead';
+        const open = rows.filter((r) => (dead || count(r.q)) && !r.why(e) && !(r.closed && end && end.turn > r.closed.turn));
+        if (!open.length) continue;
+        const rank = (r) => [r.got < r.need ? 0 : 1, e.habitat === r.q.hunt.area ? 0 : 1, sameSpecies(e.species || '', r.q.hunt.species || '') ? 0 : 1,
+            r.taken?.mark ?? r.taken?.turn ?? 0];
+        open.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return a.q.id < b.q.id ? -1 : 1; });
+        open[0].got++;
+        out.set(e.id, open[0].q.id);
+    }
+    return out;
+}
+
+/**
+ * T7 (Mechanikrunde): the latest ends of the hunted family that did not count for this contract, with their reason – the
+ * count's own reading, short (at most three): "large adder: counted for Viper at the Verge", "wolf: not in the Glassmere
+ * countryside". Only creatures of the family; others are never this contract's.
+ */
+export function huntMisses(s, content, q, alloc = huntAllocation(s, content)) {
+    const why = huntWhyNot(s, content, q);
+    const since = (q.history || []).find((h) => h.status === 'active')?.turn ?? 0;
+    const out = [];
+    const ends = Object.values(s.entities).filter((e) => e.kind === 'creature' && (truth(s, e.id, 'status')[0]?.o === 'dead' || e.fled))
+        .map((e) => ({ e, turn: truth(s, e.id, 'status')[0]?.since?.turn ?? e.fled?.turn ?? 0 }))
+        .filter((x) => x.turn >= since).sort((a, b) => b.turn - a.turn);
+    for (const { e } of ends) {
+        if (alloc.get(e.id) === q.id) continue;
+        const r = why(e);
+        if (r?.family === false) continue;
+        const other = !r && alloc.get(e.id) ? s.quests[alloc.get(e.id)] : null;
+        const label = e.species || e.name || e.id;
+        if (r) out.push(`${label}: ${r.why}`);
+        else if (other) out.push(`${label}: counted for ${other.title}`);
+        else if (!truth(s, e.id, 'status')[0] || truth(s, e.id, 'status')[0].o !== 'dead') out.push(`${label}: driven off (this contract counts kills)`);
+        if (out.length >= 3) break;
+    }
+    return out;
 }
 
 /**
@@ -359,8 +473,8 @@ export function huntCredit(s, content, q) {
  * land of the branch that posted it. A being with no known place counts (an older campaign's).
  */
 function areaOf(s, q) {
-    // A world hunt counts its population in its area alone (huntCredit), never a member of its body plan elsewhere.
-    if (q.hunt) return (e) => !!q.hunt.area && e.habitat === q.hunt.area;
+    // A world hunt counts its family in its region (huntCredit, Mechanikrunde N4 B), never a member of its body plan elsewhere.
+    if (q.hunt) return (e) => !!q.hunt.area && inRegion(s, e.habitat, huntRegion(s, q.hunt.area));
     const clear = clearOf(s, q);
     const where = (e) => e.met_at || e.left?.at || e.at || e.location || null;
     if (clear) return (e) => { const p = where(e); return !p || !s.places[p] || trueDungeonOf(s, p) === clear.dungeon; };
@@ -414,7 +528,23 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     if (!kills.length) return '';
     const risk = danger ? ` · ${kills.map(o => o.qty).join(' + ')} kills total · ${huntDangerText(s, q)}` : '';
     if (board || q.status !== 'active') return ` (${kills.map((o) => o.qty).join(' + ')})${risk}${q.status === 'listed' && activeHuntConflict(s, content, q) ? ' — ALREADY ACTIVE under another hunt; cannot take the same targets twice' : ''}`;
-    return ` — ${defeatTally(s, content, q).map((t) => `${t.done}/${t.qty} defeated`).join(', ')}${risk}`;
+    // T7 (Mechanikrunde): what the count of a world hunt takes, and why its latest ends of the family did not count
+    const tally = defeatTally(s, content, q);
+    const not = tally.flatMap((t) => t.not || []).slice(0, 2);
+    return ` — ${tally.map((t) => `${t.done}/${t.qty} defeated`).join(', ')}${huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : ''}${not.length ? ` · not counted: ${not.join('; ')}` : ''}${risk}`;
+}
+
+/**
+ * T7 (Mechanikrunde, ENT-418–420): the count rule of a world hunt in one short line, as the HUD, the catalog and the
+ * story read it: "counts: grown wolf kind, level 4+, killed in his fights anywhere in the Glassmere countryside".
+ */
+export function huntRuleText(s, q) {
+    const h = q.hunt;
+    if (!h?.area) return '';
+    const head = String(h.species || '').trim().split(/\s+/).at(-1) || h.species;
+    const levels = Array.isArray(h.levels) && h.levels.length === 2 ? h.levels : null;
+    const lv = levels ? (h.age === 'young' ? `, level ${levels[0]}–${levels[1]}` : `, level ${levels[0]}+`) : '';
+    return `counts: ${h.age === 'young' ? 'young' : 'grown'} ${head} kind${lv}, killed in his fights anywhere in ${placeName(s, huntRegion(s, h.area))}`;
 }
 
 /** Does the contract allow its targets to be driven off ("driven off or destroyed", "Clear the hounds from …")? */
@@ -426,7 +556,7 @@ export function drivesOff(content, q) {
 }
 
 /** "3 of 4 bog striders": the tally as the engine block and the catalog show it. */
-export const tallyText = (tally) => tally.map((t) => `${t.done} of ${t.qty} ${t.what}${t.driven ? ` (${t.killed} killed, ${t.driven} driven off)` : ''}`).join('; ');
+export const tallyText = (tally) => tally.map((t) => `${t.done} of ${t.qty} ${t.what}${t.driven ? ` (${t.killed} killed, ${t.driven} driven off)` : ''}${t.not?.length ? ` [not counted: ${t.not.join('; ')}]` : ''}`).join('; ');
 
 // What a quest note may not keep as memory (the engine's status, payout, XP and rank of a contract): one clause rule
 // for every free-text store, in src/v4/ownership.js (Gen 3.5 Decision Ownership)
@@ -982,16 +1112,24 @@ function townSite(s, branch, where) {
     return site && !OUT_OF_TOWN.test(site) && normText(site) !== normText(town.name) ? { site } : null;
 }
 const PARENT_WORD = /\s+(?:(?:north|south|east|west|north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest)(?:\s+of)?|outside|beyond|near|around|past|below|above|behind|by)\s+(?:the\s+)?/gi;
+// Mechanikrunde (N4 B, ENT-420): the words that put a site in a town's land ("the barley fields of the Alderwatch
+// countryside", "scrub in the Glassmere countryside", "the west road from Alderwatch"); the rest must still be a town
+const LAND_WORD = /\s+(?:of|in|from)\s+(?:the\s+)?/gi;
+const LAND_SUFFIX = /\s+(?:countryside|environs|outskirts|surroundings|umland)$/;
 /**
  * Arch-Paket 3 (§13.4.5, the Codex toll-house counter-probe): the settlement of this land a hunt's where names explicitly as
  * its parent place – the address form "<site>, <town>" or "<site> east of / near / outside <town>" – or null. Every comma
  * and every such word is a possible split; the rest after it must be a town's name (a site's own "by the river" stays part
  * of its name). Returns {town, site, inTown}: inTown for the address form with no word that puts the site out of the town
- * (townSite).
+ * (townSite). Mechanikrunde (N4 B, ENT-420): also the town's land ("<town> countryside", "of / in / from <town>") and a
+ * site that carries the one town's name ("the millrace pond below the Ashbridge watermill"); never a guess between towns.
  */
 function namedParent(s, realm, where) {
     const towns = Object.values(s.places || {}).filter((p) => p.kind === 'settlement' && realmOf(s, p.id) === realm);
-    const town = (name) => towns.find((t) => placeLabel(t.name) === placeLabel(name)) || null;
+    const town = (name) => {
+        const n = placeLabel(name);
+        return towns.find((t) => placeLabel(t.name) === n || placeLabel(t.name) === n.replace(LAND_SUFFIX, '')) || null;
+    };
     const split = (re) => {
         for (const m of where.matchAll(re)) {
             const site = where.slice(0, m.index).trim();
@@ -1002,9 +1140,16 @@ function namedParent(s, realm, where) {
     };
     const comma = split(/,\s*(?:the\s+)?/g);
     if (comma) return { town: comma.t.id, site: comma.site, inTown: !!townSite(s, comma.t.id, where) };
-    const near = split(PARENT_WORD);
-    return near ? { town: near.t.id, site: near.site, inTown: false } : null;
+    const near = split(PARENT_WORD) || split(LAND_WORD);
+    if (near) return { town: near.t.id, site: near.site, inTown: false };
+    const label = ` ${placeLabel(where)} `;
+    const carried = towns.filter((t) => placeLabel(t.name) && label.includes(` ${placeLabel(t.name)} `));
+    return carried.length === 1 ? { town: carried[0].id, site: where, inTown: false, carried: true } : null;
 }
+// N4 B: a parent word before a proper name of no town here ("north of Willow Ford", "around Hollowmere"), like a town of
+// another land it names ("Tanner cellar, Glassmere"): the notice places its ground in another landscape, not in the
+// posting town's countryside
+const OTHER_LAND = /\b(?:(?:north|south|east|west|north-east|north-west|south-east|south-west|northeast|northwest|southeast|southwest)(?:\s+of)?|outside|beyond|near|around|past|below|above|behind|by)\s+(?:the\s+)?[A-Z]/;
 /**
  * Arch-Paket 3 (§13.4.5): the hunting ground a notice's DEFEAT where names, resolved to an area (src/v4/population.js). A
  * place of this land of that name, compared as the place book compares names (.281 F4a); an explicitly named parent
@@ -1041,7 +1186,12 @@ export function huntGround(s, need, where) {
         for (let i = 2; s.places[id]; i++) id = `${parent.town}.${slug(label)}_${i}`;
         return { fresh: { id, kind: 'site', parent: parent.town }, at: id, area: countryside };
     }
-    const up = countryside || realm;
+    // Mechanikrunde (N4 B, ENT-420): a ground with no parent it names lies in the countryside of the town whose board
+    // posts it; one placed by a parent word in another named landscape stays a landscape of the land
+    const foreign = !parent && Object.values(s.places || {}).some((p) => p.kind === 'settlement' && realmOf(s, p.id) !== realm
+        && placeLabel(p.name) && ` ${placeLabel(label)} `.includes(` ${placeLabel(p.name)} `));
+    const home = !parent && !foreign && !OTHER_LAND.test(label) ? umlandOf(s, settlementOf(s, need.branch)) : null;
+    const up = countryside || home || realm;
     let id = `${up}.${slug(label)}`;
     for (let i = 2; s.places[id]; i++) id = `${up}.${slug(label)}_${i}`;
     return { fresh: { id, kind: 'wilderness', parent: up }, at: id, area: id };

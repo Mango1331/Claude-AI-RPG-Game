@@ -571,7 +571,10 @@ test('K1-03: mehrere offene Wege – zwei nahe Suchen rasten beide ein; ein beka
 test('K1-03 rot→grün (Kette b19-warrior #93): ein ausdrücklich in einem anderen Gebiet gesuchter Ort (go within) liegt dort, mit dem Weg dorthin – kein Einrasten in die Siedlung', async () => {
     await withForce(QUIET, async () => {
         const { g } = await registered();
-        const wood = 'realm.valedorn_crown.oak_wood_1';
+        // ADAPTED (Mechanikrunde N4 B, ENT-420): the board's hunting ground without a parent of its own lies in Alderwatch's
+        // countryside (until K14 realm.valedorn_crown.oak_wood_1); it is still an area of its own outside the town
+        const wood = Object.values(g.state().places).find((p) => p.name === 'Oak Wood 1')?.id;
+        assert.equal(wood, 'loc.alderwatch.umland.oak_wood_1');
         assert.equal(g.state().places[wood]?.kind, 'wilderness');
         assert.equal(townOf(g), 'loc.alderwatch', 'he sets out from the hall in Alderwatch');
         const find = async (text, name, parent) => {

@@ -57,13 +57,17 @@ test('120 original T127 first founding reaches the desk check and explicitly ref
     const r = visit('founding');
     assert.equal(hallOfSettlement(r.state, TOWN), HALL);
     assert.equal(r.state.entities.pc.sheet.gold, 414);
-    assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.ok === false && /5 of 6/.test(e.d.reason)).length, 2);
+    // ADAPTED (Mechanikrunde N4 B, ENT-420): the two overlapping hunts of the recording (both on the reed flats' bog
+    // striders) no longer count the same five kills each: the one taken first has them, the other none (until K14 5/6 twice)
+    assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.ok === false && /5 of 6/.test(e.d.reason)).length, 1);
+    assert.equal(r.events.filter(e => e.t === 'cmd.completed' && e.d.ok === false && /0 of 6/.test(e.d.reason)).length, 1);
     assert.ok(!r.events.some(e => e.t === 'cmd.expired'));
 });
 test('120 a READY control on the first founding can complete at the same canonical desk', () => {
     const r = visit('founding', s => { s.quests[A].objectives[0].qty = 5; s.quests[B].objectives[0].qty = 5; });
-    assert.equal(r.state.entities.pc.sheet.gold, 714);
-    assert.equal(r.state.quests[A].status, 'completed'); assert.equal(r.state.quests[B].status, 'completed');
+    // ADAPTED (Mechanikrunde N4 B, ENT-420): five kills fill one contract and are paid once (until K14 both, 714 gold)
+    assert.equal(r.state.entities.pc.sheet.gold, 564);
+    assert.equal(r.state.quests[A].status, 'completed'); assert.equal(r.state.quests[B].status, 'active');
 });
 test('120 an explicit canonical town mismatch still blocks conditional payout', () => {
     const c = fx.cases.founding, s = structuredClone(bases.founding); plan(s, c.commands, c.input);

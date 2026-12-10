@@ -946,12 +946,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         let takeover = null;
         if (kind === 'creature') {
             const named = d.present === false && d.scene != null && d.scene !== 'here' ? placeKey(s, d.scene, content) : null;
-            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : null) : s.scene.at, d);
+            takeover = takeOver(s, d.present === false ? (s.places[named] ? named : null) : s.scene.at, d, cPath && rulesetOf(s) >= 2 ? content : null);
             // a separately established exceptional adult (individual_rank) is of no population: its own Rank's level below
             if (d.individual_rank && d.count === 1 && takeover.life_stage === 'adult' && cPath && rulesetOf(s) >= 2) takeover = { ...takeover, population: null };
             const anchor = takeover.population ? content.anchors.get(takeover.population.anchor)
                 : (cPath && rulesetOf(s) >= 2) || d.species ? speciesAnchor(content, d.species, d.anchor) : null;
-            if (takeover.population) d = { ...d, species: takeover.population.species };
+            // a member by its family (N1 B) keeps the name the story gave it ("gray wolf" of the wolves)
+            if (takeover.population && takeover.population.by !== 'family') d = { ...d, species: takeover.population.species };
             if (anchor) d = { ...d, anchor: anchor.id };
         }
         let hit = slot;
@@ -1174,7 +1175,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 emit({t:'entity.updated', d:{id, set:{level}}});
             }
         }
-        if (takeover) for (const id of created) emit({ t: 'entity.updated', d: { id, set: { habitat: takeover.habitat, ...(ruled ? { life_stage: takeover.life_stage } : {}) } } });
+        if (takeover) for (const id of created) emit({ t: 'entity.updated', d: { id, set: { habitat: takeover.habitat, ...(ruled ? { life_stage: takeover.life_stage } : {}),
+            ...(takeover.population?.by === 'family' ? { population: takeover.population.key } : {}) } } });
         // the members of a group keep its name (the ref the story gave them), so a later "the quarry pack" means them; one
         // that joins those already here joins their group (review of c.6.6.12: the fifth wolf under the ref "wolves" is
         // of the quarry pack); a group of others never takes the name of a group already here

@@ -584,7 +584,25 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
         const plannedAreaTargets = isArea ? Object.values(enc.combatants)
             .filter((c) => areaVictim(ctx, actor, c, explicit) && (!bandArea || c.current.cover !== 'full') && plannedBand(c) === selectedBand)
             .map((c) => c.id) : [];
-        if (isArea && !plannedAreaTargets.length) return { illegal: bandArea ? `${skill.name} needs a valid target in ${selectedBand || "a chosen band"} after the declared movement` : `${skill.name} needs a valid target ENGAGED with ${actor.name} after the declared movement` };
+        if (isArea && !plannedAreaTargets.length) {
+            // GPT-MECH-02 (Mechanik-Naturtest, N5 B for an area around him: Cleave, Arcane Burst): when the one he steps
+            // toward (else the attack's nominal target) is still out of the area's reach after his declared movement, the
+            // refusal is the reach refusal of a single attack (T1 wording and range), so that his declared step is made and
+            // the attack is not, before a fight (src/engine.js approachBeforeFight), in one (approachInstead) and from the
+            // HUD (src/action_input.js) alike. Any other empty area (no valid foe in reach for another reason) and a step
+            // toward no one in particular (the whole field one band nearer, Prototype C groupMove) as before.
+            const focus = ctx.c && actorId === 'pc' && !bandArea && !groupMove ? enc.combatants[moveTarget ?? targetId] : null;
+            if (focus && focus.id !== actorId && alive(focus) && !rangeReaches(skill.range.band, plannedBand(focus))) {
+                const from = distance(enc, actorId, focus.id), to = plannedBand(focus);
+                const step = to !== from ? 1 : 0;
+                const left = bandIndex(to) - bandIndex(skill.range.band);
+                const range = { from, to, need: skill.range.band, moved: step };
+                return { illegal: step
+                    ? `${focus.name} is at ${from}; his declared approach brings him to ${to}; ${skill.name} reaches ${skill.range.band} at most (${left} more band${left > 1 ? 's' : ''} to close: another step closer or a sprint first)`
+                    : `${focus.name} is at ${from}; ${skill.name} reaches ${skill.range.band} at most and no movement was declared with it (step closer first)`, range };
+            }
+            return { illegal: bandArea ? `${skill.name} needs a valid target in ${selectedBand || "a chosen band"} after the declared movement` : `${skill.name} needs a valid target ENGAGED with ${actor.name} after the declared movement` };
+        }
         // resources (after legality of target/range, before RNG): Cost + Ammo committed together (Core #21)
         const cost = skillCostAmount(content, skill, byItem ? 1 : actor.fixed.actions[skill.id].prof, actor.fixed.passive?.cost, true);
         if (skill.cost && actor.current[skill.cost.resource] < cost) {

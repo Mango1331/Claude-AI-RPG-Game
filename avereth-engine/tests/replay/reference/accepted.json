@@ -2,7 +2,7 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466.",
- "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung.",
+ "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open.",
  "rules": [],
  "causes": {
   "T1": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
@@ -17,7 +17,9 @@
   "N9": "N9 B (ENT-425, Fachplan §12.6): Wo die Zustimmung des Spielers die offene Frage ist, macht die Engine eine strukturierte Bestätigungskarte (Betrag, Leistung bzw. Ware, Gegenüber, gültig nur in diesem Zug an diesem Ort) statt einer Ablehnung; gebucht wird erst durch seine eigene Nachricht „#pay <id>“ (die HUD-Schaltfläche), mit erneuter Prüfung über die bestehenden Buchungswege. Hier: ein von der Antwort erzählter Verkauf zu einem Preis, den sein Verkauf zulässt (bisher sale_evidence abgelehnt), wird eine Verkaufskarte; verlässt er den Ort in derselben Antwort, verfällt sie dort und wird als verfallen gemeldet. Vor der Bestätigung wechselt nichts den Besitzer.",
   "T3-words": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet.",
   "T3-hint": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit.",
-  "T3-area": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht)."
+  "T3-area": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht).",
+  "MECH02-T1": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): Ein Flächenangriff um ihn (Cleave, Arcane Burst), dessen Ziel nach der erklärten Bewegung außer Reichweite steht, wird mit der Reichweitenmeldung eines Einzelangriffs abgelehnt (T1: Band des Ziels, Reichweite, „no movement was declared with it (step closer first)“) statt „Cleave needs a valid target ENGAGED with Alaric after the declared movement“. Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
+  "MECH02-open": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): N5 B gilt auch für einen Flächenangriff um ihn (Cleave, Arcane Burst). Erklärter Schritt näher + Flächenangriff, dessen Ziel nach dem Schritt noch außer Reichweite steht: vor einem Kampf an ein aufmerksames, bedrohliches Tier öffnet der Kampf ohne Hinterhalt mit seinem Schritt als Zug (das Tier handelt in Initiativreihenfolge; reicht der Angriff dann, wird er gemacht), an ein unaufmerksames oder harmloses ist der Schritt eine Szenenbewegung; im Kampf ist der Schritt sein Zug und der Angriff wird nicht gemacht und kostet nichts. Bisher wurde der ganze Zug abgelehnt („needs a valid target ENGAGED … after the declared movement“), weil die Flächenablehnung keine Reichweitenmeldung war."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1083,16 +1085,178 @@
    "reason": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit. Fall: I attack again … as the boar coils to charge; Grundangriff im laufenden Kampf statt Rückfrage nach „Charge“."
   },
   "b19-warrior#141": {
-   "fingerprint": "sha256:a1a4696210b157686e1deea9ed25a8c3b9c4c54d91a40eb2f51fb51a0c042820",
+   "fingerprint": "sha256:ace81bc66b2592ad7941bf120c32c7d5f9baf63b2d837c2f36667a2eabcaac5a",
    "category": "mechanical",
-   "cause": "T3-area",
-   "reason": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht). Fall: I charge the last few paces and strike the sow with Cleave; MEDIUM, Cleave braucht ENGAGED → not_executed mit derselben Begründung."
+   "cause": "MECH02-open",
+   "reason": "„I charge the last few paces and strike the sow with Cleave“ (aufmerksam, MEDIUM; T3 macht die Worte zu seinem Schritt): Kampfbeginn, die Sau schließt nach Initiative auf, Cleave wird gemacht; vorher (Paket 6, T3-area) not_executed mit „needs a valid target ENGAGED“."
   },
   "b19-warrior#273": {
    "fingerprint": "sha256:88ef58b91d21f5243760c8951bc5ee9e4f08c85976e9dc8ddda8da06b76e4ec3",
    "category": "mechanical",
    "cause": "T3-words",
    "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the row's cover … longsword (Fähigkeit offen); unaufmerksam an SHORT → echter Hinterhalt; bisher Rückfrage."
+  },
+  "b17-warrior#33": {
+   "fingerprint": "sha256:88762534f64cc4f7d550605f4ecc9e669a074cbea912bca7046b50002c31293a",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#95": {
+   "fingerprint": "sha256:086b2fe5e80e2896fbc2c87e0b4800fbb0f13c7925cab36776a0c97b2be2aad8",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#105": {
+   "fingerprint": "sha256:3b3ab6f0efaf054c7c53563a2a91063a7d147684de9390ad90f9bd5528d34c54",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#107": {
+   "fingerprint": "sha256:d89c39d71bab733b7fe00e91320f3abb7bbecc809bf6b6097b816d8d734150aa",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#163": {
+   "fingerprint": "sha256:e8a4ba55cad88f16a4d7724b9c9cc61823c9bc9d1b7b2f38f72740910ce74466",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#245": {
+   "fingerprint": "sha256:40ccec4ed4d4bfd321d8291c6e883e017c2b1753ca5bf8b76b778dcf5e9be8c1",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#247": {
+   "fingerprint": "sha256:44c88f34fe2da855fde3ce899bba92685046d8306a787f865c4261af288cf333",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b17-warrior#275": {
+   "fingerprint": "sha256:f03f220893e87b56261d334183716d24247d187fdce99cecd9517783e457ed25",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#85": {
+   "fingerprint": "sha256:03c32f0062f4b9989740f6dcfb61e32b5f53467a4cffcdafead7e4540c5b7a5f",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#139": {
+   "fingerprint": "sha256:e22a5dbc0e11b314be1bebd69ade8fc5f5bbe809a5b84ee70d471b326b97b4ad",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#345": {
+   "fingerprint": "sha256:f77dc151f5cca9cd5304ba96d23cbdd55171e6e5a97b51f2f5ec0287a2adf64d",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#347": {
+   "fingerprint": "sha256:9024b6c9e1f0d78986803528b06dd294daf67f6fc0dfd479ff29970b93eca526",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#349": {
+   "fingerprint": "sha256:3c4ded57fd070965b2b6599bc168819002e7753c1269ca420525d9fb5e578777",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#97": {
+   "fingerprint": "sha256:b6f7d8bbbbc3212f060b32f5b03c0cbba8d7c44d68966341db6b96aa09ba1138",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#139": {
+   "fingerprint": "sha256:ba14a98aefa5e99afe4c93f0024c629ea24310747aaa9ff38c9a408c1bd889f6",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#187": {
+   "fingerprint": "sha256:3085d2b6eaceb8bd3bd2883717d3fe08eaab66de526cbbb618814c33d197a3c2",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#215": {
+   "fingerprint": "sha256:433345578dcc794ff7b0c1c29535e85a5288bd33a1c97ed1a43b33f7f1adfaf6",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#299": {
+   "fingerprint": "sha256:fce156b86f02271d24bddeae2b813362cc1008e754e5c1fef4c1ec55f955d01d",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b19-warrior#377": {
+   "fingerprint": "sha256:04e4a406cef74a0edf058a5ab6c7d7a7bbee4ec125ea1a7ed744e5807e879157",
+   "category": "protocol",
+   "cause": "MECH02-T1",
+   "reason": "Nur Meldungstext (GPT-MECH-02, T1-Wortlaut der Flächenreichweite)."
+  },
+  "b18-warrior#17": {
+   "fingerprint": "sha256:1a76c6e21d72c7badaba5a44273a83b262520986c136fa45581d90eaa5fab0d3",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "I rush in, Cleave on the serpent (aufmerksam, MEDIUM): Kampfbeginn auf seinen Schritt, die Schlange schließt nach Initiative auf, Cleave wird gemacht; bisher not_executed."
+  },
+  "b18-warrior#19": {
+   "fingerprint": "sha256:e16f8a42d080629e8fb2ad96cc2692b7c0626f99568bcc42633a5a82b6c5ed88",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "Dieselbe Schlange, „I close the remaining distance … then swing Cleave“: wie #17; bisher die zweite Ablehnung in Folge."
+  },
+  "b18-warrior#23": {
+   "fingerprint": "sha256:104b60fdb339cbbeeba0a32f6d396ed104d79a34d3f4dffa235c67a387e6f00a",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "Dieselbe Schlange, „I close the fifteen paces … swinging Cleave“: wie #17; bisher die dritte Ablehnung in Folge (wiederkehrende Kette)."
+  },
+  "b18-warrior#71": {
+   "fingerprint": "sha256:06f1d807d3f6a56c7fd030aecf2c746fb8471a8690eeb9fe4b8373349e888756",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "„I advance on the tusked quarry boar … strike it with Cleave“ (LONG): Kampfbeginn, sein Schritt LONG→MEDIUM, Cleave nicht gemacht und nicht bezahlt; bisher not_executed."
+  },
+  "b18-warrior#73": {
+   "fingerprint": "sha256:c24237a9cbc9448bd49bc2d4cd4dbb8cd28c6f9b205244022614a2bc0996b096",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "Derselbe Keiler (MEDIUM), „I keep advancing … strike it with Cleave“: Kampfbeginn, Schritt MEDIUM→SHORT, Cleave nicht gemacht; bisher die zweite Ablehnung in Folge."
+  },
+  "b18-warrior#87": {
+   "fingerprint": "sha256:e65fea58dfdaa79f4a10cef66da2fe6c725082db4e5f8366d8fd32f5d2ac7047",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "„I close the remaining distance to the boar … Cleave once it is ENGAGED“ (LONG): Kampfbeginn, Schritt LONG→MEDIUM, Cleave nicht gemacht; bisher not_executed."
+  },
+  "b18-warrior#93": {
+   "fingerprint": "sha256:93775af405c792352da96f944ccf4a0adff5e48e963aaebf9523a082a7990b30",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "Derselbe Keiler (MEDIUM), „I keep walking toward the boar … then strike it with Cleave“: Kampfbeginn, Schritt MEDIUM→SHORT, Cleave nicht gemacht; bisher not_executed."
+  },
+  "b18-warrior#285": {
+   "fingerprint": "sha256:50e42b63aca87d257215da89e5d0e95c12cdf41c0ff07aec613e260fe13b8b32",
+   "category": "mechanical",
+   "cause": "MECH02-open",
+   "reason": "„I charge downslope to ENGAGED range … open with Cleave“ (LONG): Kampfbeginn mit der Rotte, Schritt LONG→MEDIUM, Cleave nicht gemacht; bisher not_executed."
   }
  },
  "engine": "4.3.0-c.6.6.287"

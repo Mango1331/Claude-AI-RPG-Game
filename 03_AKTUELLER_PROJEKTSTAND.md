@@ -12,7 +12,7 @@ Verbindlich: [Architekturentscheidung](02_DESIGN_KANON.md#neue-architekturrichtu
 
 ## Verifizierte Referenzen
 
-Remote-Abgleich (10.12.2026): main Naturtest-Abschluss `6318f677`, GPT-/Nutzerfeedback `6c4b97a8`, Index `aceaa849`, Claude-Gegenreview `d55f24fb`, Fachplan `047c6035`, vorläufige Nutzerentscheidungen und GPT-Präzisierungen `67965d0c`, fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287), Architektur-Experimentbranch `experiment/287-architecture-simplification` auf `11d7ab1b` (Kandidat K14 des Naturtests; Referenz Korrekturrunde 1 `0b51b0e1`). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
+Remote-Abgleich (10.12.2026): main Naturtest-Abschluss `6318f677`, GPT-/Nutzerfeedback `6c4b97a8`, Index `aceaa849`, Claude-Gegenreview `d55f24fb`, Fachplan `047c6035`, vorläufige Nutzerentscheidungen und GPT-Präzisierungen `67965d0c`, Nutzerklarstellung N7 A `fa26329f`, fortlaufender Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` unverändert `851f6278` (.287), Architektur-Experimentbranch `experiment/287-architecture-simplification` auf `11d7ab1b` (Kandidat K14 des Naturtests; Referenz Korrekturrunde 1 `0b51b0e1`). K3-Experimentbranch `experiment/287-codex-ab-control-optimisation` auf `ac67d8aa`, B3 zuletzt `e4215721`. Aktuelle Remote-HEADs vor neuer Arbeit erneut prüfen.
 
 | Zweck | Belegter Stand |
 |---|---|
@@ -43,7 +43,7 @@ Remote-Abgleich (10.12.2026): main Naturtest-Abschluss `6318f677`, GPT-/Nutzerfe
 
 ## Nächste Schritte
 
-1. **Vorläufige Auswahl zum Fachplan Mechanikverbesserungen:** [§12 Nutzerentscheidungen und GPT-Präzisierungen](recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-vorläufige-nutzerentscheidungen-und-gpt-präzisierungen). N1 B, N2 A, N3 B, N4 B, N5 B, N6 A, N7 A (GPT-modifiziert: bestimmtes Ziel ≠ ergebnisoffene Suche), N8 A (15/60 beibehalten), N9 B, N10 B.
+1. **Vorläufige Auswahl zum Fachplan Mechanikverbesserungen:** [§12 Nutzerentscheidungen und GPT-Präzisierungen](recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-vorläufige-nutzerentscheidungen-und-gpt-präzisierungen). N1 B, N2 A, N3 B, N4 B, N5 B, N6 A, N7 A (ursprüngliche Claude-Variante: Standardankunft auch an neuen GO-Zielen; GPT-Variante A* für später zurückgestellt), N8 A (15/60 beibehalten), N9 B, N10 B.
    - §12 hat für weitere Planung Vorrang vor den ursprünglichen Empfehlungen; T1–T10 einschließlich Präzisierungen bleiben Vorschläge. Lebensphasenwiderspruch T10 noch technisch/fachlich zu klären. Keine endgültige Register-/Kanonänderung, da Auswahl ausdrücklich vorläufig.
    - Eine neue Produktrunde braucht eine neue ausdrückliche Freigabe; beide formalen Korrekturrunden sind ausgeschöpft. Nach §13.10.4 bleibt A0 regulär, K14 Experiment.
    - Teststrategie: zuerst kostenlose Originalnachstellung und HUD-Browserproben, danach kurze natürliche Läufe; grobe Schätzung 0,6–0,9 USD, **nicht freigegeben**. Featherless bleibt ausgeschlossen.

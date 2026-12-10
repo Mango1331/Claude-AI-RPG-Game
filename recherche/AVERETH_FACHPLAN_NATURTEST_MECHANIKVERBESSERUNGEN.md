@@ -12,6 +12,8 @@ Grundlagen:
 
 **Planungsstand nach Nutzerantwort vom 10.12.2026:** [§12 Vorläufige Nutzerentscheidungen und GPT-Präzisierungen](#12-vorläufige-nutzerentscheidungen-und-gpt-präzisierungen) enthält die ausgewählten Varianten und die für die weitere Planung maßgeblichen Einschränkungen. Die Optionen und ursprünglichen Claude-Empfehlungen in §§0–11 bleiben als historische Entscheidungsbegründung erhalten; §12 hat für die weitere Planung Vorrang. Keine Produkt- oder Budgetfreigabe.
 
+> **Verbindlicher Abschluss · 10.12.2026 (Auftrag „Fachplanabschluss und Implementierung der Mechanikverbesserungen“).** Der Nutzer hat die Auswahl endgültig bestätigt: **N1 B, N2 A, N3 B, N4 B, N5 B, N6 A, N7 A** (ursprüngliche Claude-Variante, nicht GPT A\*), **N8 A, N9 B, N10 B**. **T10 entfällt:** Die Lebensphasenangabe des Extractors gilt, ohne Angabe adult; keine Namensprüfung. Der Nutzer hat eine gezielte Produktrunde auf K14 `11d7ab1b` freigegeben (keine Wiedereröffnung der Architekturtransformation, Providerbudget 0 USD). **Maßgeblich sind §12 mit dem bereinigten Umsetzungsrahmen [§12.6](#126-bereinigter-umsetzungsrahmen-verbindlich).** §§0–11 bleiben als Begründung stehen; wo sie anderes empfehlen (N8 B mit 15/60/240, T10, Entfernungsklassen in AP-4, „Entscheidungsvorlage“), gelten sie nicht mehr. Register: ENT-418–427.
+
 ---
 
 ## 0. Kurzfassung
@@ -19,7 +21,7 @@ Grundlagen:
 1. **Beide Reviews stimmen in der Rangfolge überein:** Jagdzählung und Kampfeinstieg zuerst, Jagdgebiet und Besitz ebenfalls zentral, Reise gezielt. Abweichungen gibt es bei den Ursachen, und dort ist die eigene Nachstellung jetzt entscheidend.
 2. **Kampfeinstieg:** Die „nachgelagerte Fehlerstelle“ ist gefunden. Freitext und HUD folgen derselben Ein-Band-Regel; abgelehnt wird aus MEDIUM, die Meldung nennt dabei den falschen Abstand. Der Mage des Nutzers greift mit seinen Startzaubern bis MEDIUM an und trifft die Lücke deshalb nicht; Warrior und Rogue treffen sie. Vor Kampfbeginn bietet der HUD keine Annäherung.
 3. **Jagd:** Die vom Nutzer gewünschte Familienzählung existiert im Code bereits: A0 ordnete Tiere über Kopfnomen, Artwortgruppen (`kind_words`) und Körperbau ihrer Population zu, und `namesKind` tut dasselbe für DEFEAT-Ziele. §13.4.5 hat das durch wortgleiche Artnamen ersetzt. Die Rückkehr zur Familienzählung ist klein, braucht kein neues Modellfeld und keine Taxonomie.
-4. **Zehn Entscheidungen** (N1–N10) und **zehn Korrekturen ohne Entscheidung** (T1–T10). Vier der empfohlenen Optionen ändern frühere Festlegungen ausdrücklich (N1 und N4: §13.4.5; N3: ENT-414 Stufenfenster; N8: §13.4.4 Reisezeit) und sind so markiert.
+4. **Zehn Entscheidungen** (N1–N10) und **zehn Korrekturen ohne Entscheidung** (T1–T10). Vier der empfohlenen Optionen ändern frühere Festlegungen ausdrücklich (N1 und N4: §13.4.5; N3: ENT-414 Stufenfenster; N8: §13.4.4 Reisezeit) und sind so markiert. *(Entschieden: N8 A, die Reisezeit bleibt; T10 entfällt; siehe §12.)*
 5. **Test:** zuerst kostenlose Nachstellung aller Originalblockaden und echte HUD-Browserproben mit Skript-Provider; danach höchstens kurze, gezielte natürliche Läufe. Grobe Schätzung des späteren Providerbedarfs 0,6–0,9 USD; **nicht freigegeben**.
 6. **Gegen Endloszyklen:** Eine Produktrunde umfasst nur die gewählten Pakete. Abgenommen wird je Blockade-Episode, nicht über eine Mischquote. Neue Ursachen aus dem Abschlusslauf werden eingeordnet, nicht im selben Zyklus nachkorrigiert.
 
@@ -267,13 +269,13 @@ Kategorien: **1** klarer technischer Fehler unter gültiger Regel · **2** Regel
 | N8 B oder C | §13.4.4 flache Reisezeit (ENT-411) | **ändert §13.4.4** |
 | N5, N6, N9, N10 | keine Registerentscheidung | neue Regeln innerhalb von §13 |
 
-Die vorläufige Auswahl und die Abweichungen gegenüber den ursprünglichen Empfehlungen sind in §12 dokumentiert. Verbindliche Registeränderungen folgen erst nach endgültiger Bestätigung.
+Die vorläufige Auswahl und die Abweichungen gegenüber den ursprünglichen Empfehlungen sind in §12 dokumentiert. **Nach der endgültigen Bestätigung (10.12.2026) im Register:** N1 B/N2 A ändern §13.4.5 „gleiche Art“ (ENT-418), N3 B öffnet das Stufenfenster von ENT-414 nach oben (ENT-419), N4 B ändert §13.4.5 „Gebiet“ (ENT-420), N7 A erweitert ENT-412 (ENT-423), N8 A bestätigt §13.4.4 unverändert (ENT-424); N5, N6, N9, N10 als neue Regeln innerhalb §13 (ENT-421, 422, 425, 426); Freigabe der Runde ENT-427.
 
 ---
 
 ## 6. Kategorie 1: Korrekturen ohne Entscheidungsbedarf
 
-Ursprüngliche Claude-Einordnung: Diese Fehler verletzen die geltenden Regeln oder deren erkennbare Absicht. GPT hat T2, T3, T5 und T10 sowie die Abhängigkeiten präzisiert (siehe §12). Auch die technischen Korrekturen dürfen erst nach Freigabe einer Produktrunde umgesetzt werden.
+Ursprüngliche Claude-Einordnung: Diese Fehler verletzen die geltenden Regeln oder deren erkennbare Absicht. GPT hat T2, T3, T5 und T10 sowie die Abhängigkeiten präzisiert (siehe §12). Auch die technischen Korrekturen dürfen erst nach Freigabe einer Produktrunde umgesetzt werden. *(Freigabe am 10.12.2026 erteilt; T1–T9 beauftragt, T10 entfällt, siehe §12.3.)*
 
 | T | Korrektur | Ort | Beleg / Rot-Grün |
 |---|---|---|---|
@@ -286,7 +288,7 @@ Ursprüngliche Claude-Einordnung: Diese Fehler verletzen die geltenden Regeln od
 | T7 | Begründete Ablehnungen: Jagd-Abgabe nennt je Tötung den Grund; Erzähler erhält ihn als Tatsache; Vertragsfenster zeigt ihn; Tiere tragen im HUD „zählt für …“ | `src/v4/guild.js` `huntCredit`/`defeatTally`, `context.js`, HUD | W-57-T1 #31/#37, K14-R #63, M-51-T1 #45, X-D #21 |
 | T8 | `use` eines Werkzeugs verbraucht nichts (Verbrauch nur nach Profil) | `use`-Handler | K13-R #49 |
 | T9 | Kreaturenduplikat: Ein Tier, das die Szene im selben Gebiet verlassen hat, wird dem Extraktor weiter als bekannt angeboten | Extraktorkatalog | K14-R #47 |
-| T10 | Jungtierwörter im Artnamen setzen die Lebensstufe, wenn der Extraktor nichts anderes belegt; „young“ in `kind_words.young` aufnehmen | `population.js` `takeOver`, `content/monsters.json` | R-46 („young stag“, `life_stage: adult`) |
+| T10 | **Entfällt (Nutzerentscheidung 10.12.2026):** Die Lebensphasenangabe des Extractors gilt, ohne Angabe adult; keine Jungtiererkennung über Namen. *Ursprünglicher Vorschlag:* Jungtierwörter im Artnamen setzen die Lebensstufe, wenn der Extraktor nichts anderes belegt; „young“ in `kind_words.young` aufnehmen | `population.js` `takeOver`, `content/monsters.json` | R-46 („young stag“, `life_stage: adult`) |
 
 Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mechanismus (gespeicherte Populationszugehörigkeit beim Anlegen). Wie weit die Familie reicht, entscheidet N1; dass eine Zugehörigkeit gespeichert und gezählt wird, stellt nur den A0-Zustand wieder her. Ebenso gehört der **Jagdort als bekanntes Ziel im Planerkatalog** in jede Variante von N4.
 
@@ -294,7 +296,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 
 ## 7. Entscheidungen (Kategorie 2 und 3)
 
-### N1 · Was zählt als „dieselbe Art“ in einem Jagdauftrag?
+### N1 · Was zählt als „dieselbe Art“ in einem Jagdauftrag? — entschieden: B
 
 - **Situation:** Der Aushang sucht „adder“, der Erzähler beschreibt „a large adder“. Heute zählt die Tötung nicht.
 - **Spielbeispiel:** „Ich erschlage die große Natter am Wegrand.“ — „Gezählt: 1 von 1.“
@@ -310,7 +312,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Umsetzung/Test:** B: Originale W-57-T1, X-D-31103, K14-R, K14-M, R-46 rot → grün; Gegenfälle Wolf/Wildhund, Wolf/Werwolf, Schlange/Aal, Leiche, Fremdtötung.
 - **Empfehlung: B.** Sie setzt die Kanonformel „tatsächliche Populationszugehörigkeit“ wörtlich um, entspricht dem Nutzerwunsch und GPT-Variante B, und braucht nichts Neues. **Ändert §13.4.5.** „Dire Wolf“ zählt bei B als Wolf, solange die Pflegeliste nichts anderes sagt; wer das nicht will, ergänzt eine Ausnahme.
 
-### N2 · Zählen Jungtiere in allgemeinen Säuberungsaufträgen?
+### N2 · Zählen Jungtiere in allgemeinen Säuberungsaufträgen? — entschieden: A
 
 - **Situation:** Der Schilfrand ist voller Jährlinge; der Auftrag zählt nur adulte Tiere (ENT-414).
 - **Spielbeispiel:** „Ich töte die junge Schlange.“ — heute: zählt nicht; der Erzähler schickt ihn trotzdem zu den Jährlingen.
@@ -324,7 +326,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Risiken:** A: Frust ohne Anzeige; B: Farmen von Jungtieren.
 - **Empfehlung: A** mit T7/T10. Der Hauptfehler war der Name, nicht die Lebensstufe. Wenn die Anzeige nach einem Testlauf nicht reicht, ist B ein kleiner späterer Schritt. **A ändert nichts.**
 
-### N3 · Zählen Mitglieder außerhalb des Stufenfensters?
+### N3 · Zählen Mitglieder außerhalb des Stufenfensters? — entschieden: B
 
 - **Situation:** Der Auftrag verlangt Stufe 1; der Erzähler bringt eine Natter der Stufe 3 („vernarbt, größer“).
 - **Spielbeispiel:** „Ich erlege sogar die große Natter.“ — heute: zählt nicht.
@@ -338,7 +340,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Risiken:** B: ein höherrangiges Tier für einen niedrigen Auftrag; das ist eher Risiko für den Spieler als Gewinn.
 - **Empfehlung: B.** **Ändert ENT-414 (Stufenfenster) teilweise.** Wird N1 nicht B oder C gewählt, ist N3 weitgehend gegenstandslos.
 
-### N4 · Wo muss ein Jagdtier erlegt werden?
+### N4 · Wo muss ein Jagdtier erlegt werden? — entschieden: B
 
 - **Situation:** Der Aushang nennt „die Schilfbänke an der Reedlow-Furt“; die Furt liegt im Umland von Ashbridge, das Brett legte ein eigenes Gebiet unter dem Reich an.
 - **Spielbeispiel:** „Ich töte die Schlange an der Furt.“ — heute: „nicht im Jagdgebiet“, ohne dass der Spieler den Unterschied sehen kann.
@@ -352,7 +354,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Risiken:** B: Fundwahrscheinlichkeit und Auszahlung bleiben unverändert, also kein Balancerisiko; Mehrfachanrechnung bleibt durch die Annahmeprüfung ausgeschlossen.
 - **Empfehlung: B.** **Ändert §13.4.5 (Gebiet) für Säuberungen.** Hängt mit N1 zusammen, schließt sich mit keiner Option aus.
 
-### N5 · Was passiert, wenn eine Annäherung zulässig ist, der Angriff aber noch nicht?
+### N5 · Was passiert, wenn eine Annäherung zulässig ist, der Angriff aber noch nicht? — entschieden: B
 
 - **Situation:** Die Wölfin steht auf MEDIUM; der Rogue erklärt „ich stürme heran und steche zu“.
 - **Spielbeispiel:** heute: „Grey She-Wolf A is at SHORT; … no declared movement …“, nichts geschieht, vierzehn Versuche.
@@ -367,7 +369,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Risiken:** B: Wahrnehmung beim Annähern (ein aufmerksames Tier wird nicht automatisch angreifen; ob es flieht oder angreift, entscheidet wie bisher sein eigener Zug, sobald ein Kampf beginnt).
 - **Empfehlung: B.** Keine Registerentscheidung betroffen; Kanon #24 („unzulässiger Angriff kostet nichts“) bleibt.
 
-### N6 · Wie wird der bloße Umgang mit fremden Dingen gebucht?
+### N6 · Wie wird der bloße Umgang mit fremden Dingen gebucht? — entschieden: A
 
 - **Situation:** „Ich berühre den Messstein“, „ich trinke das heiße Wasser“, „ich ziehe die tote Schlange zur Kiesbank“.
 - **Spielbeispiel:** heute: Messstein, Krug, Seil oder eine zweite „tote Schlange“ landen bis zum Laufende im Gepäck.
@@ -381,7 +383,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Risiken:** A: ein Modell schreibt `use` für etwas, das er tatsächlich einsteckt → Gegenfall „ich nehme das Seil mit und …“ im Test.
 - **Empfehlung: A.** Keine Registerentscheidung betroffen.
 
-### N7 · Wer bucht die Ankunft an einem noch unbekannten Ziel?
+### N7 · Wer bucht die Ankunft an einem noch unbekannten Ziel? — entschieden: A
 
 - **Situation:** „Ich reite mit Selna nach Osten über die Wiesen.“ Heute bucht die Engine nichts und wartet auf eine Ortszeile des Extraktors; bleibt sie aus, steht er stundenlang im Amtszimmer.
 - **Optionen:**
@@ -393,7 +395,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Aufwand:** mittel (`commands.js` nearby-Zweig, `world.js` Übernahme, Wegfall der Hinweise).
 - **Empfehlung: A.** **Erweitert ENT-412**, ändert es nicht.
 
-### N8 · Wie lange dauert ein Weg?
+### N8 · Wie lange dauert ein Weg? — entschieden: A
 
 - **Situation:** Der Schreiber sagt „ein halber Tag“; gebucht werden 60 oder 15 Minuten.
 - **Optionen:**
@@ -405,7 +407,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Aufwand:** B klein (eine Funktion), C klein bis mittel.
 - **Empfehlung: B.** **Ändert §13.4.4.** Niedrigere Priorität als N1–N7.
 
-### N9 · Wie geht es mit dem Finanzleser weiter?
+### N9 · Wie geht es mit dem Finanzleser weiter? — entschieden: B
 
 - **Situation:** Sechs der vierzehn KR2-Korrekturen waren neue Sprachregeln für Geld; jeder lange Lauf bringt neue Formulierungen (K14-R #67/#68, M-59 #71).
 - **Optionen:**
@@ -415,7 +417,7 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 - **Vor-/Nachteile:** A führt in Endloszyklen. B hält die Spielerhoheit (keine ungewählte Zahlung), beendet die Phrasenjagd und nutzt einen vorhandenen Mechanismus; kostet in Restfällen einen Klick. C vereinfacht, öffnet aber ungewählte Zahlungen bei Missverständnissen.
 - **Empfehlung: B.** Keine Registerentscheidung betroffen; vereinbar mit ENT-413/ENT-417.
 
-### N10 · Wie wird künftig getestet (Freitext und HUD)?
+### N10 · Wie wird künftig getestet (Freitext und HUD)? — entschieden: B
 
 - **Optionen:**
   - **A · Kostenlos zuerst:** Originalnachstellung aller Blockaden, echte HUD-Browserproben mit Skript-Provider (Matrix Klasse × Abstand × Wahrnehmung × Weg), Replay-Korpus; danach kurze gezielte natürliche Läufe nur mit Freitext.
@@ -442,6 +444,8 @@ Dazu gehört die **Rückkehr zur Zugehörigkeit statt Namensgleichheit** als Mec
 
 ## 9. Umsetzung
 
+*Bereinigt durch [§12.6](#126-bereinigter-umsetzungsrahmen-verbindlich): AP-0 ohne T10, AP-4 ohne Entfernungsklassen (N8 A), Abhängigkeiten präzisiert. Die folgenden Tabellen sind die ursprüngliche Planfassung.*
+
 ### 9.1 Reihenfolge und Abhängigkeiten
 
 ```
@@ -463,7 +467,7 @@ AP-5 Finanz         ◄── N9
 | AP-1 | Zugehörigkeit beim Anlegen (N1), Lebensstufe (N2), Fenster (N3), Vertragsart und Gebiet (N4), Jagdort im Katalog | `population.js` (`populationFor`/`takeOver`), `unlisted.js`, `guild.js` (`huntCredit`, `huntGround`, Brett), Questfenster | A0 `populationAt`, `namesKind`, `kind_words` | Namensvergleich `sameSpecies` in `huntCredit` (bleibt für das Brett) | Extraktor: kein neues Feld; Ereignis: `population` am Tier; Run21-Zusicherung umgeschrieben | nur Engine-Kampfende nach Annahme; einmal je Entität; Leiche/Fremdtötung/erzählter Tod zählen nie; Wolf≠Wildhund≠Werwolf, Schlange≠Aal |
 | AP-2 | Teilausführung (N5), Annäherung vor Kampfbeginn in Engine und HUD | `combat.js`, `engine.js`, `action_input.js`, `action_composer.js`, `planner.js` | `orderedPhase`, `approachedBy`, Nebenaktion „Näher“ | – | HUD: „Näher gehen“ vor Kampfbeginn; Ereignis: `scene.position` aus Engine-Schritt | keine kostenlose Attacke; Initiative und Sprintregel unverändert |
 | AP-3 | Gebrauch an Ort und Stelle (N6) | `content/commands.json`, `planner.js:926`, `use`-Handler | – | erzwungenes `take` vor `use` | Planervertrag `use` | Kauf, Geschenk, Beute, Herstellung, Übergabe, Questobjekt unverändert |
-| AP-4 | Standardankunft neuer Ziele (N7), Entfernungsklassen (N8) | `commands.js` (nearby), `world.js`, `arrival.js` | Standardankunft bekannter Ziele, Halt | KR2-10/14-Hinweise | Extraktor: nur noch Halt-Meldung relevant | Halt, `no_go`, Zugang, Begleitung, Spielerhoheit unverändert |
+| AP-4 | Standardankunft neuer Ziele (N7), ~~Entfernungsklassen (N8)~~ entfällt (N8 A) | `commands.js` (nearby), `world.js`, `arrival.js` | Standardankunft bekannter Ziele, Halt | KR2-10/14-Hinweise | Extraktor: nur noch Halt-Meldung relevant | Halt, `no_go`, Zugang, Begleitung, Spielerhoheit unverändert |
 | AP-5 | Finanzleser einfrieren, Bestätigungskarte (N9) | `finance_evidence.js`, `commands.js`, HUD | `#pay`-Karte | weitere Phrasenregeln | HUD-Karte | keine ungewählte Zahlung |
 
 **Unabhängig von offenen Entscheidungen:** AP-6 und AP-0 vollständig; in AP-1 die gespeicherte Zugehörigkeit als Mechanismus, die Anzeige und der Jagdort im Katalog.
@@ -500,7 +504,7 @@ AP-5 Finanz         ◄── N9
 2. AP-1 Jagd und AP-2 Kampfeinstieg.
 3. AP-4 N7 (neue Ziele) und AP-3 Besitz (Ziel „0 P-Fehlbuchungen“).
 
-**Später:** N8 Reisezeit, AP-5 Finanzleser, Kategorie 4.
+**Später:** ~~N8 Reisezeit~~ (entfällt, N8 A), AP-5 Finanzleser, Kategorie 4. *(Durch §12.6 ersetzt: AP-5 gehört zur freigegebenen Runde.)*
 
 **Gegen Endloszyklen:**
 - Eine Produktrunde umfasst genau die gewählten Pakete.
@@ -512,18 +516,18 @@ AP-5 Finanz         ◄── N9
 
 ## 10 · Entscheidungsübersicht
 
-| ID | Fragestellung | Option A | Option B | Option C | Empfehlung |
-|---|---|---|---|---|---|
-| N1 | Zählt „große Natter“ für einen Natter-Auftrag? | Nur, wenn der Erzähler sie „adder“ nennt | **Ja: gleiche Familie (Kopfwort, Artgruppe, Körperbau), Wolf ≠ Wildhund ≠ Werwolf** | Ja: jedes Tier mit gleichem Körperbau im Gebiet | **B** (ändert §13.4.5) |
-| N2 | Zählt ein Jungtier bei einer Säuberung? | **Nein, wie ENT-414; im HUD sichtbar „jung – zählt nicht“** | Ja, jede Lebensstufe | Anteilig | **A** |
-| N3 | Zählt eine stärkere Natter (Stufe 3 bei Auftrag Stufe 1)? | Nein, Fenster bleibt | **Ja, stärkere zählen, schwächere nicht** | Ja, kein Fenster | **B** (ändert ENT-414 teilweise; nur sinnvoll mit N1 B/C) |
-| N4 | Muss die Schlange genau „an den Schilfbänken“ sterben? | Ja, aber Ort richtig angelegt und sichtbar | **Säuberung: ganzes Umland; besonderer Auftrag: genau das Ziel** | Nein, Gebiet egal | **B** (ändert §13.4.5; enthält A) |
-| N5 | „Ich stürme heran und steche zu“, Ziel noch zu weit weg | Nichts passiert, aber richtige Meldung | **Er stürmt heran (ein Band), Stich erst im nächsten Zug** | Er stürmt heran, der Kampf beginnt, Gegner handeln | **B** |
-| N6 | „Ich trinke aus dem Krug des Wirts“ | **Benutzen ohne Mitnehmen** | Nur Planeranweisung | Verbliste gegen „take“ | **A** |
-| N7 | „Ich reite nach Osten zur Furt“ (Ort noch unbekannt) | **Engine bucht Ankunft und Zeit, Halt nur bei Störung** | Wie heute, auf Ortszeile warten | Spieler fragen | **A** (erweitert ENT-412) |
-| N8 | „Ein halber Tag bis Millhollow“ | 60 Minuten wie heute | **Klassen: Stadt 15, Gebiet 60, anderes Gebiet 240** | Klassen, NPC-Angabe legt Klasse fest | **B** (ändert §13.4.4) |
-| N9 | Geldsatz, den der Leser nicht versteht | Weiter Sprachregeln nachziehen | **Bestätigungskarte statt Ablehnung** | Planerbetrag genügt | **B** |
-| N10 | Wie testen? | Kostenlos: Originale + HUD-Browserproben, dann kurze Freitextläufe | **Wie A, plus natürliche Läufe mit HUD-fähigem Testspieler** | Nur natürliche Läufe | **B** |
+| ID | Fragestellung | Option A | Option B | Option C | Empfehlung | **Entschieden** |
+|---|---|---|---|---|---|---|
+| N1 | Zählt „große Natter“ für einen Natter-Auftrag? | Nur, wenn der Erzähler sie „adder“ nennt | **Ja: gleiche Familie (Kopfwort, Artgruppe, Körperbau), Wolf ≠ Wildhund ≠ Werwolf** | Ja: jedes Tier mit gleichem Körperbau im Gebiet | **B** (ändert §13.4.5) | **B** |
+| N2 | Zählt ein Jungtier bei einer Säuberung? | **Nein, wie ENT-414; im HUD sichtbar „jung – zählt nicht“** | Ja, jede Lebensstufe | Anteilig | **A** | **A** |
+| N3 | Zählt eine stärkere Natter (Stufe 3 bei Auftrag Stufe 1)? | Nein, Fenster bleibt | **Ja, stärkere zählen, schwächere nicht** | Ja, kein Fenster | **B** (ändert ENT-414 teilweise; nur sinnvoll mit N1 B/C) | **B** |
+| N4 | Muss die Schlange genau „an den Schilfbänken“ sterben? | Ja, aber Ort richtig angelegt und sichtbar | **Säuberung: ganzes Umland; besonderer Auftrag: genau das Ziel** | Nein, Gebiet egal | **B** (ändert §13.4.5; enthält A) | **B** |
+| N5 | „Ich stürme heran und steche zu“, Ziel noch zu weit weg | Nichts passiert, aber richtige Meldung | **Er stürmt heran (ein Band), Stich erst im nächsten Zug** | Er stürmt heran, der Kampf beginnt, Gegner handeln | **B** | **B** |
+| N6 | „Ich trinke aus dem Krug des Wirts“ | **Benutzen ohne Mitnehmen** | Nur Planeranweisung | Verbliste gegen „take“ | **A** | **A** |
+| N7 | „Ich reite nach Osten zur Furt“ (Ort noch unbekannt) | **Engine bucht Ankunft und Zeit, Halt nur bei Störung** | Wie heute, auf Ortszeile warten | Spieler fragen | **A** (erweitert ENT-412) | **A** |
+| N8 | „Ein halber Tag bis Millhollow“ | 60 Minuten wie heute | **Klassen: Stadt 15, Gebiet 60, anderes Gebiet 240** | Klassen, NPC-Angabe legt Klasse fest | **B** (ändert §13.4.4) | **A** |
+| N9 | Geldsatz, den der Leser nicht versteht | Weiter Sprachregeln nachziehen | **Bestätigungskarte statt Ablehnung** | Planerbetrag genügt | **B** | **B** |
+| N10 | Wie testen? | Kostenlos: Originale + HUD-Browserproben, dann kurze Freitextläufe | **Wie A, plus natürliche Läufe mit HUD-fähigem Testspieler** | Nur natürliche Läufe | **B** | **B** |
 
 **Zusammenhänge:** N2 und N3 setzen eine Familienzählung (N1 B oder C) voraus, sonst sind sie kaum spielrelevant. N4 B enthält N4 A. N7 und N8 betreffen beide die Reise, sind aber unabhängig wählbar. N5 ist unabhängig. Gegenseitig ausschließend ist nur jeweils die Wahl innerhalb einer Zeile.
 
@@ -539,7 +543,11 @@ AP-5 Finanz         ◄── N9
 
 ---
 
-## 12. Vorläufige Nutzerentscheidungen und GPT-Präzisierungen
+<a id="12-vorläufige-nutzerentscheidungen-und-gpt-präzisierungen"></a>
+
+## 12. Nutzerentscheidungen und GPT-Präzisierungen
+
+> **Endgültig bestätigt am 10.12.2026.** Die Auswahl in 12.1 ist verbindlich, T10 ist entschieden (12.3), die Produktrunde ist freigegeben (12.5). Der bereinigte Umsetzungsrahmen steht in 12.6. Die folgenden Absätze 12.1–12.4 sind der Planungsstand vom selben Tag; wo sie „vorläufig“ oder „keine Produktimplementierung“ sagen, gilt 12.5. Register: ENT-418–427.
 
 **10.12.2026 · Planungsstand nach GPT-Gegenprüfung des Claude-Reviews und Nutzerantwort. Keine Produktimplementierung.** Grundlage: die beiden Berichte am Dokumentationsstand `047c6035`, unabhängiger Review `d55f24fb`, [GPT-/Nutzerfeedback](AVERETH_ARCHITEKTUR_NATURTEST_GPT_USERFEEDBACK.md) und die anschließende GPT-Gegenprüfung im Projektchat. Der Nutzer bezeichnet seine Auswahl ausdrücklich als vorläufig. Dieser Abschnitt ist die aktuelle Planungsbasis; er überschreibt widersprechende Empfehlungen in §§0–11 **für die weitere Planung**, nicht den geltenden Produktkanon.
 
@@ -576,7 +584,7 @@ Nutzerzusatz: „Die GPT-Präzisierungen berücksichtigen. Noch keine Produktimp
 
 T1–T10 bleiben als Vorschlagsumfang erhalten, nicht als Arbeitsfreigabe. T1, T4, T6, T7, T8, T9 wie im Fachplan, unter den obigen Schutzgrenzen; T6 nur nach tatsächlich gültiger Zahlung/Leistung und Spielerwillen, T7 wahrer knapper Ablehnungsgrund, T9 keine unbegrenzte Kreaturenliste. T2 schützt primär bereits mechanisch gebuchte Kampfpositionen und Annäherungen vor widersprüchlicher Übernahme. Außerhalb des Kampfes bleiben tatsächliches erzähltes Nähern, Rückweichen und Flucht möglich. Keine allgemeine Bewegungszitat- oder Anwesenheitsbeweisarchitektur. T3/T5 nach §12.2.
 
-**T10:** Jungtierwörter (u. a. `young`) dürfen eine fehlende Lebensphasenangabe sinnvoll ergänzen; keine wachsende Sprachregelliste. Ein ausdrücklich gemeldetes `adult` neben „young stag“ ist ein Widerspruch. GPT hat darauf hingewiesen, dass sein Vorrang noch nicht festgelegt ist. Nicht still eine neue verbindliche Lebensphasenregel daraus machen. Die bestehende Entscheidung „Standard adult, wenn nicht anders gemeldet“ gilt bis zur Klärung; der spätere Auftrag soll die Gegenfälle und eine kleine konsistente Auflösung vorlegen, bei notwendiger fachlicher Regeländerung zur Nutzerentscheidung. N2 A selbst ist davon nicht offen.
+**T10 (entschieden 10.12.2026, ENT-418):** Die Lebensphasenangabe des Extractors gilt: `young` = jung, `adult` = ausgewachsen, keine Angabe = adult. Auch ein als „Young Stag“ benanntes, aber als `adult` gemeldetes Tier gilt als ausgewachsen; diese erzählerische Ungenauigkeit ist bewusst akzeptiert. Keine Namensprüfung, keine Jungtierwortliste für diesen Zweck, keine Reparaturrunde. Engine-erzeugte Jagdtiere behalten ihre mechanisch festgelegte Lebensphase. T10 entfällt damit als Produktkorrektur. *Vorheriger Planungsstand:* Jungtierwörter sollten eine fehlende Angabe ergänzen; der Widerspruch `adult` neben „young stag“ war offen.
 
 Die Korrekturen, die N1/N4 bereits voraussetzen, nicht als unabhängig freigegebene Pflichtänderungen behandeln. AP-0 und AP-1/AP-2/AP-4 nach tatsächlichen Abhängigkeiten ordnen.
 
@@ -589,4 +597,60 @@ Die Korrekturen, die N1/N4 bereits voraussetzen, nicht als unabhängig freigegeb
 
 ### 12.5 Status und nächste Freigabe
 
-Vorläufige Auswahl vollständig dokumentiert; kein Produktauftrag, keine neue formale Korrekturrunde begonnen, keine Providerkosten freigegeben. A0 `851f6278` regulär, K14 `11d7ab1b` Experiment, persönlicher Abnahmetest weiterhin NO-GO. Die alte Grenze von zwei Korrekturrunden ist ausgeschöpft. Nach endgültiger Bestätigung die geänderten Regeln (insbesondere N1/N3/N4, N7 A) eindeutig den bisherigen Registerentscheidungen/§13 zuordnen und als neue bzw. ersetzende Entscheidungen dokumentieren, ohne historische Quellen umzuschreiben. N8 A erhält die bisherige Zeitregel. Der geltende Designkanon und die kanonische Register-JSON bleiben wegen der ausdrücklich vorläufigen Auswahl bis zur endgültigen Freigabe unverändert. Keine Save-Migration vor Beta.
+**Stand nach endgültiger Bestätigung (10.12.2026):** Auswahl verbindlich, T10 entschieden, gezielte Mechanikrunde auf K14 `11d7ab1b` freigegeben (ENT-427), ausschließlich auf `experiment/287-architecture-simplification`. Keine Wiedereröffnung der Architekturtransformation, keine reguläre Versionsanhebung, keine Produktübernahme, keine Umstellung des geltenden Designkanons (nur Kanonentwurf), Providerbudget 0 USD, keine natürlichen oder persönlichen Tests in dieser Runde. Nach Umsetzung und technischer Abnahme stoppen; eine natürliche Abnahme wird gesondert beauftragt. Registereinträge: ENT-418–427; fortgeschrieben ENT-411, ENT-412, ENT-414, ENT-415.
+
+*Planungsstand vor der Bestätigung:* Vorläufige Auswahl vollständig dokumentiert; kein Produktauftrag, keine neue formale Korrekturrunde begonnen, keine Providerkosten freigegeben. A0 `851f6278` regulär, K14 `11d7ab1b` Experiment, persönlicher Abnahmetest weiterhin NO-GO. Die alte Grenze von zwei Korrekturrunden ist ausgeschöpft. Nach endgültiger Bestätigung die geänderten Regeln (insbesondere N1/N3/N4, N7 A) eindeutig den bisherigen Registerentscheidungen/§13 zuordnen und als neue bzw. ersetzende Entscheidungen dokumentieren, ohne historische Quellen umzuschreiben. N8 A erhält die bisherige Zeitregel. Der geltende Designkanon und die kanonische Register-JSON bleiben wegen der ausdrücklich vorläufigen Auswahl bis zur endgültigen Freigabe unverändert. Keine Save-Migration vor Beta.
+
+### 12.6 Bereinigter Umsetzungsrahmen (verbindlich)
+
+Ersetzt §9.1/§9.2 und die Prioritäten in §9.5, soweit sie abweichen. Technische Umsetzungsskizzen in §§6–9 sind Vorschläge; eine einfachere Lösung derselben gewählten Regel ist zulässig. Die gewählten fachlichen Varianten sind es nicht zu ändern (insbesondere kein N7 A\*, keine 15/60/240-Klassen, keine sprachbasierte Jungtierprüfung).
+
+**Tatsächliche Abhängigkeiten**
+
+```
+Paket 0  Originalnachstellung + HUD-Testgrundlage ─────────────► Rot/Grün aller Pakete
+Paket 1  Jagd: Familienzugehörigkeit (N1) ──► Lebensphase (N2/ENT-418) ┐
+                                         ──► Stufe nach oben offen (N3) ├─► Zählgründe T7 ─► Auszahlung einmalig
+                                         ──► Umland/besonderes Ziel (N4)┘
+         Jagdort als bekanntes Ziel (N4) ──► nutzt den Ortsweg aus Paket 4 (gemeinsame Ortsanlage)
+         T9 (bekannte Kreaturen wieder anbieten) ──► stützt N1-Zählung, unabhängig wählbar
+Paket 2  T3 Planner verliert keine Annäherung ──► N5 Teilausführung ──► HUD-Annäherung vor Kampfbeginn
+         T1 Meldung (unabhängig)  ·  T2 Schutz gebuchter Positionen (nach N5, schützt dessen Ergebnis)
+Paket 3  N6 Gebrauch ohne Besitzwechsel + T8 Werkzeug (unabhängig)
+Paket 4  T4 arrivalFloor ──► N7 A Standardankunft neuer Ziele ──► Rückbau KR2-10/14
+         T5 Halt-Minuten (unabhängig, K1-04 erhalten)  ·  T6 Überfahrt = Zahlung + Weg als Kette
+Paket 5  N9 Bestätigungskarte (unabhängig; nutzt bestehende Angebots-/Zahlungskarten)
+Paket 6  HUD-Matrix und HUD-fähiger Runner (N10) ──► Integration, Release, Replays, Host-Smoke
+```
+
+N2 A und N8 A ändern keine bestehende Regel; N8 A beschränkt Paket 4 auf T4/T5 und erhält 15/60 sowie feste Routenzeiten.
+
+**Pakete und Inhalt**
+
+| Paket | Inhalt | Schutzgrenzen (Auszug, vollständig in 12.2 und Auftrag) |
+|---|---|---|
+| 0 | Originalzustände aus dem Archiv gefaltet nachstellen (Jagd, Kampf, Reise, Besitz; Liste §9.4 Nr. 1); HUD-Testgrundlage auf Basis `action_hud_smoke.mjs` und Skript-Provider; kleine technische Grundlagen | keine Produktreferenz aus Probenzustand ableiten |
+| 1 | N1 Familie (vorhandene `kindOf`/`namesKind`/`kind_words`, Körperbau nur Zusatzprüfung), N2 Lebensphase gemäß Extractor (ENT-418), N3 stärkere zählen, N4 Umland vs. besonderer Auftrag, Jagdort auffindbar und im Planerkatalog, Überschneidung aktiver Verträge, T7 Zählgründe, T9 | Engine-Kampftod bzw. erlaubte Vertreibung, eigene Beteiligung, nach Annahme, je Entität einmal, einmalige Auszahlung; Leiche, Fremdtötung, erzählter Tod nie; Wolf ≠ Wildhund ≠ Werwolf, Schlange ≠ Aal; keine Verschmelzung, kein Neuwürfeln |
+| 2 | N5 Teilausführung nur für erklärte Annäherung + unerreichbaren Angriff, Annäherung vor Kampfbeginn in Engine und HUD, T1, T2, T3 | Initiative, Ausdauer, Aktionsbudget, Ein-Band-Regel, Sprint als Sprint, Reichweite, Hinterhalt, Wahrnehmung, Gegnerreaktion; keine kostenlose Attacke oder Wiederholung |
+| 3 | N6 Gebrauch ohne Besitzwechsel über bestehenden `use`-Pfad, T8 | fremde Verbrauchsgüter nicht frei verbrauchen; Erwerb, Geschenk, Kauf, Beute, Herstellung, Übergabe, Questobjekte unverändert; keine Verbliste |
+| 4 | N7 A (ursprüngliche Variante), T4, T5, T6, Rückbau KR2-10/14 nach grünem Originalnachweis | PULSE, Halt, gekoppelte und bedingte Reise, Dungeonzugang, Questobjekt-Fundbedingungen, Gebietsrahmen; keine Ankunftsnachweise |
+| 5 | N9 strukturierte Bestätigung nur bei tatsächlich offener Zustimmung | erneute Prüfung bei Bestätigung, keine Abbuchung vorher, kein altes „ja“, keine Doppelbuchung, ENT-417 unverändert |
+| 6 | N10 HUD-Matrix (~50–60 deterministische Fälle, echte Klicks), HUD-fähiger Runner mit Skript-Provider, gekoppelte Originalketten, Gesamtprüfung | isolierte Hostprofile, getrennte schreibgeschützte Importquelle, keine persönlichen ST-Daten, keine bezahlten Läufe |
+
+Die Reihenfolge darf nach tatsächlichen Codeabhängigkeiten angepasst werden. Zurückgestellte Kategorie-4-Befunde bleiben zurückgestellt, außer bei zwingender Abhängigkeit.
+
+**Testumfang**
+
+- Während der Entwicklung: gezielte Rot/Grün-Gegenproben an den Originalen (§9.4 Nr. 1) und an legitimen Gegenfällen; keine vollständige Release-Suite je Zwischencommit.
+- Zusammenhängende Ketten: Jagdvertrag → Kreaturenvariante → Kampf → Killcredit → Abgabe → Auszahlung; Nahkampf aus MEDIUM → Annäherung → Angriff → Gegnerreaktion; neuer Zielort → Ankunft → Folgehandlung; unterbrochene Reise → Fortsetzung → Zeit; Gegenstand benutzen → kein Besitzwechsel; unklare Zahlung → Bestätigung → einmalige Buchung; Save/Reload/Swipe/Edit nach diesen Handlungen.
+- HUD: Warrior/Rogue/Mage × ENGAGED/SHORT/MEDIUM/LONG × aufmerksam/unaufmerksam × vor/im Kampf × Annäherung/Sprint/Angriff × Freitext/HUD/gemischt, repräsentativ statt vollständig kombinatorisch; getrennte Züge nicht mit Ein-Zug-Handlungen gleichsetzen; nur Auswahl über die tatsächliche Oberfläche zählt als HUD-Test.
+- Kompakte kostenlose vergleichende Reiseauswertung alter und neuer Bewegungsoriginale unter gemeinsamem Raster (12.4).
+
+**Abnahmebedingungen der technischen Abnahme**
+
+1. Jede Originalblockade der Liste §9.4 Nr. 1 ist an K14 rot und am Kandidaten grün, oder ihr Ausbleiben ist begründet (nicht reproduzierbar, außerhalb der gewählten Regel).
+2. Legitime Gegenfälle und weiterhin gültige Schutzassertionen bleiben grün; geänderte Tests sind als „gewählte Regel“ (z. B. Grey Wolf zählt für Wolf) gekennzeichnet, keine Abschwächung weiter gültiger Schutzfälle.
+3. HUD-Matrix im echten Browser grün, HUD-fähiger Runner mit Skript-Provider nachgewiesen.
+4. Release-Profil, vollständiges Batch- und Modern-Replay, Gebietsreplayprobe, Werkzeugtests, isolierter ST-Host-Smoke, Persistenz- und Revisionsgegenproben am Abschlussstand; neue mechanische Replay-Abweichungen einzeln begründet, Referenzen erst danach erneuert.
+5. Abschlussbericht `recherche/AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md` mit GO/NO-GO für einen gesondert zu beauftragenden natürlichen OpenRouter-Test. Die technische Abnahme ist keine natürliche Spielabnahme; die Zielwerte §13.10.2 bleiben und werden künftig um mechanische Erfolgsquote, Erfolgsquote gewöhnlicher Handlungen, behobene Blockade-Episoden, wiederkehrende Ursachen und HUD-/Freitext-Unterschiede ergänzt.
+

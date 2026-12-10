@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-08:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 417 Entscheidungen.
+**Stand 2026-12-10:** 182 Einträge (41 umgesetzt, 61 teilweise, 79 nicht umgesetzt, 1 ungeklärt) · 427 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -660,6 +660,16 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-415](ideenregister/REGISTER.md#ent-415) | Gezielter Test-Rückbau und Kanonbereinigung erst nach erfolgreicher Umsetzung | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
 | [ENT-416](ideenregister/REGISTER.md#ent-416) | Testmodell und Budget später; großer Atlas nach Architekturabnahme | festgelegt | Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026) | gilt |
 | [ENT-417](ideenregister/REGISTER.md#ent-417) | Einheitswährung Gold und kreative Angebote im gemeinsamen Handels-HUD | festgelegt | Nutzer (Wirtschaftsdiskussion zum Architekturfachplan, 08.12.2026) | gilt |
+| [ENT-418](ideenregister/REGISTER.md#ent-418) | Jagd: Kreaturenfamilie statt wortgleicher Art; Lebensphase gemäß Extractorangabe (N1 B, N2 A, T10) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-419](ideenregister/REGISTER.md#ent-419) | Jagd: stärkere Tiere oberhalb des Stufenfensters zählen bei allgemeinen Aufträgen (N3 B) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-420](ideenregister/REGISTER.md#ent-420) | Jagd: allgemeine Säuberung im ganzen Umland bzw. Wildgebiet, besondere Aufträge am bezeichneten Ziel (N4 B) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-421](ideenregister/REGISTER.md#ent-421) | Kampf: ausdrücklich gewählte zulässige Annäherung ausführen, unerreichbaren Angriff zurückstellen; Annäherung auch vor Kampfbeginn im HUD (N5 B) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-422](ideenregister/REGISTER.md#ent-422) | Besitz: Gebrauch an Ort und Stelle ohne Besitzwechsel; Werkzeug wird nicht verbraucht (N6 A, T8) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-423](ideenregister/REGISTER.md#ent-423) | Reise: Standardankunft der Engine auch an neuen GO-Zielen (N7 A, ursprüngliche Claude-Variante) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-424](ideenregister/REGISTER.md#ent-424) | Reise: flache Reisezeit 15/60 Minuten und feste Routenzeiten bleiben (N8 A); Gebietsvergleich korrigieren | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-425](ideenregister/REGISTER.md#ent-425) | Geld: strukturierte Bestätigung statt weiterer Phrasenregeln bei tatsächlich offener Zustimmung (N9 B) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-426](ideenregister/REGISTER.md#ent-426) | Test: tatsächliche HUD-Nutzung in kostenlosen Browserproben und künftigen natürlichen Läufen (N10 B) | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
+| [ENT-427](ideenregister/REGISTER.md#ent-427) | Gezielte Mechanikentwicklungsrunde nach dem Naturtest auf K14 freigegeben | festgelegt | Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen) | gilt |
 
 ## Historische Quellen
 

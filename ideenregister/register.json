@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-12-08",
+  "stand": "2026-12-10",
   "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe. Historische Codebelege behalten ihre ursprüngliche Basis (Feld produkt); aktueller Produktstand in 03_AKTUELLER_PROJEKTSTAND.md."
@@ -25699,7 +25699,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Wahl 1 A: §13 in c9733165 mit §14 und GPT-Abschlussleitplanken ist allein maßgeblich; ältere Planfassungen historische Begründung. P/D/V/S, flaches Ortsmodell, NPC-Heimat, Gebietsjagd, vereinfachter Extractor, Wiederherstellung und fünf Arbeitspakete beschlossen. Ausgangsreferenz A0 851f6278; K3/B3 keine Gesamtübernahme. Keine weitere allgemeine Architekturforschung, keine Implementierungs-, Branch-, Merge- oder Testfreigabe.",
+   "grund": "Wahl 1 A: §13 in c9733165 mit §14 und GPT-Abschlussleitplanken ist allein maßgeblich; ältere Planfassungen historische Begründung. P/D/V/S, flaches Ortsmodell, NPC-Heimat, Gebietsjagd, vereinfachter Extractor, Wiederherstellung und fünf Arbeitspakete beschlossen. Ausgangsreferenz A0 851f6278; K3/B3 keine Gesamtübernahme. Keine weitere allgemeine Architekturforschung, keine Implementierungs-, Branch-, Merge- oder Testfreigabe. Fortschreibung 10.12.2026: §13.4.5 „gleiche Art“ und „Gebiet“ für allgemeine Jagden durch ENT-418/ENT-420 ersetzt; §13.4.4 durch ENT-424 bestätigt; neue gezielte Mechanikrunde ENT-427.",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -25712,12 +25712,20 @@
     "ENT-413",
     "ENT-414",
     "ENT-415",
-    "ENT-416"
+    "ENT-416",
+    "ENT-418",
+    "ENT-420",
+    "ENT-424",
+    "ENT-427"
    ],
    "belege": [
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ],
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
     ]
    ]
   },
@@ -25727,7 +25735,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Wahl 2 B: offene Reise mit Standardankunft und erzähltem Halt; gekoppelte ausdrücklich gewählte Handlungsfolge mechanisch vorab, PULSE kann unterbrechen. Tatsächliche Voraussetzungen, NPC-Zustimmung, Begleitung, Zugang, Spielerhoheit und Reihenfolge bleiben geschützt; keine doppelte Reise-/Erzählzeit. Keine neue allgemeine Ankunftsbeweisführung. Noch nicht umgesetzt.",
+   "grund": "Wahl 2 B: offene Reise mit Standardankunft und erzähltem Halt; gekoppelte ausdrücklich gewählte Handlungsfolge mechanisch vorab, PULSE kann unterbrechen. Tatsächliche Voraussetzungen, NPC-Zustimmung, Begleitung, Zugang, Spielerhoheit und Reihenfolge bleiben geschützt; keine doppelte Reise-/Erzählzeit. Keine neue allgemeine Ankunftsbeweisführung. Noch nicht umgesetzt. Fortschreibung 10.12.2026: Standardankunft auch an neuen autorisierten GO-Zielen (ENT-423).",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -25736,12 +25744,17 @@
     "ENT-411",
     "ENT-402",
     "ENT-410",
-    "WELT-09"
+    "WELT-09",
+    "ENT-423"
    ],
    "belege": [
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ],
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
     ]
    ]
   },
@@ -25778,7 +25791,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Wahl 5 A: Bei fehlender Lebensphasenangabe adult als Standard. Ausdrücklich erzählte Jungtiere entsprechend behandeln. Questart, Lebensphase, Stufenfenster, Gebiet, tatsächliche anrechenbare Kampfleistung und Schutz vor Doppelzählung erhalten; bloßer Todesstatus ist kein Killcredit. Kein Pflichtfeld für jede gewöhnliche Kreatur.",
+   "grund": "Wahl 5 A: Bei fehlender Lebensphasenangabe adult als Standard. Ausdrücklich erzählte Jungtiere entsprechend behandeln. Questart, Lebensphase, Stufenfenster, Gebiet, tatsächliche anrechenbare Kampfleistung und Schutz vor Doppelzählung erhalten; bloßer Todesstatus ist kein Killcredit. Kein Pflichtfeld für jede gewöhnliche Kreatur. Fortschreibung 10.12.2026: Lebensphase gemäß Extractorangabe, ohne Angabe adult, ohne Namensprüfung (ENT-418); Stufenfenster bei allgemeinen Jagden nach oben offen (ENT-419); Questart als Kreaturenfamilie (ENT-418), Gebiet allgemeiner Säuberungen als Umland bzw. Wildgebiet (ENT-420).",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -25786,12 +25799,19 @@
    "siehe": [
     "ENT-411",
     "ENT-408",
-    "WELT-08"
+    "WELT-08",
+    "ENT-418",
+    "ENT-419",
+    "ENT-420"
    ],
    "belege": [
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ],
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
     ]
    ]
   },
@@ -25801,7 +25821,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Entscheidungen zum Architekturfachplan §13, 08.12.2026)",
    "gueltig": "gilt",
-   "grund": "Wahlen 6 A und 9 B: Tests für bewusst aufgegebene technische Restriktionen gezielt entfernen/ersetzen; fachliche Schutztests beibehalten, erwartete D/V/S-Replayabweichungen begründet kategorienweise, geschützte mechanische Abweichungen einzeln. Eine zusammenhängende technische Abnahme und maximal zwei Korrekturrunden nach §13.10. Kanon erst nach erfolgreicher Annahme konsolidieren; historische Entscheidungen und Belege erhalten.",
+   "grund": "Wahlen 6 A und 9 B: Tests für bewusst aufgegebene technische Restriktionen gezielt entfernen/ersetzen; fachliche Schutztests beibehalten, erwartete D/V/S-Replayabweichungen begründet kategorienweise, geschützte mechanische Abweichungen einzeln. Eine zusammenhängende technische Abnahme und maximal zwei Korrekturrunden nach §13.10. Kanon erst nach erfolgreicher Annahme konsolidieren; historische Entscheidungen und Belege erhalten. Fortschreibung 10.12.2026: Beide Korrekturrunden ausgeschöpft; der Nutzer hat danach ausdrücklich eine gezielte Mechanikrunde freigegeben (ENT-427), keine dritte stille Runde.",
    "aliase": [],
    "kennungen": [],
    "seit": "08.12.2026 (Fachplan, noch nicht implementiert)",
@@ -25809,12 +25829,17 @@
    "siehe": [
     "ENT-411",
     "ENT-409",
-    "ENT-410"
+    "ENT-410",
+    "ENT-427"
    ],
    "belege": [
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ],
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
     ]
    ]
   },
@@ -25871,6 +25896,249 @@
     [
      "Nutzerentscheidungen §14",
      "recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-418",
+   "titel": "Jagd: Kreaturenfamilie statt wortgleicher Art; Lebensphase gemäß Extractorangabe (N1 B, N2 A, T10)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "N1 B: Ein allgemeiner Jagdauftrag zählt die Kreaturenfamilie, bestimmt aus den vorhandenen Mechanismen (Kopfnomen, kind_words-Artgruppen, namesKind/kindOf; Körperbau-Anker nur als Zusatzhilfe, nie allein). Adder und Large Adder, Grey Wolf und Grey She-Wolf zählen jeweils zur selben Familie; Wolf und Wild Dog nicht allein wegen gleichen Körperbaus, Schlange und Aal bleiben verschieden. Familie, lokale Population, individuelle Entität, individuelles Kampfprofil und erzählerischer Name bleiben getrennt; die Familienzuordnung scheitert nicht an mehreren oder fehlenden lokalen Populationen, keine willkürliche Populationswahl, keine Verschmelzung, kein Neuwürfeln, keine neue Taxonomie. Ersetzt in §13.4.5 die wortgleiche Art (sameSpecies) für die Zählung. N2 A mit T10-Entscheidung: Lebensphase gemäß Vertrag, standardmäßig zählen ausgewachsene Tiere; maßgeblich ist die Extractorangabe (young/adult, ohne Angabe adult), auch wenn der Name anderes nahelegt; keine Namensprüfung, keine Jungtierwortliste, keine Reparaturrunde; engine-erzeugte Tiere behalten ihre Lebensphase. Weiter geschützt: Engine-Kampftod bzw. erlaubte Vertreibung, eigene Beteiligung, nach Vertragsannahme, je Entität einmal, einmalige Auszahlung; Leiche, Fremdtötung, erzählter Tod zählen nie. Verworfen: Option A (nur wortgleich) und C (Körperbau allein). T10 in der vorgeschlagenen Form entfällt.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-414",
+    "ENT-419",
+    "ENT-420",
+    "WELT-08",
+    "QUEST-03",
+    "QUEST-08"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-419",
+   "titel": "Jagd: stärkere Tiere oberhalb des Stufenfensters zählen bei allgemeinen Aufträgen (N3 B)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Bei allgemeinen Jagdaufträgen zählen Tiere im vorgesehenen Stufenfenster und stärkere darüber; schwächere unterhalb der Mindeststufe zählen nicht. Besondere Aufträge dürfen weiterhin konkrete Stufe, Rang, Lebensphase oder Identität verlangen. XP und Beute nach dem tatsächlichen Kampfprofil; kein Absenken, keine Kampfneubalance. Ändert ENT-414 („Stufenfenster erhalten“) nur an der oberen Grenze allgemeiner Jagden. Verworfen: A (Fenster unverändert) und C (kein Fenster).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-414",
+    "ENT-418",
+    "ENT-420"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-420",
+   "titel": "Jagd: allgemeine Säuberung im ganzen Umland bzw. Wildgebiet, besondere Aufträge am bezeichneten Ziel (N4 B)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Allgemeine Säuberungsaufträge zählen die passende Familie im gesamten vorgesehenen Umland bzw. Wildgebiet; besondere Aufträge (bestimmter Hof, Bau, Rudelführer, einzigartige Kreatur, Dungeonabschnitt) behalten ihre konkrete Bedingung. Vorhandene Vertragsfelder nutzen, keine neuen Vertragstypen oder Gebietshierarchien. Jagdziele sind auffindbar und als bekannte Ziele im Planerkatalog; ausdrücklich genannte andere Landschaften oder Elternsiedlungen bleiben respektiert, nicht jedes Ziel ins Umland der Aushangsiedlung. Überschneidende aktive Verträge ohne Mehrfachgutschrift oder doppelte Auszahlung; größere Fundfläche beobachten, keine vorsorgliche Wirtschaftsneubalance. Ändert §13.4.5 „Gebiet: habitat = Jagdgebiet“ für allgemeine Säuberungen. Verworfen: C (Gebiet egal); A ist in B enthalten.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-418",
+    "ENT-419",
+    "QUEST-03",
+    "QUEST-07"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-421",
+   "titel": "Kampf: ausdrücklich gewählte zulässige Annäherung ausführen, unerreichbaren Angriff zurückstellen; Annäherung auch vor Kampfbeginn im HUD (N5 B)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Wählt der Spieler Annäherung und Angriff und liegt das Ziel nach der zulässigen Bewegung weiter außer Reichweite, führt die Engine die Annäherung aus, bucht den Angriff nicht, nennt Ausgangsband, Ergebnis und verbleibende Reichweite (T1) und ermöglicht den nächsten gültigen Schritt. Gezielt nur für diese Kombination, nicht pauschal für beliebige ungültige zweite Aktionen. Vor Kampfbeginn ist eine mechanische Annäherung auch über den HUD möglich, mit tatsächlicher Wahrnehmung und Reaktion. Initiative, Ausdauer, Aktionsbudget, Ein-Band-Regel, Sprint als Sprint, Reichweite, Hinterhalt, Wahrnehmung und Gegnerreaktionen bleiben; keine kostenlose Attacke, keine automatische Annäherung ohne Spielerwahl, keine kostenlose Wiederholung vor aufmerksamen aggressiven Gegnern; ungültiger Angriff kostet nichts, ausgeführte Bewegung nur ihre regulären Kosten. HUD und Freitext nutzen dieselbe Regel. Verworfen: A (nur Meldung) und C (Kampf beginnt automatisch).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-01",
+    "KAMPF-09",
+    "ENT-411"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-422",
+   "titel": "Besitz: Gebrauch an Ort und Stelle ohne Besitzwechsel; Werkzeug wird nicht verbraucht (N6 A, T8)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Ein anwesender Gegenstand darf benutzt werden, ohne ins Inventar überzugehen: Berühren, kurzfristiges Halten, gewöhnliches Benutzen und Ortsveränderung sind kein Erwerb (Krug bleibt beim Wirt, Seil wechselt nicht den Besitzer, Messstein ohne Inventarbuchung, gezogene Schlange kein Gegenstand). Bestehender use-Pfad, keine Besitz- oder Leihsimulation, keine Verbliste als Hauptlösung. Anwesenheit berechtigt nicht zum mechanischen Verbrauch fremder Güter; Verfügbarkeit, Berechtigung, Menge und Wirkung bleiben geschützt. T8: Werkzeuge werden durch Gebrauch nicht verbraucht, Verbrauch nur über einen zulässigen Verbrauchspfad. Erwerb, Geschenk, Kauf, Beute, Herstellung, Weitergabe und reservierte Questobjekte unverändert. Verworfen: B (nur Planeranweisung) und C (Verbliste).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-417"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-423",
+   "titel": "Reise: Standardankunft der Engine auch an neuen GO-Zielen (N7 A, ursprüngliche Claude-Variante)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Beim autorisierten GO zu einem neuen Ziel legt die Engine den gewöhnlichen Zielort an (im Gebiet des Startorts bzw. des genannten Elternorts; aus einer Siedlung hinaus im passenden Umland, nicht künstlich in der Stadt), bucht Standardankunft und Reisezeit; ein gemeldeter Halt unterbricht. Bekannte Orte nach sinnvoller Identitätsauflösung wiederverwenden. Der Narrator darf gewöhnliche neue Orte einfach finden lassen; keine Unterscheidung zwischen bestimmtem Ziel und ergebnisoffener Ortssuche, keine Ankunftsnachweise. Geschützt bleiben autorisierte Bewegung und Gebietsrahmen, PULSE, Halt, gekoppelte Reise, offene bedingte Reise mit Nicht-Party-NPC, Dungeonzugang und Fundbedingungen geschützter Questobjekte; die Ortsübernahme erzeugt keinen geschützten Questgegenstand oder gesperrten Zugang. KR2-10/14 werden nach Abdeckung ihrer Originalfälle zurückgebaut. Erweitert ENT-412 auf neue Ziele. Zurückgestellt: GPT-Variante A* (gesonderte Behandlung ergebnisoffener Ortssuche) nur auf ausdrücklichen späteren Auftrag. Verworfen: B (auf Ortszeile warten), C (Spieler fragen).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-412",
+    "ENT-410",
+    "ENT-411",
+    "WELT-09"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-424",
+   "titel": "Reise: flache Reisezeit 15/60 Minuten und feste Routenzeiten bleiben (N8 A); Gebietsvergleich korrigieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Bestehende Pauschalen (15 Minuten in derselben Siedlung bzw. demselben Gebiet oder Dungeon, 60 sonst) und vorhandene feste Routenzeiten bleiben; keine neuen Entfernungsklassen, keine Atlasarbeit. T4: verschiedene Gebiete sind nicht lokal, nur weil beide ein Habitat haben. T5: kein Aufbruch = 0 Minuten am Ausgangsort (K1-04), Halt unterwegs = anteilige autorisierte Wegzeit, reguläre Ankunft = volle Wegzeit; PULSE-Halt von erzähltem Halt unterscheiden; keine doppelte Wegzeit. Bestätigt §13.4.4 unverändert. Verworfen: Claude-Empfehlung B (Klassen 15/60/240) und C.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-411",
+    "ENT-412",
+    "ENT-423"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-425",
+   "titel": "Geld: strukturierte Bestätigung statt weiterer Phrasenregeln bei tatsächlich offener Zustimmung (N9 B)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Die Goldwirtschaft bleibt (ENT-417 unverändert). Eindeutige autorisierte Zahlungen und Verkäufe laufen direkt. Nur bei tatsächlich offener Zustimmung eine strukturierte Bestätigung mit Empfänger, Leistung oder Ware, Menge, Gesamtbetrag, Bestätigen/Ablehnen, über bestehende Angebots-, Zahlungs- und Kartenmechanismen. Vor Bestätigung keine Abbuchung; bei Bestätigung Angebot, Betrag, Menge, Empfänger, Anwesenheit, Guthaben/Bestand und Gültigkeit erneut prüfen; ein altes oder mehrdeutiges „ja“ löst keine andere Zahlung aus; keine Doppelbuchung; keine neue Handelsarchitektur, keine weitere Sammlung englischer Zahlungsformulierungen als Strategie. Verworfen: A (Sprachregeln nachziehen) und C (Planerbetrag genügt).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-417",
+    "ENT-413",
+    "HANDEL-03"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-426",
+   "titel": "Test: tatsächliche HUD-Nutzung in kostenlosen Browserproben und künftigen natürlichen Läufen (N10 B)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Kostenlose Originalnachstellung und echte Browser-HUD-Proben (Klick, Composer, Senden; Warrior/Rogue/Mage, Abstand, Wahrnehmung, vor/im Kampf, Freitext/HUD/gemischt, rund 50–60 deterministische Fälle); ein nativer Befehl als Freitext gilt nicht als HUD-Test. Die Runner-Infrastruktur wird so erweitert, dass künftige automatisierte Testspieler zwischen Freitext und verfügbaren HUD-Aktionen über die tatsächliche Oberfläche wählen; Nachweis zunächst mit Skript-Provider. Isolierte Hostprofile, getrennte schreibgeschützte Importquelle, keine persönlichen SillyTavern-Daten. Bezahlte natürliche Läufe nur nach gesonderter Freigabe; Featherless ausschließlich persönlich. Verworfen: A (nur Freitextläufe) und C (nur natürliche Läufe).",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-415",
+    "PROZ-01"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-427",
+   "titel": "Gezielte Mechanikentwicklungsrunde nach dem Naturtest auf K14 freigegeben",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan Mechanikverbesserungen nach dem Naturtest, endgültige Auswahl 10.12.2026, mit GPT-Präzisierungen)",
+   "gueltig": "gilt",
+   "grund": "Der Nutzer gibt nach Abschluss beider Korrekturrunden (§13.10.4, ENT-415) ausdrücklich eine neue gezielte Produktrunde frei: Umsetzung von N1–N10 (ENT-418–426) und T1–T9 mit technischer Abnahme auf experiment/287-architecture-simplification ab K14 11d7ab1b. Keine Wiedereröffnung der Architekturtransformation, keine allgemeine Architekturforschung, keine reguläre Versionsanhebung, keine Produktübernahme, keine Umstellung des geltenden Designkanons (nur Kanonentwurf), Providerbudget 0 USD, keine natürlichen oder persönlichen Tests in dieser Runde; nach technischer Abnahme stoppen. Kategorie-4-Befunde bleiben zurückgestellt. Pragmatik: ein funktionierendes, verständliches Grundsystem; kleine erzählerische Ungenauigkeiten sind hinnehmbar, wenn ihre Absicherung mehr Komplexität als Nutzen kostet.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "10.12.2026 (Fachplan; Umsetzung im Experiment beauftragt)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-415",
+    "ENT-411",
+    "ENT-418",
+    "ENT-419",
+    "ENT-420",
+    "ENT-421",
+    "ENT-422",
+    "ENT-423",
+    "ENT-424",
+    "ENT-425",
+    "ENT-426"
+   ],
+   "belege": [
+    [
+     "Fachplan Mechanikverbesserungen §12",
+     "recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen"
     ]
    ]
   }

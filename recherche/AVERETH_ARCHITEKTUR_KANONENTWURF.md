@@ -5,6 +5,7 @@
 - **Geltung:** Der Entwurf fasst zusammen, was der Experimentbranch `experiment/287-architecture-simplification` nach den Paketen 1–5 und der Korrekturrunde 1 umsetzt. Er ordnet es den beschlossenen Regeln zu. Was die Korrekturrunde 1 geändert hat, ist mit **(K1-xx)** markiert.
 - **Grundlage:** Allein maßgeblich bleiben [§13 Abschlussfassung](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans), die [Nutzerentscheidungen §14](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) und ENT-409–417.
 - **Kanonbereinigung:** Sie folgt nach ENT-415 erst nach erfolgreicher Gesamtumsetzung, natürlicher Spielabnahme und ausdrücklicher Nutzerannahme. Bis dahin gilt `02_DESIGN_KANON.md` unverändert. Das gilt auch für Core #22 und Lore #15 (Währung).
+- **Mechanikrunde nach dem Naturtest (10.12.2026):** Der Nutzer hat N1–N10 des [Fachplans Mechanikverbesserungen](AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen) entschieden (ENT-418–427). Die geänderten Zielregeln stehen in §10; wo §4 davon abweicht, ist das dort markiert.
 - **Keine neuen fachlichen Entscheidungen:** Wo die Umsetzung eine Regel auslegen musste, ist das als **[Auslegung]** gekennzeichnet. Die Auslegungen stehen gesammelt in §9 zur Bestätigung durch Nutzer und GPT.
 
 Belege zur Umsetzung: [Bericht Korrekturrunde 1](AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md) · [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Pakete 3/4](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) · [Paket 2](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md) · [Paket 1](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md). Codeverweise beziehen sich auf `avereth-engine/` des Experimentbranches.
@@ -101,7 +102,7 @@ Alle Klassen liegen im selben Eventlog und Fold, ohne parallele Datenbank. Die K
   - Die beantworteten Minuten einer Tätigkeit stehen neben der Reisezeit.
   - Eine Spanne, die die Extractorantwort einer Tätigkeit zuordnet, wird nicht auf die Wegzeit angerechnet.
   - Ein Halt mit `minutes: 0` bucht nichts („nie aufgebrochen“); ein Halt ohne Minuten bucht die halbe Pauschale.
-- **Jagd (§13.4.5):** Populationen hängen am Gebiet, Kreaturen erhalten `habitat` = Gebiet. Ein Kampftod zählt nur bei gleicher Art, Lebensphase (Standard adult, ENT-414), Stufenfenster, Gebiet und Zeitpunkt nach Annahme mit anrechenbarer Kampfleistung, je Entität einmal. Leichenfund, Fremdtötung und erzählter Tod zählen nie. Das Brett löst Jagdorte auf ein Gebiet auf; ein genannter Elternort hat Vorrang.
+- **Jagd (§13.4.5; Art, Lebensphase, Stufenfenster und Gebiet allgemeiner Säuberungen geändert durch ENT-418–420, siehe §10):** Populationen hängen am Gebiet, Kreaturen erhalten `habitat` = Gebiet. Ein Kampftod zählt nur bei gleicher Art, Lebensphase (Standard adult, ENT-414), Stufenfenster, Gebiet und Zeitpunkt nach Annahme mit anrechenbarer Kampfleistung, je Entität einmal. Leichenfund, Fremdtötung und erzählter Tod zählen nie. Das Brett löst Jagdorte auf ein Gebiet auf; ein genannter Elternort hat Vorrang.
 - **Kampfausgangslage (§13.4.6):**
   - `position` (nur `band`/`cover`) und `aware` gelten nur für Anwesende am aktuellen Ort.
   - Wahrnehmung ändert nie einen Aufenthaltsort. Die Momentaufnahme verfällt beim Ortswechsel.
@@ -195,7 +196,7 @@ Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind ke
 
 | Punkt | Umsetzung | Quelle |
 |---|---|---|
-| Pauschalzeiten | 15 Minuten in Siedlung/Gebiet, 60 anderswo, je Ankunft | §13.4.4 „Reisezeit je Kante“; Werte vorläufig aus `engine_clock` |
+| Pauschalzeiten | 15 Minuten in Siedlung/Gebiet, 60 anderswo, je Ankunft | §13.4.4 „Reisezeit je Kante“; Werte aus `engine_clock`; **vom Nutzer bestätigt (N8 A, ENT-424)** |
 | Halt ohne Minutenangabe | halbe Pauschale des Weges; `minutes: 0` bucht nichts; erzählte Haltzeit höchstens die autorisierte Wegdauer, bei unbekanntem Ziel die Etappenobergrenze `travel_cap_min` (K1-04) | §13.4.4 „anteilige Reisezeit“ |
 | Halt ohne Aufbruch, Position | `minutes: 0`: Er bleibt am Ausgangsort (K1-04, Satz im Extractorvertrag). Ein Halt ohne Minuten lässt ihn unterwegs. Historische Antworten kennen keine Minuten: Der Testadapter überträgt `arrived:false` als Halt ohne Minuten und erfindet keine (`tools/extract_adapter.mjs`) | §13.4.1, §13.4.4 |
 | Erzählte Spannen eines Reisezuges | erste anonyme Spanne = Wegzeit; weitere brauchen eine eigene Tätigkeit; Tätigkeitsspannen stehen neben dem Weg | §13.4.4 |
@@ -205,3 +206,20 @@ Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind ke
 | PEOPLE OF | 4 gewöhnliche Zeilen, geschützte ungedeckelt | §13.5 |
 | `recentText` des Planners | 1.000 Zeichen | §13.6 (Vorschlag) |
 | Alte Spielstände | laden ohne Migration; Legacy-Teile bleiben lesbar | §13.8, keine Save-Migration vor Beta |
+
+## 10. Zielregeln der Mechanikrunde nach dem Naturtest (ENT-418–427)
+
+Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 `11d7ab1b`. Der Umsetzungsstand steht im Umsetzungsbericht `recherche/AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md`, sobald er veröffentlicht ist. Diese Regeln ersetzen die markierten Teile von §4 für den Experimentstand; `02_DESIGN_KANON.md` bleibt unverändert.
+
+- **Jagd – Familie (ENT-418, N1 B):** Ein allgemeiner Jagdauftrag zählt die Kreaturenfamilie aus den vorhandenen Mechanismen (Kopfnomen, `kind_words`, `namesKind`/`kindOf`; Körperbau nur als Zusatzhilfe). Familie, lokale Population, Einzeltier, Kampfprofil und Name bleiben getrennt. Wolf ≠ Wildhund ≠ Werwolf, Schlange ≠ Aal.
+- **Jagd – Lebensphase (ENT-418, N2 A, T10 entfällt):** Es zählen ausgewachsene Tiere. Maßgeblich ist die Extractorangabe (`young`/`adult`, ohne Angabe adult); keine Prüfung über Namen.
+- **Jagd – Stufe (ENT-419, N3 B):** Bei allgemeinen Aufträgen zählen auch stärkere Tiere oberhalb des Fensters, schwächere nicht. Besondere Aufträge behalten konkrete Bedingungen.
+- **Jagd – Gebiet (ENT-420, N4 B):** Allgemeine Säuberung im ganzen vorgesehenen Umland bzw. Wildgebiet; besondere Aufträge am bezeichneten Ziel. Jagdziele sind auffindbar und im Planerkatalog; genannte andere Landschaften und Elternorte bleiben.
+- **Jagd – unverändert geschützt:** Engine-Kampftod bzw. erlaubte Vertreibung, eigene Beteiligung, nach Annahme, je Entität einmal, einmalige Auszahlung; Leiche, Fremdtötung, erzählter Tod zählen nie. Zählgründe sind für Spieler und Erzähler sichtbar (T7).
+- **Kampfeinstieg (ENT-421, N5 B):** Eine ausdrücklich gewählte zulässige Annäherung wird ausgeführt, ein danach unerreichbarer Angriff nicht gebucht und mit tatsächlichem Abstand gemeldet. Annäherung vor Kampfbeginn auch im HUD. Ein-Band-Regel, Sprint, Aktionsbudget, Initiative, Wahrnehmung und Gegnerreaktion bleiben.
+- **Gebrauch (ENT-422, N6 A):** Benutzen ohne Besitzwechsel; fremde Verbrauchsgüter nicht ohne Berechtigung verbrauchen; Werkzeuge werden nicht verbraucht (T8).
+- **Reise (ENT-423, N7 A):** Beim autorisierten GO zu einem neuen Ziel legt die Engine den gewöhnlichen Ort an und bucht Standardankunft und Zeit; ein gemeldeter Halt unterbricht. Das ersetzt für Wege die Abhängigkeit von der Ortszeile in §4 „Lokale Bewegung“. Geschützte Zugänge und Questobjekte entstehen dadurch nie.
+- **Reisezeit (ENT-424, N8 A):** 15/60 und feste Routenzeiten bleiben; verschiedene Gebiete sind nie lokal (T4); Halt-Zeiten nach K1-04 (T5).
+- **Geld (ENT-425, N9 B):** Strukturierte Bestätigung nur bei tatsächlich offener Zustimmung, mit erneuter Prüfung bei Bestätigung und ohne Doppelbuchung; ENT-417 unverändert.
+- **Test (ENT-426, N10 B):** HUD-Proben über die tatsächliche Oberfläche; künftige Testspieler können HUD und Freitext wählen.
+

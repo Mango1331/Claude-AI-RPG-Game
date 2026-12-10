@@ -4778,7 +4778,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Mechanik-Naturtest HAN-05 (M3-M-32051 #70: Dowe's new study trip for four gold was "raised" against his conditional
         // plank crossing for two, "not offered tonight", and the notice named the twelve-gold ferry line): only a price that
         // binds stands (a conditional one cannot be accepted, .142), and the notice names the position it stands for
-        const lower = (l) => same.filter(binding).flatMap((o) => o.lines).find((x) => sameArticle(l, x) && (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
+        // Mechanik-Naturtest PRICE-01 (M3-M-32059 #28, M3-R-32049-T1 #35, M1-A-31001 #10): a line that lists things beyond
+        // the standing position (bed, stew and breakfast against the room) is a larger position, not that one raised
+        const lower = (l) => same.filter(binding).flatMap((o) => o.lines).find((x) => sameArticle(l, x) && !listsMore(l.what, x.what) && (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
             && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1));
         const raised = lines.filter((l) => lower(l));
         if (raised.length) {
@@ -4855,6 +4857,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the head of one of its parts (the last key word before of/from/for) is the ware's own head. A service on the ware
      * ("sharpening the longsword") or a thing for it ("a scabbard for the longsword and a whetstone") is none.
      */
+    // PRICE-01: the position is one thing; the line lists several (and, plus, comma, &), one of which shares no word with it
+    function listsMore(what, position) {
+        const parts = (t) => normText(String(t || '')).split(/\b(?:and|plus)\b|,|&/).filter((x) => keyWords(x).length);
+        const own = keyWords(String(position || ''));
+        return parts(position).length === 1 && parts(what).length > 1 && parts(what).some((x) => !keyWords(x).some((w) => own.includes(w)));
+    }
+
     function takesIn(what, ware) {
         const head = (t) => keyWords(` ${normText(String(t || '')).replace(/[^a-z0-9]+/g, ' ')} `.split(/\b(?:of|from|for)\b/)[0]).at(-1);
         const own = head(String(ware || '').split(/\b(?:with)\b|,/i)[0]);

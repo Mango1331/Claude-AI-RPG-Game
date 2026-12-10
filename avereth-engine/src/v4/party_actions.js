@@ -118,6 +118,10 @@ export function partyControls(s, content = null) {
     return actions;
 }
 
+// Mechanik-Naturtest PARTY-02 (M3-R-32061 #32: "null joined the party."): a person without a name is told by the label the
+// story gives them (the roadwoman), as everywhere else
+const called=(s,content,id)=>{const n=s.entities[id]?.name || anyLabel(s,content,id) || 'the companion'; return n[0].toUpperCase()+n.slice(1);};
+
 export async function partyControl(before,content,{act,ref='',source,revision,proposal,quote=null},ask) {
     const s=structuredClone(before),events=[],dice=Dice.from(s);
     const emit=e=>{applyEvent(s,e);events.push(e);};
@@ -156,7 +160,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         // still their own turn in the initiative. A request outside such a lead stays the companion's own decision below
         if (tacticalLead(s,who)) {
             memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:'pc',decision:'lead',request:id,quote:source,at:s.scene.at,turn:s.turn}});
-            return result(person.name+' follows Alaric\'s lead: '+told);
+            return result(called(s,content,who)+' follows Alaric\'s lead: '+told);
         }
         // .280 (Fable V3): the decision is made knowing the fight as it stands (no new call: the same one)
         const enc=s.encounter, me=enc?.combatants[who];
@@ -172,7 +176,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
             Object.keys(d).some(k=>!['invitation','who','decision'].includes(k))) return result('Tactical decision unavailable.');
         if (d.decision==='accept') memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:who,decision:'accept',request:id,quote:source,at:s.scene.at,turn:s.turn}});
         // .280 (Fable F15): the narrator's line in English from the tactic itself, never the German label of the choice
-        const answerLine=person.name+(d.decision==='accept'?' agreed to ':' declined to ')+told;
+        const answerLine=called(s,content,who)+(d.decision==='accept'?' agreed to ':' declined to ')+told;
         return {...result(answerLine),...(s.encounter ? {combatRequest:answerLine} : {})};
     }
     const a=s.party?.agreements[ref];
@@ -188,14 +192,14 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     const [who]=ids, person=s.entities[who], member=active.find(m=>m.who===who);
     const open=agreementsOf(s).filter(a=>a.who===who && a.phase==='open');
-    if(act==='remove' && member){memberEvent(who,'left');return result(person.name+' left the party.');}
+    if(act==='remove' && member){memberEvent(who,'left');return result(called(s,content,who)+' left the party.');}
     if(!available(s,who)) return result('The companion is not present.');
     if(act==='wait' || act==='follow'){
         if(!member) return result('This person is not in the party.');
         if(act==='wait' && (trueDungeonOf(s,s.scene.at) || s.scene.threats?.length))
             return result('Choose a safe place to wait.');
         if(member.mode!==act)memberEvent(who,act,{lastContact:null});
-        return result(person.name+(act==='wait'?' waits here.':' travels with you.'));
+        return result(called(s,content,who)+(act==='wait'?' waits here.':' travels with you.'));
     }
     const equip=()=>{
         materialise(s,content,dice,emit,who);
@@ -216,7 +220,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     // before is read by the same parts (sameInvitationSituation, no migration)
     const situation=invitationSituation(s,who,proposal);
     if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && sameInvitationSituation(s,who,a.situation,situation)))
-        return result(person.name+' has already declined this invitation.');
+        return result(called(s,content,who)+' has already declined this invitation.');
     // .279 (GPT-279-01): a share the engine cannot book in his own words of this invitation is talk, however the planner
     // named the step (invite or offer): told as such before any partner decision, nothing booked
     const odd=invitationShare(proposal?.quote ?? quote, source)?.odd;
@@ -251,13 +255,13 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
             offered.terms.text,who,emit,contractReady,true);
         if(!resultOfAnswer.done){events.length=0;return result(resultOfAnswer.line);}
         equip();
-        return result(person.name+' joined the party. '+offered.terms.text);
+        return result(called(s,content,who)+' joined the party. '+offered.terms.text);
     }
-    const terms=counter ? {combat:true,quest:quest.id,gold:d.gold,text:person.name+' requests '+d.gold+' gold from '+quest.title+'.'} :
+    const terms=counter ? {combat:true,quest:quest.id,gold:d.gold,text:called(s,content,who)+' requests '+d.gold+' gold from '+quest.title+'.'} :
         offered?.terms || {combat:true,quest:null,text:standard};
     emit({t:'party.agreement',d:{id,who,phase:counter?'open':d.decision==='accept'?'accepted':'declined',
         standard:true,terms,situation,proposer:counter?who:'pc',source:{actor:'pc',quote:source,at:s.scene.at,turn:s.turn},
         answer:{actor:who,decision:d.decision},previous:offered?.revision || 0}});
     if(d.decision==='accept'){memberEvent(who,'follow',{agreement:id,standard:true,combat:true,priority:null,watch:false,formation:null});equip();}
-    return result(counter?terms.text+' Offer open.':person.name+(d.decision==='accept'?' joined the party.':' declined the invitation.'));
+    return result(counter?terms.text+' Offer open.':called(s,content,who)+(d.decision==='accept'?' joined the party.':' declined the invitation.'));
 }

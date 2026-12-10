@@ -4,12 +4,21 @@ Seit der Repository-Konsolidierung vom 02.12.2026 vergleichen die Replays gegen 
 
 | Datei | Inhalt |
 |---|---|
-| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Experimentstand der Architekturtransformation (Paket 5, Branch `experiment/287-architecture-simplification`, Produkt `720e7466`, Gold-Engine, `gold: true`); Feld `previous` nennt die abgelöste Referenz .287 (`b4abc8ab`) |
+| `batch.json.gz` | Ausgaben aller 2.235 Fälle des Batch-Korpus (`tests/replay/corpus`, Batch16–19) am Experimentstand der Architekturtransformation (Korrekturrunde 1, Branch `experiment/287-architecture-simplification`, Produkt `b7e4dc9a`, Gold-Engine, `gold: true`); Feld `previous` nennt die abgelöste Referenz von Paket 5 (`720e7466`) |
 | `accepted.json` | geprüfte Abweichungen des laufenden Patches gegen `batch.json.gz`: je Fall mit exaktem Fingerabdruck und Begründung, oder begründete Regeln nur für Protokoll-/Diagnoseabweichungen; nach jedem Rebase leer |
-| `modern.json` | volle Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit, erste Gold-Referenz |
+| `modern.json` | volle Einträge (Ausgabe, Welt, Prompt-Fingerabdrücke) der 298 Fälle des Modern-Korpus (`tests/replay/modern`, natürliche OpenRouter-Läufe .232–.251) am selben Commit; die erste Gold-Referenz war `720e7466` |
 | `modern_accepted.json` | geprüfte Änderungen gegen `modern.json`: je Fall mit exaktem Eintrag oder Regel nur für geänderte Prompt-Fingerabdrücke eines Zwecks; nach jedem Rebase leer |
 
-## Herkunft der Referenz der Architekturtransformation (Paket 5)
+## Herkunft der Referenz der Architekturtransformation (Korrekturrunde 1)
+
+- **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha b7e4dc9aa6bda76d23182ee8861adeb8329d24c9` am Produktstand `b7e4dc9a` (K1-01 bis K1-09 mit der Nachkorrektur aus K1-10: Rahmen eines Weges, Zugkarte bei bedingtem Weg). Gegen `720e7466`: 2.235 Fälle, 7 abweichend, alle 7 mit exaktem Fingerabdruck, Kategorie und Begründung abgenommen, 0 über eine Regel, 0 offen, 0 veraltet. Alle sieben gehen auf K1-02 (Schlaf und Rast warten auf Kauf oder Ankunft) oder K1-04 (Halt höchstens die Wegdauer) zurück: `b17-rogue#34`, `b17-warrior#63`, `b18-rogue#211`, `b18-rogue#267`, `b18-warrior#385`, `b19-mage#79`, `b19-mage#181`.
+- **Modern:** `node tools/replay/modern.mjs --rebase --sha b7e4dc9aa6bda76d23182ee8861adeb8329d24c9`, voll verglichen gegen die Gold-Referenz `720e7466`: 298 Fälle, 0 offen; 252 über zwei Promptregeln (`plan`/`plan_repair`: Tätigkeitszeile „dusk or sunset = evening“, K1-09; `extract`/`extract_emergency`: halt-Satz „0 when he never set out“, K1-04/K1-09), die bekannten Fehlerfälle `vale-242#24/#34` einzeln. Ausgabe und Welt sind in allen 298 Fällen gleich. Gegenprobe: Mit den Vertragstexten von `e8b14676` (`content/commands.json`, `content/deltas.json`) bleiben 0 Fälle offen; die Promptänderungen haben keine andere Ursache.
+- Beide Abnahmelisten liegen unverändert in `arch5/k1_accepted.json`; `accepted.json` und `modern_accepted.json` sind danach leer.
+- Die Nachkorrektur nach `b1436de0` (Commit `b7e4dc9a`) ändert gegenüber `720e7466` keinen weiteren Fall: Batch bleibt bei denselben 7 Fingerabdrücken, Modern bei 0 offenen Fällen.
+- Nach dem Rebase: `replay:check` 2.235 verglichen, 0 abweichend; `replay:modern` 298, 0 offen.
+- Abnahmebericht: `recherche/AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md` auf main.
+
+## Herkunft der Referenz der Architekturtransformation (Paket 5, abgelöst)
 
 - **Batch:** `node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json --rebase tests/replay/reference/batch.json.gz --sha 720e746632398adb413a260d5e2518ccc2aea8c3` am Produktstand `720e7466`. Gegen `b4abc8ab`: 2.235 Fälle, 1.348 abweichend, alle 1.348 mit exaktem Fingerabdruck, Kategorie und Begründung abgenommen, 0 über eine Regel, 0 offen, 0 veraltet. Die Liste mit allen Begründungen liegt am Commit `720e7466` (`tests/replay/reference/accepted.json`); der Abgleich ist unten beschrieben.
 - **Modern:** `node tools/replay/modern.mjs --rebase --sha 720e746632398adb413a260d5e2518ccc2aea8c3 --gold-reference`. Gegen die Altmünz-Referenz `b4abc8ab` nur nach Pfad verglichen: 298 Fälle, 0 offen, 12 mit exaktem Eintrag (`modern_accepted.json` am Commit `720e7466`). Die volle P-Prüfung aller Fälle gegen A0 und Paket 2 steht in `arch5/modern_reconciliation.json`. Seither vergleicht `replay:modern` voll (Ausgabe, Welt, Prompts).

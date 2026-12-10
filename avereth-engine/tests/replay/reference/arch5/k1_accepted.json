@@ -1,0 +1,80 @@
+{
+ "format": "avereth-k1-accepted-1",
+ "note": "Korrekturrunde 1 der Architekturtransformation: die vor dem Rebase auf den Produktstand b7e4dc9a abgenommenen Listen, unverändert kopiert (abgenommen an b1436de0; die Nachkorrektur b7e4dc9a ändert keinen weiteren Fall). batch = tests/replay/reference/accepted.json (7 Fälle mit exaktem Fingerabdruck gegen die Referenz 720e7466), modern = tests/replay/reference/modern_accepted.json (2 Promptregeln für 252 Fälle, vale-242#24/#34 einzeln als bekannter Fehler). Gegenprobe Modern: mit den Vertragstexten von e8b14676 (content/commands.json, content/deltas.json) 298 Fälle, 0 offen.",
+ "batch": {
+  "format": "avereth-replay-accepted-2",
+  "reference_sha": "720e746632398adb413a260d5e2518ccc2aea8c3",
+  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Architekturtransformation Paket 5 (1.348 Fälle gegen b4abc8ab) liegt am Commit 720e7466. Korrekturrunde 1: 7 Fälle gegen 720e7466, je mit exaktem Fingerabdruck, Kategorie und Begründung; Kopie mit allen Begründungen in arch5/k1_accepted.json.",
+  "rules": [],
+  "cases": {
+   "b17-rogue#34": {
+    "fingerprint": "sha256:368a5e3fba2de228951a47b54bbfd03034336c54d1468fbe59d98d99469ce6f9",
+    "category": "protocol",
+    "reason": "Korrekturrunde 1, K1-04 (maximale Haltzeit, §13.4.4): Antwort mit Halt (historisches arrived:false über den Adapter) und erzählter Wegzeit 75 Minuten auf dem Weg in die Reed Flats. Die Wegzeit ist jetzt höchstens die autorisierte Dauer des Weges (Pauschale anderswo 60), der Rest (15) steht als Erzählzeit. Uhr, Zustand und Erholung gleich; nur die Aufteilung der time.advanced-Ereignisse ändert sich (Klasse protocol)."
+   },
+   "b17-warrior#63": {
+    "fingerprint": "sha256:4af7f785263a1625621a8afa4bba944c60707c6c6c252d45042a5c1db7fd06ef",
+    "category": "mechanical",
+    "reason": "Korrekturrunde 1, K1-02 (Schlaf und Rast am Ziel nicht vor einer ungebuchten Ankunft): „enter the city, then find an inn to rest“. Die Rast folgt einem Weg zu einem noch unbekannten Ort ({new: an inn}) und wartet auf dessen Ankunft (refused „arrival pending“ statt clarify „how long?“). Damit werden die Wege nicht mehr in den Spielerzug gekoppelt: Ankunft in Alderwatch und Wegzeit (60) kommen als Standardankunft mit der Antwort. Gebucht wird die Rast in keinem Stand; keine Doppelbuchung, keine verlorene P-Buchung."
+   },
+   "b18-rogue#211": {
+    "fingerprint": "sha256:92173e7c877a8b8d3044eb906a9166c8262015a5c43c0c77a44148ec0ba28643",
+    "category": "protocol",
+    "reason": "Korrekturrunde 1, K1-02: Rast nach einem Weg zu einem noch unbekannten Ort ({new: the gravel bank}) wartet auf die Ankunft. Nur die Auflösung im Anzeige-/Diagnosesatz des letzten Zuges (last.outcome) ändert sich: refused „arrival pending“ statt clarify „how long?“. Gebucht wird in keinem Stand etwas (Klasse diagnostic)."
+   },
+   "b18-rogue#267": {
+    "fingerprint": "sha256:46435e36b233d1b94cc8e3800e6bf1f96bc9d4fa90a232d8e961103c4e390f55",
+    "category": "mechanical",
+    "reason": "Korrekturrunde 1, K1-02, Originalfall R02 (b18-rogue#267/268): Schlaf „then sleep until morning“ baut auf den noch bedingten Kauf der Hängematte (needs 2, buy conditional ohne gespeichertes Angebot). Bis Paket 5 wurden 668 Minuten Schlaf und die Erholung vor dem Kauf gebucht; jetzt wartet der Schlaf (refused „room not booked“). Weg (15) und offene Kaufentscheidung unverändert."
+   },
+   "b18-warrior#385": {
+    "fingerprint": "sha256:9b5a7a4bac66cdc80d399e733e2d8ac3e594cb5799fd656f2eaaf6fce2735779",
+    "category": "protocol",
+    "reason": "Korrekturrunde 1, K1-02: Rast nach einem Weg zu einem noch unbekannten Ort ({new: the oak fold's edge}) wartet auf die Ankunft. Nur last.outcome ändert sich (refused „arrival pending“ statt clarify „how long?“); gebucht wird in keinem Stand etwas (Klasse diagnostic)."
+   },
+   "b19-mage#79": {
+    "fingerprint": "sha256:bda807ff9e969b02235d60a104031175d689943f3d2440600b04c8597e68e53b",
+    "category": "mechanical",
+    "reason": "Korrekturrunde 1, K1-02 (Schlaf am Ziel nicht vor einer ungebuchten Ankunft): „I'll take the shed … sleep there until first light“. Der Schuppen ist ein noch unbekannter Ort ({new: the drying shed with a stove}); bis Paket 5 wurden 581 Minuten Schlaf vor der Ankunft gebucht. Jetzt wartet der Schlaf (refused „arrival pending“). Der PULSE-Wurf des Zuges liegt dadurch auf einem anderen Uhrzeitstand (danger statt meeting); der Wurf selbst bucht in diesem Zug nichts weiter."
+   },
+   "b19-mage#181": {
+    "fingerprint": "sha256:4100087c25748931e28a78b4d94140a86baf2c4b9028f09b2b537424f6da107c",
+    "category": "mechanical",
+    "reason": "Korrekturrunde 1, K1-02, Originalfall R02/R05 (b19-mage#181/182): „I follow him to the hut, eat the soup, and sleep until morning“. Die Hütte ist ein noch unbekannter Ort ({new: the fisherman's hut}); bis Paket 5 wurden 760 Minuten Schlaf vor der Ankunft gebucht, die spätere Reisezeit der Antwort verschob das Aufwachen. Jetzt wartet der Schlaf (refused „arrival pending“)."
+   }
+  },
+  "engine": "4.3.0-c.6.6.287"
+ },
+ "modern": {
+  "format": "avereth-modern-accepted-1",
+  "reference_sha": "720e746632398adb413a260d5e2518ccc2aea8c3",
+  "rules": [
+   {
+    "prompts": [
+     "plan",
+     "plan_repair"
+    ],
+    "reason": "Korrekturrunde 1, K1-09 (Zeitvertrag): content/commands.json ergänzt die Aktivitätszeile des Planers um „; dusk or sunset = evening“. Jeder Planer- und Planreparatur-Prompt, der die Zeile führt, ändert dadurch seinen Fingerabdruck. Ausgabe und Welt bleiben in allen Fällen gleich. Gegenprobe: mit den Vertragstexten von e8b14676 bleiben 0 Fälle offen."
+   },
+   {
+    "prompts": [
+     "extract",
+     "extract_emergency"
+    ],
+    "reason": "Korrekturrunde 1, K1-04/K1-09 (Halt ohne Aufbruch): content/deltas.json ergänzt den halt-Satz des Extraktors um „at most the way itself; 0 when he never set out (he is still where he was)“. Jeder Extraktions- und Notextraktions-Prompt ändert dadurch seinen Fingerabdruck. Ausgabe und Welt bleiben in allen Fällen gleich. Gegenprobe: mit den Vertragstexten von e8b14676 bleiben 0 Fälle offen."
+   }
+  ],
+  "cases": {
+   "vale-242#24": {
+    "entry": "4c7404bb5c4d89499de2dd2dba82635b37fea3283f0d0d95f6959b369285894b",
+    "reason": "Korrekturrunde 1: bekannter Fehler, einzeln geprüft. Nur der Fingerabdruck des Extraktions-Prompts ändert sich (halt-Satz, K1-04/K1-09). Ausgabe und Welt sind gleich, der bekannte Fehler bleibt unverändert bestehen.",
+    "known_error": true
+   },
+   "vale-242#34": {
+    "entry": "d8590e3576cf2a3feed398cb6f5ccf322663418ce52316d7070bb2e7d97dba19",
+    "reason": "Korrekturrunde 1: bekannter Fehler, einzeln geprüft. Nur der Fingerabdruck des Extraktions-Prompts ändert sich (halt-Satz, K1-04/K1-09). Ausgabe und Welt sind gleich, der bekannte Fehler bleibt unverändert bestehen.",
+    "known_error": true
+   }
+  }
+ }
+}

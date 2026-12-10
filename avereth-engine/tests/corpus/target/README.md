@@ -8,7 +8,7 @@ Fachplan `recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.m
 | `originals/<Lauf>.json.gz` | unveränderte Originale von `main` (`testrun_10b/…/chat.jsonl.xz` vollständig, aus `chat-completions.jsonl.xz` nur die Antworten der Korpus- und Folgeeingaben, ohne aufgezeichnete Anfragen), mit SHA-256 der Quelldateien |
 | `a0_baseline.json` | Ausgangsmessung auf A0 `851f6278` im bisherigen Münzsystem: aufgezeichnete und nachgespielte Projektion, Folgezug auf dem neuen Zustand, gesendeter Kontext und sein geografischer Anteil |
 | `klassifikation.json` | Deltatypen, Ablehnungsregeln und Testdateien nach P/D/V/S; Tests nach Dateiname und Inhalt (heuristisch, vor jedem Entfernen einzeln prüfen) |
-| `assessment_arch5.json` | Bewertung aller 44 Fälle nach §13.10.1 am Endstand der Architekturtransformation (Produkt `720e7466`, Paket 5): Kategorie, Ursache, P-, D- und V-Befund, Folgezug, Wiederherstellung, NPC-/Ortskontinuität, Einfluss der Gebietsüberführung; dazu die Maschinenbewertung beider Läufe (`--gold`, `--gold --areas`) |
+| `assessment_arch5.json` | Bewertung aller 44 Fälle nach §13.10.1 am Endstand der Architekturtransformation, korrigiert in der Korrekturrunde 1 (Produkt `b7e4dc9a`, gleich bewertet an `b1436de0`; die Werte von Paket 5, `720e7466`, stehen unter `paket5`): Kategorie, Ursache (Engine oder aufgezeichnete Modellantwort), P-, D- und V-Befund, Folgezug, Wiederherstellung, NPC-/Ortskontinuität, Einfluss der Gebietsüberführung; dazu die Maschinenbewertung beider Läufe (`--gold`, `--gold --areas`). Fallzählungen, keine Quoten: eine Regressionsprobe auf alten Antworten, keine Erfolgsmessung des neuen Vertrags |
 
 Befehle im Ordner `avereth-engine`:
 
@@ -37,6 +37,8 @@ Grundlage ist die Maschinenprüfung `check` eines Falls. Sie steht nur dort, wo 
 - `chain_coin`: genaue Änderung über Zug und Folgezug.
 
 D- und V-Folgen beurteilt sie nicht. Fälle ohne `check`, mit `not_measurable` (Begründung im Manifest), mit gescheiterter aufgezeichneter Planerantwort oder mit fehlender Aufzeichnung gelten ausdrücklich als nicht messbar, mit Grund. Die Zusammenfassung nennt Fälle und gemessene Nenner, keine Quoten über Nichtgemessenes.
+
+Korrekturrunde 1 (K1-10, CLAUDE-ARCH-R13): Ein nicht messbarer Fall zählt weder im Zähler noch im Nenner, auch nicht bei der Wiederherstellung. Wiederhergestellt ist nur eine vollständige Nachholung der ursprünglich gewählten Handlung (kein ungewähltes Ersatzobjekt, keine falsche Identität); eine andere erfolgreiche Folgehandlung genügt nicht. Engine- und modellabhängige Ursachen stehen getrennt (`zaehlung.davon_ursache_engine`, `davon_modellabhaengig`).
 
 Grenze: Alle Fälle laufen mit den **aufgezeichneten** Modellantworten. Ein Ergebnis zeigt, was der Build aus genau diesen Antworten macht. Eine falsche Ablehnung oder Fehlbuchung kann aus einer alten Planer-, Erzähler- oder Extractorantwort stammen, die ein neuer Vertrag nicht mehr erzeugen würde. Das klärt erst die natürliche Stufe 5.
 

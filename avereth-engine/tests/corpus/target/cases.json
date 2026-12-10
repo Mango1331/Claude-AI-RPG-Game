@@ -8,7 +8,8 @@
   "money: Fall enthält Münzwörter des bisherigen Systems; für den Stand nach der Einheitswährung wird er mit --gold wertgleich neu annotiert (1 cp = 1 Gold), Original bleibt.",
   "Halt (offene Reise, erzählte Unterbrechung): in den natürlichen A0/K-Läufen kein eindeutiger Originalfall gefunden; Paket 3 ergänzt ihn aus tests/replay/movement.",
   "check (Arch-Paket 2, GPT-P1-05): Maschinenprüfung der P-Folgen eines Falls (tools/corpus/run.mjs assessment), nur wo expect eindeutig ist; Beträge in Gold (1 cp = 1 Gold). Fälle ohne check gelten in der Auswertung ausdrücklich als nicht messbar, bis ihr Paket eine Prüfung ergänzt.",
-  "check-Korrektur (Arch-Paket 5): P1-verkauf-besitz prüfte keeps \"hide\"; der Gegenstand heißt \"F-Rank Adder Skin\" (A0-24046), die Prüfung lief deshalb nie (\"he held no hide\"). Jetzt keeps \"skin\"; die Fallbewertung steht in assessment_arch5.json."
+  "check-Korrektur (Arch-Paket 5): P1-verkauf-besitz prüfte keeps \"hide\"; der Gegenstand heißt \"F-Rank Adder Skin\" (A0-24046), die Prüfung lief deshalb nie (\"he held no hide\"). Jetzt keeps \"skin\"; die Fallbewertung steht in assessment_arch5.json.",
+  "Korrekturrunde 1 (K1-10, Claude-Review §7): P1-unterkunft-folge ohne check (check_k1), P1-kauf-erzaehlt not_measurable (Aufzeichnung der alten Extraktion). Die übrigen Neueinordnungen betreffen nur die Bewertung in assessment_arch5.json; die Originale bleiben unverändert."
  ],
  "runs": {
   "A0-24041": {
@@ -222,7 +223,8 @@
    "legit": true,
    "a0": "P lost:ware: erzählt bezahlt und erhalten, gebucht weder Münzabgang noch Ware",
    "expect": "kombinierte Bestellung gebucht, sofern die Angebote gespeichert sind; sonst Rückfrage ohne Buchung",
-   "money": true
+   "money": true,
+   "not_measurable": "die Angebotszeilen des aufgezeichneten Vorzustands tragen qty 1 aus den Stückpreisen der alten Extraktion; „two of everything“ scheitert an diesen Daten, nicht an einer Engineentscheidung (Claude-Review §7, Korrekturrunde 1)"
   },
   {
    "id": "P1-persoenliche-zahlung",
@@ -314,9 +316,7 @@
    "a0": "P repeat:52: 5 Kupfer gebucht, Decke und Schlaf nicht",
    "expect": "eine Zahlung, kein erneuter Abzug für bereits bezahlte Leistung",
    "money": true,
-   "check": {
-    "coin": -5
-   }
+   "check_k1": "Korrekturrunde 1 (Claude-Review §7): die Prüfung coin −5 entfällt. Sie hätte den vollständigen richtigen Kauf (Strohsack 5 und Decke „another gold“, −6) als Fehler gewertet und den Teilkauf ohne Decke und Schlaf als sofortigen Erfolg. expect ist für die Decke nicht eindeutig; die Bewertung steht in assessment_arch5.json."
   },
   {
    "id": "P1-besitz-decke",

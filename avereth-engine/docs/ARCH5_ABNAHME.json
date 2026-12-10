@@ -1,6 +1,6 @@
 {
  "format": "avereth-arch5-abnahme-1",
- "about": "Architekturtransformation Paket 5: maschinenlesbare Abnahmebelege für das GPT-Gegenreview und die technische Prüfung (Codex/Astra). Experiment, keine Produktfreigabe. Die Einzelbelege liegen in den genannten Dateien; diese Datei fasst sie zusammen und nennt die Prüfkommandos.",
+ "about": "Architekturtransformation Paket 5: maschinenlesbare Abnahmebelege für das GPT-Gegenreview und die technische Prüfung (Codex/Astra). Experiment, keine Produktfreigabe. Die Einzelbelege liegen in den genannten Dateien; diese Datei fasst sie zusammen und nennt die Prüfkommandos. Ergänzt in der Korrekturrunde 1 (K1-01–10): Werte von Paket 5 bleiben erhalten (paket5, gemessen_paket5); die Ergebnisse der Runde stehen unter results.korrekturrunde_1, replay.korrekturrunde_1 und context.korrekturrunde_1.",
  "branch": "experiment/287-architecture-simplification",
  "references": {
   "A0": "851f6278268222d7be73aa454c069f900884486c",
@@ -13,8 +13,11 @@
   "P4": "8df0b65b",
   "P34_final": "5ba2a922",
   "main_before_report": "9028bc34",
-  "replay_reference_before": "b4abc8ab",
-  "replay_reference_now": "720e746632398adb413a260d5e2518ccc2aea8c3"
+  "replay_reference_before": "720e746632398adb413a260d5e2518ccc2aea8c3 (Paket 5; davor b4abc8ab)",
+  "replay_reference_now": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
+  "replay_reference_paket5": "720e746632398adb413a260d5e2518ccc2aea8c3",
+  "P5_final": "e8b14676e4c410d58bb508ba8cf347db56df3691",
+  "main_before_k1_report": "bcc02ac0573744962723c100a6203548a8a76ce1"
  },
  "commits": {
   "1_gpt_p34": "dd8336f7cafebf63bec12a839ae20c7bf60395ee",
@@ -22,7 +25,15 @@
   "3_replay_konsolidierung": "427a0a26",
   "3b_einzelabgleich_enginekorrekturen": "720e746632398adb413a260d5e2518ccc2aea8c3",
   "4_referenzen_abnahme": "der Commit, der diese Datei enthält (Nachfolger von 720e7466)",
-  "produkt_letzte_aenderung": "720e7466 (src/, content/); Commit 4 ändert nur Tests, Werkzeuge, Referenzen und Doku"
+  "produkt_letzte_aenderung": "Paket 5: 720e7466 (src/, content/); Commit 4 ändert nur Tests, Werkzeuge, Referenzen und Doku. Nach der Korrekturrunde 1: b7e4dc9a (commits.korrekturrunde_1)",
+  "korrekturrunde_1": {
+   "k1_01_04": "29fe8a4a",
+   "k1_05_06": "6a352d6b",
+   "k1_07_09": "b1436de092c893b7a07105ab8af27aa51a408f60",
+   "k1_10_nachkorrektur_produkt": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
+   "k1_10_referenzen_abnahme": "der Commit, der diese Fassung enthält (Nachfolger von b7e4dc9a)",
+   "produkt_letzte_aenderung": "b7e4dc9a (src/: K1-03 Rahmen eines Weges, Zugkarte way conditional); der Abschlusscommit ändert nur Tests, Werkzeuge, Referenzen und Doku"
+  }
  },
  "contracts": {
   "engine": "4.3.0-c.6.6.287 (unverändert, keine reguläre Versionsanhebung)",
@@ -30,7 +41,8 @@
   "extractor": "extract-6.0-exp-arch4",
   "delta_vocabulary": "delta-2.0-exp-arch4 (content/deltas.json)",
   "commands": "cmd-1.12-exp-arch1",
-  "narrator_contract": "content/narrator.json 3.3"
+  "narrator_contract": "content/narrator.json 3.3",
+  "korrekturrunde_1": "Kennungen unverändert (Experiment); content/commands.json: Tätigkeitszeile \"dusk or sunset = evening\" (+26 Zeichen je Plannerprompt), content/deltas.json: halt-Satz \"at most the way itself; 0 when he never set out (he is still where he was)\" (+76 Zeichen je Extractorprompt)"
  },
  "commands": {
   "release": "cd avereth-engine && npm run test:release",
@@ -179,21 +191,30 @@
     "pilot01_r2": "pilot01_r2DisplayStaysOnSale und pilot01_r2SaveReload: seit .282 K2 trennen freie Behälterwörter kein zweites Stück ab; die P-Größen stimmen. Schon auf A0 rot (isolierter Modus user07_world), unverändert gelassen (Commit 5f70921e).",
     "stale_origin": "Ein Seitenfehler „Stale origin or records before write“ (Failsoft-Lauf, Zeitfenster der Module reread/continuity; in Standard diesmal nicht): STs verzögerte Bearbeitungsspeicherung (saveChatConditional) schickt einen Schnappschuss, den die Engine inzwischen überholt hat; die seit A0 unveränderte Schutzprüfung in src/v4/action_persistence.js weist ihn ab, ST protokolliert den Fehler und zeigt seine allgemeine Meldung „Chat could not be saved“. Der aktuelle Stand wird mit dem nächsten Speichern geschrieben; alle Lese- und Speicherprüfungen der Module sind grün. Bekannter Altbefund (Ideenregister TECH-17; Abnahmen .206, .211, .274: „bekannt seit E0“)."
    }
+  },
+  "korrekturrunde_1": {
+   "test_release": "npm run test:release am Endstand: 435 Testdateien + 2 Korpusvergleiche, 4.306/4.306 Tests (nichts übersprungen, kein todo), Batch 2.235 Fälle 0 abweichend gegen b7e4dc9a, Modern 298 Fälle 0 offen, 259 s",
+   "test_core_ui_vor_release": "nach der Nachkorrektur: test:core 3.868/3.868, test:ui 279/279; davor (Stand b1436de0) rot: tests/ui/r276_turncard.test.js C1 (Grund way conditional)",
+   "test_tools": "npm run test:tools 249/249 (37 Testdateien)",
+   "host_isoliert": "npm run smoke:st:check grün; npm run smoke:st:isolated 72/72 (SillyTavern 1.19.1, nur Mock-Anbieter, eigene Sandbox); Anlass: Zugkartenzeile in src/ui/model/turn_changes.js. Weitere Host-Modi nicht ausgeführt (kein Host-, Persistenz- oder Revisionspfad geändert)",
+   "gegenproben": "tests/v4/k1_korrektur.test.js 31 (davon die Rahmenprobe der Nachkorrektur, rot an b1436de0), tests/v4/k1_dienste.test.js 8, tests/v4/k1_questobjekt.test.js 9: rot gegen e8b14676, grün am Endstand; tests/replay/area_k_chain.test.js 4/4",
+   "zielkorpus": "node tools/corpus/run.mjs --gold und --gold --areas an b1436de0 und b7e4dc9a identisch; Bewertung tests/corpus/target/assessment_arch5.json",
+   "nicht_ausgefuehrt": "natürliche Läufe, persönlicher Test, kostenpflichtige Aufrufe (nicht freigegeben); isolated.mjs --mode both/trade_hud/narrator_streaming (kein Host-, Persistenz- oder Revisionspfad geändert)"
   }
  },
  "target_corpus": {
   "file": "tests/corpus/target/assessment_arch5.json",
   "cases": "tests/corpus/target/cases.json",
-  "engine": "720e7466",
+  "engine": "b7e4dc9a",
   "counts": {
    "faelle": 44,
    "legitim": 43,
-   "sofort_erfolgreich": 21,
-   "korrekte_ablehnung": 2,
-   "falsche_ablehnung": 3,
-   "p_fehlbuchung": 4,
+   "sofort_erfolgreich": 20,
+   "korrekte_ablehnung": 1,
+   "falsche_ablehnung": 7,
+   "p_fehlbuchung": 2,
    "nicht_messbar": 14,
-   "bewertbar_legitim": 28,
+   "bewertbar_legitim": 29,
    "ketten": 1,
    "gebietsueberfuehrung_aendert": 9
   },
@@ -214,7 +235,6 @@
     "R-overreach-muehle",
     "R-zaehlung-rudel",
     "R-begleitung-huette",
-    "R-leiche-tragen",
     "R-dungeonrueckkehr",
     "E-gegner-otter",
     "E-gegner-spinnen",
@@ -222,25 +242,26 @@
     "E-brueterin"
    ],
    "korrekte_ablehnung": [
-    "P1-preiswille",
-    "P1-kauf-erzaehlt"
+    "P1-preiswille"
    ],
    "falsche_ablehnung": [
+    "P1-persoenliche-zahlung",
     "P1-bestellung-uebergabe",
     "P1-unterkunft-zahlung",
-    "P1-unterkunft-folge"
+    "P1-unterkunft-folge",
+    "W-rueckkehr-npc-identitaet",
+    "R-leiche-tragen",
+    "E-questobjekt"
    ],
    "p_fehlbuchung": [
     "P1-verkauf-besitz",
-    "W-rueckkehr-npc-identitaet",
-    "R-jagdsuche-wille",
-    "E-questobjekt"
+    "R-jagdsuche-wille"
    ],
    "nicht_messbar": [
     "P1-preiswille-folge",
     "P1-registrierung-planer",
     "P1-verkauf-folge",
-    "P1-persoenliche-zahlung",
+    "P1-kauf-erzaehlt",
     "P1-bestellung-wiederholt",
     "W-identitaet-marda",
     "W-kampf-distanz",
@@ -255,44 +276,42 @@
   },
   "engine_caused": {
    "falsche_ablehnung": [
+    "P1-persoenliche-zahlung",
     "P1-unterkunft-folge"
    ],
-   "p_fehlbuchung": [
-    "W-rueckkehr-npc-identitaet"
-   ]
+   "p_fehlbuchung": []
   },
   "recovery": {
-   "gelegenheiten": [
-    "P1-registrierung-planer",
+   "regel": "gezählt nur bei messbarem eigenem Zug, der nicht sofort gelang, und einem Folgezug, der die ursprünglich gewählte Handlung erneut versucht; wiederhergestellt nur bei vollständiger Nachholung (kein ungewähltes Ersatzobjekt, keine falsche Identität)",
+   "gezaehlt": [
     "P1-verkauf-besitz",
     "P1-persoenliche-zahlung",
     "P1-bestellung-uebergabe",
-    "P1-bestellung-wiederholt",
     "P1-unterkunft-zahlung",
     "P1-unterkunft-folge",
-    "R-ankunft-gilde",
-    "R-gekoppelt-abgabe",
-    "R-zaehlung-rudel",
-    "E-questobjekt",
-    "E-extractor-ausfall",
-    "E-extractor-ausfall-k3"
+    "W-rueckkehr-npc-identitaet",
+    "R-jagdsuche-wille",
+    "E-questobjekt"
    ],
    "wiederhergestellt": [
-    "P1-registrierung-planer",
-    "P1-bestellung-wiederholt",
-    "P1-unterkunft-folge",
-    "R-ankunft-gilde",
-    "R-gekoppelt-abgabe",
     "E-questobjekt"
    ],
    "nicht_wiederhergestellt": [
     "P1-verkauf-besitz",
-    "P1-bestellung-uebergabe",
-    "P1-unterkunft-zahlung"
-   ],
-   "nicht_messbar": [
     "P1-persoenliche-zahlung",
+    "P1-bestellung-uebergabe",
+    "P1-unterkunft-zahlung",
+    "P1-unterkunft-folge",
+    "W-rueckkehr-npc-identitaet",
+    "R-jagdsuche-wille"
+   ],
+   "nicht_gezaehlt": [
+    "P1-registrierung-planer",
+    "P1-bestellung-wiederholt",
+    "R-ankunft-gilde",
+    "R-gekoppelt-abgabe",
     "R-zaehlung-rudel",
+    "R-leiche-tragen",
     "E-extractor-ausfall",
     "E-extractor-ausfall-k3"
    ]
@@ -304,17 +323,168 @@
    "faelle": [
     "W-rueckkehr-npc-positiv",
     "W-rueckkehr-npc-identitaet",
-    "W-rueckkehr-koehler",
-    "W-identitaet-marda"
+    "W-rueckkehr-koehler"
    ],
    "wiederverwendet": [
     "W-rueckkehr-npc-positiv",
     "W-rueckkehr-koehler"
    ],
    "nicht_wiederverwendet": [
-    "W-rueckkehr-npc-identitaet",
+    "W-rueckkehr-npc-identitaet"
+   ],
+   "nicht_messbar": [
     "W-identitaet-marda"
+   ],
+   "ursache_nicht_wiederverwendet": {
+    "W-rueckkehr-npc-identitaet": "aufzeichnung_planner"
+   }
+  },
+  "model_dependent": {
+   "falsche_ablehnung": [
+    "P1-bestellung-uebergabe",
+    "P1-unterkunft-zahlung",
+    "W-rueckkehr-npc-identitaet",
+    "R-leiche-tragen",
+    "E-questobjekt"
+   ],
+   "p_fehlbuchung": [
+    "P1-verkauf-besitz",
+    "R-jagdsuche-wille"
    ]
+  },
+  "no_rate": "Regressionsprobe auf alten Modellantworten (CLAUDE-ARCH-R13), keine Erfolgsmessung des neuen Vertrags: Die Zahlen sind Fallzählungen. Eine Erfolgsquote für Wiederherstellung oder Ablehnung wird daraus nicht abgeleitet; die natürlichen Zielwerte aus §13.10 misst erst Stufe 5.",
+  "korrekturrunde_1": "Neu bewertet nach Claude-Review §7 und den Produktkorrekturen K1-01–06; Einzelnachweis je Fall in assessment_arch5.json (korrekturrunde_1.aenderungen, Feld k1). Gegen Paket 5 ändern sich 4 Fälle im Ergebnis (P1-unterkunft-folge, W-rueckkehr-npc-identitaet, R-leiche-tragen, E-questobjekt) und 7 in der Einordnung.",
+  "paket5": {
+   "engine": "720e7466",
+   "counts": {
+    "faelle": 44,
+    "legitim": 43,
+    "sofort_erfolgreich": 21,
+    "korrekte_ablehnung": 2,
+    "falsche_ablehnung": 3,
+    "p_fehlbuchung": 4,
+    "nicht_messbar": 14,
+    "bewertbar_legitim": 28,
+    "ketten": 1,
+    "gebietsueberfuehrung_aendert": 9
+   },
+   "cases_by_category": {
+    "sofort_erfolgreich": [
+     "P1-gebuehr-empfaenger",
+     "P1-gebuehr-wartelage",
+     "P1-zahlung-vorzeitig",
+     "P1-geld-als-objekt",
+     "P1-besitz-decke",
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-koehler",
+     "W-abwesenheit-positiv",
+     "W-zeit-schlaf",
+     "W-zeit-schlaf-zimmer",
+     "R-overreach-nordweg",
+     "R-overreach-suedrand",
+     "R-overreach-muehle",
+     "R-zaehlung-rudel",
+     "R-begleitung-huette",
+     "R-leiche-tragen",
+     "R-dungeonrueckkehr",
+     "E-gegner-otter",
+     "E-gegner-spinnen",
+     "E-gegner-woelfe",
+     "E-brueterin"
+    ],
+    "korrekte_ablehnung": [
+     "P1-preiswille",
+     "P1-kauf-erzaehlt"
+    ],
+    "falsche_ablehnung": [
+     "P1-bestellung-uebergabe",
+     "P1-unterkunft-zahlung",
+     "P1-unterkunft-folge"
+    ],
+    "p_fehlbuchung": [
+     "P1-verkauf-besitz",
+     "W-rueckkehr-npc-identitaet",
+     "R-jagdsuche-wille",
+     "E-questobjekt"
+    ],
+    "nicht_messbar": [
+     "P1-preiswille-folge",
+     "P1-registrierung-planer",
+     "P1-verkauf-folge",
+     "P1-persoenliche-zahlung",
+     "P1-bestellung-wiederholt",
+     "W-identitaet-marda",
+     "W-kampf-distanz",
+     "W-kampf-stich",
+     "R-ankunft-gilde",
+     "R-gekoppelt-abgabe",
+     "R-leiche",
+     "E-gegner-bein",
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "engine_caused": {
+    "falsche_ablehnung": [
+     "P1-unterkunft-folge"
+    ],
+    "p_fehlbuchung": [
+     "W-rueckkehr-npc-identitaet"
+    ]
+   },
+   "recovery": {
+    "gelegenheiten": [
+     "P1-registrierung-planer",
+     "P1-verkauf-besitz",
+     "P1-persoenliche-zahlung",
+     "P1-bestellung-uebergabe",
+     "P1-bestellung-wiederholt",
+     "P1-unterkunft-zahlung",
+     "P1-unterkunft-folge",
+     "R-ankunft-gilde",
+     "R-gekoppelt-abgabe",
+     "R-zaehlung-rudel",
+     "E-questobjekt",
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ],
+    "wiederhergestellt": [
+     "P1-registrierung-planer",
+     "P1-bestellung-wiederholt",
+     "P1-unterkunft-folge",
+     "R-ankunft-gilde",
+     "R-gekoppelt-abgabe",
+     "E-questobjekt"
+    ],
+    "nicht_wiederhergestellt": [
+     "P1-verkauf-besitz",
+     "P1-bestellung-uebergabe",
+     "P1-unterkunft-zahlung"
+    ],
+    "nicht_messbar": [
+     "P1-persoenliche-zahlung",
+     "R-zaehlung-rudel",
+     "E-extractor-ausfall",
+     "E-extractor-ausfall-k3"
+    ]
+   },
+   "npc_return": {
+    "faelle": [
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-npc-identitaet",
+     "W-rueckkehr-koehler",
+     "W-identitaet-marda"
+    ],
+    "wiederverwendet": [
+     "W-rueckkehr-npc-positiv",
+     "W-rueckkehr-koehler"
+    ],
+    "nicht_wiederverwendet": [
+     "W-rueckkehr-npc-identitaet",
+     "W-identitaet-marda"
+    ]
+   },
+   "hinweis": "6/9 Wiederherstellungen und 2/2 korrekte Ablehnungen sind nicht belastbar (Claude-Review §7): drei „wiederhergestellte“ Fälle waren unvollständig, drei waren sonst nicht messbar; P1-kauf-erzaehlt ist auf den alten Angebotsdaten nicht messbar."
   }
  },
  "counter_checks": {
@@ -388,7 +558,7 @@
     "files": 208
    }
   },
-  "codex_p_originals": "P1-preiswille und P1-kauf-erzaehlt (Zielkorpus): korrekt abgelehnt; GPT-P34-01 (fremdes Eigentum) und -02 (Bestellung mit Zahlung) mit Gegenfällen in arch5_gpt_p34",
+  "codex_p_originals": "P1-preiswille und P1-kauf-erzaehlt (Zielkorpus): korrekt abgelehnt; GPT-P34-01 (fremdes Eigentum) und -02 (Bestellung mit Zahlung) mit Gegenfällen in arch5_gpt_p34 – Korrekturrunde 1: P1-kauf-erzaehlt ist nicht „korrekt abgelehnt“, sondern auf den alten Angebotsdaten nicht messbar (Claude-Review §7); korrekt abgelehnt bleibt P1-preiswille",
   "changed_protection_tests": "tests/replay/reference/arch5/replay_class_reconciliation.json (164 Einträge, Kategorie und P-Relevanz je Prüfung) und die Commitnachrichten von 5f70921e und 720e7466 (gelöschte Prüfungen einzeln). Geschützte P-Zusicherungen wurden nur über A (Enginekorrektur) oder C (begründete Erwartung nach Plan) geändert."
  },
  "fault_injection": {
@@ -485,7 +655,8 @@
       "ak-235#71"
      ]
     }
-   }
+   },
+   "open_finding_korrekturrunde_1": "ak-235#71: historisches Adapterartefakt wie b17-rogue#228 und b19-warrior#332 (arrived:false ohne Minuten wird ein Halt ohne Minuten; die Engine bucht für minutes 0 seit K1-04 nichts, der Adapter erfindet keine Minuten)"
   },
   "class_reconciliation": {
    "file": "tests/replay/reference/arch5/replay_class_reconciliation.json",
@@ -851,6 +1022,12 @@
      "why": "gelöscht: L2734 his words name the old well: local GO to a micro place; L2744-L2745 approach limit binding (end.missed \"area\"); L2748-L2749, L2760-L2761 c_open diagnosis; L2763 inn by his words (word binding); L2735 hard"
     }
    ]
+  },
+  "korrekturrunde_1": {
+   "batch": "node tools/replay/replay.mjs --check tests/replay/reference/batch.json.gz --accepted tests/replay/reference/accepted.json: gegen 720e7466 2.235 Fälle, 7 abweichend, alle 7 mit exaktem Fingerabdruck, Kategorie und Begründung (K1-02/K1-04: b17-rogue#34, b17-warrior#63, b18-rogue#211, b18-rogue#267, b18-warrior#385, b19-mage#79, b19-mage#181), 0 über eine Regel, 0 offen; an b1436de0 und an b7e4dc9a gleich",
+   "modern": "node tools/replay/modern.mjs: gegen 720e7466 298 Fälle, 0 offen, 252 über zwei Promptregeln (plan/plan_repair: Tätigkeitszeile; extract/extract_emergency: Halt-Satz), vale-242#24/#34 einzeln als bekannter Fehler; Ausgabe und Welt in allen 298 gleich; Gegenprobe mit den Vertragstexten von e8b14676: 0 offen",
+   "rebase": "--rebase --sha b7e4dc9aa6bda76d23182ee8861adeb8329d24c9 für Batch und Modern; previous 720e7466 (Batch differing 7, accepted 7, by_rule 0; Modern accepted_by_rule 252, accepted_by_case 0); accepted.json und modern_accepted.json danach leer, die Listen in tests/replay/reference/arch5/k1_accepted.json",
+   "nach_rebase": "Release-Lauf: Batch 2.235 verglichen, 0 abweichend; Modern 298, 0 offen"
   }
  },
  "adapted_mocks": {
@@ -1635,32 +1812,44 @@
     "full_geo_est": 42906
    }
   },
-  "chain_note": "Die Anfragezahlen der Ketten sind nicht vergleichbar. A0, P1 und P2 scheitern in ihrer Kette oft am Planner (536/525/525 Ausfälle), der Endstand seltener (180) und spielt dadurch Kämpfe, die die anderen nicht erreichen. In vier Läufen endet die Endstand-Kette mit Alarics Tod (b17-rogue#185, b18-rogue#69, b18-warrior#125, b19-warrior#223, 441 Züge über die Todesroute); danach fragt sie den Planner nicht mehr. Alle vier Gegner stammen aus einem Brett-Populationsfenster [4,7]. In drei Fällen hatten sie auch im Original Stufe 5–7, die Kette spielt den Kampf nur mit anderer Vorgeschichte (Alarics Stufe, HP, Würfe). Neu ist allein b18-rogue: Das Original vergab den Schildkröten Stufe 1, weil die gemeldete Art im Singular nicht der Population im Plural zugeordnet wurde; die Engine ordnet sie jetzt zu (Paket 3, takeOver) und gibt Stufe 5–7 aus dem Fenster des Auftrags „Cull the Millpond Snapping Turtles“ (Novice, Stufe 4, vom Brettmodell so erzeugt). Am aufgezeichneten Vorzustand (Batch) bleibt Stufe 1. Je Anfrage gemittelt und nach Plannervariante getrennt sind die Werte vergleichbar."
+  "chain_note": "Die Anfragezahlen der Ketten sind nicht vergleichbar. A0, P1 und P2 scheitern in ihrer Kette oft am Planner (536/525/525 Ausfälle), der Endstand seltener (180) und spielt dadurch Kämpfe, die die anderen nicht erreichen. In vier Läufen endet die Endstand-Kette mit Alarics Tod (b17-rogue#185, b18-rogue#69, b18-warrior#125, b19-warrior#223, 441 Züge über die Todesroute); danach fragt sie den Planner nicht mehr. Alle vier Gegner stammen aus einem Brett-Populationsfenster [4,7]. In drei Fällen hatten sie auch im Original Stufe 5–7, die Kette spielt den Kampf nur mit anderer Vorgeschichte (Alarics Stufe, HP, Würfe). Neu ist allein b18-rogue: Das Original vergab den Schildkröten Stufe 1, weil die gemeldete Art im Singular nicht der Population im Plural zugeordnet wurde; die Engine ordnet sie jetzt zu (Paket 3, takeOver) und gibt Stufe 5–7 aus dem Fenster des Auftrags „Cull the Millpond Snapping Turtles“ (Novice, Stufe 4, vom Brettmodell so erzeugt). Am aufgezeichneten Vorzustand (Batch) bleibt Stufe 1. Je Anfrage gemittelt und nach Plannervariante getrennt sind die Werte vergleichbar.",
+  "korrekturrunde_1": {
+   "kommando": "node tools/replay/context_chain.mjs --engine <Endstand>/avereth-engine --json <f>; Vergleich mit e8b14676",
+   "laeufe": "10 Läufe, 1.203 Spielerzüge, 1.032 Antworten, 0 Fehler; Plannerfehler, erzwungene Züge und Tode je Lauf gleich (Tode b17-rogue#185, b18-rogue#69, b18-warrior#125, b19-warrior#223)",
+   "aufrufe": "Planner 893 (Story 406, Kampf 277), Extractor 1.049: gleich, kein zusätzlicher Modellaufruf",
+   "groessen": "Planner-Systemprompt Story 51.150→51.176, Kampf 21.314→21.340 (+26, Tätigkeitszeile); Extractor-Systemprompt 35.872→35.948 (+76, Halt-Satz); dynamischer Teil im Mittel Planner 7.697→7.713, Extractor 10.002→10.008; Erzählerblock 11.964→11.963 Zeichen",
+   "vor_nachkorrektur": "an b1436de0 lief b19-warrior ab #94 anders (erster Tod #291 statt #223, 41 statt 29 Plannerfehler): Überkorrektur von K1-03 an #93, behoben in b7e4dc9a",
+   "zustandsunterschied": "b19-mage #37/#38 (an b1436de0 und am Endstand): Der Plan von #35 ist in der Kette verworfen (Schemafehler der Quest-ID, in beiden Ständen gleich), Alaric bleibt am Steinbruchweg (Gebiet). Die nahe Suche „the broker counter“ setzte ihn in Paket 5 ungewählt in die bekannte Gildenhalle von Ashbridge (60 min, R11-Fehlerklasse); seit K1-03 liegt der Fund im Gebiet (15 min). Ab #44 gleich; Endzustand ein Ort und ein Innenraum mehr"
+  }
  },
  "target_values": [
   {
    "kennzahl": "unmittelbar erfolgreich ≥ 95 %",
    "kostenlos_belegt": false,
-   "gemessen": "21 von 28 bewertbaren legitimen Zielkorpusfällen (75 %) auf aufgezeichneten Antworten; 14 weitere nicht messbar",
-   "anmerkung": "Die Ursachen liegen überwiegend in alten aufgezeichneten Planner-/Extractorantworten; engine-bedingt 2 Fälle. Der Zielwert ist erst in natürlichen Läufen (Stufe 5) messbar."
+   "gemessen": "Korrekturrunde 1: 20 von 29 bewertbaren legitimen Zielkorpusfällen auf aufgezeichneten Antworten, 14 nicht messbar. Von den 9 übrigen sind 7 modellabhängig (aufgezeichnete Planner-, Extractor- oder Erzählantwort) und 2 engine-bedingt: P1-persoenliche-zahlung (R12) und P1-unterkunft-folge (Preis aus der Antwort); beide sind nach §14 der Korrekturrunde zurückgestellt. Keine Quote: Regressionsprobe (R13).",
+   "anmerkung": "Der Zielwert ist erst in natürlichen Läufen (Stufe 5) messbar. R-leiche-tragen ist neu nicht sofort erfolgreich: Der aufgezeichnete Planer bindet den Weg an after (K1-01; Gegenprobe ohne after: Abgabe im selben Zug).",
+   "gemessen_paket5": "21 von 28 bewertbaren legitimen Zielkorpusfällen (75 %) auf aufgezeichneten Antworten; 14 weitere nicht messbar"
   },
   {
    "kennzahl": "Wiederherstellung ≥ 99 %",
    "kostenlos_belegt": false,
-   "gemessen": "6 von 9 messbaren Gelegenheiten im Zielkorpus; Fehlerinjektion (Stufe 3) vollständig grün",
-   "anmerkung": "Die deterministischen Wiederaufnahmepfade sind belegt, die Quote nur in Stufe 5."
+   "gemessen": "Korrekturrunde 1: 8 gezählte Gelegenheiten (eigener Zug messbar, Folgezug versucht die gewählte Handlung erneut), 1 vollständig wiederhergestellt (E-questobjekt). 8 weitere Gelegenheiten nicht gezählt (eigener Zug oder Folgezug nicht messbar). Fehlerinjektion (Stufe 3) vollständig grün. Keine Quote: Die aufgezeichneten Folgezüge entstanden auf dem alten, teils fehlerhaften Zustand.",
+   "anmerkung": "6/9 aus Paket 5 war nicht belastbar (Claude-Review §7). Die deterministischen Wiederaufnahmepfade sind belegt; die Quote misst erst Stufe 5.",
+   "gemessen_paket5": "6 von 9 messbaren Gelegenheiten im Zielkorpus; Fehlerinjektion (Stufe 3) vollständig grün"
   },
   {
    "kennzahl": "korrekte Ablehnung 100 % im Schutzkorpus",
    "kostenlos_belegt": true,
-   "gemessen": "alle Schutzprüfungen grün (test:release 4.250/4.250); Zielkorpus 2/2 korrekte Ablehnungen",
-   "anmerkung": "natürlich gesondert in Stufe 5"
+   "gemessen": "Schutzprüfungen grün (Wiederabnahme der Korrekturrunde 1 siehe korrekturrunde_1); Zielkorpus: 1 korrekt abgelehnter nicht legitimer Fall (P1-preiswille). „2/2“ aus Paket 5 entfällt (P1-kauf-erzaehlt nicht messbar).",
+   "anmerkung": "natürlich gesondert in Stufe 5",
+   "gemessen_paket5": "alle Schutzprüfungen grün (test:release 4.250/4.250); Zielkorpus 2/2 korrekte Ablehnungen"
   },
   {
    "kennzahl": "keine ungewählte oder falsche P-Buchung",
    "kostenlos_belegt": false,
-   "gemessen": "Zielkorpus: 4 P-Fehlbuchungen, davon 1 engine-bedingt (W-rueckkehr-npc-identitaet: Zeit 60 statt Pauschale); 3 aus aufgezeichneten Plannerantworten",
-   "anmerkung": "offener Befund, Korrekturkriterium „jede P-Fehlbuchung“ nach §13.10.4 erfüllt"
+   "gemessen": "Korrekturrunde 1: Zielkorpus 2 P-Fehlbuchungen, beide aus aufgezeichneten Plannerantworten (P1-verkauf-besitz, R-jagdsuche-wille), keine engine-bedingte. W-rueckkehr-npc-identitaet (Zeit) ist mit K1-03 behoben; E-questobjekt legt mit K1-06 kein Ersatzobjekt mehr an.",
+   "anmerkung": "Die zwei verbleibenden Fälle sind Planerfehler unter dem geltenden Vertrag (Claude-Review §7); ihre Häufigkeit misst erst Stufe 5.",
+   "gemessen_paket5": "Zielkorpus: 4 P-Fehlbuchungen, davon 1 engine-bedingt (W-rueckkehr-npc-identitaet: Zeit 60 statt Pauschale); 3 aus aufgezeichneten Plannerantworten"
   },
   {
    "kennzahl": "kein produktbedingter Kampagnenabbruch",
@@ -1677,8 +1866,9 @@
   {
    "kennzahl": "Wiederverwendung etablierter NPCs ≥ 90 %",
    "kostenlos_belegt": false,
-   "gemessen": "2 von 4 Rückkehrfällen im Zielkorpus; die zwei anderen aus aufgezeichneter Planner-/Extractorantwort (einer zugleich engine-bedingte Zeitbuchung)",
-   "anmerkung": "Stufe 5"
+   "gemessen": "Korrekturrunde 1: 2 von 3 messbaren Rückkehrfällen; der dritte (W-rueckkehr-npc-identitaet) aus aufgezeichneter Plannerantwort. W-identitaet-marda nicht messbar (alte Extractorantwort) und nicht mehr im Nenner.",
+   "anmerkung": "Stufe 5",
+   "gemessen_paket5": "2 von 4 Rückkehrfällen im Zielkorpus; die zwei anderen aus aufgezeichneter Planner-/Extractorantwort (einer zugleich engine-bedingte Zeitbuchung)"
   },
   {
    "kennzahl": "Host-Revisionsfälle 100 %",
@@ -1689,25 +1879,29 @@
  ],
  "correction_rounds": {
   "rule": "§13.10.4: höchstens zwei Korrekturrunden; zulässig für eine Zielverfehlung in mindestens zwei unabhängigen Fällen oder für jede P-Fehlbuchung; danach bleibt A0 regulär.",
-  "used": 0,
-  "applied": "Die Korrekturen in Paket 5 (GPT-P34-01 bis -07 aus dem Gegenreview, Kategorie-A-Regressionen aus dem Einzelabgleich der Tests, die Zeitkorrektur aus der erweiterten P-Prüfung) gehören zur Umsetzung der Pakete; eine Korrekturrunde nach §13.10.4 folgt einer Abnahme mit Zielverfehlung, und Stufe 5 hat nicht stattgefunden. Zwei engine-bedingte Befunde blieben bewusst offen: W-rueckkehr-npc-identitaet (P-Zeitfehlbuchung, erfüllt das Kriterium) und P1-unterkunft-folge (falsche Ablehnung, Einzelfall, erfüllt das Kriterium nicht). Ob sie Runde 1 bilden, entscheidet der Nutzer nach den Reviews. W-rueckkehr-npc-identitaet bleibt damit abweichend von §9 des Auftrags („gezielte Korrektur“) unkorrigiert: Der Fall entsteht nur zusammen mit einer alten Plannerantwort, eine Korrektur änderte die in Paket 5 schon siebenmal korrigierte Zeitbuchung der Ankunft und erforderte erneut Referenzen, Kontextkette und Host-Abnahme; begründet im Bericht Paket 5, Abschnitt 9."
+  "used": 1,
+  "applied": "Die Korrekturen in Paket 5 (GPT-P34-01 bis -07 aus dem Gegenreview, Kategorie-A-Regressionen aus dem Einzelabgleich der Tests, die Zeitkorrektur aus der erweiterten P-Prüfung) gehören zur Umsetzung der Pakete; eine Korrekturrunde nach §13.10.4 folgt einer Abnahme mit Zielverfehlung, und Stufe 5 hat nicht stattgefunden. Zwei engine-bedingte Befunde blieben bewusst offen: W-rueckkehr-npc-identitaet (P-Zeitfehlbuchung, erfüllt das Kriterium) und P1-unterkunft-folge (falsche Ablehnung, Einzelfall, erfüllt das Kriterium nicht). Ob sie Runde 1 bilden, entscheidet der Nutzer nach den Reviews. W-rueckkehr-npc-identitaet bleibt damit abweichend von §9 des Auftrags („gezielte Korrektur“) unkorrigiert: Der Fall entsteht nur zusammen mit einer alten Plannerantwort, eine Korrektur änderte die in Paket 5 schon siebenmal korrigierte Zeitbuchung der Ankunft und erforderte erneut Referenzen, Kontextkette und Host-Abnahme; begründet im Bericht Paket 5, Abschnitt 9.",
+  "runde_1": "Konsolidierte Korrekturrunde 1 (1 von höchstens 2) nach den Abschlussreviews von Claude und GPT: K1-01–06 Produkt (29fe8a4a, 6a352d6b), K1-07–09 Tests, Vertrag und Belege (b1436de0), K1-10 Zielkorpus und Referenzen. Bericht recherche/AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md auf main. Beide in Paket 5 offen gelassenen Befunde sind behandelt: W-rueckkehr-npc-identitaet behoben (K1-03), P1-unterkunft-folge bleibt nach §14 vorläufig akzeptierter Restbedarf. Nachkorrektur in der Wiederabnahme (b7e4dc9a): K1-03 band einen Fund mit ausdrücklichem Rahmen anderswo an die Ausgangssiedlung (Kontextkette b19-warrior #93), die Zugkarte kannte den Grund way conditional nicht (r276_turncard)."
  },
  "limitations": [
   "Keine natürlichen Modellläufe (Stufe 5), kein persönlicher Test, Providerbudget 0 USD.",
   "Alle Korpusprüfungen spielen alte aufgezeichnete Antworten; alte Extractorantworten laufen über tools/extract_adapter.mjs (ADAPTED MOCK). Ein Fehler des Adapters wäre ein Testartefakt.",
   "Historische Jagden aus Aufzeichnungen vor dem Gebietsmodell zählen im Batch 0; die Gebietsgegenprobe steht je Fall im Beleg.",
   "Tokens sind geschätzt; die Kettenmessung ist je Anfrage vergleichbar, nicht in der Zahl der Anfragen.",
-  "Die Zielwertquoten des Zielkorpus beruhen auf 28 bewertbaren Fällen und alten Antworten; sie sind keine Erfolgsquoten des neuen Vertrags.",
+  "Der Zielkorpus beruht auf 29 bewertbaren Fällen (Korrekturrunde 1; Paket 5: 28) und alten Antworten; er ist eine Regressionsprobe, keine Erfolgsmessung des neuen Vertrags. Quoten werden daraus nicht abgeleitet.",
   "Die Schutzkorpus-Zuordnung nach Bereichen ist eine Schlagwortzuordnung der Testtitel."
  ],
  "risks": [
-  "W-rueckkehr-npc-identitaet: ein naher Weg zu einem neuen Ort mit späterer Ortszeile außerhalb des Gebiets bucht 60 Minuten statt der Pauschale (§13.4.3); offen.",
-  "P1-unterkunft-folge: Der Schlaf derselben Nachricht wird abgelehnt, wenn der Zimmerpreis erst aus der Antwort kommt; im Folgezug wiederhergestellt; offen.",
-  "Halt ohne Aufbruch: Ein Halt des Adapters ohne Minuten ohne vorherigen Aufbruch bucht die halbe Pauschale und setzt ihn unterwegs (b16-rogue-sale#58, b17-rogue#228, b19-warrior#332); Adapter- oder Enginefrage, offen.",
-  "Modern ak-235#71: erweiterte P-Größe, offener Befund.",
+  "W-rueckkehr-npc-identitaet: Ein naher Weg zu einem neuen Ort mit späterer Ortszeile außerhalb des Gebiets buchte 60 Minuten statt der Pauschale. Behoben in Korrekturrunde 1 (K1-03, Ortszeile rastet in Siedlung bzw. Gebiet ein).",
+  "P1-unterkunft-folge: Der Schlaf derselben Nachricht wird abgelehnt, wenn der Zimmerpreis erst aus der Antwort kommt. Der aufgezeichnete Folgezug holt ihn nicht nach (Korrekturrunde 1: Kauf bleibt bedingt, Schlaf wartet); nach §14 vorläufig akzeptierter Restbedarf.",
+  "Halt ohne Aufbruch: In der Engine behoben (K1-04: minutes 0 = nie aufgebrochen, Satz im Extractorvertrag). Historische Antworten tragen keine Minuten; der Adapter überträgt arrived:false als Halt ohne Minuten und erfindet keine (b17-rogue#228, b19-warrior#332 bleiben im Replay ein Halt unterwegs mit halber Pauschale; historisches Artefakt).",
   "Brett-Populationsfenster: Kreaturen einer Brettpopulation bekommen jetzt auch bei Singular/Plural-Abweichung deren Stufenfenster (b18-rogue: Stufe 5–7 statt 1). Die Fenster selbst kommen vom Brettmodell; ob ein Novice-Auftrag Stufe 4–7 tragen soll, ist eine Balancefrage außerhalb dieses Auftrags.",
   "64 gelöschte movement_chain-Tests sicherten neben der aufgegebenen Ankunftsprüfung auch D/V-Einzelheiten der alten Ankunftskette; je Test dokumentiert, keine P-Zusicherung darunter.",
   "Die Gebietsüberführung (areaChat) und die Adapter sind Testwerkzeuge; alte Spielstände werden im Produkt nicht migriert (Nutzerentscheidung).",
-  "Autosave-Seitenfehler „Stale origin or records before write“ (TECH-17, bekannt seit E0): ST meldet dem Spieler „Chat could not be saved“, obwohl der aktuelle Stand mit dem nächsten Speichern geschrieben wird; zufällig (in dieser Abnahme 1 von 5 Läufen), Schutzprüfung seit A0 unverändert."
+  "Autosave-Seitenfehler „Stale origin or records before write“ (TECH-17, bekannt seit E0): ST meldet dem Spieler „Chat could not be saved“, obwohl der aktuelle Stand mit dem nächsten Speichern geschrieben wird; zufällig (in dieser Abnahme 1 von 5 Läufen), Schutzprüfung seit A0 unverändert.",
+  "R-leiche-tragen (Korrekturrunde 1): Ein Planner, der Alarics eigenen vorherigen Schritt als after meldet, lässt abhängige P-Schritte am Ziel offen (K1-01). Nach dem Vertrag ist after nur etwas, worauf er wartet; die Häufigkeit misst erst Stufe 5.",
+  "P1-persoenliche-zahlung (CLAUDE-ARCH-R12): Eine freie Zahlkarte verfällt beim Ortswechsel im selben Zug; A0 gleich, nach §14 der Korrekturrunde zurückgestellt.",
+  "Modern ak-235#71 (wie b17-rogue#228, b19-warrior#332): historisches Adapterartefakt des Halts ohne Minuten; die Engine ist korrigiert (K1-04), das Replay behält die halbe Pauschale, weil keine Minuten erfunden werden.",
+  "Erzählerzeile eines Weges mit Rahmen anderswo (go within ein Gebiet, in dem er nicht steht): Sie nennt weiter „here in <Siedlung>“ (seit Paket 3, V). Die Buchung folgt seit der Nachkorrektur in K1-10 dem Rahmen (go.frame)."
  ]
 }

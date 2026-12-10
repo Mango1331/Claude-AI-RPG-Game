@@ -34,12 +34,14 @@ test('reference: the corpus holds every recorded engine call; the reference name
     const runs = loadCorpus();
     assert.deepEqual(runs.map((r) => r.source.label).sort(), Object.keys(reference.runs).sort());
     assert.equal(reference.format, 'avereth-replay-baseline-1');
-    // Arch-P5 (§6.3): the rebase after the reconciliation of all 1.348 differences against .287 (accepted.json at 720e7466)
-    assert.equal(reference.sha, '720e746632398adb413a260d5e2518ccc2aea8c3');
+    // Arch-P5 (§6.3): the rebase after the reconciliation of all 1.348 differences against .287 (accepted.json at 720e7466).
+    // Korrekturrunde 1 (K1-10): the rebase at the product commit b7e4dc9a (K1 with its follow-up fix of K1-10) after the
+    // review of its 7 differences against 720e7466 (K1-02/K1-04, each with its exact output; the list is arch5/k1_accepted.json)
+    assert.equal(reference.sha, 'b7e4dc9aa6bda76d23182ee8861adeb8329d24c9');
     assert.equal(reference.engine, '4.3.0-c.6.6.287');
     assert.equal(reference.gold, true, 'outputs of the gold engine');
     assert.deepEqual(reference.ignored, IGNORED);
-    assert.deepEqual(reference.previous, { sha: 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb', engine: '4.3.0-c.6.6.287', differing: 1348, accepted: 1348, by_rule: 0 });
+    assert.deepEqual(reference.previous, { sha: '720e746632398adb413a260d5e2518ccc2aea8c3', engine: '4.3.0-c.6.6.287', differing: 7, accepted: 7, by_rule: 0 });
     assert.equal(Object.values(reference.runs).reduce((n, r) => n + Object.keys(r.cases).length, 0), 2235);
     // the accepted list belongs to this reference and starts empty after each rebase
     assert.equal(ACCEPTED.reference_sha, reference.sha);
@@ -173,11 +175,14 @@ test('rules: a reasoned rule accepts only protocol and diagnostic differences, n
 test('modern: the reference names its product commit, the incomplete physical paths and the cases not reviewed one by one', () => {
     assert.equal(MODERN.format, 'avereth-modern-reference-1');
     // Arch-P5 (§6.3): the first gold reference, compared with the old-coin reference b4abc8ab by path only (12 accepted one by one,
-    // modern_accepted.json at 720e7466); the P check of every case against A0 and Paket 2 is arch5/modern_reconciliation.json
-    assert.equal(MODERN.sha, '720e746632398adb413a260d5e2518ccc2aea8c3');
+    // modern_accepted.json at 720e7466); the P check of every case against A0 and Paket 2 is arch5/modern_reconciliation.json.
+    // Korrekturrunde 1 (K1-10): rebased at b7e4dc9a, compared in full with 720e7466: 252 cases changed only prompt
+    // fingerprints (two prompt rules: the activity line and the halt sentence of K1-09), vale-242#24/#34 one by one
+    // (arch5/k1_accepted.json); no output or world changed
+    assert.equal(MODERN.sha, 'b7e4dc9aa6bda76d23182ee8861adeb8329d24c9');
     assert.equal(MODERN.engine, '4.3.0-c.6.6.287');
     assert.equal(MODERN.gold, true);
-    assert.deepEqual(MODERN.previous, { sha: 'b4abc8abb76923c8e0ed48a9bd0db388770a26eb', engine: '4.3.0-c.6.6.287', accepted_by_rule: 0, accepted_by_case: 12, compared: 'path only' });
+    assert.deepEqual(MODERN.previous, { sha: '720e746632398adb413a260d5e2518ccc2aea8c3', engine: '4.3.0-c.6.6.287', accepted_by_rule: 252, accepted_by_case: 0 });
     assert.equal(Object.keys(MODERN.cases).length, 298);
     // .287 GPT-287-01: five sage-248 turns in the hall on a new day ask the day's board, the corpus (.248) has no answer for it;
     // Arch-P4 (§13.7.4): aa-234#43 and quill-244#86 need no recorded repair call any more – their paths are whole

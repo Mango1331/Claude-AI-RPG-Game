@@ -417,6 +417,34 @@ export function orderPaidNow(message, quote) {
  * someone else or another amount. A payment verb alone without money ("I pay for the room") is `act: will` with
  * state missing: a known obligation may give its price, never an invented one.
  */
+/**
+ * Naturtest KR2-02 (§13.2.2 b; P1-A-31001 #16: "Twenty gold the once — done. I'll register, sign your rolls"): his own
+ * agreement to an amount, in his words: the money words with a word of agreement in their clause ("Twenty gold the once
+ * — done.", "Twenty gold, deal!", "Done — twenty gold."), or the money words echoed as a question and agreed in the next
+ * sentence alone ("Twenty gold? Done."). Never a question, a refusal ("no deal", "not done"), a condition ("if it's twenty
+ * gold, deal") or someone else's words. It reads agreement only; what it agrees to is the caller's check.
+ */
+const AGREE = String.raw`(?:done|deal|agreed|settled|fair\s+enough|(?:it'?s|that'?s)\s+a\s+deal|you'?ve\s+(?:got\s+)?a\s+deal|i\s+agree)`;
+export function agreesToAmount(message, moneyQuote) {
+    const raw = String(message ?? '').replace(/[‘’]/g, "'");
+    const at = typeof moneyQuote === 'string' && moneyQuote.trim() ? findQuote(raw, moneyQuote.replace(/[‘’]/g, "'")) : { state: 'missing' };
+    if (at.state !== 'found') return false;
+    const sentence = sentenceOf(raw, at.start, at.end);
+    const before = raw.slice(sentence.start, at.start), after = raw.slice(at.end, sentence.end);
+    if (/\b(?:if|unless|should|whether|would|might)\b/i.test(before)) return false;
+    const closes = (i) => raw[i] !== '?';
+    const tail = String.raw`\s*[!"”*)]*\s*$`;
+    if (closes(sentence.end) && new RegExp(String.raw`^[^,;:—–?!]{0,30}[,:—–]\s*(?:then\s+|and\s+)?${AGREE}${tail}`, 'i').test(after)) return true;
+    if (closes(sentence.end) && new RegExp(String.raw`(?:^|["“*(\s])${AGREE}\s*[,:—–]+\s*(?:(?:it'?s|that'?s)\s+)?$`, 'i').test(before)
+        && /^[^,;:—–]{0,30}$/.test(after)) return true;
+    // "Twenty gold? Done." – the echo alone, then his agreement as a sentence of its own
+    if (raw[sentence.end] === '?' && /^\s*["“*]?\s*$/.test(before) && /^[^,;:—–]{0,30}$/.test(after)) {
+        const next = raw.slice(sentence.end + 1);
+        return new RegExp(String.raw`^\s*(?:then\s+)?${AGREE}\s*[.!]`, 'i').test(next);
+    }
+    return false;
+}
+
 export function payArgument(message, c, { present = [] } = {}) {
     const raw = String(message ?? '');
     const quoteAt = typeof c?.quote === 'string' ? findQuote(raw, c.quote) : { state: 'missing' };

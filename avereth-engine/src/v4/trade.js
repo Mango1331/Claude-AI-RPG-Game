@@ -388,12 +388,14 @@ function lotLeft(offer, line) {
  * boundary (bookPurchase) for the text path and his consent in advance: what is left of the lot, and of the thing shown.
  */
 const SERVED = ['meal'];
+// Arch-P5 fix (GPT-P34-02; A0-24049 #24: two bowls of the stew she prices "fish is three"): a meal is priced per
+// serving (deltas.json offer qty: "1 for a price per piece"); its qty is no confirmed supply. Naturtest KR2-01: the one
+// reading of that rule, also for the integrity check (src/validate.js offers), which counted a served round as a lot
+// "bought and still open"
+export const servedLine = (line) => line?.kind === 'service' && SERVED.includes(line.service) && !line.object;
 export function purchaseQuantityLimit(s, offer, line) {
     const lot = line.qty ?? 1;
-    // Arch-P5 fix (GPT-P34-02; A0-24049 #24: two bowls of the stew she prices "fish is three"): a meal is priced per
-    // serving (deltas.json offer qty: "1 for a price per piece"); its qty is no confirmed supply
-    const served = line.kind === 'service' && SERVED.includes(line.service) && !line.object;
-    let limit = offer.stock === 'manuals' || served ? Number.MAX_SAFE_INTEGER : (lotLeft(offer, line) ?? lot);
+    let limit = offer.stock === 'manuals' || servedLine(line) ? Number.MAX_SAFE_INTEGER : (lotLeft(offer, line) ?? lot);
     if (line.object) {
         const obj = s.objects[line.object];
         limit = physical(s, obj, offer) ? Math.min(limit, obj.qty ?? 1) : 0;

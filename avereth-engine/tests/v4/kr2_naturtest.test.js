@@ -1,0 +1,141 @@
+// Naturtest (Architektur-Naturtest 2026-12-10), Korrekturrunde 2: Befunde der natürlichen OpenRouter-Abnahme am
+// Experimentstand 0b51b0e1, je am betroffenen Pfad mit Gegenfällen. Originale: testrun_10b/openrouter-20261210-
+// architektur-naturtest (Phase 1). Synthetische Zustände sind als solche benannt.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat, rec } from '../../src/host.js';
+import { playerTurnV4 } from './adapted/turn.js';
+import { recording } from '../../tools/gold/convert.mjs';
+import { validateState } from '../../src/validate.js';
+import { servedLine, purchaseQuantityLimit } from '../../src/v4/trade.js';
+
+const content = await loadProductContent();
+const CORPUS = new URL('../corpus/target/', import.meta.url);
+const CASES = JSON.parse(fs.readFileSync(new URL('cases.json', CORPUS), 'utf8')).cases;
+function original(id) {
+    const k = CASES.find((c) => c.id === id);
+    const doc = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`originals/${k.run}.json.gz`, CORPUS))));
+    const chat = recording(doc.chat).filter((m) => !m.chat_metadata);
+    const users = chat.map((m, i) => [m, i]).filter(([m]) => m.is_user).map(([, i]) => i);
+    const u = users[k.input - 1];
+    return { chat, state: foldChat(chat.slice(0, u)).state, u };
+}
+const offerProblems = (s) => validateState(s, content).filter((p) => /offer|position/.test(p));
+
+// ------------------------------------------------------------------------------------------------ KR2-01
+// P1-A-31001 #9: a round of drinks (offer.t16.1, service meal, qty 1) bought once stays open by design (GPT-P34-02: a
+// meal is priced per serving), but the integrity check counted it "1 of a lot of 1 bought and still open": the status
+// line read "integrity: 1 problem(s)" and the runner's end check failed on a legitimate campaign.
+const STALL = 'npc.stall_woman';
+function withFishLine(state) {
+    const s = structuredClone(state);
+    s.offers['offer.t46.2'].lines.push({ id: 'l2', what: 'fish stew', kind: 'service', service: 'meal', qty: 1, price_gold: 3, said: 'fish is three', terms: 'firm', condition: null });
+    return s;
+}
+
+test('KR2-01 a served meal bought (twice) stays open and whole: no integrity problem; the purchase limit reads the same rule', () => {
+    const { state, u } = original('P1-bestellung-uebergabe');
+    const s = withFishLine(state);
+    assert.deepEqual(offerProblems(s), []);
+    const buy = { seq: 1, type: 'buy', what: 'two fish stews', from: STALL, qty: 2, max_gold: null, any_price: false, price_evidence: null, quote: 'I buy two fish stews' };
+    const t = playerTurnV4(structuredClone(s), content, 'I buy two fish stews and pay', { c: true, commands: [buy], msg: u });
+    const o = t.state.offers['offer.t46.2'], l = o.lines.find((x) => x.what === 'fish stew');
+    assert.equal(o.status, 'open'); assert.equal(l.sold, 2, 'two servings recorded on the one line');
+    assert.ok(servedLine(l)); assert.equal(purchaseQuantityLimit(t.state, o, l), Number.MAX_SAFE_INTEGER);
+    assert.deepEqual(offerProblems(t.state), [], 'until KR2-01: "2 of a lot of 1 bought and still open"');
+});
+
+test('KR2-01 counter-cases: a lot of goods, a meal tied to a thing shown and a broken count stay integrity problems', () => {
+    const { state } = original('P1-bestellung-uebergabe');
+    const s = withFishLine(state);
+    const lineOf = (x) => x.offers['offer.t46.2'].lines.find((l) => l.what === 'fish stew');
+    // the same line as goods: a lot bought up and still open
+    let x = structuredClone(s); Object.assign(lineOf(x), { kind: 'goods', service: null, sold: 1 });
+    assert.ok(offerProblems(x).some((p) => /1 of a lot of 1 bought and still open/.test(p)));
+    // a meal that is a thing shown (an object): its lot is the thing
+    x = structuredClone(s); Object.assign(lineOf(x), { object: 'obj.some_pie', sold: 1 });
+    assert.ok(offerProblems(x).some((p) => /bought and still open/.test(p)));
+    // a served meal with a count that is no whole number of servings
+    for (const sold of [-1, 1.5, '2']) {
+        x = structuredClone(s); lineOf(x).sold = sold;
+        assert.ok(offerProblems(x).some((p) => /bought and still open/.test(p)), String(sold));
+    }
+    // a room for the night (service lodging) is no served meal
+    assert.equal(servedLine({ kind: 'service', service: 'lodging', qty: 1 }), false);
+});
+
+// ------------------------------------------------------------------------------------------------ KR2-02
+// P1-A-31001 #15/#16 (Glassmere Guild hall, 48 gold): the clerk names the fee ("Twenty gold the once"); the player answers
+// "Twenty gold the once — done. I'll register, sign your rolls, and take the astrolabe contract after." The plan was
+// guild.register, pay 20 gold (money "Twenty gold the once") and the contract (needs 2). The engine read no will to pay
+// ("NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed"), the narrator told the
+// registration anyway, and the next reply explained the missing membership away ("the stone read flat"). §13.2.2 (b): an
+// institutional service needs the service chosen, the price known and its staff present; an explicitly chosen fee is
+// not blocked. Host path (prepareGenerationAsync) with scripted planner and SYNTHETIC extractor answers.
+import { newCampaign, act, answer, only, who, gold, all, HALL, PERSON, listed } from './chain_lib.js';
+import { say, GO, inject } from './patch8_lib.js';
+import { agreesToAmount } from '../../src/v4/finance_evidence.js';
+
+async function atDesk() {
+    const g = await newCampaign();
+    await only(g, ['plan', 'board'], () => say(g, 'I walk to the Alderwatch Guild hall.', GO(HALL, 'I walk to the Alderwatch Guild hall')));
+    await answer(g, 'Alaric enters the Guild hall. Maren, the clerk, looks up. "Registration is twenty gold the once."', PERSON({ ref: 'Maren', name: 'Maren', role: 'guild clerk', desc: ['guild clerk'] }));
+    const clerk = who(g, 'Maren');
+    assert.ok(clerk);
+    return { g, clerk };
+}
+const REGISTER = (quote) => ({ type: 'guild.register', quote });
+const FEE = (clerk, money, quote, more = {}) => ({ type: 'pay', to: clerk, amount_gold: 20, for: 'Guild registration', money: { quote: money }, recipient_quote: null, quote, ...more });
+const member = (g) => all(g, 'guild.registered').length;
+
+test('KR2-02 the original words: his agreement to the named fee registers him, pays 20 gold once and lets the contract that waits on it follow', async () => {
+    const { g, clerk } = await atDesk();
+    const coin = gold(g);
+    const text = '"Twenty gold the once — done. I\'ll register, sign your rolls, and take the boar contract after."';
+    const hunt = listed(g)[0];
+    assert.ok(hunt, 'a contract on the board');
+    await act(g, text, REGISTER("I'll register, sign your rolls"), FEE(clerk, 'Twenty gold the once', 'Twenty gold the once — done', { recipient_quote: 'the clerk' }),
+        { type: 'quest.accept', quest: hunt.id, needs: 2, quote: 'take the boar contract after' });
+    assert.equal(member(g), 1, 'until KR2-02: "NOT REGISTERED — … no free payment was proposed"');
+    assert.equal(gold(g), coin - 20);
+    assert.equal(g.state().quests[hunt.id].status, 'active');
+    // the reply tells it; a second agreement pays nothing again
+    await answer(g, 'Maren counts the coin, Alaric signs the rolls and takes the boar slip.');
+    await act(g, 'Twenty gold — done.', FEE(clerk, 'Twenty gold', 'Twenty gold — done'));
+    assert.equal(member(g), 1); assert.equal(gold(g), coin - 20, 'no second fee');
+});
+
+test('KR2-02 counter-cases: registration alone, a question, a refusal, another amount, a condition, too little coin and an absent named recipient pay nothing', async () => {
+    const cases = [
+        ['I\'d like to register.', [REGISTER('I\'d like to register')]],
+        ['Twenty gold? That\'s steep. I\'ll think about it.', [FEE(null, 'Twenty gold', 'Twenty gold? That\'s steep')]],
+        ['Twenty gold — no deal. Not today.', [REGISTER('Twenty gold — no deal'), FEE(null, 'Twenty gold', 'Twenty gold — no deal')]],
+        ['Fifteen gold — done. Register me.', [REGISTER('Register me'), FEE(null, 'Fifteen gold', 'Fifteen gold — done')]],
+        ['If it\'s twenty gold, deal. First tell me what the rolls bind me to.', [FEE(null, 'twenty gold', 'If it\'s twenty gold, deal')]],
+        ['Twenty gold — done, but only to the guildmaster himself. Register me.', [REGISTER('Register me'), FEE(null, 'Twenty gold', 'Twenty gold — done, but only to the guildmaster himself', { recipient_quote: 'the guildmaster himself' })]],
+    ];
+    for (const [text, plan] of cases) {
+        const { g, clerk } = await atDesk();
+        const coin = gold(g);
+        await say(g, text, ...plan.map((c) => (c.type === 'pay' ? { ...c, to: clerk } : c))); // a planner repair may be asked
+        assert.equal(member(g), 0, text);
+        assert.equal(gold(g), coin, text);
+    }
+    // too little coin: agreed, not paid
+    const { g, clerk } = await atDesk();
+    inject(g, [{ t: 'coin.changed', d: { id: 'pc', value: 5, delta: 5 - gold(g), why: 'test precondition' } }]);
+    assert.equal(gold(g), 5);
+    await say(g, 'Twenty gold — done. Register me.', REGISTER('Register me'), FEE(clerk, 'Twenty gold', 'Twenty gold — done'));
+    assert.equal(member(g), 0); assert.equal(gold(g), 5);
+});
+
+test('KR2-02 the reading of agreement: echo and agreement, never a question, refusal or condition; free payments are not read by it', () => {
+    for (const [t, q] of [['"Twenty gold the once — done. I\'ll register."', 'Twenty gold the once'], ['Twenty gold, deal!', 'Twenty gold'], ['Done — twenty gold.', 'twenty gold'], ['"Twenty gold? Done." I nod.', 'Twenty gold']])
+        assert.equal(agreesToAmount(t, q), true, t);
+    for (const [t, q] of [['Twenty gold? That\'s steep.', 'Twenty gold'], ['Twenty gold — no deal.', 'Twenty gold'], ['Twenty gold — done?', 'Twenty gold'], ['If it\'s twenty gold, deal.', 'twenty gold'],
+        ['Twenty gold? Done? I don\'t think so.', 'Twenty gold'], ['I register. Twenty gold.', 'Twenty gold'], ['Twenty gold, they say — done, I suppose.', 'Twenty gold'], ['Twenty gold — done.', 'Thirty gold']])
+        assert.equal(agreesToAmount(t, q), false, t);
+});

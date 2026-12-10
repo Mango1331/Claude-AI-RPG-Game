@@ -16,6 +16,7 @@ import { promotionPp } from './skills.js';
 import { passiveSlots } from './passives.js';
 import { BANDS, hash32 } from './util.js';
 import { placeLabel } from './v4/place_book.js';
+import { servedLine } from './v4/trade.js';
 
 const AWARENESS = new Set(['unaware', 'suspicious', 'aware']);
 // V3: offered|active|completed|failed; Runtime V4 adds the listing states of a Guild board and giving up
@@ -364,7 +365,8 @@ export const STATE_REGIONS = {
             if (o.status !== 'open') continue;
             if (!(o.lines || []).length) p.push(`open offer ${o.id} has no open position`);
             if (o.bid || o.stock === 'manuals') continue;
-            for (const l of o.lines || []) if (l.sold != null && !(isInt(l.sold) && l.sold >= 0 && l.sold < (l.qty ?? 1)))
+            // Naturtest KR2-01: a served meal is no lot (src/v4/trade.js servedLine); its count of servings is whole and open
+            for (const l of o.lines || []) if (l.sold != null && !(isInt(l.sold) && l.sold >= 0 && (servedLine(l) || l.sold < (l.qty ?? 1))))
                 p.push(`offer ${o.id} line ${l.id}: ${l.sold} of a lot of ${l.qty ?? 1} bought and still open`);
         }
     },

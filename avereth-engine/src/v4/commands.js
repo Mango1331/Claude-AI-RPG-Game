@@ -32,7 +32,7 @@ import { privateQuestsOf, questVisible } from '../content.js';
 // reply (conditionals) go into the turn's outcome; the world applier (src/v4/world.js) reads them from there.
 import { transferCargo, bookDelivery, cargoProvenance } from './delivery.js';
 import { formatGold, goldEvidence, numbersIn } from '../economy.js';
-import { payArgument, playerPrice, namedRecipient, orderPaidNow } from './finance_evidence.js';
+import { payArgument, playerPrice, namedRecipient, orderPaidNow, agreesToAmount } from './finance_evidence.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { resolveCheck } from '../checks.js';
 import { entityLabel, setFactEvents, truth } from '../knowledge.js';
@@ -2000,18 +2000,25 @@ const HANDLERS = {
         // a known obligation (the Guild fee, an offer, a purchase) gives the amount, never the will to pay: that is his
         // own act of paying, proven or at least a plain "I pay …" of his
         const will = ev.act === 'outgoing' || ev.act === 'will';
+        // Naturtest KR2-02 (§13.2.2 b; P1-A-31001 #16 "Twenty gold the once — done. I'll register, sign your rolls": refused
+        // as "no free payment was proposed", told as registered, then explained away): the Guild's fee is an institutional
+        // service; his own agreement to exactly that fee in his words chooses its payment as "I pay" does. The amount his
+        // words name must be the fee; registration alone, a question or a refusal still pays nothing
+        const feeAgreed = !will && registrationFee && theFee && ev.state === 'verified' && ev.gold === fee
+            && agreesToAmount(env(ctx).text || c.quote || '', c.money?.quote);
+        const willing = will || feeAgreed;
         if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee) {
             if (membership(s)) return { status: 'refused', reason: 'already a member', line: 'NOT PAID — already registered; no second registration fee.' };
             if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'NOT PAID — registration requires arrival inside a Guild hall; the registration fee stays with Alaric.' };
         }
         if (desk && !deskTaker(s, c, env(ctx).text || c.quote)) return { status: 'clarify', reason: 'fee to someone else', line: `NOT PAID — the Guild's registration fee is paid at its desk; his words hand it to "${String(c.recipient_quote).slice(0, 60)}", who does not take it for the Guild. Nothing changed hands and he is not registered.` };
-        if (will && reg?.status === 'open' && hallOf(s, s.scene.at) && theFee && !independentPayment(c) && (!c.for || registrationFee)) {
+        if (willing && reg?.status === 'open' && hallOf(s, s.scene.at) && theFee && !independentPayment(c) && (!c.for || registrationFee)) {
             return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
         }
         // "Here are the 2 silver, register me": the fee of a registration this message asks for (or names) is the Guild's
         // canon fee, paid at the desk; never an ordinary payment to the clerk
         const asks = asksRegistration || /\b(?:regist\w*|membership|guild)\b/i.test(c.for || '');
-        if (will && asks && registrationFee && theFee && hallOf(s, s.scene.at) && !membership(s)) {
+        if (willing && asks && registrationFee && theFee && hallOf(s, s.scene.at) && !membership(s)) {
             openRegistration(s, content, emit);
             return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
         }

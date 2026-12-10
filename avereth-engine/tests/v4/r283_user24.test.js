@@ -227,8 +227,11 @@ test('R3 counter-checks: an explicit stay and a limit hold; a fixed shop is the 
     // .286: until .285 he stayed in the bath (the old approach's end); now his way out ends where the story has him (diagnosis)
     // Arch-P3/4 (§13.4.3 "innerhalb eines Ortes: nichts gebucht", §13.8 .286 diagnosis removed): SHOP and cOpen → the way out is a
     // MOVES within the bath, no way of his and no search: the shop line moves nobody (as the well in r282 B03/C05), he stays in the
-    // bath, nothing refused
-    assert.deepEqual([only.at, only.rejected, only.corrections], [BATH, [], []]);
+    // bath, nothing refused. Mechanik-Naturtest LOC-01 (M3-M-32051 #6): the physiker's shop is a place outside the bath he
+    // stands in, one he did not choose (his words name no shop): the snap is now said – the narrator's correction of the
+    // next turn (the overreach notice); where he is and what is refused stay as they were
+    assert.deepEqual([only.at, only.rejected], [BATH, []]);
+    assert.deepEqual(only.corrections, ["Your last reply had Alaric decide something he had not decided (the reply took Alaric to physiker's shop on Tanner's Row without a step of his); it did not happen. Alaric decides only what PLAYER ACTIONS list."]);
 });
 
 // ------------------------------------------------------------------------------------------------ H1

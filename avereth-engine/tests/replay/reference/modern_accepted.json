@@ -266,6 +266,36 @@
    "known_error": true,
    "cause": "P1-HAN-01",
    "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
+  },
+  "hearth-243#64": {
+   "entry": "de423d327fba1a4829e1d2b5dbb0bc946c1faa97374c7aad2439737ae698ddc4",
+   "fields": {
+    "output": "0740a5857c198c634234d019e4b6285cbfe4b3ae8be312ad1933554484371122",
+    "world": "fa7490ca11742c93f7361174a82a5b62d7403bbc7790e55b83adaab2e7882ed6",
+    "prompts": [
+     [
+      "extract",
+      "13fb0ab9d3198a5ceb923336c48a45ca6c4d19d096f1ffe8f24922d180ba5293"
+     ]
+    ]
+   },
+   "cause": "LOC-01",
+   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Ossen sitzt in der Alehouse am Markt; Alaric bezahlt ihn (\"I pay Ossen the remaining twenty-five copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich."
+  },
+  "rowan-244#62": {
+   "entry": "41933f77f52486329b71e7816249e4474b469aeb2d26bb7dd208c92d0c856bef",
+   "fields": {
+    "output": "960dd80c35f6ab5613acef22c55833ac1bb91b2b4c7f77ab9fe828112a2f38b6",
+    "world": "f0e1075aae2c5876ff7c190c81598943d76a0e35a2e34fcf4d05f80aa3bbd2d8",
+    "prompts": [
+     [
+      "extract",
+      "e0f3bfbe9d0e5d206d56071806e93332ad4e66345719a43b1be2c1582856d705"
+     ]
+    ]
+   },
+   "cause": "LOC-01",
+   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Alaric gibt Ossen zwanzig Kupfer (\"I give Ossen twenty copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich."
   }
  }
 }

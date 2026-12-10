@@ -3775,7 +3775,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         travel.push({ seq: d.seq ?? 0, ok: false, away });
         if (halted) return;
         snap(d, 'place', `no way or search of his this turn goes to ${placeName(s, id)}: he stays at ${placeName(s, s.scene.at)}`);
-        if (away && !(answer.deltas || []).some((x) => x?.type === 'overreach' && x.kind === 'travel'))
+        // Mechanik-Naturtest LOC-01 (M3-M-32051 #6: the reply walked him from the Guild hall out to the verge, a place of the
+        // same town; the snap was silent, and story and state stayed apart for four inputs): a place outside the one he stands
+        // at, in this settlement or area too, is a place he was taken to; one inside it (a room of the hall) is no change
+        const elsewhere = !lineage(s, id).includes(s.scene.at);
+        if ((away || elsewhere) && !(answer.deltas || []).some((x) => x?.type === 'overreach' && x.kind === 'travel'))
             overreach('travel', `the reply took Alaric to ${placeName(s, id)} without a step of his`);
     }
     /** .190 (B5): why a place told of is no place: a part of a Living Dungeon, or null. */

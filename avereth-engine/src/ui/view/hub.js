@@ -44,12 +44,17 @@ export function statusHtml(m) {
  */
 export function paymentsHtml(list, { confirm = null } = {}) {
     if (!list.length) return '';
-    return `<div class="av-payments" role="group" aria-label="Offene Zahlungen">${list.map((p) => `<div class="av-payment">`
-        + `<span>Zahlung offen: <b>${esc(p.amountText)}</b> an ${esc(p.payee)}${p.what ? ` für ${esc(p.what)}` : ''}</span> `
+    // Mechanikrunde N9 B (ENT-425): a purchase, sale or receipt card in the same row, with its own words; the second
+    // click sends exactly #pay <id> as before (the card lapses with his next action or a change of place)
+    const words = (p) => p.route === 'sale' ? { open: `Verkauf offen: ${esc(p.what || 'Ware')} an ${esc(p.payee)} für <b>${esc(p.amountText)}</b>`, ask: 'Wirklich verkaufen?', yes: 'Ja, verkaufen', go: 'Verkaufen…' }
+        : p.route === 'receipt' ? { open: `Übergabe offen: <b>${esc(p.amountText)}</b> von ${esc(p.payee)}${p.what ? ` (${esc(p.what)})` : ''}`, ask: 'Annehmen und buchen?', yes: 'Ja, annehmen', go: 'Annehmen…' }
+            : { open: `${p.route === 'offer' ? 'Kauf' : 'Zahlung'} offen: <b>${esc(p.amountText)}</b> an ${esc(p.payee)}${p.what ? ` für ${esc(p.what)}` : ''}`, ask: 'Wirklich zahlen?', yes: 'Ja, zahlen', go: 'Bezahlen…' };
+    return `<div class="av-payments" role="group" aria-label="Offene Zahlungen">${list.map((p) => { const w = words(p); return `<div class="av-payment">`
+        + `<span>${w.open}</span> `
         + (confirm === p.id
-            ? `<span class="av-confirm"><span>${esc(p.enough ? `Wirklich zahlen? Geldbeutel danach ${p.afterText}.` : 'Nicht genug Münzen.')}</span> ${p.enough ? button('Ja, zahlen', { kind: 'danger', data: { 'av-pay-yes': p.id } }) : ''} ${button('Abbrechen', { kind: 'small', data: { 'av-pay-no': p.id } })}</span>`
-            : button('Bezahlen…', { kind: 'small', data: { 'av-pay': p.id }, disabled: p.enough ? false : 'Nicht genug Münzen' }))
-        + '</div>').join('')}</div>`;
+            ? `<span class="av-confirm"><span>${esc(p.enough ? `${w.ask} Geldbeutel danach ${p.afterText}.` : 'Nicht genug Münzen.')}</span> ${p.enough ? button(w.yes, { kind: 'danger', data: { 'av-pay-yes': p.id } }) : ''} ${button('Abbrechen', { kind: 'small', data: { 'av-pay-no': p.id } })}</span>`
+            : button(w.go, { kind: 'small', data: { 'av-pay': p.id }, disabled: p.enough ? false : 'Nicht genug Münzen' }))
+        + '</div>'; }).join('')}</div>`;
 }
 
 /**

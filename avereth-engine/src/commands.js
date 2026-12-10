@@ -37,7 +37,7 @@ const HELP = [
     ['#equip <item>', 'equip an item from the bag'], ['#unequip <slot or item>', 'take off worn gear (into the bag)'],
     ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
     ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
-    ['#assign <STAT> <n>', 'spend free Stat Points outside a fight (state-changing)'], ['#abandon <learning id>', 'give up a learning goal for good; its place is free (state-changing)'], ['#pay <card id>', 'pay exactly that payment card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
+    ['#assign <STAT> <n>', 'spend free Stat Points outside a fight (state-changing)'], ['#abandon <learning id>', 'give up a learning goal for good; its place is free (state-changing)'], ['#pay <card id>', 'confirm exactly that payment, purchase, sale or receipt card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
     ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn; integrity of the campaign record'], ['#help', 'this list'],
 ];
 
@@ -536,7 +536,8 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
                 break;
             }
             case 'pay': {
-                // Build .144 (S1): the only payer of a free payment card; the whole message must be "#pay <id>"
+                // Build .144 (S1): the only payer of a free payment card; the whole message must be "#pay <id>" (Mechanikrunde
+                // N9 B: also the confirmation of a purchase, sale or receipt card)
                 // (src/v4/native_pay.js), never a # fragment inside other words or beside other commands
                 const r = nativePay(s, content, text);
                 if (r.paid) {

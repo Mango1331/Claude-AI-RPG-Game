@@ -12,7 +12,7 @@ import { resolvePersonRef } from './identity.js';
 const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
 import { following, partyDecision, hasPartyTerms } from '../party.js';
 import { applyEvent } from '../state.js';
-import { tradeDraft } from '../trade_input.js';
+import { tradeDraft, selectableLine } from '../trade_input.js';
 import { campInspection, campLine, ordinarySupply, looksDownOnCamp } from './camp.js';
 import { floorRefusal, namedLevel } from './dungeon.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
+import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
 import { sceneStep, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -237,6 +237,44 @@ function paymentProposal(s, content, c, ctx, emit, ev = null) {
     };
 }
 const present = (s, id) => typeof id === 'string' && s.scene.present.includes(id) && s.entities[id]?.status !== 'dead';
+/**
+ * Mechanikrunde N9 B (ENT-425, Fachplan §12.6): the finance reader is frozen. Where his words carry the amount of a
+ * payment for goods or services of the seller here ("I count out twelve gold and pay the barman") but the reader finds
+ * no hand-over in them, his consent is the open question: a confirmation card, never a booking and no new phrase rule.
+ * The card binds exactly the open, firm lines of this seller's offers here whose prices make that amount – the lines
+ * his purpose names, else all of them – with seller, amount, place and turn; "#pay <id>" (or its HUD button) buys them
+ * through bookPurchase, which checks offer, prices, coin and claims again (native_pay.js). No exact match: no card.
+ */
+function purchaseCard(s, content, c, ctx, emit, ev) {
+    if (ev.state !== 'verified' || ev.gold !== c.amount_gold || !['unclear', 'will', 'outgoing'].includes(ev.act) || !c.for
+        || !Number.isInteger(c.amount_gold) || c.amount_gold <= 0 || !present(s, c.to)) return null;
+    const rows = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.bid && !o.gate && o.seller === c.to && o.at === s.scene.at && !offerAvailability(s, o))
+        .flatMap((o) => o.lines.filter((l) => selectableLine(o, l) && Number.isInteger(l.price_gold)).map((l) => {
+            const units = Number(l.qty) || 1;
+            const gold = purchaseQuantityLimit(s, o, l) >= units ? pricePositions(o, [{ id: l.id, units }]).gold : null;
+            return Number.isInteger(gold) ? { offer: o.id, line: l.id, units, gold, what: l.what } : null;
+        }).filter(Boolean));
+    const named = rows.filter((r) => paymentFor(c, [{ what: r.what }]));
+    const sum = (list) => list.reduce((n, r) => n + r.gold, 0);
+    const picks = [named, rows].find((list) => list.length && sum(list) === c.amount_gold);
+    if (!picks) return null;
+    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === c.to);
+    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
+    const id = `dec.pay.t${s.turn}.${c.seq}`;
+    const coin = s.entities.pc.sheet.gold;
+    // the lines apart by "; " (a line's own words can hold commas); the card's line names each line's price
+    const what = picks.map((p) => unitsText(p.what, p.units)).join('; ');
+    const priced = picks.map((p) => `${unitsText(p.what, p.units)} (${formatGold(p.gold)})`).join('; ');
+    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: c.to, at: s.scene.at, amount_gold: c.amount_gold, what,
+        picks: picks.map(({ offer, line, units, gold }) => ({ offer, line, units, gold })), turn: s.turn, source } } });
+    const after = coin - c.amount_gold;
+    return {
+        status: 'pending', reason: 'payment_unconfirmed',
+        line: `NOT PAID — ${c.for}: his words name ${formatGold(c.amount_gold)} for it, but the engine reads no hand-over of the coin in them. Confirmation card ${id}: buy ${priced} from ${who(s, c.to)} for ${formatGold(c.amount_gold)}, the open offer's own prices. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
+        extra: [`OPEN DECISION — Alaric has NOT paid ${who(s, c.to)}; he may offer or reach for the coin, but no coin changes hands in this reply. Narrate no handover of coin.`],
+    };
+}
 // OR282-C03: a share of a recent payout the engine already paid to this payee (party_rewards.js settledShares): the card says
 // so; a payment to them stays possible, as an additional one of his own
 const settledNote = (s, content, to) => settledShares(s, { who: to }).map((x) => ` ${who(s, x.who)}'s share of "${x.title}" (${formatGold(x.paid)}) was already paid by the engine at its turn-in; this card would be an additional payment.`).join('');
@@ -2083,6 +2121,10 @@ const HANDLERS = {
             // .185 (Z1.3; natural batch 13.11.2026, Rogue T42/T43: "I count seven copper into her palm" read "confirm the
             // purchase with the seller" after an explicit payment): say what his words lack; the rule itself is unchanged
             if (!will) {
+                // Mechanikrunde N9 B: his words carry the amount but no hand-over the reader knows: a confirmation card where
+                // it binds exactly the seller's offer lines here (purchaseCard); otherwise the reason as before
+                const card = purchaseCard(s, content, c, ctx, emit, ev);
+                if (card) return card;
                 const lack = ev.state !== 'verified' ? 'his own words do not carry this amount of money'
                     : ev.act === 'other' ? 'his words give this money to someone else or name another amount'
                         : 'his words name the money but the engine finds no hand-over of it to the seller now ("I pay her", "I give him", "I count it out onto the counter")';

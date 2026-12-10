@@ -11,6 +11,7 @@ import { sceneHandle, sideOf } from '../../v4/scene_handles.js';
 import { statusOf, truth } from '../../knowledge.js';
 import { groundAccess, featuresAt } from '../../v4/features.js';
 import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
+import { openCard } from '../../v4/native_pay.js';
 import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
 import { validateActionSelection, stoneAloneText } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
@@ -62,15 +63,20 @@ export function questsModel(s, content) {
     return out;
 }
 /**
- * E8 (action catalog §3.4): the payment cards open now (the card's own rules, as display.js lists them: free route, needs
+ * E8 (action catalog §3.4): the payment cards open now (the card's own rules, as display.js lists them: needs
  * confirmation, this turn, this place): amount, payee, purpose and the wallet after it. Paying is exactly #pay <id>.
  */
 export function paymentsModel(s, content) {
     const coin = s.entities?.pc?.sheet?.gold ?? 0;
-    return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
-        && Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.turn === s.turn && d.at === s.scene?.at)
-        .map((d) => ({ id: d.id, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
-            what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: coin >= d.amount_gold, afterText: formatGold(Math.max(0, coin - d.amount_gold)) }));
+    // Mechanikrunde N9 B (ENT-425): the purchase, sale and receipt cards in the same row (route: what the row says; a
+    // sale or receipt brings coin, so it is never short of it)
+    return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at)
+        .map((d) => {
+            const incoming = d.route === 'sale' || d.route === 'receipt';
+            return { id: d.id, route: d.route, amount: d.amount_gold, amountText: formatGold(d.amount_gold), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
+                what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: incoming || coin >= d.amount_gold,
+                afterText: formatGold(incoming ? coin + d.amount_gold : Math.max(0, coin - d.amount_gold)) };
+        });
 }
 
 /** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */

@@ -7,9 +7,25 @@
 // keeps it. The close carries the card it saw (expect: route, payee, amount, place, purpose and its source – message,
 // the hash of its words, the step), checked before the coin: an edited or deleted card message stops the fold
 // (src/v4/domain.js, src/host.js foldBlock) instead of booking the old coin again.
+//
+// Mechanikrunde N9 B (ENT-425): the same card confirms what the finance reader could not prove where his consent is the
+// open question – a purchase of exact offer lines his words pay (route "offer", commands.js purchaseCard), a sale the
+// reply told at a price his sale allows (route "sale"), coin the reply hands him whose amount its words do not carry
+// (route "receipt", world.js). #pay books it through the existing paths (trade.js bookPurchase, bookSale; the gift's
+// credit) and checks everything again at that moment: the card itself (this turn, this place, the other side here),
+// the offer lines and their prices, his coin, the thing he sells, the handover not booked already.
 import { entityLabel } from '../knowledge.js';
 import { formatGold } from '../economy.js';
 import { cardSnapshot } from './domain.js';
+import { applyEvent } from '../state.js';
+import { clone, slug } from '../util.js';
+import { bookPurchase, bookSale, pricePositions, picksText } from './trade.js';
+
+/** The kinds of card "#pay <id>" confirms (Build .144 free payments; N9 B purchase, sale and receipt). */
+export const CARD_ROUTES = Object.freeze(['free', 'offer', 'sale', 'receipt']);
+/** An open card of any of these kinds (the HUD, the System block and the catalog list exactly these). */
+export const openCard = (d) => d?.kind === 'payment' && CARD_ROUTES.includes(d.route) && d.state === 'needs_confirmation'
+    && Number.isInteger(d.amount_gold) && d.amount_gold > 0;
 
 const ALONE = /^\s*#\s*pay\s+(\S+)\s*$/i;
 const present = (s, id) => typeof id === 'string' && (s.scene?.present || []).includes(id) && s.entities[id]?.status !== 'dead';
@@ -25,31 +41,82 @@ export function payCommandId(text) {
  * @returns {{events: object[], line: string, paid: boolean}}
  */
 export function nativePay(s, content, text) {
-    const no = (why) => ({ events: [], paid: false, line: `NOT PAID — ${why} Nothing changed hands.` });
+    let head = 'NOT PAID';
+    const no = (why) => ({ events: [], paid: false, line: `${head} — ${why} Nothing changed hands.` });
     const id = payCommandId(text);
     if (!id) return no('#pay must be sent as a message of its own with exactly one payment card id: #pay <id>.');
     if (s.meta?.runtime !== 'v4') return no('there are no payment cards in this campaign.');
     const d = (s.decisions || []).find((x) => x.id === id);
     if (!d) return no(`there is no open payment card ${id} (it was paid, replaced, or lapsed with his next action or a change of place).`);
-    if (d.kind !== 'payment' || d.route !== 'free' || d.state !== 'needs_confirmation' || !Number.isInteger(d.amount_gold) || d.amount_gold <= 0)
+    if (!openCard(d))
         return no(`${id} is no payment card #pay can pay (a fee, an offer or a payment without a known amount is settled by its own way).`);
+    // N9 B: a refusal says what did not happen (a sale card sells, a receipt card books coin handed to him)
+    head = { sale: 'NOT SOLD', receipt: 'NOT BOOKED' }[d.route] || head;
     if (d.turn !== s.turn) return no(`the payment card ${id} lapsed with his next action.`);
     if (d.at !== s.scene.at) return no(`the payment card ${id} lapsed: he is no longer where it was made.`);
     if (!present(s, d.seller)) return no(`${entityLabel(s, d.seller)} is not here any more.`);
     const coin = s.entities.pc.sheet.gold;
-    if (coin < d.amount_gold) return no(`${formatGold(d.amount_gold)} needed, he has ${coin} gold.`);
     const what = d.what && d.what !== 'a payment' ? d.what : null;
     const name = entityLabel(s, d.seller);
-    const events = [
-        { t: 'decision.closed', d: { id, status: 'accepted', expect: cardSnapshot(d) } },
-        { t: 'coin.changed', d: { id: 'pc', value: coin - d.amount_gold, delta: -d.amount_gold, why: `paid ${name}${what ? ` for ${what}` : ''}` } },
-        { t: 'transaction.completed', d: { to: d.seller, gold: d.amount_gold, for: what, decision: id, native: true } },
-    ];
-    return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name}${what ? ` for ${what}` : ''} (card ${id}). Wallet ${coin} gold → ${coin - d.amount_gold} gold.` };
+    const closed = { t: 'decision.closed', d: { id, status: 'accepted', expect: cardSnapshot(d) } };
+    if (d.route === 'free') {
+        if (coin < d.amount_gold) return no(`${formatGold(d.amount_gold)} needed, he has ${coin} gold.`);
+        const events = [
+            closed,
+            { t: 'coin.changed', d: { id: 'pc', value: coin - d.amount_gold, delta: -d.amount_gold, why: `paid ${name}${what ? ` for ${what}` : ''}` } },
+            { t: 'transaction.completed', d: { to: d.seller, gold: d.amount_gold, for: what, decision: id, native: true } },
+        ];
+        return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name}${what ? ` for ${what}` : ''} (card ${id}). Wallet ${coin} gold → ${coin - d.amount_gold} gold.` };
+    }
+    // N9 B: the booking of the card's kind on a copy of the state, one step after the other (a purchase of lines of two
+    // offers books the second on the purse the first left); any refusal on the way books nothing
+    const w = clone(s);
+    const events = [];
+    const add = (e) => { applyEvent(w, e); events.push(e); };
+    const mark = (e) => (e.t === 'transaction.completed' ? { ...e, d: { ...e.d, decision: id, native: true } } : e);
+    add(closed);
+    if (d.route === 'offer') {
+        const groups = new Map();
+        for (const p of d.picks || []) groups.set(p.offer, [...(groups.get(p.offer) || []), p]);
+        let total = 0;
+        for (const [offerId, picks] of groups) {
+            const o = w.offers?.[offerId];
+            if (!o || o.status !== 'open') return no(`the offer of ${name} is no longer open.`);
+            const sel = pricePositions(o, picks.map((p) => ({ id: p.line, units: p.units })));
+            if (sel.error || sel.picks.some((x, i) => x.gold !== picks[i].gold)) return no(`the goods or prices of ${name}'s offer changed (${sel.error || 'another price'}).`);
+            const out = [];
+            const r = bookPurchase(w, (e) => out.push(e), { offer: o, picks: sel.picks, gold: sel.gold, objectId: (x) => `obj.t${s.turn}.card.${slug(x)}`, content });
+            if (r?.error) return no(r.error === 'not enough coin' ? `${formatGold(d.amount_gold)} needed, he has ${coin} gold.` : `${picksText(sel.picks)}: ${r.error}.`);
+            out.forEach((e) => add(mark(e)));
+            total += sel.gold;
+        }
+        if (total !== d.amount_gold) return no(`the offer lines of card ${id} no longer cost ${formatGold(d.amount_gold)}.`);
+        return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name} for ${what} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
+    }
+    if (d.route === 'sale') {
+        const out = [];
+        const r = bookSale(w, (e) => out.push(e), { ref: d.object, units: d.units, buyer: d.seller, gold: d.amount_gold, what, splitId: `${d.object}_c${s.turn}`, floor: d.floor ?? null });
+        if (r?.error) return no(`${what}: ${r.error}.`);
+        out.forEach((e) => add(mark(e)));
+        for (const x of (w.decisions || []).filter((x) => x.kind === 'sale' && x.object === d.object)) add({ t: 'decision.closed', d: { id: x.id, status: 'sold' } });
+        return { events, paid: true, line: `SOLD — ${what} to ${name} for ${formatGold(d.amount_gold)} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
+    }
+    // receipt: the coin the reply told him handed, once (the gift's own identity, as the free path books it)
+    if ((s.credits || []).some((c) => c.gift?.id === d.gift)) return no(`the ${formatGold(d.amount_gold)} from ${name} are booked already.`);
+    add({ t: 'coin.changed', d: { id: 'pc', value: coin + d.amount_gold, delta: d.amount_gold, why: `${name}: ${String(what || 'a gift').slice(0, 80)}` } });
+    add({ t: 'transaction.completed', d: { to: 'pc', from: d.seller, gold: d.amount_gold, at: s.scene.at, gift: { id: d.gift, said: String(d.said || '').slice(0, 300), why: String(what || 'a gift').slice(0, 120) }, decision: id, native: true } });
+    return { events, paid: true, line: `RECEIVED — ${formatGold(d.amount_gold)} from ${name}${what ? ` (${what})` : ''} (card ${id}). Wallet ${coin} gold → ${coin + d.amount_gold} gold.` };
 }
 
 /** The story's fact about a card paid between two story messages: the next reply tells it as done (host turnBlock). */
 export function paidCardFacts(s, events) {
-    return (events || []).filter((e) => e?.t === 'transaction.completed' && e.d?.native).map((e) =>
-        `PAID BEFORE THIS INPUT (#pay ${e.d.decision}): Alaric handed ${entityLabel(s, e.d.to)} ${e.d.gold} gold${e.d.for ? ` for ${e.d.for}` : ''}. It is done: narrate it as given, ask for no further confirmation and do not pay it again.`);
+    const all = events || [];
+    return all.filter((e) => e?.t === 'decision.closed' && e.d?.expect).map((e) => {
+        const c = e.d.expect, x = all.find((t) => t?.t === 'transaction.completed' && t.d?.native && t.d.decision === e.d.id);
+        const who = entityLabel(s, c.seller), what = c.what && c.what !== 'a payment' ? c.what : null;
+        if (c.route === 'sale') return `SOLD BEFORE THIS INPUT (#pay ${e.d.id}): Alaric sold ${what} to ${who} for ${c.amount_gold} gold; the coin is his. It is done: narrate it as agreed, ask for no further confirmation and do not book it again.`;
+        if (c.route === 'receipt') return `RECEIVED BEFORE THIS INPUT (#pay ${e.d.id}): Alaric took the ${c.amount_gold} gold ${who} handed him${what ? ` (${what})` : ''}. It is booked: narrate it as given and do not hand it over again.`;
+        if (c.route === 'offer') return `PAID BEFORE THIS INPUT (#pay ${e.d.id}): Alaric handed ${who} ${c.amount_gold} gold for ${what}, the offer's own lines; they are his. It is done: narrate it as given, ask for no further confirmation and do not pay it again.`;
+        return x ? `PAID BEFORE THIS INPUT (#pay ${e.d.id}): Alaric handed ${entityLabel(s, x.d.to)} ${x.d.gold} gold${x.d.for ? ` for ${x.d.for}` : ''}. It is done: narrate it as given, ask for no further confirmation and do not pay it again.` : null;
+    }).filter(Boolean);
 }

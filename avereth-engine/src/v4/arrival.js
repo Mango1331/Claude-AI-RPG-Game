@@ -3,6 +3,7 @@
 // World before the reply's deltas otherwise (open travel, world.js) – unless PULSE or the report's halt stopped it.
 // Nothing here reads the reply: who goes with him, who stays, the visit, his goals reached, the quest journey begun, the
 // decisions of the place he leaves; the World adds what only it holds (conditionals, the desk, a Dungeon's part).
+import { CARD_ROUTES } from './native_pay.js';
 import { deriveCharacter } from '../derived.js';
 import { normText } from '../util.js';
 import { truth } from '../knowledge.js';
@@ -100,7 +101,8 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
     }
     // a decision belongs to the place it was opened at: leaving it closes it; one of this turn for this destination goes along
     for (const dec of (s.decisions || []).filter((x) => x.at && x.at !== to && x.kind !== 'registration')) {
-        if (dec.kind === 'payment' && dec.route === 'free') events.push({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
+        // (Mechanikrunde N9 B: every confirmation card lapses with the place it was made at, as the free payment's did)
+        if (dec.kind === 'payment' && CARD_ROUTES.includes(dec.route)) events.push({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
         else if ((!c || !['purchase', 'sale'].includes(dec.kind)) && dec.turn === s.turn) events.push({ t: 'decision.opened', d: { decision: { ...dec, at: to } } });
         else if (c && dec.turn === s.turn && dec.destination && (dec.destination.to === to || (!dec.destination.to && normText(dec.destination.name) === normText(s.places[to]?.name || '')))) events.push({ t: 'decision.opened', d: { decision: { ...dec, at: to } } });
         else if (c && dec.destination && dec.turn === s.turn) continue;

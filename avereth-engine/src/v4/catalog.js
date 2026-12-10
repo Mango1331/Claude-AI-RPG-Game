@@ -419,6 +419,10 @@ export function openDecisionTexts(state) {
         if (d.kind === 'purchase') return `purchase: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.max_gold !== null && d.max_gold !== undefined ? ` (at most ${d.max_gold} gold)` : d.any_price ? ' (any price)' : ''}; ${d.priced ? 'priced, not agreed' : 'no price known yet'}`;
         if (d.kind === 'sale') return `sale: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.min_gold ? ` (at least ${d.min_gold} gold)` : ''}; no price agreed yet`;
         // Build .144 (S1): a payment card carries its id; only the player's own message "#pay <id>" pays it, no command
+        // Mechanikrunde N9 B (ENT-425): a purchase, sale or receipt card is confirmed the same way and by nothing else
+        if (d.kind === 'payment' && d.state === 'needs_confirmation' && d.route === 'offer') return `PURCHASE CARD ${d.id}: buy ${d.what} from ${d.seller} for ${d.amount_gold} gold; NOT paid – only the player's own message "#pay ${d.id}" pays it; no command pays or confirms it`;
+        if (d.kind === 'payment' && d.state === 'needs_confirmation' && d.route === 'sale') return `SALE CARD ${d.id}: sell ${d.what} to ${d.seller} for ${d.amount_gold} gold; NOT sold – only the player's own message "#pay ${d.id}" sells it; no command sells or confirms it`;
+        if (d.kind === 'payment' && d.state === 'needs_confirmation' && d.route === 'receipt') return `RECEIPT CARD ${d.id}: ${d.amount_gold} gold from ${d.seller} (${d.what}); NOT booked – only the player's own message "#pay ${d.id}" books it; no command books or confirms it`;
         if (d.kind === 'payment' && d.state === 'needs_confirmation') return `PAYMENT CARD ${d.id}: pay ${d.seller} ${d.amount_gold} gold for ${d.what}; NOT paid – only the player's own message "#pay ${d.id}" pays it; no command pays or confirms it`;
         if (d.kind === 'payment') return `payment: ${d.what}; the amount is not known yet`;
         return `${d.kind}: ${d.what}`;

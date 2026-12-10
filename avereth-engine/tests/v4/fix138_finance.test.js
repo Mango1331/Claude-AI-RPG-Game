@@ -86,7 +86,11 @@ test('.138 #116/T58 (.144): "56 gold the lot" stores 56 gold for fourteen, never
     assert.deepEqual(o.lines.map((l) => [l.object, l.qty]), [[ENC40, 14]]);
     // the narrated seven-plate sale of the same reply stays unpaid: a gift and a sale summary are no sale
     assert.equal(rejected(res, 'coin.gift').length, 1);
-    assert.match(rejected(res, 'expected')[0].d.reason, /accepted matching bid/);
+    // gewählte Regel (Mechanikrunde N9 B, ENT-425): the sale the reply tells at his own floor (seven plates, 28 gold) is no
+    // longer refused as a summary but his sale card; it sells only by his own "#pay <id>" (tests/replay/naturtest_finance.test.js)
+    assert.deepEqual(rejected(res, 'expected'), []);
+    const card = res.events.find((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale')?.d.decision;
+    assert.deepEqual([card.amount_gold, card.object, card.units, card.floor], [28, ENC37, 7, 28]);
     assert.deepEqual(coin(res), []);
 });
 

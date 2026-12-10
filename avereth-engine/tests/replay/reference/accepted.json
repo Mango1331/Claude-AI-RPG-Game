@@ -13,7 +13,8 @@
   "N7-GO": "N7 A (ENT-423, Fachplan §12.6): Ein autorisiertes GO zu einem noch unbekannten Ziel trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find …, here in …: where the story shows him get there“. Nur der Zeilentext ändert sich; die Antwort des Laufs nennt den Ort selbst, gebucht wird wie zuvor.",
   "N7-default": "N7 A (ENT-423): Die Antwort meldet für das neue Ziel weder Ort noch Halt. Die Engine legt den gewöhnlichen Ort im Gebiet des Startorts an (aus einer Siedlung heraus in ihr bzw. bei mehr als der Kappungszeit ins Umland; ohne Siedlung im Gebiet bzw. Reich), bucht die Standardankunft dorthin und die Wegzeit nach §13.4.4 (15 lokal, 60 sonst); erzählte Zeit desselben Zuges wird nicht doppelt gebucht. Ein bekannter Ort wird nach dem bestehenden Namensabgleich wiederverwendet. Bisher blieb er stehen, die Uhr lief nur mit der Erzählzeit.",
   "N7-adapter": "N7 A (ENT-423) an einer Adapterantwort (ADAPTED MOCK, tools/extract_adapter.mjs): Die alte Antwort meldete die Ankunft in einer Form, die der Adapter nicht als Ankunftszeile überträgt (arrive an einer bekannten Ortskennung → nichts, Standardankunft des alten Vertrags; arrive nach place.reported desselben neuen Orts → Ortszeile known told). Ohne Ankunftszeile bucht N7 A die Standardankunft an einem neu angelegten Ort mit dem Plannernamen. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Name, der den gegenwärtigen oder einen schon bekannten Ort anders nennt, wird ein zweiter Ort; der aktuelle Vertrag meldet die Ankunft als Ortszeile known here alaric_here (dann kein neuer Ort). Kein Engineeingriff für historische Adapterformen.",
-  "T4": "T4 (ENT-424, N8 A): arrivalFloor ist nur innerhalb derselben Siedlung bzw. desselben Gebiets (Habitat) oder Dungeons lokal (15 Minuten). Ein Weg in ein anderes Gebiet, an einen Ort direkt im Reich oder in einen Dungeon bucht die bestehende 60-Minuten-Pauschale (bzw. ihren Rest nach erzählter Zeit); 15/60 und feste Routen bleiben unverändert. Bisher reichte, dass beide Orte irgendein Gebiet haben."
+  "T4": "T4 (ENT-424, N8 A): arrivalFloor ist nur innerhalb derselben Siedlung bzw. desselben Gebiets (Habitat) oder Dungeons lokal (15 Minuten). Ein Weg in ein anderes Gebiet, an einen Ort direkt im Reich oder in einen Dungeon bucht die bestehende 60-Minuten-Pauschale (bzw. ihren Rest nach erzählter Zeit); 15/60 und feste Routen bleiben unverändert. Bisher reichte, dass beide Orte irgendein Gebiet haben.",
+  "N9": "N9 B (ENT-425, Fachplan §12.6): Wo die Zustimmung des Spielers die offene Frage ist, macht die Engine eine strukturierte Bestätigungskarte (Betrag, Leistung bzw. Ware, Gegenüber, gültig nur in diesem Zug an diesem Ort) statt einer Ablehnung; gebucht wird erst durch seine eigene Nachricht „#pay <id>“ (die HUD-Schaltfläche), mit erneuter Prüfung über die bestehenden Buchungswege. Hier: ein von der Antwort erzählter Verkauf zu einem Preis, den sein Verkauf zulässt (bisher sale_evidence abgelehnt), wird eine Verkaufskarte; verlässt er den Ort in derselben Antwort, verfällt sie dort und wird als verfallen gemeldet. Vor der Bestätigung wechselt nichts den Besitzer."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1035,6 +1036,24 @@
    "category": "mechanical",
    "cause": "T4",
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones <realm.valedorn_crown> by:reply | MOVE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones the sedgy flat where the seep spreads over flat stones | TIME 60 travel"
+  },
+  "b16-rogue-sale#80": {
+   "fingerprint": "sha256:4fc28190ba1889f761ee988daea68ac97fd6e90f5b08b17332ed1251f2eb0b5e",
+   "category": "diagnostic",
+   "cause": "N9",
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge."
+  },
+  "b18-rogue#196": {
+   "fingerprint": "sha256:a76cb9670ca98b7fb792aba5cfc1638950825fe98c66eb86548495f99eca79ec",
+   "category": "mechanical",
+   "cause": "N9",
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: 23 Schildkrötenplatten für 138 und 15 Klauen für 15 Gold an Tam Breech, genau seine eigenen Preise; die Antwort erzählt die Zahlung in einer Fremdmünze („One silver, fifty-three“, weiter coin_evidence abgelehnt). Zwei Verkaufskarten (138, 15) statt zweier sale_evidence-Ablehnungen; verkauft erst durch #pay."
+  },
+  "b18-warrior#46": {
+   "fingerprint": "sha256:2a75dd18217f86a07d8dc441340ee75a61afbb77a58ef53562846f435e366a8d",
+   "category": "mechanical",
+   "cause": "N9",
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Die Starter-Schwerrüstung an Harl Bexley für 40 Gold „as agreed“ (seine Untergrenze 40); die Antwort erzählt die 40 Gold widersprüchlich („There's your ten“). Verkaufskarte über 40 Gold statt sale_evidence-Ablehnung; verkauft erst durch #pay."
   }
  },
  "engine": "4.3.0-c.6.6.287"

@@ -63,7 +63,9 @@ export const foldStats = () => ({ ...FOLDS });
 // .145: a stored card/confirmation is authority only while its actual player input still matches.
 // Keep the original record on edits: restoring the text restores it, without reinterpreting old money.
 function paymentInputError(msg, record, index) {
-    const cards = (record?.events || []).filter(e => e.t === 'decision.opened' && e.d.decision?.route === 'free');
+    // (Mechanikrunde N9 B: a purchase card is the player message's own as a free payment card is; a sale or receipt card
+    // is its reply's, made again with that reply's reading)
+    const cards = (record?.events || []).filter(e => e.t === 'decision.opened' && ['free', 'offer'].includes(e.d.decision?.route));
     const paid = (record?.events || []).filter(e => e.t === 'decision.closed' && e.d.expect);
     if (!cards.length && !paid.length) return null;
     const type = paid.length ? 'decision.closed' : 'decision.opened';

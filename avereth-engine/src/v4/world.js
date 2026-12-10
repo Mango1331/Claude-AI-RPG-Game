@@ -416,6 +416,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (q && ['listed', 'offered'].includes(q.status) && !corrections.includes(statusCorrection(q))) corrections.push(statusCorrection(q));
     }
     const system = [];
+    // Mechanikrunde N9 B: the System line of a card this reply makes, said at its end (a card his way on in the same reply
+    // lapsed is told as lapsed, never offered for #pay)
+    const cardLines = new Map();
     const reject = (d, rule, why) => {
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why });
         emit({ t: 'delta.rejected', d: { item: d, rule, reason: why } });
@@ -2705,7 +2708,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         if (type === 'sell' && !explicitTravel) sale(k, e);
         if (type === 'sell' && explicitTravel && e.sold && !events.some(x => x.t === 'transaction.completed' && x.d.to === 'pc')) {
-            reject({ seq: Number(k), type: 'expected' }, 'sale_evidence', 'a sale summary cannot pay without an accepted matching bid');
+            // Mechanikrunde N9 B (ENT-425): the sale the reply told at a price his sale allows is his card to confirm
+            // (saleCard); a sale summary itself still pays nothing
+            if (!saleCard(k, e)) reject({ seq: Number(k), type: 'expected' }, 'sale_evidence', 'a sale summary cannot pay without an accepted matching bid');
         }
     }
 
@@ -3044,6 +3049,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         system.push(`PURCHASE AS BOOKED — the reply told ${x.told}; booked: ${x.booked}. The booking stands; swipe to retell.`);
         moves.trade_contradiction = (moves.trade_contradiction || 0) + 1;
     }
+    for (const [id, line] of cardLines) system.push((s.decisions || []).some((d) => d.id === id && d.state === 'needs_confirmation') ? line.open : line.lapsed);
     return { events, rejected, corrections, system, opened, state: s, arrivedHall, end: turnEnd(), ...(Object.keys(moves).length ? { moves } : {}), ...(snaps.length ? { snaps } : {}), ...(hints.length ? { hints } : {}) };
 
     /** Arch-Paket 4: what his trade steps of this turn bought (with the booked price) and the positions they named unbought. */
@@ -3530,6 +3536,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             // him five copper"); what follows it ("… and would not take them back") denies no handover
             return PROMISED_OR_PAST.test(clause) || deniesOrRefuses(prose.slice(c.start, r.start)) || /\b(?:promis\w*|swears?|swore|vows?|vowed|pledges?|pledged|offers?|offered)\b/i.test(lead);
         });
+        // Mechanikrunde N9 B (ENT-425): a handover now (phase, relation and giver checked above, no promise or denial at
+        // its money words) whose amount the reply's words do not carry (missing) is his card to confirm (receiptCard),
+        // never booked; money the words leave open ("3 gold, and a few more": incomplete) or contradict has no one amount
+        // for a card and stays refused
+        if (ev.state === 'missing' && !notNow && receiptCard(d, from, giftId, money)) return;
         if (ev.state !== 'verified' || notNow)
             return refuse('coin_evidence', ev.state === 'incomplete' ? 'the handed-over amount is not complete in the reply' : 'a gift needs the exact words of a current handover with its full amount; promises, recounts and invented quotes do not pay', 'the reply does not show this amount handed over now');
         if (from === 'pc') { reject(d, 'coin', 'Alaric does not gift himself coin'); return; }
@@ -3543,6 +3554,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const coin = s.entities.pc.sheet.gold;
         emit({ t: 'coin.changed', d: { id: 'pc', value: coin + gold, delta: gold, why: `${from ? entityLabel(s, from) : d.from}: ${String(d.why || 'a gift').slice(0, 80)}` } });
         emit({ t: 'transaction.completed', d: { to: 'pc', from: from || String(d.from), gold, at: s.scene.at, gift: { id: giftId, said: String(money.quote).slice(0, 300), why: String(d.why || 'a gift').slice(0, 120) } } });
+    }
+
+    /**
+     * Mechanikrunde N9 B: coin someone here hands him now in the reply, its amount not proven by the reply's words: a card
+     * (route "receipt") with the giver, the amount the report gives and what it is for; "#pay <id>" books exactly this
+     * handover once (its gift identity; native_pay.js). Not for coin of a trade, a recount or a giver who is not here.
+     */
+    function receiptCard(d, from, giftId, money) {
+        if (!from || from === 'pc' || !s.entities[from] || !s.scene.present.includes(from) || statusOf(s, from) === 'dead') return false;
+        if (!Number.isInteger(d.gold) || d.gold <= 0 || coinRefusal(d, from)) return false;
+        const id = `dec.pay.t${s.turn}.r${d.seq ?? 0}`;
+        if ((s.decisions || []).some((x) => x.id === id) || events.some((x) => x.t === 'decision.opened' && x.d.decision?.gift === giftId)) return false;
+        const why = String(d.why || 'a gift').slice(0, 120);
+        emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'receipt', seller: from, at: s.scene.at, amount_gold: d.gold, what: why,
+            gift: giftId, said: String(d.said || money?.quote || '').slice(0, 300), turn: s.turn, source: { message: msg, seq: d.seq ?? null, input_hash: null } } } });
+        cardLines.set(id, { open: `RECEIPT CARD — NOT BOOKED YET: ${d.gold} gold from ${entityLabel(s, from)} (${why}), as the reply tells it; its words do not show exactly this amount handed over. To take exactly this, send on its own: #pay ${id}`,
+            lapsed: `RECEIPT CARD LAPSED — ${d.gold} gold from ${entityLabel(s, from)} (${why}) were not booked: he is no longer where the reply told them handed over. Nothing changed hands.` });
+        return true;
     }
 
     function coinRefusal(d, from) {
@@ -4954,6 +4983,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             ? 'Official Guild contracts come only from the board the engine shows; the contract the last reply showed does not exist.'
             : `Your last reply had Alaric decide something he had not decided (${String(what).slice(0, 120)}); it did not happen. Alaric decides only what PLAYER ACTIONS list.`;
         if (!corrections.includes(c)) corrections.push(c);
+    }
+
+    /**
+     * Mechanikrunde N9 B (ENT-425): a sale of his (sell step k: the thing, its units, the buyer here, his lowest price)
+     * that the reply tells as agreed at a price that price allows, without the buyer's bid line the engine books a sale
+     * by: his confirmation card (route "sale"), never a booking. "#pay <id>" sells exactly this through bookSale, which
+     * checks the buyer here, the thing still his and his price again (native_pay.js); the card lapses with his next action
+     * or a change of place. No price in the report, or one below his: no card (the reason as before).
+     */
+    function saleCard(k, e) {
+        const dec = s.decisions.find((x) => x.kind === 'sale' && String(x.seq) === String(k) && x.turn === s.turn);
+        const price = Number.isInteger(e.price_gold) ? e.price_gold : null;
+        if (!dec || !price || price < 0 || (Number.isInteger(dec.min_gold) && price < dec.min_gold)) return false;
+        const buyer = dec.seller;
+        if (!buyer || !s.scene.present.includes(buyer) || statusOf(s, buyer) === 'dead') return false;
+        const n = saleUnits(s, dec.object, dec.qty ?? null);
+        if (n.error) return false;
+        const id = `dec.pay.t${s.turn}.s${k}`;
+        const what = unitsText(dec.what, n.units);
+        emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: buyer, at: s.scene.at, amount_gold: price, what,
+            object: dec.object, units: n.units, floor: Number.isInteger(dec.min_gold) ? dec.min_gold : null, turn: s.turn, source: { message: msg, seq: Number(k), input_hash: null } } } });
+        cardLines.set(id, { open: `SALE CARD — NOT SOLD YET: ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it; the engine books a sale only by an accepted bid. To sell exactly this, send on its own: #pay ${id}`,
+            lapsed: `SALE CARD LAPSED — ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it, was not sold: he is no longer where it was made. Nothing changed hands.` });
+        return true;
     }
 
     function sale(k, e) {

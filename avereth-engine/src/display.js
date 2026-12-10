@@ -2,6 +2,7 @@ import { encounterArea } from './v4/domain.js';
 import { endPanelLine } from './v4/turn_end.js';
 import { trueDungeonOf } from './v4/dungeon.js';
 import { offerAvailability } from './v4/trade.js';
+import { openCard } from './v4/native_pay.js';
 // What the player sees of the mechanics: a System block at the top of a reply, rendered from the engine's own records,
 // so the numbers on screen are exactly the numbers that were rolled and applied (Initiative, Turn order, every roll,
 // HP before - damage = HP after, everyone's HP and distance, Alaric's resources, checks, and what the reply changed:
@@ -239,12 +240,15 @@ function commandLines(o) {
 function paymentCardLines(s, content) {
     const t = (x) => String(x).replace(/[<>`]/g, '');
     const coin = s.entities?.pc?.sheet?.gold ?? 0;
-    return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
-        && Number.isInteger(d.amount_gold) && d.amount_gold > 0 && d.turn === s.turn && d.at === s.scene?.at)
+    // Mechanikrunde N9 B (ENT-425): the purchase, sale and receipt cards are listed the same way (native_pay.js openCard)
+    return (s.decisions || []).filter((d) => openCard(d) && d.turn === s.turn && d.at === s.scene?.at)
         .map((d) => {
+            const other = s.entities[d.seller] ? playerLabel(s, d.seller) : d.seller;
+            const what = d.what && d.what !== 'a payment' ? t(d.what).slice(0, 80) : null;
+            if (d.route === 'sale') return sys(`SALE CARD — NOT SOLD: ${what} to ${t(other)} for ${d.amount_gold} gold · wallet ${coin} gold → ${coin + d.amount_gold} gold · to sell exactly this, send on its own: #pay ${t(d.id)}`);
+            if (d.route === 'receipt') return sys(`RECEIPT CARD — NOT BOOKED: ${d.amount_gold} gold from ${t(other)}${what ? ` (${what})` : ''} · wallet ${coin} gold → ${coin + d.amount_gold} gold · to take exactly this, send on its own: #pay ${t(d.id)}`);
             const after = coin - d.amount_gold;
-            const payee = s.entities[d.seller] ? playerLabel(s, d.seller) : d.seller;
-            return sys(`PAYMENT CARD — NOT PAID: ${d.amount_gold} gold to ${t(payee)}${d.what && d.what !== 'a payment' ? ` for ${t(d.what).slice(0, 80)}` : ''} · wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`} · to pay exactly this, send on its own: #pay ${t(d.id)}`);
+            return sys(`${d.route === 'offer' ? 'PURCHASE CARD' : 'PAYMENT CARD'} — NOT PAID: ${d.amount_gold} gold to ${t(other)}${what ? ` for ${what}` : ''} · wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`} · to pay exactly this, send on its own: #pay ${t(d.id)}`);
         });
 }
 

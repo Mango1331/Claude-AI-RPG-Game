@@ -875,7 +875,12 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
 }
 
 // Build .144 (S1): the snapshot of a payment card that "#pay" stores and the fold compares (src/v4/native_pay.js)
+// Mechanikrunde N9 B (ENT-425): a card of a purchase, a sale or a receipt also binds what it books (the offer lines, the
+// thing and its units, the handover); a free payment's snapshot stays as it was
 export function cardSnapshot(d) {
     return { route: d.route ?? null, seller: d.seller ?? null, amount_gold: d.amount_gold ?? null, at: d.at ?? null, what: d.what ?? null,
-        source: d.source ? { message: d.source.message ?? null, seq: d.source.seq ?? null, input_hash: d.source.input_hash ?? null } : null };
+        source: d.source ? { message: d.source.message ?? null, seq: d.source.seq ?? null, input_hash: d.source.input_hash ?? null } : null,
+        ...(d.picks ? { picks: d.picks.map((p) => ({ offer: p.offer, line: p.line, units: p.units, gold: p.gold })) } : {}),
+        ...(d.object ? { object: d.object, units: d.units ?? null, floor: d.floor ?? null } : {}),
+        ...(d.gift ? { gift: d.gift } : {}) };
 }

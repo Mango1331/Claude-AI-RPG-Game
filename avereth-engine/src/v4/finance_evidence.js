@@ -10,6 +10,12 @@
 // Only verified can move money; the caller decides the rest (repair, clarification, nothing). Meaning – who pays whom,
 // whether an offer binds – is the model's; this file only says whether its words carry its numbers. A weaker or
 // missing result never falls back to a looser search of the whole text.
+//
+// Mechanikrunde N9 B (ENT-425, Fachplan Naturtest-Mechanikverbesserungen §12.6): FROZEN. No further phrase rules (KR2 had
+// added six); a money sentence this reader does not prove is no reason for a new rule. Where the player's consent is the
+// open question – a payment of an offer's exact lines, a sale the reply told, coin handed to him – the engine makes a
+// confirmation card instead (native_pay.js, commands.js purchaseCard, world.js saleCard/receiptCard). Any change of
+// this file needs a decision of its own (tests/replay/naturtest_finance.test.js holds its digest).
 import { goldEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
 
 export const EVIDENCE = Object.freeze({ VERIFIED: 'verified', MISSING: 'missing', INCOMPLETE: 'incomplete', CONTRADICTED: 'contradicted' });

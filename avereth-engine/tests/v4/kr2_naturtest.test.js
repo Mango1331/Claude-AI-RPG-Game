@@ -205,7 +205,8 @@ test('KR2-03 counter-cases: a proven price still binds, other defects still fail
 // stayed on the street, and his breakfast offer was refused ("the seller … is not present"); the meal chain of #4–#10
 // followed. The order of lines alone does not tell where someone was met (replay b19-warrior #252: the innkeeper at the
 // hearth he left, then two moves): one the reply brought in whom its move left behind is with him at the place he reached
-// only by dealing with him there (their offer). Synthetic campaign (Alderwatch), the same line shapes as the original.
+// when the report has them matter to his decision now (relevant) or they deal with him there (their offer; P1-F-31010 #15:
+// the shopkeeper, relevant, whose offers came only later). Synthetic campaign (Alderwatch), the original line shapes.
 import { J, OFFER, LINE, ANSWER, openOffer, withForce, QUIET } from './chain_lib.js';
 const INN = (o = {}) => JSON.stringify({ type: 'place', ref: 'loc.alderwatch.broken_spear', name: 'Broken Spear', kind: 'site', known: 'here', alaric_here: true, parent: 'loc.alderwatch', function: 'other', ...o });
 const KEEPER = (o = {}) => PERSON({ ref: 'innkeeper.brokenspear', role: 'innkeeper', desc: ['broad man, flour on one sleeve'], relevant: true, ...o });
@@ -231,10 +232,21 @@ test('KR2-04 the innkeeper whose line comes before the inn\'s place line is in t
     });
 });
 
+test('KR2-04 one who matters to his decision now (relevant) comes along without an offer in the same reply (P1-F-31010 #15 shape)', async () => {
+    await withForce(QUIET, async () => {
+        const { s, keeper } = await toInn([KEEPER(), INN()]);
+        assert.equal(s.places[s.scene.at]?.name, 'Broken Spear');
+        assert.ok(keeper && s.scene.present.includes(keeper), 'the shopkeeper the report has matter to him now is with him');
+        const colour = await toInn([KEEPER({ relevant: false }), INN(), BREAKFAST]);
+        assert.ok(colour.s.scene.present.includes(colour.keeper), 'scene colour who then offers him is with him by the offer');
+    });
+});
+
 test('KR2-04 counter-cases: place line first unchanged; one met before the move who does not deal with him there, one reported away, or gone in the reply, or here when it began stays behind', async () => {
     await withForce(QUIET, async () => {
-        // b19-warrior #252 shape: a person line, then his move, and nothing of theirs after it: they stay where he left them
-        const left = await toInn([KEEPER(), INN()]);
+        // b19-warrior #252 shape: scene colour (not relevant) at the place he leaves, then his move, nothing of theirs after
+        // it: they stay where he left them
+        const left = await toInn([KEEPER({ relevant: false }), INN()]);
         assert.equal(left.s.places[left.s.scene.at]?.name, 'Broken Spear');
         assert.ok(left.keeper && !left.s.scene.present.includes(left.keeper), 'the innkeeper met before the move stays behind');
         // the order the contract shows first: unchanged

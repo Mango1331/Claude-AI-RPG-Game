@@ -506,7 +506,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                     : available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
             }
             selection.target=aim.target;selection.band=aim.band;selection.aim=aim.aim;
-        }else if(a.needsTarget){if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
+        }else if(a.needsTarget){
+            // Mechanik-Naturtest HUD-10 (M3-W-32047-T1 #11, #22: "Aktionsziel wählen." in a fight with one foe left, one more
+            // look each): the one foe there is is the target of an action against a foe; with several he chooses
+            if(!choice.target){const foes=targets.filter(t=>t.hostile);if(foes.length===1)choice.target=foes[0].id;}
+            if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
         const main=selection;
         selection=compose(main);
         if (!selection) return explain('Ziel für die Annäherung wählen.');

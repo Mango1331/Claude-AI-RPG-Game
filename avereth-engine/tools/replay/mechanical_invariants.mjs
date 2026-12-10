@@ -76,7 +76,12 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         if (d.how !== 'existing') {
             const h = s.objects[d.ref].holder || {};
             const up = []; for (let x = h.loc, i = 0; x && s.places?.[x] && i < 16; x = s.places[x].parent, i++) up.push(x);
-            assert.ok(h.entity === 'pc' || (!!h.entity && (s.scene?.present || []).includes(h.entity)) || (!!h.loc && up.includes(a.place)), id+' anchor bound to a thing away from its search area or with someone not there');
+            // Nutzertest D4 (ENT-431): a contract's thing the story finds (not the engine's search) may lie where he is,
+            // anywhere: the search area is a hint (src/v4/anchors.js bindAnchorEvents)
+            const anywhere = a.owner?.kind === 'quest' && d.how !== 'search';
+            const here = []; for (let x = s.scene?.at, i = 0; x && s.places?.[x] && i < 16; x = s.places[x].parent, i++) here.push(x);
+            const lying = !!h.loc && (up.includes(a.place) || (anywhere && (here.includes(h.loc) || up.includes(s.scene?.at))));
+            assert.ok(h.entity === 'pc' || (!!h.entity && (s.scene?.present || []).includes(h.entity)) || lying, id+' anchor bound to a thing away from its search area or with someone not there');
         }
     }
     if (e.t === 'anchor.found') assert.ok(s.anchors?.[d.id] && !s.anchors[d.id].found?.[d.key ? `${d.stage}:${d.key}` : d.stage] && d.how !== 'report', id+' anchor found twice, never established, or by a report');

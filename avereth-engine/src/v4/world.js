@@ -48,6 +48,7 @@ import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix 
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
+import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
@@ -529,6 +530,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const latch = () => {
         const prev = step;
         step = { kind: 'engine' };
+        // Nutzertest D4 (ENT-431): a contract's thing that came into his hands in this reply (recovery.js heldEvents)
+        if (cPath && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: haltedNow() })) emit(e);
         for (const e of latchEvents(s, events, { haltAt: haltIndex })) {
             emit(e);
             // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
@@ -4183,6 +4186,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
         // narrator hears why; a thing of the same name without the field is never the contract's thing
         if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && !settling && bindReported(d, holder)) return;
+        // Nutzertest D4 (ENT-431): a thing the reply ties to his active contract (for_quest) and calls by that contract's
+        // thing is reported as that thing, wherever he finds it: the same check (a bound one makes it that thing, no copy)
+        const tagged = cPath && rulesetOf(s) >= 2 && !settling && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
+            ? taggedThing(s, questRef(d.for_quest)?.id, d.name) : null;
+        if (tagged && bindReported({ ...d, anchor: tagged }, holder)) return;
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
         if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
@@ -4316,6 +4324,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const fix = `"${label}" is not ${anchorName(s, a)} of the contract (another thing by its name): it stays an ordinary thing of the story.`;
             if (!corrections.includes(fix)) corrections.push(fix);
             return false;
+        }
+        // Nutzertest D4 (ENT-431): a search of his that failed in this turn found nothing; the story does not find the
+        // contract's thing in its place (an explicit search check is not bypassed): neither bound nor an ordinary copy
+        if (searchFailedNow(s)) {
+            const fix = `"${label}" is not found: his search in this turn found nothing new, so ${anchorName(s, a)} is neither found nor taken in this reply.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+            for (const k of takeStepsFor(a.spec?.name, d.name)) refusedDuplicateTake.add(k);
+            reject(d, 'search_failed', 'his search in this turn found nothing: the contract\'s thing is not found by the story either');
+            return true;
         }
         const takes = holder.entity === 'pc' && takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k));
         const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;

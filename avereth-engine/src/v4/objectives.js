@@ -78,6 +78,21 @@ export function evaluate(s, content, q, o) {
 }
 
 /**
+ * Nutzertest D4 (recovery contracts, variant C; ENT-431): the full tiers a contract is judged by. In a recover contract
+ * (a RECOVER of a client's thing, at most one REACH of the place it was lost at) the REACH only forced the presumed place
+ * of the find: the thing is central, found anywhere it counts (recovery.js). Its REACH stays an objective (progress, the
+ * partial tier "the place reached although the thing cannot be recovered"), no condition of the full goal. A reach
+ * contract (its goal is the place) keeps it. Read anew, so contracts published before D4 are judged so too.
+ */
+export function fullTiers(q) {
+    const full = q?.tiers?.full || [];
+    const os = q?.objectives || [];
+    if (!os.some((o) => o.block === 'RECOVER')) return full;
+    const reach = new Set(os.filter((o) => o.block === 'REACH').map((o) => o.id));
+    return full.map((alt) => { const kept = alt.filter((id) => !reach.has(id)); return kept.length ? kept : alt; });
+}
+
+/**
  * The state of a contract's goal: each objective's, whether a full tier is met (ready), a full tier can no longer be
  * met (impossible: every alternative has an impossible objective), the partial tier is reached. perf: the performance
  * keys of the met full alternative (or of the partial tier).
@@ -85,8 +100,12 @@ export function evaluate(s, content, q, o) {
 export function goalState(s, content, q) {
     const os = blocksOf(q);
     const st = Object.fromEntries(os.map((o) => [o.id, evaluate(s, content, q, o)]));
-    const full = isV2(q) ? q.tiers?.full || [] : [os.map((o) => o.id)];
-    const met = full.find((alt) => alt.length && alt.every((id) => st[id]?.met)) || null;
+    const full = isV2(q) ? fullTiers(q) : [os.map((o) => o.id)];
+    const metAt = full.findIndex((alt) => alt.length && alt.every((id) => st[id]?.met));
+    // D4: the performance of a met goal is its stored tier's objectives as far as they are met (a REACH he did make counts
+    // as before; one he did not make is no condition of it)
+    const stored = isV2(q) ? (q.tiers?.full || [])[metAt] : null;
+    const met = metAt >= 0 ? (stored ? stored.filter((id) => st[id]?.met) : full[metAt]) : null;
     const impossible = !met && full.length > 0 && full.every((alt) => alt.some((id) => st[id]?.impossible));
     const part = isV2(q) ? q.tiers?.partial : null;
     const partial = !!part && part.needs.every((id) => st[id]?.met);

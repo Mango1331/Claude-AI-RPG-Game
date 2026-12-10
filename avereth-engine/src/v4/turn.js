@@ -8,7 +8,9 @@
 // The host (src/host.js) makes the LLM calls and stores the results on the messages; this module is pure: the same
 // state and answers give the same events, so swipes, regenerations and the fold never re-decide anything.
 import { Dice } from '../rng.js';
-import { latchEvents } from './objectives.js';
+import { latchEvents, isHalt } from './objectives.js';
+import { heldEvents } from './recovery.js';
+import { rulesetOf } from '../content.js';
 import { recordWork } from '../party_rewards.js';
 import { following } from '../party.js';
 import { applyEvent } from '../state.js';
@@ -103,6 +105,9 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
     // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js
     // Teil C (§10.1): a latched objective is work of Alaric and of the members actually with him (world.js latch the same)
+    // Nutzertest D4 (ENT-431): a contract's thing that came into his hands by a step of his here (a take, a hand-over) is
+    // that thing, wherever he got it (recovery.js heldEvents), before the slip reads it
+    if (c && rulesetOf(s) >= 2) for (const e of heldEvents(s, events, { halted: events.some(isHalt) })) emit(e);
     if (c) for (const e of latchEvents(s, events)) {
         emit(e);
         if (s.party && s.quests[e.d.id]?.latched?.[e.d.objective]) recordWork(s, emit, s.quests[e.d.id], e.d.perf, ['pc', ...following(s).map((m) => m.who)]);

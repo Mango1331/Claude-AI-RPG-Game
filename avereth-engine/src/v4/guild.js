@@ -20,7 +20,7 @@ import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
-import { goalState, perfBase } from './objectives.js';
+import { goalState, perfBase, fullTiers } from './objectives.js';
 import { SITE, anchorsHere, wornByPc } from './anchors.js';
 import { KNOWN, boardPlaceEvents } from './known.js';
 
@@ -532,7 +532,7 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
         const taken = q.status === 'listed' && activeObjectiveConflict(s, q) ? ' — ALREADY ACTIVE under another contract for the same thing; cannot take a second one' : '';
         // .281 Teil C (§8.2): once taken, the partial tier says whether it is reached and what settling it pays (his choice)
         const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_gold ?? 0} gold if he chooses` : ''})` : '';
-        return ` — ${(q.objectives || []).map((o) => `${objectiveLine(o)}${st ? `: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : ''}`).join('; ')}${part}${taken}`;
+        return ` — ${(q.objectives || []).map((o) => `${objectiveLine(o, q)}${st ? `: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : ''}`).join('; ')}${part}${taken}`;
     }
     const clear = clearOf(s, q);
     if (clear) {
@@ -695,12 +695,20 @@ export function amountText(o) {
 }
 
 /** Canonical objectives in compact narrator-facing prose (the Board generator owns their structure). */
-/** .281 D1a: an objective v2 as prose ("REACH the old tally hut", "RECOVER brass survey seal (search: the old tally hut)"). */
-const objectiveLine = (o) => `${o.block} ${o.what || 'the objective'}${o.where ? ` (search: ${o.where})` : ''}`;
+/**
+ * .281 D1a: an objective v2 as prose ("REACH the old tally hut", "RECOVER brass survey seal (search: the old tally hut)").
+ * Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint ("lost at"): found anywhere, it
+ * counts; the REACH of that place in a recover contract is no condition of the full goal (objectives.js fullTiers).
+ */
+const objectiveLine = (o, q = null) => {
+    const recover = (q?.objectives || []).some((x) => x.block === 'RECOVER');
+    const note = o.block === 'RECOVER' && o.where ? ` (lost at: ${o.where}; found anywhere, it counts)` : o.block === 'REACH' && recover ? ' (not needed for the full goal)' : o.where ? ` (search: ${o.where})` : '';
+    return `${o.block} ${o.what || 'the objective'}${note}`;
+};
 export function objectiveText(q) {
     const objectives = q?.objectives || [];
     if (!objectives.length) return 'the stated objective';
-    if (isV2(q)) return objectives.map(objectiveLine).join('; ');
+    if (isV2(q)) return objectives.map((o) => objectiveLine(o, q)).join('; ');
     return objectives.map((o) => {
         const where = o.where ? ` at ${o.where}` : '';
         return `${String(o.verb || 'DO').toUpperCase()} ${amountText(o)}${where}`.replace(/\s+/g, ' ').trim();
@@ -957,7 +965,7 @@ export function contractSettlement(s, content, q, { partial = false } = {}) {
     const taken = (ids) => (q.objectives || []).filter((o) => o.block === 'RECOVER' && ids.includes(o.id))
         .map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
     if (g.ready) {
-        const alt = (q.tiers?.full || []).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
+        const alt = fullTiers(q).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
         return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_gold: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };
     }
     const reason = Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).filter(Boolean).join('; ') || 'the goal is not met';

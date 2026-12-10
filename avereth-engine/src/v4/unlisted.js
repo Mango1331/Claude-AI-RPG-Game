@@ -30,6 +30,7 @@ import { holderOf as placeHolder, placeBoundHome } from './place_refs.js';
 import { trueDungeonOf } from './dungeon.js';
 import { witnessedOccupants } from './living.js';
 import { anchorsOf, anchorsHere } from './anchors.js';
+import { contractThings } from './recovery.js';
 import { sameGoods, keyWords } from './trade.js';
 import { itemTraits, freeObjectId } from './items.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -223,6 +224,13 @@ function thingDecision(s, content, c, u, recent) {
     if (quest) {
         const ref = quest.bound?.self?.ref;
         if (ref && s.objects[ref]?.holder?.loc === s.scene.at) return { command: { ...c, object: ref } };
+        // Nutzertest D4 (ENT-431): found already and in the hands of someone here (the fisher who picked it up): that thing,
+        // its hand-over the take's own check
+        if (ref && s.objects[ref]?.holder?.entity && (s.scene.present || []).includes(s.objects[ref].holder.entity)) return { command: { ...c, object: ref } };
+        // D4: the thing of his active contract, not found yet, and the last reply shows it here, away from the place its
+        // notice names: the story's find (its reply binds it, world.js bindReported or recovery.js heldEvents); a mere
+        // mention elsewhere stays none, an anchor of no active contract of his as before
+        if (!ref && u.here && namedIn(u.name, recent) && contractThings(s).some((x) => x.id === quest.id)) return null;
         return { result: { status: 'refused', reason: 'not found', line: `NOT DONE — ${quoted(c)}: no ${bare(u.name)} lies within his reach here; nothing of it is found, taken or put in its place in this reply.` } };
     }
     if (!u.here || !namedIn(u.name, recent)) return { result: notInScene(c, u) };

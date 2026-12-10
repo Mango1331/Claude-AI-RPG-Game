@@ -261,7 +261,10 @@ test('Ankerkern (G-M0, TG01–TG03): one stock, established once, bound under th
         assert.deepEqual(anchorsHere(s, CATA, { audience: 'extractor' }).find((x) => x.id === a2id).reserved, 'obj.q.the_lost_survey_seal.a2');
         assert.ok(anchorsHere(s, CATA, { audience: 'narrator' }).some((x) => x.id === a2id && !x.reserved));
         assert.ok(!anchorsHere(s, CATA, { audience: 'planner' }).some((x) => x.id === a2id));
-        assert.match(bindAnchorEvents(s, a2id, { how: 'object.new', at: 'loc.alderwatch' }).error, /not to be found at/);
+        // Nutzertest D4 (ENT-431): the engine's own search places the thing only in its area; the story finds it anywhere
+        // (until D4 the story's find away from the area was "not to be found at …" as well)
+        assert.match(bindAnchorEvents(s, a2id, { how: 'search', at: 'loc.alderwatch' }).error, /not to be found at/);
+        assert.equal(bindAnchorEvents(s, a2id, { how: 'object.new', at: 'loc.alderwatch' }).error, undefined);
         assert.match(bindAnchorEvents(s, a2id, { how: 'object.new', at: CATA, halted: true }).error, /a halt came before it/);
         assert.match(bindAnchorEvents(s, a2id, { how: 'narration', at: CATA }).error, /needs a world event of the step/);
         assert.match(bindAnchorEvents(s, W, { how: 'search', at: CATA }).error, /a place of the world: nothing to bind/);

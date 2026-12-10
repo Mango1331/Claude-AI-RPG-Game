@@ -49,7 +49,11 @@ export function questsModel(s, content) {
         // partial tier (reached or not, the amount fixed on its notice; settled at his explicit choice, or at his turn-in
         // where the full goal can no longer be met: Gegenreview 2)
         const g = guild && active && isV2(q) ? goalState(s, content, q) : null;
-        const goals = g ? (q.objectives || []).map((o) => ({ text: `${o.block === 'REACH' ? 'Aufsuchen' : o.block === 'RECOVER' ? 'Bergen' : o.block}: ${o.what || o.id}${o.where ? ` (Suchgebiet: ${o.where})` : ''}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
+        // Nutzertest D4 (ENT-431): the place of a thing to recover is where it was lost, a hint (found anywhere, it counts);
+        // the REACH of it in a recover contract is no condition of the full goal
+        const recover = (q.objectives || []).some((o) => o.block === 'RECOVER');
+        const note = (o) => o.block === 'RECOVER' && o.where ? ` (verloren bei: ${o.where}; ein Fund anderswo zählt auch)` : o.block === 'REACH' && recover ? ' (für das volle Ziel nicht nötig)' : o.where ? ` (Suchgebiet: ${o.where})` : '';
+        const goals = g ? (q.objectives || []).map((o) => ({ text: `${o.block === 'REACH' ? 'Aufsuchen' : o.block === 'RECOVER' ? 'Bergen' : o.block}: ${o.what || o.id}${note(o)}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
         const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_gold ?? 0, ...(g.impossible ? { impossible: true } : {}) } : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,

@@ -96,8 +96,8 @@ test('HUD-06 guard: a phase plan that names another skill, or an attack choice (
     const move = { seq: 1, type: 'move', dir: 'closer', target: 'mon.cgrey_scrub_wolf_crest', sprint: null, quote: 'I step closer' };
     const hit = (skill) => ({ seq: 2, type: 'use_skill', skill, target: 'mon.cgrey_scrub_wolf_crest', quote: 'strike at the wolf' });
     assert.equal(reconcileHudPlan(input, [move, hit('rogue.basic_attack')], binding).ok, true);
-    assert.equal(reconcileHudPlan(input, [move, hit('rogue.piercing_thrust')], binding).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
-    assert.equal(reconcileHudPlan(input, [move, { ...hit(null), target: 'mon.other_wolf' }], binding).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+    assert.equal(reconcileHudPlan(input, [move, hit('rogue.piercing_thrust')], binding).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
+    assert.equal(reconcileHudPlan(input, [move, { ...hit(null), target: 'mon.other_wolf' }], binding).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
     const attack = { ...input, selection: { ...sel.steps[1] } };
-    assert.equal(reconcileHudPlan(attack, [hit(null)], { id: attack.selection.id, decision: 'use', seqs: [2] }).reason, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+    assert.equal(reconcileHudPlan(attack, [hit(null)], { id: attack.selection.id, decision: 'use', seqs: [2] }).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
 });

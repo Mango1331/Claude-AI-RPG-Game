@@ -1,0 +1,11 @@
+# Mechanik-Naturtest Phase 3, the two long runs not yet started when K4 was fixed, on candidate K4 (the experiment branch
+# with EXT-01, HAN-04, HUD-05, BAND-01, EXT-02 on top of K3). Replaces the last two lines of p3-plan-k3.txt; M3-W-32047 and
+# M3-R-32049 stay on K3 to their end. M3-W-32041-T1 keeps its seed (its original ended on a runner fault, HUD-04) and is
+# evaluated as a K4 run.
+# 17:26 UTC: a container restart ended M3-W-32047 and M3-R-32049 (K3) at turns 35/34 (partial chats saved, see
+# runs/<id>/<stamp>/partial); their technical repeats with their own ids, same guide, seed and city, run on K4 after the two above.
+# guide seed city id share
+nt_p2_mage_hud 32051 Alderwatch M3-M-32051 0.21
+nt_p2_warrior_hud 32041 Ashbridge M3-W-32041-T1 0.21
+nt_p2_rogue_hud 32049 Ashbridge M3-R-32049-T1 0.21
+nt_p2_warrior_hud 32047 Glassmere M3-W-32047-T1 0.21

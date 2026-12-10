@@ -1,0 +1,1247 @@
+{
+ "run": "M3-W-32041",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: two lines rejected (REJECTED answer:schema, place:schema), panel WORLD TAKEOVER INCOMPLETE without visible loss; t4 continued cleanly. Registration correctly left pending until the fee was named and agreed",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\" (09:00 → 09:15); clerk \"It's twenty gold, one time ... Can you pay that?\"; board places filed under loc.ashbridge.umland (the_old_toll_stone site, birch woods); panel \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Agree to the named 20-gold fee, pay and sign; ask the clerk's name and the Novice contracts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Paid: 20 gold.\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered\"; gold 50 → 30; chip \"PURCHASE COMPLETE · -20 gold\"; board card \"counts: grown wolf kind, level 1+, killed in his fights anywhere in Ashbridge countryside\", boar \"reported minimum exceeds your level 1\"; Hessle \"it's a total count, so you can go at it piecemeal\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Accept the Old Toll Stone contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Visit the Old Toll Stone\\\" at the Guild desk ... Payout (50 gold)\" → \"quest.status listed → active · object.created obj.slip.visit_the_old_toll_stone\"; Hessle \"Stone's a weathered pillar on a rise, maybe two hours' walk at a steady pace ... Fifty gold, paid here\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Leave by the Shepherd's Gate and follow the drovers' path to the Old Toll Stone",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: Hessle told 'maybe two hours' walk' (t5), +60 booked (09:15 → 10:15); this reply names no duration, the contradiction surfaces on the way back (t9)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the Old Toll Stone\" → \"moved → loc.ashbridge.umland.the_old_toll_stone · time +60 (travel)\"; \"quest.ready ... Alaric reached the Old Toll Stone\"; HUD \"Visit the Old Toll Stone — REACH the Old Toll Stone: done ✓\"; prose \"The cairn came up exactly where Hessle had said\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Tell the shepherd he is Novice; approach the gully carefully and try to see what is denned there",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the gully, within the Old Toll Stone\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 52) → FAILURE\"; prose \"His own eyes said bracken, shadow, and turf, and could not say more than that\"; clock 10:15 → 10:25.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Promise to come back for the beast; ask the shepherd's name and the way to her stead",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: her stead is filed twice (t7 loc.ashbridge.umland.the_shepherds_stead, t8 loc.ashbridge.umland.the_high_fold), both correctly in the countryside",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOAL NOTED — \\\"come back at the beast in the gully properly, once I've got the measure of it\\\"\"; \"Mair Duncastle\" → entity.updated npc.shepherdess_tollstone; \"place+ loc.ashbridge.umland.the_high_fold (site, parent loc.ashbridge.umland)\"; prose \"Stead's called the High Fold, a mile west\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Walk back to Ashbridge, turn in the Toll Stone contract at the Guild, then ask about the old book on local denners",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Old Toll Stone → Guild hall booked +60 (10:28 → 11:28) while the prose has 'The road back took the better part of two hours' (Hessle t5: 'maybe two hours' walk'); the outward leg t6 was also +60",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: flat 60-min countryside floor booked, the told and narrated two hours ignored; the clock is never realigned before the run ends. Turn-in, 50-gold payout, XP and level-up correct; the payout narrated again in the prose was rejected as a second credit (MECH-05 protection)",
+   "npc_return": {
+    "who": "Hessle, guild clerk (npc.personashbridge_guild_clerk, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"TURNS IN — \\\"Visit the Old Toll Stone\\\" ... pays 50 gold\" → \"coin pc 50 · transaction.completed ... gold 50 · level.up level 2 · quest.status active → completed\"; \"time +60 (travel)\"; prose \"The road back took the better part of two hours\", \"fifty gold in neat towers\"; \"REJECTED coin.gift:guild_payout\"; gold 30 → 80.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Thank Cotter, go back up to the hall and ask Hessle where in Ashbridge to buy torches, lantern oil and a good spear",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_overreach: the reply walked him on to Weir's smithy on Irongate (OVERREACH card, 'it was not applied'), but the smithy scene, Weir and his three-spear offer stay in play while the state keeps him at the guild hall and files Weir's home and offer there; the player noticed it at t12. The question itself was answered (Chandler's Row, Weir on Irongate, going rates)",
+   "npc_return": {
+    "who": "Hessle, guild clerk (npc.personashbridge_guild_clerk, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:overreach_scene_kept"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO DO — he is already at Adventurers' Guild hall, Ashbridge.\"; card \"OVERREACH — the reply decided for Alaric what he had not decided (... walk to the Fletcher Weir smithy on Irongate ...); it was not applied\"; \"entity.updated npc.weir home loc.ashbridge.guild_hall\", \"offer.created offer.t20.3 seller npc.weir at loc.ashbridge.guild_hall\"; prose \"Irongate was a short walk\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Buy the common ash spear from Weir for the named 80 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "clarify_trade: both plan readings were offer.accept offer.t20.3 l1 at 80 gold, but the direction check read 'until I've sold something' as selling and asked whether he buys or sells; recovered at t12 ('I'm buying')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] Weir's open offer sells common F-Rank spear ... he speaks of selling. Does he buy that, or sell his own things (which, and for what price)? Nothing was booked\"; plan \"offer.accept ... lines [l1] ... agreed_gold 80\"; gold 80 → 80.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Buy the common ash spear for 80 gold (restated as buying)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — common F-Rank spear for 80 gold; he pays Weir.\" → \"transaction.completed {offer.t20.3, gold 80} · coin pc -80 · object.created obj.t23.common_f_rank_spear\"; chip \"PURCHASE COMPLETE · -80 gold\"; gold 80 → 0; player next \"HUD location still shows Guild hall despite the smithy scene\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Ask Weir whether he buys wolf pelts or who does ('I've two off the Toll Stone job')",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the player's premise is false: he never had pelts (no fight at the Toll Stone; bag: pouch, Guild plate, spear, slip). The reply does not contradict the state (root of t14–t26)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Weir \"Sadler's tannery down by the Ashbrook ... the broker on Chandler's Row ... Grute's, the one with the horns over the door\" → \"place+ loc.ashbridge.grutes_broker_shop_on_chandlers_row (site, parent loc.ashbridge)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Go to Grute's broker shop on Chandler's Row and ask what he pays for two wolf pelts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped: the prose put two wolf skins on the counter that he never held (player's false premise, t13); the extractor rejected them (REJECTED object.new:pc_inventory) and Grute's price (REJECTED bid:schema), panel WORLD TAKEOVER INCOMPLETE, repeated t15–t17. Walk and price question carried out",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok",
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Grute's broker shop on Chandler's Row\" → \"moved → loc.ashbridge.grutes_broker_shop_on_chandlers_row · time +15 (travel)\"; prose \"\\\"Pelts,\\\" Alaric said, setting the two wolf skins on his counter\", \"Ten gold the pair\"; \"REJECTED object.new:pc_inventory · REJECTED bid:schema\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Counter at twelve gold for the pair; if Grute holds at ten, take the ten",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (as t14): pelts and bid rejected again, WORLD TAKEOVER INCOMPLETE. Sale not admissible: he holds no pelts; his condition ('if he holds at ten') was not met (Grute moved to eleven), so nothing was due",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Grute \"Eleven the pair. That's me at the top of my rope\"; \"REJECTED object.new:pc_inventory · REJECTED bid:schema\"; player next \"World takeover shows incomplete again two turns running\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Close the deal at eleven gold for the two pelts",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (third time) + narrator_contradiction: the engine refused the sale and showed why, but the prose keeps the pelts on the counter and turns the refusal into a story re-price ('there's taint coming up the grain ... Ten')",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT SELL — he does not hold that.\"; card \"ACTION NOT POSSIBLE — ... → sell: he does not hold it\"; prose \"I'll not book eleven ... Ten, and me keeping my doubts quiet\"; \"REJECTED object.new:pc_inventory · REJECTED bid:schema\"; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Sell the pair to Grute for ten gold and pocket the coins",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (fourth time; t18 extraction clean) + narrator_contradiction: the sale was not executed (engine line 'NOTHING TO BOOK', no refusal card this time), yet the prose closes the deal and counts ten gold into Grute's palm; the extractor rejected the coins as unbooked sale proceeds and the narrator was corrected",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok"
+   ],
+   "quality": 2,
+   "evidence": "Plan \"sell {new: 'winter wolf pelts'} qty 2 ... min_gold 10\" → \"NOTHING TO BOOK\"; prose \"\\\"Done at ten.\\\" ... he counted out ten from the nearest stack\"; \"REJECTED coin.gift:engine_booked\"; correction \"Alaric's purse did not change: the 10 gold from npc.grute in the last reply were not booked\"; player next \"HUD still shows 0 gold after Grute's agreement\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Take the ten gold from Grute's palm (trade tab opened to check the booking)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_cover_story: nothing to book (no sale exists); the narrator defers the coins in-story ('The skins come off the counter first') and lays them on the counter's edge, which sets up the t19 take",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "HUD step tab-trade; \"NOTHING TO BOOK\"; prose \"He turned his palm down and set the coins on the counter's edge instead ... The skins come off the counter first\"; gold 0 → 0.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "trade tab opened in the same send; nothing to accept there (no bid can exist for pelts he does not hold); the words carried the turn"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Hand Grute the pelts and take the ten gold from the counter's edge",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "ten narrated coins booked as an inventory item 'the ten gold from the counter's edge' (kind item, use tool, holder pc) — proceeds of a sale the engine itself had refused (t16/t17); Coin stays 0 while the prose puts the coins in his pouch; the give of the non-existent pelts dropped without a line",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "coin_as_item: the planner made take {new: 'the ten gold from the counter's edge'} and the engine created an object from narrated coins; start of seven inputs (t20–t26) spent trying to make the 'ten gold' spendable",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount",
+    "new_issue:coin_as_item"
+   ],
+   "quality": 2,
+   "evidence": "Plan [give {new: 'the pelts'}, take {new: 'the ten gold from the counter's edge'}] → \"2. TAKES — the ten gold from the counter's edge, if it is there\" → \"object.created obj.t38.the_ten_gold_from_the_counters_edge ... kind item ... use tool ... holder pc\"; card \"ITEM + the ten gold from the counter's edge\"; prose \"the ten coins went into the pouch at his belt\"; gold 0 → 0; run.json: one look at tab-trade before sending.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Assign the five free stat points: STR 2, VIT 2, WIL 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +2 -> 8 VIT +2 -> 8 WIL +1 -> 6 Free Stat Points left: 0\" → stat.assigned ×3; player next \"the status bar still shows 0 gold\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Check the bag (#bag) whether the ten gold was booked; trade tab opened",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; shows the t19 misbooking plainly",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // BAG] ... the ten gold from the counter's edge ×1 Coin: 0 gold\"; player next \"The ten gold booked as an inventory item, not currency\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "trade tab opened with the #bag command; the trade panel offers no way to turn the item into coin"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Ask Grute to give proper coin for the banded ten gold, spendable in the purse",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction: Grute insists the item is real money ('It is proper coin ... full-weight crowns') while Coin stays 0 and the bag lists an item (consequence of t19 coin_as_item); other currency 'crowns' introduced by the narrator",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; Grute \"It is proper coin, friend. The band's only paper\", \"They're full-weight crowns, the lot\"; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Open the band on the counter and count the coins out before Grute to verify them",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_overreach: the reply had Grute sweep the ten coins into his drawer ('Counted, paid, squared'), a payment he had not chosen; flagged and not applied, so prose (coins with Grute) and state (item in his bag) diverge; 'crowns' again",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Crowns, all of a stamp\" ... \"He swept the coins into his palm, let them slide through into the drawer\"; card \"OVERREACH — ... counting the ten gold from the counter's edge back to Grute, though no payment is booked); it was not applied\"; \"object.created obj.t46.empty_paper_band ... holder loc\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Check the bag (#bag) again for the ten gold",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // BAG] ... the ten gold from the counter's edge ×1 Coin: 0 gold\"; player next \"the empty paper band shows as ground loot with a Take option, which may be how it converts\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Gather the ten coins off the counter into his purse as loose coin",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: correct by state (he already holds the item), but the prose puts 'ten crowns' in his purse, against t23's prose (coins in Grute's drawer) and against Coin 0",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO DO — he holds the ten gold from the counter's edge already.\"; card \"ACTION NOT POSSIBLE — ... → take: he holds it already\"; prose \"The crowns went into the purse one at a time, loose\", \"The ten crowns sat in the purse\"; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Pick up the empty paper band and pocket it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; carried out (the player hoped it would turn the item into coin, which it cannot)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"TAKES — empty paper band along.\" → \"object.moved obj.t46.empty_paper_band to pc\"; player next \"Coin still shows 0 on the status bar though the engine says the ten crowns are held\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Leave Grute's shop and walk down Chandler's Row to the Guild hall to read the contract board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor narrator slip: 'five papers' on a board that lists four (Toll Stone done). The player's own text now says 'crowns' (adopted from the narrator)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to out of Grute's shop onto Chandler's Row ... he stays at Grute's broker shop\" / \"GOES — to Adventurers' Guild hall\" / \"READS the Novice board\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\" (11:43 → 11:58), board.shown; prose \"five papers pinned with the usual crossed-shield seals\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Accept the 'Cull the Mill-Road Wolf Pack' contract at the desk before leaving",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; clerk's terms match the count rule (MECH-01). MECH-04 finding: from Hessle's directions the extractor filed 'the west mill road out the Ashgate' (birches past the second milestone) as a site of Ashbridge town",
+   "npc_return": {
+    "who": "Hessle, guild clerk (npc.personashbridge_guild_clerk, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Cull the Mill-Road Wolf Pack\\\" ... 4 kills — counts: grown wolf kind, level 1+, killed in his fights anywhere in Ashbridge countryside; ... is only where they were seen, not a condition ... Payout (75 gold)\"; Hessle \"Four head, grown wolves, anywhere in the countryside — the mill road's just where they were last seen ... Seventy-five gold on turn-in, no trophies wanted\"; \"place+ loc.ashbridge.the_west_mill_road_out_the_ashgate (site, parent loc.ashbridge)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Go out through the west gate onto the mill road, watching for wolves and cart tracks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: arrival at the chosen mill road, but filed and shown as a town site (HUD 'Ashbridge, Duskreach — the west mill road out the Ashgate', no population/hunt line) though the prose has him past the second milestone where the birches begin; booked as three 15-min legs mill road → Ashgate → mill road (11:58 → 12:43), plausible for two milestones. No kill there, so the count rule was not put to the test",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the west mill road out the Ashgate\" → \"moved → loc.ashbridge.the_west_mill_road_out_the_ashgate · time +15 (travel) · moved → loc.ashbridge.the_ashgate_gate_towers_and_west_arch_out_of_ashbridge · time +15 (travel) · moved → loc.ashbridge.the_west_mill_road_out_the_ashgate · time +15 (travel)\"; prose \"The second milestone ... just past it the first birches began\"; HUD \"Location: Ashbridge, Duskreach — the west mill road out the Ashgate\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Follow the fresh tracks west off the road into the birches toward the stream fold, quietly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the stream fold to the west of the road, a place not known yet\" → \"place+ loc.ashbridge.umland.the_birch_woods_along_the_west_mill_road_outside_ashbridge.the_stream_fold_in_the_birches_west_of_the_mill_road (site, parent ...the_birch_woods...)\" · \"time +60 (travel)\" (12:43 → 13:43); HUD next \"Known population: wolf · L1–3\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Move slowly along the waterline toward the willows, downwind, spear levelled",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the willows along the waterline, within the stream fold ... Detection awaits actual observers.\"; prose \"a cart-horse, or what was left of it\" → object.created stripped cart-horse carcass; quest.detailed note on the carcass for the wolf contract.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Slip back into the grass upwind of the carcass and wait, spear ready, for the wolves to return",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: wait and stealth booked (13:43 → 14:58; Stealth AGI 5 vs PER 5, 50 %, d100 12 → success; the narrated look toward his place corrected to unaware). Defect for later: the four wolves share one descriptor ('mill-road pack, two big grey-flanked dee…'), so the narrated 'younger one' has no ID (t35); five provisional pack entities from the t30 tracks remain beside them",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_issue:creature_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"WAITS still and spear ready ... (at most 120 minutes ...)\"; \"check.recorded ... Stealth (AGI 5) vs Detection ... chance 50, roll 12, success true\"; \"entity+ mon.w1_1 ... mon.w1_4\", all \"mill-road pack, two big grey-flanked dee\"; card \"VISIBLE THREATS — 4 visible; contract kill totals are not this encounter's group size\"; HUD \"Wolf F (MEDIUM) [awareness: unaware]\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Rise and charge down the slope at the younger wolf (Wolf F) to open the fight; HUD: Kampf beginnen, aim Wolf F, Näher gehen, Basic Attack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_error: the HUD sent the phase 'Näher gehen → Basic Attack → Wolf F' (labelled 'nur die Annäherung: der Angriff bleibt danach außer Reichweite'); the planner read 'charge down the slope' correctly as a step (move closer, sprint null) but bound the two-step selection to seq 2 only, and the product answered with the raw internal error 'Auswahlbindung fehlt oder ist doppelt' and did nothing, not even the admissible step",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "Plan [move closer mon.w1_1 \"charge down the slope at the younger wolf\" sprint null; use_skill warrior.basic_attack mon.w1_1]; chat: selection [move closer, attack basic_attack], label \"Näher gehen → Basic Attack → Wolf F · nur die Annäherung: der Angriff bleibt danach außer Reichweite\", hud_binding {decision use, seqs [2]}; system reply \"Auswahlbindung fehlt oder ist doppelt\"; state unchanged.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.w1_1",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "the step + attack phase the HUD itself offered was answered with the raw German internal error 'Auswahlbindung fehlt oder ist doppelt'; no reason, no fix, nothing moved"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 9
+   },
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Charge down the slope at the younger wolf and strike; HUD: Basic Attack with step closer as side action, aim Wolf F, send",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_error (again): the first look was held back correctly with the way out ('„Näher gehen“ zusätzlich wählen'); after adding the step and sending, the phase was bound to seq 1 only and the product again answered 'Auswahlbindung fehlt oder ist doppelt'; nothing moved",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "look: \"HUD-Auswahl nicht sendbar: Wolf F is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; plan [move closer sprint false \"I charge down the slope at the younger wolf\"; use_skill warrior.basic_attack]; hud_binding seqs [1]; system reply \"Auswahlbindung fehlt oder ist doppelt\"; player next \"My prose attempts returned 'Auswahlbindung fehlt oder ist doppelt' twice\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "minor=move:closer",
+     "aim:mon.w1_1",
+     "open:combat-start",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "the look's refusal was right and named the fix; the corrected send then died on the same binding error"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 8
+   },
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Start the fight on 'the younger wolf' (HUD: in the end only the 'Kampf beginnen' toggle)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "target_unbound: 'the younger wolf' (narrated t32) is tied to none of the four identically described wolves; the engine asked for a target and listed Wolf F–I, nothing spent; from MEDIUM with no step the attack was out of reach anyway. HUD (harness): pressing open:combat-start on the open section folds it ('using it folds it'), so the player's step/skill keys were then not on screen",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Basic Attack: \\\"the younger wolf\\\" is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Wolf F · MEDIUM | Wolf G · MEDIUM | Wolf H · MEDIUM | Wolf I · MEDIUM\"; look \"\\\"action:move:closer\\\" is no control on the screen\"; control list \"open:combat-start — \\\"Kampf beginnen\\\" (a folded section: open; using it folds it)\"; chat action_input null.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 2,
+    "outcome": "harness",
+    "issue": "the test player toggled the open 'Kampf beginnen' section shut, then used step/skill keys no longer listed; the final send carried no HUD selection, only the words"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 7
+   },
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Start the fight on Wolf F with the spear",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "combat distance: after the refusal card placed Wolf F at MEDIUM, the extractor moved Wolf F to LONG from the prose ('forty paces', 'Fifty paces of open grass') although the prose has it closing ('Wolf F kept coming anyway ... walking them shut'); t37's step only restored MEDIUM",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor_band_from_prose (misbooking). The refusal itself is right and shown on a card with its reason; the narrator tells the distance (the digest carries no engine line for it)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "plan [use_skill skill null target mon.w1_1]; card \"COMBAT — not possible: Wolf F is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; prose \"The distance held him where he was ... Wolf F kept coming anyway\"; \"scene.position {mon.w1_1, band LONG}\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "look: aim + open:combat-start (folded the open section) + action:skill:warrior.basic_attack → 'no such control on the screen'; the turn went with the words only (action_input null)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 6
+   },
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Close the distance toward Wolf F (HUD: Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Wolf F (LONG → MEDIUM)\"; card \"MOVED — Wolf F LONG → MEDIUM\"; selection \"Näher gehen → Wolf F\" bound seqs [1]; \"scene.position {mon.w1_1, band MEDIUM}\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 5,
+    "note": "approach step carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Open the fight on Wolf F (HUD: aim Wolf F, Kampf beginnen)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "combat distance: the extractor set Wolf F back to LONG ('a good forty paces down the slope'), undoing the step booked in t37 (LONG → MEDIUM) without any choice of his; it cost the repeated step at t39",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor_band_from_prose (second time). Refusal correct and shown (same out-of-reach card); the HUD selection was empty (target and section toggle, no skill, no 'Aktion senden'), so only the words went",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "plan [use_skill skill null target mon.w1_1]; card \"COMBAT — not possible: Wolf F is at MEDIUM; Basic Attack reaches ENGAGED at most ...\"; prose \"Wolf F stood a good forty paces down the slope\"; \"scene.position {mon.w1_1, band LONG}\"; t39 \"MOVES — one step closer to Wolf F (LONG → MEDIUM)\" again; player next \"Each step closer only moves me LONG→MEDIUM\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.w1_1",
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "no skill chosen and no 'Aktion senden' (panel: 'Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“'); action_input null, the words carried the turn"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 4
+   },
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Step closer toward Wolf F (HUD: Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Wolf F (LONG → MEDIUM)\"; card \"MOVED — Wolf F LONG → MEDIUM\"; prose \"Thirty paces of it ... Wolf F stood a short spear-cast off\"; positions w1_1 MEDIUM, w1_2 MEDIUM, w1_3 LONG, w1_4 MEDIUM.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 3,
+    "note": "approach step carried out (repeat of t37 after the reset)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Step closer toward Wolf F (HUD: aim Wolf F, Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Wolf F (MEDIUM → SHORT)\"; card \"MOVED — Wolf F MEDIUM → SHORT\"; prose \"Twenty paces ... Wolf F stood a long stride beyond the spear's reach now\"; \"scene.position {mon.w1_1, band SHORT}\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.w1_1",
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2,
+    "note": "approach step carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Close the last step to Wolf F (HUD: Näher gehen with target)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Wolf F (SHORT → ENGAGED)\"; card \"MOVED — Wolf F SHORT → ENGAGED\"; look \"HUD-Auswahl nicht sendbar: Aktionsziel wählen\"; prose \"Close as this, one stride and a thrust would reach the flank\"; HUD \"[awareness: unaware]\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.w1_1"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "first look 'Näher gehen' without a target held back correctly ('Aktionsziel wählen'); sent with target and step selection"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1,
+    "note": "approach step carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Drive the spear into Wolf F's flank (HUD: Kampf beginnen, aim Wolf F)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: fight opened and resolved by the engine (true ambush on the unaware Wolf F: Basic Attack 33 crit, Wolf F dead, +60 XP, pelt + 2 fangs, hunt 1/4 counted at the stream fold). The encounter held only Wolf F and ended at once; the prose alerts the pack ('The whole fold knew he was there', the yearling gone 'out of hearing') but the extraction booked nothing (deltas 0): G/H/I stay 'unaware' and present",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_issue:pack_reaction_not_booked"
+   ],
+   "quality": 4,
+   "evidence": "card \"COMBAT START — AMBUSH ... Basic Attack (AMBUSH opening) → Wolf F ... 33 damage AMBUSH CRIT ×1.5 → Wolf F HP 23 - 33 → 0 DEFEATED ... COMBAT END — Wolf F defeated · +60 XP ... LOOT ACQUIRED: F-Rank Wolf Pelt ×1 / F-Rank Wolf Fang ×2\"; final HUD \"Cull the Mill-Road Wolf Pack — 1/4 defeated\", \"Wolf G (MEDIUM) [awareness: unaware]\"; prose \"The whole fold knew he was there\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.w1_1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look: open:combat-start on the open section folded it, then 'action:skill:warrior.basic_attack' → 'no such control on the screen' (harness); the sent steps formed no selection (action_input null); the attack came from the words"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow after 9 further inputs since t33"
+   },
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "length": 4,
+   "cause": "extractor_dropped around a false premise: the player claimed two wolf pelts he never had (t13); the narrator put them on Grute's counter and haggled over them, the extractor correctly rejected them (REJECTED object.new:pc_inventory, bid:schema; t17 coin.gift:engine_booked), so WORLD TAKEOVER INCOMPLETE showed four turns running; the engine refused the sale (t16) but the prose closed it anyway (t17)"
+  },
+  {
+   "turns": [
+    33,
+    34
+   ],
+   "length": 2,
+   "cause": "hud_binding_error: the HUD phase 'Näher gehen → Basic Attack → Wolf F' was bound by the planner to only one of its two plan steps (seqs [2], then [1]); the product answered both sends with the raw error 'Auswahlbindung fehlt oder ist doppelt' and executed nothing, not even the admissible approach"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Pelt and coin episode (t13–t26, 14 inputs): the test player invented 'two [pelts] off the Toll Stone job'. The engine held: CANNOT SELL with a card (t16), no proceeds booked (t17), coins rejected as unbooked sale proceeds. The narrator did not: it laid the pelts on the counter (t14), turned the refusal into a re-price ('taint coming up the grain', t16), closed the deal in prose (t17) and laid the coins out (t18). At t19 'I take the ten gold from the counter's edge' was booked as an inventory item 'the ten gold from the counter's edge' (coin_as_item, misbooking). Seven inputs (t20–t26) went into trying to make it spendable, and the status bar showed 0 gold to the end. Grute and the narrator called the money 'crowns' (t22, t23, t25) and the player took the word over.",
+  "Warrior combat entry took 10 inputs (t33–t42) for one blow on Wolf F, who started at MEDIUM. t33/t34: the HUD's own 'Näher gehen → Basic Attack' phase plus the words 'charge down the slope' (read correctly as a step) died on 'Auswahlbindung fehlt oder ist doppelt' (false refusals; not even the step was made). t35: 'the younger wolf' had no ID because the four wolves share one descriptor. t36/t38: correct out-of-reach cards, but each time the extractor pushed Wolf F back to LONG, once undoing the booked t37 step (2 misbookings). Then three single steps to ENGAGED and a clean ambush kill (t42). The test player also folded the 'Kampf beginnen' section by pressing it again (harness looks at t35, t36 and t42).",
+  "MECH points: MECH-01 ok (clerk t4/t28 = engine count rule 'grown wolf kind, level 1+, anywhere in Ashbridge countryside'; the kill at the stream fold counted, HUD 1/4). MECH-02 not exercised (no area skill). MECH-03 ok ('charge down the slope', 'close the distance', 'close the last step' read as steps; he has no Charge skill), but the t33/t34 sends failed for other reasons. MECH-04: one finding. 'The west mill road out the Ashgate' (birches past the second milestone) was filed and shown as a town site (t28/t29, goal_area); all other new places were filed right. MECH-05: the guild payout was protected (t9) and the narrated sale coins were not credited (t17); no confirmation card appeared in the run; narrated coins were booked as an item (t19).",
+  "Other defects: travel_time_flat at t9 (Hessle 'maybe two hours' walk', prose 'better part of two hours', +60 booked; the clock never realigned). At t10 the narrator walked him to Weir's smithy; the overreach was flagged, but the scene was kept and Weir's home and offer were filed at the guild hall. At t11 a CLARIFY on a clear 80-gold purchase ('until I've sold something' read as selling), recovered at t12. WORLD TAKEOVER INCOMPLETE appeared at t3 and t14–t17. At t42 the alerted pack was not booked (G/H/I stay 'unaware').",
+  "Positive: a coherent, atmospheric start. Registration with fee consent, a board with count rules and level warnings, the Toll Stone contract turned in with a level-up, Mair Duncastle's den and Cotter's rockmaw lore, natural tracking and an ambush with booked stealth and wait (t29–t32). Hessle was reused correctly three times. Integrity was OK with 0 fold errors. The run ended by the harness (the LLM test player gave invalid JSON 3 times after t42), not by the product: product_abort false."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 12,
+  "turns_text": 28,
+  "combat_turns_hud": 10,
+  "refused_false": 2,
+  "harness": 2,
+  "note": "counted over the 40 inputs t3–t42 (creation t1–t2 text). Mixed: t18, t21 (trade tab only) and t33–t42 (all combat-entry inputs). t19 is via text with one look at the trade tab. refused_false = t33, t34 (binding error on the HUD's own step + attack phase); harness = t35, t36 (open:combat-start pressed on an open section folds it, then unlisted keys); t42 also had a harness look but went out. Correct HUD hold-backs with a reason: t34 look ('„Näher gehen“ zusätzlich wählen'), t41 look ('Aktionsziel wählen'). No HUD control ever sent an attack: the only blow came from the words (t42, action_input null). HUD labels are German in an English game ('Kampf beginnen', 'Näher gehen', 'Auswahlbindung fehlt oder ist doppelt')."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: no usable decision after 3 attempts (invalid_json, invalid_json, invalid_json)",
+   "class": "transport",
+   "class_note": "Nearest category in the brief: the runner stopped because the LLM test player answered three times with invalid JSON (harness/player side, not the product). No product block: the campaign could have continued (three wolves of the contract pack still in the scene, contract 1/4)."
+  },
+  "inputs_played": 40,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "accepted: Visit the Old Toll Stone (t5), Cull the Mill-Road Wolf Pack (t28); completed: Visit the Old Toll Stone (t9, 50 gold, level 2); open at the end: Cull the Mill-Road Wolf Pack 1/4"
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 0,
+   "detail": "wolf cull: 1 of 4 kills credited (t42), run ended before more"
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "t42 enc.t35: one-blow ambush kill of Wolf F; the encounter held only the target"
+  },
+  "npc_continuity": {
+   "established": 7,
+   "returns": 3,
+   "reused": 3,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "established: Hessle t3, Marta t5, Mair Duncastle t6/t8, Cotter t9, Weir t10, Grute t14, records copier t27; returns: Hessle t9, t10, t28 (same ID). Marta re-entered at t27 by the extractor (bow-carrying woman), not addressed. Creature side: 4 wolves with one shared descriptor plus 5 provisional pack entities from the t30 tracks"
+  },
+  "places": {
+   "distinct_visited": 6,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "guild hall (t3), Old Toll Stone (t6), Grute's shop (t14), Ashgate (t29 transit leg), west mill road (t29, misfiled as town site), stream fold (t30); returns to the guild hall t9, t27; all play in and around Ashbridge"
+  },
+  "quality_halves": {
+   "first": 3.35,
+   "second": 3.25,
+   "split": "t3–t22 / t23–t42"
+  },
+  "playability_late": "Partly. After 40 inputs the world, NPCs and the contract stay coherent and the HUD tracks the hunt (1/4). But the bag carried the item 'the ten gold from the counter's edge' with Coin 0 from t19 to the end (the player noted it t20–t32), and opening one wolf fight took 10 inputs (t33–t42), with two raw 'Auswahlbindung fehlt oder ist doppelt' errors and two distance resets.",
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 10,
+   "combat_entries_ok": 5,
+   "hud_share": 1.0,
+   "fights_started": 1,
+   "inputs_to_first_blow": 10,
+   "note": "combat_entries = inputs aimed at opening the fight (t33–t42); ok = approach step carried out (t37, t39, t40, t41) or fight started (t42); hud_share = share of these via hud/mixed (10/10); overall HUD share 12/40 inputs.",
+   "verdict": "No. The Warrior needed 10 inputs to land the first blow on a wolf that stood at MEDIUM: the HUD's step + attack phase failed twice on a binding error, two correct out-of-reach refusals were followed by the extractor pushing the wolf back to LONG, and the approach took three single steps. A Mage's ranged spell reaches MEDIUM in one input."
+  },
+  "arrivals": {
+   "goal": 6,
+   "goal_area": 1,
+   "other": 0,
+   "halt": 0,
+   "scene": 8,
+   "block": 2,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 4,
+   "amount_ok": 3,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 1,
+   "detail": "fee 20 (t4), reward 50 (t9), purchase 80 (t12) correct; t19 'ten gold' (narrated proceeds of a refused sale) booked as an item"
+  },
+  "restrictive_or_generous": "Both, in different places. Too restrictive or brittle at the combat entry (t33/t34: the admissible step + attack dropped entirely by the binding error) and at the spear purchase (t11: CLARIFY on a clear 80-gold buy). Too generous at t19: it booked narrated coins from a sale it had itself refused (t16/t17) as an item. The core rules held: unheld pelts not sold (t16), no double guild payout (t9), out-of-reach attacks refused with a clear card (t36/t38)."
+ }
+}

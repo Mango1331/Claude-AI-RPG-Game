@@ -57,10 +57,13 @@ def runs(prefixes, dst, skip=(), exact=False):
 ABORTED = ('M1-C-31005',  # 0 turns: 10 Wafer pre-generation 429 on the player request
            'M1-D-31009', 'M1-H-31014', 'M1-H-31017',  # preflight 60 s timeout during the Wafer overload, no run directory
            'M1-F-31010', 'M1-F-31013')  # turn 1: the LLM player sent an invalid HUD reference, no product call (HUD-02)
+# technical aborts WITH evaluable inputs: a container restart (17:25:54 UTC) ended both K3 long runs; no run.json, the
+# last chat SillyTavern saved and the runner log are under runs/<id>/<stamp>/partial; repeats -T1 on K4
+ABORTED_PARTIAL = ('M3-W-32047', 'M3-R-32049')
 runs(('M1-',), 'kampagnen/phase1', skip=ABORTED)
-runs(ABORTED, 'kampagnen/abgebrochen', exact=True)
+runs(ABORTED + ABORTED_PARTIAL, 'kampagnen/abgebrochen', exact=True)
 runs(('M2-',), 'kampagnen/phase2')       # targeted natural checks of Phase-2 corrections, if any
-runs(('M3-',), 'kampagnen/phase3')       # free long campaigns
+runs(('M3-',), 'kampagnen/phase3', skip=ABORTED_PARTIAL)  # free long campaigns
 runs(('M4-',), 'kampagnen/gegenproben')  # Phase-4 counter-probes on the final candidate
 for fn in sorted(os.listdir(os.path.join(lab, 'logs'))):
     rid = re.sub(r'\.(log|exit)$', '', fn)
@@ -74,7 +77,12 @@ for fn in sorted(os.listdir(os.path.join(lab, 'logs'))):
     if not re.match(r'M[1-4]-', fn) and not fn.endswith('.pid'):
         put(os.path.join(lab, 'logs', fn), os.path.join(target, 'messung/protokolle'))
 ev = os.path.join(lab, 'eval')
+# technical pre-runs of Phase-2 candidates (paid, small, own run ids TV-*): with the technical pre-runs, not the evaluation
+if os.path.isdir(os.path.join(ev, 'tv')):
+    tree(os.path.join(ev, 'tv'), os.path.join(target, 'technische_vorlaeufe/tv'))
 for root, _, files in os.walk(ev):
+    if os.path.relpath(root, ev).split(os.sep)[0] == 'tv':
+        continue
     for fn in sorted(files):
         src = os.path.join(root, fn)
         dst = os.path.join(target, 'auswertung', os.path.relpath(root, ev))

@@ -19,21 +19,22 @@ Hier liegen die Originale und die Belege. Modell `z-ai/glm-5.3-flash`, Reasoning
 | M0 | `a989a370865fee6b9f0805834ef97769efd47ac9` | Phase 1 |
 | K1 | `b2336ed7779e3748a7c61a5aaf693911ecaf6ce1` | X-01 bis X-09; Phase 3: M3-W-32041 |
 | K2 | `5bbdab5e1cc4eac6b5a5aad3d9b06f0c3901c700` | + B-01, GELD-01, HUD-04 (Runner); Phase 3: M3-R-32043, M3-M-32045 |
-| K3 | `46966799b8ba9da9c526762c438668c2e7d74ed0` | + B-02; Phase 3: alle Läufe ab 16:42 UTC |
+| K3 | `46966799b8ba9da9c526762c438668c2e7d74ed0` | + B-02; Phase 3: M3-W-32047, M3-R-32049 (beide durch den Containerneustart 17:26 UTC abgebrochen) |
+| K4 | `407ccc8cd3b3ace09b3321acf2c49ca65fedfb6b` | + EXT-01, HAN-04, HUD-05, BAND-01, GELD-01-Gegenfall, EXT-02; Phase 3: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1, M3-W-32047-T1; Phase 4: M4-* |
 
 ## Verzeichnisse
 
 | Verzeichnis | Inhalt |
 |---|---|
 | `kampagnen/phase1` | gewertete Phase-1-Läufe (`M1-*`), auch Teilläufe mit gewerteten Eingaben |
-| `kampagnen/phase2` | gezielte natürliche Prüfungen von Phase-2-Korrekturen (`M2-*`), falls nötig |
+| `kampagnen/phase2` | gezielte natürliche Prüfungen von Phase-2-Korrekturen (`M2-*`); bisher keine: die natürliche Gegenprüfung jeder Korrektur liegt in den Langkampagnen des jeweiligen Kandidaten (`phase3`) und in den Gegenproben, die bezahlten technischen Vorläufe unter `technische_vorlaeufe/tv` |
 | `kampagnen/phase3` | freie Langkampagnen (`M3-*`) |
 | `kampagnen/gegenproben` | Gegenproben der Phase 4 (`M4-*`) |
-| `kampagnen/abgebrochen` | technische Abbrüche ohne gewertete Eingabe; jeder mit technischer Wiederholung unter eigener ID |
-| `technische_vorlaeufe/` | Stub-Läufe und Fehlerinjektion ohne Providerkosten |
+| `kampagnen/abgebrochen` | technische Abbrüche, jeder mit technischer Wiederholung unter eigener ID. Ohne gewertete Eingabe: die `M1-*`. Mit gewerteten Eingaben: M3-W-32047 und M3-R-32049 (Containerneustart 17:25:54 UTC bei Zug 35 bzw. 34; kein `run.json`, gesicherter Chat, Runnerprotokoll, Digest und abgeleitetes `via.json` unter `<stempel>/partial/`) |
+| `technische_vorlaeufe/` | Stub-Läufe und Fehlerinjektion ohne Providerkosten; `tv/` bezahlte kleine technische Vorläufe einzelner Kandidaten (eigene Lauf-IDs `TV-*`) |
 | `messung/meter/` | Ledger des Budgetwächters, Budget und Anteile, Anfrage-Bodies je Lauf, Abrechnungsstart |
 | `messung/protokolle/` | Wächter, Warteschlangen, Verfügbarkeitstor, `runs.txt` (Zeitleiste aller Starts, Enden und Eingriffe) |
-| `auswertung/` | Raster (`RUBRIC.md`, `WATCH.md`, `P2_EVAL_BRIEF.md`); Bewertung je Lauf (`*.eval.json`); Phase-1-Aggregat (`P1_AGGREGAT.txt`); Experimentregister `EXPERIMENTE.md` (X-01 bis X-14) |
+| `auswertung/` | Raster (`RUBRIC.md`, `WATCH.md`, `P2_EVAL_BRIEF.md`); Bewertung je Lauf (`*.eval.json`); Phase-1-Aggregat (`P1_AGGREGAT.txt`); Experimentregister `EXPERIMENTE.md` (X-01 bis X-19, Beobachtungen B-01 bis B-04) |
 | `werkzeuge/` | Laborwerkzeuge außerhalb des Repositorys: Budgetwächter, Transportwarteschlange, Start- und Planskripte, Digest, Aggregat, Archivskript |
 
 Die Rot/Grün-Tests und Reproduktionsfixtures der Korrekturen liegen im Repository auf dem Experimentbranch: `avereth-engine/tests/replay/mechnt_*.test.js` und `avereth-engine/tests/replay/fixtures/mechnt/`.

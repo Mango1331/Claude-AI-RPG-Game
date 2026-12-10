@@ -370,3 +370,148 @@ Ursache, Varianten, Änderungen, Repro, Gegenprobe, Ergebnis, Schutzfälle, Kost
 - **Tests:** tests/live_runner/player_completion.test.js +2 (Rettung; nichts Brauchbares → Abbruch). test:tools 256/256.
 - **Entscheidung:** übernommen, Commit `5bbdab5e`; K2 = 5bbdab5e (nur Runner, Produktcode gleich 60f0ae7c).
   M3-W-32041 bleibt mit rc=1 gewertet; technische Wiederholung M3-W-32041-T1 mit eigener ID.
+
+## Beobachtung B-03 – andere Münzworte in der Erzählung (other_currency) – kein Eingriff
+
+- **Befund (Phase 1, 9 Züge in 4 Läufen):** „Three silver a telling“, „a copper more than cold — that's 2 gold“, „six
+  shillings“, „a copper a night“, „two copper— … Two gold“. Alle Buchungen in Gold; keine Fehlbuchung, keine Ablehnung
+  wegen einer anderen Münze. Der Planner fragt bei einer Summe in Silber/Kupfer nach (commands.js `otherCoin`, CLARIFY).
+- **Ursache:** Stil des Modells. Die Regel steht schon in jedem Erzählerzug (context.js `V4_OUTPUT_LINE`: „Every sum of
+  money is whole gold … copper and silver are metals, never money“) und in der Lore (lore.currency, wortabhängig).
+- **Entscheidung:** kein Eingriff (keine belegte Folge für Buchung oder Spielfluss; eine schärfere Promptregel wäre
+  vorsorglich). Beobachtung in Phase 3: Folgezüge, in denen der Spieler in Kupfer/Silber zahlen will.
+
+## X-15 EXT-01 – Antwortzeilen für nicht gefragte Schritte melden „Weltübernahme unvollständig“ (extractor_dropped)
+
+- **Befund (Phase 1, Ursache extractor_dropped 10 Züge in 6 Läufen):** Die Hälfte der Fälle war „content-free … without
+  visible loss“: Der Extractor schrieb Antwortzeilen für Schritte, die keine fragen (guild.register, board.read, ein
+  Schritt ohne Nummer). Der Parser verwarf sie (`answer for step "2" that was not asked`), die Antwort galt als `partial`,
+  unter der Antwort stand „WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read … Erneut übernehmen ·
+  swipe“. Der Spieler wird zu einem unnötigen Neuaufruf oder Swipe eingeladen; die Bewerter zählen eine
+  Wiederherstellungsgelegenheit.
+- **Korpus (kostenlos):** Phase 1 + M3-W-32041: 25 unvollständige Übernahmen, davon 7 allein aus diesem Grund.
+  Architektur-Naturtest (Archiv, alle Läufe): 100, davon 27 allein aus diesem Grund. Die übrigen Gründe (abgebrochene
+  Zeile, place ohne name, quest.detail, bid mit erfundener ID, memory ohne text, Antwort mit falschem Feld) bleiben.
+- **Ursache:** extract.js `parseExtraction` zählt jede verworfene Zeile als `dropped`; eine Antwort für einen nicht
+  gefragten Schritt hat keine Form, in der die Engine sie anwenden könnte, verliert also nichts.
+- **Varianten:** A (übernommen): solche Zeilen weiter als verworfen protokollieren (delta.rejected, rule schema), aber
+  nicht als `dropped` zählen. B (verworfen): Extractorvertrag schärfen („answer only the asked steps“): modellabhängig,
+  ändert jeden extract-Prompt. C (verworfen): Hinweis ganz entfernen: verlöre echte Verluste.
+- **Repro/Test:** tests/replay/mechnt_extract.test.js: D-31009-T2 #3 und A-31001 #5 ohne Hinweis, Ablehnung weiter
+  protokolliert; Schutzfälle A-31001 #14 (abgebrochene Zeile: weiter unvollständig), falsch nummerierte Antwort (der
+  gefragte Schritt fehlt: weiter unvollständig), kaputte Antwort eines gefragten Schritts (dropped 1). Neu: eine Meldung
+  „nothing“ neben einer solchen Zeile ist ein sauberer Bericht (kein Notfallaufruf). Basis 3 rot, 2 Schutzfälle grün;
+  Kandidat 5/5.
+- **Replays:** Modern 0 offen (keine Änderung von Prompt oder Welt).
+- **Entscheidung:** übernommen, Commit `0003d476` (Batch 0 offen, Modern 0 offen, npm test 4449/4449, test:tools 256/256).
+  Nicht in K3 (Phase-3-Läufe ab 16:42 UTC laufen auf `46966799`); natürliche Gegenprobe in Phase 4.
+
+## X-16 HAN-04 – genannter Preis nur als Fakt gemeldet: Kauf scheitert (F-31010-T1 #16/#17)
+
+- **Befund:** Brenna nennt den Preis des Dachzimmers zweimal mit Münzwort („Night's one gold“, „One gold the night“),
+  innerhalb seines Limits von 1 Gold. Der Extractor antwortet auf den buy-Schritt `priced: true`, meldet den Preis aber
+  nur als fact („offers lodging … loft room for the night at one gold“), nie als ihre offer-Zeile: „NOT BOUGHT — … named
+  no binding total“. In #17 zahlt er „one gold coin into Brenna's palm“: NOT PAID, keine Karte (kein Angebot, an das sie
+  binden könnte). Bewerter: extractor_answer_without_amount, handover_words_not_read.
+- **Korpus (kostenlos):** Phase 1 + M3-W-32041 und alle Läufe des Architektur-Naturtests: 51 buy-Antworten, alle
+  `priced: true`; 12 ohne offer-Zeile, 7 davon endeten mit NOT BOUGHT (die übrigen fanden ein offenes Angebot).
+- **Ursache:** Der Antwortvertrag des buy-Schritts (content/deltas.json `expected.buy`) fragt nur „did someone name a
+  price“; dass dieser Preis als offer-Zeile zu melden ist, steht nirgends dort. Die Regel „A price someone merely mentions
+  is a fact“ zieht das Modell zum fact.
+- **Varianten:** A (übernommen): ein Satz im buy-Antwortvertrag („priced true: report that price as the seller's offer line
+  too (he can buy it now), never only as a fact“). B (verworfen): die gebundene Reparatur Z3.1 (`issues`) wieder als
+  zweiten Aufruf schalten: ein zusätzlicher Modellaufruf in jedem vierten Kaufzug. C (verworfen): „into her palm“ als
+  Übergabe lesen: neue Phrasenregel im eingefrorenen Finanzleser (N9 B). D (verworfen): Preis aus dem fact übernehmen:
+  Engine würde aus einer Erzählnotiz buchen.
+- **Repro/Test:** tests/replay/mechnt_offer.test.js (Fixture M1-F-31010-T1): Regel steht im extract-Prompt von #16;
+  Schutzfälle: Aufzeichnung bucht unverändert nichts; der pay-Schritt in #17 bleibt ohne die Regel. Basis 1 rot,
+  2 Schutzfälle grün; Kandidat 3/3.
+- **Replays:** Modern 0 offen (extract-Prompts der Züge mit buy-Schritt; Promptregel HAN-04 ergänzt).
+- **Restrisiko:** Wirkung nur über das Modell; Gegenprobe Phase 4 (F-31010, A-31001, A-31002: buy-Antworten ohne offer).
+- **Entscheidung:** übernommen, Commit `d6db5818` (Batch 0 offen, Modern 0 offen, npm test 4452/4452, test:tools 256/256).
+  Nicht in K3; natürliche Gegenprobe in Phase 4.
+
+## X-17 HUD-05 – HUD-Phasenauswahl „näher + Angriff“ zweimal als „Auswahlbindung fehlt“ abgelehnt (M3-W-32041 #33/#34)
+
+- **Befund:** Warrior wählt im HUD den Kampfstart mit Schritt näher und Basic Attack (Auswahl = 2 Schritte). Der Planer
+  bindet nur `seqs:[1]`; reconcileHudPlan lehnt ab („Auswahlbindung fehlt oder ist doppelt“). Zwei Eingaben verloren,
+  Bewerter: hud_binding_error ×2, false_refusal ×2.
+- **Ursache:** Das Bindungsbeispiel im Planer-Prompt (planner.js) zeigte fest `"seqs":[1]`; bei einer Auswahl mit zwei
+  Schritten kopiert das Modell dieses Beispiel. Die Prüfung verlangt genau die Schritte der Auswahl.
+- **Varianten:** A (übernommen): das Beispiel nennt die Schritte der aktuellen Auswahl (`hudCommands(selection)`); dazu
+  eine enge Ergänzung: eine Teilbindung wird nur dann vervollständigt, wenn der Plan genau einen Lauf von Befehlen hat,
+  der Schritt für Schritt der Auswahl gleicht (ohne needs/targets/item/area, sprint nur false/null). B (verworfen): die
+  Bindungsprüfung allgemein lockern (jede Teilmenge genügt): ließe fremde Befehle als Auswahl durch. C (verworfen):
+  zweiter Planeraufruf bei Bindungsfehler: zusätzlicher Modellaufruf.
+- **Repro/Test:** tests/replay/mechnt_hud.test.js (Fixture M3-W-32041): #33/#34 ohne action_error, Schritt MEDIUM→SHORT,
+  Angriff außer Reichweite korrekt nicht gemacht; Prompt zeigt `[1,2]`; Schutzfälle: Einzelschritt #37 unverändert `[1]`,
+  jede andere Abweichung (anderes Ziel, andere Fähigkeit, needs, sprint true, falsche Reihenfolge, zwei Läufe, leere
+  oder widersprüchliche Bindung) wird wie bisher abgelehnt. Basis 4 rot, 2 Schutzfälle grün; Kandidat 6/6.
+- **Replays:** Batch 0 offen, Modern 0 offen (keine neue Regel nötig). npm test 4458/4458, test:tools 256/256.
+- **Kosten:** 0 USD. **Entscheidung:** übernommen, Commit `38f885dc`. Natürliche Gegenprobe Phase 4 (Warrior/Rogue HUD).
+
+## X-18 BAND-01 – Extractor setzt eine Kreatur aus Prosa-Entfernung zurück (M3-W-32041 #36/#38)
+
+- **Befund:** Nach dem verweigerten Kampfstart („Wolf F is at MEDIUM; Basic Attack reaches ENGAGED at most“) erzählte der
+  Erzähler „forty paces“; der Extractor meldete `position mon.w1_1 LONG`. Der Schritt LONG→MEDIUM aus #37 wurde in #38
+  wieder rückgängig gemacht, der Warrior musste denselben Schritt wiederholen (#39). Bewerter: extractor_band_from_prose ×2,
+  Fehlbuchung ×2, ein zusätzlicher Zug; Warrior brauchte 10 Eingaben bis zum ersten Treffer.
+- **Korpus (kostenlos):** Bandänderungen des Extractors direkt nach einem verweigerten Kampfstart: 11 im
+  Architektur-Naturtest, 2 in M3-W-32041 (beide gegen das in der Verweigerung genannte Band); dazu im Architektur-Naturtest 27 weitere
+  Bandänderungen ohne gebuchten Engine-Schritt dieses Zuges.
+- **Ursache:** Der Extractorvertrag sagt „Preserve an established band unless the reply clearly changes distance“, aber
+  sein Katalog zeigt kein Band (PRESENT nur mit Namen); der Extractor kann das etablierte Band nicht bewahren und
+  übersetzt jede genannte Entfernung neu.
+- **Varianten:** A (übernommen): eine Extractor-Zeile `RANGE BANDS NOW` mit den Bändern der anwesenden Kreaturen und
+  Bedrohungen (nur außerhalb eines Kampfes, nur C-Pfad) und dem Satz „keep each unless the reply clearly moves someone
+  nearer or farther; a distance it only names is no move“. B (verworfen): Engine hält das in der Verweigerung genannte
+  Band fest (T2-Erweiterung): würde auch erzählte Annäherungen der Kreatur blockieren (NPC-Autonomie): 7 der 13
+  Korpusfälle waren Annäherungen, 6 Entfernungen. C (verworfen): Erzähler auf Bänder statt Schritte verpflichten: ändert die Erzählung
+  jedes Kampfvorfelds, behebt die Neuübersetzung im Extractor nicht.
+- **Technische Vorprobe TV-BAND01 (Gruppe x, 18 Aufrufe, 0,0093 USD, kein 429):** aufgezeichnete extract-Aufrufe #36/#38,
+  je 3× Basis (38f885dc) gegen Kandidat: Basis LONG in 4/6 (#36 2/3, #38 2/3), Kandidat 0/6 (#36: MEDIUM, SHORT – die
+  Erzählung lässt den Wolf näherkommen –, MEDIUM; #38: keine Positionszeile ×3). Schutzfall (gleicher Prompt, Antworttext
+  durch klar erzählten Rückzug ersetzt): beide Varianten 3/3 LONG.
+- **Repro/Test:** tests/replay/mechnt_band.test.js (Fixture M3-W-32041): #36/#38 zeigen Wolf F MEDIUM; Zeile listet alle
+  vier Wölfe; Schutzfälle: Aufzeichnung bucht unverändert (nur Vertrag), keine Zeile in Stadtzügen ohne Kreatur, keine
+  Zeile im Kampf und außerhalb des C-Pfads. Basis 3 rot, 3 Schutzfälle grün; Kandidat 6/6.
+- **Replays/Tests:** Modern 0 offen (BAND-01-Regel; 4 exakte Einträge mit neuem Extractor-Fingerabdruck, Ausgabe/Welt
+  geprüft gleich), Batch 0 offen, Kontextregister um `RANGE BANDS NOW` ergänzt (Klasse P, Rolle X).
+- **Kosten:** 0,0093 USD (TV-BAND01). **Entscheidung:** übernommen, Commit `49b8a38f` (npm test 4465/4465, test:tools
+  256/256). Restrisiko: Wirkung über das Modell; natürliche Gegenprobe in Phase 4 (Kampfvorfeld Warrior/Rogue).
+
+## Beobachtung B-04 – Münzen als Inventargegenstand (M3-W-32041 #19) – durch GELD-01 bereits behoben
+
+- Auf K1 (`b2336ed7`, vor GELD-01) wurde „I take the ten gold from the counter's edge“ zum Gegenstand „the ten gold from
+  the counter's edge“. Replay auf dem aktuellen Stand: „TAKES — … coin counts in his purse“, kein Objekt. Natürlicher
+  Gegenfall als Test ergänzt (tests/replay/mechnt_trade.test.js), Commit `7ead7dc0`. Kein neuer Eingriff.
+
+## X-19 EXT-02 – bekannte Orte und Kreaturen per ID ohne Namen/Art verworfen („Weltübernahme unvollständig“, verlorene Ankunft)
+
+- **Befund:** M3-R-32043 und M3-M-32045 (K2): 22 unvollständige Übernahmen; wiederkehrende Schemaverwürfe
+  `place: $.name: expected string` (6) und `creature: $.species: expected string` (5). Rohzeilen:
+  `{"type":"place","ref":"loc.alderwatch.guild_hall","known":"here","alaric_here":true}`,
+  `{"type":"place","id":"loc.glassmere.guild_hall","known":"here","alaric_here":true}`,
+  `{"type":"creature","id":"mon.npcdannetdog","here":true}`.
+- **Korpus (kostenlos):** Phase 1 + Phase 3 + Architektur-Naturtest: 147 unvollständige Übernahmen; 34 mit namenloser
+  Ortszeile, 5 mit artloser Kreaturzeile; bei 36 war das (allein oder mit einer ungefragten Antwort) die einzige Ursache.
+- **Ursache:** Vertrag und Schema widersprechen sich: der Vertrag sagt „A known place by its id as ref“ und „a known one
+  by id“, das Zeilenschema verlangt `name` bzw. `species` trotzdem. Das Modell folgt dem Vertrag und wird verworfen. Folge
+  nicht nur ein Hinweis: M1-G-31012 #13 trug die Erzählung ihn in die Gildenhalle, die verworfene Zeile ließ ihn in
+  „Glassmere“; #14 lehnte die Abgabe als „contracts are turned in at a Guild hall“ ab (falsche Ablehnung, vom Bewerter als
+  narrator_contradiction gezählt).
+- **Varianten:** A (übernommen): softLine ergänzt, was die Zeile über einen bekannten Datensatz weglässt, aus dem Datensatz
+  selbst – Name eines bekannten Orts (ref = bekannte ID; auch als `id` geschrieben), Art einer bekannten Kreatur (id) –
+  wie es softLine schon für Fäden per ID tut (KR2-07). Ein neuer Ort braucht weiter seinen Namen, eine unbekannte oder
+  personenhafte ID weiter die Art. B (verworfen): `name`/`species` im Schema optional machen: ändert den Vertragstext
+  aller Züge („name?:string“) und lädt das Modell ein, auch neue Orte namenlos zu melden. C (verworfen): solche Zeilen
+  stillschweigend ignorieren (wie EXT-01): verlöre die berichtete Ankunft in G-31012 #13.
+- **Repro/Test:** tests/replay/mechnt_extract.test.js (EXT-02): F-31010-T1 #16 und W-32041 #3 ohne Verwurf; G-31012 #13
+  in der Gildenhalle, #14 (verkettet) ohne „not at a Guild hall“, stattdessen der richtige Grund („ledger has not been
+  found“, Teilstufe angeboten); bekannte Kreatur per ID wird diese Kreatur. Schutzfälle: neuer Ort ohne Namen, unbekannte
+  Orts-ID, unbekannte Kreatur-ID und eine Personen-ID bleiben verworfen. Basis 3 rot, 6 Schutzfälle grün; Kandidat 9/9.
+- **Replays/Tests:** Batch 0 offen, Modern 0 offen (kein Prompt geändert; kein Modernfall enthielt solche Zeilen),
+  npm test 4469/4469, test:tools 256/256.
+- **Kosten:** 0 USD. **Entscheidung:** übernommen, Commit `407ccc8c` = Kandidat **K4** (K3 + EXT-01, HAN-04, HUD-05,
+  BAND-01, EXT-02). Die beiden noch nicht gestarteten Langkampagnen (M3-M-32051, M3-W-32041-T1) und die 14 Gegenproben
+  (M4-*) laufen auf K4.

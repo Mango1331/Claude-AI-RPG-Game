@@ -506,6 +506,13 @@ export function actionBands(selection,state,content) {
 /** Accept one unambiguous misplaced binding, without inventing any part of the player's plan. */
 export function normalizeHudBinding(value) {
     const nested=value?.commands?.filter(c=>c && Object.hasOwn(c,'hud_binding')) || [];
+    // Mechanik-Naturtest BOARD-01 (M3-M-32059-T1 #81): the plan repair kept the root binding and repeated it inside the
+    // bound command. A copy equal to the root binding adds nothing and is dropped; a different one stays refused
+    if(Object.hasOwn(value || {},'hud_binding') && nested.length===1 && Array.isArray(value.hud_binding?.seqs)
+        && value.hud_binding.seqs.includes(nested[0].seq) && canonical(nested[0].hud_binding)===canonical(value.hud_binding)) {
+        const copy=clone(value);for(const c of copy.commands)delete c.hud_binding;
+        return {value:copy,normalized:true};
+    }
     if(Object.hasOwn(value || {},'hud_binding') || nested.length!==1)return {value,normalized:false};
     const binding=nested[0].hud_binding;
     if(!binding || !Array.isArray(binding.seqs) || !binding.seqs.includes(nested[0].seq))return {value,normalized:false};

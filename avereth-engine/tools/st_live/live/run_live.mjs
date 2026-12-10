@@ -121,6 +121,17 @@ export function doneEnd(ev) {
 }
 
 /** Options: defaults, then the config file, then the command line. */
+/**
+ * HUD-08 (Mechanik-Naturtest M3-W-32041-T1 turn 62): one decision played in the page. With the HUD on, words alone go as a
+ * player's do (driver.act without steps: typed, then a real click on SillyTavern's send button), so the page's own checks
+ * run first and a send the game refuses is a look (HUD-02). driver.send's jQuery trigger ran SillyTavern's send before the
+ * page's capture listeners: the engine refused the send at generation (a skill marked without its target), after the
+ * message was in the chat, which then had no reply and ended the run. With the HUD off, the plain send as before.
+ */
+export function playTurn(driver, d, { hud = true } = {}) {
+    return d.hud?.length || (hud && d.message) ? driver.act(d, { requireReady: true }) : driver.send(d.message, { requireReady: true });
+}
+
 export function options(argv = process.argv.slice(2), env = process.env) {
     const flag = (k) => argv.includes(k);
     const arg = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
@@ -513,7 +524,7 @@ export async function run(o) {
             for (;;) {
                 log(`turn ${turn}${looks.length ? ` (look ${looks.length})` : ''}: ${d.hud?.length ? `[HUD ${d.hud.join(' · ')}] ` : ''}${clip(d.message, 100)}`);
                 if (!looks.length) sends.push({ turn, at: Date.now() });
-                r = d.hud?.length ? await driver.act(d, { requireReady: true }) : await driver.send(d.message, { requireReady: true });
+                r = await playTurn(driver, d, { hud: o.hud });
                 if (!r.looked) break;
                 looks.push({ hud: d.hud, steps: r.steps, ...(r.note ? { note: r.note } : {}) });
                 if (looks.length > MAX_LOOKS) { r = { ok: false, problem: `${MAX_LOOKS} HUD looks in one turn without playing it` }; break; }

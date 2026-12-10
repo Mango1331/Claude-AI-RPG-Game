@@ -375,6 +375,7 @@ export class Driver {
             if ((await this.probe()).len > before.len) sent = true;
         }
         if (!sent && words) {
+            if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
             const status = () => document.getElementById('avereth-action-status')?.textContent?.trim() || '';
             const was = await p.evaluate(status).catch(() => '');
             await p.click('#send_but', { timeout: 5000 }).catch(() => {});

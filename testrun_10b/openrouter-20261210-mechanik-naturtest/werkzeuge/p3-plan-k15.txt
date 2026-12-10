@@ -1,0 +1,9 @@
+# group p3 part of p34-plan-k15.txt
+# Mechanik-Naturtest: the last natural runs on the final candidate K15 = K14 c023680d + BOARD-01 (src/action_input.js
+# normalizeHudBinding: a nested copy equal to the root hud_binding is dropped; M3-M-32059-T1 #81).
+# - M3-W-32063: a Warrior long run on the final state (Phase 3: only M3-W-32057 on K9 ended regularly; the final state has no
+#   Warrior long run yet); new seed, guide nt_p2_warrior_hud as before, start city by rotation; group p3, share 0.21.
+# - M4-H-31017: the last Phase-4 counter-probe of p4-plan-k14.txt not started (its K14 lane was stopped at 21:18); pair with
+#   M1-H-31017-T1, as before.
+# - M4-G-31015-T1: technical repeat of M4-G-31015 (K14): ended at turn 1 by the runner's look limit, the test player invented
+nt_p2_warrior_hud 32063 Glassmere M3-W-32063 0.21

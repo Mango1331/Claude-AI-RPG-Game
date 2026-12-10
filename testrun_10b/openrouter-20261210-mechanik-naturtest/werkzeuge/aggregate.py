@@ -3,7 +3,7 @@ import json, glob, sys, collections, re
 files = sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else 'eval/P1-*.eval.json'))
 T = collections.Counter(); causes = collections.Counter(); cause_runs = collections.defaultdict(set); watch = collections.Counter(); rows = []
 for f in files:
-    d = json.load(open(f)); run = d['run']; C = collections.Counter()
+    d = json.load(open(f)); run = d['run']['id'] if isinstance(d['run'], dict) else d['run']; C = collections.Counter()  # an aborted run's eval names it in run.id
     for i in d['inputs']:
         C['inputs'] += 1
         lg = i.get('legit'); C['legit_' + str(lg).lower()] += 1

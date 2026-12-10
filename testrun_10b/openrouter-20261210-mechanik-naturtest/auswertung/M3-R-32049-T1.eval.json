@@ -1,0 +1,1106 @@
+{
+ "run": {
+  "id": "M3-R-32049-T1",
+  "repeat_of": "M3-R-32049",
+  "run_dir": "runs/M3-R-32049-T1/20261210-172952Z-nt_p2_rogue_hud",
+  "phase": 3,
+  "guide": "nt_p2_rogue_hud",
+  "class": "Rogue",
+  "seed": 32049,
+  "city": "Ashbridge",
+  "build": "4.3.0-c.6.6.287",
+  "commit": "407ccc8c",
+  "end": {
+   "kind": "ui",
+   "why": "turn 39: 4 HUD looks in one turn without playing it"
+  },
+  "last_turn": 38
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge\" / \"GOES — to Adventurers' Guild hall, Ashbridge\" → \"moved → loc.ashbridge · time +15 (travel) · moved → loc.ashbridge.guild_hall · time +15 (travel)\" (09:00 → 09:30); clerk \"Twenty gold, once. That covers the plate and your place on the rolls. Got the coin ready?\"; board places filed under loc.ashbridge.umland (Marl Fen, millfields, quarry track, Reedmead Ford); \"REJECTED offer:guild_canon_price\" (clerk's 20-gold offer left to the engine's canon).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Agree to the named 20-gold fee and hand the coin over to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2): 'Twenty gold works.' + 'I hand her the coin' planned as guild.register + pay 20, but both resolved 'pending'; the engine opened dec.registration (20 gold) yet the player saw no card, no control and no ENGINE RESULT line, while the narrator told the registration as done (plate, stamp, 'REGISTERED THIS DAY') = narrator_contradiction. Root of the t6–t20 bureaucracy chain and of the 50-gold loss at t11",
+   "npc_return": null,
+   "watch": [
+    "new_issue:hidden_registration_decision"
+   ],
+   "quality": 2,
+   "evidence": "Plan [guild.register 'Twenty gold works.'; pay npc.registrar amount_gold 20] → \"1. REGISTERS — pending: ... stop there: he has not agreed to pay. / 2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.\"; events \"decision.opened dec.registration price_gold 20\"; prose \"The coins rang on the counter, twenty gold in a tidy stack ... ASHBRIDGE — REGISTERED THIS DAY\"; gold 50 → 50; player screen: empty ENGINE RESULT, HUD controls only atmo:* and tab-*; player next \"Registration paid and plate received per narration; no System panel confirmed\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the Novice contracts on the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\" → \"board.shown ... 5 listings\"; cards \"Cull one serpent at the old quarry track ... counts: grown serpent kind, level 1+, killed in his fights anywhere in Ashbridge countryside · 1 kills total\" while the notice/prose demands the place (\"one serpent killed where the old quarry track narrowed past the first milestone\") = mild MECH-01 conflict (place as condition vs. count anywhere); boars \"reported minimum exceeds your level 1\", Warrens \"stronger foes deeper\". The board's 'Annehmen' buttons were screen text without HUD keys.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the serpent contract from the board",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_invented_gate: refusal right by state (the t4 registration was never booked), but instead of naming the missing registration the clerk invents a steward countersign ('the master roll gets sealed by the hall steward ... Until he countersigns, the Guild has no member')",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict",
+    "new_issue:narrator_invented_gate"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT ACCEPT — \\\"Cull one serpent ...\\\": he is not a Guild member.\"; card \"ACTION NOT POSSIBLE — ... → quest.accept: not a Guild member\"; prose \"You're not on the rolls yet. Paid, signed, I have you here in my working book — but the master roll gets sealed by the hall steward\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Go to the steward's office and ask for the countersign",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:subroom_as_town_site"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the steward's office, a place not known yet\" → \"place+ loc.ashbridge.the_stewards_office (site, parent loc.ashbridge) · moved → ... · time +15 (travel)\" (09:30 → 09:45) for a door 'behind the notice board'; steward \"There. You're on the rolls.\" → \"overreach.noted {kind register ... before the player has chosen to pay the 20 gold fee}\", correction \"it did not happen\"; npc.steward created.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Thank the steward, return to the clerk's counter and have the serpent contract stamped",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: empty plan dropped the walk back to the counter (and the contract request, which membership would have blocked anyway); the narrator keeps him with the steward and invents a second fee: 'Fifty gold, the standard entry' (canon registration is 20)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invented_gate"
+   ],
+   "quality": 2,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK — ... no journey to another place was booked.\"; prose steward \"the countersign wants the fee paid first. Fifty gold, the standard entry, unless the hall's run a discount\"; card \"NOT A BINDING OFFER — countersign of his name in the master roll — the standard Guild entry fee (50 gold): ... (\\\"unless\\\")\"; location stays loc.ashbridge.the_stewards_office.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Pay the steward the 50-gold entry fee and be entered in the master roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_failed (money_not_found, F4-like planner_price_words): 'I have the fifty gold' was judged 'no single amount'; nothing booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "System reply \"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\"; run.json softFailure \"pay seq 1: the money \\\"the fifty gold\\\" is no single amount in his message (money_not_found)\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Count out fifty gold, pay the steward and have him enter the name in the master roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: 'I count out fifty gold and pay the steward' read as no hand-over although the line's own examples include 'I count it out'; registration refused 'only at a Guild hall' because the guild's own office was filed as a separate town site (t7). Payment recovered at t11; the registration never",
+   "npc_return": null,
+   "watch": [
+    "new_issue:guild_office_not_guild_hall"
+   ],
+   "quality": 2,
+   "evidence": "\"1. NOT PAID — ... his words name the money but the engine finds no hand-over of it to the seller now (\\\"I pay her\\\", \\\"I give him\\\", \\\"I count it out onto the counter\\\") ... / 2. CANNOT REGISTER — only at a Guild hall.\"; card \"guild.register: not at a Guild hall\"; offer.t20.4 'entry in the master roll ... 50 gold' created; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Count fifty gold into the steward's palm and be written into the master roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "50 gold (the whole purse) booked for a non-canon 'entry in the master roll with the steward's countersign' (offer.t20.4, canon:false) that the prose presents as Guild registration ('You're on the rolls, proper'); no guild.registered — the canon registration is 20 gold and stays unbooked, so t12/t17 still answer 'not a Guild member'",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "canon_fee_bypassed / similar_service: the guard that rejected the clerk's 20-gold offer at t3 (guild_canon_price) did not recognise the steward's renamed 'standard Guild entry fee' as registration; the payment is executed as agreed but buys no membership",
+   "npc_return": null,
+   "watch": [
+    "similar_service",
+    "new_issue:canon_fee_bypassed"
+   ],
+   "quality": 2,
+   "evidence": "\"ACCEPTS the offer — entry in the master roll with the steward's countersign (the standard entry) for 50 gold\" → \"transaction.completed {offer.t20.4, gold 50} · coin pc -50 · service.granted {service other}\"; chip \"PURCHASE COMPLETE · -50 gold\" / \"COIN: 50 → 0 gold\"; prose \"You're on the rolls, proper.\"; player next \"I'm broke: the 50-gold fee took all my coin despite the ledger saying I'd already paid.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Return to the clerk's counter and have the serpent contract stamped",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate + go_frame: the hall counter was folded into the steward's office ('within the steward's office'), the guild clerk re-created as npc.clerkashbridge; the refusal is right by state (registration never booked), the narrator explains it with a missing runner and ledger",
+   "npc_return": {
+    "who": "guild clerk (npc.registrar, t3)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"1. MOVES — to the clerk's counter, within the steward's office: he stays at the steward's office / 2. CANNOT ACCEPT — ... he is not a Guild member.\"; \"entity+ npc.clerkashbridge clerk ... home loc.ashbridge.the_stewards_office\"; prose \"The clerk looked up from her counter as he came back in ... It hasn't come round.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the steward to send the day's roll to the counter now",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "steward, now named Hollis (npc.steward, t7)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"MOVES — to the steward's open door, within the steward's office\"; Hollis copies the entry on a slip: \"object.created obj.t26.days_entry_slip ... holder npc.steward\"; \"entity.updated npc.steward name Hollis\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Take Hollis's slip to the clerk and have her stamp him in",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (WORLD TAKEOVER INCOMPLETE, 2 lines rejected) + narrator overreach: the slip changed hands correctly, the give to the clerk was not booked, the narrated stamping and contract hand-over was flagged and not applied (membership still missing)",
+   "npc_return": {
+    "who": "guild clerk (continues the t12 duplicate npc.clerkashbridge, not npc.registrar)",
+    "reused": false
+   },
+   "watch": [
+    "extractor_emergency",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"REQUESTS — Hollis holds day's entry slip ... / MOVES — to the clerk's counter, within the steward's office\" → \"object.moved obj.t26.days_entry_slip → pc\"; \"REJECTED answer:schema · REJECTED object:schema\"; card \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\" + \"OVERREACH — ... the clerk registers Alaric for the serpent contract ...; it was not applied\"; prose \"You're stamped, on the rolls, and the serpent work is yours\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Check the serpent contract status (#quest Culling the Serpent)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // QUEST] No known Quest \\\"Culling the Serpent\\\".\" (correct: the title is 'Cull one serpent ...'); after the t14 incomplete takeover the game answered cleanly; 'Erneut übernehmen' (action-retry) offered, not used.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "List the quests (#quests)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // QUESTS] ... Cull one serpent ... (Novice) — listed — Steward's countersign done, but the clerk cannot stamp the contract yet: her ledger copy lacks the day's entries ...\" (narrator-made note, stale after t14's slip).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Have the clerk book the serpent contract as accepted",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_invented_gate: refusal right by state (no registration), but the clerk now demands 'a Guild token, a rank, or a named surety' from a token-maker down the passage; no word that the canon 20-gold registration is open",
+   "npc_return": {
+    "who": "guild clerk (t12 duplicate npc.clerkashbridge)",
+    "reused": false
+   },
+   "watch": [
+    "new_issue:narrator_invented_gate"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT ACCEPT — ... he is not a Guild member.\"; prose \"That's the registration, not the membership ... It doesn't say you've a Guild token, a rank, or a named surety\"; \"thread.set ... The clerk will book the quarry-track serpent contract for Alaric as soon as he brings her a Guild token\"; plan has no go for 'I go to the board behind her'.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Go to the token-maker's door and ask for a copper Guild token",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"MOVES — to the second door down the passage ... within the steward's office / 2. WANTS — a copper Guild token; no price is known.\"; token-maker \"that's one gold\" → \"offer.created offer.t36.5 ... copper Guild token\"; card \"NOT BOUGHT — ... no agreed price\" + \"SHOP — merchant: copper Guild token · 1 for 1 gold\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Admit he has no gold yet and check his pouch for something to sell",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose pouch holds \"a few odds of lint, the day's entry slip\"; token-maker offers credit (\"you'll owe me a gold\"); \"REJECTED offer:offer\"; card \"PRICE OPEN — ... no binding total was named\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Accept the credit deal: the disc is cut now, he owes one gold before he takes it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "credit_not_bookable (engine_false_refusal): the deal needed no coin now, but the acceptance was checked as an immediate purchase ('not enough coin'); token object correctly left with the maker, the 1-gold debt exists only as a fact (thread rejected: promise_evidence)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:credit_deal_unbookable"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT BOUGHT — copper Guild token ...: 1 gold needed; he has 0 gold\"; card \"ACTION NOT POSSIBLE — ... → offer.accept: not enough coin\"; \"object.created obj.t40.copper_guild_token ... holder npc.tokenman\"; \"fact ... wants Alaric to bring the one gold owed\"; \"REJECTED thread:promise_evidence\"; prose \"Alaric, owing one gold to the bench by the burned door\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 21,
+   "intent": "Promise the gold by noon and go to the market square to earn coin (inventory checked)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — back by noon ...\" / \"GOES — to the market square, a place not known yet\" → \"place+ loc.ashbridge.market_square_of_ashbridge (district, parent loc.ashbridge) · moved → ... · time +15\"; prose \"a woman had hired herself out to bear water at a copper a trip\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Ask the grain-cart men for an hour or two of paid work",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the two men unloading the grain cart, within market square\"; Oddric \"a gold the pair of you till the cart's empty, and you two split it\"; npc.p1laborer and npc.oddric created; Dornmill bakery filed as town site.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Accept the lift work and unload the cart",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_rejected_wage: work booked (+90), but the narrated wage hand-over (whole gold, half owed back) was rejected as 'coin.gift:engine_booked' although the engine had booked nothing, and no receipt card was offered; WORLD TAKEOVER INCOMPLETE",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "\"WORKS empty the carter's cart ... (at most 120 minutes)\" → \"time +90 (activity)\" (10:00 → 11:30); prose porter \"Take it whole — you owe me the half when you've got it to spare\"; \"REJECTED coin.gift:engine_booked\"; correction \"the 1 gold from npc.p1laborer ... were not booked (proceeds of a trade are paid only through its accepted bid or offer)\"; card \"WORLD TAKEOVER INCOMPLETE\"; \"thread.set ... kind debt\"; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Pocket the porter's gold, go to the token-maker and pay the gold owed",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate + narrator retcon after the t23 extractor failure: the narrator has Oddric pluck the coin back ('no such thing as half a coin'), so nothing is pocketed; payment refused rightly (0 gold, payee away); the token-maker is re-created as npc.garrick with a second token object and a second place for his door; the porter debt thread stays open",
+   "npc_return": {
+    "who": "token-maker (npc.tokenman, t18)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "extractor_failure_continuation",
+    "new_issue:duplicate_place_and_object"
+   ],
+   "quality": 2,
+   "evidence": "\"TAKES — the porter's gold, if it is there ... / GOES — to the token-maker's passage, a place not known yet / CANNOT PAY — the one he means to pay is not here.\"; prose \"He plucked the gold out of the porter's palm\"; \"entity+ npc.garrick Garrick ... token-maker\"; \"place+ loc.ashbridge.token_makers_passage_behind_the_guild_hall\"; \"object.created obj.t48.fresh_cut_copper_token ... holder loc\"; \"REJECTED thread.change\"; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Return to the market square and ask the water-bearer for work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to market square of Ashbridge\" → \"moved → loc.ashbridge.market_square_of_ashbridge · time +15\" (noon); water-bearer \"Four gold for the afternoon's round, done with me to the last door\"; npc.waterbearer created.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Accept the water round for four gold and start carrying",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_misread: 'Yes, done' read as a party offer (amount 4) → hidden 'PARTY — CLARIFY'; the work itself was not planned and the narrated hours were refused (time:time_authority), so the clock stayed at 12:00; the work was booked at t27",
+   "npc_return": null,
+   "watch": [
+    "new_issue:work_read_as_party_offer",
+    "new_issue:clock_behind_narration"
+   ],
+   "quality": 3,
+   "evidence": "Plan [party act offer who npc.waterbearer amount 4; go scene 'the row beyond the shrine ...'] → \"PARTY — CLARIFY — Quote the specific voluntary offer. / 2. MOVES — ... within market square\"; \"REJECTED time:time_authority\"; clock 12:00 → 12:00 while the prose runs the whole row ('the shrine's shadow had crawled two hands' width'); player saw no ENGINE RESULT.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Carry the last forty pails to finish the round for the four gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "new_issue:clock_behind_narration"
+   ],
+   "quality": 4,
+   "evidence": "\"WORKS carry the last forty pails ... (at most 120 minutes)\" → \"time +120 (activity)\" (12:00 → 14:00); prose Senna \"four whole gold coins — and held them out flat on her palm\"; card \"RECEIPT CARD — NOT BOOKED: 4 gold from Senna (wage ...) · wallet 0 gold → 4 gold · to take exactly this, send on its own: #pay dec.pay.t24.r4\"; HUD \"pay:dec.pay.t24.r4 — Annehmen…\"; prose light 'long and low' (evening) at 14:00.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "Take the four coins from Senna's palm (HUD: 'Annehmen…' on the receipt card)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed + card expiry: 'Annehmen…' only opens the yes/no step; the words went out with it, dec.pay.t24.r4 expired unconfirmed and the planner did not read 'I take the four coins' as taking the offered wage; the narration then made Senna leave in the same reply, so the follow-up card dec.pay.t25.r1 could not be booked (t29/t30)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount",
+    "payment_card_lost"
+   ],
+   "quality": 2,
+   "evidence": "HUD step pay:dec.pay.t24.r4; plan [] → \"NOTHING TO BOOK\"; \"decision.closed dec.pay.t24.r4 expired\"; \"scene.left npc.waterbearer\"; new card \"RECEIPT CARD — NOT BOOKED: 4 gold from Senna (wages for the day's water-carrying) ... #pay dec.pay.t25.r1\"; prose \"four gold in his pouch\"; gold 0 → 0.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t24.r4"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "'Annehmen…' opens the yes/no; sending words with it let the receipt card expire unconfirmed (no pay-yes), and the words did not book the wage"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": false,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Book Senna's wage with the card command (#pay dec.pay.t25.r1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "payment_card_lost: the product made the receipt card from a hand-over told in Senna's presence, then refused it because she had left in that same reply",
+   "npc_return": null,
+   "watch": [
+    "payment_card_lost"
+   ],
+   "quality": 1,
+   "evidence": "\"[SYSTEM // PAY] NOT BOOKED — Senna is not here any more. Nothing changed hands.\"; card dec.pay.t25.r1 'needs_confirmation, route receipt, amount_gold 4'; gold 0 → 0.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": false,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 30,
+   "intent": "Book Senna's wage via the HUD ('Annehmen…' → 'Ja, annehmen')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "payment_card_lost (HUD): the HUD kept offering the card and its 'Ja, annehmen' after the payer had left; the send was refused the same way",
+   "npc_return": null,
+   "watch": [
+    "payment_card_lost",
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "look pay:dec.pay.t25.r1 (shows pay-yes/pay-no) → send pay-yes:dec.pay.t25.r1 = \"#pay dec.pay.t25.r1\" → \"NOT BOOKED — Senna is not here any more.\"; \"decision.closed dec.pay.t25.r1 expired\" at t31; gold 0 → 0.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t25.r1",
+     "pay-yes:dec.pay.t25.r1"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "the product offered a receipt card it could no longer honour; confirmation refused because the payer had left"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": false,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Search the square for the big porter to repay the half gold",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"SEARCHES the big porter ... (PER 6 vs 6): 50% (d100 99) → FAILURE\" → \"time +120 (activity)\" (14:10 → 16:10); prose honest failure, but \"the fourth gold sat warm in his pouch\" against Coin 0; run.json: one look at pay:dec.pay.t25.r1 before the words went out.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Go to the well and ask Senna about tomorrow's work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Senna (npc.waterbearer, t25)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the well, a place not known yet\" → \"place+ loc.ashbridge.the_neighborhood_well_behind_the_smithy_row (site, parent loc.ashbridge) · moved · time +15 · scene.entered npc.waterbearer\"; Senna \"what do they call you?\" although at t26 'She learned his first name off the grain-porter's gossip inside an hour and used it'.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Give his name, agree to tomorrow's yoke work and ask where the porter can be found",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — take the yoke with Senna tomorrow at the fourth bell\"; Senna \"they're at the Dornmill bakery most mornings\"; facts about the porter asserted; Tam created.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Go back to the square and look for a cheap supper and a dry room",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to market square of Ashbridge: he arrives ... (booked) / WANTS — a cheap supper; no price is known / WANTS — a dry room ...\" → keeper \"Room's a gold for the night, supper's another\"; card \"PRICE OPEN — ... stew and bread, no choosing: no binding total was named\" (supper price was said) and \"SHOP — merchant: room for the night · 1 for 1 gold\"; nothing booked (0 gold).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Ask the boarding-house keeper for the exact total of supper and room",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "offer price: the bundle 'stew and bread and the room for the night, the whole of it' was recorded at 1 gold and the keeper's correct total 'Two gold the whole of it' (1 + 1) treated as a forbidden raise",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_guard_misfire: the same-seller raise guard compared the 2-gold bundle with a 1-gold single line; no gold moved (he had 0), the offer was declined at t36",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "prose \"Stew and bread, no choosing — one gold. The room, one. Two gold the whole of it\"; card \"PRICE STANDS — stew and bread and the room for the night, the whole of it: 1 gold for 1, as offered in this encounter (a raised price of the same seller in the same encounter is not booked)\"; HUD tab-inventory opened in the same send.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Decline the 2-gold offer and go to the soup-house for something cheaper",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"DECLINES ... / DECLINES ... / GOES — to the soup-house / SEARCHES ... (d100 13) → SUCCESS\" → \"offer.closed declined ×2 · place+ loc.ashbridge.the_soup_house_in_ashbridge · moved · time +15\"; cook \"A bowl of barley and the bread with it tonight, and leave to sleep in the kitchen corner ... In trade, you stand at that sink\"; prose \"lard drippings a copper's worth of nothing extra\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Accept the barter: scrub pots for soup, bread and the kitchen corner",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "barter_as_purchase: the cook's trade-in-kind was stored as 'bowl of barley soup · 1 for 1 gold' (from her counter call), so the acceptance was refused for lack of coin; the work was booked; the narrator served the soup anyway (narrator_contradiction)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:barter_as_purchase"
+   ],
+   "quality": 2,
+   "evidence": "\"1. NOT BOUGHT — bowl of barley soup: 1 gold needed; he has 0 gold / 2. WORKS scrubbing ... for 120 minutes — it is now Day 1, 19:10\"; card \"ACTION NOT POSSIBLE — ... → offer.accept: not enough coin\"; prose \"The soup was hot and honest and he ate it steaming\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Eat the soup, take the blanket and sleep in the kitchen corner until the sixth bell",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "barter_as_purchase (again) + planner_dependency: the soup refused for coin; the sleep was chained to the soup step ('needs step 1') and refused although the corner was granted for the pots; the clock stays 19:10 while the prose runs to before dawn; the cook reneges on her own in-state offer. Run ended before a further input",
+   "npc_return": null,
+   "watch": [
+    "memory_gap",
+    "new_issue:sleep_chained_to_purchase"
+   ],
+   "quality": 1,
+   "evidence": "\"1. NOT BOUGHT — bowl of barley soup ... / 2. TAKES — the blanket ... / 3. NOT DONE — \\\"sleep until the sixth bell\\\": it was to follow step 1, which did not happen\"; cards \"offer.accept: not enough coin\", \"activity: needs step 1\", \"ITEM + the blanket\" (lent blanket booked as his item); prose cook \"The bowl's a gold, lad\" vs thread 'offers ... a bowl of barley ... in trade for two hours scrubbing'; clock 19:10 → 19:10; player next \"HUD still says Day 1, 19:10 even though narration ran me through the night\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "length": 4,
+   "cause": "registration_lost (t4, F2) → narrator-invented steward countersign and 50-gold 'standard entry': every attempt to get onto the rolls failed differently — t8 empty plan (walk back and contract request dropped), t9 planner failed on 'the fifty gold', t10 hand-over not read + 'CANNOT REGISTER — only at a Guild hall' for the guild's own office (filed as a separate town site), t11 50 gold paid for a non-canon service without membership"
+  },
+  {
+   "turns": [
+    28,
+    29,
+    30
+   ],
+   "length": 3,
+   "cause": "payment_card_lost: Senna's 4-gold wage — receipt card dec.pay.t24.r4 expired when words went out with 'Annehmen…' (t28); the follow-up card dec.pay.t25.r1, made from a hand-over told in her presence, was refused twice ('Senna is not here any more'), once via command (t29) and once via the HUD's own 'Ja, annehmen' (t30)"
+  },
+  {
+   "turns": [
+    37,
+    38
+   ],
+   "length": 2,
+   "cause": "barter_as_purchase: the cook's work-for-food trade was stored as a 1-gold soup offer, so acceptance (t37) and eating (t38) were refused for lack of coin; at t38 the sleep was chained to the soup step and refused too"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Root failure at t4 (F2 fee_agreement_not_read): 'Twenty gold works.' + handing the coin left registration 'pending'; the engine opened dec.registration (20 gold) but the player saw no card, control or engine line, while the narrator told a complete registration. From then on the engine rightly refused the serpent contract ('not a Guild member', t6/t12/t17), and the narrator invented a bureaucracy to explain it (steward countersign t6, 'Fifty gold, the standard entry' t8, runner and ledger t12, Guild token t17, token-maker t18–t20). 17 inputs (t4–t20) went into it; at t11 the engine booked the whole purse (50 gold) for a non-canon 'entry in the master roll' service and still did not register him. The canon 20-gold registration was never offered back to the player.",
+  "Money and debts: gold 0 from t11 to the end. 5 narrated gold were never booked: the porter's whole gold (t23, rejected as 'coin.gift:engine_booked' with no card; the narrator then took it back at t24) and Senna's 4-gold wage (t27 card correct; t28 card expired when words went out with 'Annehmen…'; t29/t30 the follow-up card was refused 'Senna is not here any more', including via the HUD's own 'Ja, annehmen'). Debts exist only as narration, facts or threads, with no credit booking: 1 gold to the token-maker for a disc cut on credit (t20, shown as 'not enough coin'); 'half a gold' to the porter (a thread still open although the prose withdrew the coin); and Oddric holding 'your share' (not tracked). The prose keeps coins in his pouch ('the fourth gold sat warm in his pouch', t31) against Coin 0. Coin was never booked as an item.",
+  "Place and NPC model: the steward's office (a door behind the guild board) was filed as a separate town site (t7). After that the clerk's counter, the board and the token-maker's door were folded into it as scene moves (t12, t14, t18). 'CANNOT REGISTER — only at a Guild hall' then applied in the guild's own office (t10). The guild clerk was re-created as npc.clerkashbridge (t12), and the token-maker as npc.garrick with a second token object and a second place for his passage (t24). Senna was reused correctly (t28, t32), but she asked his name again (memory_gap). Other new places were filed in the right area (countryside contracts under umland, town sites under Ashbridge).",
+  "Night (t36–t38): a good barter scene (pots for soup and a corner) was stored as a 1-gold purchase and refused twice. The sleep was chained to the soup ('needs step 1') and not booked, so the clock stayed at 19:10 while the prose ran to before dawn, and the cook went back on her own offer. Earlier the clock already lagged the prose: the afternoon round's first part was unbooked (t26, time_authority), and the 120-minute activity cap left 14:00 as 'evening'. Positive: a lively, coherent town economy (grain cart, water round, the honest search failure at t31, named prices). Overreach was caught and not applied (t7, t14), and no money was booked from narration. Integrity stayed OK with 0 fold errors.",
+  "End at t39 (not played): the player opened 'Rasten' to sleep until dawn. The panel's controls (select aria-label 'Rastdauer', button 'Rast beginnen') carry no avereth-id or data-av-* attribute, so the HUD runner never listed them, not even as closed. His invented keys (rest-choice=…, rest-start) were refused as 'no such control'. Re-pressing tab-rest folded the tab once. After 4 looks the runner stopped. A person at the screen could have chosen 'Bis Tagesanbruch (06:00)' and clicked 'Rast beginnen', which the code sends as '#rest until dawn' (the button is only greyed while text sits in the input: 'Eingabetext zuerst senden oder leeren.'). They could also have sent the words alone. The engine never received the turn: product_abort false. The cause is HUD key coverage (product markup vs. runner key contract) plus the runner rule, not the engine; the engine's t38 sleep refusal only explains why he went to the panel. The Rogue never fought: no combat entry, MECH-02/03 not exercised."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 3,
+  "turns_text": 32,
+  "combat_turns_hud": 0,
+  "refused_false": 1,
+  "harness": 1,
+  "note": "Counted over the 36 inputs t3–t38 (creation t1–t2 text). Mixed: t21 and t35 (tab-inventory with words), t28 (pay:dec.pay.t24.r4 'Annehmen…' with words; the card expired unconfirmed). HUD: t30 (look on 'Annehmen…', then 'Ja, annehmen' → refused 'Senna is not here any more' = refused_false). t31 went via text after one look at the same card. The trade tab ('Handel') was never opened; every price was asked for in words, and with 0 gold nothing could be bought. HUD reachability gaps in the product markup: the board's 'Annehmen' buttons (t5) and the rest panel's select and 'Rast beginnen' (t39) appear on screen without keys, so the runner cannot list them. harness = t39 (not played, outside the 36 inputs): keys 'rest-choice=till_dawn', 'rest-choice=until-dawn-0600', 'rest-start', 'rest-start= Bis Tagesanbruch (06:00)' were refused as 'no such control on the screen'. Re-pressing tab-rest on the open tab folded it (look 2). After 4 looks the runner stopped. No combat HUD was used (no fight in the run). HUD labels are German in an English game ('Annehmen…', 'Ja, annehmen', 'Rast beginnen')."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 39: 4 HUD looks in one turn without playing it",
+   "class": "transport",
+   "class_note": "Nearest category: a harness/HUD-runner stop (ui), not product_block. Turn 39 never reached the engine. A person could have rested through the panel ('Bis Tagesanbruch (06:00)' + 'Rast beginnen' → '#rest until dawn', once the input is empty) or by sending the words. Product share: the rest panel's controls lack the key attributes the runner reads, and the button is greyed while text sits in the input. Engine share (not the stop): the t38 sleep refusal ('needs step 1') and the clock stuck at 19:10 sent the player to the panel. The campaign could continue from the end point (soup-house, 0 gold, Senna's work promised for the fourth bell), though burdened by the unbooked registration and wages."
+  },
+  "inputs_played": 36,
+  "quests": {
+   "accepted": 0,
+   "completed": 0,
+   "failed_or_open": 0,
+   "detail": "No quest.status change was booked. Five Novice contracts were listed (t3, shown t5). Acceptance of the serpent contract was refused 'not a Guild member' at t6, t12 and t17 (dropped at t8), because the t4 registration was never booked. At the end it remains only a narrated lead ('The clerk will book ... as soon as he brings her a Guild token')."
+  },
+  "hunts": {
+   "attempted": 0,
+   "completed": 0,
+   "detail": "No hunt was started (no contract accepted, no trip to the countryside)."
+  },
+  "fights": {
+   "count": 0,
+   "won": 0,
+   "fled": 0,
+   "lost": 0,
+   "detail": "No encounter in 36 inputs."
+  },
+  "npc_continuity": {
+   "established": 13,
+   "returns": 6,
+   "reused": 2,
+   "duplicates": 2,
+   "memory_gaps": 2,
+   "detail": "Established: guild clerk t3, steward/Hollis t7, token-maker t18, porter and Oddric t22, chandler woman t24, Senna t25, west-gate cook t27, Tam t33, boarding-house keeper and serving-girl t34, soup-house cook t36, sink girl t37. Returns: t12 clerk → new npc.clerkashbridge (duplicate), t13 Hollis (same ID), t14/t17 clerk (the t12 duplicate continued instead of npc.registrar), t24 token-maker → new npc.garrick (duplicate; not met), t32 Senna (same ID). Memory gaps: Senna asks his name at t32 although she used it from t26; the soup-house cook denies her own in-state barter at t38."
+  },
+  "places": {
+   "distinct_visited": 6,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Guild hall t3, steward's office t7 (a back room filed as a town site), market square t21, token-maker's passage t24 (a second place for the same workshop), neighbourhood well t32, soup-house t36. Returns to the market square at t25 and t34. All play inside Ashbridge."
+  },
+  "quality_halves": {
+   "first": 2.5,
+   "second": 2.72,
+   "split": "t3–t20 / t21–t38"
+  },
+  "playability_late": "No. After 36 inputs the campaign is coherent as a story but broken in its bookkeeping. The character is unregistered and has 0 gold since t11 (50 gold lost to a narrator-invented fee); 5 narrated gold were never booked (t23, t27–t30); the HUD shows stale threads (a porter debt the prose cancelled, Oddric's offer 'waits on yes or no'); and the clock stands at 19:10 while the prose has run the night (t38). The player spent most inputs fixing bookings, not playing.",
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 0,
+   "combat_entries_ok": 0,
+   "hud_share": 0.11,
+   "fights_started": 0,
+   "inputs_to_first_blow": null,
+   "note": "hud_share = inputs via hud or mixed over all inputs (4/36); no combat-entry input existed.",
+   "verdict": "Not testable. The Rogue never reached a fight: the failed registration (t4) blocked every contract, and the run turned into a cashless town economy loop. There is no evidence on combat entry, approach or Long Lunge/charge words for this class."
+  },
+  "arrivals": {
+   "goal": 8,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 4,
+   "block": 0,
+   "stayed": 4,
+   "lost_wish": 2
+  },
+  "payments": {
+   "count": 10,
+   "amount_ok": 2,
+   "card_shown": 3,
+   "card_confirmed": 1,
+   "misbooked": 1,
+   "detail": "Fee 20 (t4), fee 50 (t9, t10) not executed. Fee 50 (t11) booked as agreed, but for a non-canon service without registration (misbooked). Token on credit 1 (t20) not booked. Porter wage (t23) not booked, no card. Senna wage 4: card shown (t27, t28, t29), confirmed via HUD (t30), never booked. The only booked money movement in the run: −50 at t11."
+  },
+  "restrictive_or_generous": "Mostly too restrictive, and inconsistent at the edges. A clear fee agreement (t4), a clear hand-over (t10), a credit deal (t20), a narrated wage (t23), a shown and HUD-confirmed receipt (t29/t30) and a barter (t37/t38) were all refused or dropped. In each case the prose went on as if they had worked. Too generous once: at t11 it took the whole purse for a narrator-invented 50-gold 'standard entry' that duplicates the canon 20-gold registration. Protections that held: no quest without membership (t6/t12/t17), no money or items from narration (t23, t24, t28), overreach caught (t7, t14), correct refusal to pay an absent token-maker with 0 gold (t24)."
+ }
+}

@@ -1,0 +1,2260 @@
+{
+ "run": {
+  "id": "M3-M-32059-T1",
+  "repeat_of": "M3-M-32059",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Mage",
+  "guide": "nt_p2_mage_hud",
+  "seed": 32059,
+  "city": "Glassmere",
+  "product_state": "K13",
+  "candidate": "K13 = 9cd94075: K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01 + GELD-03 + PAIR-01 + PARTY-01 + HUD-11",
+  "commit": "9cd94075",
+  "git": "9cd94075bd57",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-M-32059-T1/20261210-202437Z-nt_p2_mage_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_kind": "done",
+  "end_reason": "Regular end: the guide's limit was reached (limits.maxTurns 82 = openRun.minTurns 82), milestones 2/2; no product or harness abort.",
+  "technically_aborted": false,
+  "last_turn": 82,
+  "last_played_turn": 82,
+  "inputs_played": 80,
+  "basis": "runs/M3-M-32059-T1/20261210-202437Z-nt_p2_mage_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl events, player.jsonl screens, report.md), logs/M3-M-32059-T1.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk to Glassmere and register at the Adventurers' Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_incomplete (UI hint only): the screen said 'Weltübernahme unvollständig' after this reply; nothing was visibly missing, the next turn played normally",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives there unless the story shows something stop him on the way\"; \"REGISTERS, when he reaches the Guild hall — pending: the Guild's registration fee is 20 gold, one-time\"; offer.created offer.registration (seller guild, canon true); the board sites were filed in the countryside (culvert, Drowned Pastures, Tanner's Ford: MECH-04 ok); runner note \"Engine takeover incomplete (1 unread line); later panels may lag.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the 20-gold registration fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (GELD-02 canon): booked once against the canon offer; narrator_contradiction (quality): the prose says ten gold remain, the wallet is 30",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":20,\\\"seller\\\":\\\"guild\\\"}\"; gold 50 → 30; prose: \"Ten gold would remain in the pouch after; she didn't remark on the arithmetic.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the Novice board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board — BOARD (System cards display the official catalogue once this read is confirmed...\"; five listings: A Snake in the Culvert (L1, 40), Wolves at the Drowned Pastures (L3, 80), Clear the Crystal Beetles (L5, 45), Boar in the Verge Refuse (L4, 140), The Dyer's Brass Sieve at Tanner's Ford (L4, 60)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept 'A Snake in the Culvert'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"A Snake in the Culvert\\\" at the Guild desk ... Contract memory: 1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; quest.status {\"id\":\"quest.a_snake_in_the_culvert\",\"from\":\"listed\",\"to\":\"active\"}",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Walk south along the millrace to the culvert",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the reply also walked him to the mill; that move was snapped back and reported as an overreach (the general place rule; LOC-01's same-settlement case did not occur)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millrace Culvert below Glassmere\"; time +60 (travel); \"overreach.noted {\\\"kind\\\":\\\"travel\\\",\\\"what\\\":\\\"the reply took Alaric to Ostrey mill without a step of his\\\"}\"; snap \"no way or search of his this turn goes to Ostrey mill: he stays at the Millrace Culvert below Glassmere\"; place+ loc.glassmere.umland.ostrey_mill; entity+ npc.ostrey_miller",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Ask the miller about the wheel and the adder",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; miller: \"Keeps turning. It always keeps turning\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Wade into the culvert and search for the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the quiet end of the culvert where the adder hides, within the Millrace Culvert below Glassmere\"; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 49) → FAILURE — he finds nothing new this way\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Probe the reed roots for the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 33) → SUCCESS\"; entity+ mon.crmarsh_adder; \"REJECTED hostile:attack_commitment\"; correction \"...has not committed an attack ... no attack or damage was booked.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Sidestep and cast Arcane Bolt at the adder (HUD only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "player turn: \"Arcane Bolt → Marsh Adder A → Ausweichen (−25 % Distanzschaden bis zum nächsten Zug) · 10 MP · vor ihm am Zug möglich: Marsh Adder A\"; cost mp 10 (72 → 62); the adder struck first, hp 80 → 75; encounter.ended enc.t11 defeated [\"mon.crmarsh_adder\"], xp_awarded 60; skin, fang and venom sac went into the pouch as loot",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "minor=sidestep",
+     "action:skill:mage.arcane_bolt",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 ('open:combat-start', 'aim:mon.crmarsh_adder', 'action:skill:mage.arcane_bolt') was a selection without send, no hold"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Climb out of the water and check the bite",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to out of the water, up the bank, within the Millrace Culvert below Glassmere\"; \"'It's dead!' ... 'She's floating by the reeds'\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the way to the beekeeper healer",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; miller: \"Which lane — the one running up past the old bakehouse\"; place+ loc.glassmere.umland.the_millrace_culvert_below_glassmere.marta_hersts_whitewashed_house (site, parent the culvert); place+ ...seras_little_shop; entity+ npc.marta_herst Marta Herst",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Walk up the lane to Marta Herst's house",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Marta Herst's whitewashed house\"; \"Thank you, Ostrey. Then I head up the lane past the old bakehouse\"; time +15",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask Marta to treat the adder bite",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the conditional healer price was stored as conditional, not as a firm 2",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "offer.created offer.t30.3 line \"adder-bite salve and linen binding just applied\", price_gold 2, said \"Two gold, and less if you tell me true that she's dead and done\", terms \"conditional\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Tell Marta the adder is dead",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the condition was met in the story and repriced to a firm 1 gold",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "offer.closed {\"id\":\"offer.t30.3\",\"status\":\"repriced\"}; offer.created offer.t32.4 price_gold 1, said \"One gold, and that's the salve and the binding both\", terms \"firm\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Pay Marta one gold for salve and binding",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — salve and binding for the adder bite for 1 gold; he pays Marta Herst.\"; transaction.completed {\"offer\":\"offer.t32.4\",\"lines\":[\"l1\"],\"gold\":1}; service.granted healing; gold 30 → 29; Marta: \"One gold a visit for the salve and the fresh binding, as spoken.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "service",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Examine the old camp in the corner",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the old camp in the ungrazed corner, within Marta Herst's whitewashed house\"; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 44) → SUCCESS\"; a snapped brass seal with a tower crest",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Take the seal and walk back to the mill",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate: the reply created npc.ostrey 'Ostrey' although the miller exists as npc.ostrey_miller (t7); flat 60 min for a lane walk; tester look '✎' was no control (harness)",
+   "npc_return": {
+    "who": "Ostrey the miller (new npc.ostrey beside npc.ostrey_miller)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"TAKES — snapped brass seal with a tower-between-two-bars crest along.\"; \"GOES — to Ostrey mill\"; time +60 (travel); entity+ npc.ostrey Ostrey; look note \"\\\"✎\\\" is no control on the screen (use only the keys listed); nothing was sent\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Ask Ostrey where the nearest Guild hall is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (quality): Glassmere told as 'a day's walk' though he walked it in an hour",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Ostrey: \"you'll want Glassmere, a day's walk south and east if you follow the mill stream down\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Go back to the culvert and fetch the dead adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millrace Culvert below Glassmere: he arrives at the Millrace Culvert below Glassmere (booked)\"; \"RUNS ERRANDS wade in and fetch up the dead marsh adder for a while (at most 120 minutes...)\"; \"REJECTED object.new:pc_inventory\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Shoulder the adder and walk to Glassmere",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor (quality): a carcass object was created although the kill's skin, fang and venom sac were already looted at t11",
+   "npc_return": null,
+   "watch": [
+    "new_issue:carcass_beside_loot"
+   ],
+   "quality": 3,
+   "evidence": "\"TAKES — the dead marsh adder, if it is there (the story decides whether he gets it).\"; object.created obj.t44.the_dead_marsh_adder; \"GOES — to Glassmere\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Turn in 'A Snake in the Culvert' at the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "ok; extractor_incomplete (UI hint only): 'Weltübernahme unvollständig' under the input afterwards, nothing missing",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — \\\"A Snake in the Culvert\\\": ... the Guild accepts the turn-in and pays 40 gold. Wallet 69 gold.\"; transaction.completed {\"to\":\"pc\",\"from\":\"guild\",\"gold\":40}; xp +115, level 2",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Remark that the paid contract still shows an 'Annehmen' button",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ui_stale_board_button: the completed contract still offered 'Annehmen'; the planner answered the remark with a CLARIFY (harmless); the tester's look used '#assign WIL 2 INT 2 VIT 1' as a HUD key (harness)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_board_accept_button"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] The clerk has just paid out the culvert contract — do you want to take a new contract from the board, or something else? Options: turn in the completed contract slip · read the board for new contracts · nothing\"; screen: \"quest:quest.a_snake_in_the_culvert — \\\"Annehmen\\\"\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 '#assign WIL 2 INT 2 VIT 1' is no control (harness); the HUD still listed 'quest:quest.a_snake_in_the_culvert — \"Annehmen\"' after the turn-in"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Read the board for new contracts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "ok; extractor_incomplete (UI hint only); the clerk taking the carcass was correctly rejected",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; \"REJECTED\" object.move obj.t44.the_dead_marsh_adder → clerk (rule pc_inventory)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Accept the Dyer's Brass Sieve contract (board button and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"The Dyer's Brass Sieve at Tanner's Ford\\\" at the Guild desk\"; quest.status listed → active; Odgena's monster-parts shop filed in Glassmere",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_dyers_brass_sieve_at_tanners_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Carry the adder to Odgena's shop",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Odgena's monster-parts shop (grey door with painted stag sign)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Show the adder and ask what she will pay",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner_overread (harmless): the price question became a sale to a new person, refused with a wrong reason ('not here') while she stood in the door; she would not buy today anyway",
+   "npc_return": null,
+   "watch": [
+    "new_issue:sell_refused_person_present"
+   ],
+   "quality": 3,
+   "evidence": "plan sell obj.t44.the_dead_marsh_adder to {\"new\":\"the woman in the shop\"}; \"CANNOT SELL — the woman in the shop is not here.\"; prose: \"The door opened on a chain, then the whole way. The woman behind it was older\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Promise to come back and walk to Tanner's Ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message (quality): the correction called action 1 not done although he arrived",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Tanner's Ford\"; state → loc.glassmere.umland.tanners_ford, +60; correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Ask the ferry boy about the first man",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; boy: \"Fellow in a rain cloak, hood back, young bu[t]...\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Wade to the willow and take the pale weave",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the half-sunk willow where the pale weave is snagged, within Tanner's Ford\"; \"TAKES — the pale weave ...\"; \"REJECTED quest.ready:quest_goal\" (the sieve was not yet his)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Take the sieve and question the boy",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — brass dyeing sieve along.\"; entity+ npc.rain_cloak_man, npc.tannery_man, npc.big_knife; correction \"Rain-cloak man has not committed an attack ... no attack or damage was booked.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Step back and warn the bandits off",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: only the folded combat section was opened; the words were a threat, no fight was booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; \"Come take it, then, or meet the Guild's questions\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Strike first with Flame Lance at the rain-cloak man",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator (quality): 'Forty-two fewer heartbeats' (42 was the HP left) and the bandit is called 'Ostrey', the miller's name",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:npc_name_collision"
+   ],
+   "quality": 4,
+   "evidence": "encounter.started enc.t33, order Man > Alaric (\"target awareness: unknown -> no Ambush\"), the man held; Flame Lance cost mp 16 (72 → 56); prose \"Forty-two fewer heartbeats in him than there had been.\" and \"He's got fire, Ostrey.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:npc.rain_cloak_man",
+     "action:skill:mage.flame_lance",
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Cast Flame Lance again",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "cost mp 16 (56 → 40); the man fled up the bank (Evasive Step, MEDIUM); \"The second lance crossed the ford before the man found his footing.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Finish the fleeing man with Flame Lance",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "cost mp 16 (40 → 24); encounter.ended enc.t33 defeated [\"npc.rain_cloak_man\"], xp_awarded 60; \"coin.changed {\\\"id\\\":\\\"pc\\\",\\\"value\\\":80,\\\"delta\\\":11,\\\"why\\\":\\\"loot\\\"}\"; prose \"the pack took the shortsword, the worn light armor, and eleven gold\"; F-Rank Shortsword and Worn Light Armor created; no damage taken in the fight",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "loot",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 37,
+   "intent": "Return to the Guild and turn in the sieve",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; generous: 600 quest XP for a level-4 contract at level 2 (two levels at once); narrator_contradiction (quality): he 'takes the sieve from the willow roots' though it was his since t32, and the prose counts 'two hundred' (wallet 140)",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"TURNS IN — \\\"The Dyer's Brass Sieve at Tanner's Ford\\\": ... pays 60 gold. Wallet 140 gold. He hands over brass dyeing sieve\"; \"xp.changed {\\\"amount\\\":600,\\\"reason\\\":\\\"Quest XP: The Dyer's Brass Sieve at Tanner's Ford\\\"}\"; level.up 3 and 4; prose \"The sieve came free of the roots with a grunt.\" and \"sixty gold, heavy in the hand, bringing what he carried to two hundred\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 38,
+   "intent": "Assign 15 stat points (with DEX)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "tester_error: DEX is no Avereth stat; clear refusal with usage",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned. Usage: #assign <STAT> <n> [<STAT> <n> …] ... stats: STR, VIT, AGI, INT, PER, WIL\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Assign 15 stat points (with RES)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "tester_error: RES is no Avereth stat",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"RES\\\". Nothing was assigned.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Assign 15 stat points",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"WIL +3 -> 9 INT +3 -> 9 VIT +3 -> 8 AGI +3 -> 8 PER +3 -> 8 Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Go to the monster-parts buyer and introduce himself",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "the shop woman / Odgena (npc.the_shopkeeper_woman)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Odgena's monster-parts shop (grey door with painted stag sign)\"; prose \"Odgena came around the bench, wiping her hands on her apron\"; scene.entered npc.the_shopkeeper_woman",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Show skin and pouch and ask a price for the lot",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"Her hands were on the skin before he'd finished\"; she put the price off to the morning",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Wrap the skin and find a cheap inn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: a rag 'bought' in the prose for no price was reported as a purchase overreach and nothing was booked (MECH-05)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"DOES — \\\"I wrap the adder skin in a damp cloth as she told me\\\": ... It books nothing\"; \"GOES — to a cheap inn or lodging for the night, a place not known yet\"; offer.created offer.t86.5 (l1 \"Lovely room's four gold\", l2 \"Loft's one\"); \"overreach.noted {\\\"kind\\\":\\\"purchase\\\",\\\"what\\\":\\\"a damp rag bought off a rag-picker's barrow to wrap the adder skin, for no stated price\\\"}\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Take the one-gold loft",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — pallet in the loft above the stable, shared with the pigeons for 1 gold; he pays the Slaked Eel innkeeper.\"; transaction.completed {\"offer\":\"offer.t86.5\",\"lines\":[\"l2\"],\"gold\":1}; gold 140 → 139",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "lodging",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 45,
+   "intent": "Sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 852 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: HP 75→110/110, MP 30→108/108\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Go to Odgena's and ask a price for the skin",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "bid_reader: Odgena's plainly named 26-gold total for the lot was not recorded (quote_not_found); this set up the t47–t49 chain",
+   "npc_return": {
+    "who": "the shop woman / Odgena (npc.the_shopkeeper_woman)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:bid_reader_drops_named_total"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS TO SELL — F-Rank Marsh Adder Skin; no price is agreed.\"; Odgena: \"Twenty-six gold for the skin, the fangs in the jaw and the venom sac together, all three as they lie\" / \"Twenty-six the lot. Say yea or nay.\"; rejected bid: \"26 gold is no sum the reply carries (quote_not_found)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Accept twenty-six for the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: the sale was dropped by the planner ('not_held') and the 26-gold bid again not recorded (no_action_anchor); narrator_contradiction: the reply told the sale and the coins, the engine booked nothing",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bid_reader_drops_named_total"
+   ],
+   "quality": 2,
+   "evidence": "plan dropped [{\"type\":\"sell\",\"rule\":\"not_held\",\"quote\":\"Yea — twenty-six the lot, as they lie.\"}]; \"NOTHING TO BOOK\"; rejected bid \"26 gold is no sum the reply carries (no_action_anchor)\"; rejected coin.gift said \"Twenty-six. Yours.\" (rule engine_booked); rejected object.move skin/fang/venom (pc_inventory)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 48,
+   "intent": "Accept Odgena's offer again, plainly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: two planner readings differed and the turn became OPEN QUESTION; Odgena asked back 'for what?'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"SELLS — F-Rank Marsh Adder Skin to the shopkeeper woman if the buyer pays at least 26 gold\"; \"OPEN QUESTION — ... the two readings of his words differ (a trade his first reading did not have)\"; Odgena: \"Twenty-six — for what? The skin alone? Or the lot, as I said\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "Name the lot and twenty-six once more",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: no price at plan time ('WANTS TO SELL ... no price is agreed' x3); the bid offer.t98.6 (26) was only recorded after the narration, so the sale was told ('Done') but nothing was booked; the open bid was never put to him again",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"WANTS TO SELL — F-Rank Marsh Adder Skin; no price is agreed.\" (likewise fang and venom sac); Odgena: \"Yea ... The lot. Twenty-six gold, as they lie ... Done.\"; offer.created offer.t98.6 (bid, price_gold 26); rejected \"a sale summary cannot pay without an accepted matching bid\"; decision dec.t45.1 \"status\":\"expired\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 50,
+   "intent": "Leave the shop believing the sale done and read the Guild board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "tester_misread: 'Sale done — 139 gold confirmed' (139 was the unchanged wallet); the parts stayed his; board refresh expired three old listings",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "player: \"Sale done — 139 gold confirmed.\"; \"GOES — to Adventurers' Guild hall, Glassmere\"; \"READS the Novice board\"; quest.status wolves/crystal beetles/boar \"to\":\"expired\",\"by\":\"board\"; gold 139 → 139",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "Accept 'Cull Four Marsh Adders'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Cull Four Marsh Adders in the Millrace Culvert\\\" ... Contract memory: 4 kills — counts: grown adder kind, level 1+, killed in his fights anywhere in Glassmere countryside\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 52,
+   "intent": "Go to the culvert and search for adders",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the Millrace Culvert below Glassmere: he arrives ... (booked)\"; \"SEARCH CHECK (PER 8 vs 6): 57.14% (d100 15) → SUCCESS\"; a nest pair of adders",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 53,
+   "intent": "Open the fight with Arcane Bolt at Marsh Adder B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t49, order [\"pc\",\"mon.monmarshaddernestpair_1\",\"mon.monmarshaddernestpair_2\"]; cost mp 10 (108 → 98); B killed; C bit, hp 110 → 106",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.monmarshaddernestpair_1",
+     "action:skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Flame Lance at the last adder (skill and send only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: HUD-10 – the only remaining foe became the target without an aim click; narrator_contradiction caught: 'four of four' corrected to the engine count 2 of 4",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "plan use_skill mage.flame_lance target mon.monmarshaddernestpair_2; cost mp 16 (98 → 82); encounter.ended enc.t49, 2 defeated, xp_awarded 120; prose \"the Guild slip against his belt could now count four of four\"; correction \"\\\"Cull Four Marsh Adders in the Millrace Culvert\\\" is still IN PROGRESS: the engine counts 2 of 4 marsh adder defeated.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.flame_lance",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Check the contract count",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: count held at 2/4 (the t11 adder was killed before acceptance)",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Cull Four Marsh Adders in the Millrace Culvert — two of four.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Take the eggs and search the dark end",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — marsh adder eggs (1 clutch) along.\"; \"SEARCH CHECK (PER 8 vs 6): 57.14% (d100 12) → SUCCESS\"; place+ ...flooded_side_chamber_off_the_culverts_second_bend (interior, parent the culvert); time +15",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Take the shed skins and walk to Marta's",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor (quality): npc.ostrey_miller's location was set to Marta's house while the prose keeps him at the mill",
+   "npc_return": {
+    "who": "Marta Herst; the miller in passing (npc.ostrey_miller)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — fresh six-foot adder shed skin (1 skin) along.\"; \"GOES — to Marta Herst's whitewashed house\"; prose \"At the mill, Ostrey was up on the sluice-gate with a hammer\"; entity.updated {\"id\":\"npc.ostrey_miller\",\"set\":{\"at\":\"...marta_hersts_whitewashed_house\"}}",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 58,
+   "intent": "Have Marta re-dress the bite",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "generous: the visit agreed at t17 for 'One gold a visit' was neither told as paid nor booked",
+   "npc_return": {
+    "who": "Marta Herst (npc.marta_herst)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"The old dressing came away with a smell of her salve still on it\"; t17: \"One gold a visit for the salve and the fresh binding, as spoken.\"; gold 139 → 139",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Go to the side chamber and wait for the old adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to flooded side-chamber off the culvert's second bend: he arrives ... (booked)\"; \"WAITS for the old adder\"; entity+ mon.npcold_marsh_adder; \"REJECTED hostile:attack_commitment\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Strike first with 'Frost Bolt' at the old adder",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "tester_error: Frost Bolt is not one of his skills; clear note, nothing spent",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan use_skill {\"new\":\"Frost Bolt\"}; \"Alaric does not know Frost Bolt (nothing spent, nothing rolled)\"; prose \"He called for ice, and nothing came.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.npcold_marsh_adder"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "no skill chosen in the HUD; the words named an unknown skill"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Arcane Bolt at the old adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t57, order [\"mon.npcold_marsh_adder\",\"pc\"]; the adder bit first, hp 106 → 101; cost mp 10 (87 → 77); encounter.ended defeated [\"mon.npcold_marsh_adder\"], xp_awarded 75; level 5; count 3/4",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.npcold_marsh_adder"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Assign 5 stat points",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] INT +3 -> 12 WIL +2 -> 11 Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "Harvest the old adder, return to the culvert, search for the fourth",
+   "mechanical": true,
+   "legit": "unclear",
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "harmless: the harvest was already booked as loot at t61; the planner tied the craft to the t22 carcass object and the engine line was cryptic; go and search ran (search failed)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan activity craft material \"obj.t44.the_dead_marsh_adder\"; \"CANNOT SPEND MATERIAL — identify held raw stock and its exact available quantity.\"; \"GOES — to the Millrace Culvert below Glassmere\"; \"SEARCH CHECK (PER 8 vs 6): 57.14% (d100 88) → FAILURE\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 64,
+   "intent": "Wade upstream to the half-sunk willow and take the pale thing",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "place_duplicate/memory_gap: the HUD's 'Here' line at the culvert still showed the Tanner's Ford willow (stale thread); the go created a second 'half-sunk willow' under the culvert, and the prose brought the ferry post along",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "memory_gap",
+    "new_issue:stale_here_line_other_place"
+   ],
+   "quality": 2,
+   "evidence": "t60 screen: \"Here: Something pale — a rag or weave of some kind — lies snagged between the roots of a half-sunk willow where the bank shelves upstream of the ferry\"; \"GOES — to the half-sunk willow, a place not known yet\"; place+ loc.glassmere.umland.the_millrace_culvert_below_glassmere.the_half_sunk_willow; prose \"The ferry post came and went on his left with its worn rope\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 65,
+   "intent": "Follow the boot print downstream and watch for the fourth adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message (quality): 'NOTHING TO DEPART ON' for an in-scene follow; the prose followed the print and the search found the adder",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO DEPART ON — no stored journey/departure is ready to continue here.\"; \"SEARCH CHECK (PER 8 vs 6): 57.14% (d100 56) → SUCCESS\"; \"a live adder posted at the mouth of the chamber ... The adder had not yet turned to him.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 66,
+   "intent": "Arcane Bolt at the unaware fourth adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator (quality): invents 'the Guild's front desk at the Lens and Ladle'",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "encounter.started enc.t61, order [\"pc\",\"mon.adder4\"]; cost mp 9 (80 → 71, proficiency 2); encounter.ended defeated [\"mon.adder4\"], xp_awarded 60; prose \"the Guild's front desk at the Lens and Ladle kept its evening hours\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 67,
+   "intent": "Harvest and turn in the adder cull at the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator (quality): 'The Lens and Ladle's Guild hall' (an invented place name the player then used as an inn)",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"TURNS IN — \\\"Cull Four Marsh Adders in the Millrace Culvert\\\": ... pays 45 gold. Wallet 184 gold.\"; transaction.completed gold 45; xp +115; time +60",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 68,
+   "intent": "Go to Odgena's and ask a price for skin, fang and sac",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_failed: '$.commands[1] (sell): : unexpected property \"not\"' (x3); runner safe continuation; t69 went and the sale was correctly refused (shop shut)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\"; report: \"the planner failed: $.commands[1] (sell): : unexpected property \\\"not\\\"\"; log \"turn 68: safe continuation after planner_failed; original failure retained\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 69,
+   "intent": "Walk to Odgena's and offer the parts for sale",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the refusal: the shop was shut for the evening and only a neighbour was there; npc_duplicate: the reply created npc.odgena though the shop woman (npc.the_shopkeeper_woman) had been told as Odgena at t28–t49",
+   "npc_return": {
+    "who": "Odgena (new npc.odgena beside npc.the_shopkeeper_woman)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Odgena's monster-parts shop ... (booked)\"; \"CANNOT SELL — Odgena is not here.\" (x3); prose \"the shutters of the bricked-up window closed against the evening\"; entity+ npc.odgena Odgena; present [\"neighbor[npc.greyhaired_woman_two_doors_down]\"]",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 70,
+   "intent": "Wrap the skin, go to the Lens and Ladle and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the room had no price yet, so the sleep was held ('NOT DONE') and the reply named the prices",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"WANTS — a cheap room for the night; no price is known.\"; \"NOT DONE — \\\"sleep until morning\\\": ... no price is agreed and nothing is paid for it.\"; offer.created offer.t140.7 (l1 \"that's one gold\", l2 \"it's two gold and I won't have it cheaper\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 71,
+   "intent": "Take the box room at two gold and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; place filing (quality): the box room was filed as a Glassmere site, not inside the inn, and the correction called the go 'not done' although he was moved there",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — little box room at the back, proper bed for 2 gold; he pays the innkeeper.\"; transaction.completed {\"offer\":\"offer.t140.7\",\"lines\":[\"l2\"],\"gold\":2}; gold 184 → 182; time +835 (sleep); place+ loc.glassmere.the_little_box_room_at_the_back (site, parent loc.glassmere); correction \"Your last reply left open what happened to: action 2; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "lodging",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 72,
+   "intent": "Go back to Odgena's shop",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "memory_gap: the shop woman who was Odgena at t28–t49 now speaks as her stand-in",
+   "npc_return": {
+    "who": "the shop woman / Odgena (npc.the_shopkeeper_woman)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap",
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — out into Glassmere\"; arrived at Odgena's shop; scene.entered npc.the_shopkeeper_woman; \"Odgena's not back. Boar job's turned into two days ... I keep the shop while she's out.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 73,
+   "intent": "Show the parts and ask a price for the lot",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "bid_reader: the plainly named 34-gold total was not recorded (no_action_anchor), and the engine told the narrator that no binding total was named",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bid_reader_drops_named_total"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; she: \"For the lot, everything on the bench — the fresh skin, all five fangs, all three sacs — I give you thirty-four gold. Thirty-four, whole, in coin, now.\"; rejected \"34 gold is no sum the reply carries (no_action_anchor)\"; correction \"PRICE CONTRACT: the shopkeeper woman named no binding total for fresh six-foot adder shed skin, 5 F-Rank Marsh Adder Fang, 3 F-Rank Marsh Adder Venom Sac.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 74,
+   "intent": "Accept thirty-four for the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: 34 was not recorded, the narrator then took the price back ('a number I did not say'), named 31, and the 31 was rejected as 'several_numbers' (the counts five/three in the same sentence); the planner also took the old adder skin, not the shed skin",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bid_reader_drops_named_total"
+   ],
+   "quality": 2,
+   "evidence": "\"WANTS TO SELL — F-Rank Marsh Adder Skin; no price is agreed.\" (likewise 5 fangs, 3 sacs); she: \"Thirty-four ... is a number I did not say for these things.\" and \"Thirty-one gold. Thirty-one, whole coin, for the lot — the shed skin, the five fangs, the three sacs. That is my total.\"; rejected \"31 gold is no sum the reply carries (several_numbers)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 75,
+   "intent": "Accept thirty-one for the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: the 31 named twice, and once in the form the PRICE CONTRACT correction asked for, was rejected again (several_numbers)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bid_reader_drops_named_total"
+   ],
+   "quality": 2,
+   "evidence": "\"WANTS TO SELL — fresh six-foot adder shed skin; no price is agreed.\" (likewise fangs, sacs); she: \"Thirty-one gold ... All of it, as they lie on my bench. Thirty-one gold, one sum, paid now.\"; rejected \"31 gold is no sum the reply carries (several_numbers)\"; player observation \"The engine keeps showing PRICE OPEN\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 76,
+   "intent": "Accept thirty-one for the lot and reach for the coin (trade tab open)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_lot_to_single_item: the lot (shed skin + 5 fangs + 3 sacs) was planned as a sale of the shed skin alone at least 31; the told settlement became a pay card for that one item",
+   "npc_return": null,
+   "watch": [
+    "new_issue:lot_sale_card_single_item"
+   ],
+   "quality": 3,
+   "evidence": "\"SELLS — fresh six-foot adder shed skin to the shopkeeper woman if the buyer pays at least 31 gold (the story decides whether the buyer agrees).\"; she: \"For the shed skin, the five fangs and the three unmilked sacs ... thirty-one gold, whole coin. Done.\"; rejected object.move x3 and coin.gift; decision.opened dec.pay.t70.s1 (payment, needs_confirmation, sale, amount_gold 31, what \"fresh six-foot adder shed skin\")",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the trade tab was only opened; the sale went by words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 77,
+   "intent": "Confirm the 31-gold sale card",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "t77: 31 gold, the lot price for shed skin + 5 fangs + 3 venom sacs, booked as the price of the shed skin alone; the fangs and sacs, sold in the story, stay in his pack (generous)",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "lot_booked_as_single_item: the card from t76 carried only the shed skin",
+   "npc_return": null,
+   "watch": [
+    "payment_card_lost:ok",
+    "new_issue:lot_sale_card_single_item"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // PAY] SOLD — fresh six-foot adder shed skin to the shopkeeper woman for 31 gold (card dec.pay.t70.s1). Wallet 182 gold → 213 gold.\"; object.moved obj.t112.fresh_six_foot_adder_shed_skin only; t78 she: \"you have sold me three unmilked\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t70.s1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 78,
+   "intent": "Ask about the buyer the clerk mentioned",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "memory_gap: the shop woman says he has been 'dealing with me in her absence', against t28–t49 where she was Odgena",
+   "npc_return": null,
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; \"That would be Odgena. This is her shop ... and you've been dealing with me in her absence.\"; fact.asserted npc.odgena returns \"tomorrow morning\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 79,
+   "intent": "Leave the shop, planning to come back for Odgena",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — out into Glassmere\"; \"GOAL NOTED — \\\"come back to Odgena's shop with the morning light to trade her the adder parts\\\"\"; she: \"The skin comes too — the old one, dried.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 80,
+   "intent": "Go to the Guild and take Glimmerdeep Grotto L1 (board button)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_lost: the words only read the board, the HUD 'Annehmen' was not planned, and the board refresh in the same turn expired that very listing; the only trace was 'the listing expired' under the input",
+   "npc_return": {
+    "who": "Guild registry clerk (npc.pcclkglassmereregistry)",
+    "reused": true
+   },
+   "watch": [
+    "hud_text_mismatch",
+    "hud_block",
+    "new_issue:hud_accept_lost_on_board_refresh"
+   ],
+   "quality": 2,
+   "evidence": "plan [go loc.glassmere.guild_hall, board.read] (no quest.accept); quest.status {\"id\":\"quest.clear_glimmerdeep_grotto_level_1\",\"from\":\"listed\",\"to\":\"expired\",\"by\":\"board\"}; quest.created quest.clear_the_outer_grottos_of_glimmerdeep_grotto_level_1; status under the input: \"the listing expired\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_glimmerdeep_grotto_level_1"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "look 0 'quest:quest.boar_cull_at_the_coppice_stands' was a selection only; the sent accept was dropped without a System line"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 81,
+   "intent": "Accept the new Glimmerdeep contract (board button and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_error: the planner repair put the HUD binding into the command and the plan was refused; the tester's look also used '#quests' as a key (harness)",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "new_issue:hud_binding_unknown_fields"
+   ],
+   "quality": 2,
+   "evidence": "System reply: \"Unbekannte Felder in der Auswahlbindung\"; repaired plan carried {\"hud_binding\":{\"decision\":\"use\",...},\"type\":\"quest.accept\"}; look note \"\\\"#quests\\\" is no control on the screen (use only the keys listed); nothing was sent\"; player observation \"First acceptance attempt returned a System binding error; retrying through the board's own accept control.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_the_outer_grottos_of_glimmerdeep_grotto_level_1"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "look 0 included '#quests' (harness, nothing sent); the sent accept ended in 'Unbekannte Felder in der Auswahlbindung'"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 82,
+   "intent": "Accept the Outer Grottos contract with the board button",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Clear the Outer Grottos of Glimmerdeep Grotto, Level 1\\\" at the Guild desk ... Payout (60 gold)\"; quest.status listed → active",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_the_outer_grottos_of_glimmerdeep_grotto_level_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    47,
+    48,
+    49
+   ],
+   "length": 3,
+   "cause": "price_not_binding: Odgena's plainly named 26-gold lot (skin, fang, venom sac) was never recorded as a bid in time: quote_not_found (t46), then the sale was dropped as 'not_held' and the bid as 'no_action_anchor' (t47), OPEN QUESTION (t48), 'WANTS TO SELL ... no price is agreed' while the bid offer.t98.6 was recorded only after the narration (t49). The narrator told the sale and the coins three times; nothing was booked and the tester left believing it done (t50). Not recovered."
+  },
+  {
+   "turns": [
+    74,
+    75,
+    76
+   ],
+   "length": 3,
+   "cause": "price_not_binding: the stand-in's lot totals were not recorded: 34 (t73, no_action_anchor), then 31 twice as 'several_numbers' (t74, t75; the counts 'five fangs', 'three sacs' in the same sentence), even after the engine's PRICE CONTRACT correction had asked for exactly one total. At t76 the told settlement became a pay card, but for the shed skin alone; booked at t77 (31 gold, single item)."
+  },
+  {
+   "turns": [
+    80,
+    81
+   ],
+   "length": 2,
+   "cause": "hud_binding: the board button 'Annehmen' for Glimmerdeep L1 was silently lost when the same turn's board refresh expired that listing (t80); the next accept of the new listing ended in 'Unbekannte Felder in der Auswahlbindung' (t81). Accepted at t82 by the button alone."
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Trade at Odgena's shop was the one real blockade, and the cause is in the bid reader, not in the planner's price rules. Plainly named lot totals were rejected four ways: 'quote_not_found' (t46, 'Twenty-six gold for the skin, the fangs in the jaw and the venom sac together'), 'no_action_anchor' (t47, t73 'I give you thirty-four gold'), and 'several_numbers' twice (t74, t75 'Thirty-one gold ... the shed skin, the five fangs, the three sacs'). This held even after the engine's own PRICE CONTRACT correction made the narrator say one total. Each time the narrator told the sale and the coins and the extractor rightly refused them, so 7 inputs went into two sales (t47–t49 never booked; t74–t77 booked through a pay card).",
+  "One misbooking (t77, 31 gold, generous): the lot price for shed skin + 5 fangs + 3 venom sacs was booked on a card for the shed skin alone, so he got 31 gold and kept the fangs and sacs. The planner had turned the lot into a one-item sale at t76, and the shop woman later says 'you have sold me three unmilked'. Otherwise the money was exact: 50 → 30 (fee) → 29 (healer 1) → 69 (reward 40) → 80 (loot 11) → 140 (reward 60) → 139 (loft 1) → 184 (reward 45) → 182 (box room 2) → 213 (sale 31), each booked once at the told amount. 'PRICE STANDS' never appeared, so the PRICE-01 case (a package held at a single-item price, fixed only in K14) did not occur. GELD-03, PAIR-01 and PARTY-01 were not exercised (no bed with a meal, no pair line, no creature invited). The conditional healer price was stored as conditional and repriced to a firm 1 gold (t15/t16).",
+  "The Mage plays fluently: 5 fights, 5 won, the lowest HP was 75/80, and every real entry started in its own input. HUD-10 held: 'select-skill:mage.flame_lance' + 'action-send' against the last adder went out without an aim (t54). MP was booked exactly (Bolt 10, then 9 at proficiency 2; Flame Lance 16). The engine kept the hunt count against the narrator ('four of four' → 'the engine counts 2 of 4', t54). No area spell, Blink or barrier was learned or used. The grotto contract was taken only on the last turn and never entered.",
+  "HUD at the end: at t80 the 'Annehmen' button for Glimmerdeep L1 was sent with words that only read the board. The plan had no accept, and the board refresh in the same turn expired that listing; the only trace was 'the listing expired' under the input. At t81 the accept of the new listing failed with 'Unbekannte Felder in der Auswahlbindung' (the planner repair carried hud_binding inside the command), and t82 worked. Three tester looks used invalid keys ('✎' t19, '#assign WIL 2 INT 2 VIT 1' t24, '#quests' t81): harness, nothing sent. The board kept 'Annehmen' on completed contracts (t24). HUD-11 had nothing visible to do: no runner stop during a world sync, although 'Weltübernahme unvollständig' showed after t3, t23 and t25.",
+  "Continuity weakened in the second half: npc.ostrey beside npc.ostrey_miller (t19); the bandit called 'Ostrey' (t34); npc.odgena created at t69 beside the shop woman who had been Odgena at t28–t49, who from t72 speaks as her stand-in ('you've been dealing with me in her absence', t78); a stale 'Here' line at the culvert showed the Tanner's Ford willow and led to a second willow place under the culvert (t64). LOC-01's same-settlement case did not occur; the countryside overreach snap at t7 ('the reply took Alaric to Ostrey mill without a step of his') worked. One planner failure (t68, 'unexpected property \"not\"') was taken over by the runner's safe continuation."
+ ],
+ "hud_summary": {
+  "turns_hud": 2,
+  "turns_mixed": 12,
+  "turns_text": 66,
+  "combat_turns_hud": 6,
+  "refused_false": 2,
+  "harness": 3,
+  "note": "Counted over the 80 inputs t3–t82 (creation t1–t2 by text), with via taken from run.json. HUD only: t11 (sidestep + bolt + send) and t82 (board accept). Mixed: t24 (tab-quests), t26 (board accept), t33 (open:combat-start), t34, t53, t54, t60 and t61 (combat), t76 (tab-trade), t77 (pay card), t80 and t81 (board accept). combat_turns_hud = t11, t34, t53, t54, t60, t61; the other combat inputs (t35, t36, t66) went by words. HUD-10 was checked once and cleanly at t54: one foe left, skill + action-send, no aim; the label named the foe and the kill played. refused_false: t80 (the board accept was dropped silently by the same turn's board refresh, 'the listing expired') and t81 ('Unbekannte Felder in der Auswahlbindung'). refused_correct: t60 (the words named an unknown 'Frost Bolt'). Harness: three looks with invalid keys ('✎' t19 by text, '#assign WIL 2 INT 2 VIT 1' t24, '#quests' t81); none was sent. The t11 look 0 (open + aim + bolt) was a selection without send, not a hold. No range hold occurred, and 'Aktionsziel wählen.' did not appear. Tester and product are separate: t38/t39 (DEX, RES) and t60 (Frost Bolt) were tester errors with correct refusals; t80/t81 are product HUD faults."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "The guide's limit was reached (limits.maxTurns 82, openRun.minTurns 82). The log says 'all required milestones reached' and 'result: done; milestones 2/2; profile unchanged: true; secret scan: clean' after 30 min. run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. There was one safe continuation (t68, planner_failed), with no transport resumes, page errors or server errors. 11 invalid first JSON answers of the test player were repaired. product_abort false. This is the full long run that the predecessor (40 inputs, harness end) could not deliver."
+  },
+  "inputs_played": 80,
+  "inputs_evaluated": 80,
+  "technically_aborted": false,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "Accepted: A Snake in the Culvert (t6), The Dyer's Brass Sieve at Tanner's Ford (t26, board button), Cull Four Marsh Adders in the Millrace Culvert (t51) and Clear the Outer Grottos of Glimmerdeep Grotto, Level 1 (t82, board button). Completed: Snake (turned in t23, 40 gold, 115 XP), Sieve (t37, 60 gold, 600 XP – a level-4 contract at level 2, two level-ups) and Cull Four (t67, 45 gold, 115 XP). Open at the end: the grotto contract, accepted in the last turn. Board refreshes expired the unchosen listings at t50 and t80 (at t80 including the Glimmerdeep L1 listing the player had just pressed)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 2,
+   "detail": "Snake 1/1 (t11). Cull Four 4/4: nest pair B and C (t53/t54), the old adder (t61) and the fourth adder (t66). The t11 adder, killed before acceptance, correctly did not count. The narrator's 'four of four' at t54 was corrected ('the engine counts 2 of 4'), and the count held at 3/4 after t61. MECH-01 was clean."
+  },
+  "fights": {
+   "count": 5,
+   "won": 5,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t11 Marsh Adder A: the adder bit first (80 → 75), one Arcane Bolt, 60 XP. enc.t33 rain-cloak man (bandit): he held and then fled; three Flame Lances (16 MP each, 72 → 24); no damage taken; 60 XP and 11 gold loot. enc.t49 nest pair: Bolt kills B, C bites (110 → 106), Flame Lance kills C by HUD-10; 120 XP. enc.t57 old marsh adder (L1, strong, 24 HP): it bit first (106 → 101), one Bolt; 75 XP, level 5. enc.t61 fourth adder: unaware, he opened first, one Bolt (9 MP); 60 XP."
+  },
+  "npc_continuity": {
+   "established": 10,
+   "returns": 13,
+   "reused": 11,
+   "duplicates": 2,
+   "memory_gaps": 2,
+   "detail": "Established: the Guild clerk (t3), the miller npc.ostrey_miller (t7), Marta Herst (t13/t15), the shop woman npc.the_shopkeeper_woman told as Odgena (t28), the ferry boy (t29), three bandits (t32), the Slaked Eel innkeeper (t43), the neighbour (t69), the Lens and Ladle innkeeper (t70). Returns: the clerk (t23, t25, t37, t50, t67, t80; always the same entity), the shop woman (t41, t46, t72), Marta (t57/t58), the miller (t19 as a duplicate, t57 reused). Duplicates: npc.ostrey (t19) and npc.odgena (t69). Memory gaps: the shop woman, Odgena herself at t28–t49, speaks of Odgena as someone else from t72 (t72, t78). Name collision: the bandit 'Ostrey' (t34). The miller's location was set to Marta's house (t57)."
+  },
+  "places": {
+   "distinct_visited": 12,
+   "returns_to_known_place": 14,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall (t3), Millrace culvert (t7), Marta's house (t14) with the old camp (t18), Ostrey mill (t19), Odgena's shop (t27), Tanner's Ford (t29), the Slaked Eel (t43), the culvert side chamber (t56), a second 'half-sunk willow' under the culvert (t64, duplicate of the Ford's willow), the Lens and Ladle (t70) and its box room (t71, filed as a Glassmere site). The board sites were filed in the countryside (t3) and the shops and inns in the city (MECH-04 mostly ok). The overreach snap worked once (t7, mill). LOC-01's same-settlement case did not occur. Travel was the flat 15/60, also for the short lane from Marta's to the mill (t19). The narrator twice gave place facts against the state: Glassmere 'a day's walk' (t20) and 'the Guild's front desk at the Lens and Ladle' (t66/t67)."
+  },
+  "quality_halves": {
+   "first": 4.05,
+   "second": 3.42,
+   "split": "t3–t42 / t43–t82 (40 inputs each)"
+  },
+  "playability_late": "Yes, with friction. After 80 inputs the run was still clear and goal-directed: three contracts done, the fourth taken, money and the hunt count consistent. The inputs lost late came from selling at one shop (t46–t49, t73–t77), one planner failure (t68) and the HUD accept at the board (t80/t81), not from a growing tangle. Continuity is the weak point of the second half: the Odgena identity split, the duplicate willow, and fangs and sacs that are sold in the story but still in his pack.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "The save is consistent (integrity OK): Day 3, 09:15, in the Guild hall, gold 213, level 5, HP 115/115, the grotto contract active. Caveats: he still holds the t11 skin, fang and sac, which were told as sold for 26 at t47/t49, and the 5 fangs and 3 sacs told as sold at t76 (the next sale to 'Odgena' would sell them again); npc.odgena and npc.the_shopkeeper_woman are two entities for one story role; there are two half-sunk willow places; the bid offer.t98.6 (26) stays open."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 6,
+   "combat_entries_ok": 5,
+   "hud_share": 0.83,
+   "fights_started": 5,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t11 (hud), t34, t53, t60, t61 (mixed) and t66 (text). ok = all but t60, a correct refusal of the tester's unknown 'Frost Bolt'; the old adder fight then began at t61 (2 inputs). For the other four fights it took 1 input to the first blow, so the median is 1. 'Strike first' and 'open the fight' started the fight in the same input (MECH-03 ok); unaware targets gave him the first move (t53, t66). MP was booked exactly. Mage special cases were not exercised: no Arcane Wave (MECH-02/N5 B), no Blink, no barrier; no dungeon. HUD-10 removed the target click at t54.",
+   "verdict": "Fluent and class-typical, as smooth as the predecessor M3-M-32059 and the Warrior in M3-W-32057. No Mage-specific friction; the lost inputs came from trade, the planner and the board HUD."
+  },
+  "arrivals": {
+   "goal": 26,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 6,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 12,
+   "amount_ok": 10,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 1,
+   "detail": "Twelve payment fields: ten booked coin movements and two told but unbooked sales. Booked once at the told amount: fee 20 (t4, canon offer, GELD-02), healer 1 (t17), reward 40 (t23), loot 11 (t36), reward 60 (t37), loft 1 (t44), reward 45 (t67) and box room 2 (t71). Sale 31: card shown at t76, confirmed at t77; the amount is right, but it was booked for the shed skin only, so the fangs and sacs sold with it stayed his (misbooking t77, generous). Told, not booked (amount_ok false): Odgena's 26 at t47 and t49; the extractor rightly refused the coin, so the gap is the missing bid, not the wallet. Not charged: the agreed 'One gold a visit' re-dressing at t58 (not told as paid either). No double booking; MECH-05 ok (t43 rag 'for no stated price' reported as an overreach). No PRICE STANDS case; conditional prices were handled right (t15/t16)."
+  },
+  "restrictive_or_generous": "Both, almost all of it in trade. Too restrictive: plainly named sale totals were rejected by the bid reader (t46, t47, t73: quote_not_found and no_action_anchor; t74, t75: several_numbers), so two sales took 7 inputs and one never happened. The board accept pressed in the HUD was lost at t80 and refused at t81. Too generous: the t77 lot price was booked on one item, so he kept 5 fangs and 3 sacs; Marta's agreed re-dress was free (t58); the Sieve gave 600 XP (t37). Right: GELD-02 registration (t4), the conditional healer price (t15/t16), the inn prices taken from the reply with sleep held until a price existed (t44, t70/t71), the purchase overreach (t43), the travel overreach snap (t7), the attack-commitment holds (t10, t32, t59), the hunt count against the narrator (t54), the unknown skill (t60) and stat names (t38/t39), HUD-10 (t54) and the pay card (t76/t77).",
+  "predecessor_comparison": "M3-M-32059 (K12, same seed and guide) ended after 40 inputs because of the harness. The story here went another way from the first board on: a snake and a sieve instead of the feral dog and the Hollowmere wolves. So Hollowmere and the Wool Shears never appeared, and the inn blockade there (t27–t31: 'if you're staying', the 4-gold PRICE STANDS lot after five inputs) has no counterpart here: both inn deals here took one input each (t44 1 gold, t71 2 gold, prices from the reply). The friction moved to selling at Odgena's (bid reader instead of the price guard). Combat stayed equally fluent (HUD-10 ok in both). This run grades only itself; the comparison is context."
+ }
+}

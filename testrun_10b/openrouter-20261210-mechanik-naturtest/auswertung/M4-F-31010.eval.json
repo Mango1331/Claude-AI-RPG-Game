@@ -1,0 +1,484 @@
+{
+ "run": {
+  "id": "M4-F-31010",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-F-31010-T1)",
+  "guide": "nt_f_trade_hud",
+  "class": "Rogue",
+  "seed": 31010,
+  "city": "Alderwatch",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-F-31010/20261210-210915Z-nt_f_trade_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0311 USD left for run M4-F-31010 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 17 (turn reserve); the product had finished t16 normally, final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 16,
+  "basis": "runs/M4-F-31010/20261210-210915Z-nt_f_trade_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/action_input/events, chat-completions.jsonl extractor answers, player.jsonl screens, evaluation.json), logs/M4-F-31010.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk to Alderwatch and look for a market street with merchants",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch\" / \"GOES — to a market street with merchants, a place not known yet\" → loc.alderwatch.verge → loc.alderwatch.market_square_of_alderwatch (district of Alderwatch), d0 09:00 → 09:30; pelt trader created with his home there.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Approach the pelt trader and ask what he buys and at what price",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the pelt trader, within market square of Alderwatch: he stays at market square of Alderwatch\"; his buying prices stored as facts; nothing bought or paid.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Ask whether he also sells and what is on the trestle besides wolf skins",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (question). Root of t6–t10: the seller's prices were bare numbers ('Fox, five the pair', 'three each'), all rejected as currency_missing, so no offer stood",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; seller: \"Fox, five the pair, tails on. The deer hides are Venric's — I only broker those, three each and I keep one.\"; corrections \"No price was recorded for bear hide, spring-shed (the reply's words do not carry this price (currency_missing))...\"; chip \"PRICE OPEN — the pelt trader for bear hide, spring-shed, 2 fox pelts, ...\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the matched tusks, the small pair, the fox pelts and one deer hide, and offer twelve even for the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as a counteroffer (the seller had not agreed to 12, so nothing could be bought; the seller answered). His limit 'twelve even' was not read (no coin word). The narrator's answer contradicts itself and brings a fractional price; the seller's 'twelve for the lot' was again rejected (currency_missing)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:fractional_gold_price"
+   ],
+   "quality": 3,
+   "evidence": "\"NOT AGREED IN ADVANCE — matched tusks, the small pair, the fox pelts and one deer hide: the limit of 12 gold is not carried by his own words in this message\"; seller: \"Fourteen was right by my count, and I'll stand by it — or thirteen and a half if you want the big pair left out and just the jar ones\" ... \"So: twelve for the lot with the big tusks, or name me your own number\"; correction \"No price was recorded for matched tusks, ... (currency_missing)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Accept twelve for the lot with the big tusks, hand over the coin and have it wrapped",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_buy_as_sell → engine_false_refusal: the seller had said 'So: twelve for the lot with the big tusks'; 'Twelve for the lot ... done. Here's the coin; wrap it all up' is a purchase, but the plan was a sell with min_gold 12, so the engine answered CANNOT SELL. The narrator then reneged ('The hide's Venric's ... Eleven without it, fourteen with')",
+   "npc_return": null,
+   "watch": [
+    "new_issue:buy_read_as_sell"
+   ],
+   "quality": 2,
+   "evidence": "\"Twelve for the lot, big tusks included — done. Here's the coin; wrap it all up.\" → plan sell (min_gold 12) → \"1. CANNOT SELL — he does not hold that.\" (screen \"ACTION NOT POSSIBLE\"); seller: \"The hide's Venric's. I said brokered, and brokered means Venric gets his three\" ... \"Eleven without it, fourteen with. I'll wrap whichever you name\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Take the lot with the deer hide at fourteen and pay",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_coin_word (limit not read) + extractor_per_piece: the seller had named 'Eleven without it, fourteen with'; 'Fourteen with the hide, then ... Here's the coin' was not read as a limit (no coin word: NOT AGREED IN ADVANCE). The seller then said 'Fourteen gold the lot', but the extractor stored per-piece bare prices, all rejected (currency_missing)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT AGREED IN ADVANCE — the big tusks, small pair of tusks, the foxes and the deer hide: the limit of 14 gold is not carried by his own words in this message\"; seller: \"Fourteen gold the lot: two boar tusks off the big tusker, the small pair out of the jar, the two foxes with tails on, ...\"; correction \"No price was recorded for the big tusks (big pair of boar tusks) (the reply's words do not carry this price (currency_missing))...\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Fourteen for the lot, plain, and hand over the coin",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_buy_as_sell → engine_false_refusal: again planned as a sell, CANNOT SELL. The seller's 'Fourteen gold the lot, and that's the whole bargain, said plain.' was stored only as a fact, not as an offer",
+   "npc_return": null,
+   "watch": [
+    "new_issue:buy_read_as_sell"
+   ],
+   "quality": 2,
+   "evidence": "\"Fourteen, plain — the big tusks, the small pair, the two foxes and the deer hide. Here's the coin.\" → \"1. CANNOT SELL — he does not hold that.\"; seller: \"Fourteen gold the lot, and that's the whole bargain, said plain.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Put fourteen gold in the trader's palm and have him wrap the lot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "goods without payment: the extractor's object.moved put the Wrapped Bundle of Pelts and Tusks into his possession while the purchase was refused and gold stayed 50",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_buy_as_sell + extractor_handover_applied: the hand-over of 14 gold to the seller who named 'Fourteen gold the lot' was planned as a sell (price evidence = the seller's own line) → CANNOT SELL. The narrator told payment and hand-over; the purchase was flagged as OVERREACH and not applied, but the bundle's move to the PC was applied, and memory says 'Joren sold {pc} the lot ... for fourteen gold'",
+   "npc_return": null,
+   "watch": [
+    "new_issue:goods_without_payment",
+    "money_without_amount:ok"
+   ],
+   "quality": 1,
+   "evidence": "\"I put fourteen gold in the trader's palm and nod for him to wrap the lot.\" → plan sell min_gold 14 (price_evidence \"Fourteen gold the lot, and that's the whole bargain, said plain\") → \"1. CANNOT SELL — he does not hold that.\"; overreach.noted \"Alaric buys the lot of pelts and tusks from the trader for fourteen gold, unbooked\"; P events object.created obj.t20.wrapped_bundle_of_pelts_and_tusks, object.moved {\"to\":{\"entity\":\"pc\"}}; gold 50 → 50.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the trade tab was opened in the same send, so its contents were not seen; the purchase came from the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Check the bag",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"#bag\" → \"Wrapped Bundle of Pelts and Tusks ×1\" / \"Coin: 50 gold\": the bag confirms the goods of t10 without payment.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Go to the nearest inn and ask about a room for the night",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the nearest inn, a place not known yet\" → loc.alderwatch.boars_head_inn (Boar's Head Inn < Alderwatch), d0 09:40 → 09:55; innkeeper created with her home there.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the rate for a room for the night and whether supper and breakfast are included",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (question). Root of t14–t16: 'Room's three gold the night' carries the coin word, but the extractor's offer cited the pricing quote 'Three for the room with supper and breakfast' outside the said span → quote_not_found, no offer stood",
+   "npc_return": null,
+   "watch": [
+    "other_currency",
+    "price_as_gift:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; innkeeper: \"Room's three gold the night.\" ... \"it's a penny under the room if you take it with the bed\" ... \"Three for the room with supper and breakfast, or two without the supper. Which is it?\"; correction \"No price was recorded for small room upstairs for the night with s (the reply's words do not carry this price (quote_not_found))\"; chip \"PRICE OPEN — ... no binding total was named\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Take room, supper and breakfast at three even, and leave the bundle behind the counter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_coin_word (limit 'Three even' not read) + extractor quote_not_found: she had named three for room with supper and breakfast; the acceptance was answered NOT AGREED IN ADVANCE, and her restated price was rejected again (quote_not_found) → NOT BOUGHT. Minor: leaving the bundle in her keeping was booked as GIVES",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"Three even, then — room, supper and breakfast. Keep the bundle behind the counter for me.\" → \"1. NOT AGREED IN ADVANCE — room with supper and breakfast: the limit of 3 gold is not carried by his own words in this message ... / 2. GIVES — Wrapped Bundle of Pelts and Tusks to the innkeeper.\"; correction \"No price was recorded for room with supper and breakfast, one nigh (... quote_not_found)\"; \"NOT BOUGHT — room with supper and breakfast: no agreed price or price limit. No purchase was booked\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Three gold the total for room, supper and breakfast: put the coins on the counter and take the small room",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor quote_not_found → engine_false_refusal: the limit with its coin word was read (BUYS if at most 3 gold) and she named one total in coin ('Three gold the total', 'Three gold, once, for the lot'), but the extractor's offer was rejected (quote_not_found), so nothing was bought; the narrator had her push the coins back. 'take the small room' rightly NOT DONE as dependent",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"BUYS — room, supper and breakfast for the night if the price is at most 3 gold\" / \"NOT DONE — \\\"take the small room for the night\\\": he would sleep in the room or bed of step 1\"; innkeeper: \"Three gold the total. Room with a bed and a basin for one night, supper off tonight's pot, porridge and honey come morning.\" ... \"Three gold, once, for the lot.\"; world events \"REJECTED offer:offer\"; correction \"No price was recorded for room with a bed and basin for one night, (... quote_not_found)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Confirm three gold the total, lay the coins on the counter and take the key",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_answer_without_amount → engine_false_refusal: she said 'three gold the total, for the small room one night, supper and breakfast' and offer.t32.1 was created, but the extractor's answer to the buy step was only {\"priced\":true} without an amount, so the engine found no binding total (NOT BOUGHT). The narrator slid the coins back ('coin first, sir'). Run ended",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 1,
+   "evidence": "\"BUYS — room with a bed and basin for one night, supper and breakfast if the price is at most 3 gold\"; innkeeper: \"There it is, said proper: three gold the total, for the small room one night, supper and breakfast in the morning.\" ... \"But coin first, sir — lay them down and the key's yours.\"; offer.created offer.t32.1; extractor answer {\"type\":\"answer\",\"step\":\"1\",\"priced\":true,\"taken_anyway\":false}; \"NOT BOUGHT — room with a bed and basin for one night, supper and breakfast: the seller named no binding total for it in this reply\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "cause": "purchase of the pelt lot at the seller's named price never booked: acceptance with 'Here's the coin' planned as a sell (t7, t9, t10: CANNOT SELL), limit without coin word not read and the seller's total stored as per-piece bare prices (t8)",
+   "length": 4
+  },
+  {
+   "turns": [
+    14,
+    15,
+    16
+   ],
+   "cause": "room with supper and breakfast at the named three gold never bought: limit without coin word not read and price rejected as quote_not_found (t14), quote_not_found again (t15), extractor answer without amount (t16); run ended",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Different course from the original (pelt trader at the market square, then the Boar's Head Inn). Gold 50 → 50 throughout: no purchase was booked in 14 inputs (the original booked four). One misbooking: the pelt bundle was credited to the PC without payment (t10, extractor object.moved applied while the purchase was refused).",
+  "Pelt lot (t5–t10): the seller's prices came as bare numbers and were rejected (currency_missing); the player's limits without coin word were not read (t6 'twelve even', t8 'Fourteen with the hide'); acceptance plus 'Here's the coin' was planned as a SELL three times (t7, t9, t10: 'CANNOT SELL — he does not hold that'). The narrator reneged (t7), offered 'thirteen and a half' (t6), and finally told the sale (t10, OVERREACH flagged).",
+  "Inn (t13–t16): the innkeeper named the price with its coin word four times ('Room's three gold the night', 'Three gold the total', 'Three gold, once, for the lot', 'three gold the total, for the small room'); offers rejected as quote_not_found (pricing quote outside the said span, t13–t15), and at t16 the extractor's answer carried no amount → NOT BOUGHT. The narrator pushed the coins back twice.",
+  "The K14 trade changes did not show: no PRICE STANDS, no seller report in own speech stored, no pair price, no meal with bed booked; MECH-05 not hit (every narrated payment had an amount). 'penny' in prose (t13). The pelt trader was renamed Joren at t10 under the same ID (no duplicate); his memory 'Joren sold {pc} the lot ... for fourteen gold' contradicts the books.",
+  "End by the budget guard after t16 (harness), integrity OK → product_abort false. HUD barely used: one trade-tab open in the same send (t10); no pay card appeared."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 13,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 14 rated inputs (t3–t16); creation t1–t2 text (t1 had a look 'tab-sheet' that was closed, nothing sent; not counted). Only t10 was mixed: the trade tab was opened with the send, so its contents were never seen and the purchase came from the words. No pay card appeared (no free payment proposed), the rest tab was not used, no HUD hold or refusal."
+ },
+ "pair": {
+  "original": "M1-F-31010-T1",
+  "original_eval": "eval/M1-F-31010-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 14,
+    "immediate": 9,
+    "recovery_opp": 5,
+    "recovered": 2,
+    "false_refusals": 5,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 14,
+    "legit": 14,
+    "immediate": 7,
+    "recovery_opp": 7,
+    "recovered": 0,
+    "false_refusals": 7,
+    "misbookings": 1,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 5,
+    "cause": "price_coin_word (currency_missing)",
+    "what": "a slate price 'at 3' without coin word was not stored, so that item had no price",
+    "now": "same_situation_failed",
+    "note": "t5, t6, t8: the pelt trader's bare-number prices ('five the pair', 'three each', the per-piece split of 'Fourteen gold the lot') were all rejected as currency_missing; no offer stood for the lot"
+   },
+   {
+    "turn": 9,
+    "cause": "planner_price_evidence_split",
+    "what": "his limit 'at two gold' was not carried by the plan; the engine said the limit 'is not carried by his own words'",
+    "now": "same_situation_failed",
+    "note": "t8 ('Fourteen with the hide') and t14 ('Three even') got the same 'limit ... is not carried by his own words'. With a coin word the limit was read at t15/t16, but the purchase still failed (seller's price not recorded)"
+   },
+   {
+    "turn": 13,
+    "cause": "plan_readings_differ + narrator overreach",
+    "what": "consent to a named price was dropped (NOTHING TO BOOK) while the prose had the gold cross the counter (OVERREACH)",
+    "now": "same_situation_failed",
+    "note": "t10: payment to the price the seller named was planned as a sell (CANNOT SELL), the prose told payment and hand-over, OVERREACH flagged; worse than the original: the bundle was credited without payment (misbooking)"
+   },
+   {
+    "turn": 16,
+    "cause": "extractor_answer_without_amount",
+    "what": "the seller named the room price with coin word, but the extractor answered the buy step with priced: true and no amount → 'the seller named no binding total'",
+    "now": "same_situation_failed",
+    "note": "t16 exactly the same ({\"type\":\"answer\",\"step\":\"1\",\"priced\":true,\"taken_anyway\":false} → NOT BOUGHT); one turn earlier (t15) the same purchase failed by a new route, the offer rejected as quote_not_found"
+   },
+   {
+    "turn": 17,
+    "cause": "handover_words_not_read",
+    "what": "'I put one gold coin into Brenna's palm' was not read as a hand-over, so no payment",
+    "now": "same_situation_failed",
+    "note": "t10: 'I put fourteen gold in the trader's palm' was again not read as a payment (planned as a sell); t14–t16 at the inn the coins were laid down but never booked"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 7,
+    "cause": "planner_buy_as_sell",
+    "what": "'Twelve for the lot ... done. Here's the coin' after the seller's 'twelve for the lot' planned as a sell → CANNOT SELL"
+   },
+   {
+    "turn": 9,
+    "cause": "planner_buy_as_sell",
+    "what": "'Fourteen, plain ... Here's the coin' planned as a sell → CANNOT SELL"
+   },
+   {
+    "turn": 10,
+    "cause": "extractor_handover_applied (misbooking)",
+    "what": "the refused purchase still put the Wrapped Bundle of Pelts and Tusks into his bag, gold unchanged (goods without payment)"
+   }
+  ],
+  "verdict": "Worse than the original in the reached situations: 7 of 14 inputs immediate (original 9 of 14 legit), 7 false refusals (5), one misbooking (0) and no purchase booked at all (original four); every original failure situation came up again and failed again. The K14 trade changes (HAN-05, PRICE-01, PAIR-01, GELD-03, MECH-05) did not show in this run."
+ }
+}

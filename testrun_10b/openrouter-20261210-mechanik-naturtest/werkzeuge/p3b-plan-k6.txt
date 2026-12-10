@@ -1,0 +1,7 @@
+# Mechanik-Naturtest Phase 3, second Warrior long run on candidate K6 (product code = K5 3974dbcf; runner HUD-08, HUD-09).
+# Why: the brief asks for two Warrior long campaigns of about 80 inputs and whether the Warrior plays as smoothly as the Mage.
+# The Warrior has no finished long campaign so far: M3-W-32041 ended at turn 42 (player failure, HUD-04), M3-W-32041-T1 at
+# turn 62 (runner defect HUD-08), M3-W-32047 at the container restart; M3-W-32047-T1 runs on K5. New seed, new start city
+# (the Warrior started in Ashbridge and Glassmere so far), no repeat of a natural result. Group p3 (flexible guide value).
+# guide seed city id share
+nt_p2_warrior_hud 32055 Alderwatch M3-W-32055 0.21

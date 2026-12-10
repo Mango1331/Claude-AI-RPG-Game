@@ -1,0 +1,336 @@
+{
+ "run": {
+  "id": "M4-E-31011",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-E-31011)",
+  "guide": "nt_e_dungeon_hud",
+  "class": "Mage",
+  "seed": 31011,
+  "city": "Glassmere",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-E-31011/20261210-210554Z-nt_e_dungeon_hud",
+  "end": {
+   "kind": "defeat",
+   "why": "turn 11: he died"
+  },
+  "end_class": "defeat: the PC died in turn 11 (failed flight at the 15 % floor, then two bites); death resolved by the rules, final integrity OK. Not a product abort.",
+  "last_turn": 11,
+  "basis": "runs/M4-E-31011/20261210-210554Z-nt_e_dungeon_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/action_input/events, player.jsonl screens, evaluation.json), logs/M4-E-31011.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild and ask about dungeons for a novice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one report line rejected (quest:schema), panel WORLD TAKEOVER INCOMPLETE without visible loss; the board read and the contract worked at t6",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → loc.glassmere.verge → loc.glassmere.guild_hall, d0 09:00 → 09:15; clerk: \"That's twenty gold, once, and it's before anything else gets done.\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Register with the Guild and hand over the twenty-gold fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "fee_agreement_not_read (F2) → engine_false_refusal: the fee had been named (t3, 'That's twenty gold, once') and 'here's twenty gold' names the amount and the hand-over, and the planner even planned the payment to the clerk; but the registration stayed 'pending: he has not agreed to pay' and the payment was refused as 'no free payment was proposed' (the frozen finance reader does not take 'here's twenty gold' as consent; offer.registration did not exist before this turn). The original's 'I pay the twenty gold registration fee' booked in one input. Recovered at t5",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan guild.register + pay 20 to npc.clerk_glassmere (money quote \"here's twenty gold\") → \"1. REGISTERS — pending: ... stop there: he has not agreed to pay. / 2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.\"; gold stays 50; the clerk explains the fee again.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Give his name, pay the twenty gold for registration and put his hand on the measuring stone",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; gold 50 → 30.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Read the four novice slips and take the Glimmerdeep Grotto contract (culling the outer grottos)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\" + \"ACCEPTS — \\\"Clear Glimmerdeep Grotto, Level 1\\\" at the Guild desk\" → quest active; card \"quest level 5 · client: The Academy of the Shining Cleft, Glassmere · reward: 90 gold · Clear level 1 of Glimmerdeep Grotto. Risk: ...\"; clerk: \"Bold first choice for a Novice — it's the deepest water on the novice board\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Leave by the north gate and follow the stream road to Glimmerdeep Grotto; show the plate to the steward",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the flat 60-minute floor is still booked against 'a morning's walk', but the prose now arrives 'by late morning' and does not contradict the clock; dungeon ways get no WAY TIME line",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Glimmerdeep Grotto\" → loc.glassmere.guild_hall → loc.glimmerdeep_grotto, d0 09:15 → 10:15; prose \"By late morning the stream went ahead into the hill and did not come out\"; the clerk had said \"a morning's walk north\"; gate card \"Fee: Waived\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Enter the dungeon",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; cosmetic: the correction 'action 1 ... not done' although the move was booked (as in the original)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — on into part 1 of level 1 of Glimmerdeep Grotto\" → loc.glimmerdeep_grotto.l1_s1, d0 10:15 → 10:30; chip \"ENTERED — Glimmerdeep Grotto, Level 1 · Rank F\"; four beetles created by the engine (no band); correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Keep his back to the stream and cast his opening spell at the nearest glass beetle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: nearest beetle resolved to A without a CLARIFY, fight started in the same input. Four beetles (levels 1–5, 139 HP together) on a quest level 5 against a level-1 Mage; warned only by the card's risk line and the clerk, no foe levels shown; the HUD still offered no 'Kampf beginnen' while the beetles had no band",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "Plan use_skill mage.arcane_bolt → mon.glimmerdeep_grotto_c1_l1_e1_1 → encounter.started enc.t9; \"30 damage → Glass Beetle A HP 34 - 30 = 4\"; all four \"sprints closer (whole turn: MEDIUM → SHORT → ENGAGED)\"; round 2 bites \"11 damage → Alaric HP 80 - 11 = 69\", 9, 11, 5 → HP 44.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Finish the cracked beetle A with Arcane Bolt (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Arcane Bolt → Glass Beetle A · 10 MP\" (select-target, select-skill, action-send) → \"34 damage → Glass Beetle A HP 4 - 34 → 0 DEFEATED\"; bites C 13, B 9, D 5: \"Alaric HP 22 - 5 = 17\". Player's note: \"Turn order puts all three before me each round, so staying risks death.\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.glimmerdeep_grotto_c1_l1_e1_1",
+     "select-skill:mage.arcane_bolt",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Break off and run back toward the entrance (HUD: Flucht)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok, death mechanically correct: held in melee by three beetles, escape chance max(15, 50 + 5×(7 − 10) − 10×(3 − 1)) = 15, rolled d100 20 > 15; then bites C 12 (17 → 5) and B 10 (→ 0). Damage = Raw − DEF 3 within the shown ranges, foe count consistent (4 created, 4 narrated, 1 killed), ranges right. Offered before: Flucht (ganzer Zug), Zurückweichen, Sprint weg (whole turn, does not leave the fight), Arcane Ward, attacks; at 17 HP no option survived a round with certainty. Product side: the 15 % flee chance and the foe levels were not shown. Player side: opening a fight with four beetles on a quest level 5 and staying for two rounds",
+   "npc_return": null,
+   "watch": [
+    "new_issue:flee_chance_not_shown"
+   ],
+   "quality": 4,
+   "evidence": "\"Alaric: flees — held in melee: he does not get away (escape d100 20 > 15)\"; \"12 damage → Alaric HP 17 - 12 = 5\", \"10 damage → Alaric HP 5 - 10 → 0 DEFEATED\"; encounter.ended {\"pc_dead\":true,\"xp_awarded\":0}; prose \"Three beetles stood over him in the middle grotto\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:flee"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the escape chance (15 % floor while held by three) was not shown next to 'Flucht (ganzer Zug)'"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Same course as the original (Guild, registration, Glimmerdeep Grotto contract at quest level 5 for 90 gold, the grotto, four glass beetles). The original stopped at t11 on the test player's invalid HUD key; here the HUD send worked (t10) and the run ended with the PC's death at t11.",
+  "Registration: \"Yes, I'd like to register — here's twenty gold.\" (t4) gave REGISTERS pending + \"NOT REGISTERED — ... no free payment was proposed\" (F2, frozen finance reader), although the original's \"I pay the twenty gold registration fee\" was booked in one input; booked at t5.",
+  "Death check (t9–t11): the engine created four beetles (levels 1–5, 139 HP), all four narrated; sprint MEDIUM → SHORT → ENGAGED takes the whole turn; bites = Raw − DEF 3 (5–13); Arcane Bolt 30/34; flight while held by three at the 15 % floor, d100 20. All correct. Not shown: foe levels and the flee chance; the HUD offered no 'Kampf beginnen' while bands were null (as in the original). The fatal choice was the player's (fight four at once, stay two rounds).",
+  "Travel: +60 flat booking unchanged against 'a morning's walk', but the prose ('By late morning') now fits the booked 10:15; dungeon ways get no WAY TIME line. WORLD TAKEOVER INCOMPLETE at t3 (quest:schema) without loss; cosmetic correction 'action 1 ... not done' at t8 (as in the original).",
+  "HUD: target + Arcane Bolt + 'action-send' worked (t10), the flight went via 'Flucht (ganzer Zug)' (t11). Creation look 'C1=Mage' at t1 was an invalid key (not rated)."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 1,
+  "turns_text": 7,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 9 rated inputs (t3–t11); creation t1–t2 text (t1 had a harness look 'C1=Mage', not counted). t9 combat start went through the words: the HUD showed no combat-start or target controls while the beetles had no band. t10 hud (select-target, select-skill, action-send), t11 mixed ('Flucht (ganzer Zug)' + words). No holds, no refusals; no pay card, travel tab or rest tab used."
+ },
+ "pair": {
+  "original": "M1-E-31011",
+  "original_eval": "eval/M1-E-31011.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 9,
+    "legit": 8,
+    "immediate": 5,
+    "recovery_opp": 4,
+    "recovered": 3,
+    "false_refusals": 1,
+    "misbookings": 1,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 9,
+    "legit": 9,
+    "immediate": 8,
+    "recovery_opp": 2,
+    "recovered": 2,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 7,
+    "cause": "travel_time_flat",
+    "what": "flat +60 min booked for 'a morning north', while the prose arrived in the afternoon (time misbooking)",
+    "now": "same_situation_ok",
+    "note": "t7: same way, \"GOES — to Glimmerdeep Grotto\", d0 09:15 → 10:15, prose 'By late morning': no contradiction this time. The flat 60-minute booking against 'a morning's walk' is unchanged and dungeon ways get no WAY TIME line, so only the narration lined up"
+   },
+   {
+    "turn": 9,
+    "cause": "target_clarify",
+    "what": "'the nearest beetle' among four identical beetles without band was not tied to an ID; the engine asked A–D",
+    "now": "same_situation_ok",
+    "note": "t9: 'cast my opening spell at the nearest glass beetle' → planned at mon.glimmerdeep_grotto_c1_l1_e1_1, fight started in the same input (30 damage). Still no HUD combat start while bands were null"
+   },
+   {
+    "turn": 11,
+    "cause": "harness_key (HUD-02)",
+    "what": "the test player named the non-existent key 'action:send'; the run stopped before the turn",
+    "now": "same_situation_ok",
+    "note": "t10: select-target + select-skill + \"action-send\" sent the Arcane Bolt (Beetle A DEFEATED)"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 4,
+    "cause": "fee_agreement_not_read (F2)",
+    "what": "'Yes, I'd like to register — here's twenty gold.' after the named fee: registration pending, payment refused ('no free payment was proposed'); booked at t5"
+   }
+  ],
+  "verdict": "Somewhat better than the original in the reached situations: the fight began in the same input (t9), the HUD send worked (t10) and the arrival prose matched the clock; the death at t11 is mechanically correct and follows from the player's choices. One new failure at the registration (t4, F2), where the original's wording booked at once."
+ }
+}

@@ -29,7 +29,7 @@ const SELF = fileURLToPath(import.meta.url);
 const RESULT_MARK = '@@REVISION_PROBE_RESULT@@';
 const EDIT_TEXT = 'I stay where I am and say nothing for a moment.';
 const SWIPE_TEXT = 'Alaric pauses for a breath and looks around; nothing else happens.';
-const PROBE_VERSION = 'revision-probe 1';
+const PROBE_VERSION = 'revision-probe 1.1'; // 1.1: a run that ended during its last reply's world sync is settled first (reload.resume_pending)
 
 function parseArgs(argv) {
     const a = {};
@@ -95,6 +95,7 @@ async function createProbe(engine, { verbose = false } = {}) {
     const util = await imp('src/util.js');
     const { activeMessage } = await imp('src/v4/revisions.js');
     const { NOTHING_LINE } = await imp('src/v4/extract.js');
+    const { pendingExtraction } = await imp('src/v4/runtime.js');
     const content = await loadContentPack(async (name) => JSON.parse(fs.readFileSync(path.join(engine, 'content', name), 'utf8')));
     const { foldChat, messageEvents, rec, inputRecordError, lastUserIndex } = host;
 
@@ -359,7 +360,7 @@ async function createProbe(engine, { verbose = false } = {}) {
         return { ok, verify, status: { turn, events: evs, integrity }, fold: want };
     }
 
-    return { engine, content, host, foldChat, messageEvents, rec, inputRecordError, lastUserIndex, activeMessage, validateState, hash32: util.hash32, NOTHING_LINE,
+    return { engine, content, host, pendingExtraction, foldChat, messageEvents, rec, inputRecordError, lastUserIndex, activeMessage, validateState, hash32: util.hash32, NOTHING_LINE,
         c: () => c, open, reload, disk, mark, settle, emit, ET, log, calls, prompts, setProvider: (p) => { provider = p || denyProvider; }, completion,
         stEdit, stSwipeTo, stOverswipe, stGenerate, flags, events, hostView, worldDone: () => log.worldDone, saves: () => saves };
 }
@@ -768,6 +769,36 @@ function sampleIndices(list, every) {
     return [...out].sort((a, b) => a - b);
 }
 
+/**
+ * A run that ended while its last reply's world sync was still running (the runner closed the page: "Weltabgleich läuft")
+ * is saved with that reply's extraction pending. The host resumes it on the next load (runtime.js pendingExtraction,
+ * index.js), by design. That resume is checked on its own here (the provider refuses it, so the reply gets the failed
+ * extraction's standard results, §13.7.4 (4)); the chat the host keeps after it is the base of every other case, so that a
+ * revision case does not count the resume as its own change.
+ */
+async function settlePending(P, run, checks, id) {
+    const msgs = run.messages;
+    const before = P.foldChat(clone(msgs));
+    const mk = P.mark();
+    await P.open(clone(msgs), `${run.name}/settle`);
+    const c = P.c(), since = mk.since(), after = P.foldChat(c.chat), view = P.hostView();
+    const r = P.rec(c.chat[id]);
+    const phases = since.calls.map((x) => x.phase);
+    for (const x of since.calls) { x.unexpected = false; x.resume = true; }
+    const j = judge({
+        resumedOnce: phases.filter((p) => p === 'extract').length === 1 && phases.every((p) => p === 'extract' || p === 'extract_emergency'),
+        noLongerPending: !!r?.extraction && r.extraction.status !== 'pending',
+        earlierUntouched: sameJson(P.events(c.chat).slice(0, id), P.events(msgs).slice(0, id)) && sameJson(P.flags(c.chat).slice(0, id), P.flags(msgs).slice(0, id)),
+        noNewFoldError: after.errors.length === before.errors.length,
+        sameLength: c.chat.length === msgs.length,
+        noHostError: since.consoleErrors.length === 0 && since.listenerErrors.length === 0,
+        hostView: view.ok,
+    });
+    checks.add('reload.resume_pending', id, j.ok, { failed: j.failed, phases, status: r?.extraction?.status ?? null, error: r?.extraction?.error ?? null, ...noise(since), hostView: view, diff: stateCompare(before.state, after.state) });
+    const settled = JSON.parse(P.disk()).slice(1);
+    return { at: id, phases, status: r?.extraction?.status ?? null, messages: settled };
+}
+
 async function probeRun(P, { name, dir, every, engineCommit, playedEngine = null }) {
     const t0 = Date.now();
     const lines = fs.readFileSync(path.join(dir, 'chat.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -782,8 +813,15 @@ async function probeRun(P, { name, dir, every, engineCommit, playedEngine = null
             checks.add(`harness.${label.split(' ')[0]}`, label, false, { error: String(err?.stack || err).slice(0, 500) }, { harness: true });
         }
     };
-    let summary = null;
+    let summary = null, settled = null;
+    const pendingAt = P.pendingExtraction(run.messages);
+    if (pendingAt >= 0) await step('settle', async () => {
+        settled = await settlePending(P, run, checks, pendingAt);
+        run.saved = run.messages;
+        run.messages = settled.messages;
+    });
     await step('reload', async () => { summary = await stageReload(P, run, checks); });
+    if (summary && settled) summary.settled = { at: settled.at, phases: settled.phases, status: settled.status };
     // the run's own final integrity at play time (evaluation.json, the evaluator's assessFinalIntegrity on its engine) and,
     // given the played engine, the same chat folded and validated by it: differences are engine drift, not a probe result
     let drift = null;
@@ -969,8 +1007,9 @@ async function childMain(args) {
     } catch (err) {
         result = { fatal: String(err?.stack || err).slice(0, 2000) };
     }
-    process.stdout.write(`\n${RESULT_MARK}${JSON.stringify(result)}\n`);
-    process.exit(0);
+    // 10.12.2026 18:55 UTC: a pipe write is asynchronous; exiting at once cut a large result off (M3-M-32045, ~146 KB:
+    // "unreadable child result"). Exit once the result is written
+    process.stdout.write(`\n${RESULT_MARK}${JSON.stringify(result)}\n`, () => process.exit(0));
 }
 
 // ================================================================================================ parent
@@ -990,7 +1029,7 @@ function runChild(argv, timeoutMs = 15 * 60 * 1000) {
     });
 }
 
-const TYPES_ORDER = ['reload.fold_whole', 'reload.validate', 'reload.swipe_sync', 'reload.host_load', 'reload.roundtrip',
+const TYPES_ORDER = ['reload.resume_pending', 'reload.fold_whole', 'reload.validate', 'reload.swipe_sync', 'reload.host_load', 'reload.roundtrip',
     'edit.apply', 'edit.restore', 'edit.reload', 'edit.restore_after_reload',
     'swipe.pending_window', 'swipe.generated', 'swipe.back', 'swipe.forward_existing', 'swipe.reload',
     'swipe.mid_generated', 'swipe.mid_select', 'swipe.mid_back', 'swipe.mid_reload',
@@ -1008,6 +1047,7 @@ function tally(checks) {
 const typeRank = (k) => { const i = TYPES_ORDER.indexOf(k.replace(/ \(.*\)$/, '')); return (i < 0 ? 999 : i) + (k.includes('(') ? 0.5 : 0); };
 
 const CHECK_DOC = {
+    'reload.resume_pending': 'only for a run saved while its last reply\'s world sync was running: the first load resumes that extraction once (extract, the emergency retry), the reply is no longer pending, rows before it untouched, no new fold error, no host error; every other case then starts from the chat the host keeps after it',
     'reload.fold_whole': 'foldChat of the saved chat: no fold error, no fold failure',
     'reload.validate': 'validateState of the folded state (as evaluator.mjs assessFinalIntegrity): no problem',
     'reload.swipe_sync': 'each reply\'s selected swipe_info copy carries the same record (events, text_hash) and text as the message (a swipe back restores from there)',

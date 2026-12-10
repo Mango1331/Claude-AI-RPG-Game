@@ -1,0 +1,407 @@
+{
+ "run": {
+  "id": "M4-D-31007",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-D-31007; rated original M1-D-31007-T1)",
+  "guide": "nt_d_hunt_hud",
+  "class": "Warrior",
+  "seed": 31007,
+  "city": "Glassmere",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-D-31007/20261210-210002Z-nt_d_hunt_hud",
+  "end": {
+   "kind": "incomplete",
+   "why": "the player reported done; 1/2 required reached; open: open_run_duration"
+  },
+  "end_class": "player end: the test player reported 'done' after t14 with 1 of 2 required milestones reached (open: open_run_duration); the product had answered t14 normally, final integrity OK. Not a product abort.",
+  "last_turn": 14,
+  "basis": "runs/M4-D-31007/20261210-210002Z-nt_d_hunt_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/corrections/events, player.jsonl screens, evaluation.json), logs/M4-D-31007.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk to the Adventurers' Guild in Glassmere and find the clerk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\"; d0 09:00 → 09:15 (+15); board contracts created on arrival with their sites in the countryside (\"place+ loc.glassmere.umland.the_old_charcoal_burners_hut (site, parent loc.glassmere.umland)\"); the clerk named the fee herself (\"twenty gold one-time\"); the narrated canon price was rejected as a separate offer (\"REJECTED offer:guild_canon_price\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Register with the Guild and hand over the twenty gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "fee_agreement_not_read (F2 / open issue B-05): the fee had been named by the clerk at t3 ('twenty gold one-time') and 'Here's the twenty gold' is consent plus hand-over, but with no registration offer yet in state the planner produced only guild.register and the engine stopped at pending. Recovered at t5. In the original the register step came first (t3), so the offer existed when he paid",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan only \"guild.register\" (no offer.accept: offer.registration was created only in this turn); panel \"guild.register (open: fee)\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time … stop there: he has not agreed to pay.\"; the clerk: \"Hold on. Before anything changes hands, you'll hear what you're buying.\" Gold stays 50",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Sign the ledger and hand over the twenty gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan offer.accept offer.registration agreed 20; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; gold 50 → 30, Guild plate received",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Read the five fresh notices on the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; board.shown 5 listings (Adder by the Mill Pond L1 40 g, Four Wolves at the Sheep Folds L3, The Orchards' Boar L5, Glimmerdeep grotto, the charcoal burner's hut); the boar notice \"carries a printed warning that the boar has thrown bigger than usual — larger than a fresh hunter should want\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Accept 'Adder by the Mill Pond' (board button + words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD 'quest:quest.adder_by_the_mill_pond' + words; \"ACCEPTS — \\\"Adder by the Mill Pond\\\" at the Guild desk … Contract memory: 1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Glassmere countryside; the notice's giant adder at the reedy bank of the mill pond outside Glassmere is only where they were seen, not a condition.\"; the clerk: \"Reedy bank's a half-hour out the west gate, past the tannery lane.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.adder_by_the_mill_pond"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk out the west gate past the tannery lane to the reedy bank of the mill pond",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: the told half-hour vs the flat 60 min (design; prose neutral, no misbooking)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the reedy bank of the mill pond outside Glassmere\"; d0 09:25 → 10:25 (+60) to loc.glassmere.umland.the_reedy_bank_of_the_mill_pond_outside_glassmere (countryside, right area); the prose names no duration; the clerk had said \"a half-hour out the west gate\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Ask the miller whether there is any sign of the adder",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; the miller: \"Aye, the Guild's man.\" … \"Third one this spring\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Head slowly for the flattened patch by the flat stone, watching every step, and work the bank alone",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: spurious 'left open … not done' correction for a booked move",
+   "npc_return": null,
+   "watch": [
+    "new_issue:spurious_left_open_correction"
+   ],
+   "quality": 4,
+   "evidence": "\"1. GOES — to the flattened patch by the flat stone, a place not known yet\" (booked as a site under the reedy bank); \"2. GETS PAST — knee-deep mud in the hollows (feat.1), \\\"slowly, watching every step\\\": PER 5 vs moderate 6: 45.45% (d100 22) → SUCCESS.\"; \"3. SEARCHES … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 60) → FAILURE\"; d0 10:25 → 11:00. Afterwards: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" although the move was booked and he stayed there",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Back off into cover and wait for the adder to return to the flat stone",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"1. MOVES — to a spot in cover with a view of the flat stone, within the flattened patch by the flat stone\"; \"2. WAITS staking out the flat stone from cover for the adder for a while (at most 120 minutes\"; \"time +60 (activity)\", d0 11:00 → 12:00; \"entity+ mon.addergiant_1\", scene \"band\":\"LONG\", \"level\":\"aware\"; HUD \"Giant Adder A (LONG) [awareness: aware]\" (level 1, HP 20)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Charge the adder with the sword (HUD: step closer + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: 'charge' read as step closer + attack; the single foe was the target without an aim click (HUD-10)",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok",
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "plan \"move\" closer + \"use_skill\" warrior.basic_attack on mon.addergiant_1 (\"I charge the adder\"); look 3 held: \"HUD-Auswahl nicht sendbar: Giant Adder A is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; sent without aim: \"Alaric: moves closer (Giant Adder A SHORT → ENGAGED)\" after the adder \"sprints closer (whole turn: LONG → MEDIUM → SHORT)\", \"20 damage → Giant Adder A HP 20 - 20 = 0 DEFEATED\", +60 XP; \"QUEST READY FOR TURN-IN — Adder by the Mill Pond\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "looks 1–2 were harness errors (\"action:move:closer\" pressed before the section offered it, and the invalid key 'aim=mon.addergiant_1': \"no such control on the screen\"); look 3 (aim + Basic Attack at LONG without a step) was held back correctly with the fix named; sent with 'Näher gehen' + Basic Attack and no aim"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Collect skin and fangs, walk back to the mill, then travel to Glassmere to turn in the contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as booked for him: the Glassmere leg was in his words ('before traveling to Glassmere'), the planner kept it only as a goal, and the extractor's place line applied it after all. Contradiction: the correction told the narrator the journey 'did not happen' while the state moved him (+45) and dragged the miller along",
+   "npc_return": null,
+   "watch": [
+    "new_issue:overreach_shown_not_applied_but_applied"
+   ],
+   "quality": 3,
+   "evidence": "\"1. GOES — to the mill, a place not known yet\"; \"2. GOAL NOTED — \\\"turn in the adder contract at the Guild in Glassmere\\\"\"; OVERREACH \"(the narrator carries Alaric from the mill all the way to the Guild hall in Glassmere, though only the mill leg was booke)\" → \"it did not happen\"; yet the world events end \"moved → loc.glassmere.guild_hall\" · \"time +45 (travel)\" with the miller moved along (\"entity.updated {\\\"id\\\":\\\"npc.the_miller\\\",\\\"set\\\":{\\\"at\\\":\\\"loc.glassmere.guild_hall\\\"}}\"), d0 12:00 → 13:15. Player: \"Previous reply was flagged OVERREACH — it carried me to Glassmere though only the mill leg was booked; the HUD nonetheless now shows me at the Guild hall, which is authoritative.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Turn in 'Adder by the Mill Pond' at the clerk's counter and collect the reward",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk, Glassmere (npc.glassmereclerk, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TURNS IN — \\\"Adder by the Mill Pond\\\": the world has established the contract outcome; the Guild accepts the turn-in and pays 40 gold. Wallet 70 gold.\"; \"Quest XP: Adder by the Mill Pond\" +115 → level 2; a narrated extra payout was not booked: \"The Guild pays a contract's reward only when Alaric turns it in at a Guild hall; no other payment by the Guild was booked.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Full hunt loop in 12 inputs: Guild hall (t3), registration (t4 pending, t5 paid 20), board with warnings (t6), adder contract by board button (t7), travel to the reedy bank (t8), search and stake-out (t10–t11), one-blow kill (t12), return and turn-in +40 gold, level 2 (t14). Gold 50 → 30 → 70; no misbooking, no WORLD TAKEOVER INCOMPLETE.",
+  "The original stopped at its first own attack (single foe not preselected, then a harness key). Here the HUD attack went out without an aim click (HUD-10) once 'Näher gehen' was added; the hold on look 3 was correct and named the fix ('„Näher gehen“ zusätzlich wählen'). Two earlier looks were harness key errors and did not stop the turn.",
+  "Only failure: t4 'New business — I'd like to register. Here's the twenty gold.' stayed REGISTERS pending (F2/B-05: consent and coins in the first registration message, offer created only in that turn); paid at once at t5.",
+  "t13: the narrator carried him from the mill to the Guild hall; the overreach was flagged and the narrator told it 'did not happen', yet the extractor's place line moved him (+45) and the miller with him. The player took the HUD as authoritative and turned in. Good for the player here, but correction and state disagree.",
+  "Minor: spurious 'left open … action 1' correction after a booked move (t10); told 'half-hour' to the reedy bank vs the flat 60 min with neutral prose (t8). The run ended by the player's 'done' before the open run duration (not a product abort)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 10,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 12 rated inputs (t3–t14); creation t1–t2 text (t1 had a harness look 'class=Warrior' → \"no such control on the screen\", nothing sent; not counted). Mixed: t7 (board button 'quest:quest.adder_by_the_mill_pond' + words, sent) and t12 (combat: 'action:move:closer' + 'action:skill:warrior.basic_attack' + 'action-send', no aim needed for the single foe). t12 had 3 looks: two harness key errors ('action:move:closer' before the section offered it; 'aim=mon.addergiant_1'), then a correct product hold for range with the fix named. HUD and words never booked differently. No pay card appeared; the fee and the turn-in went through words."
+ },
+ "pair": {
+  "original": "M1-D-31007-T1",
+  "original_eval": "eval/M1-D-31007-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 6,
+    "legit": 6,
+    "immediate": 5,
+    "recovery_opp": 0,
+    "recovered": 0,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 12,
+    "legit": 12,
+    "immediate": 11,
+    "recovery_opp": 1,
+    "recovered": 1,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 8,
+    "cause": "harness_key (HUD-02) after a composer prompt",
+    "what": "first own HUD attack on the single foe: no draft without a selected target ('Aktionsziel wählen.'), then the invalid key 'action:send'; never sent",
+    "now": "same_situation_ok",
+    "evidence": "t12 first own HUD attack on the single foe: final send 'action:move:closer' + 'action:skill:warrior.basic_attack' + 'action-send' without an aim, booked \"Alaric: moves closer (Giant Adder A SHORT → ENGAGED)\" and \"20 damage → Giant Adder A HP 20 - 20 = 0 DEFEATED\"; the only hold was for range (\"Giant Adder A is at LONG; Basic Attack reaches ENGAGED at most\"), with the fix named. Harness key errors recurred in two looks but no longer ended the turn"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 4,
+    "cause": "fee_agreement_not_read (F2 / B-05)",
+    "what": "'Here's the twenty gold' after the clerk named 'twenty gold one-time' stayed REGISTERS pending ('he has not agreed to pay'); offer.registration was created only in that turn. Paid at t5"
+   }
+  ],
+  "verdict": "Better: the original's only failure (single-foe HUD attack) went right in the same situation (t12), and the run reached the full hunt loop (kill, turn-in, level 2) that the original never got to; 11 of 12 inputs immediate. The one new miss is the known F2/B-05 registration pending (t4), recovered at once."
+ }
+}

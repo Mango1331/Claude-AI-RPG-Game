@@ -1,0 +1,1852 @@
+{
+ "run": {
+  "id": "M3-R-32053",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Rogue",
+  "guide": "nt_p2_rogue_hud",
+  "seed": 32053,
+  "city": "Glassmere",
+  "product_state": "K6",
+  "commit": "b2b3acb7",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-R-32053/20261210-183420Z-nt_p2_rogue_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: no usable decision after 3 attempts (invalid_json, invalid_json, invalid_json)"
+  },
+  "last_turn": 63
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; a board.failed event on arrival (habitat schema) stayed invisible to the player; the board was read normally at t6",
+   "npc_return": null,
+   "watch": [
+    "new_issue:board_failed_on_arrival_silent"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives there unless the story shows something stop him on the way\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\" (d0 09:00 → 09:15); \"entity+ npc.clerk_spectacles guild clerk heavyset woman\"; silent event board.failed with error '$.listings[0].habitat: unexpected property \"place\"' and arrival true",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the clerk to register as a novice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice\"; clerk \"Twenty gold on the counter and we start.\"; \"offer.created {\\\"offer\\\":{\\\"id\\\":\\\"offer.registration\\\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Put twenty gold on the counter and sign the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\" → \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":20,\\\"seller\\\":\\\"guild\\\"} · coin pc -20\"; gold 50 → 30; \"obj.guild_plate\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Read the bottom rows of the board for a scout's contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board — BOARD\" (5 listings; \"Cull the Reedbed Wolves ... reported individuals L1–3\"); prose on the boar job \"the reported stock read level four and up, well above his own\"; board places filed as \"loc.glassmere.umland.*\" (e.g. the mill ford, the cider orchards)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the mill-ford serpent and the toll-box key contracts, check the quest panel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Cull one serpent at the mill ford on the stream below Glassmere\\\" at the Guild desk ... Contract memory: 1 kill — counts: grown serpent kind, level 1+, killed in his fights anywhere in Glassmere countryside\" and the toll-box key contract; both active, state d0 09:18 unchanged",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "quests tab opened only to check; both acceptances were given in words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Go to the mill ford, watching for the toll stone, and scout for the serpent",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the mill ford on the stream below Glassmere: he arrives at the mill ford on the stream below Glassmere (booked)\" + search → serpent found at SHORT; state → \"loc.glassmere.umland.the_mill_ford_on_the_stream_below_glassmere\" (d0 09:18 → 10:38); prose \"The old toll stone showed itself halfway down\" ... \"The mill ford came a few minutes on\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Step closer and strike the serpent (HUD: combat start, aim, Näher gehen + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; first blow on the first input. No ambush because the serpent's awareness was never set (unknown)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"COMBAT START ... Serpent A (moves SHORT → ENGAGED): Bite → Alaric 5 damage ... Alaric: moves closer / Alaric: Basic Attack → Serpent A ... 20 damage → Serpent A HP 20 - 20 = 0 DEFEATED\"; \"LOOT ACQUIRED: F-Rank Serpent Skin ×1 F-Rank Serpent Fang ×2\"; start reason \"awareness: unknown -> no Ambush\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.cmill_ford_serpent",
+     "open:combat-start"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "look 0 sent 'action:skill:rogue.basic_attack' before the combat panel was open → 'no such control on the screen' (harness); look 1 opened the panel; look 2 (open + aim + Basic Attack) was held back correctly with 'step closer first — „Näher gehen“ zusätzlich wählen'; the step + attack phase then went out (hud_binding [1,2])"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Walk back up the track to the old toll stone and search its base for the key",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: a flat +60 countryside leg was booked for a stone a few minutes back up the same track",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: the hop between two neighbouring countryside sites is booked as a full 60-minute trip",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Old Toll Stone by the South Ford: he arrives at Old Toll Stone by the South Ford (booked)\"; state d0 10:38 → 11:58 (+60 travel, then the search) although t8 placed the stone \"halfway down\" the track and \"The mill ford came a few minutes on\"; this reply: \"The track back was his own footprints going and coming\"; search failed",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Search the gravel bank below the ford for the key",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator overreach (pick-up) caught and corrected",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 35) → SUCCESS — he finds iron toll box key (obj.q.the_toll_box_key_at_the_old_toll_stone.a2)\"; the narrator had him lift it, the overreach was noted and corrected (taking is his own choice)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Pick up the iron key",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — iron toll box key along.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Walk back to the Guild hall and turn in the serpent and key contracts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; the spectacles clerk is told but not re-entered in the scene (present [])",
+   "npc_return": {
+    "who": "spectacles clerk (npc.clerk_spectacles, t3)",
+    "reused": false
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\" then \"TURNS IN\" both; state d0 12:13 → 13:13, gold 30 → 90, level 1 → 3; prose \"The heavyset woman with the spectacles was at the long counter, and she knew his face before he reached her\" but present []",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Accept the reedbed wolves contract (board button)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate: the female desk clerk (npc.clerk_spectacles, t3) was created a second time as npc.pglassmereclerk",
+   "npc_return": {
+    "who": "spectacles clerk (npc.clerk_spectacles, t3)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Cull the Reedbed Wolves\\\" at the Guild desk ... Contract memory: 4 kills — counts: grown wolf kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; selection \"Annehmen: Cull the Reedbed Wolves\" (hud_binding [1]); but \"entity.created npc.pglassmereclerk ... descriptors [guild clerk, female clerk, reads contracts back-to-fr..., p.glassmere.clerk]\" while npc.clerk_spectacles was not re-entered",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_reedbed_wolves"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-09 works: the board's 'Annehmen' button carried the selection and the plan bound it"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Go south to the reed marshes and look for a fence mender",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the reed marshes south of Glassmere countryside: he arrives at the reed marshes south of Glassmere countryside (booked)\" + search → fence mender found; state → loc.glassmere.umland.the_reed_marshes_south_of_glassmere_countryside (d0 13:13 → 14:23)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Move carefully and downwind to the hollow by the third channel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the hollow by the third channel: he arrives there unless the story shows something stop him on the way\"; place filed under the marshes (\"...the_reed_marshes_south_of_glassmere_countryside.the_hollow_by_the_third_channel\"); \"scene.concealed {\\\"ids\\\": [\\\"pc\\\"]}\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Scout the hollow's tracks and reeds for numbers and an ambush spot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SEARCHES the hollow's tracks and tall reeds for wolf numbers and trails, and the best ambush spot for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 24) → SUCCESS\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Take position on the south-rim hummock and wait for the pack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the dry south-rim hummock, within the hollow by the third channel\" / \"WAITS quiet and still for the pack to return\" → \"time.advanced {\\\"minutes\\\": 120}\"; three wolves entered: big wolf \"MEDIUM\" \"suspicious\", B and C \"LONG\" \"unaware\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Burst from the reeds, charge the big wolf and strike",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the blow landed only because the wolf sprinted in. The hold's hint ('Schritt und Angriff gehen dann zusammen') overpromises at MEDIUM, where one step only reaches SHORT; the selection label of the sent phase ('nur die Annäherung: der Angriff bleibt danach außer Reichweite') was honest. 'charge' was read as a step closer (sprint null). The extractor moved the two non-combatant wolves LONG → MEDIUM on 'broke from the reeds' (narrated movement, so not BAND-01)",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:hud_hint_overpromises_step_attack"
+   ],
+   "quality": 4,
+   "evidence": "held look: \"HUD-Auswahl nicht sendbar: Reedbed Wolf A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent: \"COMBAT START ... Reedbed Wolf A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) ... Alaric: moves closer / Alaric: Basic Attack → Reedbed Wolf A ... 20 damage\"; start reason \"Alaric openly commits to the confrontation; no attack has been made and no Ambush Opening Action is granted.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.basic_attack",
+     "aim:mon.crbigreedbedwolf",
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 (open + aim + Basic Attack) held correctly for range; the hint 'Schritt und Angriff gehen dann zusammen' is not true from MEDIUM"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Finish the big wolf with Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; 'Aktionsziel wählen' with one opponent in the running encounter (B and C visible but outside the fight) cost one extra click",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "held look: \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\"; sent: \"Alaric: Piercing Thrust → Reedbed Wolf A ... 30 damage → Reedbed Wolf A HP 18 - 30 → 0 DEFEATED\"; \"LOOT ACQUIRED: F-Rank Reedbed Wolf Pelt ×1 F-Rank Reedbed Wolf Fang ×1\"; \"LEVEL UP → Level 4\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.crbigreedbedwolf",
+     "select-skill:rogue.piercing_thrust"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look with the skill only was held for a target ('Aktionsziel wählen') although the encounter had a single combatant; two other wolves were visible, so defensible"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "#assign AGI 2 VIT 2 WIL 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the player later misread the remaining points",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] AGI +2 -> 8 VIT +2 -> 7 WIL +1 -> 6 Free Stat Points left: 10\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Skin the big wolf for a second pelt and wait in cover",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "item: an extra pelt created from a carcass that was already looted by the engine (t20)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_loot_double_dip: crafted 'second pelt' booked on top of the engine's combat loot",
+   "npc_return": null,
+   "watch": [
+    "new_issue:loot_double_dip"
+   ],
+   "quality": 3,
+   "evidence": "\"CRAFTS skin the big wolf for a second pelt for a while\" → \"object.created {... \\\"id\\\": \\\"obj.t44.reedbed_wolf_pelt_second_skinned_by_hand\\\", \\\"name\\\": \\\"Reedbed wolf pelt (second, skinned by hand)\\\"\" although the same carcass already yielded \"F-Rank Reedbed Wolf Pelt ×1\" at t20; the night pair entered at SHORT, partial cover, aware",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Start combat on Wolf B (HUD: combat start + aim, words)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "combat distance (BAND-01): after the refusal the extractor set Wolf B and C from SHORT back to MEDIUM although the prose has the wolf stepping toward him; it cost the t24 attack",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor_band_from_prose (misbooking). The refusal itself is right: no step was declared and the HUD sent only open + aim (no skill), so the planner chose Basic Attack from SHORT",
+   "npc_return": null,
+   "watch": [
+    "new_issue:band01_extractor_band_change"
+   ],
+   "quality": 2,
+   "evidence": "\"COMBAT — not possible: Reedbed Wolf B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; then \"scene.position {\\\"id\\\": \\\"mon.crreedbedwolvestwo_1\\\", \\\"band\\\": \\\"MEDIUM\\\"}\" and _2 MEDIUM, while the prose has the wolf coming out: \"The nearer one put a paw on the trampled mud, then another — three body-lengths out into the open\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.crreedbedwolvestwo_1"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "only open + aim were sent; no skill and no step, so the words decided"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Move closer to Wolf B and strike once engaged",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "follow-on of the t23 BAND-01 shift: by state the wolf was at MEDIUM, so step + attack could not reach; the player followed the t23 card's own fix ('step closer first'). The fight started and the approach was booked",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"Alaric: moves closer (Reedbed Wolf B MEDIUM → SHORT) / ATTACK NOT MADE — Reedbed Wolf B is at MEDIUM; his declared approach brings him to SHORT; Basic Attack reaches ENGAGED at most (1 more band to close: another step closer or a sprint first). Nothing spent for it.\"; \"Reedbed Wolf B (moves SHORT → ENGAGED): Bite → Alaric 6 damage\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.crreedbedwolvestwo_1",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "step + attack phase sent; the attack was correctly not made from MEDIUM"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight started, no blow; first blow at t25 (3rd input of this entry)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Strike Wolf B with Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Alaric: Piercing Thrust → Reedbed Wolf B ... 36 damage → Reedbed Wolf B HP 23 - 36 → 0 DEFEATED\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 used 'action:send' → 'no such control on the screen' (harness key); target and skill stayed selected and 'action-send' went out"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Finish Wolf C with Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Alaric: Piercing Thrust → Reedbed Wolf C ... 32 damage → Reedbed Wolf C HP 23 - 32 → 0 DEFEATED\"; \"COMBAT END — Reedbed Wolf B defeated, Reedbed Wolf C defeated\"; \"LOOT ACQUIRED: F-Rank Reedbed Wolf Pelt ×2 F-Rank Reedbed Wolf Fang ×4\"; contract 3/4",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.crreedbedwolvestwo_2",
+     "select-skill:rogue.piercing_thrust",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Skin the third wolf and wait in cover for a fourth",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"CRAFTS skinning the third wolf for its pelt for a while\" / \"WAITS settled into cover at the hollow's edge\"; no extra pelt booked (loot already given); the heavy wolf entered: \"scene.position {\\\"id\\\": \\\"mon.crfourthheavywolf\\\", \\\"band\\\": \\\"SHORT\\\"}\", \"aware\" (d0 18:58 → 19:18)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Move closer to the heavy wolf and strike with Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"COMBAT START ... Reedbed Wolf D (moves SHORT → ENGAGED): Bite → Alaric 9 damage ... Alaric: moves closer / Alaric: Piercing Thrust → Reedbed Wolf D ... 36 damage → Reedbed Wolf D HP 28 - 36 → 0 DEFEATED\"; \"QUEST READY FOR TURN-IN — Cull the Reedbed Wolves\"; \"PROFICIENCY P1 → P2\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.crfourthheavywolf",
+     "action:skill:rogue.piercing_thrust"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Skin the heavy wolf, then start the walk back toward Glassmere to turn in the cull",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction (location desync, origin): the engine booked the city loc.glassmere, the reply carried him to the open Guild hall door with a clerk at the counter, and the extractor put the desk clerk into the city scene. The turn-in was only the purpose of the walk and was rightly not done; the desync caused t30–t32",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"WORKS skinning the heavy wolf for its fourth pelt\" / \"GOES — to Glassmere: he arrives at Glassmere (booked)\" / \"CANNOT TURN IN — \\\"Cull the Reedbed Wolves\\\": contracts are turned in at a Guild hall.\" → \"moved → loc.glassmere · time +60 (travel)\" (d0 19:18 → 21:18); prose \"past the Guild hall's tall windows, where lamplight still showed and a clerk was visible at the long counter ... The door was still open.\"; \"entity.updated {\\\"id\\\": \\\"npc.clerk_second\\\", \\\"set\\\": {\\\"at\\\": \\\"loc.glassmere\\\"}}\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Report the cull at the counter and turn in the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: the refusal is right by state (he stands in loc.glassmere, not in the hall) but contradicts the counter scene the narrator set in t29, so its reason is not understandable to the player; the narrator then told the 80-gold payout, caught as overreach and corrected",
+   "npc_return": {
+    "who": "desk clerk who stamped the slip (npc.clerk_spectacles, t3/t13); mapped to npc.clerk_second",
+    "reused": false
+   },
+   "watch": [
+    "go_frame_contradiction",
+    "memory_gap",
+    "new_issue:clerk_identity_swap"
+   ],
+   "quality": 1,
+   "evidence": "\"CANNOT TURN IN — \\\"Cull the Reedbed Wolves\\\": contracts are turned in at a Guild hall.\"; state loc.glassmere (city); the reply pays anyway: \"Payout's the posted eighty.\" ... \"She counted it out onto the counter, eight10-gold pieces\" → \"overreach.noted {\\\"kind\\\": \\\"turn_in\\\" ...}\"; the clerk is mapped to npc.clerk_second (t3 'younger man with ink stains'), now \"She'd stamped the slip that morning\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Check quest record and purse ('#quests and #audit' inside a sentence)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction: inside the desynced hall frame the reply gets the purse right (90) but tells the serpent contract as unpaid; the embedded '#quests and #audit' were not run as commands",
+   "npc_return": null,
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The serpent job from that morning was the same story: contract settled in the field, awaiting its turn-in at a desk\" (paid at t13) and \"ninety gold ... no more and no fewer than the day had started with\" (the day started with 50)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Lay the slip on the counter and turn in the cull 'here at the Guild hall'",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: refusal right by state, but the narrator invents a closing-time reason instead of the engine's; the player cannot see that he is not in the hall",
+   "npc_return": {
+    "who": "desk clerk (npc.clerk_spectacles, t3); still mapped to npc.clerk_second",
+    "reused": false
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 1,
+   "evidence": "\"CANNOT TURN IN — \\\"Cull the Reedbed Wolves\\\": contracts are turned in at a Guild hall.\"; state still loc.glassmere (d0 21:18 → 21:23); the clerk gives another reason: \"Payouts closed at the ninth bell.\" ... \"First bell, when the doors open.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Find a tavern with a cheap room for the night",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the hot water was priced in copper, which the engine cannot book",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to a tavern with a cheap room, a place not known yet\" → \"place.created {\\\"id\\\": \\\"loc.glassmere.lens_and_ladle\\\", ... \\\"kind\\\": \\\"site\\\", \\\"parent\\\": \\\"loc.glassmere\\\"}\" (d0 21:23 → 21:38); innkeeper offer \"Three gold the night, that's room in the back, no fire in it\" / \"bread and pottage in the morning if you want it for one more\"; \"Hot water's a copper's worth extra\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Take the room with breakfast and hot water and ask the total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "clarify_trade: generic CLARIFY on a fully named acceptance of a recorded offer (bed 3 + breakfast 1); the copper hot water line was the likely trigger. Booked only at t36",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\" while the repaired plan already held \"offer.accept\", \"offer.t66.3\", lines [\"l1\",\"l2\"] plus a buy of hot water",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Buy bed, breakfast and hot water, stating 'three gold and one copper total'",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "player error: the stated total (three gold and one copper) does not match the recorded offer; the specific CLARIFY named the right total and options",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // CLARIFY] The bed is three gold and breakfast one more — four gold in total; how do you want to settle it? Options: accept offer.t66.3 lines l1+l2 at 4 gold total · bed only at 3 gold · wait for the innkeeper's answer\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Accept offer t66.3: bed plus breakfast for four gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; side defect: the offer was closed for line l1 only although l2 (breakfast) was paid too, which set up the t37/t38 re-offer; the copper hot water stays unbooked",
+   "npc_return": null,
+   "watch": [
+    "other_currency",
+    "new_issue:offer_closed_partially"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bed for the night, room in the back, no fire in it, bread and pottage in the morning for 4 gold; he pays the innkeeper.\" → \"transaction.completed {\\\"offer\\\": \\\"offer.t66.3\\\", \\\"lines\\\": [\\\"l1\\\", \\\"l2\\\"], \\\"gold\\\": 4\" · two service.granted (lodging, meal); but \"offer.closed {\\\"id\\\": \\\"offer.t66.3\\\", \\\"status\\\": \\\"accepted\\\", \\\"lines\\\": [\\\"l1\\\"]}\"; prose \"A copper for the hot water when you've a mind\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 37,
+   "intent": "Sleep until dawn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the sleep; the planner added an unchosen accept of the already-paid breakfast, and the narrator re-offered the paid breakfast for one gold, recorded as a new offer (leads to t38)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:paid_breakfast_reoffered"
+   ],
+   "quality": 3,
+   "evidence": "\"CANNOT BUY null — nothing of bread and pottage in the morning is left on offer.\" (planner-added, not chosen) / \"SLEEPS until dawn — resolved by the engine: 502 minutes pass; it is now Day 2, 06:00 (early morning). Recovery booked: HP 40→105/105\"; then \"offer.closed {\\\"id\\\": \\\"offer.t66.3\\\", \\\"status\\\": \\\"repriced\\\"}\" and \"offer.created {\\\"offer\\\": {\\\"id\\\": \\\"offer.t74.4\\\" ... pottage and toasted yesterday's bread ... price_gold: 1\" from \"That'll be the one gold we said, when you've had it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Eat the breakfast he paid for and ask about the boars and the serpent",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "double charge: 1 gold taken again for the breakfast paid at t36 (offer.t66.3 l2); the eaten meal was also left in inventory as obj.t75",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "paid_breakfast_reoffered → double booking: the planner accepted the narrator's re-offer (offer.t74.4) despite 'the breakfast I paid for'",
+   "npc_return": {
+    "who": "innkeeper (npc.innkeeper_lens_ladle, t33)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount",
+    "new_issue:paid_breakfast_reoffered"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — pottage and toasted yesterday's bread for 1 gold; he pays the innkeeper.\" → \"transaction.completed {\\\"offer\\\":\\\"offer.t74.4\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":1,...} · coin pc -1 · object.created {...\\\"id\\\":\\\"obj.t75.pottage_and_toasted_yesterdays_bread\\\"\" (gold 86 → 85) though the player said \"with the breakfast I paid for\"; good tip: \"There's a sounder been in the cider orchards out the southeast road — Holm's rows\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 39,
+   "intent": "Go to the Guild hall, report the four wolves and collect the payout",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "ok in booking; world takeover incomplete (4 harmless object-mark lines dropped on schema, 'the Guild wants none of the loot'); memory gap of the clerk about the serpent payout, corrected ('the Guild pays only at turn-in'); t40 ran cleanly",
+   "npc_return": {
+    "who": "spectacles clerk (npc.clerk_spectacles, t3)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap",
+    "extractor_failure_continuation:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\" / \"TURNS IN — \\\"Cull the Reedbed Wolves\\\": ... the Guild accepts the turn-in and pays 80 gold. Wallet 165 gold.\" (d1 06:00 → 06:15, level 5); extraction \"deltas\": 5, \"rejected\": 7, four object-mark lines \"line 8: object: $.name: expected string, got undefined\" to \"line 11\"; clerk on the serpent she paid at t13: \"If it was you who took it, say the word and the desk pays the same way.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 40,
+   "intent": "Take the boar contract for Holm's cider orchards",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok by words; the 'Annehmen' button came from the t6 board card (the t39 refresh posted no new card), which still listed accepted, completed and expired contracts; the click went through without effect",
+   "npc_return": {
+    "who": "spectacles clerk (npc.clerk_spectacles, t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_issue:stale_board_button",
+    "new_issue:label_leak_clerk_b"
+   ],
+   "quality": 3,
+   "evidence": "HUD step \"quest:quest.boars_in_the_cider_orchards\" (listing expired at t39: \"quest.status {\\\"id\\\": \\\"quest.boars_in_the_cider_orchards\\\", \\\"from\\\": \\\"listed\\\", \\\"to\\\": \\\"expired\\\"}\"), no action_input attached; the words were planned: \"ACCEPTS — \\\"Cull Boar in the Cider Orchards\\\" at the Guild desk ... 3 kills — counts: grown boar kind, level 4+\" (140 gold); quest note \"Clerk B: three grown boars or better\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.boars_in_the_cider_orchards"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "stale board button for an expired listing (old t6 card); the HUD selection was empty, the words carried the accept; unclear whether the product left the button active or the runner listed a disabled one"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Go to the cider orchards, stay downwind and scout for the sounder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the downwind manner was not resolved as stealth, but the beasts entered unaware. A penknife told at the road bend was created at the orchards",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the cider orchards west of Glassmere countryside ... (booked)\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 13) → SUCCESS\" (d1 06:15 → 07:45); four boars at LONG, all \"unaware\"; system \"STEALTH NOT RESOLVED — current location: the cider orchards west of Glassmere countryside. The voluntary target arrival was not confirmed\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Step in close and open on Orchard Boar A with Razor Cut",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out of reach by two bands; the approach was booked and the refusal named its fix. The held look's hint ('Schritt und Angriff gehen dann zusammen') is wrong at LONG; the sent phase was labelled 'nur die Annäherung'. Card text has a doubled article ('the a big barrel-bodied lead boar')",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:hud_hint_overpromises_step_attack"
+   ],
+   "quality": 3,
+   "evidence": "held look: \"HUD-Auswahl nicht sendbar: Orchard Boar A is at LONG; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent: \"APPROACH — the a big barrel-bodied lead boar nose-deep : LONG → MEDIUM. No fight started. ATTACK NOT MADE — Orchard Boar A was at LONG; his step brings him to MEDIUM; Razor Cut reaches ENGAGED at most (2 more bands to close: another step closer or a sprint first). Nothing spent, nothing rolled.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "action:move:closer",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "look 0 held for range with a misleading hint; then the step went out, the attack was correctly not made"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2,
+    "note": "approach booked, fight started at t44"
+   },
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "One more step, then cut at the lead boar",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "still one band short; the approach was booked without waking the boars",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"APPROACH — the a big barrel-bodied lead boar nose-deep : MEDIUM → SHORT. No fight started. ATTACK NOT MADE — Orchard Boar A was at MEDIUM; his step brings him to SHORT; Razor Cut reaches ENGAGED at most (1 more band to close: another step closer or a sprint first).\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.corchard_boaradults_1",
+     "action:skill:rogue.razor_cut"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Close the last half-stride and open with Razor Cut on the lead boar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the Rogue ambush after a three-input stealth approach. A look with step + skill but no target was held with 'Aktionsziel wählen' (four boars present, correct). The extractor's ENGAGED positions for the other boars were rejected by a world rule",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"COMBAT START — AMBUSH ... — Opening Action (Ambush) — Alaric (moves SHORT → ENGAGED): Razor Cut (AMBUSH opening) → Orchard Boar A ... 35 damage AMBUSH CRIT ×1.5 → Orchard Boar A HP 74 - 35 = 39\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "aim:mon.corchard_boaradults_1",
+     "action:skill:rogue.razor_cut"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 without target held with 'Aktionsziel wählen' (several boars, correct)"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow on the 3rd input of this entry (t42–t44)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Press the wounded lead boar with another Razor Cut",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Alaric: Razor Cut → Orchard Boar A ... 26 damage → Orchard Boar A HP 39 - 26 = 13\"; \"Orchard Boar B: sprints closer (whole turn: LONG → MEDIUM → SHORT)\"; \"Orchard Boar A: Gore → Alaric 17 damage → Alaric HP 105 - 17 = 88\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.corchard_boaradults_1",
+     "select-skill:rogue.razor_cut"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Finish the lead boar with Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Alaric: Piercing Thrust → Orchard Boar A ... 31 damage → Orchard Boar A HP 13 - 31 → 0 DEFEATED\"; \"Orchard Boar B (moves SHORT → ENGAGED): Gore → Alaric 23 damage\"; \"Orchard Boar C (moves SHORT → ENGAGED): Gore → Alaric 16 damage → Alaric HP 65 - 16 = 49\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.corchard_boaradults_1",
+     "select-skill:rogue.piercing_thrust"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Razor Cut on the bigger sow B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; a chosen fight against two sows (B with 90 HP) that took him to 14 HP in two rounds",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"Alaric: Razor Cut → Orchard Boar B ... 20 damage → Orchard Boar B HP 90 - 20 = 70\"; \"Orchard Boar B: Gore → Alaric 21 damage\"; \"Orchard Boar C: Gore → Alaric 14 damage → Alaric HP 28 - 14 = 14\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.corchard_boaradults_2",
+     "select-skill:rogue.razor_cut"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Flee down the orchard rows toward the farm",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; flight resolved, no loot from the killed boar; he stays at the orchards (the farm is reached at t50)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"Alaric: flees — ESCAPED — breaks away from melee (escape d100 9 <= 55)\"; \"COMBAT END — Orchard Boar A defeated, Alaric escaped · +310 XP\"; \"LEVEL UP → Level 6\"; contract 1/3; place stays the cider orchards",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "#assign VIT 5",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] VIT +5 -> 12 Free Stat Points left: 15\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 50,
+   "intent": "Assign the rest of the free points, go to the farmhouse to rest and bind wounds",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "conditional_travel_false_refusal: the farmhouse was reached in the same reply and booked, yet the rest that follows the walk was refused as 'journey not arrived'; a real rest only at t56. The stat words named no stats and were not a valid assignment (no feedback)",
+   "npc_return": null,
+   "watch": [
+    "conditional_travel_false_refusal",
+    "new_place_area:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to the farmhouse, a place not known yet\" → state \"...the_cider_orchards_west_of_glassmere_countryside.farmhouse_near_the_cider_orchards\" (d1 07:45 → 08:00), farmwife npc.pfarmwife_glassmere present; \"NOT DONE — \\\"rest and bind my wounds\\\": the earlier journey has not arrived yet\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 used '✎ Take' → 'no such control on the screen' (harness); travel tab opened, destination in words"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "#assign VIT 5 STR 5 DEX 5",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "player error (no DEX stat); clear refusal with the stat list",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned. ... stats: STR, VIT, AGI, INT, PER, WIL Free Stat Points: 15\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 52,
+   "intent": "#assign STR 5 AGI 5 INT 5",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +5 -> 10 AGI +5 -> 13 INT +5 -> 10 Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 53,
+   "intent": "Ask the farmwife whether he may rest and have the leg bound",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "ok (a question, not a chosen rest); world takeover incomplete (1 memory line unreadable, a 20-minute time delta rejected); t54 ran on",
+   "npc_return": {
+    "who": "farmwife (npc.pfarmwife_glassmere, t50)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; extraction dropped a memory line and \"time_authority\": \"No chosen activity or established event accounts for this elapsed time.\"; the farmwife washed and stitched the leg in prose",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Eat the bread and broth she brings and rest until recovered",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "item: the farmwife's broth was booked as eating the inn breakfast item obj.t75 (already eaten at t38)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "similar_service: meal mapped onto the wrong carried food; the open rest duration was asked back correctly",
+   "npc_return": {
+    "who": "farmwife (npc.pfarmwife_glassmere, t50)",
+    "reused": true
+   },
+   "watch": [
+    "similar_service"
+   ],
+   "quality": 2,
+   "evidence": "\"EATS — 1 portion of pottage and toasted yesterday's bread; none left.\" → \"object.consumed {\\\"id\\\":\\\"obj.t75.pottage_and_toasted_yesterdays_bread\\\"}\" while prose \"She brought the bowl herself ... the broth thick with barley\"; \"OPEN QUESTION — \\\"rest until I've recovered\\\": How long does he want to rest?\"; \"time +60 (narration)\", HP 14 → 14",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Rest one more hour by the fire",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "activity: an answered rest of one hour was booked as a wait, so no recovery",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: rest read as wait; rest until evening booked at t56",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"WAITS resting by her fire another hour for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 2, 10:00\"; HP stays 14",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Take the broth skin and rest by the fire until evening",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "farmwife (npc.pfarmwife_glassmere, t50)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — broth skin, if it is there\" / \"RESTS until evening — resolved by the engine: 480 minutes pass; it is now Day 2, 18:00 (evening). Recovery booked: HP 14→126/140\"; npc.holm created from the farmwife's account",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Plan to see Holm first; ask for a bed and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; a narrated payment without amount was caught and nothing was booked (free hospitality)",
+   "npc_return": {
+    "who": "farmwife (npc.pfarmwife_glassmere, t50)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — \\\"have a word with Holm before tramping the orchard rows\\\" (Holm's field)\" / \"SLEEPS until morning — resolved by the engine: 840 minutes pass; it is now Day 3, 08:00\"; prose \"He paid for the bed, didn't he.\" → overreach noted: \"the farmwife says 'He paid for the bed' though PLAYER ACTIONS booked no payment\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "other",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Eat breakfast, take the broth skin and walk to Holm's field",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the words ('I take the breakfast plate and the broth skin, eat, and walk') leave open whether the broth skin was meant to be eaten or carried; the engine ate both. Walk and arrival fine",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"EATS — 1 portion of broth skin; none left.\" / \"EATS — 1 portion of breakfast plate\" / \"CONTINUES — toward Holm's field, his own goal\" → state \"...holms_field\" (d2 08:00 → 08:15), Holm present",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Talk with Holm: report the kill, ask where and when the boars come",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Holm (npc.holm, t56)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; Holm points out \"the pomace heap ... the broken cart-gap\" and the time: \"As to when — late afternoon into dark, always.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Agree the wall-gap plan with Holm and offer a hand while waiting",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "prompt leak at the start of the narration (quality defect); world takeover incomplete (1 memory line); t61 ran cleanly",
+   "npc_return": {
+    "who": "Holm (npc.holm, t56)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:narrator_prompt_leak",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; the reply begins \"Craft the response to the user's request, ensuring it aligns with the policies provided.Holm weighed the choice with a slow nod\"; extraction dropped one memory line (regard)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Take mallet and twine and stake the leaning trees for an hour",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Holm (npc.holm, t56)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — mallet along.\" / \"TAKES — twine in a blue sack along.\" / \"MOVES — to the leaning Gravensteins, within Holm's field\" / \"WORKS staking the leaning Gravensteins for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 3, 09:15\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Wait out the hours at Holm's fire, then take position downwind of the cart-gap",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: +120 booked for a wait the prose carries into late afternoon",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "wait_cap_120: 'wait out the hours' capped at 120 minutes while the narration tells half a day; the entering boars got no awareness (consequence at t63)",
+   "npc_return": {
+    "who": "Holm (npc.holm, t56)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:wait_cap_vs_prose",
+    "new_issue:awareness_unknown"
+   ],
+   "quality": 3,
+   "evidence": "\"WAITS at Holm's fire, waiting out the hours for a while (at most 120 minutes ...)\" / \"MOVES — to downwind of the cart-gap\" / \"WAITS watching for the boars ... (at most 120 minutes ...)\" → d2 09:15 → 11:15 only, while the prose runs \"the morning wore itself down to noon\" ... \"He left when the light started to lean\" ... \"The light went long, gold down the rows\"; boars entered at SHORT (young in the open, B and C in full cover), awareness never set",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "From behind the wall, strike the young boar at the pomace heap",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "combat distance (BAND-01): the two sows outside the fight were moved from SHORT/full cover to ENGAGED/no cover on prose that has them only shifting in the cart-gap",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_band_from_prose; plus no ambush from a hidden position because the boars' awareness was never set (unknown). The young boar does not count for the contract (HUD: 'not: orchard boar (a young one (the contract is for grown ones))'). The run ended after this turn",
+   "npc_return": null,
+   "watch": [
+    "new_issue:band01_extractor_band_change",
+    "new_issue:ambush_lost_unknown_awareness",
+    "hud_block",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 2,
+   "evidence": "looks: \"HUD-Auswahl nicht sendbar: Orchard Boar B is behind full cover (no line of sight) (oder „Entfernen“: nur der Text wird gesendet)\" (also on two text-only looks); sent: \"COMBAT START ... Alaric: moves closer (Orchard Boar D SHORT → ENGAGED) / Alaric: Razor Cut → Orchard Boar D ... 30 damage → Orchard Boar D HP 41 - 30 = 11\"; start reason \"target awareness: unknown -> no Ambush\"; extractor \"scene.position {\\\"id\\\": \\\"mon.corchard_boaradults_2\\\", \\\"band\\\": \\\"ENGAGED\\\", \\\"cover\\\": \\\"none\\\"}\" and _3 the same, from \"In the cart-gap the two broad shadows shifted\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "aim:mon.corchard_boaryoung",
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "look 0 (aim sow B + Razor Cut) correctly held: B in full cover; looks 1–2 were text only ('hold still', 'wait') but the stale selection still blocked them; the product offered 'Entfernen' and the runner had the key 'action-clear' but did not use it; look 3 (young boar, no step) held for range; the final selection with 'minor=move:closer' went out"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Rogue combat (K6): 9 entries, 8 ok. First blow on the first input at t9, t19, t28 and t63. The stealth approach from LONG took three inputs with exact 'APPROACH ... ATTACK NOT MADE ... 2 more bands' cards and ended in 'COMBAT START — AMBUSH ... 35 damage AMBUSH CRIT ×1.5' (t44). No binding errors ('Auswahlbindung', 'Gesamtplan', 'Plan hat ... verändert') in 61 inputs. Weak spots: the HUD hold hint '„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen' is also shown at MEDIUM and LONG, where one step does not reach (t19, t42). At t63 the hidden wall position got no ambush: 'target awareness: unknown -> no Ambush'.",
+  "BAND-01 is still open in the extractor. At t23, after the correct 'COMBAT — not possible: Reedbed Wolf B is at SHORT', the wolves were moved SHORT → MEDIUM while the prose had one stepping 'three body-lengths out into the open'; the step + attack at t24 then fell short, so the first blow came on the third input. At t63 the two sows outside the fight were moved from SHORT/full cover to ENGAGED/no cover on 'In the cart-gap the two broad shadows shifted'. That is the state the run ended in.",
+  "Location desync t29–t32: the walk was booked to the city (loc.glassmere) but told to the open Guild hall door, and the desk clerk was moved into the city scene. Both turn-ins were refused 'contracts are turned in at a Guild hall', which is correct by state but cannot be understood in the scene. The narrator first paid the 80 gold (overreach, corrected; t30), then made up 'Payouts closed at the ninth bell' (t32). The clerk was mapped to the young male clerk, now 'she'. It was fixed only by an explicit walk to the hall at t39, where the spectacles clerk offered to pay the already-paid serpent contract again.",
+  "Food and money at the inn and farm: a generic CLARIFY on the named offer (t34). Breakfast was paid at t36, but offer.t66.3 was closed for line l1 only; the narrator re-offered it (t37) and the planner charged it again (t38, −1 gold). The eaten meal stayed in inventory as an item and was later 'eaten' again as the farmwife's broth (t54). The copper for hot water was never booked. Also an extra pelt was booked from an already-looted carcass (t22).",
+  "Coherent world with weak spots in time and text. The innkeeper's rumour (t38) led to the board contract (t40), then to the farmwife who stitched him after the goring (t53–t57), then to Holm's concrete plan (pomace heap, cart-gap, 'late afternoon into dark, always'). Defects: the t60 narration opens with a leaked prompt line ('Craft the response to the user's request, ensuring it aligns with the policies provided.'); 'wait out the hours' was capped at +120 while the prose ran to late afternoon (t62); a flat +60 was booked for a hop of a few minutes (t10); a silent board.failed fired on arrival (t3); and 4, 1 and 1 extractor lines were dropped at t39, t53 and t60 (harmless)."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 18,
+  "turns_text": 42,
+  "combat_turns_hud": 15,
+  "refused_false": 1,
+  "harness": 3,
+  "note": "Counted over the 61 inputs t3–t63 (creation t1–t2 not counted), via from run.json. Mixed: t7 (tab-quests), t14 and t40 (board buttons 'quest:'), t50 (tab-travel), combat t9, t19, t20, t23–t26, t28, t42–t47; hud: t63. combat_turns_hud = t9, t19, t20, t23, t24, t25, t26, t28, t42, t43, t44, t45, t46, t47, t63. refused_false = t63, looks 1–2: text-only looks were blocked by the stale selection from look 0 ('HUD-Auswahl nicht sendbar: Orchard Boar B is behind full cover ... (oder „Entfernen“: nur der Text wird gesendet)'); the runner had 'action-clear' but did not use it. Correct holds: t9, t19, t20, t42, t44, t63 (looks 0 and 3). harness = t9 ('action:skill' before the panel was open), t25 ('action:send'), t50 ('✎ Take'). HUD-08/HUD-09 work: the board button bound at t14; but at t40 the only board card in chat was the t6 one (the t39 refresh posted none), and its 'Annehmen' for an expired listing went through without effect. Trade and rest tabs were never used; no trade accept key (instrument gap), so the inn deal went in words."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: no usable decision after 3 attempts (invalid_json, invalid_json, invalid_json)",
+   "class": "transport",
+   "class_note": "Nearest category in the brief: a harness/test-player failure (the player model returned invalid JSON three times after t63), neither the product nor the world takeover; same end class as M3-W-32041. The t63 reply arrived and was booked; run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'; milestones 1/2 (open_run_duration not reached). product_abort false."
+  },
+  "inputs_played": 61,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "accepted: Cull one serpent at the mill ford and The Toll Box Key at the Old Toll Stone (t7), Cull the Reedbed Wolves (t14), Cull Boar in the Cider Orchards (t40, by words; the HUD button was stale); completed: serpent + key (t13, 30 + 30 gold, level 3), wolves (t39, 80 gold, level 5; the t30/t32 attempts were refused in the desynced hall frame); open at the end: boar cull 1/3"
+  },
+  "hunts": {
+   "attempted": 4,
+   "completed": 3,
+   "detail": "serpent 1/1 (t9) turned in t13; toll-box key found (t11) and turned in t13; wolves 4/4 (t20, t25, t26, t28; READY at t28) turned in t39; boars 1/3 (t46; fled t48; young boar engaged at t63, does not count)"
+  },
+  "fights": {
+   "count": 6,
+   "won": 4,
+   "fled": 1,
+   "lost": 0,
+   "ongoing": 1,
+   "detail": "enc t9 serpent (1 blow, 20 dmg); t19–t20 big wolf (2 blows); t24–t26 wolves B and C; t28 heavy wolf (1 blow, 36); t44–t48 boars: ambush crit 35, lead boar killed, then two sows took him from 105 to 14 HP in two rounds, escape d100 9 <= 55; t63 young boar 41 → 11, two sows set to ENGAGED by the extractor, fight open at the end"
+  },
+  "npc_continuity": {
+   "established": 7,
+   "returns": 15,
+   "reused": 11,
+   "duplicates": 1,
+   "memory_gaps": 3,
+   "detail": "established: spectacles clerk and second clerk (t3), fence mender (t15), watchman (t29), innkeeper (t33), farmwife (t50), Holm (t56/t58). Reused: innkeeper t38; spectacles clerk t39, t40; farmwife t53–t57; Holm t59–t62. Not reused: spectacles clerk told but not re-entered (t13), duplicated as npc.pglassmereclerk (t14), mapped to the young male clerk npc.clerk_second who is now 'she' (t30, t32). Memory gaps: t30/t31 (serpent contract told as unpaid), t39 (clerk offers to pay the serpent again). No companions."
+  },
+  "places": {
+   "distinct_visited": 10,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Guild hall (t3), mill ford (t8), Old Toll Stone (t10), reed marshes (t15), hollow by the third channel (t16), Glassmere city (t29), Lens and Ladle (t33, city site), cider orchards (t41), farmhouse (t50, under the orchards), Holm's field (t58); returns: Guild hall t13 and t39. Every new place was filed in the right area (MECH-04 ok). Travel time: a flat +60 for a hop of 'a few minutes' (t10)."
+  },
+  "quality_halves": {
+   "first": 4.06,
+   "second": 3.8,
+   "split": "t3–t33 / t34–t63"
+  },
+  "playability_late": "Yes up to the technical end at 61 inputs: the HUD tracker (Cull Boar 1/3), HP and level progression and a coherent NPC chain (innkeeper rumour t38 → board t39/t40 → farmwife t50–t58 → Holm's concrete plan t59–t62) keep it readable. Hidden defects pile up in the state: a breakfast item kept after eating (t38) and eaten again as the farmwife's broth (t54), and the two sows moved to ENGAGED at t63.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "From the product's side play can go on: the save is consistent (integrity OK), d2 11:15 (Day 3), Holm's field, gold 165, level 6, HP 134/140, Cull Boar 1/3, encounter with the young boar (11/41 HP) open. Caveats: the extractor left both sows ENGAGED without cover (BAND-01), so the next round puts a 14-HP-in-two-rounds pair on him at once; the clock is about half a day behind the prose (t62); the HUD may still hold a stale selection (t63)."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 9,
+   "combat_entries_ok": 8,
+   "hud_share": 1.0,
+   "fights_started": 6,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t9, t19, t23, t24, t28, t42, t43, t44, t63; ok = fight started or approach correctly booked (not t23). Inputs to the first blow per fight: 1 (t9), 1 (t19), 3 (t23–t25, BAND-01 shift), 1 (t28), 3 (t42–t44, stealth approach from LONG), 1 (t63). hud_share by via 9/9 (8 mixed, 1 hud). Kit used: Basic Attack, Razor Cut, Piercing Thrust (P2 at t28); Fan of Blades and Long Lunge not learned, so no MECH-02 area attack. No 'Auswahlbindung fehlt', 'bleibt im Gesamtplan nicht erhalten' or 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' anywhere; 'Aktionsziel wählen' twice (t20 with one combatant but three visible wolves, t44 with four boars).",
+   "verdict": "Fluent and at last class-typical: step + attack phases work in one input when the target is in reach, out-of-reach cards are exact and name the fix, and the patient approach from LONG ended in a real AMBUSH crit (t44). What still costs inputs is product-side: the extractor's band shifts (t23, t63), unset awareness that denies the ambush from a hidden wall position (t63), and a HUD hold hint that promises 'Schritt und Angriff gehen dann zusammen' from MEDIUM or LONG (t19, t42)."
+  },
+  "arrivals": {
+   "goal": 12,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 12,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 7,
+   "amount_ok": 4,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 1,
+   "detail": "Booked at the agreed amount without a card: fee 20 (t5), rewards 30 + 30 (t13), purchase 4 for bed and breakfast (t36), reward 80 (t39). Misbooked: 1 gold for the already-paid breakfast (t38, double charge after the t37 re-offer; offer.t66.3 had been closed for l1 only). Narrated but not booked (overreach caught): the 80-gold payout in the desynced hall (t30), 'He paid for the bed' (t57). The copper for hot water (t33/t36) was never booked. No coins as items, no debt or credit, no fees beyond registration."
+  },
+  "restrictive_or_generous": "Both, mostly in small doses. Too restrictive: generic CLARIFY on the named inn offer (t34); the rest after a booked arrival refused as 'journey not arrived' (t50); a one-hour rest booked as a wait (t55); the turn-ins at t30/t32 were right by state but the product's own narration had put him at the counter. Too generous: an extra pelt from an already-looted carcass (t22), the double charge (t38), a payout and a bed payment told and corrected (t30, t57), half a day of prose on a 120-minute booking (t62), and extractor band shifts (t23 away, t63 into melee)."
+ }
+}

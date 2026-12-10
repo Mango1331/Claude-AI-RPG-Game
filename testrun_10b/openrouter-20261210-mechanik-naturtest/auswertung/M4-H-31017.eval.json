@@ -1,0 +1,484 @@
+{
+ "run": {
+  "id": "M4-H-31017",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-H-31017-T1)",
+  "guide": "nt_h_encounter_hud",
+  "class": "Rogue",
+  "seed": 31017,
+  "city": "Glassmere",
+  "product": "K15 = e061ed2e",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-H-31017/20261210-212131Z-nt_h_encounter_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "the test player reported 'done' after 17 inputs (guide limit), all milestones reached; final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M4-H-31017/20261210-212131Z-nt_h_encounter_hud/ (run.json turns[].via, digest.md/json, avereth-events.json, chat.jsonl, player.jsonl screens, evaluation.json), logs/M4-H-31017.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Keep to the verge and set off along the road away from Glassmere, watching the roadside",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the open-ended way stopped at a new hamlet, filed as a settlement in the Glassmere countryside; the roadside watch failed and was told plainly",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to along the road away from Glassmere, a place not known yet\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 63) → FAILURE\" → \"place+ loc.glassmere.umland.weldsford (settlement, parent loc.glassmere.umland) · moved → loc.glassmere.umland.weldsford · time +60 (travel) · time +45 (activity)\", 09:00 → 10:45; prose \"A hand-painted board at the bridge read: Weldsford.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Greet the old man on the bench and ask what is worth seeing or watching out for",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as talk. new_place_area (reported only, never visited): a stone 'a day's walk' away is filed as a site of the hamlet",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"entity+ npc.oldman_weldsford villager\"; old man \"There's a standing stone up Pasture Lane ... a day's walk, more or less\" → \"place+ loc.glassmere.umland.weldsford.standing_stone_up_pasture_lane (site, parent loc.glassmere.umland.weldsford)\"; rumour thread.t4.1 \"a light is said to walk the marsh on the road past Thornby after dark\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Ask more about the marsh light past Thornby and who will talk about it",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as talk; the PULSE trace (wolf tracks at the mill race) fits the encounter guide. new_place_area (reported only): a shrine half a day up the valley is filed as a site of the hamlet",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"place+ loc.glassmere.umland.weldsford.mother_sarkanys_shrine_at_the_causeway_crossing (site, parent loc.glassmere.umland.weldsford)\", report \"where the marsh causeway starts, beyond Thornby\" (\"Thornby's half a day up the valley\"); \"entity+ npc.mother_sarkany\"; PULSE kind \"trace\": \"tracks ... a long pad and four toes each, bigger than a dog's\" → thread.t5.1.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Thank the old man and scout quietly upstream toward the gorse where the wolves came down",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: scouting read as a search around the hamlet (success, kill site found); nobody was there to roll stealth against at the start",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go {\"scene\": \"the gorse where the wolves came down\"}, relation search, manner stealth → \"SEARCHES the gorse where the wolves came down for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 24) → SUCCESS\"; \"time +30\" (10:53 → 11:23); prose \"in the tangle, he found where they'd eaten. Wool in the thorns.\"; PULSE meeting: \"entity+ npc.shepherd_boy\", \"scene.position ... SHORT\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Tell the boy what he found, ask the way to Master Bradford's house, offer to look at the flock sign first",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; boy \"Master Bradford's the stone house past the smithy, with the red door\" → \"place+ loc.glassmere.umland.weldsford.master_bradfords_stone_house_past_the_smithy (site, parent loc.glassmere.umland.weldsford)\" (reported); \"Don't say I told you the wolves were three. Say two.\" → thread.t7.1; \"scene.left npc.shepherd_boy\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Knock at Bradford's red door and report the wolf tracks and the kill site",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Master Bradford's stone house past the smithy\" → \"moved → loc.glassmere.umland.weldsford.master_bradfords_stone_house_past_the_smithy · time +15 (travel)\" (11:23 → 11:38); \"entity+ npc.master_bradford\"; Bradford \"What would it cost a man like you to walk the high ground and see how many we're talking about?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Agree to walk the high ground and count the wolves; ask what the coin is and when word is wanted",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the price question booked nothing and Bradford named his terms. Quality: the goal was noted as 'count the dead sheep' (the player said 'count them' of the wolves) and stood in the HUD Goals line; a narrator correction denied the sheep deaths the story had established (narrator-only, no visible effect)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "new_issue:goal_text_misread"
+   ],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — \\\"walk the high ground and count the dead sheep for Master Bradford\\\"\"; Bradford \"Five gold when you come back with a count. ... On your word back. Not before\"; HUD from here \"Goals: walk the high ground and count the dead sheep for Master Bradford\"; narrator correction \"The engine's fights have killed none of the sheep: the deaths the last reply told of beyond that did not happen\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Accept five on his word back and set off quietly up past the gorse to the high ground",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking (the job terms stay a thread, nothing to book; arrival booked). new_place_area: the high ground above the hamlet (bracken, gorse, wolf trail) is filed as a site of the settlement Weldsford, so PULSE ran inside/settlement there (t12–t14), as with the riverbank sites in the original. Quality: the stealth chip says the arrival 'was not confirmed' although it was booked and nobody was there",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "new_issue:destination_stealth_chip"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {\"new\": \"the high ground past the gorse\"}, manner stealth scope destination → \"place+ loc.glassmere.umland.weldsford.the_high_ground_past_the_gorse (site, parent loc.glassmere.umland.weldsford) · moved → ... · time +15 (travel)\" (11:38 → 11:53); chip \"DESTINATION STEALTH NOT RESOLVED — current location: the high ground past the gorse. The voluntary target arrival was not confirmed; no destination Detection result or future stealth permission was granted.\"; pulse.rolled t12–t14 at this place \"frame inside, region settlement\"; player \"Engine notes arrival stealth wasn't resolved; I'm on the high ground\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Work round the gorse into downwind cover and wait there, counting what comes and goes",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "one_kind_per_message: the stealth step was taken (automatic, nobody present), the wait was NOT TAKEN ('the prototype resolves one kind of action per message'); clock unchanged. Recovered next input (t12: 60-min watch booked)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [{\"type\":\"stealth\"}, {\"type\":\"activity\",\"kind\":\"wait\",\"quote\":\"waiting and counting whatever comes and goes\"}] → chips \"CHECK — Stealth: automatic success (nobody present to notice)\" / \"NOT TAKEN — not taken (the prototype resolves one kind of action per message): \\\"waiting and counting whatever comes and goes\\\"\"; \"scene.concealed pc\"; d0 11:53 → 11:53; prose \"the watching, when he chose to give it hours, was his to start\"; player \"the waiting/counting part wasn't taken this turn, so I'll do it explicitly now\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Stake out the hollow and the deep gorse for an hour, counting anything that shows",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the hour of watching booked as a 60-min search; failure told plainly",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES watching the hollow and the deep gorse for movement from cover for 60 minutes. SEARCH CHECK (PER 6 vs 6): 50% (d100 57) → FAILURE\" → \"time +60 (activity)\" (11:53 → 12:53); prose \"By the end of the hour he had a count, and the count was none\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Creep closer along the sheep path to the edge of the deep gorse and listen and smell for anything inside",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking. Quality: on a failed search the narrator still revealed wolf musk and a buried carcass, which the player then reported (t14)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:failed_search_reveals"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the edge of the deep gorse along the sheep path, within the high ground past the gorse ... Detection awaits actual observers\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 58) → FAILURE — he finds nothing new this way: say so plainly (no false lead ...)\"; \"time +20\"; prose \"Wolf. More than one pass of it ... the meat-sweet smell of a carcass, buried somewhere inside and not yet gone off.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Back off quietly, go down to Bradford, report what he found and hear what he pays",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking (return, Bradford re-entered with his ID, report told). Finding behind t15: Bradford's wage ('One gold ... the first gold's yours now', coin held out) was extracted as an offer in which Bradford sells 'pay for the walking' for 1 gold (direction reversed); both lines were rejected and the player got two misleading PRICE OPEN chips telling him to ask for 'the total price of exactly these goods'; no receipt card for the held-out coin",
+   "npc_return": {
+    "who": "Master Bradford (npc.master_bradford, created t8)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:wage_read_as_sale_offer"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Master Bradford's stone house past the smithy\" → \"moved → ... · scene.entered {\\\"id\\\":\\\"npc.master_bradford\\\"} · time +15 (travel)\" (13:13 → 13:28); prose \"\\\"One gold. ... But the first gold's yours now for the walking you've done.\\\" He held out the coin, whole, waiting to see if it would be taken.\"; \"REJECTED offer:offer\" ×2 (seller npc.master_bradford, what \"pay for the walking and scouting already done\", price_gold 1, reason \"a price the reply does not name\"); chips \"PRICE OPEN — Master Bradford for pay for the walking and scouting already done: no binding total was named. Nothing was bought; ask for the total price of exactly these goods.\" (and the same for tomorrow's count); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Take the offered gold and ask Bradford why the boy wanted the count understated",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "wage_read_as_sale_offer → planner_missed + narrator_contradiction: the named 1-gold wage held out at t14 was recorded nowhere (offer lines rejected, no receipt card), the plan for 'I take the gold' stayed empty, and the narrator told the coin into his pouch while gold stayed 50; t16 did not retake it, so gold ends at 50 instead of 51; the player did not notice. npc_duplicate: the shepherd boy entered again as npc.tom",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount",
+    "npc_duplicate"
+   ],
+   "quality": 2,
+   "evidence": "Plan [] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The gold was warm from Bradford's hand, and it went into his pouch with the rest.\"; no coin line in the world events; state gold 50 → 50 (and 50 to the end of the run); \"entity+ npc.tom Tom\" with occupation \"shepherd boy\" (\"That'd be Tom. Thirteen next spring ... the missing one's his to answer for\") beside npc.shepherd_boy from t6.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Agree to count as he finds it for the same coin and ask what bigger work there is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as negotiation; future work, nothing to book. Quality: the narrator's ewe price changed from five (t9) to two gold",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Bradford \"Three gold a night, you walk the fold's edge\" → thread.t16.1; \"one lost ewe is two gold\" (t9: \"Five's a fair ewe's price\"); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Take both jobs (morning count at a day's gold, night watch at three) and ask to be shown the fold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_dropped: a quest.detail line with a place ID as quest was rejected by schema (fold layout note lost) → WORLD TAKEOVER INCOMPLETE; the run ended here. Otherwise ok: the agreement (future pay) is kept as thread/promise and the narrated gifts were booked to him",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"object.created ... Unlit Rushlight ... object.moved ... to pc\", \"object.created ... Dried Mutton ... object.moved ... to pc\" (prose \"He handed over the rushlight, unlit, and a strip of dried mutton\"); thread.t17.1 \"Bradford will pay Alaric for tonight's watch at the door when he comes down in the morning\"; \"REJECTED quest.detail:schema\" (\"$.quest: expected object, got string\"); panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Different course from the original: from Glassmere to a new hamlet (Weldsford, correctly a settlement in the Glassmere countryside, +60), talk with an old man, wolf tracks (PULSE trace), a shepherd boy (PULSE meeting), a paid scouting job for Master Bradford, a stake-out on the high ground and the return with a report; the original went to Wyrmley, freed two ewes, found a sleeping beast and took a room. No creature was ever entered (the wolves stayed unseen), no fight, no party request; integrity OK, end 'done' after 17 inputs → product_abort false.",
+  "Money: one named wage lost. Bradford's 'One gold ... the first gold's yours now' with the coin held out (t14) was extracted as Bradford selling 'pay for the walking' (direction reversed), rejected ('a price the reply does not name') and shown as 'PRICE OPEN ... ask for the total price of exactly these goods'; 'I take the gold' (t15) booked nothing while the prose pocketed the coin. Gold 50 → 50 throughout, should end at 51; no receipt card (MECH-05), no misbooking. The job talk itself (five on return t9/t10, a day's gold and three a night t15–t17) correctly booked nothing.",
+  "Stealth and observation fitted the Rogue: search success at the kill site (t6), automatic stealth with nobody present (t11), a 60-min stake-out (t12), a scene move with detection pending (t13). But 'settle into cover ... waiting and counting' lost its wait to 'NOT TAKEN — one kind of action per message' (t11, recovered t12); t10 showed 'DESTINATION STEALTH NOT RESOLVED ... arrival was not confirmed' although the arrival was booked; the t13 narrator revealed a buried carcass on a failed search.",
+  "Area and world: the high ground above the hamlet (t10) was filed as a site of the settlement Weldsford, so PULSE rolled inside/settlement on the moor (t12–t14), the same defect as the original's riverbank sites under Wyrmley; places a day's walk away (standing stone t4, shrine beyond Thornby t5) were also filed as sites of the hamlet. npc.tom duplicates the shepherd boy (t15); the goal 'count the dead sheep' stood in the HUD from t9; one WORLD TAKEOVER INCOMPLETE at t17 (quest.detail with a place ID).",
+  "HUD: the run went only through text (no HUD control, no look in any turn; no test-player JSON or key error). No pay or receipt card appeared; the trade tab ('Handel1/2') and a folded 'Kampf beginnen' (t7 screen, the boy present) were offered and never opened. K15's BOARD-01 (HUD binding) and K14's HUD-10, MECH-03, PARTY-01/02, GELD-02/03, PAIR-01 and PRICE-01 were not exercised."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text. All inputs were sent as words only: run.json turns[].via = text, steps [] in every turn, no invalid player answer. So no HUD outcome to rate; the product misses of the run (t11 NOT TAKEN, t15 unbooked wage) happened on the text path. Chips the player saw: 'DESTINATION STEALTH NOT RESOLVED' (t10), 'CHECK — Stealth: automatic success' + 'NOT TAKEN' (t11), two 'PRICE OPEN' lines (t14, still on screen to t17). No pay/receipt card, no rest tab use; the trade tab and 'open:combat-start' were listed but never used."
+ },
+ "pair": {
+  "original": "M1-H-31017-T1",
+  "original_eval": "eval/M1-H-31017-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 15,
+    "recovery_opp": 1,
+    "recovered": 1,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 13,
+    "recovery_opp": 3,
+    "recovered": 1,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [],
+  "original_failures_note": "The original had no legitimate input that failed to succeed immediately (15 of 15). Its recovery opportunity and quality findings are listed under original_findings; they are not counted as failures.",
+  "original_findings": [
+   {
+    "turn": 8,
+    "cause": "extractor_dropped (recovery opportunity, recovered; immediate in the original)",
+    "what": "WORLD TAKEOVER INCOMPLETE from an answer line for a step that was not asked, no loss",
+    "now": "not_reached",
+    "evidence": "no answer line for an unasked step in the run (EXT-01 in K8); the run had one WORLD TAKEOVER INCOMPLETE of another cause at t17 (quest.detail with a place ID, schema)"
+   },
+   {
+    "turn": "7, 11",
+    "cause": "new_place_area (immediate in the original, goal_area)",
+    "what": "places outside the village (ford-meadow hedge, willows across the ford) filed as sites of the settlement Wyrmley; PULSE settlement/inside on the riverbank",
+    "now": "same_situation_failed",
+    "evidence": "t10 \"place+ loc.glassmere.umland.weldsford.the_high_ground_past_the_gorse (site, parent loc.glassmere.umland.weldsford)\"; pulse.rolled t12–t14 \"frame inside, region settlement\". MECH-04 (K8) worked for the first leg out of Glassmere (t3: Weldsford under loc.glassmere.umland) but not for a way out of the hamlet"
+   },
+   {
+    "turn": 13,
+    "cause": "new_issue:discovered_creature_not_instantiated (quality)",
+    "what": "the sleeping animal existed only as a fact, so an attack would have had no target",
+    "now": "not_reached",
+    "evidence": "no animal was ever narrated present; the wolves were only smelled (t13) and no attack was chosen"
+   },
+   {
+    "turn": 16,
+    "cause": "new_issue:narrator_unchosen_move (quality)",
+    "what": "the narrator walked the PC to the inn door unbidden; the innkeeper and her offer were filed at the street",
+    "now": "not_reached",
+    "evidence": "no narrated arrival at another place without a chosen way; at t7 the narrator walked him down the path within Weldsford only, and every move to Bradford's house was chosen and booked (t8, t14); LOC-01 not exercised"
+   },
+   {
+    "turn": 17,
+    "cause": "ok in the original (refusal correct)",
+    "what": "bed booked at the named 4 gold; supper without a price correctly not bought",
+    "now": "not_reached",
+    "evidence": "no lodging or purchase in the run"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 11,
+    "cause": "one_kind_per_message",
+    "what": "'settle into cover ... waiting and counting': the stealth step was taken, the wait NOT TAKEN ('the prototype resolves one kind of action per message'); recovered at t12 with a 60-min watch"
+   },
+   {
+    "turn": 15,
+    "cause": "wage_read_as_sale_offer → planner_missed + narrator_contradiction",
+    "what": "the 1-gold wage Bradford named and held out (t14) was extracted as his sale offer and rejected (misleading PRICE OPEN chips); 'I take the gold' booked nothing while the prose pocketed the coin; gold stays 50 instead of 51; not recovered"
+   }
+  ],
+  "verdict": "Worse in numbers than the original (13 of 15 immediate against 15 of 15, one false refusal, one unrecovered lost wage, no misbooking in either run), but both failures lie in situations the original never reached (a combined stealth-and-wait input, a wage handed over by a person). In the one shared situation, a countryside place reached from a settlement, the original's area defect recurred (high ground filed as a site of Weldsford, PULSE inside/settlement); K15's BOARD-01 was not exercised because the run went only through text."
+ }
+}

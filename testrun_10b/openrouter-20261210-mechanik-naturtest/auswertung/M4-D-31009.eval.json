@@ -1,0 +1,471 @@
+{
+ "run": {
+  "id": "M4-D-31009",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-D-31009; rated original M1-D-31009-T2)",
+  "guide": "nt_d_hunt_hud",
+  "class": "Rogue",
+  "seed": 31009,
+  "city": "Alderwatch",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-D-31009/20261210-210033Z-nt_d_hunt_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0298 USD left for run M4-D-31009 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 18 at the turn boundary (planned limit of the run's share); the product had finished t17 normally, final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M4-D-31009/20261210-210033Z-nt_d_hunt_hud/ (run.json turns[].via, digest.md/json, chat.jsonl panels/plans/corrections/events, avereth-events.json, player.jsonl screens, report.md, evaluation.json), logs/M4-D-31009.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Go into Alderwatch to the Adventurers' Guild and register as a novice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; registration rightly pending. Background product fault: board_failed at the first Guild arrival (no listings until the board read at t11)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:board_failed_on_arrival"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\" (+15, 09:00 → 09:15); \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time … stop there: he has not agreed to pay.\" (correct: the fee was not yet known to him); \"REJECTED fact:guild_canon\" (x2). The board generator failed on arrival (report: \"board_failed\": \"the board generator failed\"; 2 valid listings of the 5 asked for), so no contract existed in state until t11",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Give his name and pay the twenty gold to join",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: consent plus hand-over read in one message (no F2)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan offer.accept offer.registration agreed 20 (\"twenty gold and here's my name for the ledger\"), the redundant guild.register dropped; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; gold 50 → 30, Guild plate",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Turn to the contract board and look for novice hunting contracts (quests tab opened)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_search_for_board_read: 'look for novice hunting contracts' at the board was planned as a search check, not as a board read; with the failed board generation (t3) no listing existed, and the successful search let the narrator invent contracts (narrator_invented_contracts). Not recovered within one input; the board was first read at t11 (6 inputs later). No refusal line, so refusal none",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "HUD 'tab-quests' + words; plan \"go\" to \"the contract board under its glass\" + \"activity\" search instead of board.read: \"1. MOVES — to the contract board under its glass, within Adventurers' Guild hall, Alderwatch\" and \"2. SEARCHES novice hunting contracts on the board for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 14) → SUCCESS\" (+10 min); no board.shown. The narrator invented the novice row: \"a stray-dog cull by the tanneries, something about moles in a hop-field\", and an adventurer's \"standing arrangement with the Guild to cull the Catacombs' upper galleries\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the quests tab was opened in the same send (empty: no contract active); the words carried the turn"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Ask the clerk for the Crown Catacombs cull and take it",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "consequence of t5: the contract came from the narrator's invented board talk; no listing existed in state (board_failed at t3, no board read). Refusal correct by state",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"CANNOT ACCEPT — nothing is on offer.\"; panel \"quest.accept (refused: nothing to accept)\"; the clerk: \"But it isn't a posted contract this morning, and I can't set you up with what the board hasn't put up.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Take the stray-dog cull paper from the novice row and have it stamped",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_invented_contracts (t5); refusal correct, and the prose agreed with it",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"CANNOT ACCEPT — no such contract (\\\"stray-dog cull\\\") is on offer.\"; the narrator covered it: \"the stray-dog cull was gone, its pin holding only a pale rectangle\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Check the quest panel to see what is actually on his sheet (quests tab)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:ui_in_fiction"
+   ],
+   "quality": 3,
+   "evidence": "HUD 'tab-quests' + words; \"NOTHING TO BOOK\"; the narrator told the UI panel as part of the fiction: \"the thin panel at the edge of his awareness, the one that had shown only his own name and standing\" … \"Empty. No contract line, no objective\" (true to the state)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "While waiting for the board to restock, check the trade offer in the Handel tab",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the engine; narrator_contradiction (UI): the prose denied a tab the HUD showed",
+   "npc_return": null,
+   "watch": [
+    "new_issue:ui_in_fiction"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; the narrator: \"No tab by that name. No offer waiting, no line marked open.\" while the status area showed a trade tab with one entry (player note after t4: \"the HUD shows a Handel tab with 1 entry — worth checking later\")",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Sit on the bench by the window and wait for the noon restocking (trade tab opened)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator invented a noon board restock (the engine's notices are 'posted earlier today'); harmless here because the next input read the real board",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "HUD 'tab-trade' + words; \"1. MOVES — to the bench by the window\"; \"2. WAITS for the noon restocking until noon — resolved by the engine: 145 minutes pass; it is now Day 1, 12:00 (midday).\"; the narrator then invented a restock: \"The clerk drew a key, opened the case at the board's head, and pinned fresh work to the rows\"; the trade tab: \"It held a single entry. It gave up nothing else: no price, no name\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the trade tab was opened in the same send, so its one entry was not seen before sending; nothing to accept there"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Read the freshly restocked board for a novice hunting or cull contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator overreach on the board caught (the player believed the wildcat gone and chose the catacombs)",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; board.refreshed + board.shown 5 listings (A Wildcat Among the Chicken Coops L1 35 g, Cull the Tusked Brutes in the Millbrook Orchards, Drive Out the Ford Goblins of the Greybrook, Secure the Upper Galleries of the Old Crown Catacombs L1 80 g, the widow's silver hairpin); prose \"the same warning written plainer: reported animals beyond his level\". The narrator had a boy take the wildcat notice, flagged \"the reply must not claim any board listing taken or withdrawn during its first display\" and not applied (the wildcat stayed listed)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Accept 'Secure the Upper Galleries of the Old Crown Catacombs' (board button only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD 'quest:quest.secure_the_upper_galleries_of_the_old_crown_catacombs' only; \"ACCEPTS — \\\"Secure the Upper Galleries of the Old Crown Catacombs\\\" at the Guild desk; the clerk logs it and hands him its contract slip.\"; quest.status listed → active",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.secure_the_upper_galleries_of_the_old_crown_catacombs"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Take the stamped slip and check the quests tab that the contract is active",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the slip was already his (handed over at t12)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD 'tab-quests' + words; \"NOTHING TO DO — he holds Guild contract slip: Secure the Upper Galleries of the Old Crown Catacombs already.\"; prose \"Secure the Upper Galleries of the Old Crown Catacombs — active.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Walk west along the road to the Old Crown Catacombs, an hour past the walls",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Old Crown Catacombs\"; \"dungeon.booked\"; d0 12:05 → 13:05 (+60); prose \"An hour, give or take the quality of his boots, and the turn came where the clerk had said\" (told and booked agree)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Introduce himself to the older warden and ask the rules of the house",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"Breth is what they call me up here. The quiet one with the scythe is Sorl.\"; horn lantern and candle stub created at the entrance",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Take the horn lantern and the pale candle and go down into the catacombs",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: the creatures have no name of their own in state (descriptor 'old_crown_catacombs_c1_l1_e1 1')",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"1. TAKES — horn lantern along.\" \"2. TAKES — wrapped stub of pale candle along.\" \"3. GOES — on into part 1 of level 1 of Old Crown Catacombs\"; d0 13:05 → 13:20; two creatures from the dungeon slot (\"level\": 2 and \"level\": 3, \"rank\": \"F\"), HUD \"Risen Bones A · Risen Bones B\" (the digest's present list shows only raw ids)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Hold still, listen toward the sound and check what the HUD shows as present",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"STILL HERE (PULSE) — Risen Bones A, Risen Bones B: the threat is still present\"; HUD \"Risen Bones A [awareness: unaware] · Risen Bones B [awareness: unaware]\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Course: registration in two inputs (t3 pending with the fee unknown, t4 'Yes, I want in — twenty gold' paid at once, 50 → 30), then six inputs lost around a board that was never read (t5–t10), board read at t11, catacombs contract by HUD button (t12), walk to the Old Crown Catacombs (t14) and entry to level 1 with two Risen Bones (L2, L3, rank F) (t16–t17). No fight; no misbooking, no false refusal, no WORLD TAKEOVER INCOMPLETE.",
+  "Board loop: the board generator failed on the first Guild arrival (t3, 'board_failed', 2 of 5 listings valid); at t5 'look for novice hunting contracts' was planned as a search check instead of a board read, and the successful search let the narrator invent a novice row (stray-dog cull, moles) and a 'standing arrangement' for the catacombs; t6 and t7 were then rightly refused ('nothing is on offer', 'no such contract'); t8–t10 checks and a wait until noon; only t11's board read created and showed the real five listings.",
+  "Narrator vs UI: the prose narrated the quest panel inside the fiction (t8), denied the trade tab the HUD showed ('No tab by that name', t9), invented a noon restock of the board (t10), and had a boy take the wildcat notice during the first display (t11, flagged and not applied; the player believed it gone).",
+  "Good: fee consent read in one message (t4, no F2), board button accepted (t12), told and booked travel time agree to the catacombs ('an hour west' / 'An hour, give or take', t14), dungeon creatures at plausible levels with level-1 rank F, HUD names and awareness shown (t16–t17).",
+  "End by the budget guard after t17 (harness, planned limit) → product_abort false; integrity OK. The original's two failures (wolf with the shepherd's id, wolf at level 21) lay in a fight that this run did not reach."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 4,
+  "turns_text": 10,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text, no looks. HUD only: t12 (board button for the catacombs contract, sent and booked). Mixed: t5, t8 and t13 (quests tab opened with the words) and t10 (trade tab opened with the words); each tab was opened in the same send, so its contents were not seen before writing. The trade tab showed one entry from t3 on ('Warenangebot (1)' after the registration offer) and kept showing it after the fee was paid; its content was never read, and the narrator denied the tab at t9. No pay card appeared; no combat turn."
+ },
+ "pair": {
+  "original": "M1-D-31009-T2",
+  "original_eval": "eval/M1-D-31009-T2.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 9,
+    "legit": 8,
+    "immediate": 6,
+    "recovery_opp": 5,
+    "recovered": 2,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 13,
+    "immediate": 12,
+    "recovery_opp": 1,
+    "recovered": 0,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 8,
+    "cause": "extractor_wrong_ref → engine_false_refusal",
+    "what": "the wolf narrated twenty paces off was stored with the shepherd's id, so the attack found no target ('not a valid target')",
+    "now": "not_reached",
+    "note": "no attack in the run. Related only: the catacomb creatures entered the scene with their own ids from the dungeon slot (\"mon.old_crown_catacombs_c1_l1_e1_1\", \"_2\") and the HUD named them 'Risen Bones A · Risen Bones B' (t16–t17), but no attack tested the targeting"
+   },
+   {
+    "turn": 10,
+    "cause": "extractor_individual_rank",
+    "what": "the wolf got an unprompted individual rank 'E', which the engine turned into level 21",
+    "now": "not_reached",
+    "note": "no wild creature was taken over from the narration with a rank of its own; the t16 creatures got their levels from the dungeon slot (\"level\": 2 and \"level\": 3, \"rank\": \"F\"), a different mechanism, so this is no evidence of a fix"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 5,
+    "cause": "planner_search_for_board_read (board_failed at t3; narrator_invented_contracts)",
+    "what": "'look for novice hunting contracts' at the board became a search check, not a board read; with no listings in state the narrator invented contracts; the real board was read only at t11 (t6/t7 rightly refused as not on offer)"
+   }
+  ],
+  "verdict": "Not comparable on the original's failures: both lay in a wolf fight this run never reached (not_reached). Within its own course it was cleaner (12 of 13 legit inputs immediate, no false refusal, no misbooking; original 6 of 8, 1 false refusal), but one planner miss on a failed board cost six inputs before the first contract."
+ }
+}

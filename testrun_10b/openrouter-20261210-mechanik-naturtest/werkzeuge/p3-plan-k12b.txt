@@ -1,0 +1,4 @@
+# Mechanik-Naturtest Phase 3 on K12: technical repeat of M3-M-32059, which the harness ended after 40 inputs (42 turns):
+# the test player's call came back HTTP 200 without a terminal response (finish "error"), remote completion unknown,
+# no retry sent. Same guide and seed, own id -T1; M3-M-32059 itself is kept and evaluated as an aborted long run.
+nt_p2_mage_hud 32059 Glassmere M3-M-32059-T1 0.21

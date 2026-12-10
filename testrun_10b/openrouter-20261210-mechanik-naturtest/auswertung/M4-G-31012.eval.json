@@ -1,0 +1,541 @@
+{
+ "run": {
+  "id": "M4-G-31012",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-G-31012)",
+  "guide": "nt_g_object_hud",
+  "class": "Mage",
+  "seed": 31012,
+  "city": "Glassmere",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-G-31012/20261210-211347Z-nt_g_object_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0304 USD left for run M4-G-31012 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 17 (planned limit of the run's share); the product had finished t16 normally, final integrity OK. Not a product abort; original failures beyond the end are not_reached.",
+  "last_turn": 16,
+  "basis": "runs/M4-G-31012/20261210-211347Z-nt_g_object_hud/ (run.json turns[].via/steps, digest.md, chat.jsonl panels/plans/corrections/extraction/events, avereth-events.json (anchor.q.a_fishers_knife_left_at_the_ford.a2), player.jsonl screens, evaluation.json), logs/M4-G-31012.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere, go to the Guild hall and read the board for a retrieval job",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives ... (booked), then the steps there follow (step 2)\" / \"READS the Novice board\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\" (09:00 → 09:15), five contracts created; board cards for the wolf and boar culls \"reported minimum exceeds your level 1\"; prose \"**A Fishers' Knife Left at the Ford** — 45 gold · a widow's gutting knife, lost at the Weir Ford\" (= payout 45); \"Morning. Registration, or is that a reading face?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Register as Alaric the mage, then take the Fishers' Knife contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: registration opened as pending with the fee named (he had not agreed to pay); the contract acceptance correctly NOT DONE because it depended on the membership (step order kept). The quest button was pressed with the words",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan [guild.register, quest.accept quest.a_fishers_knife_left_at_the_ford]; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay. / 2. NOT DONE — \\\"And then I'd like to take the Fishers' Knife contract at the Ford.\\\": it was to follow step 1, which did not happen\"; offer.created offer.registration (l1 Guild registration fee); prose \"Twenty gold, your name as you want it written, and a touch on the stone so the record reads true. Then the boards are open to you.\"; gold 50 → 50.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.a_fishers_knife_left_at_the_ford"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "contract button bound; acceptance held back until the registration is paid (reason shown in the engine line)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Pay the twenty gold fee, sign the slip and touch the measuring stone",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (the original's F2 fee failure did not recur); GELD-02 not exercised (the fee is the Guild's fixed offer, no counterparty words needed)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan [offer.accept offer.registration [l1] agreed_gold 20, price_evidence {basis total, quote \"Twenty gold\"}]; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... Paid: 20 gold.\" → \"transaction.completed {offer.registration, lines [l1], gold 20, seller guild} · coin pc -20 · guild.registered {rank Novice, power_rank F} · object.created obj.guild_plate\"; gold 50 → 30; prose \"Rank F. Fresh as they come\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Take the knife contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"A Fishers' Knife Left at the Ford\\\" at the Guild desk; the clerk logs it and hands him its contract slip ... (REACH Weir Ford; RECOVER Hessa's gutting knife (search: Weir Ford))\" → \"quest.status listed → active · object.created obj.slip.a_fishers_knife_left_at_the_ford\"; contract anchors from t3: \"anchor.q.a_fishers_knife_left_at_the_ford.a2\" kind object, place loc.glassmere.umland.weir_ford, reserved \"obj.q.a_fishers_knife_left_at_the_ford.a2\"; prose \"Weir Ford is a couple of miles south ... Where in the water or the mud it sits, that's for finding out.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.a_fishers_knife_left_at_the_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Leave the hall and take the reed-bank track south to Weir Ford to search for Hessa's knife",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in travel (+60 min for 'a couple of miles'); root of #10 here: the extractor created a free 'Hessa's gutting knife' lying at the ford (object.new holder here, anchor null, for_quest null, gear profile rank-F weapon, value 80 gold) although the prose only said it was lost in the water ('dropped it loading the punt ... the water's had time to think'); the contract's reserved object stayed unmaterialised at its anchor, and the HUD listed the copy under 'On the ground' with '✎ Take'",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Weir Ford: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.glassmere.umland.weir_ford · time +60 (travel)\" (09:15 → 10:15); quest.objective o1 met (REACH Weir Ford); \"object.created obj.t14.hessas_gutting_knife ... profile {kind gear, base martial_weapon, rank F ... value_gold 80}, holder {loc: loc.glassmere.umland.weir_ford}, for_quests [], source {turn 7, how story}\"; prose \"dropped it loading the punt, third morning back, and the water's had time to think since then\"; next screen \"On the ground / Hessa's gutting knife / ✎ Take\"; player \"HUD lists the knife as 'On the ground — Take', so it's within reach despite the water.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Wade in at the punt and pick up Hessa's gutting knife from the mud",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "object: the free copy obj.t14.hessas_gutting_knife was booked to him by a plain take, without a search; the contract's reserved knife (obj.q.a_fishers_knife_left_at_the_ford.a2, anchored at Weir Ford) was never found, so the contract could not become READY",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "quest_object_duplicate (#10 variant): the take bound to the extractor's t7 copy instead of a search at the anchor; quest.ready rejected ('has not been found'). The narrator told the find and Hessa's confirmation ('That's mine, stamp and all'). Never recovered: READY refused again at t10 and t15, turn-in refused at t9/t11, the take from Hessa refused at t16",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object",
+    "new_issue:contract_item_duplicate_at_anchor"
+   ],
+   "quality": 2,
+   "evidence": "Plan [take obj.t14.hessas_gutting_knife]; \"UNDERSTOOD — \\\"I wade in at the punt and pick up Hessa's gutting knife from the mud w\\\" → take (booked)\" → \"object.moved obj.t14.hessas_gutting_knife → pc\"; \"REJECTED quest.ready:quest_goal\" (\"Hessa's gutting knife has not been found\"); correction \"\\\"A Fishers' Knife Left at the Ford\\\" is NOT READY for turn-in yet: Hessa's gutting knife has not been found.\"; prose \"\\\"Ha.\\\" ... \\\"That's it. That's mine, stamp and all.\\\"\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the inventory tab was opened in the same send; the words carried the take, which the previous screen had offered as '✎ Take' on the copy"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Thank Hessa, walk back north to the Guild hall and turn in the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the travel and the step order were right (go booked, then TURNS IN; the original's planner_missed/halt did not occur) and the refusal follows the state (reserved object not found) with the partial tier named (22 gold); but the state was wrong since t8, and the narrator had the clerk find 'no knife in either' hand although he held one; the clerk was not put into the scene (present [])",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [go loc.glassmere.guild_hall, quest.turn_in]; \"GOES — to Adventurers' Guild hall, Glassmere: he arrives ... (booked)\" / \"TURNS IN — ... the desk does not settle it, Hessa's gutting knife has not been found. The clerk names his option: its partial tier ... pays 22 gold and 57 Quest XP\" → \"moved → loc.glassmere.guild_hall · time +60\" (10:15 → 11:15), present []; prose \"Her eyes went to his hands, to the pouch at his belt, and found no knife in either.\"; player \"Narration showed me picking up the knife, but the engine recorded the quest recovery as not done\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Check his belongings for the knife",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "booking right (nothing to book), but the narrator overclaimed: the clerk declared the full goal met and named the 45-gold payout although the engine had the contract NOT READY; corrected only by the post-turn correction",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_quest_overclaim"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"\\\"That's it, isn't it. You've had it the whole time.\\\" ... \\\"Knife in hand means the full goal's met — forty-five gold at the desk, and the recovery counted.\\\"\"; \"REJECTED quest.ready:quest_goal\" (\"Hessa's gutting knife has not been found\"); correction \"... is NOT READY for turn-in yet\"; inventory tab showed the knife.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Hand the knife to the clerk and ask her to settle the contract at the full reward",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the turn-in refusal follows the state (reserved object not found, root t8); the give failed for another product reason: the clerk he had just spoken to was not in the scene after the t9 arrival ('there is no such person here', plan target {new: 'the clerk'}). The narrator then made the knife vanish from his pouch ('No knife') although the state still has him holding it",
+   "npc_return": {
+    "who": "Glassmere guild clerk (npc.personglassmere_guild_clerk, t3)",
+    "reused": false
+   },
+   "watch": [
+    "reserved_quest_object",
+    "new_issue:clerk_not_in_scene",
+    "new_issue:found_item_retconned"
+   ],
+   "quality": 1,
+   "evidence": "Plan [give obj.t14.hessas_gutting_knife to {new: \"the clerk\"}, quest.turn_in]; \"CANNOT GIVE — there is no such person here. / 2. TURNS IN — ... the desk does not settle it, Hessa's gutting knife has not been found.\" State present []; prose \"His hand moved over the bottom of the leather ... and came back empty. No knife.\" / \"I can't take what isn't in your hand\"; obj.t14.hessas_gutting_knife still holder pc.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Tell the clerk to keep the contract active (he means to go back and search downstream)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_travel_overreach (unflagged): the engine rightly booked only GOAL NOTED for the announced return, but the narrator walked him to Weir Ford and had him wade the slack pool; no place line was reported, so neither an OVERREACH chip nor LOC-01 caught it; the state stayed at the Guild hall and the extractor's 20 minutes were rejected (time_authority). Start of the location desync t12–t14",
+   "npc_return": {
+    "who": "Glassmere guild clerk (npc.personglassmere_guild_clerk, t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction",
+    "new_issue:unflagged_narrator_travel"
+   ],
+   "quality": 2,
+   "evidence": "Plan [intent.set \"search Weir Ford again for Hessa's gutting knife, starting downstream of the gravel bar\"]; \"GOAL NOTED — ... his own decision, remembered; nothing happens until he acts on it.\" → scene.entered npc.personglassmere_guild_clerk; \"REJECTED time:time_authority\" (\"No chosen activity or established event accounts for this elapsed time.\"); prose \"The walk south was warmer work than the walk north ... Weir Ford lay quiet in the late morning. ... He waded in below the bar.\"; state stays loc.glassmere.guild_hall, 11:15; player \"HUD still lists location as Guild hall, Glassmere while narration has me wading at Weir Ford\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Keep searching the silt downstream for the knife and watch the fisher's boy",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "location_desync (from t12): the search check ran in the Guild hall frame (d100 78 vs 45.45 → FAILURE, +60 min), not at the contract's anchor, so the reserved knife could not be found even on a success; the fisher's boy was created at loc.glassmere and recorded as first seen 'at Adventurers' Guild hall'",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"SEARCHES Hessa's gutting knife in the soft silt ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 78) → FAILURE\"; state loc.glassmere.guild_hall, 11:15 → 12:15, present [\"guild clerk\", \"fisher's boy\"]; \"entity+ npc.fishers_boy_weirford ... location loc.glassmere\"; memory \"first saw {pc} at Adventurers' Guild hall, Glassmere\"; prose \"Saw her put something in her boat basket when she left, though.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Wade back to the bank and ask the fisher's boy where Hessa keeps her boat and which way she went",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "location_desync: the step to the bank was booked as movement within the Guild hall; the conversation itself worked and the hut the boy pointed to was filed correctly in the countryside (under the reed bank at Weir Ford). Recovered at t15, whose go to the hut put the state back outside",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "Plan [go {scene: \"the bank\"}]; \"MOVES — to the bank, within Adventurers' Guild hall, Glassmere: he stays at Adventurers' Guild hall, Glassmere\" → \"place+ loc.glassmere.umland.the_reed_bank_at_the_weir_ford_south_of_glassmere.hessas_hut_reed_thatched_south_past_the_osiers (site, parent loc.glassmere.umland.the_reed_bank_at_the_weir_ford_south_of_glassmere)\"; prose \"She keeps the hut over south — reed thatch, past the osiers\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Follow the south bank upstream to Hessa's hut and ask her about the knife",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in travel (state back in the countryside, +60 from the hall it believed he was in); narrator retcon of t8: Hessa produced the knife she says she found herself at first light; the extractor's move to him was rejected because he 'already holds' the t8 copy, READY rejected again",
+   "npc_return": {
+    "who": "Hessa (npc.hessa, t7)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok",
+    "reserved_quest_object",
+    "new_issue:found_item_retconned"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Hessa's hut (reed-thatched, south past the osiers)\" → \"moved → loc.glassmere.umland.the_reed_bank_at_the_weir_ford_south_of_glassmere.hessas_hut_reed_thatched_south_past_the_osiers · time +60 (travel)\" (12:15 → 13:15); scene.entered npc.hessa; prose \"From under a rag she brought out the gutting knife ... \\\"Went looking at first light on the off chance. Found it where the lines were.\\\"\"; \"REJECTED object.move:engine_booked\" (\"Alaric already holds it\"), \"REJECTED quest.ready:quest_goal\"; correction \"NOT READY for turn-in yet\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Take the knife from Hessa's hand and set the goal of turning it in at the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "quest_object_duplicate (#10, from t8): the take of the knife she held out was answered 'he holds it already' because the t8 copy was his; the contract's reserved knife stayed unfound, so even this narrated hand-over could not make the contract READY. The goal step was booked. Run ended after this turn (budget), recovery not observable",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 2,
+   "evidence": "Plan [take obj.t14.hessas_gutting_knife, intent.set \"carry the knife back to the Guild and settle the contract\"]; panel \"UNDERSTOOD — \\\"I take the knife from Hessa's hand\\\" → take (refused: he holds it already)\" / \"→ intent.set (booked)\"; engine line \"NOTHING TO DO — he holds Hessa's gutting knife already.\"; prose \"The knife changed hands\"; quest panel still \"RECOVER Hessa's gutting knife (search: Weir Ford): open\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    12,
+    13,
+    14
+   ],
+   "cause": "location_desync: the narrator walked him back to Weir Ford on a GOAL NOTED (t12, unflagged), the state stayed in the Guild hall, so the search (t13) and the move to the bank (t14) were booked in the hall frame; restored by the go to Hessa's hut at t15",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Different contract than in the original (seed board): 'A Fishers' Knife Left at the Ford', 45 gold, REACH Weir Ford + RECOVER Hessa's gutting knife (search: Weir Ford), reserved object obj.q.a_fishers_knife_left_at_the_ford.a2 anchored at Weir Ford. Ended by the lab's budget guard before turn 17 (HTTP 402, 0.0304 USD left, reserve 0.03); not a product abort. No settlement was reached.",
+  "Known case #10 recurred in a broader form: the extractor created a free copy of the contract knife lying at the ford as soon as he arrived (t7; the prose only said it was lost in the water), the HUD offered '✎ Take', and his take booked the copy without a search (t8). The reserved knife was never materialised, so READY was refused at t8, t10, t15, the turn-in at t9 and t11, and the take from Hessa's hand at t16 ('he holds it already'). The contract was stuck from t8 on.",
+  "New: unflagged narrator travel (t12). On 'I'll go back to Weir Ford and search again' the engine booked only GOAL NOTED, but the narrator walked him to the ford and let him wade; with no place line from the extractor neither an OVERREACH chip nor LOC-01 fired. For three inputs the state stayed in the Guild hall: the search check ran there (t13, FAILURE), the fisher's boy was created in town, and 'wade back to the bank' became a move within the hall (t14). The go to Hessa's hut (t15) restored the location.",
+  "Better than the original: registration with the fee named, then paid and booked (t4/t5, F2 gone); travel time to and from the ford +60 each for 'a couple of miles' (t7/t9); go and turn-in kept in order at the hall with the partial tier named correctly (t9); Hessa's hut filed in the countryside (t14/t15, MECH-04 ok); board warnings for over-level culls (t3). The original's duplicate clerk did not recur; instead the clerk was missing from the scene after his return (t11 'there is no such person here').",
+  "Narrator continuity suffered from the stuck contract: the clerk declared the full goal met and named 45 gold (t10, corrected afterwards), the knife vanished from his pouch in the prose (t11), and Hessa later produced it as found by herself (t15). HUD: contract button at t4/t6 (bound, t4 held correctly until payment), inventory tab at t8/t10; no harness or HUD block. K14 changes not exercised here: HAN-05, PAIR-01, PRICE-01, GELD-02/03, MECH-05, PARTY-01/02, HUD-10/11; LOC-01 was not triggered at t12 (no place line)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 4,
+  "turns_text": 10,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 14 rated inputs (t3–t16); creation t1–t2 text. Mixed: t4 and t6 (contract button 'quest:quest.a_fishers_knife_left_at_the_ford' with the words; at t4 held correctly until the fee was paid, at t6 accepted), t8 and t10 (inventory tab opened with the words). The HUD's '✎ Take' on the extractor's copy of the contract knife (t7 screen) led to the t8 take; the button itself worked as offered. No combat, no pay card."
+ },
+ "pair": {
+  "original": "M1-G-31012",
+  "original_eval": "eval/M1-G-31012.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 20,
+    "legit": 18,
+    "immediate": 9,
+    "recovery_opp": 9,
+    "recovered": 1,
+    "false_refusals": 2,
+    "misbookings": 5,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 14,
+    "legit": 11,
+    "immediate": 6,
+    "recovery_opp": 5,
+    "recovered": 1,
+    "false_refusals": 1,
+    "misbookings": 1,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 5,
+    "cause": "fee_agreement_not_read (F2)",
+    "what": "payment of the named registration fee refused ('no free payment was proposed'); recovered one input later",
+    "now": "same_situation_ok",
+    "evidence": "t4 'REGISTERS — pending: the Guild's registration fee is 20 gold' (offer.registration created), t5 'I pay the twenty gold' → \"PAYS — the Guild registration fee, 20 gold\", transaction.completed, gold 50 → 30, Guild plate"
+   },
+   {
+    "turn": 8,
+    "cause": "travel_time_flat",
+    "what": "'Half a day's walk west' booked +60 min",
+    "now": "same_situation_ok",
+    "evidence": "t7 Weir Ford, told 'a couple of miles south' → time +60 (travel) 09:15 → 10:15; t9 back to the hall +60 (10:15 → 11:15); booked time and told distance agree (different, nearer contract)"
+   },
+   {
+    "turn": 10,
+    "cause": "quest_anchor_place (#10)",
+    "what": "contract object found at a place outside its anchor; a look-alike booked, quest.ready rejected; root of the false return",
+    "now": "same_situation_failed",
+    "evidence": "broader form: the copy arose at the anchor itself before any search. t7 \"object.created obj.t14.hessas_gutting_knife ... holder {loc: loc.glassmere.umland.weir_ford}, for_quests []\" while anchor.q.a_fishers_knife_left_at_the_ford.a2 reserved obj.q.a_fishers_knife_left_at_the_ford.a2; t8 take booked the copy, \"REJECTED quest.ready:quest_goal\" ('has not been found'); turn-in refused t9/t11; READY rejected again t10/t15; t16 \"NOTHING TO DO — he holds Hessa's gutting knife already\""
+   },
+   {
+    "turn": 11,
+    "cause": "travel_halt",
+    "what": "PULSE obstacle stopped the way back; later steps NOT DONE",
+    "now": "not_reached",
+    "evidence": "no PULSE halt on any way in this run; the return with turn-in (t9) ran in order: \"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\" then \"TURNS IN\""
+   },
+   {
+    "turn": 13,
+    "cause": "narrator_contradiction + npc_duplicate",
+    "what": "narrator carried him into the hall (only the town booked) to a second, duplicate clerk; caused the t14 refusal",
+    "now": "same_situation_failed",
+    "evidence": "the original's two defects did not recur (t9 hall booked, no second clerk entity), but the return to the clerk failed in another way: after the t9 arrival present [] although the narrator had the same clerk talk at t9–t11, so t11 'I hand Hessa's gutting knife over to the clerk' → \"CANNOT GIVE — there is no such person here\" (plan target {new: \"the clerk\"})"
+   },
+   {
+    "turn": 16,
+    "cause": "new_place_area (MECH-04)",
+    "what": "countryside farm filed inside the town and reached in +15 min",
+    "now": "same_situation_ok",
+    "evidence": "t14 Hessa's hut, told 'over south — reed thatch, past the osiers' → \"place+ loc.glassmere.umland.the_reed_bank_at_the_weir_ford_south_of_glassmere.hessas_hut_reed_thatched_south_past_the_osiers (site, parent loc.glassmere.umland.the_reed_bank_at_the_weir_ford_south_of_glassmere)\"; t15 reached with time +60 (travel)"
+   },
+   {
+    "turn": 20,
+    "cause": "new_place_area + overreach take kept",
+    "what": "sheep-bridge filed in town; overreach pick-up booked",
+    "now": "not_reached",
+    "evidence": "run ended at t16 (budget); the area aspect is covered by the original t16 entry (hut in the countryside)"
+   },
+   {
+    "turn": 21,
+    "cause": "new_place_area",
+    "what": "wood beyond the sheep-bridge filed as a town site",
+    "now": "not_reached",
+    "evidence": "run ended at t16 (budget); see the original t16 entry"
+   },
+   {
+    "turn": 22,
+    "cause": "planner_missed + new_place_area time",
+    "what": "'at the Guild hall' dropped, partial turn-in refused for location; three hours of road booked +15",
+    "now": "same_situation_ok",
+    "evidence": "t9 plan [go loc.glassmere.guild_hall, quest.turn_in]: the hall was kept, the turn-in ran there and named the partial tier ('pays 22 gold and 57 Quest XP'), +60 for the way. The partial settlement itself was not chosen and the final turn-in was not reached"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 12,
+    "cause": "narrator_travel_overreach (unflagged)",
+    "what": "GOAL NOTED for an announced return, but the narrator walked him to Weir Ford and let him wade; no place line, so no OVERREACH chip and no LOC-01; the state stayed in the Guild hall"
+   },
+   {
+    "turn": 13,
+    "cause": "location_desync",
+    "what": "the search check ran in the hall frame (FAILURE), away from the contract's anchor; fisher's boy created in town"
+   },
+   {
+    "turn": 14,
+    "cause": "location_desync",
+    "what": "'wade back to the bank' booked as a move within the Guild hall; restored by the go to the hut at t15"
+   }
+  ],
+  "verdict": "About the same, judged only on the situations reached (14 inputs, ended by budget at t16 before any settlement): better at registration and fee (F2 gone), travel time, area filing of a new countryside place and keeping the hall leg of the turn-in; worse or unchanged at the core: #10 recurred in a broader form (contract knife copied at the anchor itself, taken without a search, contract stuck from t8 to the end, take from Hessa refused at t16), the return to the clerk failed in a new way (clerk not in the scene), and a new unflagged narrator journey desynchronised the location for three inputs. Immediate 6/11 (55 %) vs 9/18 (50 %), false refusals 1 vs 2, misbookings 1 vs 5."
+ }
+}

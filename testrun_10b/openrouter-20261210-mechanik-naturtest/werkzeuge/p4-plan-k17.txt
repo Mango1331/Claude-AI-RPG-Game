@@ -1,0 +1,10 @@
+# Mechanik-Naturtest: counter-probes on the final state K17 = 3eb7dc23 (K15 e061ed2e + PRICE-02 32524850 + BUY-01
+# 3eb7dc23). K15–K17 had natural evidence only from M3-W-32063, M4-H-31017, M4-G-31015-T1 (K15) and the two trade runs
+# M2-F-31019/31021 (K17). These four short runs put the final state into the other starting situations: hunt and board
+# (MECH-01, BOARD-01), dungeon combat over the HUD (MECH-02/03, HUD-05/06/10), quest object (MECH-04, EXT-02/03) and
+# tavern with meals and a room (PAIR-01, GELD-03, PRICE-01). New seeds, so there is no Phase-1 original: evaluated with
+# the P4 brief without a pair. Group p4, share 0.06 each (about 0.03 USD spent per 17-turn run).
+nt_d_hunt_hud 31023 Alderwatch M4-D-31023 0.06
+nt_e_dungeon_hud 31025 Ashbridge M4-E-31025 0.06
+nt_g_object_hud 31027 Glassmere M4-G-31027 0.06
+nt_a_tavern_hud 31029 Alderwatch M4-A-31029 0.06

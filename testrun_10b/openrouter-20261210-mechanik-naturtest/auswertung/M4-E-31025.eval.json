@@ -1,0 +1,360 @@
+{
+ "run": {
+  "id": "M4-E-31025",
+  "phase": 4,
+  "kind": "counter-probe on the final state (new seed, no original)",
+  "class": "Warrior",
+  "guide": "nt_e_dungeon_hud",
+  "seed": 31025,
+  "city": "Ashbridge",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-E-31025/20261210-215920Z-nt_e_dungeon_hud",
+  "end": {
+   "kind": "ui",
+   "why": "turn 10: 4 HUD looks in one turn without playing it"
+  },
+  "end_class": "runner/harness: the runner's 'open:combat-start' clicked the head of the already open combat section and folded it, so the next HUD steps were 'no control on the screen' and the look limit ended the run at t10 (runner defect, fixed later in the runner). The product had answered t9 normally; final integrity OK. Not a product abort.",
+  "last_turn": 10,
+  "basis": "runs/M4-E-31025/20261210-215920Z-nt_e_dungeon_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl action_input/panels, avereth-events.json, player.jsonl look screens, evaluation.json), logs/M4-E-31025.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I travel to Ashbridge and go to the Adventurers' Guild, where I ask: \"I'm a new warrior looking for a dungeon suitable for a novice. What contracts or directions can you offer?\"",
+   "intent": "Go to the Ashbridge Guild hall and ask for novice dungeon work",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:duplicate_guild_hall_place"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\"; moved → loc.ashbridge.guild_hall +15; extractor \"place+ loc.ashbridge.adventurers_guild_hall_ashbridge (site, parent loc.ashbridge)\" · \"moved → loc.ashbridge.adventurers_guild_hall_ashbridge · time +15\", then re-parented as interior of the guild hall; d0 09:00 → 09:30; clerk \"Four notices went up this morning\"",
+   "note": "Right building and area, but the extractor made a second Guild hall place and moved him into it (+15, 30 min booked for one go).",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the travel tab was opened; the turn went from the words"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "I go to the notice board and read the Dungeon clearance notice, then bring it to the clerk: \"I'd like to take this one — how do I accept it?\"",
+   "intent": "Read the board and take the Mossback Warrens contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct refusal: not a Guild member, so the accept was refused with the reason; the board read was booked",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"1. READS the Novice board\" (cards: wolves \"reported minimum exceeds your level 1\"; Warrens \"quest level 5 · reward: 120 gold\", details \"Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition\") / \"2. CANNOT ACCEPT — \\\"Clear Mossback Warrens, Level 1\\\": he is not a Guild member.\"; clerk \"Registration is twenty gold, one payment\"",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "input": "I put twenty gold on the counter. \"Then register me — here's the fee.\"",
+   "intent": "Pay the named fee and register",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan (repaired) [guild.register, pay 20 \"I put twenty gold on the counter\"]; \"REGISTERS — he asks to be registered and pays the fee at once\" / \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; ... Power Rank: F\"; coin -20 (50 → 30)",
+   "note": "F2 did not recur with this wording (offer.registration created and accepted in the same turn).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "input": "\"Yes — the Mossback Warrens clearance, in my name please.\"",
+   "intent": "Accept the Warrens contract (board button + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "action_input selection kind quest.accept (quest.clear_mossback_warrens_level_1); \"ACCEPTS ... Contract memory: Level 1 of Mossback Warrens is clear ... Payout (120 gold)\"; clerk \"The contract pays a hundred and twenty gold\"",
+   "note": "The clerk added an entry-ledger check before payment (prose only, not booked).",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_mossback_warrens_level_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "\"Before I go — what does the desk record say about the Warrens? Goblins, numbers, anything a first-timer should know?\"",
+   "intent": "Ask the desk for the Warrens record",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; clerk from the ledger: \"goblin scouts, quick and chatty, and warriors under them ... A shaman sits deeper down\"",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "\"That's all — off I go.\" I head out of the guild and take the old quarry track east toward the Mossback Warrens.",
+   "intent": "Travel to Mossback Warrens",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:dungeon_way_time_vs_told"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — out into Ashbridge\" +15 / \"GOES — to Mossback Warrens\" → dungeon.booked, time +60 (09:30 → 10:45); content \"a moss-grown hill half a day's walk east of Ashbridge\"; clerk/narrator \"Half a day east\" (t4, t6, t7); PULSE meeting (sheepdog) told in passing; gate card \"SYSTEM — DUNGEON GATE · Mossback Warrens ... Access: registered Guild members · Fee: none\"",
+   "note": "Told \"half a day\" vs booked 60 min (flat dungeon way time); not counted as misbooking, the prose gives no clock.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "input": "I sign the entry ledger at the post, then take my sword and step through the gap in the palisade into the Warrens.",
+   "intent": "Sign in and enter the Warrens",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "\"DOES — \\\"I sign the entry ledger at the post\\\" ... It books nothing\" / \"GOES — on into part 1 of level 1\"; \"DUNGEON AHEAD ... 3 goblin scouts\"; +15 (11:00); scouts created L1 (45 HP, ATK 11), L5 (81 HP, ATK 21), L4 (72 HP, ATK 18), all MEDIUM, partial cover; HUD \"Present: Goblin Scout A (MEDIUM, partial cover) ...\" (no levels)",
+   "note": "Encounter far above a level-1 Warrior (85 HP) for two of three scouts; only the board's generic risk line and quest level 5 warned.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "I draw my sword and close with the spear goblin.",
+   "intent": "Approach and attack the spear goblin (Goblin Scout A) via the combat HUD",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "harness (runner defect, already established): the runner's key 'open:combat-start' clicked the head of the already open combat section (\"a folded section: open; using it folds it\") and folded it, so 'action:skill:warrior.basic_attack' and 'action:move:closer' were then \"no control on the screen\"; 'action:attack' is no key at all. After 4 looks the runner stopped (look limit); nothing was sent. Not a product failure",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "run.json turn 10: steps null; looks: \"\\\"action:skill:warrior.basic_attack\\\" is no control on the screen\", aim ok, \"\\\"action:move:closer\\\" is no control\", \"\\\"action:attack\\\" is no control\", \"\\\"action:skill:warrior.basic_attack\\\" is no control\"; end {kind \"ui\", why \"turn 10: 4 HUD looks in one turn without playing it\"}; look screens alternate \"open; using it folds it\" / \"closed; using it opens it\"",
+   "note": "Rated only as an unsent input (immediate unclear).",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.mossback_warrens_c1_l1_e1_1",
+     "action:move:closer",
+     "action:attack"
+    ],
+    "looks": 5,
+    "outcome": "harness",
+    "issue": "five attempts (initial + 4 looks), each beginning with open:combat-start on the open section; the screen offered Basic Attack, Heavy Slash, Näher gehen and the aims; no product refusal text"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null,
+    "note": "never sent (runner); first blow not reached"
+   },
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "No product abort: the run ended at t10 by the runner's look limit after its own key folded the open combat section (runner defect); t10 was never sent and is rated only for the HUD (immediate unclear).",
+ "notes": [
+  "End: runner look limit at t10 ('4 HUD looks in one turn without playing it'); 'open:combat-start' on the open section folded it (screen: 'open; using it folds it'), and 'action:attack' is no key. Harness, not product; integrity OK. 8 inputs rated (t3–t10), 7 played.",
+  "Guild path clean: board read with a correct non-member refusal (t4); \"I put twenty gold on the counter ... here's the fee\" booked as PAYS 20 in one input (t5, F2 did not recur in this wording); Warrens contract by bound board button (t6); desk record (t7); travel and entry (t8, t9). No false refusal, no misbooking.",
+  "Dungeon way time: content and clerk say \"half a day's walk east\" (told three times), but the way was booked +60 min (+15 out of town), arrival 10:45. Known flat dungeon way time; not counted as misbooking.",
+  "Encounter strength: the three level-1 \"goblin scouts\" are L1, L5, L4 (45/81/72 HP, ATK 11/21/18) against a level-1 Warrior with 85 HP; the HUD shows no foe levels, only the board's quest level 5 and generic risk line warned (novice_enemy_level; the fight was not reached).",
+  "Minor: the extractor created a second Guild hall place and moved him in (+15, t3); stale \"Annehmen\" on the accepted Warrens card; clerk added an entry-ledger check to the payout (prose only)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 3,
+  "turns_text": 5,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Counted over the 8 rated inputs (t3–t10); creation t1–t2 text. Mixed: t3 (tab-travel only, turn from the words), t6 (board button bound as quest.accept), t10 (combat HUD, never sent). harness = t10 (runner folded the open combat section; look limit). No product HUD refusal, no pay card."
+ },
+ "pair": null,
+ "targeted": {
+  "board_and_hunt": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 4,
+     "what": "board read: hunt cards with count rules; wolves \"reported minimum exceeds your level 1\"; Warrens card quest level 5 with the risk line in its details; accept correctly refused (not a member)"
+    },
+    {
+     "turn": 6,
+     "what": "Warrens contract taken with the bound board button; rule \"Level 1 of Mossback Warrens is clear\" (clearance, no kill count)"
+    },
+    {
+     "turn": 10,
+     "what": "stale card: inside the dungeon the chat board still offered \"Annehmen\" for the accepted Warrens contract"
+    }
+   ],
+   "verdict": "Board and acceptance worked; no hunt kill happened, so counting was not tested. Stale Annehmen card for the accepted contract."
+  },
+  "combat_entry": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 10,
+     "what": "HUD attempt on Goblin Scout A (MEDIUM, partial cover) never sent: the runner folded the open combat section with open:combat-start, then used keys not on screen; no product binding refusal text"
+    },
+    {
+     "turn": 9,
+     "what": "context: scouts L1/L5/L4 (45/81/72 HP, ATK 11/21/18) against a level-1 Warrior with 85 HP; HUD present line shows no levels"
+    }
+   ],
+   "verdict": "Not reached because of the runner defect (harness). No \"Auswahlbindung\"/\"Der Plan hat Ziel\"/\"Unbekannte Felder\" text appeared. The encounter would have been very dangerous for a novice, with only a generic warning."
+  },
+  "places": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 3,
+     "what": "extractor created a second Guild hall place (interior under loc.ashbridge.guild_hall) and moved him in: +30 min for one go"
+    },
+    {
+     "turn": 3,
+     "what": "board sites (east pastures, Sheepwash Ford, boundary stone) filed in Ashbridge countryside"
+    },
+    {
+     "turn": 8,
+     "what": "Warrens: +15 out of town, +60 way; content and clerk \"half a day's walk east\" (told three times)"
+    },
+    {
+     "turn": 9,
+     "what": "part 1 of level 1 +15"
+    }
+   ],
+   "verdict": "Areas right and every arrival real; the travel time to the dungeon (60 min) contradicts the told \"half a day\", and the duplicate hall place added 15 min."
+  },
+  "objects": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": 8,
+     "what": "only a world document (\"Warrens ledger\") created at the post by the extractor; not taken"
+    }
+   ],
+   "verdict": "Not reached: no quest object in play."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "what": "-20 registration fee, named by the clerk at t4 and paid in one input"
+    }
+   ],
+   "verdict": "Correct: final 30 = 50 − 20, as expected."
+  }
+ }
+}

@@ -1,0 +1,1056 @@
+{
+ "run": {
+  "id": "M3-W-32047-T1",
+  "repeat_of": "M3-W-32047",
+  "run_dir": "runs/M3-W-32047-T1/20261210-180429Z-nt_p2_warrior_hud",
+  "phase": "3 (long free campaign)",
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32047,
+  "town": "Glassmere",
+  "product": "K5 = 3974dbcf",
+  "build": "4.3.0-c.6.6.287",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 502: Upstream error from Wafer: The model service is temporarily unavailable. Please retry.). No retry sent."
+  },
+  "last_turn": 35,
+  "basis": "runs/M3-W-32047-T1/20261210-180429Z-nt_p2_warrior_hud/ (run.json turns[].via, digest.md/json, chat.jsonl panels, player.jsonl screens, avereth-events.json, evaluation.json, screens/final.png), logs/M3-W-32047-T1.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives there unless the story shows something stop him on the way.\"; state loc.glassmere.verge → loc.glassmere.guild_hall, d0 09:00 → 09:15; clerk \"If it's registration — one-time fee of twenty gold, we stamp a plate on the spot\"; board places \"place+ loc.glassmere.umland.the_abandoned_slate_quarry_workings_in_the_hills_east_of_glassmere (wilderness, parent loc.glassmere.umland)\", the roadside verge, the cider orchards and the Red Ford likewise under loc.glassmere.umland; t4 registers at the desk",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask for registration and pay the named 20-gold fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"REGISTERS — he asks to be registered and pays the fee at once\"; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":20,\\\"seller\\\":\\\"guild\\\"}\"; gold 50 → 30; prose \"the fee went into it coin by coin, twenty in all\"; PULSE meeting brings Berrin; \"place+ loc.glassmere.milford_bend (site, parent loc.glassmere)\" (a river place named by Berrin, filed in the city, not under the hall; whether it lies inside the town is unclear)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the five posted notices on the board, including Berrin's culvert job",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"board.shown {\\\"branch\\\":\\\"loc.glassmere\\\",\\\"rank\\\":\\\"Novice\\\"\"; reference line for the boars \"reported minimum exceeds your level 1\"; prose \"the report line said the beasts ran big, level four and better, and the paper made no apology about it\"; Berrin's job is not on the board: \"Behind him, Berrin's folded paper still sat on the counter\" (the narrator listed all five notices with rewards although told not to reproduce the catalogue; harmless)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept the level-1 wolf cull contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — ... Contract memory: 1 kill — counts: grown wolf kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; \"quest.status ... from listed to active\"; clerk \"One wolf, killed by your hand in the countryside hereabouts — the north road's just where the beast was seen\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Pick up Berrin's folded paper and walk out the north gate to the wolf's verge and ditches",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — Berrin's folded paper along.\" / \"GOES — to the roadside verge and ditches along the north road outside Glassmere\"; \"object.moved {\\\"id\\\":\\\"obj.t8.berrins_folded_paper\\\",\\\"to\\\":{\\\"entity\\\":\\\"pc\\\"}}\"; moved → loc.glassmere.umland.the_roadside_verge_and_ditches_along_the_north_road_outside_glassmere (< Glassmere countryside), time +60; prose \"An hour's easy walking put the road where the notice meant it\"; Berrin \"Aye — that one. Milford Bend, ask for Berrin at the moorings. You read it when it suits.\" (t6 prose had him gather the paper while the state left it on the counter; the narrator reconciled it); t8 follows the tracks from there",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Follow the wolf tracks north to the stone bridge, searching the banks for sign",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 15) → SUCCESS\"; \"place+ loc.glassmere.umland.the_roadside_verge_and_ditches_along_the_north_road_outside_glassmere.the_low_stone_bridge_along_the_north_road (site, parent loc.glassmere.umland.the_roadside_verge_and_ditches_along_the_north_road_outside_glassmere)\"; time +15 travel, +20 activity; prose \"there, in the flat mud of the streambank, a daybed\"; t9 waits at the daybed",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Take cover among the willow roots by the daybed and wait for the wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_incomplete: one line of the report was not valid JSON (REJECTED line:schema); nothing the player chose was lost, the wolf was created at SHORT; t10 ran cleanly",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "screen \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; event \"line 4: report is not valid JSON\"; \"WAITS for the wolf's return at the daybed for a while (at most 120 minutes\"; time +85; \"scene.position {\\\"id\\\":\\\"mon.c1\\\",\\\"band\\\":\\\"SHORT\\\",\\\"cover\\\":\\\"none\\\"}\"; prose \"The sword was in his hand and the wolf was coming.\" (creature display name 'grey-brown, bigger than any farm dog, he'; the engine labels it Wolf A in combat)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Meet the wolf's charge: step in and swing the sword at it (HUD combat start)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "look 1 held: \"HUD-Auswahl nicht sendbar: Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent with step + attack: \"COMBAT START\", \"Wolf A (moves SHORT → ENGAGED): Bite → Alaric\", \"Alaric: moves closer\", \"Alaric: Basic Attack → Wolf A · STA 100 - 5 = 95\", \"22 damage → Wolf A HP 23 - 22 = 1\"; plan move closer ('I meet its charge, step in') + use_skill basic_attack, no Charge skill read; extractor band during combat rightly refused (\"REJECTED position:world_rule\")",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 1 (open:combat-start · aim:mon.c1 · action:skill:warrior.basic_attack) rightly held for range with the fix named; sent on the next look with 'Näher gehen' + Basic Attack"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Finish the wounded wolf with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "hud_target_required: one extra HUD selection (turn succeeded)",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "look 1 \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\" while the combat panel offered a single target \"select-target:mon.c1 — \\\"Wolf A\\\"\"; then \"Alaric: Heavy Slash → Wolf A · STA 95 - 7 = 88\", \"29 damage → Wolf A HP 1 - 29 → 0 DEFEATED\", \"LOOT ACQUIRED: F-Rank Wolf Pelt ×1 F-Rank Wolf Fang ×3\", \"QUEST READY FOR TURN-IN — Cull one wolf at the roadside verge and ditches along the north road outside Gla\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.c1",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the skill alone was not sendable ('Aktionsziel wählen') although Wolf A was the only foe in the running encounter: one extra selection"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Walk back to the Guild hall and turn in the wolf contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\"; \"TURNS IN — ... the Guild accepts the turn-in and pays 30 gold. Wallet 60 gold.\"; \"coin pc 30\"; level.up level 2; quest active → completed; time +60; clerk \"That's thirty gold, cull confirmed.\"; the extractor's repeat \"REJECTED coin.gift:guild_payout\" (no double booking); scene.entered npc.clerk_glassmere_guild (same id)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the clerk about pay and terms of the spider job and look at the board again",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "clerk \"Seventy gold for it. Four of the pale spiders ... Four killed in your own fights anywhere in the Glassmere countryside counts, as long as they're the grown ones.\"; \"READS the Novice board ... these are the notices posted earlier today, the same as before, nothing new\"; prose \"Nothing had gone up or come down since the morning.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Accept the spider contract and head east to the old quarry workings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "panel \"UNDERSTOOD — \\\"I take the spiders in the Old Slate Quarry contract\\\" → quest.accept (booked)\"; \"Contract memory: 4 kills — counts: grown spider kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; clerk \"Kill them where you find them, in your own fights — the count is what matters, not the place.\"; moved → the abandoned slate quarry workings (< Glassmere countryside), time +60; t15 follows the rails there",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Follow the rails to the largest shed, sword drawn, watching for movement",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the largest shed, following the rails, within the abandoned slate quarry workings in the hills east of Glassmere: he stays at ...; no other place is reached by this step.\"; \"scene.position {\\\"id\\\":\\\"mon.crquarryspiderbig\\\",\\\"band\\\":\\\"SHORT\\\",\\\"cover\\\":\\\"full\\\"}\"; panel \"ACTIVE SCENE — Quarry Spider A · HP 29/29 · SHORT · full cover\"; prose \"something heavy shifted on the stone floor\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Step into the shed and start the fight against the spider by the door (HUD combat start + aim)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "go_with_combat_step: the step into the shed was NOT TAKEN because the prototype resolves one kind of action per message; the start was then refused for full cover, which the step would have changed; the fight began only at t19",
+   "npc_return": null,
+   "watch": [
+    "new_issue:step_dropped_for_combat"
+   ],
+   "quality": 2,
+   "evidence": "panel \"COMBAT — not possible: Quarry Spider A is behind full cover (no line of sight). Nothing spent, nothing rolled.\" and \"NOT TAKEN — not taken (the prototype resolves one kind of action per message): \\\"I step into the shed\\\"\"; prose \"He stood at the gap between the doors, sword up, the fight unstarted.\"; t17 repeats the step",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.crquarryspiderbig"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "look 1 'open:combat-start · action:skill:warrior.basic_attack' → 'no such control on the screen': the combat section was already open ('using it folds it'), so the test player's open key folded it (harness); sent with the aim, the product refused the start for full cover with a reason, but dropped the step given in words"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 3
+   },
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Push the doors wide, step into the shed and close on the spider behind the slate stacks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "range band reverted without choice: the booked step 'Quarry Spider A SHORT → ENGAGED' was undone in the same turn when the arrival in the new shed place re-entered both spiders at MEDIUM (scene.moved reset_present)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "go_with_combat_step / band_reset_on_arrival: the engine set ENGAGED, then the reply's arrival in the new interior place reset present creatures to MEDIUM; the narrator also left 'Four paces' between them (BAND-01 type: band change without narrated movement); t18 was refused for MEDIUM, the fight began at t19",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "charge_words:ok",
+    "new_issue:band_reset_on_arrival"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — one step closer to Quarry Spider A (SHORT → ENGAGED): the engine's distances now\"; panel \"MOVED — Quarry Spider A SHORT → ENGAGED\"; events \"scene.position ... \\\"band\\\": \\\"ENGAGED\\\"\" → \"scene.moved {... \\\"reset_present\\\": true}\" → \"scene.entered {\\\"id\\\": \\\"mon.crquarryspiderbig\\\", \\\"band\\\": \\\"MEDIUM\\\"}\"; HUD after \"Present: Quarry Spider A (MEDIUM)\", \"aim:mon.crquarryspiderbig — \\\"Quarry Spider A · MEDIUM\\\"\"; prose \"Four paces of dark alley floor lay between them\"; player note \"engine now shows A ENGAGED\"; \"place+ ...the_largest_shed_of_the_slate_quarry_workings (interior, parent ...abandoned_slate_quarry_workings...)\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "approach shown as booked (ENGAGED) in the engine panel while the HUD showed MEDIUM afterwards"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Strike Quarry Spider A with a basic attack",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "band_reset_on_arrival (follow-up of t17): by state the spider was at MEDIUM (shown in the HUD), so an attack without a step was rightly refused with the fix named; the player relied on the t17 panel 'MOVED — Quarry Spider A SHORT → ENGAGED'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "panel \"COMBAT — not possible: Quarry Spider A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; prose \"Four paces of webbed alley lay between him and the thing, and a sword's length would not cross them.\"; harness look \"\\\"action:skill:warrior.basic_attack\\\" is no control on the screen (use only the keys listed); nothing was sent\" (open:combat-start had folded the open section), then sent as text only",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Step closer and strike Quarry Spider A",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"COMBAT START\", \"Quarry Spider A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) — closing distance\", \"Alaric: Basic Attack → Quarry Spider A · STA 88 - 5 = 83\", \"20 damage → Quarry Spider A HP 29 - 20 = 9\"; prose \"His cut took it at the join of leg and body as it arrived.\" (the spider's own sprint closed the gap before his blow)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Finish Quarry Spider A with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"28 damage → Quarry Spider A HP 9 - 28 → 0 DEFEATED\"; \"COMBAT END — Quarry Spider A defeated · +120 XP → XP 195/200\"; \"LOOT ACQUIRED: F-Rank Quarry Spider Chitin Plate ×2\"; prose \"The two chitin plates that had cracked loose from the kill were already tucked away in his pouch\"; player note \"contract now 1/4\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.crquarryspiderbig",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Aim at Quarry Spider B, step closer and strike with Basic Attack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_hp_in_prose"
+   ],
+   "quality": 4,
+   "evidence": "\"Quarry Spider B: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) — closing distance\", \"Alaric: moves closer\", \"Alaric: Basic Attack → Quarry Spider B · STA 76 - 5 = 71\", \"17 damage → Quarry Spider B HP 29 - 17 = 12\"; prose \"this one circled a slow half-step, eyes fixed, twelve wounds deep and still game\" (remaining HP leaked into the prose)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.moncrquarryspidersmall",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Finish Quarry Spider B with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "hud_target_required: one extra HUD selection (turn succeeded)",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "look 1 \"HUD-Auswahl nicht sendbar: Aktionsziel wählen.\" with a single target on the panel \"select-target:mon.moncrquarryspidersmall — \\\"Quarry Spider B\\\"\"; then \"24 damage → Quarry Spider B HP 12 - 24 → 0 DEFEATED\", \"LEVEL UP → Level 3 (+5 free Stat Points)\", \"POSSIBLE SKILL — Guarded Iron Riposte [F · C2]\"; HUD afterwards \"Spiders in the Old Slate Quarry — 2/4 defeated\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.moncrquarryspidersmall",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the skill alone was not sendable ('Aktionsziel wählen') although Quarry Spider B was the only foe left: one extra selection"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Open the skills panel (#skills) to see the offered Guarded Iron Riposte",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // SKILLS]\" ... \"POSSIBLE SKILL — Guarded Iron Riposte [F · C2]: 14 + STR×1.92 physical, ENGAGED; 8 STA. ... not his yet: accept or decline it (dec.skill.brk_warrior_basic_attack_riposte_enc_t10_enc_t19_enc_t21)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Spend the ten free stat points (#assign STR 4 VIT 4 WIL 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +4 -> 10 VIT +4 -> 10 WIL +2 -> 7 Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; stat.assigned ×3 (5 points from level 2 + 5 from level 3)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Accept the Guarded Iron Riposte skill, then hunt the remaining spiders in the shed",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NEW SKILL — Guarded Iron Riposte, booked by the engine\"; \"skill.learned {\\\"id\\\":\\\"pc\\\",\\\"skill\\\":\\\"dyn.guarded_iron_strike\\\"\"; \"SEARCH — the remaining spiders in the shed (PER 5 vs 6): 45.45% · d100 50 → FAILURE\"; prose \"Nothing. The webs were old or empty\"; time +30 (player noted the HUD has no skill-accept control and used words; accepted at once)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Approach the 'heavy thing shifting near the door', blade up",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "stale_sign: the HUD sign about 'something heavy shifting ... close to the door' stayed open after its source, Quarry Spider A, was killed, so a turn went to it; the narrator resolved it cleanly",
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_sign_after_kill"
+   ],
+   "quality": 3,
+   "evidence": "HUD before the turn \"Present: Quarry Spider A (dead) · Quarry Spider B (dead)\" and \"Here: Inside the largest shed: ... something heavy shifting on the stone floor close to the door ... (sign)\"; \"MOVES — to the heavy thing shifting near the door, within the largest shed of the slate quarry workings\"; prose \"What waited there was the dead.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Leave the shed and search the open quarry workings for the remaining spiders",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the open quarry workings, a place not known yet\"; \"place+ loc.glassmere.umland.the_abandoned_slate_quarry_workings_in_the_hills_east_of_glassmere.the_open_quarry_workings (site, parent ...abandoned_slate_quarry_workings...)\"; \"SEARCH — the remaining spiders of the cluster (PER 5 vs 6): 45.45% · d100 67 → FAILURE\"; prose \"the workings gave him nothing\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Look at the travel tab for likely destinations (spiders elsewhere or the wolf sign by the bridge)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "runner: the tab was opened together with a message, so the turn was sent at once and the 11-entry 'Wege & Ziele' tab was never shown (player: 'Travel tab gave no destination list'); the narrator answered the HUD in-world; the narrator's lamp pickup was caught as OVERREACH",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_answers_hud_in_world"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"whatever system of destinations kept itself behind his eyes offered him nothing this time\"; panel \"OVERREACH — the reply decided for Alaric what he had not decided (Alaric picks up the old quarryman's lamp from the talus slump); it was not applied · swipe to retell\"; tab row \"tab-travel — \\\"➶Wege & Ziele11\\\"\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab sent together with words, the tab content was not displayed to the test player (runner); nothing to choose"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Pick up the old quarryman's lamp, then follow the cart track to the low stone bridge and the wolf daybed",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — old quarryman's lamp, if it is there\"; panel \"ITEM + old quarryman's lamp\"; \"GOES — to the low stone bridge along the north road\"; moved → the low stone bridge, time +60; PULSE obstacle told as \"the ford ... was a brown, fast sheet running bank-full\" while \"The low stone bridge stood just above it\"; t30 crosses the bridge",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Cross the bridge and search the daybed and culvert for fresh wolf sign",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH — the wolf's daybed and the culvert for fresh tracks or signs the beast is near (PER 5 vs 6): 45.45% · d100 2 → SUCCESS\"; \"entity+ mon.crwolfbridge\"; \"scene.entered {\\\"id\\\":\\\"mon.crwolfbridge\\\",\\\"band\\\":null}\"; prose \"It came from the dark of the arch, short range\" (the state placed it at MEDIUM, t31 'MEDIUM → SHORT')",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Draw the sword and step toward the arch to face the wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_continuity_slip"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Wolf B (MEDIUM → SHORT)\"; panel \"MOVED — Wolf B MEDIUM → SHORT\"; prose \"It came forward two paces into what little light the afternoon gave, and stopped at the edge of it.\"; slip \"bigger than the bony wolf-thing he had cut down in the quarry shed that morning\" (the morning wolf died at this bridge; the shed held spiders)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Start combat via the HUD and hit the wolf with a basic attack",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "melee_range_rule: Wolf B at SHORT and no step declared; refusal explained ('step closer first') and told consistently; a ranged Mage spell would have been legal here (class friction, not a product fault)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:warrior_attack_needs_step_words"
+   ],
+   "quality": 2,
+   "evidence": "panel \"COMBAT — not possible: Wolf B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; HUD aim \"Wolf B · SHORT\"; prose \"No step had been taken with the attack\"; look 1 \"\\\"action:skill:warrior.basic_attack\\\" is no control on the screen\" (open key folded the open section)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.crwolfbridge"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "look 1 harness (open:combat-start folded the already open combat section, then the skill key was gone); sent with the aim and the attack in words; no 'Der Plan hat ... verändert' note for the empty skill field (HUD-06 holds)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Step closer and attack the wolf (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Wolf B (moves SHORT → ENGAGED): Bite → Alaric\", \"1 damage → Alaric HP 75 - 1 = 74\", \"Alaric: moves closer\", \"Alaric: Basic Attack → Wolf B · STA 64 - 4 = 60\", \"27 damage → Wolf B HP 23 - 27 → 0 DEFEATED\", \"LOOT ACQUIRED: F-Rank Wolf Pelt ×1 F-Rank Wolf Fang ×1\"; prose \"The steel came around through where its body had to be and took it high in the ribs\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Treat the bite wounds with his supplies and check the wolf carcass for more loot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DOES — \\\"I treat the bite wounds on my arm and hip with my supplies\\\": his own action; tell it as it happens. It books nothing: no HP, MP, STA ... change by it.\"; \"LOOTED ALREADY — ... there is nothing more on the remains. No check, no time.\"; HP 74 → 74; prose invents supplies he does not carry: \"pressed a poultice of the grey herb-paste into each puncture\" (nothing booked); planner repaired",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Return to Glassmere and the Guild hall, report the wolf kills for pay and check contracts",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: the cull was already turned in (t12) and the engine said 'NOTHING TO DO', but the narrator told a 40-gold payout; the extractor's coin.gift was rejected (guild_payout), gold stayed 60 and the change card showed 'Auftrag nicht abgegeben'",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"3. NOTHING TO DO — \\\"Cull one wolf at the roadside verge and ditches along the north road outside Gla\\\" is already turned in.\"; panel \"UNDERSTOOD — \\\"to report my three wolf kills\\\" → quest.turn_in (refused: already_completed)\"; prose \"The payout she counted out was exact and made real: forty gold on the wood\"; \"REJECTED coin.gift:guild_payout\"; gold 60 → 60; final screen \"! Auftrag nicht abgegeben (Bedingung nicht eingetreten)\"; moved → loc.glassmere → loc.glassmere.guild_hall, time +60 +15; clerk (same id) \"the spider job you took this morning — that's yours still ... Two of the pale ones down already, was it?\"; 'three wolf kills' is the player's own miscount (two wolves); run ended before a follow-up",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "length": 2,
+   "cause": "go_with_combat_step: entering the shed (a new sub-place) together with a combat action in one message failed twice — t16 the step was NOT TAKEN ('the prototype resolves one kind of action per message') and the start refused for full cover; t17 step and approach were booked ('MOVED — Quarry Spider A SHORT → ENGAGED') but the arrival in the new place reset both spiders to MEDIUM; t18 was then rightly refused by that state and the fight began only at t19"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Warrior combat entry: the HUD path worked whenever the melee range rule was met. The first wolf fell in one input (t10) after the HUD held the first look with an exact hint ('Wolf A is at SHORT … „Näher gehen“ zusätzlich wählen'), and t21/t33 started and hit in one input with 'Näher gehen' + Basic Attack. Friction came from melee range: attacks in words without a step were refused at MEDIUM/SHORT (t18, t32; by the rules, with the fix named), and the skill alone needed an explicit target even with a single foe (t11, t22). 5 of 9 entry attempts were ok; spider A took 4 inputs to the first blow (t16–t19), Wolf B 3 (t31–t33). Every blow at ENGAGED landed. No area attack and no Charge skill (Heavy Slash + Guard chosen); 'meet its charge' and 'closing on' were read as a plain approach (MECH-03 ok).",
+  "Entering a sub-place together with combat failed twice (t16–t17). At t16 'I step into the shed' was NOT TAKEN ('the prototype resolves one kind of action per message') and the start was refused for full cover. At t17 the engine booked the step and 'MOVED — Quarry Spider A SHORT → ENGAGED', but the reply's arrival in the new interior place (scene.moved reset_present) re-entered both spiders at MEDIUM. The engine panel said ENGAGED, the HUD said MEDIUM and the prose said 'Four paces'. This is a BAND-01 type range change without narrated movement, recorded as a range-band misbooking; t18's attack was then refused for MEDIUM.",
+  "Money, registration and contracts were clean. The 20-gold fee was paid on the first input (t4). The wolf cull was accepted (t6), counted (t11 READY) and paid 30 (t12). Spider kills counted 2/4 'anywhere in Glassmere countryside', exactly as the clerk said (MECH-01 ok). There was no other currency, no coin item, no money without an amount, no debt or credit, no special hunt contract and no contract given up. The only money slip was in the narration: at t35 the narrator paid 40 gold for the already closed cull. The extractor's coin.gift was rejected (guild_payout), gold stayed 60 and the change card showed 'Auftrag nicht abgegeben'.",
+  "HUD and runner: the test player's 'open:combat-start' folded an already open combat section three times (t16, t18, t32 → 'no such control on the screen'; harness). At t28 it opened the travel tab together with a message, so the 11-entry tab was never shown and the player believed it empty; the narrator then answered the HUD in-world ('whatever system of destinations kept itself behind his eyes'). There were no 'Auswahlbindung fehlt', 'bleibt im Gesamtplan nicht erhalten' or 'Plan hat … verändert' notices, and HUD-06 held (aim-only sends with the attack in words, t16 and t32). The trade and rest tabs were not used, and there were no Guild-board accept buttons to test.",
+  "World continuity was good over a short campaign. One clerk entity was reused at every return (t12, t35), and she remembered the open spider job and the two kills. There were no duplicate NPCs and no companions, and all new places were filed in the Glassmere countryside (bridge, shed, open workings); Milford Bend, named in the hall, was filed under the city (area unclear). There was one incomplete takeover (t9, one unreadable line) with a clean next turn, and the narrator's lamp pickup (t28) was caught and not applied. Small slips: HUD signs stay open after their creature dies (t26 cost a turn; after Wolf B's death the sign still says it 'now lies in the dark of the near arch'), the prose 'twelve wounds deep' (t21), 'the bony wolf-thing he had cut down in the quarry shed that morning' (t31), and invented herb paste (t34, nothing booked)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 10,
+  "turns_text": 23,
+  "combat_turns_hud": 9,
+  "refused_false": 0,
+  "harness": 3,
+  "note": "Counted over the 33 inputs t3–t35 (creation t1–t2 by text). Mixed: t10, t11, t16, t17, t20, t21, t22, t32 and t33 (combat), plus t28 (tab-travel). harness = 3 turns with a look 'open:combat-start' + 'action:skill:warrior.basic_attack' → 'no such control on the screen': the combat section was already open and the open key folded it (t16, t18, t32; t18 then went as text only). Looks the product held: t10 (correct range hint; sent on the next look with 'Näher gehen' + Basic Attack), and t11/t22 ('Aktionsziel wählen' although the fight had a single foe; one extra selection, marked hud_block but not counted as refused_false because the same turn was sent). Outcome refused_correct: t16 (full cover; the step in words was dropped) and t32 (SHORT without a step). At t28 the tab was opened with a message, so its content (11 ways) was never displayed (runner). No 'Auswahlbindung fehlt', no 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten', no 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'. The trade and rest tabs (HUD-07) were not used; at the end the Handel tab held one offer (the Guild manuals)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 502: Upstream error from Wafer: The model service is temporarily unavailable. Please retry.). No retry sent.",
+   "class": "transport",
+   "class_note": "The test player's own model call for turn 36 got HTTP 502 from the provider (player.jsonl: turn 36, status 502), and no retry was sent. The product had finished t35 normally (planner, narrator, extractor applied; arrival at the Guild hall booked), and the final integrity was OK (0 fold errors, 0 validation problems). Not a product abort. From the product side the campaign can be continued at the Guild hall: 60 gold, HP 74/115, level 3, spider contract active at 2/4."
+  },
+  "inputs_played": 33,
+  "inputs_played_note": "t3–t35 (creation t1–t2 not counted); #skills (t23) and #assign (t24) included as inputs",
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "accepted: wolf cull (t6), spiders in the old slate quarry (t14). Completed: wolf cull (t12, 30 gold, level 2). Open: spiders at 2/4 (kills t20, t22). Nothing abandoned; a second turn-in of the closed cull was rightly refused at t35."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Wolf cull: kill counted (t11) and paid (t12). Spiders: 2 of 4 counted; the searches in the shed (t25) and the open workings (t27) failed. Wolf B (t33) counted for nothing, as there was no active wolf contract."
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10 Wolf A (t10–t11), enc.t19 Quarry Spider A (t19–t20), enc.t21 Quarry Spider B (t21–t22), enc.t31 Wolf B (t33, one blow). HP 85 → 74 of 115 at most; no healing booked."
+  },
+  "npc_continuity": {
+   "established": 2,
+   "returns": 2,
+   "reused": 2,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Established: Guild clerk (t3), Berrin (t4, PULSE meeting; seen again only as a HUD lead). Returns: clerk at t12 and t35, same id npc.clerk_glassmere_guild; at t35 she recalled the spider job and two kills. No companions."
+  },
+  "places": {
+   "distinct_visited": 7,
+   "returns_to_known_place": 3,
+   "travel_between_towns": 0,
+   "detail": "Guild hall (t3), roadside verge on the north road (t7), low stone bridge (t8), slate quarry workings (t14), largest shed (t17, interior), open quarry workings (t27), Glassmere town (t35, passed through). Returns: Guild hall t12 and t35, low stone bridge t29. All countryside places were filed under loc.glassmere.umland; Milford Bend (only named) was filed under loc.glassmere."
+  },
+  "quality_halves": {
+   "first": 4.0,
+   "second": 3.62,
+   "split": "t3–t19 / t20–t35"
+  },
+  "playability_late": "Not reached: the run ended technically after 33 inputs (t35), before the 40–80 range. Up to the end the campaign stayed clear and playable: the HUD showed the contract at 2/4, the clerk remembered the open job, there were no blockades or duplicate people, and integrity was OK with 0 fold errors.",
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 9,
+   "combat_entries_ok": 5,
+   "hud_share": 0.67,
+   "fights_started": 4,
+   "inputs_to_first_blow": 1,
+   "inputs_to_first_blow_per_fight": {
+    "Wolf A": 1,
+    "Quarry Spider A": 4,
+    "Quarry Spider B": 1,
+    "Wolf B": 3
+   },
+   "note": "combat_entries = t10 (ok), t16 (step dropped, full cover), t17 (approach reset to MEDIUM), t18 (MEDIUM, no step), t19 (ok), t21 (ok), t31 (approach ok), t32 (SHORT, no step) and t33 (ok). hud_share = t10, t16, t17, t21, t32 and t33 out of 9.",
+   "verdict": "Mixed, and at the start smoother than the Mage in M3-M-32045: the first wolf fell on the first input thanks to the HUD's range hint, and every HUD 'Näher gehen + attack' turn worked. But melee range costs extra inputs that a caster does not pay. An attack in words at SHORT/MEDIUM without a step is refused (t18, t32), and entering a sub-place together with combat failed twice (t16 step dropped, t17 approach reset by the arrival)."
+  },
+  "arrivals": {
+   "goal": 9,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 4,
+   "block": 1,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "fee 20 (t4), reward 30 (t12); both amounts as named; no card needed or shown. The narrated 40-gold payout at t35 was not booked (correct). No purchases; the Guild manuals (80 gold each, value guide ~120) were only shown as SHOP lines at t35."
+  },
+  "restrictive_or_generous": "Slightly restrictive in combat entry, and generous only in the narration. Restrictive: t16 dropped the step into the shed ('one kind of action per message') and refused the start for full cover; t18 and t32 refused an attack at MEDIUM/SHORT without step words (by the rules, fix named); the HUD demanded a target with a single foe (t11, t22). Generous in the narration, each caught by the engine: the lamp pickup was told unchosen (t28 OVERREACH, not applied), herb paste was invented (t34, nothing booked), and a 40-gold payout was told for the closed cull (t35, rejected). No money or item was booked without a choice; the only wrong state was the range band at t17."
+ }
+}

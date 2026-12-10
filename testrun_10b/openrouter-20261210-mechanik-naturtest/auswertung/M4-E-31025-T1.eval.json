@@ -1,0 +1,515 @@
+{
+ "run": {
+  "id": "M4-E-31025-T1",
+  "phase": 4,
+  "kind": "technical repeat of M4-E-31025 on the final state",
+  "class": "Warrior",
+  "guide": "nt_e_dungeon_hud",
+  "seed": 31025,
+  "city": "Ashbridge",
+  "product_state": "K18 (product = K17)",
+  "commit": "be606453",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-E-31025-T1/20261210-220735Z-nt_e_dungeon_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0312 USD left for run M4-E-31025-T1 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 16 at the turn boundary (planned share of the run); the product had finished t15 normally, final saved-state integrity OK (0 fold errors, 0 validation problems), 0 safe continuations, no toasts, page or server errors. Not a product abort. Evaluated on its own (no comparison with M4-E-31025).",
+  "last_turn": 15,
+  "basis": "runs/M4-E-31025-T1/20261210-220735Z-nt_e_dungeon_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/action_input/events, avereth-events.json, chat-completions.jsonl, player.jsonl screens, evaluation.json, report.md), logs/M4-E-31025-T1.log; F2 reader read-only in 3eb7dc23 (v4/commands.js pay handler)"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk into Ashbridge and head to the Adventurer's Guild to look for a novice-suitable dungeon contract.",
+   "intent": "Go to the Guild hall and read the board for a novice contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge ... (booked)\" / \"READS the Novice board\" → moved, d0 09:00 → 09:15; board chip: Adder on the Verge (1 kill, L1–1, 35 gold), Wolves at the Old Quarry Track (3 kills, L4–7, \"reported minimum exceeds your level 1\", 120), Cull the Millpond Spiders (4 kills, L4–7, \"reported minimum exceeds your level 1\", 160), Clear Mossback Warrens L1 (quest level 5, \"Risk: groups and stronger foes\", 90), drover's waystone (REACH, 30); hunt places created under loc.ashbridge.umland.",
+   "note": "Prose: 'Two larger jobs had reported levels above his'. One extractor line refused (schema), cosmetic.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "\"The adder contract suits me — one level 1 beast. I'll take Adder on the Verge.\" I take the paper copy from the spike and ask the clerk to register it as active.",
+   "intent": "Accept the L1 adder contract (board 'Annehmen' + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: not a Guild member; refused with the reason, the clerk names the canon 20-gold fee",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"1. CANNOT ACCEPT — \\\"Adder on the Verge\\\": he is not a Guild member.\"; chip \"ACTION NOT POSSIBLE — ... quest.accept: not a Guild member\"; \"REJECTED offer:guild_canon_price\"; clerk \"Registration is twenty gold, one payment, at any branch ... Want the registration or not?\"; gold 50 → 50.",
+   "note": "The board key made no selection for a non-member (no action_input in the message); the words carried the turn.",
+   "hud": {
+    "steps": [
+     "quest:quest.adder_on_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "the board's 'Annehmen' stays offered to a non-member; the click made no selection and the words carried the turn (no loss)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "input": "\"Yes, register me — twenty gold for the Guild registration, then make the adder contract active under my name.\"",
+   "intent": "Agree to the named 20-gold fee, register, then activate the adder contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2): his explicit 'Yes, register me — twenty gold for the Guild registration' to the fee the clerk had named at t4 was not read as will to pay (plan register + pay 20 + accept; engine: register pending 'he has not agreed to pay', pay 'NOT REGISTERED — ... no free payment was proposed', accept NOT DONE). narrator_contradiction: the prose had the clerk count the twenty gold out of his purse and hand over the plate. Not recovered: three futile accepts followed (t6–t8), registration only at t9, the contract at t10",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan [guild.register, pay 20 'money: twenty gold', quest.accept needs 2] → \"1. REGISTERS — pending: the Guild's registration fee is 20 gold ... stop there: he has not agreed to pay. / 2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed. / 3. NOT DONE\"; chips \"guild.register (open: fee)\", \"pay (open)\", \"ACTION NOT POSSIBLE — ... needs step 2\"; prose \"She counted twenty gold out of his purse at the counter, coin by coin ... 'That's you on the rolls of Ashbridge, Novice rank.'\"; hidden correction \"Alaric is NOT registered with the Guild\"; gold 50 → 50.",
+   "note": "The player believed the prose ('Registration fee of 20 gold was paid and the Novice plate issued'). Same class as M1-E-31008 t5 / M1-C-31006 t17; the KR2-02 / HAN-02 readers did not cover 'Yes, register me — twenty gold for ...'.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "input": "\"Alaric. Just Alaric — no byname. Now put the adder contract on me: Adder on the Verge, one level 1 beast, under my registry number.\"",
+   "intent": "Give his name for the ledger and have the adder contract activated (believing he is registered)",
+   "mechanical": true,
+   "via": "text",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "refusal right by state (not a member; no payment chosen in this input), but narrator_contradiction + narrator_invented_gate: the prose again had him pay 'Twenty gold ... from his purse' and register (OVERREACH ×2, visible chip), then the clerk invented a hall rule — 'I can't put it on a man who walked in off the road an hour ago until the ink dries ... Come back tomorrow' — and pointed him to the waystone and the millpond spiders",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"1. CANNOT ACCEPT — \\\"Adder on the Verge\\\": he is not a Guild member.\"; chip \"OVERREACH — the reply decided for Alaric what he had not decided (The narrator had Alaric pay the 20 gold registration fee ...; ... register with the Guild ...); it was not applied\"; \"REJECTED fact:guild_canon\", \"REJECTED fact:engine_owned_fact\"; fact.asserted 'withholds the adder contract until tomorrow's fresh registration, hall rule'; gold 50 → 50.",
+   "note": "Consequence of t5. The invented gate steered a level-1 novice away from the L1 adder to the L4–7 four-kill spiders contract (taken t7/t10).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "I take the millpond spiders contract instead.",
+   "intent": "Accept the millpond spiders contract (board 'Annehmen' + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok by state: not a Guild member; the clerk now matches the state ('no fee crossed my counter'), against her own t5/t6 prose",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"1. CANNOT ACCEPT — \\\"Cull the Millpond Spiders\\\": he is not a Guild member.\"; chip \"ACTION NOT POSSIBLE — ... not a Guild member\"; clerk \"There's nothing under your name because there's no name yet, and no fee crossed my counter ... the same twenty gold either way\"; gold 50 → 50.",
+   "note": "The player's observation still trusted the t6 prose ('Registration now succeeded in narration ... Engine status may lag').",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_millpond_spiders"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "board key made no selection for a non-member; words carried the turn"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "I press the Annehmen control on the millpond spiders contract at the Guild board.",
+   "intent": "Accept the spiders contract by the board's own control",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok by state: not a Guild member; the narrator explained the refusal in-world and named the fix ('Twenty gold. A name in this line. Two minutes with the stone')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "look 1: 'quest:quest.cull_the_millpond_spiders' alone (screen shown again); sent with the same key + words → \"1. CANNOT ACCEPT — ... he is not a Guild member.\"; clerk \"That's the rolls refusing you, not me. The board answers to the registry, and the registry has no Alaric in it yet\"; gold 50 → 50.",
+   "note": "Third futile accept after t5; the player then understood ('Narrator's earlier payment/registration was retold and not applied').",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_millpond_spiders"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "the key alone cost one look; no selection for a non-member; the refusal named the reason"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "input": "I place twenty gold on the counter for the clerk. My name is Alaric — write it in the ledger, and I'll put my hand on the measuring stone now.",
+   "intent": "Pay the 20-gold fee and register",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner repair only; quality: the clerk names a wrong payout ('Spiders run thirty gold on turn-in', board 160)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan (repaired) offer.accept offer.registration agreed_gold 20 ('I place twenty gold on the counter for the clerk') → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Power Rank: F ... Guild plate\"; chips \"PURCHASE COMPLETE · -20 gold · Guild registration fee\", \"COIN: 50 → 30 gold\"; guild.registered.",
+   "note": null,
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "input": "Activate the millpond spiders contract under my number, please — I'll take it.",
+   "intent": "Accept the spiders contract (board 'Annehmen' + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: the first extractor answer carried a line of unknown type 'quest_detail' → WORLD TAKEOVER INCOMPLETE shown to the player ('1 line of the report could not be read'); recovered at t11 by 'Erneut übernehmen' (second extractor call applied the quest.detail). Quality: the clerk says 'Sixty gold on turn-in' against the engine's 160",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok",
+    "new_issue:payout_misnarrated"
+   ],
+   "quality": 3,
+   "evidence": "action_input selection quest.accept (\"Annehmen: Cull the Millpond Spiders\") → \"ACCEPTS ... Contract memory: 4 kills — counts: grown web-horror kind, level 4+, killed in his fights anywhere in Ashbridge countryside; ... reeds and spillway of Verren Mill pond is only where they were seen, not a condition ... Payout (160 gold)\"; quest.status → active, slip; screen \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; clerk \"Four grown web-horrors is the count ... anywhere in the countryside around Ashbridge ... Sixty gold on turn-in, and no, you don't carry anything back\".",
+   "note": "Count rule told right; payout told wrong (t9 'thirty', t10 'sixty', engine/board 160). The HUD quest line warns 'reported minimum exceeds your level 1'.",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_millpond_spiders"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "I press Erneut übernehmen to complete the takeover of the clerk's report.",
+   "intent": "Retry the incomplete world takeover of t10",
+   "mechanical": false,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the retry re-read the t10 report cleanly (extractor call at 22:10:01, quest.detail applied, banner gone); the typed meta sentence then also went out as a story turn (NOTHING TO BOOK), which the narrator played in-world — one extra turn, mainly the test player's wording",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "HUD step 'action-retry' ok; log \"turn 11: [HUD action-retry] I press Erneut übernehmen ...\"; chat-completions: extract (turn 11, 22:10:01) returned the quest.detail line, saved t10 extraction 'applied, deltas 1'; then \"NOTHING TO BOOK\"; prose \"Whatever *Erneut übernehmen* meant, there was no control of that name in the hall\"; clerk \"Slip's active ... Unless you're after the adder. You gave your name for the registry now, so ... say so and I'll stamp it\" (withdraws the t6 'come back tomorrow'); prose 'half a day's walk east' against the clerk's 'half-hour east'.",
+   "note": "The player's next observation confirms the contract is ACTIVE (0/4).",
+   "hud": {
+    "steps": [
+     "action-retry"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the retry worked, but the words typed with it became a story turn the narrator had to explain in-world"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "I leave the Guild hall and take the mill road east toward Verren Mill, following the water sound to the millpond.",
+   "intent": "Travel to Verren Mill and the millpond",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to reeds and spillway of Verren Mill pond\" → moved → loc.ashbridge.umland.reeds_and_spillway_of_verren_mill_pond (time +60), then → ...verren_mill (site, +15), d0 09:30 → 10:45; entity+ npc.maren (miller); prose arrival at the mill, the reeds 'furred white with web'.",
+   "note": "Booked 75 minutes against the clerk's 'half-hour east' (minor).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "input": "\"Maren — here's the slip. I'm after the web-horrors at the brown reeds past the spillway. Point me exact, and I'll start there.\"",
+   "intent": "Show Maren the slip and ask exactly where the web-horrors are",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; Maren \"The brown is two hundred paces down-shore ... There's a path through the reeds they've beaten flat\" → place+ the_brown_reeds_down_shore (reported), facts and a mystery thread (the second adventurer never came back); d0 10:45 → 10:50.",
+   "note": null,
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "I follow the bank east toward the brown reeds, watching for silk on the stalks, and stop when I spot the beaten path through the reed wall.",
+   "intent": "Go to the brown reeds and stop at the beaten path",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the brown reeds down-shore\" → moved, time +15, d0 10:50 → 11:05; prose stops at the path's mouth; object.created journeyman's pack (at the place); a gooseherd met on the way (new NPC).",
+   "note": null,
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "input": "I pick up the journeyman's pack from the mud and look it over before stepping onto the beaten path into the reeds.",
+   "intent": "Take the pack, look it over, step onto the beaten path",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — journeyman's pack along.\" / \"GOES — to the beaten path into the reeds, a place not known yet\" → object.moved to pc, place+ and moved, d0 11:05 → 11:20; five pack contents refused as new PC inventory (pc_inventory), the pack itself held.",
+   "note": "Run ended here (budget guard) in the web-horrors' hollow; no foe had entered the scene.",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the inventory tab was opened; the turn went from the words"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Planned end: the budget guard refused the tester's next call at the turn boundary after t15 (run.json end kind 'harness', HTTP 402 from the guard). The product finished every turn; integrity OK; the t10 incomplete takeover was repaired by the product's own retry at t11.",
+ "notes": [
+  "End and integrity: budget guard after t15 (planned share), integrity OK, 0 fold errors, 0 safe continuations. The run never reached a fight: it ended at the web-horrors' hollow (t15), so the HUD combat path and the K18 runner fix HUD-12 were not exercised (no 'open:' step at all).",
+  "Registration (main defect): t5 'Yes, register me — twenty gold for the Guild registration' to the fee named at t4 was refused ('no free payment was proposed', F2 still open in the K17 product), while the narrator told the fee paid and the plate given (t5, again t6 with a visible OVERREACH chip). Three futile accepts followed (t6 words, t7/t8 board key), correctly refused by state; registration came only at t9 ('I place twenty gold on the counter'), the contract at t10: four extra inputs.",
+  "Narrator: at t6 the clerk invented a hall rule ('Come back tomorrow' for the L1 adder contract), which steered the level-1 novice to the 4-kill L4–7 'dangerous' spiders contract (HUD/board warned 'reported minimum exceeds your level 1'); the clerk withdrew the rule at t11. Payout told wrong twice ('thirty' t9, 'Sixty' t10; engine and board 160). The count rule itself was told right.",
+  "Extractor: t10 WORLD TAKEOVER INCOMPLETE (line type 'quest_detail'); the player's 'Erneut übernehmen' at t11 re-read it cleanly, but the meta words typed with it became a story turn (unnecessary follow-up turn). No other extractor fault; five pack contents refused as new PC inventory at t15 (cosmetic).",
+  "HUD: board 'Annehmen' at t4, t7, t8, t10, 'Erneut übernehmen' at t11, inventory tab at t15; for a non-member the board key made no selection and the words carried the turn, with a correct, explained refusal; t8 cost one look. No HUD/free-text mismatch, no false HUD refusal, no harness key error. Money exact: 50 − 20 = 30; the narrated, unbooked fee payments (t5, t6) were not booked."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 6,
+  "turns_text": 7,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 13 rated inputs (t3–t15); creation t1–t2 by text (no looks). Mixed: t4, t7, t8 (board key, refused correctly: not a member; no selection made, words carried), t10 (board key, selection quest.accept, sent), t11 ('action-retry': re-extraction applied, typed words sent as a story turn), t15 (inventory tab only). Looks: one (t8, board key alone). No combat over the HUD (no fight reached); no 'open:' step, so no 'already open: not clicked' note; no pay card; trade tab never opened."
+ },
+ "pair": null,
+ "targeted": {
+  "trade_and_meals": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": null,
+     "what": "No purchase, meal, room or trade in t3–t15; the trade tab ('⚖Handel1') was on screen from the t4 decision on and never opened; no 'PRICE STANDS' / 'offer stands', no bundle price, no pay card ('free payment' occurs only in the t5 refusal line)."
+    }
+   ],
+   "verdict": "Not exercised in this run."
+  },
+  "combat_entry": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": null,
+     "what": "No attempt to start or enter a fight in t3–t15: he reached the web-horrors' hollow at t15 and the budget guard ended the run; no foe was in any scene."
+    },
+    {
+     "turn": null,
+     "what": "No HUD binding refusal text was shown; run.json holds no 'open:' step in any look or step (so no 'already open: not clicked' note): the HUD-12 runner fix was not exercised."
+    }
+   ],
+   "verdict": "Not reached; nothing to judge on fight entry or HUD-12."
+  },
+  "board_and_quests": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 3,
+     "what": "Board read: five Novice contracts with count lines; wolves and spiders marked 'reported minimum exceeds your level 1', the Warrens 'Risk: groups and stronger foes'."
+    },
+    {
+     "turn": 4,
+     "what": "Accept of the L1 adder refused: not a member (correct), canon fee named."
+    },
+    {
+     "turn": 5,
+     "what": "Agreed fee not read (F2 false refusal), accept NOT DONE; prose told registration done."
+    },
+    {
+     "turn": 6,
+     "what": "Accept refused correctly by state; narrator invented 'come back tomorrow' for the adder and pointed to the spiders."
+    },
+    {
+     "turn": 7,
+     "what": "Spiders accept refused correctly (board key + words)."
+    },
+    {
+     "turn": 8,
+     "what": "Spiders accept refused correctly (board key, one look)."
+    },
+    {
+     "turn": 9,
+     "what": "Registered (Novice, Power Rank F), 20 gold."
+    },
+    {
+     "turn": 10,
+     "what": "Spiders contract accepted. Count rule stated: '4 kills — counts: grown web-horror kind, level 4+, killed in his fights anywhere in Ashbridge countryside; ... only where they were seen, not a condition'; no trophies; payout 160. Clerk's count matches; clerk's payout wrong ('Sixty', t9 'thirty')."
+    },
+    {
+     "turn": 15,
+     "what": "Kills counted: none (0/4); no fight before the end."
+    }
+   ],
+   "verdict": "Board and count rule right, nothing miscounted; the way to a contract was poor: one false refusal of the agreed fee plus narrator contradiction cost four extra inputs, an invented gate moved a level-1 novice from the L1 adder to an L4–7 four-kill contract, and the payout was misnarrated. No kill to count."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "amount": 0,
+     "to": "guild",
+     "why": "registration fee told as paid in prose ('counted twenty gold out of his purse'), not booked",
+     "agreement": "his 'Yes, register me — twenty gold for the Guild registration' (fee named t4); the non-booking itself is the t5 false refusal",
+     "ok": false
+    },
+    {
+     "turn": 6,
+     "amount": 0,
+     "to": "guild",
+     "why": "fee told as paid again ('Twenty gold went from his purse'); overreach refused, no double charge",
+     "agreement": "-",
+     "ok": true
+    },
+    {
+     "turn": 9,
+     "amount": -20,
+     "to": "guild",
+     "why": "Guild registration fee",
+     "agreement": "canon fee named t4, 'I place twenty gold on the counter for the clerk'",
+     "ok": true
+    }
+   ],
+   "verdict": "Final gold 30 = 50 − 20, the one booked change matches the agreement; nothing charged twice, no other currency. Story and state differed about the fee from t5 to t8 (told paid, not booked) because of the t5 false refusal."
+  }
+ }
+}

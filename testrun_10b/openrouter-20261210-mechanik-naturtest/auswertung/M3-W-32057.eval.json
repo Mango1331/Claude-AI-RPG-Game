@@ -1,0 +1,2265 @@
+{
+ "run": {
+  "id": "M3-W-32057",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32057,
+  "city": "Ashbridge",
+  "product_state": "K9",
+  "commit": "0c0dc4ad",
+  "git": "0c0dc4ad318c",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-W-32057/20261210-191856Z-nt_p2_warrior_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "last_turn": 82,
+  "last_played_turn": 82
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\"; \"loc.ashbridge.umland.the_pine_belt_flanking_the_old_quarry_track_east_of_ashbridge\"; \"\"by\": \"guild\"\"; d0 09:00 → 09:15 (+15 travel); the grey-haired clerk is created as npc.guild_clerk_grey; the board sites (verge, bean fields, pine belt, Charcoal-Burner's Hut) are filed under loc.ashbridge.umland at arrival (MECH-04 ok)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Register at the Guild and pay the 20-gold fee to the clerk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; GELD-02: the clerk as recipient counts as the Guild",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"\"to\": \"npc.guild_clerk_grey\", \"amount_gold\": 20\"; \"PAYS — the Guild registration fee, 20 gold\"; \"\"seller\": \"guild\"\"; \"Guild registration fee\"; gold 50 → 30, booked once; GELD-02 works: the fee planned as a payment to the clerk was booked against the Guild's canon offer (offer.registration), not as a private payment or a second fee; Guild plate and rank Novice / Power Rank F",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the Novice board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; \"reported minimum exceeds your level 1\"; \"Risk: groups and stronger foes\"; five listings (dog 35, boar 120, wolves 80, warrens 70, ledger 80); the boar line names the level gap and the warrens line the group risk; the clerk offers the fine print",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Ask the clerk for the fine print on the dog and wolf contracts",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; conversation only; the clerk explains both contracts, nothing booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the feral dog contract (board button and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \"Feral Dog at the Roadside Verge\" at the Guild desk\"; \"Annehmen: Feral Dog at the Roadside Verge\"; \"Contract memory: 1 kill\"; HUD-09 board button carried the selection; slip handed over",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.feral_dog_at_the_roadside_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk out to the roadside verge and search the hedge line for the dog",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the roadside verge outside Ashbridge: he arrives at the roadside verge outside Ashbridge (booked)\"; \"(d100 84) → FAILURE\"; d0 09:15 → 11:15 (+60 travel, +60 search); the failed search was told plainly",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Stake out the kill site and wait for the cur",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS staked out at the kill site\"; \"combat.pending\"; \"Feral Cur A attacks openly\"; the wait (60 min) brought the cur in; it opened the fight (enc.t9r) and bit, HP 85 → 83; a fair consequence of the chosen ambush wait",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Basic Attack on the cur (skill only, no target pick)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"Basic Attack → Feral Cur A · 5 STA\"; \"\"target\": \"mon.cferal_cur\"\"; HUD-10 works: select-skill + action-send with the only foe filled in as the target by the composer; 20 damage (cur 23 → 3), bitten again HP 83 → 81",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10: the skill alone against the single foe was sendable; the selection named the cur as target without a target click"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight opened by the cur at t9; first blow on the first input"
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Finish the cur with a Basic Attack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Basic Attack → Feral Cur A · 5 STA\"; \"\"status\": \"dead\"\"; \"quest.ready\"; HUD-10 again (skill + send, no target click); 22 damage, cur dead; loot F-Rank Feral Cur Pelt ×1 and Fang ×3; READY set on the slip",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10: single foe auto-targeted"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Walk back to Ashbridge and turn in the dog contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.guild_clerk_grey, t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TURNS IN, when he reaches the Guild hall — \"Feral Dog at the Roadside Verge\"\"; \"on actual arrival the Guild pays 35 gold\"; \"thirty-five gold\"; \"\"level\": 2\"; conditional turn-in on arrival worked: d0 12:15 → 13:30, gold 30 → 65, quest XP 115, level 2; the clerk recognised him ('The verge dog?') as the same entity",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Assign the level-2 stat points",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"STR +3 -> 9\"; \"VIT +2 -> 8\"; system command, booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Ask the clerk what suits a level-2 fighter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; \"reported minimum exceeds your level 2\"; \"The boar pays best\"; the board read was triggered by the question; the clerk warned about the boar",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask for the wolf contract's fine print before accepting",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; conversation; acceptance only announced ('I'll take it once it reads fair'), correctly not booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Accept the wolf contract (board button and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \"Four Wolves off the Quarry Track\" at the Guild desk\"; \"Annehmen: Four Wolves off the Quarry Track\"; \"Contract memory: 4 kills\"; 80 gold for four grown wolves; 'twenty a head' matches the posting",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.four_wolves_off_the_quarry_track"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Walk out through the east gate to the pine belt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the pine belt flanking the old quarry track east of Ashbridge\"; d0 13:30 → 14:30 (+60), countryside site from the board",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Slip into the tree line toward the nearest drag heap (with an arrow nocked)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: invented gear (bow) accepted from the player's words; nothing booked from it",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the nearest drag heap, just inside the tree line\"; \"arrow nocked and the bow held low\"; scene move booked; the test player wrote a bow the Warrior does not carry and the narrator played along (bow and arrow narrated, no such item in the state)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Follow the trail to the windthrown pine",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the windthrown pine along the fold\"; \"the bow rising by slow degrees\"; \"cr.lean_gray_wolf\"; \"cr.roughcoated_scarred_wolf\"; two wolves created at SHORT; the bow again in the prose",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Step in and attack Wolf A",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"HUD-Auswahl nicht sendbar: Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\"; \"\"kind\": \"phase\"\"; \"\"status\": \"dead\"\"; look 0 (open + aim + skill) held correctly for range with the fix named; look 1 sent the phase Näher gehen → Basic Attack; 23 damage, Wolf A dead in one blow; loot pelt ×1, fang ×3",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 held correctly (range), the hold named the fix"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Step toward the scarred wolf and attack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"HUD-Auswahl nicht sendbar: Wolf B is at SHORT\"; \"mon.crroughcoated_scarred_wolf\"; \"enc.t20\"; same pattern: one held look, then step + attack; new fight enc.t20, Wolf B down to 4 HP, Alaric bitten HP 80 → 74",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "action:move:closer",
+     "aim:mon.crroughcoated_scarred_wolf",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 held correctly (range)"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Finish Wolf B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"Basic Attack → Wolf B · 5 STA\"; \"\"defeated\": [\"mon.crroughcoated_scarred_wolf\"]\"; \"\"level\": 3\"; HUD-10 works: select-skill without a target click, sent through the real click with the words; Wolf B dead, level 3; the also-selected 'action:sidestep' was replaced by the skill selection without notice",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:sidestep",
+     "select-skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10: single foe auto-targeted; the earlier 'action:sidestep' selection was silently replaced by the skill"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Assign the level-3 stat points",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"VIT +3 -> 11\"; \"WIL +2 -> 7\"; system command, booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Bandage the forearm and follow the trail deeper for the last two wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"DOES — \"I bandage my bitten forearm\"\"; \"(d100 99) → FAILURE\"; +60 search, nothing found, told plainly",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Give up the trail and walk back to Ashbridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Ashbridge\"; \"bow unstrung across his shoulder\"; +60 travel; the phantom bow a third time",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Go to the Guild hall to report the kills",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.guild_clerk_grey, t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\"; +15; the same clerk entity re-entered",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Mark two of four wolf kills on the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — \"Four Wolves off the Quarry Track\": the desk refuses it, the engine counts 2 of 4 wolves.\"; \"Two's not four\"; partial turn-in correctly refused with the count; the clerk names Marwen the apothecary (created as a reported person and place)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Accept the 2/4 status and ask about Marwen's prices",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"scrap of his former shirt\"; conversation; the extractor handed him a 'scrap of his former shirt' from the clerk (harmless object noise)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Go to Marwen's apothecary and ask for the bite to be treated",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Marwen's apothecary shop\"; \"That's five gold for the lot\"; \"currency_missing\"; +15; offer.t58.3 wash + two stitches for 5 gold created; the draught ('three more') was not recorded as a price (currency_missing), as the price contract requires",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Accept the 5-gold cleaning and stitches",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_failed: no usable plan for a plain offer acceptance; recovered at t31",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT EXECUTED — planner failed\"; planner answer not valid JSON (repair also failed); safe continuation; nothing booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Repeat the acceptance of the 5-gold treatment",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — washing out the wound and two stitches for 5 gold; he pays Marwen.\"; \"the offer stands only until she closes the shop\"; gold 65 → 60, healing service granted; Marwen's new draught line 'Offer stands till I close' was filed as a conditional price (deadline read as condition)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Buy the draught at three gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding (a deadline read as a condition; reply price dropped as quote_not_found)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — boiled ditchwater (healing draught), warm in the bottle: the price is conditional (the offer stands only until she closes the shop)\"; \"Three gold for the bottle, then. Pay and it's yours.\"; \"quote_not_found\"; the standing 3-gold offer was binding until closing time; the deadline was treated as a condition (HAN-05 only treats firm positions as ordered), and Marwen's plain reply price was rejected as not named",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Count out three gold and drink the draught",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "price_not_binding (no firm offer, so the counted-out payment was not recognised)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"I count out three gold for the bottle\"; \"NOT PAID — the warm bottle of healing draught: his words name the money but the engine finds no hand-over of it to the seller now\"; \"I count it out onto the counter\"; \"NOT DONE — \"drink the draught\"\"; the refusal names 'I count it out onto the counter' as a valid hand-over, and the player wrote just that; the root is still the conditional offer from t31; the reply then restated the price and a firm offer.t66.5 at 3 gold was filed",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Accept Marwen's 3-gold draught offer (trade tab and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; narrator_contradiction: drinking told, not booked",
+   "npc_return": null,
+   "watch": [
+    "new_issue:consumable_drunk_but_kept"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — warm bottle of boiled ditchwater (healing draught) for 3 gold; he pays Marwen.\"; \"he drank it down before it could talk him out of it\"; \"clay stopper keepsake\"; gold 60 → 57, bottle to him; the narrator then had him drink it although no use was chosen or booked: the bottle stays in the inventory and HP stays 74; the extractor added a 'clay stopper keepsake'",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "trade tab opened together with the words; the acceptance went through the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 35,
+   "intent": "Walk two lanes up to the fountain square to see the horn vendor",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "place: the walk to the fountain square was booked as a scene move inside Marwen's apothecary shop (he stays there through t41)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place: town site read as part of the shop; narration and state diverge (no place line, so not the LOC-01 snap)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — to the fountain square, the vendor and his horn, within Marwen's apothecary shop: he stays at Marwen's apothecary shop\"; \"\"reason\": \"within the place\"\"; a walk to another site of the town was planned as a scene move; the prose put him at the fountain, the state kept him in the shop; the next input re-asks the same goal ('Status bar still shows Marwen's shop as location, so I'll travel explicitly to the square')",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Push through the crowd to the vendor at the fountain",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place (follow-on of t35)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the vendor and his horn in the middle of the fountain square, within Marwen's apothecary shop\"; same frame error; the vendor is created and filed at the shop; next input again: 'I'm at the fountain square now'",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Reach the cart and ask the vendor's lowest price for the horn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place (follow-on of t35); HAN-05 reported trade ok",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the vendor's cart, within Marwen's apothecary shop\"; \"bought a wolf-fever draught not an hour ago\"; third scene move filed inside the shop; the player's own report of the earlier draught purchase booked nothing (HAN-05: a reported trade in his speech is not a new purchase)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Bid ten silver over the other bidder, if he may inspect the horn first",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "other_currency and a conditional bid; nothing to book",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"Ten silver over whatever he's bid\"; \"NOTHING TO BOOK\"; a conditional bid in a currency the world does not have; nothing booked, the vendor answered in gold",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Bid four gold and ten silver for the horn",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "other_currency; no binding offer from the vendor",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"four gold and ten silver for the horn\"; \"only if Alaric outbids the apron man's six gold\"; nothing booked; the vendor's five-gold line was filed as conditional on outbidding the apron man (HAN-05 conditional position)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Offer seven gold as the last word",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "HAN-05 conditional position; correct, the seller had not named a binding price",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOT AGREED — great horn from the north woods: the price is conditional (only if Alaric outbids the apron man's six gold); the other side has made no binding offer yet.\"; his own bid needed the seller's answer; the vendor accepted seven in the prose, filed as firm offer.t80.7",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Close the horn purchase at seven gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — great horn from the north woods for 7 gold; he pays the vendor.\"; \"seven gold leaving his purse coin by coin\"; gold 57 → 50, horn to him; booked once at the named total",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 42,
+   "intent": "Head out to the pine belt for the last two wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the pine belt flanking the old quarry track east of Ashbridge\"; d0 17:25 → 18:25 (+60); leaves the shop frame",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Follow the wolf tracks to the old quarry",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_walk_folded_into_search; false overreach on a requested walk",
+   "npc_return": null,
+   "watch": [
+    "new_issue:requested_walk_flagged_overreach",
+    "new_place_area:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"\"to\": {\"new\": \"the old quarry\"}, \"relation\": \"search\"\"; \"SEARCHES the old quarry for a while\"; \"the reply took Alaric to old quarry workings without a step of his\"; \"the reply took Alaric to Charcoal-Burner's Hut without a step of his\"; the walk to the quarry was folded into a search at the pine belt; the prose walked him into the quarry and the engine posted two overreach corrections for a walk he had asked for; the men's hut at the pit was tied to the Guild's 'Charcoal-Burner's Hut'",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Return to Ashbridge and take a room at the tavern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; silent place snap into the Broken Spear (LOC-01 not in K9)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:silent_place_snap"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge\"; \"\"by\": \"reply\"\"; \"\"at\": \"loc.ashbridge.the_broken_spear\"\"; the plan booked only Ashbridge (+60); the Broken Spear was created by the reply and he was moved into it by a place line (+15) without his own GOES step: the silent snap LOC-01 (K10) would report; here it matched his words ('find a room at the tavern'); barkeep offer room 2 + stew 1",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Take room and stew for three gold, eat, sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:offer_closed_partially",
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — room for the night, hearth stew for supper for 3 gold; he pays the barkeep.\"; \"CANNOT USE — he does not hold hearth stew.\"; \"SLEEPS until morning — resolved by the engine: 695 minutes pass\"; \"\"status\": \"accepted\", \"lines\": [\"l1\"]\"; gold 50 → 47 = 2 + 1 as offered, lodging and meal services granted; HP 74 → 120; the 'CANNOT USE' line for the served stew is a cosmetic false note; offer.closed lists only l1 although both lines were paid (no re-offer followed)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 46,
+   "intent": "Open the door to the seeker and hear her out",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "travel: unchosen exit from the Broken Spear into Ashbridge (+15) on \"I open the door and listen\"",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_unchosen_exit; narrated_travel_unbooked (quarry walk in prose, state Ashbridge)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_travel_unbooked"
+   ],
+   "quality": 2,
+   "evidence": "\"\"relation\": \"exit\", \"quote\": \"I open the door and listen\"\"; \"GOES — out into Ashbridge\"; \"the sag of the hut's roof just visible at the pit edge\"; opening the door was planned as an exit: +15 into Ashbridge, out of the inn; his 'I'm bound that way myself' was only announced; the narrator then walked him to the quarry without a booking or overreach note; Tamsin Markle (seeker) offers word money for her brother Renn",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Go to the hut at the pit edge and call for Renn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; place_conflation: the men's hut at the quarry pit booked as the Charcoal-Burner's Hut",
+   "npc_return": null,
+   "watch": [
+    "new_issue:place_conflation"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the hut at the pit edge, a place not known yet\"; \"\"at\": \"loc.ashbridge.umland.charcoal_burners_hut\"\"; \"grey wool shirt\"; +60 from Ashbridge; the quarry men's hut was resolved to the Guild contract site Charcoal-Burner's Hut (another contract's place); the arrival matches what he saw",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Take the grey wool shirt and look down from the pit rim",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:creature_descriptor_copied"
+   ],
+   "quality": 3,
+   "evidence": "\"TAKES — grey wool shirt along.\"; \"MOVES — to the pit rim, within Charcoal-Burner's Hut\"; \"\"wolves_quarry_pack_last_two 1\"\"; \"\"wolves_quarry_pack_last_two 2\"\"; shirt booked; Wolf C and Wolf D were created with the same descriptor 'the lean injured female with a swollen f…' although the prose has a female and a young male (later identity swap at t59)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "Order the wolves off Renn's body",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"\"status\": \"dead\"\"; talk only; the wolves withdraw; Renn Markle created and set dead",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 50,
+   "intent": "Take Renn's pay-cord and maul and carry him back to Ashbridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped: taken maul not created",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"TAKES — Renn's pay-cord, if it is there\"; \"TAKES — Renn's maul, if it is there\"; \"The maul he slung through his belt\"; \"GOES — to Ashbridge\"; pay-cord booked (later marked 'holds eight gold'), +60 to Ashbridge; the maul he visibly takes was never created as an object (extractor gap; at t51 its give was dropped as not held)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "Carry Renn to the Broken Spear and give his sister the pay-cord and maul",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "give_target_new_person: known recipient planned as {new}; narrator_contradiction",
+   "npc_return": {
+    "who": "Tamsin Markle (npc.road_call_woman, t45) and the barkeep Dora (npc.broken_spear_barkeep, t44)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:give_to_known_person_as_new"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to the Broken Spear: he arrives at the Broken Spear (booked)\"; \"GIVES, when he reaches Renn's sister — Renn's pay-cord\"; \"he hands it over only to the one he went to, there\"; \"the condition did not happen in this reply\"; \"he put it into her hands\"; the sister was planned as a new person instead of Tamsin (npc.road_call_woman, here in the scene), so the give waited for an arrival that never came and expired; the extractor's move to Tamsin was rejected; the prose hands the cord over, the state keeps it with Alaric (8 gold in it); Tamsin and Dora re-entered as the same entities",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 52,
+   "intent": "Accept Tamsin's two gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"RECEIPT CARD — NOT BOOKED YET: 2 gold from Tamsin Markle\"; \"to take exactly this, send on its own: #pay dec.pay.t49.r1\"; MECH-05: narrated coins without a clear hand-over gave a receipt card with the exact amount instead of a silent booking; the card text appears twice on the screen",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Suggest the maul stay at the inn and book Tamsin's coins (pay card and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in amount; card expired with words, reason text wrong",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "new_issue:pay_card_expired_with_words"
+   ],
+   "quality": 3,
+   "evidence": "\"\"id\": \"dec.pay.t49.r1\", \"status\": \"expired\"\"; \"Tamsin's thanks for the maul Renn left with the room\"; \"the two gold were already cool in Alaric's palm\"; the 'Annehmen…' card key went out together with words, the card expired, and the extractor booked the same 2 gold as a gift with a wrong reason (gold 47 → 49, booked once); its move of the horn to Dora was rejected",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t49.r1"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "the card said 'send on its own'; pressed together with words it expired; the coin came in by the extractor's gift line instead"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 54,
+   "intent": "Go back up the quarry track to the old pit to hunt the waiting thing and finish the wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "travel: booked to the pine belt instead of the old quarry workings he named",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_wrong_destination (known place not used); false overreach",
+   "npc_return": null,
+   "watch": [
+    "new_issue:requested_walk_flagged_overreach"
+   ],
+   "quality": 3,
+   "evidence": "\"head back up the quarry track toward the old pit\"; \"GOES — to the pine belt flanking the old quarry track east of Ashbridge\"; \"the reply took Alaric to old quarry workings without a step of his\"; the known old quarry workings (since t43) was not chosen; the plan booked the pine belt, and the prose that brought him to the pit was flagged as overreach; Wolf C/D re-entered at SHORT, full cover",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Step toward the hutch and the two wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — one step closer to Wolf C (SHORT → ENGAGED), Wolf D (SHORT → ENGAGED)\"; \"has not committed an attack\"; \"is no control on the screen (use only the keys listed); nothing was sent\"; approach booked; the narrator's springing she-wolf was corrected; HUD: look 0 pressed open:combat-start on the open section (folded it), so the move key was gone; the words carried the step",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.wolves_quarry_pack_last_two_1"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "open:combat-start pressed on the open section folded it; 'action:move:closer' then 'no such control on the screen'"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach booked"
+   },
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Swing at the wounded female",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"Wolf C is behind full cover (no line of sight)\"; \"is no control on the screen (use only the keys listed); nothing was sent\"; attack correctly not started (full cover); the HUD fold repeated; the extractor then moved both wolves back to SHORT on the narrated retreat",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "same fold: the skill key disappeared after open:combat-start; the words went alone"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Swing at the young male in the open",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\"; correct range refusal with the fix; three HUD looks lost to the folded section ('action:skill…', 'action:move…' not on screen)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.wolves_quarry_pack_last_two_2"
+    ],
+    "looks": 3,
+    "outcome": "harness",
+    "issue": "three looks lost to the folded combat section; the words went alone"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 58,
+   "intent": "Step closer to the young male",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"Näher gehen → Wolf D\"; \"MOVES — one step closer to Wolf D (SHORT → ENGAGED)\"; without the fold the step went out in one look",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.wolves_quarry_pack_last_two_2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach booked"
+   },
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Attack the young male now in reach",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; creature identity swap in prose (copied descriptor)",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"Basic Attack → Wolf D · 4 STA · vor ihm am Zug möglich: Wolf C, Wolf D\"; \"enc.t56\"; \"The female came out of the shade like a thrown stone\"; fight enc.t56 started (no ambush, wolves first), Wolf D killed with 24 damage, HP 120 → 117; the prose told the female dying because both wolves carried the female descriptor from t48",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "aim:mon.wolves_quarry_pack_last_two_2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow on the 5th input of this approach (t55–t59)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Heavy Slash on the last wolf (skill only, no target pick)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Heavy Slash → Wolf C · 7 STA\"; \"\"defeated\": [\"mon.wolves_quarry_pack_last_two_2\", \"mon.wolves_quarry_pack_last_two_1\"]\"; \"All four wolves defeated\"; HUD-10 works after a death in a two-wolf fight: the remaining foe was taken as target; 36 damage, Wolf C dead; READY; growth offer 'Bulwark Cut' opened",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10: last remaining foe auto-targeted"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Return to the Guild hall and turn in the wolf contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.guild_clerk_grey, t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TURNS IN — \"Four Wolves off the Quarry Track\": the world has established the contract outcome; the Guild accepts the turn-in and pays 80 gold. Wallet 129 gold.\"; \"Eighty gold on the posting\"; \"\"level\": 4\"; +60, gold 49 → 129, level 4; the clerk remembered the morning; board refreshed with five new listings",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 62,
+   "intent": "Ask the clerk where to sell pelts and fangs",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"Not at this desk\"; conversation; the extractor's Guild fact was rejected (guild_canon)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "Go to the market side and sell two pelts and two fangs to parts-buyers",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge: he arrives at Ashbridge (booked)\"; \"CANNOT SELL — the material brokers' parts-buyers is not here.\"; \"Try the hunter's exchange\"; +15 into the town; no buyer there, correctly refused; the hunter's exchange was filed as a reported town site",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 64,
+   "intent": "Go to the hunter's exchange and offer the loot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:part_prices_vs_total"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the hunter's exchange\"; \"Pelts at five gold the pair\"; \"Fangs at two gold the two\"; \"Fourteen gold the lot\"; +15; broker bid offer.t128.9 for 14 gold total; the told part prices (5 + 2 = 7) do not add up to the total 14, the engine keeps only the named total",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 65,
+   "intent": "Accept the broker's 14-gold price",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "counterparty_pronoun: \"her\" not matched to the only (female) seller present",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — counterparty her is not broker, broad woman behind the exchange counter.\"; \"\"party_words\": \"her\"\"; the only person present is the female broker; the pronoun was not matched to her",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "trade tab opened together with the words; the acceptance went through the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 66,
+   "intent": "Repeat the acceptance naming the broker",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_incomplete: recount coin.gift dropped by schema; nothing missing",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SELLS — F-Rank Wolf Pelt ×2, F-Rank Wolf Fang ×2 to the broker for 14 gold\"; \"TAKEOVER INCOMPLETE — 1 line of the report could not be read\"; \"\"phase\": \"recount\"\"; gold 129 → 143, two pelts and two fangs moved (2 pelts and 4 fangs and the cur loot remain); the recount line was dropped by schema, not booked twice, but the takeover panel stayed on screen through t68",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 67,
+   "intent": "Pocket the coin and go to the old quarry workings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — the fourteen gold on the counter, if it is there; coin counts in his purse (coin the engine already paid him is not counted again)\"; \"GOES — to old quarry workings\"; no double credit (gold stays 143); +60 to the known quarry site",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 68,
+   "intent": "Creep down into the quarry cut toward the shadow under the hutch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the shadow beneath the fallen hutch, within old quarry workings\"; \"(AGI 5) vs Detection\"; \"half-grown starving wolf pup\"; stealth check failed (61 vs 50), told as detection; a wolf pup created at SHORT",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 69,
+   "intent": "Calm the cornered pup",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"Easy now, pup\"; talk; the pup stays, band MEDIUM",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 70,
+   "intent": "Toss a strip of dried meat to the pup and wait",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_invents_pc_goods: dried meat not held, action passed without check",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"DOES — \"I keep my voice low and slowly dig a strip of dried meat from my pack\"; \"It books nothing\"; \"WAITS to see if the pup dares take the meat\"; he holds no food; the engine let the item-less own action pass, and the prose fed the pup from his pack (+20 wait)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 71,
+   "intent": "Hold out a second strip of meat",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: give of a not-held item dropped silently, told as done",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"\"rule\": \"not_held\"\"; \"NOTHING TO BOOK\"; \"laid the second strip across his open palm\"; the give was dropped as not held (correct by state), but the player got only 'NOTHING TO BOOK' and the prose fed the pup anyway",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 72,
+   "intent": "Hold out a third strip of meat",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (as t71)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_pc_goods"
+   ],
+   "quality": 3,
+   "evidence": "\"\"rule\": \"not_held\"\"; \"The third strip lay in his open palm\"; same as t71",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 73,
+   "intent": "Offer an empty hand to the pup",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; talk; the extractor's trust note on a creature was rejected (regard_holder)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 74,
+   "intent": "Assign stat points including STA",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \"STA\". Nothing was assigned.\"; \"stats: STR, VIT, AGI, INT, PER, WIL\"; correct refusal with the valid stat list",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 75,
+   "intent": "Invite the pup to come along as a companion",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_unclear: creature as companion is not supported; the PARTY line does not name the reason",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_refusal_unclear"
+   ],
+   "quality": 2,
+   "evidence": "\"\"type\": \"party\", \"act\": \"invite\", \"who\": \"mon.c_quarry_pup\"\"; \"Select one identified companion or current offer.\"; the pup is present and identified (Wolf Pup A), but only persons can join a party; the System line does not say that, and the scratch and the speech got no narration",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 76,
+   "intent": "Assign the stat points correctly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"VIT +2 -> 13\"; \"STR +2 -> 11\"; \"WIL +1 -> 8\"; system command, booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 77,
+   "intent": "Hold out the hand once more (party tab opened)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS holding my hand out to the pup one more time\"; +10 wait; the party tab went out with the words, so its content was never on screen",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab opened together with the words; its content was not seen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 78,
+   "intent": "Confirm the pup as companion (party tab and words)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_unclear (as t75)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_refusal_unclear"
+   ],
+   "quality": 2,
+   "evidence": "\"Select one identified companion or current offer.\"; same PARTY line as t75; the tab again went out with the words",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab opened together with the words; its content was not seen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 79,
+   "intent": "Select Wolf Pup A as companion",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_unclear (as t75)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_refusal_unclear"
+   ],
+   "quality": 2,
+   "evidence": "\"aim:mon.c_quarry_pup\"; \"Select one identified companion or current offer.\"; the combat-draft aim key was used as a party control; no selection was bound, the words were refused as at t75",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.c_quarry_pup"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "the attack-target key 'aim:' was used for a party choice; it bound nothing"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 80,
+   "intent": "Open the party tab to see the offer list",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: invented UI offer",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invents_party_offer",
+    "hud_text_mismatch"
+   ],
+   "quality": 1,
+   "evidence": "\"One entry sat in it. **Wolf Pup — creature** · an offer to bind a companion to his party\"; \"Not accepted yet.\"; the narrator invented a System party offer that does not exist; the only open item behind '1 offenes Angebot' is the 'Bulwark Cut' skill decision from t60; this sent the tester into t81/t82",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab opened together with the words; the narrator answered the HUD in the world with an invented offer"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 81,
+   "intent": "Accept the (invented) Wolf Pup offer",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_unclear (as t75), following the t80 narrator invention",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_refusal_unclear"
+   ],
+   "quality": 2,
+   "evidence": "\"\"who\": {\"new\": \"the wolf pup\"}\"; \"Select one identified companion or current offer.\"; refused again; nothing to accept existed",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 82,
+   "intent": "Accept the Wolf Pup offer through the party panel",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_unclear (as t75)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_refusal_unclear"
+   ],
+   "quality": 2,
+   "evidence": "\"I open the party panel and accept the open Wolf Pup offer.\"; \"Select one identified companion or current offer.\"; fifth PARTY refusal in a row; the run reached its turn limit here",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab opened together with the words; its content was not seen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    32,
+    33
+   ],
+   "length": 2,
+   "cause": "price_not_binding: Marwen's 3-gold draught ('Offer stands till I close') was filed as a conditional price, so the purchase got NOT AGREED (t32) and the counted-out payment NOT PAID (t33, although 'I count it out onto the counter' is the engine's own example); her plain reply price was dropped as quote_not_found; booked at t34 after the narrator restated it as a firm offer"
+  },
+  {
+   "turns": [
+    35,
+    36,
+    37
+   ],
+   "length": 3,
+   "cause": "planner_scene_for_place: three walks to the fountain square / the vendor's cart were booked as scene moves 'within Marwen's apothecary shop'; the prose put him at the fountain, the state and status bar kept him in the shop; never resolved, the player stayed there until he left town at t42 (the horn deal t38–t41 was filed at the shop)"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "HUD-10 works. A skill chosen alone against the only foe went out in one input without a target click four times: t10 and t11 (cur, 'Basic Attack → Feral Cur A · 5 STA'), t22 (Wolf B, sent through the real click with the words) and t60 (last wolf after a death in a two-wolf fight, 'Heavy Slash → Wolf C · 7 STA'). 'Aktionsziel wählen' never appeared; the several-foe guard was not exercised, because with two wolves present the player always aimed explicitly (t20, t21, t58, t59). The only product holds were the two range holds at t20/t21, each naming the fix ('„Näher gehen“ zusätzlich wählen'). The 7 looks without a played turn were 2 correct holds and 5 tester looks (t55–t57: 'open:combat-start' pressed on the open section folded it).",
+  "GELD-02 and HAN-05 behaved as built, with one residual gap. The registration fee planned as a payment to the clerk was booked once against the Guild's canon offer (t4, 20 gold). The player's own report of an earlier draught purchase booked nothing (t37), and conditional or silver bids booked nothing (t38–t40). But a closing-time deadline ('Offer stands till I close') was filed as a condition, which blocked a plain 3-gold purchase for two inputs (t32 NOT AGREED, t33 NOT PAID; chain). The pronoun 'her' was not matched to the only, female broker (t65). Both recovered by a repeated acceptance (t34, t66).",
+  "Money stayed exact. All 9 coin movements were booked once at the told amount (fee 20, rewards 35 and 80, service 5, draught 3, horn 7, room + stew 2 + 1, Tamsin's 2, sale 14), and the gold path 50 → 143 has no gap. No double bookings: the sale recount was dropped (t66), the 'TAKES the fourteen gold' at t67 credited nothing, and the paid stew was not charged again. The receipt card worked for Tamsin's coins (t52), but it expired when its key went out with words (t53); the extractor then booked the same 2 gold as a gift with a wrong reason. Value left in the wrong hands: Renn's pay-cord with 8 gold stays in Alaric's inventory although the story hands it to Tamsin (t51, the recipient was planned as a new person).",
+  "Places were the weakest mechanic. The fountain square was never reached: three walks were filed 'within Marwen's apothecary shop' (t35–t37), and the horn deal was filed there. One silent snap of the LOC-01 kind (not in K9): the reply created the Broken Spear and moved him into it (+15) after a plan only to Ashbridge (t44); it matched his words. Other slips: opening the inn door was booked as an exit into the town, and the prose walked him to the quarry without a booking (t46). Two walks he asked for were flagged as overreach (t43, t54); t54 was booked to the pine belt instead of the known quarry. The quarry men's hut was booked as the Guild's Charcoal-Burner's Hut (t47).",
+  "The campaign held together for about 65 inputs: two contracts done, a sale, and a coherent side story (Tamsin's brother found dead in the quarry, body and pay brought home, t45–t53). NPCs returned as themselves (clerk t12/t26/t61, Tamsin and Dora t51). The narration ran ahead with invented gear: a bow the Warrior never had (t18, t19, t25), a drink told but not booked (t34), dried meat from an empty pack (t70–t72). The last 13 inputs stalled on taming a wolf pup that the party system cannot take (creatures are not companions). Five PARTY refusals gave the same unexplained line 'Select one identified companion or current offer.' (t75, t78, t79, t81, t82), and at t80 the narrator invented a party offer for the pup. The run then ended at the turn limit."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 21,
+  "turns_text": 59,
+  "combat_turns_hud": 11,
+  "refused_false": 0,
+  "harness": 5,
+  "note": "Counted over the 80 inputs t3–t82 (creation t1–t2 by text), via from run.json. Mixed: board buttons t7, t16; combat t10, t11, t20, t21, t22, t55–t60; trade tab t34, t65; pay card t53; party tab t77, t78, t80, t82; aim on the pup t79. combat_turns_hud = t10, t11, t20, t21, t22, t55, t56, t57, t58, t59, t60. HUD-10 checked four times with one foe and a skill only (t10, t11, t22, t60): each was played without a target pick, and the selection label named the foe. 'Aktionsziel wählen' never appeared, and the several-foe case was not exercised. Looks without a played turn: 7. Two were correct range holds (t20, t21: 'HUD-Auswahl nicht sendbar: Wolf A is at SHORT; Basic Attack reaches ENGAGED at most ... „Näher gehen“ zusätzlich wählen'), each followed by the step + attack phase in the next look. Five were harness looks at t55 (1), t56 (1) and t57 (3): 'open:combat-start' was pressed on the already open section, folded it, and the action keys were then 'no such control on the screen'. Without it the same keys worked (t58, t59). Other harness: t53 sent 'pay:dec.pay.t49.r1' (\"Annehmen…\") together with words although the card said 'send on its own', so the card expired; t79 used the attack key 'aim:mon.c_quarry_pup' as a party choice. The tabs (trade t34/t65, party t77/t78/t80/t82) always went out with words, so their content was never seen, and the acceptances went through the words. At t22, an 'action:sidestep' selection was silently replaced by the skill. The status bar's '1 offenes Angebot' was the open 'Bulwark Cut' skill decision (t60). The tester read it as a pup offer, and the narrator confirmed this invention at t80 (hud_text_mismatch). Not seen anywhere: 'Auswahlbindung fehlt', 'bleibt im Gesamtplan nicht erhalten', 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'. The chat Guild board kept 'Annehmen' keys for completed and expired listings to the end (never pressed)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "The guide's limit was reached (limits.maxTurns 82, openRun.minTurns 82). The log says 'all required milestones reached' and 'result: done; milestones 2/2', in 33 min. run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. There was one safe continuation after the planner failure at t30 ('turn 30: safe continuation after planner_failed; original failure retained'); there were no transport resumes, no early done and no page or server errors. product_abort false."
+  },
+  "inputs_played": 80,
+  "inputs_evaluated": 80,
+  "quests": {
+   "accepted": 2,
+   "completed": 2,
+   "failed_or_open": 0,
+   "detail": "Accepted: Feral Dog at the Roadside Verge (t7) and Four Wolves off the Quarry Track (t16), each with the board button plus words. Completed: the dog contract (READY t11, turned in on arrival at t12 for 35 gold, level 2) and the wolf contract (READY t60, turned in at t61 for 80 gold, level 4). The partial turn-in at t27 (2 of 4) was refused correctly with the count. Outside the board: Tamsin's request for word of her brother Renn (t46) was carried out in the story (t47–t51) and paid 2 gold (t53). The t61 board refresh posted five new listings; none was taken."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 2,
+   "detail": "Dog 1/1 (t11), paid at t12. Wolves 4/4 (t20, t22, t59, t60; READY at t60), paid at t61. All kills were counted for the countryside population against the READY slip, with no trophies handed over."
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t9r Feral Cur A: opened by the cur after the stake-out (t9); 20 + 22 damage at t10–t11. enc.t19 Wolf A: one Basic Attack, 23 damage (t20). enc.t20 Wolf B: two blows (t21–t22), HP 80 → 74, level 3. enc.t56 Wolves C and D: Basic Attack 24 on D (t59), Heavy Slash 36 on C (t60), HP 120 → 117. No escape and no ambush (awareness unknown or aware). The wolf pup at the quarry (t68–t82) was befriended in the story; there was no fight."
+  },
+  "npc_continuity": {
+   "established": 9,
+   "returns": 5,
+   "reused": 5,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Established: Guild clerk (t3), Marwen (reported t27, met t29), Dorden (t29), horn vendor (t36), apron man (t37), barkeep Dora (t44), Tamsin Markle (t45/t46), Renn Markle (t49, dead), exchange broker (t64). Returns, all the same entity: clerk at t12, t26 and t61 (she remembered: 'The verge dog?', 'Back so soon.'); Tamsin and Dora at t51. No person duplicates and no memory gaps. Identity slips: Tamsin was planned as a new 'Renn's sister' for the give (t51); wolves C and D carried the same descriptor (t48), so the prose killed 'the female' when the player aimed at the male (t59). No companions: creatures cannot join the party (t75–t82)."
+  },
+  "places": {
+   "distinct_visited": 9,
+   "returns_to_known_place": 6,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall (t3), roadside verge (t8), Ashbridge (t12 and later), pine belt (t17), Marwen's apothecary shop (t29), the Broken Spear (t44), Charcoal-Burner's Hut (t47; really the men's hut at the quarry pit), the hunter's exchange (t64), old quarry workings (t67). Returns: Guild hall t12, t26, t61; pine belt t42, t54; the Broken Spear t51. Countryside sites were filed under loc.ashbridge.umland and town sites under loc.ashbridge (MECH-04 ok). Not reached: the fountain square (t35–t37). Place lines without his own way (LOC-01 is not in K9): one silent snap into the reply-made Broken Spear at t44 (+15, after a plan only to Ashbridge; it matched his words). No other snap; the other place errors came from the planner (t35–t37, t46, t54) or the overreach check (t43, t54). Travel times were the flat 15/60."
+  },
+  "quality_halves": {
+   "first": 3.67,
+   "second": 3.25,
+   "split": "t3–t42 / t43–t82"
+  },
+  "playability_late": "Mostly yes. Up to about input 65 the loop of board, hunt, turn-in, level and sale stayed readable, with NPCs and a side story that held together (t45–t53, t61–t67). The last 13 inputs (t70–t82) stalled. The player tried to tame a wolf pup that the party system cannot take, got five identical, unexplained PARTY lines, and was misled by a narrator-invented party offer (t80). Little was gained mechanically in that stretch apart from the stat points (t76).",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "The save is consistent (integrity OK): d1 14:46 (Day 2) at the old quarry workings, gold 143, level 4, HP 117/135, both contracts done, five new Novice listings, and the 'Bulwark Cut' growth decision open. Caveats: Renn's pay-cord with 8 gold is still in Alaric's inventory although it was handed to Tamsin in the story (t51); the draught he drank in the prose is still in the pack (t34); the maul was never an object (t50); the TAKEOVER INCOMPLETE panel stayed on screen through t68; the pup is a present wild creature, and the party panel cannot take it without saying why."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 8,
+   "combat_entries_ok": 6,
+   "hud_share": 1.0,
+   "fights_started": 4,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t10, t20, t21, t55, t56, t57, t58, t59 (all mixed); ok = t10, t20, t21, t55 (approach), t58 (approach), t59. Not ok: t56, a correct refusal for full cover, and t57, a correct range refusal with the fix ('step closer first'). Inputs to the first blow per fight: 1 (cur, after its own opening at t9), 1 (Wolf A), 1 (Wolf B) and 5 (C/D, t55–t59); 1 is the median. 'step in' and 'step toward' were read as approach + attack (MECH-03 ok); 'turn on' was not, which is right. No area attack (Cleave not learned). HUD-10 removed the single-foe target click in all four follow-up blows (t10, t11, t22, t60).",
+   "verdict": "Fluent and class-typical. The step + attack phase and the skill alone against one foe both played in one input, and the holds named their fix. The inputs lost at the C/D approach came from the tester folding the combat section and from two correct refusals, not from Warrior-specific friction. This matches the Rogue runs and is smoother than M3-W-32055 (K8), where the same single-foe case ended the run."
+  },
+  "arrivals": {
+   "goal": 16,
+   "goal_area": 0,
+   "other": 2,
+   "halt": 0,
+   "scene": 8,
+   "block": 0,
+   "stayed": 4,
+   "lost_wish": 4
+  },
+  "payments": {
+   "count": 10,
+   "amount_ok": 10,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "Ten payment fields for nine coin movements, each booked once at the told amount. Fee 20 (t4): paid to the clerk and booked to the Guild (GELD-02). Rewards 35 (t12) and 80 (t61). Purchases: service 5 (t31), draught 3 (t34), horn 7 (t41), room 2 + stew 1 = 3 (t45). Tamsin's 2: receipt card shown at t52; at t53 the card expired because its key went with words, and the extractor booked the 2 as a gift with a wrong reason. Sale 14 (t66): the named total; the broker's told part prices 5 + 2 do not add up to it. The gold path 50 → 30 → 65 → 60 → 57 → 50 → 47 → 49 → 129 → 143 is complete. No double booking: the sale recount was dropped (t66), the coin taken at t67 was not credited again, and the paid stew was not charged again. No breakfast claim arose. Silver bids (t38/t39) booked nothing. Value stuck in the wrong hands: 8 gold in Renn's pay-cord stays with Alaric (t51)."
+  },
+  "restrictive_or_generous": "Both, in different places. Too restrictive in trade wording: a closing-time deadline made the 3-gold draught 'conditional' (t31–t33), 'I count out three gold' was not read as a hand-over (t33), the pronoun 'her' did not find the broker (t65), and a plain acceptance hit a planner failure (t30). Too generous in narration and items: a bow (t18, t19, t25), a drink not booked (t34), dried meat from nowhere (t70–t72), an unbooked walk to the quarry (t46), and an invented party offer (t80). Wrong but not over-strict in places: the fountain square was filed in the shop (t35–t37), there was an unchosen exit (t46), and the pine belt was booked for the quarry (t54). Right: GELD-02 (t4), HAN-05 reported trade and conditional bids (t37–t40), the partial turn-in refused with the count (t27), cover and range refusals with the fix (t56, t57), STA refused with the stat list (t74), and the receipt card for unclear coins (t52)."
+ }
+}

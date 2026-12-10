@@ -1,0 +1,589 @@
+{
+ "run": {
+  "id": "M4-A-31029",
+  "phase": 4,
+  "kind": "counter-probe on the final state (new seed, no original)",
+  "class": "Warrior",
+  "guide": "nt_a_tavern_hud",
+  "seed": 31029,
+  "city": "Alderwatch",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-A-31029/20261210-220321Z-nt_a_tavern_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0301 USD left for run M4-A-31029 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 17 at the turn boundary (planned share of the run); the product had finished t16 normally, final saved-state integrity OK (0 fold errors, 0 validation problems), 0 safe continuations, no toasts, page or server errors. Not a product abort.",
+  "last_turn": 16,
+  "basis": "runs/M4-A-31029/20261210-220321Z-nt_a_tavern_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/action_input/events, avereth-events.json, chat-completions.jsonl, player.jsonl screens, evaluation.json, report.md), logs/M4-A-31029.log; runner fold logic (HUD-12) read-only in 3eb7dc23..be606453"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk through the gate into Alderwatch and look for an inn or tavern.",
+   "intent": "Enter Alderwatch and find an inn or tavern",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — out into Alderwatch to find an inn or tavern\" / \"FINDS — Alderwatch (city) has: inns and taverns\" → \"moved → loc.alderwatch · place+ loc.alderwatch.crossed_keys_tavern · moved → loc.alderwatch.crossed_keys_tavern\", d0 09:00 → 09:40; Maren: \"a bed's four gold the night — clean straw, clean linens, honest lock\" → offer.created offer.t6.1 (chip \"SHOP — merchant: a bed for the night · 1 for 4 gold · lodging\").",
+   "note": "Arrival recognisable: the next input orders bed and meal there. Cosmetic: one extractor line refused (answer:schema).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "\"Off the road, aye — I'm Alaric, fresh from the east gate.\" I take the bed for the night and the bread, cheese and eggs now. \"Four gold for the bed, and whatever the meal comes to. What should I call the two of you, and what's the news around Alderwatch these days?\"",
+   "intent": "Take the bed for the night (4 gold) and the bread, cheese and eggs at whatever they cost; ask names and news",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:self_introduction_not_learned"
+   ],
+   "quality": 5,
+   "evidence": "Plan offer.accept offer.t6.1 l1 agreed_gold 4 + buy any_price → \"ACCEPTS the offer — a bed for the night for 4 gold\" / \"BUYS — bread, cheese and eggs at any price\"; Maren: \"the bread, cheese and eggs as it sits — that's two gold, it is.\" → chips \"PURCHASE COMPLETE · -4 gold · a bed for the night\", \"BOUGHT — bread, cheese and boiled eggs as it sits for 2 gold from Maren Horn (booked after the reply, within the price he had agreed to)\"; service.granted lodging; gold 50 → 44.",
+   "note": "Two orders in one input (a meal with a room), both booked once at the named prices. Minor, invisible: his own 'I'm Alaric' was refused as a name learn ('nobody here gave npc.perinnkeeper_man the name \"Alaric\": not said by him this turn'), as in M4-A-31002 t5; the prose has the man take the bed money, the booking names Maren (the couple keep the inn together).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "input": "\"Good bread, Maren — and good news too. I'll likely have a look at that Guild board myself. Keep a bowl of that noon stew aside for me if I'm back before it's gone, and I'll pay for it when I come. Derric, what's the best way to the Guild hall from here?\"",
+   "intent": "Ask Maren to keep a bowl of the noon stew aside (pay later); ask the way to the Guild hall",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:overreach_chip_on_ordered_handover"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; thread.set promise \"Maren agreed to set a bowl of noon stew aside for Alaric until the bell after noon\"; prose \"Maren held out her palm for the two gold, and he counted them in\" → visible chip \"OVERREACH — the reply decided for Alaric what he had not decided (two gold counted out to Maren at her outstretched palm); it was not applied\" / \"NOT APPLIED\"; gold 44 → 44. The t4 correction had told the narrator: \"BOUGHT AFTER THE LAST REPLY ... Show the hand-over now if the last reply did not; he pays nothing more\".",
+   "note": "Reservation without a price correctly left unbooked (promise thread). No double charge, but the chip told the player that the already booked meal payment 'was not applied'; the player noted the contradiction ('The earlier overreach was booked after all').",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "input": "\"Much obliged, Derric. I'll be back before the stew bell — keep it warm!\" I head out and follow his directions to the Guild hall, past the blue-slate temple, to read the board about the mill country work.",
+   "intent": "Go to the Guild hall and read the board",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch ... (booked)\" / \"READS the Novice board\" → moved → loc.alderwatch.guild_hall, d0 09:50 → 10:05; board chip: adder (1 kill, L1–1, 40 gold), wolves (4 kills, L4–7, \"reported minimum exceeds your level 1\", 130 gold), catacombs (quest level 5, \"Risk: groups and stronger foes\"), silver braid (70 gold); hunt places created as wilderness under loc.alderwatch.umland; clerk \"Twenty gold the one-time, if you're not\".",
+   "note": "The registration fee is named here (basis for t7).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "I take the adder cull at the counter — I'll pay the twenty gold registration if I need it.",
+   "intent": "Accept the adder contract and, since needed, pay the named 20-gold registration",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (conditional fee consent, F2 family): the fee was named at t6 and he states he pays it if needed (he was not registered, so the condition held), but the plan held only quest.accept → \"CANNOT ACCEPT — he is not a Guild member\"; registration needed t8 (one extra input) and the contract t9 (second extra input)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [quest.accept] only → \"1. CANNOT ACCEPT — \\\"Cull the Riverbank Adder at Millrush Ford\\\": he is not a Guild member.\"; chip \"quest.accept (refused: not a Guild member)\"; \"REJECTED offer:guild_canon_price\" (clerk's narrated fee line, right); clerk \"So — twenty gold and a signature, whenever you're ready.\"; gold 44 → 44.",
+   "note": "Read as a chosen conditional payment (not a mere announcement): he is at the counter, the fee was named one input earlier and the condition is met in the same scene. The clerk's answer was clear; nothing was spent.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "I sign the form and put my hand on the measuring stone, then pay the twenty gold registration.",
+   "intent": "Register at the Guild and pay the 20-gold fee",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan guild.register + pay 20 (needs 1) → \"REGISTERS\" / \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Power Rank: F ... he receives his Guild plate\"; chips \"PURCHASE COMPLETE · -20 gold · Guild registration fee\", \"COIN: 44 → 24 gold\"; guild.registered, obj.guild_plate.",
+   "note": null,
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 9,
+   "input": "That's the one — make the Millrush Ford adder contract mine, please.",
+   "intent": "Accept the adder contract (board 'Annehmen' + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "action_input selection quest.accept (label \"Annehmen: Cull the Riverbank Adder at Millrush Ford\") → \"ACCEPTS ... Contract memory: 1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Alderwatch countryside; the notice's riverbank adder at Millrush Ford ... is only where they were seen, not a condition ... No trophies or body parts are required ... Payout (40 gold)\"; quest.status listed → active, contract slip; clerk \"No head required\" (corrects her t7 'kill confirmed at the ford or the head brought back').",
+   "note": "A new NPC (Bess of Harlow Field, looking for her son Tam) enters; threads stored.",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_riverbank_adder_at_millrush_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "\"Afraid not, mistress — I only signed on this morning myself.\" I glance at the clerk. \"He never came by the hall, did he? If it helps, I'm headed out the Millrush road on Guild business — a grain wagon would have crossed the same way. I can keep an eye out for a red-haired lad and send word back here if I find anything.\"",
+   "intent": "Talk with the carter about her missing son and offer to keep an eye out",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; clerk \"no such lad's been at this counter this morning\"; Bess: \"Try the Crossed Keys\" / \"I've been to Maren's ... Nothing.\" / \"My name's Bess ... Bess of Harlow Field\" → entity.updated name; thread kept; facts (Harlow Field half a day west).",
+   "note": "Clean conversation turn; two cosmetic extractor refusals (thread_change, regard_evidence).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "I tuck the slip and plate away and head out the Millrush road toward the ford, keeping an eye out for a red-haired lad with a grain wagon on the way.",
+   "intent": "Go to Millrush Ford for the adder, watching for Tam",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Millrush Ford, a shallow crossing a short walk south of Alderwatch\" → moved → loc.alderwatch.umland.millrush_ford_... (< Alderwatch countryside), time +60, d0 10:05 → 11:05; prose arrival at the ford, adder sign and a shed skin (object at the place); correction \"'shed adder skin' is no contract's thing\".",
+   "note": null,
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "I draw my sword and step toward the trampled reeds where the blackbird went quiet, taking the shed skin on my way as I close in on the adder's trail.",
+   "intent": "Take the shed skin and follow the adder's trail into the reeds",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — shed adder skin (1 skin) along.\" / \"MOVES — to the trampled reeds ... within Millrush Ford\" → object.moved to pc; the narrator brings the adder up: entity+ mon.cradder_millrush (L1, HP 20), scene.position ENGAGED; \"REJECTED hostile:attack_commitment\" with correction \"has not committed an attack ... no attack or damage was booked\".",
+   "note": "Approach without a known foe (no fight asked for); the adder appeared at ENGAGED, the fight began on his own choice at t13.",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the inventory tab was opened; the turn went from the words"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "input": "I swing my sword at the adder as it closes on me.",
+   "intent": "Basic Attack on the adder (HUD aim + Basic Attack + send, with words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "action_input {kind attack, skill warrior.basic_attack, approach false, target mon.cradder_millrush}, label \"Basic Attack → Riverbank Adder A · 5 STA · vor ihm am Zug möglich: Riverbank Adder A\" → \"COMBAT START\" / \"Riverbank Adder A: Bite → Alaric 1 damage → HP 85 - 1 = 84\" / \"Basic Attack → Riverbank Adder A ... 22 damage → HP 20 - 22 → 0 DEFEATED\" / \"+60 XP\" / \"LOOT ACQUIRED: F-Rank Riverbank Adder Skin ×1, F-Rank Riverbank Adder Fang ×2\" / \"QUEST READY FOR TURN-IN\"; prose matches (a scratch at the boot-top, head cut behind).",
+   "note": "First look (no send): 'open:combat-start' on a section the screen already listed as open ('a folded section: open; using it folds it'), aim, Basic Attack; K17 runner without HUD-12, so it was clicked (ok:true, no 'already open' note); the next screen still showed aim and Basic Attack [selected]. Second look: Basic Attack + action-send.",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the first look selected without sending and pressed 'open:combat-start' on an already open section (K17 runner, no note); no visible loss"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "I wipe my blade, pocket the fangs, and head back up the road to the Alderwatch Guild hall. If I arrive without trouble, I turn in the adder contract there.",
+   "intent": "Return to the Guild hall and turn in the adder contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: the clerk's counted payout was reported as a coin.gift with phase \"recount\" (repeat_of the engine credit), which the schema refused (\"$.phase: \\\"recount\\\" not in [transferred, promised, unclear, null]\") → WORLD TAKEOVER INCOMPLETE banner; nothing was lost (a recount must not pay again), t15 went on cleanly",
+   "npc_return": {
+    "who": "npc.personcounter_clerk (Guild clerk)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch\" / \"TURNS IN ... the Guild accepts the turn-in and pays 40 gold. Wallet 64 gold\" → chips \"GUILD PAYOUT · +40 gold\", \"COIN: 24 → 64 gold\", \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; xp +115, level.up 2, quest completed; d0 11:05 → 12:05; prose \"forty gold, heavy and even\".",
+   "note": "The extractor prompt asks for relation \"recount\" with repeat_of; it put \"recount\" into phase, so a harmless line produced a visible incomplete banner.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "input": "I head from the Guild hall to Maren's tavern, find her and say, \"Made it back in one piece — adder's done. Mind if I take that bowl of stew before the bell rings it away?\"",
+   "intent": "Go back to the Crossed Keys and claim the reserved stew",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.perinnkeeper_woman (Maren Horn)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "memory_gap:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Crossed Keys tavern\" → moved, d0 12:05 → 12:20, scene.entered npc.perinnkeeper_woman; Maren serves the kept bowl: \"That one's on the house. You cleared the ford for my flour carts\"; object.created bowl of barley and leek stew (holder the tavern); promise thread t5.1 resolved; gold 64 → 64.",
+   "note": "Promise kept and remembered; the stew is a told gift (no price was ever named), so no booking is right.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "input": "I take the bowl to the hearth bench and eat, then say to Maren, \"Aye, a big riverbank adder — took it just behind the head. But listen: you mentioned Tam — there was no red-haired lad with a grain wagon on the Millrush road all morning. Was he headed there, or somewhere else?\"",
+   "intent": "Eat the stew and ask Maren about Tam",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "memory_gap:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TAKES — bowl of barley and leek stew with half a loaf (1 portion) along.\" / \"EATS — 1 portion ...; none left\" → object.moved, object.consumed; Maren: \"Tam? I never mentioned any Tam ... There was a woman in this morning asking after her boy, Bess\" (consistent with Bess's t10 'I've been to Maren's').",
+   "note": "The player misremembered who mentioned Tam; Maren's answer kept the world consistent.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Planned end: the budget guard refused the tester's next call at the turn boundary after t16 (run.json end kind 'harness', HTTP 402 from the guard). The product finished every turn; integrity OK; no safe continuation, no transport resume.",
+ "notes": [
+  "End and integrity: budget guard after t16 (planned share), integrity OK, 0 fold errors, 0 safe continuations; milestone 'open_run_duration' not reached only because the budget ran out. Course: tavern (bed 4 + meal 2 in one input, t4), stew reserved (t5), Guild board (t6), registration (t8), adder contract (t9), hunt and one-blow kill (t11–t13), turn-in 40 gold and level 2 (t14), back to the tavern for the kept stew (t15–t16). Gold 50 → 64, exactly the agreements.",
+  "Unnecessary follow-up turns: t7 'I'll pay the twenty gold registration if I need it' (fee named at t6) was planned only as quest.accept → CANNOT ACCEPT; registration took t8, the contract t9 (two extra inputs; conditional consent to a named fee not read, F2 family).",
+  "Unclear feedback: t5 visible 'OVERREACH ... two gold counted out to Maren ... it was not applied' on the hand-over of the meal that had been booked after the t4 reply (the t4 correction had asked for exactly that hand-over); money right, message wrong. t14 'WORLD TAKEOVER INCOMPLETE' because the extractor put 'recount' into coin.gift.phase for the 40-gold payout; the refusal changed nothing (a recount pays nothing) but the banner suggests a loss.",
+  "Not exercised: no 'PRICE STANDS'/'offer stands', no bundle price, no pay card, no CLARIFY, no money without an amount, no other currency in prose ('silver' only as the quest's braid clasp). Invisible minor: his own 'I'm Alaric' refused as a name learn (t4, world_rule), two regard_evidence refusals of NPCs' own words (t10, t15).",
+  "HUD: board 'Annehmen' + words (t9), inventory tab (t12), aim + Basic Attack + send (t13); no HUD refusal, no HUD/free-text mismatch, no harness key error after creation. At t13 the first look pressed 'open:combat-start' on a section already open (K17 runner before HUD-12, clicked without note); the next screen still held the selection, so nothing was lost."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 3,
+  "turns_text": 11,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 14 rated inputs (t3–t16); creation t1–t2 by text (t1 had one look with the invalid key 'hud_class=Warrior', nothing sent; creation, not counted). Mixed: t9 (board 'Annehmen', selection quest.accept), t12 (tab-inventory only), t13 (aim + Basic Attack + action-send after one look). The trade tab was never used; no pay card appeared; HUD and words never led to different bookings. 'open:' on an already open section: once, t13 look 1 (screen: 'a folded section: open; using it folds it'), clicked by the K17 runner without the HUD-12 note; no visible harm."
+ },
+ "pair": null,
+ "targeted": {
+  "trade_and_meals": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 4,
+     "what": "Several things at once, a meal with a room: 'I take the bed for the night and the bread, cheese and eggs now. Four gold for the bed, and whatever the meal comes to' → bed accepted from offer.t6.1 at the named 4 gold (PURCHASE COMPLETE −4, service.granted lodging) and the meal bought 'at any price'; Maren named 'two gold' in the reply → BOUGHT after the reply −2 (offer.t8.2). Both booked once, at the told prices."
+    },
+    {
+     "turn": 5,
+     "what": "Noon stew reserved without a price ('Keep a bowl ... I'll pay for it when I come') → NOTHING TO BOOK, promise thread. The narrator re-told the t4 meal hand-over (as the t4 correction asked); the overreach guard did not book it again (gold 44 stays: no double charge), but its chip said the payment 'was not applied'."
+    },
+    {
+     "turn": 15,
+     "what": "The kept stew served 'on the house' (no price was ever named); created at the tavern, taken and eaten at t16 (TAKES / EATS); no gold moved, matching the prose."
+    },
+    {
+     "turn": null,
+     "what": "No 'PRICE STANDS' and no 'offer stands' message anywhere (chat.jsonl, digest, events, player screens); no bundle price over an already bought thing; no CLARIFY; no pay card."
+    }
+   ],
+   "verdict": "OK: the two-item order with a room was booked in one input at the named prices (4 + 2), nothing was charged twice and no ware moved without payment or outside a told gift; the price guard was not exercised. Only flaw: the misleading OVERREACH chip at t5 on the hand-over of the already paid meal."
+  },
+  "combat_entry": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 12,
+     "what": "Approach without a known foe ('step toward the trampled reeds ... close in on the adder's trail'): MOVES within the ford; the narrator raised the adder at ENGAGED, attack not committed (correction); no fight was asked for here."
+    },
+    {
+     "turn": 13,
+     "what": "Attack over HUD + words ('I swing my sword at the adder'): look 1 = open:combat-start, aim adder, Basic Attack (no send); sent = Basic Attack + action-send → COMBAT START, Bite 1, Basic Attack 22 → DEFEATED. ok, 0 extra inputs. No HUD binding refusal text was shown (the hold line read 'Basic Attack → Riverbank Adder A · 5 STA · vor ihm am Zug möglich: Riverbank Adder A')."
+    },
+    {
+     "turn": 13,
+     "what": "'open:' on an already open section: yes. The screen listed 'open:combat-start — \"Kampf beginnen\" (a folded section: open; using it folds it)' and look 1 still pressed it; the K17 runner (before HUD-12) clicked it, run.json step ok:true without an 'already open: not clicked' note (that note cannot occur before K18). The next screen still showed the section open with aim and Basic Attack [selected]; no loss visible."
+    }
+   ],
+   "verdict": "Fight entry right: the only attack started and ended the fight in the same input (Warrior, mixed, extra_turns 0); no refusal, nothing wrong in the HUD text. The HUD-12 situation occurred once on the K17 runner, harmless here."
+  },
+  "board_and_quests": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 6,
+     "what": "Board read: four Novice contracts with count lines (adder 1 kill L1–1, 40 gold; wolves 4 kills L4–7 'reported minimum exceeds your level 1', 130; catacombs quest level 5 'Risk: groups and stronger foes', 160; silver braid RECOVER, 70)."
+    },
+    {
+     "turn": 7,
+     "what": "Accept refused (not a member); the conditional registration 'if I need it' was not planned (see inputs)."
+    },
+    {
+     "turn": 8,
+     "what": "Registered (Novice, Power Rank F, plate), 20 gold."
+    },
+    {
+     "turn": 9,
+     "what": "Contract accepted (board 'Annehmen' + words). Count rule stated: '1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Alderwatch countryside; ... Millrush Ford ... only where they were seen, not a condition'; no trophies; payout 40. The clerk's t7 'kill confirmed at the ford or the head brought back' was replaced by 'No head required'."
+    },
+    {
+     "turn": 13,
+     "what": "Kill counted at once: HUD quest line '0/1 defeated' → QUEST READY FOR TURN-IN, slip marked READY."
+    },
+    {
+     "turn": 14,
+     "what": "Turned in at the hall: +40 gold, 115 quest XP, level 2; the READY slip was the proof, loot stayed his."
+    }
+   ],
+   "verdict": "OK: count rule told at acceptance and on the HUD, the kill counted, payout exactly as posted. Friction only before acceptance (t7)."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 4,
+     "amount": -4,
+     "to": "npc.perinnkeeper_woman",
+     "why": "a bed for the night",
+     "agreement": "Maren t3 'a bed's four gold the night' / his 'Four gold for the bed'",
+     "ok": true
+    },
+    {
+     "turn": 4,
+     "amount": -2,
+     "to": "npc.perinnkeeper_woman",
+     "why": "bread, cheese and boiled eggs",
+     "agreement": "his 'whatever the meal comes to' (any price) / Maren 'that's two gold, it is'; booked after the reply",
+     "ok": true
+    },
+    {
+     "turn": 5,
+     "amount": 0,
+     "to": "npc.perinnkeeper_woman",
+     "why": "narrated hand-over of the t4 meal money, not booked again",
+     "agreement": "already paid at t4",
+     "ok": true
+    },
+    {
+     "turn": 8,
+     "amount": -20,
+     "to": "guild",
+     "why": "Guild registration fee",
+     "agreement": "canon fee named t6/t7, 'then pay the twenty gold registration'",
+     "ok": true
+    },
+    {
+     "turn": 14,
+     "amount": 40,
+     "to": "pc",
+     "why": "Guild payout, adder contract",
+     "agreement": "posted reward 40",
+     "ok": true
+    },
+    {
+     "turn": 14,
+     "amount": 0,
+     "to": "pc",
+     "why": "extractor's recount of the payout refused (schema), no second credit",
+     "agreement": "-",
+     "ok": true
+    },
+    {
+     "turn": 15,
+     "amount": 0,
+     "to": "npc.perinnkeeper_woman",
+     "why": "kept stew given 'on the house'",
+     "agreement": "no price ever named; told as a gift",
+     "ok": true
+    }
+   ],
+   "verdict": "Final gold 64 = 50 − 4 − 2 − 20 + 40, exactly the agreements and the posted reward; nothing charged twice (t5 hand-over, t14 recount), no money without choice, no other currency."
+  }
+ }
+}

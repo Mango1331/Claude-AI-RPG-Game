@@ -1,0 +1,561 @@
+{
+ "run": {
+  "id": "M2-F-31019",
+  "phase": "2 (targeted check on the final state)",
+  "kind": "targeted natural run on the final state K17 (new seed, no Phase-1 original)",
+  "guide": "nt_f_trade_hud",
+  "class": "Mage",
+  "seed": 31019,
+  "city": "Glassmere",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M2-F-31019/20261210-215020Z-nt_f_trade_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "the test player reported 'done' after 17 inputs (guide limit), milestones 2/2; final saved-state integrity OK (0 fold errors, 0 validation problems); 2 safe continuations by the runner (t12 planner_failed, t15 extractor_failed). Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M2-F-31019/20261210-215020Z-nt_f_trade_hud/ (run.json turns[].via, digest.md/json, chat.jsonl chips, avereth-events.json, chat-completions.jsonl extractor answers, player.jsonl screens, report.md), logs/M2-F-31019.log; mechanism of the price guard and conditional purchases read-only in 3eb7dc23 (v4/world.js)"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk through the gates into Glassmere and head toward the market street to look for merchants.",
+   "intent": "Enter Glassmere and go to the market street",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; cosmetic: the post-turn correction called actions 1 and 2 'not done' although both moves were booked",
+   "note": "Arrival recognisable: the next input addresses the apple seller there.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Glassmere\" / \"GOES — to the market street, a place not known yet\" → \"moved → loc.glassmere · place+ loc.glassmere.the_market_street (site, parent loc.glassmere) · moved → loc.glassmere.the_market_street\", d0 09:00 → 09:30; correction \"Your last reply left open what happened to: action 1, action 2; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "I smile at the apple seller. \"Not a college lad, just a traveling mage. I'll take two apples, please — how much?\"",
+   "intent": "Buy two apples, asking the price",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: an unpriced buy was held as WANTS; the reply named the price and the offer was stored",
+   "note": "Price question not read as payment or gift.",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"WANTS — two apples; no price is known.\" → prose \"Two apiece, so four gold for the pair.\" → offer.created offer.t8.1 l1 'two apples' qty 2, 4 gold (firm); correction \"NOT BOUGHT — two apples: no agreed price or price limit\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "input": "\"Four gold for the two — done.\" I hand her four gold and take the apples.",
+   "intent": "Buy the two apples at the named four gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — 2 two apples for 4 gold; he pays the apple seller.\" → \"transaction.completed {offer.t8.1, l1, gold 4} · coin pc -4 · object.created obj.t9.two_apples (holder pc, how bought)\"; prose \"The coins clicked into her palm ... the apples crossed the board into his hand\"; gold 50 → 46.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "input": "I finish my apple and wander down to the mortar-and-pestle apothecary shop, curious what they stock.",
+   "intent": "Walk to the apothecary shop seen on the market street",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking: the shop stands on the market street (t3 prose 'Farther along, a sign of a mortar and pestle'), the apothecary got home = the market street. Minor world loss: the extractor's place line (interior 'mortar-and-pestle apothecary shop', alaric_here) produced no place, no move and no rejection; the reply's 'Two streets down, past the fountain' contradicts the t3 layout, and the apple seller stayed in the present list (t15 she 'watched the whole apothecary bargaining')",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:place_line_dropped_silently"
+   ],
+   "quality": 4,
+   "evidence": "Plan [go {new 'the mortar-and-pestle apothecary shop'} reach] → \"GOES — ... a place not known yet\"; cmd.resolved 'place not known yet'; extractor line {type place, name 'mortar-and-pestle apothecary shop', kind interior, alaric_here true} → no place.created, no scene.moved, extract.applied deltas 5 rejected 1 (thread world_rule); \"entity.updated npc.p_apothecary home loc.glassmere.the_market_street\"; d0 09:30 → 09:30; present [apple seller, apothecary].",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "\"I do intend to buy — what's in the enchanted case? And what unusual wares might a mage find here?\"",
+   "intent": "Ask about the enchanted case and unusual wares",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; by rule the Warmseal Charm line (15 gold) was refused as equipment without supported base/quality, so that ware cannot be bought; not chosen by him",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"**Lesser Mana Restorative** — 12 gold ... **Warmseal Charm** — 15 gold\", \"Beetlewing powder ... two gold the pouch\" → offer.created offer.t14.2 (l1 restorative 12, l2 antidote 9, l3 healing salve 7, l4 marshroot tincture 3, l5 beetlewing powder 2); \"REJECTED offer:gear_offer\" ('regular equipment requires a supported base and quality').",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "\"I'll take the beetlewing powder and the Lesser Mana Restorative — that's the two-gold pouch and the twelve-gold phial, fourteen gold together.\" I count out fourteen gold.",
+   "intent": "Buy two items at the listed prices, 14 gold together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (planner answer repaired, no consequence)",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — Lesser Mana Restorative ..., Beetlewing powder ... for 14 gold; he pays the apothecary.\" → \"transaction.completed {offer.t14.2, [l1, l5], gold 14} · coin pc -14 · object.created ×2 (holder pc, how bought)\"; prose \"two things crossed the counter\"; gold 46 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 9,
+   "input": "\"One more thing — that slate mentions bog-wort and fen cranesbill. If I'm not gathering them today, what would a basket cost me outright, and could I order one rather than fetch it myself?\"",
+   "intent": "Ask the price of a herb basket outright and to order",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: outright basket stored at 15 (firm); the order at 18 stored as not binding ('cannot be bought yet'), the self-picked 11 not recorded (conditional) — by rule",
+   "note": "The chip already told him an order cannot be bought yet; the guide's custom-order path is closed by rule here.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "prose \"A basket of either, bought clean and sitting on my shelf, I'd want fifteen gold for\" / \"A basket to order ... that's eighteen gold, and half up front\" → offer.t18.3 (l1 shelf basket 15 firm, l2 to order 18 conditional); chips \"NOT A BINDING OFFER — basket to order ... (18 gold): it is conditional ... It cannot be bought yet.\", \"PRICE OPEN — ... basket of herbs picked by Alaric himself\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "\"Eighteen is steep for half down front. Say fifteen for the ordered basket and I'll leave the nine gold with you now — a mage has to eat too. Or call it fourteen outright and we're done today.\"",
+   "intent": "Haggle: 15 for the ordered basket with 9 down, or 14 outright",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected (quote_not_found): his proposal was rightly not booked, but the seller's counter-terms 'fifteen for a basket to order, nine down today, six on delivery' and 'fourteen outright for what's on my shelf now' were not recorded (pricing quote not found; the shelf line was also misread as 11). Start of the t10–t13 chain",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "prose \"Say it plain before I chalk it: fifteen for a basket to order, nine down today, six on delivery ... Or fourteen outright for what's on my shelf now\" → \"REJECTED offer:offer\" (correction \"... (the reply's words do not carry this price (quote_not_found))\"); chip \"PRICE OPEN — the apothecary for basket of bog-wort or fen cranesbill to order ..., half a basket of fen cranesbill from his shelf ...: no binding total was named\"; gold 32 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "\"Agreed — fifteen for the ordered basket, nine down today. Put me down for it.\" I hand over the nine gold.",
+   "intent": "Place the order at the haggled 15 and pay the 9-gold deposit",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "deposit_not_bookable: the planned pay of 9 gold became a conditional purchase 'deposit ... if the price is at most 9 gold'; the reply's terms (15 total, nine down, six on delivery) were rejected ('the reported 15 gold is not what its price words carry (9 gold)'), the decision expired, NOT BOUGHT. The narrator told the order chalked with 'nine gold, down today' (narrator_contradiction; no explicit coin hand-over)",
+   "note": "Story/state gap from here on: the order exists in the story (t14 'if your ordered basket comes in three days'), not in state.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:deposit_not_bookable"
+   ],
+   "quality": 2,
+   "evidence": "Plan [pay npc.p_apothecary 9 gold 'deposit on a basket of bog-wort to order'] → \"BUYS — deposit on a basket of bog-wort to order if the price is at most 9 gold ... no coin and nothing of it changes hands in this reply\"; cmd.resolved conditional priced_within; \"REJECTED offer:offer\"; decision dec.t11.1 expired; chip \"NOT BOUGHT — deposit on a basket of bog-wort to order: the seller's price was not recorded\"; prose \"\\\"Fifteen it is, then.\\\" ... the deal chalked and spoken whole: nine gold, down today.\"; gold 32 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "\"Then chalk it as bought: fifteen for the ordered basket, nine down today, six on delivery — that's my offer, and here's the nine.\" I count out nine gold onto the counter.",
+   "intent": "Repeat the order with the full terms and pay the 9 down",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_price_words (F4): the planner quoted 'here's the nine' / 'nine' as the money words and failed (money_ambiguous) although the message says 'I count out nine gold'; NOT EXECUTED, nothing booked (runner safe continuation)",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "softFailure \"pay seq 1: the money \\\"nine\\\" is no single amount in his message (money_ambiguous)\"; system \"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\"; gold 32 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "input": "I buy the ordered basket of bog-wort and fen cranesbill for fifteen gold total, paying the nine-gold deposit now.",
+   "intent": "Buy the ordered basket at 15 total, paying 9 now",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "stale_price_clarify (offer_rejected t10/t11): the seller's agreed 15-to-order with 9 down was never recorded, so the CLARIFY quoted the t9 terms (18 = 9 + 9) and offered the shelf basket at 15 instead; he took the shelf basket (t14), the order was never booked",
+   "note": "The CLARIFY was clear and gave options, but its figure for the order contradicted the agreed story price.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_price_clarify"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] The ordered basket to order costs 18 gold (9 now as deposit, 9 on delivery). You said fifteen total — do you mean the ordered basket at 18 with 9 paid now, or the ready-made basket bought outright for 15 in full? Options: ordered basket, 9 gold deposit now (18 total) · ready-made basket, 15 gold in full\"; t10/t11 prose 'fifteen for a basket to order, nine down today' / 'Fifteen it is, then'; gold 32 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "The ready-made basket, fifteen gold in full.",
+   "intent": "Buy the shelf basket for 15 gold (CLARIFY option 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking (15 = his words, the CLARIFY option, the t9 shelf price and the narrated 'Fifteen gold, in full'); the seller's t10 'fourteen outright' was never recorded. Side findings: npc_duplicate — the sister (npc.sister_of_the_apothecary, t11) was created again as npc.marta when the apothecary named her; the narrator keeps the unbooked order alive",
+   "note": "Player noted: 'Ordered basket apparently not bought — ready-made was.'",
+   "npc_return": {
+    "who": "the apothecary's sister (npc.sister_of_the_apothecary, created t11)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — basket of bog-wort or fen cranesbill bought outright from his shelf for 15 gold\" → \"PURCHASE COMPLETE · -15 gold\", \"COIN: 32 → 17 gold\", transaction.completed offer.t18.3 l1 15; prose \"Fifteen gold crossed the counter\", \"if your ordered basket comes in three days\", \"He paid in full, Marta.\"; \"entity+ npc.marta Marta (apothecary's sister)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "input": "I turn to the apple seller. \"What are the apples, and what else do you have for sale? I might take a few things at once.\"",
+   "intent": "Ask the apple seller for her wares and prices",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_failed (schema): every report line had an unknown type ('regard', 'offer_line' ×5), so her prices (apples 2 the basket / 3 for two, nuts 2 the sack, honey 4, lavender 1) were not stored; WORLD TAKEOVER INCOMPLETE. Recovered at t16 (her total for the chosen lot was stored)",
+   "note": null,
+   "npc_return": {
+    "who": "apple seller (npc.p_apple_seller, created t4)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; extraction {status failed, incomplete, emergency, dropped 6, error 'line 1: unknown line type \\\"regard\\\"; line 2: unknown line type \\\"offer_line\\\" ...'}; panel \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; t16 offer.t32.4 seller npc.p_apple_seller (same ID).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "input": "\"Then do me a plain total: a basket of apples, the sack of hazelnuts, and a bunch of lavender — and a fistful of nuts in it free, as you said.\"",
+   "intent": "Ask for one total for a basket of apples, the sack of hazelnuts and lavender",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: a request for a total, held as WANTS; the reply's 'Five gold the lot' was stored. Unclear feedback: the chip 'NOT BOUGHT ... no agreed price or price limit' was read by the player as another takeover failure",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"WANTS — a basket of apples, the sack of hazelnuts and a bunch of lavender, with a fistful of nuts free; no price is known.\" → prose \"Five gold the lot, and the fistful of nuts thrown in on top\" → offer.t32.4 l1 5 gold (firm); chip \"NOT BOUGHT — ...: no agreed price or price limit\"; player \"Takeover failed again last turn; the seller's plain five-gold total is now spoken\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "input": "Five gold it is — basket of apples, sack of hazelnuts, bunch of lavender, fistful of nuts free. I pay the five gold.",
+   "intent": "Buy the lot for the named five gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the free fistful of nuts is part of the paid lot",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — a basket of apples, the sack of hazelnuts and a bunch of lavender, with a fistful of nuts free for 5 gold\" → \"transaction.completed {offer.t32.4, l1, gold 5} · coin pc -5 · object.created (holder pc, how bought)\"; prose \"Five gold crossed the counter into her palm\"; gold 17 → 12.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "cause": "order_terms_not_recorded: the haggled order (15 total, 9 down, 6 on delivery) never became a bookable record — t10 offer_rejected (quote_not_found), t11 the deposit pay turned into a 9-gold purchase limit and the terms rejected, t12 planner failed on 'nine' (money_ambiguous), t13 CLARIFY with the stale 18",
+   "length": 4
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regular end 'done' after 17 inputs; integrity OK at the end (run.json notes and status line 'integrity: OK'). The planner failure (t12) and the extractor failure (t15) were absorbed by safe continuations; no product abort.",
+ "notes": [
+  "End and save: 'done' after 17 inputs (guide limit), milestones 2/2, final integrity OK (0 fold errors, 0 validation problems), 2 runner safe continuations (t12, t15); save consistent. Gold 50 → 12 over four booked purchases, each at the agreed amount (4, 14, 15, 5).",
+  "Main failure: a custom order with deposit is not bookable. t10–t13 chain (quote_not_found, deposit pay turned into a purchase limit, planner money_ambiguous, stale-price CLARIFY 18) cost three unnecessary follow-up inputs (t11–t13); he then bought the shelf basket instead. The narrator keeps the order alive ('chalked ... nine gold, down today' t11; 'your ordered basket comes in three days' t14) while state has no order and no deposit.",
+  "Unclear feedback: t13 CLARIFY quoted 18 for the order against the agreed 15; t16 'NOT BOUGHT — ... no agreed price' on a price request read by the player as a takeover failure; t15 WORLD TAKEOVER INCOMPLETE (6 lines of unknown type 'regard'/'offer_line') lost the stall prices (recovered next input).",
+  "World: t6 the extractor's shop place line left no trace (no place, no move, no rejection); t14 npc_duplicate (the sister npc.sister_of_the_apothecary re-created as npc.marta). No other currency.",
+  "Targeted K17: no PRICE STANDS in the run (guard not exercised, no wrong hold); every NPC→PC hand-over was paid (no purchase_unbooked needed, no gift to refuse); money exact. HUD: all 15 inputs text (t1 creation look 'tab-sheet' closed), trade tab never opened, no pay card, so no HUD/free-text mismatch could show."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text (t1 had a look 'tab-sheet' that was closed, nothing sent; not counted). Every order, haggle and payment went through words. The trade tab ('⚖Handel1/2') was on screen from t5 and never opened; no pay card appeared; no HUD block or refusal."
+ },
+ "pair": null,
+ "targeted": {
+  "price_guard": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": null,
+     "what": "no 'PRICE STANDS' chip and no 'that offer stands until they meet again later' correction anywhere in chat.jsonl, digest, avereth-events or the player's screens"
+    },
+    {
+     "turn": 16,
+     "what": "possible trip point passed: the apple seller's lot 'a basket of apples, the sack of hazelnuts and a bunch of lavender' (5 gold) after her 'two apples' (4 gold, t4/t5; that offer was already accepted and closed) was stored and booked at 5, no hold"
+    },
+    {
+     "turn": 9,
+     "what": "the apothecary's new shelf-basket line (15) beside his open t7 lines (antidote 9, healing salve 7, marshroot tincture 3) was stored without a hold (no shared ware)"
+    },
+    {
+     "turn": 14,
+     "what": "agreed prices booked as agreed: t5 4, t8 14, t14 15, t17 5. At t14 the 15 was the turn's agreement (his words, CLARIFY option, narrated 'Fifteen gold, in full'); the seller's t10 'fourteen outright' was never recorded (quote_not_found), so the CLARIFY offered the older 15 — not a guard hold"
+    }
+   ],
+   "verdict": "Not exercised: no price-hold message occurred, no new price was wrongly held, and no real raise within one encounter happened to be held. No told, agreed price was booked differently from its agreement; the one told agreement that was not booked at all is the t11 deposit (deposit_not_bookable, not a guard issue)."
+  },
+  "goods_without_payment": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "thing": "two apples (obj.t9.two_apples)",
+     "from": "npc.p_apple_seller",
+     "status": "paid 4 gold, transaction.completed offer.t8.1"
+    },
+    {
+     "turn": 8,
+     "thing": "Lesser Mana Restorative phial + Beetlewing powder pouch",
+     "from": "npc.p_apothecary",
+     "status": "paid 14 gold, transaction.completed offer.t14.2 [l1, l5]"
+    },
+    {
+     "turn": 14,
+     "thing": "shelf basket of bog-wort / fen cranesbill",
+     "from": "npc.p_apothecary",
+     "status": "paid 15 gold, transaction.completed offer.t18.3 l1"
+    },
+    {
+     "turn": 17,
+     "thing": "basket of apples, sack of hazelnuts, bunch of lavender, fistful of nuts 'thrown in'",
+     "from": "npc.p_apple_seller",
+     "status": "paid 5 gold, transaction.completed offer.t32.4; the free fistful is part of the paid lot"
+    },
+    {
+     "turn": 11,
+     "thing": "chalked slate of the order",
+     "from": "-",
+     "status": "created held by the apothecary (story object), not moved to him"
+    },
+    {
+     "turn": 16,
+     "thing": "fistful of nuts and the stack",
+     "from": "npc.p_apple_seller",
+     "status": "laid on the stall, 'hand flat on the stack, waiting' — no hand-over told before payment, nothing moved"
+    }
+   ],
+   "verdict": "OK: every thing that came to him was bought and booked; no ware moved without booked payment, no 'purchase_unbooked' rejection was needed (no story hand-over of an unbooked purchase occurred), and no gift outside a purchase was told, so none could be refused. The BUY-01 situation itself did not arise."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "amount": -4,
+     "to": "npc.p_apple_seller",
+     "why": "two apples",
+     "agreement": "'Two apiece, so four gold for the pair' / 'Four gold for the two — done'",
+     "ok": true
+    },
+    {
+     "turn": 8,
+     "amount": -14,
+     "to": "npc.p_apothecary",
+     "why": "Lesser Mana Restorative 12 + Beetlewing powder 2",
+     "agreement": "stored lines 12 + 2, his 'fourteen gold together'",
+     "ok": true
+    },
+    {
+     "turn": 14,
+     "amount": -15,
+     "to": "npc.p_apothecary",
+     "why": "shelf basket of herbs",
+     "agreement": "'The ready-made basket, fifteen gold in full' / 'Fifteen gold, in full, for the basket on the shelf'",
+     "ok": true
+    },
+    {
+     "turn": 17,
+     "amount": -5,
+     "to": "npc.p_apple_seller",
+     "why": "lot of apples, hazelnuts, lavender (+ free nuts)",
+     "agreement": "'Five gold the lot'",
+     "ok": true
+    },
+    {
+     "turn": 11,
+     "amount": 0,
+     "to": "npc.p_apothecary",
+     "why": "9-gold deposit on a 15-gold order: told as agreed and chalked ('nine gold, down today'), no explicit coin hand-over narrated; NOT BOUGHT",
+     "agreement": "t10 'fifteen for a basket to order, nine down today, six on delivery'",
+     "ok": false
+    }
+   ],
+   "verdict": "Final gold 12 = 50 − 4 − 14 − 15 − 5, exactly the booked agreements; no wrong amount, no money without choice, no other currency. Gap: the agreed order with 9 down (t11, repeated t12–t13) was never booked while the story keeps the order alive, so story and state differ about the order (not about coin actually shown changing hands)."
+  }
+ }
+}

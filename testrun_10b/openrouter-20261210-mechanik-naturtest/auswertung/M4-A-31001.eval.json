@@ -1,0 +1,549 @@
+{
+ "run": {
+  "id": "M4-A-31001",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-A-31001)",
+  "guide": "nt_a_tavern_hud",
+  "class": "Warrior",
+  "seed": 31001,
+  "city": "Glassmere",
+  "product": "K8 = 62cbe0f2",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-A-31001/20261210-190813Z-nt_a_tavern_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "last_turn": 17,
+  "basis": "runs/M4-A-31001/20261210-190813Z-nt_a_tavern_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/action_input/events, player.jsonl screens, evaluation.json), logs/M4-A-31001.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere and look for an inn or tavern with a room and food",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.glassmere relation search → \"FINDS — Glassmere (city) has: inns and taverns (meals, rooms). ... nothing is bought, sold, priced or handed over yet\" → \"time +10 (asking around) · moved → loc.glassmere · time +15 (travel) · place+ loc.glassmere.lens_and_ladle (site, parent loc.glassmere) · place+ loc.glassmere.weighing_glass\", d0 09:00 → 09:25; prose \"He found the Lens and Ladle easily enough, a long low building on the waterfront street\", then the street quarrel (Drav and the woman) starts behind him. Next input joins the crowd (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Step into the crowd and propose a fair public search of the accused woman",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to into the crowd, within Glassmere: he stays at Glassmere; no other place is reached by this step.\"; prose \"The crowd gave way a little as Alaric pushed in\", the woman offers \"Check everything, his too\"; extraction applied (1 thread change rejected, no loss).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Press Drav to accept the public search and let her wrist go",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Aye, we search,\" ... \"three coppers, a bit of string, a bent tin whistle\" (coppers in the woman's pocket); the oilcloth coat walks off (entity+ npc.suspect).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Point Drav to the man in the oilcloth coat and go after him",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking (scene move). npc_duplicate (quality finding, invisible to the player): the man in the oilcloth coat, entered at t5 as npc.suspect, was entered again as npc.coatman; the fight later ran on npc.coatman",
+   "npc_return": {
+    "who": "man in the oilcloth coat (npc.suspect, created t5)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the oilcloth coat, walking down the street, within Glassmere: he stays at Glassmere\" → \"entity+ npc.coatman lamp-oil haggler early thirties sandy-haired oilcl… · scene.position {\\\"id\\\":\\\"npc.coatman\\\",\\\"band\\\":\\\"ENGAGED\\\",\\\"cover\\\":\\\"partial\\\"}\"; t5 \"entity+ npc.suspect suspect man in an oilcloth coat, seen by the lam\"; prose \"the lamp-oil haggler, of course, the same man from the cask\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Demand the purse from the haggler in front of the street",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"The left side swung heavy, low, and a corner of something dark and cracked leather showed\"; object.created \"heavy lump in the haggler's coat\" (holder npc.coatman).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Point out the heavy coat and tell the haggler to lift the hem",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"It's not a purse,\" ... \"the watch, get the watch\"; thread.set \"the watch has been sent for and is coming to the scene\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Step to the alley mouth and block it, urging the haggler to hand the purse over",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok. The narrator ended with the haggler bolting 'straight at the alley, at Alaric'; the engine rightly started no fight (no harm, no hostile act yet) and said so.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the alley mouth, within Glassmere\"; prose \"Drav's purse sat against his thigh ... and a second thing under it ... a thin leather glove\", \"Shoulder down, straight at the alley, at Alaric —\"; object.created Drav's tar-brown purse and the green glove (holder npc.coatman); correction \"the lamp-oil haggler did not turn on Alaric in the last reply (not hostile toward Alaric and not harmed by him); no fight started.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Stop the bolting haggler with a shoulder block, no weapon",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "clarify_skill: the words named no skill ('a shoulder block — no weapon'), the planner left skill null with the hint 'names brace' and the engine asked Basic Attack or Heavy Slash (nothing spent, nothing told). Mild: only Basic Attack fits 'no weapon'. Rated refusal false by the convention for a CLARIFY on a legitimate action (M1-E-31011 #9). Recovered next input. The HUD look did not count: the runner pressed open:combat-start on the already open section, which folded it (harness)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] Which skill does Alaric use for \\\"I brace and catch him with a shoulder block — no weapon, just stop the runner so\\\"? (names brace) Options: Basic Attack · Heavy Slash. Nothing was spent or rolled\"; plan use_skill skill null target npc.coatman; harness look: hud [open:combat-start, action:skill:warrior.basic_attack, aim:npc.coatman] → \"\\\"action:skill:warrior.basic_attack\\\" is no control on the screen\" (the screen had listed open:combat-start as \"a folded section: open; using it folds it\"), then sent as text only.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Shoulder-block the haggler with Basic Attack (HUD aim + skill)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "hud_target_required: one extra HUD selection (turn succeeded). Minor narrator_contradiction: the prose had the watch pin the haggler 'cheek to the cobbles' while the engine kept the fight running (Alaric's turn, round 2); the player noticed it",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 4,
+   "evidence": "look 1 held: \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\" while the only aim offered was \"aim:npc.coatman — Lamp-Oil Haggler · ENGAGED\"; sent with aim + skill (label \"Basic Attack → Lamp-Oil Haggler · 5 STA\"); panel \"COMBAT START\", \"Lamp-Oil Haggler: holds — not hostile, not yet harmed\", \"Alaric: Basic Attack → Lamp-Oil Haggler · STA 100 - 5 = 95\", \"19 damage → Lamp-Oil Haggler HP 85 - 19 = 66\", \"Bare-Handed Blow → Alaric 2 damage\"; prose \"The haggler, cheek to the cobbles, was looking at Alaric too.\"; next observation \"combat panel still lists the haggler as target though he is pinned\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:npc.coatman",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the skill alone was held for 'Aktionsziel wählen' although the combat-start section offered a single aim (the haggler); one extra selection, then sent and booked"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Give the watchman his account and step back from the haggler, hands open",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok mechanically (move away booked inside the running fight; the haggler closed and hit for 2, by the rules). Quality: the account to the watchman got no answer; the narrator had to undo its own t11 pin ('rolled off his cheek, shoved the knee off his back')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan move dir away target npc.coatman → panel \"Alaric: moves away (Lamp-Oil Haggler ENGAGED → SHORT)\", \"Lamp-Oil Haggler (moves SHORT → ENGAGED): Bare-Handed Blow → Alaric\", \"2 damage → Alaric HP 83 - 2 = 81\"; prose \"The watchman's stave lifted off the haggler's shoulder as Alaric's hands opened — a small, flat check of motion, not an answer.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Step clear and let the watch take the man (HUD 'Zurückweichen')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "action_input label \"Zurückweichen\", hud_binding use → panel \"Alaric: moves away (Lamp-Oil Haggler ENGAGED → SHORT)\", \"Lamp-Oil Haggler: Ausweichen · −25 % Distanzschaden bis zum nächsten eigenen Zug\"; prose \"Between him and Alaric now stood nothing but open ground\"; a hostile-watchman line was rightly refused (correction \"the watchman did not turn on Alaric\").",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Keep out of it and let the watchmen finish (HUD 'Zurückweichen')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the haggler fled by narrated intent. Minor: the prose names a band ('Alaric stood at MEDIUM range') while the panel has the haggler at LONG",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "panel \"Alaric: moves away (Lamp-Oil Haggler SHORT → MEDIUM)\", \"Lamp-Oil Haggler: moves away (MEDIUM → LONG) — narrated intent\", \"Range: Lamp-Oil Haggler LONG\"; prose \"He ran.\", \"Alaric stood at MEDIUM range on open ground ... it was his move to make or not make.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Sprint after the fleeing haggler and block him down when he closes in",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the sprint was booked as a chase and failed on the escape roll (rules); the attack was conditional on closing in. hud_target_required: one extra HUD selection although the haggler was the only foe in the fight (HUD-10, not in K8). Extractor created npc.thief, a duplicate of the fled haggler npc.coatman",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "charge_words:ok",
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "look 1 held \"HUD-Auswahl nicht sendbar: Aktionsziel wählen.\" for \"action:sprint:closer\" (combat panel: select-target Lamp-Oil Haggler or Drav, Drav not in the fight); sent with select-target + select-skill + sprint, label \"Sprint heran (ganzer Zug, zwei Bänder) → Lamp-Oil Haggler\"; panel \"Alaric: moves closer (Lamp-Oil Haggler LONG → out of range (escaped)) — the chase fails: it gets away (escape d100 30 <= 50)\", \"COMBAT END — Lamp-Oil Haggler escaped\", \"SKILL +18 PP Basic Attack\"; 'when I close in' read as sprint closer, not as an attack; then \"entity+ npc.thief thief sandy-haired haggler in a torn coat, purse-thief\" (descriptor per.haggler) beside the fled npc.coatman.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:npc.coatman",
+     "select-skill:warrior.basic_attack",
+     "action:sprint:closer"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "'Sprint heran' alone was held for 'Aktionsziel wählen' with a single foe in the fight (HUD-10 is not in K8); the skill selection was dropped by the whole-turn sprint, as it should be"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Tell Drav he will see the watch later and make for a tavern in Glassmere to find the innkeeper",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "clarify_place: 'a tavern in Glassmere' with two known inns; both planner readings were a place CLARIFY instead of the search used at t3 (FINDS). Recovered next input. The CLARIFY showed raw place IDs, cut off mid-word, and the words to Drav were not told",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] Which inn do you make for? Options: loc.glassmere.lens_and_ladle (Lens and Ladle, the cheap inn  · loc.glassmere.weighing_glass (Weighing Glass, an inn below t. Nothing was spent or rolled\"; Plan (repaired) [[clarify about place], [clarify about action]]; state stays loc.glassmere, d0 09:34 → 09:34.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Go to the Lens and Ladle and look for the innkeeper",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the inn was entered as a place, the innkeeper was created at once with her home there, and both named prices were stored as a firm offer (breakfast from the sentence's coin word). Run ends here",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Lens and Ladle\" → \"moved → loc.glassmere.lens_and_ladle · time +15 (travel) · entity+ npc.innkeeper_ll ... home loc.glassmere.lens_and_ladle\", d0 09:34 → 09:49; innkeeper \"Beds are two gold, breakfast's one, and if you want the fish stew you've caught the last of yesterday's, which is why it's cheap.\" → offer.created offer.t34.1 [l1 \"a bed for the night\" 2 gold firm, reason literal; l2 \"breakfast\" 1 gold firm, reason coin_from_sentence]; panel \"SHOP — merchant: a bed for the night · 1 for 2 gold · lodging\"; the unpriced stew was not stored (correct).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Different run from the original: the opening paired the same seed and town, but at t3 the narrator set a street quarrel (Drav, the accused woman, a pickpocket in an oilcloth coat) in front of the Lens and Ladle, and the player followed it for 13 inputs. No food, drink or room was ordered, no payment, no Guild visit; the tavern trade that failed seven times in the original (t5–t11) was never reached. Gold 50 → 50 throughout, no misbooking.",
+  "Mechanics in the reached situations were clean: scene moves (t4, t6, t9), the engine refused to start a fight on a narrated charge without harm (t9), the HUD combat start and Basic Attack (t11, 19 damage), three HUD/text band moves (t12–t14) and a sprint chase lost on the escape roll (t15, d100 30 ≤ 50). Integrity OK, regular end 'done' after 17 inputs → product_abort false.",
+  "Two CLARIFYs on legitimate inputs, each recovered on the next input: a skill question for 'shoulder block — no weapon' (t10, hint 'names brace') and a place question for 'a tavern in Glassmere' (t16), which showed raw place IDs cut off mid-word and dropped the words to Drav. HUD: 'Aktionsziel wählen' with a single aim (t11) and a single foe (t15, HUD-10 not in K8) cost one extra look each; t10's look was a runner error (open:combat-start folded the open section).",
+  "World continuity: the narrator had the watch pin the haggler at t11 while the engine kept the fight running, and had to undo it at t12. The extractor entered the same man three times: npc.suspect (t5), npc.coatman (t6, used by the fight) and, after his escape, npc.thief (t15) (npc_duplicate ×2, invisible to the player). No WORLD TAKEOVER INCOMPLETE, no OVERREACH, no PRICE STANDS in the run.",
+  "Positive at the end: the first arrival in the inn (t17) was booked as a place (loc.glassmere.lens_and_ladle), the innkeeper was created with that home, and both prices were stored as one firm offer (bed 2, breakfast 1 via coin_from_sentence); the unpriced stew was correctly left out. 'coppers' appears once in prose (t5)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 4,
+  "turns_text": 11,
+  "combat_turns_hud": 4,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text (t1 had a harness look 'choice=Warrior'). Mixed: t11 (aim + Basic Attack, combat start), t13 and t14 ('Zurückweichen'), t15 (target + skill + 'Sprint heran'); all four are combat turns. harness = t10: the look pressed open:combat-start on an already open section, which folded it, so 'action:skill:warrior.basic_attack' was no longer on screen; the turn then went as text (→ skill CLARIFY). Holds by the product: t11 and t15 'HUD-Auswahl nicht sendbar: Aktionsziel wählen' with a single aim/foe; both sent on the next look in the same turn (hud_block, not refused_false). HUD and words never booked differently. No pay card, trade tab or rest tab was used; the trade tab showed 'Handel3' from t10 on but was never opened."
+ },
+ "pair": {
+  "original": "M1-A-31001",
+  "original_eval": "eval/M1-A-31001.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 4,
+    "recovery_opp": 12,
+    "recovered": 1,
+    "false_refusals": 7,
+    "misbookings": 1,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 13,
+    "recovery_opp": 2,
+    "recovered": 2,
+    "false_refusals": 2,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 4,
+    "cause": "planner_scene_for_place",
+    "what": "'I step in' at the inn's doorway was booked as a scene move within Glassmere, so the PC never entered the inn place (root of the later place and barwoman duplicates); the round was rightly left pending",
+    "now": "not_reached",
+    "note": "the deictic 'step in' from an inn doorway did not occur. Related only: t17 'I make for the Lens and Ladle' (inn named) → \"moved → loc.glassmere.lens_and_ladle\" and the innkeeper got her home there; a named go worked on a989a370 too (original t13), so this is no evidence of a fix"
+   },
+   {
+    "turn": 5,
+    "cause": "extractor_dropped → engine_false_refusal",
+    "what": "the barwoman who named the price was not created as a person, so paying her gave 'CANNOT PAY — the one he means to pay is not here'",
+    "now": "not_reached",
+    "note": "no order or payment was made. The precondition looked sound at t17: the innkeeper who named the prices was created in the same reply and is the seller of offer.t34.1"
+   },
+   {
+    "turn": 6,
+    "cause": "price_coin_word",
+    "what": "'Nine the lot' and his 'Then it's nine the lot' carried no coin word: no offer stored, his limit not read (NOT AGREED IN ADVANCE)",
+    "now": "not_reached",
+    "note": "no price agreement by the player. Related: t17 \"breakfast's one\" (no coin word next to the number) was stored as 1 gold via reason coin_from_sentence, because the sentence carried 'two gold'"
+   },
+   {
+    "turn": 7,
+    "cause": "offer_not_recorded → free payment card",
+    "what": "the named 9-gold total was not stored, so the pay became a confirmation card; the narrator then raised the price to 22",
+    "now": "not_reached",
+    "note": "no payment attempted"
+   },
+   {
+    "turn": 8,
+    "cause": "planner_price_words (F4-like)",
+    "what": "'twenty-two gold' rejected as no single amount (money_not_found), whole input failed",
+    "now": "not_reached",
+    "note": "no payment attempted"
+   },
+   {
+    "turn": 9,
+    "cause": "planner_missed + narrator_overreach",
+    "what": "empty plan for a chosen payment; the narrated payment was flagged OVERREACH and dropped",
+    "now": "not_reached",
+    "note": "no payment attempted; no OVERREACH chip in the run"
+   },
+   {
+    "turn": 10,
+    "cause": "engine_false_refusal + price_anchor_misapplied",
+    "what": "hand-over words not read; 'PRICE STANDS' bound the 10-gold house-throw line to the whole lot",
+    "now": "not_reached",
+    "note": "no PRICE STANDS chip in the run"
+   },
+   {
+    "turn": 11,
+    "cause": "planner_missed",
+    "what": "empty plan although an open 10-gold offer existed; narrated payment again flagged as overreach",
+    "now": "not_reached",
+    "note": "no payment attempted"
+   },
+   {
+    "turn": 15,
+    "cause": "coin_as_item",
+    "what": "the courier's gold piece was booked as an inventory object instead of +1 gold",
+    "now": "not_reached",
+    "note": "no coin was received in the run (GELD-01 is in K8 but untested here)"
+   },
+   {
+    "turn": 16,
+    "cause": "coin_as_item (consequence)",
+    "what": "the retake of the coin found the object already held; gold stayed 50",
+    "now": "not_reached",
+    "note": "no coin was received in the run"
+   },
+   {
+    "turn": 17,
+    "cause": "npc_duplicate (from place duplicate) + memory_gap",
+    "what": "on the return to the inn a new barwoman was created who contradicted the original's promise",
+    "now": "not_reached",
+    "note": "the run ended at the first arrival in the inn; no return to an established person. A different duplicate occurred at t15 (the fled haggler npc.coatman re-created as npc.thief by the extractor), not in a return situation"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 10,
+    "cause": "clarify_skill",
+    "what": "'shoulder block — no weapon' got a skill CLARIFY (Basic Attack or Heavy Slash, hint 'names brace'); combat began one input later via HUD (t11)"
+   },
+   {
+    "turn": 16,
+    "cause": "clarify_place",
+    "what": "'a tavern in Glassmere' with two known inns got a place CLARIFY with raw, truncated place IDs instead of the t3-style search; the words to Drav were not told; recovered at t17"
+   }
+  ],
+  "verdict": "Better only within its own, different situations: 13 of 15 inputs immediate (original 4 of 15), no misbooking, both misses were CLARIFYs recovered on the next input. All 11 original failures are not_reached: the run turned into a street theft and chase and ended on the first arrival in the inn, so it gives no evidence on whether K8 fixes the original's tavern ordering, coin and return failures."
+ }
+}

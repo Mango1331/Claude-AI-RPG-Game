@@ -1,0 +1,1175 @@
+{
+ "run": {
+  "id": "M3-M-32059",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Mage",
+  "guide": "nt_p2_mage_hud",
+  "seed": 32059,
+  "city": "Glassmere",
+  "product_state": "K12",
+  "candidate": "K12 = 6f94354d: K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01 + GELD-03 + PAIR-01",
+  "commit": "6f94354d",
+  "git": "6f94354d9066",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-M-32059/20261210-195951Z-nt_p2_mage_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 200: no terminal player response). No retry sent."
+  },
+  "end_kind": "harness",
+  "end_reason": "Technical (harness) abort, not a product abort: after turn 42 the test player's decision call (turn 43, after a HUD look) returned HTTP 200 without a terminal answer (finish 'error', remote completion unknown); by rule no retry was sent.",
+  "technically_aborted": true,
+  "last_turn": 42,
+  "last_played_turn": 42,
+  "inputs_played": 40,
+  "inputs_note": "Only 40 player inputs (t3–t42) after character creation (t1–t2); the planned long campaign was cut short by the harness."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild and register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay\"; d0 09:00 → 09:15 (+15 travel); the board sites are filed in the countryside at arrival: \"place+ loc.glassmere.umland.the_roadside_verge_outside_glassmere (wilderness, parent loc.glassmere.umland)\", likewise the Hollowmere pasture-lands, Corley's orchard and the weir (MECH-04 ok); the clerk is created as npc.clerk_glassmere_guild",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Give his name and ask the clerk for the fee terms before deciding",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction (quality): the clerk invents a 1-gold Power Rank reading outside the Guild canon",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invented_guild_fee"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; clerk: \"Twenty gold today, one gold if you want a rank reading while you're here.\"; the extractor refused the invented fee as an offer: \"REJECTED offer:guild_canon_price\" (\"the Guild's fees and documents are the engine's canon, not an ordinary offer\"); the canon registration includes the crystal reading (t5)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Register for 20 gold and buy the rank reading for one gold more",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (GELD-02 canon): the registration was booked once against the canon offer; the 1-gold reading is not a canon fee and was refused, because the registration already read his Power Rank; narrator_contradiction: the reply still asked for the coin",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invented_guild_fee"
+   ],
+   "quality": 3,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":20,\\\"seller\\\":\\\"guild\\\"}\"; gold 50 → 30, booked once; correction \"NOT BOUGHT — a rank reading: the seller's price was not recorded (the Guild's fees and documents are the engine's canon, not an ordinary offer)\"; prose after the reading: \"The rank reading's one gold.\" He held out his palm.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Pay the clerk one gold for the rank reading",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: a free payment to the clerk (no canon fee) goes to the pay card; confirmed by #pay at t7. Value note: the reading was already included in the registration (narrator-invented fee)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOT PAID — payment card dec.pay.t6.1: pay the guild clerk 1 gold for the rank reading. Wallet 30 gold → 29 gold. Nothing changed hands. Only the player's own message \\\"#pay dec.pay.t6.1\\\", sent on its own, pays exactly this; words do not.\"; prose consistent: the clerk \"looked at it without reaching for it\"; gold 30 → 30",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Confirm the pay card for the rank reading (#pay)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // PAY] PAID — 1 gold to the guild clerk for the rank reading (card dec.pay.t6.1). Wallet 30 gold → 29 gold.\"; \"transaction.completed {\\\"to\\\":\\\"npc.clerk_glassmere_guild\\\",\\\"gold\\\":1,...,\\\"native\\\":true}\"; booked once",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Take the plate, walk to the Novice board and read it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO DO — he holds Guild plate already.\"; \"MOVES — to the Novice contract board, within Adventurers' Guild hall, Glassmere\"; \"READS the Novice board\"; wolves: \"reported individuals L4–7 · ... · reported minimum exceeds your level 1\"; tusker the same; grotto \"Risk: groups and stronger foes\"; the prose names the rewards correctly (dog thirty, wolves and boar 'well past a hundred', grotto fifty); the axe woman npc.woodaxe_woman is created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Accept the Feral Dog contract (board button and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Feral Dog on the Guild Verge\\\" at the Guild desk ... Contract memory: 1 kill — counts: grown dog kind, level 1+, killed in his fights anywhere in Glassmere countryside; the notice's feral dog at the roadside verge outside Glassmere is only where they were seen, not a condition\"; \"quest.status ... from listed to active\"; the clerk repeats the count rule in his own words",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.feral_dog_on_the_guild_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "board button bound; the acceptance was also in the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Go out the north road to the verge and look for the dog",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the roadside verge outside Glassmere\"; \"moved → loc.glassmere.umland.the_roadside_verge_outside_glassmere\" · \"time +60 (travel)\"; the dog appears: \"scene.position {\\\"id\\\":\\\"mon.crferal_dog_verge\\\",\\\"band\\\":\\\"LONG\\\"...}\", aware (L1, 23 HP); prose \"sixty paces off\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Step closer and cast Arcane Bolt at the dog",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "look 0 held: \"HUD-Auswahl nicht sendbar: Feral Brown Dog A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; look 1 sent \"Näher gehen → Arcane Bolt → Feral Brown Dog A · 10 MP\"; log: dog \"LONG -> MEDIUM -> SHORT\", Alaric \"Feral Brown Dog A SHORT -> ENGAGED\", \"10 + INT 6×1.875 + MATK 10 = 31.25\" → 30, HP 23 → 0; MP 72 → 62; \"quest.ready\"; no damage taken",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:mage.arcane_bolt",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 ('open:combat-start', 'aim:mon.crferal_dog_verge', 'action:skill:mage.arcane_bolt') was a correct range hold naming the fix; look 1 added the step and sent (action-send visible, no new aim)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Walk back to the Guild hall and turn in the dog contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "guild clerk npc.clerk_glassmere_guild and the axe woman npc.woodaxe_woman",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:prose_foreign_glyph"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\"; \"TURNS IN — \\\"Feral Dog on the Guild Verge\\\": ... the Guild accepts the turn-in and pays 30 gold. Wallet 59 gold.\"; gold 29 → 59, \"level.up ... level 2\"; the clerk remembers (\"quicker than expected, out of a Novice\"); prose glitch \"the woodcutter woman was back,斧 slung\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Assign 5 stat points ('#assign INT 2 WIL 2 VIT 1' inside a sentence)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: the #assign inside prose was not run and no hint was given; the narrator told the gain; applied at t14",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"he turned two of the new points into the study that made bolts fly cleaner, two into the stubbornness ... and left the last to the body\"; report \"stat_words: the player spent Stat Points in words, not with #assign; nothing was assigned\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "#assign INT 2 WIL 2 VIT 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] INT +2 -> 8 / WIL +2 -> 8 / VIT +1 -> 6 / Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Accept the Hollowmere wolves contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator slip: the seal is told as 'READY sheen' at acceptance",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Wolves Worrying the Flock at Hollowmere Pastures\\\" ... Contract memory: 4 kills — counts: grown wolf kind, level 4+, killed in his fights anywhere in Glassmere countryside ... Payout (120 gold)\"; the board had warned \"reported minimum exceeds your level 1\" (he is level 2); prose \"the slip came back across the counter with its seal gone to that same READY sheen — except this one wasn't done with him yet\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Travel to Hollowmere Pastures to hunt the wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the pasture-lands and wood-edge of Hollowmere\"; \"moved → loc.glassmere.umland.the_pasture_lands_and_wood_edge_of_hollowmere\" · \"time +60 (travel)\"; shepherd npc.shepherd_hollowmere created; \"You'll be from the Guild, then\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Greet the shepherd and ask where and when the wolves strike",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; stale threat thread: the dead feral dog's thread (thread.t9.1) stayed open after the kill and confused the player",
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_threat_thread"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; shepherd: \"Four of them, the huntsman reckoned, from the tracks — grown ones\"; thread.t9.1 \"The feral dog of the roadside verge has emerged from the hedge gap and watches Alaric\" stayed \"open\" since t9 (dog dead at t11); player: \"A threat note places the feral dog I killed earlier now watching me from the hedge gap — odd\"; also \"HUD still lists the feral dog quest as acceptable\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Ask to see the drag trail, propose tracking by day, watch the treeline",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCHES the treeline for wolves ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 22) → SUCCESS\"; a grown wolf seen on the firebreak rides heading to the oaks; \"place+ loc.glassmere.umland.the_pasture_lands_and_wood_edge_of_hollowmere.denser_stand_of_oaks (site, parent loc.glassmere.umland.the_pasture_lands_and_wood_edge_of_hollowmere)\" (countryside, MECH-04 ok); the shepherd goes off to mend as asked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Follow the rides to the oak stand, searching for tracks or a den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to denser stand of oaks\"; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 90) → FAILURE\"; prose \"Nothing. Not a print he could swear to\"; arrival stealth automatic; d0 12:45 → 13:15",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Follow the rank smell deeper into the stand, quietly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "creature: the living chained fold dog mon.crefold_dog (never fought, threat false) was booked dead by the extractor from a reply about eaten lamb remains; no gold, XP or quest effect",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_wrong_entity: a 'dead' delta for a bystander creature; never corrected",
+   "npc_return": null,
+   "watch": [
+    "new_issue:extractor_killed_bystander"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to deeper in, toward the rank smell, within denser stand of oaks\"; den, bed and lamb skull found; extractor delta {\"type\": \"dead\", \"who\": \"mon.crefold_dog\"} → \"entity.status {\\\"id\\\":\\\"mon.crefold_dog\\\",\\\"status\\\":\\\"dead\\\"}\"; the dog was created at t17 as \"chained dog at the fold\" with \"threat\":false; later prose follows the state: \"The chained dog's stake stood empty by the fold\" (t32)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Take the lamb remains and keep a downwind watch above the den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — eaten lamb remains along.\"; \"WAITS a careful watch from downwind above the den entrance ... (at most 120 minutes; the story decides how long it takes and what it yields)\"; \"time +75 (activity)\"; Grey Wolf B (L5, 41 HP) enters at MEDIUM, awareness \"suspicious\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "inventory tab opened only to look; take and watch went through the words"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Loose an Arcane Bolt at the waiting wolf from cover",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; no ambush because the wolf was already 'suspicious'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "log: Grey Wolf B \"MEDIUM -> SHORT -> ENGAGED\" (initiative 14 vs 7), Alaric \"Arcane Bolt\" \"10 + INT 8×1.875 + MATK 10 = 35\" → 34, HP 41 → 7; Bite 14, Alaric 80 → 66; MP 71 → 61; encounter enc.t20 active",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Finish the wolf: Arcane Bolt chosen in the HUD only (skill + send, no target click)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: HUD-10 – the only foe became the target, action-send was offered, the turn played",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "steps \"select-skill:mage.arcane_bolt\", \"action-send\"; sent as \"Arcane Bolt → Grey Wolf B · 10 MP\" (\"Auswahl + Rollenspiel\", selection target mon.cwolffern_corridor); \"round once = 31\", HP 7 → 0; MP 61 → 51; \"Combat XP (Grey Wolf B 300)\", level 3; 'Aktionsziel wählen' did not appear",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Assign stat points in words, loot the den mouth, withdraw along the rides",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: stat words refused with the #assign hint (nothing told as gained); loot search and the walk booked",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOT DONE — \\\"I assign my 5 free stat points to INT 2 WIL 3\\\": his Free Stat Points are spent only by the System command #assign, never by words\"; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 38) → SUCCESS\" → \"heavy brass bell\" to him; \"GOES — to along the firebreak rides, a place not known yet\" → \"place+ ...along_the_firebreak_rides (site, parent loc.glassmere.umland.the_pasture_lands_and_wood_edge_of_hollowmere)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "#assign WIL 3 INT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] WIL +3 -> 11 / INT +2 -> 10 / Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Walk on to Hollowmere village, get the arm bound, look for a room",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; narrator_contradiction: the healer is told taking 'three gold' that was never booked; the reply's place line into the Wool Shears (inside the village he walked to) was booked silently (LOC-01: a place inside his location stays silent)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:narrated_payment_unbooked"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Hollowmere village, a place not known yet\"; \"place+ ...hollowmere_village (settlement, parent loc.glassmere.umland.the_pasture_lands_and_wood_edge_of_hollowmere)\"; \"RUNS ERRANDS get my arm bound properly\"; \"moved → ...hollowmere_village.the_wool_shears · time +15 (travel)\"; prose Merrow \"took his coin — three gold\", gold 59 → 59 (only a fact 'stitches_fee'); landlord \"Bed, stew, and breakfast — eight gold the lot, if you're staying.\"; correction \"not binding: the reply names an open condition (\\\"if\\\")\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Accept the landlord's 8 gold for bed, stew and breakfast, eat and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: 'if you're staying' was read as an open condition (offer.t52.3 l2 terms 'unverified'), so the plain 8-gold lot could not be accepted; then the landlord's new 'Twelve gold' was dropped by the extractor check ('a price the reply does not name': the quote span 'twelve the lot now, bed, stew and breakfast' had no coin word); booked only at t31 (4 gold)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — bed, stew, and breakfast for the night: the price is not confirmed by the story; the other side has made no binding offer yet.\"; \"NOT DONE — \\\"then eat and sleep until morning\\\"\"; offer.t52.3 l2 \"Bed, stew, and breakfast — eight gold the lot, if you're staying\" \"terms\": \"unverified\"; reply \"Twelve gold, and the room's yours till morning.\" → \"REJECTED offer:offer\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Accept the landlord's twelve gold for the lot, eat and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: the 12-gold reply price of t27 was not recorded; the reply restated 'Twelve gold' plainly, and the price guard then locked the room-only 4-gold board line onto the whole lot (similar_service) and told the narrator so",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "similar_service"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — bed, stew, and breakfast for the night: the price is not confirmed by the story\"; reply \"Twelve gold the lot, then — bed upstairs, stew and bread at the fire, and breakfast when you come down. Twelve gold for the night.\"; correction \"the landlord offered bed upstairs, stew and bread at the fire, and breakfast — the lot for the night at 4 gold in this encounter: that offer stands until they meet again later; the higher price was not booked.\"; the only 4-gold line was l1 \"room for the night\" (\"ROOMS 4 GOLD\")",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Accept the 4-gold lot named by the engine's correction",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_conflict: the t28 price-guard correction told a 4-gold lot; the planner's CLARIFY (rightly by the offer record) says there is none and offers the two real options",
+   "npc_return": null,
+   "watch": [
+    "new_issue:engine_message_conflict"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] The landlord named 12 gold for bed, stew and breakfast (8 gold on his board); there is no 4-gold option for that bundle — how do you proceed? Options: accept the 12 gold bundle · take the 4 gold room only\"; player before: \"Engine confirms a binding 4-gold price while narration and earlier lines said 12; taking the engine figure.\"; the '8 gold on his board' is wrong (board 'ROOMS 4 GOLD, MEAL 2')",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Accept the 12-gold bundle offered by the CLARIFY, eat and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "price_guard_misfire (similar_service): the 12 gold named twice by the landlord and offered by the engine's own CLARIFY was refused as 'no binding offer'; the narrator then had the landlord drop to 4 gold, booked at t31",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "similar_service"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT AGREED — bed, stew, and breakfast for the night: the price is not confirmed by the story; the other side has made no binding offer yet.\"; reply \"No — hold on. ... Four gold the lot. ... Four gold for the night.\"; \"offer.closed {\\\"id\\\":\\\"offer.t52.3\\\",\\\"status\\\":\\\"repriced\\\"}\" · offer.t60.4 l1 4 gold \"firm\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Accept the 4-gold lot, pay, eat, sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the price was pushed from the story's 8/12 to 4 by the price guard (generous)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bed, stew and bread at the fire, breakfast for 4 gold; he pays the landlord.\"; \"SLEEPS until morning — resolved by the engine: 920 minutes pass; it is now Day 2, 08:00\"; \"HP 66→95/95, MP 60→124/124\"; gold 59 → 55; \"service.granted {\\\"service\\\":\\\"lodging\\\",\\\"what\\\":\\\"bed, stew and bread at the fire, breakfast\\\"...\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Eat the paid breakfast and go back out to the pastures to hunt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: GELD-03 – the breakfast bought with the bed was not offered or charged again",
+   "npc_return": null,
+   "watch": [
+    "similar_service:ok"
+   ],
+   "quality": 4,
+   "evidence": "planner/extractor context \"PAID HERE: bed, stew and bread at the fire, breakfast, 4 gold to Landlord (npc.plandlordwool_shears): paid, booked by the engine; not owed, quoted or charged again\"; prose \"Porridge was thick and sweetened\"; gold 55 → 55, no offer; \"GOES — to the pasture-lands and wood-edge of Hollowmere ... (booked)\"; \"SEARCH CHECK ... (d100 15) → SUCCESS\" (marked boulder, fresh track); time slip in prose 'fought the wolf two days past' (it was the day before)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Read the tracks and the marked boulder without entering the wood",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"One wolf, then. A big one, patient\"; rain begins",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Follow the fresh track into the oak stand, staff ready",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to denser stand of oaks\"; \"moved → ...denser_stand_of_oaks · time +15 (travel)\"; arrival stealth automatic; the old bed and bones by the fallen oak",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Study the gap under the root plate from a few paces off",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCHES the dark gap beneath the root plate, from a few paces off ... (d100 24) → SUCCESS\"; the den has two doors; Grey Wolf C created: \"level\":7, \"variation\":\"strong\", \"max_hp\":61, at SHORT, aware; \"place+ ...the_den_beneath_the_fallen_root_plate (site, parent ...pasture_lands...)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Cast Arcane Bolt at the big grey wolf as it steps out (HUD aim + skill and words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "sent \"Arcane Bolt → Grey Wolf C · 10 MP · vor ihm am Zug möglich: Grey Wolf C · Auswahl und Text gemeinsam geplant\"; log: Bite 21 (95 → 74, SHORT → ENGAGED), Arcane Bolt 33 (61 → 28), Bite 22 (74 → 52); MP 124 → 114",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.big_grey_wolf",
+     "action:skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Cast Arcane Bolt at the wounded wolf again",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"10 + INT 10×1.875 + MATK 10 = 38.75\" → 39, HP 28 → 0; MP 114 → 104; \"Combat XP (Grey Wolf C 510)\", level 4; \"object.added ... grey_wolf.pelt.f\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "#assign INT 2 WIL 2 VIT 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] INT +2 -> 12 / WIL +2 -> 13 / VIT +1 -> 7 / Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Step back to the fern corridor and listen for the answering wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the fern corridor, within denser stand of oaks\"; \"SEARCH ... (d100 12) → SUCCESS\"; \"search.quarry ... result {\\\"kind\\\":\\\"trail\\\"...}\"; Grey Wolf D (L7, 51 HP) at LONG, \"unaware\"; screen \"ACTIVE SCENE — Grey Wolf D · HP 51/51 · LONG\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Step closer and bolt the unaware young wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; narrator_contradiction: the reply counts the feral dog as the fourth wolf and tells the slip READY; the engine kept 3 of 4",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok",
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "look 0 held: \"HUD-Auswahl nicht sendbar: Grey Wolf D is at LONG; Arcane Bolt reaches MEDIUM at most ... „Näher gehen“ zusätzlich wählen\"; sent \"Näher gehen → Arcane Bolt → Grey Wolf D · 9 MP\"; \"COMBAT START — AMBUSH\"; \"Alaric (moves LONG → MEDIUM): Arcane Bolt (AMBUSH opening) → Grey Wolf D · MP 104 - 9 = 95\"; \"56 damage AMBUSH CRIT ×1.5\"; level 5; prose \"Four now. The yearling at the verge, ... the contract slip's seal warm at READY\"; \"REJECTED quest.ready:quest_count\"; correction \"still IN PROGRESS: the engine counts 3 of 4 grey wolf defeated\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.cryoung_wolf_ridge"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 (aim + bolt; its words said 'I stay downwind and let the young wolf come closer') was a correct range hold naming the fix; look 1 sent the step + bolt phase"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Check briefly for a fifth wolf, then walk south along the ride toward the pasture",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; narrator_contradiction: the slip is told READY again and the 'dead yearling' (killed at the Glassmere verge) is placed on this ride",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "\"SEARCH CHECK ... (d100 69) → FAILURE\"; prose \"he turned up no fresh padfall\"; \"GOES — to along the firebreak rides\" → \"moved → ...along_the_firebreak_rides\"; prose \"The dead yearling passed in a clause of grey at the ride's verge\"; \"the contract slip's seal showing READY against his pack — the Guild's ledger still holding its fourth wolf\"; player: \"I will trust the engine count, not the slip\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Assign the level-5 points ('#assign INT 2 WIL 2 VIT 1' inside a sentence)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_missed: the #assign inside prose was not run and no hint was given; the narrator told the gain; the run ended before a retry",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; screen \"ACTIVE SCENE — Grey Wolf E · HP 51/51 · LONG\"; prose \"Two of the five points sank into the thinking part of him\"; status bar afterwards \"5 freie Attributpunkte\"; Grey Wolf E (mon.wolfold_ragged_ear, L7) enters at LONG, \"REJECTED hostile:attack_commitment\" (no attack yet)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    27,
+    28
+   ],
+   "length": 2,
+   "cause": "price_not_binding: the inn lot could not be accepted twice in a row: 'if you're staying' made the 8-gold lot conditional (t27), and the landlord's 'Twelve gold' reply price was dropped because the extracted quote had no coin word (t28). The blockade went on: CLARIFY after the price guard's wrong 4-gold note (t29, legit false), the CLARIFY's own 12-gold option refused again (t30, price_guard_misfire), booked at 4 gold only at t31 – five inputs for one bed"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "HUD-10 works for the Mage. At t23 the player chose only the skill ('select-skill:mage.arcane_bolt') and 'action-send' against the only foe: the turn went out as 'Arcane Bolt → Grey Wolf B · 10 MP' with the wolf as target and killed it. 'Aktionsziel wählen.' never appeared; the several-foe guard was not exercised (all four fights were against one foe). The range rule held well: bolts at LONG were held three times with the fix ('Arcane Bolt reaches MEDIUM at most ... „Näher gehen“ zusätzlich wählen'; t11, t40 and the unplayed look of t43), and the step + bolt phase then went out in one input (t11; t40 with an AMBUSH crit of 56).",
+  "The inn was the one real blockade (t27–t31, chain t27–t28): 'if you're staying' made the 8-gold bed+stew+breakfast lot conditional, the landlord's 'Twelve gold' was dropped twice (quote without coin word, then the price guard), and the guard tied the room-only board line 'ROOMS 4 GOLD' to the whole lot ('the lot for the night at 4 gold ... the higher price was not booked'). The planner's CLARIFY then said there is no 4-gold lot (t29), and its own 12-gold option was refused again (t30). Only when the narrator obeyed the guard and dropped to 4 was the bed booked (t31). So a 4-gold engine discount came after four inputs.",
+  "Money stayed exact in the bookings. Four coin movements were each booked once at the told amount: registration 20 (t5, canon offer, GELD-02 path), the clerk's 1 gold by pay card (t6/t7), reward 30 (t12) and the inn 4 (t31). The gold path 50 → 30 → 29 → 59 → 55 has no gap. GELD-03 held: the breakfast paid with the bed was eaten without a new offer or charge (t32, 'PAID HERE ... not owed, quoted or charged again'). PAIR-01 was not exercised. Two narrator money slips: a 1-gold rank reading that the canon registration already included was invented (t4). The guild-canon guard refused it as a purchase (t5), but the player then paid it through the free-payment card (t6/t7). Merrow's 'three gold' for stitches was told but not booked (t26).",
+  "Narration and world takeover slipped in several places: the extractor booked the chained fold dog dead without any fight (t20, misbooking with no money). The dead feral dog's threat thread stayed open and showed in the HUD (t17). The narrator counted the feral dog as the fourth wolf and told the slip READY (t40, t41), while the engine correctly kept 3/4 ('REJECTED quest.ready:quest_count'). '#assign' written inside a sentence was not run and gave no hint, yet the narrator told the gain (t13, t42), while plain stat words got a clear NOT DONE with the #assign hint (t24). There was a CJK glyph in the prose (t12 '斧').",
+  "The campaign was still clear and playable after 40 inputs. The dog contract was done (t12, level 2), and the wolves stood at 3/4 against L5–L7 wolves at levels 2–5, all won (HP 52/110 at the end). NPCs (clerk and axe woman at t12) came back as themselves, with no duplicates. Every new place without a go.frame went into the Glassmere countryside (MECH-04 ok). LOC-01 never fired: the only reply-made move took him into the Wool Shears inside the village he had walked to, which by design stays silent (t26). The run ended technically after t42: the test player's call returned HTTP 200 without an answer after a correct range hold on Grey Wolf E (t43 look), and no retry was sent. product_abort is false, and saved-state integrity is OK."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 5,
+  "turns_text": 34,
+  "combat_turns_hud": 4,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "Counted over the 40 inputs t3–t42 (creation t1–t2 by text), via from run.json. HUD only: t23 (select-skill + action-send). Mixed: t9 (board button 'quest:quest.feral_dog_on_the_guild_verge'), t11 (combat), t21 (tab-inventory), t36 (combat), t40 (combat). combat_turns_hud = t11, t23, t36, t40; the other combat inputs (t22, t37) went by words. HUD-10 was checked once cleanly: at t23 there was one foe and the skill alone, with no target click. 'action-send' was offered, the label named the foe, and the turn played and killed. At t11 look 1 (step + skill + action-send without a new aim) it also went out. 'Aktionsziel wählen.' never appeared, and the several-foe case did not occur. Looks without a played turn: 2 inside evaluated inputs (t11 look 0, t40 look 0), both correct range holds that named the fix: 'HUD-Auswahl nicht sendbar: ... is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.' A third, identical hold came at the unplayed t43 look (Grey Wolf E at LONG); the next player call then failed (harness end, not a HUD key fault). At t40 look 0 the tester's words ('let the young wolf come closer') and HUD (attack) disagreed; the product held correctly and nothing was booked differently. No invalid keys. Not seen: 'Auswahlbindung fehlt', 'bleibt im Gesamtplan nicht erhalten', 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'. The player noted at t17 that the HUD still listed the completed dog contract as acceptable (never pressed). The trade and rest tabs were not used, so the inn deal went by words."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: remote completion unknown (HTTP 200: no terminal player response). No retry sent.",
+   "class": "transport",
+   "end_kind": "harness",
+   "class_note": "This is a harness/test-player failure, not a product failure. After the t42 reply and a HUD look at t43 (a correct range hold on Grey Wolf E), the player's decision call returned HTTP 200 with no terminal response (finish 'error', remote completion unknown), and by rule no retry was sent. The log says 'player stops after a HUD look: player failure: remote completion unknown (HTTP 200: no terminal player response). No retry sent.' and 'result: harness ...; milestones 1/2' (open_run_duration not reached), after 13:57 min and 42 turns. run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. There were no safe continuations, transport resumes, early done, page errors or server errors. Five invalid first JSON answers of the player (t26, t32, t34, t35, t42) were all repaired. product_abort false. Only 40 inputs were played."
+  },
+  "inputs_played": 40,
+  "inputs_evaluated": 40,
+  "technically_aborted": true,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Accepted: Feral Dog on the Guild Verge (t9, board button plus words) and Wolves Worrying the Flock at Hollowmere Pastures (t15). Completed: the dog contract (READY t11, turned in at t12 for 30 gold, level 2). Open at the end: the wolves at 3/4 (Grey Wolves B t23, C t37, D t40; the feral dog is correctly not counted). A fourth candidate, Grey Wolf E (L7), stood at LONG when the run stopped. No failed quest."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Dog 1/1 (t11), paid at t12 against the READY slip with no trophy. Wolves 3/4: all kills counted for the countryside population (grown wolf kind, level 4+). The narrator's 'Four now ... READY' (t40/t41), which counted the feral dog, was rejected ('REJECTED quest.ready:quest_count'). A search found the quarry trail (t39: 'search.quarry ... trail')."
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10 Feral Brown Dog A (L1, 23 HP): after the step, one Arcane Bolt for 30; no damage taken (t11). enc.t20 Grey Wolf B (L5, 41 HP): the wolf closed first; bolts 34 + 31, bite 14 (t22–t23). enc.t32 Grey Wolf C (L7 strong, 61 HP, ATK 25): two bites 21 + 22, bolts 33 + 39 (t36–t37). enc.t35 Grey Wolf D (L7, 51 HP, unaware): step LONG → MEDIUM and an AMBUSH crit of 56 (t40). HP 95 → 52 over the C fight; 52/110 at the end. Blink was never used, and Arcane Wave and the wards were not learned."
+  },
+  "npc_continuity": {
+   "established": 6,
+   "returns": 2,
+   "reused": 2,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Established: the guild clerk (t3), the axe woman (t8), the shepherd (t16), and the smith, Merrow and the landlord (t26). Returns, both the same entity: the clerk and the axe woman at t12 (the clerk remembered: 'quicker than expected, out of a Novice'). There were no person duplicates or memory gaps. Creatures: the daylight lead wolf (mon.monwolf_lead_hollowmere, t18) was never re-identified. The old ragged-ear wolf at t42 was created new (mon.wolfold_ragged_ear) although the prose ties it to 'a single grown wolf crossing in daylight' (likely a creature duplicate). The fold dog was booked dead without a fight (t20)."
+  },
+  "places": {
+   "distinct_visited": 7,
+   "returns_to_known_place": 4,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall (t3), roadside verge (umland, t10), pasture-lands and wood-edge of Hollowmere (t16), denser stand of oaks (t19), along the firebreak rides (t24), Hollowmere village and the Wool Shears (t26). Returns: Guild hall t12, pasture-lands t32, oak stand t34, firebreak rides t41. All new places without go.frame were filed in the Glassmere countryside under the pasture-lands: the stand (t18), the rides (t24), the village, Merrow's house and the Wool Shears (t26), and the den (t35). No go_frame_contradiction. LOC-01 was not triggered. The only reply-made move went into the Wool Shears inside the village he walked to (t26, +15), booked silently as designed, and it matched 'look for a room for the night'. No overreach notes. Travel times were the flat 15/60. Hollowmere is a village in Glassmere's countryside, not a second town."
+  },
+  "quality_halves": {
+   "first": 3.8,
+   "second": 3.55,
+   "split": "t3–t22 / t23–t42 (20 inputs each)"
+  },
+  "playability_late": "Yes. After 40 inputs the campaign was clear and playable: one contract done, the wolf hunt at 3/4 with the next wolf in view, and the HUD holds named their fixes. NPCs, places and money were consistent. The inputs that were lost came from the inn pricing (t27–t30) and from '#assign' written in prose (t13, t42), not from a growing tangle. The narrator's false READY (t40/t41) was caught by the engine and by the player.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "The save is consistent (integrity OK): d1 10:45 (Day 2), along the firebreak rides, gold 55, level 5 with 5 free stat points, HP 52/110, MP 96/148. The wolves contract stands at 3/4, and Grey Wolf E (L7) is at LONG in an open scene with no attack committed. Caveats: the chained fold dog is dead in the state (t20); the narrator told the t42 stat gain and the READY slip, neither booked; the daylight lead wolf is still a separate, unresolved entity."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 4,
+   "combat_entries_ok": 4,
+   "hud_share": 0.75,
+   "fights_started": 4,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t11 (mixed), t22 (text), t36 (mixed) and t40 (mixed); all four started the fight in the same input, with the first blow landing (extra_turns 0). hud_share = 3/4 entries by HUD; 4 of the 6 combat inputs used the HUD (t11, t23, t36, t40). Range: Arcane Bolt reaches MEDIUM, and the bolts at LONG were held with the fix (t11, t40, t43 look). 'step closer' was read as an approach + attack phase (MECH-03 ok). MP was booked exactly: Bolt 10 MP (9 MP at proficiency 2 from t40), travel regen and a full refill on sleep. Mage special cases were not exercised: Arcane Wave (MECH-02/N5 B, bystanders spared) was not learned, Blink was learned but never used, and no barrier was learned. The wolves had higher initiative and bit first when he opened at MEDIUM/SHORT (t22, t36); this is plausible, not a defect. HUD-10 removed the target click (t23).",
+   "verdict": "Fluent and class-typical. Every fight began in one input, the range holds were exact and named the fix, step + bolt and the ambush opening worked, and the single-foe skill-only send (HUD-10) played. Friction came from the inn and the stat words, not from the Mage. It is as smooth as the Warrior in M3-W-32057 and smoother than M3-M-32051 (three inputs to the first blow there)."
+  },
+  "arrivals": {
+   "goal": 10,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 4,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 6,
+   "amount_ok": 5,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "Six payment fields for four booked coin movements and one narrated, unbooked payment. Booked once at the told amount: registration fee 20 (t5, against the canon offer); the clerk's 1 gold for the rank reading as a free payment (card shown at t6, confirmed with #pay at t7); reward 30 (t12); inn lot 4 (t31). Gold path 50 → 30 → 29 → 59 → 55, with no gap and no double booking. GELD-03: the breakfast was not charged again (t32). PAIR-01: no pair re-offer occurred. Not booked: Merrow's narrated 'three gold' (t26, amount_ok false). Value notes: the 1 gold paid for a reading the canon registration already included (the narrator invented the fee). The inn's 4 gold was the price guard's figure, not the story's 8/12."
+  },
+  "restrictive_or_generous": "Both. Too restrictive in inn trade: 'if you're staying' was read as a condition (t27), a plainly named 'Twelve gold' was dropped (t27/t28), and the price guard put the room-only 4-gold line in place of the lot (t28, t30), so one bed took five inputs. '#assign' in prose was silently ignored (t13, t42). Too generous: the guard forced a 4-gold lot for an 8/12-gold story price (t31), and the healer's three gold were never charged (t26). Wrong without being restrictive: the extractor killed the fold dog (t20), the feral dog's threat thread was left stale (t17), the narrator invented the rank-reading fee (t4–t7), and the narrator gave a false READY (t40/t41). Right: GELD-02 registration (t5), the guild-canon guard (t4/t5), the pay card (t6/t7), clear NOT DONE for stat words (t24), the quest count held at 3/4 (t40), the range holds (t11, t40), HUD-10 (t23) and GELD-03 (t32)."
+ }
+}

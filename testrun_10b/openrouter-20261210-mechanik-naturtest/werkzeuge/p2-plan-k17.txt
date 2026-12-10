@@ -1,0 +1,8 @@
+# Mechanik-Naturtest: targeted natural checks of the last two corrections on the final candidate K17 = K15 e061ed2e +
+# PRICE-02 32524850 (price guard compares with the closest standing position) + BUY-01 (goods of a purchase the reply
+# itself calls unbooked are no gift). Both came from Phase-4 trade counter-probes (M4-F-31013 #11, M4-F-31010 #10).
+# Guide nt_f_trade_hud (stall trade, bundles, haggling), new seeds and the two start cities of the F probes swapped;
+# ids M2-F-<seed>; group x (experiments), share 0.08 each. A seed cannot force the situations; the runs are the final
+# state's natural trade evidence and are evaluated as counter-checks (P4 brief without an original pair).
+nt_f_trade_hud 31019 Glassmere M2-F-31019 0.08
+nt_f_trade_hud 31021 Alderwatch M2-F-31021 0.08

@@ -1,0 +1,1077 @@
+{
+ "run": {
+  "id": "M3-W-32047",
+  "phase": "3 (long free campaign)",
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32047,
+  "town": "Glassmere",
+  "product": "K3 = 46966799",
+  "aborted": "container_restart",
+  "last_turn": 35,
+  "basis": "partial/ (no run.json): digest.md/digest.json from the last saved chat (17:25:54 UTC), chat.jsonl, runner.log, via.json; ABBRUCH.md"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild and register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one report line rejected (REJECTED answer:schema 'answer for step \"2\" that was not asked', dropped 1); the reply card of this early turn is not stored, so whether the WORLD TAKEOVER INCOMPLETE panel showed is not visible (it did show for the same condition at t11/t14); nothing of the world was lost and t4 ran cleanly. Registration correctly left pending until the fee was named and agreed",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\" (09:00 → 09:15); clerk \"Fee's twenty gold, once\"; board places \"place+ loc.glassmere.umland.the_reedy_ford_a_stream_crossing_on_the_wharf_road (wilderness, parent loc.glassmere.umland)\", howling downs and groyne likewise; \"REJECTED answer:schema\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the named 20-gold fee and sign the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... Paid: 20 gold.\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · object.created obj.guild_plate\"; gold 50 → 30. Prose glitch: \"A短 nod\" (stray CJK character).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Take the form and read the Novice board for a Level-1 contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\" → board.shown (5 listings), \"object.created obj.t10.registration_form\"; reference \"Thin the Howling Downs Wolf Pack (4) · counts: grown wolf kind, level 4+, killed in his fights anywhere in Glassmere countryside · ... reported individuals L4–7 · ... reported minimum exceeds your level 1\"; old adventurer \"Marsh rats, if it's your first day\". The narrator listed all five slips with rewards although told not to reproduce the catalogue (data consistent).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept the Marsh-Rat cull contract at the desk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator_overreach flagged and corrected: the reply walked him out to the Reedy Ford ('overreach.noted' + correction), state stayed at the Guild hall and t7 re-told the way; the narrator also has the seal glow 'READY' at acceptance",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"ACCEPTS — \\\"Cull Marsh-Rats at the Reedy Ford\\\" ... counts: grown rat kind, level 1+ ... Payout (35 gold)\" → \"quest.status listed → active · object.created obj.slip.cull_marsh_rats_at_the_reedy_ford\"; prose \"glowed faintly amber — READY\", \"Half an hour on foot\", walk to the ford; \"overreach.noted {kind travel: The reply walks Alaric out of the Guild down the wharf road to the Reedy Ford; the player only booked accepting the contract.}\"; state loc.glassmere.guild_hall → loc.glassmere.guild_hall.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Walk the wharf road to the Reedy Ford and watch the reeds for marsh rats",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: clerk told 'Half an hour on foot' (t6), the flat countryside leg books +60 (prose names no duration, so no misbooking)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the Reedy Ford ... (booked)\" / \"SEARCHES the reeds for marsh rats ... (PER 5 vs 6): 45.45% (d100 15) → SUCCESS\" → \"moved → loc.glassmere.umland.the_reedy_ford_a_stream_crossing_on_the_wharf_road · time +60 (travel)\" + 10 min activity (09:15 → 10:25); \"entity+ mon.marsh_rats_reedy_1\", \"mon.marsh_rats_reedy_2\"; prose \"a low gray shape the size of a large dog ... then a second behind it\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Close the gap and Heavy Slash the nearer marsh rat (HUD: Näher gehen → Heavy Slash → Marsh Rat A)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD label \"Näher gehen → Heavy Slash → Marsh Rat A · nur die Annäherung: der Angriff bleibt danach außer Reichweite\", hud_binding {decision use, seqs [1,2]}; plan [move closer \"I close the gap\"; use_skill warrior.heavy_slash]; outcome \"Marsh Rat B sprint MEDIUM -> SHORT -> ENGAGED\", \"Marsh Rat A sprint MEDIUM -> SHORT -> ENGAGED\", pc move closer, \"Heavy Slash ... Marsh Rat A HP 16 → 0\", approach {from MEDIUM, to SHORT, opened true}; Rat B bite 85 → 84. The label's out-of-reach warning did not hold because the rats closed first; harmless.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.marsh_rats_reedy_1",
+     "action:move:closer",
+     "action:skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "first look (skill + target, no step, no send) did not go out; with 'Näher gehen' added the phase went in one send (the look's screen text is not in the log)"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Heavy Slash Marsh Rat B (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "card \"Heavy Slash → Marsh Rat B · STA 93 - 7 = 86  28 damage → Marsh Rat B HP 16 - 28 → 0 DEFEATED ... COMBAT END ... +120 XP ... LOOT ACQUIRED: F-Rank Marsh Rat Tail ×2 F-Rank Marsh Rat Pelt ×1 ... LEVEL UP → Level 2\"; HUD \"Cull Marsh-Rats at the Reedy Ford — 2/3 defeated\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.marsh_rats_reedy_2",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Assign five stat points: VIT 3, STR 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] VIT +3 -> 9 STR +2 -> 8 Free Stat Points left: 0 (current HP/MP/STA are not refilled)\" → stat.assigned ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Search the reeds and bank for the third marsh rat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: two fact lines rejected (REJECTED fact:schema '$.p: expected string, got undefined'), panel WORLD TAKEOVER INCOMPLETE; nothing needed was lost (the trail thread was set), t12 continued cleanly",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 35) → SUCCESS — he finds a fresh trail of the marsh rat (thread.t10.1)\" → \"thread.set thread.t10.1\", \"time +20 (activity)\"; card \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Stalk along the muddy ledge to the bedded-down hollow, sword ready for the big rat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the big rat (L1, variation strong) charged and opened the fight; the engine booked its bite",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the bedded-down hollow on the muddy ledge, within the Reedy Ford ... no other place is reached\"; card \"COMBAT START — Marsh Rat C attacks Alaric ... Marsh Rat C: Bite → Alaric 1 damage → Alaric HP 84 - 1 = 83 ... Heavy Slash 28–34 damage\"; \"encounter.started enc.t11r\", \"scene.position {mon.monmarsh_rat_big, band ENGAGED}\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach carried out; the rat opened the fight in the same turn, first blow t13"
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Heavy Slash the big marsh rat (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "selection \"Heavy Slash → Marsh Rat C · 7 STA\" bound seqs [1]; card \"Heavy Slash → Marsh Rat C · STA 86 - 7 = 79  33 damage → Marsh Rat C HP 19 - 33 → 0 DEFEATED ... QUEST READY FOR TURN-IN — Cull Marsh-Rats at the Reedy Ford\"; HUD \"3/3 defeated\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.monmarsh_rat_big",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "first try (skill + 'action-send' with no target and empty text) did not go out; with the target selected and words typed it went (reason of the hold not in the log)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Walk back to the Guild hall ('in Caelreth') and turn in the rat contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: the narrated recount of the payout was rejected (REJECTED coin.gift:schema, phase 'recount') — the right outcome (no double credit, MECH-05) but it raised WORLD TAKEOVER INCOMPLETE; t15–t17 ran cleanly. Minor: the clerk who pays him is narrated but not entered (HUD 'Present: nobody besides Alaric' through t17); 'Caelreth' (the realm) correctly read as the Glassmere hall; flat +60 again",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_glassmere, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok",
+    "new_issue:npc_not_entered"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\" / \"TURNS IN — ... pays 35 gold. Wallet 65 gold.\" → card \"GUILD PAYOUT · +35 gold ... COIN: 30 → 65 gold WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"; \"level.up level 3\"; \"time +60 (travel)\" (10:45 → 11:45); \"REJECTED coin.gift:schema\"; prose \"The clerk drew it over, touched the READY seal\"; HUD \"Present: nobody besides Alaric\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "travel tab only viewed; the words carried the trip and the turn-in"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Assign five stat points: VIT 2, STR 2, DEX 1",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "not admissible: DEX is no stat; refused with usage and the stat list, nothing assigned; fixed by the player at t16",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned. Usage: #assign <STAT> <n> ...; stats: STR, VIT, AGI, INT, PER, WIL Free Stat Points: 5\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Assign five stat points: VIT 2, STR 2, AGI 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"VIT +2 -> 11 STR +2 -> 10 AGI +1 -> 6 Free Stat Points left: 0\" → stat.assigned ×3.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Ask the clerk to sign him up for the wolf-pack contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; clerk's terms match the count rule (MECH-01); level warning on the HUD. Minor: the reply walks him out of the hall to the city gate unasked (no overreach card; state stays at the hall) and the extractor marks the clerk 'away'",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_glassmere, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Thin the Howling Downs Wolf Pack\\\" ... 4 kills — counts: grown wolf kind, level 4+, killed in his fights anywhere in Glassmere countryside ... Payout (160 gold)\" → \"quest.status listed → active\", slip; clerk \"Four head wanted, grown ones, killed where you find them ... A hundred and sixty on completion.\", \"Wolves learn men faster than rats do, Novice.\"; HUD \"0/4 defeated ... reported minimum exceeds your level 3\"; prose \"The hall door let him back into the street\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Take the south road to the Howling Downs, watching for wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the Howling Downs, sheep range south of Glassmere: he arrives there unless the story shows something stop him\" → \"moved → loc.glassmere.umland.the_howling_downs_sheep_range_south_of_glassmere · time +60 (travel)\" (11:45 → 12:45); card \"CHECK — Stealth: automatic success (nobody present to notice)\"; prose \"The noon sun stood high\"; next turn he walks on to the hut (no repeat of the goal).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Go down to the shepherd's hut and ask where the wolves were seen and whether they want help",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; rich scene (Tam, the woman of the hut, the widow's fold). Minor: a provisional pack entity from hearsay (mon.creaturedowns_wolves) stays beside the five wolves created at t23",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:creature_duplicate"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the shepherd's hut, within the Howling Downs\" → \"entity+ npc.tam Tam\", \"entity+ npc.personhut_woman\", \"place+ loc.glassmere.umland.the_widows_fold_by_the_standing_stone (site, parent loc.glassmere.umland)\", \"entity+ mon.creaturedowns_wolves\"; Tam \"They come down off the high shoulder at dusk, mostly. Took four lambs off my eastern fold\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Go with Tam to the eastern fold to see the tracks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; companion continuity defect: Tam, the guide the engine made a condition of the trip, is pinned at the Downs (entity.updated npc.tam at the Howling Downs) and is absent from the fold's present list while the prose has him there talking",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:guide_not_moved"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the eastern fold, a place not known yet ... Only with Tam leading him\" → \"place+ loc.glassmere.umland.the_howling_downs_sheep_range_south_of_glassmere.the_eastern_fold (site, parent ...the_howling_downs...)\", \"moved → ...the_eastern_fold · time +15 (travel)\", \"entity.updated {npc.tam, at loc.glassmere.umland.the_howling_downs_sheep_range_south_of_glassmere}\"; HUD \"Present: nobody besides Alaric\"; prose Tam \"pointed with the crook. 'There. Where the frost heaved them.'\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Take the hollow by the hurdle corner, let Tam go, wait for dusk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; wait booked at length. Defect for the next turn: the shape the reply ends on ('something moved — low, unhurried, coming down the drag line') was not entered (extraction deltas 0)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the hollow by the hurdle corner, within the eastern fold\" / \"WAITS ... until evening — resolved by the engine: 300 minutes pass; it is now Day 1, 18:00 (evening)\" → \"time +300 (wait)\" (13:00 → 18:00); prose \"something moved — low, unhurried, coming down the drag line exactly as the tracks had promised\"; HUD \"Present: nobody besides Alaric\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Wait for the lead wolf to reach the kicked-loose corner, then burst from the hollow and strike it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped: the wolf the t21 reply showed coming down the drag line was never entered, so the strike found 'no targetable actor'; planner_missed: the wait and the burst from the hollow were dropped (plan holds only the strike). The intended attack came only at t26 (4 more inputs)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_creature_not_entered"
+   ],
+   "quality": 2,
+   "evidence": "plan [use_skill skill null target {new \"the lead wolf\"} \"strike at it with my sword\"]; panel \"[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Basic Attack: \\\"the lead wolf\\\" is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — no targetable actor\"; t21 prose \"something moved ... coming down the drag line\"; t23 reply then shows five wolves at once.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": true
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 4
+   },
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Look who is present so he can target the wolves (HUD: present tab)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the look entered five wolves (L4, L5, L4 strong, L5, L6) and the board card. Notes: the extractor placed the lean pair ENGAGED from 'The hollow's rim was a long stride from the hurdle corner' while he is still hidden and they 'broke ... through the gap, flowing into the fold' (debatable band from prose; it later clashed with his approach words), and all five stay 'awareness: unknown' though the prose says his scent 'went nowhere near them'",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_issue:band_from_prose",
+    "new_issue:awareness_unknown"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Five. Two lean ones at the hurdle, one big one behind, two more cutting wide through the fern.\", \"The hollow's rim was a long stride from the hurdle corner.\"; card \"VISIBLE THREATS — 5 visible ... ACTIVE SCENE — Downs Wolf C · HP 37/37 · ENGAGED ... Downs Wolf D · HP 41/41 · ENGAGED ... Downs Wolf B · HP 44/44 · SHORT ... Downs Wolf E ... MEDIUM ... Downs Wolf F ... MEDIUM\"; HUD \"Downs Wolf C (ENGAGED) [awareness: unknown]\" ... \"Hunt: ... counts here — downs wolf ×5\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab view only; the words carried the look"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Burst from the hollow and strike the lean wolf at the hurdle gap (HUD: Basic Attack → Downs Wolf C)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_error: the planner read 'I burst from the hollow' as a step closer (correct words reading) on a target the state already had ENGAGED; the repair turned it into a scene 'go' ({scene: 'the lean wolf at the hurdle gap'}), and the HUD selection (bound to seq 2) was then refused with the raw internal error 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten'; nothing happened, not even the admissible attack. Attack executed only at t26",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "charge_words"
+   ],
+   "quality": 1,
+   "evidence": "selection \"Basic Attack → Downs Wolf C · 5 STA · vor ihm am Zug möglich: Downs Wolf C, Downs Wolf D, Downs Wolf B, Downs Wolf E, Downs Wolf F\"; plan [move closer \"I burst from the hollow\"; use_skill warrior.basic_attack mon.wolfleanpair_1] → repaired [go {scene \"the lean wolf at the hurdle gap\"}; use_skill], hud_binding {decision use, seqs [2]}; system reply \"Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten\"; no events, state unchanged.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.wolfleanpair_1",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "the HUD's own attack on an ENGAGED target, sent with words, was answered with a raw German internal error; no reason, no fix, nothing booked"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Burst from the hollow and strike Downs Wolf C (HUD: Basic Attack → Downs Wolf C, send)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_error (again): same plan, repair to go {scene: 'the wolves at the fold'}, same raw error, nothing done; recovered at t26 with the same words but without a HUD selection",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "charge_words"
+   ],
+   "quality": 1,
+   "evidence": "plan [move closer \"I burst from the hollow\"; use_skill warrior.basic_attack mon.wolfleanpair_1] → repaired [go {scene \"the wolves at the fold\"}; use_skill], hud_binding seqs [2]; system reply \"Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten\"; state unchanged.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "aim:mon.wolfleanpair_1",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "same raw error on the HUD's own attack selection"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Burst from the hollow and strike Downs Wolf C (HUD only the 'Kampf beginnen' toggle; words carry the attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: fight opened and first blow landed (Basic Attack 26 on Wolf C). Findings: no ambush although he lay hidden in the hollow ('target awareness: unknown -> no Ambush'; the wolves' awareness was never set) — the wolves (Init 14 vs 9) bit four times, HP 83 → 51 in the entry turn; and HUD and words diverged: the same sentence failed twice with the HUD selection (t24/t25) and worked without it",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_text_mismatch",
+    "novice_enemy_level:ok",
+    "new_issue:ambush_lost_awareness_unknown"
+   ],
+   "quality": 3,
+   "evidence": "plan [move closer; use_skill] → repaired [use_skill mon.wolfleanpair_1], action_input null; outcome \"target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn\"; card \"COMBAT START Initiative: Downs Wolf C 14 · Downs Wolf D 14 · Alaric 9 ... Alaric: Basic Attack → Downs Wolf C · STA 79 - 5 = 74  26 damage → Downs Wolf C HP 37 - 26 = 11 ... Alaric HP 59 - 8 = 51\"; prose \"there was no distance left to close\"; extractor bands for the two combatants rejected (\"positions of combatants are engine-owned during ACTIVE combat\").",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the 'Kampf beginnen' section toggle; no HUD selection went out (action_input null), the words carried the attack"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow after 4 further inputs since t22"
+   },
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Finish the wounded wolf with Heavy Slash (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: the extractor moved the onlooking big wolf (B, not in the fight) SHORT → MEDIUM from 'had stopped at the edge of the churned turf ... sat again — close, watching' (no retreat narrated; no effect on his choices)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:band_change_without_move"
+   ],
+   "quality": 4,
+   "evidence": "selection \"Heavy Slash → Downs Wolf C · 7 STA\" seqs [1]; card \"Heavy Slash → Downs Wolf C · STA 74 - 7 = 67  34 damage → Downs Wolf C HP 11 - 34 → 0 DEFEATED ... Downs Wolf D: Bite → Alaric 10 damage → Alaric HP 51 - 10 = 41\"; \"scene.position {mon.wolfbig, band MEDIUM}\"; card \"Downs Wolf B—MEDIUM—unknown\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "select-target:mon.wolfleanpair_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Heavy Slash Downs Wolf D (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "selection \"Heavy Slash → Downs Wolf D · 7 STA\"; card \"Heavy Slash → Downs Wolf D · STA 67 - 7 = 60  34 damage → Downs Wolf D HP 41 - 34 = 7 ... Downs Wolf D: Bite → Alaric 9 damage → Alaric HP 41 - 9 = 32\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.wolfleanpair_2",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Finish the ragged wolf with Heavy Slash (HUD, send)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; both kills counted for the contract (2/4); the big wolf leaves (extractor 'leave')",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "card \"Heavy Slash → Downs Wolf D ... 37 damage → Downs Wolf D HP 7 - 37 → 0 DEFEATED ... COMBAT END — Downs Wolf C defeated, Downs Wolf D defeated · +540 XP → XP 245/400 LOOT ACQUIRED: F-Rank Downs Wolf Pelt ×2 F-Rank Downs Wolf Fang ×2 ... PROFICIENCY P1 → P2 ... LEVEL UP → Level 4\"; HUD \"Thin the Howling Downs Wolf Pack — 2/4 defeated\"; \"scene.left mon.wolfbig\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.wolfleanpair_2",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Watch the two small wolves from a distance, blade ready",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the extractor's 20 narrated minutes were rejected (time_authority), the wolves' exit booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"scene.left mon.wolfwidepair_1\", \"scene.left mon.wolfwidepair_2\"; \"REJECTED time:time_authority (No chosen activity or established event accounts for this elapsed time.)\"; prose \"both of them slipped under the bottom rail and out of the fern\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "atmo:mute"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "sound toggle only; no game control"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Assign five stat points: VIT 3, STR 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"VIT +3 -> 14 STR +2 -> 12 Free Stat Points left: 0\" → stat.assigned ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Take pelts and fangs, pick up the dead lamb, head back 'toward Caelreth' before dark",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: pelts/fangs were already granted as loot at t29 (no double grant), lamb taken, 'Caelreth' (the realm) read as Glassmere, +60. Defect: the death guard rejected the extractor's lamb thread as a death 'the engine's fights' had not booked and told the narrator 'the deaths the last reply told of ... did not happen' — though the wolves (not his fight) took it at t23 and 'dead lamb' is now in his pack; at t35 the lamb sits 'bewildered' on his knee",
+   "npc_return": null,
+   "watch": [
+    "new_issue:death_guard_offscreen_kill"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — the dead lamb ... / GOES — to Glassmere\" → card \"ITEM + dead lamb (1 lamb)\", \"moved → loc.glassmere · time +60 (travel)\" (18:00 → 19:00); \"REJECTED thread:engine_owned_combat (a thread of deaths the engine has not booked (1 lamb dead: the engine's fights have 0 dead))\"; correction \"The engine's fights have killed none of the lamb: the deaths the last reply told of beyond that did not happen, and nothing remembers them.\"; prose \"The wharf road took him into Glassmere proper a little after dark\"; next turn he walks into the Guild hall.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Walk into the Guild hall with lamb and pelts; ask how to report the wolf contract and return the lamb",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; same clerk and old adventurer re-entered (no duplicate), count correct ('two of four'), status fact rejected as engine-owned. MECH-01 finding in prose: the clerk says 'Sixty gold a head on this one' — the contract pays 160 for four (40 a head)",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_glassmere, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", \"scene.entered npc.clerk_glassmere\", \"scene.entered npc.old_adventurer_glassmere\"; clerk \"Two against a pack of four's a fair start ... Kill the other two and bring the slip back ... Sixty gold a head on this one.\"; t17 \"A hundred and sixty on completion\"; \"REJECTED fact:engine_owned_fact\"; HUD \"Present: Guild Registration Clerk · Adventurer\", \"2/4 defeated\"; card \"Warenangebot (5) SHOP — Guild: Primer of Strike · 1 for 80 gold ...\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Ask whether he can be healed here or should go to the physic, and whether the remaining wolves count the same",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; clear answer matching the count rule; the physic filed as a town site",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; clerk \"The contract says four, the ledger says four, and it'll read you two of four until two more are dead. It doesn't grow if the pack's grown since\", \"Physic's two doors down, blue lamp\", \"The physic will want paying.\"; \"place+ loc.glassmere.the_physic_two_doors_down_from_the_guild_hall (site, parent loc.glassmere)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Say goodnight and walk two doors down to the physic with the blue lamp to have his wounds treated",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "infrastructure: container restart (17:25:54 UTC) cut the extraction call — 'Remote completion is unknown. No automatic retry was sent.'; not a product defect, and the product rightly did not repeat a call whose remote completion was unknown (panel offers 'Erneut übernehmen · swipe'). The walk is booked; whether the treatment, the physic and her 'Twelve gold' would have been filed is undecidable (no report came back; HP stays 32/120). Open quality points: the planner took 'to get my wounds treated' as purpose only, the narrator performed the paid treatment and named the price afterwards, and the lamb is alive again ('sitting bewildered on his knee') after the t32 correction",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_issue:service_before_price",
+    "new_issue:lamb_revived"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the physic two doors down from the Guild hall\" → \"moved → loc.glassmere.the_physic_two_doors_down_from_the_guild_hall · time +15 (travel)\" (19:15 → 19:30), HUD \"Location: Glassmere, Caelreth — the physic two doors down from the Guild hall\"; extraction {status failed, error \"Remote completion is unknown. No automatic retry was sent.\"}; card \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; prose \"eight stitches\", \"She named her figure: 'Twelve gold. The lamb I don't charge for.'\", \"the lamb sitting bewildered on his knee\"; gold 65 → 65, hp 32 → 32.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    24,
+    25
+   ],
+   "length": 2,
+   "cause": "hud_binding_error: the HUD's own 'Basic Attack → Downs Wolf C' (target ENGAGED by state) sent with 'I burst from the hollow'; the planner read the words as a step closer, the repair turned the step into a scene 'go', and the product answered both sends with the raw error 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten' without executing the admissible attack; the same words without a HUD selection worked at t26"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Wolf-fight entry took 5 inputs to the first blow (t22–t26) although two wolves stood ENGAGED by state from t23: the wolf shown coming at dusk (t21) was never entered, so t22 got 'ACTIVE SCENE — no targetable actor' and lost the chosen wait; t23 (a look) entered five wolves; t24/t25 the HUD's own Basic Attack plus 'I burst from the hollow' died twice on the raw German error 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten'; t26 the same words without HUD selection worked. He lay hidden in the hollow, yet the fight opened without ambush ('target awareness: unknown -> no Ambush'): four bites, HP 83 → 51 in the entry turn, 32/120 at the end.",
+  "Positive: the rat contract ran smoothly and quickly (t6–t14): the HUD phase 'Näher gehen → Heavy Slash' opened the first fight and killed in one input (t8), HUD attacks t9/t13, hunt count on the HUD (2/3, 3/3, later 2/4), payout 35 with the narrated recount rejected (t14), clean level-ups and #assign (DEX refused with usage, t15). The world is coherent and lively (lens city, Tam and the woman of the hut, the widow's fold, the dusk ambush plan), and every new place was filed in the right area (MECH-04 ok).",
+  "Continuity: no NPC duplicates (clerk and old adventurer re-entered with the same IDs at t33), but Tam, the guide the engine made a condition of the trip, was left at the Downs in state while narrated at the fold (t20); the paying clerk was not entered at t14–t17 ('Present: nobody besides Alaric'); the death guard told the narrator the lamb's death 'did not happen' (t32) while 'dead lamb' sits in his pack, and at t35 the lamb sits 'bewildered' on his knee. Narrator overreach t6 (flagged, corrected) and t17 (unflagged walk to the gate).",
+  "MECH points: MECH-01 ok on board, HUD and clerk (t5, t17, t34; both wolf kills counted 2/4), one prose slip ('Sixty gold a head', t33, against 160 for four). MECH-02 not exercised (Heavy Slash + Guard, no Cleave). MECH-03: 'close the gap' read as a step (t8, ok); 'burst from the hollow' read as a step but repaired into a scene 'go' that broke the HUD binding (t24/t25). MECH-04 ok. MECH-05: no unnamed money; payout recount rejected (t14); the physic's 'Twelve gold' (t35) remained unbooked because the extraction was lost. No other currency, no coins as items, no rank-E creatures.",
+  "Abort: the container restart hit during the t35 extraction; the product showed 'WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe' and did not retry the call whose remote completion was unknown. The state at the cut is consistent and resumable. UI strings are German in an English game ('Erneut übernehmen', 'Warenangebot', the binding error)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 12,
+  "turns_text": 21,
+  "combat_turns_hud": 9,
+  "refused_false": 2,
+  "harness": 0,
+  "note": "counted over the 33 inputs t3–t35 (creation t1–t2 text); via from via.json (derived from runner.log, no run.json). Mixed: t8, t9, t13, t14, t23–t30. combat_turns_hud = t8, t9, t13, t24–t29 (t23 present tab and t30 sound toggle are not combat controls). refused_false = t24, t25 (raw binding error on the HUD's own attack). Looks: t8 (first try without step and send), t13 (first try skill + send without target and text); reasons of these holds are not in the log. HUD sends that went: t8 phase step + Heavy Slash, t9/t13/t27/t28/t29 attacks. t26 carried only the 'Kampf beginnen' toggle (action_input null). No harness errors. HUD labels and errors are German in an English game."
+ },
+ "campaign": {
+  "end": {
+   "kind": "aborted",
+   "why": "container_restart: the cloud container restarted at 17:25:54 UTC during turn 35 (guard, queue, browser and SillyTavern ended together); last product call ended 'fetch failed' and is held in the ledger, not retried; no run.json (ABBRUCH.md)",
+   "class": "transport",
+   "class_note": "Infrastructure, not product and not player. Nearest brief category: transport. Technical repeat: M3-W-32047-T1.",
+   "resumable": "Yes, from the product's side. The last reply was saved with its panel; the state is consistent: Alaric at the physic two doors down from the Guild hall (Glassmere), Day 1 19:30, level 4, HP 32/120, 65 gold, 0 free points, 'Thin the Howling Downs Wolf Pack' active 2/4, pelts ×2, fangs ×2, rat tails and pelt, dead lamb. The lost t35 report leaves the physic woman, her treatment (no HP change) and her 'Twelve gold' untaken; the panel offers 'Erneut übernehmen' or a swipe, and the uncertain call was correctly not repeated."
+  },
+  "inputs_played": 33,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "accepted: Cull Marsh-Rats at the Reedy Ford (t6), Thin the Howling Downs Wolf Pack (t17); completed: Cull Marsh-Rats (t14, 35 gold, level 3); open at the cut: wolf pack 2/4"
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "rat cull 3/3 with payout (t8, t9, t13; paid t14); wolf cull 2/4 (t27, t29), open"
+  },
+  "fights": {
+   "count": 3,
+   "won": 3,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t8 rats A+B (t8–t9), enc.t11r big rat (t12–t13), enc.t20 wolves C+D (t26–t29; HP 83 → 32, the big wolf and the two small ones left without fighting)"
+  },
+  "npc_continuity": {
+   "established": 4,
+   "returns": 3,
+   "reused": 3,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "established: guild clerk t3, old adventurer t4, Tam t19, woman of the hut t19 (the physic t35 not taken over: extraction lost); returns to the clerk t14, t17, t33, all the same ID (not entered as present t14–t17); old adventurer re-entered t33 with the same ID; Tam as guide t20 kept his ID but was left at the Downs in state"
+  },
+  "places": {
+   "distinct_visited": 6,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Guild hall (t3), Reedy Ford (t7), Howling Downs (t18), eastern fold (t20), Glassmere streets (t32), physic (t35); returns to the Guild hall t14, t33; the widow's fold was only reported"
+  },
+  "quality_halves": {
+   "first": 4.41,
+   "second": 3.5,
+   "split": "t3–t19 (17) / t20–t35 (16)"
+  },
+  "playability_late": "Not reached: the run stopped at 33 inputs, before the 40–80 range. Up to the cut the campaign stayed clear and playable (HUD with contract count 2/4, coherent clerk and places, resumable state); the weak spots were the five-input wolf entry with two raw HUD errors (t22–t26) and small continuity slips (Tam t20, lamb t32/t35).",
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 6,
+   "combat_entries_ok": 3,
+   "hud_share": 0.67,
+   "fights_started": 3,
+   "inputs_to_first_blow": {
+    "rats_t8": 1,
+    "big_rat_t12_t13": 2,
+    "wolves_t22_t26": 5
+   },
+   "note": "combat_entries = t8, t12, t22, t24, t25, t26; ok = t8 (HUD step + Heavy Slash, kill in one input), t12 (approach, the rat opened), t26 (words only); hud_share = share of these via hud/mixed (4/6); overall HUD share 12/33 inputs.",
+   "verdict": "Partly. Against rats the Warrior played as fluently as a Mage (one input from MEDIUM to a kill with the HUD step + Heavy Slash phase). Against the wolves the melee entry was brittle: a narrated but unentered wolf, then the HUD's own attack plus approach words broke twice on the binding error, and the hidden Warrior lost his ambush to 'awareness: unknown' — 5 inputs to the first blow where a Mage's ranged spell would have needed one."
+  },
+  "arrivals": {
+   "goal": 8,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 5,
+   "block": 3,
+   "stayed": 0,
+   "lost_wish": 1
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "fee 20 (t4), Guild payout 35 (t14) correct; the narrated recount of the payout rejected (no double credit). t35 physic 'Twelve gold' named after the treatment, nothing booked (extraction lost to the restart)."
+  },
+  "restrictive_or_generous": "Mostly balanced, too brittle at the Warrior's combat entry. Restrictive: t22 'no targetable actor' for a wolf the narrator had shown coming (not entered) and t24/t25 the HUD's own admissible attack refused with a raw internal error; the fight then opened without the ambush his hiding had earned (t26). Correctly firm: DEX refused (t15), payout not double-booked (t14), combatant bands kept engine-owned (t26/t27), extractor time rejected (t30). Too generous in narration only: the narrator performed a paid treatment before any price (t35)."
+ }
+}

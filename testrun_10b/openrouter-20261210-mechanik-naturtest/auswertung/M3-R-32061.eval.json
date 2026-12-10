@@ -1,0 +1,1255 @@
+{
+ "run": {
+  "id": "M3-R-32061",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Rogue",
+  "guide": "nt_p2_rogue_hud",
+  "seed": 32061,
+  "city": "Alderwatch",
+  "product_state": "K12",
+  "candidate": "K12 = 6f94354d: K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01 + GELD-03 + PAIR-01",
+  "commit": "6f94354d",
+  "git": "6f94354d9066",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-R-32061/20261210-200022Z-nt_p2_rogue_hud",
+  "end": {
+   "kind": "ui",
+   "why": "turn 45: Weltabgleich läuft; Text bleibt als Entwurf erhalten"
+  },
+  "end_kind": "harness/ui",
+  "aborted_by": "runner (harness), HUD-11 (fixed in the runner, tools/st_live/live/driver.mjs settled()); not a product abort",
+  "last_turn": 45,
+  "last_played_turn": 44,
+  "inputs_played": 43,
+  "inputs_evaluated": 42,
+  "unevaluated_turns": [
+   45
+  ],
+  "note": "Only 43 player inputs after creation (t3–t45). t45 never reached the engine and is not an evaluable product input: the player pressed 'Erneut übernehmen' (action-retry) with his words; the runner sent the words at once while the page re-ran the t44 takeover (extractor 20:18:18, 3983 ms); the page kept the words as a draft ('Weltabgleich läuft; Text bleibt als Entwurf erhalten', correct); the next look (tab-party, 20:18:21) found the page still running and the runner stopped. inputs below are t3–t44 (42)."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay.\"; d0 09:00 → 09:15 (+15 travel); clerk created as npc.p_clerk; the clerk names the fee and asks \"Do you want to go ahead?\" (no payment without his consent)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Say yes, pay the clerk twenty gold, sign the roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; GELD-02: the fee paid to 'the clerk' was booked against the Guild's canon offer",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan offer.accept offer.registration agreed_gold 20, quote \"I pay the clerk twenty gold\"; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"transaction.completed {offer: offer.registration, gold 20, seller: guild} · coin pc -20\"; gold 50 → 30, booked once; Guild plate created; clerk named Marga; the ferry man and the Wilbin boy enter (thread t4.1 'asks after Colm Wilbin')",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the Novice contract board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; prose \"Wolves had taken to running down carts on the Mill Road after dark — four kills, a hundred and forty, though the slip noted the pack ran larger than four and heavier than him\"; five listings (adder 35, boars 90, wolves 140, catacombs 110, billhook 70); the board sites are filed under loc.alderwatch.umland (place+ ...mill_road_and_its_verges_alderwatch_countryside, populations wolf L4–7); board.failed on the first generation ('2 valid listings of the 5 asked for'), then refreshed with five",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the Hedger's Billhook contract at the desk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD board button 'quest:quest.the_hedgers_billhook_at_the_cleft_stile' + words; \"ACCEPTS — “The Hedger's Billhook at the Cleft Stile” at the Guild desk ... RECOVER Marla's billhook (search: Cleft Stile); REACH Cleft Stile ... Payout (70 gold)\"; quest.status listed → active; contract slip to pc",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_hedgers_billhook_at_the_cleft_stile"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Go out the Umland gate to the Cleft Stile and search for the billhook",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the search failed on the roll",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Cleft Stile: he arrives at Cleft Stile (booked)\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 68) → FAILURE\"; prose \"No billhook.\"; d0 09:20 → 11:50 (+60 travel, +90 activity); quest.objective o2 REACH met, slip marked \"PARTIAL TIER REACHED — The Cleft Stile reached, though the billhook could not be recovered\"; site filed loc.alderwatch.umland.cleft_stile",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk east to the shepherd's hut and ask about the billhook",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the shepherd's hut, a place not known yet\"; place+ loc.alderwatch.umland.shepherds_hut_near_cleft_stile, +15; shepherd (Hob) created; correction \"“hooked tool on the nail” is not Marla's billhook of the contract (another thing by its name): it stays an ordinary thing of the story.\" (same-name guard works)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Take the hooked tool from the nail and check it for initials",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; one harness look before: 'action-send' outside combat is no control",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — hooked tool on the nail along.\"; \"object.moved {obj.t16.hooked_tool_on_the_nail → pc}\"; prose \"Not hers, then. That cross'll be Holdman's\"; HUD look 0 '\"action-send\" is no control on the screen (use only the keys listed); nothing was sent' (tester), words then sent alone",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Carry the tool down to Holdman's grey house",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Holdman's house, south of the cleft: he arrives there unless the story shows something stop him\"; moved, +15; prose \"the door was shut, the yard quiet ... the sound of a saw\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Follow the saw behind the house and call Holdman",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the sound of the saw behind the house, within Holdman's house, south of the cleft\"; entity+ npc.holdman Holdman; prose \"Aye. That's mine. Cross and all.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Answer Holdman and give him his tool",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; give booked. Narration walked him back toward the cleft without a booking (state stays at Holdman's house through t14); two of the four road people were filed as creatures (mon.npcroadpartyothers_1/2)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_travel_unbooked",
+    "new_issue:persons_filed_as_creatures"
+   ],
+   "quality": 3,
+   "evidence": "\"GIVES — hooked tool on the nail to Holdman.\"; \"object.moved {obj.t16.hooked_tool_on_the_nail → npc.holdman}\"; buttermilk mug created and moved to pc (drunk in the prose, the mug stays in his pack); prose \"The lane took him back north along the channel\" (no booking); four armed road people; corrections \"the roadman has not committed an attack ... no attack or damage was booked\"; \"entity+ ... mon.npcroadpartyothers_1 creature 'the other two of the group, stouts and h'\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Talk to the road people",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; the big man named Dags asks after 'Colm Wilbin'; \"entity.updated {npc.roadpartybig name Dags}\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Deny knowing Colm Wilbin and step back from the four (HUD Zurückweichen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD 'action:move:away' + words; \"MOVES — one step back from Dags (SHORT → MEDIUM), Roadwoman A (SHORT → MEDIUM), Roadmen A (SHORT → MEDIUM), Roadmen B (SHORT → MEDIUM)\"; Dags: \"He named a sum. Fifty gold.\" for finds past the stile (thread t14.1, no money booked)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Walk north past the stile to the cleft and search the gully",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; search failed on the roll. The planner filed 'the cleft' as a new sibling site instead of the known Cleft Stile (quest search anchor)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:quest_site_sibling"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the cleft, north past the stile, a place not known yet\"; place+ loc.alderwatch.umland.cleft_gully_beyond_the_stile (sibling of loc.alderwatch.umland.cleft_stile, where the contract's reserved billhook anchor lies); \"SEARCH CHECK (PER 6 vs 6): 50% (d100 94) → FAILURE\"; prose \"the woman stood at the stile, alone\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Tell the roadwoman the gully search found nothing",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate: the roadwoman of Dags' party (npc.roadpartywoman, t12) was created a second time",
+   "npc_return": {
+    "who": "the roadwoman of Dags' party",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; \"entity+ npc.roadpartywoman2 roadwoman lean weathered woman resting against the\"; the t15 prose had 'the woman' of the group 'at the stile, alone' (npc.roadpartywoman); strange light and flint smell at the boulder pinch (thread t16.2)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Climb the windrow to the boulder pinch where the light showed",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the pinch of boulders where the gleam showed, within Cleft gully beyond the stile\"; prose \"a patch of the lichen lay brown and dead in a rough ring\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Search the burned ring and the wedge for a crevice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; success. The narrator's billhook became a new story object, not the contract's reserved object",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 4) → SUCCESS\"; \"object.created {obj.t36.marlas_billhook, holder loc ...cleft_gully_beyond_the_stile, for_quests [quest.the_hedgers_billhook_at_the_cleft_stile]}\"; features 'hot crevice under the wedged boulders' and 'boulder pinning the billhook'; the reserved anchor object obj.q.the_hedgers_billhook_at_the_cleft_stile.a2 (at the Cleft Stile) never appears",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Lever the billhook loose with a branch, then take it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; STR check failed, the take depended on it",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"FAILS — boulder pinning the billhook (feat.2) ... STR 5 vs moderate 6: 45.45% (d100 58) → FAILURE\"; \"NOT DONE — ... it was to follow step 1, which failed\"; roadwoman: \"Rocks that size want a lever longer than your arm\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Climb down to the roadwoman; would take the 35-gold settle",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the settle was only announced ('If the settle stands, I'll take ...') and he was not at a Guild desk. One harness look: 'take' is no HUD key; the plan holds no move for 'I climb back down'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; roadwoman: \"The Guild pays that, not me\"; HUD look 0 '\"take\" is no control on the screen'; plan [] for \"I climb back down to the roadwoman\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Question the roadwoman about the light strike",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"The light came down the open face — out of the northwest\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Have the roadwoman show him Marla's low field and ditch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; 'Colm's watching the cart' created npc.colm (a boy), later merged with Colm Wilbin",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Marla's low field and the ditch, a place not known yet ... Only with the roadwoman leading him\"; place+ loc.alderwatch.umland.marlas_low_field, +15; roadwoman scene.entered; \"entity+ npc.colm Colm\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Walk to Marla's gate, knock, and explain",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; move booked, but a contradictory correction said the step was left open",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Marla's thatched house\"; \"moved → loc.alderwatch.umland.marlas_thatched_house\", +15; entity+ npc.marla; correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" (contradicts the booked move)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Answer Marla honestly and ask leave to search her ditch",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_schema_line: one report line was unreadable (feature line without 'name'); only the eel-hole hazard was lost; the next input played normally",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; extraction {\"partial\": true, \"dropped\": 1}; \"delta.rejected ... rule schema, reason 'line 4: feature: $.name: expected string, got undefined'\" (eel hole under the near bank); thread t24.1 'Marla agrees to the split' booked; not retried by the player",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Search the bramble row of Marla's ditch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; search success and the find told. A second story 'Marla's billhook' was created in Marla's hands; the engine refused READY ('has not been found') although the prose and the objective event say found",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "reserved_quest_object",
+    "new_issue:duplicate_quest_object"
+   ],
+   "quality": 3,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 31) → SUCCESS\"; \"object.created {obj.t50.marlas_billhook, holder npc.marla, for_quests [...]}\"; \"quest.progressed {objective 'RECOVER Marla's billhook (search: Cleft Stile)', status done}\"; \"REJECTED quest.ready:quest_goal\" reason \"Marla's billhook has not been found\"; correction \"is NOT READY for turn-in yet: Marla's billhook has not been found.\"; prose \"That's it. That's my hook.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Follow Marla to the house for bread and hear her story",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO DO — he is already at Marla's thatched house.\"; correction \"is ACTIVE: accepted, not yet turned in, nothing paid\"; Marla: \"You take your Guild coin. I keep the hook.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Thank Marla and ask who passed the cleft",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Marla: \"What came past the cleft yesterday was Holdman's crew ... His big man, Dags\"; fact on npc.roadpartybig (same entity)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Walk to the Guild hall and settle the slip at the partial tier",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; partial tier paid once at the notice's amount; the narrated count-out was rejected as a recount",
+   "npc_return": {
+    "who": "Marga (Guild clerk)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TURNS IN — ... the Guild settles its partial tier “The Cleft Stile reached, though the billhook could not be recovered” (his explicit choice) and pays 35 gold ... Wallet 65 gold.\"; \"coin pc 35\"; \"REJECTED coin.gift:guild_payout\" (relation recount); XP 150 → Level 2; gold 30 → 65; Marla's bread given as an object; +60 travel",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Tell Marga the hook hangs on Marla's wall; ask if Colm Wilbin was registered",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; memory gap: Marga looks up Colm Wilbin as a new question, without the ferry man and boy who asked her the same that morning (thread t4.1 open)",
+   "npc_return": null,
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; claims c.t29.m58.d1.1/d2_2.1 recorded as 'believes'; Marga: \"No Colm Wilbin on this branch's roll\"; at t5/t6 she had already searched the roll for the ferry man (\"Wait while I look — rolls are rolls\"; \"Marga's finger stopped on a page\"), and does not mention it",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Leave his name with Marga, take the Mill Road wolves contract, read the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "HUD 'quest:quest.wolves_stalking_the_mill_road' + words; \"ACCEPTS — “Wolves Stalking the Mill Road” ... 4 kills — counts: grown wolf kind, level 4+, killed in his fights anywhere in Alderwatch countryside; ... is only where they were seen, not a condition ... Payout (140 gold)\"; board.shown 3 listings; mudcoat woman created",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wolves_stalking_the_mill_road"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "#assign AGI 2 VIT 2 PER 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] AGI +2 -> 8 VIT +2 -> 7 PER +1 -> 7 Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Ask the mudcoat woman to team up on the wolves",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; party booked on standard terms (equal shares), but the panel names no one and her consent is never told",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_panel_null_name"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // PARTY] null joined the party.\"; \"party.agreement {phase accepted, terms 'Travel and fight together; equal shares of shared quest work. Personal gear stays personal.'}\"; \"party.member {mode follow}\"; she is equipped with 'Starter Arcane Staff' and 'Starter Light Robes'; tester: \"Party join returned ‘null joined’ — no name confirmed\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Go out to the Mill Road with her and scout for tracks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Mill Road and its verges, Alderwatch countryside ... (booked)\"; \"SEARCH CHECK (PER 7 vs 6): 53.85% (d100 5) → SUCCESS\"; companion \"scene.entered {npc.mudcoat_woman, band SHORT}\"; prose \"Six and a lame one.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Scout the alder stand by stealth; partner stays back (HUD party tab)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the move, search and stealth; but the extractor filed the whole 7-wolf pack as young (one group line 'young': true) and the engine gave all seven the level-1 profile: the source of the uncountable pack (see t39)",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the alder stand at the bend ... SEARCH CHECK (PER 7 vs 6): 53.85% (d100 45) → SUCCESS\"; local stealth 61.54% d100 25 → SUCCESS; extractor line {\"type\":\"creature\",\"ref\":\"wolf.pack_mill_road\",\"count\":7,\"desc\":\"... a big barrel-headed dog-wolf, two restless yearlings, a lame one ... three others ...\",\"young\":true}; \"entity.updated {mon.wolfpack_mill_road_1..7, life_stage young}\"; profile \"level\": 1, \"max_hp\": 23 for all seven, while the HUD shows \"Known population: wolf · L4–7\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "party tab opened to check 'null joined'; it went with the words, so its content was not seen"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Back off, wave her up, pocket the cart lamp, take the funnel's mouth together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "place/presence: the funnel's mouth (the pack's own funnel, inside the Mill Road scene) was booked as a new child place with reset presence; the seven wolves and the follow-mode companion stayed behind at Mill Road",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_reset_present: planner went {new: \"the funnel's mouth\"}; scene.moved reset_present true; travellers [pc] only; the companion was set back to the parent place",
+   "npc_return": null,
+   "watch": [
+    "new_issue:scene_spot_as_new_place",
+    "new_issue:companion_left_behind"
+   ],
+   "quality": 2,
+   "evidence": "\"TAKES — cracked cart lamp along. / 2. GOES — to the funnel's mouth, a place not known yet\"; \"place+ ...mill_road_and_its_verges_alderwatch_countryside.the_funnels_mouth (site, parent ...mill_road...)\"; \"entity.updated {npc.mudcoat_woman, at loc.alderwatch.umland.mill_road_and_its_verges_alderwatch_countryside}\"; wolves 1–7 \"left\"; panel \"CHECK — Stealth: automatic success (nobody present to notice)\"; state present []; prose \"her crouched at the ditch lip ... The lame one ... came hopping and limping down the pinch of the funnel\". The conditional strike ('when it steps into our ground') was rightly not planned",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Strike from the tussocks at the lame wolf's throat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_reset_present: engine had no wolf in the active scene after t35 and refused the attack as 'no targetable actor'; the Rogue's stealth opening was lost. Two harness looks ('action-send' not listed)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Basic Attack: “the lame one” is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — no targetable actor\"; plan use_skill target {new: \"the lame one\"}; tester: \"the presence tab shows only Alaric — combat state looks desynced with narration\"; looks 0–1 '\"action-send\" is no control on the screen\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Strike at the nearest wolf, 'Wolf A, the lame straggler'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_reset_present (follow-on); planner_missed: with no wolf present the planner booked nothing, the narrator told the strike anyway (narrator_contradiction); the extractor brought only Wolf B in, as the charging barrel-head",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_attack_unbooked"
+   ],
+   "quality": 2,
+   "evidence": "plan [[]]; \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"the dagger driving toward the straggler's flank ... the barrel-head broke into a run\"; extractor {\"type\":\"creature\",\"id\":\"mon.wolfpack_mill_road_2\",\"here\":true,\"desc\":\"the barrel-head wolf, charging down the funnel at Alaric\"}; \"REJECTED hostile:attack_commitment\" ×2; HUD look 'tab-present' (tester)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Dart a step closer to Wolf B and drive the dagger at its flank",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out of reach by two bands: one step from MEDIUM reaches SHORT, the attack was correctly not made and the record says why; but the held look's own fix ('Näher gehen ... Schritt und Angriff gehen dann zusammen') is wrong at MEDIUM, so following it cost a free bite. All seven wolves share one descriptor: the player's 'lame one' became the barrel-head",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:hud_hint_overpromises_step_attack",
+    "new_issue:pack_identity_same_descriptor"
+   ],
+   "quality": 3,
+   "evidence": "held look: \"HUD-Auswahl nicht sendbar: Wolf B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent: \"COMBAT START ... Alaric: moves closer (Wolf B MEDIUM → SHORT) / ATTACK NOT MADE — Wolf B is at MEDIUM; his declared approach brings him to SHORT; Basic Attack reaches ENGAGED at most (1 more band to close: another step closer or a sprint first). Nothing spent for it. / Wolf B (moves SHORT → ENGAGED): Bite → Alaric 6 damage → Alaric HP 80 - 6 = 74\"; start reason \"Alaric openly commits to the confrontation; no attack has been made and no Ambush Opening Action is granted.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.wolfpack_mill_road_2",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "refused_correct",
+    "issue": "look 0 (aim + Basic Attack) held correctly for range, but its hint 'Schritt und Angriff gehen dann zusammen' is false at MEDIUM; look 1 was a selection without send; look 2 sent step + attack, the attack was not made"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Basic Attack on Wolf B at ENGAGED range",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "hunt credit: the kill of the barrel-headed dog-wolf (Wolf B), grown in the story, was not counted for the wolf contract (0/4): the whole pack had been filed young / level 1 at t34",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_group_young (MECH-01): one group line with 'young': true for a 7-wolf pack of which two are yearlings; the engine applied life_stage young and level 1 to all seven, so no wolf of the pack can count (grown, level 4+). Not corrected to the end (t44 HUD 'none here counts')",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict",
+    "hud_block:ok"
+   ],
+   "quality": 3,
+   "evidence": "looks: '\"action-send\" is no control on the screen' (harness), then words only: \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\" with the panel listing Wolf B in the fight and \"Visible · not in the fight yet\" Wolf A, C, D, E, F, G as select-target keys (several targets: HUD-10 guard case, correct); sent: \"Alaric: Basic Attack → Wolf B · STA 100 - 5 = 95 / 25 damage → Wolf B HP 23 - 25 → 0 DEFEATED / COMBAT END — Wolf B defeated · +60 XP → XP 110/200\"; loot pelt ×1, fang ×2; HUD after: \"Wolves Stalking the Mill Road — 0/4 defeated ... not counted: wolf: a young one (the contract is for grown ones)\"; prose \"the big wolf sagged against him\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.wolfpack_mill_road_2",
+     "minor=Keine Nebenaktion"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "look 0 'action-send' not listed (tester); look 1 words only, blocked by the stale skill selection 'Aktionsziel wählen' (7 wolves selectable, fix 'Entfernen' named); look 2 target + words sent"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Back slowly toward her, watching the pack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — one step back from Wolf A (MEDIUM → LONG), Wolf C (MEDIUM → LONG), Wolf D (MEDIUM → LONG), Wolf E (MEDIUM → LONG), Wolf F (MEDIUM → LONG), Wolf G (MEDIUM → LONG)\"; companion: \"You're bitten. How bad?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Answer about the bite and ask which way she heads",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; companion: \"There's a ford a mile on and a drover's fire most nights past it.\" and \"Equal shares on the Guild work, whatever else ... That was the bargain.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Back up the verge to the road beside her; 'Equal shares, agreed'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; scene move; the equal-shares terms were already booked with the party at t32, so nothing new was booked (right)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to up on the road, within the funnel's mouth: he stays at the funnel's mouth\"; party terms from t32 'equal shares of shared quest work'; prose \"Half a mile to the ford, then the fire past it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Walk east with her toward the ford and the drover's fire",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "place: the walk to the ford (about a mile east) was booked as a scene move within the funnel's mouth; the walking time was rejected; the pack stays 'present' at LONG",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place: walk to another site of the Mill Road read as part of the funnel's mouth; time_authority rejected the 10 minutes; the held pack ('STILL HERE (PULSE)') stays in the scene",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "new_issue:walk_time_rejected"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — to the ford and the drover's fire, within the funnel's mouth: he stays at the funnel's mouth; no other place is reached by this step.\"; \"REJECTED time:time_authority\" (reason \"No chosen activity or established event accounts for this elapsed time.\"); clock stays d0 17:58; panel \"VISIBLE THREATS — 6 visible\"; prose \"Half a mile ... a thread of grey-blue smoke had just begun to rise\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Keep walking east with her toward the smoke; ask about Colm Wilbin",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_scene_for_place (follow-on of t43): the narrator brought him to the ford fire, the state kept him at the funnel's mouth with six wolves present. Also extractor_malformed_line: the takeover was incomplete because the extractor wrote one line that is not valid JSON (an unkeyed \"\" after the 'o' value of a 'suspects' fact); that line was harmless and did not cause the place mismatch (no line placed him at the ford, neither in the first takeover nor in the retry). Also planner_spurious_party: 'walking east with her' was planned as a party invite of his existing member, refused as 'No available party action' (chip 'Partyschritt nicht ausgeführt'). The run ended before his next message reached the engine; the t45 retry itself completed the takeover",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "extractor_emergency",
+    "new_issue:spurious_party_step"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — to the smoke rising over the hedgerow east, within the funnel's mouth: he stays at the funnel's mouth\"; \"2. PARTY — No available party action.\"; chip \"! Partyschritt nicht ausgeführt: „I keep walking east with her toward the smoke, and ask, ‘Col“\"; \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; unreadable extractor line {\"type\":\"fact\",\"s\":\"npc.mudcoat_woman\",\"p\":\"suspects\",\"o\":\"the Guild plate Alaric named belongs to the older Wilbin, the boy's father\",\"\"}; first takeover put \"Neu hier: Big Grey Drover's Dog A\" into the funnel's mouth and offered the drover's fire as \"✎ Take\" (+5 min, 18:03); prose \"past them the fire — a proper drover's fire\"; tester: \"Narrator has us at the ford fire but HUD still says funnel's mouth, 7 present; takeover keeps failing.\"; retry (t45, extractor 20:18:18, 3983 ms): status applied, 8 deltas, 0 rejected, the ford filed as a reported place with \"alaric_here\": false, the dog not here, 18:08",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    35,
+    36,
+    37
+   ],
+   "length": 3,
+   "cause": "place_split_reset_present: 'we take the funnel's mouth' (the pack's own funnel inside the Mill Road scene) was planned as travel to a new place; the child place 'the funnel's mouth' reset presence, so the seven wolves and the follow-mode companion stayed at Mill Road (t35, 'nobody present to notice'); the attack on the lame wolf was refused with 'no targetable actor' (t36); the next strike was planned as nothing (t37) while the narrator told it. Resolved at t38 only because the extractor re-entered Wolf B (t37) and the rest of the pack (t38). Cost: the Rogue's stealth ambush and three inputs before the first blow (t39)."
+  },
+  {
+   "turns": [
+    43,
+    44
+   ],
+   "length": 2,
+   "cause": "planner_scene_for_place: the walk east to the ford and the drover's fire (a mile on) was planned twice as a scene move 'within the funnel's mouth'; the narrator walked him there and to the fire; state, clock and presence stayed at the funnel's mouth with six wolves 'STILL HERE (PULSE)'. Not resolved before the run ended; the t44 takeover retry did not change it (the ford was filed as a reported place, 'alaric_here': false)."
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "No product abort: the run was stopped by the runner during the product's own takeover retry (HUD-11). Product findings before it (incomplete takeover t44, place mismatch t43–t44, spurious party step t44) are rated in the inputs.",
+ "turn45_not_evaluated": {
+  "turn": 45,
+  "evaluated": false,
+  "via": "hud",
+  "steps": [
+   "action-retry"
+  ],
+  "looks": [
+   {
+    "hud": [
+     "action-retry"
+    ],
+    "note": "the game did not send your turn: Weltabgleich läuft; Text bleibt als Entwurf erhalten"
+   },
+   {
+    "hud": [
+     "tab-party"
+    ],
+    "note": "runner stop: page still syncing"
+   }
+  ],
+  "words_kept_as_draft": "I walk into the firelight toward the drover and the dog, keeping my hands easy and my eyes on the beast. \"Evening. My arm found a wolf's teeth and your fire was the nearest clean thing — my companion here knows the road. Any boiled wine and linen to spare for a bite?\"",
+  "product_behaviour": "correct: the retry re-ran the t44 extraction (applied, 8 deltas, 0 rejected) and replaced the first takeover; the words stayed in the input as a draft; final saved state integrity OK",
+  "harness": "HUD-11: the runner sent the words without waiting for the running takeover and read the transient block on its next look as an error"
+ },
+ "notes": [
+  "End: a harness abort, not a product abort (HUD-11, fixed in the runner). The world takeover of t44 was incomplete because the extractor (glm-5.3-flash) wrote one line that is not valid JSON: {\"type\":\"fact\",\"s\":\"npc.mudcoat_woman\",\"p\":\"suspects\",\"o\":\"…the boy's father\",\"\"}. The panel said '1 line of the report could not be read'. Only that harmless 'suspects' fact was lost. The retry the player pressed in t45 re-ran the extraction (20:18:18, 4 s, 8 of 8 lines applied, 0 rejected) and replaced the first result: the drover's dog was no longer 'here' in the funnel's mouth, the fire was no longer a takeable object, and the ford was filed as a reported place. t24 had the same panel for a schema-invalid line (a feature line without 'name': the eel-hole hazard). Neither incomplete takeover caused the place mismatch.",
+  "Places were the weakest mechanic, in both directions. At t35 a spot inside the scene ('we take the funnel's mouth') became a new child place with reset presence. The pack and the follow-mode companion were left at Mill Road, so the attack at t36 was refused with 'no targetable actor', the strike at t37 was planned as nothing, and the Rogue lost his stealth ambush (chain t35–t37). At t43–t44 the reverse happened: a walk of a mile to the ford was filed as a scene move 'within the funnel's mouth'. The narrator put him at the drover's fire, while the HUD kept him at the funnel's mouth with six wolves present, the walking time was rejected, and the tester read this as 'takeover keeps failing'. LOC-01 never fired, because no place line tried to move him; the error is the planner's.",
+  "Wolf contract (MECH-01): the extractor filed the 7-wolf pack with a single group line marked 'young': true, because two of the seven are yearlings. The engine then gave all seven life_stage young and level 1 (23 HP), while the notice and the HUD say L4–7. The big barrel-headed dog-wolf died to one Basic Attack of 25 (t39) and counted for nothing. The HUD kept '0/4 … not counted: wolf: a young one' to the end, and the tester noted 0/4 four times. So combat was too easy, and the contract could not progress with this pack. The single fight: 1 won, HP 80 → 74, +60 XP, pelt and 2 fangs.",
+  "HUD: the single-foe path of HUD-10 was never exercised. At t39 the panel offered seven wolves (Wolf B in the fight, six 'Visible · not in the fight yet'), so 'Aktionsziel wählen.' for a skill alone was the guard case and correct, with 'Entfernen' named. The range hold at t38 again gave a false fix at MEDIUM ('„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen'): the step reached SHORT, the attack was not made, and the wolf bit for free. Five tester looks were harness errors ('action-send' outside the combat panel at t9, t36 ×2 and t39; 'take' at t20). Party: the panel said 'null joined the party.' (t32). At t44 'walking east with her' was planned as a party invite of his existing member, which gave the chip 'Partyschritt nicht ausgeführt'.",
+  "Money was exact, but there was little of it. Two coin movements, each booked once at the told amount: the Guild fee of 20 at t4 (GELD-02 ok: paid to 'the clerk', booked to the Guild) and the partial-tier reward of 35 at t28 (the narrated count-out was rejected as a recount). The gold path 50 → 30 → 65 has no gap. GELD-03, PAIR-01, HAN-05 and LOC-01 were not exercised: there was no purchase, no lodging and no snap. The first half (t3–t29) was a rich, coherent billhook story with the shepherd, Holdman, Dags' road party and Marla. The slips: a duplicate roadwoman (t16), two road men filed as creatures (t12), 'Colm' merged with Colm Wilbin (t22/t27/t44), two story billhooks next to the contract's reserved one, whose find was not credited (t18, t25), and Marga's memory gap about the morning's Wilbin question (t29)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 6,
+  "turns_text": 36,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 5,
+  "note": "Counted over the 42 evaluated inputs t3–t44 (creation t1–t2 by text; t45 via hud 'action-retry' is not evaluated, runner stop HUD-11). via from run.json. Mixed: t6 and t30 (board buttons 'quest:'), t14 ('action:move:away' outside combat), t34 ('tab-party'), t38 and t39 (combat). combat_turns_hud = t38, t39. Looks without a played turn: 9 at t9, t20, t36 (2), t37, t38 (2) and t39 (2). Two were correct product holds. t38 look 0 was a range hold, but its fix ('Schritt und Angriff gehen dann zusammen') is false at MEDIUM. t39 look 1 was 'Aktionsziel wählen.' for a stale skill selection with seven wolves on the panel, with 'Entfernen' named. Under the stricter reading of M3-R-32053 t63, which counted a words-only look blocked by a stale selection as refused_false, t39 would count 1. Five looks were harness: 'action-send' at t9, t36 (×2) and t39 was not on the screen, and 'take' at t20 is not a key. Two were tester looks: t37 'tab-present' and t38 look 1, a selection without send. HUD-10: the single-foe path (a skill alone sent with action-send) was not exercised, because the panel always showed the six other wolves. The guard (several targets → 'Aktionsziel wählen.') held correctly at t39. The tabs (party t34, party at t45) never showed their content before the words went. The board buttons bound at once (t6, t30)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 45: Weltabgleich läuft; Text bleibt als Entwurf erhalten",
+   "end_kind": "harness/ui",
+   "harness_fix": "HUD-11",
+   "class": "transport",
+   "class_note": "This was a runner/harness stop, not a product block and not world_takeover_failed. The brief's nearest category is transport, as for the ui stops in M3-W-32055 and M3-R-32049-T1. The product finding before it is the incomplete takeover of t44 (one malformed extractor line). The product handled it correctly: the 'Erneut übernehmen' button re-ran the extraction (applied, 8/8), the words stayed as a draft, and run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. The runner sent the words during the running sync and took the transient block on its next look (tab-party) as an error. That runner timing is fixed as HUD-11. Milestones 1/2 (open_run_duration not reached), 18 min, 45 turns, no page or server errors, no transport resumes, no safe continuations. product_abort false."
+  },
+  "inputs_played": 43,
+  "inputs_evaluated": 42,
+  "inputs_note": "43 inputs after creation (t3–t45); t45 is not an evaluable product input (runner abort during the takeover retry), so the inputs list holds t3–t44.",
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Accepted: The Hedger's Billhook at the Cleft Stile (t6, board button plus words) and Wolves Stalking the Mill Road (t30, board button plus words). Completed: the billhook contract at its partial tier, 'The Cleft Stile reached, though the billhook could not be recovered', paid 35 at t28 by his explicit choice, while Marla keeps her hook in the story. Open: wolves 0/4 at the end. Not booked as quests: Dags' 50-gold offer for finds past the stile (thread t14.1) and the Colm Wilbin plate story (thread t4.1)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 0,
+   "detail": "Billhook (search): failed rolls at the Cleft Stile (t7) and in the gully (t15). The successful searches made two story objects named 'Marla's billhook': one under a boulder in the gully (t18; the lever failed at t19) and one in Marla's ditch (t25), which she keeps. The engine refused READY ('Marla's billhook has not been found'), and the contract's reserved object at the Cleft Stile never appeared, so only the 'reach' tier was paid. Wolves: one kill (Wolf B, t39), but none counted. The whole pack was filed young/level 1 at t34 (MECH-01)."
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t35 Wolf B only: started at t38 with the step MEDIUM → SHORT (attack not made, bite 6, HP 80 → 74). At t39 Basic Attack 25 killed it (23 HP, level 1), +60 XP, F-Rank pelt ×1 and fang ×2. The six other wolves stayed outside the encounter ('Visible · not in the fight yet'), then held at LONG ('hold'). The companion was not in the encounter. An earlier attempt at t36 never started (no target after the place split). The road party standoff (t12–t14) ended in talk."
+  },
+  "npc_continuity": {
+   "established": 12,
+   "returns": 2,
+   "reused": 1,
+   "duplicates": 1,
+   "memory_gaps": 1,
+   "detail": "Established persons: Marga the clerk (t3/t4), the ferry man and the Wilbin boy (t4), Hob the shepherd (t8), Holdman (t11), Dags and the roadwoman (t12), two road men (t12, filed as creatures mon.npcroadpartyothers_1/2), Colm (t22), Marla (t23) and the mudcoat woman (t30, party member from t32). Returns: Marga at t28 was the same entity (she paid and took the record). The roadwoman at t16 became a duplicate (npc.roadpartywoman2), and the duplicate then carried the story to t22. Identity slips: npc.colm (the roadwoman's cart boy, t22) also received Marla's 'Colm Wilbin … widow Wilbin's grandson' fact (t27) and was set away 'at the Guildside stand' (t44). All seven wolves share one descriptor, so the player's 'lame one' became the barrel-head (t37/t38). Memory gap: at t29 Marga searches the roll for Colm Wilbin as if new, without mentioning that she had searched it for the ferry man that morning (t5/t6)."
+  },
+  "places": {
+   "distinct_visited": 9,
+   "returns_to_known_place": 1,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall (t3), Cleft Stile (t7), shepherd's hut (t8), Holdman's house (t10), Cleft gully beyond the stile (t15, a new sibling of the Cleft Stile), Marla's low field (t22), Marla's thatched house (t23), Mill Road (t33) and the funnel's mouth (t35, a child place of Mill Road). Return: Guild hall at t28. Countryside sites were filed under loc.alderwatch.umland (MECH-04 ok). Narrated but not booked: the walk back toward the cleft (t12), the walk down to the ditch (t24/t25, booked at the house), and the ford with the drover's fire (t43/t44; reported place only). LOC-01 never fired (no overreach.noted): no place line tried to move him. The mismatches came from the planner: a scene spot made a place at t35, and walks were made scene moves at t43/t44. Travel times: 15/60 flat; the 10-minute walk at t43 was rejected."
+  },
+  "quality_halves": {
+   "first": 4.19,
+   "second": 3.38,
+   "split": "t3–t23 / t24–t44 (21 + 21 inputs)"
+  },
+  "playability_late": "Not reached in full: only 42 evaluated inputs. Up to about input 30 (t3–t33) the campaign was clear and engaging: the billhook search with four NPCs, an honest partial turn-in, a new contract, a companion and good tracking. From t35 on, playability fell. The place split cost the ambush and three inputs (t35–t37), and a clean kill counted 0/4 (t39, repeated in the HUD to the end). At t43–t44 the walk to the ford never left the funnel's mouth. The tester ended up retrying the takeover for a problem the takeover did not cause.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "From the product side play can go on. The save is consistent (integrity OK): d0 18:08 (Day 1), gold 65, level 2, HP 74/95, STA 95, the wolves contract active at 0/4, the mudcoat woman in the party, and the t45 words kept as a draft. Caveats: the state holds him at the funnel's mouth with six wolves at LONG, while the story is at the drover's fire by the ford. The pack is filed young/level 1, so it can never count for the contract. There are two story billhooks, a duplicate roadwoman, Colm merged with Colm Wilbin, two road men as creatures, and an empty buttermilk mug still in his pack (t12)."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 3,
+   "combat_entries_ok": 1,
+   "hud_share": 0.33,
+   "fights_started": 1,
+   "inputs_to_first_blow": 4,
+   "note": "combat_entries = t36 (text, refused: no target after the place split), t37 (text, nothing planned) and t38 (mixed, fight started, step booked, attack not made at MEDIUM). ok = t38. The first blow came at t39, on the 4th input of the entry. The Rogue's set-up worked well: track search (t33), scouting search and local stealth (t34), and an arrival stealth success (t35). But no ambush opening came of it: the wolf was aware and 'openly commits' at t38. 'dart a step closer' was read as one band (MECH-03 ok). No area attack (Fan of Blades not learned). HUD-10's single-foe case was not exercised; the several-target guard at t39 was correct.",
+   "verdict": "Less fluent than the other Rogue and Warrior runs (M3-R-32053: first blow on the first input, ambush after a stealth approach; M3-W-32057: median 1). The lost inputs were not class friction. They came from the product's place split (t35–t37) and the misleading range fix at MEDIUM (t38). Those hit the Rogue harder, because they cost exactly the stealth ambush his class builds on."
+  },
+  "arrivals": {
+   "goal": 9,
+   "goal_area": 0,
+   "other": 1,
+   "halt": 0,
+   "scene": 9,
+   "block": 0,
+   "stayed": 2,
+   "lost_wish": 3
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "There were two payments, each booked once at the told amount. Fee 20 (t4): paid 'to the clerk' and booked against the Guild's canon offer (GELD-02 ok). Reward 35 (t28): the partial tier at the notice's amount, with the narrated count-out rejected as a recount ('REJECTED coin.gift:guild_payout', MECH-05 ok). The gold path 50 → 30 → 65 is complete. There was no purchase, no lodging, no meal and no pair price, so GELD-03 and PAIR-01 were not exercised. Dags' 50 gold for finds was an offer only, and nothing was booked. 'Equal shares, agreed' (t42) restated the party terms booked at t32 and booked nothing. The wolf contract (140) was never turned in, so no split arose. Gifts were objects, not coin: Holdman's buttermilk (t12) and Marla's bread (t28)."
+  },
+  "restrictive_or_generous": "Both. Too restrictive in counting and places: the grown dog-wolf did not count (t39, pack filed young); the attack after the place split was refused (t36); the story find of the billhook was refused as 'not found' (t25); the walk to the ford stayed a scene move and its time was rejected (t43–t44). Too generous in fights and objects: a 'heavier than him' L4–7 pack was profiled level 1 with 23 HP, so the pack leader died to one Basic Attack. The narrator was also free with objects: two same-name billhooks, the drover's fire as a takeable object and the drover's dog 'here' in the first t44 takeover. Right: GELD-02 (t4), the partial turn-in with the recount rejected (t28), the same-name guard for Holdman's tool (t8), the conditional strike not planned (t35), and the range rule in the engine record (t38, though the HUD hint was wrong). The retry of an incomplete takeover worked (t45)."
+ }
+}

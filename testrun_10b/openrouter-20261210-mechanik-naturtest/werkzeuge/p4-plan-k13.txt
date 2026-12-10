@@ -1,0 +1,14 @@
+# Mechanik-Naturtest Phase 4 on the final candidate K13 (K12 6f94354d + PARTY-01 + HUD-11): the eleven paired counter-probes of p4-plan-k12.txt that had not started when its lane was stopped (20:18); M4-C-31005 ran on K12.
+# Runner HUD-08, HUD-09 as on K8. Same Phase-1 start situations (guide, seed, start city as on a989a370); ids M4-<guide letter>-<seed>;
+# group p4, share 0.06 each.
+nt_c_travel_hud 31006 Ashbridge M4-C-31006 0.06
+nt_d_hunt_hud 31007 Glassmere M4-D-31007 0.06
+nt_d_hunt_hud 31009 Alderwatch M4-D-31009 0.06
+nt_e_dungeon_hud 31008 Ashbridge M4-E-31008 0.06
+nt_e_dungeon_hud 31011 Glassmere M4-E-31011 0.06
+nt_f_trade_hud 31010 Alderwatch M4-F-31010 0.06
+nt_f_trade_hud 31013 Ashbridge M4-F-31013 0.06
+nt_g_object_hud 31012 Glassmere M4-G-31012 0.06
+nt_g_object_hud 31015 Ashbridge M4-G-31015 0.06
+nt_h_encounter_hud 31014 Alderwatch M4-H-31014 0.06
+nt_h_encounter_hud 31017 Glassmere M4-H-31017 0.06

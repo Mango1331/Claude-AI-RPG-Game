@@ -1,0 +1,2221 @@
+{
+ "note": "Experimentregister Mechanik-Naturtest 10.12.2026. Ausgangscommit a989a370 (Umsetzung N1–N10), Vergleichsreferenz A0 851f6278, Endstand K17 3eb7dc23 auf Branch experiment/287-architecture-simplification (lineare Kette a989a370 → 3eb7dc23; base_commit = Elterncommit in dieser Kette). Entscheidungen nach Rot/Grün (neuer Test auf der Basis rot, am Kandidaten grün, Schutzfälle auf beiden grün; Batch 0 nicht angenommen, Modern 0 offen) und natürlicher Gegenprüfung auf den Kandidaten K1–K17. probes_paid zählt nur Läufe, deren Kandidat die Änderung enthält; „#n“ = Eingabe bzw. Zug der Bewertung. Die natürlichen Belege für K15–K17 sind dünn: auf K15 liefen M3-W-32063, M4-H-31017 und M4-G-31015-T1, auf K16 kein Lauf, auf K17 die gezielten M2-F-31019/M2-F-31021 (je 17 Züge) und vier kurze M4-Läufe (M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; 10–17 Züge, Budgetende bzw. Blickgrenze), bewertet bis 22:23 UTC. Ohne Bewertung: M4-G-31015 (K14, 0 Eingaben). Ergänzt 22:36 UTC: K18 = K17 + Runnerfix HUD-12 be606453 (Produkt gleich) mit der technischen Wiederholung M4-E-31025-T1, bewertet; die nicht umgesetzte Meldungsänderung zu B-09 heißt jetzt HUD-B09. PRICE-03 steht unter deferred. Quellen: eval/EXPERIMENTE.md, eval/AENDERUNGSINDEX_draft.md, eval/*.eval.json, logs/runs.txt, meter/ledger.jsonl, git (wt-k17).",
+ "fields": [
+  "id",
+  "base_commit",
+  "origin",
+  "original_behaviour",
+  "cause",
+  "hypothesis",
+  "variants",
+  "change",
+  "files",
+  "commit",
+  "candidate",
+  "probes_free",
+  "probes_paid",
+  "benefits",
+  "drawbacks",
+  "regressions",
+  "complexity_context_calls",
+  "cost",
+  "decision",
+  "reason",
+  "residual_risk",
+  "ref"
+ ],
+ "experiments": [
+  {
+   "id": "MECH-02",
+   "base_commit": "a989a370",
+   "origin": "Prüfauftrag GPT-MECH-02; Belege im Batchkorpus an a989a370 (b18-warrior #17/#19/#23, #71/#73, #87/#93, #285; b19-warrior #141)",
+   "original_behaviour": "„Schritt näher + Cleave“ (oder „I charge … Cleave“) auf ein Ziel, das nach dem Schritt noch außer Reichweite steht, wurde ganz abgelehnt („Cleave needs a valid target ENGAGED with Alaric after the declared movement“), vor und im Kampf; dieselbe Schlange dreimal in Folge (b18-warrior). Für Einzelangriffe galt N5 B (Schritt wird gemacht) schon.",
+   "cause": "combat.js attackAction übersprang für Flächen um ihn (caster_engaged) die Reichweitenschleife und meldete ohne range und ohne „ at most “; approachBeforeFight (engine.js) und approachInstead (combat.js) griffen deshalb nie.",
+   "hypothesis": "Erzeugt attackAction für Flächenangriffe die Reichweitenablehnung im T1-Wortlaut mit range, greifen die bestehenden N5-B-Wege: die erklärte Annäherung wird gemacht, statt den ganzen Zug abzulehnen.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Reichweitenablehnung im T1-Wortlaut mit range erzeugen, wenn das Ziel nach der erklärten Bewegung außer Reichweite steht; N5-B-Wege unverändert.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "eigene Annäherungslogik für Flächen in engine.js/combat.js: doppelt, mehr Risiko, kein Mehrwert.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "auch der ziellose Gruppenschritt („I dash forward and unleash arcane burst“): ältere geprüfte Regel, keine natürlichen Belege; als Grenze dokumentiert.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/combat.js attackAction (+19/−1, ein Block); Test c666 nur Meldungstext.",
+   "files": [
+    "avereth-engine/src/combat.js",
+    "avereth-engine/tests/replay/mechnt_combat.test.js",
+    "avereth-engine/tests/replay/reference/accepted.json",
+    "avereth-engine/tests/v4/c666.test.js"
+   ],
+   "commit": "4268586d",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_combat.test.js, 6 Tests: an a989a370 5 rot, Schutzprobe grün; Kandidat 6/6. Schutzfälle: ohne erklärten Schritt abgelehnt, ohne Ausdauer abgelehnt, im Kampf in Reichweite gemacht, Bandflächen und Gruppenschritt unverändert. Batch 28 neue begründete Abweichungen (206/206 angenommen, 0 offen), Modern 0 offen, gezielte Tests 388/388.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Kein Flächenangriff nach erklärter Annäherung (ausdrücklich als nicht vorgekommen vermerkt in M3-W-32041, M3-W-32047, M3-R-32053, M3-W-32041-T1, M3-M-32059, M3-M-32059-T1, M4-E-31008). Läufe auf Kandidaten mit der Änderung (38): K1: M3-W-32041; K2: M3-R-32043, M3-M-32045; K3: M3-W-32047, M3-R-32049; K4: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1; K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "erklärte Annäherung vor Cleave/Arcane Burst wird gemacht, statt den Zug zu verlieren; klare Meldung in 19 Batchfällen ohne erklärten Schritt",
+   "drawbacks": "28 Batchfälle mit geänderter Ausgabe (begründet angenommen); sonst keine bekannten",
+   "regressions": "keine (Batch 0 nicht angenommen, Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; ein Block in combat.js",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "setzt N5 B auch für Flächenangriffe um, ohne neue Annäherungslogik; Rot/Grün und Replays sauber",
+   "residual_risk": "Gruppenschritt + Fläche außer Reichweite bleibt ganz abgelehnt; Cleave aus SHORT ohne erklärten Schritt bleibt Ablehnung (keine automatische Annäherung, N5 B); natürlich nicht geprüft.",
+   "ref": "4268586d (experiment/287-architecture-simplification), EXPERIMENTE.md X-01, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "MECH-05",
+   "base_commit": "4268586d",
+   "origin": "Prüfauftrag GPT-MECH-05; kostenlose Gegenproben an Originalpräfixen des vorigen Naturtests (K13-R #125, W-57-T1 #155)",
+   "original_behaviour": "Verkauf von der Engine gebucht (18 bzw. 3 Gold), dieselben Münzen in der Antwort als unabhängige Übergabe gemeldet: mit Betrag im Text doppelt gebucht (18 + 18), ohne Betrag eine Empfangskarte, über die #pay erneut buchte.",
+   "cause": "coinRefusal (src/v4/world.js) kannte die Gutschriften der Engine nur über Zweck- und Warenwörter.",
+   "hypothesis": "Gilt eine Gutschrift desselben Gebers in diesem/letztem Zug oder dieser Antwort als dieselbe Münze (außer Wortlaut oder Zweck nennen ein Extra), entfallen Doppelbuchung und Doppelkarte; echte Extras bleiben buchbar.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Karte nur abschalten, wenn die Engine heute am Ort gutgeschrieben hat: lässt die Buchung mit Betrag im Text offen.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "erste Fassung: jede Übergabe desselben Gebers nach einer Gutschrift ablehnen, außer der Wortlaut nennt ein Extra; rot in fix142 und PJ11, zu streng.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Gutschrift desselben Gebers in diesem/letztem Zug oder dieser Antwort ist dieselbe Münze, außer Wortlaut oder Zweck nennen ein Extra; Ablehnung engine_booked mit Korrektur, die die Gutschrift nennt.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js coinRefusal (+19/−2): Ablehnung engine_booked mit Korrektur.",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/mechnt_finance.test.js"
+   ],
+   "commit": "fbedbb2b",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_finance.test.js, 3 Tests: an a989a370 2 rot, Schutzprobe grün; Kandidat 3/3. Schutzfälle: Dankgeld anderen Betrags (mit Betrag gebucht, ohne Betrag Karte, #pay einmal), Gildenregel, M-59 #71 Lohnkarte, fix142, PJ11. Finanzbezogene Tests 878/878; Batch und Modern ohne neue Abweichung.",
+   "probes_paid": "Lage mehrfach wieder eingetreten, meist richtig: M3-W-32041 #9 (Auszahlung als recount abgelehnt), #17 (Verkaufsmünzen nicht erneut gutgeschrieben); M3-R-32043 #66 (Empfangskarte); M3-R-32049 #14; M3-W-32047 #14 und M3-W-32055 #14 (richtig abgelehnt, aber Hinweis „Weltübernahme unvollständig“); M3-W-32041-T1 #15/#51; M3-W-32057 #52 (Karte exakt); M3-R-32061 #28; M3-R-32061-T1 #22 (Lohn einmal gebucht), #68 (Karte); M3-M-32059-T1 #43; M3-W-32063 #51/#52 (K15, Verkaufserlös über die Zahlkarte einmal gebucht); M4-A-31029 #14 (K17, Auszahlung als recount gemeldet, nichts doppelt gebucht, aber Hinweis „Weltübernahme unvollständig“). Fehlfall (Restrisiko): M3-R-32049-T1 #23 (K4): erzählter Lohn als „coin.gift:engine_booked“ abgelehnt, obwohl die Engine nichts gebucht hatte; keine Karte, Weltübernahme unvollständig.",
+   "benefits": "keine Doppelbuchung gutgeschriebener Verkaufs- und Lohnmünzen",
+   "drawbacks": "Fehlablehnung, wenn der Bericht eine Engine-Gutschrift annimmt, die nicht stattfand (M3-R-32049-T1 #23)",
+   "regressions": "keine in Rot/Grün, Batch und Modern; natürlich ein Fehlfall (s. probes_paid)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; Regel in world.js",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "schließt die vorbestehende und die durch N9 B erreichbare Doppelbuchung; Schutzfälle für echte Extras grün",
+   "residual_risk": "„thanks/tip“ mit Betrag wird gebucht; eine Gutschrift älter als der letzte Zug schützt nur die .142-Regel; natürlicher Fehlfall M3-R-32049-T1 #23 (engine_booked ohne Engine-Buchung).",
+   "ref": "fbedbb2b (experiment/287-architecture-simplification), EXPERIMENTE.md X-02, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "MECH-01",
+   "base_commit": "fbedbb2b",
+   "origin": "Prüfauftrag GPT-MECH-01; Aushänge des vorigen Naturtests (X-D-31103, K13-W u. a.)",
+   "original_behaviour": "Gildenaushänge versprachen Einzeltiere, Höfe, Baue oder Rudelführer als Ziel („a scarred old lynx that takes chickens by night“, „a lone wild boar … Millward Farms“), die Engine setzte aber nur die Säuberung der Art im Gebiet durch.",
+   "cause": "Text-/Regelwiderspruch: nur ein unterstützter Jagdtyp (Säuberung der Art im Gebiet bzw. Dungeonebene); kein Vertragsfeld markiert Einzeltier, Hof, Bau oder Rudelführer (ENT-420 nicht umgesetzt).",
+   "hypothesis": "Nennt die Engine überall die tatsächliche Zählregel (Art, Gebiet) als Bedingung und die Aushangbeschreibung nur als Fundmeldung, verspricht das Spiel nichts, was es nicht durchsetzt.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "besondere Aufträge durchsetzen: neuer Vertragstyp mit Markierung und Identitätsprüfung (ausgeschlossen: keine neue Questarchitektur).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Brettprompt verbietet Einzeltiere/Höfe/Rudelführer: modellabhängig, heilt keine gespeicherten Verträge.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Begrenzung auf unterstützte Typen: huntTermsText nennt die Zählregel als Bedingung in Annahmezeile, Questgedächtnis, Katalog, Brettzeile und #quest; deterministisch, ohne Migration.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/guild.js huntTermsText/goalText, src/context.js (Questgedächtnis), src/v4/catalog.js (desired outcome), src/v4/commands.js (Annahmezeile), src/commands.js (#quest); +29/−9.",
+   "files": [
+    "avereth-engine/src/commands.js",
+    "avereth-engine/src/context.js",
+    "avereth-engine/src/v4/catalog.js",
+    "avereth-engine/src/v4/commands.js",
+    "avereth-engine/src/v4/guild.js",
+    "avereth-engine/tests/replay/mechnt_hunt.test.js",
+    "avereth-engine/tests/replay/reference/accepted.json",
+    "avereth-engine/tests/replay/reference/modern_accepted.json",
+    "avereth-engine/tests/v4/npc_e3_compact.test.js"
+   ],
+   "commit": "af18150d",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_hunt.test.js, 3 Tests: an fbedbb2b 2 rot, Schutzprobe grün; Kandidat 3/3. Schutzfälle: Zählung unverändert, Dungeonräumung und Fundvertrag ohne „Counts“. Batch 25 neue begründete Abweichungen (231/231 angenommen); Modern 1 neue (heron-250#115) mit exaktem Eintrag angenommen; 0 offen.",
+   "probes_paid": "Lage wieder eingetreten, Zählregel richtig: M3-W-32041 #4/#28; M3-W-32047 #5/#17/#34 (Prosa „Sixty gold a head“ #33); M3-R-32049 #14/#22; M3-W-32047-T1; M3-W-32041-T1; M3-M-32059-T1; M3-R-32061-T1 #30; M3-W-32063 #43/#53/#65/#70 (K15: junge Natter nicht gezählt, Grund genannt, Abgaben richtig abgelehnt); M4-D-31023 #5/#6/#11/#12 (K17: Zählregel auf Karte, Engine-Zeile und HUD, Tötung 1/1 gezählt, Abgabe +30); M4-A-31029 #9/#14 (K17); M4-E-31025-T1 (K18, Zählregel richtig erzählt). Grenzfälle: M4-D-31023 #13/#14 (K17): Erzähler nannte erfundene Belohnungen und „killed, or driven off“ samt Pfandbedingung gegen die Zählregel (nur Prosa); M3-R-32049-T1 #5 (K4, Ort als Bedingung, leichter Konflikt); M3-R-32043 #50 (private Absprache nicht gespeichert); M3-R-32061 #39 (K12, Rudel als jung/Stufe 1 abgelegt, Tötung nicht gezählt; andere Ursache extractor_group_young).",
+   "benefits": "kein Versprechen ohne Durchsetzung; die Zählregel steht vor der Annahme da",
+   "drawbacks": "Einzeltier- und Hofaufträge sind keine eigene Bedingung; 25 Batch- und 1 Modernfall mit geändertem Text",
+   "regressions": "keine (Batch 0 nicht angenommen, Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Kontexttext geändert: Zählregel in Questgedächtnis, Katalog und Brettzeile (Prompts von Erzähler/Planer bei aktiven Jagden, per bestehender Promptregel angenommen)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "deterministische Begrenzung auf den unterstützten Typ statt neuer Questarchitektur; wirkt auch auf bestehende Spielstände",
+   "residual_risk": "Artname mit Ortszusatz (familyOf) zählt nur gleichnamige Tiere; Titel wie „Cull the Henhouse Lynx“ bleiben; ENT-420 (besondere Aufträge) nicht umgesetzt.",
+   "ref": "af18150d (experiment/287-architecture-simplification), EXPERIMENTE.md X-03, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-01",
+   "base_commit": "af18150d",
+   "origin": "natürlicher Fehler Phase 1 (wiederkehrend): M1-G-31015 #16, M1-E-31008 #11",
+   "original_behaviour": "Der Spieler wählte im HUD „Näher gehen“ und dann den Basisangriff (die zweite Wahl ersetzte die erste) und schrieb Freitext; das Senden wurde mit „… no movement was declared with it (step closer first)“ abgelehnt, der Runner stoppte. 2/2 HUD-Nahkampfstarts (Warrior, Rogue) betroffen.",
+   "cause": "Composer: eine zweite Aktionswahl ersetzte die erste; „Näher gehen“ stand nach der Hauptaktion (am Ausgangsband ungültig); der Hinweis nannte keinen Weg; eine bloße Markierung blockierte auch den Freitext.",
+   "hypothesis": "Kombiniert der Composer „Näher gehen“ und Angriff zu einer Phase mit dem Schritt zuerst, wird der HUD-Nahkampfstart spielbar, ohne die Engine-Regel N5 B zu ändern.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "automatische Annäherung in der Engine: widerspricht N5 B und der Spielerhoheit.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Composer kombiniert „Näher gehen“ und Angriff (beide Reihenfolgen) zu Angriff mit Schritt zuerst; Hinweis nennt den Weg; Sendeablehnung nennt „Entfernen“.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "nur besserer Hinweistext: die zweite Wahl ersetzte weiter die erste.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/action_composer.js (+22/−3); gemeinsamer Commit mit HUD-02 (Runner).",
+   "files": [
+    "avereth-engine/src/action_composer.js",
+    "avereth-engine/tests/ui/hud01_approach.test.js",
+    "avereth-engine/tests/ui/fixtures/hud01_m1_e_31008_t11.json.gz",
+    "avereth-engine/tests/ui/fixtures/hud01_m1_g_31015_t16.json.gz"
+   ],
+   "commit": "1c04632f",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "tests/ui/hud01_approach.test.js (echter Composer in Chromium an den Originalpräfixen): an fbedbb2b 0/3, Kandidat 3/3. Schutzfälle: „Zurückweichen“ nicht kombiniert, Sprint kein Kandidat, [Angriff, Schritt] bleibt am Ausgangsband ungültig, nach „Entfernen“ geht Freitext durch. test:ui 282/282, npm 4429/4429.",
+   "probes_paid": "Lage wieder eingetreten, richtig: M4-E-31008 #13 (K14, Original #11 same_situation_ok); M4-G-31015-T1 #11 (K15); M3-R-32053 #9 (K6, Halt mit Weg, dann Phase [1,2]); Phase „Näher gehen“ + Angriff in M3-W-32063 #10/#43/#65/#77 (K15) gespielt; M4-D-31023 #9 (K17) Angriff aus SHORT ohne Schritt richtig gehalten („step closer first“), #10 Schritt + Angriff eröffnete den Kampf; M4-A-31029 #13 (K17) Zielen + Basic Attack gesendet.",
+   "benefits": "Warrior und Rogue eröffnen den Nahkampf über das HUD",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (test:ui, npm grün)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; nur Composer (UI)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "behebt den wiederkehrenden HUD-Abbruch im Composer, Engine-Regel unverändert",
+   "residual_risk": "Wählt der Spieler nur den Angriff, bleibt die Ablehnung (jetzt mit Weg im Hinweis).",
+   "ref": "1c04632f (experiment/287-architecture-simplification), EXPERIMENTE.md X-05, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-02",
+   "base_commit": "af18150d",
+   "origin": "Laborbefund Phase 1: M1-F-31010 („key=base_class=Rogue“), M1-F-31013 („key=Mage“), M1-E-31011 („action:send“); dazu M1-G-31015 und M1-E-31008 (abgelehntes Senden)",
+   "original_behaviour": "Der Runner stoppte den Lauf an einer ungelisteten HUD-Taste oder einem vom Spiel abgelehnten Senden (technischer Abbruch ohne Produktfehler).",
+   "cause": "Runner von a989a370 behandelte unbekannte bzw. geschlossene Tasten und abgelehntes Senden als Abbruch.",
+   "hypothesis": "Ist ein solcher Schritt ein Blick mit Notiz statt eines Abbruchs, spielt der Testspieler weiter wie ein Mensch.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "unbekannte Taste, geschlossene Taste und abgelehntes Senden werden ein Blick mit Notiz ([YOUR LAST HUD STEPS]); ein deaktivierter Senden-Knopf bleibt ein Fehler. Keine Alternativen dokumentiert.",
+     "decision": "nur Runner"
+    }
+   ],
+   "change": "tools/st_live/live/driver.mjs, hud.mjs, players.mjs, run_live.mjs; Phase 1 behielt den festen Runner von a989a370.",
+   "files": [
+    "avereth-engine/tools/st_live/live/driver.mjs",
+    "avereth-engine/tools/st_live/live/hud.mjs",
+    "avereth-engine/tools/st_live/live/players.mjs",
+    "avereth-engine/tools/st_live/live/run_live.mjs",
+    "avereth-engine/tests/live_runner/hud_runner.test.js"
+   ],
+   "commit": "1c04632f",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "tests/live_runner/hud_runner.test.js angepasst und erweitert; test:tools 254/254.",
+   "probes_paid": "Blicke statt Abbruch: M3-R-32043 #12/#21/#63, M3-M-32045 #52, M3-M-32051 #23/#25, M3-M-32059-T1 #19/#24/#81, M3-W-32063 (K15, 7 Blicke mit Tasten, die nicht auf dem Schirm standen); M4-D-31023 #10/#11 (K17, Tasten ohne Entwurf stoppten den Zug nicht), M4-A-31029 #13 (K17, „open:combat-start“ auf offenem Bereich folgenlos); M4-E-31011 #10 richtig (Original #11). Wiederkehr der Blickgrenze (4 Blicke je Zug) als Laufende: M3-R-32049-T1 Zug 39 (K4, Ursache HUD-07), M3-W-32055 Zug 19 (K8, Ursache HUD-10), M4-G-31015 Zug 1 (K14, erfundene Tasten bei der Erstellung, 0 Eingaben), M4-E-31025 Zug 10 (K17, „open:combat-start“ klappte das offene Kampfpanel zu; Runnerfix be606453 nach dem Registerende).",
+   "benefits": "weniger technische Abbrüche durch erfundene Tasten",
+   "drawbacks": "die Blickgrenze beendet weiterhin Läufe bei Composer- oder Runnerlücken",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur Testspieler/Runner (Notiz [YOUR LAST HUD STEPS] im Kontext des Testspielers)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Prüfwerkzeug soll sich wie ein Mensch verhalten; Produktcode unverändert",
+   "residual_risk": "Blickgrenze beendete bis K17 vier Läufe (s. probes_paid).",
+   "ref": "1c04632f (experiment/287-architecture-simplification), EXPERIMENTE.md X-05, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "MECH-04",
+   "base_commit": "1c04632f",
+   "origin": "Prüfauftrag GPT-MECH-04; Korpus 77 Wege ohne Rahmen (K14-R #18, M-59 #20, M-51-T1 #7; Folgekette M1-H-31014-T1 #7–#15)",
+   "original_behaviour": "Ohne go.frame wurde ein neuer Ort auf einem Weg aus der Siedlung hinaus („out through the east gate“, „head north“) als Stadtort mit 15 Minuten gebucht statt im Umland mit 60 Minuten: 8 von 9 Ausgängen mit Signalwort falsch; Folgeorte erbten den falschen Elternort.",
+   "cause": "In einer Siedlung galt jeder Weg zu einem neuen Ort als „nearby“ (nearbyNewPlace); madeDestination und der Ortszeilenpfad hängten den Ort ohne Rahmen an die Stadt.",
+   "hypothesis": "Ein Ausgangssignal im Wortlaut des Wegs (leavesSettlement) oder eine erzählte Reisezeit über dem Rahmen ordnet den neuen Ort dem Umland zu, ohne innerstädtische Wege zu ändern.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Wortlaut des Wegs (hinaus durch Tor/Mauern, Himmelsrichtung als Weg, aus der Stadt hinaus) oder erzählte Reisezeit über dem Rahmen setzt den Elternort auf das Umland; N7 A unverändert.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "Planner muss go.frame immer setzen: modellabhängig, unnötige Promptänderung.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "geografische Beweisarchitektur oder Rückkehr zu GPT-A*: vom Auftrag ausgeschlossen.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/movement.js leavesSettlement, src/v4/world.js leavingTown (+45/−6); Reiseauswertung tools/replay/naturtest_travel_eval.mjs.",
+   "files": [
+    "avereth-engine/src/v4/movement.js",
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/mechnt_travel.test.js",
+    "avereth-engine/tests/replay/naturtest_travel.test.js",
+    "avereth-engine/tools/replay/naturtest_travel_eval.mjs"
+   ],
+   "commit": "38e63059",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_travel.test.js, 5 Tests (9 positive, 11 negative Korpuszitate): an fbedbb2b 4 rot, Schutzprobe grün; Kandidat 5/5. 0 Fehltreffer unter innerstädtischen Wegen. Reiseauswertung über 14 Originale (306 Wünsche). Batch 2235/231 angenommen, 0 offen; Modern 298, 0 offen; npm 4429/4429.",
+   "probes_paid": "Richtig: M4-H-31014 (K14, Züge 5/6/8/16 im Umland), M4-G-31012 #14, M3-W-32057 #3, M3-M-32059 #3/#18, M3-R-32053, M3-R-32061, M3-W-32047, M4-G-31015-T1 #3, M3-W-32063 #73. Wiederkehr (Restrisiko): M3-W-32041 #28 (K1); M3-R-32049 #25/#26/#29/#32 (K3, umgekehrt: Gasthaus der Stadt im Umland); M3-W-32041-T1 #24/#27 (K4, Hof „an hour out“ als Stadtort); M3-W-32055 #10 (K8, Weidenbeete als Stadtort); M3-R-32061-T1 #8/#9/#12/#65 (K13, Ortsteilung blockierte einen Vertrag) und #45 (umgekehrt); M4-H-31017 Zug 10 (K15, Weg aus einem Weiler; Original same_situation_failed); M4-G-31027 #4 (K17, Jagdort eines Aushangs auf Reichsebene abgelegt, Zählgebiet nur dieser Ort; Bewertung: „MECH-04 risk“). Auf K17 richtig: M4-D-31023 (alle neuen Orte im richtigen Gebiet, Zeiten wie erzählt).",
+   "benefits": "Umlandorte mit 60 Minuten statt Stadtort mit 15; Reiseauswertung nach dem gemeinten Ziel",
+   "drawbacks": "hängt an Signalwörtern im Wortlaut",
+   "regressions": "keine in den Replays; ob die umgekehrten natürlichen Fälle (Stadtort im Umland) von MECH-04 stammen, nicht belegt",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "pragmatische Lösung ohne Promptänderung; Korpus ohne Fehltreffer",
+   "residual_risk": "Ausgänge ohne Signalwort bleiben Stadtorte; mehrere natürliche Wiederkehrfälle bis K15 (s. probes_paid).",
+   "ref": "38e63059 (experiment/287-architecture-simplification), EXPERIMENTE.md X-04, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HAN-01",
+   "base_commit": "38e63059",
+   "origin": "natürlicher Fehler Phase 1: M1-C-31006 Züge 5–10",
+   "original_behaviour": "Eintopf (2 Gold) und gutes Zimmer (3 Gold) brauchten sechs Eingaben: dreimal CLARIFY („the two readings of his words differ“) trotz eindeutiger Worte, dann NOT AGREED, dann eine Preisverwechslung.",
+   "cause": "Der Extractor speicherte „three if you want the good room after“ als phase: conditional; die Planner-Prüfung machte daraus einen Formfehler, die Reparatur ließ das Zimmer weg, narrowConsent fragte nach. Korpus: alle 3 conditional-Zeilen waren Fehlklassifikationen.",
+   "hypothesis": "Ist ein nicht bindender Preis kein Formfehler des Plans (NOT AGREED mit Grund) und conditional nur bei echter Vorbedingung, endet die Rückfrageschleife nach höchstens einem Zug.",
+   "variants": [
+    {
+     "name": "V1",
+     "text": "nicht bindender Preis ist kein Formfehler des Plans; der Handler antwortet NOT AGREED mit Grund; ein Reparaturpfad weniger.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "V2",
+     "text": "Extractor-Satz zu phase: conditional nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "V3",
+     "text": "conditional ganz abschaffen: echte Bedingungen blieben kaufbar (mögliche Fehlbuchung).",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/planner.js (Prüfung bei offer.accept), src/v4/extract.js (ein Satz zu phase); gemeinsamer Commit mit HAN-02.",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/src/v4/planner.js",
+    "avereth-engine/tests/replay/mechnt_trade.test.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-C-31006.json.gz",
+    "avereth-engine/tests/replay/reference/modern_accepted.json",
+    "avereth-engine/tools/replay/naturtest.mjs"
+   ],
+   "commit": "6db4eb8a",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_trade.test.js (Fixture M1-C-31006): Zug 7 an 38e63059 rot (Reparatur und CLARIFY), Kandidat NOT AGREED mit Grund ohne Reparaturaufruf; Schutzfall Zug 10 grün auf beiden; fix142: echter conditional bleibt unkaufbar. Batch 0 neu; Modern 121 Fälle nur Extractor-Fingerabdruck, Ausgabe und Welt aller 298 Fälle unverändert; npm 4438/4438 am Stand b2336ed7.",
+   "probes_paid": "M4-C-31006 #5–#7 (K14): CLARIFY-Schleife weg (same_situation_ok); Original #8 not_reached. M3-W-32041-T1 #44 (K4): Aufschub richtig, #46 Bedingung erfüllt, aber nicht aufgehoben. Wiederkehr (Restrisiko): M3-W-32057 #32 (K9): Frist als Bedingung gelesen (NOT AGREED, eine Zusatzeingabe); allgemeines CLARIFY bleibt: M3-R-32053 #34 (K6), M3-M-32051 #71–#80 (K4, Ursache HAN-05).",
+   "benefits": "eine Rückfrageschleife und ein Reparaturpfad weniger",
+   "drawbacks": "Promptänderung im Extractor (121 Modernfälle mit neuem Fingerabdruck)",
+   "regressions": "keine (Ausgabe und Welt der Modernfälle unverändert)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; ein Satz im Extractor-Prompt (extract.js, phase: conditional); im Planner ein Reparaturpfad weniger",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Vereinfachung: ein Reparaturpfad weniger, Fehlklassifikation kostet höchstens einen Zug",
+   "residual_risk": "Wirkung von V2 nur über das Modell; Fristen werden weiter als Bedingung gelesen (M3-W-32057 #32); allgemeines CLARIFY bleibt.",
+   "ref": "6db4eb8a (experiment/287-architecture-simplification), EXPERIMENTE.md X-06, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HAN-02",
+   "base_commit": "38e63059",
+   "origin": "natürlicher Fehler Phase 1 (F2, wiederkehrend): M1-C-31006 Zug 17, M1-G-31012 Zug 5, M1-E-31008 Zug 5",
+   "original_behaviour": "„Twenty gold it is — I pay the fee and ask the clerk to register me“ und „I pay the twenty-gold registration fee …“: „NOT REGISTERED — no free payment was proposed“, die Erzählung buchte Zahlung und Plakette trotzdem. M1-E-31008 Zug 5: keine Zahlung geplant.",
+   "cause": "payArgument liest den Zahlungswillen nur im Satzteil um die Geldworte; „I pay“ stand in einem anderen Satzteil bzw. vor einem Betragsadjektiv.",
+   "hypothesis": "Gilt bei der Gildengebühr das schlichte „I pay“ desselben Schritts als Wille, sobald seine Worte genau den Gebührenbetrag nennen, wird die Gebühr in einem Zug bezahlt; Frage, Weigerung oder anderer Betrag zahlen weiter nichts.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "für die Gildengebühr gilt „I pay“ im selben Schritt als Wille, wenn seine Worte genau den Gebührenbetrag nennen; keine neue Wortliste.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "„it is“ in die Zustimmungswörter aufnehmen: Wortlistenausbau, deckt G-31012 nicht.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Zahlung ohne geplanten pay-Befehl (E-31008 Zug 5) lesen: offen, Restrisiko.",
+     "decision": "nicht umgesetzt"
+    }
+   ],
+   "change": "src/v4/commands.js pay (Gildengebühr): vorhandene Lesart payArgument(...).act === „will“, wenn der genaue Betrag verifiziert ist; Finanzleser unverändert (N9 B). Gemeinsamer Commit mit HAN-01 (Testwerkzeug und Referenzen dort).",
+   "files": [
+    "avereth-engine/src/v4/commands.js",
+    "avereth-engine/tests/replay/mechnt_trade.test.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-C-31006.json.gz",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-G-31012.json.gz"
+   ],
+   "commit": "6db4eb8a",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "mechnt_trade.test.js: C-31006 Zug 17 und G-31012 Zug 5 an 38e63059 rot, Kandidat registriert (20 Gold, Auftrag angenommen); Schutzfälle Frage, Weigerung, anderer Betrag. Batch 0 neu, Modern 0 offen; N9-B-Freeze-Test grün.",
+   "probes_paid": "Gebühr in einer Eingabe bezahlt: M3-R-32043 #4, M3-W-32041 #4, M3-R-32049 #4, M3-M-32051 #4, M3-W-32047-T1 #4, M3-W-32055 #5, M3-W-32057 #4, M3-M-32059 #5, M3-M-32059-T1 #4, M3-R-32061 #4, M3-R-32061-T1 #4, M3-W-32063 #4, M4-D-31009 #4, M4-E-31008 #6 (Original #5 same_situation_ok), M4-G-31012 #5 (same_situation_ok), M4-G-31015-T1 #5. Wiederkehr (Restrisiko, Typ B-05/HAN-03): M3-R-32049-T1 #4 (K4, „Twenty gold works.“ + Münze; Kette bis #20), M4-D-31007 #4 und M4-E-31011 #4 (K14, „Here's the twenty gold“ bzw. „here's twenty gold“; je in der nächsten Eingabe behoben), M4-G-31027 #6 (K17, „Here's twenty gold — I'd like to register“, Angebot erst im selben Zug angelegt), M4-E-31025-T1 #5 (K18, Produkt = K17: „Yes, register me — twenty gold for the Guild registration“, vier Zusatzeingaben); M4-A-31029 #7 (K17, bedingte Zusage „if I need it“ nicht gelesen, zwei Zusatzeingaben). Auf K17 richtig: M4-E-31025 #5 („I put twenty gold on the counter … here's the fee“), M4-D-31023 #4.",
+   "benefits": "Kernpfad Gilde: Gebühr mit „I pay“ und Betrag in einem Zug bezahlt",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch, Modern, Freeze-Test grün)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "nutzt die vorhandene Lesart des eingefrorenen Finanzlesers, keine neue Phrase; vereinbar mit N9 B",
+   "residual_risk": "Variante C (Zahlung ohne geplanten pay) offen; Zusagen ohne „I pay“ („Twenty gold works.“, „Here's twenty gold“, „Yes, register me — twenty gold …“) bleiben offen, natürlich bis K17/K18 wiederholt (B-05, deferred).",
+   "ref": "6db4eb8a (experiment/287-architecture-simplification), EXPERIMENTE.md X-07, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "MECH-03",
+   "base_commit": "6db4eb8a",
+   "origin": "Prüfauftrag GPT-MECH-03; natürlicher Fehler M1-E-31008 Zug 10 (Warrior mit Charge)",
+   "original_behaviour": "„I charge the nearer lookout and cut it down“ → Plan Charge allein; „Charge must end ENGAGED; Goblin Lookout A is too far (MEDIUM)“, nichts geschah.",
+   "cause": "Die T3-Regel nahm jedes Wort aus, das eine bekannte Fertigkeit benennt, und kannte den Standardabstand MEDIUM eines Anwesenden ohne Band nicht.",
+   "hypothesis": "Ein Wort, das genau die Fertigkeit des Angriffs nennt, ist Fertigkeit und Annäherung zugleich (Reichweite mit ihrem Extra-Band); die Wortliste bleibt unverändert.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Vereinfachung statt Ausbau: Fertigkeitswort = Fertigkeit + Annäherung; außerhalb eines Kampfes steht ein Anwesender ohne Band auf MEDIUM.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "T3 entfernen: 17 Batchfälle zurück, der Charge-Fall bliebe abgelehnt.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Charge auf dem C-Pfad immer mit normalem Schritt: automatische Annäherung ohne seine Worte (N5 B).",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/planner.js (+11/−3).",
+   "files": [
+    "avereth-engine/src/v4/planner.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-E-31008.json.gz",
+    "avereth-engine/tests/replay/mechnt_charge.test.js"
+   ],
+   "commit": "c95578c1",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "Ablation der T3-Regeln an 38e63059: 17 von 2235 Batchfällen ändern sich, Modern 0. mechnt_charge.test.js (Fixture M1-E-31008): Basis rot, Kandidat Kampfbeginn, Schritt, Charge (8 STA); Schutzfall: dieselben Worte mit Heavy Slash lesen keinen Schritt. Batch und Modern ohne neue Abweichung.",
+   "probes_paid": "Original-Charge-Fall nicht erreicht (M4-E-31008 ohne Charge-Fertigkeit). Annäherungsworte richtig: M3-W-32041, M3-W-32047 #8, M3-W-32041-T1 #38/#59, M3-W-32047-T1, M3-W-32055, M3-W-32057, M3-M-32059, M3-M-32059-T1, M3-R-32061, M3-R-32061-T1, M4-D-31007 #12, M3-W-32063 #42/#65/#77. Abweichungen: M3-W-32047 #24/#25 (K3, „burst from the hollow“ zu Szenenweg repariert, Ursache Bandmeldung); M3-W-32063 #15 (K15, Restrisiko): „charge … as I close in“ ohne Annäherungsschritt geplant, folgenlos, weil die Keiler zuerst heranliefen.",
+   "benefits": "Charge/Lunge eröffnet den Nahkampf ohne Wortlistenerweiterung",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch, Modern ohne neue Abweichung)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Regel im Planner-Code; Modern-Replay ohne Abweichung (ein geänderter Prompttext ist nicht belegt)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Vereinfachung der bestehenden Regel statt Entfernen oder Ausbau",
+   "residual_risk": "greift nur, wenn das Wort genau die Fertigkeit nennt; M3-W-32063 #15 zeigt einen Charge-Wortlaut ohne Schritt.",
+   "ref": "c95578c1 (experiment/287-architecture-simplification), EXPERIMENTE.md X-08, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-03",
+   "base_commit": "c95578c1",
+   "origin": "Laborbefund Phase 1: M1-D-31007-T1 Zug 8, M1-E-31011 Zug 11",
+   "original_behaviour": "Nach der Fertigkeitswahl gab es keinen Entwurf und keinen Knopf „Aktion senden“; der Chip mit dem Grund („step closer first“) war für Menschen sichtbar, stand aber nicht im Bildschirmtext des Testspielers; er erfand „action:send“, der Runner stoppte.",
+   "cause": "Der Runner gab den Auswahlchip nicht in den Bildschirmtext des Testspielers.",
+   "hypothesis": "Liest der Testspieler den Chip („your HUD choice: …“), wählt er den genannten Weg statt Tasten zu erfinden.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "driver.mjs hudChip und players.mjs „your HUD choice: …“ vor der Statuszeile. Keine Alternativen dokumentiert.",
+     "decision": "nur Runner"
+    }
+   ],
+   "change": "tools/st_live/live/driver.mjs (hudChip), players.mjs („your HUD choice: …“).",
+   "files": [
+    "avereth-engine/tests/live_runner/hud_runner.test.js",
+    "avereth-engine/tools/st_live/live/driver.mjs",
+    "avereth-engine/tools/st_live/live/players.mjs"
+   ],
+   "commit": "b2336ed7",
+   "candidate": "K1 b2336ed7",
+   "probes_free": "tests/live_runner/hud_runner.test.js (Chip gezeigt, verborgen, entfernt).",
+   "probes_paid": "M4-D-31007 #12 (K14): Halt beim dritten Blick nannte den Weg (Original #8 same_situation_ok); M3-W-32041-T1 #12/#60 (K4): Halte mit Grund; M3-W-32063 #10/#77 (K15): Reichweitenhalt nannte „„Näher gehen“ zusätzlich wählen“; M4-D-31023 #9 (K17): Halt nannte den Weg (als bloße Systemzeile).",
+   "benefits": "Testspieler sieht, was ein Mensch sieht",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur Kontext des Testspielers (Chipzeile)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Prüfwerkzeug; Produktcode unverändert",
+   "residual_risk": "keines im Produkt; Testspieler kann weiter Tasten erfinden (s. HUD-02).",
+   "ref": "b2336ed7 (experiment/287-architecture-simplification), EXPERIMENTE.md X-09, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "B-01",
+   "base_commit": "b2336ed7",
+   "origin": "natürlicher Befund Phase 1 (travel_time_flat): M1-C-31005-T1 #5, M1-C-31006 #4/#13, M1-G-31012 #8, M1-E-31008 #8 (Beobachtung B-01, revidiert)",
+   "original_behaviour": "„half a day's walk“ Ashbridge → Marrowfen: gebucht 60 + 15 Minuten (09:00 → 10:15), erzählt „The sun stood past noon“; Text und HUD liefen bis zum nächsten Schlaf auseinander; häufigstes Muster der Phase 1 (5 Züge in 4 Läufen).",
+   "cause": "Die Welt bucht für einen Weg zu einem bekannten Ort die feste Zeit (arrivalFloor 15/60); der Erzähler sah nur die Uhrzeit vor dem Weg und „GOES — to X“ ohne Dauer und erzählte nach dem Wortlaut des Spielers.",
+   "hypothesis": "Nennt eine Erzählerzeile WAY TIME die gebuchte Dauer und die ungefähre Ankunft, erzählt der Erzähler die gebuchte Zeit; Reiseregel 15/60 bleibt.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Minuten in die GOES-Zeile: jeder Batchfall mit einem Weg änderte seine Ausgabe.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "eigene Zeile WAY TIME nur im Erzählerkontext (context.js, unter TRAVEL THIS TURN).",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "Reiseregel ändern: 15/60 verbindlich.",
+     "decision": "ausgeschlossen"
+    }
+   ],
+   "change": "src/context.js wayTimeLine (+22): Summe von arrivalFloor über die offenen Wege des Zugs (C-Pfad, bekannte Orte, kein Dungeon, kein Halt, kein neuer Ort) und ungefähre Ankunftszeit.",
+   "files": [
+    "avereth-engine/src/context.js",
+    "avereth-engine/tests/replay/mechnt_waytime.test.js",
+    "avereth-engine/tests/replay/reference/modern_accepted.json",
+    "avereth-engine/tests/v4/r281_context_register.test.js",
+    "avereth-engine/tools/replay/naturtest.mjs"
+   ],
+   "commit": "6011bc0b",
+   "candidate": "K2 60f0ae7c (Runner 5bbdab5e)",
+   "probes_free": "mechnt_waytime.test.js: C-31006 #4 nennt „60 minutes … about 10:00 (morning)“, Buchung unverändert 75; Schutzfälle C-31006 #7 (kein Weg) und E-31008 #8 (Dungeon) ohne Zeile. Basis 1 rot, Kandidat 2/2. Modern 28 Fälle nur Erzählerprompt (Promptregel B-01), 0 offen.",
+   "probes_paid": "Richtig: M4-C-31005 #5/#7/#10/#16 (K12, Original #5 same_situation_ok), M4-C-31006 #4/#10/#14 (K14, Original #4/#13 same_situation_ok), M4-G-31012 #7/#9, M4-H-31014 #3 (Zeile WAY TIME belegt), M4-E-31011 #7 (Dungeon, Prosa passte). Wiederkehr: M3-R-32043 #7 (K2): +60 gebucht, erzählt „Near the top of the second hour“ (ob die Zeile WAY TIME vorlag, nicht belegt). Bewusst ohne Zeile: M4-E-31008 #8 (Dungeon, „well past noon“), M4-H-31014 #8 (neuer Ort). K17: M4-D-31023 #7 Umlandweg +60 gleich der erzählten Stunde; M4-E-31025 Dungeonweg +60 gebucht, Inhalt und Schreiber nennen „half a day's walk“ (bekannte feste Dungeon-Wegzeit, keine Zeile).",
+   "benefits": "erzählte Reisezeit gleich der gebuchten bei bekannten Orten",
+   "drawbacks": "längerer Erzählerprompt (28 Modernfälle)",
+   "regressions": "keine (Buchung unverändert, Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; neue Kontextzeile WAY TIME im Erzählerprompt (nicht Planner/Extractor)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "häufigstes Muster der Phase 1; kleinste Korrektur ohne Änderung von Planner, Extractor oder Reiseregel",
+   "residual_risk": "Wege in Dungeons und zu neuen Orten ohne Zeile (M4-E-31008 #8, M4-H-31014 #8); Befolgung hängt am Modell.",
+   "ref": "6011bc0b (experiment/287-architecture-simplification), EXPERIMENTE.md X-10 (Beobachtung B-01), AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HAN-03",
+   "base_commit": "nicht belegt (verworfen, kein Commit; im Register zwischen B-01 6011bc0b und GELD-01 60f0ae7c erprobt)",
+   "origin": "natürlicher Fehler Phase 1: M1-A-31001 #8",
+   "original_behaviour": "„“Twenty-two it is … house throw,” I say, counting out twenty-two gold into her palm.“: Die Münzworte stehen hinter dem Zitat im selben Satz; payArgument fand sie nicht (money_not_found), Plan und Reparatur scheiterten: „NOT EXECUTED — planner failed“.",
+   "cause": "payArgument (Finanzleser finance_evidence.js) sucht Münzworte nur im Zitat des Schritts.",
+   "hypothesis": "Sucht der Finanzleser fehlende Münzworte einmal im Satz des Zitats, scheitert der Plan nicht mehr.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "Münzworte, die nicht im Zitat stehen, einmal im Satz des Zitats suchen (finance_evidence.js).",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "keine (nicht übernommen)",
+   "files": [
+    "avereth-engine/src/v4/finance_evidence.js (nur erprobt, unverändert)"
+   ],
+   "commit": "keiner",
+   "candidate": "keiner (verworfen)",
+   "probes_free": "Repro grün (kein Planfehler, keine Reparatur; danach „NOT PAID — … no hand-over“, weil „into her palm“ keine bekannte Übergabe ist); Batch/Modern 0 Abweichungen. Archivscan: money_not_found in 5 weiteren Läufen, jeweils andere Muster.",
+   "probes_paid": "entfällt (nicht übernommen). Verwandte Lage auf späteren Kandidaten: M3-R-32049-T1 #4 (K4, B-05).",
+   "benefits": "wäre: kein Planfehler bei Münzworten hinter dem Zitat",
+   "drawbacks": "ändert den eingefrorenen Finanzleser (N9 B); „into her palm“ bliebe ohne Übergabe",
+   "regressions": "keine gemessen (Batch/Modern 0)",
+   "complexity_context_calls": "kein Modellaufruf; Änderung läge im Finanzleser",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "verworfen",
+   "reason": "N9 B (verbindlich) friert den Finanzleser ein (SHA-Test); eine Änderung braucht eine eigene Entscheidung; „into her palm“ wäre eine neue Phrasenregel, die N9 B durch die Bestätigungskarte ersetzt",
+   "residual_risk": "money_not_found bei Münzworten hinter dem Zitat bleibt; zur Nutzerentscheidung (deferred, mit B-05).",
+   "ref": "kein Commit (experiment/287-architecture-simplification), EXPERIMENTE.md X-11, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "GELD-01",
+   "base_commit": "6011bc0b",
+   "origin": "natürlicher Fehler Phase 1: M1-A-31001 #15",
+   "original_behaviour": "„I take the gold from the satchel's edge“ → take {new: „the gold piece on the satchel's edge“} → object.created (Gegenstand), Gold blieb 50; #16 „holds the gold piece already“. Geschützte Geldfolge falsch gebucht.",
+   "cause": "domain.js isLooseCoin schnitt zuerst bis zum letzten Besitz-s ab („satchel's “) und prüfte dann nur „edge“; ebenso „the coin from the bandit's purse“.",
+   "hypothesis": "Wird erst der Ort (in/on/from …) abgetrennt und dann das Besitz-s des Restes, erkennt isLooseCoin Münzen auf fremden Dingen als Geld; keine neuen Münzwörter.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "erst den Ort abtrennen, dann das Besitz-s des Restes. Keine Alternativen dokumentiert.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/domain.js isLooseCoin (+6/−3).",
+   "files": [
+    "avereth-engine/src/v4/domain.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-A-31001.json.gz",
+    "avereth-engine/tests/replay/mechnt_trade.test.js"
+   ],
+   "commit": "60f0ae7c",
+   "candidate": "K2 60f0ae7c (Runner 5bbdab5e)",
+   "probes_free": "mechnt_trade.test.js P1-GELD-01: #15 „TAKES — … coin counts in his purse“, kein object.created; Lesarten Münze ja/nein (u. a. nein für „a coin purse“, „the purse on the satchel's edge“). Basis 2 rot, Kandidat grün; npm 4442/4442.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Keine Münze auf dem Ding eines anderen genommen; M3-W-32041-T1 #15 Geschenk als 4 Gold gebucht, kein Münzgegenstand; keine Münzgegenstände in M3-M-32045, M3-M-32051, M3-R-32053, M3-W-32047, M3-W-32047-T1, M4-A-31002; M4-A-31001 Original #15 not_reached. (M3-W-32041 #19 lag auf K1 vor dem Fix: Gegenfall-Test 7ead7dc0.) Läufe auf Kandidaten mit der Änderung (37): K2: M3-R-32043, M3-M-32045; K3: M3-W-32047, M3-R-32049; K4: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1; K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "Münzen auf fremden Dingen werden Geld, kein Inventargegenstand",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (npm, Batch/Modern 0 neu)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "geschützte Geldfolge; kleine Leseänderung ohne neue Wörter",
+   "residual_risk": "ob der Extractor die Münze dann bucht (MECH-05-Pfad), zeigt nur ein Live-Lauf; natürlich nicht belegt.",
+   "ref": "60f0ae7c (experiment/287-architecture-simplification), EXPERIMENTE.md X-12, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "GELD-01-Gegenfall",
+   "base_commit": "49b8a38f",
+   "origin": "natürlicher Gegenfall M3-W-32041 #19 (K1, vor GELD-01); Beobachtung B-04",
+   "original_behaviour": "Auf K1 wurde „I take the ten gold from the counter's edge“ zum Gegenstand „the ten gold from the counter's edge“.",
+   "cause": "dieselbe wie GELD-01 (isLooseCoin), auf K1 noch nicht behoben",
+   "hypothesis": "Der Replay auf dem Stand mit GELD-01 bucht die Münzen in die Börse; ein Test hält den unabhängigen natürlichen Fall fest.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "natürlichen Gegenfall als Test ergänzen; kein Produktcode.",
+     "decision": "nur Test"
+    }
+   ],
+   "change": "tests/replay/mechnt_trade.test.js: natürlicher Gegenfall M3-W-32041 Zug 19.",
+   "files": [
+    "avereth-engine/tests/replay/mechnt_trade.test.js"
+   ],
+   "commit": "7ead7dc0",
+   "candidate": "K4 407ccc8c (Kettenstand ab K4)",
+   "probes_free": "Replay auf aktuellem Stand: „TAKES — … coin counts in his purse“, kein Objekt.",
+   "probes_paid": "entfällt (nur Test); Lage siehe GELD-01: natürlich nicht wieder eingetreten.",
+   "benefits": "zweiter, unabhängiger natürlicher Beleg für GELD-01 im Testbestand",
+   "drawbacks": "keine",
+   "regressions": "keine",
+   "complexity_context_calls": "kein Produktcode, kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Test",
+   "reason": "Beleg statt neuem Eingriff (B-04: durch GELD-01 bereits behoben)",
+   "residual_risk": "wie GELD-01.",
+   "ref": "7ead7dc0 (experiment/287-architecture-simplification), EXPERIMENTE.md X-12, Beobachtung B-04, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "B-02",
+   "base_commit": "5bbdab5e",
+   "origin": "natürlicher Fehler Phase 1: M1-D-31009-T2 #10",
+   "original_behaviour": "Ein verwundeter, vernarbter Wolf aus einem Jagdauftrag erhielt vom Extractor individual_rank „E“; die Engine leitete daraus Stufe 21 ab (Spielerstufe 1). Antwortenscan Phase 1: 2 von 159 Kreaturzeilen mit Rang E.",
+   "cause": "Der Vertrag der Kreaturzeile nannte für individual_rank keine Grenze; die Engine übernimmt den Rang wie vorgesehen.",
+   "hypothesis": "Ein Vertragssatz (Rang E nur für ein ausdrücklich außergewöhnliches Einzelwesen) verhindert Rang E für gewöhnliche Tiere, ohne Engine-Klemme.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Stufe in der Engine kappen: neue Balanceregel, N-Grenzen.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Vertragssatz im Extractor (content/deltas.json): Rang E nur für ein Einzelwesen, das die Antwort als außergewöhnlich festlegt, nie für ein gewöhnliches, verletztes, vernarbtes oder Auftragsziel.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "content/deltas.json (1 Zeile, Kreaturzeilen-Vertrag).",
+   "files": [
+    "avereth-engine/content/deltas.json",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-D-31009-T2.json.gz",
+    "avereth-engine/tests/replay/mechnt_creature.test.js",
+    "avereth-engine/tests/replay/reference/modern_accepted.json",
+    "avereth-engine/tools/replay/naturtest.mjs"
+   ],
+   "commit": "46966799",
+   "candidate": "K3 46966799",
+   "probes_free": "mechnt_creature.test.js: Regel steht in jedem extract-Prompt von D-31009-T2 #10; Schutzfall: Aufzeichnung unverändert verarbeitet (Engine ohne Klemme). Basis 1 rot, Kandidat 2/2. Modern 7 Fälle nur extract-Prompt (Promptregel B-02), 0 offen; npm 4444/4444.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Keine Kreaturzeile mit Rang E vermerkt (ausdrücklich gezählt nur in M3-W-32047 und M3-W-32041-T1; die übrigen Bewertungen erwähnen Rang E nicht); M4-D-31009 Original #10 not_reached. Läufe auf Kandidaten mit der Änderung (35): K3: M3-W-32047, M3-R-32049; K4: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1; K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "keine überstarken gewöhnlichen Tiere aus Rang E",
+   "drawbacks": "längerer extract-Prompt (7 Modernfälle)",
+   "regressions": "keine (Ausgabe und Welt der Modernfälle gleich)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Prompttext: eine Regelzeile in content/deltas.json (Extractor-Vertrag der Kreaturzeile)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Engine-Autorität bleibt; Korrektur am Vertrag statt Balanceregel",
+   "residual_risk": "Wirkung nur über das Modell; natürliche Gegenprobe dünn (Rang E nur in 2 Bewertungen ausdrücklich gezählt).",
+   "ref": "46966799 (experiment/287-architecture-simplification), EXPERIMENTE.md X-13, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-04",
+   "base_commit": "60f0ae7c",
+   "origin": "Laborbefund M3-W-32041 (K1): rc=1 nach 42 Zügen",
+   "original_behaviour": "Der LLM-Testspieler antwortete dreimal mit Prosa vor einem abgebrochenen JSON-Block; der Runner beendete den Lauf (invalid_json ×3), obwohl die Kampagne fortsetzbar war.",
+   "cause": "Der Runner brach nach dem dritten invalid_json ab, ohne brauchbare Worte zu nutzen.",
+   "hypothesis": "Sendet der Runner nach dem dritten invalid_json die Worte vor dem ersten Codeblock als Eingabe, läuft die Kampagne weiter.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "salvagedMessage: Worte vor dem ersten Codeblock/JSON (≤ 600 Zeichen, mit Buchstaben, ohne „#“) senden, salvaged: true; sonst Abbruch wie bisher. Keine Alternativen dokumentiert.",
+     "decision": "nur Runner"
+    }
+   ],
+   "change": "tools/st_live/live/players.mjs salvagedMessage.",
+   "files": [
+    "avereth-engine/tests/live_runner/player_completion.test.js",
+    "avereth-engine/tools/st_live/live/players.mjs"
+   ],
+   "commit": "5bbdab5e",
+   "candidate": "K2 5bbdab5e (Runnerstand; Produkt = 60f0ae7c)",
+   "probes_free": "player_completion.test.js +2 (Rettung; nichts Brauchbares → Abbruch); test:tools 256/256.",
+   "probes_paid": "M3-R-32053 (K6) endete erneut mit invalid_json ×3 nach Zug 63; die Rettung griff nicht (ob brauchbare Worte vorlagen, nicht belegt). M3-W-32063 (K15): 12 ungültige JSON-Antworten des Testspielers vom Runner repariert, Lauf regulär beendet (ob über salvagedMessage, nicht belegt).",
+   "benefits": "weniger Laufenden durch Formatfehler des Testspielers",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur Runner",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Prüfwerkzeug; Produktcode identisch mit 60f0ae7c",
+   "residual_risk": "ohne brauchbare Worte endet der Lauf weiter (M3-R-32053).",
+   "ref": "5bbdab5e (experiment/287-architecture-simplification), EXPERIMENTE.md X-14, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "EXT-01",
+   "base_commit": "46966799",
+   "origin": "natürlicher Befund Phase 1 (extractor_dropped, 10 Züge in 6 Läufen) und Korpusscan",
+   "original_behaviour": "Der Extractor schrieb Antwortzeilen für Schritte, die keine fragen (guild.register, board.read); der Parser verwarf sie, die Antwort galt als partial: „WORLD TAKEOVER INCOMPLETE … Erneut übernehmen“ ohne sichtbaren Verlust.",
+   "cause": "parseExtraction zählte jede verworfene Zeile als dropped, auch Antworten auf nicht gefragte Schritte, die nichts Anwendbares tragen.",
+   "hypothesis": "Werden solche Zeilen weiter protokolliert, aber nicht als dropped gezählt, entfallen unnötige Hinweise und Neuaufrufe; echte Verluste bleiben sichtbar.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "weiter als verworfen protokollieren (delta.rejected, rule schema), aber nicht als dropped zählen.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "Extractorvertrag schärfen: modellabhängig, ändert jeden extract-Prompt.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Hinweis ganz entfernen: verlöre echte Verluste.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/extract.js (+5/−2).",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/tests/replay/mechnt_extract.test.js"
+   ],
+   "commit": "0003d476",
+   "candidate": "K4 407ccc8c",
+   "probes_free": "Korpus: Phase 1 + M3-W-32041 25 unvollständige Übernahmen, 7 allein aus diesem Grund; Architektur-Naturtest 100, davon 27. mechnt_extract.test.js: D-31009-T2 #3, A-31001 #5 ohne Hinweis; Schutzfälle abgebrochene Zeile, falsch nummerierte Antwort, kaputte Antwort. Basis 3 rot, Kandidat 5/5. Batch/Modern 0 offen, npm 4449/4449.",
+   "probes_paid": "Lage natürlich nicht ausdrücklich wieder vermerkt: keine Bewertung ab K4 nennt eine Antwortzeile für einen nicht gefragten Schritt; M4-H-31017 Original #8 not_reached; M3-R-32049-T1 #14 (K4) „REJECTED answer:schema“ ohne angegebenen Grund (nicht zuordenbar). Läufe auf Kandidaten mit der Änderung (33): K4: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1; K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "kein unnötiger Hinweis „Weltübernahme unvollständig“ und kein Neuaufruf",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch/Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "häufigste inhaltsfreie Ursache unvollständiger Übernahmen; ohne Prompt- oder Weltänderung",
+   "residual_risk": "natürliche Wirkung nicht belegt; andere Abwurfgründe bleiben.",
+   "ref": "0003d476 (experiment/287-architecture-simplification), EXPERIMENTE.md X-15, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HAN-04",
+   "base_commit": "0003d476",
+   "origin": "natürlicher Fehler Phase 1: M1-F-31010-T1 #16/#17",
+   "original_behaviour": "Brenna nannte den Preis des Dachzimmers zweimal mit Münzwort („Night's one gold“) innerhalb seines Limits; der Extractor meldete priced: true, aber den Preis nur als fact: „NOT BOUGHT — … named no binding total“; #17 „one gold coin into Brenna's palm“: NOT PAID, keine Karte.",
+   "cause": "Der Antwortvertrag des buy-Schritts (content/deltas.json expected.buy) fragte nur „did someone name a price“; die Regel „A price someone merely mentions is a fact“ zog das Modell zum fact.",
+   "hypothesis": "Sagt der buy-Vertrag, dass ein genannter Preis auch als Angebotszeile des Verkäufers zu melden ist, wird der Kauf im selben Zug buchbar.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "ein Satz im buy-Antwortvertrag („priced true: report that price as the seller's offer line too …, never only as a fact“).",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "gebundene Reparatur Z3.1 als zweiten Aufruf schalten: zusätzlicher Modellaufruf in jedem vierten Kaufzug.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "„into her palm“ als Übergabe lesen: neue Phrasenregel im eingefrorenen Finanzleser (N9 B).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "D",
+     "text": "Preis aus dem fact übernehmen: Engine würde aus einer Erzählnotiz buchen.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "content/deltas.json expected.buy (1 Zeile).",
+   "files": [
+    "avereth-engine/content/deltas.json",
+    "avereth-engine/tests/replay/fixtures/mechnt/M1-F-31010-T1.json.gz",
+    "avereth-engine/tests/replay/mechnt_offer.test.js",
+    "avereth-engine/tests/replay/reference/modern_accepted.json"
+   ],
+   "commit": "d6db5818",
+   "candidate": "K4 407ccc8c",
+   "probes_free": "Korpus: 51 buy-Antworten, 12 ohne offer-Zeile, 7 davon NOT BOUGHT. mechnt_offer.test.js: Regel im extract-Prompt von #16; Schutzfälle Aufzeichnung bucht unverändert nichts, pay-Schritt #17 ohne Regel. Basis 1 rot, Kandidat 3/3. Batch 0, Modern 0 offen (Promptregel HAN-04), npm 4452/4452.",
+   "probes_paid": "Wiederkehr (Restrisiko): M4-A-31002 #15 (K8): wiederholte „ten gold the week“ nur als Fakt gespeichert → NOT BOUGHT; M4-F-31010 #16 (K14): dieselbe Lage (priced: true ohne Betrag, NOT BOUGHT; Original same_situation_failed). Verwandt, andere Ursache: M3-W-32063 #28–#31 (K15, genannter Übernachtungspreis als Angebot mit no_action_anchor verworfen, vier Eingaben), M2-F-31021 #6/#7 und #17 (K17, several_numbers bzw. no_action_anchor; Hinweis „no binding total was named“), M4-G-31027 #14 (K17, nach seiner Absage wiederholter Preis nicht gespeichert, Zahlung lief über die Karte).",
+   "benefits": "genannter Preis wird buchbares Angebot, wenn das Modell der Regel folgt",
+   "drawbacks": "längerer extract-Prompt bei buy-Schritten",
+   "regressions": "keine in Replays; natürlich keine Besserung belegt",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Prompttext: eine Regelzeile in content/deltas.json (buy-Antwortvertrag des Extractors)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "kleinste Vertragskorrektur ohne zweiten Aufruf und ohne Änderung des Finanzlesers",
+   "residual_risk": "natürlich zweimal wiederholt (M4-A-31002 #15, M4-F-31010 #16); Wirkung hängt am Modell; verwandte Preisverluste mit anderer Ursache bleiben.",
+   "ref": "d6db5818 (experiment/287-architecture-simplification), EXPERIMENTE.md X-16, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-05",
+   "base_commit": "d6db5818",
+   "origin": "natürlicher Fehler M3-W-32041 #33/#34 (K1)",
+   "original_behaviour": "Warrior wählte im HUD den Kampfstart mit Schritt näher und Basic Attack (2 Schritte); der Planer band nur seqs:[1]; reconcileHudPlan lehnte ab („Auswahlbindung fehlt oder ist doppelt“). Zwei Eingaben verloren.",
+   "cause": "Das Bindungsbeispiel im Planer-Prompt zeigte fest „seqs“:[1]; bei zwei Schritten kopierte das Modell das Beispiel; die Prüfung verlangt genau die Schritte der Auswahl.",
+   "hypothesis": "Nennt das Bindungsbeispiel die Schritte der aktuellen Auswahl, bindet der Planer alle Schritte; eine enge Vervollständigung deckt Teilbindungen, ohne die Prüfung zu lockern.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Beispiel nennt die Schritte der aktuellen Auswahl (hudCommands(selection)); Teilbindung nur vervollständigt, wenn genau ein Befehlslauf Schritt für Schritt der Auswahl gleicht.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "Bindungsprüfung allgemein lockern: ließe fremde Befehle als Auswahl durch.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "zweiter Planeraufruf bei Bindungsfehler: zusätzlicher Modellaufruf.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/planner.js (Bindungsbeispiel), src/action_input.js (enge Vervollständigung); +26/−5.",
+   "files": [
+    "avereth-engine/src/action_input.js",
+    "avereth-engine/src/v4/planner.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-W-32041.json.gz",
+    "avereth-engine/tests/replay/mechnt_hud.test.js"
+   ],
+   "commit": "38f885dc",
+   "candidate": "K4 407ccc8c",
+   "probes_free": "mechnt_hud.test.js (Fixture M3-W-32041): #33/#34 ohne action_error, MEDIUM→SHORT, Prompt zeigt [1,2]; Schutzfälle Einzelschritt [1], jede andere Abweichung (Ziel, Fähigkeit, needs, sprint, Reihenfolge, zwei Läufe, leere Bindung) abgelehnt. Basis 4 rot, Kandidat 6/6. Batch 0, Modern 0 offen, npm 4458/4458.",
+   "probes_paid": "Lage wieder eingetreten, richtig gebunden: M3-W-32041-T1 #12/#59–#61 (K4), M3-R-32053 #9 (K6), M4-G-31015-T1 #11 (K15), M3-W-32063 #10/#43/#65/#77 (K15). Gleiche Meldung, andere Ursache (Restrisiko): M3-W-32063 #75 (K15): Planer gab keine Befehle zurück (commands []) bei seqs [1,2] → „Auswahlbindung fehlt oder ist doppelt“, Eingabe verloren (Schutzfall „leere Bindung“ wird gewollt abgelehnt). (M3-R-32049 #10/#12 lagen auf K3, vor dem Fix.) In den K17-Läufen M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029 keine Bindungsmeldung.",
+   "benefits": "Phasenauswahl näher + Angriff wird gebunden",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch/Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Planner-Prompt: Bindungsbeispiel zeigt die Schritte der aktuellen Auswahl statt fest [1]",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Ursache im Beispiel des Prompts behoben; Prüfung bleibt streng",
+   "residual_risk": "leere oder widersprüchliche Planbindung wird weiter abgelehnt und kostet eine Eingabe (M3-W-32063 #75).",
+   "ref": "38f885dc (experiment/287-architecture-simplification), EXPERIMENTE.md X-17, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "BAND-01",
+   "base_commit": "38f885dc",
+   "origin": "natürlicher Fehler M3-W-32041 #36/#38 (K1); technische Vorprobe TV-BAND01",
+   "original_behaviour": "Nach dem verweigerten Kampfstart erzählte der Erzähler „forty paces“; der Extractor meldete den Wolf auf LONG, der Schritt LONG→MEDIUM aus #37 wurde rückgängig gemacht, der Warrior wiederholte ihn (#39); 10 Eingaben bis zum ersten Treffer.",
+   "cause": "Der Extractorvertrag sagt „Preserve an established band“, aber sein Katalog zeigte kein Band; der Extractor übersetzte jede genannte Entfernung neu.",
+   "hypothesis": "Sieht der Extractor die Bänder der Szene außerhalb eines Kampfes (RANGE BANDS NOW, „a distance it only names is no move“), setzt er Bänder nicht mehr aus bloß genannter Entfernung zurück.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Extractor-Zeile RANGE BANDS NOW mit den Bändern anwesender Kreaturen (nur außerhalb eines Kampfes, nur C-Pfad) und dem Haltesatz.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "Engine hält das in der Verweigerung genannte Band fest: blockierte auch erzählte Annäherungen (7 von 13 Korpusfällen).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Erzähler auf Bänder verpflichten: ändert jede Erzählung des Kampfvorfelds, behebt die Neuübersetzung nicht.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/catalog.js, src/context_sources.js (+11/−1): Zeile RANGE BANDS NOW im Extractor-Katalog.",
+   "files": [
+    "avereth-engine/src/context_sources.js",
+    "avereth-engine/src/v4/catalog.js",
+    "avereth-engine/tests/replay/mechnt_band.test.js",
+    "avereth-engine/tests/replay/reference/modern_accepted.json"
+   ],
+   "commit": "49b8a38f",
+   "candidate": "K4 407ccc8c",
+   "probes_free": "Korpus: 13 Bandänderungen direkt nach verweigertem Kampfstart (11 + 2). mechnt_band.test.js: #36/#38 Wolf F MEDIUM, Zeile listet alle vier Wölfe; Schutzfälle Aufzeichnung unverändert, keine Zeile in Stadtzügen, im Kampf oder außerhalb des C-Pfads. Basis 3 rot, Kandidat 6/6. Modern 0 offen (4 exakte Einträge mit neuem Fingerabdruck), Batch 0, npm 4465/4465. Bezahlte technische Vorprobe TV-BAND01 siehe cost.",
+   "probes_paid": "Wiederkehr (Restrisiko): M3-W-32041-T1 #58 (K4, SHORT→MEDIUM nach Verweigerung; Band im Kampf #61 gehalten), M3-W-32047-T1 #17 (K5, bei Ankunft auf MEDIUM zurückgesetzt), M3-R-32053 #23 (K6, SHORT→MEDIUM, Zusatzeingaben #24/#25) und #63 (SHORT→ENGAGED). In den Bewertungen ab K8 (einschließlich M3-W-32063, K15) keine Bandrücksetzung vermerkt.",
+   "benefits": "weniger Bandrücksetzungen aus Prosa (TV-BAND01: 4/6 → 0/6)",
+   "drawbacks": "zusätzliche Kontextzeile im Extractor",
+   "regressions": "keine (Schutzfall Rückzug in TV-BAND01 3/3 LONG auf beiden; Batch/Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Extractor-Kontext: neue Zeile RANGE BANDS NOW (Kontextregister Klasse P, Rolle X)",
+   "cost": "TV-BAND01 (Gruppe x): 18 Aufrufe, 0,0093 USD (Ledger 0,00932): aufgezeichnete extract-Aufrufe #36/#38 je 3× an 38f885dc gegen Kandidat, Basis LONG 4/6, Kandidat 0/6, Schutzfall LONG 3/3 auf beiden; Reproduktion sonst 0 USD",
+   "decision": "übernommen",
+   "reason": "Vertrag konnte ohne sichtbares Band nicht eingehalten werden; Vorprobe zeigt Wirkung ohne Schutzfallverlust",
+   "residual_risk": "Wirkung über das Modell; natürlich viermal wiederholt bis K6 (s. probes_paid); Engine-Sperre nicht umgesetzt (deferred).",
+   "ref": "49b8a38f (experiment/287-architecture-simplification), EXPERIMENTE.md X-18, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "EXT-02",
+   "base_commit": "7ead7dc0",
+   "origin": "Bewertung der K2-Läufe M3-R-32043/M3-M-32045 (22 unvollständige Übernahmen); M1-G-31012 #13/#14; Korpus 147 unvollständige Übernahmen",
+   "original_behaviour": "Ortszeilen per ID ohne Namen und Kreaturzeilen per ID ohne Art wurden verworfen („place: $.name: expected string“, „creature: $.species: expected string“); M1-G-31012 #13 blieb er in „Glassmere“ statt in der Gildenhalle, #14 wurde die Abgabe falsch abgelehnt („contracts are turned in at a Guild hall“).",
+   "cause": "Vertrag und Schema widersprachen sich: der Vertrag sagt „A known place by its id as ref“, das Schema verlangte name bzw. species trotzdem.",
+   "hypothesis": "Ergänzt softLine Name bzw. Art aus dem bekannten Datensatz, werden vertragsgemäße Zeilen über bekannte Orte und Kreaturen übernommen; ein neuer Ort braucht weiter seinen Namen.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "softLine ergänzt Name eines bekannten Orts bzw. Art einer bekannten Kreatur aus dem Datensatz (wie für Fäden per ID).",
+     "decision": "übernommen"
+    },
+    {
+     "name": "B",
+     "text": "name/species im Schema optional: ändert den Vertragstext aller Züge, lädt zu namenlosen neuen Orten ein.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "solche Zeilen still ignorieren: verlöre die berichtete Ankunft (G-31012 #13).",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/extract.js softLine (+8).",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/tests/replay/mechnt_extract.test.js"
+   ],
+   "commit": "407ccc8c",
+   "candidate": "K4 407ccc8c",
+   "probes_free": "Korpus: 34 namenlose Orts-, 5 artlose Kreaturzeilen, bei 36 Übernahmen einzige Ursache. mechnt_extract.test.js: F-31010-T1 #16 und W-32041 #3 ohne Verwurf, G-31012 #13 in der Gildenhalle, #14 richtiger Grund; Schutzfälle neuer Ort ohne Namen, unbekannte Orts-/Kreatur-ID, Personen-ID bleiben verworfen. Basis 3 rot, Kandidat 9/9. Batch/Modern 0 offen, npm 4469/4469.",
+   "probes_paid": "Keine place:schema- oder creature:schema-Verwürfe in den Bewertungen ab K4 vermerkt (vorher M3-M-32045 #27/#65, M3-R-32043 #13/#50/#54/#64, M3-W-32041 #3); ob ID-Zeilen vorkamen und übernommen wurden, ist nicht ausgezählt. Läufe auf Kandidaten mit der Änderung (33): K4: M3-M-32051, M3-W-32041-T1, M3-R-32049-T1; K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "weniger unvollständige Übernahmen, richtige Ortswechsel bei bekannten Orten",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch/Modern 0 offen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Schema folgt dem bestehenden Vertrag; keine Promptänderung",
+   "residual_risk": "neuer Ort ohne Namen bleibt verworfen (gewollt); andere Schemaverwürfe siehe EXT-04.",
+   "ref": "407ccc8c (experiment/287-architecture-simplification), EXPERIMENTE.md X-19, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "EXT-02-Gegenfall",
+   "base_commit": "407ccc8c",
+   "origin": "natürlicher Gegenfall M3-M-32045 #65–#78 (K2, unabhängiger Lauf ohne EXT-02)",
+   "original_behaviour": "Beide Ortszeilen (Gildenhalle und Stadt nur per ID) wurden verworfen; der Zustand blieb loc.glassmere, neun Abgabe- und Annahmeversuche wurden abgelehnt, der Anhängerauftrag (READY seit #61) wurde nie bezahlt.",
+   "cause": "wie EXT-02 (Schema verlangte name trotz Vertrag)",
+   "hypothesis": "Der Replay mit EXT-02 zeigt die Kette ohne Gildenhallen-Ablehnung; ein Test hält den unabhängigen natürlichen Fall fest.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "natürlichen Gegenfall als Test „EXT-02 natural counter-case M3-M-32045 turns 65–68“ ergänzen; kein Produktcode.",
+     "decision": "nur Test"
+    }
+   ],
+   "change": "tests/replay/mechnt_extract.test.js mit Fixture M3-M-32045 (203 KB, Geheimnisscan 0).",
+   "files": [
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-M-32045.json.gz",
+    "avereth-engine/tests/replay/mechnt_extract.test.js"
+   ],
+   "commit": "d6a56cca",
+   "candidate": "K5 3974dbcf (Kettenstand ab K5)",
+   "probes_free": "Replay K2 5bbdab5e: #65 partial, #67/#68 CANNOT TURN IN; K4 407ccc8c: #65 nicht partial, Gildenhalle, #68 „TURNS IN … pays 55 gold“; #29 auf K4 nicht mehr partial. Basis 49b8a38f: 4 rot (3 EXT-02-Tests und der neue), Kandidat 10/10.",
+   "probes_paid": "entfällt (nur Test); Lage siehe EXT-02.",
+   "benefits": "unabhängiger natürlicher Beleg für EXT-02 im Testbestand",
+   "drawbacks": "keine",
+   "regressions": "keine",
+   "complexity_context_calls": "kein Produktcode, kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Test",
+   "reason": "Beleg aus einem unabhängigen Lauf, kein neuer Eingriff",
+   "residual_risk": "wie EXT-02.",
+   "ref": "d6a56cca (experiment/287-architecture-simplification), EXPERIMENTE.md X-19 Nachtrag, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "EXT-03",
+   "base_commit": "d6a56cca",
+   "origin": "natürlicher Fehler M3-M-32045 #80 (K2, Lauf endete im Entwurfshalt), M3-R-32043 #49/#60",
+   "original_behaviour": "Der Extractor legte eine Notiz zu einem NPC-Bittfaden unter quest.detail mit „quest“: „thread.t42.1“ ab; die Zeile wurde verworfen, „WORLD TAKEOVER INCOMPLETE … Erneut übernehmen“, der Testspieler drückte action-retry, der Lauf endete im Entwurfshalt. R-32043 #49 (eigenes Ziel) und #60 (Gutschrift) ebenso.",
+   "cause": "Der Katalog sagt „only Guild contracts have formal quest actions“; eine Questzeile für Faden, Ziel oder Gutschrift hat nichts Anwendbares, zählte aber als dropped.",
+   "hypothesis": "Trägt eine Questzeile für einen bekannten Nicht-Vertrag free_help und zählt nicht als dropped, entfallen Hinweis und Neuaufruf; erfundene Quest-IDs bleiben unvollständig.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Zeile in Fakt/Faden umdeuten: neuer Wiederherstellungspfad (§8).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "wie EXT-01 weiter als verworfen protokolliert, aber nicht „unvollständig“.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "jede unbekannte Quest-ID so behandeln: eine erfundene ID kann für einen echten Vertrag stehen.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "src/v4/extract.js freeHelpHandle (+10/−1).",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/tests/replay/mechnt_extract.test.js"
+   ],
+   "commit": "654c2d83",
+   "candidate": "K5 3974dbcf",
+   "probes_free": "mechnt_extract.test.js: M3-M-32045 #80 nicht partial, Zeile weiter auditiert; synthetisch Ziel, Gutschrift, Faden je mit quest.detail/progress (0 dropped, 0 Deltas); Schutzfall erfundene ID bleibt unvollständig. Basis 2 rot, Kandidat 13/13; Replay R-32043 #49/#60 nicht mehr partial.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Verwandt, nicht abgedeckt: M4-H-31017 #17 (K15) quest.detail mit einer Orts-ID als Quest → „Weltübernahme unvollständig“; M3-R-32061-T1 #13 (K13) unbekannter Zeilentyp „quest“; M4-E-31011 #3 (K14) quest:schema; M4-E-31025-T1 #10 (K18, Produkt = K17) unbekannter Zeilentyp „quest_detail“, „Erneut übernehmen“ las sauber. Läufe auf Kandidaten mit der Änderung (30): K5: M3-W-32047-T1; K6: M3-R-32053; K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "kein Entwurfshalt durch inhaltsfreie Questzeilen",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "beendete einen Lauf; Lösung ohne neuen Reparaturpfad",
+   "residual_risk": "Questzeilen mit anderen Fremd-IDs (z. B. Orts-ID) bleiben unvollständig (M4-H-31017 #17).",
+   "ref": "654c2d83 (experiment/287-architecture-simplification), EXPERIMENTE.md X-20, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-06",
+   "base_commit": "654c2d83",
+   "origin": "natürlicher Fehler M3-R-32049 #11 (K3, Rogue)",
+   "original_behaviour": "Die Phase „Näher gehen → Basic Attack → Grey Scrub Wolf A“: der Plan trug und band beide Schritte (seqs [1,2]), ließ aber skill des Angriffs leer (null); Antwort „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“, nichts geschah.",
+   "cause": "reconcileHudPlan verglich jedes Feld des gebundenen Schritts mit der Auswahl, null galt als anderer Wert; in einer Kampfphase führt die Engine aber die Schritte der Auswahl selbst aus.",
+   "hypothesis": "Ändert in einer Phasenauswahl ein leeres Feld des gebundenen Planschritts die Auswahl nicht, geht der Zug durch; eine andere Fähigkeit oder ein anderes Ziel wird weiter abgelehnt.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "leeres Feld in einer Phasenauswahl gilt nicht als Änderung; andere Auswahlarten unverändert. Keine Alternativen dokumentiert.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/action_input.js (+4/−1).",
+   "files": [
+    "avereth-engine/src/action_input.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-R-32049.json.gz",
+    "avereth-engine/tests/replay/mechnt_hud.test.js"
+   ],
+   "commit": "18afbfbf",
+   "candidate": "K5 3974dbcf",
+   "probes_free": "mechnt_hud.test.js mit geborgenem Fixture M3-R-32049: #10, #11, #12 gehen durch (MEDIUM → SHORT); Schutzfälle andere Fähigkeit, anderes Ziel, Einzelangriff mit leerem Skill weiter abgelehnt. Basis d6a56cca 1 rot (#11), Kandidat 10/10.",
+   "probes_paid": "Phase „Näher gehen → Angriff“ hielt in M3-W-32047-T1 #16/#32 (K5) und ging in M3-W-32063 #10/#43/#65/#77 (K15) durch (ob dabei ein leeres Skillfeld vorlag, nicht belegt). Andere Ursache: M4-G-31015-T1 #15/#16 (K15) „Der Plan hat Ziel … verändert“ bei einer HUD-Kapitulation (B-09).",
+   "benefits": "keine falsche Ablehnung einer gewählten Kampfphase",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Prüfung entspricht der Ausführung (Engine führt die Auswahl aus)",
+   "residual_risk": "M3-W-32047 #24/#25 (Bandmeldung) nicht behoben; Planer-Änderungen an Ziel/Fähigkeit werden weiter abgelehnt (B-09).",
+   "ref": "18afbfbf (experiment/287-architecture-simplification), EXPERIMENTE.md X-21, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-07",
+   "base_commit": "18afbfbf",
+   "origin": "natürlicher Fehler M3-R-32049-T1 Zug 39 (K4, Lauf endete im Rastbereich); Handelstab im Korpus 11× geöffnet, danach Worte",
+   "original_behaviour": "Der Rogue öffnete „Rasten“; der Bereich stand als Bildschirmtext da, seine Steuerelementliste enthielt nur Tabzeile und Audioleiste; vier Blicke mit erfundenen Schlüsseln, dann beendete die Runner-Regel den Lauf.",
+   "cause": "Rast- und Handelsbereich hatten keine avereth-*-IDs/data-av-*-Attribute (Konvention der übrigen Composer-Elemente); der Grund von „Rast beginnen“ stand nur im per aria-describedby verknüpften Element.",
+   "hypothesis": "Tragen Rast- und Handelselemente Schlüssel nach der Konvention, sind sie für Testspieler, Tastatur- und Testpfade erreichbar; kein Verhaltenswechsel.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Runner leitet Schlüssel aus Beschriftungen ab: Beschriftungen nicht eindeutig.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "IDs im Produkt nach der vorhandenen Konvention, ohne Verhaltensänderung.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "dazu Party-Panel und Suchfeld: im Korpus nie versucht, kein vorsorglicher Ausbau.",
+     "decision": "zurückgestellt"
+    }
+   ],
+   "change": "src/action_composer.js (avereth-rest-duration, -minutes, -start), src/ui_trade.js (avereth-trade-*, data-av-qty, aria-describedby auf avereth-trade-why); +12/−3. Runnerteil siehe HUD-07-Runner.",
+   "files": [
+    "avereth-engine/src/action_composer.js",
+    "avereth-engine/src/ui_trade.js",
+    "avereth-engine/tests/ui/hud07_rest.test.js",
+    "avereth-engine/tests/ui/fixtures/hud07_m3_r_32049_t39.json.gz"
+   ],
+   "commit": "3974dbcf",
+   "candidate": "K5 3974dbcf",
+   "probes_free": "tests/ui/hud07_rest.test.js mit dem Original-Chat vor Zug 39 (echter Composer in Chromium, Scan des Runners): Rastdauer, Minuten, „Rast beginnen“ gelistet, „bis Tagesanbruch“ sendet #rest until dawn; Handel: Schlüssel gelistet, Kauf mit leerem Beutel geschlossen mit Grund. Basis d6a56cca 3 rot, Kandidat 3/3; npm 4480/4480 (K5).",
+   "probes_paid": "Lage wieder eingetreten, richtig: M3-W-32063 #33 (K15): Rast bis zum Morgen über den Rastbereich gesendet („rest-duration=until morning“, „rest-start“), #27/#31 Rastbereich angesehen. Handelsbereich nur zusammen mit Worten geöffnet, Inhalt nicht genutzt: M3-W-32057 #34/#65, M3-M-32059-T1 #76, M3-R-32061-T1 #48–#50, M3-W-32063 #56/#57, M2-F-31021 #15. M3-R-32053 (K6): Bewertung vermerkt „no trade accept key (instrument gap)“ (Bedeutung nicht belegt).",
+   "benefits": "Rast und Handel über das HUD bedienbar",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (kein Verhaltenswechsel)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; nur UI-Attribute",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Konvention der übrigen Elemente; beendete einen Lauf",
+   "residual_risk": "Party-Panel und Ziel-Suchfeld ohne Schlüssel (deferred).",
+   "ref": "3974dbcf (experiment/287-architecture-simplification), EXPERIMENTE.md X-22, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-07-Runner",
+   "base_commit": "18afbfbf",
+   "origin": "wie HUD-07: M3-R-32049-T1 Zug 39 (K4)",
+   "original_behaviour": "Der HUD-Leser zeigte ein geschlossenes „Rast beginnen“ als „closed“ ohne Grund.",
+   "cause": "Der Runner las den Grund eines geschlossenen Elements nicht aus aria-describedby.",
+   "hypothesis": "Liest der HUD-Leser auch aria-describedby, sieht der Testspieler den Grund eines geschlossenen Knopfs wie ein Mensch.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "Grund eines geschlossenen Elements auch aus aria-describedby lesen. Keine Alternativen dokumentiert.",
+     "decision": "nur Runner"
+    }
+   ],
+   "change": "tools/st_live/live/hud.mjs.",
+   "files": [
+    "avereth-engine/tools/st_live/live/hud.mjs"
+   ],
+   "commit": "3974dbcf",
+   "candidate": "K5 3974dbcf",
+   "probes_free": "tests/ui/hud07_rest.test.js mit Scan und Markierung des Runners: Gründe sichtbar (Text im Eingabefeld, Minuten außerhalb 1–1440); Basis 3 rot, Kandidat 3/3.",
+   "probes_paid": "M3-W-32063 #31 (K15): der Rastbereich zeigte „Kein gesicherter Innenraum: Eine Rast kann gestört werden.“; sonst kein geschlossenes Element mit Grund in den Bewertungen vermerkt.",
+   "benefits": "Testspieler sieht Gründe geschlossener Knöpfe",
+   "drawbacks": "keine",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur HUD-Leser des Runners",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Prüfwerkzeug; gehört zum Commit von HUD-07",
+   "residual_risk": "keines im Produkt.",
+   "ref": "3974dbcf (experiment/287-architecture-simplification), EXPERIMENTE.md X-22 (Runnerteil), AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-08",
+   "base_commit": "3974dbcf",
+   "origin": "Laborbefund M3-W-32041-T1 Zug 62 (K4)",
+   "original_behaviour": "Im Kampf markierte der Spieler „Heavy Slash“ (Chip „Aktionsziel wählen.“) und sandte dann nur Worte; die Nachricht stand im Chat ohne Avereth-Daten, kein Modellaufruf folgte, Laufende „no reply after the message“.",
+   "cause": "run_live.mjs spielte Worte allein mit driver.send (jQuery-Trigger auf den Senden-Knopf); jQuery rief SillyTaverns Senden vor dem nativen Klick, den der Composer prüft; die Engine brach danach ab.",
+   "hypothesis": "Gehen Worte allein bei eingeschaltetem HUD über den echten Klick (driver.act), prüft die Seite zuerst; die Worte bleiben im Feld mit Grund, der Runner liest ihn.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "driver.send allgemein auf echten Klick: ältere Werkzeuge und Tests nutzen den Trigger.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "im Live-Runner bei eingeschaltetem HUD Worte allein über driver.act; Zeitmessung ab dem Klick.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "Produkt legt eine abgelehnte Nachricht ins Eingabefeld zurück: neuer Reparaturpfad für einen Weg, den Menschen nicht nehmen.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "tools/st_live/live/run_live.mjs playTurn; driver.mjs act setzt submittedAt auch für Worte allein.",
+   "files": [
+    "avereth-engine/tests/live_runner/fixtures/hud08_m3_w_32041_t1_t62.json.gz",
+    "avereth-engine/tests/live_runner/hud08_words_send.test.js",
+    "avereth-engine/tools/st_live/live/driver.mjs",
+    "avereth-engine/tools/st_live/live/run_live.mjs"
+   ],
+   "commit": "8de12790",
+   "candidate": "K6 b2b3acb7",
+   "probes_free": "tests/live_runner/hud08_words_send.test.js (echter Composer, Originalzustand vor Zug 62, SillyTavern-Platzhalter in dessen Reihenfolge): Blick mit Ablehnungsgrund, keine Nachricht im Chat, Worte im Feld. Basis K5 rot, Kandidat 2/2; test:tools 259/259 (K6).",
+   "probes_paid": "M3-W-32055 #19 (K8): Worte im Feld mit Grund gehalten (HUD-08-Weg richtig; Laufende an der Blickgrenze, Ursache HUD-10). M3-R-32053 #63 (K6): Worte allein von der Seite gehalten (veraltete Auswahl, Runner nutzte action-clear nicht; als refused_false gezählt).",
+   "benefits": "Runner spielt Worte wie ein Mensch",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur Runner",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Runnerfehler, Produkt verhielt sich richtig",
+   "residual_risk": "veraltete Auswahl neben Worten kann eine Eingabe kosten (M3-R-32053 #63).",
+   "ref": "8de12790 (experiment/287-architecture-simplification), EXPERIMENTE.md X-23, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-09",
+   "base_commit": "8de12790",
+   "origin": "Laborbefund M3-R-32049-T1 #5 (K4)",
+   "original_behaviour": "Novice-Brett mit fünf „Annehmen“ unter der Antwort; im Bildschirmtext des Spielers, nicht in seiner Steuerelementliste; Verträge nahm er nur in Worten an.",
+   "cause": "scanHud las aus dem Chat nur das neueste Kampfpanel; die Brettknöpfe tragen data-avereth-quest.",
+   "hypothesis": "Liest der HUD-Leser das neueste Gildenbrett im Chat als Wurzel, erscheinen dessen Knöpfe (quest:<id>) in der Steuerelementliste.",
+   "variants": [
+    {
+     "name": "einzige",
+     "text": "neuestes .avereth-board/.custom-avereth-board im Chat als Wurzel, Bereich „board“. Keine Alternativen dokumentiert.",
+     "decision": "nur Runner"
+    }
+   ],
+   "change": "tools/st_live/live/hud.mjs.",
+   "files": [
+    "avereth-engine/tests/live_runner/fixtures/hud09_m3_r_32049_t1_t5.json.gz",
+    "avereth-engine/tests/live_runner/hud09_board.test.js",
+    "avereth-engine/tools/st_live/live/hud.mjs"
+   ],
+   "commit": "b2b3acb7",
+   "candidate": "K6 b2b3acb7",
+   "probes_free": "tests/live_runner/hud09_board.test.js (echter Composer, Brett aus dem Originalzustand nach #5): fünf quest:<id>; ein Klick bekommt „not a Guild member“, nichts gesendet. Basis rot, Kandidat grün.",
+   "probes_paid": "Brettknöpfe gelistet und genutzt: M3-R-32053 #14 (#40 abgelaufene Karte ging ohne Wirkung durch), M3-W-32055 #7, M3-W-32057 #7/#16, M3-M-32059-T1 #80–#82, M4-D-31009 #12, M3-W-32063 #6 (#80 abgelaufene Karte, die Worte nahmen den aktuellen Aushang an; B-06), M4-D-31023 #6, M4-E-31025 #6, M4-A-31029 #9 (K17), M4-E-31025-T1 #4/#7/#8/#10 (K18). M4-G-31027 #7 (K17): Knopf beim Klick abgelehnt („not a Guild member“, Gebühr im selben Zug), Annahme verloren (Produktverhalten, kein Runnerfehler belegt).",
+   "benefits": "Brettannahme über das HUD prüfbar",
+   "drawbacks": "keine",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur HUD-Leser des Runners",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Prüfwerkzeug; Produkt nahm Klicks schon an",
+   "residual_risk": "abgelaufene Karten bleiben anklickbar (B-06).",
+   "ref": "b2b3acb7 (experiment/287-architecture-simplification), EXPERIMENTE.md X-24, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "QAB-01",
+   "base_commit": "b2b3acb7",
+   "origin": "natürlicher Fehler M3-M-32045 #46 (K2)",
+   "original_behaviour": "„Strike that one from my name and keep it clear of the board for me“ (gemeint: ein erzählter Aushang) → Plan quest.abandon des einzigen aktiven Vertrags; Engine: „GIVES UP … takes back its contract slip“. Geschützte Folge, nicht umkehrbar.",
+   "cause": "Der Agency-Guard prüfte Zitat, Frage, Erinnerung, Plan, Verneinung und Sprecher, aber nicht, ob die Worte einen Vertrag aufgeben oder nennen; der Planer band „that one“ an den aktiven Vertrag.",
+   "hypothesis": "Prüft der Guard, ob die Sätze des Zitats die Aufgabe ausdrücken oder einen Vertrag nennen (Regel unnamed), wird kein Vertrag ohne solche Worte aufgegeben; legitime Aufgaben bleiben.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Bestätigungskarte vor jeder Aufgabe: neuer Entscheidungspfad.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Engine lehnt mit Grund ab: der Guard ist der vorgesehene Ort (§4.6).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Guard-Regel: nur die Sätze, die das Zitat tragen, müssen Aufgabe ausdrücken oder Vertrag nennen (Verben, Nomen quest/contract/job/slip, Titelwort); zwei Zwischenfassungen verworfen.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/agency.js Regel unnamed; src/v4/catalog.js guardContext mit aktiven Verträgen (+21/−1).",
+   "files": [
+    "avereth-engine/src/v4/agency.js",
+    "avereth-engine/src/v4/catalog.js",
+    "avereth-engine/tests/replay/mechnt_abandon.test.js"
+   ],
+   "commit": "bb07cb34",
+   "candidate": "K7 bb07cb34",
+   "probes_free": "mechnt_abandon.test.js: Original #46 gibt nichts auf, „Strike that one“ mit Regel unnamed entfernt; Schutzfälle alle Prompt-Beispiele, „I'm giving it up“, „I quit“, „I am done with this job“, genannter Vertrag. Basis 2 rot, Kandidat 4/4. npm 4484/4484, Batch 0 nicht angenommen, Modern 0 offen.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Keine quest.abandon in den Bewertungen ab K8 (im Korpus war #46 die einzige). Läufe auf Kandidaten mit der Änderung (28): K8: M3-W-32055, M4-A-31001, M4-A-31002; K9: M3-W-32057; K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1. Auf K7 selbst lief kein Lauf.",
+   "benefits": "kein irreversibler Vertragsverlust durch Fehllesung",
+   "drawbacks": "Wortbasis (Verben, Nomen, Titelwort)",
+   "regressions": "keine (zwei Zwischenfassungen vor dem Commit wegen roter Tests verworfen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Guard-Kontext: guardContext nennt aktive Verträge mit Titel; Modern 0 offen",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "schützt eine geschützte Folge am vorgesehenen Ort (Guard)",
+   "residual_risk": "seltene Lage, natürlich nicht geprüft; eine legitime Aufgabe ohne Schlüsselwort würde entfernt.",
+   "ref": "bb07cb34 (experiment/287-architecture-simplification), EXPERIMENTE.md X-25, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "EXT-04",
+   "base_commit": "bb07cb34",
+   "origin": "natürlicher Fehler M3-R-32049-T1 #14 (K4); regard-Erinnerungen M1-G-31012 #18, M3-M-32045 #56, M3-R-32049-T1 #23",
+   "original_behaviour": "Der Stempel auf dem Eintrittsschein (Objektzeile mit bekanntem ref und mark, ohne Namen) ging verloren; Erinnerungen nur mit „regard“ fielen heraus; jeweils Panel „WORLD TAKEOVER INCOMPLETE“.",
+   "cause": "Der Zeilenvertrag nennt einen bekannten Gegenstand „by its OBJECTS id as ref, with mark“ und Erinnerungen mit „regard“; das Schema verlangte trotzdem Namen bzw. Text (Muster wie EXT-02).",
+   "hypothesis": "Füllt softLine nur ausgelassene Felder aus dem bekannten Datensatz, werden vertragsgemäße Zeilen übernommen; neue Gegenstände brauchen weiter einen Namen.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Prompt fordert Name/Text immer: Vertrag widerspräche sich, Modell hält es nicht zuverlässig.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Schema für alle Objektzeilen lockern: neuer Gegenstand ohne Namen wäre ein leerer Eintrag.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "softLine füllt nur ausgelassene Felder: bekannter ref → Objektname (object.mark), Erinnerung mit regard.note → Text.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/extract.js softLine (+6); keine Prompt-Änderung.",
+   "files": [
+    "avereth-engine/src/v4/extract.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-R-32049-T1.json.gz",
+    "avereth-engine/tests/replay/mechnt_extract.test.js"
+   ],
+   "commit": "62cbe0f2",
+   "candidate": "K8 62cbe0f2",
+   "probes_free": "mechnt_extract.test.js (+4): R-32049-T1 #14 object.marked, nicht partial; G-31012 #18, M-32045 #56, R-32049-T1 #23 nicht partial; Wächter unbekannter ref und nackte Erinnerung bleiben dropped. Basis 3 rot, Kandidat 4/4. npm 4488/4488, Batch 2235/231/0, Modern 298/0.",
+   "probes_paid": "Diese beiden Zeilenformen in den Bewertungen ab K8 nicht mehr verworfen. Andere Schemaverwürfe bleiben (bewusst nicht abgedeckt): M3-W-32055 #14 (recount), M3-W-32057 #73 (regard_holder), M3-R-32061 #24 (feature), M3-R-32061-T1 #13/#43/#45, M4-H-31017 #17, M2-F-31019 #15 (K17: unbekannte Typen „regard“/„offer_line“ ×5, Preise des Stands verloren, nächste Eingabe behoben), M4-A-31029 #14 (K17: coin.gift-Phase „recount“ bei der Auszahlung, Hinweis ohne Verlust). Vor dem Fix: M3-R-32053 #39/#60 (K6).",
+   "benefits": "weniger unvollständige Übernahmen bei vertragsgemäßen Zeilen",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch/Modern 0)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Schema folgt dem bestehenden Vertrag, wie EXT-02",
+   "residual_risk": "andere Schemaverwürfe (feature, unbekannte Typen offer_line/regard, recount, ungültiges JSON) bleiben; natürlich bis K17 (M2-F-31019 #15).",
+   "ref": "62cbe0f2 (experiment/287-architecture-simplification), EXPERIMENTE.md X-26, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "GELD-02",
+   "base_commit": "62cbe0f2",
+   "origin": "natürlicher Fehler M3-M-32045 #4–#6 (K2)",
+   "original_behaviour": "„I pay the clerk and sign the slip“, „the 20 gold registration fee to the clerk“: die kanonische Registrierung wurde dreimal nicht gebucht, stattdessen eine generische Handelsnachfrage; Gebühr erst in #10 bezahlt.",
+   "cause": "acceptanceWhy verglich die genannte Partei mit dem Katalogetikett („Guild“); die Gilde verkauft über die Leute an ihrem Schreibtisch, und der Planer nennt diese Person.",
+   "hypothesis": "Gilt bei Kanonangeboten der Gilde auch die Schreibtischkraft als Gegenpartei, wird die Gebühr beim ersten Versuch gebucht; andere Angebote bleiben unverändert.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Planerprompt verlangt „Guild“ als Partei: widerspricht dem natürlichen Wortlaut.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Etikett um „Guild clerk“ erweitern: andere Bezeichnungen träfen weiter nicht.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "guildSide(s): Wort guild, Schreibtischrolle oder Name/Beruf/Merkmal einer anwesenden Schreibtischkraft; nur bei Kanonangeboten.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/guild.js guildSide (+16); trade.js acceptanceWhy(..., {side}); planner.js und commands.js geben side nur bei Kanonangeboten mit (+28/−4).",
+   "files": [
+    "avereth-engine/src/v4/commands.js",
+    "avereth-engine/src/v4/guild.js",
+    "avereth-engine/src/v4/planner.js",
+    "avereth-engine/src/v4/trade.js",
+    "avereth-engine/tests/replay/mechnt_trade.test.js"
+   ],
+   "commit": "64e48518",
+   "candidate": "K9 0c0dc4ad",
+   "probes_free": "mechnt_trade.test.js (+3): #4–#6 gebucht (−20, kein Nachfragepanel); Wächter Bauer und Schreiber bei Nicht-Gildenangebot keine Gegenpartei; Prädikat 5 wahr, 3 falsch. Basis 62cbe0f2 2 rot, Kandidat 13/13. npm 4491/4491, Batch 2235/231/0, Modern 298/0.",
+   "probes_paid": "Lage wieder eingetreten, richtig: M3-W-32057 #4 (K9), M3-M-32059 #5, M3-M-32059-T1 #4, M3-R-32061 #4 („I pay the clerk twenty gold“), M4-G-31015-T1 #5, M3-W-32063 #4 (K15). Wiederkehr (Restrisiko): M3-W-32057 #65: „her“ traf nicht (in #66 behoben).",
+   "benefits": "Gildengebühr an den Schreiber im ersten Versuch",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Batch/Modern 0)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Kernpfad Gilde; enge Regel nur für Kanonangebote",
+   "residual_risk": "Partei nur als Pronomen („her“) trifft nicht (M3-W-32057 #65).",
+   "ref": "64e48518 (experiment/287-architecture-simplification), EXPERIMENTE.md X-27, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HAN-05",
+   "base_commit": "64e48518",
+   "origin": "natürlicher Fehler M3-M-32051 #70–#82 (K4); aufgedeckt #78",
+   "original_behaviour": "Fährmann Dowe bot eine feste Studienfahrt (12 Gold) und eine bedingte Plankenüberquerung; jede Annahme der Fahrt endete in einer Handelsnachfrage (#73–#76, #80), #70 galt eine neue Fahrt zu 4 Gold als „erhöht“ gegen den bedingten Preis; Blockade über 13 Eingaben. Ohne die Nachfrage zeigte #78 eine Fehlbuchung: „I hired Dowe to pole me out …“ in eigener Rede als Annahme über 12 Gold.",
+   "cause": "selectionWhy zählte alle Positionen, auf die seine Worte verweisen, als bestellt, auch nicht bindende; der Preiswächter verglich ebenfalls mit nicht bindenden Positionen; ein Bericht in eigener Rede wurde als Handlung gelesen.",
+   "hypothesis": "Gelten nur feste Positionen als bestellt und vergleicht der Preiswächter nur mit bindenden Preisen, endet die Blockade; ein Handel in eigenen Anführungszeichen in der Vergangenheit bucht nichts.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Planerprompt „nenne nur die gewählten Positionen“: Modell folgt nicht sicher.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "bedingte Positionen im Katalog ausblenden: der Spieler soll sie sehen.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "nur feste Positionen gelten als bestellt; Preiswächter vergleicht nur mit bindenden festen Preisen und nennt diese Position.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "A2",
+     "text": "Prompt „Rede ist kein Handeln“: gesprochene Annahmen zählen.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B2",
+     "text": "jeder Bericht in der Vergangenheit fällt: erzählte Taten zählen nach der Planerregel.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C2",
+     "text": "nur Handel in eigenen Anführungszeichen, Vergangenheit, ohne Präsensverb, nur offer.accept/buy/pay/sell (erster Zuschnitt auf alle Typen verworfen).",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/trade.js selectionWhy (+5); src/v4/world.js Preiswächter lower (+6/−3); src/v4/agency.js REPORTED_TRADE, reported, ownSpeech und eine Regel (+24).",
+   "files": [
+    "avereth-engine/src/v4/agency.js",
+    "avereth-engine/src/v4/trade.js",
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-M-32051.json.gz",
+    "avereth-engine/tests/replay/mechnt_trade.test.js"
+   ],
+   "commit": "b10212d0",
+   "candidate": "K9 0c0dc4ad",
+   "probes_free": "mechnt_trade.test.js (+5, 18 insgesamt): #70 Angebot zu 4 Gold ohne Erhöhungshinweis, #73–#76/#80 gebucht (−12), #78 als retrospective verworfen; Wächter feste Auslassung, erzählte/gesprochene Annahme, Abgabe als Bericht. Basis 64e48518 6 rot, Kandidat 18/18. Berichtsform in 198 natürlichen Zusagen einmal. npm 4496/4496, Batch 2235/231/0, Modern 298/0.",
+   "probes_paid": "M3-W-32057 #37 (K9): berichteter Handel buchte nichts (richtig), #38–#40 bedingte Gebote richtig; M3-W-32063 #54 (K15): berichteter Bettpreis nicht als bindendes Angebot abgelegt (richtig). Verwandt: M4-C-31005 #8 (K12) Mahlzeit „any price“ an das abgelehnte bedingte Bündel gebunden. Nicht ausgeübt in M3-R-32061, M4-F-31010, M4-F-31013, M4-G-31012, M4-H-31014.",
+   "benefits": "keine Handelsblockade an bedingten Positionen; keine Fehlbuchung aus eigener Rede",
+   "drawbacks": "Wortregel für Berichtsform",
+   "regressions": "keine (erster Zuschnitt verwarf eine Abgabe und wurde vor dem Commit verworfen)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "behebt Blockade und die aufgedeckte Fehlbuchung mit engen Regeln",
+   "residual_risk": "Bericht ohne Anführungszeichen („I told him I had paid“) wird weiter nach der Planerregel gelesen; M3-M-32051 #42, M1-C-31006 #5/#6, M3-W-32041 #11 nicht abgedeckt (andere Ursachen).",
+   "ref": "b10212d0 (experiment/287-architecture-simplification), EXPERIMENTE.md X-28, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-10",
+   "base_commit": "b10212d0",
+   "origin": "natürlicher Fehler M3-W-32047-T1 #11/#22 (K5), M3-W-32041-T1 #62 (K4), M3-W-32055 #19 (K8, Laufende)",
+   "original_behaviour": "Der Spieler wählte nur den Skill gegen den einzigen Gegner; der Composer antwortete „Aktionsziel wählen.“, der Senden-Knopf fehlte; ein Zusatzblick nötig, in M3-W-32055 #19 endete der Langlauf an der Blickgrenze.",
+   "cause": "action_composer.js verlangte ein gewähltes Ziel, auch wenn genau ein Gegner im Kampf ist.",
+   "hypothesis": "Nimmt der Composer bei genau einem feindlichen Gegner diesen als Ziel, spielt ein Skill allein den Zug; bei mehreren wählt der Spieler.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Runner wählt das Ziel selbst: verdeckt den Produktfehler.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Hinweis „Gegner antippen“ verbessern: bleibt ein Zusatzklick ohne Entscheidung.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Composer nimmt den einzigen feindlichen Gegner als Ziel; bei mehreren wie bisher.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/action_composer.js (+5/−1); Folgeanpassung tests/live_runner/hud08_words_send.test.js.",
+   "files": [
+    "avereth-engine/src/action_composer.js",
+    "avereth-engine/tests/live_runner/hud08_words_send.test.js",
+    "avereth-engine/tests/ui/fixtures/hud10_m3_w_32047_t11.json.gz",
+    "avereth-engine/tests/ui/fixtures/hud10_m3_w_32047_t20.json.gz",
+    "avereth-engine/tests/ui/fixtures/hud10_m3_w_32047_t22.json.gz",
+    "avereth-engine/tests/ui/fixtures/hud10_m3_w_32055_t19.json.gz",
+    "avereth-engine/tests/ui/hud10_target.test.js"
+   ],
+   "commit": "0c0dc4ad",
+   "candidate": "K9 0c0dc4ad",
+   "probes_free": "tests/ui/hud10_target.test.js (echter Composer in Chromium): #11, #22 und M3-W-32055 #19 senden den Skill mit dem einen Gegner als Ziel; Wächter #20 (zwei Spinnen) verlangt weiter die Wahl. Basis rot (1 von 2, Wächter grün), Kandidat 2/2. npm 4498/4498, test:tools 260/260 (erster Lauf rot: HUD-08-Tests, Szene angepasst), Batch 0, Modern 0 offen.",
+   "probes_paid": "Lage wieder eingetreten, richtig: M3-W-32057 #10/#11/#22/#60 (K9), M3-M-32059 #23, M3-M-32059-T1 #54, M4-D-31007 #12 (Original #8 same_situation_ok), M4-E-31008 #18, M3-W-32063 #19–#21 (K15). Wächter richtig (mehrere Gegner): M3-R-32061 #39, M4-E-31008 #12, M4-G-31015-T1 #15. (Vor dem Fix: M3-W-32055 #19, M4-A-31001 #15 auf K8.)",
+   "benefits": "ein Klick weniger im Einzelkampf; kein Laufende an der Blickgrenze aus diesem Grund",
+   "drawbacks": "keine bekannten",
+   "regressions": "HUD-08-Runnertest musste angepasst werden (Szene ohne Markierung ohne Ziel); sonst keine",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; nur Composer (UI)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "der einzige Gegner ist das Ziel; die Wahl des Spielers bleibt bei mehreren",
+   "residual_risk": "bei mehreren Gegnern bleibt der Zusatzschritt (gewollt).",
+   "ref": "0c0dc4ad (experiment/287-architecture-simplification), EXPERIMENTE.md X-29, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "LOC-01",
+   "base_commit": "0c0dc4ad",
+   "origin": "natürlicher Fehler M3-M-32051 #6 (K4); M3-M-32045 #38/#39, M3-W-32041 #28; Korpus 8 von 13 Einrastungen still",
+   "original_behaviour": "Die Antwort führte ihn aus der Gildentür durch das Westtor an den Wegrand; ohne eigenen Weg rastete die Ortszeile in die Gildenhalle zurück (richtig), aber still; Erzählung und Stand liefen vier Eingaben auseinander.",
+   "cause": "world.js placeNotBooked meldete einen Overreach nur, wenn die Ortszeile außerhalb seiner Siedlung oder seines Gebiets lag; ein anderer Ort derselben Siedlung wurde still zurückgesetzt.",
+   "hypothesis": "Meldet die Engine eine Ortszeile, die ihn ohne eigenen Weg an einen Ort außerhalb seiner Linie setzt, wie einen Reise-Overreach, sehen Spieler und Erzähler den Grund; ein Ort innerhalb seines Standorts bleibt still.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Ortswechsel buchen: kein Weg von ihm (N-Regel).",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "nur Erzähler-Korrektur ohne Hinweis: Spieler sieht keinen Grund.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Ortszeile außerhalb seiner Linie wird wie ein Reise-Overreach gemeldet (Hinweis „NOT APPLIED“ + Korrektur), außer der Extraktor meldet selbst einen.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js placeNotBooked (+5/−1): elsewhere = !lineage(s, id).includes(s.scene.at).",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/mechnt_place.test.js",
+    "avereth-engine/tests/replay/reference/modern_accepted.json",
+    "avereth-engine/tests/v4/r283_user24.test.js"
+   ],
+   "commit": "d9ac3408",
+   "candidate": "K10 d9ac3408",
+   "probes_free": "mechnt_place.test.js (4): M3-M-32051 #6 Hinweis, bleibt in der guild_hall; M3-M-32045 #38/#39 und M3-W-32041 #28 ebenso; Wächter M1-A-31001 #5, M3-M-32051 #10, M3-W-32041 #10. Basis 2 rot, Kandidat 4/4. Folgeanpassung r283_user24 und zwei exakte Moderneinträge (hearth-243#64, rowan-244#62). npm 4502/4502, Batch 0, Modern 0 offen.",
+   "probes_paid": "Richtig ausgelöst: M3-R-32061-T1 #44 (K13), M4-C-31005 #12 (K12; Erzählung weicht bis zur Abreise ab, B-07). Still wie vorgesehen: M3-M-32059 #26, M3-W-32063 #7/#73 (K15, Unterorte im Verge). Nicht ausgelöst: M4-G-31012 #12 (K14, keine Ortszeile, Gang nur erzählt). (M3-W-32057 #44 lag auf K9, vor dem Fix.)",
+   "benefits": "Spieler und Erzähler erfahren, warum er nicht am erzählten Ort steht",
+   "drawbacks": "Hinweis kann bei beiläufig genannten Nachbarorten irritieren",
+   "regressions": "r283_user24 und zwei Modernfälle angepasst (nur overreach.noted); sonst keine",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; nutzt den bestehenden Overreach-Pfad (Hinweis und Erzählerkorrektur)",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "macht eine stille Einrastung sichtbar, ohne Ortsregel zu ändern",
+   "residual_risk": "Statuszeile und Erzählung können bis zur Abreise abweichen (B-07); Hinweis bei beiläufigem Nachbarort.",
+   "ref": "d9ac3408 (experiment/287-architecture-simplification), EXPERIMENTE.md X-30, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "GELD-03",
+   "base_commit": "d9ac3408",
+   "origin": "natürlicher Fehler M3-R-32053 #36–#38 (K6; Fehlbuchung −1 Gold)",
+   "original_behaviour": "Bett und „bread and pottage in the morning“ in einem Kauf (4 Gold); abends meldete der Extraktor das Frühstück zu 1 Gold, die Preisprüfung schloss die bezahlte Zeile als „repriced“ (neues Angebot), am Morgen wurde das Frühstück ein zweites Mal gebucht.",
+   "cause": "Die Mahlzeit galt als mit dem Verkauf gegeben (lastingClaim schließt meal aus); der bezahlte, noch nicht gegessene Anspruch stand nirgends im Kontext, die Regel „bezahlter Anspruch ist kein neues Angebot“ griff nicht für Mahlzeiten.",
+   "hypothesis": "Ist eine mit dem Bett bezahlte Mahlzeit Anspruch des Aufenthalts (24 h), steht sie in PAID HERE und wird nicht erneut angeboten oder gebucht.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "jede Mahlzeit der Begegnung als Anspruch: sofort gegessene Mahlzeit stünde als geschuldet da.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Wortliste für Vorauszahlung: Wortliste.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "zusätzliche Annahmeprüfung in offer.accept: erprobt, nur ein weiterer Validator.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "D",
+     "text": "Mahlzeit im selben Kauf wie ein Bett ist Anspruch, solange das Bett gilt; erneute Meldung über dieselbe Artikelgleichheit erkannt.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/trade.js paidServices (+7/−1), src/v4/world.js claimOf (+6/−1).",
+   "files": [
+    "avereth-engine/src/v4/trade.js",
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-R-32053.json.gz",
+    "avereth-engine/tests/replay/mechnt_meal.test.js"
+   ],
+   "commit": "0d867543",
+   "candidate": "K11 0d867543",
+   "probes_free": "mechnt_meal.test.js (5, Kette #36→#38): Frühstück in PAID HERE, #37 kein neues Angebot, #38 Gold bleibt 86; Wächter „another breakfast“ wird angeboten, Mahlzeit ohne Bett unverändert, Anspruch endet nach dem Betttag. Basis 3 rot, Kandidat grün. npm 4507/4507, Batch 0, Modern 0 offen.",
+   "probes_paid": "M3-M-32059 #32 (K12): mit dem Bett bezahltes Frühstück nicht erneut berechnet; M3-W-32063 #34 (K15): bezahltes Frühstück ohne neue Berechnung serviert. Sonst nicht ausgeübt.",
+   "benefits": "keine Doppelzahlung vorausbezahlter Mahlzeiten",
+   "drawbacks": "sofort gegessene Mahlzeit steht bis zum Ende des Betttags als geschuldet in PAID HERE",
+   "regressions": "keine (Batch/Modern 0)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf; Kontextinhalt PAID HERE (Planer und Extraktor) nennt den Mahlzeitanspruch",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "geschützte Geldfolge; nutzt vorhandene Anspruchsregeln",
+   "residual_risk": "im Voraus bezahlte Mahlzeit ohne Bett nicht erfasst (kein natürlicher Fall); dieselbe Mahlzeit erneut nur mit „another/again“.",
+   "ref": "0d867543 (experiment/287-architecture-simplification), EXPERIMENTE.md X-31, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "PAIR-01",
+   "base_commit": "0d867543",
+   "origin": "natürlicher Fehler M4-A-31002 #13 (K8; double_booking_pair)",
+   "original_behaviour": "„I'll take the mutton stew … and a mug of the cider — that's five gold the pair“: der Plan kaufte den Cider sofort (1 Gold) und bestellte den Eintopf bis 5 Gold; Bess' Paarpreis wurde Zeile des Eintopfs, der Cider doppelt bezahlt.",
+   "cause": "Die Bestellung nach der Antwort bucht jede gemeldete Zeile innerhalb seiner Grenze; dass die Zeile eine in derselben Nachricht schon bezahlte Ware einschließt, prüfte niemand.",
+   "hypothesis": "Wird eine gemeldete Zeile mehrerer Dinge, die eine in derselben Nachricht beim selben Verkäufer gekaufte Ware einschließt, nicht angeboten, entfällt die Doppelberechnung; der Verkäufer nennt die Summe des Unbezahlten.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Vertragsregel für den Planer: nur live prüfbar, kein Budget für die Nachprüfung.",
+     "decision": "zurückgestellt"
+    },
+    {
+     "name": "B",
+     "text": "Summe um den Ciderpreis kürzen: Engine-Arithmetik statt Preis des Verkäufers.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Zeile, die eine soeben gekaufte Ware neben anderem nennt, wird nicht angeboten; Hinweis und Korrektur.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js boughtNow, takesIn, askedAnew und Prüfung vor dem Anlegen eines Angebots (+36).",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M4-A-31002.json.gz",
+    "avereth-engine/tests/replay/mechnt_pair.test.js"
+   ],
+   "commit": "6f94354d",
+   "candidate": "K12 6f94354d",
+   "probes_free": "mechnt_pair.test.js (3): #13 nur der Cider (20 → 19), kein Paarangebot, Hinweis „NOT OFFERED …“; Wächter #12 Preisliste ohne Kauf, b19-warrior #113/#114 Leistung an gekaufter Ware bleibt Angebot. Basis 1 rot, Kandidat 3/3. Korpus 33 Läufe: Regel greift nur bei #13. npm 4510/4510, test:tools 260/260, Batch 0, Modern 0 offen.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Läufe auf Kandidaten mit der Änderung (24): K12: M3-M-32059, M3-R-32061, M4-C-31005; K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "keine Doppelberechnung einer gekauften Ware",
+   "drawbacks": "eine Zusatzrunde, wenn „another …“ und Paar in einer Nachricht stehen",
+   "regressions": "Zwischenstand vor dem Commit: erster Entwurf brach drei Bett-Tests (.185 E-3, .186 P1) und drei weitere (.48 Live-Sequenz); behoben. Am Commit keine.",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "geschützte Geldfolge ohne Engine-Arithmetik",
+   "residual_risk": "„another mug of cider and the stew“ nach einem Cider würde nicht angeboten (Zusatzrunde); Aufteilung durch den Planer bleibt; natürlich nicht geprüft.",
+   "ref": "6f94354d (experiment/287-architecture-simplification), EXPERIMENTE.md X-32, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "PARTY-01",
+   "base_commit": "6f94354d",
+   "origin": "natürlicher Fehler M3-W-32057 #75–#82 (K9)",
+   "original_behaviour": "Einladung an einen Wolfswelpen: fünfmal „Select one identified companion or current offer.“ ohne Grund; der Erzähler erfand in #80 ein Gruppenangebot.",
+   "cause": "party_actions.js partyControl sucht nur anwesende Personen; eine anwesende Kreatur fiel in die allgemeine Antwort.",
+   "hypothesis": "Nennt die vorhandene Ablehnung den Grund, wenn die Anfrage eine anwesende Kreatur nennt, versteht der Spieler, warum nichts geschieht.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Tiere als Begleiter zulassen: neue Mechanik.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Planervertrag „nur Personen einladen“: nur live prüfbar, Grund bliebe unklar.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "Ablehnung nennt den Grund („… is a creature, not a person: only people join the party. Nothing changed.“); kein Zustandseffekt.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/party_actions.js (+9/−2).",
+   "files": [
+    "avereth-engine/src/v4/party_actions.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-W-32057.json.gz",
+    "avereth-engine/tests/replay/mechnt_party.test.js"
+   ],
+   "commit": "87fadd6f",
+   "candidate": "K13 9cd94075",
+   "probes_free": "mechnt_party.test.js (3): #75 Panel mit Grund, keine party.*-Ereignisse; Wächter unbekannter Name alte Antwort, Kreatur per Kennung und Bezeichnung, Person (#65) wie bisher. Basis 2 rot, Wächter grün. npm 4513/4513, test:tools 260/260, Batch 0, Modern 0 offen.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Keine gezielte Gegenprobe (Tiereinladung im Korpus nur M3-W-32057). Läufe auf Kandidaten mit der Änderung (21): K13: M3-M-32059-T1, M3-R-32061-T1; K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "verständliche Ablehnung",
+   "drawbacks": "keine",
+   "regressions": "keine",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; nur Ablehnungstext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "späte Blockade aus unklarer Rückmeldung; reine Rückmeldung ohne Zustandseffekt",
+   "residual_risk": "#65 „her“ als Gegenpartei und #32 Frist als Bedingung nicht geändert (Beobachtung).",
+   "ref": "87fadd6f (experiment/287-architecture-simplification), EXPERIMENTE.md X-33, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-11",
+   "base_commit": "87fadd6f",
+   "origin": "Laborbefund M3-R-32061 Zug 45 (K12)",
+   "original_behaviour": "Der Spieler drückte „Erneut übernehmen“ mit seinen Worten; der Runner sandte sofort, die Seite lief die Übernahme und behielt die Worte (richtig); sein nächster Blick fand die Seite noch laufend und der Runner beendete den Lauf als „ui“.",
+   "cause": "Der Runner wartete nach einem HUD-Schritt und vor einem Blick nicht auf einen Ablauf, den die Seite selbst führt (Weltabgleich/Speichern läuft).",
+   "hypothesis": "Wartet der Treiber auf einen laufenden Ablauf der Seite (höchstens 120 s), sendet er nicht hinein und liest danach den richtigen Stand.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Rücknahmeknopf im Produkt sperren: das Produkt verhält sich richtig.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Runner wartet auf den laufenden Ablauf, höchstens 120 s.",
+     "decision": "übernommen"
+    },
+    {
+     "name": "C",
+     "text": "jeden Block abwarten: „Remoteabschluss unbekannt“ und offene Speicherungen müssen den Lauf beenden.",
+     "decision": "verworfen"
+    }
+   ],
+   "change": "tools/st_live/live/driver.mjs settled() (settleMs 120 s), ready({requireReady}) danach; kein Produktcode.",
+   "files": [
+    "avereth-engine/tests/live_runner/hud11_settle.test.js",
+    "avereth-engine/tools/st_live/live/driver.mjs"
+   ],
+   "commit": "9cd94075",
+   "candidate": "K13 9cd94075",
+   "probes_free": "tests/live_runner/hud11_settle.test.js (3, Seite als Stellvertreter): #45 Worte nach Ende des Abgleichs gesendet, Blick wartet; Wächter: nicht endender Abgleich und „Remoteabschluss unbekannt“ beenden wie bisher. Basis 2 rot, Wächter grün.",
+   "probes_paid": "M4-G-31015-T1 #19 (K15): Runner wartete die Wiederholungen der Übernahme ab (richtig); M3-R-32061-T1 (K13): nicht geprüft (Wiederholung nie gedrückt); M3-M-32059-T1: nichts abzuwarten.",
+   "benefits": "kein Laufende beim Senden in einen laufenden Abgleich",
+   "drawbacks": "bis zu 120 s Wartezeit",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur Treiber des Runners",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "nur Runner",
+   "reason": "Runnerfehler; ein Spieler wartet",
+   "residual_risk": "Abläufe über 120 s beenden den Lauf weiter.",
+   "ref": "9cd94075 (experiment/287-architecture-simplification), EXPERIMENTE.md X-34, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "PRICE-01",
+   "base_commit": "9cd94075",
+   "origin": "natürlicher Fehler M3-M-32059 #26–#31 (K12); Korpus M3-R-32049-T1 #35, M1-A-31001 #10 (3 von 4 PRICE-STANDS-Fällen)",
+   "original_behaviour": "Tafel „ROOMS 4 GOLD“; der Wirt nannte „Twelve gold the lot … bed upstairs, stew and bread …, and breakfast“; die Engine meldete „PRICE STANDS … 4 gold“ und erzwang einen Nachlass 12 → 4; fünf Eingaben für ein Bett.",
+   "cause": "Der Wächter „kein höherer Preis in derselben Begegnung“ verglich über sameArticle (ein gemeinsames Schlüsselwort, hier „night“); ein Paket, das mehr nennt als die Einzelposition, galt als dieselbe, erhöhte Position.",
+   "hypothesis": "Hält der Wächter ein Paket mehrerer Dinge nicht beim Preis einer Einzelposition (listsMore), entfällt der erzwungene Nachlass; eine erhöhte Position bleibt gehalten.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "sameArticle allgemein schärfen: viele Nutzer, breite Wirkung.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Teile zählen: Dienstleistungen mit Kommas, Fährfahrt-Gegenfall.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "nur im Wächter: nennt die neue Zeile mehrere Dinge, von denen eines kein Wort mit der Ding-Position teilt, ist sie eine größere Position.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js listsMore und eine Bedingung im Wächter lower (+10/−1).",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-M-32059.json.gz",
+    "avereth-engine/tests/replay/mechnt_price.test.js"
+   ],
+   "commit": "37948372",
+   "candidate": "K14 c023680d",
+   "probes_free": "mechnt_price.test.js (3): #28 kein PRICE STANDS, Angebot 12 Gold fest; #29 Annahme bucht 12 Gold; Wächter Tafelposition bleibt 4 Gold, Paket von #26 bedingt. Basis 2 rot, Wächter grün; Preiswächtertests grün. Kostenlose Gegenproben: M3-R-32049-T1 #35 jetzt Angebot zu 2 Gold, M1-A-31001 #10 Los zu 22 Gold.",
+   "probes_paid": "M3-W-32063 #68 (K15): Paket 18 Gold auf zwei Zeilen gebucht (8 + 10), nicht als erhöhte Einzelposition (richtig). M2-F-31019 #16 (K17): Los neben einem geschlossenen Einzelangebot ohne Halt gebucht (möglicher Auslösepunkt, richtig). Fehlhalt mit anderer Ursache: M4-F-31013 #11 (K14): Paar beim Preis der Luchshaut (9 Gold) gehalten, #12–#14 in die Irre geführt → PRICE-02. (M3-R-32061-T1 #51 lag auf K13 ohne PRICE-01.)",
+   "benefits": "kein erzwungener Nachlass bei Paketpreisen",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (bestehende Wächtertests grün)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "3 von 4 PRICE-STANDS-Fällen im Korpus waren diese Fehlzuordnung",
+   "residual_risk": "„if you're staying“ bleibt Bedingung; „twelve the lot now“ ohne Münzwort bleibt unerfasst (N9 B); Fehlzuordnung zwischen verschiedenen Dingen siehe PRICE-02.",
+   "ref": "37948372 (experiment/287-architecture-simplification), EXPERIMENTE.md X-35, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "PARTY-02",
+   "base_commit": "37948372",
+   "origin": "natürlicher Fehler M3-R-32061 #32 (K12)",
+   "original_behaviour": "Eine namenlose Abenteurerin trat bei; das Party-Panel meldete „null joined the party.“.",
+   "cause": "party_actions.js setzte person.name in die Gruppenzeilen; eine Person ohne Namen hat null.",
+   "hypothesis": "Nennen die Gruppenzeilen eine namenlose Person bei ihrer Bezeichnung (anyLabel), erscheint kein „null“.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "der Person beim Beitritt einen Namen geben: erfindet Kanon.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Bezeichnung der Geschichte (anyLabel), groß am Satzanfang.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/party_actions.js called(s, content, id) für alle Gruppenzeilen (+12/−8).",
+   "files": [
+    "avereth-engine/src/v4/party_actions.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-R-32061.json.gz",
+    "avereth-engine/tests/replay/mechnt_party.test.js"
+   ],
+   "commit": "c023680d",
+   "candidate": "K14 c023680d",
+   "probes_free": "mechnt_party.test.js (+3): #32 „The adventurer joined the party.“; M3-W-32057 #65 „The broker … declined the invitation.“; Wächter Marga mit Namen. Basis 2 rot, Wächter grün. npm 4519/4519, test:tools 263/263, Batch 0, Modern 0 offen.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Läufe auf Kandidaten mit der Änderung (19): K14: M4-C-31006, M4-D-31007, M4-D-31009, M4-E-31008, M4-E-31011, M4-F-31010, M4-F-31013, M4-G-31012, M4-G-31015 (ohne Bewertung), M4-H-31014; K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "lesbare Gruppenzeilen",
+   "drawbacks": "keine",
+   "regressions": "keine",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext; Eingaben des Partneraufrufs unverändert",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "Anzeigefehler mit vorhandener Bezeichnungsfunktion behoben",
+   "residual_risk": "keines bekannt; natürlich nicht geprüft.",
+   "ref": "c023680d (experiment/287-architecture-simplification), EXPERIMENTE.md X-36, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "BOARD-01",
+   "base_commit": "c023680d",
+   "origin": "natürlicher Fehler M3-M-32059-T1 #81 (K13)",
+   "original_behaviour": "„Annehmen“ auf der Glimmerdeep-Karte plus Text wurde mit dem internen Text „Unbekannte Felder in der Auswahlbindung“ abgelehnt; erst #82 (nur HUD) nahm den Vertrag an.",
+   "cause": "Die Planreparatur behielt die Wurzelbindung hud_binding und wiederholte dieselbe Bindung im Questkommando; normalizeHudBinding nahm eine eingeschachtelte Bindung nur ohne Wurzelbindung auf.",
+   "hypothesis": "Fällt eine eingeschachtelte Kopie gleich der Wurzelbindung weg, wird der Zug nicht mehr abgelehnt; eine abweichende Bindung bleibt abgelehnt.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "im Reparaturauftrag die Lage der Bindung betonen: Vertrag nennt sie schon, kostet Eingabe.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "jede eingeschachtelte Bindung entfernen: abweichende Bindung ist konkurrierende Autorität.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "eingeschachtelte Kopie gleich der Wurzelbindung an einem gebundenen Kommando fällt weg.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/action_input.js normalizeHudBinding (+7, eine Bedingung).",
+   "files": [
+    "avereth-engine/src/action_input.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M3-M-32059-T1.json.gz",
+    "avereth-engine/tests/replay/mechnt_board.test.js"
+   ],
+   "commit": "e061ed2e",
+   "candidate": "K15 e061ed2e",
+   "probes_free": "mechnt_board.test.js (3): #81 nimmt den Vertrag an (listed → active), hud_normalized; Wächter abweichende id/decision/seqs bleiben unnormalisiert; #80 bleibt „the listing expired“. Basis 2 rot, Wächter grün; user05_qol 15/15. npm 4522/4522, test:tools 263/263, Batch 0, Modern 0 offen.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. M3-W-32063 (K15): hud_normalized in jedem gebundenen Zug false, BOARD-01 kam nicht zum Zug; M4-G-31015-T1 ohne Planreparatur, M4-H-31017 nur Text. Gleiche Meldung, andere Ursache: M3-W-32063 #17 (Auswahl „Ausweichen“, Worte Heavy Slash; B-09). K17 (M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029): keine Bindungsmeldung. Läufe auf Kandidaten mit der Änderung (9): K15: M3-W-32063, M4-H-31017, M4-G-31015-T1; K17: M2-F-31019, M2-F-31021, M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029; nach dem Registerende K18 (be606453, Runner; Produkt = K17): M4-E-31025-T1.",
+   "benefits": "keine Ablehnung durch eine doppelte, gleiche Bindung",
+   "drawbacks": "keine",
+   "regressions": "keine (Normalisierungswächter grün)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "0 USD (kostenlose Reproduktion an Originalpräfixen bzw. Fixtures)",
+   "decision": "übernommen",
+   "reason": "seltener, aber klarer Fehler mit enger Bedingung behoben",
+   "residual_risk": "Fall selten (einmal in allen Läufen); natürliche Gegenprüfung belegt nur den Endstand allgemein; Meldung bei Auswahl ≠ Worte bleibt intern (B-09).",
+   "ref": "e061ed2e (experiment/287-architecture-simplification), EXPERIMENTE.md X-37, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "PRICE-02",
+   "base_commit": "e061ed2e",
+   "origin": "natürlicher Fehler M4-F-31013 #11 (K14)",
+   "original_behaviour": "Stehendes Angebot Wyvernhaut 28, Luchshaut 9, Salbe 2 Gold; die Händlerin nannte „twenty-six gold for the wyvern-drake hide and the jar of salve both“; der Wächter hielt das Paar beim Preis der Luchshaut (9 Gold, gemeinsames Wort „hide“); #12 Annahme zu 9, der Erzähler erzählte einen nie gebuchten Kauf.",
+   "cause": "sameArticle ließ jede Haut als dieselbe Position gelten; der Wächter nahm die erste mit niedrigerem Stückpreis.",
+   "hypothesis": "Vergleicht der Wächter eine neue Zeile nur mit der nächsten stehenden Position (meiste gemeinsame Schlüsselwörter), wird kein anderes Ding beim Preis einer fremden Position gehalten.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "wantedLines (genau diese Ware): das Paar ist keine Einzelware genau.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "in listsMore Kommas nicht als Teile zählen: Kommas trennen auch echte Aufzählungen.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "C",
+     "text": "unter den stehenden Positionen mit gemeinsamen Wörtern zählt die nächste als bepreiste Position.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js closest(what, positions) im Wächter lower (+11/−1); closeLines unverändert.",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M4-F-31013.json.gz",
+    "avereth-engine/tests/replay/mechnt_price2.test.js"
+   ],
+   "commit": "32524850",
+   "candidate": "K16 32524850",
+   "probes_free": "mechnt_price2.test.js (3): #11 kein PRICE STANDS, Paar 26 Gold fest; #12 Annahme bucht 26; Wächter Stand vor #11 unverändert. Basis 2 rot, Wächter grün; verwandte Preis- und Handelstests 62/62. npm 4525/4525, test:tools 263/263, Batch 0, Modern 0 offen.",
+   "probes_paid": "Gezielte Läufe auf K17: M2-F-31021 #5 (Restrisiko): Fehlhalt wieder eingetreten: der erste Preis des Marschwurz-Tiegels (20 Gold) wurde beim Preis der einzigen stehenden Position gehalten (Schmerzsalbe 15 Gold, gemeinsame Wörter „jar“, „salve“); Spieler und Erzähler erhielten einen falschen Stehpreis, gebucht wurde nichts zu 15. #7: dieselbe Artikelgleichheit schloss das Salbenangebot als „repriced“ (folgenlos). M2-F-31019: Wächter nicht ausgeübt (kein PRICE STANDS, vereinbarte Preise wie vereinbart gebucht). M4-A-31029 (K17): Wächter nicht ausgeübt; M4-D-31023, M4-E-31025, M4-G-31027 (K17): kein Preishalt vermerkt.",
+   "benefits": "Paarpreis nicht mehr bei fremder Einzelposition gehalten, wenn mehrere Kandidaten stehen",
+   "drawbacks": "hilft nicht bei nur einer stehenden Position mit allgemeinen Wörtern",
+   "regressions": "keine in Tests und Replays",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "gezielte Läufe auf K17 (gemeinsam für PRICE-02 und BUY-01, Ledger): M2-F-31019 0,0283 USD (65 Aufrufe), M2-F-31021 0,0285 USD (64 Aufrufe), zusammen 0,0568 USD; Reproduktion 0 USD",
+   "decision": "übernommen",
+   "reason": "engere Zuordnung im Wächter ohne Änderung von sameArticle",
+   "residual_risk": "natürlich wieder eingetreten (M2-F-31021 #5, K17): mit nur einer stehenden Position, die allgemeine Wörter teilt, hilft closest() nicht; closeLines schließt weiter ähnliche Positionen („repriced“).",
+   "ref": "32524850 (experiment/287-architecture-simplification), EXPERIMENTE.md X-38, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "BUY-01",
+   "base_commit": "32524850",
+   "origin": "natürlicher Fehler M4-F-31010 #10 (K14)",
+   "original_behaviour": "„I put fourteen gold in the trader's palm and nod for him to wrap the lot.“: Planer las einen Verkauf, nichts bezahlt; der Bericht meldete den Kauf selbst als ungebucht, legte aber das Bündel in Jorens Hand an und verschob es zu Alaric; die Engine buchte die Verschiebung als Geschenk (Ware ohne Bezahlung).",
+   "cause": "objectMove prüfte eine Übergabe aus fremder Hand auf gebuchten Kauf, offene Ware und Empfangskarten; ein im selben Bericht neu angelegtes Ding ohne Angebot fiel auf den Geschenkweg.",
+   "hypothesis": "Sperrt die Engine die Übergabe, wenn der Bericht selbst den Kauf als ungebucht meldet und das Ding Wörter mit diesem Kauf teilt, entsteht keine Ware ohne Bezahlung; Beigaben bleiben.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "jede Übergabe aus Verkäuferhand in einem Zug mit abgelehntem Handelskommando sperren: auch echte Beigaben.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "Übergabe sperren, wenn der Bericht den Kauf als ungebucht meldet und das Ding Wörter damit teilt (eigene Overreach-Zeile, keine neue Wortliste).",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "src/v4/world.js objectMove: Ablehnung purchase_unbooked (+9).",
+   "files": [
+    "avereth-engine/src/v4/world.js",
+    "avereth-engine/tests/replay/fixtures/mechnt/M4-F-31010.json.gz",
+    "avereth-engine/tests/replay/mechnt_buy.test.js"
+   ],
+   "commit": "3eb7dc23",
+   "candidate": "K17 3eb7dc23",
+   "probes_free": "mechnt_buy.test.js (3): #10 Bündel bleibt bei Joren, purchase_unbooked, Gold 50; Wächter M3-W-32057 #34 und #28 gehen weiter an ihn. Basis 1 rot, Wächter grün. npm 4528/4528, test:tools 263/263, Batch 0, Modern 0 offen. Endabnahme wt-k17: test:release 4536/4536 (Batch 2235/231/0, Modern 298/0), test:tools 263/263, test:ui 287/287.",
+   "probes_paid": "Lage natürlich nicht wieder eingetreten. Gezielte Läufe M2-F-31019 und M2-F-31021 (K17): jede übergebene Ware war bezahlt, keine Ablehnung purchase_unbooked nötig, kein Geschenk abzulehnen. M4-A-31029 (K17): keine Ware ohne Bezahlung oder außerhalb eines erzählten Geschenks; M4-D-31023, M4-E-31025, M4-G-31027 (K17): Geld exakt, keine solche Übergabe vermerkt.",
+   "benefits": "keine Ware ohne Bezahlung aus einem ungebuchten Kauf",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine (Endabnahme grün)",
+   "complexity_context_calls": "kein zusätzlicher Modellaufruf, kein geänderter Kontext- oder Prompttext",
+   "cost": "gezielte Läufe auf K17 (gemeinsam für PRICE-02 und BUY-01, Ledger): M2-F-31019 0,0283 USD (65 Aufrufe), M2-F-31021 0,0285 USD (64 Aufrufe), zusammen 0,0568 USD; Reproduktion 0 USD",
+   "decision": "übernommen",
+   "reason": "geschützte Geldfolge; nutzt die eigene Overreach-Zeile des Berichts",
+   "residual_risk": "natürlich nicht geprüft; Übergaben ohne Wortbezug zum ungebuchten Kauf bleiben Geschenke.",
+   "ref": "3eb7dc23 (experiment/287-architecture-simplification), EXPERIMENTE.md X-39, AENDERUNGSINDEX_draft.md"
+  },
+  {
+   "id": "HUD-12",
+   "base_commit": "3eb7dc23",
+   "origin": "Laborbefund M4-E-31025 Zug 10 (K17)",
+   "original_behaviour": "Jede der vier Entscheidungen des Testspielers begann mit „open:combat-start“. Der Runner klickte den Kopf des offenen Kampfpanels und faltete es zu; der nächste Schritt (action:skill:warrior.basic_attack, action:move:closer) war „no control on the screen“. Die Blicke wechselten offen/zu bis zur Blickgrenze (Runnerende ui). Derselbe Klick kostete vorher 29 Blicke in 12 Läufen, zum ersten Mal ein Laufende.",
+   "cause": "Der HUD-Leser nennt einen Abschnittskopf in beiden Zuständen „open:<Name>“ (mit dem Hinweis „using it folds it“); der Testspieler las „öffnen“, der Treiber klickte jeden Abschnittskopf.",
+   "hypothesis": "Klickt „open:“ auf einem schon offenen Abschnitt nichts, wie ein Spieler es täte, bleibt das Panel offen und die Aktion wird ausgeführt.",
+   "variants": [
+    {
+     "name": "A",
+     "text": "Schlüssel je Zustand umbenennen (open:/fold:): ändert die Schlüssel aller bisherigen Läufe und Tests.",
+     "decision": "verworfen"
+    },
+    {
+     "name": "B",
+     "text": "„open:“ auf einem offenen Abschnitt klickt nichts (Notiz „already open: not clicked“); ein geschlossener öffnet sich weiter per echtem Klick.",
+     "decision": "übernommen"
+    }
+   ],
+   "change": "tools/st_live/live/hud.mjs markHud meldet bei einem Abschnittskopf open; driver.mjs act() überspringt open: auf einem offenen Abschnitt (+5/−1); kein Produktcode.",
+   "files": [
+    "avereth-engine/tools/st_live/live/hud.mjs",
+    "avereth-engine/tools/st_live/live/driver.mjs",
+    "avereth-engine/tests/live_runner/hud12_fold.test.js"
+   ],
+   "commit": "be606453",
+   "candidate": "K18 be606453 (Produkt = K17 3eb7dc23)",
+   "probes_free": "tests/live_runner/hud12_fold.test.js (2, Chromium): #10 open:combat-start auf dem offenen Panel klickt nichts, Basic Attack und Näher gehen werden ausgeführt; Wächter: ein geschlossener Abschnitt öffnet sich per Klick, sein Steuerelement ist danach erreichbar. Basis 1 rot, Wächter grün; Runnertests 11/11, test:tools 265/265, test:ui 287/287.",
+   "probes_paid": "M4-E-31025-T1 (K18, 15 Züge): Lage nicht wieder aufgetreten (0 Schritte „already open“). Auf K17 trat sie in M4-A-31029 #13 noch einmal auf (alter Runner klickte, nichts verloren).",
+   "benefits": "kein Laufende und keine Zusatzblicke durch ein zugeklapptes Panel",
+   "drawbacks": "keine bekannten",
+   "regressions": "keine bekannten",
+   "complexity_context_calls": "kein Produktpfad; nur HUD-Leser und Treiber des Runners",
+   "cost": "0 USD (kostenlos; die technische Wiederholung M4-E-31025-T1 lief im Anteil der Gruppe p4)",
+   "decision": "nur Runner",
+   "reason": "Runnerfehler; ein Spieler klickt einen offenen Abschnitt nicht zu",
+   "residual_risk": "natürlich nicht bestätigt; ein Spieler, der wirklich zuklappen will, braucht einen anderen Schlüssel (nie beobachtet).",
+   "ref": "be606453 (experiment/287-architecture-simplification), EXPERIMENTE.md X-40, AENDERUNGSINDEX_draft.md"
+  }
+ ],
+ "deferred": [
+  {
+   "finding": "Gebührenzusage mit Münzübergabe im nächsten Satz bleibt offen (B-05, HAN-03); der Erzähler erzählt die Registrierung als vollzogen.",
+   "cases": "M1-A-31001 #8, M3-R-32049-T1 #4 (Folgekette bis #20, nicht kanonischer Kauf #11); laut Bewertungen ähnlich M4-D-31007 #4 und M4-E-31011 #4 (K14, je in der nächsten Eingabe behoben), M4-G-31027 #6 (K17), M4-E-31025-T1 #5 (K18, Produkt = K17, vier Zusatzeingaben)",
+   "why_not_now": "die Lesart liegt im eingefrorenen Finanzleser (N9 B)",
+   "proposal": "N9 B lockern für „Betrag im einen Satz, Übergabe im nächsten“ bei einer offenen Gebühr, oder eine sichtbare Gebührenkarte „Bezahlen“ für die offene Registrierung"
+  },
+  {
+   "finding": "Umbenanntes Registrierungsangebot („entry in the master roll“) an der Gildenpreis-Wache vorbei",
+   "cases": "M3-R-32049-T1 #11 (50 Gold)",
+   "why_not_now": "Erkennung wäre eine Wortliste (kein vorsorglicher Ausbau)",
+   "proposal": "mit B-05 zusammen entscheiden: Registrierung nur über die kanonische Gebühr"
+  },
+  {
+   "finding": "Gegenstand eines Vertrags knapp außerhalb seines Suchgebiets erzählt: ein Doppel entsteht, die Abgabe scheitert",
+   "cases": "M1-G-31012 #10, M3-M-32045 #30/#37",
+   "why_not_now": "verlangt eine Regel zum Suchgebiet (neue Ortsnähe) oder einen Bindungsweg für erzählte Funde; beides Geografie, kein vorsorglicher Ausbau",
+   "proposal": "Suchgebiet umfasst Orte, die vom Suchgebiet aus betreten werden; oder die Abgabe-Ablehnung nennt den Grund; die Questmeldung „erledigt“ ohne Bindung zurückweisen"
+  },
+  {
+   "finding": "Bündelpreis („stew and bread and the room … the whole of it“, 2 Gold) als verbotene Erhöhung der Zimmerzeile (1 Gold) gewertet",
+   "cases": "M3-R-32049-T1 #35",
+   "why_not_now": "kein Gold bewegt, zugunsten des Spielers; die Bündelregel (OR282-C01) gilt nur für eine Bestellung mit Preisgrenze. Hinweis: die kostenlose Gegenprobe zu PRICE-01 (X-35) bietet M3-R-32049-T1 #35 am Kandidaten zu 2 Gold an; die Indextabelle führt den Punkt noch als offen",
+   "proposal": "Bündel ohne Bestellung als eigene Position führen (oder als durch PRICE-01 erledigt prüfen und streichen)"
+  },
+  {
+   "finding": "Angebotszeile wegen eines Tippfehlers im Preiszitat verworfen („as we sayd“), „said“ stand wörtlich da",
+   "cases": "M3-W-32041-T1 #45 (Folge: fünf Eingaben bis zur Zahlung)",
+   "why_not_now": "ein einziger Fall; wäre ein neuer Reparaturpfad (§8)",
+   "proposal": "Preiszitat aus „said“ lesen, wenn das Preiszitat fehlt"
+  },
+  {
+   "finding": "Range Band aus erzählter Entfernung trotz BAND-01",
+   "cases": "nach BAND-01 (K4) vier Fälle auf K4–K6: M3-W-32041-T1 #58, M3-W-32047-T1 #17, M3-R-32053 #23/#63; ab K8 keiner",
+   "why_not_now": "BAND-01 ist eine Vertragsänderung; eine Engine-Sperre bräuchte Bewegungswörter",
+   "proposal": "Bandänderungen außerhalb eines Kampfes nur mit erzählter Bewegung im Zitat"
+  },
+  {
+   "finding": "Party-Panel und Ziel-Suchfeld ohne Schlüssel",
+   "cases": "im Korpus nie versucht",
+   "why_not_now": "kein vorsorglicher Ausbau (HUD-07 Variante C zurückgestellt)",
+   "proposal": "IDs nach der Konvention von HUD-07"
+  },
+  {
+   "finding": "Zeitbuchung: Nachtwache als Warten mit Obergrenze 120 Minuten, Rast an einer Furt gegen die erzählte Strecke",
+   "cases": "M3-R-32043 #56, #71",
+   "why_not_now": "Zeit ist keine geschützte Folge; Reisezeiten 15/60 sind gesetzt",
+   "proposal": "Wache bis zum Morgen als Rast buchen"
+  },
+  {
+   "finding": "Preiswächter hält eine neue Ware am Preis einer stehenden mit gemeinsamen Gattungswörtern (PRICE-03, X-41): Marschwurz-Salbe 20 Gold als „the offer stands“ bei 15 Gold der Schmerzsalbe („jar“, „salve“); dieselbe Zuordnung schloss in Zug 7 das Salbenangebot als „repriced“.",
+   "cases": "M2-F-31021 #5 (K17; kein Gold bewegt, beide Gläser in #8 richtig zu 25 Gold)",
+   "why_not_now": "kein Budget für eine natürliche Prüfung; eine weitere Heuristik am Preiswächter könnte eine verbotene Erhöhung mit beschreibender Zusatzangabe („pain salve for wounds“) durchlassen; keine geschützte Folge falsch gebucht",
+   "proposal": "PRICE-01/02/03 als eine Regel „dieselbe Ware“ entscheiden: verschieden, wenn beide Seiten ein eigenes Schlüsselwort tragen"
+  }
+ ],
+ "observations": [
+  {
+   "id": "B-03",
+   "finding": "andere Münzwörter in der Erzählung (other_currency): „Three silver a telling“, „six shillings“, „a copper a night“; Phase 1: 9 Züge in 4 Läufen; alle Buchungen in Gold",
+   "why_no_change": "keine belegte Folge für Buchung oder Spielfluss; die Regel steht schon in jedem Erzählerzug; Einzelwährung Gold bleibt gewahrt; eine schärfere Promptregel wäre vorsorglich"
+  },
+  {
+   "id": "B-04",
+   "finding": "Münzen als Inventargegenstand (M3-W-32041 #19, K1)",
+   "why_no_change": "durch GELD-01 bereits behoben; natürlicher Gegenfall als Test 7ead7dc0"
+  },
+  {
+   "id": "B-05",
+   "finding": "Gebührenzusage „Twenty gold works.“ mit Münzübergabe im nächsten Satz bleibt offen; der Erzähler erzählt die Registrierung als vollzogen; Folgekette mit einem nicht kanonischen Kauf (M3-R-32049-T1 #4, #11)",
+   "why_no_change": "die Lesart liegt im eingefrorenen Finanzleser (N9 B), derselbe Typ wie HAN-03; eine Erkennung umbenannter Registrierungsangebote wäre eine Wortliste (deferred)"
+  },
+  {
+   "id": "B-06",
+   "finding": "Karte eines Gildenbretts vom Vortag bleibt im Verlauf anklickbar; das HUD lehnt sie vor dem Senden mit „the listing expired“ ab, der Text geht allein (M3-M-32059-T1 #80; ähnlich M3-W-32063 #80, K15; veraltetes „Annehmen“ auf schon angenommenen Karten in M4-D-31023, M4-E-31025, M4-G-31027, K17)",
+   "why_no_change": "richtige Ablehnung mit Grund; die Bewertung zählte sie als falsch; ein Ausblenden alter Karten wäre eine HUD-Änderung ohne Fehlbuchung"
+  },
+  {
+   "id": "B-07",
+   "finding": "LOC-01 hält ihn an der Straße, wenn die Erzählung ihn nach einer Bestellung an der Tür ohne eigenen Schritt ins Gasthaus führt; Bett und Mahlzeit richtig gebucht, Statuszeile und Erzählung weichen bis zur Abreise ab (M4-C-31005 #12, K12)",
+   "why_no_change": "Regel von LOC-01 (kein Ortswechsel ohne seinen Schritt), Overreach gemeldet; keine geschützte Folge betroffen; ein Eintritt mit dem Kauf eines Bettes wäre eine neue Ortsregel"
+  },
+  {
+   "id": "B-08",
+   "finding": "Lohn als Verkaufsangebot gelesen: Bradford hält „One gold“ für die Arbeit hin, der Extraktor meldet ein Angebot Bradfords (Richtung verkehrt), beide Zeilen verworfen, „PRICE OPEN … ask for the total price“; „I take the gold“ bucht nichts, die Erzählung steckt die Münze ein (M4-H-31017 #14/#15, K15; Gold 50 statt 51)",
+   "why_no_change": "ein Fall; Modellfehler des Extraktors; eine Erkennung der Richtung bräuchte Wortheuristik; Geldempfang über die Quittungskarte (MECH-05) funktioniert, wenn die Übergabe gemeldet ist (M3-R-32061-T1 #68); keine Fehlbuchung, eine fehlende Gutschrift von 1 Gold"
+  },
+  {
+   "id": "B-09",
+   "finding": "HUD-Auswahl und Worte passen nicht zusammen, der Spieler sieht nur die interne Zeile: „Ausweichen“ gewählt, Heavy Slash getippt („Unbekannte Felder in der Auswahlbindung“, M3-W-32063 #17, K15; „Die ausgewählte Aktion … bleibt im Gesamtplan nicht erhalten“, M4-E-31008 #17); HUD-Kapitulation ohne Ziel, der Planer trägt den einzigen Verhandlungspartner oder eine Bedingung ein („Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“, M4-G-31015-T1 #15/#16)",
+   "why_no_change": "die Ablehnung ist nach der Bindungsregel richtig, gebucht wird nichts; es gibt den Ausweg „Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen“; eine verständliche Meldung änderte Texte, die mehrere Tests prüfen, und hätte keine natürliche Prüfung mehr bekommen (im Index als HUD-12 zur Nutzerentscheidung geführt)"
+  },
+  {
+   "id": "B-10",
+   "finding": "Antwort auf ein Kapitulationsangebot nicht übernehmbar: der Erzähler lässt Tam Beutel, Ring und 30 Gold nehmen; „Identify the addressed speaker and their exact decision.“, Weltübernahme unvollständig, „Erneut übernehmen“ scheitert zweimal; im Zustand bleibt alles beim Spieler, der Kampf läuft weiter (M4-G-31015-T1 #17–#20, K15)",
+   "why_no_change": "nichts falsch gebucht; der Erzähler widersprach dem Zustand schon ab #12; Ursache im Zusammenspiel Erzähler/Extraktor bei der Kapitulation, ein Fall"
+  },
+  {
+   "id": "B-11",
+   "finding": "Arbeitsanweisungen des Erzählermodells in der sichtbaren Antwort („Craft the response …“, „stop at the open decision …“, „wait — coin didn't change hands … Fix.“ mit der Antwort ein zweites Mal): 3 von 1291 Erzählerantworten (M3-R-32053 t60, K6; M4-G-31027 t12/t14, K17); keine Buchungsfolge",
+   "why_no_change": "modellseitig und selten; ein Filter wäre ein neuer Validator am Erzählerausgang (§8: keine unnötigen Validatoren) und hätte keine natürliche Prüfung mehr bekommen"
+  }
+ ],
+ "lab_events": [
+  {
+   "at": "2026-12-10T14:19:26Z",
+   "what": "Phase 0: Budgetwächter und Transportwarteschlange gestartet, Preflight über Warteschlange und Wächter."
+  },
+  {
+   "at": "2026-12-10T14:23:36Z..14:27:49Z",
+   "what": "Technische Abbrüche M1-H-31014, M1-D-31009, M1-C-31005, M1-H-31017 (Wafer-429 bzw. Preflight-Timeout, je 0 USD) → Wiederholungen -T1; Parallelität auf 2, dann 1 gesenkt."
+  },
+  {
+   "at": "2026-12-10T14:35:12Z",
+   "what": "Transportwarteschlange überarbeitet (Zeitfenster unter den Timeouts der Aufrufer); neue Warteschlange für alle folgenden Läufe."
+  },
+  {
+   "at": "2026-12-10T14:52:44Z",
+   "what": "M1-D-31007-T1 angehängt (429-Abbruch nach 4 Zügen); maxruns 1 → 2."
+  },
+  {
+   "at": "2026-12-10T15:01:22Z",
+   "what": "M1-D-31009-T1 technischer Abbruch in Zug 3 (17 Ablehnungen vor der Generierung) → -T2; Produktfenster der Warteschlange 270 s."
+  },
+  {
+   "at": "2026-12-10T15:15:22Z",
+   "what": "M1-F-31010 Harness-Abbruch in Zug 1 (erfundene HUD-Taste „key=base_class=Rogue“) → -T1."
+  },
+  {
+   "at": "2026-12-10T15:20:08Z",
+   "what": "M1-G-31015 endete in Zug 16 am abgelehnten HUD-Senden (Anlass HUD-01)."
+  },
+  {
+   "at": "2026-12-10T15:21:38Z",
+   "what": "M1-E-31008 endete in Zug 11, derselbe HUD-Befund."
+  },
+  {
+   "at": "2026-12-10T15:35:28Z",
+   "what": "M1-F-31013 Harness-Abbruch in Zug 1 („key=Mage“) → -T1 (Anlass HUD-02)."
+  },
+  {
+   "at": "2026-12-10T15:44:04Z",
+   "what": "429-Phase der Warteschlange: maxruns 2 → 1."
+  },
+  {
+   "at": "2026-12-10T15:46:31Z",
+   "what": "Phase 3 vorbereitet: K1 = 38e63059 (Plan p3-plan.txt)."
+  },
+  {
+   "at": "2026-12-10T15:48:00Z",
+   "what": "M1-E-31011 Harness-Abbruch in Zug 11 (erfundene Taste nach select-target/select-skill)."
+  },
+  {
+   "at": "2026-12-10T16:05:17Z",
+   "what": "K1 vor dem Start von Phase 3 auf b2336ed7 verschoben (HAN-01/02, MECH-03, HUD-03); npm 4438/4438."
+  },
+  {
+   "at": "2026-12-10T16:16:54Z",
+   "what": "M3-W-32041 läuft auf K1 (Autostart vor B-01); übrige Phase-3-Läufe auf K2."
+  },
+  {
+   "at": "2026-12-10T16:30:28Z",
+   "what": "K2 = 60f0ae7c (B-01 + GELD-01) vor dem ersten K2-Lauf; maxruns 1 → 2."
+  },
+  {
+   "at": "2026-12-10T16:34:07Z",
+   "what": "M3-W-32041 endete rc=1 nach 42 Zügen (invalid_json ×3) → Runnerfix HUD-04 5bbdab5e, K2-Runner = 5bbdab5e; Wiederholung M3-W-32041-T1."
+  },
+  {
+   "at": "2026-12-10T16:42:27Z",
+   "what": "B-02 46966799 = K3 für die danach startenden Phase-3-Läufe; M3-R-32043 und M3-M-32045 bleiben auf K2."
+  },
+  {
+   "at": "2026-12-10T16:53:25Z",
+   "what": "EXT-01 0003d476 (nicht in K3)."
+  },
+  {
+   "at": "2026-12-10T17:05:37Z",
+   "what": "HUD-05 38f885dc."
+  },
+  {
+   "at": "2026-12-10T17:06:38Z..17:17:17Z",
+   "what": "Technische Vorprobe TV-BAND01 (Gruppe x): 18 Aufrufe, 0,0093 USD; Basis LONG 4/6, Kandidat 0/6, Schutzfall 3/3 LONG auf beiden."
+  },
+  {
+   "at": "2026-12-10T17:19:10Z",
+   "what": "BAND-01 49b8a38f und GELD-01-Gegenfalltest 7ead7dc0."
+  },
+  {
+   "at": "2026-12-10T17:23:45Z",
+   "what": "K4 = 407ccc8c (K3 + EXT-01, HAN-04, HUD-05, BAND-01, EXT-02); K3-Warteschlange vor M3-M-32051/M3-W-32041-T1 gestoppt."
+  },
+  {
+   "at": "2026-12-10T17:26Z",
+   "what": "Container-Neustart: M3-W-32047 und M3-R-32049 (K3) bei Zug 35 bzw. 34 technisch abgebrochen → -T1 auf K4."
+  },
+  {
+   "at": "2026-12-10T17:35Z",
+   "what": "maxruns 3 → 2 (seit dem Neustart 41 % 429 vor der Generierung)."
+  },
+  {
+   "at": "2026-12-10T17:50Z",
+   "what": "K4-Warteschlange vor M3-W-32047-T1 gestoppt (K5 in Arbeit)."
+  },
+  {
+   "at": "2026-12-10T18:04Z",
+   "what": "K5 = 3974dbcf (K4 + EXT-03, HUD-06, HUD-07); npm 4480/4480."
+  },
+  {
+   "at": "2026-12-10T18:09Z",
+   "what": "K5-Warteschlange nach dem Start von M3-W-32047-T1 gestoppt: Runnerfehler HUD-08 (M3-W-32041-T1 Zug 62)."
+  },
+  {
+   "at": "2026-12-10T18:19Z",
+   "what": "K6 = b2b3acb7 (Produkt = K5; Runner HUD-08, HUD-09); test:tools 259/259."
+  },
+  {
+   "at": "2026-12-10T18:33Z",
+   "what": "M3-W-32047-T1 (K5) endete in Zug 35 (HTTP 502 des Anbieters); maxruns 2 → 1."
+  },
+  {
+   "at": "2026-12-10T18:34Z",
+   "what": "K7 = bb07cb34 (QAB-01); M3-R-32053 auf K6 gestartet."
+  },
+  {
+   "at": "2026-12-10T18:47:33Z",
+   "what": "K8 = 62cbe0f2 (EXT-04); M3-W-32055 und 14 M4-Läufe auf K8 eingeplant."
+  },
+  {
+   "at": "2026-12-10T19:13:46Z",
+   "what": "K8-p4 nach M4-A-31001/M4-A-31002 gestoppt; die übrigen zwölf M4 auf K9."
+  },
+  {
+   "at": "2026-12-10T19:18:32Z",
+   "what": "K9 = 0c0dc4ad (GELD-02, HAN-05, HUD-10); M3-W-32057 auf K9."
+  },
+  {
+   "at": "2026-12-10T19:31:48Z",
+   "what": "K10 = d9ac3408 (LOC-01)."
+  },
+  {
+   "at": "2026-12-10T19:43:41Z",
+   "what": "K10-Warteschlange vor dem ersten Lauf gestoppt (GELD-03 in Abnahme)."
+  },
+  {
+   "at": "2026-12-10T19:59:45Z",
+   "what": "K12 = 6f94354d (K10 + GELD-03 0d867543 = K11 + PAIR-01); maxruns 1 → 2; Budget p3 1,7 → 1,9."
+  },
+  {
+   "at": "2026-12-10T20:15:58Z",
+   "what": "M3-M-32059 Harness-Ende nach 42 Zügen (keine Endantwort) → -T1."
+  },
+  {
+   "at": "2026-12-10T20:18:16Z",
+   "what": "Wartende Lanes gestoppt (PARTY-01 in Abnahme)."
+  },
+  {
+   "at": "2026-12-10T20:21:44Z",
+   "what": "M3-R-32061 (K12) vom Runner in Zug 45 beendet (Senden in laufenden Weltabgleich) → HUD-11."
+  },
+  {
+   "at": "2026-12-10T20:24:36Z",
+   "what": "K13 = 9cd94075 (PARTY-01, Runner HUD-11)."
+  },
+  {
+   "at": "2026-12-10T20:36:16Z",
+   "what": "p4-Lane gestoppt (PRICE-01 in Abnahme)."
+  },
+  {
+   "at": "2026-12-10T20:43:29Z",
+   "what": "K14 = c023680d (PRICE-01, PARTY-02); elf M4-Läufe auf K14."
+  },
+  {
+   "at": "2026-12-10T21:00:52Z",
+   "what": "M3-M-32059-T1 (K13) fertig (82 Züge); M3-R-32061-T1 Budgetende nach 80 Zügen."
+  },
+  {
+   "at": "2026-12-10T21:06:32Z",
+   "what": "M4-D-31007 (K14) vorzeitig „done“; M4-D-31009 Budgetende nach 17 Zügen."
+  },
+  {
+   "at": "2026-12-10T21:18:04Z",
+   "what": "p4 vor M4-H-31017 gestoppt (BOARD-01 in Abnahme); M4-G-31015 endete in Zug 1 an der Blickgrenze (erfundene Tasten) → -T1."
+  },
+  {
+   "at": "2026-12-10T21:20:46Z",
+   "what": "K15 = e061ed2e (BOARD-01); npm 4522/4522."
+  },
+  {
+   "at": "2026-12-10T21:34:07Z",
+   "what": "M4-H-31017 und M4-G-31015-T1 (K15) beendet; M3-W-32063 (K15) läuft."
+  },
+  {
+   "at": "2026-12-10T21:46:48Z",
+   "what": "M3-W-32063 (K15) fertig (82 Züge, 80 Eingaben); Ausgaben 2,676 USD."
+  },
+  {
+   "at": "2026-12-10T21:50:19Z",
+   "what": "K16 = 32524850 (PRICE-02), K17 = 3eb7dc23 (BUY-01); npm 4525/4525 bzw. 4528/4528; M2-F-31019 und M2-F-31021 auf K17 gestartet."
+  },
+  {
+   "at": "2026-12-10T21:58:48Z",
+   "what": "M2-F-31019/31021 (K17) fertig (je 17 Züge); Ausgaben 2,733 USD. Endabnahme wt-k17: test:release 4536/4536 (Batch 2235/231/0, Modern 298/0), test:tools 263/263, test:ui 287/287. M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029 auf K17 gestartet."
+  },
+  {
+   "at": "2026-12-10T22:07:34Z",
+   "what": "Nach dem Registerende: M4-D-31023 und M4-G-31027 (K17) Budgetende; M4-E-31025 (K17) endete in Zug 10 an der Blickgrenze („open:combat-start“ klappte das offene Kampfpanel zu); Runnerfix „HUD-12“ be606453 (K18 = K17 + Runner, Produkt gleich); M3-W-32063 bewertet (66/77, 8 falsche Ablehnungen, 2 Fehlbuchungen ohne Gold); M4-E-31025-T1 auf K18 gestartet."
+  },
+  {
+   "at": "2026-12-10T22:07:49Z",
+   "what": "Ledger: Summe 2,832 USD über alle Läufe, Vorproben und Preflight."
+  },
+  {
+   "at": "2026-12-10T22:10Z",
+   "what": "Bewertungen M2-F-31019 und M2-F-31021 (K17) abgelegt."
+  },
+  {
+   "at": "2026-12-10T22:15Z..22:16Z",
+   "what": "Nach dem Registerende: ST-Smoke auf wt-k18 (be606453) OK, Revisionsprobe auf wt-k18 gestartet."
+  },
+  {
+   "at": "2026-12-10T22:20:50Z..22:23:40Z",
+   "what": "Bewertungen M4-D-31023, M4-E-31025, M4-G-31027, M4-A-31029 (K17) und M4-E-31025-T1 (K18, Produkt = K17) abgelegt."
+  },
+  {
+   "at": "2026-12-10T22:21Z",
+   "what": "Nach dem Registerende: Revisionsprobe K18 be606453 (--played-engines): 56 Läufe, 2940/2940 bestanden, 0 Fehler, 93 nicht messbar; keine Drift gespielt→Endstand; eval/METRIKEN.json neu."
+  }
+ ]
+}

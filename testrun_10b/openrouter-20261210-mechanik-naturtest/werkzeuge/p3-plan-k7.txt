@@ -1,0 +1,3 @@
+# Mechanik-Naturtest Phase 3 on candidate K7 (bb07cb34 = K6 + QAB-01: a contract is given up only in words that give it up or name it).
+# Replaces p3b-plan-k6.txt (stopped before it started a run). Second Warrior long run; why: see p3b-plan-k6.txt.
+nt_p2_warrior_hud 32055 Alderwatch M3-W-32055 0.21

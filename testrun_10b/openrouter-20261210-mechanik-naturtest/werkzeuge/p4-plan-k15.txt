@@ -1,0 +1,3 @@
+# group p4 part of p34-plan-k15.txt (see there)
+nt_h_encounter_hud 31017 Glassmere M4-H-31017 0.06
+nt_g_object_hud 31015 Ashbridge M4-G-31015-T1 0.06

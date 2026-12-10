@@ -1,0 +1,7 @@
+# Mechanik-Naturtest Phase 3 on candidate K6 (product code = K5 3974dbcf; runner HUD-08: words alone as a player sends them).
+# M3-R-32053 is a new natural Rogue long run (new seed, no repeat): the Rogue has one finished long campaign (M3-R-32043, K2);
+# M3-R-32049 ended at the container restart (turn 34) and M3-R-32049-T1 (K4) at turn 39 on the rest pane's keyless controls
+# (HUD-07). Its first natural evidence for HUD-06, HUD-07 and HUD-08. It replaces the last line of p3-plan-k5.txt (the K5
+# queue was stopped after M3-W-32047-T1 had started).
+# guide seed city id share
+nt_p2_rogue_hud 32053 Glassmere M3-R-32053 0.21

@@ -1,0 +1,5 @@
+# Mechanik-Naturtest Phase 3 on the final candidate K12 (K10 d9ac3408 + GELD-03 0d867543 + PAIR-01): the Mage HUD long run
+# planned for K10 (never started there) and one more Rogue HUD long run, so that the final state has natural long-run
+# evidence for Mage and Rogue (Warrior: M3-W-32057 on K9). New seeds, never a repeat of an unfavourable result.
+nt_p2_mage_hud 32059 Glassmere M3-M-32059 0.21
+nt_p2_rogue_hud 32061 Alderwatch M3-R-32061 0.21

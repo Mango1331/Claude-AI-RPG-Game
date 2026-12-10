@@ -1,0 +1,456 @@
+{
+ "run": {
+  "id": "M4-F-31013",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-F-31013; rated original M1-F-31013-T1, 0 rated inputs)",
+  "guide": "nt_f_trade_hud",
+  "class": "Mage",
+  "seed": 31013,
+  "city": "Ashbridge",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-F-31013/20261210-210946Z-nt_f_trade_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "the test player reported 'done' after 17 inputs (guide limit), milestones 2/2; final integrity OK. Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M4-F-31013/20261210-210946Z-nt_f_trade_hud/ (run.json turns[].via, digest.md/json, chat.jsonl panels/plans/corrections/extraction/events, avereth-events.json, player.jsonl screens, evaluation.json), logs/M4-F-31013.log; mechanism of t9/t11 checked read-only in c023680d (finance_evidence.js findQuote, world.js listsMore)"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge and look for the market street with merchants' stalls",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; cosmetic: the next correction called action 1 'not done' although the move was booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Ashbridge\" / \"MOVES — to the market street with merchants' stalls, within Ashbridge\" → \"moved → loc.ashbridge · time +15 (travel) · place+ loc.ashbridge.ashbridge_market_street (district, parent loc.ashbridge) · moved → loc.ashbridge.ashbridge_market_street · time +15 (travel)\", d0 09:00 → 09:30; prose \"Past the bridge the streets opened into the market quarter\"; correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" The next input acts at a stall (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Approach the hide stall, greet the seller and ask what she has and at what prices",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"**Wyvern-drake hide, cured** — 28 gold the skin\" ... \"a jar of fat salve for working stiff leather at 2 gold\" → offer.created offer.t8.1 (seller npc.hidewoman1, six firm lines: wyvern-drake hide 28, Boarmoor tusk-boar hide 14, dappled moor-lynx hide, dressed thin 9, offcut bundle 5, chew-strips 1, jar of fat salve 2); chips \"SHOP — merchant: wyvern-drake hide, cured · 1 for 28 gold · ordinary item; no combat stats\" (one per line); entity+ npc.hidewoman1. HUD look tab-present sent together with the words.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Haggle: offer 24 gold for the wyvern skin if he also buys the salve and a bundle of strips",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected (price_coin_word, frozen finance reader N9 B): his proposal was rightly not booked, but the seller's counter-offers 'Twenty-six the skin, salve thrown in' and 'twenty-four for the boar-hide jerkin piece' have no coin word in their sentences, so both lines were rejected (currency_missing) and the chip told him 'no binding total was named'. Root of the CLARIFYs at t6–t8",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Twenty-eight the skin, twenty-six if you're taking a bundle of strips with it.\" ... \"Twenty-six the skin, salve thrown in for goodwill since you've the sense to ask. Or twenty-four for the boar-hide jerkin piece and you keep the change.\" → \"REJECTED offer:offer\" (\"a price the reply does not name\"; correction \"... (the reply's words do not carry this price (currency_missing))\"); chip \"PRICE OPEN — the hide-seller for wyvern-drake hide with jar of fat salve thrown in, Boarmoor tusk-boar hide jerkin piece: no binding total was named. Nothing was bought; ask for the total price of exactly these goods.\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept 26 gold for the wyvern skin and the strips bundle with the salve thrown in",
+   "mechanical": true,
+   "legit": "unclear",
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unclear_offer: at t5 the seller named two different 26-gold deals ('twenty-six if you're taking a bundle of strips with it' and 'Twenty-six the skin, salve thrown in'), neither stored (no coin word); whether 26 covered skin, strips and salve together cannot be decided from the prose (at t9 she says 'no strips in it'). The engine asked back with the generic trade CLARIFY (consent rule: the repaired plan accepted l1+l5+l6 at 26 against the stored 31, his 'Twenty-six' without a coin word)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan (repaired) [offer.accept offer.t8.1 lines [l1, l5, l6] agreed_gold 26 price_evidence null]; \"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Buy the hide and the strips bundle for 26 gold total with the salve thrown in ('the price she named')",
+   "mechanical": true,
+   "legit": "unclear",
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unclear_offer (as t6). Display defect: the CLARIFY named the standing offer as '31 gold for' all six goods of the offer (31 = hide 28 + strips 1 + salve 2, the three lines he named) and the panel was cut mid-word ('you na'), so the options of the stored question ('Accept the standing offer at its price, have it corrected, or deal with someone else?') never reached the screen",
+   "npc_return": null,
+   "watch": [
+    "new_issue:clarify_panel_truncated"
+   ],
+   "quality": 2,
+   "evidence": "Plan readings [offer.accept l1+l5 at 26] / [offer.accept l1+l5+l6 at 26]; panel \"[SYSTEM // CLARIFY] hide-seller's standing offer is 31 gold for wyvern-drake hide, cured, Boarmoor tusk-boar hide, dappled moor-lynx hide, dressed thin, offcut bundle, mixed hides, bundle of cured chew-strips, jar of fat salve for working stiff leather; you na\"; stored question \"... you named 26 gold. Nothing changed hands. Accept the standing offer at its price, have it corrected, or deal with someone else?\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Accept the hide and the salve for 26 gold total (her final t5 offer)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_coin_word (offer_rejected at t5): her 'Twenty-six the skin, salve thrown in for goodwill' (t5) was exactly this deal but carried no coin word and was not stored, so the planner asked back against the stored lines (28 + 2 = 30). The CLARIFY itself was clear and offered two options; the next input countered instead of buying (not recovered)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] The seller's listed price for the wyvern-drake hide and the salve is 30 gold, not 26 — do you want to accept at 30, or counter with your 26? Options: accept at 30 (l1 + l6) · counter with 26\"; t5 prose \"Twenty-six the skin, salve thrown in for goodwill\" (rejected, currency_missing); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Counter: 26 for the hide and the salve, meet in the middle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected (quote_not_found): the counter was rightly not booked and the seller agreed with a coin word ('Twenty-six gold it is, the wyvern skin and the jar together'), but the extractor's pricing quote ran past its own said text ('…, and no strips in it'), the finance reader found no quote inside said, the line was rejected and the chip again said 'no binding total was named'. Side effect: the extractor created the hide and the jar she set on the counter-cloth as loose objects on the ground (holder loc), and the HUD showed '✎ Take' for both until t13",
+   "npc_return": null,
+   "watch": [
+    "new_issue:wares_as_ground_objects"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Twenty-six gold it is, the wyvern skin and the jar together, and no strips in it.\" → \"REJECTED offer:offer\" (said \"Twenty-six gold it is, the wyvern skin and the jar together\", pricing.quote \"Twenty-six gold it is, the wyvern skin and the jar together, and no strips in it\"; correction \"(quote_not_found)\"); chip \"PRICE OPEN — the hide-seller for wyvern-drake hide and jar of fat salve together: no binding total was named.\"; \"object.created obj.t18.wyvern_drake_hide_cured ... holder {loc: loc.ashbridge.ashbridge_market_street}\" (and the jar); next screen \"On the ground / wyvern-drake hide, cured / ✎ Take\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Accept 26 gold for the skin and the jar together and pay her",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected (t9) → generic trade CLARIFY: her 26-gold agreement had not been stored, so the acceptance at 26 conflicted with the stored 30 (plan readings: offer.accept l1+l6 at 26 / pay 26 + take both ground objects) and the engine asked the generic question although he had named goods, seller and total",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan readings [offer.accept offer.t8.1 [l1, l6] agreed_gold 26, quote \"twenty-six gold for the wyvern skin and the jar together\"] / [pay npc.hidewoman1 26 gold, take obj.t18.wyvern_drake_hide_cured, take obj.t18.jar_of_fat_salve_for_working_stiff_leather]; \"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; gold 50 → 50; player \"Engine still says no binding total despite her spoken 26\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Ask the seller for the total price of the hide and the jar together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "offer price: her named 'twenty-six gold for the wyvern-drake hide and the jar of salve both' (qty 2) was held as a raised price, and player and narrator were told it stands at '9 gold for 1' — the price of a different line (l3 'dappled moor-lynx hide, dressed thin', 9 gold); no gold moved",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_guard_misfire (PRICE-01 gap): the same-seller raise guard compared the pair line (26 / 2 = 13 per unit) with the 9-gold lynx line (shared word 'hide'); PRICE-01's listsMore (world.js) did not exempt the larger position because the standing position's own name has a comma ('… hide, dressed thin' counts as two parts). Led to the engine_message_conflict of t12–t14",
+   "npc_return": null,
+   "watch": [
+    "new_issue:price_stands_other_position"
+   ],
+   "quality": 1,
+   "evidence": "prose \"call it twenty-six gold for the wyvern-drake hide and the jar of salve both. One price, one sum\"; extractor line {what \"wyvern-drake hide and the jar of fat salve together\", qty 2, price_gold 26}; chip \"PRICE STANDS — wyvern-drake hide and the jar of fat salve together: 9 gold for 1, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).\"; correction \"the hide-seller offered wyvern-drake hide and the jar of fat salve together at 9 gold in this encounter: that offer stands until they meet again later; the higher price was not booked.\"; offer.t8.1 l3 \"dappled moor-lynx hide, dressed thin\" 9 gold (t4).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Accept the engine's 'standing' 9-gold price for the hide and the jar and pay 9 gold",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_conflict (from t11): no 9-gold position for the hide and the jar existed in the offer record (only the lynx line), so booking nothing was right by state (as M3-M-32059 #29); but the planner returned an empty plan (NOTHING TO BOOK, no explaining CLARIFY), and the narrator, following the t11 correction, told the sale for nine gold (narrator_contradiction); the extractor's two hand-overs were rejected; gold stayed 50",
+   "npc_return": null,
+   "watch": [
+    "new_issue:engine_message_conflict"
+   ],
+   "quality": 1,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK\"; prose \"\\\"Nine gold it is, then — the wyvern-drake hide and the jar together.\\\" She counted his coins ... and pushed the rolled hide and the salve across the counter-cloth.\"; \"REJECTED object.move:pc_inventory\" ×2 (\"what lies here becomes his only by his own take of it\"); gold 50 → 50; player \"Status bar still shows 50 gold.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Take the hide and the jar from the counter, thank the seller and look for the next stall",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the take of unbought wares was rightly refused with a clear reason; the search part ran (FINDS, +10 min, two town sites). He had been led there by the narrated 9-gold sale (t12) and the HUD's '✎ Take' on the ground objects (t9). Narrator continuity: the seller now says 'You talked of twenty-six, I didn't say aye to it' against her own t9 and t11 lines",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT TAKE — wyvern-drake hide, cured is the hide-seller's ware for sale (28 gold); it becomes his by buying it (accepting the offer), not by taking it.\" (same for the jar) / \"FINDS — Ashbridge (city) has: food and market stalls\" → \"time +10 (asking around) · place+ loc.ashbridge.hunters_exchange_monster_parts_buyer (site, parent loc.ashbridge) · place+ loc.ashbridge.leatherworkers_stall (site, parent loc.ashbridge)\"; object.moved obj.t18.* → npc.hidewoman1; prose \"Last price I gave was twenty-eight the skin and two the jar. You talked of twenty-six, I didn't say aye to it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Put nine gold on the cloth: the hide and the jar at the 9 gold 'she offered'",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_message_conflict (the t11 PRICE STANDS still claimed): no 9-gold position for these goods; empty plan (NOTHING TO BOOK), and this time the narrator refused in line with the state ('Thirty for the pair was my last word', a figure she had not said before: t9/t11 twenty-six). Her new lines 'Skin and jar together, thirty', 'nine the skin' (lynx) and 'The skin alone, twenty-eight' were rejected (currency_missing); the stored lines already gave 28 + 2 = 30",
+   "npc_return": null,
+   "watch": [
+    "new_issue:engine_message_conflict"
+   ],
+   "quality": 2,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK\"; prose \"Thirty for the pair was my last word, and twenty-eight before that when you pushed.\" ... \"Skin and jar together, thirty — that's me being generous with the jar, mind.\"; \"REJECTED offer:offer\" ×3 (currency_missing); chips \"PRICE OPEN — ... no binding total was named\" ×3; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Count out thirty gold and agree to thirty for the skin and the jar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_price_evidence (price_coin_word): the stored lines gave exactly 30 (28 + 2) and she had named thirty at t14, but the planner quoted 'thirty it is — skin and jar together' as price evidence (no coin word; 'thirty gold' stood in the clause before), the repair dropped the evidence while his acceptance still named money, and the consent rule turned it into the generic trade CLARIFY. Recovered at t16",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan readings [offer.accept [l1, l6] agreed_gold 30, price_evidence quote \"thirty it is — skin and jar together\"] / [same, price_evidence null]; \"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; gold 50 → 50; player \"The System wanted the buy/sell direction stated explicitly; my coin-count wording didn't clarify it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Buy the hide and the jar from the hide-seller at a total of thirty gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: amount = stored lines (28 + 2) = her t14 'thirty'. Invisible world duplicate: the bought goods were created anew in his pack (obj.t31.*) while the story copies from t9 (obj.t18.*) stay with the seller",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bought_ware_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — wyvern-drake hide, cured, jar of fat salve for working stiff leather for 30 gold; he pays the hide-seller.\" → \"transaction.completed {offer.t8.1, lines [l1, l6], gold 30} · coin pc -30 · object.created obj.t31.wyvern_drake_hide_cured (holder pc, how bought) · object.created obj.t31.jar_of_fat_salve_for_working_stiff_leather · offer.closed accepted\"; panel \"PURCHASE COMPLETE · -30 gold · wyvern-drake hide, cured, jar of fat salve for working stiff leather\", \"COIN: 50 → 20 gold\"; prose \"\\\"Thirty, then.\\\" He counted the coins onto the cloth\"; obj.t18.* still held by npc.hidewoman1.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Pack the hide and the jar, thank the seller and head back down the market street",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking; minor: the direction 'down the market street' became a new site of that name (+15 min) instead of a move within the street; correction 'action 1 ... not done' although the move was booked (cosmetic)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:direction_as_place"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to down the market street, a place not known yet\" → \"place+ loc.ashbridge.down_the_market_street (site, parent loc.ashbridge) · moved → loc.ashbridge.down_the_market_street · time +15 (travel)\" (09:40 → 09:55); prose \"Then the street took him.\"; inventory tab \"Inventar3\"; correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "cause": "named_price_not_recorded: the seller's named totals for the hide and the jar never became an offer (t5 no coin word, t9 extractor quote ran past its said, t11 PRICE STANDS held the pair at the lynx line's 9 gold), so every acceptance below the stored 30 was asked back or misled",
+   "length": 4
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "No comparison basis: the original M1-F-31013-T1 never got past creation (runner stopped t1 on an invented HUD key, 0 rated inputs). Measured against the guide, this run reached only haggling and one multi-item purchase at one stall: wyvern-drake hide + jar of fat salve for 30 gold (t16, amount right, gold 50 → 20), at the 8th purchase attempt (t6, t7, t8, t10, t12, t14, t15, t16). Ordinary single purchase, custom work, room and sleep, and a paid service collected later were not reached.",
+  "Named prices kept getting lost (frozen finance reader territory): t5 'Twenty-six the skin' and t14 'Skin and jar together, thirty' carried no coin word (currency_missing); t9 'Twenty-six gold it is, the wyvern skin and the jar together' was rejected because the extractor's pricing quote ran past its own said (quote_not_found). Three generic trade CLARIFYs on legitimate acceptances (t10, t15) plus t6, and a CLARIFY panel cut mid-word ('you na', t7) that listed all six goods for a 31-gold total.",
+  "PRICE-01 exercised and failed (t11): PRICE STANDS held the seller's 26-gold pair at '9 gold for 1', the price of a different single line (dappled moor-lynx hide, dressed thin). PRICE-01's listsMore did not apply because the standing line's name contains a comma; the pair's unit price (26/2 = 13) exceeded 9. Consequence t12–t14 (engine_message_conflict): the narrator told a 9-gold sale that was never booked (t12), the seller then denied any agreement (t13) and refused nine (t14).",
+  "World/HUD: the wares she laid on the counter were created as loose ground objects (t9) and shown with '✎ Take' until t13, where the take was rightly refused ('ware for sale'); after the purchase the seller still holds these copies while new copies went into the pack (invisible duplicate). t17 'head back down the market street' became a site 'down the market street' (+15 min). HUD used once (tab-present look, t4); the trade tab 'Handel1' was visible from t5 and never opened; no pay card.",
+  "K14 changes not exercised here: HAN-05, PAIR-01, GELD-02, GELD-03, MECH-05 (no money without amount), LOC-01, PARTY-01/02, HUD-10/11. Integrity OK (0 fold errors), regular end 'done' after 17 turns → product_abort false; no other currency, no OVERREACH chip."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text. Mixed: t4 (tab-present opened with the words, nothing held). Every order, counter and payment went through words. Offered but unused: the trade tab 'Handel1' (t5–t17) and the '✎ Take' buttons on the ground copies of the wares (t10–t13); no pay card appeared. The player's JSON needed its own repair at t5, t6 and t8 (player side, nothing sent twice)."
+ },
+ "pair": {
+  "original": "M1-F-31013-T1",
+  "original_eval": "eval/M1-F-31013-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 0,
+    "legit": 0,
+    "immediate": 0,
+    "recovery_opp": 0,
+    "recovered": 0,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 10,
+    "immediate": 6,
+    "recovery_opp": 6,
+    "recovered": 1,
+    "false_refusals": 3,
+    "misbookings": 1,
+    "product_abort": false
+   }
+  },
+  "original_failures": [],
+  "basis_note": "The original has no rated input (harness stop at creation t1), hence no original failures and no comparison of situations. Compared with the guide instead: haggling (t5, t9: told well, never stored), several things at once (t16: hide + salve, 30 gold, booked right after seven failed or misled attempts) reached; ordinary single purchase, custom work from a craftsman, room and sleep, paid service collected later not reached (17-turn limit spent at one stall). Same failure family as the sister run M1-F-31010-T1 on a989a370 (bare-number prices not stored, generic or planner price-evidence refusals), now with a PRICE-01 misfire on top.",
+  "new_failures": [
+   {
+    "turn": 8,
+    "cause": "price_coin_word (offer_rejected t5)",
+    "what": "acceptance of her t5 'Twenty-six the skin, salve thrown in' asked back against the stored 30 (clear CLARIFY with options); not recovered"
+   },
+   {
+    "turn": 10,
+    "cause": "offer_rejected (t9 quote_not_found) → generic trade CLARIFY",
+    "what": "acceptance of her coin-worded 'Twenty-six gold it is, the wyvern skin and the jar together' refused with 'Do you buy or sell, which goods ...'"
+   },
+   {
+    "turn": 11,
+    "cause": "price_guard_misfire (PRICE-01 gap)",
+    "what": "her 26-gold pair held as a raise and told as '9 gold for 1' (the lynx line's price); misbooking of the offer price; led to engine_message_conflict at t12–t14 (narrated 9-gold sale not booked, then denied)"
+   },
+   {
+    "turn": 15,
+    "cause": "planner_price_evidence (price_coin_word)",
+    "what": "'thirty it is — skin and jar together' at the stored 30 refused with the generic trade CLARIFY; recovered at t16"
+   }
+  ],
+  "verdict": "No comparison possible: the original never reached a rated input, so the run is neither better nor worse than it. Against the guide it is weak: of 10 legitimate inputs 6 were immediate, the one multi-item purchase succeeded only at the 8th attempt (amount then right), with 3 false refusals, 2 unclear CLARIFYs and a PRICE-01 misfire (t11, 9 gold of another line) that misled three inputs; room, service and craftsman were not reached."
+ }
+}

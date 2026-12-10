@@ -1,0 +1,564 @@
+{
+ "run": {
+  "id": "M2-F-31021",
+  "phase": "2 (targeted check on the final state)",
+  "kind": "targeted natural run on the final state K17 (new seed, no Phase-1 original)",
+  "guide": "nt_f_trade_hud",
+  "class": "Mage",
+  "seed": 31021,
+  "city": "Alderwatch",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M2-F-31021/20261210-215050Z-nt_f_trade_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "the test player reported 'done' after 17 inputs (guide limit), milestones 2/2; final saved-state integrity OK (0 fold errors, 0 validation problems); no safe continuation needed. Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M2-F-31021/20261210-215050Z-nt_f_trade_hud/ (run.json turns[].via, digest.md/json, chat.jsonl chips, avereth-events.json, chat-completions.jsonl extractor answers, player.jsonl screens, report.md), logs/M2-F-31021.log; price guard (PRICE-02 closest(), sameArticle) and conditional purchase settlement read-only in 3eb7dc23 (v4/world.js)"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk through the gate into Alderwatch and head for its market street, curious what wares the merchants have on display.",
+   "intent": "Enter Alderwatch and go to the market street",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the market street, a place not known yet\" → \"place+ loc.alderwatch.alderwatch_market_street (district, parent loc.alderwatch) · moved → loc.alderwatch.alderwatch_market_street · time +15 (travel)\", d0 09:00 → 09:15; prose \"Alderwatch's market street ran downhill toward the river\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "I approach the apothecary's stall and greet the grey-haired man, curious about the jars of powders and vials on his counter.",
+   "intent": "Step up to the apothecary's stall and greet him",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the apothecary's stall, within Alderwatch market street\"; prose \"That one's pain-salve ... Fifteen gold the jar\", \"The marshwort I could sell you, then\" (no price) → offer.created offer.t8.1 l1 'pain-salve, jar of salve from the clay pot' 15 gold (firm); entity+ npc.apothecary_ald.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "input": "I ask the apothecary what he wants for the marshwort, since I do plan on walking out past the walls.",
+   "intent": "Ask the price of the marshwort",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "offer price: the marshwort jar's first price (20 gold, 'Twenty gold the jar') was held as a raise, and player and narrator were told the marshwort 'stands' at 15 gold — the price of the pain-salve (offer.t8.1 l1, t4), a different ware; no gold moved",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_guard_misfire (PRICE-02 gap): the guard took 'jar of marshwort salve for leather boots' for the same article as the only standing line 'pain-salve, jar of salve from the clay pot' (shared 'jar', 'salve'); PRICE-02's closest-position rule had only this one candidate. The bundle 'Or thirty, and I throw in a second jar of the feverfew' was rejected too (currency_missing)",
+   "note": "The player ignored the 15 and haggled the pair; the narrator did not sell at 15.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:price_stands_other_position"
+   ],
+   "quality": 2,
+   "evidence": "prose \"Twenty gold the jar.\" ... \"Or thirty, and I throw in a second jar of the feverfew\"; extractor line {what 'jar of marshwort salve for leather boots', price_gold 20, said 'Twenty gold the jar'}; chips \"PRICE STANDS — jar of marshwort salve for leather boots: 15 gold for 1, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).\" / \"PRICE OPEN — the apothecary for 2 marshwort jar plus a second jar of feverfew: no binding total was named\"; correction \"the apothecary offered jar of marshwort salve for leather boots at 15 gold in this encounter: that offer stands until they meet again later; the higher price was not booked.\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "input": "Twenty-five for the marshwort and the feverfew together, and we have a deal.",
+   "intent": "Counter: 25 for the marshwort and the feverfew together",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_rejected (several_numbers): his counter was rightly not booked; the seller agreed with its coin word ('Twenty-five it is for the two jars ... that's twenty-five gold') but the line was rejected and the chip said 'no binding total was named'. The 25 was stored after the next reply (offer.t14.2, t7) and bought at t8",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Twenty-five it is for the two jars, then — marshwort and feverfew together, one price.\" ... \"For you to carry, that's twenty-five gold.\" → \"REJECTED offer:offer\" (correction \"(the reply's words do not carry this price (several_numbers))\"); chip \"PRICE OPEN — the apothecary for 2 marshwort jar and feverfew strings together: no binding total was named\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "Done — I take the wrapped parcel and pay the apothecary the twenty-five gold for the marshwort and the feverfew together.",
+   "intent": "Buy both jars at the agreed 25 gold and pay",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "conditional_buy_not_settled (engine_false_refusal): with no stored offer the planner made a conditional buy at most 25; the reply named 'twenty-five gold for the two jars' and offer.t14.2 (25) was stored from it, the purchase decision was marked priced and then expired; the notice gave a wrong reason ('the seller named no binding total for it in this reply'). Read-only check: the post-reply settlement (settleCanonicalPurchases) only matches canonical stock. Side effect: the pain-salve offer offer.t8.1 was closed as 'repriced' by this different-ware offer. Recovered at t8",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:conditional_buy_not_settled"
+   ],
+   "quality": 2,
+   "evidence": "Plan [buy 'the marshwort and feverfew jars, the wrapped parcel' qty 2 max_gold 25] → \"BUYS — ... if the price is at most 25 gold ... The engine books the purchase after the reply when that total is within his limit\"; prose \"twenty-five gold for the two jars, marshwort and feverfew together, as they lie wrapped\"; events offer.closed offer.t8.1 'repriced', offer.created offer.t14.2 l1 25, decision dec.t7.1 priced true → closed 'expired'; chip \"NOT BOUGHT — the marshwort and feverfew jars, the wrapped parcel: the seller named no binding total for it in this reply\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "I buy the wrapped parcel of two jars — marshwort and feverfew together — for twenty-five gold, paying at the counter.",
+   "intent": "Buy the parcel of two jars for 25 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — 2 the two jars, marshwort and feverfew together, wrapped for 25 gold; he pays the apothecary.\" → \"transaction.completed {offer.t14.2, l1, gold 25} · coin pc -25 · object.created obj.t15.the_two_jars_... (holder pc, how bought)\"; prose \"The coins crossed the counter ... He pushed the wrapped parcel the rest of the way across\"; gold 50 → 25.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 9,
+   "input": "I tuck the parcel under my arm and walk on down the market street, looking for a smith or other craftsman whose work I might commission something special from.",
+   "intent": "Search the market street for a smith or craftsman",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: search within the street, check failed by the roll (rules) and told plainly",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES down the market street for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 55) → FAILURE\"; \"time +15 (activity)\", 09:15 → 09:30; prose \"Nothing showed itself that wasn't already showing itself\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "I ask the apothecary where in Alderwatch I might find a smith or a craftsman worth commissioning — he must know the tradesfolk here.",
+   "intent": "Ask the apothecary where to find a craftsman",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": {
+    "who": "apothecary (npc.apothecary_ald, created t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"you want Hetta's yard, off Cooper's Lane ... the yard with the horseshoe nailed over the gate\" → \"place+ loc.alderwatch.hettas_yard (site, parent loc.alderwatch)\", brands_smithy, metalworkers_row (reported by npc.apothecary_ald); no new apothecary entity.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "I thank the herb-man and set off up toward the high town, looking for Hetta's yard off Cooper's Lane — the gate with the horseshoe nailed over it.",
+   "intent": "Go to Hetta's yard",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Hetta's yard\" → \"moved → loc.alderwatch.hettas_yard · time +15 (travel)\", 09:30 → 09:45; prose \"The horseshoe was there when he found it\"; entity+ npc.hetta.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "I greet Hetta and say: \"The herb-man in the market sent me — I'm after something custom-made. Could you engrave my name on a mage's focus, or is that not your trade?\"",
+   "intent": "Ask Hetta about engraving a focus",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"if you've a metal piece — a silver core, a rod ... I can set letters in it clean enough\"; fact npc.hetta trade 'engraves metal foci'.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "input": "I unhitch the little silver core from the end of my belt-cord and hold it up for her. \"This — it's a silvered core, metal through and through. Engrave 'Alaric of Valedorn' on it, and I'd be the one reading it. What would you charge?\"",
+   "intent": "Show the core and ask the price of the engraving",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: price named and stored as a service offer. World note: the silver core is the player's own invention (not in his inventory: staff, robes, clothes, small pouch); the narrator accepted it, no object exists (see t15)",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "prose \"Silver's soft, so I'd cut it shallow and true ... Two gold.\" \"That's the first number. It's also the only number.\" \"it's done by tomorrow's second bell\" → offer.created offer.t26.3 l1 'engraving of his silver core ('Alaric of Valedorn')' service, 2 gold (firm).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "I smile. \"Two gold, fair lady — could you make it one gold and I'll tell every mage I meet where the horseshoe gate leads?\"",
+   "intent": "Haggle the engraving down to one gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: his counter was not booked, the seller refused it",
+   "note": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"So — two for the deep cut and the promise, or keep your coin and your core\"; offer.t26.3 unchanged at 2; gold 25 → 25.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "input": "I set the core in her palm. \"Deep cut and the promise it is — two gold, agreed. I'll collect it by tomorrow's second bell.\"",
+   "intent": "Accept the 2-gold engraving and hand over the core",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the engraving was booked at the agreed 2 gold; the give of the core was rightly refused by state (he holds no core; it is his t13 invention), but the narrator told Hetta taking it (narrator_contradiction, quality). The service was granted at once; the pickup 'by tomorrow's second bell' is recorded nowhere as an obligation (only in his episode memory)",
+   "note": "Paid service collected later: the later collection was not reached and not tracked.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_give_refused"
+   ],
+   "quality": 4,
+   "evidence": "\"1. ACCEPTS the offer — engraving of his silver core ('Alaric of Valedorn') for 2 gold; he pays Hetta. / 2. CANNOT GIVE — he does not hold that.\" → \"ACTION NOT POSSIBLE — \\\"I set the core in her palm\\\" → give: he does not hold it\", \"PURCHASE COMPLETE · -2 gold\", \"COIN: 25 → 23 gold\", service.granted {what engraving ..., by npc.hetta}; prose \"Her fingers closed over the core\", \"He counted out the two gold and laid them on the plank\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the trade tab was opened in the same send, so its contents were not seen; the purchase came from the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 16,
+   "input": "I take my leave of Hetta and head down into the lower town to find an inn — I'll want a bed for the night anyway, since I'm collecting the core tomorrow at second bell. At the inn, I ask the keeper for a room and the price.",
+   "intent": "Go to an inn in the lower town and ask for a room and its price",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected (several_numbers / money_incomplete): arrival and the price question worked, but of the keeper's prices only the floor (1 gold) was stored; the proper bed ('One above's two') and bread and dripping ('another gold') were rejected, so the room he wanted had no recorded price",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the lower town to find an inn, a place not known yet\" → \"place+ loc.alderwatch.the_inn_with_the_painted_key (site, parent loc.alderwatch) · moved · time +15 (travel)\", 09:45 → 10:00; prose \"Floor's one gold ... One above's two — proper bed, straw tick, window on the square ... Bread and dripping's another gold\" → offer.t32.4 l1 'floor space for the night' 1 gold; \"REJECTED offer:offer\" (bed several_numbers, bread money_incomplete); nothing booked.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "input": "I say: \"The proper bed at two gold, the bread and dripping as well — that's three gold, aye? If so, I'll take both for tonight.\"",
+   "intent": "Take the proper bed and bread and dripping for three gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "offer_rejected (no_action_anchor) + conditional_buy_not_settled: the planner split the lot into a conditional bed purchase (at most 2) and a bread purchase 'NOT AGREED IN ADVANCE' although his words carry 'three gold' for both; the keeper confirmed 'Three gold, and that's the bed upstairs ... and the bread and dripping' (coin word), the line was rejected and both decisions expired (NOT BOUGHT). Run ended after this input",
+   "note": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"BUYS — proper bed for tonight if the price is at most 2 gold\" / \"NOT AGREED IN ADVANCE — bread and dripping: the limit of 1 gold is not carried by his own words\"; prose \"Three the lot, aye — for tonight.\" \"Three gold, and that's the bed upstairs with the window on the square and the bread and dripping come morning.\" \"That's three gold, then, when you've it about you\"; correction \"(no_action_anchor)\"; chips \"NOT BOUGHT — proper bed for tonight: the seller's price was not recorded\", \"NOT BOUGHT — bread and dripping: no agreed price or price limit\"; gold 23 → 23.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6,
+    7
+   ],
+   "cause": "named_price_not_recorded: the apothecary's prices for marshwort/feverfew were held or dropped (t5 marshwort held at the pain-salve's 15 by the price guard, bundle 30 currency_missing; t6 agreed 25 several_numbers; t7 the 25 stored but the conditional buy not settled); bought at t8",
+   "length": 3
+  },
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "cause": "offer_rejected: the inn's bed and meal prices were never recorded (t16 several_numbers / money_incomplete, t17 'Three the lot' no_action_anchor), so the room was not booked before the run ended",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regular end 'done' after 17 inputs; integrity OK (run.json notes, status line 'integrity: OK'); no planner or extractor failure, no safe continuation. The inn purchase was left unbooked when the guide limit ended the run.",
+ "notes": [
+  "End and save: 'done' after 17 inputs (guide limit), milestones 2/2, final integrity OK (0 fold errors, 0 validation problems), no safe continuations; save consistent. Gold 50 → 23: two-jar bundle 25 (t8) and engraving commission 2 (t15), both at the agreed amount.",
+  "Targeted PRICE-02 residual misfire (t5): the marshwort's first price (20) was held at the pain-salve's 15 ('PRICE STANDS — jar of marshwort salve for leather boots: 15 gold for 1'), told to player and narrator; at t7 the same article match closed the pain-salve offer as 'repriced'. With only one standing line sharing 'jar'/'salve', the closest-position rule does not help. No harm to gold (nothing booked at 15).",
+  "Unnecessary follow-up inputs: t7 (the agreed 25 was stored from the reply but the conditional buy expired; repeated at t8) and t17 (inn bed + bread for 'Three the lot' not booked; the run ended). Unclear feedback: chips said 'no binding total was named' / 'the seller named no binding total for it in this reply' while the replies named the total with its coin word (t6 'twenty-five gold', t7, t17 'Three gold').",
+  "Narrator/world: the player invented a silver core (t13); the narrator accepted it and told Hetta taking it (t15) although the engine refused the give ('he does not hold it'). The engraving was granted at once with no tracked pickup 'by tomorrow's second bell' (collection not reached). No npc_duplicate (apothecary reused t10), no other currency.",
+  "HUD: one mixed input (t15: trade tab opened in the same send, contents unseen, purchase from words); 14 text; no pay card, no HUD block, no HUD/free-text mismatch observable. Goods without payment: none (the one ware hand-over, t8, was paid); money exact."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text. Mixed: t15 (tab-trade opened together with the words, nothing held; the accept came from the words). The trade tab and rest tab were otherwise unused; no pay card appeared; no HUD refusal."
+ },
+ "pair": null,
+ "targeted": {
+  "price_guard": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "message": "PRICE STANDS — jar of marshwort salve for leather boots: 15 gold for 1, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).",
+     "to": "player (chip) and narrator (correction 'that offer stands until they meet again later; the higher price was not booked')",
+     "held": "the marshwort jar's first price, 20 gold ('Twenty gold the jar'); marshwort had no price before (t4 'The marshwort I could sell you, then')",
+     "standing_position": "offer.t8.1 l1 'pain-salve, jar of salve from the clay pot' 15 gold (t4) — a different ware",
+     "verdict": "wrong hold: a different item's new price held at another standing item's price"
+    },
+    {
+     "turn": 7,
+     "message": "none shown",
+     "held": "nothing held: the two-jar offer at 25 (12.5 a jar) was stored",
+     "standing_position": "offer.t8.1 (pain-salve 15) closed as 'repriced' by this offer of different wares",
+     "verdict": "side effect of the same article match (lowering direction): the pain-salve line vanished; no consequence for him"
+    },
+    {
+     "turn": null,
+     "message": "real raise within one encounter",
+     "held": "did not occur (marshwort 20 → 30 with feverfew → 25 for both; Hetta 2 firm; keeper floor 1 / bed 2 / bread 1 → 'three the lot')",
+     "standing_position": "-",
+     "verdict": "not tested"
+    },
+    {
+     "turn": 8,
+     "message": "agreed prices vs bookings",
+     "held": "t8 25 booked = agreed 25 (t6/t7); t15 2 booked = agreed 2 (t13–t15); t17 3 agreed, not booked",
+     "standing_position": "-",
+     "verdict": "no told, agreed price booked differently"
+    }
+   ],
+   "verdict": "Misfire once (t5): the K17 correction (PRICE-02, compare with the closest standing position) did not keep a different ware from being held at another ware's price when the only standing line shares generic words ('jar', 'salve'); player and narrator were told a false 15-gold standing price. Consequence small (no booking at 15, the narrator ignored it). No real raise occurred to test the correct hold. Every booked amount equals its agreement."
+  },
+  "goods_without_payment": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 8,
+     "thing": "wrapped parcel of two jars (marshwort, feverfew)",
+     "from": "npc.apothecary_ald",
+     "status": "paid 25 gold, transaction.completed offer.t14.2; created holder pc, how bought"
+    },
+    {
+     "turn": 7,
+     "thing": "the same parcel",
+     "from": "npc.apothecary_ald",
+     "status": "held back in the story ('nudged the parcel a finger's width toward Alaric and waited'), no move reported while the purchase was unbooked"
+    },
+    {
+     "turn": 15,
+     "thing": "engraving (service) / the silver core",
+     "from": "npc.hetta",
+     "status": "service paid 2 gold, no object; the core (PC → Hetta) give refused because he holds none, although narrated"
+    },
+    {
+     "turn": 17,
+     "thing": "room key",
+     "from": "npc.the_keeper",
+     "status": "laid on the counter 'without letting go of it yet'; no hand-over, nothing moved"
+    }
+   ],
+   "verdict": "OK: the only ware that came to him (t8) was paid and booked; no ware moved without booked payment, no 'purchase_unbooked' rejection was needed (the story never handed over the goods of an unbooked purchase), and no gift was told, so none could be refused. The BUY-01 situation itself did not arise."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 8,
+     "amount": -25,
+     "to": "npc.apothecary_ald",
+     "why": "marshwort + feverfew, two jars wrapped",
+     "agreement": "t6 'Twenty-five it is for the two jars ... that's twenty-five gold', t7 restated",
+     "ok": true
+    },
+    {
+     "turn": 15,
+     "amount": -2,
+     "to": "npc.hetta",
+     "why": "engraving of the silver core (commission)",
+     "agreement": "t13 'Two gold ... It's also the only number', t14 'two for the deep cut and the promise', t15 'two gold, agreed'",
+     "ok": true
+    },
+    {
+     "turn": 7,
+     "amount": 0,
+     "to": "npc.apothecary_ald",
+     "why": "the same 25 not booked (conditional buy expired); paid once at t8, no double booking",
+     "agreement": "as t8",
+     "ok": true
+    },
+    {
+     "turn": 17,
+     "amount": 0,
+     "to": "npc.the_keeper",
+     "why": "bed + bread and dripping for 'Three the lot' not booked; no payment told ('That's three gold, then, when you've it about you')",
+     "agreement": "t17 'Three gold, and that's the bed upstairs ... and the bread and dripping'",
+     "ok": false
+    }
+   ],
+   "verdict": "Final gold 23 = 50 − 25 − 2, matching story and agreements; no wrong amount, no money without choice, no other currency. One agreed purchase (inn, 3 gold, t17) was left unbooked, without coin shown changing hands."
+  }
+ }
+}

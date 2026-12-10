@@ -1,0 +1,4 @@
+# Mechanik-Naturtest: technical repeat of M4-E-31025 (K17), which ended at turn 10 by the runner's look limit: the runner
+# folded the open combat panel on "open:combat-start" (runner defect, fixed by HUD-12 be606453). K18 = K17 3eb7dc23 +
+# runner HUD-12; the product code is identical. Same guide, seed and city; own id -T1; group p4, share 0.06.
+nt_e_dungeon_hud 31025 Ashbridge M4-E-31025-T1 0.06

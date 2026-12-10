@@ -6,6 +6,7 @@
 - **Grundlage:** Allein maßgeblich bleiben [§13 Abschlussfassung](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans), die [Nutzerentscheidungen §14](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) und ENT-409–417.
 - **Kanonbereinigung:** Sie folgt nach ENT-415 erst nach erfolgreicher Gesamtumsetzung, natürlicher Spielabnahme und ausdrücklicher Nutzerannahme. Bis dahin gilt `02_DESIGN_KANON.md` unverändert. Das gilt auch für Core #22 und Lore #15 (Währung).
 - **Mechanikrunde nach dem Naturtest (10.12.2026):** Der Nutzer hat N1–N10 des [Fachplans Mechanikverbesserungen](AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md#12-nutzerentscheidungen-und-gpt-präzisierungen) entschieden (ENT-418–427). Die geänderten Zielregeln stehen in §10; wo §4 davon abweicht, ist das dort markiert.
+- **Mechanik-Naturtest (10.12.2026):** Ein gesondert beauftragter natürlicher OpenRouter-Test hat die Regeln aus §10 auf dem Experimentbranch weiter korrigiert (Kandidaten K1–K18, empfohlener Produktstand K17 `3eb7dc23`). Die Auslegungen, die sich dadurch ändern, stehen in §10.1. Die natürliche Abnahme nach §13.10.2 ist nicht bestanden; die Kanonbereinigung nach ENT-415 bleibt ausgesetzt ([Abschlussbericht](AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md)).
 - **Keine neuen fachlichen Entscheidungen:** Wo die Umsetzung eine Regel auslegen musste, ist das als **[Auslegung]** gekennzeichnet. Die Auslegungen stehen gesammelt in §9 zur Bestätigung durch Nutzer und GPT.
 
 Belege zur Umsetzung: [Bericht Korrekturrunde 1](AVERETH_ARCHITEKTUR_KORREKTURRUNDE_1.md) · [Bericht Paket 5](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_5.md) · [Pakete 3/4](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_3_4.md) · [Paket 2](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_2.md) · [Paket 1](AVERETH_ARCHITEKTURTRANSFORMATION_PAKET_1.md). Codeverweise beziehen sich auf `avereth-engine/` des Experimentbranches.
@@ -209,7 +210,7 @@ Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind ke
 
 ## 10. Zielregeln der Mechanikrunde nach dem Naturtest (ENT-418–427)
 
-Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 `11d7ab1b`. Umgesetzt und technisch abgenommen bis `a989a370` (keine natürliche Abnahme); Belege und Restbefunde im [Umsetzungsbericht](AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md). Diese Regeln ersetzen die markierten Teile von §4 für den Experimentstand; `02_DESIGN_KANON.md` bleibt unverändert.
+Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 `11d7ab1b`. Umgesetzt und technisch abgenommen bis `a989a370`; Belege und Restbefunde im [Umsetzungsbericht](AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md). Im Mechanik-Naturtest weiter korrigiert bis K17 `3eb7dc23` (§10.1); die natürliche Abnahme ist nicht bestanden. Diese Regeln ersetzen die markierten Teile von §4 für den Experimentstand; `02_DESIGN_KANON.md` bleibt unverändert.
 
 - **Jagd – Familie (ENT-418, N1 B):** Ein allgemeiner Jagdauftrag zählt die Kreaturenfamilie aus den vorhandenen Mechanismen (Kopfnomen, `kind_words`, `namesKind`/`kindOf`; Körperbau nur als Zusatzhilfe). Familie, lokale Population, Einzeltier, Kampfprofil und Name bleiben getrennt. Wolf ≠ Wildhund ≠ Werwolf, Schlange ≠ Aal.
 - **Jagd – Lebensphase (ENT-418, N2 A, T10 entfällt):** Es zählen ausgewachsene Tiere. Maßgeblich ist die Extractorangabe (`young`/`adult`, ohne Angabe adult); keine Prüfung über Namen.
@@ -232,4 +233,16 @@ Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 
   - **[Auslegung] T3:** Seine eigenen Annäherungsworte bei einem Einzelangriff außer Reichweite sind der Schritt. Nicht bei einer bekannten Fähigkeit dieses Namens, nicht bei Worten der Kreatur.
   - **[Auslegung] N7 A:** Der neue Ort liegt im Gebiet des Startorts, aus einer Siedlung über die Zugkappung hinaus im Umland. Ein Innenraum des Standorts bleibt der Standort.
   - **[Auslegung] N9 B:** drei Kartenwege, Kauf, Verkauf und Übergabe (nur bei fehlendem Betrag); bestätigt nur durch `#pay <id>`.
+
+### 10.1 Ergänzungen aus dem Mechanik-Naturtest (10.12.2026)
+
+Umgesetzt auf dem Experimentbranch bis K17 `3eb7dc23` ([Abschlussbericht](AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md), [Änderungsindex](AVERETH_MECHANIK_NATURTEST_AENDERUNGSINDEX.md)). Keine neue fachliche Entscheidung; was eine Auslegung aus §10 ändert, ist markiert.
+
+- **[Auslegung] N5 B, Flächenangriff (MECH-02, X-01):** Die Annäherung nach N5 B gilt auch für Flächenangriffe (Cleave, Arcane Burst). Ein erklärter Schritt wird ausgeführt; ein danach unerreichbarer Flächenangriff wird nicht gebucht und mit dem Abstand gemeldet. Ersetzt „Ein Flächenangriff ohne Ziel ENGAGED nach dem Schritt bleibt abgelehnt“.
+- **[Auslegung] T3, Technikwort (MECH-03, X-08):** Ein Wort, das genau die Fertigkeit des Angriffs nennt (etwa „charge“), ist diese Fertigkeit und ihre Annäherung zugleich; ihre Reichweite zählt ihr Extra-Band. Ersetzt die Ausnahme „nicht bei einer bekannten Fähigkeit dieses Namens“. Die Wortliste bleibt unverändert.
+- **[Auslegung] N7 A, Weg aus der Siedlung (MECH-04, X-04):** Ein neuer Ort auf einem Weg aus der Siedlung hinaus liegt auch ohne `go.frame` im Umland.
+- **[Auslegung] Jagd, Zählregel (MECH-01, X-03):** Eine Weltjagd nennt ihre unterstützte Zählregel (Art, Gebiet) als Bedingung in Brett, Annahme und HUD. Ein Aushang, dessen Typ die Engine nicht durchsetzt, ist nur eine Fundmeldung. Besondere Aufträge mit Einzeltier oder Ort als Bedingung (ENT-419/420) setzt die Engine nicht durch; die Bretttexte versprechen sie deshalb nicht mehr.
+- **Geld ohne erzählten Betrag (MECH-05, X-02):** Gutgeschriebene Münzen sind keine zweite Übergabe und keine Karte; Geld ohne Betrag bleibt ungebucht.
+- **Weitere Korrekturen** an Weltübernahme, Handel, Preisen, Orten, Party und HUD-Bindung ändern keine Regel aus §10. Der eingefrorene Finanzleser (N9 B) ist unverändert.
+- **Zur Nutzerentscheidung:** Zusage zur Gildengebühr (HANDEL-10, eine Gebührenkarte wäre eine strukturierte Bestätigung nach N9 B), eine Regel „dieselbe Ware“ für den Preiswächter (HANDEL-11), Suchgebiet der Bergungsverträge (QUEST-15), verständliche Meldung bei Bindungsfehlern (UI-29).
 

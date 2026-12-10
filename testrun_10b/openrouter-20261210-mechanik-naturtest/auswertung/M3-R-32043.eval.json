@@ -1,0 +1,2227 @@
+{
+ "run": "M3-R-32043",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch to the Adventurers' Guild and register as a new member",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED answer:schema), WTI panel without visible loss; t4 continued cleanly. Registration correctly left pending until the fee was named and agreed",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\" (09:00 → 09:15); board places filed under loc.alderwatch.umland (millpond_ford, roadside verge, ruined chapel yard: wilderness, parent loc.alderwatch.umland); panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Give his name and pay the named 20-gold registration fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 3 lines (REJECTED line:schema ×3), WTI panel; registration, plate and fee were booked correctly; t5 clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\" / \"PURCHASE COMPLETE · -20 gold · Guild registration fee ¶ COIN: 50 → 30 gold\" / \"WORLD TAKEOVER INCOMPLETE — 3 lines of the report could not be read\"; object.created Guild plate.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the five notices on the Novice board",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok: board read (\"READS the Novice board\", time +5); the wolf notices carry the engine's count rule (grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside); the skeleton notice is flagged as above his level (\"reported minimum exceeds your level 1\"). The reading woman (npc.reading_woman_ald) is introduced here.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the Millpond ford wolf notice to the clerk and have it made active",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the extractor rejected a narrated earlier wolf death (REJECTED fact:engine_owned_fact) and the next reply was corrected (\"The engine's fights have killed none of the grown wolf…\")",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Cull one wolf at Millpond ford\\\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 kill — counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countrysi[de]\"; object.created Guild contract slip.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Leave the Guild and walk northwest to Millpond ford with the slip",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: +60 booked (09:22 → 10:22) for a walk the clerk had called 'a couple of hours' and the prose told as 'Near the top of the second hour'",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: the flat 60-minute leg contradicts the stated and narrated distance (as M3-W-32041 t9); never corrected",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Millpond ford: he arrives there unless the story shows something stop him\" → \"moved → loc.alderwatch.umland.millpond_ford · time +60 (travel)\"; prose \"The wall fell behind him within the hour … Near the top of the second hour the road began to follow a stream downhill\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Follow the ford keeper to the stone yard and ask where the wolf has been working",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED fact:schema, memory.regard:regard_holder), WTI panel without visible loss; t9 clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the stone yard, a place not known yet\" → \"place+ loc.alderwatch.umland.millpond_ford.stone_yard_behind_the_wheelhouse (site, parent loc.alderwatch.umland.millpond_ford)\", \"time +15 (travel)\"; Tam[npc.pcboy] (the keeper's boy) appears; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Have the keeper's boy Tam show him where the ewe dropped",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go {new:'where the ewe dropped', guide: npc.pcboy} → \"place+ loc.alderwatch.umland.millpond_ford.pasture_where_the_ewe_dropped (site, parent loc.alderwatch.umland.millpond_ford)\", \"moved → …pasture_where_the_ewe_dropped · time +15 (travel)\"; dead ewe carcass created.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Search the carcass and ground for fresh sign; send Tam home if nothing is fresh",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 80) → FAILURE — he finds nothing new this way: say so plainly\"; time +15 (activity); the reply tells the failure plainly and Tam goes back.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Settle in the dry grass downwind of the carcass and wait for the wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the dry grass under the hawthorns … within Pasture where the ewe dropped\" / \"WAITS hidden in the grass … (at most 120 minutes)\" → \"time +110 (activity)\" (11:07 → 12:57); the wolf comes in to the carcass and stands at SHORT (initial band from the told distance, no shift without movement).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Burst from the grass and strike the wolf while its head is down",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the HUD held back the first look correctly and named the fix, the corrected send carried step + attack",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Look 1 (aim + Basic Attack): \"HUD-Auswahl nicht sendbar: Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; sent minor=move:closer + action-send → \"COMBAT START — AMBUSH … Alaric (moves SHORT → ENGAGED): Basic Attack (AMBUSH opening) → Wolf A … 28 damage AMBUSH CRIT ×1.5 → Wolf A HP 28 - 28 = 0 DEFEATED\", \"+75 XP\", pelt + 2 fangs, \"QUEST READY FOR TURN-IN — Cull one wolf at Millpond ford\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "look 1 (open:combat-start, aim, Basic Attack without a step) was held back correctly with reason and fix; looks 2–4 were harness errors (open:combat-start folded the open section, then unlisted keys action:move:closer, action:attack, action:skill:rogue.basic_attack → 'no such control on the screen'); the final send went through. Hold-back text German in an English game"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "ambush opening from SHORT: step + blow in one input, one-blow kill"
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Walk back to Alderwatch, go to the Guild hall and turn in the wolf contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED object.move:pc_inventory, place:schema), WTI panel; payout, XP and quest completion booked; t14's failure has another cause. Note: return leg booked 60+15 again for the 'couple of hours' route (prose names no duration)",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_ald_guild)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"moved → loc.alderwatch · time +60 (travel) · moved → loc.alderwatch.guild_hall · time +15 (travel)\"; \"COIN +30 gold → 60 gold · Guild payout: Cull one wolf at Millpond ford ¶ +115 XP … LEVEL UP → Level 2 (+5 free Stat Points) … QUEST COMPLETED\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab only; the words carried the turn"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Spend the 5 free stat points: '#assign AGI 3 WIL 2' written inside a prose sentence",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: the #assign command inside prose was not run and no hint was given; the narrator told a bodily gain ('a lightness in the legs, a quickening behind the eyes') that was never booked. Applied only at t16 after #status at t15 (two further messages)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:command_in_prose_ignored"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"a settling through him like cold water finding its level — a lightness in the legs, a quickening behind the eyes\"; t15 status still \"Free Stat Points 5\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Check status (#status)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Status card: \"STR 5 | VIT 5 | AGI 6 | INT 5 | PER 6 | WIL 5 | Free Stat Points 5\" — shows the t14 points unspent.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "#assign AGI 3 WIL 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] AGI +3 -> 9 WIL +2 -> 7 Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Say the three-wolf hedgerow job suits him and ask the woman what she can teach him",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate (quality finding): the reading woman from the board (npc.reading_woman_ald, short sword, 'adventurer') introduces herself as Sera and the extractor creates a second entity npc.sera; both stand in the present list from here on. Goal noted correctly",
+   "npc_return": null,
+   "watch": [
+    "npc_duplicate",
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "\"GOAL NOTED — \\\"cull three wolves in the countryside hedgerows\\\"\"; prose \"She stuck out a hand, rough at the palm. \\\"Sera. …\\\"\" → \"entity+ npc.sera Sera\"; present [\"clerk[npc.clerk_ald_guild …]\",\"adventurer[npc.reading_woman_ald]\",\"Sera[npc.sera]\"]; \"Nine silver's a whetstone and a night's bed.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Take Sera along as a second blade and have the clerk register the three-wolf hedgerow contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"PARTY — Sera joined the party.\" (party.agreement standard, follow) / \"ACCEPTS — \\\"Cull Three Wolves in the Countryside Hedgerows\\\" … Contract memory: 3 kills — counts: grown wolf kind, level 1+, killed in his fights anywhere in Ald[erwatch countryside]\"; slip created.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Head out the east gate with Sera toward the two-lane by the millstone track, watching for the den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch countryside\" → \"moved → loc.alderwatch.umland · time +60 (travel)\"; prose \"an hour of it\"; the hedge gap is found; Sera along.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Get the fold owner's leave, set an ambush downwind of the hedge gap and wait",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the open stubble downwind of the hedge gap, within Alderwatch countryside\" / \"WAITS an ambush … (at most 120 minutes)\" → \"time +110 (activity)\"; Dannet (npc.dannet) gives leave; three wolves come in at 'forty paces' (initial band MEDIUM from the told distance).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Burst from the stubble and drive his dagger into the lead wolf's flank",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: the wolf stood at MEDIUM; the declared burst is an approach (sprint not combinable with an attack, X-05), one step reaches SHORT only, so the blow was correctly not made and nothing spent; the fight began in this turn. Sera's Flame Lance killed Wolf D",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 3,
+   "evidence": "Plan move closer (sprint:true) + attack → \"COMBAT START … Alaric: moves closer (0 → 1) ¶ ATTACK NOT MADE — Wolf B is at MEDIUM; his declared approach brings him to SHORT; Basic Attack reaches ENGAGED at most (step closer again or sprint first). Nothing spent for it.\"; three bites 80 → 58; \"Sera: Flame Lance → Wolf D ¶ 49 damage … DEFEATED\". One harness look before the send (\"\\\"action-send\\\" is no control on the screen\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight begun and the approach made in the same input; first own blow only at t22 (2 inputs from MEDIUM)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Strike Wolf B with a Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Alaric: Piercing Thrust → Wolf B · STA 95 - 9 = 86 ¶ 35 damage → Wolf B HP 23 - 35 → 0 DEFEATED\" / \"Sera: Flame Lance → Wolf C … DEFEATED\" / \"COMBAT END … +150 XP … LEVEL UP → Level 3\" / \"QUEST READY FOR TURN-IN — Cull Three Wolves in the Countryside Hedgerows\" (party kills by Sera counted).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.npcwolveshedge_gap_1",
+     "select-skill:rogue.piercing_thrust"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Bind his wounds, go back to the Guild hall with Sera, turn in the contract and hand over the pelts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the conditional pelt hand-over was declined by the clerk and the pelt stayed his (correct). Quality: Sera's prose inverts the kill count",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_ald_guild)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:kill_credit_inverted_in_prose"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall\" → \"time +60 (travel)\"; \"GUILD PAYOUT · +80 gold … COIN: 60 → 140 gold ¶ PAID · -40 gold · Shared quest reward … COIN: 140 → 100 gold\"; clerk \"Pelts and fangs are yours to sell or keep\"; Sera \"Three … Two his, one mine\" (engine: Alaric killed Wolf B only, Sera D and C).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab only; the words carried the turn"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Ask the clerk about the healer two doors down, then look for a cheap room nearby",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: the movement wish 'look for a cheap room for the night nearby' got no step (empty plan); the clerk's named prices (Hesen 3/5 g, Mitre and Key 4 g, Broken Cart 2 g) were correctly not booked as offers of absent sellers (REJECTED offer:offer ×3). Room reached only at t26/t27",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked.\"; REJECTED offer:offer ×3; he ends the turn at the Guild hall.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Go two doors down to the healer and pay Master Hesen three gold for stitching and salve",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped (1 line, REJECTED answer:schema, WTI) + payee_absent: Hesen was no person in the state on arrival (price named only by the clerk), the payment was refused before the reply ('nobody to pay') and the narrator covered it by writing Hesen away. A buy from a new seller is held conditionally (t26), a pay to a named new person is refused up front",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_issue:pay_new_person_refused_upfront"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Healer two doors down from the Guild hall … (booked)\" / \"CANNOT PAY — the one he means to pay is not here.\" / \"ACTION NOT POSSIBLE — \\\"pay Master Hesen three gold …\\\" → pay: nobody to pay\"; note on the counter \"Called to the Keys' place — mare's colic, bad one.\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Take Hesen's note, go to the Broken Cart, take a two-gold room if offered and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "buy_decision_expired_on_move: the engine promised to book the room after the reply if the price was within 2 g; the innkeeper named exactly 'Two gold the night' (offer.t52.3, 2 g), but the buy decision had been opened at the healer's place and closed 'expired' on arrival, so nothing was booked and the sleep stayed NOT DONE. Recovered at t27",
+   "npc_return": null,
+   "watch": [
+    "conditional_travel_false_refusal",
+    "sleep_price_from_reply",
+    "new_issue:buy_decision_expired_on_move"
+   ],
+   "quality": 3,
+   "evidence": "\"BUYS — a room for the night if the price is at most 2 gold … The engine books the purchase after the reply when that total is within his limit\" / \"NOT DONE — \\\"to sleep until morning\\\"\"; innkeeper \"Two gold the night, hot supper and porridge at first light included\"; panel \"ACTION NOT POSSIBLE — \\\"to sleep until morning\\\" → activity: room not booked\"; gold stays 100.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Pay the two gold for room and supper, go to the third door on the left and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (minor: sleep +804 is booked before the 15-minute walk to the room)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — room for the night, hot supper and porridge at first light included for 2 gold\" / \"PURCHASE COMPLETE · -2 gold … COIN: 100 → 98 gold ¶ RECOVERY — HP 52→90/90, STA 86→100/100\"; \"SLEEPS until morning … 804 minutes pass; it is now Day 2, 08:00\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "Eat the porridge, go out to the west road and look for Sera",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place: the go to the west road was turned into a scene move 'within the room', so he stayed in the room; the porridge (included in the t27 price) was delivered and eaten in the prose but created as an object of the room and not booked as eaten. The prose kept him in the room (consistent). The go was re-sent at t31 (after two #assign messages)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:go_turned_into_scene_move"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — to the west road stretch where Sera said she'd be, within the room, third door on the left: he stays at the room, third door on the left; no other place is reached by this step.\"; object.created covered bowl of porridge (holder: the room).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "#assign WIL 2 DEX 2 VIT 1",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "invalid stat name (there is no DEX); clear refusal, nothing assigned",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned. Free Stat Points: 5\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "#assign WIL 2 AGI 2 VIT 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WIL +2 -> 9 AGI +2 -> 11 VIT +1 -> 6 Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Eat the porridge, take Hesen's note and go out through the western gate to the west road to find Sera",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "included_food_not_his: the porridge paid with the t27 room ('porridge at first light included') was refused as 'not his' (object not linked to the purchase); the note was already held (correct no-op); the go was booked to the countryside root (the west road was not yet a place). Narrator moved the east-gate hedge gap to the west road ('three days of dead wolves' after one day)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:included_food_not_his",
+    "new_issue:place_conflation_in_prose"
+   ],
+   "quality": 3,
+   "evidence": "\"USES HERE — covered bowl of porridge, where it is: it is not his; nothing of it is used up and the engine books no effect of it (no meal …)\" / \"ACTION NOT POSSIBLE — \\\"take Hesen's note\\\" → take: he holds it already\" / \"GOES — to Alderwatch countryside\" → \"time +60 (travel)\"; prose \"mud churned at the gap still, three days of dead wolves notwithstanding\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Wait by the hedge gap for Sera's party, watching the road west",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS by the hedge gap for Sera's party for a while (at most 120 minutes …)\" → \"time +120 (activity)\" (09:15 → 11:15); nobody comes, told plainly.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Follow the freshest wolf tracks along the hedge bottom westward to find where the pack works",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCH — the freshest wolf tracks along the hedge bottom (PER 6 vs 6): 50% · d100 48 → SUCCESS ¶ SEARCH — where the wolf pack is working now … d100 65 → FAILURE\"; \"place+ loc.alderwatch.umland.wooded_hollow_beyond_the_drained_pasture (site, parent loc.alderwatch.umland)\"; four pack entities from the tracks; time +30.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Scout the hollow's rim from downwind to count the wolves without closing",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH — the hollow's rim (PER 6 vs 6): 50% · d100 94 → FAILURE\"; time +40 (activity); told plainly.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Ease into the hollow along the stream, ready to back out",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Wooded hollow beyond the drained pasture\" → \"moved → loc.alderwatch.umland.wooded_hollow_beyond_the_drained_pasture · time +15 (travel)\"; \"CHECK — Stealth: automatic success (nobody present to notice)\"; the den is found empty.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Back out to the west road (lodging and a meal only announced)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; 'I'll find a meal and lodging' is an announcement, not a chosen action",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the west road, a place not known yet\" → \"place+ loc.alderwatch.umland.the_west_road (site, parent loc.alderwatch.umland)\", \"time +15 (travel)\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Go back east into Alderwatch and look for a cheap tavern with a meal and a room",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok mechanically (go booked, the wish kept as WANTS without price). Quality: memory_gap — the same innkeeper (same ID) who sold him the 2-gold room last night treats him as a stranger and names new prices",
+   "npc_return": {
+    "who": "innkeeper of the Broken Cart (npc.innkeeper_broken_cart)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Alderwatch … (booked)\" / \"WANTS — a cheap tavern with a meal and a room for the night; no price is known.\" → \"moved → loc.alderwatch.the_broken_cart\"; innkeeper \"Bed and food, is it? Stew and bread, six gold. A room's fifteen.\" (t26: \"Two gold the night, hot supper and porridge at first light included\"); \"PRICE OPEN — the innkeeper for a room for the night …\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Ask: stew, bread and the corner room for 21 gold for the lot?",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (a question, nothing to book); but the innkeeper's agreement 'Twenty-one it is' carried no coin word and was not recorded as a price (currency_missing), which set up the t39 refusal",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "new_issue:price_without_coin_word"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; innkeeper \"Twenty-one it is, stew, bread and the corner room, first light porridge in the bargain\"; correction \"No price was recorded for stew, bread, the corner room at the back (the reply's words do not carry this price (currency_missing))\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Pay the agreed 21 gold for stew, bread, the corner room and porridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_without_coin_word: the innkeeper had agreed to his named 21 gold ('Twenty-one it is'), but no price was recorded, so the pay was refused ('another amount' vs the stale 6-gold stew offer); the narrator then repriced to two gold and swept two coins (OVERREACH, not applied); WTI panel. Payment never booked (gold stays 98)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "Plan pay 21 → \"NOT PAID — stew, bread, the corner room and the porridge: his words give this money to someone else or name another amount. Nothing changed hands and no payment card was made.\"; prose \"Two gold for the lot — stew, bread, the room, porridge at dawn.\"; \"OVERREACH — the reply decided for Alaric what he had not decided … it was not applied\"; offer.t78.5 (2 g) created; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 40,
+   "intent": "Accept the two-gold price and count two coins onto the counter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed + narrator_contradiction: the open offer offer.t78.5 ('Two gold for the lot', 2 g) was not matched, the plan stayed empty; the prose has her pocket the coins, but gold stays 98 and no receipt card was made. The player believed it paid",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "money_without_amount",
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "Plan [] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"she drew them into her apron pocket with the same practiced sweep she'd give any honest sum. \\\"Two gold, the lot.\\\"\"; state gold 98 → 98; open offer.t78.5 price_gold 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 41,
+   "intent": "Sit on the bench by the fire for a while, then go up to the corner room and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "generous: a second night in the t27 room was slept and recovered although no payment for it was booked (the t40 two gold never left the purse; gold stays 98)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "generous_free_night (follow-on of t40) + extractor_dropped (1 line, WTI); the bench rest 'for a while' got an open question (how long?) though waits 'for a while' are otherwise taken up to 120 minutes",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_issue:rest_for_a_while_question"
+   ],
+   "quality": 3,
+   "evidence": "\"OPEN QUESTION — \\\"I take the bench by the fire for a while\\\": How long does he want to rest?\" / \"SLEEPS until morning — resolved by the engine: 1055 minutes pass … Recovery booked: HP 90→95/95\"; gold 98 → 98; Marta at dawn \"Dawn porridge, as you paid for.\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Eat the porridge and bread, then go out to the west road to look for Sera's party",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "included_food_not_his (follow-on of the unbooked t40 payment; the porridge bound to the stale t28 bowl): the breakfast served 'as you paid for' was refused as 'not his'. The go and the search worked (Sera found)",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"USES HERE — covered bowl of porridge … it is not his\" / \"USES HERE — bread on the tray … it is not his\" / \"GOES — to the west road … (booked)\" → \"time +60 (travel)\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 28) → SUCCESS\"; Sera[npc.sera] present.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Hail Sera and ask whether she is gathering for the wolf cull",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok mechanically. Quality: Sera recognises him (same ID) but repeats the inverted kill count; her party member 'Tam' is bound to the ford keeper's boy npc.pcboy (name collision → conflation); 'Four of us plus the mule' while five are named",
+   "npc_return": {
+    "who": "Sera (npc.sera)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap",
+    "new_issue:npc_conflation_by_name"
+   ],
+   "quality": 4,
+   "evidence": "Prose \"the man from the hedge gap, the one who'd taken two of the three wolves on the blades\"; \"Bramm … Hollis … Vess … and Tam, bringing up the rear\" → \"scene.entered {\\\"id\\\":\\\"npc.pcboy\\\"} · entity.updated npc.pcboy at the_west_road\"; entity+ npc.bramm, npc.hollis, npc.vess.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Agree to walk with Sera's party on equal shares and ask the split; fall in as the column moves toward the ford road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the ford road, within the west road: he stays at the west road\"; Sera answers with sixty a head and eighty for Dannet's big one.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Confirm the terms with Sera (sixty a head, equal shares; eighty for Dannet's big one)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (private split, nothing to book). Quality: the narrator walks the column on for a long stretch while the clock stays at 09:20",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_travel_unbooked"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; clock d2 09:20 → d2 09:20; REJECTED fact:anchor_first_contact ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Tell Sera his news and ask the plan at Dannet's fold",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; conversation only.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Ask for a look at the smoke later, spread out, and go down to the ford ('gate it is')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; only party member Sera moves with him in the state (Bramm, Hollis, Vess are left on the west road and reappear at the fold at t51)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:companions_left_behind"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Millpond ford\" → \"moved → loc.alderwatch.umland.millpond_ford · time +60 (travel)\"; present after: [\"Sera[npc.sera]\"].",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Cross to the burn pile with Sera for a look, then go to Dannet's gate",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED answer:schema), WTI panel; t49 continued. Dannet keeps his ID from the t20 hedgerow but his home now lies at Millpond ford",
+   "npc_return": {
+    "who": "Dannet (npc.dannet)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the burn pile, within Millpond ford\" / \"GOES — to Dannet's gate, a place not known yet\" → \"place+ loc.alderwatch.umland.millpond_ford.dannets_fold (site, parent loc.alderwatch.umland.millpond_ford)\", \"time +15 (travel)\"; present [\"Sera[npc.sera]\",\"Dannet[npc.dannet]\"]; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "Introduce himself to Dannet as the sixth hand and report what they saw at the burn pile",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED quest.detail:schema), WTI panel. Quality: memory_gap — Dannet, who gave him leave for the hedgerow watch at t20, does not know him",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "Dannet \"Sera … Heard you were coming. Didn't hear six was coming.\"; REJECTED quest.detail:schema; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 50,
+   "intent": "State the terms to Dannet: sixty a head, equal shares, eighty for the big one",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED creature:schema), WTI panel. MECH-01: the private deal is not stored as a contract; Dannet reads 'a head' as per person ('a straight sixty each') while the party meant per wolf; the sixty never comes up again",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "Dannet \"Sixty a head … Six of you, that's three hundred sixty.\" / \"Then it's a straight sixty each, and I'll say yes … Eighty for the big one only if it's truly mine.\"; \"NOTHING TO BOOK\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "Agree to Dannet's conditions for the watch and the half-ear",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED memory:schema), WTI panel. Quality: Sera's party members Bramm and Vess are recast as Dannet's own hands (same IDs), and the prose leaks the frame ('the engine has him speak now only because his player wrote it') and puts invented words in Alaric's mouth",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_issue:npc_role_recast",
+    "new_issue:meta_leak_in_prose"
+   ],
+   "quality": 2,
+   "evidence": "Dannet \"Sera — this is my Bramm … and Vess, when he's awake. My wife Liva keeps the counts.\"; \"\\\"Sera,\\\" Alaric said — and the engine has him speak now only because his player wrote it. — \\\"Sixty a hand, eighty for the half-ear.\\\"\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 52,
+   "intent": "Ask Bramm to show him the half-ear's track shape before dark",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Bramm shows the prints; same IDs as at t51.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 53,
+   "intent": "Walk the river track below the fold, in view of the wall, and look for where the small-booted man turned off",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the river track below the fold, a place not known yet\" → \"place+ …millpond_ford.the_river_track_below_the_fold (site, parent loc.alderwatch.umland.millpond_ford)\", \"time +15 (travel)\"; \"SEARCH CHECK … d100 96 → FAILURE\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Go back up to the fold, eat with the others and rest through the afternoon",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 2 lines (REJECTED creature:schema ×2), WTI panel; t55 clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Dannet's fold … (booked)\" / \"RESTS … until evening — resolved by the engine: 370 minutes pass; it is now Day 3, 18:00\" / \"RECOVERY — nothing to recover\"; \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Take the watch post on the track side and watch the river track",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the track side of the fold, within Dannet's fold\" / \"WAITS keeping the night watch … (at most 120 minutes …)\" → \"time +120 (activity)\" (18:00 → 20:00).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Keep the watch through the night",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: the night watch was capped at +120 (20:00 → 22:00) while the prose runs to morning ('Then we look at his prints in the morning light'); the clock stays hours behind the story from here to the end",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "wait_cap_120: an all-night watch is booked as a two-hour wait; never reconciled (HUD 'Day 3, 22:00 night' while the story is at dawn; t70/t71 '00:05/00:35' while the prose says morning and 'Past midday')",
+   "npc_return": null,
+   "watch": [
+    "new_issue:clock_desync_night_watch"
+   ],
+   "quality": 3,
+   "evidence": "\"WAITS keeping watch through the night, eyes on the track for a while (at most 120 minutes; the story decides how long it takes …)\" → \"time +120 (activity)\"; prose \"Then we look at his prints in the morning light.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Look at the half-ear's prints with Bramm in the morning light",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok mechanically (search success, the half-ear created from its tracks); the 'morning light' is told at 22:25 (follow-on of t56)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"MOVES — to the prints toward the water and the pens, within Dannet's fold\" / \"SEARCH — the half-ear's prints … d100 26 → SUCCESS\"; mon.monhalfear (strong) created; clock d2 22:00 → 22:25.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 58,
+   "intent": "Go with Bramm and report the tracks to Dannet and Sera",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok ('already here' is right); a spurious PRICE OPEN treats Liva's offered breakfast as a sale",
+   "npc_return": null,
+   "watch": [
+    "new_issue:hospitality_price_open"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO DO — he is already at Dannet's fold.\" / \"ACTION NOT POSSIBLE — … → go: already here\"; \"PRICE OPEN — Liva for four eggs and the last of the bread, getting cold: no binding total was named.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Ask Liva the price of the eggs and bread, then eat and get ready",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the question was not taken as a payment, Liva gives it free. Minor: the prose gives the Rogue a bowstring he does not have",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Liva \"you're asking me for coin over four eggs … Eat.\"; prose \"His bowstring he ran down with a thumb\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Lead downstream with Sera and Bramm, searching the wet gravel for where the trail picks up",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 2 lines (REJECTED fact:engine_owned_fact, quest.progress:schema, quest.detail:schema), WTI panel; t61 clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "hunt_unchosen_destination:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the river track below the fold\" / \"SEARCHES … once he is there\" → \"SEARCH … d100 20 → SUCCESS\" → \"place+ …millpond_ford.wolf_den_under_the_broken_shelf\", \"moved → …wolf_den_under_the_broken_shelf\" (the trail he chose to follow); \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Ease up the slope and look under the shelf from the side",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the den mouth under the broken shelf\" / \"SEARCH — the fresh sign at the den mouth … d100 60 → FAILURE\"; time +15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Set up downwind of the den mouth with Sera and Bramm and wait for the beast to walk in",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: only the move was planned, the wait was not; the narrated hour of waiting was rejected (REJECTED time:time_authority), the clock stayed 23:45. The half-ear arrived as a NEW creature (mon.monwolfoldbeast, 23 HP) instead of the tracked mon.monhalfear",
+   "npc_return": null,
+   "watch": [
+    "new_issue:creature_duplicate",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to downwind of the den mouth, within wolf den under the broken shelf\" (no wait step); prose \"passed her thumb over the grain the whole first hour\"; clock d2 23:45 → 23:45; \"ACTIVE SCENE — Old Grey Wolf A · HP 23/23 · MEDIUM\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "Draw on the wolf and close on it before it bolts",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: the wolf stood at MEDIUM; 'closing on it' was read as an approach (sprint not combinable with an attack), one step reaches SHORT, the blow was correctly not made; the fight began; Sera's Flame Lance killed the wolf before the Rogue could act again",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"COMBAT START … Alaric: moves closer (0 → 1) ¶ ATTACK NOT MADE — Old Grey Wolf A is at MEDIUM; his declared approach brings him to SHORT; Basic Attack reaches ENGAGED at most (step closer again or sprint first). Nothing spent for it.\" / \"Sera: Flame Lance → Old Grey Wolf A ¶ 51 damage … DEFEATED\"; loot pelt + 2 fangs to Alaric.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.monwolfoldbeast"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look: action:move:closer not on the screen (harness); the send carried only the target, the step + attack came from the words; no gap-closing control for the Rogue"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight begun and the approach made; the Rogue never landed a blow in this fight"
+   },
+   "payment": null
+  },
+  {
+   "turn": 64,
+   "intent": "Haul the carcass back to Dannet's on the mule",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED creature:schema, time:time_authority), WTI panel; t65 clean. Minor: +15 booked for a haul the prose gives 'its hour'",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Dannet's fold\" → \"moved → …dannets_fold · time +15 (travel)\"; \"DOES — \\\"I help load the carcass on the mule\\\": … It books nothing\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 65,
+   "intent": "Claim the agreed eighty for the beast before skinning",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (the bounty is Dannet's to hand over; he defers to first light, nothing moved); a spurious PRICE OPEN treats Dannet's offered bread, stew and straw as a sale",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "new_issue:hospitality_price_open"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"PRICE OPEN — Dannet for bread and the tail end of yesterday's stew, straw in the barn to sleep on: no binding total was named.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 66,
+   "intent": "Agree to eighty at first light and ask the total for bread, stew and straw",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: 1 line (REJECTED time:time_authority, recover:recover, thread:engine_owned_combat), WTI panel. MECH-05 handled: the narrator skipped the night to dawn (unchosen, unbooked) and told Dannet counting out the coins; the engine booked nothing and showed a receipt card with the exact amount",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok",
+    "new_issue:narrated_night_unbooked"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; \"RECEIPT CARD — NOT BOOKED: 80 gold from Dannet (the promised price for the old grey wolf, counted at first light) · wallet 98 gold → 178 gold · to take exactly this, send on its own: #pay dec.pay.t62.r3\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 67,
+   "intent": "Accept the 80-gold receipt card via the HUD ('Annehmen…') and say he will watch the count",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "harness_hud_selection_unconfirmed: 'pay:dec.pay.t62.r3' is a selection that opens the confirmation; the confirming control (pay-yes) was not pressed and the words carried no payment, so nothing was booked; the card closed 'expired' and a new card dec.pay.t63.r1 for the same 80 gold was issued. Taken at t68",
+   "npc_return": null,
+   "watch": [
+    "new_issue:pay_card_replaced_new_id"
+   ],
+   "quality": 3,
+   "evidence": "HUD step pay:dec.pay.t62.r3 — \"Annehmen…\"; \"NOTHING TO BOOK\"; new card \"RECEIPT CARD — NOT BOOKED: 80 gold from Dannet (bounty for the dead old grey wolf, counted out stack by stack) … send on its own: #pay dec.pay.t63.r1\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t62.r3"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "the test player sent words together with the selection key pay:<id> ('Annehmen…') instead of the confirming pay-yes control; the product took the words only and replaced the card with a new id (old card expired). HUD label German"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 68,
+   "intent": "#pay dec.pay.t63.r1 (take Dannet's 80 gold)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; no double booking (the expired t62 card was not paid as well)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"RECEIVED — 80 gold from Dannet (bounty for the dead old grey wolf, counted out stack by stack) (card dec.pay.t63.r1). Wallet 98 gold → 178 gold.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Tell Vess he dropped the beast, so the pelt is his; the eighty was Dannet's bounty",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok mechanically. Quality: the player's false claim ('I dropped him' — Sera's Flame Lance killed it) is confirmed by Vess with a 'bolt' the Rogue never shot; Fenner's road-station filed under the realm root (between towns: plausible)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:false_kill_claim_accepted",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "Player \"I dropped him, so the pelt's mine by our word\"; Vess \"Dropped him in front of witnesses — I heard the bolt go in, we all did.\"; \"place+ loc.fenners_road_station (site, parent realm.valedorn_crown)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 70,
+   "intent": "Take Dannet's furrier slip and ask the others whether they are ready to travel south",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (slip handed over and moved to him). Quality: the narrator moves the party south on the road ('The morning warmed') while the state keeps them at the fold at 00:05",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_travel_unbooked"
+   ],
+   "quality": 3,
+   "evidence": "\"REQUESTS — Dannet holds Furrier's slip from Dannet … It changes hands only if they co[nsent]\" → object.moved to pc, \"ITEM + Furrier's slip from Dannet\"; REJECTED time:time_authority, party:party_decision ×3; prose \"The morning warmed.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 71,
+   "intent": "Watch the otter, then move on south along the river road toward Fenner's road-station",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time/route: halt booked at Millpond ford with +30 (00:05 → 00:35) while the prose marches south from morning to 'Past midday'; events 'moved → loc.alderwatch.umland.millpond_ford · moved → undefined'",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "halt_time_vs_route + extractor_dropped (1 line, REJECTED halt:schema, WTI): the halt (washed-out bridge) is plausible, but its place and clock contradict the told march; the clock is never reconciled",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "extractor_emergency",
+    "new_issue:moved_undefined"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — toward Fenner's road-station: on the way something stops him (THE ROAD below); Fenner's road-station is not reached in this reply\" → \"moved → loc.alderwatch.umland.millpond_ford · moved → undefined · time +30 (travel)\"; prose \"Past midday the river road dipped toward a side creek\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 72,
+   "intent": "Ask Sera to lead them upstream while he walks the bank ahead and checks the ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "go_dropped_npc_actor: the go was dropped because the sentence addresses Sera ('Sera, lead us upstream', rule npc_actor) although he walks with the group; his own bank check then failed as 'needs step 1'. Recovered at t73",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "new_issue:go_dropped_npc_actor"
+   ],
+   "quality": 2,
+   "evidence": "cmd.interpreted dropped [{type go, rule npc_actor, quote \"Sera, lead us upstream\"}]; \"NOT DONE — \\\"I'll walk the bank ahead and check the ford's bottom and crossing before the mul[e]\\\": it was to follow step 1, which did not happen\"; \"ACTION NOT POSSIBLE — … → activity: needs step 1\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 73,
+   "intent": "Walk the creek bank upstream with Sera, the others and the mule toward the remembered ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (halt by three starved wolves on the way; clearly shown)",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — toward ford upstream on the side creek: on the way something stops him\" → \"moved → undefined · time +7 (travel)\"; \"VISIBLE THREATS — 3 visible … ACTIVE SCENE — Starved Wolf A · HP 23/23 · SHORT … NOT ARRIVED — Alaric is at Millpond ford. Not reached: ford upstream on the side creek\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 74,
+   "intent": "Ready his blades and step up beside Sera to face the lead wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — one step closer to Starved Wolf A (SHORT → ENGAGED): the engine's distances now\" / panel \"MOVED — Starved Wolf A SHORT → ENGAGED\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "look 1: open:combat-start folded the open section, then action:skill:rogue.basic_attack 'no such control on the screen' (harness); looks 2–3 aim/open without sending; the step came from the words"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1,
+    "note": "approach step carried out; the player chose only the step, the blow followed at t75"
+   },
+   "payment": null
+  },
+  {
+   "turn": 75,
+   "intent": "Strike Starved Wolf A with his blades",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD action:skill:rogue.basic_attack → \"COMBAT START … Alaric: Basic Attack → Starved Wolf A · STA 100 - 5 = 95 ¶ 29 damage → Starved Wolf A HP 23 - 29 → 0 DEFEATED\"; bites 89 → 77; \"Sera: Flame Lance → Starved Wolf C … DEFEATED\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow landed and killed"
+   },
+   "payment": null
+  },
+  {
+   "turn": 76,
+   "intent": "Press the attack on Starved Wolf B with a Piercing Thrust",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Alaric: Piercing Thrust → Starved Wolf B · STA 95 - 9 = 86 ¶ 37 damage → Starved Wolf B HP 23 - 37 → 0 DEFEATED\" / \"COMBAT END … +90 XP … LEVEL UP → Level 4\"; loot 3 pelts, 5 fangs.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 77,
+   "intent": "Spend his level points on agility and vitality, then check the wounded leg",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: no split named and no clarifying question either, the request simply booked nothing; applied at t78. Bramm's linen and salve were moved to Alaric from the narrated hand-off (harmless gift)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; \"ITEM + Clean linen bandage ¶ ITEM + Clay pot of pine-and-tallow salve\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 78,
+   "intent": "#assign AGI 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"AGI +3 -> 14 VIT +2 -> 8 Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 79,
+   "intent": "Wade to the creek above the ford, wash the wound and use the linen and salve",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (both items used up; narrative items without a healing value, HP stays 77)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the creek above the ford, within Millpond ford\" / \"USES — Clean linen bandage; it is used up.\" / \"USES — Clay pot of pine-and-tallow salve; it is used up.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 80,
+   "intent": "Test the leg and start upstream with the others toward the ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; only Sera is present at the arrival (Bramm and Vess, non-members, stay behind; Bramm reappears at t82)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:companions_left_behind"
+   ],
+   "quality": 4,
+   "evidence": "\"CONTINUES — toward ford upstream on the side creek, his own goal …\" → \"moved → loc.alderwatch.umland.millpond_ford.ford_upstream_on_the_side_creek · time +15 (travel)\"; present after [\"Sera[npc.sera]\"].",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 81,
+   "intent": "Scout the crossing first, wading it to check the stones",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH — the crossing (PER 6 vs 6): 50% · d100 57 → FAILURE\"; time +12; stopped footsteps on the dark track told as a new thread.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 82,
+   "intent": "Turn toward the stopped footsteps, hand on blade, and wait to see who shows",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; run ended here by the turn limit",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS quietly to see who or what shows itself for a while (at most 120 minutes …)\" → \"time +120 (activity)\" (01:09 → 03:09); a boot print is found.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    3,
+    4
+   ],
+   "length": 2,
+   "cause": "extractor_dropped: schema lines rejected (answer:schema, then line:schema ×3), WORLD TAKEOVER INCOMPLETE twice running; no visible loss, registration and fee booked correctly"
+  },
+  {
+   "turns": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "length": 4,
+   "cause": "unbooked inn payment at the Broken Cart (one root, four faces): the innkeeper's 'Twenty-one it is' had no coin word, so the agreed 21 g was refused (t39, price_without_coin_word); the open 2-gold offer was then ignored by the planner while the prose pocketed the coins (t40, planner_missed); the night was granted anyway (t41, generous_free_night) and the breakfast served 'as you paid for' was refused as 'not his' (t42, included_food_not_his). Gold stayed 98 throughout"
+  },
+  {
+   "turns": [
+    48,
+    49,
+    50,
+    51
+   ],
+   "length": 4,
+   "cause": "extractor_dropped: one schema line rejected per turn (answer, quest.detail, creature, memory), WORLD TAKEOVER INCOMPLETE four turns running at Dannet's fold; play continued, but the private Dannet deal was never stored (MECH-01) and the same stretch carries the memory gap (t49) and the Bramm/Vess recast (t51)"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Positive: a coherent 80-input campaign around Alderwatch: two Guild contracts taken and paid (t13 30 g, t23 80 g with Sera's agreed 40), a private bounty paid through a receipt card (t66 shown, t68 confirmed, no double booking), four fights all won, contract counts matching the prose (party kills counted, t22), returning people kept their IDs (clerk t13/t23, innkeeper t37, Sera t43, Dannet t48), out-of-reach blows refused with a clear card (t21, t63). Final saved-state integrity OK.",
+  "Rogue combat entry: no binding error and no product-forced extra input; the HUD hold-back at t12 named the fix ('„Näher gehen“ zusätzlich wählen') and the ambush/SHORT openings landed in one input (t12, t75). From MEDIUM the opening blow never lands ('ATTACK NOT MADE … his declared approach brings him to SHORT', t21, t63), so the Mage ally Sera killed 4 of 8 wolves and the whole half-ear fight (t63) from range.",
+  "Lodging and money at the inn were brittle: t24 room search lost, t26 conditional 2-gold room expired on the move although the price matched, t31/t42 paid breakfast 'not his', t37 the same innkeeper forgets him and reprices (2 g → 6 + 15 g), t39 agreed 21 g refused for lack of a coin word, t40 the open 2-g offer ignored while the prose takes the coins, t41 the night granted unpaid.",
+  "Clock drift: flat 60-minute legs for a 'couple of hours' walk (t7), an all-night watch booked as 120 minutes (t56), a narrated night skip (t66) and narrated marches without booking (t45, t70, t71) leave the HUD hours behind the story from t56 to the end ('Past midday' in the prose at 00:35, t71). The player noticed it repeatedly.",
+  "Continuity of people: t17 the reading woman duplicated as Sera (two IDs side by side), t43 Sera's 'Tam' bound to the ford keeper's boy, t51 Sera's Bramm and Vess recast as Dannet's hands plus a meta leak in the prose, t49 Dannet forgets the hedgerow watch, t62 the tracked half-ear arrives as a new creature, non-member companions left behind on moves (t47, t80). 16 WORLD TAKEOVER INCOMPLETE panels (1–3 lines each), play continued every time."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 8,
+  "turns_text": 72,
+  "combat_turns_hud": 5,
+  "refused_false": 0,
+  "harness": 1,
+  "note": "counted over the 80 inputs t3–t82 (creation t1–t2 text). Mixed: t12, t13 (tab-travel), t22, t23 (tab-quests), t63, t67 (pay card), t74, t75; combat among them t12, t22, t63, t74, t75. harness = t67 (selection key pay:<id> 'Annehmen…' sent together with words, the confirming pay-yes never pressed; the card then expired and was reissued under a new id, taken by #pay at t68). Harness looks also at t12 (3), t21 (1, via text), t63 (1), t74 (1): open:combat-start pressed on an open section folds it, then unlisted keys. One correct product hold-back with reason and fix (t12 look 1). No 'Auswahlbindung fehlt' error in this run; HUD attacks were sent and executed (t22 select-target/select-skill, t75 action:skill:rogue.basic_attack). No HUD/text mismatch. HUD labels German in an English game ('Näher gehen', 'Annehmen…', 'HUD-Auswahl nicht sendbar'); the HUD goal line kept 'cull three wolves in the countryside hedgerows' from t17 to the end."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "The guide nt_p2_rogue_hud sets minTurns = maxTurns = 82; the run played all 82 turns (80 inputs after creation) and ended with end.kind 'done', status 'integrity: OK' (0 fold errors, 0 validation problems). No product block: the party stood at the upstream ford with open threads (footsteps, Fenner's road-station, furrier slip)."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 2,
+   "completed": 2,
+   "failed_or_open": 0,
+   "detail": "accepted: Cull one wolf at Millpond ford (t6), Cull Three Wolves in the Countryside Hedgerows (t18); completed: t13 (30 g, level 2), t23 (80 g, 40 to Sera as agreed, level 3 at t22). Private deal with Dannet (t50/t51: sixty a head, eighty for the half-ear) was never stored as a contract; only the eighty was paid (card, t68)."
+  },
+  "hunts": {
+   "attempted": 4,
+   "completed": 3,
+   "detail": "Millpond wolf (t7–t12, ambush kill, credited); hedgerow three (t19–t22, credited with Sera's kills); Dannet's half-ear (t53–t63, killed by Sera, bounty 80 g paid t68); the hollow pack of four (t33–t36) scouted and left alone"
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "t12 ambush (Rogue 1 kill); t21–t22 three wolves (Rogue 1, Sera 2); t63 old grey wolf (Sera 1, the Rogue never struck); t75–t76 three starved wolves (Rogue 2, Sera 1). Rogue 4 kills, Sera 4"
+  },
+  "npc_continuity": {
+   "established": 13,
+   "returns": 5,
+   "reused": 5,
+   "duplicates": 1,
+   "memory_gaps": 3,
+   "detail": "established: clerk t3, reading woman t5, ford keeper t7, Tam t8, Sera t17, Dannet t20, innkeeper t26, inn boy t28, Marta t37, Bramm/Hollis/Vess t43, Liva t51 (Hesen only by note). Returns with the same ID: clerk t13, t23; innkeeper t37; Sera t43; Dannet t48. Duplicate: t17 Sera created beside the reading woman she is (both present). Conflations: t43 'Tam' of Sera's party = the keeper's boy npc.pcboy; t51 Bramm and Vess recast as Dannet's hands. Memory gaps: t37 innkeeper treats him as a stranger, t43 Sera repeats the inverted kill count, t49 Dannet does not know him. Creature side: t62 the tracked half-ear arrives as a new entity. Companions: Sera (party member from t18) absent t24–t41 without a party event, rejoined t42 with the same ID and followed reliably; Bramm/Vess as non-members left behind on moves (t47, t80)."
+  },
+  "places": {
+   "distinct_visited": 15,
+   "returns_to_known_place": 10,
+   "travel_between_towns": 0,
+   "detail": "Alderwatch (transit), guild hall, healer, the Broken Cart, the room; countryside root, Millpond ford, stone yard, pasture, wooded hollow, west road, Dannet's fold, river track, wolf den, ford upstream on the side creek. Returns: guild hall t13, t23; countryside t31; Broken Cart t37; room t41; west road t42; Millpond ford t47; Dannet's fold t54, t64; river track t60. Fenner's road-station (realm root) never reached: halted t71/t73. New places all filed in the right area (umland sites under loc.alderwatch.umland, town sites under loc.alderwatch)."
+  },
+  "quality_halves": {
+   "first": 3.9,
+   "second": 3.65,
+   "split": "t3–t42 / t43–t82"
+  },
+  "playability_late": "Yes, with friction. After 80 inputs contracts, money and companions are still coherent (Sera, Bramm and Vess travel and fight along, the bounty is paid by card at t68, the t73–t76 ambush runs cleanly), but from t56 the clock is hours behind the story ('Past midday' in the prose at 00:35, t71) and people drift in their roles (t43 Tam, t51 Bramm/Vess).",
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 5,
+   "combat_entries_ok": 5,
+   "hud_share": 0.8,
+   "fights_started": 4,
+   "inputs_to_first_blow": 2,
+   "note": "combat_entries = inputs aimed at opening a fight (t12, t21, t63, t74, t75); ok = fight begun or approach carried out; hud_share = 4/5 via mixed (t21 text). inputs to the first own blow per fight: 1 (t12, ambush from SHORT), 2 (t21 → t22 from MEDIUM), none (t63: Sera's Flame Lance killed the wolf before the Rogue acted again), 2 (t74 step chosen by the player → t75). Overall HUD share 8/80 inputs.",
+   "verdict": "Nearly as fluid as a Mage at the entry, not at reach: no binding errors, no product-caused extra inputs, a hold-back that names the fix (t12), and from SHORT the Rogue strikes in one input. From MEDIUM the opening input only closes one band ('ATTACK NOT MADE', t21, t63), so the Rogue strikes in the second input at best and the Mage ally takes the kills meanwhile (half the wolves, the whole t63 fight)."
+  },
+  "arrivals": {
+   "goal": 23,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 2,
+   "scene": 15,
+   "block": 1,
+   "stayed": 2,
+   "lost_wish": 2
+  },
+  "payments": {
+   "count": 8,
+   "amount_ok": 6,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "correct: fee 20 (t4), rewards 30 (t13) and 80 with 40 to Sera as agreed (t23), purchase 2 (t27), Dannet's 80 by receipt card (t66 shown, t68 confirmed; t66 and t68 are the same payment, the card was reissued at t67 under a new id). Not booked although narrated or agreed: t39 (21 g agreed, refused) and t40 (2 g, prose pockets the coins, no card) → amount_ok false. No coins booked as an item, no double booking, no money moved wrongly; the free night at t41 is recorded as a sleep misbooking."
+  },
+  "restrictive_or_generous": "Both, mostly too restrictive around money and small requests: t26 (room within the stated 2-gold limit not booked after the move), t39 (agreed 21 g refused for lack of a coin word), t40 (open 2-gold offer ignored), t31/t42 (paid breakfast 'not his'), t72 (go dropped because Sera was addressed), t14/t77 (stat requests silently booked nothing), t24/t28 (movement wishes lost or turned into scene moves). Too generous at t41 (night in an unpaid room). The core rules held: out-of-reach blows refused with a clear card (t21, t63), invalid stat refused (t29), absent payee refused (t25), narrated money only via receipt card (t66–t68), the private bounty never auto-booked."
+ }
+}

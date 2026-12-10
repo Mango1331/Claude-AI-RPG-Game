@@ -515,3 +515,634 @@ Ursache, Varianten, Änderungen, Repro, Gegenprobe, Ergebnis, Schutzfälle, Kost
 - **Kosten:** 0 USD. **Entscheidung:** übernommen, Commit `407ccc8c` = Kandidat **K4** (K3 + EXT-01, HAN-04, HUD-05,
   BAND-01, EXT-02). Die beiden noch nicht gestarteten Langkampagnen (M3-M-32051, M3-W-32041-T1) und die 14 Gegenproben
   (M4-*) laufen auf K4.
+
+### X-19 Nachtrag – natürlicher Gegenfall aus einem unabhängigen Lauf (Commit `d6a56cca`, nur Test)
+
+- **Befund (Bewertung M3-M-32045, K2 ohne EXT-02):** #65–#78 „Ortsdesync“: Beide Ortszeilen des Extractors (Gildenhalle und
+  Stadt nur per ID) wurden mit „place: $.name: expected string“ verworfen; der Zustand blieb `loc.glassmere`, der Erzähler
+  zeigte den Schalter der Halle. Neun Abgabe- und Annahmeversuche wurden mit „contracts are turned in at a Guild hall“ bzw.
+  „is taken at the Guild hall of Glassmere“ abgelehnt; der Anhängerauftrag (READY seit #61) wurde nie bezahlt.
+- **Gegenprobe (kostenlos, Replay mit den aufgezeichneten Antworten):** K2 `5bbdab5e`: #65 partial, Ort `loc.glassmere`,
+  #67/#68 CANNOT TURN IN. K4 `407ccc8c`: #65 nicht partial, Ort `loc.glassmere.guild_hall`; Kette #66–#68 ohne
+  Gildenhallen-Ablehnung, #68 „TURNS IN … pays 55 gold“. Auch #29 (Glimmerdeep, Ortszeile ohne Namen) ist auf K4 nicht mehr
+  partial.
+- **Test:** `mechnt_extract.test.js` „EXT-02 natural counter-case M3-M-32045 turns 65–68“ (Fixture 203 KB, Geheimnisscan 0).
+  Basis `49b8a38f`: 4 rot (3 EXT-02-Tests und der neue), Kandidat: 10/10.
+
+### Beobachtungen aus den K2-Langläufen (M3-R-32043, M3-M-32045) – Einordnung ohne Eingriff
+
+- **Rogue aus MEDIUM (R-32043 #21, #63):** „ATTACK NOT MADE — … his declared approach brings him to SHORT; Basic Attack reaches
+  ENGAGED at most (step closer again or sprint first). Nothing spent for it.“ Der Planner setzte `sprint: true`; ein Sprint ist
+  nach Kanon (.282 K9, ENT-381) der ganze Zug ohne Angriff. Regelgerecht und klar gemeldet, nichts verbraucht; der Rogue braucht
+  aus MEDIUM eine Runde mehr als die Mage (Fernkampf) und der Warrior (Charge, MECH-03). Kein Eingriff (kein vorsorglicher
+  Rebalance); Bewerter: combat_entry 5/5 in Ordnung.
+- **„arrival pending“ (M-32045 #29, #33):** Tätigkeit am Ziel im selben Zug wie der Weg dorthin wird als „the earlier journey has
+  not arrived yet“ abgelehnt. In diesem Auftrag nur diese 2 Fälle (alle Digests M1/M3). Bestehende Regel (die Ankunft entscheidet
+  die Erzählung); kein Eingriff, im Bericht als Folgezug-Kosten geführt.
+- **Questobjekt nicht verknüpft (M-32045 #30/#37), Aufgabe ohne Wahl (#46, planner_misread_referent), Kreatur nur in der Prosa
+  (#17–#21):** je ein Lauf; Einordnung im Abschlussbericht.
+
+## X-20 EXT-03 – Questzeile für einen bekannten Nicht-Vertrag (Faden, Ziel, Gutschrift) meldet „Weltübernahme unvollständig“
+
+- **Befund:** M3-M-32045 #80 (K2): Der Extractor legte eine Notiz zur Hornissen-Bitte des Wardens unter `quest.detail` mit
+  `"quest":"thread.t42.1"` ab (ein NPC-Bittfaden, kein Gildenvertrag). Die Zeile wurde verworfen („$.quest: matches none of
+  anyOf“), die Antwort zeigte „WORLD TAKEOVER INCOMPLETE … Erneut übernehmen“, der Testspieler drückte „action-retry“, und der
+  Lauf endete im Entwurfshalt („Weltabgleich läuft“). M3-R-32043 #49 (`intent.4`, ein eigenes Ziel) und #60
+  (`credit.21.407600a6`, die Gutschrift der Dannet-Belohnung) ebenso. Korpus des Auftrags: 7 solche Zeilen in 4 Läufen; davon
+  4 bekannte Nicht-Vertrags-Handles, 4 erfundene IDs (A-31002, G-31015).
+- **Ursache:** Der Katalog sagt „FREE HELP: only Guild contracts have formal quest actions“; eine Questzeile für einen Faden, ein
+  Ziel oder eine Gutschrift hat nichts, was die Engine anwenden könnte. Trotzdem zählte sie als verlorene Zeile (`dropped`).
+- **Varianten:** A: Zeile in einen Fakt/Faden umdeuten (neue Wiederherstellung, verworfen: §8 „unnötige Reparaturpfade
+  entfernen“, nicht hinzufügen). B: wie EXT-01: weiter als verworfen protokolliert, aber nicht „unvollständig“ (gewählt).
+  C: jede unbekannte Quest-ID so behandeln (verworfen: eine erfundene ID kann für einen echten Vertrag stehen, dessen Detail
+  dann still verloren ginge).
+- **Änderung:** src/v4/extract.js: `freeHelpHandle` (bekannter Faden, Ziel oder Gutschrift, kein Vertrag); eine Questzeile dafür
+  trägt `free_help` und zählt nicht als `dropped`.
+- **Repro/Test:** mechnt_extract.test.js: M3-M-32045 #80 natürlich (nicht partial, kein Hinweis, Zeile weiter auditiert);
+  synthetisch Ziel, Gutschrift und Faden je mit quest.detail und quest.progress (0 dropped, 0 Deltas); Schutzfall erfundene ID
+  `Q_MASON_CHISEL` und `quest.no_such_contract` bleiben unvollständig, eine Vertrags-ID wird gelesen. Basis 2 rot, Schutzfall
+  grün; Kandidat 13/13. Replay R-32043 #49/#60 auf dem Kandidaten nicht mehr partial.
+
+## X-21 HUD-06 – HUD-Phase „Näher gehen → Basic Attack“: leeres Skillfeld im Plan gilt als „Auswahl verändert“
+
+- **Befund:** M3-R-32049 #11 (K3, Rogue): Die Phase „Näher gehen → Basic Attack → Grey Scrub Wolf A“ mit „I step closer and
+  strike at the wolf“; der Plan trug beide Schritte, band beide (`seqs [1,2]`), ließ aber `skill` des Angriffs leer (`null`).
+  Antwort: „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“, nichts geschah. #10 und #12 im selben Lauf:
+  „Auswahlbindung fehlt oder ist doppelt“ (HUD-05; auf K4 schon behoben: Replay K3 abgelehnt, K4 MEDIUM → SHORT, Kampf eröffnet).
+- **Ursache:** `reconcileHudPlan` vergleicht jedes Feld des gebundenen Schritts mit der Auswahl; `null` gilt als anderer Wert.
+  Bei einer gewählten Kampfphase führt die Engine aber die Schritte der Auswahl selbst aus (runtime.js `combatChoice`), nie die
+  Felder des Plans.
+- **Änderung:** src/action_input.js: In einer Phase-Auswahl ändert ein leeres Feld des gebundenen Schritts nichts; ein anderer
+  Wert (andere Fähigkeit, anderes Ziel) wird weiter abgelehnt. Andere Auswahlarten (Einzelangriff, Handel, Reise) unverändert,
+  weil dort die Planbefehle ausgeführt werden.
+- **Repro/Test:** mechnt_hud.test.js mit dem geborgenen Fixture M3-R-32049 (letzter gespeicherter Chat und Bodies des
+  Budgetwächters, Salvage-Pfad von build_naturtest.mjs; Geheimnisscan 0): #10, #11, #12 gehen durch (MEDIUM → SHORT);
+  Schutzfall: andere Fähigkeit, anderes Ziel, Einzelangriff mit leerem Skill weiter abgelehnt. Basis `d6a56cca`: 1 rot (#11),
+  #10/#12 und Schutzfall grün (HUD-05 schon drin); Kandidat 10/10.
+- **Nicht behoben, eingeordnet:** M3-W-32047 #24/#25 („Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht
+  erhalten“): Der Extractor hatte das magere Wolfspaar in #23 auf ENGAGED gesetzt, während er noch in der Senke lag; „I burst from
+  the hollow“ wurde zu „move closer“ auf ein schon ENGAGED stehendes Ziel, die Reparatur machte daraus einen Szenenweg, und die
+  Einzelangriffswahl passte nicht mehr. Ursache ist die Bandmeldung (BAND-01 zielt darauf, auf K4 nur natürlich prüfbar).
+
+## X-22 HUD-07 – Rast- und Handelsbereich: Steuerelemente ohne Schlüssel, für den Testspieler unerreichbar
+
+- **Befund:** M3-R-32049-T1 (K4, Rogue) Zug 39: Er öffnete „Rasten“, um in der Küchenecke der Suppenküche bis Tagesanbruch zu
+  rasten. Der Bereich stand als Bildschirmtext da („30 Minuten … Bis Tagesanbruch (06:00) … Rast beginnen Eingabetext zuerst
+  senden oder leeren.“), seine Liste „CONTROLS YOU CAN USE“ enthielt aber nur Tabzeile und Audioleiste; vier Blicke mit
+  erfundenen Schlüsseln („rest-choice=till_dawn“, „rest-start“), dann beendete die Runner-Regel den Lauf („4 HUD looks in one
+  turn without playing it“). Der Rastbereich wurde in keinem früheren natürlichen Lauf über das HUD bedient. Prüfung aller
+  Tabs mit dem echten Composer (Zustand vor Zug 39): auch im Handel fehlten Gegenpartei, Angebot, Menge, „Kaufen“,
+  „Verhandeln“, „Als freien Text vorbereiten“ und „nur Rollenspiel“; im Korpus öffneten Spieler den Handelstab elfmal und
+  handelten danach in Worten („I buy the stew … at 2 gold“, „I settle now, Berta — three gold“); über das HUD bedienbar
+  waren nur die Zahlungszeilen mit `data-av-pay` (4 Nutzungen). Party: Einladungsauswahl
+  und Aktionsknöpfe (`data-party-action`) ebenso ohne Schlüssel, im Korpus nie versucht; Wege & Ziele: nur das Suchfeld.
+- **Ursache:** Der Runner kennt ein Steuerelement an seiner `avereth-*`-ID oder einem `data-av-*`-Attribut (die Konvention aller
+  übrigen Composer-Elemente). Rast- und Handelsbereich sind ältere Teile ohne IDs. Der Grund eines geschlossenen Knopfes stand
+  bei „Rast beginnen“ nur im per `aria-describedby` verknüpften Element, das der Runner nicht las („closed“ ohne Grund).
+- **Varianten:** A: Runner leitet Schlüssel aus Beschriftungen ab (verworfen: „Kaufen“ wird „Verkaufen · 12 gold“, Beschriftungen
+  sind nicht eindeutig). B: IDs im Produkt nach der vorhandenen Konvention (gewählt; keine Verhaltensänderung, auch für
+  Tastatur- und Testpfade). C: dazu Party und Suchfeld (zurückgestellt: im Korpus nie versucht; kein vorsorglicher Ausbau).
+- **Änderung:** src/action_composer.js: `avereth-rest-duration`, `-minutes`, `-start`. src/ui_trade.js: `avereth-trade-party`,
+  `-offer`, `-confirm`, `-ask`, `-draft`, `-roleplay`, Mengenfelder `data-av-qty` mit `aria-label` „Menge: …“; „Kaufen“ und
+  „Als freien Text vorbereiten“ verweisen per `aria-describedby` auf die Preis-/Grundzeile `avereth-trade-why`.
+  tools/st_live/live/hud.mjs (Runner): Grund eines geschlossenen Elements auch aus `aria-describedby`.
+- **Repro/Test:** tests/ui/hud07_rest.test.js mit dem Original-Chat M3-R-32049-T1 vor Zug 39 (Fixture 108 KB, Geheimnisscan 0),
+  echter Composer in Chromium, Scan und Markierung des Runners: Rastdauer, Minuten, „Rast beginnen“ gelistet, „bis
+  Tagesanbruch“ sendet `#rest until dawn`; Gründe bleiben (Text im Eingabefeld, Minuten außerhalb 1–1440); Handel: Schlüssel
+  gelistet, Kauf mit leerem Beutel geschlossen mit Grund, „Verhandeln“ entwirft `trade.ask` an die Köchin. Basis `d6a56cca`
+  3 rot, Kandidat 3/3.
+- **Nicht behoben:** Party-Panel und Ziel-Suchfeld (siehe C).
+
+## X-23 HUD-08 – Runner: Worte allein liefen per jQuery-Trigger an der Prüfung der Seite vorbei
+
+- **Befund:** M3-W-32041-T1 (K4, Warrior) Zug 62: Im Kampf gegen den blutenden Eber markierte er „Heavy Slash“ im Kampfpanel
+  (Chip „Aktionsziel wählen.“); „action-send“ stand nicht auf dem Bildschirm (ein Blick). Dann sandte er nur Worte („I strike
+  with Heavy Slash while the boar stands bleeding.“). Die Nachricht stand im Chat, ohne Avereth-Daten, und es folgte kein
+  Modellaufruf (Ledger und server.log enden 18:02:01/18:02:08); Lauf beendet „no reply after the message“. Bildschirm: Status
+  „HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)“.
+- **Ursache:** run_live.mjs spielte eine Entscheidung ohne HUD-Schritte mit `driver.send`, das `$('#send_but').trigger('click')`
+  ausführt. jQuery ruft dabei zuerst seine eigenen Handler (SillyTaverns Senden) und erst danach den nativen Klick, den der
+  Composer in der Capture-Phase prüft. SillyTavern legte die Nachricht also an, bevor die Seite ablehnen konnte; die Engine
+  lehnte dann bei der Generierung ab (`reserve` → `guard` → `abort`). Ein echter Mausklick (und Enter) läuft zuerst durch die
+  Prüfung: die Worte bleiben im Eingabefeld, der Grund steht da (HUD-01), der Runner liest das als Blick (HUD-02). Mit echtem
+  Composer und Originalzustand reproduziert; Produktfehler für Menschen: keiner.
+- **Varianten:** A: `driver.send` allgemein auf echten Klick umstellen (verworfen: ältere Werkzeuge und Tests mit Platzhalterseiten
+  nutzen den Trigger). B: im Live-Runner bei eingeschaltetem HUD Worte allein über `driver.act` ohne Schritte (gewählt; derselbe
+  Weg wie die Worte gemischter Züge, im Korpus vielfach bewährt), Zeitmessung ab dem Klick. C: Produkt legt eine abgelehnte
+  Nachricht wieder zurück ins Eingabefeld (verworfen: nur über einen Weg erreichbar, den Menschen nicht nehmen; neuer
+  Reparaturpfad).
+- **Änderung (nur Runner):** tools/st_live/live/run_live.mjs `playTurn`; driver.mjs `act` setzt `submittedAt` auch für Worte allein.
+- **Repro/Test:** tests/live_runner/hud08_words_send.test.js: echter Composer, Originalzustand vor Zug 62 mit Kampfpanel,
+  SillyTavern-Platzhalter in dessen Reihenfolge (GENERATION_STARTED, AFTER_COMMANDS, Nachricht, MESSAGE_SENT, Guard) hinter
+  einem minimalen jQuery mit dessen Reihenfolge. Fix: Blick mit dem Ablehnungsgrund, keine Nachricht im Chat, Worte im
+  Eingabefeld; nach „Entfernen“ wird gespielt. Ursache: der bisherige Weg (HUD aus) legt die Nachricht an, die Engine bricht ab.
+  Basis K5: rot (playTurn fehlt; der alte Weg zeigt den Fehler), Kandidat 2/2.
+- **Folge für die Läufe:** K6 = K5-Produktcode + HUD-08; M3-W-32047-T1 läuft noch auf K5 (seltene Lage: Markierung ohne Ziel und
+  danach Worte allein).
+
+## B-05 (Beobachtung, kein Eingriff) – Gebührenzusage „Twenty gold works.“ mit Münzübergabe bleibt offen; Folgekette
+
+- **Befund:** M3-R-32049-T1 #4 (K4): „"Twenty gold works." I hand her the coin to complete the registration.“ Plan: guild.register +
+  pay 20 an die Registrarin; die Planreparatur (recipient_quote „the clerk“ stand nicht im Text) setzte `money` auf null. Beide
+  Schritte „pending“ („he has not agreed to pay“ / „NOT REGISTERED … no free payment was proposed“), `dec.registration` (20 Gold)
+  geöffnet. Der Erzähler erzählte die Registrierung trotzdem als vollzogen (Marke, Stempel). Daraus entstand bis #20 eine
+  erfundene Bürokratie; #11 kaufte er für 50 Gold einen nicht kanonischen „Eintrag in die Stammrolle“ (offer canon:false), den
+  die Gildenpreis-Wache nicht als Registrierung erkannte; Mitglied wurde er nie (#12/#17 „not a Guild member“).
+- **Prüfung (kostenlos):** `payArgument` liest „Twenty gold“ nur mit Geldzitat (bei `money: null` „no_money_argument“); auch mit
+  Zitat ist der Akt „unclear“ (Betrag und Übergabe in verschiedenen Sätzen), `agreesToAmount` erkennt „works.“ nicht. Beide
+  Regeln liegen im eingefrorenen Finanzleser (N9 B); derselbe Typ wie HAN-03 (M1-A-31001 #8), dort verworfen.
+- **Nicht umgesetzt:** Eine eigene Lesart in commands.js wäre ein zweiter Finanzleser neben dem eingefrorenen; die Erkennung
+  umbenannter Registrierungsangebote („entry in the master roll“) wäre eine Wortliste (kein vorsorglicher Ausbau). Zur
+  Nutzerentscheidung: Lockerung von N9 B für „Betrag im einen Satz, Übergabe im nächsten“ bei einer offenen Gebühr, oder eine
+  sichtbare Gebührenkarte mit „Bezahlen“ für `dec.registration`.
+
+## X-24 HUD-09 – Runner: Knöpfe des Gildenbretts im Chat ohne Schlüssel
+
+- **Befund:** M3-R-32049-T1 #5 (K4): Novice-Brett mit fünf „Annehmen“ unter der Antwort; im Bildschirmtext des Spielers, nicht
+  in seiner Steuerelementliste (Bewerter: „screen text without HUD keys“). Verträge nahm er nur in Worten an.
+- **Ursache:** scanHud las aus dem Chat nur das neueste Kampfpanel. Die Knöpfe tragen `data-avereth-quest` (Schlüssel
+  `quest:<id>`), der Composer nimmt den Klick überall im Chat an.
+- **Änderung (nur Runner):** hud.mjs: neuestes `.avereth-board`/`.custom-avereth-board` im Chat als Wurzel, Bereich „board“.
+- **Repro/Test:** tests/live_runner/hud09_board.test.js: echter Composer, Brett per `boardView` aus dem Originalzustand nach #5
+  (mit und ohne `custom-`): fünf `quest:<id>`; ein Klick bekommt „not a Guild member“ (Registrierung offen, vgl. B-05),
+  nichts gesendet. Basis rot (keine Schlüssel), Kandidat grün.
+
+## X-25 QAB-01 – Vertrag aufgegeben für „Strike that one from my name“ (M3-M-32045 #46)
+
+- **Befund:** M3-M-32045 #46 (K2, Mage): Der Schreiber fragte nach einem vom Erzähler erzählten Aushang („Ledger Correction …
+  Sent for, or just spoken with?“, #45 korrekt abgelehnt: kein solcher Vertrag). Antwort: „Just spoken with … Drev only asked
+  me to come back … for his word on the chisel. Strike that one from my name and keep it clear of the board for me“. Plan:
+  quest.abandon des einzigen aktiven Vertrags (Meißel); Engine: „GIVES UP … the clerk strikes it from the ledger and takes back
+  its contract slip“. Geschützte Folge (Quest), nicht umkehrbar. Bewerter: misbooking, planner_misread_referent. Auf `b2b3acb7`
+  unverändert.
+- **Ursache:** Der Agency-Guard prüft bei Verpflichtungen Zitat, Frage, Erinnerung, Plan, Verneinung und Sprecher, aber nicht,
+  ob die Worte überhaupt einen Vertrag aufgeben oder nennen. „that one“ zeigte auf den erzählten Aushang; der Planer band es an
+  den aktiven Vertrag, weil der Satz davor „the chisel“ nannte.
+- **Varianten:** A: Bestätigungskarte vor jeder Aufgabe (verworfen: neuer Entscheidungspfad, Folgezug auch bei klaren Worten).
+  B: Engine lehnt mit Grund ab (verworfen: der Guard ist der vorgesehene Ort für wahrscheinliche Fehllesungen, §4.6).
+  C: Guard-Regel „referent“: nur die Sätze, die das Zitat selbst tragen, müssen die Aufgabe ausdrücken oder einen Vertrag
+  nennen, so wie der Planer es gelehrt bekommt (gewählt). Erste Fassung las alle Sätze, die das Zitat nur in drei Wörtern
+  berührt (dort stand „chisel“), und blieb grün für den Fehlfall; zweite Fassung ohne Vertragsnomen ließ zwei bestehende
+  Tests rot werden („I am done with this job“, r281 O4-C; der Planerabwurf „plan“ in planner_c2 #22): die Nomen quest,
+  contract, job, slip aus den Beispielen des Prompts gehören dazu.
+- **Änderung:** src/v4/agency.js Regel `unnamed`: Verben abandon, give up, cancel, quit, drop; Nomen quest, contract, job,
+  slip; oder ein Wort des Vertragstitels (ohne „guild“). src/v4/catalog.js guardContext: aktive Verträge mit Titel.
+- **Repro/Test:** tests/replay/mechnt_abandon.test.js: Original #46 gibt nichts auf (Vertrag aktiv, Schein bleibt); „Strike that
+  one“ entfernt mit Regel `unnamed`; Schutzfälle: alle Beispiele des Prompts, „I'm giving it up“, „I quit“, „I am done with this
+  job“, ein genannter Vertrag; unbekannte Quest-ID der Engine überlassen. Basis 2 rot, Schutzfälle grün; Kandidat 4/4.
+  Korpus testrun_10b: #46 ist die einzige natürliche quest.abandon-Ausgabe.
+- **Abnahme:** npm test 4484/4484, test:tools grün, Batch 0 nicht angenommen, Modern 0 offen. Commit `bb07cb34` (K7).
+- **Natürliche Gegenprobe:** M3-W-32055 und die vierzehn M4-Läufe laufen auf K8 (= K7 + EXT-04, Umstellung 18:47 vor dem ersten Start); eine natürliche Aufgabe ist selten
+  (Korpus: 1), daher zählt vor allem, dass keine legitime Aufgabe fälschlich entfernt wird.
+
+## X-26 EXT-04 – bekannter Gegenstand per ref und Erinnerung nur mit regard fielen aus der Weltübernahme
+
+- **Befund:** Phase 3, Ursache „extractor_incomplete“/„extractor_dropped“: Zeilen, die der Zeilenvertrag ausdrücklich
+  vorsieht, fielen als dropped heraus und erzeugten das Panel „WORLD TAKEOVER INCOMPLETE … Erneut übernehmen“ (jede eine
+  Wiederherstellungsgelegenheit mit Folgezug oder offener Weltlücke). M3-R-32049-T1 #14: der Stempel auf dem Eintrittsschein
+  (`{"type":"object","ref":"obj.t26.days_entry_slip","mark":"stamped …"}`) ging verloren. Erinnerungen nur mit „regard“ (wie
+  jemand Alaric seither sieht) fielen in M1-G-31012 #18, M3-M-32045 #56 und M3-R-32049-T1 #23 heraus (6 in Phase 3).
+- **Ursache:** Der Zeilenvertrag nennt einen bekannten Gegenstand „by its OBJECTS id as ref, with mark“ und eine Erinnerung
+  mit „regard: how one of them regards Alaric since“; das Zeilenschema verlangte trotzdem den Namen des Gegenstands und den
+  Text der Erinnerung. Gleiches Muster wie EXT-02 (Orte und Kreaturen).
+- **Varianten:** A: Prompt fordert Name/Text immer (verworfen: Vertrag widerspräche sich, zusätzliche Tokens, Modell hält es
+  nicht zuverlässig). B: Schema lockern für alle Objektzeilen (verworfen: ein neuer Gegenstand ohne Namen wäre ein leerer
+  Eintrag). C: `softLine` füllt nur die ausgelassenen Felder aus dem bekannten Datensatz: bekannter ref → Name des Objekts,
+  daraus `object.mark`; Erinnerung ohne Text mit regard.note → die Notiz ist der Text (gewählt).
+- **Änderung:** src/v4/extract.js `softLine` (+6). Keine Prompt-Änderung.
+- **Repro/Test:** tests/replay/mechnt_extract.test.js (+4): natürlich R-32049-T1 #14 (`object.marked` auf
+  `obj.t26.days_entry_slip`, nicht partial); natürlich G-31012 #18, M-32045 #56, R-32049-T1 #23 (regard-Erinnerung, nicht
+  partial); Wächter: unbekannter ref bleibt dropped, nackte Erinnerung bleibt dropped; synthetisch. Basis 3 rot (Wächter grün),
+  Kandidat 4/4. Neue Fixture `M3-R-32049-T1.json.gz` (Geheimnisscan 0).
+- **Abnahme:** npm test 4488/4488, test:tools OK (40 Dateien), Batch 2235 Fälle / 231 abweichend / 0 nicht angenommen, Modern
+  298 / 0 offen. Commit `62cbe0f2` (K8).
+- **Natürliche Gegenprobe:** M3-W-32055 (K8, endete in Zug 19 an HUD-10), M4-A-31001 und M4-A-31002 auf K8; die übrigen
+  Läufe auf K9 (enthält EXT-04). Gezählt wird, ob noch Panels „WORLD TAKEOVER INCOMPLETE“ für diese beiden Zeilenformen
+  erscheinen.
+- **Restrisiko:** andere Schema-Abwürfe bleiben (feature mit Schlüssel „feature“, unbekannte Typen offer_line/regard,
+  coin.gift-Phase „recount“, ungültiges JSON); bewusst nicht als Reparaturpfade ergänzt.
+
+## X-27 GELD-02 – Gildengebühr an den Schreiber: „counterparty the clerk is not Guild“
+
+- **Befund:** M3-M-32045 #4–#6 (Mage, K2): „I pay the clerk and sign the slip“, „the 20 gold registration fee to the clerk“,
+  „from the Guild Registration Clerk at the counter“. Die Registrierung (`offer.registration`, Verkäufer `guild`, Kanon)
+  wurde dreimal nicht gebucht; stattdessen kam eine generische Handelsnachfrage. Die Gebühr wurde erst in #10 bezahlt.
+  Bewertung: drei falsche Ablehnungen, „clarify_trade“.
+- **Ursache:** `acceptanceWhy` vergleicht die genannte Partei mit dem Katalogetikett des Verkäufers („Guild“). Die Gilde
+  verkauft ihre eigenen Angebote aber über die Leute an ihrem Schreibtisch, und der Planer nennt diese Person.
+- **Varianten:** A: Planerprompt verlangt „Guild“ als Partei (verworfen: widerspricht dem natürlichen Wortlaut, das Modell
+  hält es nicht zuverlässig). B: Etikett um „Guild clerk“ erweitern (verworfen: „Guild Registration Clerk“ und „woman of
+  fifty or so“ träfen weiterhin nicht). C: Prüfung der Gildenseite `guildSide(s)`: das Wort guild, eine Schreibtischrolle
+  (clerk, registrar, receptionist, desk) oder Name, Beruf, Merkmale oder Beschreibung einer anwesenden Schreibtischkraft, die
+  ihn bemerkt; nur bei Kanonangeboten (gewählt).
+- **Änderung:** src/v4/guild.js `guildSide` (+16); trade.js `acceptanceWhy(..., { side })`; planner.js und commands.js geben
+  `side` nur bei Kanonangeboten mit. Keine Prompt-Änderung.
+- **Repro/Test:** tests/replay/mechnt_trade.test.js (+3): natürlich #4–#6 gebucht (−20, kein Nachfragepanel); Wächter: der
+  Bauer ist keine Gegenpartei, der Schreiber bei einem Nicht-Gildenangebot (Zimmer bei Tam) ebenso nicht; Prädikat (5 wahr,
+  3 falsch). Basis `62cbe0f2` 2 rot (Wächter grün), Kandidat 13/13.
+- **Abnahme:** npm test 4491/4491, test:tools OK (40 Dateien), Batch 2235 / 231 / 0 nicht angenommen, Modern 298 / 0 offen.
+  Commit `64e48518`.
+- **Natürliche Gegenprobe:** Läufe mit Gildenregistrierung: M3-W-32057 (K9) sowie M3-M-32059, M3-R-32061 und die M4-Läufe mit Gildenstart auf K12 (enthält K9).
+- **Restrisiko:** eine Partei, die nur ein Pronomen nennt („her“), trifft nicht; sie trifft auch vorher nicht.
+
+## X-28 HAN-05 – bedingte Position als Teil der Bestellung; Bericht in eigener Rede als Annahme
+
+- **Befund:** M3-M-32051 #70–#82 (Mage, K4): Fährmann Dowe bietet eine feste Studienfahrt (12 Gold) und eine bedingte
+  Plankenüberquerung („not offered tonight“, „walked while Dowe holds the rope“). Jede Annahme der Fahrt nannte „Dowe“,
+  „plank“ und „hold“ und endete in einer generischen Handelsnachfrage (#73–#76, #80). In #70 galt die neue Fahrt zu 4 Gold
+  als „erhöht“ gegen den bedingten Preis von 2 Gold; der Hinweis nannte die 12-Gold-Linie. Bewertung: Handelsblockade
+  über 13 Eingaben.
+- **Ursache:** `selectionWhy` zählte alle Positionen, auf die seine Worte verweisen, als bestellt, auch nicht bindende. Eine
+  bedingte Position kann aber gar nicht angenommen werden (.142). Der Preiswächter `raised` verglich ebenfalls mit
+  nicht bindenden Positionen und nannte im Hinweis die erste passende statt der tieferen.
+- **Aufgedeckt:** Ohne die falsche Nachfrage zeigte #78 eine Fehlbuchung: '"I came to study that light, not make it. I hired
+  Dowe to pole me out to it …"', seine Antwort an den Kätner, wurde als Annahme über 12 Gold gebucht.
+- **Varianten:** A: Planerprompt „nenne nur die gewählten Positionen“ (verworfen: die Worte gehören zur Szene, das Modell
+  folgt dem nicht sicher). B: bedingte Positionen im Katalog ausblenden (verworfen: der Spieler soll sie sehen). C: nur
+  feste Positionen gelten als bestellt; der Preiswächter vergleicht nur mit bindenden festen Preisen und nennt diese
+  Position (gewählt). Für #78: A2 Prompt „Rede ist kein Handeln“ (verworfen: gesprochene Annahmen „I'll take it“ zählen);
+  B2 jeder Bericht in der Vergangenheit fällt (verworfen: erzählte Taten zählen nach der Planerregel); C2 nur ein Handel in
+  seinen eigenen Anführungszeichen, in der Vergangenheit, ohne Präsensverb der Handlung, nur für offer.accept, buy, pay,
+  sell (gewählt). Ein erster Zuschnitt auf alle Typen verwarf auch eine Abgabe („I killed six gnolls at the cut“,
+  b17-mage#209) und wurde verworfen.
+- **Änderung:** src/v4/trade.js `selectionWhy` (+5); src/v4/world.js Preiswächter `lower` (+6/−3); src/v4/agency.js
+  `REPORTED_TRADE`, `reported`, `ownSpeech` und eine Regel (+24).
+- **Repro/Test:** tests/replay/mechnt_trade.test.js (+5, 18 insgesamt): natürlich #70 (Angebot zu 4 Gold, kein Hinweis auf
+  höheren Preis), #73–#76 und #80 (gebucht, −12), #78 (verworfen als retrospective, Gold gleich); Wächter: feste Auslassung
+  bleibt Fehler, erzählte und gesprochene Annahme zählen, Abgabe als Bericht zählt; neues Verhalten: bedingte Position nicht
+  bestellt, „I paid you at the landing“ in Rede verworfen. Basis `64e48518` 6 rot (Wächter grün), Kandidat 18/18. Die
+  Berichtsform kommt in 198 natürlichen Zusagen einmal vor (#78). Neue Fixture `M3-M-32051.json.gz` (Geheimnisscan 0).
+- **Abnahme:** npm test 4496/4496, test:tools OK, Batch 2235 / 231 / 0 nicht angenommen, Modern 298 / 0 offen. Commit
+  `b10212d0`.
+- **Natürliche Gegenprobe:** Läufe mit Handel auf K12 (enthält K9): M3-M-32059, M3-R-32061, M4-F-31010, M4-F-31013.
+- **Nicht abgedeckt (andere Ursachen):** M3-M-32051 #42 (Angebot nicht erfasst, REJECTED #41), M1-C-31006 #5/#6
+  (agreed_gold ohne Beleg, Reparatur teilt die Linie), M3-W-32041 #11 (party_words nicht übernommen).
+- **Restrisiko:** ein Bericht ohne Anführungszeichen („I told him I had paid“) wird weiter nach der Planerregel gelesen.
+
+## X-29 HUD-10 – „Aktionsziel wählen.“ im Kampf mit einem einzigen Gegner
+
+- **Befund:** M3-W-32047-T1 #11 (Wolf A) und #22 (Quarry Spider B), K5: Der Spieler wählte nur den Skill
+  („select-skill:warrior.heavy_slash“); der Composer antwortete „Aktionsziel wählen.“, der Senden-Knopf fehlte, und es
+  brauchte einen weiteren Blick (Bewertung: hud_target_required 2). M3-W-32041-T1 #62 (K4, blutender Eber): dieselbe Lage
+  führte über den Runnerfehler HUD-08 zum Laufende. **M3-W-32055 #19 (K8, Wild Boar A): dieselbe Lage beendete den
+  Langlauf** („4 HUD looks in one turn without playing it“; der Spieler versuchte „action-send“, das nicht angezeigt war,
+  und einen Skillschlüssel, den es nicht gibt).
+- **Ursache:** `action_composer.js` verlangt für eine Aktion gegen einen Gegner ein gewähltes Ziel, auch wenn genau ein
+  Gegner im Kampf ist. Der einzige Gegner ist aber das Ziel.
+- **Varianten:** A: Runner wählt das Ziel selbst (verworfen: verdeckt den Produktfehler, gilt nicht für Menschen). B: Hinweis
+  „Gegner antippen“ verbessern (verworfen: bleibt ein Zusatzklick ohne Entscheidung). C: Composer nimmt den einzigen
+  feindlichen Gegner als Ziel; bei mehreren entscheidet er wie bisher (gewählt).
+- **Änderung:** src/action_composer.js (+4/−1).
+- **Repro/Test:** tests/ui/hud10_target.test.js (neu, echter Composer in Chromium, Kampfpanel wie von src/hud.js gerendert,
+  Markierung des Runners): #11, #22 und M3-W-32055 #19 senden den Skill allein mit dem einen Gegner als Ziel, `action-send` ist
+  sichtbar und spielt den Zug; Wächter M3-W-32047-T1 #20 (zwei Spinnen): Ziel bleibt seine Wahl, „Aktionsziel wählen.“,
+  kein Senden; die gewählte Spinne wird genommen. Basis rot (1 von 2, Wächter grün), Kandidat 2/2. HUD-01 und HUD-07 grün.
+  Fixtures: drei Chatausschnitte aus M3-W-32047-T1 und einer aus M3-W-32055 (Geheimnisscan 0).
+- **Folgeanpassung:** tests/live_runner/hud08_words_send.test.js: Die Szene von HUD-08 (#62, ein Eber) hat seit HUD-10 keine
+  Markierung ohne Ziel mehr. Der erste Test prüft dort jetzt, dass die erste Entscheidung den Zug spielt. Der Weg „Worte
+  allein“ des Runners wird an der Zwei-Spinnen-Szene geprüft, unverändert in Ablauf und Erwartungen.
+- **Abnahme (0c0dc4ad = K9):** npm 4498/4498; test:tools 260/260 (erster Lauf rot: HUD-08-Tests 33/34, deren Szene seit HUD-10
+  nicht mehr gilt, siehe Folgeanpassung); Batch 2235 Fälle, 0 nicht akzeptiert; modern 298 Fälle, 0 offen.
+- **Natürliche Gegenprobe:** M3-W-32057 (Warrior, HUD, K9) und die Läufe auf K12 (enthält K9).
+- **Restrisiko:** Bei mehreren Gegnern bleibt der Zusatzschritt; das ist gewollt (keine Wahl für ihn).
+
+## X-30 LOC-01 – Ortszeile ohne eigenen Weg in einen anderen Ort derselben Siedlung rastet still ein
+
+- **Befund:** M3-M-32051 #6 (Mage, K4): „I take the wolf cull notice to the clerk and ask her to mark it to me“ – die Antwort
+  führte ihn aus der Gildentür durch das Westtor an den Wegrand. Ohne eigenen Weg rastete die Ortszeile in die Gildenhalle
+  zurück (§13.7.3, richtig), aber still: der Wegrand ist ein Ort der Stadt wie die Halle, und nur ein Ort einer anderen
+  Siedlung löste den Hinweis aus. Erzählung und Stand liefen vier Eingaben auseinander (#7–#9 „within Adventurers' Guild
+  hall“, ein Schleichwurf gegen die Schreiberin am Bach) bis zu seinem eigenen Weg in #10. Dieselbe Lage: M3-M-32045 #38/#39
+  (Akademie, nachdem „heading for the academy“ als Ziel notiert war), M3-W-32041 #28 (aus der Gildenhalle an die Torgabelung).
+  Korpus: 13 eingerastete Ortszeilen in 652 Antworten, 8 davon ohne jeden Hinweis.
+- **Ursache:** `world.js placeNotBooked` meldete einen Overreach nur, wenn die Ortszeile außerhalb seiner Siedlung oder
+  seines Gebiets lag (`away`; `inArea` zählt Geschwisterorte unter demselben Elternort mit). Ein anderer Ort derselben
+  Siedlung wurde still zurückgesetzt.
+- **Varianten:** A: den Ortswechsel buchen (verworfen: kein Weg von ihm, N-Regel „er entscheidet nur, was PLAYER ACTIONS
+  nennt“). B: nur die Erzähler-Korrektur ohne Hinweis (verworfen: der Spieler sieht keinen Grund, warum er woanders steht).
+  C: jede Ortszeile, die ihn an einen Ort setzt, dessen Linie seinen Standort nicht enthält, wird wie ein Reise-Overreach
+  gemeldet (Hinweis „NOT APPLIED“ + Korrektur), außer der Extraktor meldet selbst schon einen (gewählt).
+- **Änderung:** src/v4/world.js `placeNotBooked` (+5/−1): `elsewhere = !lineage(s, id).includes(s.scene.at)`.
+- **Repro/Test:** tests/replay/mechnt_place.test.js (neu, 4 Tests): M3-M-32051 #6 Hinweis + Anzeigezeile, bleibt in der
+  guild_hall; M3-M-32045 #38/#39 und M3-W-32041 #28 ebenso. Wächter: M1-A-31001 #5 (ein Ort innerhalb dessen, wo er steht:
+  rastet ein, kein Hinweis), M3-M-32051 #10 (eigener Weg zum Rand gebucht, kein Hinweis),
+  M3-W-32041 #10 (der eigene Overreach des Extraktors bleibt der einzige). Basis 2 rot, Wächter grün; Kandidat 4/4.
+  Korpus danach: von 13 Einrastungen 3 still (alle innerhalb seiner eigenen Linie).
+- **Folgeanpassung:** tests/v4/r283_user24.test.js (letzte Zusicherung: `[at, rejected]` = `[BATH, []]` und die Korrektur
+  zum Laden des Physikers, statt keiner Korrektur). modern_accepted.json: zwei exakte Einträge hearth-243#64 und rowan-244#62
+  (Ursache LOC-01: die Antwort führte ihn beim Bezahlen von Ossen vom Markt ins Bierhaus; einzige Änderung `overreach.noted`).
+- **Abnahme (d9ac3408 = K10):** npm 4502/4502; test:tools OK; Batch 2235/231/0 nicht akzeptiert; modern 298, 0 offen
+  (20 exakte Einträge).
+- **Natürliche Gegenprobe:** M3-M-32059 (Mage, HUD), M3-R-32061 (Rogue, HUD) und 12 M4-Läufe auf K12 (enthält K10).
+- **Restrisiko:** Ein Hinweis „NOT APPLIED“ kann einen Spieler irritieren, wenn die Erzählung nur beiläufig einen Nachbarort
+  nennt; der Hinweis erscheint nur, wenn die Ortszeile ihn tatsächlich dorthin setzen wollte.
+
+## X-31 GELD-03 – das mit dem Bett bezahlte Frühstück wurde am Morgen ein zweites Mal gebucht
+
+- **Befund:** M3-R-32053 #36–#38 (Rogue, K8; Bewertung: Fehlbuchung t38, −1 Gold). #36: Bett im Hinterzimmer und „bread and
+  pottage in the morning“ in einem Kauf bei der Wirtin des Lens and Ladle, 4 Gold. #37 (abends): die Wirtin sagte „That'll be
+  the one gold we said, when you've had it“; der Extraktor meldete „pottage and toasted yesterday's bread“ zu 1 Gold, die
+  Preisprüfung las das als dieselbe Position und schloss die bezahlte Frühstückszeile als „repriced“ (neues Angebot
+  offer.t74.4). #38: „I eat the pottage and toast with the breakfast I paid for“ – der Planer nahm offer.t74.4 an, 86 → 85
+  Gold, ein zweites Frühstück als Gegenstand.
+- **Ursache:** Das Bett wurde ein Aufenthalt, den die Engine als bezahlt führt (PAID HERE, paidLodging). Die Mahlzeit galt als
+  mit dem Verkauf gegeben (`domain.js lastingClaim` schließt meal aus; „a meal is bought by the serving like goods“). Der
+  bezahlte, noch nicht gegessene Anspruch stand nirgends im Kontext, und die vorhandene Regel „bezahlter Anspruch, erneut
+  gemeldet, ist kein neues Angebot“ (Paket 1D, `world.js claimOf`) griff weder für Mahlzeiten noch für andere Worte.
+- **Varianten:** A: jede Mahlzeit der laufenden Begegnung als Anspruch (verworfen: eine sofort gegessene Mahlzeit stünde
+  weiter als „noch geschuldet“ in PAID HERE, und dieselbe Bestellung ohne „another“ würde abgelehnt). B: Wortliste für
+  Vorauszahlung („in the morning“, „breakfast“) (verworfen: Wortliste). C: zusätzliche Annahmeprüfung in `offer.accept`
+  (erprobt und verworfen: dieselbe bediente Zeile ist nach dem Kauf ohnehin nicht noch einmal kaufbar, `pickLines`; nur ein
+  weiterer Validator). D: eine Mahlzeit, die im selben Kauf wie ein Bett bezahlt wurde, gehört zu diesem Aufenthalt und ist
+  ein Anspruch, solange das Bett gilt (24 h wie paidLodging); die vorhandenen Anspruchsregeln greifen dann, und die erneute
+  Meldung wird über dieselbe Artikelgleichheit erkannt, mit der die Preisprüfung sie als Position las (gewählt).
+- **Änderung:** src/v4/trade.js `paidServices` (+7/−1: `stay`), src/v4/world.js `claimOf` (+6/−1: Mahlzeitenanspruch auch
+  per `sameArticle`, für Service- und Mahlzeitzeilen).
+- **Repro/Test:** tests/replay/mechnt_meal.test.js (neu, 5 Tests, Kette #36→#38 auf M3-R-32053): #36 4 Gold, das Frühstück ist
+  Anspruch des Aufenthalts und steht in PAID HERE von Planer und Extraktor; #37 kein neues Angebot, kein „repriced“, die
+  Annahme des Planers bucht nichts; #38 Gold bleibt 86. Wächter: „another breakfast“ in seinen Worten wird angeboten und am
+  Morgen gebucht (1 Gold); eine Mahlzeit ohne Bett bleibt mit dem Verkauf gegeben, der Aufenthaltsanspruch endet nach dem
+  Tag des Betts. Basis 3 rot, Wächter grün; Kandidat 5/5. Fixture M3-R-32053 (Geheimnisscan 0).
+- **Abnahme (0d867543 = K11):** npm 4507/4507; test:tools grün; Batch 2235 Fälle, 0 nicht angenommen; modern 298 Fälle,
+  0 offen (20 exakte Einträge, unverändert).
+- **Natürliche Gegenprobe:** die Läufe der K12-Warteschlange (enthält K11: M3-M-32059, M3-R-32061, 12 M4-Gegenproben).
+- **Restrisiko:** Eine Mahlzeit, die mit dem Bett gekauft und sofort gegessen wurde, steht bis zum Ende des Betttags als
+  „noch geschuldet“ in PAID HERE; dieselbe Mahlzeit noch einmal kauft er dann mit „another/again“. Eine im Voraus bezahlte
+  Mahlzeit ohne Bett ist nicht erfasst (kein natürlicher Fall).
+
+## X-32 PAIR-01 – Paarpreis über eine schon gekaufte Ware: Cider doppelt bezahlt
+
+- **Befund:** M4-A-31002 #13 (Mage, Gegenprobe auf K8; Bewertung: Fehlbuchung double_booking_pair): „I'll take the mutton stew
+  with barley and a mug of the cider — that's five gold the pair“. Der Cider stand auf Bess' Preisliste (1 Gold), der Eintopf
+  ohne gespeicherten Preis (#12 „four and worth five“ als mehrdeutig verworfen). Der Plan kaufte den Cider sofort und bestellte
+  den Eintopf bis 5 Gold (die Paarsumme als Grenze des Eintopfs). Bess' „Five gold the pair, stew and cider“ wurde die Zeile
+  „mutton stew with barley, the pair with the cider“ zu 5 Gold und beantwortete die Bestellung: 6 Gold für vereinbarte 5,
+  20 → 14. Freie Nachstellung: auch auf K10 20 → 14.
+- **Ursache:** Die Bestellung nach der Antwort bucht jede gemeldete Zeile innerhalb seiner Grenze; dass die Zeile eine in
+  derselben Nachricht schon bezahlte Ware einschließt, prüfte niemand (für ein bezahltes Bett gibt es diese Prüfung:
+  `trade.js paidAgainWhy`).
+- **Varianten:** A: Vertragsregel für den Planer („eine Summe für mehrere Dinge ist ein Kauf“) (zurückgestellt: nur live
+  prüfbar, kein Budget für die Nachprüfung). B: die Summe um den Ciderpreis kürzen (verworfen: Arithmetik der Engine statt
+  Preis des Verkäufers, wie bei paidAgainWhy ausgeschlossen). C: eine gemeldete Zeile, die eine in dieser Nachricht vom selben
+  Verkäufer gekaufte Ware (Kopfwort der Ware) neben etwas anderem nennt, wird nicht angeboten; Hinweis und Korrektur: der
+  Verkäufer nennt eine Summe für das noch Unbezahlte (gewählt).
+- **Änderung:** src/v4/world.js: `boughtNow` (die angenommenen Schritte dieser Nachricht aus `planned` und
+  `outcome.resolutions`), `takesIn` (eine Zeile mehrerer Dinge, von denen eines die Ware ist: Kopfwort eines Teils = Kopfwort
+  der Ware, letztes Schlüsselwort vor of/from/for), Prüfung vor dem Anlegen eines Angebots; eine Zeile, deren Worte oder seine Worte eine weitere verlangen
+  (`askedAnew`: „another night in the small room“), ist keine erneute Aufnahme.
+- **Zwischenstand:** Der erste Entwurf (Kopfwort nur vor with/of/from, ohne `askedAnew`) brach drei Tests der Bettregel
+  (.185 E-3 „another night“, .186 P1 zwei Nächte getrennt): „a small room for the night“ hatte das Kopfwort „night“, und
+  „another night in the small room“ galt als erneute Aufnahme. Beides behoben, die Tests sind grün. Der zweite Lauf der
+  Suite fand drei weitere Rückfälle (.48 Live-Sequenz, „final evidence: hand-over before its purchase offer“ seq 1/2): die
+  neue lokale Liste hieß `bought` und verdeckte im selben Block die gleichnamige Liste der nach der Antwort gebuchten Käufe,
+  die die Übergabeprüfung liest (die erzählte Übergabe wurde ein zweiter Gegenstand). Umbenannt (`paidNow`); grün. Der
+  Batch-Replay fand danach eine Fehlabweisung (b19-warrior#114: nach dem Kauf des gefalteten Langschwerts bot der Schmied
+  „sharpening the longsword“ für 1 Gold an; die Zeile nannte das Kopfwort „longsword“). Seitdem muss die Zeile mehrere Dinge
+  nennen (and, with, plus, Komma, wie paidAgainWhy) und eines davon muss die Ware selbst sein (Kopfwort des Teils); eine
+  Leistung an der Ware oder ein Ding für sie ist keine erneute Aufnahme.
+- **Repro/Test:** tests/replay/mechnt_pair.test.js (neu, 3 Tests): #13 nur der Cider (20 → 19), kein Paarangebot, Hinweis „NOT
+  OFFERED … takes in cider from the valley, the mug …“, die Bestellung verfällt ungebucht. Wächter #12: Preisliste ohne Kauf
+  wird wie bisher angeboten; Wächter b19-warrior #113/#114 (Batch-Korpus): „sharpening the longsword“ nach dem Kauf des
+  Langschwerts bleibt ein Angebot. Basis 1 rot, Wächter grün; Kandidat 3/3. Fixture M4-A-31002 (Geheimnisscan 0).
+  Korpus (alle 33 natürlichen Läufe dieses Auftrags): 3 Nachrichten mit Kauf und neuem Angebot desselben Verkäufers in der
+  Antwort; die Regel greift nur bei M4-A-31002 #13. M1-F-31010-T1 #5 (Lampenöl und Dietriche gekauft, Schlingenschnur
+  angeboten) und M1-H-31017-T1 #17 (Bett gekauft, Abendessen angeboten) bleiben Angebote.
+- **Abnahme (6f94354d = K12):** npm 4510/4510; test:tools 260/260; Batch 2235 Fälle, 0 nicht angenommen; modern 298 Fälle,
+  0 offen (20 exakte Einträge, unverändert).
+- **Natürliche Gegenprobe:** die Läufe der K12-Warteschlange (M3-M-32059, M3-R-32061, 12 M4-Gegenproben).
+- **Restrisiko:** „another mug of cider and the stew“ in derselben Nachricht nach einem Cider würde nicht angeboten; der
+  Verkäufer nennt dann die Summe neu (eine Zusatzrunde, keine Fehlbuchung). Die Aufteilung durch den Planer bleibt.
+
+## X-33 PARTY-01 – Einladung an ein Tier: fünfmal „Select one identified companion or current offer.“ ohne Grund
+
+- **Befund:** M3-W-32057 #75–#82 (Warrior, K9; Bewertung: späte Blockade, Ursache unklare Rückmeldung): Alaric lud den
+  hungrigen Wolfswelpen am Steinbruch ein („come along, if you'll have me“); der Planer schickte party invite für
+  `mon.c_quarry_pup` (Art creature, ohne Namen). Die Antwort war „Select one identified companion or current offer.“, auch
+  bei den vier folgenden Versuchen; der Spieler konnte nicht erkennen, warum nichts geschah, und der Erzähler erfand in #80
+  ein Gruppenangebot.
+- **Ursache:** `party_actions.js partyControl` sucht nur anwesende Personen (`available`: Art npc); eine anwesende Kreatur
+  fiel in die allgemeine Antwort für „keine eindeutige Person“.
+- **Varianten:** A: Tiere als Begleiter zulassen (verworfen: neue Mechanik, kein Auftrag, N-Grenzen). B: Planervertrag „nur
+  Personen einladen“ (verworfen: nur live prüfbar, und der Spieler erfährt den Grund trotzdem nicht). C: die vorhandene
+  Ablehnung nennt den Grund, wenn die Anfrage eine anwesende Kreatur nennt (gewählt; nur Rückmeldung, kein Zustandseffekt).
+- **Änderung:** src/v4/party_actions.js (+9/−2): vor der allgemeinen Antwort eine anwesende Nicht-Person, deren Kennung,
+  Name oder Bezeichnung (`anyLabel`) die Anfrage nennt: „The half-grown starving wolf pup of the pine is a creature, not a
+  person: only people join the party. Nothing changed.“
+- **Repro/Test:** tests/replay/mechnt_party.test.js (neu, 3): #75 über den ganzen Pfad (Panel mit Grund, keine party.*-Ereignisse,
+  Gruppe und Gold unverändert); Wächter: unbekannter Name behält die alte Antwort, Kreatur per Kennung und per Bezeichnung;
+  Wächter #65: eine anwesende Person (Maklerin) wird wie bisher gefragt (ein Partneraufruf). Basis 2 rot, Wächter grün.
+  Fixture M3-W-32057 (Geheimnisscan 0).
+- **Abnahme (87fadd6f):** npm 4513/4513; test:tools 260/260; Batch 2235, 0 nicht angenommen; modern 298, 0 offen (20 exakt).
+- **Natürliche Gegenprobe:** keine gezielte (eine Tiereinladung ist selten: im Korpus nur M3-W-32057). Die K13-Läufe decken
+  den übrigen Pfad; die Änderung betrifft nur den Text einer Ablehnung, die vorher schon eintrat.
+- **Nicht geändert (Häufigkeit geprüft):** #65 „her“ als Gegenpartei bei der einzigen anwesenden Maklerin (1 Fall im Korpus,
+  in #66 wiederhergestellt); #32 Frist („the offer stands only until she closes“) als Bedingung gelesen (2 von 4
+  „price is conditional“-Fällen im Korpus sind Fristen, beide in 1–2 Eingaben wiederhergestellt). Beobachtung, kein
+  vorsorglicher Umbau.
+
+## X-34 HUD-11 – Runner: Senden während eines laufenden Weltabgleichs beendete den Lauf (Harness)
+
+- **Befund:** M3-R-32061 (Rogue, K12) endete nach 45 Zügen (43 Eingaben) als „ui“: in Zug 45 drückte der Spieler „Erneut
+  übernehmen“ (action-retry; die Übernahme von Zug 44 war unvollständig) mit seinen Worten. Der Runner klickte und schickte
+  die Worte sofort; die Seite lief die Übernahme (Extraktor 20:18:18, 4 s), sagte „Weltabgleich läuft; Text bleibt als
+  Entwurf erhalten“ und behielt die Worte (richtig, HUD-02-Blick). Sein nächster Blick (Reiter Party) fand die Seite noch
+  laufend; `ready({requireReady})` las den Block als Fehler, der Lauf endete.
+- **Ursache:** Der Runner wartete nach einem HUD-Schritt und vor einem Blick nicht auf einen Ablauf, den die Seite selbst
+  führt und selbst beendet (`action_status.js`: Weltabgleich läuft / Speichern läuft, retry:false). Ein Spieler wartet.
+- **Varianten:** A: im Produkt den Rücknahmeknopf sperren (verworfen: das Produkt verhält sich richtig). B: Runner wartet auf
+  den laufenden Ablauf, höchstens 120 s, dann wie bisher (gewählt). C: jeden Block abwarten (verworfen: „Remoteabschluss
+  unbekannt“ und offene Speicherungen müssen den Lauf weiter beenden).
+- **Änderung:** tools/st_live/live/driver.mjs: `settled()` (wartet, solange der Status blockiert und „läuft“ sagt, höchstens
+  `settleMs` = 120 s); `ready({requireReady})` liest die Seite danach; nach einem HUD-Schritt ohne Nachricht wird gewartet und
+  die Chatlänge neu gelesen (ein spät angekommener Zug wird nicht ein zweites Mal geschickt). Kein Produktcode.
+- **Repro/Test:** tests/live_runner/hud11_settle.test.js (neu, 3; Seite als Stellvertreter ohne Browser): #45 Rücknahme mit
+  Worten → Worte nach dem Ende des Abgleichs gesendet (Reihenfolge tippen, Rücknahme, senden); ein Blick wartet auf den
+  laufenden Abgleich; Wächter: ein Abgleich, der nicht endet (settleMs), und „Remoteabschluss unbekannt“ beenden wie bisher;
+  ohne requireReady wird nicht gewartet. Basis 2 rot, Wächter grün.
+- **Natürliche Gegenprobe:** M3-R-32061-T1 und die übrigen K13-Läufe (der Runner kommt aus der Kandidatenkopie).
+
+## X-35 PRICE-01 – der Preiswächter „kein höherer Preis in derselben Begegnung“ hielt ein Paket beim Preis einer Einzelposition
+
+- **Befund:** M3-M-32059 #26–#31 (Mage, K12; Bewertung: Wirtshausblockade, fünf Eingaben für ein Bett): Tafel „ROOMS 4 GOLD“
+  (feste Position „room for the night“), der Wirt „Bed, stew, and breakfast — eight gold the lot, if you're staying“ (#26,
+  bedingt), dann „twelve the lot now“ (#27, ohne Münzwort im Zitat nicht erfasst) und klar „Twelve gold the lot, then — bed
+  upstairs, stew and bread at the fire, and breakfast … Twelve gold for the night.“ (#28). Die Engine meldete „PRICE STANDS
+  … 4 gold … the higher price was not booked“; der Erzähler folgte („Four gold the lot“), nach CLARIFY (#29) und einer
+  weiteren Ablehnung (#30) zahlte er 4 Gold für Bett, Eintopf und Frühstück (#31): ein von der Engine erzwungener Nachlass.
+- **Ursache:** `world.js` (.282 K6, HAN-05) vergleicht eine neu gemeldete Zeile mit festen Positionen desselben Verkäufers
+  über `sameArticle` (ein gemeinsames Schlüsselwort in beide Richtungen); „room for the night“ und „… the lot for the night“
+  teilen „night“. Ein Paket, das mehr nennt als die Einzelposition, galt als dieselbe Position, erhöht.
+- **Häufigkeit:** Korpus aller natürlichen Läufe: 4 verschiedene PRICE-STANDS-Fälle, davon 3 diese Fehlzuordnung
+  (M1-A-31001 #10: drei Ale und der Hauswurf gegen den Hauswurf, 22 → 10 Gold; M3-R-32049-T1 #35: Eintopf, Brot und Zimmer
+  gegen das Zimmer, 2 → 1 Gold; M3-M-32059 #28: 12 → 4 Gold). Der vierte (M3-M-32051 Fährfahrt) ist eine echte Erhöhung.
+- **Varianten:** A: `sameArticle` allgemein schärfen (verworfen: viele Nutzer, breite Wirkung). B: Teile zählen (mehr Teile
+  als die Position) (verworfen: Dienstleistungen mit Kommas, Fährfahrt-Gegenfall). C: nur im Wächter: ist die stehende
+  Position ein Ding und nennt die neue Zeile mehrere (and, plus, Komma, &), von denen eines kein Wort mit ihr teilt, ist sie
+  eine größere Position, keine erhöhte (gewählt). Das Schließen ähnlicher Positionen (`closeLines … 'repriced'`) bleibt
+  unverändert (kein beobachteter Fehler).
+- **Änderung:** src/v4/world.js: `listsMore(what, position)` und eine Bedingung im Wächter (`lower`).
+- **Repro/Test:** tests/replay/mechnt_price.test.js (neu, 3): #28 kein PRICE STANDS, Angebot offer.t56.4 „bed upstairs, stew
+  and bread at the fire, and breakfast — the lot for the night“ 12 Gold fest, Gold 59; #29 seine Annahme der zwölf (statt
+  der Originalantwort) bucht 12 Gold an den Wirt; Wächter: die Tafelposition bleibt 4 Gold fest, das Paket von #26 bedingt.
+  Basis 2 rot, Wächter grün. Bestehende Wächtertests des Preiswächters (r282_k6, r282_review, r282_or282, arch5_gegenproben,
+  mechnt_trade) grün. Kostenlose Gegenproben: M3-R-32049-T1 #35 bietet jetzt „… the whole of it“ zu 2 Gold an, M1-A-31001
+  #10 das Los zu 22 Gold (beide vorher PRICE STANDS). Fixture M3-M-32059.
+- **Nicht geändert (Grenzen):** „if you're staying“ bleibt eine Bedingung (#26/#27, HAN-05: nur feste Positionen gelten);
+  „twelve the lot now“ ohne Münzwort im Zitat bleibt unerfasst (Finanzleser, N9 B eingefroren). Beides kostet weiterhin eine
+  Zusatzrunde; der erzwungene Nachlass entfällt.
+
+## X-36 PARTY-02 – „null joined the party.“: Gruppenzeilen ohne Namen der Person
+
+- **Befund:** M3-R-32061 #32 (Rogue, K12; Bewertung: Party-Panel „null joined the party.“): die Abenteurerin an der Mill
+  Road (`npc.mudcoat_woman`, ohne eigenen Namen) trat bei; das Panel nannte „null“. Korpus: nur dieser Lauf (der Fall einer
+  namenlosen Person, die beitritt oder ablehnt, ist selten).
+- **Ursache:** `party_actions.js` setzt `person.name` in die Gruppenzeilen; eine Person ohne Namen hat `null`.
+- **Varianten:** A: der Person beim Beitritt einen Namen geben (verworfen: erfindet Kanon). B: die Bezeichnung, die die
+  Geschichte ihr gibt (`anyLabel`, wie überall in der Engine), groß geschrieben am Satzanfang (gewählt).
+- **Änderung:** src/v4/party_actions.js: `called(s, content, id)` für alle Gruppenzeilen (beigetreten, abgelehnt, verlassen,
+  wartet/folgt, schon abgelehnt, Forderung, taktische Antwort); die Eingaben des Partneraufrufs bleiben unverändert.
+- **Repro/Test:** tests/replay/mechnt_party.test.js (+3): #32 „The adventurer joined the party.“ und „… declined the
+  invitation.“ (Partnerantwort als Stellvertreter); M3-W-32057 #65 die namenlose Maklerin „The broker … declined the
+  invitation.“; Wächter: Marga (mit Namen) lehnt als „Marga“ ab. Basis 2 rot, Wächter grün. Fixture M3-R-32061 (ohne den
+  letzten, nie gesendeten Aufruf, die Übernahmewiederholung von Zug 45).
+- **Abnahme:** npm 4519/4519, test:tools 263/263, Batch 0 nicht akzeptiert, modern 0 offen. Commit `c023680d` (= K14).
+
+## X-37 BOARD-01 – „Unbekannte Felder in der Auswahlbindung“ nach der Planreparatur
+
+- **Befund:** M3-M-32059-T1 #81 (Mage, K13, gemischt): „Annehmen“ auf der neuen Glimmerdeep-Karte plus Text („I take the
+  … contract slip to the clerk and ask to have it accepted, then check that it is active before I set out.“). Der Zug
+  wurde mit dem internen Text „Unbekannte Felder in der Auswahlbindung“ abgelehnt; erst #82 (nur HUD) nahm den Vertrag an.
+  Korpus: nur dieser Fall (alle Läufe dieses Tests und das Archiv `testrun_10b`).
+- **Ursache:** Die erste Planantwort zitierte Worte, die er nicht schrieb („then I set out“); die Reparatur behielt die
+  Wurzelbindung `hud_binding` und wiederholte dieselbe Bindung im Questkommando. `normalizeHudBinding` nahm eine
+  eingeschachtelte Bindung nur ohne Wurzelbindung auf; die Abgleichsprüfung sah das Feld `hud_binding` am Kommando als
+  unbekannt.
+- **Nebenbefund #80 (kein Fehler):** Die angeklickte Karte stand auf dem Brett des Vortags; das HUD lehnte sie vor dem
+  Senden mit „the listing expired“ ab, der Text ging allein (Bretteinsicht). Die Bewertung zählte #80 als falsche
+  Ablehnung; nach Prüfung ist es eine richtige Ablehnung mit Grund (die alte Karte bleibt im Verlauf anklickbar:
+  Beobachtung).
+- **Varianten:** A: im Reparaturauftrag die Lage der Bindung betonen (verworfen: der Vertrag nennt sie schon, „sibling of
+  commands at the ROOT“; ein weiterer Satz garantiert nichts und kostet Eingabe). B: jede eingeschachtelte Bindung
+  entfernen (verworfen: eine abweichende Bindung ist konkurrierende Autorität, user05-Wächter). C: eine eingeschachtelte
+  Kopie, die der Wurzelbindung gleicht und an einem von ihr gebundenen Kommando steht, fällt weg (gewählt).
+- **Änderung:** src/action_input.js `normalizeHudBinding` (eine Bedingung, 6 Zeilen).
+- **Repro/Test:** tests/replay/mechnt_board.test.js (neu, 3): #81 nimmt den Vertrag an (listed → active), kein
+  action_error, hud_normalized, Gold und Ort unverändert; Wächter: abweichende id, decision, seqs oder ein nicht
+  gebundenes Kommando bleiben unnormalisiert, der Fall ohne Wurzelbindung unverändert; #80 bleibt „the listing expired“.
+  Basis 2 rot, Wächter grün. user05_qol (Normalisierungswächter) 15/15 grün. Fixture M3-M-32059-T1.
+- **Abnahme:** npm 4522/4522, test:tools 263/263, Batch 2235/231/0 nicht akzeptiert, modern 298/0 offen/20 exakt. Commit
+  `e061ed2e` (= K15). Natürlich: M3-W-32063, M4-H-31017 und M4-G-31015-T1 laufen auf K15 (der Fall selbst ist selten: ein
+  Mal in allen Läufen; die natürliche Gegenprüfung kann ihn nicht erzwingen und belegt den Endstand allgemein).
+
+## X-38 PRICE-02 – der Preiswächter verglich das Paar „Wyvernhaut und Salbe“ mit der Luchshaut („hide“)
+
+- **Befund:** M4-F-31013 #11 (Gegenprobe Rogue, K14): stehendes Angebot der Fellhändlerin mit Wyvernhaut 28, Luchshaut 9,
+  Salbe 2 Gold (fest). Sie nannte „twenty-six gold for the wyvern-drake hide and the jar of salve both“ (Menge 2). Der
+  Wächter „kein höherer Preis in derselben Begegnung“ (.282 K6) verglich das Paar (13 je Stück) mit der Luchshaut, weil
+  beide Häute das Wort „hide“ teilen, und hielt es bei 9 Gold („PRICE STANDS … 9 gold for 1“). Folge: #12 „I accept your
+  standing offer at 9“, der Erzähler erzählte einen nie gebuchten Kauf, die Händlerin bestritt jede Abmachung (#13, #14).
+  PRICE-01 griff nicht, weil die stehende Position selbst ein Komma trägt („hide, dressed thin“). Korpus: einziger Fall
+  eines Vergleichs über verschiedene Waren unter allen „PRICE STANDS“ dieses Tests (7 Meldungen in 6 Läufen).
+- **Ursache:** `sameArticle` (ein gemeinsames Schlüsselwort in beide Richtungen) lässt jede Haut als „dieselbe Position“
+  gelten; der Wächter nahm die erste mit niedrigerem Stückpreis.
+- **Varianten:** A: `wantedLines` (genau diese Ware, c.6.6.48) (verworfen: das Paar ist keine der Einzelwaren genau, es
+  fällt auf alle Häute zurück). B: in `listsMore` Kommas nicht als Teile zählen (verworfen: Kommas trennen auch echte
+  Aufzählungen, PRICE-01-Fälle). C: unter den stehenden Positionen mit gemeinsamen Wörtern zählt die nächste (die meisten
+  gemeinsamen Schlüsselwörter) als die bepreiste Position (gewählt).
+- **Änderung:** src/v4/world.js: `closest(what, positions)` und seine Anwendung im Wächter (`lower`). Das Schließen
+  ähnlicher Positionen (`closeLines … 'repriced'`) bleibt unverändert (Restrisiko: das neue Paarangebot schließt im
+  Nachspielen alle Häute des alten Angebots; kein beobachteter Fehler, eine Änderung dort wäre vorsorglich).
+- **Repro/Test:** tests/replay/mechnt_price2.test.js (neu, 3): #11 kein PRICE STANDS, das Paar steht zu 26 Gold fest
+  (Menge 2); #12 seine Annahme der 26 (statt der Originalantwort) bucht 26 Gold an die Händlerin; Wächter: die Positionen
+  des Stands vor #11 unverändert. Basis 2 rot, Wächter grün. Verwandte Preis- und Handelstests (mechnt_price, mechnt_trade,
+  mechnt_pair, mechnt_meal, r282-Wächter, arch5_gegenproben) 62/62 grün. Fixture M4-F-31013.
+
+## X-39 BUY-01 – Ware eines vom Bericht selbst als ungebucht gemeldeten Kaufs als Geschenk übernommen
+
+- **Befund:** M4-F-31010 #10 (Gegenprobe Rogue, K14): Joren nannte „Fourteen gold the lot“; „I put fourteen gold in the
+  trader's palm and nod for him to wrap the lot.“ Der Planer las einen Verkauf („CANNOT SELL — he does not hold that“),
+  nichts wurde bezahlt; der Bericht meldete selbst „Alaric buys the lot of pelts and tusks from the trader for fourteen
+  gold, unbooked“ (Overreach, nicht angewandt), legte aber das Bündel in Jorens Hand an und verschob es zu Alaric. Die
+  Engine buchte die Verschiebung als Geschenk: Ware ohne Bezahlung (Gold 50, das Bündel im Gepäck bei #11). Geschützte
+  Folge Besitz: Pflichtpriorität. Korpus: einziger Fall (17 natürliche Übergaben von NPC an ihn, nur diese neben einem
+  Kauf-Overreach).
+- **Ursache:** `objectMove` prüft eine Übergabe aus fremder Hand auf gebuchten Kauf (`purchaseOf`), offene Ware
+  (`wareOnSale`) und Empfangskarten; ein im selben Bericht neu angelegtes Ding ohne Angebot fällt auf den Geschenkweg.
+- **Varianten:** A: jede Übergabe aus der Hand eines Verkäufers in einem Zug mit abgelehntem Handelskommando sperren
+  (verworfen: auch echte Beigaben). B: die Übergabe sperren, wenn der Bericht selbst einen Kauf oder eine Zahlung als
+  ungebucht meldet und das Ding Wörter mit diesem Kauf teilt (gewählt; die eigene Overreach-Zeile des Berichts, keine
+  neue Wortliste).
+- **Änderung:** src/v4/world.js `objectMove`: Ablehnung `purchase_unbooked` (9 Zeilen).
+- **Repro/Test:** tests/replay/mechnt_buy.test.js (neu, 3): #10 das Bündel bleibt bei Joren, Ablehnung
+  `purchase_unbooked`, Gold 50; Wächter M3-W-32057 #34 (Marwens Andenken neben dem gekauften Fläschchen) und #28 (das
+  Hemdstück des Schreibers neben einem Reise-Overreach) gehen weiter an ihn. Basis 1 rot, Wächter grün. Fixture
+  M4-F-31010.
+
+**Abnahme X-38/X-39:** PRICE-02 `32524850` (K16): npm 4525/4525, test:tools 263/263, Batch 0 nicht akzeptiert, modern 0
+offen. BUY-01 `3eb7dc23` (K17 = K16 + BUY-01): npm 4528/4528, test:tools 263/263, Batch 0 nicht akzeptiert, modern 0
+offen. Natürlich: M2-F-31019 und M2-F-31021 (nt_f_trade_hud, neue Seeds) auf K17; die Lagen selbst lassen sich nicht
+erzwingen.
+
+
+## X-40 HUD-12 – Runner: „open:combat-start“ faltete das offene Kampfpanel zu (Blickgrenze, Laufende)
+
+- **Befund:** M4-E-31025 Zug 10 (Gegenprobe Warrior auf dem Endstand K17, Mossback Warrens, drei Goblin-Späher auf
+  MEDIUM, Kampfpanel offen). Jede der vier Entscheidungen des Testspielers begann mit `open:combat-start`. Der Runner
+  klickte den Kopf des offenen Abschnitts und faltete ihn zu. Der nächste Schritt (`action:skill:warrior.basic_attack`,
+  `action:move:closer`) war dann „no control on the screen“. Die Blicke wechselten offen/zu, bis die Blickgrenze den Lauf
+  beendete (Runnerende `ui`, nicht das Produkt). Korpus: derselbe Klick kostete vorher 29 Blicke in 12 Läufen
+  (M3-R-32043 4, M3-W-32057 4, M3-W-32041 3, M3-W-32047-T1 3, M3-W-32063 3 u. a.), zum ersten Mal ein Laufende.
+- **Ursache:** Der HUD-Leser nennt einen Abschnittskopf `open:<Name>` in beiden Zuständen und schreibt dazu „using it
+  folds it“. Der Testspieler las den Schlüssel als „öffnen“. Der Treiber klickte jeden Abschnittskopf.
+- **Varianten:** A: Schlüssel je Zustand umbenennen (`open:`/`fold:`). Verworfen: ändert die Schlüssel aller bisherigen
+  Läufe und Tests. B: `open:` auf einem offenen Abschnitt klickt nichts, wie ein Spieler es täte. Gewählt. Ein
+  geschlossener Abschnitt öffnet sich weiter mit echtem Klick.
+- **Änderung:** Nur Runner: `tools/st_live/live/hud.mjs` (`markHud` meldet bei einem Abschnittskopf `open`) und
+  `driver.mjs` (Schritt mit Notiz „already open: not clicked“). Commit `be606453` = K18. Der Produktcode ist gleich K17.
+- **Repro/Test:** `tests/live_runner/hud12_fold.test.js` (neu, 2, Chromium). #10: `open:combat-start` auf dem offenen
+  Panel klickt nichts, Basic Attack und Näher gehen werden ausgeführt. Wächter: ein geschlossener Abschnitt öffnet sich
+  per Klick, sein Steuerelement ist danach erreichbar. Basis 1 rot, Wächter grün. Runnertests HUD-08/09/11 und
+  hud_runner 11/11, test:tools 265/265, test:ui 287/287.
+- **Natürlich:** technische Wiederholung M4-E-31025-T1 auf K18 (15 Züge, Ende am Anteil). Die Lage (Kopfklick auf ein
+  offenes Panel) kam nicht wieder vor: 0 Schritte mit „already open“. HUD-12 ist natürlich nicht bestätigt.
+
+## X-41 PRICE-03 (nicht umgesetzt) – Preiswächter hielt Marschwurz am Preis der Schmerzsalbe
+
+- **Befund:** M2-F-31021 Zug 5 (gezielte Prüfung auf K17). Stehendes Angebot des Apothekers: „pain-salve, jar of salve
+  from the clay pot“, 15 Gold (fest, Zug 4). Für die Marschwurz („jar of marshwort salve for leather boots“) nannte er
+  20 Gold. Der Wächter „kein höherer Preis in derselben Begegnung“ hielt die Marschwurz bei 15 Gold, und Spieler und
+  Erzähler bekamen „the offer stands“. Dieselbe Zuordnung schloss in Zug 7 das Salbenangebot als „repriced“. Kein Gold
+  bewegt: Der Kauf beider Gläser zu den vereinbarten 25 Gold wurde in Zug 8 richtig gebucht.
+- **Ursache:** `sameArticle` gilt bei einem gemeinsamen Schlüsselwort in beide Richtungen. „jar“ und „salve“ sind
+  Gattungswörter, die beide Waren teilen. PRICE-02 wählt unter mehreren Kandidaten den nächsten, hatte hier aber nur einen.
+- **Variante (Vorschlag):** Eine neue Zeile gilt nicht als dieselbe Position, wenn beide Seiten je ein eigenes
+  Schlüsselwort tragen, das die andere nicht hat (hier „marshwort“ gegen „pain“).
+- **Warum nicht umgesetzt:**
+  - Das Budget war ausgeschöpft. Eine weitere Heuristik am Wächter hätte keine natürliche Prüfung mehr bekommen.
+  - Das Risiko ist echt: Eine beschreibende Zusatzangabe („pain salve for wounds“) könnte eine verbotene Erhöhung durchlassen.
+  - Keine geschützte Folge wurde falsch gebucht.
+  - Zur Nutzerentscheidung, mit PRICE-01/02 als einer Regel „dieselbe Ware“.
+
+**Abnahme X-40 (K18 `be606453`):** Runnertests 11/11 (hud_runner, HUD-08/09/11/12), test:tools 265/265, test:ui 287/287.
+Der Produktcode ist gleich K17; dessen Abnahme (npm 4536/4536, Batch 0 nicht akzeptiert, modern 0 offen, historisch
+b16–b19 ohne Fehler) gilt weiter. ST-Smoke `campaign_current` 72/72 in der isolierten Sandbox nach allen Live-Läufen
+(22:14 UTC). Revisionsprobe über 56 Läufe auf K18: 2940/2940 bestanden, 0 Fehler, 93 nicht messbar, keine
+unerwarteten Modellaufrufe, keine Drift zwischen gespielter und finaler Engine.
+
+## Nachtrag zu B-05 – Gildengebühr auf dem Endstand K17/K18 (Beobachtung, kein Eingriff)
+
+- **Befund:** 3 von 5 Gildenanmeldungen der Gegenproben auf K17/K18 kosteten zusätzliche Eingaben (M4-E-31025-T1 #5,
+  M4-G-31027 #6/#7, M4-A-31029 #7). Der Schreiber nennt die Gebühr in Prosa, während die Ablehnung von quest.accept
+  angezeigt wird; die Angebotszeile des Extraktors fällt mit `offer:guild_canon_price` aus. Das kanonische Angebot öffnet
+  erst guild.register. „Here's twenty gold“ und „Yes … twenty gold“ liest der eingefrorene Leser weder als Zahlungswille
+  noch als Zustimmung; „I pay the twenty gold“ und „I put twenty gold on the counter … here's the fee“ gehen.
+- **Warum kein Eingriff:** Die Lesart liegt im eingefrorenen Finanzleser (N9 B) oder bräuchte eine neue Gebührenkarte im
+  HUD; beides ist eine Nutzerentscheidung (Präzedenz B-05), und für eine natürliche Prüfung reichte das Budget nicht.
+
+## Beobachtung B-11 – Arbeitsanweisungen des Erzählermodells in der sichtbaren Antwort (kein Eingriff)
+
+- **Befund:** 3 von 1291 Erzählerantworten enthielten Arbeitsnotizen des Modells („Craft the response …“, „stop at the
+  open decision …“, „wait — coin didn't change hands … Fix.“, danach die Antwort ein zweites Mal): M3-R-32053 Zug 60
+  (K6), M4-G-31027 Züge 12 und 14 (K17; in chat.jsonl Index 25/29 geprüft). Keine Buchungsfolge.
+- **Warum kein Eingriff:** modellseitig und selten. Ein Filter wäre ein neuer Validator am Erzählerausgang (§8) ohne
+  natürliche Prüfung.

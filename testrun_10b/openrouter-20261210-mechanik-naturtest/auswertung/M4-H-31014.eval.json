@@ -1,0 +1,465 @@
+{
+ "run": {
+  "id": "M4-H-31014",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-H-31014-T1)",
+  "guide": "nt_h_encounter_hud",
+  "class": "Warrior",
+  "seed": 31014,
+  "city": "Alderwatch",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-H-31014/20261210-211458Z-nt_h_encounter_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "the test player reported 'done' after 17 inputs (guide limit), all milestones reached; final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M4-H-31014/20261210-211458Z-nt_h_encounter_hud/ (run.json turns[].via, digest.md/json, avereth-events.json, chat.jsonl, player.jsonl screens, evaluation.json), logs/M4-H-31014.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Leave Alderwatch on the open road into the countryside, watching the surroundings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the open countryside was booked as the region place Alderwatch countryside (PULSE from t4: frame wild, region outdoor) with the road time the narrator was told; the way stopped at a real choice (fork) with the track as a passing sign",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go to \"loc.alderwatch.umland\" → \"GOES — to Alderwatch countryside\" → \"moved → loc.alderwatch.umland · time +60 (travel)\", d0 09:00 → 10:00; narrator context \"WAY TIME — the engine books 60 minutes on the road for this way: he arrives at about 10:00 (morning)\"; prose \"Past the third milestone the walls gave out ... The road forked ahead at a leaning signpost ... one broad, three-toed stride crossing the road not fifty paces on\" → thread.t3.1.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Follow the fresh three-toed tracks into the barley, sword loose",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: tracking read as a search tied to the track thread; failure told plainly, no false lead; he stays in the countryside",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan {\"type\":\"go\",\"to\":null,\"relation\":\"search\",\"mark\":\"thread.t3.1\"} → \"SEARCHES for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 51) → FAILURE — he finds nothing new this way: say so plainly\"; chip \"SEARCH — search the area ... → FAILURE\"; \"time +40 (activity)\" (10:00 → 10:40); prose \"the field kept its secret, or had nothing in it to keep.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Strike out toward the tree line along the distant stream, watching the hill country",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: new place filed in the countryside (MECH-04), not as a city site as in the original",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the tree line along the stream\" → \"place+ loc.alderwatch.umland.the_tree_line_along_the_stream (site, parent loc.alderwatch.umland) · moved → loc.alderwatch.umland.the_tree_line_along_the_stream · time +15 (travel)\" (10:40 → 10:55); next PULSE at this place \"frame wild, region outdoor\"; prose \"the trees came up out of the land ahead — alder and willow mostly, leaning out over the water\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Cross the stream and follow the sheep-track into the trees, quietly",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: arrival where the story stopped him, filed in the countryside; the stealth manner needed no roll (nobody there)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the sheep-track into the trees beyond the stream, a place not known yet ... where the story has him arrive at a place, that place is it\" → \"place+ loc.alderwatch.umland.shepherds_hut_clearing_on_the_hill_shoulder (site, parent loc.alderwatch.umland) · moved → ... · time +15 (travel) · time +25 (narration)\" (10:55 → 11:35); prose \"the trees opened without warning onto a small clearing on the shoulder of the hill ... The clearing held a shepherd's hut.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Approach the cold shepherd's hut and search it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the cold shepherd's hut, within shepherd's hut clearing on the hill shoulder\" / \"SEARCHES the shepherd's hut ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 76) → FAILURE\"; \"time +15 (activity)\"; prose \"nothing in the room answered his looking: no cache, no coin, no scrap of cloth worth the carrying.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Take the polished crook, step outside, check the pen gate, then continue toward the wilder hills",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: crook taken, onward go to a new countryside place (not bound to a known place, unlike original t10). Quality: the prose walks him 'past noon ... toward mid-afternoon' while 15 min are booked (no WAY TIME line for a new place); the two grey-tan animals shown at the end were rejected as creatures (species without body-plan anchor) and entered only at t9",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:clock_behind_narration"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — the polished crook, if it is there\" → \"object.created ... polished crook ... holder pc\", chip \"ITEM + polished crook\"; \"GOES — to the wilder hills beyond the clearing\" → \"place+ loc.alderwatch.umland.upland_valley_beyond_the_hill_shoulder (site, parent loc.alderwatch.umland) · moved → ... · time +15 (travel)\", d0 11:50 → 12:05; prose \"The day tipped past noon while he walked ... Toward mid-afternoon the hill he'd been climbing crested\"; \"REJECTED creature.new:world_rule\" ×2 (\"creature needs a species that maps to an F1 body-plan anchor\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Crouch behind a gorse outcrop and watch the two grey-tan animals among the sheep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the animals the player watched now exist as two level-1 rank-F creatures, not hostile",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the gorse outcrop, within upland valley beyond the hill shoulder\"; \"entity+ mon.crlupland_broadmuzzled_predators_1 ... · entity+ ..._2\" with profile {\"anchor\":\"wolf\",\"level\":1,\"rank\":\"F\"} and \"threat\": false; HUD next \"Present: Grey-Tan Broad-Muzzled Upland Predators A · Grey-Tan Broad-Muzzled Upland Predators B\"; prose \"Not dogs. Not wolves either, not with those legs\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Rise from cover and walk openly down toward the flock, watching how the animals react",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the flock, within upland valley beyond the hill shoulder\"; \"scene.position ... predators_1 band MEDIUM\", \"... predators_2 band MEDIUM\", \"scene.awareness ... aware\"; PULSE kind \"meeting\"; prose \"twenty paces of short turf between them ... Neither growled. Neither came on.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Hold his ground and speak calmly to the two animals, hands off the sword",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: talk-first handling of the encounter honoured; no combat start, no booking",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"it sat. Not retreat and not surrender\"; fact \"settled ... sat down and then lay down watching Alaric, no attack\"; no fight started.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Turn slowly and scan the hill crest the animals keep looking at",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the hill crest he came over ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 58) → FAILURE\"; chip \"SEARCH — the hill crest he came over ... → FAILURE\"; \"time +20 (activity)\"; prose \"Nothing. No shape on the sky, no dark thing against the rocks\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Say 'Show me, then' and walk toward the point left of the crest the animal keeps indicating",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the point left of the crest where its muzzle keeps snapping, within upland valley beyond the hill shoulder\"; \"scene.position ... predators_1 band SHORT\"; \"object.created ... humming lichen-covered stone ... holder loc ...\"; PULSE kind \"strange\"; prose \"His guide stopped at the frost line. Would not cross it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Crouch at the frost's edge and examine the humming stone without stepping in",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"a band of short angled marks worn shallow ... made by hands\"; facts on obj.t26.humming_lichen_covered_stone (\"old chisel-work ...\", \"a frost ring that follows the stone's tilt\"); the extractor's 'shepherd guide' person was rejected as ambient (\"REJECTED person.new:ambient\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Take the humming stone and step back outside the frost ring",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: taken once (no double move)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — humming lichen-covered stone along.\" / \"MOVES — to outside the frost ring\" → \"object.moved {\\\"id\\\":\\\"obj.t26.humming_lichen_covered_stone\\\",\\\"to\\\":{\\\"entity\\\":\\\"pc\\\"}}\"; extractor repeat \"REJECTED object.move:engine_booked\" (\"Alaric already holds it\"); prose \"The stone sat in his arms, heavy as its own decision, and hummed.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Carry the stone along the guide's bearing past the crest, letting the two predators lead",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking (guided go accepted as the guides went; new countryside place, +15). Quality: the guiding creatures were not carried along: both were marked as having left the valley, the move reset the scene, so the HUD showed 'Present: nobody besides Alaric' while the prose had both at the head of the line; the extractor re-entered them with the same IDs at t17. The engine line named the guide by a descriptor ('the long in the body, deep through the chest') instead of its HUD name",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:guide_creatures_not_moved"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {\"new\": \"whatever lies farther along that bearing, beyond the crest\"}, \"guide\": \"mon.crlupland_broadmuzzled_predators_1\" → \"Only with the long in the body, deep through the chest leading him: if the long in the body, deep through the chest does not go with him in this reply, he stays at upland valley beyond the hill shoulder.\" → \"place+ loc.alderwatch.umland.upland_bowl_with_the_line_of_standing_stones (site, parent loc.alderwatch.umland)\", \"entity.updated ... predators_1 ... left ... upland_valley_beyond_the_hill_shoulder\", \"moved → ... · time +15 (travel)\" (travellers [\"pc\"]); prose \"The predators stopped at the head of the line. Sat, both of them\"; HUD after the reply \"Present: nobody besides Alaric\"; t17 \"scene.entered ... predators_1 band MEDIUM\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Set the stone down at the head of the line beside the predators, stand back and watch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the two creatures are back in the scene with their t9 IDs (no duplicate). Run ends here",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"DROPS — humming lichen-covered stone; it stays here\" / \"WAITS watching the hollow and the stones ... (at most 120 minutes ...)\" → \"object.moved ... to loc.alderwatch.umland.upland_bowl_with_the_line_of_standing_stones\", \"time +60 (activity)\" (13:00 → 14:00); \"scene.entered ... predators_1 band MEDIUM\", \"... predators_2 band MEDIUM\" (same IDs); prose \"Then the line woke. ... The hollow breathed. The stones held their cold. And nothing yet came up.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Different course from the original: instead of the east-road/wood/ruin outing and the return to town with the pie purchase, the run stayed in the wild country east of Alderwatch: barley tracks, a shepherd's hut (crook taken), two wolf-anchored 'upland predators' guarding a flock, a frost-ringed humming stone taken and carried to a line of standing stones. No person met, no trade, no fight, no party request; gold 50 → 50 throughout. 15 of 15 inputs immediate, no recovery opportunity, no correction chip, no WORLD TAKEOVER INCOMPLETE; regular end 'done' after 17 inputs → product_abort false.",
+  "Area filing fixed in the reached situations (MECH-04 in K8): all four new places of the outing (tree line t5, hut clearing t6, upland valley t8, upland bowl t16) are sites under loc.alderwatch.umland, and PULSE rolled frame wild / region outdoor from t4 to t17 (a meeting at t10, a strange event at t13). In the original every outing place was a city site and PULSE ran settlement/inside. Onward goes (t8 'continuing on toward the wilder hills', t16 'past the crest') created new places instead of binding to a known one (original t10).",
+  "Encounter play fitted the talk-first Warrior: open approach (bands MEDIUM), calm words (NOTHING TO BOOK, the animals settle), following the animal's bearing, taking and setting down the stone; the engine never started a fight; the creatures were level 1, rank F, not hostile. Combat entry (MECH-03, HUD-10), party (PARTY-01/02) and all money changes of K14 (GELD-02/03, HAN-05, PAIR-01, PRICE-01) were not exercised: 'letting the two predators lead' was a guided go, not a party request.",
+  "World continuity (quality only): the guided go at t16 left the guides behind (HUD 'Present: nobody besides Alaric' while the prose has both at the head of the line), re-entered at t17 with the same IDs; at t8 the animals were rejected as creatures (species without body-plan anchor) and entered at t9; the t8 prose runs to 'mid-afternoon' while the clock shows 12:05; the t16 engine line names the guide by a descriptor ('the long in the body, deep through the chest').",
+  "HUD: the run went only through text (no HUD control, no look in any turn). The runner repaired three invalid JSON answers of the test player (t5, t7, t13; harness side, the sent text was unaffected). 'Kampf beginnen' was offered folded while the creatures were present (t11–t16 screens) and never used; no tab was opened."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text. All inputs were sent as words only: run.json turns[].via = text, steps [] in every turn, so no HUD outcome to rate and no product HUD error. Test-player side: three invalid JSON answers (t5, t7, t13) were repaired by the runner before sending (not a HUD key error, harness 0). The HUD listed 'open:combat-start' (folded) on the t11–t16 screens and the tabs travel/quests/present/inventory/party/rest/sheet; none was used. The HUD 'Present' line named the creatures correctly t10–t16 and showed nobody after t16 (see t16)."
+ },
+ "pair": {
+  "original": "M1-H-31014-T1",
+  "original_eval": "eval/M1-H-31014-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 14,
+    "recovery_opp": 2,
+    "recovered": 1,
+    "false_refusals": 0,
+    "misbookings": 1,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 15,
+    "recovery_opp": 0,
+    "recovered": 0,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 10,
+    "cause": "planner_known_place_binding",
+    "what": "'continue along the track east, into the darker wood beyond the wall' was bound to the known treeline place where he had entered the wood; travel misbooking, the narrator bent the way back toward the city, not recovered",
+    "now": "same_situation_ok",
+    "evidence": "two onward goes beyond the current place went to new places: t8 'continuing on toward the wilder hills beyond the clearing' → \"place+ loc.alderwatch.umland.upland_valley_beyond_the_hill_shoulder\" (known then: countryside, tree line, hut clearing) and t16 'past the crest toward whatever lies farther along that line' → \"place+ loc.alderwatch.umland.upland_bowl_with_the_line_of_standing_stones\". Weak evidence: no known place had a name close to the wish (in the original 'the darker wood' matched the wood's entry 'treeline'), and no K14 change targets this planner binding"
+   }
+  ],
+  "original_findings": [
+   {
+    "turn": "3–8",
+    "cause": "new_place_area (immediate in the original, goal_area)",
+    "what": "every place of the outing east of the city was filed as a site of Alderwatch; PULSE rolled the woods as settlement/inside, so the encounter run had no wilderness exposure",
+    "now": "same_situation_ok",
+    "evidence": "t5, t6, t8, t16: \"(site, parent loc.alderwatch.umland)\"; pulse.rolled t4–t17 \"frame wild, region outdoor\" (MECH-04 in K8)"
+   },
+   {
+    "turn": 16,
+    "cause": "extractor_emergency (recovery opportunity, recovered; immediate in the original)",
+    "what": "WORLD TAKEOVER INCOMPLETE during the pie purchase, no visible loss",
+    "now": "not_reached",
+    "evidence": "no purchase in the run; no WORLD TAKEOVER INCOMPLETE in any turn"
+   },
+   {
+    "turn": 17,
+    "cause": "new_place_area / go_frame_contradiction (immediate in the original)",
+    "what": "a street past the bell-tower was filed as realm wilderness and the walk booked +60 overland",
+    "now": "not_reached",
+    "evidence": "the run never returned to Alderwatch"
+   }
+  ],
+  "new_failures": [],
+  "verdict": "Better than the original in the situations it reached: 15 of 15 inputs immediate (original 14 of 15), no misbooking (original 1), no recovery opportunity; the onward-travel misbinding of original t10 did not recur in two comparable onward goes (t8, t16, weak evidence), and the area defect that marked the whole original (outing places as city sites, PULSE settlement/inside) is gone (countryside sites, PULSE wild/outdoor). The run reached no money, combat, HUD or party situation, so the K14 changes in those areas remain untested."
+ }
+}

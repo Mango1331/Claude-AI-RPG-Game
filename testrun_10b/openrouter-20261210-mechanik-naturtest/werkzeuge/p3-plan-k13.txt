@@ -1,0 +1,10 @@
+# Mechanik-Naturtest Phase 3 on the final candidate K13 (K12 6f94354d + PARTY-01 + HUD-11): technical repeats of the two
+# K12 long runs, both ended by the harness, not by the product:
+# - M3-M-32059 after 40 inputs: the test player's call came back HTTP 200 without a terminal response, remote completion
+#   unknown, no retry sent;
+# - M3-R-32061 after 43 inputs: the runner sent his words while the takeover he had just restarted ("Erneut übernehmen")
+#   was running (4 s), and his next look found it still running (HUD-11, the runner now waits for it).
+# Same guide and seed, own ids -T1; the two K12 runs are kept and evaluated as aborted long runs. Replaces
+# p3-plan-k12b.txt (its lane was stopped before the start).
+nt_p2_mage_hud 32059 Glassmere M3-M-32059-T1 0.21
+nt_p2_rogue_hud 32061 Alderwatch M3-R-32061-T1 0.21

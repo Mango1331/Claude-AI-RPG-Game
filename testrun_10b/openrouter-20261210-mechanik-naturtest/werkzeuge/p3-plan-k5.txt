@@ -1,0 +1,9 @@
+# Mechanik-Naturtest Phase 3 on candidate K5 (K4 + EXT-03 + HUD-06 + HUD-07, found in the K2/K3/K4 long runs).
+# M3-W-32047-T1 is the technical repeat of M3-W-32047 (K3, ended by the container restart at turn 35), same guide, seed and
+# city; it replaces the last line of p3-plan-k4.txt.
+# M3-R-32053 is a new natural Rogue long run (new seed, no repeat): the Rogue has one finished long campaign (M3-R-32043, K2);
+# M3-R-32049 ended at the container restart (turn 34) and M3-R-32049-T1 (K4) at turn 39 on the rest pane's keyless controls
+# (HUD-07). Its first natural evidence for HUD-06 and HUD-07.
+# guide seed city id share
+nt_p2_warrior_hud 32047 Glassmere M3-W-32047-T1 0.21
+nt_p2_rogue_hud 32053 Glassmere M3-R-32053 0.21

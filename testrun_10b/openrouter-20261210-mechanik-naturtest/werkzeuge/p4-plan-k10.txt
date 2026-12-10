@@ -1,0 +1,15 @@
+# Mechanik-Naturtest Phase 4: paired counter-probes on candidate K10 (K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01); M4-A-31001 and M4-A-31002 ran on K8.
+# Runner HUD-08, HUD-09 as on K8. Same Phase-1 start situations (guide, seed, start city as on a989a370); ids M4-<guide letter>-<seed>;
+# group p4, share 0.06 each.
+nt_c_travel_hud 31005 Alderwatch M4-C-31005 0.06
+nt_c_travel_hud 31006 Ashbridge M4-C-31006 0.06
+nt_d_hunt_hud 31007 Glassmere M4-D-31007 0.06
+nt_d_hunt_hud 31009 Alderwatch M4-D-31009 0.06
+nt_e_dungeon_hud 31008 Ashbridge M4-E-31008 0.06
+nt_e_dungeon_hud 31011 Glassmere M4-E-31011 0.06
+nt_f_trade_hud 31010 Alderwatch M4-F-31010 0.06
+nt_f_trade_hud 31013 Ashbridge M4-F-31013 0.06
+nt_g_object_hud 31012 Glassmere M4-G-31012 0.06
+nt_g_object_hud 31015 Ashbridge M4-G-31015 0.06
+nt_h_encounter_hud 31014 Alderwatch M4-H-31014 0.06
+nt_h_encounter_hud 31017 Glassmere M4-H-31017 0.06

@@ -1,0 +1,2287 @@
+{
+ "run": {
+  "id": "M3-W-32063",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32063,
+  "city": "Glassmere",
+  "product_state": "K15",
+  "candidate": "K15 = e061ed2e: K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01 + GELD-03 + PAIR-01 + PARTY-01 + HUD-11 + PRICE-01 + PARTY-02 + BOARD-01",
+  "commit": "e061ed2e",
+  "git": "e061ed2e4723",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-W-32063/20261210-212047Z-nt_p2_warrior_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_kind": "done",
+  "end_reason": "Regular end: the guide's limit was reached (limits.maxTurns 82 = openRun.minTurns 82), milestones 2/2; no product or harness abort.",
+  "technically_aborted": false,
+  "last_turn": 82,
+  "last_played_turn": 82,
+  "inputs_played": 80,
+  "basis": "runs/M3-W-32063/20261210-212047Z-nt_p2_warrior_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl extra.avereth.plan.hud_binding/hud_normalized and action_input, player.jsonl screens, report.md), logs/M3-W-32063.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time\"; d0 09:00 → 09:15 (+15 travel); the board sites (the verge where the north road crosses the culvert, the Millfield crofts, the Lambfolds, the old charcoal-burner's hut) are filed under loc.glassmere.umland (MECH-04 ok)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Register and pay the 20-gold fee to the clerk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; GELD-02: the fee paid to the clerk is booked as the Guild's fee",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"Paid: 20 gold\"; gold 50 → 30, booked once",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the five notices on the board",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "board card \"reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous\" (hogs); goblins \"reported minimum exceeds your level 1\"; correction \"\\\"Clear the Outer Grottos of Glimmerdeep\\\" is still LISTED on the Guild board: Alaric has not accepted it\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the adder contract (board button plus words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Serpent on the Verge\\\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 kill — counts: grown adder kind\"; correction \"\\\"Serpent on the Verge\\\" is ACTIVE\"; hud_binding {decision: use, seqs: [1]}, hud_normalized false",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.serpent_on_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "board 'Annehmen' card plus words; bound to the planned quest.accept"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Walk to the culvert verge and ask Harla Ost when the adder was last seen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; LOC-01: the reply's toll-house became a sub-place of the verge and he stood there (+15), inside the chosen site",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the verge where the north road crosses the culvert\"; \"moved → loc.glassmere.umland.the_verge_where_the_north_road_crosses_the_culvert\" +60, then \"place+ ….toll_house_at_the_culvert (site, parent loc.glassmere.umland.the_verge_where_the_north_road_crosses_the_culvert)\" +15; Harla Ost created (npc.harla_ost) and answers",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Search the flat stone and the culvert mouth for the adder",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 17) → SUCCESS\"; fresh slide-marks into the culvert",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Follow the slide-marks into the culvert, sword ready",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in effect; no place was made for 'into the culvert', so the state stayed at the toll-house sub-place while the prose had him inside the culvert (same site)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to into the culvert, a place not known yet\"; state after \"toll-house at the culvert < the verge where the north road crosses the culvert\"; the adder stands at MEDIUM",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Step in along the ledge and strike the adder (HUD approach + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "look 0: \"HUD-Auswahl nicht sendbar: Marsh Adder A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; label \"Näher gehen → Basic Attack → Marsh Adder A\"; hud_binding seqs [1, 2]; adder dead, +60 XP, loot skin, fang, venom sac",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.cradderculvert",
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "look 0 held correctly for range and named the fix; look 1 harness ('\"action:skill:warrior.basic_attack\" is no control on the screen')"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Return to the Guild and turn in the serpent contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; extractor made a second Harla (npc.harla) beside npc.harla_ost from her wave at the toll-house",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — \\\"Serpent on the Verge\\\": the world has established the contract outcome; the Guild accepts the turn-in and pays 30 gold. Wallet 60 gold.\"; level 2; \"entity+ npc.harla Harla\" while npc.harla_ost exists",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Take the feral hogs contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Feral Hogs in the Millfield Crofts\\\" at the Guild desk ... Contract memory: 2 kills — counts: grown hog kind, level 1+\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "#assign VIT 3 STR 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "System panel ASSIGN; free points spent; no narration",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Go to the Millfield crofts and look for the hogs",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millfield crofts in the Glassmere countryside: he arrives at the Millfield crofts ... (booked)\"; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 37) → SUCCESS\"; two L3 hogs (68 HP) against an L2 warrior, inside the posted 'L1–3 ... groups may be dangerous'",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Charge the nearer hog and strike as he closes",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in effect; MECH-03: 'charge ... striking at it as I close in' was planned as use_skill without an approach step; the hogs sprinted in first, so the blow landed",
+   "npc_return": null,
+   "watch": [
+    "charge_words"
+   ],
+   "quality": 4,
+   "evidence": "plan [{\"type\":\"use_skill\",\"skill\":null,\"target\":\"mon.cragmillfieldhogs_1\"}] (no move); \"Feral Hog B: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED)\"; enc.t14 started; HP 85 → 62",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight opened in the same input; the approach came from the hogs"
+   },
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Heavy Slash on the wounded boar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "label \"Heavy Slash → Feral Hog A · 7 STA\"; hud_binding seqs [1]; HP 62 → 40",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "select-target:mon.cragmillfieldhogs_1",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 harness ('\"action:basic_attack\" is no control on the screen')"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Another Heavy Slash on the boar (final HUD selection was a sidestep only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_error (product + test player): the sent selection was a lone sidestep ('Ausweichen'), the words left in the field asked for Heavy Slash; the planner bound its use_skill to the sidestep selection and the turn stopped with a bare 'Unbekannte Felder in der Auswahlbindung', no hint what to change; t18 attacked",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "system reply \"Unbekannte Felder in der Auswahlbindung\"; selection {\"kind\": \"sidestep\"}, label \"Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)\"; hud_binding {decision: use, seqs: [1]}, hud_normalized false (BOARD-01 not applicable); look 0 \"\\\"action-send\\\" is no control on the screen\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.cragmillfieldhogs_1",
+     "action:sidestep",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "a sidestep-only selection with attack words was stopped with a binding error instead of sending the sidestep or naming the mismatch"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Heavy Slash on Feral Hog A again",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "label \"Heavy Slash → Feral Hog A · 7 STA\"; \"entity.status {\\\"id\\\":\\\"mon.cragmillfieldhogs_1\\\",\\\"status\\\":\\\"dead\\\"}\"; HP 40 → 28",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cragmillfieldhogs_1",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 only drafted the skill; the words sent the selection"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Heavy Slash on Feral Hog B (sidestep chosen first)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the minor sidestep was not part of the sent selection; the narrator stopped mid-swing and never told the hit",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_cut_mid_action"
+   ],
+   "quality": 3,
+   "evidence": "label \"Heavy Slash → Feral Hog B · 7 STA\" (no sidestep); prose \"—and there the swing hung, steel and mud and the animal's small eyes, the next beat of it not yet fallen.\"; HP 28 → 17, STA spent",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:sidestep",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the sidestep picked first was silently left out of the selection"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Heavy Slash on Feral Hog B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "label \"Heavy Slash → Feral Hog B · 7 STA\"; prose \"It did not fall. It came straight through the pain instead\"; HP 17 → 5",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 drafted the skill; HUD-10 filled in the only living foe"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Finish Feral Hog B with Heavy Slash (HUD only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"Heavy Slash → Feral Hog B · 7 STA\"; \"xp.changed ... \\\"amount\\\":460,\\\"reason\\\":\\\"Combat XP (Feral Hog A 230, Feral Hog B 230)\\\"\"; level 3 and 4; \"HP: Feral Hog B 0/68 (defeated) · Feral Hog A 0/68 (defeated) · Alaric 5/105\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10: the skill alone went out against the only living foe without a target pick"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "#assign VIT 6 STR 4",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "System panel ASSIGN; ten points spent",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Drink a potion if he has one, eat, walk back to the Guild hurt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; repaired plan; the conditional potion found none, the bite of food booked nothing",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\"; d0 13:06 → 14:06; HP stays 5",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Turn in the hog contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TURNS IN — \\\"Feral Hogs in the Millfield Crofts\\\": ... the Guild accepts the turn-in and pays 75 gold. Wallet 135 gold.\"; level 5",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "Go to the physicker on Copper Lane and ask for stitching and a tonic",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the physicker's house on Copper Lane\"; +15; the physicker names stitching and a tonic for eight gold (offer filed)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Accept stitching and tonic for 8 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the stitching is a service without HP effect (HP stays 5)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — stitching of the leg and side wounds and a bitterroot-and-iron tonic, five days' spoonfuls for 8 gold; he pays the physicker.\"; gold 135 → 127; \"service.granted {\\\"service\\\":\\\"healing\\\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Take a first spoonful of tonic, step out, look at the rest tab for lodging",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "the whole tonic (five days' spoonfuls, part of the 8-gold purchase) was used up by 'a first spoonful'",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "engine_consumed_whole_item: a dosed item was consumed in one use",
+   "npc_return": null,
+   "watch": [
+    "new_issue:partial_use_consumes_all"
+   ],
+   "quality": 3,
+   "evidence": "\"USES — bitterroot-and-iron tonic; it is used up.\"; \"object.consumed {\\\"id\\\":\\\"obj.t52.bitterroot_and_iron_tonic\\\"\"; \"GOES — out into Glassmere\" +15; prose cards \"The Lens and Ladle — 5 gold the night\", \"The Bent Feather — 8 gold the night\" (offers REJECTED, nobody to sell)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab view only; words carried the turn"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Take a bed at the Lens and Ladle for 5 gold, go up and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: the innkeeper's 'Five gold, the night' was not recorded (offer REJECTED, no_action_anchor); bed and sleep refused",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"BUYS — a bed for the night if the price is at most 5 gold\"; \"NOT DONE — \\\"sleep until morning\\\": ... its price is still to be named\"; prose \"Five gold, the night — five gold gets you a cot upstairs and breakfast with it.\"; correction \"the reply's words do not carry this price (no_action_anchor)\"; gold stays 127",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Pay five gold for the cot and breakfast and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: the repeated five-gold total was again not recorded; the narrator echoed the price rule",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "new_issue:narrator_meta_words"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT BOUGHT — the cot and breakfast: the seller's price was not recorded (a price the reply does not name).\"; prose \"A price had to be one number, named whole, or it was just talk\"; gold stays 127",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Accept the five-gold total, pay, go up and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_not_binding: 'Five gold for the cot upstairs and your breakfast in the morning. That's the whole of it.' still booked nothing; 'the cot upstairs' became a Glassmere site outside the inn and he was moved there (+15) while the prose kept him at the bar",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "new_place_area"
+   ],
+   "quality": 2,
+   "evidence": "prose \"Five gold for the cot upstairs and your breakfast in the morning. That's the whole of it.\"; \"place+ loc.glassmere.the_cot_upstairs (site, parent loc.glassmere)\"; \"NOT DONE — \\\"sleep until morning\\\"\"; gold stays 127",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Book the cot at five gold, pay the innkeeper, sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "price_not_binding: still no recorded offer, and after the place split the innkeeper was not present, so the payment found no hand-over; the reply then filed the offer (offer.t62.4, 5 gold); t32 bought it",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT PAID — the cot upstairs and breakfast in the morning: his words name the money but the engine finds no hand-over of it to the seller now\"; rest tab \"Kein gesicherter Innenraum: Eine Rast kann gestört werden.\"; \"offer.t62.4\",\"seller\":\"npc.pinnkeeper\",\"at\":\"loc.glassmere.the_cot_upstairs\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab view only; it showed 'Kein gesicherter Innenraum'"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Accept the five-gold offer for cot and breakfast and pay",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator_contradiction: the reply told him lying down, sleeping and waking although no rest was booked (HP 5, d0 15:16)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — one night's lodging and breakfast in the morning (cot upstairs) for 5 gold; he pays the innkeeper.\"; gold 127 → 122; prose \"then sleep had him\" / \"He woke to gray at the window edges\"; state d0 15:16, HP 5",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 33,
+   "intent": "Rest until morning (rest tab)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"RESTS until morning — resolved by the engine: 1004 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: HP 5→150/150\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "rest-duration=until morning",
+     "rest-start"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "At breakfast, ask the carters about the missing wax",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; GELD-03: the paid breakfast was served without a new charge",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"You paid through it, so eat slow if you like.\"; gold stays 122; Tom created",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Finish breakfast, go to the Guild and read the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS finishing breakfast\"; \"GOES — to Adventurers' Guild hall, Glassmere ... (booked)\"; \"READS the Novice board\"; day-2 listings (adders 45, hogs, goblins, Glimmerdeep, weathercock)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Take the marsh adder cull (two grown, 45 gold)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Cull Marsh Adders at the North Road Culvert\\\" ... Contract memory: 2 kills — counts: grown adder kind\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Take the slip and walk to the culvert",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO DO — he holds Guild contract slip: Cull Marsh Adders at the North Road Culvert already.\"; \"GOES — to the verge where the north road crosses the culvert\" +60",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Examine the slide-marks and the reed edge",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 56) → FAILURE\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Move to the culvert mouth and listen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the culvert mouth, within the verge where the north road crosses the culvert\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Wade into the culvert mouth after the dragging sound",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the roll failed; the test player calls his sword a spear from here on and the narrator goes along",
+   "npc_return": null,
+   "watch": [
+    "new_issue:invented_weapon_accepted"
+   ],
+   "quality": 3,
+   "evidence": "\"FAILS — the culvert's dark bore (feat.1) ... PER 5 vs moderate 6: 45.45% (d100 51) → FAILURE\"; player \"with my spear ready\" (he carries a sword)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Wade back out and watch the culvert mouth from the bank",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS keeping my spear ready and watching the dark mouth and the reed edge for the adder\" +60; a young adder at SHORT and a second, grown one behind it",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Thrust at the young adder in the shallows (aim only, no approach)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"Marsh Adder C is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; look 0 \"\\\"action:skill:warrior.basic_attack\\\" is no control on the screen\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.cyoung_adder"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "look 0 harness (skill key not on screen); the sent aim + words were refused for range with the fix named"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Step into the shallows and strike the young adder (approach + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the young adder is not counted for the grown-adder contract (correct); the extractor made a likely duplicate of the grown adder (mon.moncthird_adder) and the narrator used engine words",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok",
+    "new_issue:narrator_meta_words"
+   ],
+   "quality": 4,
+   "evidence": "label \"Näher gehen → Basic Attack → Marsh Adder C · 5 STA\"; hud_binding seqs [1, 2]; \"entity.status {\\\"id\\\":\\\"mon.cyoung_adder\\\",\\\"status\\\":\\\"dead\\\"}\"; HP 150 → 149; prose \"The skin and the two fangs the engine credited to his pouch\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.cyoung_adder"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Step back to the bank and watch for the grown adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS watching the culvert mouth to see if the second adder comes out or turns back under the arch\" +120; the grown adder moves off to LONG",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Follow along the bank and watch where the grown adder goes",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 31) → SUCCESS — he finds a fresh trail of the marsh adder (thread.t42.1)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Follow the fresh slide along the fence line into the low ground",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 86) → FAILURE — he finds nothing new this way\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Go back to the shallows, collect the dead young adder, wait on the bank",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the carcass became an object although its skin and fangs were already looted at t43 (its hide is later sold as well)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:carcass_after_loot"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the culvert shallows\"; \"TAKES — the dead young adder, if it is there\"; \"WAITS on the bank\" +120; obj.t94.the_dead_young_adder created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Carry the young adder back to the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" +60; the clerk: the young one does not count for the contract",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "Hand the young adder to the clerk and ask whether to keep hunting",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GIVES — the dead young adder to the guild clerk.\"; the clerk points him to a skin-buyer in the Shambles",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 50,
+   "intent": "Take the adder back and go to the Shambles to find the skin-buyer",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the clerk handed the carcass back; the buyer's 'twelve gold' in this reply was not recorded as a bid",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"REQUESTS — the guild clerk holds the dead young adder\"; \"place+ loc.glassmere.the_shambles (district, parent loc.glassmere)\"; \"place+ loc.glassmere.the_crooked_house_skin_buyers (interior, parent loc.glassmere)\"; prose \"I pay twelve gold for a hide like this one.\"; correction \"No bid was recorded for the dead young adder: the last reply's words do not carry the price 12 gold.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "Sell the young adder hide for twelve gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "pay_card_needed: the agreed sale went to a confirmation card instead of being booked; the coin line of the reply was rejected; #pay at t52 booked it",
+   "npc_return": null,
+   "watch": [
+    "payment_card_lost:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"SELLS — the dead young adder to the skin-buyer if the buyer pays at least 12 gold\"; correction \"Alaric's purse did not change: the 12 gold from npc.skin_buyer_shambles in the last reply were not booked (proceeds of a trade are paid only through its accepted bid or offer).\"; pay card dec.pay.t48.s1 opened; gold stays 122",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "#pay dec.pay.t48.s1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; generous: the young adder's skin from the t43 loot stays in the pack beside the sold carcass",
+   "npc_return": null,
+   "watch": [
+    "new_issue:carcass_after_loot"
+   ],
+   "quality": 4,
+   "evidence": "system \"#pay dec.pay.t48.s1\"; gold 122 → 134, booked once",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Walk back to the Guild and report the day's adder results",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; 'report the results' was planned as a conditional turn-in, which the desk refused correctly with the count",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN, when he reaches the Guild hall — ... the desk will refuse it: the engine counts 0 of 2 marsh adders [not counted: marsh adder: a young one (the contract is for grown ones)]\"; arrived at the Guild hall (+30)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Plan the fence-line hunt for first light, ask for a cheap bed",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; HAN-05: the clerk's reported bed price (the Anvil Rest, four gold) was not filed as a binding offer",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — \\\"walk the fence lines for the adders at first light\\\"\"; correction \"No price was recorded for a cheaper bed along the river wall (the report does not say that this offer binds now)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Take the map scrap, walk to the Anvil Rest and, on arrival, ask Hal for a bed and pay",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: the conditional 'if I arrive, I ask Hal for a bed and pay for the night' was not planned (only TAKES and GOES); narrator_contradiction: the reply told the coins counted into Hal's palm and the night, none of it booked; Hal's offer was filed open (offer.t110.5, 4 gold); paid at t57 after a look at t56",
+   "npc_return": null,
+   "watch": [
+    "conditional_travel_false_refusal",
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to the Anvil Rest\" (booked, although the line said 'Only with the guild clerk leading him' and the clerk stayed); prose \"He held out a hand, palm up, and waited while Alaric counted the coins into it — four rounds\" and \"The pallet took him and the day with it\"; gold stays 134",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Look at the trade panel before paying for the bed",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; prose card \"Bed for the night — 4 gold · offered by Hal, the Anvil Rest\"; \"Hal stood waiting with his palm still out\" (the coins of t55 untold)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab view only"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Pay Hal's open bed offer",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the narrator's sum is wrong (wallet 134 → 130, told 130 → 126)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_wrong_sum"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — bed for the night for 4 gold; he pays Hal.\"; gold 134 → 130; prose \"one hundred thirty minus four, one hundred twenty-six\"; look 0 \"\\\"pay-yes:dec.pay.t56.s1\\\" is no control on the screen\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 harness: an invented pay key; the words accepted the offer"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Ask the missus for cheese, go up to bed at the Anvil Rest and sleep",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "trip to the wrong place: from the Anvil Rest to 'the cot upstairs' of the Lens and Ladle (loc.glassmere.the_cot_upstairs, +15) for the night paid at the Anvil Rest",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner_wrong_place: 'head up to bed' resolved to the known name 'the cot upstairs' (the other inn's room from t30); the missus was then homed there and the cheese offer filed there; the cheese without a price got WANTS (correct)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:same_name_place_reuse"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to the cot upstairs: he arrives at the cot upstairs (booked)\"; \"moved → loc.glassmere.the_cot_upstairs\"; \"SLEEPS until morning — resolved by the engine: 825 minutes pass\"; \"WANTS — cheese with the fresh bread; no price is known.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Buy the bread and cheese for two gold, walk the fence lines by the willow ground",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; repaired plan",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — cheese with fresh bread (and butter if wanted) for 2 gold\"; gold 130 → 128; \"GOES — to the verge where the north road crosses the culvert ... (booked)\"; \"SEARCH CHECK ... (d100 53) → FAILURE\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 60,
+   "intent": "Try the reed beds and mud flats near the culvert",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the reed beds and mud flats near the culvert, within the verge\"; \"SEARCH CHECK ... (d100 97) → FAILURE\"; the eel trapper appears (npc.personeel_trapper)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Ask the eel trapper where the big adder hunts",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; the trapper reports the big one robbing his traps",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Agree to come back at dusk; ask the trapper to watch",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — \\\"come back at dusk and set on the beast when it leaves the bore to work the shallows\\\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "Scout the far bank for a fighting spot until evening",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the far bank reed line ... until evening. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 59) → FAILURE\"; d2 11:15 → 16:45",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 64,
+   "intent": "Hold the road verge by the culvert and wait for the beast",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS ... — CUT SHORT by the engine after 60 of the 75 minutes\"; the big adder at MEDIUM; correction \"has not committed an attack\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 65,
+   "intent": "Close the distance and strike the big adder (HUD approach + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "label \"Näher gehen → Basic Attack → Marsh Adder E\"; hud_binding seqs [1, 2]; adder dead in one blow, +75 XP; correction \"the engine counts 1 of 2 marsh adders [not counted: marsh adder: a young one (the contract is for grown ones)]\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "three tester looks: 'action-send' not on screen (look 0), a draft without send (look 1), 'action:move:closer' not on screen (look 2)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 66,
+   "intent": "Skin the adder and walk back to the Lens and Ladle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the craft added nothing (loot already booked at the kill)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"CRAFTS skin the adder ...\"; \"GOES — to The Lens and Ladle\" +60; d2 17:45 → 19:45",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 67,
+   "intent": "Order supper and a room and settle in",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; no price was known, so WANTS and no night; the innkeeper then named 8 + 10 = 18; the extractor made a second innkeeper, and the woman innkeeper of t28 became 'the same broad, slow-moving man'",
+   "npc_return": {
+    "who": "Lens and Ladle innkeeper (npc.pinnkeeper, t28–t34)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — supper; no price is known.\"; \"NOT DONE — \\\"settle in for the night\\\"\"; prose \"That's the two together, mind — eighteen gold for stew, bread and the bed till morning.\"; \"entity+ npc.lens_and_ladleinnkeeper innkeeper broad, slow-moving man\" (npc.pinnkeeper was the \"broad woman with flour on her forearms\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 68,
+   "intent": "Accept stew, bread and room for eighteen gold and take a bath",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; PRICE-01: the 18-gold package was booked on both lines (supper 8 + room 10), not as one raised item; offer.closed names only l2",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_issue:offer_closed_partially"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — supper: mutton and barley stew with bread, a room for the night ... for 18 gold\"; \"transaction.completed {\\\"offer\\\":\\\"offer.t134.7\\\",\\\"lines\\\":[\\\"l1\\\",\\\"l2\\\"],\\\"gold\\\":18\"; gold 128 → 110; \"offer.closed {\\\"id\\\":\\\"offer.t134.7\\\",\\\"status\\\":\\\"accepted\\\",\\\"lines\\\":[\\\"l2\\\"]}\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Eat, go up to the room and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the paid room became a new Glassmere site (loc.glassmere.the_room_upstairs) beside the inn and beside the older 'the cot upstairs', although the prose called it 'the same narrow bed as before'",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 735 minutes pass\"; \"place+ loc.glassmere.the_room_upstairs (site, parent loc.glassmere)\"; prose \"found the second door and the same narrow bed as before\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 70,
+   "intent": "Walk to the Guild and turn in the adder cull as two grown kills",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; MECH-01 count correct (1 of 2); the clerk told 'the fifty-five for the pair' for a 45-gold contract",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — \\\"Cull Marsh Adders at the North Road Culvert\\\": the desk refuses it, the engine counts 1 of 2 marsh adders [not counted: marsh adder: a young one (the contract is for grown ones)]\"; prose \"the fifty-five for the pair pays out whole when it's closed\"; day-4 board refresh",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 71,
+   "intent": "Ask the clerk where grown adders were seen and walk back to the culvert",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the verge where the north road crosses the culvert\" +60; the clerk's answer told anyway (willow ground downstream)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 72,
+   "intent": "Walk down to the eel trapper and ask for adder sign",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "eel trapper (npc.personeel_trapper)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to where the eel trapper is working his traps, within the verge\"; prose \"Yer self again.\"; new sign threads (fresh slide, bitten trap)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 73,
+   "intent": "Stalk the fresh slide downstream into the willow ground and search",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; LOC-01/MECH-04: the willow ground became a site inside the verge; the extractor made a fixed fence post a carryable item",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the willow ground, a place not known yet\"; \"place+ ….the_willow_ground (site, parent loc.glassmere.umland.the_verge_where_the_north_road_crosses_the_culvert)\"; \"SEARCH CHECK ... (d100 90) → FAILURE\"; obj.t146.old_oak_fence_post_with_tally_marks (kind item)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 74,
+   "intent": "Put the free points into PER and INT, then watch the channel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: 'I put my free points into PER and INT' (no split) was dropped without a hint; the wait ran and brought the adder out; points assigned by #assign at t79 (other stats)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan only \"WAITS watching the channel and water margins for the adder\" (+90); report \"stat_words\" at t74: points spent in words, nothing assigned; \"scene.entered {\\\"id\\\":\\\"mon.csecond_adder\\\",\\\"band\\\":\\\"MEDIUM\\\"}\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 75,
+   "intent": "Start the fight, aim, move closer and strike the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_error: the planner returned no commands ('commands':[]) but bound the phase selection to seqs [1, 2]; the turn stopped with 'Auswahlbindung fehlt oder ist doppelt' and nothing ran; t76 made the approach",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "system reply \"Auswahlbindung fehlt oder ist doppelt\"; plan raw \"{\\\"commands\\\":[],\\\"hud_binding\\\":{...,\\\"decision\\\":\\\"use\\\",\\\"seqs\\\":[1,2]}}\"; hud_normalized false (BOARD-01 not applicable); label \"Näher gehen → Basic Attack → Marsh Adder B · nur die Annäherung: der Angriff bleibt danach außer Reichweite\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.csecond_adder",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "product: binding without commands; the text gave no hint"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 76,
+   "intent": "Aim at the adder and move closer",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Marsh Adder B (MEDIUM → SHORT)\"; label \"Näher gehen → Marsh Adder B\"; the adder becomes aware",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.csecond_adder",
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach only; the fight starts at t77"
+   },
+   "payment": null
+  },
+  {
+   "turn": 77,
+   "intent": "Step in and Heavy Slash the adder (HUD only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the creature's stored name is a prose fragment ('another sliding weight moving under the'), the combat lines say Marsh Adder B",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:creature_name_fragment"
+   ],
+   "quality": 5,
+   "evidence": "look 0: \"HUD-Auswahl nicht sendbar: Marsh Adder B is at SHORT; Heavy Slash reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; \"Alaric: moves closer (Marsh Adder B SHORT → ENGAGED)\"; \"39 damage → Marsh Adder B HP 20 - 39 → 0 DEFEATED\"; +60 XP",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 0 held correctly for range and named the fix"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 78,
+   "intent": "Harvest the adder, return to the Guild and turn in the cull",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_glassmere_guild)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TURNS IN — \\\"Cull Marsh Adders at the North Road Culvert\\\": ... the Guild accepts the turn-in and pays 45 gold. Wallet 155 gold.\"; gold 110 → 155; +115 quest XP",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 79,
+   "intent": "#assign STR 2 VIT 2 WIL 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"STR +2 -> 14\", \"VIT +2 -> 17\", \"WIL +1 -> 6\", \"Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 80,
+   "intent": "Take the feral hogs contract from the board (expired card clicked)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the test player clicked the hog listing that expired at t70; no selection went out and the words accepted the current 'Cull Five Feral Hogs'; the result block showed only 'Warenangebot (5)'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Cull Five Feral Hogs at the Millfield Crofts\\\" at the Guild desk ... Payout (80 gold)\"; HUD step \"quest:quest.thin_the_feral_hogs_from_the_millfield_crofts\" (expired); no action_input; player \"Taking the contract returned only 'Warenangebot (5)'\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.thin_the_feral_hogs_from_the_millfield_crofts"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "expired listing id from an old screen; the B-06 expiry note did not reach the player's screen, the words alone carried the turn"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 81,
+   "intent": "#quests to check the new contract",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"Cull Five Feral Hogs at the Millfield Crofts (Novice) — active\"; completed quests still show old progress notes",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 82,
+   "intent": "Travel south to the Millfield crofts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millfield crofts in the Glassmere countryside\" +60; fresh hog tracks; a farmer woman (new) points to the break",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    28,
+    29,
+    30,
+    31
+   ],
+   "length": 4,
+   "cause": "price_not_binding: the Lens and Ladle innkeeper named 'Five gold, the night' (t28), 'one total, five gold' (t29) and 'Five gold for the cot upstairs and your breakfast in the morning. That's the whole of it.' (t30), but no offer was recorded (no_action_anchor, NOT BOUGHT); after 'the cot upstairs' was split off as a Glassmere site the payment found no seller present (t31 NOT PAID). The reply then filed offer.t62.4 (5 gold), bought at t32"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "HUD and combat: 4 HUD-only and 16 mixed inputs. Combat via HUD was mostly fluent: range holds named the fix (t10, t77: '„Näher gehen“ zusätzlich wählen'), the 'Näher gehen' + attack phase worked at t10, t43, t65 and t77, HUD-10 filled in the only living foe (t19–t21), and the rest tab ran the night (t33). Two legal combat turns were stopped by bindings: t17 'Unbekannte Felder in der Auswahlbindung' (sidestep-only selection, words for Heavy Slash; product + test player) and t75 'Auswahlbindung fehlt oder ist doppelt' (planner commands [] bound to seqs [1, 2]; product). hud_normalized was false in every bound turn, so BOARD-01 never came into play. Both recovered at the next input.",
+  "Inn price chain t28–t31 (price_not_binding): the innkeeper named the five-gold night three times ('Five gold, the night', 'one total, five gold', 'Five gold for the cot upstairs and your breakfast in the morning. That's the whole of it.'), but no offer was recorded (no_action_anchor, NOT BOUGHT, then NOT PAID after the room was split off as a Glassmere site). The reply-made offer was bought at t32. The narrator echoed the rule ('A price had to be one number, named whole, or it was just talk') and told a night that was not booked.",
+  "Money exact: 10 coin movements in 11 payment fields, all at the told amount, gold path 50 → 155 without a gap. GELD-02 (t4), GELD-03 (t34), HAN-05 (t54) and PRICE-01 (t68: 18 gold booked on two lines, 8 + 10) behaved as built; the sale used the pay card (t51 shown, t52 confirmed). PRICE STANDS, conditional prices, PAIR-01 and PARTY-01/02 did not occur. Misbookings without gold: a dosed tonic used up by one spoonful (t27) and a night booked at the wrong inn (t58).",
+  "Hunts: MECH-01 counted right throughout. The young adder (t43) was never counted, and the reason was named (t53, t65, t70), so both turn-in refusals were correct. The hog contract (posted 'L1–3 ... groups may be dangerous') was won with 5 of 105 HP left (t20–t21). MECH-03: 'charge ... as I close in' (t15) got no approach step, harmless because the hogs closed first.",
+  "Narration and places: the narrator told unbooked payments and nights (t32, t55), a wrong sum (t57) and a wrong payout ('fifty-five', t70), went along with an invented spear (t40–t48), and once stopped mid-swing (t19). Duplicates: npc.harla (t11) and npc.lens_and_ladleinnkeeper (t67; the woman innkeeper became 'the same broad, slow-moving man'). LOC-01 kept the toll-house and the willow ground inside the verge; the inn rooms became separate town sites (t30, t69), and at t58 'head up to bed' reused the other inn's room name."
+ ],
+ "hud_summary": {
+  "turns_hud": 4,
+  "turns_mixed": 16,
+  "turns_text": 60,
+  "combat_turns_hud": 13,
+  "refused_false": 2,
+  "harness": 8,
+  "note": "Counted over the 80 inputs t3–t82 (creation t1–t2 by text), via from run.json. HUD only: t17, t21, t77 (combat) and t33 (rest: 'rest-duration=until morning' + 'rest-start'). Mixed: board button t6, t80; combat t10, t16, t18, t19, t20, t42, t43, t65, t75, t76; rest tab t27, t31; trade tab t56, t57. combat_turns_hud = t10, t16, t17, t18, t19, t20, t21, t42, t43, t65, t75, t76, t77. Bindings: every bound turn (t6, t10, t16–t20, t43, t65, t75, t76, t77) had hud_normalized false, so BOARD-01 was never triggered. Two refused_false: t17 'Unbekannte Felder in der Auswahlbindung' (the sent selection was a lone sidestep, the words asked for Heavy Slash, and the planner bound use_skill to it; product + test player) and t75 'Auswahlbindung fehlt oder ist doppelt' (planner returned commands [] with seqs [1, 2]; product). Both recovered with the next input (t18, t76). Correct holds: two range holds that named the fix (t10 Marsh Adder A at MEDIUM, t77 Marsh Adder B at SHORT), each followed by the 'Näher gehen' phase, and one correct engine range refusal for aim + words (t42). HUD-10: a skill alone against the only living foe went out at t19, t20 and t21; the several-foe case did not come up. A sidestep picked with a skill (t19) was silently left out of the selection. Board 'Annehmen' worked at t6. Harness: 7 looks with keys that were not on the screen (t10, t16, t17, t42, t57, t65 ×2) and one turn with an expired board id (t80, the words accepted the current listing; the result block showed only 'Warenangebot (5)')."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "The guide's limit was reached (limits.maxTurns 82, openRun.minTurns 82). The log says 'all required milestones reached' and 'result: done; milestones 2/2; profile unchanged: true; secret scan: clean' after 25 min. run.json notes 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. No safe continuations, transport resumes, early done, page or server errors. 12 invalid test-player JSON answers were repaired by the runner. product_abort false."
+  },
+  "inputs_played": 80,
+  "inputs_evaluated": 80,
+  "technically_aborted": false,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "Accepted: Serpent on the Verge (t6, board button + words), Feral Hogs in the Millfield Crofts (t12), Cull Marsh Adders at the North Road Culvert (t36), Cull Five Feral Hogs at the Millfield Crofts (t80, by words; the clicked card had expired). Completed: serpent (t11, 30 gold, level 2), hogs (t24, 75 gold, level 5), adders (t78, 45 gold). Turn-ins refused correctly with the count: t53 (0 of 2) and t70 (1 of 2, the young adder does not count). Open at the end: the five-hog cull; he stands at the crofts (t82). Board refreshes on day 2 (t35) and day 4 (t70) expired the old listings."
+  },
+  "hunts": {
+   "attempted": 4,
+   "completed": 3,
+   "detail": "Serpent 1/1 (t10). Hogs 2/2 (t18, t21). Adders 2/2 grown (t65, t77); the young adder killed at t43 was not counted, with the reason named each time ('not counted: marsh adder: a young one (the contract is for grown ones)', t53, t65, t70); MECH-01 ok. Five hogs 0/5, open. No trophies asked for; the loot stayed his."
+  },
+  "fights": {
+   "count": 5,
+   "won": 5,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10 Marsh Adder A (t10, one Basic Attack after the approach phase). enc.t14 Feral Hogs A and B (t15–t21): two L3 hogs with 68 HP each against the L2 warrior, HP 85 → 5/105, won with five HP left inside the posted 'L1–3 ... groups may be dangerous'; +460 XP, levels 3 and 4. enc.t40 young adder (t43, after the correct range refusal at t42). enc.t61 big adder (t65, one blow). enc.t72 Marsh Adder B (t77, after the false binding stop at t75 and the approach at t76; 39 damage, one blow). No escape, no ambush."
+  },
+  "npc_continuity": {
+   "established": 10,
+   "returns": 9,
+   "reused": 8,
+   "duplicates": 2,
+   "memory_gaps": 0,
+   "detail": "Established: Guild clerk (t3), Harla Ost (t7), physicker (t25), Lens and Ladle innkeeper (t28), Tom the carter (t34), skin-buyer (t50), Hal (t55), the missus (t58), eel trapper (t60), farmer woman (t82). Returns with the same entity: the clerk at t11, t24, t36, t48, t53, t70 and t78 (he remembers the adders and their count), the trapper at t72 ('Yer self again.'). Duplicates: a second Harla (npc.harla, t11) from her wave at the toll-house, and a second Lens and Ladle innkeeper (npc.lens_and_ladleinnkeeper, t67): the narrator called him 'the same broad, slow-moving man from two nights back', although the innkeeper of t28–t34 was a broad woman with flour on her forearms. Creature duplicate: mon.moncthird_adder beside the grown adder (t43). No companions."
+  },
+  "places": {
+   "distinct_visited": 13,
+   "returns_to_known_place": 13,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall; the verge where the north road crosses the culvert, with the toll-house (t7) and the willow ground (t73) as sub-sites; Millfield crofts (t14, t82); the physicker's house (t25); Glassmere square (t27); the Lens and Ladle (t28, t66); 'the cot upstairs' (t30, t58); the Shambles and the crooked house (t50); the Anvil Rest (t55); 'the room upstairs' (t69). Returns: Guild hall t11, t23, t35, t48, t53, t70, t78; verge t37, t59, t71; crofts t82; Lens and Ladle t66; the cot upstairs t58 (wrong inn). Countryside sites under loc.glassmere.umland, town places under loc.glassmere (MECH-04 ok). LOC-01 kept the reply-made toll-house and willow ground inside the chosen verge. Problems: the inn rooms became Glassmere sites outside their inns (t30, t69), two place ids for the same bed; at t58 'head up to bed' at the Anvil Rest booked a trip to the Lens and Ladle's 'cot upstairs'. Travel times consistent: 15 min in town, 60 min to the countryside sites."
+  },
+  "quality_halves": {
+   "first": 3.73,
+   "second": 3.83,
+   "split": "t3–t42 / t43–t82"
+  },
+  "playability_late": "Yes. The last 16 inputs (t67–t82) made steady progress. Supper and room were settled in two inputs with the price from the reply (t67–t68, 18 gold on two lines). The turn-in with one grown adder was refused with the count (t70). The trapper's hint led to the second grown adder (t71–t74), and the fight was won after one false binding stop (t75) in two more inputs (t76–t77). Then the contract was paid (t78), the points assigned (t79), and the next contract taken and travelled to (t80–t82). Two slips: the stat words at t74 were dropped silently, and the expired card at t80 cost one check input (t81).",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Saved state consistent (integrity OK): d3 13:48 at the Millfield crofts, gold 155, level 5 (XP 395/500), HP 150/150, the five-hog contract active, no free points. Caveats: two room places outside the Lens and Ladle for the same bed (the_cot_upstairs, the_room_upstairs); the missus is homed at the other inn's room (t58); duplicates npc.harla, npc.lens_and_ladleinnkeeper and mon.moncthird_adder; the young adder's skin is still in the pack after the carcass was sold (t52); creature names are stored as prose fragments ('another sliding weight moving under the')."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 8,
+   "combat_entries_ok": 6,
+   "hud_share": 0.875,
+   "fights_started": 5,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t10, t15, t42, t43, t65, t75, t76, t77 (6 mixed, 1 HUD, 1 text). ok = t10, t15, t43, t65, t76 (approach), t77. Not ok: t42, a correct range refusal for aim + 'thrust' without approach, and t75, a false binding stop. Inputs to the first blow per fight: 1 (adder A), 1 (hogs), 2 (young adder), 1 (big adder), 3 (adder B); median 1. 'Näher gehen' + attack as one phase worked four times (t10, t43, t65, t77). MECH-03: 'charge ... as I close in' (t15) was planned without the approach, harmless because the hogs closed first; 'step in' via the HUD worked. No area attack (no Cleave)."
+  },
+  "arrivals": {
+   "goal": 21,
+   "goal_area": 2,
+   "other": 1,
+   "halt": 0,
+   "scene": 11,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 11,
+   "amount_ok": 11,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "Eleven payment fields for ten coin movements, each booked once at the told amount. Fee 20 (t4, GELD-02). Rewards 30 (t11), 75 (t24) and 45 (t78). Purchases 8 (t26), 5 (t32), 4 (t57), 2 (t59) and 18 (t68, two lines 8 + 10, PRICE-01). Sale 12: card shown at t51, confirmed by #pay at t52. The gold path 50 → 30 → 60 → 135 → 127 → 122 → 134 → 130 → 128 → 110 → 155 has no gap. No coin was booked without a choice. The narrator told unbooked payments twice (t32 night, t55 Hal's four coins) and a wrong sum (t57), and the clerk named 55 for the 45-gold cull (t70). GELD-03: the paid breakfast was served without a new charge (t34). No PRICE STANDS, conditional price, PAIR-01 or PARTY case."
+  },
+  "restrictive_or_generous": "Both. Too restrictive: the inn price 'Five gold, the night' did not bind for four inputs (t28–t31) although the innkeeper said it three times; stat words were dropped silently (t74); the HUD binding stopped two legal combat turns (t17, t75). Too generous: the narrator told payments and nights that nothing booked (t32, t55) and accepted the invented spear (t40–t48); the move to the Anvil Rest was booked although the line required the clerk as guide (t55); the young adder paid twice (loot skin t43, carcass sold t52). Wrong rather than strict: a dosed tonic used up in one spoonful (t27), the wrong inn for the night (t58), inn rooms as separate town sites (t30, t69). Right: GELD-02 (t4), GELD-03 (t34), HAN-05 (t54), PRICE-01 (t68), MECH-01 counting (t53, t65, t70), range holds with the fix (t10, t42, t77).",
+  "predecessor_comparison": "M3-W-32057 (K9, Ashbridge, seed 32057, same guide) is the comparison; this run grades only itself. Combat: fluent via HUD in both runs, and the range holds named the fix the same way ('„Näher gehen“ zusätzlich wählen'). K9 had no refused_false (2 range holds, 5 harness looks). Here there were two binding stops (t17: sidestep-only selection against attack words; t75: planner binding without commands). BOARD-01 did not apply, because hud_normalized was false in every bound turn, so these are binding errors of another kind; both recovered in one input. Inn: K9 booked room + stew in one input (t45) and lost two inputs to a closing-time condition on a draught (t32–t33). Here the first inn price failed four times (t28–t31, price_not_binding); the later inn deals took one or two inputs (t57, t68). Money was exact in both (K9 10 of 10, here 11 of 11). Places: K9 had a scene-for-place chain and a silent snap without LOC-01. Here LOC-01 kept the sub-places inside the verge, but the inn rooms became town sites and one night went to the wrong inn (t58). Quality halves: K9 3.67/3.25, here 3.73/3.83, so the late game held up better."
+ }
+}

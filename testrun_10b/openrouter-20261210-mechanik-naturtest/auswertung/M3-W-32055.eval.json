@@ -1,0 +1,613 @@
+{
+ "run": {
+  "id": "M3-W-32055",
+  "phase": 3,
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32055,
+  "city": "Alderwatch",
+  "product_state": "K8",
+  "commit": "62cbe0f2",
+  "git": "62cbe0f244f5",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-W-32055/20261210-190323Z-nt_p2_warrior_hud",
+  "end": {
+   "kind": "ui",
+   "why": "turn 19: 4 HUD looks in one turn without playing it"
+  },
+  "last_turn": 19,
+  "last_played_turn": 18
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch and look for the Adventurers' Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives there unless the story shows something stop him on the way\"; \"moved → loc.alderwatch.guild_hall · time +15 (travel)\"; state loc.alderwatch.verge → loc.alderwatch.guild_hall, d0 09:00 → 09:15; ok: the board places were filed in the countryside: \"place+ loc.alderwatch.umland.southern_cider_orchards_below_alderwatch (wilderness, parent loc.alderwatch.umland)\", same for Gorsehill and the old flax mill",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the free clerk to register as a new adventurer",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay\"; clerk: \"Registration is a one-time fee of twenty gold\"; \"offer.created {\"offer\":{\"id\":\"offer.registration\",\"seller\":\"guild\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Sign the form and pay the 20-gold registration fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"I sign the form and pay the twenty gold registration fee.\" → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"transaction.completed {\"offer\":\"offer.registration\",\"lines\":[\"l1\"],\"gold\":20,\"seller\":\"guild\"}\"; gold 50 → 30; no counterparty problem (offer of the guild, accepted without naming the clerk). Small slip: the engine gave the plate to him (\"obj.guild_plate ... holder {entity: pc}\") while the prose has the clerk \"set it on the counter between them for him to take\" (leads to the no-op at t6)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Take the Guild plate, walk to the noticeboard and read the fresh postings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACTION NOT POSSIBLE — \"I take my plate\" → take: he holds it already\" (correct no-op, the plate was handed over at t5); \"MOVES — to the noticeboard, within Adventurers' Guild hall\"; \"board.shown {\"branch\":\"loc.alderwatch\",\"rank\":\"Novice\"\"; ok: goblins \"reported minimum exceeds your level 1\", catacombs \"Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the Lone Wolf on the Verge contract at the desk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_issue:ready_seal_told_at_accept"
+   ],
+   "quality": 4,
+   "evidence": "sent label \"Annehmen: Lone Wolf on the Verge · Auswahl und Text gemeinsam geplant\"; \"ACCEPTS — \"Lone Wolf on the Verge\" at the Guild desk ... counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside\"; \"quest.status {\"id\":\"quest.lone_wolf_on_the_verge\",\"from\":\"listed\",\"to\":\"active\"\"; ok: clerk \"Where it's been seen is where it was seen, mind, not where it has to be. Wolves move.\" / \"Kill's a kill wherever you meet it\"; slip: prose \"the wax-dark stamp under the Guild's mark lifted and printed itself READY in fresh ink\" at acceptance (HUD afterwards '0/1 defeated'; the player was not misled)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.lone_wolf_on_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Thank the clerk and head out of the gate to the verge road where the wolf was seen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to public roadside verge outside Alderwatch\"; \"moved → loc.alderwatch.verge · time +15 (travel)\", d0 09:15 → 09:30; brewer's man: \"Folks say it denwards somewhere in the low scrub past the paddock\"; the verge is the seed's own start place, filed under loc.alderwatch; the next input searched there (arrival recognised)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Go past the sheep paddock and search the low scrub for tracks or a den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "plan go {new: 'the low scrub past the sheep paddock'} relation search → \"SEARCHES the low scrub past the sheep paddock for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 87) → FAILURE\" and \"(d100 64) → FAILURE\"; prose \"no sign of a wolf anywhere in the bowl — no tracks, no den, no kill cache\"; \"time +45 (activity)\"; state stays loc.alderwatch.verge",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Give up the scrub and ask the herder boy where the wolf dens",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "new_issue:remains_as_creature"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; boy: \"He says it lies up in the osier beds by the water and comes over after dark\"; \"place+ loc.alderwatch.osier_beds_by_the_river (site, parent loc.alderwatch)\" (river beds beyond the fork filed as a city place); the eaten dog's bones became a living creature: \"entity.created ... mon.bones_verge_dog ... status alive ... species eaten dog remains, anchor wolf\", profile \"Wolf / canid ... temperament aggressive\"; HUD \"Present: Goat Herder (goat herder) · Eaten Dog Remains A\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Take the far fork to the osier beds by the river, watching for wolf sign",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "new_issue:false_overreach_on_booked_go"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to osier beds by the river\"; \"moved → loc.alderwatch.osier_beds_by_the_river\", \"time +15 (travel)\" (a city place, though by the river past the fork); then \"place+ loc.osier_beds_by_the_river (wilderness, parent realm.valedorn_crown)\" from the extractor's 'place.reported new ... alaric_here: true' and \"overreach.noted {\"kind\":\"travel\",\"what\":\"the reply took Alaric to osier beds by the river without a step of his\"}\"; panel \"OVERREACH — the reply decided for Alaric what he had not decided (...); it was not applied · swipe to retell\"; engine extra \"THE ROAD — Eaten Dog Remains A is still here as he goes on\"; the player noted the overreach but went on at the osier beds at t12",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Draw the sword and move carefully toward where the grey shape slipped into the withies",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:stealth_success_told_as_detection",
+    "new_issue:creature_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to where the grey shape slipped between the withies, within osier beds by the river ... Do not decide concealment\"; check \"Stealth (AGI 5) vs Detection ... (PER 5)\" roll 4 success; prose \"They had been up since his first step on the path, he realized. It had been listening to him come for some time.\"; correction for the next reply \"LOCAL STEALTH — osier beds by the river: SUCCESS; use the engine concealment and observer awareness, not an earlier narrated discovery\"; the engine kept the wolf 'suspicious' (t13: \"target awareness: suspicious -> no Ambush\"), so no booking was lost; the shape seen at t11 (mon.monverge_wolf) was created again as mon.mongrey_verge_wolf (\"scene.position ... SHORT\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Close a step and swing the sword at the gaunt grey wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "plan \"move closer\" from \"I close in a step\" + use_skill; \"Gaunt Grey Wolf A (moves SHORT → ENGAGED): Bite → Alaric · 2 damage\"; \"Alaric: Basic Attack → Gaunt Grey Wolf A · STA 100 - 5 = 95 · 23 damage → Gaunt Grey Wolf A HP 23 - 23 = 0 DEFEATED\"; \"COMBAT END — Gaunt Grey Wolf A defeated · +60 XP\"; \"LOOT ACQUIRED: F-Rank Gaunt Grey Wolf Pelt ×1, F-Rank Gaunt Grey Wolf Fang ×1\"; ok: \"QUEST READY FOR TURN-IN — Lone Wolf on the Verge\" (counted although the osier beds are filed under loc.alderwatch); prose matches (bite, one stroke, pelt and fang)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.mongrey_verge_wolf"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the first look pressed 'open:combat-start' alone on the section shown as 'a folded section: open; using it folds it' and folded it (tester misread); sent on the next look with open + aim and the attack in words; the plan chose Basic Attack"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Wipe the blade, return to the Guild and turn in the wolf contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_incomplete: one line dropped, a coin.gift of 40 gold with 'recount' in phase (the field for it is relation) and repeat_of the engine's payout credit; the engine's payout, XP and level-up stood, nothing was lost; the game ran on cleanly at t15/t16",
+   "npc_return": {
+    "who": "Guild clerk (npc.perclerk_free, t3)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TURNS IN — \"Lone Wolf on the Verge\": the world has established the contract outcome; the Guild accepts the turn-in and pays 40 gold. Wallet 70 gold\"; \"GUILD PAYOUT · +40 gold\", \"COIN: 30 → 70 gold\"; \"level.up {\"id\":\"pc\",\"level\":2 ... \"free_points\":5\"; \"moved → loc.alderwatch.guild_hall · time +15 (travel)\"; \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; dropped: coin.gift gold 40 \"recount of the Guild payout for Lone Wolf on the Verge\", \"phase\":\"recount\", \"repeat_of\":\"credit.14.6cd20e0e\" → \"$.phase: \"recount\" not in [\"transferred\",\"promised\",\"unclear\",null]\" (ok for MECH-05: the reward was not booked twice); narrator slip \"Forty gold for the wolf, on top of the seventy already in hand\" (he had 30)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Assign the five free stat points (STR 2, VIT 2, AGI 1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "looks: \"\"#assign STR 2 VIT 2 END 1\" is no control on the screen (use only the keys listed); nothing was sent\", then tab-sheet: \"5 freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).\"; sent in words \"#assign STR 2 VIT 2 AGI 1\" → \"STR +2 -> 8 / VIT +2 -> 8 / AGI +1 -> 6 / Free Stat Points left: 0\"; status line still \"Weltübernahme unvollständig · erneut übernehmen · Swipe\", the command ran normally (no HUD control for #assign; via text per run.json)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Take the Boars in the South Orchard contract and check the quest panel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \"Boars in the South Orchard\" ... 2 kills — counts: grown boar kind, level 1+, killed in his fights anywhere in Alderwatch countryside ... is only where they were seen, not a condition\"; \"quest.status {\"id\":\"quest.boars_in_the_south_orchard\",\"from\":\"listed\",\"to\":\"active\"\"; ok: clerk \"Two grown boars, killed however you manage it — they don't want the carcasses brought in\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the tab was opened together with the words, so its content was not on screen before sending; the accept went through the words although the board key quest:quest.boars_in_the_south_orchard ('Annehmen') was listed"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Go out the south gate to the cider orchards to hunt the two boars",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "halt_time_vs_route"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — toward southern cider orchards below Alderwatch: on the way something stops him (THE ROAD below); southern cider orchards below Alderwatch is not reached in this reply\" (PULSE danger, roll 5.52 of 10); \"moved → loc.alderwatch.umland\", scene.moved {place: 'On the way to southern cider orchards below Alderwatch'} (digest 'moved → undefined'), \"time +30 (travel)\", d0 10:45 → 11:15; prose puts him in the orchard (\"down at the lowest rows\", \"deeper into the orchard, a shape moved\") and says \"The afternoon was warm\" at 11:15; boar at \"Forty paces off\" → MEDIUM; HUD \"Hunt: Boars in the South Orchard: counts here — wild boar\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Close on the boar at the end of the row and attack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "sent label \"Näher gehen → Basic Attack → Wild Boar A · nur die Annäherung: der Angriff bleibt danach außer Reichweite · vor ihm am Zug möglich: Wild Boar A · Auswahl und Text gemeinsam geplant\"; \"Wild Boar A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED)\", \"Alaric: moves closer\", \"Alaric: Basic Attack → Wild Boar A · STA 95 - 5 = 90 · 20 damage → Wild Boar A HP 49 - 20 = 29\", \"Wild Boar A: Gore → Alaric · 5 damage\"; the extractor's band change from \"The boar wheeled a pace off\" was refused: \"REJECTED position:world_rule ... positions of combatants are engine-owned during ACTIVE combat\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.boarorchardseen",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Finish Wild Boar A with Heavy Slash (never sent)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "hud_target_required: the composer held Heavy Slash for a missing target although Wild Boar A was the only foe (the fix HUD-10 is not in K8); the message named the fix and the panel listed 'select-target:mon.boarorchardseen' and 'action-clear', but the test player sent unlisted keys ('action-send', 3× 'action:heavy_slash') and the runner stopped after its look limit. Primary share: test player; trigger: product; stop rule: runner",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "look 1: \"select-skill:warrior.heavy_slash\" ok, \"\"action-send\" is no control on the screen (use only the keys listed); nothing was sent\"; look 2 (words \"I heavy slash the boar again.\"): \"the game did not send your turn: HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\" with \"select-target:mon.boarorchardseen — \"Wild Boar A\"\" and \"action-clear — \"Entfernen\"\" listed; looks 3–5: \"\"action:heavy_slash\" is no control on the screen\", tester: \"Last turn wasn't sent because the target selection had to be confirmed first\"; log \"stopped: turn 19: 4 HUD looks in one turn without playing it\"; last screen: Heavy Slash marked, chip \"Aktionsziel wählen.\", input \"I finish it with Heavy Slash.\"; legit: Alaric's turn, boar ENGAGED 29/49, STA 90, Heavy Slash 7 STA",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send",
+     "select-skill:warrior.heavy_slash",
+     "action:heavy_slash",
+     "action-send",
+     "action:heavy_slash",
+     "action:heavy_slash",
+     "action-send"
+    ],
+    "looks": 5,
+    "outcome": "refused_false",
+    "issue": "a skill against the only foe was not sendable without an extra target selection ('Aktionsziel wählen'), the same friction as M3-W-32047-T1 t11/t22 and M3-W-32041-T1 t62; the product's hold went through the real click and named the fix. Then harness: 'action-send' was never a listed key, and 'action:heavy_slash' was invented (in combat the keys are select-skill:/select-target:). run.json lists 5 unsent attempts; the runner counts the 4 after the first"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Warrior combat entries through the HUD worked in the same input both times. At t13, open + aim and the words killed the wolf with one Basic Attack (23 damage) and counted it for the hunt (READY). At t18, the phase 'Näher gehen → Basic Attack' was booked, 20 damage. The run then ended on the first follow-up action of a running fight (t19): Heavy Slash alone was held with 'Aktionsziel wählen' although the boar was the only foe, and the test player tried unlisted keys until the runner's look limit. The friction is the product's (fixed later by HUD-10, not in K8). The stop came from the test player.",
+  "The wolf hunt ran cleanly in the bookings (t7–t14). The contract was accepted with the board's 'Annehmen' button plus words, the herder boy gave the lead, the approach was stealthy, the wolf died to one blow, and the desk paid 40 gold with a level-up to 2. The novice board warned about the goblins and the catacombs. The fee (20) and the reward (40) were booked at the stated amounts.",
+  "The world model slipped around the hunt. The osier beds by the river, beyond the fork, were filed as a city place (t10), so the trips there and back took 15 minutes each (MECH-04 consequence). The extractor then made a realm-level duplicate of the place, and the engine posted a false OVERREACH for the booked walk (t11). The eaten-dog bones became a living, aggressive wolf-profile creature, 'Eaten Dog Remains A', shown as present (t10/t11). The grey shape and the wolf became two creatures (t11/t12).",
+  "The narration ran ahead of the engine several times without a booking error. It told the READY seal at acceptance (t7) and told a successful stealth roll as detection (t12, corrected). It told the orchard reached and 'the afternoon' while the engine halted on the way at 11:15 (t17), and it said 'on top of the seventy already in hand' (t14). WORLD TAKEOVER INCOMPLETE at t14 came from one coin.gift line with 'recount' in the wrong field. It was a recount of the engine's own payout, so nothing was missing, but the panel and 'Erneut übernehmen' stayed on screen through t15.",
+  "HUD use: no HUD control assigns stat points. The Charakter tab says to use '#assign', which worked in words (t15) after the tester first sent the command as a HUD key. The board buttons (HUD-09) were used once (t7). The quest tab was opened together with the words (t16), so its content was never seen. The trade tab (Guild manuals, 80 gold) and the rest tab were never opened. The board's 'Annehmen' keys stayed listed for the completed wolf contract (not tried)."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 4,
+  "turns_text": 12,
+  "combat_turns_hud": 3,
+  "refused_false": 1,
+  "harness": 2,
+  "note": "Counted over the 17 inputs t3–t19 (creation t1–t2 by text). HUD only: t19 (never sent). Mixed: t7 (board key quest:quest.lone_wolf_on_the_verge), t13 (open:combat-start + aim), t16 (tab-quests) and t18 (open + aim + action:move:closer + action:skill:warrior.basic_attack). combat_turns_hud: t13, t18, t19. refused_false: t19. The composer held a skill against the only foe ('HUD-Auswahl nicht sendbar: Aktionsziel wählen'), which HUD-10 later fixes; it is not in K8. harness: t15 sent '#assign STR 2 VIT 2 END 1' as a HUD key; at t19 'action-send' was not listed and 'action:heavy_slash' was invented, 3 times. Wasted look: t13 pressed 'open:combat-start' on the open section and folded it. Not seen in this run: 'Auswahlbindung fehlt', 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten' and 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'. HUD and words never booked differently. The runner went through the real click; the product's capture gate held the t19 words in the field with the reason on the status line. No trade-accept control was needed: no trade happened. The trade tab (5 Guild manuals) and the rest tab were never opened."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 19: 4 HUD looks in one turn without playing it",
+   "class": "transport",
+   "class_note": "Nearest category in the brief for a runner/test-player stop of kind ui, as in M3-R-32049-T1. It is not product_block. Turn 19 never reached the engine, and the server log has no planner or narrator call after t18. Attribution. The product caused the trigger: Heavy Slash marked against the only foe was not sendable ('HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)'). The change index lists this very turn as the cause for HUD-10, which is not in K8. The test player carries the primary share. On every screen of turn 19 the needed key was listed ('select-target:mon.boarorchardseen — \"Wild Boar A\"', also 'action-clear — \"Entfernen\"'). After the hold, the tester wrote that the target had to be confirmed, then sent the unlisted key 'action:heavy_slash' three times. The runner set the stop rule (4 looks). It listed every control on screen correctly and sent the words through the real click, so the product's gate held them visibly. Its general hint 'A control that sends (e.g. action-send ...)' names a key that was not on this screen.",
+   "attribution": {
+    "primary": "test player",
+    "trigger": "product (HUD composer, single-foe target)",
+    "stop_rule": "runner (4 HUD looks)"
+   }
+  },
+  "inputs_played": 16,
+  "inputs_evaluated": 17,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Accepted: Lone Wolf on the Verge (t7, board button + words) and Boars in the South Orchard (t16). Completed: the wolf contract (READY at t13, turned in at t14 for 40 gold, 115 quest XP and level 2). Open at the end: the boar contract, 0/2, with Wild Boar A at 29/49 in a running fight."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Wolf: the kill at t13 was counted although the osier beds are filed under loc.alderwatch (the hunt counts the umland population). It was paid at t14 against the READY slip with no trophy. Boars: hunt open, first boar wounded."
+  },
+  "fights": {
+   "count": 2,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "open": 1,
+   "detail": "enc.t13: Gaunt Grey Wolf A defeated in round 1 by one Basic Attack (23 damage); Alaric took 2. enc.t17: Wild Boar A at 29/49 and ENGAGED; Alaric at 78/100 HP and 90 STA; round 2, Alaric's turn, at the end."
+  },
+  "npc_continuity": {
+   "established": 5,
+   "returns": 1,
+   "reused": 1,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Established: Guild clerk (t3), scribe (t5), brewer's man (t8), goat herder boy (t10), eldest farmer (t17). Return: the clerk at t14 was reused (npc.perclerk_free), and she remembered the bite ('her eyes went to his sleeve'). No person duplicates. Creature and place slips: the bones became a creature (mon.bones_verge_dog, t10); the wolf exists twice (mon.monverge_wolf t11 / mon.mongrey_verge_wolf t12); the osier beds exist twice (loc.alderwatch.osier_beds_by_the_river / loc.osier_beds_by_the_river, t11)."
+  },
+  "places": {
+   "distinct_visited": 4,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Visited: the verge (the start place, filed under loc.alderwatch), the Guild hall, the osier beds (filed as a city place) and Alderwatch countryside 'On the way to southern cider orchards' (halt). Returns: the verge t8 and the Guild hall t14. The board places (orchards, Gorsehill, flax mill) were filed correctly in the countryside."
+  },
+  "quality_halves": {
+   "first": 4.0,
+   "second": 3.67,
+   "split": "t3–t10 / t11–t19"
+  },
+  "playability_late": "Cannot be judged: the run ended after 16 sent inputs, far short of 40–80. Up to t18 it was clear and playable. It ran one contract to completion and started a second, and the integrity check was OK at the end (0 fold errors, 0 validation problems).",
+  "continuable": {
+   "verdict": "yes",
+   "note": "From the product side the run can continue at once. The state is saved: round 2, Alaric's turn, Wild Boar A ENGAGED 29/49, Alaric HP 78/100, STA 90, 70 gold, level 2, boar contract active 0/2. One click on 'Wild Boar A' (select-target), or 'Entfernen' and then send, plays the Heavy Slash. Leftovers in the world: a duplicate osier beds place, a living 'Eaten Dog Remains A' and a spare wolf entity at the osier beds."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 2,
+   "combat_entries_ok": 2,
+   "hud_share": 1.0,
+   "fights_started": 2,
+   "inputs_to_first_blow": 1,
+   "note": "combat_entries = t13 (wolf; mixed open + aim with the words 'I close in a step and swing my sword') and t18 (boar; mixed phase Näher gehen → Basic Attack). Each hit in the same input. t12 was a stealthy approach before the wolf was placed and is not counted as an entry. No area attack (Cleave not learned), no Charge/Rush/Lunge; the word 'close' was read as an approach both times (MECH-03 ok). No 'Auswahlbindung fehlt'. 'Aktionsziel wählen' with one foe at t19.",
+   "verdict": "Smooth at entry: both fights began in one input and the first blow landed. The first in-fight follow-up through the HUD stalled on the target rule for a single foe. That rule belongs to the composer, not the class (HUD-10 covers any action against one foe). The test player did not use the listed target key, so the fight was left unfinished."
+  },
+  "arrivals": {
+   "goal": 3,
+   "goal_area": 1,
+   "other": 0,
+   "halt": 1,
+   "scene": 3,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "Registration fee 20 (t5) and Guild reward 40 (t14), each booked once at the stated amount without a card. The recount of the reward at t14 was dropped, not booked a second time. No purchases and no other currency."
+  },
+  "restrictive_or_generous": "The engine was about right: no false refusals, a correct no-op for the plate (t6), a fair PULSE halt (t17), and correct amounts. It was too restrictive only in the HUD composer (t19: the only foe was not taken as the target). It was too generous in world takeover and narration: bones as a living creature (t10), a duplicate place with a false overreach (t11), a duplicate wolf (t12), READY told at acceptance (t7), stealth success told as detection (t12), and orchard arrival told at a halt (t17)."
+ }
+}

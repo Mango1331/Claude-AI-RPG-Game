@@ -1,0 +1,85 @@
+# Avereth – Mechanik-Naturtest: kumulativer Änderungsindex
+
+Stand: 10. Dezember 2026. Alle Änderungen dieses Auftrags liegen auf `experiment/287-architecture-simplification`. Es gibt keine reguläre Engineversion und keine Produktübernahme. Ausgangscommit `a989a370` (Umsetzung N1–N10), Vergleichsreferenz A0 `851f6278`. Berichte: [Phase 1](AVERETH_MECHANIK_NATURTEST_PHASE_1.md) · [Abschluss](AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md). Belege und Originale: `testrun_10b/openrouter-20261210-mechanik-naturtest/`. Das Experimentregister mit Ursache, Varianten, Rot/Grün und Restrisiko je Eintrag liegt dort unter `auswertung/EXPERIMENTE.md`.
+
+**Summe am Endstand `62cbe0f2` (Kandidat K8) gegen `a989a370`** (K8 = K7 `bb07cb34` + EXT-04; K7 = K6 `b2b3acb7` + QAB-01; K6 = Produktcode K5 `3974dbcf` + Runner HUD-08/HUD-09):
+- Produktcode: 16 Quelldateien unter `src/`, +290/−44 Zeilen, dazu `content/deltas.json` mit 2 geänderten Zeilen (Promptregeln B-02 und HAN-04).
+- Runner: 4 Dateien unter `tools/st_live/live/` (+86/−13), nur Testspieler, Treiber und HUD-Leser, kein Produktpfad.
+- Tests: 13 Testdateien `tests/replay/mechnt_*.test.js` (73 Tests) auf 10 natürlichen Reproduktionsfixtures (`tests/replay/fixtures/mechnt/`); `tests/ui/hud01_approach.test.js` (3 Tests) und `tests/ui/hud07_rest.test.js` (3 Tests) mit echtem Composer in Chromium; Runnertests `tests/live_runner/player_completion.test.js`, `hud08_words_send.test.js` (2), `hud09_board.test.js` (1) mit Originalzuständen.
+- Neu angenommen im Batch-Replay (`accepted.json`): 52 Fälle mit 3 neuen Ursachen, MECH-02 und MECH-01.
+- Neu angenommen im Modern-Replay (`modern_accepted.json`): 5 Promptregeln (HAN-01, B-01, B-02, HAN-04, BAND-01), 3 neue und 5 aktualisierte Einzelfälle. EXT-02, EXT-03, EXT-04, HUD-06, HUD-07 und QAB-01 änderten kein angenommenes Ergebnis.
+- Nicht geändert: kein neues Modul, kein neuer Fold-Fall, kein Spielstandformat, keine Migration. Der Finanzleser `finance_evidence.js` ist unverändert (N9 B, SHA-Test grün). Die Reisezeiten 15/60 und festen Wege sind unverändert, ebenso die Einzelwährung Gold.
+
+**Annahme jedes Produktcommits:**
+- Batch-Replay: 0 nicht angenommen.
+- Modern-Replay: 0 offen.
+- `npm test` und `test:tools` sind vollständig grün.
+- Rot/Grün: Der neue Test war auf der Basis rot und auf dem Kandidaten grün, die Schutzfälle auf beiden grün.
+
+## Produkt
+
+| ID | Commit | Dateien (src, Zeilen +/−) | Kurz | Anlass (natürlich) | Entscheidung |
+|---|---|---|---|---|---|
+| MECH-02 (X-01) | `4268586d` | `combat.js` (+19/−1) | N5 B gilt auch für Flächenangriffe um ihn (Cleave, Arcane Burst): eine erklärte Annäherung im selben Zug bringt ihn in Reichweite | GPT-MECH-02; Ablehnung trotz erklärter Annäherung | übernommen |
+| MECH-05 (X-02) | `fbedbb2b` | `v4/world.js` (+19/−2) | von der Engine gutgeschriebene Münzen sind keine zweite Übergabe und keine Bestätigungskarte; Geld ohne erzählten Betrag bleibt ungebucht | GPT-MECH-05; Doppelbuchung | übernommen |
+| MECH-01 (X-03) | `af18150d` | `v4/guild.js`, `context.js`, `v4/catalog.js`, `v4/commands.js`, `commands.js` (+29/−9) | Weltjagden nennen ihre Zählregel (Art, Gebiet) als Bedingung; ein Aushang ohne unterstützten Typ wird nur als Fundmeldung geführt, nicht als durchgesetzter Vertrag | GPT-MECH-01; Versprechen ohne Durchsetzung | übernommen |
+| HUD-01 (X-05) | `1c04632f` | `action_composer.js` (+22/−3) | „Näher gehen“ und ein Angriff, nacheinander gewählt, ergeben eine Phase statt sich zu ersetzen | M1-E-31008 #11, M1-G-31015 #16 | übernommen |
+| MECH-04 (X-04) | `38e63059` | `v4/movement.js`, `v4/world.js` (+45/−6) | ein neuer Ort auf einem Weg aus der Siedlung hinaus liegt im Umland, nicht in der Stadt; Reiseauswertung nach dem gemeinten Ziel (Werkzeug, Vergleichbarkeit gewahrt) | GPT-MECH-04 | übernommen |
+| HAN-01/02 (X-06, X-07) | `6db4eb8a` | `v4/commands.js`, `v4/extract.js`, `v4/planner.js` (+15/−4) | unverbindlicher Preis endet als NOT AGREED statt Rückfrageschleife; „I pay the fee“ neben dem genannten Betrag zahlt die Gildengebühr | M1-C-31006, M1-G-31012 (F2, wiederkehrend) | übernommen |
+| MECH-03 (X-08) | `c95578c1` | `v4/planner.js` (+11/−3) | ein Wort, das die eigene Angriffstechnik nennt (Charge, Lunge), ist Technik und Annäherung zugleich; keine Wortlistenerweiterung | M1-E-31008 #10 | übernommen |
+| B-01 (X-10) | `6011bc0b` | `context.js` (+22) | der Erzähler erfährt die Zeit, die die Welt für den Weg bucht (Zeile WAY TIME, nur Erzählerkontext) | C-31005-T1, C-31006, G-31012, E-31008 (travel_time_flat) | übernommen |
+| GELD-01 (X-12) | `60f0ae7c` | `v4/domain.js` (+6/−3) | ein Goldstück, das auf etwas eines anderen liegt, ist Geld für seine Börse, kein Gegenstand | M1-A-31001 #15; natürlicher Gegenfall M3-W-32041 #19 (`7ead7dc0`) | übernommen |
+| B-02 (X-13) | `46966799` | `content/deltas.json` (1 Zeile) | Rang E der Kreaturzeile nur für ein ausdrücklich außergewöhnliches Einzelwesen | M1-D-31009-T2 #10 | übernommen |
+| EXT-01 (X-15) | `0003d476` | `v4/extract.js` (+5/−2) | Antwortzeilen für nicht gefragte Schritte machen die Weltübernahme nicht unvollständig | extractor_dropped, Korpusscan Phase 1 | übernommen |
+| HAN-04 (X-16) | `d6db5818` | `content/deltas.json` (1 Zeile) | ein genannter Kaufpreis ist die Angebotszeile des Verkäufers, nicht nur ein Fakt | M1-F-31010-T1 #16/#17 | übernommen |
+| HUD-05 (X-17) | `38f885dc` | `action_input.js`, `v4/planner.js` (+26/−5) | die Phasenauswahl bindet alle Schritte der Auswahl („Auswahlbindung fehlt“ bei näher + Angriff) | M3-W-32041 #33/#34 | übernommen |
+| BAND-01 (X-18) | `49b8a38f` | `v4/catalog.js`, `context_sources.js` (+11/−1) | der Extractor sieht die Range Bands der Szene außerhalb eines Kampfes und setzt sie nicht aus einer bloß genannten Entfernung zurück | M3-W-32041 #36/#38; TV-BAND01 | übernommen |
+| EXT-02 (X-19) | `407ccc8c` | `v4/extract.js` (+8) | bekannte Orte und Kreaturen per ID brauchen keinen neuen Namen oder keine neue Art (Vertragstext galt schon so) | 36 von 147 unvollständigen Übernahmen im Korpus; G-31012 #13/#14; natürlicher Gegenfall M3-M-32045 (`d6a56cca`) | übernommen |
+| EXT-03 (X-20) | `654c2d83` | `v4/extract.js` (+10/−1) | eine Questzeile für einen bekannten Nicht-Vertrag (Faden, Ziel, Gutschrift) macht die Weltübernahme nicht unvollständig; erfundene Quest-IDs bleiben unvollständig | M3-M-32045 #80 (Lauf im Entwurfshalt), M3-R-32043 #49/#60 | übernommen |
+| HUD-06 (X-21) | `18afbfbf` | `action_input.js` (+4/−1) | in einer gewählten Kampfphase ändert ein leeres Feld des gebundenen Planschritts die Auswahl nicht; eine andere Fähigkeit oder ein anderes Ziel wird weiter abgelehnt | M3-R-32049 #11 | übernommen |
+| HUD-07 (X-22) | `3974dbcf` | `action_composer.js`, `ui_trade.js` (+12/−3) | Rast- und Handelsbereich tragen Schlüssel nach der Konvention der übrigen Steuerelemente; „Kaufen“ und „Als freien Text vorbereiten“ verweisen auf ihre Grundzeile; kein Verhaltenswechsel | M3-R-32049-T1 #39 (Lauf endete im Rastbereich); Handelstab im Korpus 11× geöffnet, danach Worte | übernommen |
+| QAB-01 (X-25) | `bb07cb34` | `v4/agency.js`, `v4/catalog.js` (+21/−1) | ein Vertrag wird nur aufgegeben, wenn die Sätze des Zitats die Aufgabe ausdrücken oder einen Vertrag nennen, wie der Planer es gelehrt bekommt; sonst entfernt der Agency-Guard den Schritt (Regel `unnamed`) | M3-M-32045 #46 (einziger Vertrag für „Strike that one from my name“ aufgegeben) | übernommen |
+| EXT-04 (X-26) | `62cbe0f2` | `v4/extract.js` (+6) | `softLine` füllt nur ausgelassene Felder aus dem bekannten Datensatz: eine Objektzeile mit bekanntem ref ohne Namen erhält den Namen des Objekts (daraus `object.mark`), eine Erinnerung ohne Text mit regard.note erhält die Notiz als Text; ein neuer Gegenstand braucht weiter seinen Namen | M3-R-32049-T1 #14 (Stempel auf dem Eintrittsschein verloren), regard-only-Erinnerungen M1-G-31012 #18, M3-M-32045 #56, M3-R-32049-T1 #23 (6 in Phase 3), jeweils Panel „WORLD TAKEOVER INCOMPLETE“ | übernommen |
+| HAN-03 (X-11) | – | (`finance_evidence.js`) | Münzen im Satz des zitierten Schritts | M1-A-31001 #8 | **verworfen** (N9 B friert den Finanzleser ein) |
+
+## Labor und Runner (kein Produktpfad)
+
+| ID | Commit | Inhalt |
+|---|---|---|
+| HUD-02 (X-05) | `1c04632f` | Testspieler stoppt nicht mehr an einer unbekannten HUD-Taste (Treiber, Spieler, HUD-Leser) |
+| HUD-03 (X-09) | `b2336ed7` | Testspieler liest den Auswahlchip über „Aktion senden“ wie ein Mensch auf dem Bildschirm |
+| HUD-04 (X-14) | `5bbdab5e` | nach dreimal ungültigem JSON des Testspielers mit einem klaren Zug in Worten wird dieser gesendet, statt den Lauf zu beenden |
+| GELD-01-Gegenfall | `7ead7dc0` | nur Test: natürlicher Gegenfall M3-W-32041 Zug 19 |
+| EXT-02-Gegenfall | `d6a56cca` | nur Test: natürlicher Gegenfall M3-M-32045 |
+| HUD-07 (X-22) | `3974dbcf` | HUD-Leser liest den Grund eines geschlossenen Elements auch aus `aria-describedby` |
+| HUD-08 (X-23) | `8de12790` | Worte allein gehen bei eingeschaltetem HUD über den echten Klick (`driver.act`), nicht über den jQuery-Trigger, der die Prüfung der Seite umging; Zeitmessung ab dem Klick |
+| HUD-09 (X-24) | `b2b3acb7` | HUD-Leser listet die Knöpfe des neuesten Gildenbretts im Chat (`quest:<id>`) |
+
+Laborwerkzeuge außerhalb des Repositorys liegen im Archiv unter `werkzeuge/`: Budgetwächter, Transportwarteschlange, Verfügbarkeitstor, Plan- und Startskripte, Digest v4 mit Bedienweg je Eingabe, `via_from_log.py` für abgebrochene Läufe ohne `run.json`, Revisionsprobe und Archivskript.
+
+## Beobachtungen ohne Eingriff
+
+| ID | Befund | Warum kein Eingriff |
+|---|---|---|
+| B-03 | andere Münzwörter in der Erzählung (other_currency) | keine belegte Folge für Buchung oder Spielfluss; Einzelwährung Gold bleibt gewahrt |
+| B-04 | Münzen als Inventargegenstand (M3-W-32041 #19) | durch GELD-01 bereits behoben, natürlicher Gegenfall als Test |
+| B-05 | Gebührenzusage „Twenty gold works.“ mit Münzübergabe im nächsten Satz bleibt offen; der Erzähler erzählt die Registrierung als vollzogen; Folgekette mit einem nicht kanonischen Kauf (M3-R-32049-T1 #4, #11) | die Lesart liegt im eingefrorenen Finanzleser (N9 B), derselbe Typ wie HAN-03; eine Erkennung umbenannter Registrierungsangebote wäre eine Wortliste |
+
+## Natürliche Belege je Änderung
+
+[wird nach Phase 3 und 4 ergänzt]
+
+## Nicht umgesetzt, zur Nutzerentscheidung
+
+Jeder Punkt ist am Original kostenlos nachgestellt; Ursache und Varianten stehen in `auswertung/EXPERIMENTE.md`.
+
+| Befund | Natürliche Fälle | Warum nicht umgesetzt | Mögliche Entscheidung |
+|---|---|---|---|
+| Gebührenzusage mit Münzübergabe im nächsten Satz bleibt offen (B-05, HAN-03) | M1-A-31001 #8, M3-R-32049-T1 #4 (Folgekette bis #20, nicht kanonischer Kauf #11) | die Lesart liegt im eingefrorenen Finanzleser (N9 B) | N9 B lockern für „Betrag im einen Satz, Übergabe im nächsten“ bei einer offenen Gebühr, oder eine sichtbare Gebührenkarte „Bezahlen“ für die offene Registrierung |
+| Umbenanntes Registrierungsangebot („entry in the master roll“) an der Gildenpreis-Wache vorbei | M3-R-32049-T1 #11 (50 Gold) | Erkennung wäre eine Wortliste (kein vorsorglicher Ausbau) | mit B-05 zusammen entscheiden: Registrierung nur über die kanonische Gebühr |
+| Gegenstand eines Vertrags knapp außerhalb seines Suchgebiets erzählt: ein Doppel entsteht, die Abgabe scheitert | M1-G-31012 #10, M3-M-32045 #30/#37 | Lösung verlangt eine Regel zum Suchgebiet (neue Ortsnähe) oder einen Bindungsweg für erzählte Funde; beides Geografie, kein vorsorglicher Ausbau | Suchgebiet umfasst Orte, die vom Suchgebiet aus betreten werden; oder die Abgabe-Ablehnung nennt den Grund; die Questmeldung „erledigt“ ohne Bindung zurückweisen |
+| Bündelpreis („stew and bread and the room … the whole of it“, 2 Gold) als verbotene Erhöhung der Zimmerzeile (1 Gold) gewertet | M3-R-32049-T1 #35 | kein Gold bewegt, zugunsten des Spielers; die vorhandene Bündelregel (OR282-C01) gilt nur für eine Bestellung mit Preisgrenze, eine Ausweitung bräuchte neue Wortheuristik | Bündel ohne Bestellung als eigene Position führen |
+| Angebotszeile wegen eines Tippfehlers im Preiszitat verworfen („as we sayd“), `said` stand wörtlich da | M3-W-32041-T1 #45 (Folge: fünf Eingaben bis zur Zahlung) | ein einziger Fall; wäre ein neuer Reparaturpfad (§8) | Preiszitat aus `said` lesen, wenn das Preiszitat fehlt |
+| Range Band aus erzählter Entfernung trotz BAND-01 | M3-W-32041-T1 #58 (1 Fall nach BAND-01; vorher 2 im selben Seed) | BAND-01 ist eine Vertragsänderung; eine Engine-Sperre bräuchte Bewegungswörter | Bandänderungen außerhalb eines Kampfes nur mit erzählter Bewegung im Zitat |
+| Party-Panel und Ziel-Suchfeld ohne Schlüssel | im Korpus nie versucht | kein vorsorglicher Ausbau | IDs nach der Konvention von HUD-07 |
+| Zeitbuchung: Nachtwache als Warten mit Obergrenze 120 Minuten, Rast an einer Furt gegen die erzählte Strecke | M3-R-32043 #56, #71 | Zeit ist keine geschützte Folge; Reisezeiten 15/60 sind gesetzt | Wache bis zum Morgen als Rast buchen |

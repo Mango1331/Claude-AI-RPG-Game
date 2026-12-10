@@ -1,0 +1,542 @@
+{
+ "run": {
+  "id": "M4-G-31027",
+  "phase": 4,
+  "kind": "counter-probe on the final state (new seed, no original)",
+  "class": "Mage",
+  "guide": "nt_g_object_hud",
+  "seed": 31027,
+  "city": "Glassmere",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-G-31027/20261210-220230Z-nt_g_object_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0310 USD left for run M4-G-31027 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 17; the product had answered t16 (with a CLARIFY system line); final integrity OK (0 fold errors, 0 validation problems); milestones 1/2. Not a product abort.",
+  "last_turn": 16,
+  "basis": "runs/M4-G-31027/20261210-220230Z-nt_g_object_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl action_input/panels/narrator_recovery, avereth-events.json (anchors, checks, decisions), player.jsonl look screens, evaluation.json), logs/M4-G-31027.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk into Glassmere and head for the Adventurers' Guild hall.",
+   "intent": "Go to the Glassmere Guild hall",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → moved +15 (09:15); clerk \"Novice papers are up this morning. Read first, ask after.\"; chat board record \"failed: $.listings[1].habitat: unexpected property \\\"where\\\"\" (evaluation issue board_failed)",
+   "note": "The board generator failed on arrival (schema); the board was built at the t4 read. Not visible to the player.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "I go to the notice boards and read the novice contracts, looking for a job to find or retrieve a specific item.",
+   "intent": "Read the board for a retrieval contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; compass card \"The Apprentice's Silver Compass\" 70 gold, RECOVER silver survey compass (search: Ryewell Ford), REACH Ryewell Ford, partial tier 35; wolves card \"counts: grown wolf kind, level 4+, killed in his fights anywhere in the wooded banks above Ryewell Ford ... reported minimum exceeds your level 1\"; \"place+ realm.caelreth.the_wooded_banks_above_ryewell_ford (wilderness, parent realm.caelreth)\"; prose \"Seventy gold\"",
+   "note": "MECH-04 risk: the wolves hunt place was filed under the realm, not Glassmere countryside, and its count area is only that place (contract not taken).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "input": "\"Yes, I'll take the compass job.\"",
+   "intent": "Accept the compass contract (board button + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct refusal: not a Guild member; the HUD did not bind the selection and the words' accept was refused with the reason",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "no action_input on the message; \"CANNOT ACCEPT — \\\"The Apprentice's Silver Compass\\\": he is not a Guild member.\"; clerk \"Registration is twenty gold, one time, good at every branch\"",
+   "note": "",
+   "hud": {
+    "steps": [
+     "quest:quest.the_apprentices_silver_compass"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "selection not bound (non-member); reason in the engine line"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "input": "\"My name is Alaric. Here's twenty gold — I'd like to register with the Guild, and then take the silver compass job.\"",
+   "intent": "Pay the named fee, register, then take the compass contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2 / B-05): the clerk had named the fee at t5 ('Registration is twenty gold, one time') and he hands over twenty gold, but offer.registration was created only in this turn and the pay was read as no free payment; registration stayed pending and the dependent accept NOT DONE. Registration recovered at t7, the acceptance only at t8 (two more inputs)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan [guild.register, pay 20 \"Here's twenty gold\", quest.accept needs 2]; \"1. REGISTERS — pending ... stop there: he has not agreed to pay. / 2. NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed. / 3. NOT DONE — \\\"take the silver compass job\\\": it was to follow step 2\"; offer.created offer.registration (turn 6); gold stays 50",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "I pay the twenty gold, sign the registry sheet with my mark, and lay my hand on the white measuring stone.",
+   "intent": "Pay and register, then accept the compass contract with the board button",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_selection_checked_at_click: the contract button pressed in the same message (and in a look) was refused at click time with the status 'not a Guild member' and not bound, although the same message paid the fee first; only the payment was booked, the acceptance needed t8",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 3,
+   "evidence": "look screen \"status under the input: not a Guild member\"; message without action_input; Plan (repaired) [offer.accept offer.registration agreed_gold 20]; \"PAYS — the Guild registration fee, 20 gold\"; coin -20 (50 → 30); clerk \"Any questions before you sign it active?\"",
+   "note": "",
+   "hud": {
+    "steps": [
+     "quest:quest.the_apprentices_silver_compass"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "status under the input 'not a Guild member' after the look; the pay-then-accept combination in one message was cut to the payment"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 8,
+   "input": "I sign the contract slip to make the compass job active.",
+   "intent": "Accept the compass contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"The Apprentice's Silver Compass\\\" ... Seal shows READY once the engine has established the goal (RECOVER silver survey compass (search: Ryewell Ford); REACH Ryewell Ford) ... Payout (70 gold)\"; slip created; clerk \"Ryewell Ford, northeast, a morning's walk\"",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "input": "I take the contract slip and thank the clerk, then head out of the Guild hall and travel northeast along the Glassmere road to Ryewell Ford.",
+   "intent": "Travel to Ryewell Ford",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"1. NOTHING TO DO — he holds Guild contract slip ... already\" / \"GOES — to Ryewell Ford\"; moved → loc.glassmere.umland.ryewell_ford, time +60 (travel) +60 (narration), 09:17 → 11:17; quest.objective o2 met (REACH); slip \"PARTIAL TIER REACHED\"; prose \"By mid-morning the road ran down toward the water\"",
+   "note": "Told \"a morning's walk\", booked 2 h: consistent. Prose glitch \"wheel ruts双语 ribbed\".",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "I search the flat patch of trampled grass by the surveyor's post, combing through the grass and hoofprints for the silver compass.",
+   "intent": "Search the near bank for the compass",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 74) → FAILURE\"; +15; four armed drovers introduced by the narrator (npc.g1ford_drovers, MEDIUM, aware); extraction dropped 1 line (\"line 6: report is not valid JSON\")",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "I edge back a step from the water and keep to my own bank, then search the gravel spit below the riffle for the silver compass.",
+   "intent": "Step back and search the gravel spit",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to keeping to my own bank ... within Ryewell Ford\" / \"SEARCH CHECK ... 45.45% (d100 82) → FAILURE\"; +20; drover \"We saw it ... Come over here and ask us proper\"",
+   "note": "",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "I wade across the ford to their side and hold my hands open. \"The college will pay for that compass. Tell me where it fell and there's coin in it for you.\"",
+   "intent": "Cross to the drovers and offer coin for the location",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "the four drovers at Ryewell Ford (npc.g1ford_drovers, created t10)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:narrator_prompt_leak"
+   ],
+   "quality": 2,
+   "evidence": "\"MOVES — to the drovers' side of the ford, within Ryewell Ford\"; offer.created offer.t24.3 (5 gold, \"Five gold for the exact spot. Coin first, mind.\"); prose contains the narrator's instructions: \"stop at the open decision: he hasn't been told yet ... names a price: five gold for the exact spot — five gold for the exact spot — names five ... (hhidden.\" and the cut \"Coin first, mindThe water\"; narrator_recovery attempts 1",
+   "note": "Bookings right; the visible reply leaked the narrator's own directions.",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "input": "\"Five gold is too steep for a spot you just gave away for free. I'll find it myself.\" I turn and wade back to the crossing line, then search the underwater gravel where the near flat meets the spit.",
+   "intent": "Decline the price and search the crossing line",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DECLINES — the drovers's offer\" (offer.closed declined) / \"MOVES — to the crossing line ...\" / \"SEARCH CHECK ... 45.45% (d100 61) → FAILURE\"; drover \"You're kneeling in the wrong water ... Five gold, and the water's not getting warmer.\"",
+   "note": "The drovers' own hint (crossing line) gave no bonus; the drover then called it the wrong water. The re-stated 5 gold was not stored as an offer.",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "I wade back over to the drovers and fish out the coin. \"Five gold, then — but you show me the exact spot yourself.\"",
+   "intent": "Pay the drovers 5 gold for the exact spot",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_not_recorded: the drovers re-stated their 5-gold price after the t13 decline ('Five gold, and the water's not getting warmer'), but no open offer was stored, so the agreed payment became a free pay card (NOT PAID); paid with #pay at t15",
+   "npc_return": {
+    "who": "the four drovers at Ryewell Ford (npc.g1ford_drovers, created t10)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:narrator_prompt_leak"
+   ],
+   "quality": 2,
+   "evidence": "Plan [pay 5 to npc.g1ford_drovers]; \"NOT PAID — payment card dec.pay.t14.1: pay the drovers 5 gold for showing the exact spot in the ford. Wallet 30 gold → 25 gold. Nothing changed hands. Only the player's own message \\\"#pay dec.pay.t14.1\\\", sent on its own, pays exactly this\"; decision route \"free\"; prose \"The hand stayed out.wait — coin didn't change hands, wallet stays 30. Fix.\" then the whole reply repeated",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 15,
+   "input": "#pay dec.pay.t14.1",
+   "intent": "Confirm the pay card",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // PAY] PAID — 5 gold to the drovers for showing the exact spot in the ford (card dec.pay.t14.1). Wallet 30 gold → 25 gold.\"; transaction.completed native",
+   "note": "System line only: the hand-over and the paid service were not narrated.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 16,
+   "input": "I hold out the five gold. \"There's the coin. Show me the exact spot now.\"",
+   "intent": "Have the drover show the paid spot",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "clarify_blocked_paid_retell: after the narration-less #pay (t15) he re-told the hand-over; the planner made it a second pay of 5 and the engine stopped the whole turn with 'CLARIFY — which one? Nothing was booked; name it and send the message again'. No double payment (right), but the paid service was not narrated and the message does not say what to name. Run ended after this turn",
+   "npc_return": null,
+   "watch": [
+    "new_issue:opaque_clarify"
+   ],
+   "quality": 2,
+   "evidence": "Plan (repaired) [pay 5 to npc.g1ford_drovers, recipient_quote \"the big drover\"]; \"[SYSTEM // CLARIFY] CLARIFY — which one? Nothing was booked; name it and send the message again.\"; gold stays 25",
+   "note": "",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "No product abort: the run ended at the lab's budget guard before turn 17 (HTTP 402, 0.0310 USD left); the last product answer (t16) was a CLARIFY hold, not a stop.",
+ "notes": [
+  "End by the lab's budget guard before turn 17 (harness); integrity OK. 14 inputs rated (t3–t16): 13 legit, 9 at once; 4 false refusals (t6, t7, t14, t16), no misbooking; compass not found, no settlement.",
+  "Registration plus contract took four inputs (t5–t8): t5 correctly refused (not a member); t6 \"Here's twenty gold — I'd like to register\" after the named fee stayed pending (\"no free payment was proposed\", F2/B-05 recurred: offer created only that turn); t7 paid, but the contract button in the same message was refused at click time (\"not a Guild member\") and dropped; t8 accepted by words.",
+  "Narrator leaks: t12 the visible prose carried the narrator's own directions (\"stop at the open decision\", \"names a price: five gold for the exact spot\" five times, \"(hhidden.\") and a cut join; t14 \"wait — coin didn't change hands, wallet stays 30. Fix.\" followed by the whole reply again; t9 stray token \"双语\". Bookings unaffected.",
+  "Paid information never delivered: the 5-gold price re-stated after his decline was not stored, so the agreed payment became a pay card (t14); #pay (t15) answered with a system line only; his re-told hand-over (t16) got \"CLARIFY — which one? Nothing was booked\" (no double payment, but no narration and no hint what to name). Gold correct: 50 − 20 − 5 = 25.",
+  "Objects and places: no compass copy and no unchosen object booking (K14 case did not recur); three searches failed at 45% (d100 74/82/61) and the drovers' hint gave no bonus. Board generation failed on arrival (t3, rebuilt at t4); the wolves hunt place sits under the realm with a count area limited to it; stale \"Annehmen\" on the accepted compass card."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 12,
+  "combat_turns_hud": 0,
+  "refused_false": 1,
+  "harness": 0,
+  "remarks": "Counted over the 14 rated inputs (t3–t16); creation t1–t2 text. Mixed: t5 (contract button not bound for a non-member; engine refusal correct) and t7 (contract button with the fee payment: refused at click time, status 'not a Guild member', so the acceptance was lost = refused_false). The pay card of t14 was confirmed by the text command '#pay' (t15), not by a HUD control. No combat, no harness key errors."
+ },
+ "pair": null,
+ "targeted": {
+  "board_and_hunt": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 3,
+     "what": "board generation failed on arrival (schema error); built at the t4 read"
+    },
+    {
+     "turn": 4,
+     "what": "board cards state count rules and level warnings; the wolves hunt place was filed under the realm and its count area is only \"the wooded banks above Ryewell Ford\""
+    },
+    {
+     "turn": 5,
+     "what": "compass contract correctly refused (not a member); button not bound"
+    },
+    {
+     "turn": 7,
+     "what": "button pressed with the fee payment refused at click time (\"not a Guild member\"); acceptance lost"
+    },
+    {
+     "turn": 8,
+     "what": "accepted by words; the chat board kept \"Annehmen\" for the accepted compass contract"
+    }
+   ],
+   "verdict": "No hunt taken, so no kill counting. Board cards were clear; the defects are the click-time membership check on the contract button (t7), the realm-level wolves place (MECH-04 risk) and a stale Annehmen card."
+  },
+  "combat_entry": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": 7,
+     "what": "only HUD refusal text seen: status \"not a Guild member\" for the contract selection (right for the moment of the click, but it blocked the pay-then-accept message)"
+    }
+   ],
+   "verdict": "No fight was attempted (the armed drovers were bargained with). No \"Auswahlbindung\"/\"Der Plan hat Ziel\"/\"Unbekannte Felder\" text appeared."
+  },
+  "places": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 3,
+     "what": "Guild hall +15"
+    },
+    {
+     "turn": 4,
+     "what": "Ryewell Ford site filed in Glassmere countryside; wolves place under realm.caelreth (wrong area, not travelled)"
+    },
+    {
+     "turn": 9,
+     "what": "Ryewell Ford +60 travel +60 narration (told \"a morning's walk\", prose \"by mid-morning\")"
+    },
+    {
+     "turn": 11,
+     "what": "moves within the ford at t11–t13 booked as scene steps"
+    }
+   ],
+   "verdict": "Every arrival real and in the right area; times consistent. One board place filed at realm level."
+  },
+  "objects": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 4,
+     "what": "reserved object obj.q.the_apprentices_silver_compass.a2 anchored at Ryewell Ford"
+    },
+    {
+     "turn": 10,
+     "what": "search near bank FAILURE (45%, d100 74)"
+    },
+    {
+     "turn": 11,
+     "what": "search gravel spit FAILURE (d100 82)"
+    },
+    {
+     "turn": 13,
+     "what": "search at the crossing line named by the drovers FAILURE (d100 61); no bonus from the hint"
+    },
+    {
+     "turn": 9,
+     "what": "\"take the contract slip\": NOTHING TO DO, already held (no duplicate slip)"
+    }
+   ],
+   "verdict": "Compass never found, so no take or hand-over was reached; no copies, no object booked without a take (the K14 copy case did not recur)."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 6,
+     "what": "\"Here's twenty gold\" after the named fee: not booked (F2)"
+    },
+    {
+     "turn": 7,
+     "what": "-20 registration fee"
+    },
+    {
+     "turn": 14,
+     "what": "agreed 5 gold to the drovers: pay card, NOT PAID"
+    },
+    {
+     "turn": 15,
+     "what": "-5 by #pay dec.pay.t14.1"
+    },
+    {
+     "turn": 16,
+     "what": "re-told hand-over: no second payment (CLARIFY)"
+    }
+   ],
+   "verdict": "Final 25 = 50 − 20 − 5, as agreed; no double booking. Two inputs lost to money handling (t6 F2, t14 card), and the paid service was not delivered by the end."
+  }
+ }
+}

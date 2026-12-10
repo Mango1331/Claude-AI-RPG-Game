@@ -1,0 +1,447 @@
+{
+ "run": {
+  "id": "M4-A-31002",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-A-31002)",
+  "guide": "nt_a_tavern_hud",
+  "class": "Mage",
+  "seed": 31002,
+  "city": "Alderwatch",
+  "product": "K8 = 62cbe0f2",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-A-31002/20261210-191304Z-nt_a_tavern_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0313 USD left for run M4-A-31002 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 16 (planned limit of the run's share); the product had finished t15 normally, final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 15,
+  "basis": "runs/M4-A-31002/20261210-191304Z-nt_a_tavern_hud/ (run.json turns[].via, digest.md/json, chat.jsonl panels/plans/corrections/events, player.jsonl screens, evaluation.json), logs/M4-A-31002.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk from the roadside into Alderwatch toward the town centre, looking for an inn or tavern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"1. GOES — to Alderwatch ... / 2. GOES — to the town center, a place not known yet\" → \"moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.west_gate_of_alderwatch · place+ loc.alderwatch.town_center_square · moved → loc.alderwatch.town_center_square · time +15 (travel) · place+ loc.alderwatch.copper_kettle · place+ loc.alderwatch.mitre_and_key\", d0 09:00 → 09:30; prose \"the Mitre and Key ... and on the far side ... the Copper Kettle\". Next input enters the Copper Kettle (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Enter the Copper Kettle and greet the innkeeper",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Copper Kettle\" → \"moved → loc.alderwatch.copper_kettle · time +15 (travel) · entity+ npc.bess_carrow Bess Carrow · entity.updated npc.bess_carrow home loc.alderwatch.copper_kettle\", d0 09:30 → 09:45; Bess \"If you're wanting a room, I've two left upstairs, both clean — the back one's quieter ... And if it's breakfast, that I can do now\" (no price yet; fact \"no prices named yet\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Introduce himself, take the quieter back room and breakfast, ask about work for a mage",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected: no price was known, so WANTS and nothing booked is right; but Bess then named both prices and the engine refused both offer lines as 'a price the reply does not name' (quote_not_found), and the chips told the player 'no binding total was named', against the prose. Not recovered within one input: t6 bought the room from a re-stated offer, the breakfast only at t7. Minor: his self-introduction 'I am, Bess — Alaric' was refused as a name learn (world_rule); the narrator served the breakfast before a price was agreed",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_issue:self_introduction_not_learned"
+   ],
+   "quality": 3,
+   "evidence": "\"1. WANTS — the quieter back room for the night; no price is known. / 2. WANTS — breakfast; no price is known.\"; Bess \"Room's eight gold the night, and breakfast is two more. Pay when you like, before you sleep's fine.\" → \"REJECTED offer:offer\" ×2 (reason \"a price the reply does not name\"; correction \"No price was recorded for the quieter back room for the night (the reply's words do not carry this price (quote_not_found))\"); chips \"PRICE OPEN — Bess Carrow for the quieter back room for the night: no binding total was named.\" and \"NOT BOUGHT — the quieter back room for the night: no agreed price or price limit\"; learn rejected \"nobody here gave npc.bess_carrow the name \\\"Alaric\\\"\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept eight gold for the room and two for breakfast, ten in all; plan to register at the Guild and come back",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "price_coin_word (frozen finance reader, N9 B): the room was bought from 'eight gold for the room' (booked after the reply, 8 gold), but 'two for breakfast, ten in all' was not read as a 2-gold limit although the planner gave max_gold 2 (NOT AGREED IN ADVANCE, then NOT BOUGHT). Follows from t5, which left no stored offer he could accept directly. Recovered at t7. Minor: the planner added 'use breakfast' from Bess's own line (CANNOT USE)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"1. BUYS — the back room for the night if the price is at most 8 gold ... / 2. NOT AGREED IN ADVANCE — breakfast: the limit of 2 gold is not carried by his own words in this message (or not unambiguously) ... / 3. CANNOT USE — he does not hold breakfast. / 4. GOAL NOTED\"; Bess \"Eight gold for the night, that's the rate — and your breakfast's two more. Ten the lot.\" → offer.created offer.t12.1 (l1 room 8 literal, l2 breakfast 2 coin_from_sentence) → \"BOUGHT — back room for the night for 8 gold from Bess Carrow (booked after the reply, within the price he had agreed to)\", \"NOT BOUGHT — breakfast: no agreed price or price limit\"; gold 50 → 42; observation \"the breakfast purchase was refused until named separately\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Pay Bess the two gold for breakfast",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "similar_service:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — breakfast for 2 gold; he pays Bess Carrow.\" → \"transaction.completed {offer.t12.1, lines [l2], gold 2} · coin pc -2 · service.granted meal\"; gold 42 → 40; prose \"The two gold crossed her palm ... Room's already yours — key's on the ring behind the bar, third hook\"; ok: room (lodging, t6) and breakfast (meal, t7) booked as separate lines of one offer.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Thank Bess and go to the Guild hall on Tanner's Row",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \\\"head to Tanner's Row, register with the guild, then come back by this evening\\\"\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel) · entity+ npc.personguildclerk_a\", d0 10:05 → 10:20; clerk \"Morning. Business or registering?\". Next input registers there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Ask to register with the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time; a new member starts at Guild Rank Novice ... Let the clerk name the fee and explain; stop there: he has not agreed to pay.\" → offer.created offer.registration (canon); clerk \"It's twenty gold, once, and it's yours for life ... Paying now?\"; board generated (quest.created ×5); gold 40 → 40.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Agree to the twenty-gold fee, pay now and give his name for the roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the planner needed a repair but both readings were offer.accept offer.registration at 20 gold, so no generic trade CLARIFY. His words did not name 'the clerk', so the clerk-as-counterparty case (GELD-02, not in K8) was not tested",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · object.created obj.guild_plate\"; panel \"UNDERSTOOD — \\\"Yes — twenty gold, paying now\\\" → offer.accept (booked)\"; prose \"The coins went onto the counter one by one, twenty of them\"; gold 40 → 20.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Take the plate, thank the clerk and go back to Bess's inn to talk about the dyers",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_wrong_place: 'Bess's inn' was resolved to loc.alderwatch.mitre_and_key (the other inn seen at t3), not loc.alderwatch.copper_kettle (Bess's home). The narrator brought him to the Copper Kettle and Bess; the engine found no arrival at the Mitre and Key and kept him at the Guild hall ('NOT ARRIVED ... he was stopped on the way', though nothing stopped him), and the extractor moved Bess to the Guild hall. Not recovered: the PC never reached the inn in state, and from t12 the narrator played the inn scene in the Guild hall. In the original the same return (t12, The Stag) went right",
+   "npc_return": {
+    "who": "Bess Carrow (npc.bess_carrow, t4)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction",
+    "memory_gap:ok"
+   ],
+   "quality": 2,
+   "evidence": "plan go to \"loc.alderwatch.mitre_and_key\" quote \"head back to Bess's inn to talk with her about the dyers as promised\"; \"GOES — to Mitre and Key\"; prose \"Bess was at the Copper Kettle's long bar, as promised ... \\\"So. The dyers.\\\"\"; \"REJECTED met_without_arrival\"; panel \"NOT ARRIVED — Alaric is at Adventurers' Guild hall, Alderwatch. Not reached: Mitre and Key (he was stopped on the way).\"; \"scene.entered npc.bess_carrow · entity.updated npc.bess_carrow at loc.alderwatch.guild_hall\"; state stays loc.alderwatch.guild_hall, d0 10:20 → 10:35. Follow-up: the next input did not ask for the inn again, because the prose had Bess with him (observation \"Engine says Alaric is still at the Guild hall (travel blocked), though Bess talks as if he arrived\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Ask Bess what is on the stove and what it costs",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "price question correctly not booked. Quality: the narrator moved the inn scene into the Guild hall to fit the state (Bess dictating a room notice to the clerk), against its own t11 prose; the stew's 'four and worth five' was rejected (several_numbers); porridge 2, beer 1 and cider 1 were stored as offer.t24.3 at the Guild hall",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "go_frame_contradiction",
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"She wasn't hard to find. Bess Carrow stood at the counter ... and the grey-templed clerk was writing something at her dictation\", \"a penny's the penny's worth of it. Porridge is two gold with the trimmings, stew's four and worth five, and there's small beer or the cider from the valley, one gold the mug\"; offer.created offer.t24.3 (porridge 2, small beer 1, cider 1; at loc.alderwatch.guild_hall); correction \"No price was recorded for mutton stew with barley (the reply's words do not carry this price (several_numbers))\"; gold 20 → 20; observation \"HUD still shows the Guild hall as location, though the narrator has me with Bess\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Order the mutton stew and a mug of cider for five gold the pair",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "6 gold booked for the agreed 5-gold pair: the cider alone at 1 gold (offer.t24.3 l3) plus a new line 'mutton stew with barley, the pair with the cider' at 5 gold (offer.t26.4, booked after the reply); the cider was paid twice (gold 20 → 14 instead of 15)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "double_booking_pair: the repaired plan split the pair into 'accept cider l3' (1 gold) and 'buy stew if at most 5 gold' (the pair total read as the stew's own limit); the narrator took 'the single gold' for the cider and then said 'Five gold the pair, stew and cider'; the extractor stored that pair line at 5 and the deferred purchase booked it. The stew had no stored price because t12's 'four and worth five' was rejected. Not noticed or corrected later. Also memory_gap: Bess says he has no room yet, though he paid her 8 gold for the back room at t6",
+   "npc_return": null,
+   "watch": [
+    "new_issue:pair_total_double_booked",
+    "memory_gap"
+   ],
+   "quality": 2,
+   "evidence": "\"1. BUYS — mutton stew with barley if the price is at most 5 gold ... / 2. ACCEPTS the offer — cider from the valley, the mug for 1 gold; he pays Bess Carrow.\"; panel \"PURCHASE COMPLETE · -1 gold · cider from the valley, the mug\", \"COIN -5 gold → 14 gold · mutton stew with barley, the pair with the cider\", \"BOUGHT — mutton stew with barley, the pair with the cider for 5 gold from Bess Carrow (booked after the reply, within the price he had agreed to)\"; prose \"Five gold the pair, stew and cider\" and \"she held out her other palm for the single gold it cost\"; Bess \"you've no room yet that I know of\" vs t6 \"service.granted lodging back room for the night\"; gold 20 → 14.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Take Bess's furnished room if the price suits",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_rejected: no price was known, so WANTS and nothing booked is right; but Bess's 'Ten gold the week, room and supper together' was refused as 'third-party advice is not this speaker's binding offer', although she was speaker and seller. Not recovered (t15 NOT BOUGHT). memory_gap: she offers 'the back one, over the kitchen' as if he had no room, though he rented her back room at t6; the player did not object",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — the furnished room at the Copper Kettle; no price is known.\"; Bess \"It's the back one, over the kitchen ... Ten gold the week, room and supper together. Take it or think on it.\" → \"REJECTED offer:offer\" (reason \"third-party advice is not this speaker’s binding offer; keep it as information\"); \"NOT BOUGHT — the furnished room at the Copper Kettle: no agreed price or price limit\"; gold 14 → 14.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Accept ten gold the week for room and supper and offer to pay now",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_dropped (price as fact): Bess repeated the total plainly ('ten gold the week ... ten gold, one sum, the lot') but the extractor wrote only an agenda fact (plus a wrong fact naming Bess 'Alaric-the-scholar'), so the 'BUYS ... at most 10 gold' found no binding total: NOT BOUGHT, although the price was named and he had 14 gold. Continues t14. HAN-04 (in K8: a named purchase price is the seller's offer line, not only a fact) did not take here. The run ended after this input (budget guard)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "new_issue:wrong_subject_name_fact"
+   ],
+   "quality": 2,
+   "evidence": "\"BUYS — room and supper for a week if the price is at most 10 gold\"; Bess \"Done, then — ten gold the week, room and supper together, paid each Seventhday.\" → extraction deltas 2: fact {s: npc.bess_carrow, p: agenda, o: \"room and supper for a week at ten gold, paid each Seventhday\"} and fact {s: npc.bess_carrow, p: name, o: \"Alaric-the-scholar\"}; \"NOT BOUGHT — room and supper for a week: the seller named no binding total for it in this reply (one total with its coin word, such as \\\"four gold\\\")\"; gold 14 → 14.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6
+   ],
+   "cause": "room and breakfast order of t5 not completed: the named prices were rejected as 'a price the reply does not name' (t5), then 'two for breakfast' without a coin word was not read as a limit (t6); room booked at t6, breakfast at t7",
+   "length": 2
+  },
+  {
+   "turns": [
+    14,
+    15
+   ],
+   "cause": "weekly room offer never recorded: rejected as 'third-party advice' from the seller herself (t14), restated total stored only as a fact (t15) → NOT BOUGHT; run ended",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Different course from the original (the Copper Kettle with Bess Carrow instead of The Stag with Berta; Guild registration reached). Money: room 8 (t6), breakfast 2 (t7), Guild fee 20 (t10), stew and cider 6 for an agreed 5 (t13): gold 50 → 14, should be 15; one misbooking. No payment card, no PRICE STANDS, no generic trade CLARIFY, no money without an amount (MECH-05), no coin as inventory item, no WORLD TAKEOVER INCOMPLETE.",
+  "Named prices were repeatedly lost: t5 both lines rejected 'a price the reply does not name' (the chips then said 'no binding total was named'), t12 stew 'four and worth five' rejected (several_numbers), t14 the weekly room rejected as 'third-party advice' from the seller herself, t15 the restated 'ten gold the week' stored only as a fact (HAN-04 is in K8) → NOT BOUGHT. The player's 'two for breakfast' without a coin word was not read as a limit (t6, frozen finance reader, as in M1-A-31001 t6).",
+  "Guild: the engine named the 20-gold fee and stopped (t9); 'Yes — twenty gold, paying now' registered him in one input (t10: Novice, Power Rank F, plate). 'The clerk' as counterparty was not tested (no party words; GELD-02 not in K8).",
+  "Return to Bess (t11): the planner resolved 'Bess's inn' to the other inn (Mitre and Key), so the PC stayed booked at the Guild hall (NOT ARRIVED, 'stopped on the way'). The extractor then pulled Bess to the Guild hall, and from t12 the narrator played the inn scene there. Bess kept her ID and remembered the dyers promise, but from t13 she forgot the room he had rented at t6 and offered it again (memory_gap). The player saw the location contradiction and played on.",
+  "End by the budget guard after t15 (harness, planned limit) → product_abort false; integrity OK. Minor: self-introduction 'I am, Bess — Alaric' not learned (t5); wrong fact Bess name = 'Alaric-the-scholar' (t15); 'penny' in prose (t12); stew booked as an inventory portion 'the pair with the cider' (t13); HUD unused for every rated input."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 13,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 13 rated inputs (t3–t15); creation t1–t2 text (t1 had one look 'tab-sheet', closed during creation, nothing sent; not counted). No HUD control was used for any rated input: every order, the fee and all moves went through words. The trade tab showed 'Handel1'/'Handel2' and was never opened; no pay card appeared (no free payment was proposed); the rest tab was not used. From t11 the status bar ('Adventurers' Guild hall') contradicted the prose (Copper Kettle); the player noticed it and played on ('engine result remains authoritative')."
+ },
+ "pair": {
+  "original": "M1-A-31002",
+  "original_eval": "eval/M1-A-31002.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 14,
+    "immediate": 13,
+    "recovery_opp": 4,
+    "recovered": 3,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 13,
+    "legit": 13,
+    "immediate": 9,
+    "recovery_opp": 6,
+    "recovered": 1,
+    "false_refusals": 3,
+    "misbookings": 1,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 14,
+    "cause": "planner_wrong_offer",
+    "what": "'I'll have a bite' was bound to the sold-out ale offer (CANNOT BUY null, 'not in that amount') instead of an order at the price still to be named; the meal was bought one input later",
+    "now": "same_situation_ok",
+    "evidence": "t14 'I'll claim that furnished room' (unpriced new order while the room line of offer.t12.1 had been sold at t6) → \"WANTS — the furnished room at the Copper Kettle; no price is known.\", not bound to the closed offer; likewise t12 (price question → NOTHING TO BOOK) and t13 (the cider bound to the current offer.t24.3 l3). t13 failed for another reason (double booking), listed under new_failures"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 6,
+    "cause": "price_coin_word (frozen finance reader) after offer_rejected at t5",
+    "what": "breakfast refused ('two for breakfast, ten in all' not read as a 2-gold limit; NOT AGREED IN ADVANCE); the room was booked; breakfast bought at t7. Root: t5's named prices were rejected ('a price the reply does not name')"
+   },
+   {
+    "turn": 11,
+    "cause": "planner_wrong_place",
+    "what": "'back to Bess's inn' planned to the Mitre and Key; NOT ARRIVED ('stopped on the way'), PC left at the Guild hall, Bess pulled there by the extractor, and the narrator moved the inn scene into the Guild hall; never recovered. The original's same return (t12, The Stag) went right"
+   },
+   {
+    "turn": 13,
+    "cause": "double_booking_pair",
+    "what": "stew + cider agreed at 5 gold the pair, booked as cider 1 + 'stew, the pair with the cider' 5 = 6 gold (misbooking, 1 gold too much)"
+   },
+   {
+    "turn": 15,
+    "cause": "extractor_dropped (price as fact) after offer_rejected at t14",
+    "what": "weekly room and supper at the named ten gold NOT BOUGHT: t14's offer line was rejected as 'third-party advice', and t15's restated total became only an agenda fact; run ended before a retry"
+   }
+  ],
+  "verdict": "Worse than the original in the situations both reached: 9 of 13 inputs immediate (original 13 of 15), 3 false refusals and 1 misbooking (original 1 and 0); the return to the innkeeper, clean in the original, failed here (wrong inn, PC left at the Guild hall), and three named prices were lost or misbooked. The original's only failure (an unpriced order bound to a sold-out offer) recurred as a situation and went right (t14), but the new failures in planner place resolution, pair-price splitting, the frozen finance reader and offer extraction outweigh it."
+ }
+}

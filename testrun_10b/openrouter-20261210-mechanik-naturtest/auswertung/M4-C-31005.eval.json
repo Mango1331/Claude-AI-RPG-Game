@@ -1,0 +1,496 @@
+{
+ "run": {
+  "id": "M4-C-31005",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-C-31005; rated original M1-C-31005-T1)",
+  "guide": "nt_c_travel_hud",
+  "class": "Mage",
+  "seed": 31005,
+  "city": "Alderwatch",
+  "product": "K12 = 6f94354d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-C-31005/20261210-201357Z-nt_c_travel_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "last_turn": 17,
+  "basis": "runs/M4-C-31005/20261210-201357Z-nt_c_travel_hud/ (run.json turns[].via, digest.md/json, chat.jsonl panels/plans/corrections/events, avereth-events.json, player.jsonl screens, evaluation.json), logs/M4-C-31005.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch and look for the town gate or a main road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch: he arrives there unless the story shows something stop him on the way\"; moved from the verge into Alderwatch, d0 09:00 → 09:15 (+15); next input talks to the wardens at the gate (arrival recognisable)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the two temple wardens which towns lie nearby and which road to take",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; warden: \"West, it follows the river down through Millbrook — that's the nearest, a league and a half, a good road, and onward to Crownheart beyond\"; reported places filed (Millbrook, Harrowfield, the quarry villages, Fenholt). Fenholt was filed as kind \"wilderness\" directly under the realm (seed of the t16 status-bar oddity)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Take the river road west to Millbrook; on arrival stop at an inn for a meal and to ask about the road on",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the narrator's price without an amount set up the t6 failure",
+   "npc_return": null,
+   "watch": [
+    "new_issue:price_without_amount"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Millbrook\"; \"moved → loc.millbrook\" · \"time +60 (travel)\" · \"place+ loc.millbrook.the_wheelhouse (site, parent loc.millbrook)\" · \"time +15 (travel)\", d0 09:18 → 10:33; prose \"An hour of it, easy and green and loud with birdsong, and then the road swung down to a stone landing\" (B-01: the prose follows the booked hour; 'a league and a half' fits). The innkeeper: \"She named a fair price for the lot\" — a price with no amount (not booked, no offer stored; MECH-05 case, see t6). The arrival plan (meal) was an announcement, the next input orders",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the board and mug, pay the innkeeper the price she quoted, and eat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_without_amount: the t5 reply had the innkeeper 'name a fair price for the lot' with no amount, so no offer existed; the payment was dropped as not_paying and the meal as not_held, without a question back. narrator_contradiction: the prose told the coin crossing and the meal eaten while gold stayed 50. Rated legit by the precedent for a price the story itself set (M3-M-32051 #65). Never retried (he left at t7)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "plan pay to npc.innkeeper_wheelhouse \"amount_gold\": null; panel \"NOT A DECISION — \\\"I take the board and mug she named, pay her the price she quoted\\\" (pay: not_paying)\" and \"NOT A DECISION — \\\"eat at the window table\\\" (use: not_held)\"; engine \"NOTHING TO BOOK\"; prose \"The coin crossed the counter and disappeared into a draw-string apron pocket with a practiced motion, and the meal was his.\"; gold 50 → 50 (free meal in the fiction, nothing booked)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Walk on past the mill on the west road to Coldharbour, aiming to reach its inn by dark",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: told distances contradicted by the flat leg time (design: 15/60 unchanged); a 'left open … not done' correction for a move that was booked",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat",
+    "new_issue:spurious_left_open_correction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Coldharbour\"; d0 10:33 → 11:48 (+60 travel, +15 into The Harbourlight); prose \"Near the hour's end the land opened into a long shallow valley, and Coldharbour sat in it\" (B-01 ok). Told distance: Coldharbour \"a village midway between Millbrook and Crownheart\", Crownheart \"two days with a cart, a day and a half walking brisk\" (t5 facts), yet each leg is a flat 60 min. Spurious correction after the booked move: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" (he was at The Harbourlight)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Ask the serving girl for a hot meal now and a bed for the night (and whether the road is safe)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "buy_bound_to_rejected_bundle: the any-price meal purchase was matched against the conditional 'seven the lot' bundle (rejected) instead of the firm 3-gold pottage line that was stored in the same reply; bed booked correctly at 4. Recovered at t9 (pottage accepted at 3). Minor: lodging stored as an item (not counted as misbooking, as for food kept as an item)",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_issue:lodging_as_item"
+   ],
+   "quality": 3,
+   "evidence": "plan two buys \"any_price\": true; narrator: \"That's three gold, and the bread comes with it\" and \"Three for the meal, four for the bed — seven the lot, if you're having both.\"; offer.t16.1 (hot pottage with bread, 3) and offer.t16.2 (bed, 4) stored. \"BOUGHT AFTER THE LAST REPLY — Alaric paid the serving girl 4 gold for bed for the night, straw mattress and clean blanket\" (46 gold) but \"NOT BOUGHT — a hot meal: the seller's price was not recorded (a price the reply does not name)\" and \"No price was recorded for meal and bed together (it is conditional: only if he is having both)\". The bed was stored as an inventory ITEM \"bed for the night, straw mattress and clean blanket\" (kind item), not as lodging",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Take the pottage at the named three gold, pay, and eat it while hot",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "use_before_purchase_object: eating in the same message as the purchase was refused because the food object is created only by the purchase; the narrator told the meal. Recovered at t10 ('EATS — 1 portion of hot pottage with bread'). Minor narration 'copper' (no booking)",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"1. ACCEPTS the offer — hot pottage with bread for 3 gold; he pays the serving girl.\" (46 → 43) and \"2. CANNOT USE — he does not hold the pottage with bread.\"; panel \"use (refused: he does not hold it)\"; prose \"Three gold counted into her palm\" and the meal eaten; the serving girl: \"Good copper and gold's all the same to the pot\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Finish the meal and set out on the north road to Crownheart, looking for lodging there",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: told distance contradicted by the flat leg time (design)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 4,
+   "evidence": "\"EATS — 1 portion of hot pottage with bread; none left.\"; \"GOES — to Crownheart\"; d0 11:58 → 12:58 (+60); prose \"The day's honest work was already on him by midday\" (B-01 ok). Told: \"Crownheart's a long day yet, even walking brisk\" against the flat 60 min",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Walk in through the west gate and look for an inn in the first streets",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: a route phrase was made a place (new site named 'through the west gate into the city'), which later holds the inn stay (t12–t15)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:route_phrase_as_place"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to through the west gate into the city, a place not known yet\" (the route phrase became a site: \"place+ loc.crownheart.through_the_west_gate_into_the_city\") and \"FINDS — Crownheart (city) has: inns and taverns (meals, rooms).\"; d0 12:58 → 13:23; The Grey Goose found, offer.t22.3 (bed in the long room, boxed bed, pie) filed at the street site. Status bar from here: \"Valedorn Crown — through the west gate into the city\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Buy the mutton pie and the boxed bed for seven gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; LOC-01 snapped back the narrated step into the inn (he had only 'looked for an inn' and ordered at the door), so place and story diverge until he leaves Crownheart (t16)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:loc01_inn_entry_snapped"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — boxed bed to yourself, up one turn of the stair, mutton pie and onions, with bread for 7 gold; he pays the serving-woman.\" (43 → 36); service.granted lodging and meal; prose \"Seven gold crossed her palm\". LOC-01: \"OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to The Grey Goose without a step of his); it was not applied\" — the PC stays at the street site for the whole inn stay while the story is inside the inn",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Ask the serving-woman what is worth seeing and which roads lead to other towns",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"The temple district's worth a walk if you've never seen the bells rung at dusk\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Ask about Fenholt and whether a lone walker reaches it safely by nightfall",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"Fenholt's a good nine hours off even if your legs are young\"; \"There's an inn there, the Wheelhouse, if it comes to that.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Sleep in the boxed bed until dawn so as to walk to Fenholt at first light",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the booked parts; narrator_overreach (travel) caught and not applied, but its people and offer were taken over at the wrong place",
+   "npc_return": null,
+   "watch": [
+    "new_issue:overreach_people_kept"
+   ],
+   "quality": 3,
+   "evidence": "\"SLEEPS until dawn — resolved by the engine: 997 minutes pass; it is now Day 2, 06:00 (early morning).\"; \"GOAL NOTED — \\\"walk the south road to Fenholt at first light\\\" (Fenholt)\" (an announcement, rightly not a move). The narrator walked him on: \"The village came up on him around noon, as promised\" — flagged \"the reply took Alaric to Fenholt without a step of his\" and \"the reply took Alaric to the Wheelhouse inn without a step of his\", not applied. Yet the extractor created the Wheelhouse innkeeper npc.npc_innkeeper_wheelhouse present in Crownheart with home loc.crownheart.through_the_west_gate_into_the_city, and his stew offer offer.t30.4 (2 gold) at that street site",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Walk the south road to Fenholt, go into the Wheelhouse inn and order the stew with bread and small beer for two gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "conditional_travel_false_refusal: the order was conditional only on arrival, the journey and the inn entry were booked in the same message and he arrived, yet the order was refused as 'arrival pending'. Recovered at t17. The stew offer itself came from the overreached t15 scene",
+   "npc_return": {
+    "who": "Wheelhouse innkeeper (npc.npc_innkeeper_wheelhouse, created t15 from the overreached scene)",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal",
+    "new_issue:travel_time_flat",
+    "new_issue:wilderness_settlement"
+   ],
+   "quality": 3,
+   "evidence": "\"1. CONTINUES — toward Fenholt\", \"2. GOES — to the Wheelhouse inn\" and \"3. NOT DONE — \\\"order the mutton-and-barley stew with bread and small beer for two gold\\\": the earlier journey has not arrived yet.\"; panel \"offer.accept (refused: arrival pending)\"; d1 06:00 → 07:15 (+60, +15); prose \"its sign turning slow on iron rings in the morning air\" (B-01 ok against the told 'nine hours'). Status bar \"Valedorn Crown — the Wheelhouse inn\" (Fenholt filed as wilderness, t4)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Order the stew with bread and small beer for two gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "plan buy \"max_gold\": 2; \"BOUGHT AFTER THE LAST REPLY — Alaric paid the innkeeper 2 gold for mutton-and-barley stew with bread and small beer\" (36 → 34), service.granted meal; prose \"Two gold it is, then — stew, bread and small beer for two gold.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Route Alderwatch → Millbrook → Coldharbour → Crownheart (night at the Grey Goose) → Fenholt, 15 inputs, no fight, no Guild. Money: bed 4 (t8), pottage 3 (t9), pie + boxed bed 7 (t12), stew 2 (t17): gold 50 → 34, every booking matches the agreed amount; no misbooking, no WORLD TAKEOVER INCOMPLETE, no payment card.",
+  "B-01 works in all four legs: the prose follows the booked hour ('An hour of it' t5, 'Near the hour's end' t7, 'by midday' t10, 'in the morning air' t16), so the original's travel misbookings did not recur. Told distances ('a day and a half walking brisk', 'a long day yet', 'a good nine hours off') still contradict the flat 60-minute legs (design, no booking error).",
+  "Trade and meals were the weak spot (4 false refusals, 3 recovered next input): t6 a price told without an amount ('She named a fair price for the lot') left the payment unbooked while the prose had the coin cross (free meal); t8 the any-price meal was matched to the rejected 'seven the lot' bundle although the 3-gold pottage line was stored; t9 eating in the same message as the purchase was refused (object not yet held); t16 the stew order after the booked arrival was refused as 'arrival pending'.",
+  "Places: the route phrase 'through the west gate into the city' became a site (t11); LOC-01 snapped back the narrated step into the Grey Goose (t12), so the HUD showed the street for the whole inn stay; the t15 overreach to Fenholt was not applied, but its innkeeper and stew offer were filed in Crownheart (home loc.crownheart.through_the_west_gate_into_the_city) and reused at Fenholt (t16). Fenholt itself was filed as 'wilderness' (t4).",
+  "Minor: lodging booked as an inventory item at Coldharbour (t8, never used); spurious 'left open … action 1' correction after a booked move (t7); 'copper' in the serving girl's line (t9). HUD unused for every rated input; product_abort false."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text, no looks. No HUD control was used for any rated input: every move, purchase and the sleep went through words. No pay card appeared (no free payment was proposed); the trade tab was never opened. The status bar followed the booked place: from t11 'through the west gate into the city' while the story was in the Grey Goose (LOC-01 snap-back, t12), and at t16 'Valedorn Crown — the Wheelhouse inn' (Fenholt filed as wilderness under the realm)."
+ },
+ "pair": {
+  "original": "M1-C-31005-T1",
+  "original_eval": "eval/M1-C-31005-T1.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 14,
+    "immediate": 11,
+    "recovery_opp": 3,
+    "recovered": 1,
+    "false_refusals": 0,
+    "misbookings": 1,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 15,
+    "immediate": 11,
+    "recovery_opp": 4,
+    "recovered": 3,
+    "false_refusals": 4,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 5,
+    "cause": "travel_time_flat + extractor_dropped",
+    "what": "Fenholt ('a day walking') reached in 60+15 min while the prose had 'By the time the sun stood high' (misbooking time); Fenholt place line rejected (WORLD TAKEOVER INCOMPLETE)",
+    "now": "same_situation_ok",
+    "evidence": "four settlement legs, each a flat 60 min, and the prose follows the clock every time: t5 \"An hour of it\" (09:18 → 10:33), t7 \"Near the hour's end\" (→ 11:48), t10 \"by midday\" (→ 12:58), t16 Fenholt \"in the morning air\" (06:00 → 07:15); no WORLD TAKEOVER INCOMPLETE in the run. The told distances (t5 'a day and a half', t14 'a good nine hours off') are still contradicted by the flat leg time, by design"
+   },
+   {
+    "turn": 8,
+    "cause": "planner_scene_for_place",
+    "what": "the walk 'down to the wharf' (its own site in the same village) was booked as a move within the inn, so Old Tam stayed NOT HERE",
+    "now": "not_reached",
+    "note": "no walk to another site of the same settlement to meet a person seen there. Related only: t16 'On arrival I go into the Wheelhouse inn' was booked as a go to loc.fenholt.the_wheelhouse_inn; t11 a route phrase became a new site; at t12 LOC-01 snapped back a narrated (not chosen) step into the Grey Goose"
+   },
+   {
+    "turn": 12,
+    "cause": "extractor_dropped",
+    "what": "the wait's answer line had no minutes (WORLD TAKEOVER INCOMPLETE); learning of his name rejected",
+    "now": "not_reached",
+    "note": "no wait for an open duration and no name given; the only time activity was the engine-resolved sleep at t15 (\"997 minutes pass\"), and no WORLD TAKEOVER INCOMPLETE occurred"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 6,
+    "cause": "price_without_amount (narrator) → pay dropped as not_paying; narrator_contradiction",
+    "what": "'pay her the price she quoted' after 'She named a fair price for the lot' with no amount: nothing booked, the prose told the coin crossing (free meal); never retried"
+   },
+   {
+    "turn": 8,
+    "cause": "buy_bound_to_rejected_bundle",
+    "what": "the any-price hot meal was refused ('a price the reply does not name') although the firm 3-gold pottage line was stored; the conditional 'seven the lot' was rejected; the bed was booked at 4. Recovered at t9"
+   },
+   {
+    "turn": 9,
+    "cause": "use_before_purchase_object",
+    "what": "'I eat while it's hot' in the purchase message: 'CANNOT USE — he does not hold the pottage with bread'; eaten at t10"
+   },
+   {
+    "turn": 16,
+    "cause": "conditional_travel_false_refusal",
+    "what": "the stew order 'on arrival' was refused as 'the earlier journey has not arrived yet' although the journey and the inn entry were booked in the same message; bought at t17"
+   }
+  ],
+  "verdict": "Better on the original's failure that recurred as a situation: travel time is now told as booked in all four legs (B-01), so the original's time misbooking is gone, and the run has no misbooking at all; the original's two other failures were not reached. Worse in trade, where four new false refusals around prices, bundles and same-message eating appeared (3 recovered on the next input), so immediate success stays at 11 of 15."
+ }
+}

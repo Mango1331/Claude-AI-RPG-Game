@@ -1,0 +1,5 @@
+# Mechanik-Naturtest Phase 3 on candidate K9 (K8 62cbe0f2 + GELD-02 64e48518 + HAN-05 b10212d0 + HUD-10): a Warrior HUD long run
+# (no Warrior long run reached its end so far; HUD-10 stopped M3-W-32055 at turn 19) and a Mage HUD long run (GELD-02 guild fee,
+# HAN-05 trade). New seeds, never a repeat of an unfavourable natural result.
+nt_p2_warrior_hud 32057 Ashbridge M3-W-32057 0.21
+nt_p2_mage_hud 32059 Glassmere M3-M-32059 0.21

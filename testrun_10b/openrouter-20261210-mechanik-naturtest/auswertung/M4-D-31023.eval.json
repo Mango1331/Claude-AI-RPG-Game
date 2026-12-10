@@ -1,0 +1,620 @@
+{
+ "run": {
+  "id": "M4-D-31023",
+  "phase": 4,
+  "kind": "counter-probe on the final state (new seed, no original)",
+  "class": "Rogue",
+  "guide": "nt_d_hunt_hud",
+  "seed": 31023,
+  "city": "Alderwatch",
+  "product_state": "K17",
+  "commit": "3eb7dc23",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-D-31023/20261210-215849Z-nt_d_hunt_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0295 USD left for run M4-D-31023 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 18; the product had answered t17 normally; final integrity OK (0 fold errors, 0 validation problems); milestones 1/2 (open: open_run_duration). Not a product abort.",
+  "last_turn": 17,
+  "basis": "runs/M4-D-31023/20261210-215849Z-nt_d_hunt_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl action_input/action_error/panels, avereth-events.json combat records, player.jsonl screens, evaluation.json), logs/M4-D-31023.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk from the roadside into Alderwatch and head to the Adventurers' Guild to register as a new adventurer.",
+   "intent": "Walk into Alderwatch to the Guild hall and ask to register",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan [go loc.alderwatch, go loc.alderwatch.guild_hall, guild.register]; \"GOES — to Alderwatch\" / \"GOES — to Adventurers' Guild hall, Alderwatch\" / \"3. REGISTERS, when he reaches the Guild hall — pending: the Guild's registration fee is 20 gold\"; moved → loc.alderwatch +15, → guild_hall +15 (d0 09:00 → 09:30); board sites filed in the countryside (\"place+ loc.alderwatch.umland.the_roadside_verge_outside_alderwatch (wilderness, parent loc.alderwatch.umland)\"); clerk \"Registration's a one-time fee — twenty gold\"",
+   "note": "Registration correctly left pending (he had not agreed to pay). Harmless correction about the ledger laid out for him.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "input": "I pay the twenty gold fee and sign the ledger, then touch the measuring stone to complete my registration.",
+   "intent": "Pay the named 20 gold fee and register",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan (repaired) [offer.accept offer.registration agreed_gold 20]; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; coin pc -20 (50 → 30); obj.guild_plate created",
+   "note": "Fee named by the clerk at t3 and accepted in one input.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "input": "I step up to the board and read the five notices, looking for a monster or pest-hunt contract suitable for a Novice.",
+   "intent": "Read the Novice board for a hunt contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; board cards: \"Cull one wolf at the roadside verge outside Alderwatch · Novice · quest level 1 · reward: 30 gold · (1) · counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside\"; hawks and boars \"reported individuals L4–7 ... reported minimum exceeds your level 1\"; prose \"Both notices were frank about the quarry being grown beasts\"",
+   "note": "Count rule (kind, level, area) and level warnings on the board cards. The result block was headed \"Warenangebot (5)\" (the manuals offer), a misleading label above the board.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "input": "I take the wolf cull notice to the clerk and ask her to make it active for me.",
+   "intent": "Accept the wolf cull contract (board button + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "action_input selection {kind quest.accept, quest quest.cull_one_wolf_at_the_roadside_verge_outside_alderwatch}; \"ACCEPTS ... Contract memory: 1 kill — counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside; the notice's wolf at the roadside verge ... is only where they were seen, not a condition ... Payout (30 gold)\"; clerk \"Bring the slip back here when the work's done, seal turned to READY, and the desk pays out thirty gold. No trophy wanted\"",
+   "note": "Clerk terms match the engine count rule.",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_wolf_at_the_roadside_verge_outside_alderwatch"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "input": "I thank the clerk and head west along the road out of Alderwatch toward the roadside verge, watching for wolf tracks as I go.",
+   "intent": "Travel to the roadside verge (countryside) and look for wolf sign",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:same_name_start_verge"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the roadside verge outside Alderwatch\"; moved → loc.alderwatch.umland.the_roadside_verge_outside_alderwatch, time +60 (10:30); prose \"An hour of it, easy walking\"; wolf created L1 adult, MEDIUM, aware; HUD \"Hunt: Cull one wolf ...: counts here — wolf\"",
+   "note": "Booked 60 min = told hour. The campaign start place \"public roadside verge outside Alderwatch\" (loc.alderwatch.verge, town frame, 15 min to town at t3) has the same name as this countryside place (60 min); the narrator at t5 called it \"the verge he'd walked in from that same morning\".",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "input": "I ready my blade and begin the fight, watching the wolf for its first move.",
+   "intent": "Start the fight with the wolf",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan [move closer mon.wolf_verge_alpha]; \"MOVES — one step closer to Wolf A (MEDIUM → SHORT)\"; screen \"[ENGINE RESULT] MOVED — Wolf A MEDIUM → SHORT\"",
+   "note": "\"Begin the fight\" without a chosen attack became an approach only.",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the folded 'Kampf beginnen' section was opened; the turn went from the words"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2,
+    "note": "approach executed as the words allowed (no attack chosen: \"watching the wolf for its first move\"); no encounter yet; first blow at t10"
+   },
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "input": "I strike at the wolf as it lunges, keeping my blade low and sidestepping its charge.",
+   "intent": "Attack the wolf as it closes in, sidestepping",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct range refusal: Wolf A at SHORT, Basic Attack reaches ENGAGED and no step was declared; fix named. The words wait for the wolf (\"as it lunges\"); the wolf (init 12 > 9) did close by itself once the encounter started at t10, but the engine checks reach before the fight starts. Feedback came as a bare system line and the HUD block was marked \"NOT updated\"",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [use_skill rogue.basic_attack mon.wolf_verge_alpha, use_skill rogue.evasive_step]; action_error / system reply \"Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\"; nothing spent",
+   "note": "",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "section opened only; the typed attack was held by the reach check with the fix named"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1,
+    "note": "correctly held at SHORT; fight started at t10"
+   },
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "input": "I close the remaining distance to ENGAGED, dagger up, and strike at the wolf as it comes.",
+   "intent": "Step in and attack the wolf",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan [move closer, use_skill rogue.basic_attack]; encounter.started enc.t9; records: Wolf A Bite 7 (moves SHORT → ENGAGED, HP 80 → 73), Alaric move closer, Basic Attack \"4 + AGI 6×1.25 + ATK 10 = 21.5\" → 22, Wolf A HP 23 → 1; Wolf A Bite 7 (73 → 66); prose \"One more hit and it was his\"",
+   "note": "",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 1 was a harness key ('action-send' with no draft on screen: \"no such control on the screen\"); the turn then went from the words with the section opened"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach + attack in one input: encounter started (\"Wolf A > Alaric\"), wolf bit first and closed to ENGAGED, then step and Basic Attack"
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "input": "I finish the swaying wolf with one more Basic Attack.",
+   "intent": "Kill the wolf with Basic Attack (HUD draft)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "action_input selection {kind attack, skill rogue.basic_attack, target mon.wolf_verge_alpha}; Basic Attack 21 → Wolf A HP 1 → 0 DEFEATED; xp +60; loot \"F-Rank Wolf Pelt ×1\", \"F-Rank Wolf Fang ×3\"; quest.ready; slip marked \"READY — the Guild seal shows the contract fulfilled\"; HUD before: \"0/1 defeated\"",
+   "note": "The L1 adult wolf in Alderwatch countryside counted 1/1 as the rule says.",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "three harness looks with the invalid key 'action:send' (one selected Basic Attack); then 'action-send' sent the bound draft"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "input": "I head back east along the road to Alderwatch and turn the wolf contract in at the Adventurers' Guild front desk for the reward.",
+   "intent": "Return to the Guild and turn in the wolf contract",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Guild clerk, Alderwatch (npc.personguild_clerk_a, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall ... (booked)\" +60 (prose \"The road east was an hour\"); \"TURNS IN ... pays 30 gold. Wallet 60 gold.\"; proof.checked mode engine_count ok; xp +115 → level 2; extractor's narrated \"thirty of them\" rejected as a recount (\"REJECTED coin.gift:guild_payout\", repeat_of credit) — no double booking",
+   "note": "Spurious correction to the narrator ('no other payment by the Guild was booked') although the prose told exactly the booked payout.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "input": "I scoop up the gold and tell the clerk, \"The board, then — anything with claws or fangs suits me. Which of these is it?\"",
+   "intent": "Ask the clerk which board notice is a beast hunt",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_board_wrong_rewards"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; prose lists the board without a board read: \"Cull the Geese-Ripping Marsh Hawks ... — reward 40 gold\", \"Break the Barrow-Boars' Rooting Ground — reward 35 gold\", \"Clear the Upper Galleries ... — reward 45 gold\", \"The Ford Keeper's Bell ... — reward 20 gold\" (state: 120 / 160 / 80 / 95); clerk \"Hawks is for Millward Ford way — half a day out\"",
+   "note": "No booking, but the narrated rewards contradict the official board; no correction was sent.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "input": "I take the barrow-boars contract — nearer, and claws or fangs suit me fine.",
+   "intent": "Accept the barrow-boar contract (board button + words)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 3,
+   "evidence": "action_input selection {kind quest.accept, quest quest.break_the_barrow_boars_rooting_ground}; \"ACCEPTS ... 3 kills — counts: grown barrow-boar kind, level 4+, killed in his fights anywhere in Alderwatch countryside ... Payout (160 gold)\"; clerk \"Three of the grown kind, killed, or driven off so they stop rooting\" and \"Sixty from the deposit's already with us; the rest waits on the farmer's word when you close it\"",
+   "note": "MECH-01 in the prose only: \"driven off\" and a farmer-word condition are not in the engine terms; engine line and HUD state kills. Level-6 dangerous contract taken at level 2 after the board warning.",
+   "hud": {
+    "steps": [
+     "quest:quest.break_the_barrow_boars_rooting_ground"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the chat board still offered \"Annehmen\" for the completed wolf contract (stale card), not used"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "input": "I leave Alderwatch by the south edge of the ploughland and head for the barrow field on the east side of the river, scouting for fresh boar sign as I go.",
+   "intent": "Travel to the barrow field and search for fresh boar sign",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the old barrow field ... (booked)\" +60; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 78) → FAILURE\"; +20 activity (12:50); prose \"Old rootings, weeks past ... nothing anywhere showed ... boar work from this week\"",
+   "note": "",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "input": "The sign here is all weeks old — the sounder has moved on. I check the travel tab for other places around the Alderwatch countryside where boars might be rooting now.",
+   "intent": "Look at the travel tab for other boar places",
+   "mechanical": false,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves\"; extractor filed the narrated farmhouse as \"place+ ...the_farmers_longhouse_by_the_barrow_field (site, parent ...the_old_barrow_field...)\"",
+   "note": "",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the tab was opened in the same send as the words, so the player played the turn before seeing the tab"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "input": "I walk to the longhouse and call out to the man splitting wood behind it: \"Morning — I'm from the Guild, about the boar contract. Your barley field's empty; they've rooted it weeks ago and moved on. Any idea where the sounder went?\"",
+   "intent": "Walk to the farmer and ask where the boars went",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the farmer's longhouse by the barrow field\" +15 (13:05); farmer created; \"place+ loc.alderwatch.umland.hollerans_meadow_with_the_wild_orchard_under_the_hill (site, parent loc.alderwatch.umland)\"; quest.progressed \"locate the barrow-boar sounder\" done; farmer \"The Guild pays on the kill, I'm told\"",
+   "note": "The farm dog was created with a wolf creature profile (anchor wolf, L1): a kill would count as \"wolf kind\" (not exercised).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "No product abort: the run ended at the lab's budget guard before turn 18 (HTTP 402, 0.0295 USD left, reserve 0.03); t17 was answered normally and the saved state is OK.",
+ "notes": [
+  "End by the lab's budget guard before turn 18 (harness, not product); integrity OK. 15 inputs rated (t3–t17): 14 legit, all executed at once; one correct refusal (t9); no false refusal, no misbooking, no recovery opportunity.",
+  "Full hunt loop: registration −20 (t4), board with count rules and level warnings (t5), wolf contract by bound button (t6), countryside travel +60 = told hour (t7), fight (t10–t11), kill counted 1/1 → READY, turn-in +30 and level 2 (t12). Final gold 60 = 50 − 20 + 30.",
+  "Fight entry took 2 extra inputs: t8 \"begin the fight\" with no attack became an approach; t9 the attack at SHORT \"as it lunges\" was correctly held (\"step closer first\") as a bare system line under a HUD marked \"NOT updated\"; t10 step + strike started the fight (the faster wolf then closed by itself).",
+  "Narrator contradicted the board: t13 listed the notices without a board read and with invented rewards (40/35/45/20 vs 120/160/80/95); t14 the clerk told \"killed, or driven off\" plus a deposit/\"farmer's word\" condition against the engine's kill count (MECH-01, prose only). Stale \"Annehmen\" for the completed wolf contract stayed on the chat board.",
+  "Minor: spurious corrections at t3 (ledger) and t12 (\"no other payment\" after a correctly told payout); start verge and contract verge share a name (15 vs 60 min); the farm dog has a wolf profile; HUD harness keys at t10/t11 (action-send without draft, action:send) did not stop the turns."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 7,
+  "turns_text": 8,
+  "combat_turns_hud": 4,
+  "refused_false": 0,
+  "harness": 2,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text (t1 look 'base_class=Rogue' was no control, nothing sent; not counted). Mixed: t6 and t14 (board buttons, bound as quest.accept), t8–t10 (open:combat-start only; the turns went from the words), t11 (bound Basic Attack draft, action-send), t16 (tab-travel with the words). Harness = inputs with harness looks: t10 (action-send without draft) and t11 (3× action:send); neither stopped the turn. No pay card; HUD and words never booked differently."
+ },
+ "pair": null,
+ "targeted": {
+  "board_and_hunt": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 5,
+     "what": "board read: each hunt card states the count rule (kind, level, \"anywhere in Alderwatch countryside\") and level warnings (\"reported minimum exceeds your level 1\")"
+    },
+    {
+     "turn": 6,
+     "what": "wolf contract taken with the bound board button; engine line and clerk repeat the rule (1 kill, grown wolf, level 1+, countryside)"
+    },
+    {
+     "turn": 11,
+     "what": "the L1 adult wolf killed at the verge counted 1/1 → READY; turn-in t12 proof engine_count ok, +30 gold"
+    },
+    {
+     "turn": 13,
+     "what": "no board read; the narrator listed the board with invented rewards (40/35/45/20 instead of 120/160/80/95)"
+    },
+    {
+     "turn": 14,
+     "what": "boar contract taken by button; engine rule 3 kills, level 4+, countryside; clerk prose added \"or driven off\" and a deposit/\"farmer's word\" condition (MECH-01, prose only)"
+    },
+    {
+     "turn": 14,
+     "what": "stale card: the chat board still offered \"Annehmen\" for the completed wolf contract (state board refreshed without it); not clicked"
+    },
+    {
+     "turn": 17,
+     "what": "risk only: the farm dog got a wolf creature profile, so its kill would count as \"wolf kind\""
+    }
+   ],
+   "verdict": "Count rule stated by board card, engine line and HUD (\"counts here — wolf\", \"0/1 defeated\"); the one kill counted correctly, no count misbooking. Narrator contradictions of the board (t13 rewards, t14 \"driven off\") and a stale Annehmen card are the defects."
+  },
+  "combat_entry": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 8,
+     "what": "\"begin the fight, watching the wolf for its first move\" (+ open section): approach MEDIUM → SHORT only, no attack chosen, no encounter"
+    },
+    {
+     "turn": 9,
+     "what": "attack \"as it lunges\" at SHORT without a step: held \"no movement was declared with it (step closer first)\", nothing spent; correct by rule, though the faster wolf closed by itself once the fight started at t10"
+    },
+    {
+     "turn": 10,
+     "what": "step + strike in one input: encounter started, first blow 22 dmg (Wolf A 23 → 1); 2 extra inputs after the first attempt"
+    },
+    {
+     "turn": 11,
+     "what": "HUD draft (Basic Attack on Wolf A) sent after three harness looks (invalid key action:send); kill"
+    }
+   ],
+   "verdict": "Fight started at t10 (2 extra inputs: one from wording without an attack, one correct range hold); the HUD attack bound and sent. No HUD binding refusal text (\"Auswahlbindung\", \"Der Plan hat Ziel\", \"Unbekannte Felder\") appeared."
+  },
+  "places": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 3,
+     "what": "board sites created in the countryside (umland) and the catacombs as a dungeon; town arrival +15 +15"
+    },
+    {
+     "turn": 7,
+     "what": "verge (countryside) +60, told \"An hour of it\"; start place of the same name is a town-frame place 15 min from town"
+    },
+    {
+     "turn": 12,
+     "what": "back to the Guild +60, told \"an hour\""
+    },
+    {
+     "turn": 15,
+     "what": "barrow field +60 (+20 search), prose midday, consistent"
+    },
+    {
+     "turn": 16,
+     "what": "farmhouse filed as a site under the barrow field (countryside)"
+    },
+    {
+     "turn": 17,
+     "what": "longhouse +15; Holleran's meadow created in the countryside"
+    }
+   ],
+   "verdict": "All new places in the right area; booked times match the told ones; no arrival that did not happen. Minor: same-name start verge vs contract verge; clerk told Millward Ford \"half a day out\" (not travelled)."
+  },
+  "objects": {
+   "occurred": false,
+   "cases": [
+    {
+     "turn": 11,
+     "what": "only hunt loot (pelt ×1, fang ×3) booked by the engine at the kill; no quest object in play (the bell contract was not taken)"
+    }
+   ],
+   "verdict": "Not reached: no quest object found, taken or handed over; no copies."
+  },
+  "money": {
+   "occurred": true,
+   "cases": [
+    {
+     "turn": 4,
+     "what": "-20 registration fee, named by the clerk and agreed"
+    },
+    {
+     "turn": 12,
+     "what": "+30 contract payout at turn-in (told \"thirty of them\"); the extractor's duplicate 30 was rejected"
+    }
+   ],
+   "verdict": "Correct: 50 − 20 + 30 = 60 final, as expected; no unchosen or double booking."
+  }
+ }
+}

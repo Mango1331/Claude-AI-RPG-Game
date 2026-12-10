@@ -1,0 +1,1038 @@
+{
+ "run": {
+  "id": "M3-R-32049",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Rogue",
+  "guide": "nt_p2_rogue_hud",
+  "seed": 32049,
+  "town": "Ashbridge",
+  "product": "K3 = 46966799",
+  "run_dir": "runs/M3-R-32049/20261210-171051Z-nt_p2_rogue_hud",
+  "basis": "partial/: ABBRUCH.md, digest.md, digest.json, chat.jsonl, runner.log, via.json (no run.json)",
+  "aborted": "container_restart",
+  "last_turn": 34
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... stop there: he has not agreed to pay.\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\" (09:00 → 09:15); clerk \"One-time fee, twenty gold\"; board places filed right: \"place+ loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track (wilderness, parent loc.ashbridge.umland)\"; extraction applied, dropped 1 (REJECTED fact:guild_canon, answer:schema), incomplete false.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sign the folio and pay the 20-gold registration fee",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... Paid: 20 gold.\" → \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",...\\\"gold\\\":20} · coin pc -20 · guild.registered\"; gold 50 → 30; clerk \"The clerk counted the twenty gold across her palm\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Go to the green board and read the five notices",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the narrator had a woman pull the spider notice's tally-slip during the first display, the extractor's listing.gone was rejected and a correction kept the contract available",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the green board, within Adventurers' Guild hall, Ashbridge\" / \"READS the Novice board\" → \"board.shown {... 5 listings}\"; prose \"A woman in a rain-stiff cloak reached past his shoulder and pulled the spider notice's wooden tally-slip off its nail\"; \"REJECTED listing.gone:board_first_display\"; correction \"The newly displayed Guild listing \\\"Drive Off the Quarry Spiders\\\" remains AVAILABLE to Alaric\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the Lame Ewe-Killer contract at the desk (says he presses 'Annehmen')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Lame Ewe-Killer on the South Pastures\\\" ... 1 kill — counts: grown wolf kind, level 1+, killed in his fights anywhere in Ashbridge countryside; the notice's grey scrub wolf at the dry gully ... is only where they were seen, not a condition ... Payout (40 gold)\" → \"quest.status listed → active\"; clerk \"Grey scrub wolf, grown ... forty gold on turn-in\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Head south past the tanner yards to the pastures and find the shepherds or the dry gully",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the dry gully at the edge of the south pastures\" → \"moved → loc.ashbridge.umland.the_dry_gully_at_the_edge_of_the_south_pastures · time +60 (travel)\" (09:15 → 10:15, countryside); shepherd \"Gully's that way, past the big thornbush\"; prose \"past it the grass sank away into the gully\"; next turn he moves up the gully (arrival recognised).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Move up the gully low and slow, blade drawn, to find the wolf first",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the sound of the huff down the gully for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 99) → FAILURE\"; prose \"Nothing moved in the gully. No tracks past the ones he'd already found\"; time +30.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Climb out of the gully and circle back along the bank, checking where the huff came from",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in effect; the planner dropped step 2 ('circle back ... checking the ground') by the rule 'retrospective' although it is a present action, so no search was rolled; the narrator told it anyway (wolf bed found, wolf appears at MEDIUM)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:present_step_dropped_as_retrospective"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the top of the bank, a place not known yet\"; plan dropped {\"rule\":\"retrospective\",\"quote\":\"circle back along the bank behind me, checking the ground where the huff may have come from\"}; prose \"Twenty paces back he found it. A bed in the coarse grass\"; \"place+ ...the_top_of_the_bank (site, parent loc.ashbridge.umland.the_dry_gully_...)\"; \"scene.position {\\\"id\\\":\\\"mon.cgrey_scrub_wolf_crest\\\",\\\"band\\\":\\\"MEDIUM\\\"}\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Close on the wolf and strike (HUD: Kampf beginnen, aim wolf, Näher gehen + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_error: selection phase [move closer, attack basic_attack] but plan hud_binding {decision use, seqs [1]}; the product rejected the whole input with 'Auswahlbindung fehlt oder ist doppelt' and executed nothing (same defect as M3-W-32041 t33/t34)",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "charge_words:ok"
+   ],
+   "quality": 1,
+   "evidence": "chat selection {kind phase, steps [move closer mon.cgrey_scrub_wolf_crest, attack rogue.basic_attack]}, label \"Näher gehen → Basic Attack → Grey Scrub Wolf A · nur die Annäherung: der Angriff bleibt danach außer Reichweite\"; plan [move closer \"I close on the wolf\" sprint null; use_skill rogue.basic_attack \"strike with my blade\"], hud_binding seqs [1]; system reply \"Auswahlbindung fehlt oder ist doppelt\"; state unchanged (d0 11:00).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.cgrey_scrub_wolf_crest",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "refused_false",
+    "issue": "the HUD's own phase 'Näher gehen → Basic Attack → Grey Scrub Wolf A' (label '... nur die Annäherung: der Angriff bleibt danach außer Reichweite') was bound by the planner to seq 1 only and the product answered with the raw German internal error 'Auswahlbindung fehlt oder ist doppelt'; nothing moved, not even the step. Two looks before (open:combat-start + aim + Basic Attack + action-send; then minor=move:closer + Basic Attack with no text) were not sent; their reasons are not in runner.log"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 3
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Step closer and strike at the wolf (HUD: Näher gehen + Basic Attack, aim wolf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_selection_changed: planner bound seqs [1,2] but set skill null for 'strike at the wolf'; the product treated this as the plan altering the HUD selection and refused the whole turn instead of using the selected Basic Attack",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "charge_words:ok"
+   ],
+   "quality": 1,
+   "evidence": "plan [move closer \"I step closer\"; use_skill skill null \"strike at the wolf\"], hud_binding {decision use, seqs [1, 2]}; selection skill rogue.basic_attack; system reply \"Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert\"; state unchanged.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.cgrey_scrub_wolf_crest"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "the same phase, now bound to seqs [1,2], but the planner gave 'strike at the wolf' skill null; the product answered with the raw German error 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' instead of taking the HUD's Basic Attack; first look (open:combat-start + aim + Basic Attack, no text) not sent, reason not logged"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Ready the blade and open the fight on the wolf (HUD: Kampf beginnen; the step + attack phase still selected)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_error (again): hud_binding seqs [1] on the two-step phase; raw error, nothing executed. Recovered at t13 when the same phase was bound to seqs [1,2]",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "text \"I ready my blade and open the combat controls to face the wolf.\"; selection phase [move closer, attack rogue.basic_attack] \"Näher gehen → Basic Attack → Grey Scrub Wolf A\"; plan quotes null, hud_binding seqs [1]; system reply \"Auswahlbindung fehlt oder ist doppelt\"; player next t13 repeats the same HUD phase.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 2,
+    "outcome": "refused_false",
+    "issue": "the final send listed only open:combat-start, but the step + Basic Attack selection from the looks was still set (action_input phase move+attack); the planner (quotes null for both commands) bound seqs [1] and the product again answered 'Auswahlbindung fehlt oder ist doppelt'; looks (open + aim + Basic Attack; open + minor=move:closer + Basic Attack) not sent, reasons not logged"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Face the wolf and close in with a basic attack (HUD: Kampf beginnen, aim, Näher gehen, Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: phase bound seqs [1,2] (ir reason 'hud'); the wolf (initiative 12) sprinted to ENGAGED first, so the step + Basic Attack reached it; one-blow kill",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "card \"COMBAT START ... Grey Scrub Wolf A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) — closing distance / Alaric: moves closer / Alaric: Basic Attack → Grey Scrub Wolf A · STA 100 - 5 = 95 / 24 damage → Grey Scrub Wolf A HP 23 - 24 → 0 DEFEATED ... +60 XP\"; \"LOOT ACQUIRED: F-Rank Grey Scrub Wolf Pelt ×1, F-Rank Grey Scrub Wolf Fang ×2\"; hud_binding seqs [1, 2].",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.cgrey_scrub_wolf_crest",
+     "action:move:closer",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "first blow on the 4th input (t10–t13)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Wipe the blade, travel back to the Guild hall and turn in the wolf contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the narrated payout was rejected as a second credit (MECH-05 protection); the 1 wolf kill at the top of the bank counted (MECH-01)",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_ashbridge_guild, created t3)",
+    "reused": true,
+    "note": "no duplicate; narrated ('recognized him') but not put back into present until t16 (same ID)"
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"TURNS IN — \\\"Lame Ewe-Killer on the South Pastures\\\": ... pays 40 gold. Wallet 70 gold.\" → \"coin pc 40 · transaction.completed ... gold 40 · level.up level 2 · quest.status active → completed\"; card \"GUILD PAYOUT · +40 gold\" / \"ENGINE REFUSED 1 reported change (guild_payout)\"; \"REJECTED coin.gift:guild_payout\"; \"moved → loc.ashbridge.guild_hall · time +60 (travel)\"; prose \"counted out the coin — forty gold\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Look at the Guild board (HUD quests tab)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board — ... these are the notices posted earlier today, the same as before, nothing new\"; prose \"The board held four notices where he'd taken the fifth that morning.\"; card \"Drive Off the Quarry Spiders ... reported minimum exceeds your level 2\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Accept the Serpents at Reedfen Pool contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator flaws without booking: an invented 'bite-mark ache' (he took no damage) and 'half a day's walking' to the fen (t18 books +60)",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_ashbridge_guild, created t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_issue:narrator_invents_injury"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Serpents at Reedfen Pool\\\" ... 4 kills — counts: grown serpent kind, level 1+, killed in his fights anywhere in Ashbridge countryside; the notice's marsh serpents at Reedfen Pool ... is only where they were seen, not a condition ... Payout (90 gold)\"; clerk \"Four of them, grown ones, seen in the pool proper east of the quarry track\"; \"scene.entered {\\\"id\\\":\\\"npc.clerk_ashbridge_guild\\\"}\"; prose \"his shoulder carried the shallow bite-mark ache where the armor had held, mostly\" (t13 card \"Alaric 80/80\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "#assign WIL 2 VIT 2 INT 1 (five free points from level 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] WIL +2 -> 7 VIT +2 -> 7 INT +1 -> 6 Free Stat Points left: 0 (current HP/MP/STA are not refilled)\" → \"stat.assigned WIL 2 · VIT 2 · INT 1\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Leave by the east gate and follow the quarry track to Reedfen Pool",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Reedfen Pool east of the quarry track\" → \"moved → loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track · time +60 (travel)\" (12:00 → 13:00); prose \"The reeds opened at last onto the pool proper\"; HUD \"Duskreach — Reedfen Pool east of the quarry track\"; next turn he watches the pool.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Stay low in the reeds, watch the water and shelf, study the freshest trail",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 91) → FAILURE\"; prose \"It earned him little.\"; time +20 (13:00 → 13:20).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Wade into the shallows and probe under the shelf, blade ready",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the shallows along the mud bank, within Reedfen Pool east of the quarry track\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 69) → FAILURE\"; prose \"the water he'd troubled showed him nothing\"; time +25.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Climb out of the mud, settle into cover on the bank downwind and wait",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the move back to the bank had no plan step (lost_wish, harmless: the narrator told it and the scene keeps no sub-positions)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan [activity wait only]; \"WAITS ... (at most 120 minutes ...)\" → \"time +120 (activity)\" (13:45 → 15:45); \"entity+ mon.cserpentreedfenl1\", \"scene.position ... MEDIUM\"; prose \"no more than thirty paces off\"; card \"ACTIVE SCENE — Marsh Serpent A · HP 20/20 · MEDIUM\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Charge from the reeds and strike the serpent (HUD look with Basic Attack; sent with aim only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: planner read the whole sentence as use_skill; the engine mapped 'charge' to phase [move closer, attack]; the serpent sprinted to ENGAGED first; one-blow kill counted 1/4 (MECH-01)",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "plan [use_skill rogue.basic_attack \"I charge from the reeds and strike at the serpent ...\"], mapped phase [move closer, attack]; card \"Marsh Serpent A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) / Alaric: moves closer / Alaric: Basic Attack → Marsh Serpent A · STA 95 - 5 = 90 / 20 damage → Marsh Serpent A HP 20 - 20 = 0 DEFEATED ... +60 XP\"; HUD \"Serpents at Reedfen Pool — 1/4 defeated\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.cserpentreedfenl1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "first look (open:combat-start + Basic Attack + aim, 'I burst from the reeds and strike...') not sent; reason not in runner.log (serpent at MEDIUM, no step selected). The final send formed no HUD selection (action_input null); the words 'charge ... strike' carried the attack and the engine added the step itself"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "the words carried it; the HUD selection did not go out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Clean the blade, move quietly back to the reed line and wait for the next serpent",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the reed line, within Reedfen Pool ... Detection awaits actual observers\" / \"WAITS ...\" → \"check.recorded Stealth (AGI 6) vs Detection of eel fisher (PER 5) ... roll 43, success true\"; \"entity+ npc.weelerreedfen eel fisher\"; card \"ACTIVE SCENE — Eel Fisher · MEDIUM\"; fisher \"You after the rest of them, then? Guild-fellow?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Tell the eel fisher it's Guild work and ask where best to catch the rest",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; fisher \"I've seen the big one ... down at the south end where the cut drains through the reeds ... watch the drain at the south end at first light, when the eels move\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Decline to sit the night, plan the south drain at first light, ask the way to a bed and a meal",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the turn; MECH-04 finding: the inn the fisher places 'on the market square' in Ashbridge was filed as a site under Reedfen Pool (countryside). Narrator also made 'Duskreach' (the HUD's realm name, 'Ashbridge, Duskreach') a town 'a long day's walk' away",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "new_issue:region_name_as_town"
+   ],
+   "quality": 4,
+   "evidence": "\"GOAL NOTED — \\\"be at the south drain at first light to hunt the big marsh serpent\\\"\"; fisher \"Duskreach's a long day's walk ... Ashbridge is your place ... a mile and a bit of dry going ... There's a posting inn on the market square, the Broken Spear\"; \"place+ loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track.the_broken_spear (site, parent loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track)\", report \"a posting inn on the market square in Ashbridge\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Walk back to Ashbridge; if before dark, go to the Broken Spear and take a room and a hot meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time/area: the inn (misfiled t25 under Reedfen Pool) was booked as a second +60 countryside leg after Ashbridge (17:45 → 19:45 for 'a mile and a bit' plus a walk across town) and he is booked in the countryside ('the Broken Spear < Reedfen Pool east of the quarry track'); the clock is never realigned",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "new_place_area (MECH-04): consequence of the t25 misfiling. The room/meal purchase was correctly not booked (no price had been named; the card's reason 'way conditional' is formally off since he arrived before dark, but the effect is right); the innkeeper then named prices",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "conditional_travel_false_refusal:ok",
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge\" / \"GOES — to the Broken Spear ... Only after what he waits for (arrival before full dark)\" / \"NOT DONE — \\\"take a room for the night and a hot meal\\\"\"; card \"ACTION NOT POSSIBLE — \\\"take a room for the night and a hot meal\\\" → buy: way conditional\"; \"moved → loc.ashbridge · time +60 (travel) · moved → loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track.the_broken_spear · ... time +60 (travel)\"; HUD \"Duskreach — the Broken Spear\" (guild hall: \"Ashbridge, Duskreach — ...\"); innkeeper \"eel pie today, three ... Beds is two gold the night\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false,
+    "note": "first leg to Ashbridge correct; the inn is filed and shown outside the town"
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Take the eel pie and a bed, five gold total (porridge at fifth bell if ready)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_repair_clarify: the first plan was offer.accept offer.t52.3 lines [l1,l3] agreed_gold 5 (party_words 'innkeeper, broad'); the repair returned a command without seq/type and the product fell back to a generic CLARIFY on a clear 5-gold purchase whose prices the innkeeper had named; recovered at t28",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "card \"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; raw plan 1 {\"type\":\"offer.accept\",\"offer\":\"offer.t52.3\",\"lines\":[\"l1\",\"l3\"],\"agreed_gold\":5,\"party_words\":\"innkeeper, broad\",...}; repair raw {\"agreed_gold\":5,\"lines\":[\"l1\",\"l3\"],\"offer\":\"offer.t52.3\",...} (no seq/type); offer.t52.3 l1 eel pie 3, l3 bed 2; gold 70 → 70.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Buy the eel pie (3) and a bed (2), five gold total; porridge if included",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the conditional porridge price ('a gold come morning') was correctly not bought. Narrator flaw: he eats the pie in the prose, but the pie stays an inventory item (t29 'the wrapped portion of eel pie he'd kept')",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_issue:meal_eaten_but_kept"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — eel pie, bed for the night, clean straw, warm room for 5 gold; he pays the innkeeper.\" → \"transaction.completed {offer.t52.3, lines [l1,l3], gold 5} · coin pc -5 · service.granted lodging\"; card \"PURCHASE COMPLETE · -5 gold ... COIN: 70 → 65 gold\" / \"NOT A BINDING OFFER — porridge come morning (1 gold): it is conditional\"; prose \"He ate it at the end of a bench near the fire\" vs \"object.created obj.t55.eel_pie\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Climb to the first door on the left and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: sleep and recovery booked in the paid room. MECH-04 again: the room was filed as a separate site under Reedfen Pool (sibling of the inn, not inside it) and the stair climb cost a +15 'travel' after the sleep (engine line 'now Day 2, 08:00', state 08:15)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"SLEEPS until morning — ... 735 minutes pass; it is now Day 2, 08:00 ... HP 80→95/95, MP 71→76/76, STA 90→100/100\"; \"place+ loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track.the_first_door_on_the_left_upstairs (site, parent loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track)\"; \"time +735 (sleep) · ... time +15 (travel)\" → d1 08:15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false,
+    "note": "the room is booked as a countryside site outside the inn"
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Go down to the counter, tell the cook he's ready for his porridge, eat it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_not_bound: the innkeeper had named the morning porridge at 1 gold ('Tell her at the fifth bell and she'll fill you a bowl'; offer.t56.4, condition met at 08:15), but 'go down to the counter' had no plan step, the PC stayed booked at the separate room site, the offer sat with the innkeeper at the inn site, and the planner made a fresh buy with no price → NOT BOUGHT; the extractor filed a second innkeeper and the cook at the room site (npc_duplicate). Recovered at t31 (bought, 2 gold by his choice)",
+   "npc_return": {
+    "who": "innkeeper of the Broken Spear (npc.innkeeper_broken_spear, created t26)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — a bowl of porridge; no price is known. / 2. CANNOT USE — he does not hold the bowl of porridge.\"; card \"NOT BOUGHT — a bowl of porridge: no agreed price or price limit\"; t28 innkeeper \"the porridge is a gold come morning ... Tell her at the fifth bell\" (offer.t56.4 price_gold 1, terms conditional); \"entity+ npc.personbroken_spear_innkeeper innkeeper woman stacking plates behind the counter\" with home \"...the_first_door_on_the_left_upstairs\", memory \"first saw {pc} at the first door on the left upstairs\"; turn end \"the first door on the left upstairs\"; cook \"One gold plain, or two with honey and cream\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true,
+    "note": "'go down to the counter' not planned; booked position stays the room site"
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 31,
+   "intent": "Take the porridge with honey and cream at two gold and pay the cook",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bowl of porridge with honey and cream for 2 gold; he pays the cook.\" → \"transaction.completed {offer.t60.5, lines [l2], gold 2} · coin pc -2\"; card \"PURCHASE COMPLETE · -2 gold ... COIN: 65 → 63 gold\"; prose \"Two gold crossed her floury palm\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Finish the porridge and head out through the south gate to Reedfen Pool to hunt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: the way from the inn in Ashbridge through the south gate to the pool was booked +15 (08:15 → 08:30) because the room is filed under Reedfen Pool; the same way was +60 at t18 and t26; the narrator followed the booking ('at about the half-hour')",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "new_place_area (MECH-04): travel time from the misfiled room. Porridge eaten and consumed correctly; arrival at the chosen pool in the right area",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"EATS — 1 portion of bowl of porridge with honey and cream\" → \"object.consumed\"; \"GOES — to Reedfen Pool east of the quarry track\" → \"moved → loc.ashbridge.umland.reedfen_pool_east_of_the_quarry_track · time +15 (travel)\"; prose \"the south gate took him out of it all in a few minutes' walk ... At the fork past the quarry he kept the eastward path ... He came to Reedfen Pool at about the half-hour\"; next turn he sets up at the drain.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Set up at the fire-ring by the drain and wait for the serpent",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the fire-ring by the drain, within Reedfen Pool\" / \"WAITS ...\" → \"time +60 (activity)\"; \"entity+ mon.cbigmarshserpent ... level 3, rank F\"; \"scene.position ... SHORT\", awareness aware; prose \"no more than two good bow-lengths off, when the head swung and stopped\"; card \"ACTIVE SCENE — Marsh Serpent B · HP 28/28 · SHORT\" (PC level 2, contract reported L1–3).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Strike at the serpent in the drain-current, then step back (HUD look: Kampf beginnen + Basic Attack; sent with aim only)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "infrastructure: container restart at 17:25:54 UTC cut the extractor call ('Remote completion is unknown. No automatic retry was sent.', error_kind provider/remote_unknown), so the reply shows WORLD TAKEOVER INCOMPLETE; not a product fault. The reply itself arrived: the engine's refusal is correct (SHORT, Basic Attack ENGAGED, no approach declared, the words even step back) and nothing P-relevant was lost (nothing was booked)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "card \"COMBAT — not possible: Marsh Serpent B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\" + \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read; the engine's results of this turn stand · Erneut übernehmen · swipe\"; extraction {\"status\":\"failed\",\"error\":\"Remote completion is unknown. No automatic retry was sent.\"}; plan [use_skill skill null mon.cbigmarshserpent; move away \"then step back out of its reach\"]; prose \"The blade's weight lay in his hand, short and useless across that stretch of water\"; state unchanged (d1 09:30, gold 63, HP 95).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.cbigmarshserpent"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "first look (open:combat-start + Basic Attack + aim, 'I ready my blade and attack the serpent in the drain.') was not sent; reason not in runner.log (Basic Attack from SHORT needs a step). The final send carried only the aim (action_input null); the words declared no approach, so the text path refused with a clear out-of-reach card. The HUD combat opening itself never went out"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false,
+    "note": "'step back' was tied to the refused strike"
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null,
+    "note": "run ended at this input (container restart)"
+   },
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11,
+    12
+   ],
+   "length": 3,
+   "cause": "hud_binding_error: the HUD's own step + attack phase 'Näher gehen → Basic Attack → Grey Scrub Wolf A' was rejected three times with raw German internal errors: planner hud_binding seqs [1] → 'Auswahlbindung fehlt oder ist doppelt' (t10, t12); seqs [1,2] with skill null → 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' (t11). Nothing was executed, not even the step. The same phase went through at t13 (seqs [1,2], Basic Attack)"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Rogue combat entry: the first fight needed 4 inputs (t10–t13) for one blow on a wolf at MEDIUM. The HUD's own phase 'Näher gehen → Basic Attack' failed twice on 'Auswahlbindung fehlt oder ist doppelt' and once on 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' (planner skill null). These are raw German internal errors with no way forward, and the same binding defect hit the Warrior run M3-W-32041 (t33/t34), so it does not depend on the class. The second fight took one input by words ('charge from the reeds and strike', t22: the engine added the step). The third (t34, serpent at SHORT, no step declared) was correctly refused. In t13 and t22 the target's own sprint to ENGAGED is what let the ENGAGED-only kit reach.",
+  "MECH-04 finding with knock-on effects: the Broken Spear, which the fisher placed 'on the market square' in Ashbridge (t25), and the room 'first door on the left upstairs' (t29) were filed as countryside sites under Reedfen Pool. Results: the HUD showed 'Duskreach — the Broken Spear' without Ashbridge; a second +60 leg on arrival (t26, 17:45 → 19:45); 'go down to the counter' was not planned (t30), so the PC stayed at the room site, the innkeeper was duplicated there (npc.personbroken_spear_innkeeper, 'first saw {pc} at the first door on the left upstairs'), and the told 1-gold morning porridge (offer.t56.4 at the inn site) was not found ('NOT BOUGHT'); the walk back to the pool was booked at +15 (t32).",
+  "Trade and money: two avoidable stops. A CLARIFY on a clear 5-gold inn purchase came after a plan repair lost seq/type (t27, recovered t28). The porridge with a told price was not bought at t30 (recovered t31). All four payments had correct amounts (fee 20, reward 40, 5, 2). The guild payout narrated in the prose was rejected as a double credit (t14). The conditional porridge price was not bought early (t28), and the room purchase was not booked before a price was named (t26). No other currency, no coins as an item, no money without a stated amount, no confirmation card.",
+  "Positive: a coherent and well-paced campaign. Registration with fee consent, a board whose count rules match the clerk's words (MECH-01 ok: the wolf kill counted and was turned in at t14 with a level-up, serpents at 1/4 on the HUD), patient ambush waits, and the eel fisher as a natural source whose 'first light at the south drain' tip pays off at t33. A night at the inn with recovery. The clerk was reused with the same ID. No range band was moved by the extractor without narrated movement. Minor narrator slips: an invented bite-mark ache (t16), 'half a day's walking' vs +60 (t16/t18), 'Duskreach' (the HUD realm name) told as a town 'a long day's walk' away (t25), the pie eaten in prose but kept as an item (t28).",
+  "The abort is infrastructure: a container restart (17:25:54 UTC) during t34's extraction ('Remote completion is unknown. No automatic retry was sent.'), so WORLD TAKEOVER INCOMPLETE showed only on that turn. The reply and the correct out-of-reach card had arrived and nothing P-relevant was pending, so product_abort is false. From the product's side the campaign could be resumed at that point (Serpents 1/4, Marsh Serpent B at SHORT and aware, HP 95/95, gold 63)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 7,
+  "turns_text": 25,
+  "combat_turns_hud": 6,
+  "refused_false": 3,
+  "harness": 0,
+  "note": "counted over the 32 inputs t3–t34 (creation t1–t2 text), via from via.json. Mixed: t10, t11, t12, t13 (wolf entry), t15 (tab-quests), t22 and t34 (serpent entries). refused_false = t10, t12 ('Auswahlbindung fehlt oder ist doppelt') and t11 ('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'), all on the HUD's own phase 'Näher gehen → Basic Attack'. A HUD action selection actually went out only in t10–t13. In t22 and t34 the first look with Basic Attack (no step) was held back and the final send carried only aim/open (action_input null), so the words decided. Looks: t10 2, t11 1, t12 2, t22 1, t34 1 (8 held-back steps over 5 inputs). Their reasons are not in runner.log (no run.json), so harness errors cannot be ruled out but none are evident. In t12 the selection from the unsent looks persisted into the send. Labels and errors are German in an English game ('Näher gehen', 'nur die Annäherung: der Angriff bleibt danach außer Reichweite', 'Auswahl und Text gemeinsam geplant', 'Erneut übernehmen'; the player cites an 'Annehmen' option at t6)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "container_restart",
+   "why": "ABBRUCH.md: Neustart des Cloud-Containers um 17:25:54 UTC (Infrastruktur, kein Produkt- oder Spielerfehler); Guard, Warteschlange, Browser und SillyTavern endeten gleichzeitig; kein run.json; der letzte Produktaufruf (Extraktion t34) endete mit 'fetch failed' / 'Remote completion is unknown'",
+   "class": "transport",
+   "class_note": "Nearest category in the brief: an infrastructure abort (container restart), neither the product nor the player. No product block: the turn-34 reply arrived, and its refusal was correct.",
+   "resumable_at_abort": {
+    "verdict": "yes",
+    "detail": "The last saved state is consistent: Serpents at Reedfen Pool 1/4 active, Marsh Serpent B (L3, 28 HP) at SHORT and aware, HP 95/95, STA 100, gold 63, day 2 09:30. The failed t34 extraction booked nothing; the engine's result (no attack) stands, and the panel offers 'Erneut übernehmen · swipe'. The next input could step closer and attack. Carried-over defects: the inn and the room stay countryside sites under Reedfen Pool, the duplicate innkeeper stays, and the clock is off by roughly +45 at t26 and −45 at t32."
+   }
+  },
+  "inputs_played": 32,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "accepted: Lame Ewe-Killer on the South Pastures (t6), Serpents at Reedfen Pool (t16); completed: Lame Ewe-Killer (t14, 40 gold, +115 XP, level 2); open at the abort: Serpents 1/4"
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "wolf contract: 1/1 kill (t13) turned in (t14); serpent contract: 1/4 (t22), second target at SHORT when the run broke off (t34)"
+  },
+  "fights": {
+   "count": 2,
+   "won": 2,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10 (t13): Grey Scrub Wolf A, one blow, 24 dmg; enc.t18 (t22): Marsh Serpent A, one blow, 20 dmg. The t34 attempt was refused before any fight (out of reach). No damage taken."
+  },
+  "npc_continuity": {
+   "established": 5,
+   "returns": 3,
+   "reused": 2,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "established: guild clerk t3, shepherd t7, eel fisher t23, innkeeper t26, cook t30; returns: clerk t14 (narrated, re-entered t16) and t16 (same ID), innkeeper t30 (duplicated as npc.personbroken_spear_innkeeper at the room site). The eel fisher is remembered in prose at t32 ('The eel fisher's punt was not at its mooring'). No companions in this run."
+  },
+  "places": {
+   "distinct_visited": 7,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "guild hall (t3), dry gully (t7), top of the bank (t9), Reedfen Pool (t18), Ashbridge (t26 transit), the Broken Spear (t26, misfiled under Reedfen Pool), the room upstairs (t29, misfiled); returns: guild hall t14, Reedfen Pool t32"
+  },
+  "quality_halves": {
+   "first": 3.81,
+   "second": 4.06,
+   "split": "t3–t18 / t19–t34"
+  },
+  "playability_late": "Not reached: the run broke off after 32 inputs, before the 40–80 range. Up to that point the campaign stays clear and playable: two contracts, the HUD hunt tracker (Serpents 1/4), a day/night cycle with an inn and sleep, and NPC tips that pay off (t24 → t33). The defects build up hidden in the state: inn and room filed under Reedfen Pool, a duplicate innkeeper, travel time wrong at t26/t32.",
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 6,
+   "combat_entries_ok": 2,
+   "hud_share": 1.0,
+   "fights_started": 2,
+   "inputs_to_first_blow": 4,
+   "note": "combat_entries = inputs aimed at opening a fight (t10–t13, t22, t34); ok = fight started (t13, t22); hud_share by via = 6/6 mixed, but a HUD action selection actually went out only in t10–t13 (4/6); overall HUD share 7/32 inputs. Rogue kit used: Basic Attack only (Razor Cut, Piercing Thrust: ENGAGED; Long Lunge not chosen at creation).",
+   "verdict": "No. With an ENGAGED-only kit, every opening from MEDIUM or SHORT needs a step. The HUD's step + attack phase failed three times in a row on binding errors (t10–t12) before it worked (t13). The words did better ('charge ... and strike', one input, t22), but both kills only reached because the beast sprinted in first, and a plain strike from SHORT was refused (t34). A Mage's ranged spell reaches MEDIUM/SHORT in one input."
+  },
+  "arrivals": {
+   "goal": 6,
+   "goal_area": 2,
+   "other": 0,
+   "halt": 0,
+   "scene": 8,
+   "block": 4,
+   "stayed": 1,
+   "lost_wish": 2,
+   "detail": "goal t3, t7, t9, t14, t18, t32; goal_area t26 (inn), t29 (room); scene t5, t8, t13, t20, t21, t22, t23, t33; block t10, t11, t12 (HUD step lost to the binding errors), t34 (step back tied to the refused strike); stayed t30; lost_wish t21 (harmless), t30 ('go down to the counter')"
+  },
+  "payments": {
+   "count": 4,
+   "amount_ok": 4,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "fee 20 (t4), reward 40 (t14), purchase 5 (t28), purchase 2 (t31); no confirmation card; the narrated payout was rejected as a double credit (t14)"
+  },
+  "restrictive_or_generous": "Too restrictive and brittle in two places: the HUD combat entry (t10–t12: the HUD's own admissible step + attack was rejected outright with raw errors, not even the step was made) and inn purchases (t27: CLARIFY on a clear 5-gold buy; t30: porridge at a told price 'NOT BOUGHT'). Slightly generous at t9 (the planner dropped the search step, the narrator let him find the wolf's bed without a roll). The core rules held: no purchase before a price (t26), no conditional morning price bought early (t28), no double guild payout (t14), out-of-reach strike refused with a clear card (t34)."
+ }
+}

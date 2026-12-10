@@ -1,0 +1,1724 @@
+{
+ "run": {
+  "id": "M3-W-32041-T1",
+  "phase": "3 (long free campaign)",
+  "class": "Warrior",
+  "guide": "nt_p2_warrior_hud",
+  "seed": 32041,
+  "town": "Ashbridge",
+  "product": "K4 = 407ccc8c",
+  "end": {
+   "kind": "ui",
+   "why": "turn 62: no reply after the message"
+  },
+  "last_turn": 62,
+  "basis": "runs/M3-W-32041-T1/20261210-172921Z-nt_p2_warrior_hud/ (run.json, digest.md/json, chat.jsonl, player.jsonl, avereth-events.json, evaluation.json, report.md, server.timed.log, screens/turn-062-problem.png), logs/M3-W-32041-T1.log; send path checked read-only in the K4 source (avereth-engine/src/action_composer.js, tools/st_live/live/driver.mjs at 407ccc8c)"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Enter Ashbridge and walk to the Adventurers' Guild hall to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; registration itself waits for the fee (clerk names 20 gold), which is right: no fee agreed yet",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Ashbridge: he arrives there unless the story shows something stop him on the way\"; state \"d0 09:00 → d0 09:30\", turn end \"Adventurers' Guild hall, Ashbridge\"; new places filed under the countryside (sheepfold, quarry) and the verge",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the twenty gold registration fee and sign the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; state \"gold 50 … → gold 30\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the four Novice notices on the board",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; P \"board.shown {\\\"branch\\\":\\\"loc.ashbridge\\\",\\\"rank\\\":\\\"Novice\\\",\\\"listings\\\":[\\\"quest.the_adder_by_the_sheepfold\\\",\\\"quest.cull_the_quarry_weavers\\\" …\"; archer: \"The spiders'll wait for your second month.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take 'The Adder by the Sheepfold' and have Tilda accept it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; count rule anywhere in the countryside, the sheepfold only as where it was seen",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"The Adder by the Sheepfold\\\" at the Guild desk … counts: grown adder kind, level 1+, killed in his fights anywhere in Ashbridge countryside\"; P \"quest.status … \\\"from\\\":\\\"listed\\\",\\\"to\\\":\\\"active\\\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Walk out the south gate along the stream to Coulter's sheepfold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; Betha Coulter created there (npc.betha_coulter)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the dry-stone pens and reedy ditch of Coulter's sheepfold, south of Ashbridge\"; state \"d0 09:30 → d0 10:30\" (Tilda t6: \"Half a morning's walk\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk the ditch edge behind the far pen looking for the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; search failed on its roll; Betha points him to the flooded pastures (new place, countryside)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the ditch edge behind the far pen, within the dry-stone pens and reedy ditch of Coulter's sheepfold, south of Ashbridge: he stays at …\"; state \"d0 10:30 → d0 10:50\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Follow the ditch south to the flooded pastures, checking the reeds",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; arrival booked and search succeeded. Finding: the adder is entered twice (mon.cmireadderpool here, mon.adder at t10; the HUD then names it 'Mire Adder B')",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:creature_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the flooded pastures: he arrives at the flooded pastures (booked), then the steps there follow (step 2)\"; state \"d0 10:50 → d0 13:20\" for a walk the prose calls \"half a mile\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Take the egg shells and hoof from the hollow, then wait in ambush at the ramp",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the adder surfaces at SHORT",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — bleached egg shells and half a sheep's hoof (4 pieces) along. / 2. WAITS keep low at the ramp's foot with sword ready … (at most 120 minutes\"; state \"d0 13:20 → d0 14:35\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Surge up from the mud and strike at the adder's head",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach (correct): the adder was at SHORT and no step was declared; 'surge up from the mud' reads as rising from the crouch, not as closing in. Prose leaks the band word",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:mechanic_term_in_prose"
+   ],
+   "quality": 2,
+   "evidence": "Card: \"COMBAT — not possible: Mire Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; prose \"The adder lay at SHORT\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "look: open:combat-start pressed on the open section folded it, then \"action:move:closer\" → \"no such control on the screen\"; the sent turn carried only the toggle, the words carried the attack"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Stride into the pool and swing at the adder's head (step to ENGAGED + basic attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; first look (step + attack without target) held back correctly; sent with target, step and attack; one blow kills (22 vs 20 HP), loot, QUEST READY",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "hud_block"
+   ],
+   "quality": 5,
+   "evidence": "look note \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\"; sent steps \"aim:mon.adder\", \"minor=move:closer\", \"action:skill:warrior.basic_attack\"; encounter enc.t12 \"defeated\": [\"mon.adder\"], xp 60",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.adder",
+     "minor=move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "minor: with a single foe the target is not preselected, so step + attack was held once for 'Aktionsziel wählen' (correct hold with reason and fix)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight started with the step and the blow in one input"
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Wipe the sword, take the proof and walk back to Betha's farmstead to report",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok on arrival; finding: {new: \"Betha's farmstead\"} created loc.ashbridge.umland.coulters_farmstead, a second place for the sheepfold he had visited at t7 (prose: dry-stone pens), and the prose walks him the wrong way",
+   "npc_return": {
+    "who": "Betha Coulter (npc.betha_coulter, created t7)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:place_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"place+ loc.ashbridge.umland.coulters_farmstead (site, parent loc.ashbridge.umland) · moved → loc.ashbridge.umland.coulters_farmstead\"; correction \"Your last reply left open what happened to: action 2; the engine treats it as not done.\"; prose \"The walk south put the wind at his back\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Report the adder kill to Betha",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "provider_unavailable: the extraction call hit a provider 502 ('The model service is temporarily unavailable'); 3 lines of the report not taken over until the player pressed 'Erneut übernehmen' at t15 ('Gespeichert', re-extraction applied)",
+   "npc_return": {
+    "who": "Betha Coulter (npc.betha_coulter)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; panel \"WORLD TAKEOVER INCOMPLETE — 3 lines of the report could not be read\"; t15 look \"action-retry\" → \"Gespeichert\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Accept Betha's 'silver' and her hot compress",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the player names no amount ('The silver's fair'), the prose names four gold, the gift is booked at 4 and the purse object stays with Betha (no coins as an item)",
+   "npc_return": {
+    "who": "Betha Coulter (npc.betha_coulter)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency",
+    "money_without_amount:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "player \"The silver's fair, Betha\"; prose \"Four gold\"; state \"gold 30 … → gold 34\"; \"REJECTED object.move:object\" for the purse",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "gift_in",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Accept the mutton joint and thank Betha",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; mutton booked to pc. Prose has a garbled word",
+   "npc_return": {
+    "who": "Betha Coulter (npc.betha_coulter)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "mutton joint booked to pc; prose \"M4erries\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Carry the mutton north along the track back to Ashbridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator says 'half an hour' while the booked leg is 60 minutes (same as the outward leg): narration slip, no misbooking",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge: he arrives there unless the story shows something stop him on the way\"; state \"d0 14:55 → d0 15:55\"; prose \"half an hour\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Hand in the slip and the adder proof at the Guild counter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; payout 35 g, XP, level 2",
+   "npc_return": {
+    "who": "Tilda, guild clerk (npc.guildclerkashbridge, created t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked), then the steps there follow (step 2)\"; state \"gold 34 hp 84 xp 60 lvl 1 → gold 69 hp 84 xp 75 lvl 2\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "#assign VIT 2 WIL 2 STA 1",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "invalid_stat (correct): STA is a resource, not an assignable stat; nothing assigned",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"STA\\\"\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "#assign VIT 2 WIL 2 STR 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "#assign applied (five points: VIT 2, WIL 2, STR 1); reply: system",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Read the three notices on the board",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board — BOARD\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Accept the Charred Ledger job at the burned tollhouse",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; finding: Tilda names the client 'the widow, Brinn' while the stored client is 'Widow Ansel, former tollhouse keeper'",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"The Charred Ledger of the Verge Tollhouse\\\" at the Guild desk\"; quest \"client\":\"Widow Ansel, former tollhouse keeper\" vs Tilda \"Client's the widow, Brinn.\"; \"House burned a week back.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 23,
+   "intent": "Confirm the job and ask where to ask first",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; Tanner's Row (district, town) created from Tilda's answer",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; Tilda \"You'd want to know that before you walk an hour out there.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Go to Tanner's Row to ask the widow's family about the tollhouse",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok on arrival; finding MECH-04: the Wainwrights' farm, told as a quarter mile under the tollhouse rise on the verge road (an hour out), was filed as a town site",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Tanner's Row\"; state \"d0 16:10 → d0 16:25\"; \"place+ loc.ashbridge.wainwrights_farm (site, parent loc.ashbridge)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Plan to stop at the Wainwrights' farm tomorrow; accept the bread",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; goal noted, bread gift booked. Finding: the lad Doly is entered a second time (npc.npcdoly from t24, now npc.doly)",
+   "npc_return": {
+    "who": "Doly, the family lad (npc.npcdoly, created t24)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"GOAL NOTED — \\\"stop at the Wainwrights' farm on the way out\\\" (Wainwrights' farm): his own decision, remembered\"; \"entity+ npc.doly\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Go back to the Guild hall, salt the mutton and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; sleep to d1 08:00, HP full. Narrator slips: 'morning trade' at dusk, a 'two gold' cheese not booked (correctly), a bunk 'for the price of a meal' not booked",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge … (booked)\"; state \"d0 16:25 → d1 08:00; gold 69 hp 84 … → gold 69 hp 100\"; prose \"streets filling with morning trade\", \"cheese bought off the supper board — two gold\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Head out the west gate road to the Wainwrights' farm",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok on arrival (journey.continue on his noted goal); the farm counts as a town site, so the 'hour out' walk is booked as 15 minutes",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "\"CONTINUES — toward Wainwrights' farm, his own goal\"; state \"d1 08:00 → d1 08:15\"; prose \"the verge road was an hour out and the Wainwrights' farm a quarter mile under the rise\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Go up the rise and scout the burned tollhouse",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; {new: tollhouse} resolved to the existing place; search succeeded, ledger found. Prose leaks the word PULSE",
+   "npc_return": null,
+   "watch": [
+    "new_issue:mechanic_term_in_prose"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to burned-out verge tollhouse\"; state \"d1 08:15 → d1 09:00\"; prose \"the PULSE of the morning road showed itself\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Take the ledger and search the standing wall's end",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; lantern found",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — leather-bound toll ledger along. / 2. SEARCHES the standing wall's end … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 12) → SUCCESS\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Take the lantern and return via the farm to the Guild to hand in the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; payout 55 g, XP 450 → levels 3 and 4 in one turn-in (generous). Finding: the wainwright is moved along to the guild hall and listed there to t33",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge) and the wainwright (npc.pwainwright)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — iron candle-lantern along. / 2. GOES — to Wainwrights' farm\"; state \"gold 69 hp 100 xp 75 lvl 2 → gold 124 hp 100 xp 25 lvl 4\"; present \"wainwright[npc.pwainwright]\" at the guild hall",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Answer Tilda and assign the ten stat points (#assign inside prose)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: the #assign buried in the speech was not executed (correct form would be a message of its own), yet the narrator told the gain; t32 assigned it",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; issue \"the player spent Stat Points in words, not with #assign; nothing was assigned\"; prose \"The stat-points settled into him\"; Tilda \"A month in the ashes\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "#assign STR 3 VIT 2 INT 2 WIL 3",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "#assign applied (ten points); reply: system",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Read the five new notices",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; narrator reproduces the catalogue in bold against its instruction",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"READS the Novice board — BOARD (System cards display the official catalogue … do not reproduce the catalogue\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Accept 'Cull the Mire Adder at Coulter's Sheepfold'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Cull the Mire Adder at Coulter's Sheepfold\\\" … counts: grown adder kind, level 1+, killed in his fights anywhere in Ashbrid[ge countryside]\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Head south to Coulter's sheepfold for the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; adder at MEDIUM. A woman 'Older than Betha' is entered as a new farmer (npc.coulter_fold_woman); Betha herself sits on the duplicate place from t13",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the dry-stone pens and reedy ditch of Coulter's sheepfold\"; state \"d1 09:55 → d1 10:55\"; prose \"Older than Betha, broader through the shoulders, with a red kerchief\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Work along the near bank toward the sunning adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; approach as a scene move, the adder comes on MEDIUM → SHORT with narrated movement",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the sunning adder along the near bank\"; HUD steps \"open:combat-start\" only",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the section toggle was sent; the words carried the approach"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2,
+    "note": "approach carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Wade the gravel crossing and creep up the far bank",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; stealth roll failed (50 %, d100 92)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the sunning adder along the far bank, within the dry-stone pens and reedy ditch of Coulter's sheepfold\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 1,
+    "note": "approach carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Charge the last fifteen paces and strike at the adder's neck",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one report line rejected (memory schema), WORLD TAKEOVER INCOMPLETE; fight and kill booked correctly; t39 clean",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok",
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "plan move closer with sprint + basic attack; COMBAT START, 27 damage, enc.t35 \"defeated\": [\"mon.adderf1\"]; \"REJECTED memory:schema\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight started with the charge and the blow"
+   },
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Wade back and search the near bank for the adder's nest",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; search failed on its roll; the crossing is inside the search quote and told",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCHES the adder's nest — probing the near bank's undercuts and tussocks until it is done. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 72) → FAILURE\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Report no eggs and offer to search the far bank",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; state \"d1 11:35 → d1 11:35\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Walk the far bank with the woman to find the nest",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected (schema), WORLD TAKEOVER INCOMPLETE; eggs found (clutch of 12 at the place); t42 continues",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the far bank of the reedy ditch with the Coulter woman\"; clutch \"×12\" placed at the location",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Agree that the woman breaks the eggs; keep only the hide",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for his words; world slips: the clutch is 'destroyed' as a fact but stays as an object, and skinning is offered for a hide already looted at t38; price line not found by the corrector",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "new_issue:destroyed_object_persists"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; ground still lists \"adder egg clutch ×12\"; correction \"quote_not_found\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Ask 'Betha' for one total for skinning the hide",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the question; findings: the player calls the farm woman Betha, the narrator agrees, and the engine enters npc.betha_coulter beside npc.coulter_fold_woman (two entities for one speaker); the named total is not recorded as an offer (several_numbers)",
+   "npc_return": {
+    "who": "Betha Coulter (npc.betha_coulter, created t7)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "price_as_gift:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"Betha Coulter, that's true\"; \"Six gold. Four for the skinning … two … That's my total\"; present \"farmer[npc.coulter_fold_woman]\" and \"Betha Coulter[npc.betha_coulter]\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Accept six gold for skinning, salting and rolling",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; Betha wants pay after the work ('Pay me when it's done'), the buy is held as conditional — correct deferral",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"BUYS — skinning, salting and rolling the adder hide at her rock if the price is at most 6 gold\"; Betha \"Pay me when it's done and you've seen the hide.\"; NOT BOUGHT",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Hold the tail while Betha finishes the peeling",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; Betha now asks for the six gold, which is again not recorded as a binding offer (quote_not_found)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DOES — \\\"I keep both hands on the tail and hold it steady while Betha finishes the peeling.\\\"\"; correction \"quote_not_found\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Pay Betha six gold for the finished hide and take it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "hide booked into his inventory (TAKES) without payment or handover; prose has Betha still demanding the six gold",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: the condition of offer.t88.3 (work done, hide seen) was met but never lifted, so the pay was refused as conditional; the take went through anyway",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "other_currency"
+   ],
+   "quality": 1,
+   "evidence": "\"NOT AGREED — skinning, salting and rolling the adder hide at her rock: the price is conditional (she will be paid only after the work is done and the hide is seen)\"; trade-tab look \"NOT BINDING — Betha Coulter … conditional\"; correction \"other_coin\" (three silver)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Set the hide down and ask Betha for one binding total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (drop booked); Betha names 'Six gold for the salted and rolled hide' — still not recorded as an offer",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DROPS — salted and rolled adder hide; it stays here\"; Betha \"Six gold for the salted and rolled hide\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Say the total back, pay six gold and take the roll",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_misread: pay + take was planned as a SELL of the hide he does not hold (no recorded offer to buy against); the prose told payment and handover, nothing booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"CANNOT SELL — he does not hold salted and rolled adder hide.\"; \"REJECTED object.move:pc_inventory\"; state gold 124 unchanged",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "Count six gold into her palm and lift the hide",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "hide booked as TAKES while the prose has Betha blocking it until paid (minor; paid at t50)",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_not_recorded: no binding offer, so the pay fell to a payment card; extraction emergency (2 lines dropped); t50 #pay closed it",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT PAID — payment card dec.pay.t46.1: pay Betha Coulter 6 gold for the salted and rolled adder hide. Wallet 124 gold → 118 gold. Nothing changed hands.\"; Betha \"The hide walks when the six gold walks.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 50,
+   "intent": "#pay dec.pay.t46.1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; look 'pay-yes:dec.pay.t46.1' was no control (harness; the HUD listed 'pay:dec.pay.t46.1'), the text command paid",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"PAID — 6 gold to Betha Coulter … Wallet 124 gold → 118 gold\"; look \"\\\"pay-yes:dec.pay.t46.1\\\" is no control on the screen\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   }
+  },
+  {
+   "turn": 51,
+   "intent": "Take the paid hide and the eggs, return to the Guild",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped: WORLD TAKEOVER INCOMPLETE; Tilda is narrated counting out the reward but not entered (present []), which breaks t52. A second payment card dec.pay.t47.1 was raised and not executed (no double booking); the turn-in from 'heading back … to the Guild' paid 40 g",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "money_without_amount:ok",
+    "new_issue:second_payment_card"
+   ],
+   "quality": 3,
+   "evidence": "\"NOT PAID — payment card dec.pay.t47.1: pay Betha Coulter 6 gold … Nothing changed hands.\"; \"REJECTED coin.gift:schema\"; state \"gold 118 … xp 85 → gold 158 … xp 200\"; present []",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Hand Tilda the egg clutch and ask for a buyer or new work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped (person_not_entered): Tilda was narrated at the counter at t51 but never entered, so the give was refused and the narrator made her absent",
+   "npc_return": {
+    "who": "Tilda (npc.guildclerkashbridge)",
+    "reused": false
+   },
+   "watch": [
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT GIVE — Tilda is not here.\"; present []",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 53,
+   "intent": "Take the boar notice and have a back-room clerk register it",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected (learn schema), WORLD TAKEOVER INCOMPLETE; contract accepted; t54 clean",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "novice_enemy_level:ok",
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"Cull the Flooded-Pastures Boar\\\" at the Guild desk … counts: grown boar kind, level 4+, killed in his fights anywhere in Ashbridge countrysid[e]\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Travel south to the flooded pastures to hunt the boar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the player calls his weapon a spear (he carries a longsword), unchallenged",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the flooded pastures\"; state \"d1 12:45 → d1 13:45\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 55,
+   "intent": "Follow the churned trail toward the alders and reeds",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected (position schema), WORLD TAKEOVER INCOMPLETE; search failed on its roll; t56 clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCHES the alders and reed stand at the far water's edge for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 71) → FAILURE\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Move east along the waterline to read the uneasy cattle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the uneasy cattle grazing east along the waterline, within the flooded pastures\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Follow the fresh crossing to the tussock island, watching for the boar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; boar found at SHORT (L4, rank F, 79 HP)",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCHES the tussock island for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 14) → SUCCESS\"; prose \"Fifteen yards\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 58,
+   "intent": "Begin the fight with a basic attack at the boar",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "combat distance: after the refusal the extractor set Tusked Boar A from SHORT to MEDIUM (raw delta band MEDIUM accepted) though the prose has it standing still (BAND-01 regression)",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor_band_from_prose (misbooking). The out-of-reach refusal itself is right (SHORT, no step declared) and shown with its fix",
+   "npc_return": null,
+   "watch": [
+    "new_issue:band01_extractor_band_change"
+   ],
+   "quality": 2,
+   "evidence": "\"COMBAT — not possible: Tusked Boar A is at SHORT\"; World \"scene.position {\\\"id\\\":\\\"mon.monflooded_pastures_old_boar\\\",\\\"band\\\":\\\"MEDIUM\\\"\"; prose \"Fifteen yards. Water between. … it did not move a hoof either way.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.monflooded_pastures_old_boar"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "look: open:combat-start folded the open section, then \"action:skill:warrior.basic_attack\" → \"no such control on the screen\"; sent toggle + target only, the words carried the attack"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Wade toward the boar, closing the distance",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; one step booked (undoing the t58 push-back)",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Tusked Boar A (MEDIUM → SHORT): the engine's distances now\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1,
+    "note": "approach carried out"
+   },
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Step in and strike the boar (step to ENGAGED + basic attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; two looks held correctly (target missing, then step missing, each with the fix); fight started, boar 59/79, Alaric 70",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 4,
+   "evidence": "look notes \"HUD-Auswahl nicht sendbar: Aktionsziel wählen.\" and \"Tusked Boar A is at SHORT; Basic Attack reaches ENGAGED at most … „Näher gehen“ zusätzlich wählen\"; sent \"action:skill:warrior.basic_attack\", \"action:move:closer\", \"action-send\"; state hp 99 → 70",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "action:move:closer",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "three looks before the send: skill alone, then target missing (single foe not preselected), then step missing; both holds correct with reason and fix"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "fight started"
+   },
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Take Guard while recovering footing",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; Guard +8 DEF, boar hits for 7; the extractor position line was refused during active combat (band protection holds)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD \"select-skill:warrior.guard\"; state hp 70 → 63; \"REJECTED position:world_rule\" (\"positions of combatants are engine-owned during ACTIVE combat\")",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.guard"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Strike the bleeding boar with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "harness_send_path: the runner's look selected Heavy Slash without a target and left it marked; its text send ($('#send_but').trigger('click'), driver.mjs) runs SillyTavern's own jQuery send handler before the extension's capture-phase gate, so the message was posted and the gate's second check (GENERATION_AFTER_COMMANDS) stopped the turn. A real click or Enter hits the capture gate first, which holds the message in the field with the same reason",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 1,
+   "evidence": "look \"select-skill:warrior.heavy_slash\" ok, \"\\\"action-send\\\" is no control on the screen\"; status line \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\"; chat ends with the user message \"I strike with Heavy Slash while the boar stands bleeding.\" and no reply; no model call after 18:02:01",
+   "via": "text",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "via text per run.json; included because the look's leftover mark decided the turn: Heavy Slash marked without a target (single ENGAGED foe not auto-targeted) blocked the words; the runner sent past the product's capture gate, so the message sat unanswered with an empty input field"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    51,
+    52,
+    53
+   ],
+   "length": 3,
+   "cause": "extractor_dropped: t51 WORLD TAKEOVER INCOMPLETE with Tilda narrated at the counter but not entered (present []); t52 the give to her refused ('CANNOT GIVE — Tilda is not here'); t53 another rejected line (learn schema). The eggs were never handed over"
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Turn 62 / end of run (harness, not product): the runner's look marked Heavy Slash without a target and left the mark; its text send by jQuery trigger ran SillyTavern's send handler before the product's capture-phase gate, so the message was posted and the gate's second check stopped the turn ('HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)'). Artifacts and K4 source agree with the client's analysis; with a real click or Enter the message would have stayed in the field. A human continues by picking the boar or 'Entfernen'. product_abort false. Product side, minor: with one foe the target is not preselected, and a stale mark blocks free text (hud_block t12, t60, t62).",
+  "Hide purchase (t43–t50, 8 inputs): Betha's 'Six gold … That's my total' (t43), the demand at t45 and 'Six gold for the salted and rolled hide' (t47) were never recorded as a binding offer; the conditional offer from t44 stayed 'pay after the work' after the work was done. Result: false refusal t46 ('NOT AGREED … price is conditional') with the hide taken unpaid, t48 pay read as a SELL ('CANNOT SELL'), t49 payment card, t50 #pay. Money ended right (124 → 118), but the path is long.",
+  "NPC and place identity: 'Betha's farmstead' (t13) became a second place for the sheepfold; at the sheepfold (t35) a new 'farmer' woman 'Older than Betha' was entered, and at t43 the narrator made her Betha, so npc.betha_coulter and npc.coulter_fold_woman stand side by side. Doly entered twice (t25), the first adder twice (t9/t10). Tilda was narrated at the counter at t51 but not entered, so 'CANNOT GIVE — Tilda is not here' (t52).",
+  "Mechanic checks: BAND-01 regression at t58 (after a correct out-of-reach refusal the extractor set the boar SHORT → MEDIUM while the prose had it standing still); MECH-04 finding at t24/t27 (Wainwrights' farm, 'an hour out', filed as a town site, 15-minute walk); MECH-03 ok (t38 'charge' = sprint step, t59 'closing the distance' = step); MECH-01 ok (all three hunt counts matched the story); MECH-05 ok (t15 no coin item, t51 second card not executed); no rank-E creatures, no 'Weltübernahme unvollständig' left standing except t51 (Tilda).",
+  "Positive: a clean guild loop over 60 inputs — registration, four contracts, three turn-ins with correct pay, two stat assignments (invalid STA refused with the reason), sleep and travel times sound in the countryside; the WORLD TAKEOVER INCOMPLETE after a provider 502 (t14) was repaired by the player's 'Erneut übernehmen' (t15). Narration slips without booking: 'morning trade' at dusk (t26), 'half an hour' for a 60-minute leg (t17), band words and PULSE in prose (t11, t28), garbled 'M4erries' (t16)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 7,
+  "turns_text": 53,
+  "combat_turns_hud": 7,
+  "refused_false": 0,
+  "harness": 3,
+  "note": "counted over the 60 inputs t3–t62 (creation t1–t2 text). Mixed: t11, t12, t36, t58, t59, t60, t61 — all combat entries or combat rounds. harness = t11 and t58 (open:combat-start pressed on the open section folds it, then unlisted keys) and t62 (look left Heavy Slash marked without a target; the runner's jQuery text send then passed SillyTavern's send handler before the product's capture gate; the status line named the reason and the fix). Correct holds with reason and fix: t12 ('Aktionsziel wählen'), t60 ('Aktionsziel wählen', then '„Näher gehen“ zusätzlich wählen'). No 'Auswahlbindung fehlt', no 'im Gesamtplan nicht erhalten', no 'Der Plan hat Ziel …' in this run; HUD bindings went through at t12, t59, t60, t61. Friction: with one foe present the target is never preselected (t12, t60, t62). Text turns with HUD looks: t15 (action-retry → 'Gespeichert', the WORLD TAKEOVER retry worked), t46 and t48 (trade tab shows 'NOT BINDING … conditional', no way to close the hide deal there), t50 (pay-yes key is no control; the listed key was 'pay:dec.pay.t46.1'). HUD labels are German in an English game."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 62: no reply after the message",
+   "class": "transport",
+   "class_note": "Runner/harness, not product. Checked against the artifacts and the K4 source: the turn-62 user message is in the chat without an avereth extra and without a reply; the server log has no model call after 18:02:01; the screen shows the status line 'HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)' with Heavy Slash marked and an empty input box. The runner sends words with $('#send_but').trigger('click') (tools/st_live/live/driver.mjs), which runs SillyTavern's jQuery send handler first; the product's gate sits on document capture for click/Enter (action_composer.js intercept: preventDefault + stopImmediatePropagation + tell, the text stays in the field) and only its second check at GENERATION_AFTER_COMMANDS fired here. The client's analysis holds. A human could continue at once: choose the boar as target or press 'Entfernen' and send again (the orphan message can be deleted or left). Saved state integrity OK, combat round 3, boar ENGAGED 59/79, Alaric 63/120, STA 85."
+  },
+  "inputs_played": 60,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "accepted: The Adder by the Sheepfold (t6), The Charred Ledger of the Verge Tollhouse (t22), Cull the Mire Adder at Coulter's Sheepfold (t34), Cull the Flooded-Pastures Boar (t53); completed: adder t18 (35 g, level 2), ledger t30 (55 g, levels 3–4), second adder t51 (40 g); open at the end: boar cull, boar in combat at 59/79"
+  },
+  "hunts": {
+   "attempted": 3,
+   "completed": 2,
+   "detail": "adder t12 (counted at the flooded pastures, not at the sheepfold named in the notice: count rule and story agree), adder t38, boar fight open at t62"
+  },
+  "fights": {
+   "count": 3,
+   "won": 2,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t12 Mire Adder one blow; enc.t35 (t38) Mire Adder one blow after a charge; enc.t56 (t60–t62) Tusked Boar A L4, three rounds, open (boar 59/79, Alaric 63/120)"
+  },
+  "npc_continuity": {
+   "established": 9,
+   "returns": 13,
+   "reused": 10,
+   "duplicates": 2,
+   "memory_gaps": 1,
+   "detail": "established: Tilda t3, Betha t7, tanner's sister and scythe-man t24, Doly t24, porter t26, wainwright t27, farm woman t35 (plus the unentered back-room clerk t53). Returns reused: Betha t13–t16, Tilda t18, t22, t23, t30 (with the wainwright), t31, t34 (13 inputs with a return, 10 same ID). Not reused: Doly t25 (second entity npc.doly), Betha t43 (npc.betha_coulter re-entered beside npc.coulter_fold_woman for one speaker), Tilda t52 (narrated at t51, not entered). Memory gap: client 'the widow, Brinn' vs stored 'Widow Ansel' (t22). Root of the Betha split: the duplicate place from t13 kept Betha on 'Coulter's farmstead', so at the sheepfold (t35) a new 'farmer' was entered. Creature side: the first adder entered twice (t9/t10, 'Mire Adder B'). No companions."
+  },
+  "places": {
+   "distinct_visited": 8,
+   "returns_to_known_place": 4,
+   "travel_between_towns": 0,
+   "detail": "Ashbridge/guild hall (t3), Coulter's sheepfold (t7), flooded pastures (t9), Coulter's farmstead (t13, duplicate of the sheepfold), Tanner's Row (t24), Wainwrights' farm (t27, filed as a town site though an hour out: MECH-04), burned verge tollhouse (t28). Returns: guild hall t18, t26, t30, t51; sheepfold t35; flooded pastures t54; Ashbridge t17."
+  },
+  "quality_halves": {
+   "first": 4.13,
+   "second": 3.37,
+   "split": "t3–t32 / t33–t62"
+  },
+  "playability_late": "Yes, with friction. After 60 inputs the guild loop (board, contract, hunt, turn-in), money and levels are coherent (gold path 50→30→34→69→124→118→158, no money misbooked) and the boar fight is cleanly in progress. The weak spot is buying a service from an NPC: Betha's six gold was named four times in prose (t43, t45, t47) and never recorded as a binding offer, so paying took five inputs (t46–t50) with two unpaid item takes, a pay read as a sell and a payment card; NPC identity drifted (Betha split, Tilda vanished at t52). From a product view the campaign can be continued at t62.",
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 8,
+   "combat_entries_ok": 6,
+   "hud_share": 0.75,
+   "fights_started": 3,
+   "inputs_to_first_blow": {
+    "adder_1": 2,
+    "adder_2": 3,
+    "boar": 3
+   },
+   "note": "combat_entries = inputs aimed at opening a fight or closing on the foe (t11, t12, t36, t37, t38, t58, t59, t60); ok = approach carried out or fight started; hud_share = via mixed 6/8 (t37, t38 text); overall HUD share 7/60 inputs.",
+   "verdict": "Mostly yes. Each fight began within 2–3 inputs; the two misses were plain attacks from SHORT without a step (t11, t58), refused correctly with the fix named, and 'charge the last fifteen paces' was read as a sprint step (t38). Friction: the single foe is never preselected as target (holds at t12, t60), and after the t58 refusal the extractor pushed the boar back to MEDIUM (BAND-01), costing one more step. In combat the band protection held (t61 position line refused). Heavy Slash was never resolved (t62 harness); Cleave (MECH-02) not exercised."
+  },
+  "arrivals": {
+   "goal": 13,
+   "goal_area": 1,
+   "other": 0,
+   "halt": 0,
+   "scene": 9,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 7,
+   "amount_ok": 7,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "fee 20 (t4), gift_in 4 for 'the silver' (t15, prose four gold, no coin item), reward 35 (t18), reward 55 (t30), hide purchase card shown (t49) and paid by #pay (t50, 124 → 118), reward 40 (t51). A second card dec.pay.t47.1 for the already paid hide (t51) was not executed. Narrated cheese 'two gold' and a bunk 'for the price of a meal' (t26) correctly not booked. No debts or credit booked."
+  },
+  "restrictive_or_generous": "Both, in one place each. Too restrictive at the hide purchase: a conditional offer whose condition was met stayed blocking (t46), and spoken totals were not recorded as offers (t43, t45, t47), so the player needed a payment card and #pay. Too generous on items: the hide went into the bag before payment twice (t46, t49). Generous on progress: one 55 g turn-in gave 450 XP and two levels (t30). Core rules held: out-of-reach attacks refused with a clear card, invalid #assign refused, no money from prose booked (t26), combat positions protected in active combat (t61)."
+ }
+}

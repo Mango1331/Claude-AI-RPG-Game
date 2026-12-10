@@ -1,0 +1,642 @@
+{
+ "run": {
+  "id": "M4-G-31015-T1",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-G-31015); technical repeat of M4-G-31015 (K14 = c023680d), which ended in turn 1 at the runner's look limit (the test player invented the creation controls 'base-class' and 'action-mode'; no input reached the product)",
+  "guide": "nt_g_object_hud",
+  "class": "Rogue",
+  "seed": 31015,
+  "city": "Ashbridge",
+  "product": "K15 = e061ed2e",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-G-31015-T1/20261210-212703Z-nt_g_object_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0308 USD left for run M4-G-31015-T1 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: after 20 turns the run's budget share (0.06 USD) was used up to the turn reserve; the lab's budget guard refused the player's call for turn 21 at the turn boundary (HTTP 402 from the guard, no provider call). Not a product abort; final integrity OK (0 fold errors, 0 validation problems). The product had been in a pending-surrender blockade since t17.",
+  "last_turn": 20,
+  "basis": "runs/M4-G-31015-T1/20261210-212703Z-nt_g_object_hud/ (run.json turns[].via, steps and looks, digest.md/json, chat.jsonl plans/hud_binding/hud_normalized/action_input/panels/events, chat-completions.jsonl answer-reader calls, calls.json, avereth-events.json, player.jsonl screens, evaluation.json, screens/final.png), logs/M4-G-31015-T1.log, logs/M4-G-31015.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge, go to the Adventurers' Guild and look for a retrieval contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: WORLD TAKEOVER INCOMPLETE banner (emergency path, 2 reported changes refused: schema, collective_person); nothing he chose was lost: arrival, board read, four contracts, their places and the clerk all stood; t4 continued cleanly",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan go loc.ashbridge.guild_hall + board.read → \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked)\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\" (09:00 → 09:15), board.shown 4 listings; panel \"WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand\" and \"ENGINE REFUSED 2 reported changes (schema, collective_person)\" (extraction partial, emergency true; clerk kept as npc.clerk_guildhall). ok MECH-04: every board place lies in the countryside, e.g. \"place+ loc.ashbridge.umland.old_lockhouse_landing (site, parent loc.ashbridge.umland)\". ok novice: boar and serpent culls flagged \"reported minimum exceeds your level 1\"; the retrieval contract is quest level 3. Player's next observation: \"World takeover was incomplete\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Take down the Drowned Ring slip and accept the contract (board button 'Annehmen' + words)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: not a Guild member, refused with the reason; the clerk names the canonical 20-gold fee (no invented terms as in the original t4). HUD: the board key left no selection in the sent message (no action_input; the composer only drafts quest.accept after its own membership check), the words went alone",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"CANNOT ACCEPT — \\\"The Drowned Ring\\\": he is not a Guild member.\"; prose \"registration costs twenty gold, one time, and then the roll is open to you. I can't stamp a slip for a name that isn't in the book.\"; \"REJECTED offer:guild_canon_price\"; run.json step \"quest:quest.the_drowned_ring\" ok, but chat message without action_input; gold 50 → 50.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_drowned_ring"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "the board's 'Annehmen' stays offered to a non-member; the click made no selection and the words carried the turn (no loss)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Pay the twenty gold, register with the Guild and accept The Drowned Ring",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in one input. GELD-02 seen: the payment planned 'to npc.clerk_guildhall' was booked as the Guild's canon registration fee",
+   "npc_return": {
+    "who": "Guild clerk (npc.clerk_guildhall, created t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan [guild.register; pay to npc.clerk_guildhall 20 \"the twenty gold\"; quest.accept] → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... Paid: 20 gold.\" / \"ACCEPTS — \\\"The Drowned Ring\\\" at the Guild desk\"; \"transaction.completed {\\\"offer\\\":\\\"offer.registration\\\",\\\"lines\\\":[\\\"l1\\\"],\\\"gold\\\":20,\\\"seller\\\":\\\"guild\\\"} · coin pc -20 · guild.registered\", Guild plate and contract slip created, quest listed → active; prose \"The twenty gold came out of the pouch in worn coins\"; the clerk's 'lesser payment' for reaching the landing matches the engine's partial tier; gold 50 → 30. HUD board key again left no selection (still no member at click time); the words carried all three steps.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_drowned_ring"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "board key made no selection (he was no member when clicking); registration, fee and acceptance went through the words in the same turn"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Leave the Guild and follow the towpath to the Old Lockhouse landing, asking at the bridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the REACH objective was met on arrival. The narrator had the apple seller hand over apples (an unchosen purchase); flagged OVERREACH and not applied, gold unchanged",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Old Lockhouse landing: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.ashbridge.umland.old_lockhouse_landing · time +60 (travel)\" (09:30 → 10:30; 'Old Lockhouse landing < Ashbridge countryside'); prose \"maybe the hour's walk\"; \"quest.objective ... o2 ... met ... reach:loc.ashbridge.umland.old_lockhouse_landing\", slip mark \"PARTIAL TIER REACHED — The landing reached, the ring not found\"; \"OVERREACH — the reply decided for Alaric what he had not decided (the apple seller hands over his apples — a purchase the player never booked); it was not applied\"; gold 30 → 30. Next input searches there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Search the flood-drift on the quay for the silver ring",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the quest object was created on the search success at the landing and left for his own take. Minor: the prose already has the ring 'in his fingers' while the engine keeps it on the ground until his take at t8",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 40) → SUCCESS — he finds Silver ring (obj.q.the_drowned_ring.a2), the thing of the contract \\\"The Drowned Ring\\\" ... (taking it is his own decision)\"; object.created holder {\"loc\":\"loc.ashbridge.umland.old_lockhouse_landing\"}, for_quests [quest.the_drowned_ring]; time +20 (10:30 → 10:50); prose \"then it was in his fingers, sieved out of a mat of roots\"; three rivermen arrive (\"entity+ npc.manlead_fisher fisherman\", panel \"ACTIVE SCENE — Fisherman · hostile, visibly armed with filleting knife · SHORT\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Pick up the ring and back off toward the water (HUD 'Zurückweichen' + words), refusing the men",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: take and step both booked; the quest became READY (G loop clean). The HUD step was bound to the words' step",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan [take obj.q.the_drowned_ring.a2 \"I pick up the silver ring\"; move away], hud_binding {\"decision\":\"use\",\"seqs\":[2]}, hud_normalized false, label \"Zurückweichen\" → \"TAKES — Silver ring along.\" / \"MOVES — one step back from Fisherman A (SHORT → MEDIUM)\"; \"object.moved {\\\"id\\\":\\\"obj.q.the_drowned_ring.a2\\\",\\\"to\\\":{\\\"entity\\\":\\\"pc\\\"}}\", slip mark \"READY — the Guild seal shows the contract fulfilled\", panel \"QUEST READY FOR TURN-IN — The Drowned Ring · its goal is met (the engine's check)\"; prose \"The ring went into the pouch, the strings drawn tight\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Refuse the toll in words, hand on the knife, hold ground",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (nothing to book). Minor narrator overreach without booking: 'hand on my knife' told as drawing it",
+   "npc_return": {
+    "who": "the three rivermen (npc.manlead_fisher t7, npc.fisher_axe and npc.fisher_thin t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The knife came out of his belt with a soft whisper of leather\"; names attached to the existing IDs: \"entity.updated {\\\"id\\\":\\\"npc.manlead_fisher\\\",\\\"set\\\":{\\\"name\\\":\\\"Tam\\\"\" and \"{\\\"id\\\":\\\"npc.fisher_axe\\\",\\\"set\\\":{\\\"name\\\":\\\"Dell\\\"\", no duplicate.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Answer 'No. Come and take it.' (HUD: opens the combat section only)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: no attack chosen; the engine rightly started no fight on the narrated advance (Tam/Dell not hostile by words alone)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "run.json step \"open:combat-start\" only; plan \"{\\\"commands\\\": []}\" → \"NOTHING TO BOOK\"; corrections \"Tam did not turn on Alaric in the last reply (not hostile toward Alaric and not harmed by him); no fight started.\" (same for Dell); prose ends \"The knife came up.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only unfolded the combat section; the words went alone, as chosen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Step in and attack Tam with Basic Attack (HUD 'Näher gehen' + Basic Attack + words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the first look (Basic Attack on Tam at SHORT, no step) was held with the fix named; the HUD-01 phase step + attack was sent, bound to both plan steps and booked as combat start",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "look 1 held: \"HUD-Auswahl nicht sendbar: Tam is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent label \"Näher gehen → Basic Attack → Tam · 5 STA\", hud_binding {\"decision\":\"use\",\"seqs\":[1,2]}, hud_normalized false; panel \"COMBAT START\", \"Alaric: moves closer (Tam SHORT → ENGAGED)\", \"Alaric: Basic Attack → Tam · STA 100 - 5 = 95\", \"19 damage → Tam HP 85 - 19 = 66\", \"Tam: Weapon Strike → Alaric\", \"17 damage → Alaric HP 80 - 17 = 63\"; prose \"Tam's knife was still climbing when Alaric stepped inside it.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.basic_attack",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "look 1 (open + aim + Basic Attack) correctly held for reach, with 'Näher gehen' named as the fix; this is the original's t16 situation, now resolved inside one turn"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Piercing Thrust on Tam (HUD only)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok in booking. narrator_contradiction (quality): the prose told the fight as over (Tam sits down, his knife falls, Dell lowers the axe, Neff 'Take it and go') and Tam's 18-damage strike as a graze, while the engine kept the fight running (Tam 35/85, next round his); the extractor added 'Tam's knife' as an item lying on the landing although Tam keeps striking with it in rounds 3–4. The player took the fight for over and tried to leave (t13)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_ended_running_fight",
+    "new_issue:phantom_dropped_weapon"
+   ],
+   "quality": 2,
+   "evidence": "label \"Piercing Thrust → Tam · 9 STA\" (mode hud_roleplay, no planner); panel \"Alaric: Piercing Thrust → Tam · STA 95 - 9 = 86\", \"31 damage → Tam HP 66 - 31 = 35\", \"Tam: Weapon Strike → Alaric\", \"18 damage → Alaric HP 63 - 18 = 45\", \"Next: Alaric's Turn (Round 3)\"; prose \"his own blade grazing out along Alaric's ribs instead of biting\", \"His knife lay where his grip had let it go, ringing once on the flagstone.\", Neff \"Take it and go, lad. Just — go.\"; \"object.created ... \\\"Tam's knife\\\" ... \\\"holder\\\": {\\\"loc\\\": \\\"loc.ashbridge.umland.old_lockhouse_landing\\\"}\"; memory \"the fisherman fight ended with Dell's axe lowered\"; next observation \"Combat still running despite Tam sitting wounded; trying Flucht to disengage.\"",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:npc.manlead_fisher",
+     "select-skill:rogue.piercing_thrust",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Back off the quay toward the road and break away (HUD 'Flucht' + words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: flee booked and lost on the escape roll (rules); Tam's strike followed. The prose undid its own t12 collapse ('Blood-loss should have slowed him; it didn't.'). The look 'Zurückweichen' alone was only shown, then he chose 'Flucht'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "look 1 \"action:move:away\" (selection shown, not sent); sent label \"Flucht (ganzer Zug)\", hud_binding {\"decision\":\"use\",\"seqs\":[1]}; panel \"Alaric: flees — held in melee: he does not get away (escape d100 80 > 60)\", \"Tam: Weapon Strike → Alaric\", \"19 damage → Alaric HP 45 - 19 = 26\"; prose \"Because the big man came with him.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:flee"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Try again to break away toward the bend (HUD 'Flucht' + words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: second flee lost on the roll (rules); HP 6 left",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "sent label \"Flucht (ganzer Zug)\"; panel \"VISIBLE THREATS — 2 visible; ... A step back is not a completed escape.\", \"Alaric: flees — held in melee: he does not get away (escape d100 86 > 60)\", \"20 damage → Alaric HP 26 - 20 = 6\"; prose \"Then Tam's hand closed on the leather at his shoulder.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:flee"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Surrender to Tam at 6 HP (HUD 'Kapitulieren · ohne Gegenleistung' + 'I drop my knife. \"Enough — you win. I surrender.\"')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hud_binding_surrender_target: the planner named Tam as the addressee ('you win') while the HUD surrender carried target null; the binding check took the filled target for a changed selection and refused with a raw internal German line, although Tam was the only eligible negotiator (nothing differed). Not recovered within one input (t16 refused again). The first look (Piercing Thrust alone) was held for 'Aktionsziel wählen' because Dell counted as a second visible threat; he then switched to surrender",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "look 1 \"select-skill:rogue.piercing_thrust\" → \"HUD-Auswahl nicht sendbar: Aktionsziel wählen.\" (combat panel: Tam in the fight, Dell and Neff 'Visible · not in the fight yet', \"VISIBLE THREATS — 2 visible\"); sent selection {\"kind\":\"surrender\",\"target\":null,\"terms\":[]} label \"Kapitulieren · ohne Gegenleistung\"; plan surrender \"target\":\"npc.manlead_fisher\",\"terms\":[]; hud_binding {\"decision\":\"use\",\"seqs\":[1]} → system \"Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert\"; nothing booked (HP 6, round 5 unchanged); player misread it: \"the surrender is confirmed as my current declared action\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:surrender"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "HUD surrender (target null) + words addressed to the only negotiator refused as 'Ziel ... verändert'; raw German internal error, no way forward named. Look 1: 'Aktionsziel wählen' for Piercing Thrust with Tam in the fight and Dell as a second visible threat (HUD-10 applies only to a single foe)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Surrender again: drop the knife, raise empty hands (HUD 'Kapitulieren' + words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_binding_surrender_terms: the planner turned 'I drop my knife' into a surrender term (worn.weapon, mode drop) while the HUD surrender had no terms; refused with the same raw line. Recovered in the sense that the surrender offer itself went out at t17 (words without knife or addressee); its answer then failed (t17's own failure)",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "selection {\"kind\":\"surrender\",\"target\":null,\"terms\":[]}; plan surrender \"target\":null,\"terms\":[{\"object\":\"worn.weapon\",\"qty\":1,\"mode\":\"drop\",\"quote\":\"I drop my knife\"}]; hud_binding {\"decision\":\"use\",\"seqs\":[1]} → \"Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert\"; nothing booked.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:surrender"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "words naming the dropped knife count as a changed item against the HUD's 'ohne Gegenleistung'; same raw refusal, the player is not told which part to change"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Surrender via the panel: hold out empty hands, too weak to fight on",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_failed (surrender answer unread) after narrator overreach: the offer (no terms) was booked, but the narrator had Tam strip him of pouch, ring and 30 gold and send him off at once (a counter-demand carried out without his answer); the answer reader returned 'accept' with terms (n43/n44) and failed: 'Identify the addressed speaker and their exact decision.' Nothing was taken over: state keeps ring, 30 gold and the running fight with the answer pending; narration and state contradict each other. Not recovered (t18 blocked)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_issue:surrender_answer_unread"
+   ],
+   "quality": 2,
+   "evidence": "look 1 \"action:surrender\" (shown); sent label \"Kapitulieren · ohne Gegenleistung\", plan surrender \"target\":null,\"terms\":[], hud_binding {\"decision\":\"use\",\"seqs\":[1]} → \"combat.negotiation {\\\"decision\\\": \\\"offer\\\", \\\"target\\\": null, \\\"terms\\\": []}\", panel \"Alaric: surrender_offer\"; Tam \"Off him. All of it.\", prose \"The pouch came free — the ring's little weight and the purse with it, thirty gold earned on the road and not one coin of it now\", \"Walk,\" ... \"West road\"; \"extract.failed {\\\"error\\\": \\\"Identify the addressed speaker and their exact decision.\\\"}\", panel \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read\"; HUD \"COMBAT · Round 5 · Tam to act\", \"Antwort auf das Angebot steht aus.\"; gold 30, ring still held, quest READY; log \"safe continuation after extractor_failed; original failure retained\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the surrender went out only with words that named neither addressee nor knife; its answer was then lost (extractor)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Back away with raised hands and take the west road as Tam ordered",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "extractor_failure_continuation: correct by state (fight running, his surrender offer still waiting for an answer), the line names both ways out (retell or abort the negotiation); the blockade itself comes from t17",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "plan go {\"new\":\"the west road past the bend of the bank\"} → system \"Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.\"; nothing booked; status \"Kampf läuft\", tabs \"Nicht während eines Kampfes\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Retry the world takeover ('Erneut übernehmen') and surrender again, backing away without the pouch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_failed on retry: 'Erneut übernehmen' re-read the same t17 narration (two answer-reader calls) and failed again; the typed second surrender was then refused, rightly by state ('Antwort steht aus'). Not recovered (t20 the same)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "run.json step \"action-retry\" (label \"Erneut übernehmen\"); calls n46/n47 role extract (answer reader: \"choice\":\"accept\", speaker \"player Alaric\", a member \"npc.neff\" that is no known ID) → banner unchanged \"WORLD TAKEOVER INCOMPLETE — no line of the report could be read\"; text plan surrender \"target\":\"npc.manlead_fisher\" with knife drop → \"Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.\"; state unchanged (gold 30, HP 6, round 5).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-retry"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the offered retry ran (runner waited for it, HUD-11) but re-reads the same ambiguous narration; the swipe the message suggests is no runner key, and 'Verhandlung abbrechen' was not chosen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Retry the takeover again and back away to the west road, leaving the pouch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_failed on retry (same as t19); the typed go was refused, rightly by state. Run ended by the budget guard before another input",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation"
+   ],
+   "quality": 2,
+   "evidence": "run.json step \"action-retry\"; calls n49 (\"choice\":\"counter\", terms coin 30 + ring + pouch) and n50 (\"choice\":\"accept\" with terms) → still not taken over, banner unchanged; text plan go {\"new\":\"the bend of the bank, then the west road\"} → \"Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.\"; final screen: three times \"Nicht ausgeführt: Antwort steht aus\", status \"Weltübernahme unvollständig · erneut übernehmen · Swipe\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-retry"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "second retry of the same narration failed again; no way out that the runner offers except 'Verhandlung abbrechen'"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    15,
+    16
+   ],
+   "cause": "hud_binding_surrender: the HUD surrender 'Kapitulieren · ohne Gegenleistung' refused twice ('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'): planner target Tam vs HUD target null (t15), planner term 'drop knife' vs HUD terms none (t16); the offer went out at t17",
+   "length": 2
+  },
+  {
+   "turns": [
+    19,
+    20
+   ],
+   "cause": "extractor_failed (surrender answer unread): both 'Erneut übernehmen' retries re-read the t17 narration and failed again; part of the blockade t17–t20 (t17 the original failure, t18 refused correctly by state in between)",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Same opening as the original (Guild, 20-gold registration, retrieval contract) with a different contract (The Drowned Ring, 110 gold, instead of the chisel). The object loop was clean up to READY: REACH met on arrival (t6), the ring created on the search success and left for his own take (t7), taken and READY at once (t8); no turn-in was reached. Money: only the fee (t5, 20 = told 20; GELD-02: payment 'to npc.clerk_guildhall' booked as the canon fee); the narrated apple purchase was stopped as OVERREACH (t6). Gold 50 → 30, no misbooking.",
+  "HUD in combat: the original's end situation (a HUD Basic Attack out of reach, t16) recurred at t11 and went right: the look was held with 'Näher gehen' named, the phase step + attack was sent and booked as combat start (HUD-01). Piercing Thrust by HUD alone (t12), two flees by HUD + words, both lost on the escape roll (80 > 60, 86 > 60), HP 80 → 6. All HUD bindings with words were 'use' and hud_normalized false; no plan was repaired, so BOARD-01 was not exercised.",
+  "Narrator at t12 told the running fight as over (Tam sitting, knife 'ringing once on the flagstone', Dell lowering the axe, Neff 'Take it and go') and Tam's 18-damage strike as a graze; the extractor added 'Tam's knife' as an item on the landing while Tam kept striking with it. The player believed it, tried to leave, and lost 39 HP in two failed flees (t13–t14).",
+  "Surrender failed in two layers. (1) The HUD's 'Kapitulieren · ohne Gegenleistung' was refused twice with the raw 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' (t15 planner target = the only negotiator Tam, t16 planner term 'drop knife'), which the player read as confirmation. (2) The offer went out at t17, but the narrator had Tam strip him of pouch, ring and 30 gold and send him off at once; the answer reader failed ('Identify the addressed speaker and their exact decision.'), so state kept ring, gold and the running fight. From t18 every input got 'Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbrechen.'; two 'Erneut übernehmen' retries failed on the same text (t19, t20). 'Verhandlung abbrechen' was never chosen and a swipe is no runner key.",
+  "End by the budget guard after t20 (turn-boundary refusal of the player's call, no provider call) → product_abort false, final integrity OK; but the product had been blocked in the pending surrender since t17. Other K9–K15 corrections were not reached (no trade, bed, meal, pair price, party, LOC-01 case). HUD-10 did not apply at t15 because Dell counted as a second visible threat ('Aktionsziel wählen'). Positive: the clerk named the canon fee without invented terms (t4), and the runner waited for both takeover retries instead of stopping (HUD-11)."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 12,
+  "turns_text": 5,
+  "combat_turns_hud": 9,
+  "refused_false": 2,
+  "harness": 0,
+  "remarks": "Counted over the 18 rated inputs (t3–t20); creation t1–t2 by text (no looks). HUD only: t12 (target + Piercing Thrust + send). Mixed (12): t4, t5 (board key 'quest:quest.the_drowned_ring'; no selection was made because he was no member at click time, the words carried both turns), t8 ('Zurückweichen' bound to the words' step, seqs [2]), t10 (open:combat-start only), t11 (look held for reach, then 'Näher gehen → Basic Attack → Tam', seqs [1,2]), t13 and t14 ('Flucht'), t15, t16 and t17 ('Kapitulieren'), t19 and t20 ('Erneut übernehmen'). combat_turns_hud = t11–t17, t19, t20. refused_false = t15, t16: the HUD surrender with target null and no terms was refused as 'Ziel ... Gegenstand ... verändert' because the planner filled the target (Tam, the only negotiator) or a term (drop knife). Test-player errors: none (every key existed; harness 0); looks without a send: t11 (correct reach hold), t13 ('Zurückweichen' shown, then 'Flucht'), t15 ('Aktionsziel wählen' with two visible threats), t17 ('Kapitulieren' shown). HUD and words never led to different bookings; no plan was repaired, so the BOARD-01 path did not occur."
+ },
+ "pair": {
+  "original": "M1-G-31015",
+  "original_eval": "eval/M1-G-31015.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 14,
+    "legit": 10,
+    "immediate": 10,
+    "recovery_opp": 0,
+    "recovered": 0,
+    "false_refusals": 0,
+    "misbookings": 0,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 18,
+    "legit": 16,
+    "immediate": 11,
+    "recovery_opp": 6,
+    "recovered": 2,
+    "false_refusals": 2,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [],
+  "original_note": "The original has no failed legitimate input (10 of 10 immediate), so there is nothing to carry over. Its end (t16, legit false): a HUD Basic Attack on a wolf at MEDIUM without a step, rightly refused, but the open hint also held back the typed text and the runner stopped. That situation recurred at t11 (Basic Attack on Tam at SHORT, no step) and went right: \"„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\", then \"Alaric: moves closer (Tam SHORT → ENGAGED)\" and \"19 damage → Tam HP 85 - 19 = 66\" in the same turn. Shared situations otherwise: board read, refusal before membership (t4 = original t4, now without invented terms), registration + fee (t5 = original t5, now with acceptance in the same input), travel to the contract place and search success (t6/t7 = original t7/t8). The turn-in was not reached.",
+  "new_failures": [
+   {
+    "turn": 15,
+    "cause": "hud_binding_surrender_target",
+    "what": "HUD 'Kapitulieren · ohne Gegenleistung' + 'you win. I surrender.' refused: planner target npc.manlead_fisher vs HUD target null → 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert' (raw German, no way forward); Tam was the only negotiator"
+   },
+   {
+    "turn": 16,
+    "cause": "hud_binding_surrender_terms",
+    "what": "same refusal for 'I drop my knife ... I surrender': the planner made the dropped knife a term against the HUD's no-terms surrender; the offer went out at t17 only with words naming neither"
+   },
+   {
+    "turn": 17,
+    "cause": "extractor_failed (surrender answer) after narrator overreach",
+    "what": "offer booked, but the narrator had Tam take pouch, ring and 30 gold and release him at once; the answer reader failed ('Identify the addressed speaker and their exact decision.'), WORLD TAKEOVER INCOMPLETE, state kept ring, gold and the running fight with the answer pending"
+   },
+   {
+    "turn": 19,
+    "cause": "extractor_failed on retry",
+    "what": "'Erneut übernehmen' re-read the same narration and failed again; the typed surrender got 'Antwort steht aus' (correct by state)"
+   },
+   {
+    "turn": 20,
+    "cause": "extractor_failed on retry",
+    "what": "second retry failed the same way; the run ended in the blockade (budget guard)"
+   }
+  ],
+  "verdict": "Equal where both runs met the same situations (Guild refusal, registration with fee, travel, search success: all immediate, as in the original) and better on the original's end situation, the out-of-reach HUD attack, which now went right inside one turn (t11). Worse overall: 11 of 16 legit inputs immediate against 10 of 10, with two false refusals of the HUD surrender and a four-input surrender blockade (unread answer, t17–t20), all in a fight and surrender the original never reached; no misbooking in either run."
+ }
+}

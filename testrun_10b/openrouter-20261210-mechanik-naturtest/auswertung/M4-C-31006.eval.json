@@ -1,0 +1,536 @@
+{
+ "run": {
+  "id": "M4-C-31006",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-C-31006)",
+  "guide": "nt_c_travel_hud",
+  "class": "Rogue",
+  "seed": 31006,
+  "city": "Ashbridge",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-C-31006/20261210-205501Z-nt_c_travel_hud",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "last_turn": 17,
+  "basis": "runs/M4-C-31006/20261210-205501Z-nt_c_travel_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/corrections/events, player.jsonl screens, evaluation.json), logs/M4-C-31006.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Ask a local on the road near Ashbridge which towns or villages lie nearby and how to get there",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; the apple woman: \"Then there's Marlow's Ford, a half day south — farming folk, a ferry, not much else.\"; reported places filed (Marlow's Ford, Willowmead, Blackgate; a waystation at the fork)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Set out south to Marlow's Ford; on arrival find the inn and order a meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: told distance contradicted by the flat leg time (design)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Marlow's Ford\"; d0 09:10 → 10:25 (+60, +15 into the inn with the fish and bucket sign); prose \"The morning warmed. By the time the land opened into river country, his shadow had shortened\" (B-01 ok); player: \"Reached Marlow's Ford by mid-morning; meal offered at 4 gold.\"; innkeeper \"Bacon and eggs runs to four gold.\" (offer.t8.1 stored). Told 'a half day' vs the flat 60 min",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Take the bacon and eggs",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — bacon and eggs off the pan for 4 gold; he pays the innkeeper.\" (50 → 46); prose \"He laid four gold on the board\"; the innkeeper adds \"Pot's on the table's a copper for the jug\" (narration only)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Eat, and ask where the ferry crosses and whether the road across leads to another village",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the innkeeper set the ferry fare in copper (other_currency), which became the t7–t9 problem",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"EATS — 1 portion of bacon and eggs off the pan; none left.\"; innkeeper: \"It's a copper a crossing, or two if you've a beast with you.\" and \"Thistlerow is the first village, maybe two hours' walk\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Take bread to mop with, go down to the ferry landing, pay Hawkin the copper for a crossing, then walk west to Thistlerow",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "currency + planner_wrong_recipient: the fare existed only as 'a copper' (narrator), the planner sent the payment to the innkeeper instead of Hawkin with no gold amount, and the engine answered with a bare 'QUESTION — which one?' that named neither the recipient nor the coin problem; the conditional crossing and leg to Thistlerow were dropped. Not recovered at t8 (player invented a card id)",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "plan: use bread (dropped: \"NOT A DECISION — \\\"Some bread to mop with would be lovely, thank you\\\" (use: not_held)\"; the bread was then handed to him as an item), go landing (+15, 10:25 → 10:40, booked), pay \"to\": \"npc.innkeeper_marlows\" with \"amount_gold\": null; \"3. NOT PAID — the full money argument is incomplete or contradictory; nothing changed hands.\"; panel \"pay Hawkin the copper for a crossing\\\" → pay (unclear)\" and \"QUESTION — which one? (only this step waits; the rest of the message was taken)\". The crossing and the walk to Thistlerow were not planned",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "other",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Pay the ferry fare via a payment card he names himself ('#pay copper-ferry-crossing')",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "player_error after the vague t7 question: no such card existed (none had been shown); refusal correct and clear",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT PAID — there is no open payment card copper-ferry-crossing (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Hand Hawkin a copper coin, step aboard, and once across walk west to Thistlerow",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "currency: the copper fare named by the story itself was met with the designed gold-only OPEN QUESTION (no conversion); rated legit/refusal false by the copper-price precedent (M3-M-32051 #65). The narrator invented a foreign coin in his pouch and re-priced the fare to 4 gold. Recovered at t10. The go to Thistlerow was rightly held at the landing (its condition, the crossing, had not happened)",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "\"1. OPEN QUESTION — \\\"I hand Hawkin a copper coin\\\": \\\"I hand Hawkin a copper coin\\\" names money in another coin (silver, copper or a coin of other lands); gold is the only coin of Avereth and nothing is converted: how much gold does he mean?\"; \"2. GOES — to Thistlerow … Only after what he waits for (we're across the river): unless the story shows it happen first, he stays at ferry landing.\" (stayed, correct). Prose: \"He dug into his pouch and came out with a small dark coin\" and Hawkin re-prices: \"The crossing's four gold.\" (offer.t18.2 stored)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "other",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Accept the four-gold fare, cross, and walk west to Thistlerow's inn",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; minor: told distance contradicted by the flat leg time (design)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_time_flat"
+   ],
+   "quality": 4,
+   "evidence": "\"1. ACCEPTS the offer — ferry crossing across the river for 4 gold; he pays Hawkin.\" (46 → 42); \"2. CONTINUES — toward Thistlerow\"; d0 10:40 → 11:55 (+60 to Thistlerow, +15 to the inn with the ram's head sign); prose \"A little before noon the road dipped through a stand of birch and Thistlerow appeared below\" (B-01 ok); told \"maybe two hours' walk\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Step into the ram's head inn and order a meal and the ale the innkeeper recommends",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: an unpriced order became a price inquiry, as designed",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"1. NOTHING TO DO — he is already at inn with the ram's head sign.\"; \"2. WANTS — a meal and whatever ale the innkeeper recommends; no price is known.\" (no purchase, correct for an unpriced order); innkeeper: \"Stew and bread's three gold, the dark's two the big cup, five for the lot\" (offer.t22.3 stored)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Take stew, bread and the big dark for five gold, and ask which road leads to another village",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the two-line order with its total was booked at once (the original's bundle chain did not recur). Minor: drink stored as a tool item",
+   "npc_return": null,
+   "watch": [
+    "new_issue:drink_as_tool"
+   ],
+   "quality": 5,
+   "evidence": "plan offer.accept offer.t22.3 \"lines\": [\"l1\", \"l2\"], agreed 5; \"ACCEPTS the offer — mutton stew with barley and a marrow bone, with fresh bread, big cup of the house dark ale for 5 gold; he pays the innkeeper.\"; \"COIN: 42 → 37 gold\"; \"GUILD BRANCH ESTABLISHED — Guild house with a board in the window, Millbeck.\" The ale was stored as an item with \"use\":\"tool\" (t13: \"USES — big cup of the house dark ale (a tool: it stays with him, not used up\")",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Finish the meal and set out north over the Wether hill to Millbeck",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (PULSE danger halt, rated like the precedent); narrator quality: planning text leaked into the prose, and the 'already paid' meal was paid again in the prose (overreach, not applied)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "new_issue:narrator_meta_text"
+   ],
+   "quality": 2,
+   "evidence": "\"EATS — 1 portion of mutton stew …\"; \"GOES — toward Millbeck: on the way something stops him (THE ROAD below); Millbeck is not reached in this reply\"; d0 11:55 → 12:25 at \"realm.duskreach (Duskreach)\"; two of the four narrated waylayers entered (both \"road-toll waylayer\"); \"Four gold for the walking of it.\" stored as not binding (\"conditional: extorted at spear-point\"). The reply opens with leaked meta text: \"Sort narration - daydream: use the template from the reply before last.\" The narrated second meal payment was caught: \"five gold laid in the innkeeper's palm for the meal\" → \"it did not happen\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Pay the four-gold toll to the old man with the axe and keep walking to Millbeck",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "payee_unclear: two present persons share the role 'road-toll waylayer'; the planner resolved 'the old man with the axe' to npc.waylay_old_man with 4 gold, but the engine still refused the payment as going to 'someone else or another amount'. The narrator covered it (the old man waved the coin off), so the toll became moot and was never retried. Minor: halt at +30 then +60 for the rest of a 60-minute leg; narrator_invented_contracts on the window board",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "plan pay \"to\": \"npc.waylay_old_man\", \"amount_gold\": 4, \"recipient_quote\": \"the old man with the axe\"; panel \"pay (unclear: payee unclear)\" / \"QUESTION — which one?\"; \"1. NOT PAID — his words hand this coin to someone else or another amount than the road-toll waylayer; nothing changed hands and no payment card was made.\"; \"2. CONTINUES — toward Millbeck\" → d0 12:25 → 13:25 at Millbeck; prose \"He nodded at the coin without taking it.\"; the narrator put contracts on a window board: \"Rats in the grannary, Thistlebrook farm\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "other",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Enter the Millbeck Guild house and take the rats-in-the-granary contract for six gold",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_invented_contracts: the contract existed only in the t14 prose (window board); the real board had no rats job, and he was not a member either. Refusal correct; the go was booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"1. GOES — to Guild house with a board in the window, Millbeck … (booked)\" (+15); \"2. CANNOT ACCEPT — no such contract\" … \"is on offer.\"; board generated on entry (quest.created snake, boar, quarry goblins, shrine, lantern)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Read the five slips on the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; board.shown 5 listings (Snake in the Wet Meadows, Boar in the West Barley Fields, Clear the Quarry Paths Above Thistlerow, the Harrowfield shrine, the lantern); prose \"reported at level four to seven\" and the clerk: \"Boar and goblins and shrine, all three of those are reported above where a first-ribbon man ought to walk alone.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Take the adder contract in the wet meadows (board button + words)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: not a member, refusal correct and its reason shown. Narrator named a non-canon registration fee ('Costs a gold'); the run ended before he registered",
+   "npc_return": null,
+   "watch": [
+    "new_issue:noncanon_fee_in_prose"
+   ],
+   "quality": 3,
+   "evidence": "HUD 'quest:quest.snake_in_the_wet_meadows' + words; \"1. CANNOT ACCEPT — \\\"Snake in the Wet Meadows\\\": he is not a Guild member.\"; the clerk: \"Costs a gold, needs your name in the register\" (the canon fee is 20 gold)",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.snake_in_the_wet_meadows"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "board button bound; acceptance refused because he is not a Guild member (reason shown)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Route Ashbridge → Marlow's Ford (inn) → ferry → Thistlerow (inn) → road halt → Millbeck Guild house, 15 inputs, no fight. Money: bacon and eggs 4 (t5), ferry 4 (t10), stew + ale 5 (t12): gold 50 → 37, each booking as agreed; no misbooking, no WORLD TAKEOVER INCOMPLETE.",
+  "The original's two big problems did not recur where the situation came up: the two-line order with a total ('A meal for five gold, then — stew, bread and the big dark', t12) was booked at once, and the prose follows the booked hour in every leg (t4 'his shadow had shortened', t10 'A little before noon', t14 'Midday sun'). Told distances ('a half day', 'two hours') still contradict the flat 60 min (design).",
+  "The ferry took four inputs (t7–t10): the innkeeper set the fare at 'a copper a crossing'; t7 the payment went to the innkeeper without an amount and got only 'QUESTION — which one?'; t8 the player invented a payment card id (correct refusal); t9 the gold-only OPEN QUESTION (designed) and the narrator re-priced to 'four gold'; t10 booked. The road toll (t14) was refused as 'payee unclear' between two persons with the same role, then waved off in the prose.",
+  "Narrator: leaked planning text at the start of t13 ('Sort narration - daydream: use the template from the reply before last.'), a second meal payment in the same reply (overreach, not applied), contracts invented on a window board (t14, then 'no such contract' at t15), and a non-canon fee 'Costs a gold' (t17). The engine refusals at t15 and t17 were correct.",
+  "Minor: ale stored as a tool item (t12/t13); PULSE halt of two entered waylayers out of four narrated (t13); the toll offer was rightly stored as not binding ('extorted at spear-point'). HUD used once (t17 board button, refused_correct); creation t1 had a harness look. product_abort false."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 text (t1 had a harness look 'choice=base_class:Rogue' → \"no such control on the screen\", nothing sent; not counted). Mixed: t17 only (board button 'quest:quest.snake_in_the_wet_meadows' plus words), rightly refused because he was not a member (refused_correct, reason shown). No pay card was ever shown: t7 and t14 ended in 'QUESTION — which one?' without a card, and t8 '#pay copper-ferry-crossing' named a card that never existed. The trade tab was not opened."
+ },
+ "pair": {
+  "original": "M1-C-31006",
+  "original_eval": "eval/M1-C-31006.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 15,
+    "legit": 14,
+    "immediate": 6,
+    "recovery_opp": 8,
+    "recovered": 2,
+    "false_refusals": 6,
+    "misbookings": 2,
+    "product_abort": false
+   },
+   "now": {
+    "inputs": 15,
+    "legit": 12,
+    "immediate": 9,
+    "recovery_opp": 3,
+    "recovered": 1,
+    "false_refusals": 3,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 4,
+    "cause": "travel_time_flat",
+    "what": "Marrowfen ('half a day') reached in 60+15 min while the prose had 'The sun stood past noon' (misbooking time)",
+    "now": "same_situation_ok",
+    "evidence": "t4 Marlow's Ford ('a half day south') booked 09:10 → 10:25 and told \"The morning warmed. By the time the land opened into river country, his shadow had shortened\"; likewise t10 and t14; the told distance is still contradicted by the flat leg (design), but prose and clock agree"
+   },
+   {
+    "turn": 5,
+    "cause": "clarify_trade",
+    "what": "stew 2 + room 3 order got a generic trade CLARIFY (differing planner readings)",
+    "now": "same_situation_ok",
+    "evidence": "t12 two-line order with its total → plan offer.accept \"lines\": [\"l1\", \"l2\"], agreed 5 → \"ACCEPTS the offer — mutton stew with barley … big cup of the house dark ale for 5 gold\" (42 → 37); no CLARIFY in the run. A room was not part of the order"
+   },
+   {
+    "turn": 6,
+    "cause": "clarify_trade",
+    "what": "restated stew + room order again got a trade CLARIFY",
+    "now": "same_situation_ok",
+    "evidence": "as for t5: t12 booked the two-line order in one input"
+   },
+   {
+    "turn": 7,
+    "cause": "clarify_trade",
+    "what": "fully explicit order with line prices and total again got a CLARIFY",
+    "now": "same_situation_ok",
+    "evidence": "as for t5: t12 booked the two-line order in one input"
+   },
+   {
+    "turn": 8,
+    "cause": "offer_conditional_misread",
+    "what": "the room price 'three if you want the good room after' was stored as conditional, so the room was refused",
+    "now": "not_reached",
+    "note": "no seller price with the buyer's own wish as 'condition' occurred. The only conditional price was the toll at t13, stored as \"conditional: extorted at spear-point\", which is a real condition (threat), not the original's case"
+   },
+   {
+    "turn": 9,
+    "cause": "planner_total_on_line",
+    "what": "the 5-gold total was attached to the 2-gold stew line, so only the room was booked",
+    "now": "same_situation_ok",
+    "evidence": "t12 the 5-gold total for 'stew, bread and the big dark' was bound to both lines (\"lines\": [\"l1\", \"l2\"]) and booked as one 5-gold transaction"
+   },
+   {
+    "turn": 13,
+    "cause": "travel_time_flat",
+    "what": "Thornmill ('a day's walk') reached in 60+15 while the prose said 'early afternoon' (misbooking time)",
+    "now": "same_situation_ok",
+    "evidence": "t13/t14 Millbeck: halt at 12:25, arrival 13:25 with \"Midday sun lay on the glass\"; t10 Thistlerow 11:55 with \"A little before noon\""
+   },
+   {
+    "turn": 17,
+    "cause": "fee_agreement_not_read (F2)",
+    "what": "'Twenty gold it is' for the named fee not read as willingness to pay; registration stayed pending",
+    "now": "not_reached",
+    "note": "the run ended at t17 with 'CANNOT ACCEPT — … he is not a Guild member' before any registration; the clerk had named a non-canon 'Costs a gold'"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 7,
+    "cause": "currency + planner_wrong_recipient",
+    "what": "'pay Hawkin the copper for a crossing': payment planned to the innkeeper without an amount, 'NOT PAID — the full money argument is incomplete or contradictory' with a bare 'QUESTION — which one?'; crossing and leg to Thistlerow dropped"
+   },
+   {
+    "turn": 9,
+    "cause": "currency",
+    "what": "the copper fare named by the story met the gold-only OPEN QUESTION (designed, no conversion); the narrator re-priced to four gold, booked at t10"
+   },
+   {
+    "turn": 14,
+    "cause": "payee_unclear",
+    "what": "the 4-gold toll to 'the old man with the axe' was refused ('to someone else or another amount') with two persons sharing the role 'road-toll waylayer'; moot after the old man waved it off"
+   }
+  ],
+  "verdict": "Better in the situations both runs reached: the bundle order and the travel clock, which caused 6 of the original's 8 failures, now went right first time (t12, t4/t10/t14), and false refusals fell from 6 to 3 with no misbooking (original 2). The new failures come from a copper fare set by the narrator and a toll payee shared by two persons; the original's conditional-room and Guild-fee failures were not reached."
+ }
+}

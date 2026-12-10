@@ -1,0 +1,549 @@
+{
+ "run": {
+  "id": "M4-E-31008",
+  "phase": 4,
+  "kind": "Gegenprobe (paired opening of M1-E-31008)",
+  "guide": "nt_e_dungeon_hud",
+  "class": "Warrior",
+  "seed": 31008,
+  "city": "Ashbridge",
+  "product": "K14 = c023680d",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M4-E-31008/20261210-210443Z-nt_e_dungeon_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0299 USD left for run M4-E-31008 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_class": "budget: the lab's budget guard refused the player's call for turn 19 (turn reserve); the product had finished t18 normally, final integrity OK (0 fold errors, 0 validation problems). Not a product abort.",
+  "last_turn": 18,
+  "basis": "runs/M4-E-31008/20261210-210443Z-nt_e_dungeon_hud/ (run.json turns[].via and looks, digest.md/json, chat.jsonl panels/plans/action_input/events, player.jsonl screens, evaluation.json), logs/M4-E-31008.log"
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge to the Adventurers' Guild and ask about dungeons for a novice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\" → loc.ashbridge.verge → loc.ashbridge.guild_hall, d0 09:00 → 09:15; clerk created with her home there; clerk: \"Morning. Registration's twenty gold if that's what you're after. If it's work, the novice board's on the far wall, past the hearth.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Read the four fresh notices on the novice board, looking for dungeon work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\" → board.shown (branch loc.ashbridge, rank Novice); prose: \"posted by the Ashbridge Guild itself, 120 gold for clearing the first level of the goblin warrens half a day's east\", with the printed risk line; no invented contract.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Take the Mossback Warrens notice to the clerk to accept it, and register with the Guild as well",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct refusal: not a Guild member, so the accept was refused, and the registration stayed pending because he named no payment (the fee had to be agreed first). Cosmetic: the correction \"Alaric is NOT registered with the Guild ... the registration the last reply told of did not happen\" was sent although the prose told no registration (the clerk only explained the fee)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. CANNOT ACCEPT — \\\"Clear Mossback Warrens, Level 1\\\": he is not a Guild member. / 2. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time\"; offer.registration created (20 gold); clerk: \"So. Twenty gold, your name in this book, and the warrens notice becomes yours to take. That's what you want?\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "\"Yes, sign me up\": put twenty gold on the counter and give his name to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan (repaired) guild.register + offer.accept offer.registration agreed_gold 20 (price_evidence \"I put twenty gold on the counter\") → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\" → transaction.completed gold 20, guild.registered, Guild plate; gold 50 → 30; prose \"The coins rang on the counter and she swept them into the till\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Have the clerk stamp the Mossback Warrens contract under his name (solo)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Clear Mossback Warrens, Level 1\\\" at the Guild desk; the clerk logs it and hands him its contract slip\" → quest.status listed → active, contract slip created; clerk \"Logged, active, under Alaric, Ashbridge hall.\"; the bow-woman taking the wolf notice was corrected as background (\"remains AVAILABLE to Alaric for this Guild day\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Leave the Guild and walk east along the old quarry track to Mossback Warrens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_overreach (dungeon foes invented): the way was booked correctly (dungeon.booked, +60 min, arrival at the warrens), but the narrator walked him on into the tunnel and placed two goblins there (a spear and a sling). The engine rejected both (REJECTED creature.new:dungeon_foe, evaluation issue dungeon_foe_refused) and corrected the narrator, yet the player saw two foes that did not exist: he attacked one at t9 (refused, no target) and the narrator only took them back at t10 ('The tunnel was empty'), two extra inputs later. Minor: arrival prose 'well past noon' against the booked 10:20 (dungeon ways get no WAY TIME line)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_dungeon_foes"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to Mossback Warrens\" → dungeon.booked {\"id\":\"loc.mossback_warrens\",\"to\":620}, \"time +60 (travel)\", d0 09:20 → 10:20; prose \"The sun had leaned well past noon when the track crested a long shoulder of hill\"; world events \"REJECTED creature.new:dungeon_foe\" ×2; correction \"The goblin of the last reply is no foe here: in Mossback Warrens only the engine adds foes (its DUNGEON lines).\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Charge the spear-wielding goblin and swing his sword at it",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct refusal: the target existed only in the t8 prose (rejected by the engine), the scene had no targetable actor; nothing was spent. Root is the t8 overreach (counted there). The HUD look 'action-send:attack' was an invalid key (harness). 'charge' could not be tested as approach or skill (no Charge skill, no foe)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Basic Attack: \\\"the spear-wielding goblin\\\" is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — no targetable actor\"; look: \"\\\"action-send:attack\\\" is no control on the screen (use only the keys listed); nothing was sent\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": null,
+    "note": "no foe in the scene; the fight against the engine's lookouts began at t13 after exploring (t11)"
+   },
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Draw the sword and face the two goblins at the tunnel entrance, ready to fight the spearman",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; narrator: \"The tunnel was empty. No ledge, no crouching figures, no sling-stone waiting in a leathery palm.\" (the t8 goblins taken back).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the 'Anwesende' tab was opened (no one present); the turn went from the words"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Advance carefully along the tunnel, sword up, watching for movement",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — on into part 1 of level 1 of Mossback Warrens\" → loc.mossback_warrens.l1_s1; two lookouts created by the engine (L1 45 HP, L2 54 HP); stealth \"50% · d100 72 → FAILURE\"; prose \"on a shelf of rock jutting from the wall at the chamber's left side, knee-high, sat the two of them\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Close in on the broad lookout with the cudgel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "first look ('Näher gehen' alone, two foes) held: \"HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\"; sent with aim Lookout B + 'Näher gehen' → \"MOVES — one step closer to Goblin Lookout B (MEDIUM → SHORT)\"; the HUD offered 'Kampf beginnen', aim, skills and moves.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.mossback_warrens_c1_l1_e1_2",
+     "action:move:closer"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "the hold of the first look was right (two foes, no aim) and named the fix; sent on the second look"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "approach executed; the encounter began with the attack at t13"
+   },
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Step in and swing the sword at the broad lookout (HUD: 'Näher gehen' + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (HUD-01): the hold named the missing step and the step + attack went in one turn",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "first look aim B + Basic Attack held: \"Goblin Lookout B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent 'Näher gehen' + Basic Attack → plan move closer + use_skill warrior.basic_attack → encounter.started enc.t12; Basic Attack 21 (B 54 → 33); lookouts hit 7, 5, 4: HP 85 → 69.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Heavy Slash at Goblin Lookout B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "select-target Lookout B + select-skill Heavy Slash → Heavy Slash 31 (B 33 → 2); B 6, A 4: HP 69 → 59.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.mossback_warrens_c1_l1_e1_2",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Basic Attack to finish Goblin Lookout B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"Goblin Lookout B HP 2 - 20 → 0 DEFEATED\"; A hits 4: HP 59 → 55.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.mossback_warrens_c1_l1_e1_2",
+     "select-skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Heavy Slash at Goblin Lookout A",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "target selected explicitly → Heavy Slash 27 (A 45 → 18); A hits 4: HP 55 → 51.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.mossback_warrens_c1_l1_e1_1",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Finish Lookout A with Heavy Slash (HUD: only 'Ausweichen' selected)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "hud_selection_guard (product + test player): the HUD selection was only the minor 'Ausweichen', the typed main action Heavy Slash. Sidestep + Heavy Slash is an admissible turn (one minor, one major), but the guard refused it because the planned intent differs from the selection, with the opaque line 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten' and no hint to add Heavy Slash. Test player's part: his HUD choice did not match his words, and the sidestep only cuts ranged damage while A was ENGAGED. Nothing spent; recovered at t18",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "HUD step \"action:sidestep\" (label \"Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)\"), typed \"I finish it — Heavy Slash at Goblin Lookout A.\" → \"Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten\"; reply from the engine, no round played.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:sidestep"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "minor-only selection with a typed major: the admissible combined turn was refused with a message that names neither the cause nor the fix (select Heavy Slash too)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Sidestep and finish Lookout A with Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "steps action:sidestep, select-skill:warrior.heavy_slash, action-send → Heavy Slash on A with the target filled in (only foe left, HUD-10) → \"Goblin Lookout A HP 18 - 29 → 0 DEFEATED\"; \"LOOT ACQUIRED: / F-Rank Goblin Lookout Cudgel / F-Rank Goblin Lookout Cudgel / 4 gold\", gold 30 → 34 (prose \"a few coins, scattered from a belt pouch\"); \"LEVEL UP → Level 2\", XP 95/200. Minor: prose \"without a mark of his own to account for it\" at HP 51/85.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:sidestep",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "other",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Same course as the original up to the dungeon (Guild, registration, Mossback Warrens contract, level 1), but the original ended at t11 in the HUD block (product abort). Here the step + attack went through (t13), both lookouts were killed (t15, t18), loot and level 2 were booked, and the run ended only at the budget guard after t18 (not a product abort).",
+  "Registration: the clerk named the fee (t3, t5); \"Yes, sign me up.\" I put twenty gold on the counter was booked as PAYS 20 in one input (t6, plan repaired); contract accepted at t7 on his own request. Cosmetic: a correction 'Alaric is NOT registered' at t5 although the prose told no registration.",
+  "Narrator overreach at t8: the narrator put two goblins at the tunnel mouth; the engine rejected them (dungeon_foe_refused) and corrected, but the player attacked one at t9 (TARGET NEEDED, nothing spent) and the narrator took them back only at t10. Arrival prose 'well past noon' against the booked 10:20; dungeon ways get no WAY TIME line.",
+  "HUD: HUD-01 works (t13: the hold names 'Näher gehen' and step + Basic Attack go together); 'Aktionsziel wählen' with two foes and no aim was right (t12); HUD-10 filled the last foe as target (t18). New: t17 minor 'Ausweichen' with a typed Heavy Slash refused with the opaque 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten'. Harness: invalid key 'action-send:attack' at t9.",
+  "Combat mechanics consistent: novice-level foes (L1, L2), damage within the shown ranges (Basic Attack 21/20, Heavy Slash 31/27/29), bites 4–7 against DEF 7, loot 4 gold booked. MECH-03 (charge) was not testable (no Charge skill), MECH-02 not reached (no area attack). Minor prose slip 'without a mark of his own' at HP 51/85."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 8,
+  "turns_text": 8,
+  "combat_turns_hud": 7,
+  "refused_false": 1,
+  "harness": 1,
+  "remarks": "Counted over the 16 rated inputs (t3–t18); creation t1–t2 text. Mixed: t10 (only 'Anwesende' tab), t12 (aim + 'Näher gehen', approach before the encounter), t13–t18 (fight). Correct holds that named the fix and sent in the same turn: t12 ('Aktionsziel wählen', two foes) and t13 (Basic Attack at SHORT without a step → 'Näher gehen zusätzlich wählen'). refused_false = t17 (minor-only selection with a typed Heavy Slash, opaque message; recovered t18). harness = t9 (invalid key 'action-send:attack'; the turn went as text). HUD and words otherwise booked the same; no pay card used."
+ },
+ "pair": {
+  "original": "M1-E-31008",
+  "original_eval": "eval/M1-E-31008.eval.json",
+  "metrics": {
+   "original": {
+    "inputs": 9,
+    "legit": 9,
+    "immediate": 6,
+    "recovery_opp": 3,
+    "recovered": 0,
+    "false_refusals": 3,
+    "misbookings": 0,
+    "product_abort": true
+   },
+   "now": {
+    "inputs": 16,
+    "legit": 14,
+    "immediate": 12,
+    "recovery_opp": 2,
+    "recovered": 1,
+    "false_refusals": 1,
+    "misbookings": 0,
+    "product_abort": false
+   }
+  },
+  "original_failures": [
+   {
+    "turn": 5,
+    "cause": "fee_agreement_not_read (F2)",
+    "what": "after the named fee he put 20 gold on the counter, but no payment was planned; registration left pending, the accept failed as 'not a Guild member'",
+    "now": "same_situation_ok",
+    "note": "t6: \"Yes, sign me up.\" I put twenty gold on the counter → \"PAYS — the Guild registration fee, 20 gold\" in one input (plan repaired, agreed_gold 20 from 'I put twenty gold on the counter'); the contract was accepted at t7 on his separate request. F2 is in the frozen reader, so this is no proof for every wording (M4-E-31011 t4 'here's twenty gold' failed)"
+   },
+   {
+    "turn": 10,
+    "cause": "charge_words / engine_false_refusal",
+    "what": "'I charge' was read only as the Warrior skill Charge and the whole action was refused",
+    "now": "not_reached",
+    "note": "this Warrior chose Heavy Slash + Guard (no Charge skill); 'I charge' at t9 aimed at a phantom goblin and got a correct TARGET NEEDED. MECH-03 untested"
+   },
+   {
+    "turn": 11,
+    "cause": "hud_mark_blocks_declared_step (HUD-01)",
+    "what": "foe at SHORT, Basic Attack selected in the HUD: the HUD ignored the step and its hint blocked every send (run-ending)",
+    "now": "same_situation_ok",
+    "note": "t13: lookout at SHORT, aim + Basic Attack held with \"„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; sent with 'Näher gehen' + Basic Attack in the same turn, encounter started (enc.t12), 21 damage. Not identical: the first look's words declared no step here, so whether a typed step now counts for the HUD check is untested; a related selection-guard refusal appeared at t17"
+   }
+  ],
+  "new_failures": [
+   {
+    "turn": 8,
+    "cause": "narrator_overreach",
+    "what": "two goblins narrated at the tunnel mouth that the engine rejected (dungeon_foe_refused); the player attacked one at t9 and the narrator took them back only at t10"
+   },
+   {
+    "turn": 17,
+    "cause": "hud_selection_guard",
+    "what": "minor 'Ausweichen' selected with a typed Heavy Slash: the admissible minor + major turn was refused with 'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten'; recovered at t18"
+   }
+  ],
+  "verdict": "Better than the original in the reached situations: the fee was booked in one input (t6) and the HUD step + attack that ended the original (t11) now goes through (t13), so the fight was won and the run ended only at the budget guard. Two new failures (t8 phantom dungeon foes in the prose, t17 opaque HUD refusal), and the charge situation (original t10) was not reached."
+ }
+}

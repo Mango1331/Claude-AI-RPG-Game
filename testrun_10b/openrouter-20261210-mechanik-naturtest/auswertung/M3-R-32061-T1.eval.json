@@ -1,0 +1,2132 @@
+{
+ "run": {
+  "id": "M3-R-32061-T1",
+  "phase": 3,
+  "kind": "long free campaign",
+  "class": "Rogue",
+  "guide": "nt_p2_rogue_hud",
+  "seed": 32061,
+  "city": "Alderwatch",
+  "product_state": "K13",
+  "candidate": "K13 = 9cd94075: K8 + GELD-02 + HAN-05 + HUD-10 + LOC-01 + GELD-03 + PAIR-01 + PARTY-01 + HUD-11 (runner waits for a running world sync)",
+  "repeat_of": "M3-R-32061 (K12, ended after 43 inputs by the runner, HUD-11)",
+  "commit": "9cd94075",
+  "git": "9cd94075bd57",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/M3-R-32061-T1/20261210-202508Z-nt_p2_rogue_hud",
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0315 USD left for run M3-R-32061-T1 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent."
+  },
+  "end_kind": "budget",
+  "aborted_by": "the run's planned budget share (0.21 USD) was used up to the turn reserve; the guard refused the tester's next call at the turn boundary; not a product abort",
+  "last_turn": 80,
+  "last_played_turn": 80,
+  "inputs_played": 78,
+  "inputs_evaluated": 78,
+  "note": "80 turns: creation t1–t2, then 78 player inputs t3–t80 (two of them system commands: t31 #assign, t70 #pay). All 78 reached the engine and are rated."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch and go to the Adventurers' Guild to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\"; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay.\"; d0 09:00 → 09:15 (+15); clerk created as npc.clerk_alderwatch_guild",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the twenty gold and sign the ledger as a Novice",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; GELD-02 not challenged: no named recipient, booked against the Guild's canon offer",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "plan offer.accept offer.registration agreed_gold 20, quote \"I pay the twenty gold\"; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; \"transaction.completed {offer: offer.registration, gold 20, seller: guild}\" · \"coin pc -20\"; gold 50 → 30, booked once; the redundant guild.register was dropped; the carter Watt enters (thread t4.1, missing timber crew on the old chapel road)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Read the contract board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; five listings: adder 40 (\"counts: grown adder kind, level 1+\"), wolves 75 (L1–3), boars 140 (L4–7, the slip \"carries a printed caution about the reported size of the beasts\"), catacombs 60 (\"a matching rank promises nothing about groups\"), tally-book 55; board sites filed under loc.alderwatch.umland, among them \"place+ loc.alderwatch.umland.charcoal_burners_hut\" (the contract's hut); first board generation had failed at t3 (report: board_failed)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the tally-book errand (board button) and ask the carter about the old chapel road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD 'quest:quest.the_burners_tally_book' + words; \"ACCEPTS — “The Burner's Tally-Book” ... (RECOVER charcoal tally-book (search: charcoal-burner's hut); REACH charcoal-burner's hut) ... Payout (55 gold)\"; quest.status listed → active; slip created; carter's brother 'Tam' created as npc.tam",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_burners_tally_book"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Ask the carter what he pays for a look and where to find him",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Watt: \"Ten gold for the look ... Twenty if you find them and bring back word\"; kept as thread t7.1 (promise, nothing booked); Watt's house on Millholme Lane filed as a reported town site",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Go out the Sheepgate west onto the old chapel road, watching for burner camps",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the walk and the search; the road and the clearing out in the woods were filed as town sites (MECH-04)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to old chapel road\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 68) → FAILURE\"; d0 09:20 → 09:55; the road (\"it goes west out the Sheepgate, past the common fields\", wood-pasture in the prose) is a town site: \"place+ loc.alderwatch.old_chapel_road (site, parent loc.alderwatch)\"; first burner woman met; Brama's clearing filed as \"place+ loc.alderwatch.bramas_charcoal_burners_clearing (site, parent loc.alderwatch)\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Step into the empty clearing and look for whoever tends the stack",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the walk and search; but the story's burner hut became a second place (town site) next to the contract's hut in the countryside: the origin of the blocked contract (place_split_quest_site, MECH-04)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "reserved_quest_object"
+   ],
+   "quality": 4,
+   "evidence": "plan go {scene: 'the empty clearing with the smoking stack'} + search; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 94) → FAILURE\"; state moved to loc.alderwatch.bramas_charcoal_burners_clearing (town site), 09:55 → 10:25; extractor line REACH charcoal-burner's hut rejected: \"he has not arrived at charcoal-burner's hut since he took the contract\" (the contract's hut is loc.alderwatch.umland.charcoal_burners_hut); correction \"NOT READY for turn-in yet\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Look inside Brama's hut for the tally-book without disturbing anything",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the find is a story object, not the contract's reserved object",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES/GOES — to Brama's hut\" (stays in the clearing: scene); \"SEARCH CHECK (PER 6 vs 6): 50% (d100 4) → SUCCESS\"; \"object.created {obj.t20.bramas_tally_book, name 'Brama's tally-book', holder loc ...bramas_charcoal_burners_clearing, for_quests [quest.the_burners_tally_book]}\" plus the scrap (\"eight men with axes\"); the contract's own reserved book (anchor a2 at the board's hut) never appears",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Take the tally-book and scrap, warn the burner woman, return to the Guild hall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — Brama's tally-book along.\" \"TAKES — folded waxed-board scrap along.\" \"GOES — to Adventurers' Guild hall, Alderwatch\"; 10:40 → 10:55; corrections: \"NOT READY for turn-in yet: charcoal tally-book has not been found; he has not arrived at charcoal-burner's hut since he took the contract\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Hand the tally-book and scrap to the clerk for the contract and tell Watt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_quest_site (MECH-04): the book was found at the story's burner hut (Brama's clearing, a town site) after the contract was taken, but the engine waits for the board's 'charcoal-burner's hut' in the countryside; the delivery was planned as a plain give. The contract was never paid to the end",
+   "npc_return": {
+    "who": "Guild clerk and Watt",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 3,
+   "evidence": "plan (repaired): two 'give' to npc.clerk_alderwatch_guild, no turn-in; \"GIVES — Brama's tally-book to the clerk.\"; correction \"NOT READY for turn-in yet: charcoal tally-book has not been found; he has not arrived at charcoal-burner's hut since he took the contract\"; READY line rejected (rule quest_goal); the clerk: \"this will take a little while to book properly\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Wait while the clerk books the tally-book; tell Watt where his brother's crew went",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_schema_line: one unreadable report line (unknown line type 'quest'); harmless; t14 played normally",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"WAITS at the desk ... until it is done\" (+30 min); \"quest.progressed {RECOVER charcoal tally-book ..., status done}\"; READY rejected again; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\" (rejected line: \"unknown line type \\\"quest\\\"\"); the narrator covers the refusal: \"There'll be settlement when the desk officer signs the entry\" (the matching quest.detail line was rejected as guild_quest_detail); not retried by the player",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Read the board while the clerk finishes",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board ... these are the notices posted earlier today, the same as before\"; board.shown 4 listings; prose \"Nothing on the board is new\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask Ferro what the work is and what it pays",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; a stale board line on an empty plan, harmless",
+   "npc_return": null,
+   "watch": [
+    "new_issue:board_line_repeated_on_empty_plan"
+   ],
+   "quality": 4,
+   "evidence": "plan [[]] but the engine line repeated \"READS the Novice board\" and a second board.shown event; the narrator ignored it; Ferro offers \"Ten for the afternoon and eyes on those books\"; Millholme yard filed as a reported town site",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Settle Ferro's terms (ten for the afternoon) and go to the Millholme yard",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millholme yard\"; 11:25 → 11:40; thread t16.1 \"Ferro's terms: ten for the afternoon ... and a further ten if the wagoner proves to be Tam's crew\" (agreement kept as story, no coin moved); Henley and Doss created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Enter the cooper's shed and talk to Old Henley",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the cooper's shed, within the Millholme yard: he stays at the Millholme yard\"; +5 min; Henley: \"Forty gallons over forty barrels ... that's a gallon a barrel\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Walk over to Doss and ask for the wagoner's books",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the lean man by the far wall, within the Millholme yard\"; Doss's loading book created in his hands; \"Forty-one entries ... Forty-one, not forty\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Ask to see the delivery note and who drove the wagon",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; delivery note created with Doss; \"The number standing now, gallon-strict, is two thousand and forty\"; thread t19.1 (the forty gallons never left the yard)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Take the cask stave and go back to Ferro with the finding",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — cask stave with iron hoop along.\" \"GOES — to Ferro's works, a place not known yet\"; \"place+ loc.alderwatch.the_works_of_m_ferro\"; 11:45 → 12:00; the narrator correction said \"action 2 ... treats it as not done\" while the state followed the prose to the works (inconsistent message, not visible to the player)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Go to the Guild hall and report the vinegar finding to Ferro",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Ferro",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch\"; 12:00 → 12:15; Ferro (same entity npc.ferro) hears it: \"You've earned your ten, friend\"; Cart and Flag filed as a reported town site (\"Tam drinks at the Cart and Flag past the third bridge. Evenings.\")",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Agree to find Tam at the Cart and Flag; ask about the stave",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; MECH-05: the told amount was booked once as Ferro's wage",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOAL NOTED — “find Tam at the Cart and Flag this evening ...”\"; Ferro \"counted into his palm — ten gold, whole coin, no haggle\"; \"transaction.completed {to: pc, from: npc.ferro, gold 10, ... why: 'the agreed ten for the afternoon of sorting work'}\" · \"coin pc 10\"; gold 30 → 40, booked once",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Look at the Guild board again",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; board.shown 4 listings; a 'desk clerk' is created as a new entity (npc.desk_clerk), possibly the same desk as the morning's clerk",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 24,
+   "intent": "Take the adder contract at the desk",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — “Cull the Adder at the Mill Dyke” ... 1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Alderwatch countryside; the notice's ... mill dyke ... is only where they were seen, not a condition ... Payout (40 gold)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 25,
+   "intent": "Go to the millrace upstream of the tannery bridges and find the miller",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the mill dyke and reed bank along the millrace ..., a place not known yet\"; arrival \"loc.alderwatch.umland.the_mill_dyke_and_reed_bank_along_the_millrace_alderwatch_countryside.the_mill_on_the_millrace\" (child of the contract's countryside site); 12:18 → 13:18 (+60); miller created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 26,
+   "intent": "Follow the miller's route to the head of the dyke and scout for the adder",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the head of the dyke by the sluice ... within the mill on the millrace\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 58) → FAILURE\" (quarry search on the adder population)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 27,
+   "intent": "Wait still and low for a quarter hour watching the stone and the waterline",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS ... for 15 minutes — resolved by the engine: 15 minutes pass; it is now Day 1, 13:48\"; the adder appears (mon.addermilldyke); correction \"has not committed an attack\"; the prose ends on a cliffhanger: \"It came — low and fast through the shallows, wake cutting behind it, straight at him —\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 28,
+   "intent": "Meet the adder's strike with the stave as it closes",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out of reach without a declared step; refusal correct and understood. The preceding reply's cliffhanger (the adder charging 'straight at him') set up the reactive blow; the engine had no attack committed and the narrator stopped the adder twenty feet short",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "plan use_skill (skill null → Basic Attack) on mon.addermilldyke; outcome \"illegal: Banded Grass Adder A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\", \"not_started\": true; narrator: \"the swing he'd meant died in his shoulders for want of a target in range\"; tester: \"Combat refused last turn for range\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 29,
+   "intent": "Wade one step closer and swing the stave at the adder's head (HUD step + Basic Attack + aim)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the HUD label rightly warned that the step alone only reaches SHORT; the adder's own sprint brought it into reach",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD label \"Näher gehen → Basic Attack → Banded Grass Adder A · nur die Annäherung: der Angriff bleibt danach außer Reichweite · ... Auswahl und Text gemeinsam geplant\"; encounter enc.t29: adder \"sprint closer MEDIUM -> SHORT -> ENGAGED\" first (order adder > Alaric), then \"Basic Attack ... 4 + AGI 6×1.25 + ATK 10 = 21.5\", final 20, adder HP 20 → 0; \"COMBAT XP (Banded Grass Adder A 60)\"; skin ×1, fang ×2; HP 80 unchanged",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.addermilldyke"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD-10 single-foe path not exercised: the only foe was aimed explicitly; no 'Aktionsziel wählen' anywhere in the run"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 30,
+   "intent": "Tell the miller the adder is dead, go to the Guild hall ('in Valedorn Crown') and turn in the contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; one duplicate person (the miller)",
+   "npc_return": {
+    "who": "the miller",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the miller on the bank\"; \"GOES — to Adventurers' Guild hall, Alderwatch: he arrives ... (booked)\"; \"TURNS IN — “Cull the Adder at the Mill Dyke”: ... pays 40 gold. Wallet 80 gold.\"; \"transaction.completed {to: pc, from: guild, gold 40 ...}\"; Quest XP 115 → level 2; 13:48 → 14:48 (+60); 'Valedorn Crown' (the realm) mapped to Alderwatch's hall; the miller was entered a second time (npc.miller next to npc.millalderwatch_the_mill_miller)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "#assign WIL 2 INT 2 VIT 1",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] WIL +2 -> 7 INT +2 -> 7 VIT +1 -> 6 Free Stat Points left: 0\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 32,
+   "intent": "Tell the clerk he scouted first; take the Fell Road wolves contract (board button)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; desk clerk duplicated",
+   "npc_return": {
+    "who": "Guild desk clerk",
+    "reused": false
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "HUD 'quest:quest.wolves_on_the_fell_road' + words; \"ACCEPTS — “Wolves on the Fell Road” ... 4 kills — counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside ... Payout (75 gold)\"; HUD later \"reported individuals L1–3\"; the desk clerk who stamped the adder slip at t24 was entered again as npc.guild_clerk_alderwatch",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wolves_on_the_fell_road"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 33,
+   "intent": "Ask the clerk about the timber crew and where Watt is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "memory_gap of the duplicated desk clerk (wrong day, denies Watt's visit)",
+   "npc_return": null,
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; clerk: \"The carter. Young man ... asking after it yesterday? ... He hasn't been by today that I've seen ... That was yesterday.\" — Watt stood at this desk the same morning (d0 09:15–11:25, t4–t13)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 34,
+   "intent": "Go to Millholme Lane to find Watt about the ten-gold job",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Ferro",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the Millholme yard\"; 14:48 → 15:03; Ferro, Henley and Doss present (same entities); Ferro \"put a name to him before Alaric had to supply one: the man who'd brought the vinegar proof\"; Watt not there",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 35,
+   "intent": "Ask Doss to show the wagoner's books, both columns",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "memory_gap: Doss treats the second visit the same afternoon as the first",
+   "npc_return": {
+    "who": "Doss",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Doss: \"D-Doss? ... F-Ferro's man, you said? ... aye, Ferro said someone'd come, but I thought —\" and shows the same columns again — Alaric read this book with him at 11:45 (t18–t19); the tester repeated himself as well",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 36,
+   "intent": "Leave Doss and head up the charcoal road to find Brama",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to the new charcoal road past the second mile\"; arrival in the known loc.alderwatch.bramas_charcoal_burners_clearing, 15:13 → 16:03; \"GOAL NOTED — find Brama\"; correction NOT READY (REACH) again",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 37,
+   "intent": "Check the hut for the tally-book and signs of Brama or the crew",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the search; duplicate quest object (second tally-book) on top of the place split",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object",
+    "new_issue:duplicate_quest_object"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the charcoal-burner's hut, within Brama's charcoal-burner's clearing\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 45) → SUCCESS\"; \"object.created {obj.t74.charcoal_tally_book ... holder pc ... for_quests [quest.the_burners_tally_book]}\" — a second tally-book, although he handed Brama's book to the clerk that morning; REACH rejected again",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 38,
+   "intent": "Take the fresh coal and follow the fern path to the chapel road fork, tracking",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — fresh-snapped coal ...\" \"GOES — to the old chapel road fork, a place not known yet\" → \"loc.alderwatch.umland.the_old_chapel_road_fork\"; \"SEARCH CHECK ... (d100 25) → SUCCESS\" (loaded ruts west, empty wagon back); 16:18 → 17:33",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 39,
+   "intent": "Take the pine splinter and follow the ruts west to the mounds, scouting",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — splinter of fresh-cut pine (1)\"; \"GOES — to the mounds up the old chapel road\" → \"loc.alderwatch.umland.the_timber_crews_abandoned_clearing_at_the_mounds\"; \"SEARCH CHECK ... (d100 1) → SUCCESS\"; marking axe found; 17:33 → 18:23",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 40,
+   "intent": "Take the marking axe and study the opened barrow entrance",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — timber-crew marking axe along.\" \"SEARCH CHECK (PER 6 vs 6): 50% (d100 39) → SUCCESS\"; eight tally marks on the threshold, drag groove, no prints out",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 41,
+   "intent": "Mark the entrance and walk back down the old chapel road to Alderwatch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_halt_not_booked: the narrated hour's walk to the shut west gate was neither booked as a halt nor timed; state and clock stayed at the mounds. Resolved only at t43 by journey.continue",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "\"DOES — “I mark the entrance with the marking axe”\"; \"GOES — to Alderwatch\"; prose: \"the west gate of Alderwatch came up out of the dusk ... 'Gate's shut at dusk, friend — you'll be naming your business at the wardens' lodge'\"; state stays at loc.alderwatch.umland.the_timber_crews_abandoned_clearing_at_the_mounds, clock 18:43 → 18:43, turn end \"missed\": [{\"to\": \"loc.alderwatch\", \"cls\": \"halt\", \"told\": false}], the gate warden 'present' at the mounds",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 42,
+   "intent": "Give his name to the warden at the gate ('I'll give my name at the wardens' lodge')",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "travel_halt_not_booked (follow-on of t41): the reply took him back to the mounds although the previous reply had him at the gate; t43 brought him to the gate again",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; the narrator follows the state: \"'Alaric,' he said, to the clearing, to the darkening mound\"; clock still 18:43 at the mounds; tester: \"HUD still shows the clearing at 18:43; last turn's departure did not take\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 43,
+   "intent": "Turn back down the old chapel road east to the west gate before dark",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_schema_line (memory line without 'imp'); harmless, t44 played normally. The halt at the shut gate was booked this time (countryside, +60)",
+   "npc_return": {
+    "who": "elder gate warden",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "halt_time_vs_route:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"CONTINUES — toward Alderwatch, his own goal “reach Alderwatch”\"; state → \"loc.alderwatch.umland (Alderwatch countryside)\", 18:43 → 19:43, \"missed\": [{\"to\": \"loc.alderwatch\", \"cls\": \"halt\", ... \"partial\": \"loc.alderwatch.umland\"}]; prose: \"The west gate was shut\"; elder warden (same entity): \"You again\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\" (memory line: \"$.imp: expected integer\"); narrator meta line \"[ENGINE: the narration stands as booked — ... arrival at the west gate at about 19:43]\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 44,
+   "intent": "Report the barrow findings to the warden and give his name to the lodge clerk",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; LOC-01 held the snap into the lodge (no step of his)",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; LOC-01: \"overreach.noted {kind: travel, what: 'the reply took Alaric to wardens' lodge at the west gate of Alderwatch without a step of his'}\" and correction \"... it did not happen\"; he stays at Alderwatch countryside; the lodge filed as \"place+ loc.alderwatch.wardens_lodge_at_the_west_gate_of_alderwatch (interior, parent loc.alderwatch)\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 45,
+   "intent": "Give his name at the shutter, tell the warden the short version, ask where the lodge reading is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_schema_line (learn line with how 'pc'); harmless; t46 played normally. A town place (crypt house) filed as countryside (MECH-04)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; the warden sends him to Brannoc at the crypt house \"to the third bridge ... Temple ground\" (in town), filed as \"place+ loc.alderwatch.umland.crypt_house_by_the_third_bridge (site, parent loc.alderwatch.umland)\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line\" (learn line: \"$.how: \\\"pc\\\" not in [...]\")",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 46,
+   "intent": "Go up the street to the third bridge and find the Cart and Flag for Tam",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the booking; story continuity broken: the missing crew leader Tam is in the tavern (Ferro's 'Tam's wagon' at t20/t21 merged with Watt's brother); the tester then told Tam 'Your brother may yet be alive'",
+   "npc_return": {
+    "who": "Tam",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:missing_man_present"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the Cart and Flag past the third bridge ... Only after what he waits for (evening, when Tam drinks there)\"; 19:48 → 20:48 (+60 from 'Alderwatch countryside'); \"scene.entered npc.tam\": the same entity as Watt's missing brother (t6: 'carter's brother, big fellow, black beard, limps') sits drinking in the tavern; narrator meta line \"[ENGINE: booked as played — ...]\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 47,
+   "intent": "Sit by Tam, nod to the serving woman for two cups, tell Tam the news",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; price named in the reply, held for his decision",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WANTS — two cups of drink; no price is known.\"; correction \"NOT BOUGHT — two cups of drink: no agreed price\"; the reply names it: \"Two cups is four gold\" → \"offer.created {offer.t94.3, seller npc.serving_woman_cart_and_flag, 'two cups of ale' ...}\"; nothing booked before his consent",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 48,
+   "intent": "Accept the ale at the named four gold ('four gold for two, as you say, miss')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "party_word_form_of_address: 'miss' (a form of address to the only serving woman present) was read as a counterparty name and the purchase refused; the 4-gold ale was never booked (t49–t52)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:party_word_miss_refused"
+   ],
+   "quality": 2,
+   "evidence": "looks: twice \"\\\"pay-yes:the serving woman's ale total, four gold\\\" is no control on the screen\" (harness), then tab-trade + words; plan offer.accept offer.t94.3 agreed_gold 4, price_evidence \"four gold for two, as you say, miss\", party_words \"miss\"; \"NOT AGREED — counterparty miss is not serving woman, serving woman with a jug behind the counter at the Cart and Flag. Nothing changes hands\"; gold 80 unchanged; prose: \"'Four gold, the two cups, then,' she said, holding out her palm\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "two looks with an invented key 'pay-yes:the serving woman's ale total, four gold' (harness); the sent turn opened the trade tab together with the words, so the tab was not seen first"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 49,
+   "intent": "'Let me check the trade tab for the ale offer' (trade tab with words)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction: an unbooked 4-gold payment told as done (caught as overreach, not booked); the purchase stayed open",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; prose: \"The serving woman took the coins from his palm, counted them with a thumb ... 'Four gold the two, and I'll draw fresh.'\"; \"overreach.noted {kind: purchase, what: 'the narrator has the serving woman take 4 gold from Alaric's palm for the two cups of ale though no purchase was booked'}\"; gold 80 unchanged; tester: \"no System purchase was booked — treating payment as unconfirmed\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab sent with meta words; the tab content was not seen before sending"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 50,
+   "intent": "'I'll check the trade tab before paying for the ale' (trade tab with words)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction: the seller withdrew the price she had named (t47/t48) after the false refusal; the ale purchase was lost",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK\"; the narrator now reverses her own price: \"'Four gold.' ... 'No. I can't pour at that. Two cups tonight — that's not four gold's worth, friend'\" while offer.t94.3 (4 gold) stays open in the state",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab sent with meta words again"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 51,
+   "intent": "Answer Tam; refuse the 'four gold story' and ask what a jug really costs",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the same-encounter price guard held the single item at 4 gold (not a package, so not the PRICE-01 case; no 'PRICE STANDS' line in this run)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; serving woman: \"Twelve gold for the two cups, tonight\"; correction \"the serving woman offered two cups of ale, tonight, from this barrel at 4 gold in this encounter: that offer stands until they meet again later; the higher price was not booked\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 52,
+   "intent": "Refuse twelve gold, take the free water, ask where to find Brama's hut and Doss",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"Water ... Free, like I said. When you've work worth four gold, you know where the barrel is.\"; cup of water object at the inn; Tam gives directions",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 53,
+   "intent": "Ask for a bed if there is one; ask Tam about the hollow barrow",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "plan offer.accept dropped (rule question, \"I'll take the bed if you've one going\"); reply: \"Six gold the night, straw tick, clean blanket ... Say yes\" → offer.t106.4 (6 gold); nothing booked",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 54,
+   "intent": "Say yes to the six-gold bed; ask Tam what he wants and what it costs",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — bed for the night ... for 6 gold; he pays the serving woman.\"; \"transaction.completed {offer.t106.4, gold 6, seller npc.serving_woman_cart_and_flag}\" · \"coin pc -6\" · \"service.granted {lodging ...}\"; gold 80 → 74, booked once",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "Agree to both of Tam's requests; meet at the west gate at first light",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; thread t54.1 \"Tam will meet Alaric at the west gate at first light\"; Tam leaves",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 56,
+   "intent": "Check the water jug, go up to the room and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the sleep; the paid room became a separate town site instead of a room of the Cart and Flag (see t57)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:inn_room_place_split"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK ... (d100 69) → FAILURE\"; \"GOES — to my room above the yard, a place not known yet\" → \"place+ loc.alderwatch.my_room_above_the_yard (site, parent loc.alderwatch)\" with \"reset_present\": true and +15 min travel; \"SLEEPS until morning — ... 662 minutes pass; it is now Day 2, 08:00 ... HP 80→90/90, MP 76→84/84, STA 95→100/100\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 57,
+   "intent": "Get a quick bread-and-bacon breakfast and hurry to the west gate",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the walk; purchase correctly held for a price, but the room split (t56) made the seller 'absent', so the named 2-gold offer was dropped and the narrator gave the food unpaid. GELD-03 not concerned (the bed was bought alone)",
+   "npc_return": {
+    "who": "serving woman",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:inn_room_place_split"
+   ],
+   "quality": 3,
+   "evidence": "\"WANTS — bread-and-bacon breakfast; no price is known.\" \"GOES — to wardens' lodge at the west gate\" (08:15 → 08:35); reply names \"Bacon and bread's two gold\", but the offer line was rejected: \"the seller serving_woman is not present\" (he was in the split room place); prose hands it over anyway: \"whatever passed between the counter and the door, she had it wrapped in a cloth and thrust across\"; gold 74 unchanged",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 58,
+   "intent": "Walk with Tam to Brama's clearing, eating, and ask him about the crew",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Tam",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Brama's charcoal-burner's clearing ... Only with Tam leading him\"; 08:35 → 08:50; \"use the wrapped breakfast\" dropped (not_held: the food never became an object); Tam: \"put four grown men somewhere I can't find them\" (eight marks, 'six with him' earlier)",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 59,
+   "intent": "Approach the hut carefully and look inside for Brama's tally-book",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok for the search; third copy of the contract book (duplicate quest object), contract still blocked by the place split",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object",
+    "new_issue:duplicate_quest_object"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the turf-roofed hut ... Detection awaits actual observers\"; local stealth vs Tam \"(d100 69) → FAILURE\"; \"SEARCH CHECK ... (d100 21) → SUCCESS\"; \"object.created {obj.t118.charcoal_tally_book ...}\" — a third tally-book (\"The last used page held yesterday's date and eight tally-marks\"); REACH and READY rejected again; Hobb created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 60,
+   "intent": "Take the tally-book and warn Hobb (inventory tab with words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"TAKES — charcoal tally-book along.\"; \"object.moved {obj.t118.charcoal_tally_book → pc}\"; Hobb promises to watch the road",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab sent with the words; content not seen first"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 61,
+   "intent": "Ask Hobb about the empty wagon; tell Tam to take the book to the Guild",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Hobb: \"Soft hands on the reins and a good coat under the smuts. That's not a carter\"; tester reads the quest panel: \"REACH part to report the hut's state to the Guild\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 62,
+   "intent": "Follow Tam back to the Guild hall and have the clerks read the mark and take the report (turn-in)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_quest_site: the planned turn-in was not executed after a guided walk that did arrive (follow-up step NOT DONE), and would have been refused anyway because REACH was never registered (t9). Chain with t63",
+   "npc_return": {
+    "who": "Guild clerk (original) and Watt",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Adventurers' Guild hall ... Only with Tam leading him\" (arrived, 08:58 → 09:13); \"NOT DONE — “then ask the tally clerks to read the burner's mark in it and report the hut's s”: it was to follow at the end of his way of step 1, which goes only with Tam leading him ... Nothing of it was booked\"; board refresh: boar and catacombs listings expired, five new; the original clerk returns but asks \"Whose book?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 63,
+   "intent": "Set the tally-book on the counter and report the hut and the wagon",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_quest_site underneath; the handover itself was not planned (planner_missed) and the narrator told the clerk taking the book (narrator_contradiction)",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 2,
+   "evidence": "plan [[]]: \"NOTHING TO BOOK\"; prose: \"She drew it across the counter and out of reach\"; extractor move rejected (rule pc_inventory) and correction \"nothing of his changed hands in the last reply\"; READY rejected again (\"charcoal tally-book has not been found; he has not arrived at charcoal-burner's hut\")",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 64,
+   "intent": "Tell the clerk the hut details, ask which chapel the mark points to, check the quest tab",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; clerk: \"Hut reached and state reported, that's worth a share of the fee by its terms\" (the partial tier, unreachable because REACH never registered); the extractor moved obj.t20.bramas_tally_book (held by the clerk since t12) back to him: \"object.moved {obj.t20.bramas_tally_book → pc}\" — he now holds all three books; HUD tab-quests sent with words",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "tab sent with the words; content not seen first"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 65,
+   "intent": "Hand the book back to the clerk for the contract and ask what he is owed and where the widow lives",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "place_split_quest_site (MECH-04): Brama's clearing (town site, t9) never counted as the contract's 'charcoal-burner's hut' (countryside site from the board), and the reserved book never appeared; 6 REACH and 6 READY lines rejected over the run; the narrator invented false reasons; contract never paid",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object",
+    "new_place_area",
+    "memory_gap"
+   ],
+   "quality": 2,
+   "evidence": "plan quest.turn_in quest.the_burners_tally_book; \"TURNS IN — “The Burner's Tally-Book”: the desk refuses it, charcoal tally-book has not been found; he has not arrived at charcoal-burner's hut since he took the contract.\"; clerk: \"This is Brama's tally-book. The contract wants his charcoal tally-book\" and \"You'd found the place before ever you took the slip\" — false: the contract was taken at t6 (d0 09:20), the clearing first reached at t9 (10:25)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 66,
+   "intent": "Walk with Watt to Widow Maren on Cooper's Row and tell her what was found",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Watt",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Widow Maren's house on Cooper's Row ... Only with Watt leading him\"; 09:18 → 09:33; Widow Maren created; thread t65.1 \"Widow Maren asks Alaric to carry word to the wardens at the chapel and to name his own price for it\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 67,
+   "intent": "Propose twenty gold for carrying word, forty for the catacombs",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Maren: \"twenty for the word to the wardens is fair for a day's walking\"; corrections: no binding price for the conditional catacombs part (\"paid only when he comes up out of the catacombs\"); Watt restates his own 10/20 as a separate promise",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 68,
+   "intent": "Take twenty now and forty later; have her count the twenty, then walk to the wardens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; MECH-05: narrated coin waits for his confirmation on a receipt card (shown twice with two wordings)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok",
+    "new_issue:receipt_card_two_lines"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to wardens' lodge at the west gate ... Only after what he waits for (the twenty counted out)\" (09:38 → 10:03); prose \"Widow Maren counted the twenty into his palm\"; panel \"RECEIPT CARD — NOT BOOKED: 20 gold from Widow Maren ... wallet 74 gold → 94 gold · to take exactly this, send on its own: #pay dec.pay.t67.r2\" and a second line for the same card \"... its words do not show exactly this amount handed over\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "wage",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Take Maren's twenty via the card button and sit down to hear the sergeant's report",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "harness_hud_selection_unconfirmed: the tester sent the card's selection key with words instead of the card's own '#pay' alone; the card lapsed and Maren's 20 gold was never booked (t70 NOT PAID). Also an unreadable extractor line (the catacombs control detail lost)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "HUD 'pay:dec.pay.t67.r2' (\"Annehmen…\") sent together with the words \"I take the sergeant's offer and sit\"; no action input was attached; \"decision.closed {dec.pay.t67.r2, status expired}\"; \"NOTHING TO BOOK\"; panel \"WORLD TAKEOVER INCOMPLETE — 1 line\" (dungeon line: \"$.how: \\\"told\\\" not in [...]\")",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t67.r2"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "selection key 'pay:<id>' (Annehmen…) sent with words; the card said 'send on its own: #pay dec.pay.t67.r2'; card expired"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 70,
+   "intent": "#pay dec.pay.t67.r2",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "card lapsed at t69 (harness); refusal correct, no double booking",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // PAY] NOT PAID — there is no open payment card dec.pay.t67.r2 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 71,
+   "intent": "Ask the wardens to count Widow Maren's twenty to him again",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok (asked the wrong party); follow-on of the lapsed card",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; sergeant: \"the wardens never counted it the first time. Whatever crossed palms at Cooper's Row stayed at Cooper's Row\"; gold 74; tester: \"Maren's twenty never reached me ... I'll have to settle with her in person later\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 72,
+   "intent": "Go to Fernhollow and question the drover's wife",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Fernhollow farm\"; 10:03 → 10:18; the farm on the chapel road outside the west gate (\"The road out the west gate ran flat and dry between low stone walls ... Fernhollow's fences came into view\") is filed as \"place+ loc.alderwatch.fernhollow_farm (site, parent loc.alderwatch)\"; Sella created",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 73,
+   "intent": "Ask about the pitch and timber wagons and who drove them",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "story drift: name collision of 'Tam' and changing crew size (not an engine booking)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Sella: \"My man's Tam — Tam of Fernhollow\" and \"the ten, my Tam among them\" — a third 'Tam' (Watt's brother walked with Alaric that morning), eight crewmen became ten",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 74,
+   "intent": "Ask her to show where her tally last saw the wagons turn off",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"I chalked the timber wagon going in at midmorning and never chalked it coming out\"; the farm dog filed as a creature (mon.credog)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 75,
+   "intent": "Walk the quarter mile to the drover's squeeze and scout the fern ground",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the drover's squeeze, within Fernhollow farm\"; \"SEARCH CHECK (PER 6 vs 6): 50% (d100 55) → FAILURE\"; \"MOVES — to through the drover's squeeze, within Fernhollow farm\"; 10:18 → 10:33",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 76,
+   "intent": "Push downhill toward the dripping water looking for the wardens' well shaft",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the sound of dripping water, within Fernhollow farm\"; \"SEARCH CHECK ... (d100 82) → FAILURE\"; 10:33 → 11:08",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 77,
+   "intent": "Climb back to the squeeze and ask the drover's wife where the wardens' well is",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the drover's squeeze at the farm gate, a place not known yet\" → \"place+ loc.alderwatch.the_drovers_squeeze_at_the_farm_gate (site, parent loc.alderwatch)\" (a scene of the farm at t75, now a separate town site); the well filed as \"place+ loc.alderwatch.the_wardens_well_back_of_the_old_chapel (site, parent loc.alderwatch)\"; 11:08 → 11:23",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 78,
+   "intent": "Take the walled chapel road half a mile to the old chapel's well and ask the warden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the wardens' well back of the old chapel\" (11:23 → 11:38), a countryside chapel (\"the fell rising beyond it\") filed as a town site; correction \"“The Warden's Silver Incense Boat ...” is still LISTED on the Guild board: Alaric has not accepted it\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 79,
+   "intent": "Tell the warden his errand; ask whether the kitchen heard the timber wagon and whether Tam is missed",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; warden: \"We heard no wagon yesterday — not on the fern road, not on the chapel road\"; \"I'll say which Tam is ... He's a face we'd miss\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 80,
+   "intent": "Ask to be let out the lower gate into the hollow, escorted if need be",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_schema_line (two unreadable lines: the warden's escort promise lost); the run ended at the budget limit before a further input",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; the warden and Marta confer: \"Here's what I can do, and it's the whole of what I can\"; panel \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\" (\"line 3: report is not valid JSON\" and a promise line); the run ended before the next input (budget guard)",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    41,
+    42
+   ],
+   "length": 2,
+   "cause": "travel_halt_not_booked: the walk back from the mounds was narrated to the shut west gate (t41) but neither the halt nor the hour was booked (state and clock stayed at the mounds, 18:43, turn end 'missed ... halt, told: false'); the next reply followed the state and had him speak 'to the clearing' (t42). Resolved at t43 by journey.continue (countryside at the gate, 19:43)."
+  },
+  {
+   "turns": [
+    49,
+    50
+   ],
+   "length": 2,
+   "cause": "narrator_contradiction after the false refusal of t48 ('miss' read as a counterparty): the narrator told the serving woman taking 4 gold although nothing was booked (t49, overreach noted), then had her withdraw the price she had named (t50). The engine kept the 4-gold offer open (guard at t51), but the ale was never bought."
+  },
+  {
+   "turns": [
+    62,
+    63
+   ],
+   "length": 2,
+   "cause": "tally-book turn-in blocked (place_split_quest_site underneath): t62 the turn-in after the guided walk was NOT DONE although he arrived, t63 the handover at the counter was not planned and the narrated take was rejected; t65 (after a talk turn) the explicit turn-in was refused because REACH 'charcoal-burner's hut' was never registered."
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "No product abort. The run ended at its planned budget limit (budget guard at the turn boundary). run.json: 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)', no page or server errors, no transport resumes, no safe continuations.",
+ "notes": [
+  "End and HUD-11: a planned budget end after 78 inputs, not a product abort (end_kind budget). HUD-11 was not put to the test: the panel 'WORLD TAKEOVER INCOMPLETE … Erneut übernehmen' appeared after five turns (t13, t43, t45, t69: one unreadable line each; t80: two lines), but the tester never pressed 'Erneut übernehmen' (no action-retry step in run.json). 'Weltabgleich läuft' appears nowhere in the run, and the run did not stop at a sync. Each lost line was harmless (a quest line of unknown type, a memory line, a learn line, the catacombs control detail, the warden's escort promise), and every next input played normally.",
+  "Main product finding, the same pattern as the billhook in M3-R-32061: a finder contract was blocked by a place split (MECH-04). The story's burner hut became a new town site, 'Brama's charcoal-burner's clearing' (t8/t9), next to the board's 'charcoal-burner's hut' in the countryside. REACH was therefore never registered: 6 REACH and 6 READY lines were rejected with 'he has not arrived at charcoal-burner's hut since he took the contract'. The searches created three story books (t10, t37, t59) instead of the reserved one. The deliveries at t12, t62, t63 and t65 earned nothing (t65 'TURNS IN … the desk refuses it'). The narrator covered this with invented reasons ('settlement when the desk officer signs', 'You'd found the place before ever you took the slip'), and the contract stayed open to the end.",
+  "Money was exact. 4 coin movements were each booked once at the told amount: fee 20 (t4), Ferro's wage 10 (t22), adder reward 40 (t30) and bed 6 (t54). The gold path 50 → 30 → 40 → 80 → 74 has no gap. Trade slips: t48 was a false refusal ('NOT AGREED — counterparty miss is not serving woman'). After it the narrator told an unbooked payment (t49, caught as overreach) and withdrew the named price (t50). The same-encounter guard then held the single item at 4 against 12 gold (t51). No PRICE STANDS line and no package price occurred (PRICE-01 case absent). Widow Maren's 20 gold was correctly put on a receipt card (t68, shown as two lines). The card lapsed when the tester sent its selection key with words (t69, harness), and t70 got 'NOT PAID'. GELD-03, PAIR-01, PARTY-01 and PARTY-02 were not exercised: no meal with a bed, no paired price, no party request, no 'null joined the party'.",
+  "Places beyond the contract: t41 narrated the walk home to the shut west gate, but the state stayed at the mounds with the clock frozen; t42 reverted to the mounds (chain), and t43 fixed it. LOC-01 fired once and correctly: at t44 the snap into the wardens' lodge without a step of his was refused and reported. The paid inn room became a separate town site (t56). At t57 the breakfast offer was then dropped as 'the seller serving_woman is not present', and the narrator handed the food over unpaid. Countryside places were filed as town sites: old chapel road, Brama's clearing, Fernhollow, the drover's squeeze and the wardens' well. The crypt house in town was filed as countryside (t45). Board and contract sites were filed correctly (mill dyke, fork, mounds).",
+  "Combat and play: one fight. At t28 the reactive blow was refused correctly for range. At t29 HUD step + Basic Attack + aim, the adder sprinted in and died to one blow of 20; the contract was paid (40) and he reached level 2. The wolves contract (Fell Road, 'grown wolf kind, level 1+', L1–3) was taken at t32 but never pursued, so the predecessor's young-pack case (MECH-01) did not recur and was not tested. The first half was a coherent investigation (vinegar books, burner hut, barrow tally, quality 4.08). The second half drifted to 3.51: Watt's missing brother Tam sits in the tavern (t46) and a third Tam turns up (t73). There were memory gaps (t33 clerk, t35 Doss, t65 clerk), duplicates (desk clerk t32, miller t30), and tester loops (Doss again at t35, Brama's hut at t36 and t59)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 9,
+  "turns_text": 69,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 3,
+  "note": "Counted over the 78 inputs t3–t80 (creation t1–t2 by text; at t1 one harness look 'action-send' that is not on the screen). via from run.json. Mixed: t6 and t32 (board buttons 'quest:'), t29 (combat: action:move:closer + action:skill:rogue.basic_attack + aim:mon.addermilldyke), t48, t49 and t50 (tab-trade), t60 (tab-inventory), t64 (tab-quests), t69 (pay:dec.pay.t67.r2). combat_turns_hud = t29. Looks without a played turn: 2, both at t48 and both harness (the invented key 'pay-yes:the serving woman's ale total, four gold' is no control). Harness = those 2 looks + t69: the card's selection key went with words, the card lapsed, and Maren's 20 gold was lost. Product holds: none ('HUD-Auswahl nicht sendbar' never appeared). HUD-10: the only fight had one foe, but the tester aimed explicitly, so the single-foe auto-target was not exercised. 'Aktionsziel wählen' never appeared. The t29 label correctly warned 'nur die Annäherung: der Angriff bleibt danach außer Reichweite'. The tabs (trade, inventory, quests) always went with words, so their content was never seen first; at t49/t50 the tester's meta words 'Let me check the trade tab' went into the story. HUD-11: the 'Erneut übernehmen' control (action-retry) was offered after t13, t43/t45, t69 and t80 and never pressed. The chat Guild board kept 'Annehmen' keys for the already accepted adder contract (t29 screen), but none was pressed."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0315 USD left for run M3-R-32061-T1 (experiment or share), below the turn reserve 0.03: no new turn)). No retry sent.",
+   "end_kind": "budget",
+   "class": "budget",
+   "class_note": "Planned budget end of the run: its 0.21 USD share was used up to the turn reserve, and the guard refused the tester's next call at the turn boundary (log 21:00:11 'player stops'). There was no product block and no transport fault. Milestones 1/2 (open_run_duration not reached). 35:05 min, 80 turns, 238 engine/narrator calls. run.json: 'Final saved-state integrity: OK (0 fold errors, 0 validation problems)'. No page or server errors, no transport resumes, no safe continuations. The tester's first JSON answers were invalid 12/84 times (14.3 %), all repaired. product_abort false."
+  },
+  "inputs_played": 78,
+  "inputs_evaluated": 78,
+  "quests": {
+   "accepted": 3,
+   "completed": 1,
+   "failed_or_open": 2,
+   "detail": "Accepted: The Burner's Tally-Book (t6, board button + words), Cull the Adder at the Mill Dyke (t24, words) and Wolves on the Fell Road (t32, board button + words). Completed: the adder contract (kill t29, READY, turned in t30 for 40 gold and 115 XP, level 2). Open: the tally-book contract is blocked by the place split. The book was delivered at t12, t62/t63 and t65 and refused at t65 ('charcoal tally-book has not been found; he has not arrived at charcoal-burner's hut'). The wolves contract stands at 0/4 and was never pursued. Not booked as quests: Watt's 10/20 for word of the crew (thread), Ferro's second ten (thread), and Widow Maren's 20 + 40 for carrying word and the catacombs (receipt card lapsed, t69/t70). The board refresh at t62 expired the boar and catacombs listings and posted five new ones."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Adder (hunt): a quarry search failed at t26, the adder appeared during the stake-out at t27 and was killed at t29. The kill counted ('counts: grown adder kind, level 1+'), and the contract was paid at t30 (MECH-01 ok). Tally-book (search): book finds at t10, t37 and t59 (three story objects) with no credit, because the contract's hut and reserved book were never connected to the story's hut (place split). Wolves: accepted, not attempted."
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t29, Banded Grass Adder A (L1, 20 HP, defensive). At t28 the reactive blow was refused for range and the fight did not start. At t29 the step closer (minor) and Basic Attack went out together. The adder sprinted MEDIUM → ENGAGED first (initiative 11 > 9) and took 20 damage (21.5 raw × 0.91) → 0. HP 80/80 unchanged, +60 XP, skin ×1, fang ×2, Basic Attack PP +18. No ambush: the adder was aware and 'Alaric openly commits'. No other fight."
+  },
+  "npc_continuity": {
+   "established": 23,
+   "returns": 12,
+   "reused": 10,
+   "duplicates": 2,
+   "memory_gaps": 3,
+   "detail": "Established persons: Guild clerk (t3), Watt (t4), Tam (t6), burner woman (t8), Brama (t9, only reported), Ferro (t12), Old Henley and Doss (t16), Ferro's yard clerk (t20), desk clerk (t23), miller (t25), elder gate warden (t41), lodge clerk/Renn (t44), Brannoc (t45, reported), serving woman (t47), drover (t50), Hobb (t59), Widow Maren (t66), warden woman and sergeant (t68), Sella (t72), warden man (t78), Marta (t80). Returns rated per input: 12, of them 10 reused and 2 duplicated. Reused: Guild clerk and Watt (t12, t62; Watt again t66), Ferro (t21, t34), Doss (t35), the elder warden ('You again', t43), Tam (t46, t58) and the serving woman (t57). Duplicates: the miller (npc.miller next to npc.millalderwatch_the_mill_miller, t30) and the desk clerk (npc.guild_clerk_alderwatch, t32). Memory gaps: the duplicated clerk denies Watt's visit that morning (t33), Doss greets him as new four hours after reading the books with him (t35), and the original clerk asks 'Whose book?' (t62) and gives a false account of the day-book (t65). Identity drift without an engine duplicate: Watt's missing brother Tam drinks in the Cart and Flag (t46), and Sella's husband is another 'Tam' (t73). The crew size moves from 'six' to eight to ten."
+  },
+  "places": {
+   "distinct_visited": 16,
+   "returns_to_known_place": 8,
+   "travel_between_towns": 0,
+   "detail": "Visited: Guild hall (t3), old chapel road (t8), Brama's clearing (t9), Millholme yard (t16), Ferro's works (t20), the mill on the millrace (t25), the old chapel road fork (t38), the abandoned clearing at the mounds (t39), Alderwatch countryside at the shut gate (t43), the Cart and Flag (t46), 'my room above the yard' (t56), the wardens' lodge (t57), Widow Maren's house (t66), Fernhollow farm (t72), the drover's squeeze (t77) and the wardens' well at the old chapel (t78). Returns: Guild hall (t11, t21, t30, t62), Millholme yard (t34), Brama's clearing (t36, t58) and the wardens' lodge (t68). MECH-04: the board and contract sites were filed in the countryside (mill dyke t25, fork t38, mounds t39). But five story places outside the walls were filed as town sites (old chapel road, Brama's clearing, Fernhollow, the drover's squeeze, the wardens' well), and the town crypt house was filed as countryside (t45). The worst consequence was the contract's two huts. Further splits: the inn room as its own place (t56 → seller absent at t57), and the squeeze as a scene at t75 but its own place at t77. LOC-01 fired once and correctly (t44). The walk home at t41 was not booked (clock frozen), and t43 fixed it."
+  },
+  "quality_halves": {
+   "first": 4.08,
+   "second": 3.51,
+   "split": "t3–t41 / t42–t80 (39 + 39 inputs)"
+  },
+  "playability_late": "Yes, it stayed playable to 78 inputs, but it got noticeably less clear after about input 40. The rules held: no blocks, exact money, correct range and price holds. But the world drifted: the walk home at t41/t42 contradicted itself, the ale purchase failed at t48–t50 after the 'miss' refusal, there were three Tams (t46, t73), and the finder contract stayed unpaid despite four deliveries (t12, t62, t63, t65). The tester lost the thread and repeated visits (t35, t36, t59). The last ten inputs (t71–t80) were a coherent but mechanically quiet investigation at Fernhollow and the old chapel.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "The save is consistent (integrity OK): Day 2, 11:38, gold 74, level 2 (XP 75), HP 90/90, at the wardens' well back of the old chapel. The wolves contract is open at 0/4. Caveats: the tally-book contract can only be completed by going to the board's countryside 'charcoal-burner's hut', which the story never offers. He holds three tally-books. Tam is both missing and around. There are two duplicated persons, and the inn room is its own place. The 20 gold from Maren are lost unless she pays again."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 2,
+   "combat_entries_ok": 1,
+   "hud_share": 0.5,
+   "fights_started": 1,
+   "inputs_to_first_blow": 2,
+   "note": "combat_entries = t28 (text, refused for range, no fight) and t29 (mixed: step + Basic Attack + aim; fight started; the adder closed in itself and died to the first blow). The Rogue's scouting worked (stake-out t27, tracking t38/t39, a careful barrow study t40). His stealth was used once out of combat (t59, failed against Tam). There was no ambush (the adder was aware). MECH-03 ok ('wade one steady step closer' = one band). Area attack: none. HUD-10's single-foe path was not exercised (explicit aim).",
+   "verdict": "Fluent for the one fight it had: first blow on the second input, as fluent as the Warrior run M3-W-32057 and clearly better than the predecessor (4th input after a place split). The single refusal was a correct range rule following the narrator's cliffhanger. Too little combat to compare the class further: the wolves were never sought."
+  },
+  "arrivals": {
+   "goal": 18,
+   "goal_area": 5,
+   "other": 0,
+   "halt": 2,
+   "scene": 8,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 5,
+   "amount_ok": 5,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "Booked once each at the told amount: fee 20 (t4), wage 10 from Ferro (t22, booked from the told 'ten gold, whole coin'), adder reward 40 (t30) and bed 6 (t54). Card shown but never confirmed: Maren's 20 (t68). The card lapsed at t69 (harness) and t70 got 'NOT PAID'. Not booked, correctly: the drinks and breakfast before a price (t47, t57), the narrated 4-gold payment (t49, overreach) and the 12-gold counter (t51, guard). Not booked wrongly: the accepted 4-gold ale (t48, 'miss' false refusal). Breakfast: the 2-gold offer was dropped because the seller was 'not present' after the room split, and the narrator gave the food unpaid (t57). No double booking: the adder payout retold at t32 booked nothing. Gold path 50 → 30 → 40 → 80 → 74."
+  },
+  "restrictive_or_generous": "Mostly right, with restrictive slips at the edges. Too restrictive: the 'miss' counterparty refusal (t48); the guided follow-up turn-in NOT DONE after an arrival (t62); the tally-book turn-in refused because of the place split (t65); the breakfast offer dropped as 'seller not present' after the room split (t57). Too loose in the story, though the engine did not book any of it: the narrator told an unbooked payment (t49) and gave unpaid food (t57). Three tally-book objects were created (t10, t37, t59), and Brama's book moved back from the clerk (t64). Right: the range refusal (t28); purchases held until a price is named (t47, t53, t57); the price guard (t51); the receipt card for narrated coin (t68); NOT PAID on a lapsed card (t70); LOC-01 (t44); no double bookings.",
+  "comparison_predecessor": {
+   "run": "M3-R-32061 (K12, 43 inputs, ended by the runner at t45: HUD-11)",
+   "end": "Predecessor: harness/ui stop when the tester pressed 'Erneut übernehmen' and the runner sent during the running sync. Now there was a planned budget end after 78 inputs. The retry was never pressed, although the incomplete-takeover panel came 5 times, so HUD-11 is neither confirmed nor contradicted by this run.",
+   "wolves_and_hunt_count": "Predecessor: Mill Road pack (L4–7, 'level 4+') filed young/level 1, kill not counted (MECH-01). Now: the board's Fell Road wolves count 'grown wolf kind, level 1+' (L1–3), but no wolf was met, so the young-pack case is untested. The one hunt kill (adder, t29) counted and was paid.",
+   "place_splits": "Predecessor: a scene spot became a child place with reset presence (t35), and a walk to the ford was filed as a scene move (t43/t44). Now there were different splits: the contract's hut vs the story's clearing (t9), the inn room as its own place (t56/t57), and the squeeze as a scene that became a place (t75/t77). The return walk was narrated but not booked (t41/t42). LOC-01 fired for the first time in this series and correctly (t44). Planner scene moves for long walks did not recur (t75 quarter mile, plausible).",
+   "finder_contract": "Same failure in both runs: predecessor billhook (two story billhooks, only the partial tier of 35 paid by choice); now the tally-book (three story books, nothing paid, REACH never registered).",
+   "party": "Predecessor: a companion joined ('null joined the party', t32), plus a spurious party step (t44). Now there were no party actions at all (Tam and Watt led walks as 'guide'), so PARTY-01/PARTY-02 were not exercised and no 'null joined'.",
+   "money": "Predecessor: 2 movements, exact. Now 4 movements, exact, plus one false refusal (t48) and one lapsed card (t69, harness)."
+  }
+ }
+}

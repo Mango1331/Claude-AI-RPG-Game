@@ -455,12 +455,13 @@ test('KR2-09 counter-cases: another word, a part of the word and a direct addres
     assert.match(partyWhy(null, 'Tam, innkeeper of the Painted Stag', "I'll buy the common dagger and hand over the coins. Done, Innkeep.") || '', /counterparty/, 'a direct address says the name');
 });
 
-// ------------------------------------------------------------------------------------------------ KR2-10
-// P1-H-31017 #5, #15, #16: his ways to a place not known yet out on the land ("the wooded hills" from the realm road) never
-// arrived: the engine ends such a find only where the report's place line puts him (world.js openFindGoal, §13.4.3), but
-// the report was told of every GO "nothing to answer about his arrival (the engine books it)"; it reported none, and he
-// stayed "On the way to the wooded hills" with no travel time for twelve inputs ("NOT ARRIVED — … stopped on the way").
-// The report is now told, for exactly such a way, that the engine cannot book this arrival and how it ends.
+// ------------------------------------------------------------------------------------------------ KR2-10 / KR2-14 (rolled back)
+// P1-H-31017 #5, #15, #16 (KR2-10: his ways to a place not known yet out on the land, "the wooded hills" from the realm road,
+// never arrived) and P2-R-24053-T1 #43–#44, #56–#58 (KR2-14: finds nearby out on the land, "up the west drove track" from
+// Gill's Point, location and clock stayed): K14 told the report, for exactly such a way, that the engine cannot book this
+// arrival and that only its place line ends it. Mechanikrunde N7 A (ENT-423, Paket 4) rolls both hints back: the engine
+// makes the ordinary place of such a way and books its arrival where the report is silent (world.js madeDestination); the
+// report only halts it. The original cases arrive in naturtest_travel.test.js; here: the request no longer carries the hint.
 import { extractionRequest, processReplyAny } from '../../src/v4/runtime.js';
 async function requestAfter(text, to, { onLand = true, calls = ['plan'] } = {}) {
     const g = await newCampaign();
@@ -472,31 +473,6 @@ async function requestAfter(text, to, { onLand = true, calls = ['plan'] } = {}) 
     const req = extractionRequest(g.chat, id, content);
     return { g, user: (req?.messages || []).map((m) => m.content).join('\n') };
 }
-const FIND_HINT = /GO 1 goes to find the wooded hills, a place not known yet, out on the land: the engine cannot book this arrival\. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true/;
-
-test('KR2-10 a way to a place not known yet out on the land tells the report that only its place line ends it', async () => {
-    const { g, user } = await requestAfter('I take the right fork toward the wooded hills.', { new: 'the wooded hills' });
-    assert.equal(g.state().places[g.state().scene.at]?.kind, 'realm', 'set out from the realm road');
-    assert.match(user, FIND_HINT, 'red: only "nothing to answer about his arrival (the engine books it)"');
-    assert.match(user, /nothing to answer about his arrival \(the engine books it\)/, 'the answer line of the GO is unchanged');
-});
-
-test('KR2-10 counter-cases: a known place and a place not known yet in his town keep the GO answer alone', async () => {
-    const known = await requestAfter('I walk to the Alderwatch Guild hall.', HALL, { onLand: false, calls: ['plan', 'board'] });
-    assert.match(known.user, /nothing to answer about his arrival/);
-    assert.doesNotMatch(known.user, /goes to find/);
-    const town = await requestAfter("I look for the cooper's yard.", { new: "the cooper's yard" }, { onLand: false });
-    assert.ok(town.user.length > 0);
-    assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
-});
-
-// ------------------------------------------------------------------------------------------------ KR2-14
-// Naturtest Phase 2, P2-R-24053-T1 #43–#44 and #56–#58: at a place out on the land (the warden's office at Hollow Bridge,
-// Gill's Point, sites of the Alderwatch countryside) his ways to places not known yet ("up the west drove track") were finds
-// nearby: "GOES — to find …, here in Gill's Point". The reply walked them off, the report gave no place line, and location
-// and clock stayed for three inputs. Such a find ends only by the report's place line (world.js findScope), as KR2-10's way
-// further out; the KR2-10 hint excluded every find nearby. Recorded requests of all 779 replies: the hint now stands in 31
-// turns of 8 runs, 23 of which never arrived. The GO answer and the narrator's line are unchanged.
 const GILLS = 'loc.alderwatch.umland.gills_point';
 async function requestFrom(at, text, to, extra = {}) {
     const g = await newCampaign();
@@ -510,19 +486,29 @@ async function requestFrom(at, text, to, extra = {}) {
     const req = extractionRequest(g.chat, id, content);
     return { g, user: (req?.messages || []).map((m) => m.content).join('\n') };
 }
+const NO_HINT = /the engine cannot book this arrival/;
 
-test('KR2-14 a find nearby out on the land tells the report that only its place line ends it', async () => {
-    const { g, user } = await requestFrom(GILLS, 'We back away quiet up the west drove track.', { new: 'the west drove track' });
-    assert.equal(g.state().scene.at, GILLS, 'set out from a site of the countryside');
-    assert.match(user, /here in Gill's Point/, 'the GO answer is unchanged');
-    assert.match(user, /GO 1 goes to find the west drove track, a place not known yet near Gill's Point: the engine cannot book this arrival\. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true/,
-        'red: only "here in Gill\'s Point" (the KR2-10 hint left out every find nearby)');
+test('KR2-10 rolled back (N7 A): a way to a place not known yet out on the land carries no hint; the GO answers as an ordinary way', async () => {
+    const { g, user } = await requestAfter('I take the right fork toward the wooded hills.', { new: 'the wooded hills' });
+    assert.equal(g.state().places[g.state().scene.at]?.kind, 'realm', 'set out from the realm road');
+    assert.doesNotMatch(user, NO_HINT, 'until Mechanikrunde P4: "GO 1 goes to find the wooded hills, … out on the land: the engine cannot book this arrival"');
+    assert.match(user, /nothing to answer about his arrival \(the engine books it\)/, 'the answer line of the GO is unchanged');
 });
 
-test('KR2-14 counter-cases: a find in his town and a find within a place he names keep the GO answer alone', async () => {
+test('KR2-14 rolled back (N7 A): a find nearby out on the land carries no hint; it reads as an ordinary way', async () => {
+    const { g, user } = await requestFrom(GILLS, 'We back away quiet up the west drove track.', { new: 'the west drove track' });
+    assert.equal(g.state().scene.at, GILLS, 'set out from a site of the countryside');
+    assert.doesNotMatch(user, NO_HINT, 'until Mechanikrunde P4: "GO 1 goes to find the west drove track, a place not known yet near Gill\'s Point: …"');
+    assert.match(user, /GOES — to the west drove track, a place not known yet: he arrives there unless/, 'until Mechanikrunde P4: "here in Gill\'s Point"');
+});
+
+test('KR2-10/14 counter-cases unchanged: a known place, a find in his town and a find within a place he names carry no hint either', async () => {
+    const known = await requestAfter('I walk to the Alderwatch Guild hall.', HALL, { onLand: false, calls: ['plan', 'board'] });
+    assert.match(known.user, /nothing to answer about his arrival/);
+    assert.doesNotMatch(known.user, /goes to find/);
     const town = await requestFrom(null, "I look for the cooper's yard.", { new: "the cooper's yard" });
     assert.ok(town.user.length > 0);
-    assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
+    assert.doesNotMatch(town.user, /goes to find/);
     const within = await requestFrom(GILLS, 'I walk down to the reed line.', { new: 'the reed line' }, { within: GILLS });
     assert.ok(within.user.length > 0);
     assert.doesNotMatch(within.user, /goes to find/, 'a find within a place he named keeps its own frame');

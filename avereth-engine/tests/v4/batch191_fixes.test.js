@@ -222,14 +222,16 @@ test('P3 negative: legacy met follows a confirmed arrival and checks the reporte
     // him to another town without a step of his; he stays in Ashbridge with the widow there
     const told = 'The widow came down one step of her stoop to meet him';
     const stray = await reply191L('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), deltas: a.deltas.map((d) => (d.type === 'arrive' ? { ...d, at: 'loc.glassmere' } : d)) }));
-    assert.equal(stray.state().scene.at, 'loc.ashbridge.tanners_close');
+    // Mechanikrunde N7 A (ENT-423): 'loc.ashbridge.tanners_close' → with no line that puts him anywhere his own way to the
+    // widow's door arrives by default: the engine makes that place in Ashbridge (local) – still never Glassmere
+    assert.match(stray.state().scene.at, /^loc\.ashbridge\.widow_hesse/);
     assert.ok(stray.state().scene.present.includes('npc.widow_hesse'));
     // Arch-P3/4 (§13.4.3): old → the arrival reported in another town moved him to Glassmere; new → a change of settlement
     // without a step of his is never booked (the answer's at and arrive are no lines): he stays in Ashbridge; the step's
     // words name her and she is where he is, no met_not_known_here
     const far = await reply191L('r191', 26, (a) => ({ ...metAs('npc.widow_hesse', told)(a), expected: { 1: { ...a.expected[1], at: 'loc.glassmere', met: [{ who: 'npc.widow_hesse', evidence: told }] } },
         deltas: a.deltas.map((d) => (d.type === 'arrive' ? { ...d, at: 'loc.glassmere' } : d)) }));
-    assert.equal(far.state().scene.at, 'loc.ashbridge.tanners_close');
+    assert.match(far.state().scene.at, /^loc\.ashbridge\.widow_hesse/, 'Mechanikrunde N7 A: his own way arrives by default, in Ashbridge');
     assert.ok(!(far.record.rejected || []).some(r => r.rule === 'met_not_known_here'));
     assert.ok(far.state().scene.present.includes('npc.widow_hesse'));
     // W T12 original: Hedwin came along (arrive.with); no met to refuse (unchanged: Arch-P3/4 engine item, see ledger)

@@ -379,7 +379,9 @@ test('D2 protections: a way to a far place or the whole town is coupled and the 
         assert.equal((x.o.state.searches || []).length, 0, `${label}: no search remembered`);
         assert.equal(x.o.state.features['feat.hall_stone'].hidden, true, `${label}: the hall's stone stays hidden`);
         const travel = [...playerEvents(x.t), ...(x.o.record.events || [])].filter((e) => e.t === 'time.advanced' && e.d.why === 'travel').reduce((n, e) => n + e.d.minutes, 0);
-        assert.equal(travel, { nothing: 0, 'the place': 15, 'a halt': 7 }[label], `${label}: travel time`);
+        // Mechanikrunde N7 A (ENT-423): nothing: 0 → a report that puts him nowhere and halts nothing lets the way arrive by
+        // default: the old tannery is made in Ashbridge and the local way's 15 minutes are booked, as for the place line
+        assert.equal(travel, { nothing: 15, 'the place': 15, 'a halt': 7 }[label], `${label}: travel time`);
     }
     // the held search is part of the player's record: a reload between his message and the reply keeps it
     const t = await playTurn(chat, '*i walk over to the east gate and search the gatehouse wall there*', 'Alaric walked over to the east gate.', { plan: [PLAN(D2_PLAN(GATE))], extract: [EXTRACT({ scene: null, expected: {}, deltas: [arrive(GATE, 'Alaric walked over to the east gate')] })] });

@@ -88,7 +88,7 @@
     {
       "type": "go",
       "summary": "For local movement toward a perceptible person, sign or vantage in this scene use to:{\"scene\":\"focus in his words\"}. Looking alone takes no GO. Following directions out of a building or into another site changes the location. For actual travel, entry or crossing use the established place id, or {\"new\":\"place name\"} for a genuinely new site. within is only the established habitat for exploring an unnamed part of it.",
-      "plan_summary": "For local movement toward a perceptible person, sign or vantage in this scene use to:{\"scene\":\"focus in his words\"}. Looking alone takes no GO. For actual travel, entry or crossing use the established place id, or {\"new\":\"place name\"} for a genuinely new site. mark: the MARKS id he goes to; after: what must happen first, in a few literal words (not his own step); guide: the PRESENT id of whom he follows or who leads him; alone: true when he goes without his companions.",
+      "plan_summary": "For local movement toward a perceptible person, sign or vantage in this scene use to:{\"scene\":\"focus in his words\"}. Looking alone takes no GO. For actual travel, entry or crossing use the established place id, or {\"new\":\"place name\"} for a genuinely new site. mark: the MARKS id he goes to; after: what must happen first, in a few literal words (not his own step); guide: the PRESENT id of whom he follows or who leads him; alone: true when he goes without his companions. A passage he pays for and takes now (a ferry, boat, cart or ride) is his go too: to where it carries him, with needs on that offer.accept or pay.",
       "args": {
         "to": {
           "ref": "place"

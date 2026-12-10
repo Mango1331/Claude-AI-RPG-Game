@@ -9,7 +9,11 @@
   "N5-scene": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht.",
   "N5-open": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt.",
   "N5-fight": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt.",
-  "T2": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor."
+  "T2": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor.",
+  "N7-GO": "N7 A (ENT-423, Fachplan §12.6): Ein autorisiertes GO zu einem noch unbekannten Ziel trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find …, here in …: where the story shows him get there“. Nur der Zeilentext ändert sich; die Antwort des Laufs nennt den Ort selbst, gebucht wird wie zuvor.",
+  "N7-default": "N7 A (ENT-423): Die Antwort meldet für das neue Ziel weder Ort noch Halt. Die Engine legt den gewöhnlichen Ort im Gebiet des Startorts an (aus einer Siedlung heraus in ihr bzw. bei mehr als der Kappungszeit ins Umland; ohne Siedlung im Gebiet bzw. Reich), bucht die Standardankunft dorthin und die Wegzeit nach §13.4.4 (15 lokal, 60 sonst); erzählte Zeit desselben Zuges wird nicht doppelt gebucht. Ein bekannter Ort wird nach dem bestehenden Namensabgleich wiederverwendet. Bisher blieb er stehen, die Uhr lief nur mit der Erzählzeit.",
+  "N7-adapter": "N7 A (ENT-423) an einer Adapterantwort (ADAPTED MOCK, tools/extract_adapter.mjs): Die alte Antwort meldete die Ankunft in einer Form, die der Adapter nicht als Ankunftszeile überträgt (arrive an einer bekannten Ortskennung → nichts, Standardankunft des alten Vertrags; arrive nach place.reported desselben neuen Orts → Ortszeile known told). Ohne Ankunftszeile bucht N7 A die Standardankunft an einem neu angelegten Ort mit dem Plannernamen. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Name, der den gegenwärtigen oder einen schon bekannten Ort anders nennt, wird ein zweiter Ort; der aktuelle Vertrag meldet die Ankunft als Ortszeile known here alaric_here (dann kein neuer Ort). Kein Engineeingriff für historische Adapterformen.",
+  "T4": "T4 (ENT-424, N8 A): arrivalFloor ist nur innerhalb derselben Siedlung bzw. desselben Gebiets (Habitat) oder Dungeons lokal (15 Minuten). Ein Weg in ein anderes Gebiet, an einen Ort direkt im Reich oder in einen Dungeon bucht die bestehende 60-Minuten-Pauschale (bzw. ihren Rest nach erzählter Zeit); 15/60 und feste Routen bleiben unverändert. Bisher reichte, dass beide Orte irgendein Gebiet haben."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -629,6 +633,408 @@
    "category": "semantic",
    "cause": "T1",
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar R is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b16-rogue-sale#27": {
+   "fingerprint": "sha256:dc18e49cf050ea9fa76ec335e4ed0c4e604007c7362f040d7ad57bafa2308e5a",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the Weir Crossing landing past the fullers' racks“"
+  },
+  "b16-rogue-sale#29": {
+   "fingerprint": "sha256:550856a1d38b7ec48ab7bd0f5291e3d1811d4e2ebc8477ab5d63d8908a128004",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the second gravel bar“"
+  },
+  "b16-rogue-sale#30": {
+   "fingerprint": "sha256:6d630f8198b7250a781204114ed777b94144c9316661223437d9678189e23a0e",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_second_gravel_bar <loc.glassmere> by:reply | MOVE loc.glassmere.the_second_gravel_bar the second gravel bar | TIME 15 travel"
+  },
+  "b17-mage#87": {
+   "fingerprint": "sha256:3be709223c5af6c94c31a59ef6c29a45d9e24d5d1e568cd62cf53e6031cf6a3d",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Ashbridge's market“"
+  },
+  "b17-mage#101": {
+   "fingerprint": "sha256:f9b65e7bc1c30d78d5f43dbc01f4a11eb71fc1d904cfd3c6a7dfdb31072fa776",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the eel-fisher's hut“"
+  },
+  "b17-mage#111": {
+   "fingerprint": "sha256:313d54f418ea577db29fe262fb15bb38fbf3a1c7760c1deb214c3c8751674e6a",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the far bank“"
+  },
+  "b17-rogue#25": {
+   "fingerprint": "sha256:4aec06c3058c4d01389987db4a4b5e56b12d6059cc0c02f56446a1a6f4271d35",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the brokerage desk“"
+  },
+  "b17-rogue#35": {
+   "fingerprint": "sha256:9534e027e71174977eb82f3cb4815bf00ad2e12cdc6549cad8f3cd7a0abdf4e5",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the nearest eel-weirs along the plank walkway“"
+  },
+  "b17-rogue#36": {
+   "fingerprint": "sha256:1a7b36e61267e90f38e2bae234b56efa25f9321069eaba9af00e0cfeb0acd922",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_nearest_eel_weirs_along_the_plank_walkway <loc.glassmere> by:reply | MOVE loc.glassmere.the_nearest_eel_weirs_along_the_plank_walkway the nearest eel-weirs along the plank walkway | TIME 15 travel"
+  },
+  "b17-rogue#71": {
+   "fingerprint": "sha256:bc4312c4ff60d9a1b8e5d477362dc82f0c6645001b4a089eced7040e18389b98",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „back along the walkway toward the fisher's camp and town“"
+  },
+  "b17-rogue#169": {
+   "fingerprint": "sha256:1b2cd07cd78a0d27b6059f80507d7854c42d8a5ddcf4c9d9998896f1d94fa2ff",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the nearest inn“"
+  },
+  "b17-warrior#19": {
+   "fingerprint": "sha256:01a75b244f5230401865565c2020b041059bb4229a3239c3f3fde05dcb9b95f7",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a blacksmith or armourer's shop in Alderwatch“"
+  },
+  "b17-warrior#23": {
+   "fingerprint": "sha256:3c4e3d732ff75a4e2cd990ca32ec33f0a8fd62e142ec22a604159347a1b6a715",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „outside the forge“"
+  },
+  "b17-warrior#24": {
+   "fingerprint": "sha256:6be2f87404556086b861118d8cbd10401fb67d2f82745337c8c63c8cfc11607f",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.alderwatch.outside_the_forge <loc.alderwatch> by:reply | MOVE loc.alderwatch.outside_the_forge outside the forge | TIME 15 travel — GO „outside the forge“ an der Schmiede: ein zweiter Ort neben der Schmiede (bekannte Grenze: anders benannter gegenwärtiger Ort)."
+  },
+  "b17-warrior#61": {
+   "fingerprint": "sha256:a63610b5620dc999fba3c81c5a17b70c1d654b92e93bc60eb0f9717ca88dbc7c",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „out of the bramble toward Valedorn“"
+  },
+  "b17-warrior#63": {
+   "fingerprint": "sha256:f47741afe67f491947448266cc1f07236832ffcf7c2bafdcb225a36a7fc8288f",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „an inn“"
+  },
+  "b17-warrior#161": {
+   "fingerprint": "sha256:a7cd81651350413d95f9b250dfe290ebe06d469fd71e02e9aae5702633c359a1",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the timber yards“"
+  },
+  "b17-warrior#162": {
+   "fingerprint": "sha256:82d7a3a586fc48a838cc3a78d5a3c4391300c632f9636de9e093d6246592bfda",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.crownheart.the_timber_yards <loc.crownheart> by:reply | MOVE loc.crownheart.the_timber_yards the timber yards | TIME 15 travel | TIME 10 narration"
+  },
+  "b17-warrior#183": {
+   "fingerprint": "sha256:4b7589b6106bc1b1409a7f564f114521c43ea6aad7b267e8150234b47cf67083",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „lodging in town“"
+  },
+  "b17-warrior#187": {
+   "fingerprint": "sha256:61210c05492b6c275e6a707e2bd23b9006308b3ead2540b897883f1c0c4a1c32",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „up to the room“"
+  },
+  "b17-warrior#221": {
+   "fingerprint": "sha256:8bbdca2eb8aad681f918cc7facc8c65883fc05da25648941707596cfbf57f0e5",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a smith's shop in Crownheart“"
+  },
+  "b17-warrior#223": {
+   "fingerprint": "sha256:e463c9d8be017ff16a55a27cb83ee8b680397e0f34a7b9d597f621bf015d741a",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the Thornhollow charcoal-burners' camps“"
+  },
+  "b17-warrior#257": {
+   "fingerprint": "sha256:6a5705b32d470c88c2bdeff51428c4253a4bc3fe2ebece1e3542e83365e3e5bf",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the best smith's shop“"
+  },
+  "b17-warrior#269": {
+   "fingerprint": "sha256:a704c44b3df58a76470ee16ec5ab4a07d9561bc35c5fc6b97b9191468d2b5e6f",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the smaller back room upstairs“"
+  },
+  "b18-rogue#83": {
+   "fingerprint": "sha256:67cb039a3f7dee68b76b044ce01ce1dacf2862f262f9e390bf2e6da9055eb1cb",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Gristbeck“"
+  },
+  "b18-rogue#85": {
+   "fingerprint": "sha256:a2aa851faef2a915bc8ecb8efcbe81d215320ea4ebcb501e2facf3e95430cc6b",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „inside the inn“"
+  },
+  "b18-rogue#91": {
+   "fingerprint": "sha256:6202cf368a192129d92191f45cb69fa0954d638566cc3afcbec310a72c240ab5",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „downstairs to the common room“"
+  },
+  "b18-rogue#92": {
+   "fingerprint": "sha256:f7c199b9e6b14789e4c3547dacc7db27f58a1207f9bdbdc307527c89e4945e15",
+   "category": "mechanical",
+   "cause": "N7-adapter",
+   "reason": "N7 A (ENT-423) an einer Adapterantwort (ADAPTED MOCK, tools/extract_adapter.mjs) (Paket 4). Fall: PLACE loc.gristbeck.downstairs_to_the_common_room <loc.gristbeck> by:reply | MOVE loc.gristbeck.downstairs_to_the_common_room downstairs to the common room | TIME 15 travel | REJ offer | PLACE loc.thistlemoor <realm.valedorn_crown> by:reply — GO „downstairs to the common room“ im Gemeinschaftsraum der Gristbecker Herberge; die alte Antwort meldete arrive an der bekannten Kennung (vom Adapter fallen gelassen). Neuer Nachbarort, 15 Minuten, die Wirtin bleibt zurück und ihr Angebot wird abgelehnt (Verkäufer nicht anwesend)."
+  },
+  "b18-rogue#93": {
+   "fingerprint": "sha256:03bfce526c1ecb6a4f0ff25335e593d2bb8edf082eefe72d6fad137ea79f94cf",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Tam Weldon's forge“"
+  },
+  "b18-rogue#119": {
+   "fingerprint": "sha256:646a98b6beb1f8e54e14fb04627902fadedf5a6eec0423b545bdec162432e53b",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the mill“"
+  },
+  "b18-rogue#123": {
+   "fingerprint": "sha256:28d04fdf269f2371438f852ee9a201e128d96f967f6ea3c3d5c863ce42c533d3",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the Guildhall“"
+  },
+  "b18-rogue#139": {
+   "fingerprint": "sha256:366acd45d11c6c08c86fabe4eb5bfd7f46b7bfb133651555fe155ee9ad7ee915",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the upper pond upstream past the mill“"
+  },
+  "b18-rogue#140": {
+   "fingerprint": "sha256:fc902fc2cf4e177ffd2111207dd325d3352cc0449282ba61a36f8b7448269f58",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.the_upper_pond_upstream_past_the_mill <realm.valedorn_crown> by:reply | MOVE loc.the_upper_pond_upstream_past_the_mill the upper pond upstream past the mill | TIME 60 travel"
+  },
+  "b18-rogue#167": {
+   "fingerprint": "sha256:ba3bfd6d2913327766798a52ec4cdff440614bb1e28de16c0b05d8262afb020a",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Master Hult“"
+  },
+  "b18-rogue#189": {
+   "fingerprint": "sha256:41ab1b790334baa30f0c15b51bc8e7b2084cd21a3654dd23772fad376aa10548",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the leatherworker's shop“"
+  },
+  "b18-rogue#197": {
+   "fingerprint": "sha256:1e7e402c4f5c286ec4baabaf35a3c527663fc1fe4fcedb91be4db7fcaa34b488",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the midden past the water gate“; GO zu „a smith or weapons merchant in Gristbeck“"
+  },
+  "b18-rogue#259": {
+   "fingerprint": "sha256:aeda5fbd405ef6f0a309d39c81d8436b1ac11f85ce619068124fc471067e4873",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a merchant still open tonight“"
+  },
+  "b18-rogue#315": {
+   "fingerprint": "sha256:0be1912adc8cd1e80f88d591186aa66e5ea361eb49d27d4ab258a40c5c9b4bf6",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the nearest inn“"
+  },
+  "b18-warrior#35": {
+   "fingerprint": "sha256:1ad900d3cf903b9b17153e5a778d1f2420cf80757a585e50ad73c7535d77ea5b",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a good smith in Alderwatch“"
+  },
+  "b18-warrior#163": {
+   "fingerprint": "sha256:9ff64cdabaf721a6f77144c66bc92b0ef95de7d090d95b37d2d155bc73aa2946",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the part-buyer's awning on the market street“"
+  },
+  "b18-warrior#259": {
+   "fingerprint": "sha256:1b94fda0e404a2a97292ca4245416d4cc797a35c1ba9d33cc87e8a414b1945cb",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the nearest inn“"
+  },
+  "b18-warrior#378": {
+   "fingerprint": "sha256:fa2840898ea9297a64067e31a3bcf6a65f93d3f307e669d3e96fd3664ddda5bd",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.bramble_rise_above_the_oak_fold <realm.valedorn_crown> by:reply | MOVE loc.bramble_rise_above_the_oak_fold bramble rise above the oak fold | TIME 60 travel"
+  },
+  "b19-mage#17": {
+   "fingerprint": "sha256:3f95c80365b8b8d3b254db621c39975695fd4f4420b4c8ee252022f1ded88353",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the Ashbridge east gate“"
+  },
+  "b19-mage#18": {
+   "fingerprint": "sha256:73c32e38d3349fb93d69b1856c894bb2b4cc625511eb57a1f3ab6d2b28b92025",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.ashbridge.the_ashbridge_east_gate <loc.ashbridge> by:reply | MOVE loc.ashbridge.the_ashbridge_east_gate the Ashbridge east gate | TIME 15 travel | TIME 60 narration"
+  },
+  "b19-mage#19": {
+   "fingerprint": "sha256:e9b34f218cc0b4322343be9ceb2d7dba7128b79530fd900cbf88106ce3f4eecd",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the old quarry“"
+  },
+  "b19-mage#37": {
+   "fingerprint": "sha256:d2f86ce34c8ab70154786cf7fb746a1a12a02cab215edce92b81cd2ec9499363",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the broker counter“"
+  },
+  "b19-mage#62": {
+   "fingerprint": "sha256:c3df34672d65917d3d75cc246a83571f2e1548e30d0f16fe15e550acfb4fa26f",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: TIME 15 narration | PLACE loc.tall_reed_weirs <realm.duskreach> by:reply | MOVE loc.tall_reed_weirs tall-reed weirs | TIME 45 travel"
+  },
+  "b19-mage#66": {
+   "fingerprint": "sha256:0ee2496ce23b9816b1fa820cc5b2e8471ea6e58aaed2d268a0e59d0a747673d5",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: TIME 25 narration | PLACE loc.farthest_weir <realm.duskreach> by:reply | MOVE loc.farthest_weir farthest weir | TIME 35 travel"
+  },
+  "b19-mage#84": {
+   "fingerprint": "sha256:6a94a16b8196182f211a083f19d0a8ea8459b00c6af08b0db87194ff59a98ca2",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: MOVE loc.otterhound_den_at_the_old_drain_bank otterhound den at the old drain bank | TIME 60 travel"
+  },
+  "b19-mage#88": {
+   "fingerprint": "sha256:75584832f94d3b3bc0640b4994ec0ebda4dcbbf3710f02a14daad120e4dc4713",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.otterhound_den_entrance_at_the_old_drain_bank <realm.duskreach> by:reply | MOVE loc.otterhound_den_entrance_at_the_old_drain_bank otterhound den entrance at the old drain bank | TIME 60 travel"
+  },
+  "b19-mage#103": {
+   "fingerprint": "sha256:930daf3add8895dfd251ab03e789616b715fc4597d64b77ce710187fd055f82e",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a mage shop or staffmaker“"
+  },
+  "b19-mage#104": {
+   "fingerprint": "sha256:0de5dda0144934bf0306035ed03207aea79cf1c96977a7bef7464712204bde0b",
+   "category": "mechanical",
+   "cause": "N7-adapter",
+   "reason": "N7 A (ENT-423) an einer Adapterantwort (ADAPTED MOCK, tools/extract_adapter.mjs) (Paket 4). Fall: PLACE loc.blackgate.a_mage_shop_or_staffmaker <loc.blackgate> by:reply | MOVE loc.blackgate.a_mage_shop_or_staffmaker a mage shop or staffmaker | TIME 15 travel | REJ schema | PLACE loc.blackgate.copperspells <loc.blackgate> by:reply — GO „a mage shop or staffmaker“; die alte Antwort meldete Copperspell's erst als erzählt, dann arrive dorthin (vom Adapter zu einer Ortszeile known told zusammengeführt). Neuer Ort „a mage shop or staffmaker“ in Blackgate, 15 Minuten; Copperspell's bleibt erzählt, die Ladenbesitzerin erhält den neuen Ort als Heim."
+  },
+  "b19-mage#107": {
+   "fingerprint": "sha256:6e04b24a4923678ef795c8aa1867b5674211ca8acdd89f6ac430074dfdb56e72",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a light armour merchant in Blackgate“"
+  },
+  "b19-rogue#37": {
+   "fingerprint": "sha256:bed44e436c02f356f9e5bf6bb7436063f18eecca684edf0e05d3486e69945fb2",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a smith or weapons merchant in Ashbridge“"
+  },
+  "b19-rogue#46": {
+   "fingerprint": "sha256:af1f4fbfa954af44203afc31e2ec1ce74fcedfb620ae775f77257896bf21d662",
+   "category": "mechanical",
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: MOVE loc.ashbridge.iron_scale Iron Scale | TIME 15 travel — bekannter Ort Iron Scale über den Namensabgleich wiederverwendet."
+  },
+  "b19-warrior#45": {
+   "fingerprint": "sha256:b6c688d257f73d41b16fbb8e73786a2be9e4433035e83ff9971544abd630c5c2",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a smithy in Alderwatch“"
+  },
+  "b19-warrior#73": {
+   "fingerprint": "sha256:42565cdc0c7f268ad530e13188d9d51ec7687e2c255edb3dafa27b939e8e8b53",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Thornhollow village“; GO zu „lodging for the night“"
+  },
+  "b19-warrior#83": {
+   "fingerprint": "sha256:01b66d7918c09283fde34cdc4fb9bc201c542cad9bfc05596c3d4e33ea58f33a",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the village blacksmith's forge“"
+  },
+  "b19-warrior#155": {
+   "fingerprint": "sha256:20962b9333caca08b4c7c04ebd0cc12c78c7c884ddc90ebf3562859965dfbe85",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „Bram's wife“"
+  },
+  "b19-warrior#161": {
+   "fingerprint": "sha256:6ac425421069d4b9465279ab85c4cf14a7196c3c62d4331d88ca9896e1943933",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „an inn“"
+  },
+  "b19-warrior#167": {
+   "fingerprint": "sha256:7fa15c09c59f2013a522ec56ed15497bcce51f6d2e1bcef4a3e571dc4eff9937",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a nearby merchant who buys boar hides and tusks“"
+  },
+  "b19-warrior#232": {
+   "fingerprint": "sha256:7bf5ccbff22ca45e59994ccc5449c7735ca1828b096dd351553cebf1e332f4f7",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_reed_beds_along_the_near_channel <realm.valedorn_crown> by:reply | MOVE loc.the_reed_beds_along_the_near_channel the reed beds along the near channel | TIME 60 travel"
+  },
+  "b19-warrior#247": {
+   "fingerprint": "sha256:9931fccc1b7c54a8a0911ad17c4cc28a4b05ded098847ccb05b77ba032090d38",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the room upstairs“"
+  },
+  "b19-warrior#251": {
+   "fingerprint": "sha256:d3faae20842c23163d0568a091fb47cfc9104d2085964da229605f7c72d430cc",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „out of the inn“; GO zu „the Guild hall“"
+  },
+  "b19-warrior#349": {
+   "fingerprint": "sha256:a0110387e30c86531ff26aa68a0a887b46e8868d1159d56ef35b39d9c131382c",
+   "category": "semantic",
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the clothier in the market square“"
+  },
+  "b19-warrior#374": {
+   "fingerprint": "sha256:a1a00126c2cf028920c7278d099ad5675e82dbb830dfcdcd16d03e4b1d88a6af",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: REJ engine_owned_fact | PLACE loc.the_seeps_source_under_the_leaning_thorn_tree <realm.valedorn_crown> by:reply | MOVE loc.the_seeps_source_under_the_leaning_thorn_tree the seep's source under the leaning thorn tree | TIME 60 travel"
+  },
+  "b19-warrior#376": {
+   "fingerprint": "sha256:fcfa6055997058dc1e413a5aa2fe9ffb2a36faf0aa58d394a0dc50b866ce1d6f",
+   "category": "mechanical",
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones <realm.valedorn_crown> by:reply | MOVE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones the sedgy flat where the seep spreads over flat stones | TIME 60 travel"
   }
  },
  "engine": "4.3.0-c.6.6.287"

@@ -24,6 +24,9 @@ const content = await loadProductContent();
 const ASHBRIDGE = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens';
 const VC = 'realm.valedorn_crown', HALL = 'loc.alderwatch.guild_hall', ALLOT = 'loc.millbrook_allotments';
+// Mechanikrunde T5 (ENT-424): the halt on the way lies in the open area he set out in (here the town's Umland), no longer
+// on the realm; the realm stays his place only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland', VC_LAND = 'loc.alderwatch.umland';
 const NOT_THERE = { 1: { arrived: false, at: null, with: null } };
 const OPEN = (kind, when) => ({ open: true, kind, when });
 const CLOSED = (when) => ({ open: false, when });
@@ -56,11 +59,11 @@ test('.181 P2-2 Mage T44: the open danger window on the leg to the Warrens stops
     assert.equal(rec(g.chat.findLast((m) => m.is_user)).events.filter((e) => e.t === 'pulse.rolled').length, 1, 'one decision, in the player turn');
     assert.ok(!events.some((e) => e.t === 'pulse.rolled'), 'none in the reply');
     const s = g.state();
-    assert.equal(s.scene.at, DUSK);
+    assert.equal(s.scene.at, DUSK_LAND);
     assert.equal(s.scene.place, 'On the way to Mossback Warrens');
     const [leader] = created(events, 'npc');
     assert.ok(leader && s.scene.present.includes(leader), 'the leader is with him on the road');
-    assert.deepEqual(moves(events), [DUSK], 'one move, before the deltas');
+    assert.deepEqual(moves(events), [DUSK_LAND], 'one move, before the deltas');
     assert.deepEqual(labels(events), ['On the way to Mossback Warrens']);
     assert.ok(events.findIndex((e) => e.t === 'scene.moved') < events.findIndex((e) => e.t === 'entity.created'), 'the stop is booked before the people of the reply');
     assert.ok(events.some((e) => e.t === 'memory.recorded' && /first saw \{pc\} at On the way to Mossback Warrens/.test(e.d.memory.text)));
@@ -68,9 +71,11 @@ test('.181 P2-2 Mage T44: the open danger window on the leg to the Warrens stops
     // Korrekturrunde 1 (K1-04, CLAUDE-ARCH-R04, GPT-P5-02; §13.4.4 "höchstens die gebuchte Strecke"): ['180 travel'] → the travel
     // time up to the stop is at most the way's authorized duration (Ashbridge → Warrens: elsewhere, 60); the rest of the reply's
     // untagged span is its narrated time, as at an arrival (Arch-P3/4 wayPath) – once, nothing booked twice (180 in all)
-    assert.deepEqual(minutes(events), ['60 travel', '120 narration'], 'the narrated time only once: travel up to the way\'s duration, no second booking');
+    // Mechanikrunde T5 (ENT-424): ['60 travel', '120 narration'] → PULSE's stop books the share of the way up to it (half of 60),
+    // the rest of the told span stays narrated time: still 180 in all, nothing booked twice
+    assert.deepEqual(minutes(events), ['30 travel', '150 narration'], 'the narrated time only once: travel up to the way\'s share, no second booking');
     assert.notEqual(s.scene.at, WARRENS, 'never the destination');
-    assert.deepEqual(buildCatalog(s, content).here, { id: DUSK, path: 'Duskreach' }, 'the planner of the next turn reads the road');
+    assert.deepEqual(buildCatalog(s, content).here, { id: DUSK_LAND, path: 'Duskreach › Ashbridge countryside' }, 'the planner of the next turn reads where he stopped (T5)');
     // save/reload: the folded chat is the same state, valid
     const folded = foldChat(structuredClone(g.chat)).state;
     assert.deepEqual(folded, s);
@@ -87,7 +92,7 @@ test('.181 P2-2 Mage T44 → on: from the stop he goes on to the Warrens; the me
     const s = g.state();
     assert.equal(s.scene.at, WARRENS);
     assert.ok(!s.scene.present.includes(leader));
-    assert.equal(s.entities[leader].at, DUSK, 'left where he was met');
+    assert.equal(s.entities[leader].at, DUSK_LAND, 'left where he was met');
     // and from a fresh stop: back to the hall he came from
     const h = (await mageT44()).g;
     await withForce(CLOSED('back'), () => say(h, '*I turn back to the Guild hall*', { type: 'go', to: AHALL, quote: 'I turn back to the Guild hall' }));
@@ -101,8 +106,8 @@ test('.181 P2-2 against: a closed window on the same leg keeps .180 – no arriv
     assert.equal(outcomeOf(g).auth.pulse.open, false);
     assert.equal(outcomeOf(g).auth.gos[0].halt, undefined, 'no engine stop decided');
     const s = g.state();
-    assert.equal(s.scene.at, DUSK);
-    assert.deepEqual(moves(events), [DUSK]);
+    assert.equal(s.scene.at, DUSK_LAND);
+    assert.deepEqual(moves(events), [DUSK_LAND]);
     assert.deepEqual(labels(events), ['On the way to Mossback Warrens']);
     assert.equal(events.find((e) => e.t === 'extract.applied').d.moves.halt, 1, "the report's halt");
     const [leader] = created(events, 'npc');
@@ -125,8 +130,8 @@ test('.181 P2-2 Warrior T27 against: an intermediate place the extractor reports
     const s = g.state();
     // Arch-P3/4 (§13.4.1, §13.7.3): he stood at the intermediate place (arrive) → the halt puts him on the way (one move);
     // the place he stopped at is known and snaps to the halt point; the carter is with him there
-    assert.equal(s.scene.at, DUSK);
-    assert.deepEqual(moves(r.record.events), [DUSK]);
+    assert.equal(s.scene.at, DUSK_LAND);
+    assert.deepEqual(moves(r.record.events), [DUSK_LAND]);
     assert.deepEqual(labels(r.record.events), ['On the way to Mossback Warrens']);
     assert.ok(Object.values(s.places).some((p) => p.name === 'Alder dip on the Bricklane road'), 'the place is known');
     assert.ok(r.record.events.find((e) => e.t === 'extract.applied').d.snaps.some((x) => x.rule === 'halt'));
@@ -167,13 +172,14 @@ test('.181 P2-2 Rogue T36: two feral dogs of the open danger window meet him on 
     assert.deepEqual([t.pulse.exposure, t.pulse.open, t.pulse.kind], ['travel', true, 'danger']);
     assert.ok(t.ctx.extra.some((x) => /It is a real stop short of Millbrook allotments/.test(x)));
     const r = reply(s, [DOGS, { type: 'hostile', by: ['dogs'], scope: 'all', evidence: 'two lean feral dogs slink from the hedge and come at him' }, { type: 'time', minutes: 40 }], 'On the lane out of Alderwatch two lean feral dogs slink from the hedge and come at him.');
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
     const dogs = created(r.events, 'creature');
     assert.equal(dogs.length, 2, JSON.stringify(r.rejected));
     assert.ok(dogs.every((id) => s.scene.present.includes(id)), JSON.stringify(r.rejected));
-    assert.ok(dogs.every((id) => !s.entities[id].habitat), 'no population of the habitat on the road'); // ADAPTED (Arch-P3, area model): habitat
+    // Mechanikrunde T5 (ENT-424): the stop lies in the Umland now, so the dogs met there belong to that area, never to the allotments
+    assert.ok(dogs.every((id) => s.entities[id].habitat !== ALLOT), 'no population of the hunted habitat on the road'); // ADAPTED (Arch-P3, area model): habitat
     assert.ok(s.encounter || (s.pending_combat || []).length, `the danger group may attack, where he is: ${s.mode} ${JSON.stringify(r.rejected)} ${JSON.stringify(r.corrections)}`);
-    assert.deepEqual(moves(r.events), [VC]);
+    assert.deepEqual(moves(r.events), [VC_LAND]);
     assert.equal(s.quests['quest.tomcat'].status, 'active');
 });
 
@@ -181,7 +187,7 @@ test('.181 P2-2 Rogue T36 → T44/T47: on the road a tomcat claiming the habitat
     const s = await alderwatch();
     await withForce(OPEN('meeting', 'allotments'), () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments.'));
     reply(s, [TOMCAT], 'By a gate on the lane a scarred tomcat watches him.');
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
     assert.ok(!Object.values(s.entities).some((e) => e.habitat === ALLOT), 'credit stays with the habitat (by where he is)'); // ADAPTED (Arch-P3, area model): habitat
     // .180 T48 "already at the Guild hall": he goes on from the road
     const on = await withForce(CLOSED('allotments'), () => playerTurn(s, [{ ...GO_ALLOT, quote: 'I go on to the allotments' }], 'I go on to the allotments.'));
@@ -199,13 +205,13 @@ test('.181 P2-2 Rogue T32: the person of an open meeting window on the way to As
     const r = reply(s, [{ type: 'person.new', ref: 'drover', name: 'Hob', role: 'drover', desc: ['drover with three goats'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }],
         'A drover with three goats falls in beside him on the road and asks for news.');
     const [hob] = created(r.events, 'npc');
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
     assert.ok(s.scene.present.includes(hob));
     assert.equal(s.scene.place, 'On the way to Ashbridge');
     await withForce(CLOSED('Ashbridge'), () => playerTurn(s, [{ type: 'go', to: 'loc.ashbridge', quote: 'I walk on to Ashbridge' }], 'I walk on to Ashbridge.'));
     reply(s, [{ type: 'arrive', at: 'loc.ashbridge', with: null, forced_by: null }], 'He reaches Ashbridge.', { 1: { arrived: true, at: 'loc.ashbridge', with: null } });
     assert.equal(s.scene.at, 'loc.ashbridge');
-    assert.equal(s.entities[hob].at, VC);
+    assert.equal(s.entities[hob].at, VC_LAND);
     assert.ok(!s.scene.present.includes(hob));
 });
 
@@ -220,7 +226,7 @@ test('.181 P2-2 companions: whoever the extractor says travels with him comes al
     // .278 B1 (1A, GPT-B-02): only an obstacle that blocks the way stops him (the fallen elm across the lane): its cue
     await withForce({ ...OPEN('obstacle', 'allotments'), cue: 'crossing' }, () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments with Bren.'));
     const r = reply(s, [{ type: 'time', minutes: 30 }], 'A fallen elm blocks the lane; Bren sets down his frame beside him.', { 1: { arrived: false, at: null, with: ['Bren'] } });
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
     assert.ok(s.scene.present.includes(bren), JSON.stringify(r.rejected));
     assert.ok(!s.scene.present.includes(ilse));
     assert.equal(s.entities[ilse].at, HALL);
@@ -231,13 +237,13 @@ test('.181 P2-2 held threats: with the dogs still around him there is no new win
     const s = await alderwatch();
     await withForce(OPEN('danger', 'allotments'), () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments.'));
     reply(s, [{ ...DOGS, threat: true }], 'Two feral dogs circle him on the lane.');
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
     s.encounter = null; s.pending_combat = [];
     const t = await withForce(OPEN('danger', 'back'), () => playerTurn(s, [{ type: 'go', to: HALL, quote: 'I back away toward the Guild hall' }], 'I back away toward the Guild hall, back to town.'));
     assert.deepEqual([t.pulse.exposure, t.pulse.reason], ['travel', 'held']);
     const r = reply(s, [], 'The dogs follow at a distance.');
     assert.deepEqual(moves(r.events), []);
-    assert.equal(s.scene.at, VC);
+    assert.equal(s.scene.at, VC_LAND);
 });
 
 // ------------------------------------------------------------------------------------------------ the exception's bounds
@@ -256,8 +262,8 @@ const TRAVEL = { v: 1, governs: true, rolled: true, eligible: true, exposure: 't
 
 test('.181 P2-2 bounds: the open travel window of an authorized GO, with no arrive and no arrival reported, is the stop', async () => {
     const stop = await bound({ gos: [GO1], pulse: TRAVEL });
-    assert.equal(stop.state.scene.at, VC);
-    assert.deepEqual(moves(stop.events), [VC]);
+    assert.equal(stop.state.scene.at, VC_LAND);
+    assert.deepEqual(moves(stop.events), [VC_LAND]);
 });
 
 // Arch-P3/4 (§13.4.1): with expected.1.arrived=false and no arrive nothing moved him (.101) → arrived:false is the report's
@@ -266,10 +272,10 @@ test('.181 P2-2 bounds: the open travel window of an authorized GO, with no arri
 test('.181 P2-2 bounds against: nothing else moves him (.101) – no GO, closed, scene or pause window, no decision, the realm as goal, already on the road', async () => {
     for (const [why, auth, more, to] of [
         ['no authorized GO', { gos: [], pulse: TRAVEL }, { keys: {} }, null],
-        ['closed travel window', { gos: [GO1], pulse: { ...TRAVEL, open: false, kind: null } }, undefined, VC],
-        ['an open scene window', { gos: [GO1], pulse: { ...TRAVEL, exposure: 'scene', frame: 'street' } }, undefined, VC],
-        ['an open pause window', { gos: [GO1], pulse: { ...TRAVEL, exposure: 'pause', frame: 'street' } }, undefined, VC],
-        ['no PULSE decision', { gos: [GO1] }, undefined, VC],
+        ['closed travel window', { gos: [GO1], pulse: { ...TRAVEL, open: false, kind: null } }, undefined, VC_LAND],
+        ['an open scene window', { gos: [GO1], pulse: { ...TRAVEL, exposure: 'scene', frame: 'street' } }, undefined, VC_LAND],
+        ['an open pause window', { gos: [GO1], pulse: { ...TRAVEL, exposure: 'pause', frame: 'street' } }, undefined, VC_LAND],
+        ['no PULSE decision', { gos: [GO1] }, undefined, VC_LAND],
         ['the realm is his destination', { gos: [{ ...GO1, to: VC, name: 'Valedorn Crown' }], pulse: TRAVEL }, undefined, null],
         ['already on the realm\'s road', { gos: [GO1], pulse: TRAVEL }, { at: VC }, null],
     ]) {
@@ -291,7 +297,7 @@ test('.181 P2-2 bounds: a reported arrival keeps its own rules – an arrive mov
     assert.deepEqual(moves(bare.events), [ALLOT]);
     assert.ok(!bare.rejected.some((x) => x.rule === 'arrival_evidence'));
     const refused = await bound({ gos: [GO1], pulse: TRAVEL }, { deltas: [{ seq: 1, type: 'arrive', at: 'loc.nowhere_known', with: null, forced_by: null }] });
-    assert.deepEqual(moves(refused.events).filter((x) => x === VC), [], 'a reported arrive, even a refused one, is the extractor\'s report: no engine stop beside it');
+    assert.deepEqual(moves(refused.events).filter((x) => x === VC_LAND), [], 'a reported arrive, even a refused one, is the extractor\'s report: no engine stop beside it');
 });
 
 // ------------------------------------------------------------------------------------------------ story order
@@ -320,6 +326,7 @@ test('.181 P2-2 story order: a gift the reply puts expressly at the hall he leav
         { seq: 3, type: 'time', minutes: 60 }];
     const r = applyWorld(s, content, { scene: at, expected: { 1: { arrived: false, at: null, with: [] } }, deltas: gift }, { msg: 501, prose: 'The clerk hands him an apple for the road; an hour out a pale light hangs over the ditch.' });
     assert.ok(Object.values(r.state.objects).some((o) => o.name === 'Fresh travel apple' && o.holder?.entity === 'pc'), JSON.stringify(r.rejected));
+    // (the run 22 state knows no Umland of Alderwatch: the stop stays on the realm's road, Mechanikrunde T5)
     assert.equal(r.state.scene.at, VC);
     assert.deepEqual(moves(r.events), [VC]);
     // Arch-P3/4 (§13.7.3, §13.8 no place order within a reply): the gift booked at the hall before the stop, and the same

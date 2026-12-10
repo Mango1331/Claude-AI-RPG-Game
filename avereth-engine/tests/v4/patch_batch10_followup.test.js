@@ -131,11 +131,12 @@ test('a contradictory E-level title cannot hide behind a floor-1 objective', () 
 // Arch-P3/4 (§13.4.1, §13.4.3): the scoped GO was refused → the scope is simply not taken: from Ashbridge the find of a new
 // place is a find in Ashbridge (resolved nearby, nothing moved), and a GO to a known place outside is an ordinary GO
 // (authorized, default arrival by the reply); neither books a move at command time nor names the hunting land
+// Mechanikrunde N7 A (ENT-423): the find in Ashbridge reads as an ordinary way ("here in Ashbridge: where the story shows him get there" until then)
 test('local habitat scope cannot be supplied from another place or for a known outside destination', () => {
     const f = fixture.habitats[0], habitat = f.state.quests[f.quest].hunt.at;
     const outside = structuredClone(f.state);
     outside.scene.at = 'loc.ashbridge.guild_hall';
-    for (const [s, to, status, line] of [[outside, f.command.to, 'resolved', /here in Ashbridge: where the story shows him get there/], [f.state, 'loc.ashbridge.guild_hall', 'authorized', /^1\. GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless/]]) {
+    for (const [s, to, status, line] of [[outside, f.command.to, 'resolved', /, a place not known yet: he arrives there unless the story shows something stop him/], [f.state, 'loc.ashbridge.guild_hall', 'authorized', /^1\. GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless/]]) {
         const r = playerTurnV4(s, c, f.input, { c: true, commands: [{ ...f.command, to, within: habitat }] });
         assert.equal(r.outcome.resolutions[0].status, status);
         assert.match(r.outcome.actions[0], line);

@@ -39,7 +39,7 @@ test('C19 follow-up: an explicitly situated encounter survives a late arrival de
     assert.deepEqual(persisted, r.state);
 });
 
-test('earlier observations inherit their chronological scene, and no arrival means no encounter at the destination', () => {
+test('earlier observations inherit their chronological scene; a report silent on the arrival lets the way arrive by default (N7 A)', () => {
     // Arch-P3/4 (§13.7.1): reports[0] → its story-ordered line answer (storyOrder): the steading's place line takes him there
     assert.equal(apply(storyOrder(reports[0])).state.scene.at,farm);
     const absent = structuredClone(reports[1]);
@@ -49,7 +49,15 @@ test('earlier observations inherit their chronological scene, and no arrival mea
     // Arch-P3/4 (§13.7.3, §13.8): no arrival, Marta refused for her scene (scene_context) → he stays at the cutting, nothing
     // is refused for its scene, and her presence line puts her where he is (presence follows the narration, snapped to the
     // current place); the fever is recorded (no scene check for D/V lines)
-    assert.equal(r.state.scene.at, start.scene.at);
+    // Mechanikrunde N7 A (ENT-423): start.scene.at → a report that puts him at no place and halts nothing lets his way to the
+    // place not known yet ("Marta's") arrive by default: the engine makes that ordinary place and books the arrival. The
+    // name does not match the known Halloran steading (no new name rule, §5): a near-duplicate place, the known limit of N7 A
+    // (Umsetzungsbericht); Marta's line puts her where he is
+    const made = r.state.scene.at;
+    assert.notEqual(made, start.scene.at);
+    assert.notEqual(made, farm);
+    assert.equal(r.state.places[made].by, 'reply');
+    assert.match(r.state.places[made].name, /Marta/);
     assert.ok(r.state.scene.present.includes(farmer));
     assert.ok(!r.rejected.some(e => e.rule === 'scene_context'));
     assert.ok(r.events.some(e => e.t === 'fact.asserted' && e.d.fact.s === 'npc.tam'));

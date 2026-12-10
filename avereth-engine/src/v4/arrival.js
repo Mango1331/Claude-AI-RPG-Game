@@ -37,11 +37,14 @@ export function travelManaEvent(s, content, minutes, id) {
 export function arrivalFloor(s, content, from, to) {
     const t = content.rules.time.engine_clock;
     if (s.scene?.approaching && s.scene.approaching === to) return 0;
-    // Arch-P3/4 fix (§13.4.3, §13.4.4 edge time unchanged): both in one settlement, or both outside any yet each in an area
-    // or a Dungeon (population.js habitatOf: a short move within the wilds, a Dungeon's sections) is local; a way into or
-    // out of a settlement, or to or from a place on the realm's open road (no area), is elsewhere
+    // Arch-P3/4 fix (§13.4.3, §13.4.4 edge time unchanged): both in one settlement, or both outside any in one and the same
+    // area or Dungeon (population.js habitatOf: a short move within the wilds, a Dungeon's sections) is local; a way into or
+    // out of a settlement, or to or from a place on the realm's open road (no area), is elsewhere. Mechanikrunde T4 (ENT-424,
+    // N8 A): until then any two places that each had an area were local (Alderwatch's Umland → Thornheart's Umland, an
+    // area → a Dungeon: 15 minutes); another area or a Dungeon is elsewhere (60)
     const sf = settlementOf(s, from);
-    const local = sf ? sf === settlementOf(s, to) : !settlementOf(s, to) && !!habitatOf(s, from) && !!habitatOf(s, to);
+    const hf = sf ? null : habitatOf(s, from);
+    const local = sf ? sf === settlementOf(s, to) : !settlementOf(s, to) && !!hf && hf === habitatOf(s, to);
     return local ? t.go_min_same_settlement : t.go_min_elsewhere;
 }
 
@@ -111,21 +114,12 @@ export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, j
 
 /**
  * §13.4.3: a way to a place not known yet that stays in his settlement, his area or the Dungeon he is in (no journey, goal
- * or charge of a journey under way): no engine arrival – the report's place.reported alaric_here puts him there.
+ * or charge of a journey under way): the report's place.reported alaric_here puts him there; where it puts him at no place
+ * and halts nothing, the engine's default arrival at the ordinary place it makes (Mechanikrunde N7 A, world.js
+ * madeDestination; Ruleset 2).
  */
 export function nearbyNewPlace(s, g) {
     if (typeof g.to === 'string' || g.section || g.journey || g.intent || g.along) return false;
     const here = s.scene.at;
     return !!settlementOf(s, here) || !!dungeonOf(s, here) || !['realm', 'region'].includes(s.places[here]?.kind);
-}
-
-/**
- * Naturtest KR2-14 (P2-R-24053-T1 #43–#44, #56–#58; P2-R-24046; P1-A-31002): a find nearby that starts out on the land – at a
- * place of an area or the land, in no settlement and no Dungeon, with no frame of its own (within). Like a way to a place
- * not known yet further out (KR2-10), it ends only where the report's place line puts him (world.js findScope).
- */
-export function nearbyOnTheLand(s, g) {
-    if (!nearbyNewPlace(s, g) || g.within) return false;
-    const here = s.scene.at;
-    return !settlementOf(s, here) && !dungeonOf(s, here) && !!s.places[here];
 }

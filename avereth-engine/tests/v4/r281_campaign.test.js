@@ -172,8 +172,9 @@ test('.281 campaign (4a): registration, board v2, a halted leg, REACH and settle
         assert.deepEqual(ruled(halted), []);
         assert.deepEqual(halted.record.events.find((e) => e.t === 'extract.applied').d.snaps.map((x) => [x.type, x.rule]), [['place.reported', 'halt']]);
         assert.ok(!halted.record.corrections.some((c) => /boundary stone/.test(c)), halted.record.corrections.join(' | '));
-        assert.equal(halted.record.events.find((e) => e.t === 'pulse.outcome').d.stop, REALM);
-        assert.equal(g.state().scene.at, REALM, 'on the road, short of the site');
+        // Mechanikrunde T5 (ENT-424): REALM → the stop lies in the area he set out in, Alderwatch's Umland
+        assert.equal(halted.record.events.find((e) => e.t === 'pulse.outcome').d.stop, 'loc.alderwatch.umland');
+        assert.equal(g.state().scene.at, 'loc.alderwatch.umland', 'on the way, short of the site');
         assert.equal(g.state().quests[q.id].latched, undefined, 'nothing latches behind a halt');
         // the leg taken up again (journey.continue: his own goal; this window drawn closed): the arrival latches REACH after the move
         await act(g, 'When the water falls I wade across and continue on my way.', { type: 'journey.continue', quote: 'continue on my way' });

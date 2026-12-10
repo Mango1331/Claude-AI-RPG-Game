@@ -21,6 +21,9 @@ import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (
 const content = await loadProductContent();
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens';
+// Mechanikrunde T5 (ENT-424): the stop on the way lies in the open area he set out in (the town's Umland), no longer on
+// the realm's road; the realm stays the stop only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland';
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 const OPEN = (kind) => ({ open: true, kind });
 const rejected = (r) => r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
@@ -51,7 +54,7 @@ test('F1: the halt reported as arrive on the road is the halt: no road_halt, the
         const r = await g.reply('On the road an armed man with a notched axe bars his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas });
         assert.deepEqual(rejected(r), [], `until .279: road_halt${order === 'arrive first' ? ' and scene_context' : ''} (${order})`);
         assert.deepEqual(r.record.corrections || [], [], 'until .279: "Alaric did not reach Mossback Warrens …"');
-        assert.equal(g.state().scene.at, DUSK);
+        assert.equal(g.state().scene.at, DUSK_LAND);
         assert.ok(g.state().scene.present.includes(created(r)[0]), 'the group that stopped him is with him');
         assert.equal(r.record.events.filter((e) => e.t === 'scene.moved' && e.d.at !== undefined).length, 1, 'one stop');
     }
@@ -64,13 +67,13 @@ test('F1 protection: an arrival at the target past the halt does not move him: h
     const g = await fromHall('danger');
     const r = await g.reply('On the road an armed man bars his way; later Alaric reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...LEADER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
     assert.deepEqual(rejected(r), []);
-    assert.equal(g.state().scene.at, DUSK);
-    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
+    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK_LAND);
     assert.ok(g.state().scene.present.includes(created(r)[0]));
     const h = await fromHall('danger');
     const lines = toJsonLines({ expected: {}, deltas: [{ seq: 1, ...LEADER }] }) + '\n' + JSON.stringify({ type: 'place', ref: WARRENS, name: 'Mossback Warrens', known: 'here', alaric_here: true });
     const q = await h.reply('On the road an armed man bars his way; later Alaric reaches the Warrens.', lines);
-    assert.equal(h.state().scene.at, DUSK);
+    assert.equal(h.state().scene.at, DUSK_LAND);
     assert.deepEqual(q.record.events.find((e) => e.t === 'extract.applied').d.snaps.map((x) => [x.type, x.rule]), [['place.reported', 'halt']]);
 });
 
@@ -108,9 +111,9 @@ async function localThenLeg(kind, third = null) {
 }
 test('F3: a local step before the leg: the halt is out on the road with the bandit, not in the Guild hall', async () => {
     const { g, r } = await localThenLeg('danger');
-    assert.equal(g.state().scene.at, DUSK, 'until .279: in the Guild hall');
+    assert.equal(g.state().scene.at, DUSK_LAND, 'until .279: in the Guild hall');
     assert.ok(g.state().scene.present.includes(created(r)[0]));
-    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK, 'until .279: no stop');
+    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK_LAND, 'until .279: no stop');
 });
 test('F3: a passing event after a local step happens on the way; the arrival is his', async () => {
     // Arch-P3/4 (§13.4.1, §13.8): the man met on the road placed by the order of the deltas → reported away on the road (localThenLeg, ADAPTED MOCK)

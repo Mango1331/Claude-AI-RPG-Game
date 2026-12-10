@@ -227,7 +227,8 @@ for (const needs of [null, 2]) test(
         // for the arrival there (NOT DONE, his next step): booked now, the reply's way time came after the hour it ends at
         assert.equal(events(r, 'check.recorded').length, 1);
         assert.ok(!events(r, 'time.advanced').some(e => e.d.why === 'wait'), 'no wait before the arrival (until K1: booked now)');
-        assert.match(r.ctx.actions.join(' '), /GOES — to find the north end of the treeline by the low wall, here in Barrowford: where the story shows him get there, he is there/);
+        // Mechanikrunde N7 A (ENT-423): the way to a place not known yet nearby reads as an ordinary way ("GOES — to find …, here in …: where the story shows him get there …" until then)
+        assert.match(r.ctx.actions.join(' '), /GOES — to the north end of the treeline by the low wall, a place not known yet: he arrives there unless the story shows something stop him/);
         assert.deepEqual(r.ctx.resolutions.filter((x) => x.status === 'refused').map((x) => [x.seq, x.reason]), [[4, 'arrival pending']]);
         // Arch-P5 fix (category A; Fachplan §12.6, §13.1 P; src/v4/commands.js awayFrom): the search rolled now is told at the
         // new place – it is no search of the place he leaves (no search of it remembered, nothing hidden there found)

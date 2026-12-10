@@ -24,6 +24,9 @@ const content = await loadProductContent();
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens';
 const VC = 'realm.valedorn_crown', HALL = 'loc.alderwatch.guild_hall', TOWN = 'loc.alderwatch';
+// Mechanikrunde T5 (ENT-424): the stop on the way lies in the open area he set out in (the town's Umland), no longer on
+// the realm's road; the realm stays the stop only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland';
 const OPEN = (kind, more = {}) => ({ open: true, kind, ...more });
 async function withForce(force, fn) {
     const was = content.rules.pulse.force;
@@ -133,7 +136,7 @@ test('B1 1A (GPT-B-01): a passing event with no arrival reported leaves him on t
     const g = await toWarrens(OPEN('trace'));
     const r = await g.reply('Fresh boar tracks cross the road; he notes them and walks on into the afternoon.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 120 }] });
     const s = g.state();
-    assert.equal(s.scene.at, DUSK, 'on the road');
+    assert.equal(s.scene.at, DUSK_LAND, 'on the road');
     assert.notEqual(s.scene.at, WARRENS);
     // Arch-P3/4 (§13.8: passing points are gone): old: passing_point DUSK → new: null (no point on the way is booked); the
     // arrived:false of the report is a halt line (ADAPTED MOCK, tools/extract_adapter.mjs)
@@ -156,12 +159,12 @@ test('B1 1A (GPT-B-02): a danger halts the journey before the later steps: they 
         { seq: 1, type: 'person.new', ref: 'leader', name: null, role: 'bandit leader', desc: ['armed man with a notched axe'], present: true, relevant: true, threat: true, at: null, band: 'SHORT' },
         { seq: 2, ...ARRIVE }] });
     const s = g.state();
-    assert.equal(s.scene.at, DUSK);
+    assert.equal(s.scene.at, DUSK_LAND);
     // Arch-P3/4 (§13.4.1, §13.7.2, §13.7.5): old: the reply's arrive was refused (road_halt) with a correction → new: there
     // is no arrive line to refuse (a known place's arrive converts to nothing); the PULSE halt stands, he is never
     // moved beyond it; the correction block is for P only
     assert.ok(!r.record.events.some((e) => e.t === 'scene.moved' && e.d.at === WARRENS), 'no arrival beyond the halt');
-    assert.equal(outcomeEvent(r.record.events).stop, DUSK);
+    assert.equal(outcomeEvent(r.record.events).stop, DUSK_LAND);
     const leader = created(r.record.events, 'npc')[0];
     assert.ok(s.scene.present.includes(leader));
     assert.ok(!r.record.events.some((e) => e.t === 'time.advanced' && e.d.why === 'rest'), 'the rest was never booked');
@@ -179,7 +182,7 @@ test('B1 1A (GPT-B-02): an obstacle that only makes the going hard is passed; on
     assert.deepEqual([pb.halt, pb.passing, pb.cue], [true, false, 'crossing']);
     assert.match(outcomeOf(blocked).extra.find((l) => l.startsWith('THE ROAD')), /the way is blocked/);
     await blocked.reply('The ford below Bricklane is a brown torrent.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 90 }] });
-    assert.equal(blocked.state().scene.at, DUSK);
+    assert.equal(blocked.state().scene.at, DUSK_LAND);
 });
 
 test('B1 1A: a halt the reply places at a named spot on the road stops him there (G2), never at the target', async () => {
@@ -192,9 +195,9 @@ test('B1 1A: a halt the reply places at a named spot on the road stops him there
     // "goes into" beyond the PULSE halt snaps to the halt point: he is on the road where the halt booked him, never at the
     // target; the crossroads is a known place on that road; nothing is refused
     assert.ok(cross && cross.parent === DUSK, 'the named spot is known, on the road');
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
     assert.notEqual(g.state().scene.at, WARRENS);
-    assert.equal(outcomeEvent(r.record.events).stop, DUSK);
+    assert.equal(outcomeEvent(r.record.events).stop, DUSK_LAND);
     assert.ok(!r.record.events.some((e) => e.t === 'delta.rejected' && e.d.rule === 'road_halt'));
 });
 
@@ -294,7 +297,7 @@ test('B1 1A: the companion who follows him comes along to the point on the way a
     assert.ok(p.state().scene.present.includes('npc.bren'), 'Bren arrives with him');
     const h = await withBren(OPEN('danger'));
     await h.reply('Five armed men bar the road.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
-    assert.equal(h.state().scene.at, DUSK);
+    assert.equal(h.state().scene.at, DUSK_LAND);
     assert.ok(h.state().scene.present.includes('npc.bren'), 'Bren is with him at the stop');
 });
 
@@ -303,7 +306,7 @@ test('B1 1A: "I continue" claims the window of its leg too: a halt refuses his l
     await walk(g, AHALL, { text: '*I go into the Guild hall*' });
     await withForce(OPEN('trace'), () => say(g, '*I set out for Blackgate*', { type: 'go', to: 'loc.blackgate', quote: 'I set out for Blackgate' }));
     await g.reply('Fresh boar tracks cross the road; he walks on into the afternoon.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 120 }] });
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
     assert.ok(Object.values(g.state().intents || {}).some((i) => i.status === 'active' && i.place === 'loc.blackgate'), 'his goal: reach Blackgate');
     const REST = { type: 'activity', kind: 'rest', what: null, minutes: 60, until: null, quote: 'rest there' };
     await withForce(OPEN('danger'), () => say(g, '*I continue my journey and rest there*', { type: 'journey.continue', quote: 'I continue my journey' }, REST));

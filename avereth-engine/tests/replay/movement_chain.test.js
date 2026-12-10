@@ -1346,7 +1346,8 @@ test('E3 review round 2 (F0) and final check: at a Living Dungeon\'s gate his re
         assert.deepEqual(r.t.asked, ONE_CALL, `${relation}: until round 2 two extractor repairs`);
         // Arch-P5 (category C): the default arrival's wording (§13.4.4): a way to a place not known yet is told as his finding it
         // (was "to the old watermill by the ford (…"); still his way there, never "on into part 1 of level 1"
-        assert.match(outcomeOf(r.t).actions[0], /^1\. GOES — to find the old watermill by the ford, /, `${relation}: until round 2 "on into part 1 of level 1"`);
+        // Mechanikrunde N7 A (ENT-423): the way to a place not known yet nearby reads as an ordinary way ("GOES — to find …, here in …: where the story shows him get there …" until then)
+        assert.match(outcomeOf(r.t).actions[0], /^1\. GOES — to the old watermill by the ford, a place not known yet/, `${relation}: until round 2 "on into part 1 of level 1"`);
         assert.ok(!outcomeOf(r.t).auth.gos.some((g) => g.section), 'no part of the catacombs');
         assert.match(r.o.state.places[r.o.state.scene.at].name, /old watermill/);
         hard(r.o, mill);

@@ -213,19 +213,20 @@ test('c.6.6.2 road: an hour spent looking for an inn in town leaves the hall, no
     assert.ok(!/On the way/.test(s.scene.place));
 });
 
-test('c.6.6.2 road: 210 minutes on the coast path toward the lighthouse put him on the realm\'s road, not at the lighthouse', () => {
+test('c.6.6.2 road: 210 minutes on the coast path toward the lighthouse put him on the way (the area he set out in), not at the lighthouse', () => {
     const s = setup(lighthouse(), []);
     for (const place of seedPlaces(content, content.locations.get('loc.tidecross'), 'public roadside verge outside Tidecross').places) applyEvent(s, { t: 'place.created', d: { place } });
     applyEvent(s, { t: 'scene.moved', d: { at: 'loc.tidecross.guild_hall', location: 'loc.tidecross', place: "Adventurers' Guild hall, Tidecross", reset_present: true } });
     s.last.outcome.auth.gos = [{ seq: 1, to: null, name: 'Gullspire Point lighthouse', newName: 'Gullspire Point lighthouse' }];
     const x = applyWorld(s, content, { expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'time', minutes: 210 }] },
         { msg: 102, prose: 'After three and a half hours on the coast path the lighthouse comes into view.' });
-    assert.equal(x.state.scene.at, 'realm.solmere');
+    // Mechanikrunde T5 (ENT-424): 'realm.solmere' → the report's halt lies in the area he set out in (Tidecross's Umland)
+    assert.equal(x.state.scene.at, 'loc.tidecross.umland');
     assert.match(x.state.scene.place, /On the way to Gullspire Point lighthouse/);
     assert.ok(!x.events.some((e) => e.t === 'quest.journey'), 'no journey is continued or begun by the road alone');
 });
 
-test('c.6.6.2 time: a short move within the wilds is local (live 10.10.2026 #34: 60 minutes for the next bend of a wolf trail)', () => {
+test('c.6.6.2 time: a short move within one area of the wilds is local (live 10.10.2026 #34: 60 minutes for the next bend of a wolf trail)', () => {
     const s = setup(lighthouse(), []);
     for (const place of [
         { id: 'realm.test', name: 'Test realm', kind: 'realm', parent: null, realm: 'realm.test', tags: [] },
@@ -241,7 +242,12 @@ test('c.6.6.2 time: a short move within the wilds is local (live 10.10.2026 #34:
         const x = applyWorld(t, content, { expected: { 1: { arrived: true, at: to } }, deltas: [] }, { msg: 103, prose: 'He follows the trail.' });
         return x.events.filter((e) => e.t === 'time.advanced').reduce((n, e) => n + e.d.minutes, 0);
     };
-    assert.equal(go('loc.gully', 'loc.hollow'), content.rules.time.engine_clock.go_min_same_settlement);
+    // Mechanikrunde T4 (ENT-424, N8 A): go_min_same_settlement → two areas of the wilds are not one: local is only the same
+    // settlement, the same area or the same Dungeon (until then any two places with an area were local); within one area
+    // (the next bend of the trail in the gully) the move stays local
+    assert.equal(go('loc.gully', 'loc.hollow'), content.rules.time.engine_clock.go_min_elsewhere);
+    applyEvent(s, { t: 'place.created', d: { place: { id: 'loc.gully.bend', name: 'Next bend of the trail', kind: 'site', parent: 'loc.gully', realm: 'realm.test', tags: [] } } });
+    assert.equal(go('loc.gully', 'loc.gully.bend'), content.rules.time.engine_clock.go_min_same_settlement, 'within one area');
     assert.equal(go('loc.test_town', 'loc.gully'), content.rules.time.engine_clock.go_min_elsewhere, 'leaving a town is travel');
 });
 

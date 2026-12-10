@@ -7,7 +7,7 @@
     "plan",
     "plan_repair"
    ],
-   "reason": "Mechanikrunde Paket 3, N6 A (ENT-422, §12.6): die Befehlszeile use des Planervertrags (content/commands.json plan_summary, nur Ruleset 2, nur Story-Prompt) nennt zusätzlich den Gebrauch einer fremden Sache dort, wo sie ist („Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.“, +199 Zeichen). Geprüft gegen 2a4ce04c: Planer-Systemprompt Ruleset 2 Story mit und ohne private Aufträge unterscheidet sich nur in dieser einen Zeile; Kampfprompts, Ruleset-1-Prompts (plan-c0.5) und der Interpreterprompt (V4-A) byte-gleich. 117 Fälle ändern nur Prompt-Fingerabdrücke (plan in 117, plan_repair in 10); Ausgabe und Welt aller 298 Fälle unverändert."
+   "reason": "Mechanikrunde Paket 3, N6 A (ENT-422, §12.6): die Befehlszeile use des Planervertrags (content/commands.json plan_summary, nur Ruleset 2, nur Story-Prompt) nennt zusätzlich den Gebrauch einer fremden Sache dort, wo sie ist („Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.“, +199 Zeichen). Geprüft gegen 2a4ce04c: Planer-Systemprompt Ruleset 2 Story mit und ohne private Aufträge unterscheidet sich nur in dieser einen Zeile; Kampfprompts, Ruleset-1-Prompts (plan-c0.5) und der Interpreterprompt (V4-A) byte-gleich. 117 Fälle ändern nur Prompt-Fingerabdrücke (plan in 117, plan_repair in 10); Ausgabe und Welt aller 298 Fälle unverändert. Mechanikrunde Paket 4, T6 (Fachplan §12.6): dieselbe Planerzeile go nennt zusätzlich die bezahlte Überfahrt („A passage he pays for and takes now (a ferry, boat, cart or ride) is his go too: to where it carries him, with needs on that offer.accept or pay.“, +146 Zeichen, nur Ruleset 2, nur Story-Prompt). Geprüft gegen d77dbe8e: Ruleset-1-Prompts, Kampfprompts und Interpreterprompt byte-gleich (tests/v4/r285_planner_contract.test.js). Nach Paket 4 ändern 105 Fälle nur Prompt-Fingerabdrücke (plan/plan_repair); die 16 Fälle mit geänderter Ausgabe oder Welt stehen einzeln unter cases."
   }
  ],
  "cases": {
@@ -19,6 +19,150 @@
    },
    "cause": "T2",
    "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert."
+  },
+  "aa-234#43": {
+   "entry": "8365950b0e651d793ec5d0bdd5e4c9b6c152066f603ac5f2236e444037caf7a5",
+   "fields": {
+    "output": "9f50e964d24c09bca43eb6a6800a19e923aaae87e26a6a1b1e5756227b126b43",
+    "world": "d5581b6e54eeaffeed4609c8628049bd68d6836feab541fcecd059ed6d9749b3"
+   },
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert."
+  },
+  "ak-235#72": {
+   "entry": "38eb0bcd3ac8c1c9f392af8026b3aa8be37f0a54899f027c376715cd4e22220e",
+   "fields": {
+    "output": "bf342b8e4f648f2f1f0ee87c6abb163b5a7bdfe78668043c6c2f0c0461324469",
+    "world": "38cbf23297a3df11cc2f17284025053f6cf46b3dde49a85bc5816e595bfc46fc"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "birch-247#77": {
+   "entry": "d106b9e56b09d68b11e63b42766dcbb576be610287978658f0449f1f02413f7e",
+   "fields": {
+    "output": "d20c876fc71a5d826d9a566f28a1d591310c3fa3a04369fee4cd40eed17f798a",
+    "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "flint-243#44": {
+   "entry": "57a747be8ed6a23589effd268287553f1ae7baa35f218410d26dfeb0098c1450",
+   "fields": {
+    "output": "ebc0d11f961c5ac1983a0be8d20e3b94a33bf559f00201e6ae9c27b6d29859bf",
+    "world": "720f902c52ebcab77faf50f3528ce375ad051a6f3237b843fb0bc1881240487f"
+   },
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft im ersten Abschnitt der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert."
+  },
+  "hazel-248#21": {
+   "entry": "265477d94eeee3c15a78e3c7651a2507b6a55a8f098edd240990e1e204bde5ed",
+   "fields": {
+    "output": "95986ba42dadabd31d4986bf60feea8b4e20d5918cc2c00c064f4efb2a27f9cf",
+    "world": "5638a3b3c039639354784a093d9c3a6344437cc2c58fcd0410e71b8826cacdf7"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the ruined chapel west of Alderwatch“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the ruined chapel west of Alderwatch, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "hearth-243#77": {
+   "entry": "74577742d28569ead96c5da7438d15e960ad95864fee8192687b0e474248e385",
+   "fields": {
+    "output": "09beceaa2940ec64b6d6df26b3420560e140ea51016260ce63c900250743c2a9",
+    "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Planerreparatur ebenso (plan_repair)."
+  },
+  "juniper-249#77": {
+   "entry": "99d4a4245c1c1928c0a1772253a939ef7ba932784268f936fc633896dc0f3903",
+   "fields": {
+    "output": "db9a186c778499eeac16589f7046450a14e260aeba64de7a4c33bbdbaaa1001c",
+    "world": "50cdcd7dfff7a0f62e56fcccd4f8820aa948bb026f0b2168b6a03047a6fb0d69"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "linden-246#77": {
+   "entry": "f5ae4f0a20def9847806ecfaf9e69cea43c37c298243135eab86e4d6f0eba4ab",
+   "fields": {
+    "output": "7bfe99017f8017e1034e9e1412feeaf836268c12e83a473598a3f416547e28b1",
+    "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "martin-251#7": {
+   "entry": "cc311ac025fce403f8972c98ae97ec9e574fe348303b41f01ebbdd65bbad576f",
+   "fields": {
+    "output": "aea0a75e0e36a119d5ad0a3d7f3421404701ec2d69caf130d38b1921ffbb2f6e",
+    "world": "5a2c541bf16d5ad97d3ada4ac2fddcf8e6804385313c39a0f3a6259a58f0b10e"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the town's market“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the town's market, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "martin-251#11": {
+   "entry": "1c9f07f0855678c35c4003a93e79d5a61f8ef40550655d0fb2b2b9f41f4c773b",
+   "fields": {
+    "output": "dacc20b4ce16034e73363b4d3243f8f292cf1ed33dc82eac224e925f3b2d8071",
+    "world": "7c5a55097c874d098f26be912c979c3923978668c01e45031be56424a80d2ab1"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "quill-244#85": {
+   "entry": "53d8ef5fcff6b3d6fb4b208de01e4fc04c583a0a4091bdad095800111795a201",
+   "fields": {
+    "output": "14733b8261b17c5df6f5f9f689c19c7cd442c434ece0e9a6a72d7b39cda3693a",
+    "world": "ea0ed2b7e37c29cce42ff0bc11ad23a6f8d5afb375261ac616fc87e5d602cde2"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the manual counter“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the manual counter, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "quill-244#86": {
+   "entry": "d3d6c525c1af96f7531e43f58cc1e6aeca70e38df8591f25aebb93114acfa1b3",
+   "fields": {
+    "output": "cd09e0d15c1da789761c73b481129c2d296f6982df27e7fe90dcff52a5fb31d8",
+    "world": "c21345b3af9ea7444676195ab06899a25ce79a8a31bd4cad0c9b00505f14281b"
+   },
+   "cause": "N7-default",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6)."
+  },
+  "rook-250#11": {
+   "entry": "a21857db5b469fe04dcb8d35bfffef420bececf1eda26d1819c8de59d518012a",
+   "fields": {
+    "output": "89ec4c1a83f446fcfaf4c0699d34e8fbacab2bd55ae11dca5d5ad9797a8b32ab",
+    "world": "3eca619218b06ef99a10a20cc4aab4f7b296cbe06b9f3109725266287dd129e0"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "s-232#113": {
+   "entry": "d62b6e2e374eacba9fb11b2e8c3025bc7cabce2c990394ae9c8da238bd015d63",
+   "fields": {
+    "output": "f9e1469c7e15a5dee6285b63d4a9b09dbcfc6edd9eaf2747ed927a9931d51c2d",
+    "world": "9bb33ce7d13a6f9ecd870bea085ba6dc22cd9737d8e1a609ef52d582c265019a"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market district“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market district, here in Ashbridge“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "slate-242#44": {
+   "entry": "c5a3aee312ed706bbe7d1163d11a6d2cbd5e5aef9259f633b3a3e1cceb0cdf9d",
+   "fields": {
+    "output": "01cf1af53dde1c014038f00cd1290e3f0cc84fe51f84e5bc1926b6eda937435e",
+    "world": "84b49796fa0af6686feaa3aaa6d309122e21b2440b4e639c81232c765e3e153d"
+   },
+   "cause": "T4",
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert."
+  },
+  "vale-242#19": {
+   "entry": "24cfcd637a3d6604c1e0f0de12a92ebb60c60f94fece59ba80f66860b64c4e1d",
+   "fields": {
+    "output": "5850b8c0978c44f53e089cda435c1f80d077998685b5797c44f4c13806e9157c",
+    "world": "7fc5fcb9c8f0edff33a2fee6ae4c0518e9e26c288f9369fce0b7b43cb1c0610e"
+   },
+   "cause": "N7-GO",
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
   }
  }
 }

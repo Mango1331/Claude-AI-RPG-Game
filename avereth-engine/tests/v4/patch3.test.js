@@ -252,7 +252,17 @@ test('gear: "I take off everything I\'m wearing" takes off what he wears; the st
     // place booked, he wades in where he is); the adapter reads arrived:false as a halt line, which the line contract only
     // reports for a way the reply shows him NOT finish ("He wades in." finishes it). The adapted copy leaves arrived out.
     const waded = { expected: { 3: { arrived: false, at: null, with: null } }, deltas: [] };
+    const stone = s.scene.at;
     await g.reply('He wades in.', { ...waded, expected: { 3: { ...waded.expected[3], arrived: undefined } } });
+    // Mechanikrunde N7 A (ENT-423): the reply puts him at no place and halts nothing, so his way into the pool arrives by
+    // default: the pool is a place of its own (local, 15 minutes) and the staff stays on the stone he left – he walks back
+    // to it first (until then he stood where he was, the pool only told)
+    const pool = g.state().scene.at;
+    assert.notEqual(pool, stone);
+    assert.match(g.state().places[pool].name, /pool/i);
+    await say(g, '*i wade out back to the stone*', { type: 'go', to: stone, quote: 'i wade out back to the stone' });
+    await g.reply('He wades back out to the stone.', { expected: { 1: { arrived: true, at: stone, with: null } }, deltas: [] });
+    assert.equal(g.state().scene.at, stone);
     // he comes back, takes the staff and readies it, puts his robes back on
     await say(g, '*i pick up my staff and ready it and put my robes back on*',
         { type: 'take', object: staff.id, qty: null, quote: 'i pick up my staff' },

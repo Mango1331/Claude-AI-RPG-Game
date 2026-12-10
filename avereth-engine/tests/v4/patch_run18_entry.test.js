@@ -70,7 +70,11 @@ test('Run18 an ordinary ruin outside the Dungeon still permits freely introduced
     const s = beforeEntry();
     const d = copy(f.steps[1].answer.deltas.find(d => d.type === 'creature.new'));
     const r = applyWorld(s, content, contractValue({ scene: 'here', expected: {}, deltas: [d] }, s, content), { msg: 114, prose: f.steps[1].text });
-    assert.equal(r.state.scene.at, s.scene.at);
+    // Mechanikrunde N7 A (ENT-423): s.scene.at → this reply (only the creature) puts him at no place and halts nothing, so the
+    // step's way "down to the stair" arrives by default at the ordinary place the engine makes (out on the land, under the
+    // realm). The name matches nothing known (no new name rule, §5): the known near-duplicate limit of N7 A, documented in
+    // the Umsetzungsbericht. The real reply reports its place (the catacombs' line above) and so never comes here
+    assert.equal(r.state.places[r.state.scene.at].name, 'down to the stair');
     assert.equal(created(r).length, 1);
     assert.equal(rejected(r).length, 0);
     assert.equal(r.state.dungeons?.[ROOT], undefined);

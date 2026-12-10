@@ -132,6 +132,9 @@ import { campaign, say, walk } from './patch8_lib.js';
 import { toJsonLines } from '../../tools/extract_adapter.mjs'; // ADAPTED MOCK (Arch-P3/4): GPT-279-05 (1)
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', BG = 'loc.blackgate';
+// Mechanikrunde T5 (ENT-424): the stop on the way lies in the open area he set out in (the town's Umland), no longer on
+// the realm's road; the realm stays the stop only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland';
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 const whereIs = (g, id) => g.state().entities[id]?.at ?? (g.state().scene.present.includes(id) ? g.state().scene.at : null);
 const newNpcs = (r) => r.record.events.filter((e) => e.t === 'entity.created' && e.d.entity.kind === 'npc').map((e) => e.d.entity.id);
@@ -161,8 +164,8 @@ test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stay
     const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', adapted);
     const [clerk, rider] = newNpcs(r);
     assert.equal(whereIs(g, clerk), AHALL, 'until fd1772a7: on the road (the halt took any newcomer as its own)');
-    assert.equal(whereIs(g, rider), DUSK);
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(whereIs(g, rider), DUSK_LAND);
+    assert.equal(g.state().scene.at, DUSK_LAND);
 });
 
 test('GPT-279-05 (2): "Alaric reaches Blackgate. A road guard greets him at the gate." is met at Blackgate in either order of the report', async () => {

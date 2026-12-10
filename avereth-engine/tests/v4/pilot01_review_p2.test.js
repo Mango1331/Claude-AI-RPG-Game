@@ -65,12 +65,16 @@ test('P2-R1 positive: named by her name, she is identified beside a second clerk
     assert.equal(valid(chat, content).threads['thread.test.anna'].status, 'resolved');
 });
 
+// Mechanikrunde N7 A (ENT-423): his way on along Muller's road (a place not known yet) now arrives by default with a reply
+// that reports no place – the clerk put beside him at the cairn would stay behind there. The case is about who may settle,
+// not about the way, so its record keeps him at the cairn (no way in this turn's outcome)
+const stays = (chat) => { const o = rec(chat[123]).events.find((e) => e.t === 'outcome.recorded').d.outcome; o.auth = { ...o.auth, gos: [] }; return chat; };
 test('P2-R1 unchanged: a party present settles; the id and a copy of the parties alone do not', async () => {
-    const here = cairnWith();
+    const here = stays(cairnWith());
     rec(here[123]).events.push({ t: 'scene.entered', d: { id: CLERK, band: 'SHORT' } });
     const present = await replyCase(content, 124, { chat: here, answer: settle('The slip was kept back as promised') });
     assert.equal(identity(present.r).length, 0);
-    const bare = await replyCase(content, 124, { chat: cairnWith(), answer: settle('The slip was kept back as promised') });
+    const bare = await replyCase(content, 124, { chat: stays(cairnWith()), answer: settle('The slip was kept back as promised') });
     assert.equal(identity(bare.r).length, 1);
 });
 

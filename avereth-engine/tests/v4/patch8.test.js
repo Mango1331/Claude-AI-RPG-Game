@@ -382,7 +382,8 @@ test('patch 8 (10): ordinary travel is carried to its end in one reply: the GO l
     // Arch-P3/4 (§13.4.3): a way to a place not known yet from inside his settlement is a search there: the GO line says where
     // the story shows him get there he is there (the arrival is the story's place line), nothing else is booked; still one
     // reply, no "continue" loop (was: the travel line "Carry the way forward in this reply until he arrives …")
-    assert.match(lines, /GOES — to find the wolf den near Hollin, here in Alderwatch: where the story shows him get there, he is there; nothing else is booked for the way\./);
+    // Mechanikrunde N7 A (ENT-423): the way to a place not known yet nearby reads as an ordinary way ("GOES — to find …, here in …: where the story shows him get there …" until then)
+    assert.match(lines, /GOES — to the wolf den near Hollin, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it\. Carry the way forward in this reply until he arrives/);
     assert.doesNotMatch(lines, /continue/i);
     assert.doesNotMatch(lines, /DUNGEON AHEAD/);
     assert.equal(g.state().dungeons, undefined, 'no Dungeon established on the road');

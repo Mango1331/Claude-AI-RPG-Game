@@ -24,6 +24,9 @@ import * as Validate from '../../src/validate.js';
 const content = await loadProductContent();
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', VERGE = 'loc.ashbridge.verge', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens';
+// Mechanikrunde T5 (ENT-424): the stop on the way lies in the open area he set out in (the town's Umland), no longer on
+// the realm's road; the realm stays the stop only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland';
 const BG = 'loc.blackgate', BGHALL = 'loc.blackgate.guild_hall', FORD_ID = 'loc.r281_ford';
 const CROOKED = { new: { kind: 'wilderness', name: 'Crooked Ford', parent: null } };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
@@ -70,7 +73,7 @@ test('GPT-280-02: a named halt confirms only itself: the target beyond it is ref
         // the step after it refused with a correction → the named place snaps to the PULSE halt point on the road (known by
         // report); arrive is no line, so nothing beyond the halt is booked and nothing is refused; the peddler the reply
         // shows is with him at the halt
-        assert.equal(stop, DUSK, label); assert.equal(g.state().scene.place, 'On the way to Mossback Warrens');
+        assert.equal(stop, DUSK_LAND, label); assert.equal(g.state().scene.place, 'On the way to Mossback Warrens');
         assert.equal(outcome(r).stop, stop);
         assert.ok((r.record.events.find((e) => e.t === 'extract.applied')?.d?.snaps || []).some((x) => x.type === 'place.reported' && x.rule === 'halt'), label);
         assert.ok(Object.values(g.state().places).some((p) => p.name === (named.name) || p.id === stopAt), label);
@@ -103,9 +106,9 @@ test('GPT-280-01: a halt told before the local step ahead of the leg is confirme
     };
     // the extractor tells the man before the step into the hall: the halt is not lost, it is booked once he set out
     const late = await message([{ seq: 1, ...LEADER() }, arrive(AHALL, 2)], true);
-    assert.equal(late.g.state().scene.at, DUSK, 'until .280: left in the Guild hall, the halt lost');
-    assert.deepEqual(moves(late.r), [AHALL, DUSK]);
-    assert.equal(outcome(late.r).stop, DUSK);
+    assert.equal(late.g.state().scene.at, DUSK_LAND, 'until .280: left in the Guild hall, the halt lost');
+    assert.deepEqual(moves(late.r), [AHALL, DUSK_LAND]);
+    assert.equal(outcome(late.r).stop, DUSK_LAND);
     // the step into the hall never confirmed: no halt without a leg begun, no movement nobody asked for
     const never = await message([{ seq: 1, ...LEADER() }], false);
     assert.equal(never.g.state().scene.at, VERGE);
@@ -113,7 +116,7 @@ test('GPT-280-01: a halt told before the local step ahead of the leg is confirme
     assert.equal(outcome(never.r).stop, null);
     // protection (.280 F3): the hall first, then the man: on the road with him
     const first = await message([arrive(AHALL, 1), { seq: 2, ...LEADER() }], true);
-    assert.equal(first.g.state().scene.at, DUSK);
+    assert.equal(first.g.state().scene.at, DUSK_LAND);
     assert.ok(here(first.g).includes(created(first.r)[0]));
 });
 
@@ -130,11 +133,11 @@ test('GPT-280-01: an overland leg with a further or local step after it: the win
     assert.equal(outcome(r).passing_point, null, 'until .280: a point on the way (the last step\'s target was the Warrens)');
     // Arch-P3/4 (§13.4.1): step 2 unconfirmed leaves him at Blackgate (moves [BG]) → the report's halt of step 2: Blackgate
     // reached, then on the way to the Warrens
-    assert.deepEqual(moves(r), [BG, DUSK]); assert.deepEqual(onTheWay(r), ['On the way to Mossback Warrens']);
+    assert.deepEqual(moves(r), [BG, 'loc.blackgate.umland']); /* Mechanikrunde T5: the halt after Blackgate lies in its Umland */ assert.deepEqual(onTheWay(r), ['On the way to Mossback Warrens']);
     // the leg's group: he set out alone, the step after it is not alone; and the road is told by the leg's name
     const alone = await fromHall(OPEN('trace'), [GO(BG, 'I set out alone for Blackgate'), GO(BGHALL, 'then into its Guild hall')], { bren: {} });
     r = await alone.reply('On the road fresh tracks cross the way; he goes on.', { expected: { 1: { arrived: false, at: null, with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
-    assert.equal(alone.state().scene.at, DUSK);
+    assert.equal(alone.state().scene.at, DUSK_LAND);
     assert.ok(!here(alone).includes('npc.bren'), 'until .280: Bren on the way (the last step was not alone)');
     assert.deepEqual(onTheWay(r), ['On the way to Blackgate'], 'until .280: "On the way to Adventurers\' Guild hall, Blackgate"');
     // protection: he sets out with Bren and goes alone only into the hall: Bren is with him on the way
@@ -145,10 +148,10 @@ test('GPT-280-01: an overland leg with a further or local step after it: the win
     const halted = await fromHall(OPEN('danger'), [GO(BG, 'I set out for Blackgate'), GO(BGHALL, 'then go into its Guild hall')]);
     assert.deepEqual(outcomeOf(halted).resolutions.map((x) => x.status), ['authorized', 'refused']);
     r = await halted.reply('On the road an armed man bars his way. Later he enters the Guild hall of Blackgate.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...LEADER() }, arrive(BGHALL, 2)] });
-    assert.equal(halted.state().scene.at, DUSK);
+    assert.equal(halted.state().scene.at, DUSK_LAND);
     // Arch-P3/4 (§13.7.2, §13.8 road_halt): the told arrival in the hall past the halt is refused (road_halt#2) → arrive is
     // no line: nothing past the PULSE halt is booked, so there is nothing to refuse
-    assert.deepEqual(rejected(r), []); assert.deepEqual(moves(r), [DUSK]);
+    assert.deepEqual(rejected(r), []); assert.deepEqual(moves(r), [DUSK_LAND]);
     assert.deepEqual(onTheWay(r), ['On the way to Blackgate']);
 });
 
@@ -157,7 +160,7 @@ test('ENT-313 on the leg: alone, the follower stays at a halt or passing point e
     for (const kind of ['danger', 'trace']) {
         const g = await fromHall(OPEN(kind), [GO(WARRENS, 'I set out alone for the Mossback Warrens')], { bren: {} });
         await g.reply('On the road something happens.', { ...ON_ROAD, expected: { 1: { arrived: false, at: null, with: ['npc.bren'] } } });
-        assert.equal(g.state().scene.at, DUSK);
+        assert.equal(g.state().scene.at, DUSK_LAND);
         assert.ok(!here(g).includes('npc.bren'), `until .280: Bren came along (${kind})`);
         // protection: alone and no halt: he arrives without Bren
         const quiet = await fromHall(QUIET, [GO(WARRENS, 'I set out alone for the Mossback Warrens')], { bren: {} });
@@ -171,7 +174,7 @@ test('ENT-313 on the leg: alone, the follower stays at a halt or passing point e
         // protection: following but not here (away at another place): not taken along, the report's "with" refused
         const absent = await fromHall(OPEN(kind), [GO(WARRENS, 'I set out for the Mossback Warrens')], { bren: {}, away: true });
         const ra = await absent.reply('On the road something happens.', { ...ON_ROAD, expected: { 1: { arrived: false, at: null, with: ['npc.bren'] } } });
-        assert.deepEqual([absent.state().scene.at, here(absent).includes('npc.bren'), rejected(ra).includes('world_rule#1')], [DUSK, false, true]);
+        assert.deepEqual([absent.state().scene.at, here(absent).includes('npc.bren'), rejected(ra).includes('world_rule#1')], [DUSK_LAND, false, true]);
         const follows = await fromHall(OPEN(kind), [GO(WARRENS, 'I set out for the Mossback Warrens')], { bren: {} });
         await follows.reply('On the road something happens.', ON_ROAD);
         assert.ok(here(follows).includes('npc.bren'));

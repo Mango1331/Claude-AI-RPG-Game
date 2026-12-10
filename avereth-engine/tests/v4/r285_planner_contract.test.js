@@ -68,7 +68,7 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
         assert.ok(RELATION_RULE.includes(part), part);
     assert.doesNotMatch(RELATION_RULE, /look around|in MARKS names its id/, 'until the review of E3: "search to look around …", "A way to something in MARKS names its id in mark." (the go line defines mark)');
     // the planner's go line (plan_summary): the fields, and no more of a way out of a building than the rule's exit
-    assert.match(sys, /\n- go \{to, relation, mark, after, guide, alone\}: For local movement toward a perceptible person, sign or vantage in this scene use to:\{"scene":"focus in his words"\}\. Looking alone takes no GO\. For actual travel, entry or crossing use the established place id, or \{"new":"place name"\} for a genuinely new site\. mark: the MARKS id he goes to; after: what must happen first, in a few literal words \(not his own step\); guide: the PRESENT id of whom he follows or who leads him; alone: true when he goes without his companions\.\n/);
+    assert.match(sys, /\n- go \{to, relation, mark, after, guide, alone\}: For local movement toward a perceptible person, sign or vantage in this scene use to:\{"scene":"focus in his words"\}\. Looking alone takes no GO\. For actual travel, entry or crossing use the established place id, or \{"new":"place name"\} for a genuinely new site\. mark: the MARKS id he goes to; after: what must happen first, in a few literal words \(not his own step\); guide: the PRESENT id of whom he follows or who leads him; alone: true when he goes without his companions\. A passage he pays for and takes now \(a ferry, boat, cart or ride\) is his go too: to where it carries him, with needs on that offer\.accept or pay\.\n/, 'Mechanikrunde T6 (ENT-422): plus the paid passage sentence');
     assert.doesNotMatch(sys, /go \{to, within|within is only the established habitat/, 'within is read in older answers, not asked for');
     // the travel_frame instruction is gone; its "stay" is kept as the mark of 7d's no-movement cases (review of E3,
     // regress-0: the veto of the planner substitutes until E4b), its object form is go with after or guide
@@ -105,7 +105,11 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     // Arch-Paket 4 (§13.6): plus the unlisted rule (UNLISTED_RULE and its blank line, 469 characters) in the story prompts,
     // none in a fight's. Korrekturrunde 1 (K1-09, the time contract the round asks for): plus "; dusk or sunset = evening"
     // in the activity line (26 characters) in every prompt that lists it, the fight's included (until then 21340 and 20944)
-    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26, 50941 + 469 + 26, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    // Mechanikrunde (Paket 3, N6 A: the use line's "used only where it is" sentence, 199 characters, within that bound;
+    // Paket 4, T6: the go line's paid passage sentence, 146 characters) in the story prompts of Ruleset 2 only, none in a
+    // fight's; Ruleset 1 (plan-c0.5) unchanged
+    const T6 = 146;
+    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6, 50941 + 469 + 26 + T6, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {

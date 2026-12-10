@@ -213,7 +213,8 @@ test('K1-01: Dungeonzutritt und weiterer Weg hinter einem bedingten Weg bleiben 
 //         höchstens die autorisierte Dauer.
 const TIME = (minutes, during = 'travel', evidence = null) => JSON.stringify({ type: 'time', during, evidence, minutes });
 const clock = (g) => g.state().clock.minute;
-const onTheWay = (g) => /^On the way to /.test(g.state().scene.location || '') || g.state().places[g.state().scene.at]?.kind === 'realm';
+// Mechanikrunde T5 (ENT-424): the stop may lie in the area he set out in (Oak Wood), labelled as his way, not only on the realm
+const onTheWay = (g) => /^On the way to /.test(g.state().scene.location || '') || /^On the way to /.test(g.state().scene.place || '') || g.state().places[g.state().scene.at]?.kind === 'realm';
 
 test('K1-04 rot→grün: Halt mit 0 Minuten auf einem Gebietsweg (Oak Wood → Halle): Ursprung bleibt, keine Zeit, nicht unterwegs', async () => {
     await withForce(QUIET, async () => {
@@ -473,7 +474,9 @@ const ASTERHALL = 'loc.asterhall';
 async function search(g, text, newName, place) {
     const minute = clock(g), from = g.state().scene.at;
     const r = await act(g, text, GO({ new: newName }, text.replace(/\.$/, '')));
-    assert.match(stepLines(r).join('\n'), /^1\. GOES — to find /m, 'a find nearby');
+    // Mechanikrunde N7 A (ENT-423): /GOES — to find …, here in …/ → the find nearby reads as an ordinary way: he arrives
+    // there unless the story stops him (the place line still says where)
+    assert.match(stepLines(r).join('\n'), /^1\. GOES — to .*, a place not known yet: he arrives there unless/m, 'a find nearby');
     const reply = await answer(g, `He finds ${place.name}.`, PLACE(place));
     return { minutes: clock(g) - minute, from, reply };
 }
@@ -638,6 +641,8 @@ for (const areas of [false, true]) {
             assert.equal(first.state.clock.minute, 1510, 'the told 30 minutes on the flats, as recorded');
         }
         assert.deepEqual(follow.res, [[1, 'go', 'resolved', 'place not known yet'], [2, 'activity', 'resolved', null]], 'stepping inside the place he is at, then his rest till first light');
+        // Mechanikrunde N7 A (ENT-423): his step "inside the eel keeper's steading" names the place he stands at (K1-02's reading,
+        // movement.js covers): no way elsewhere, so the default arrival makes no place and books no time
         assert.equal(follow.state.scene.at, 'loc.the_eel_keepers_steading');
         assert.equal(follow.state.clock.minute, dawn, 'he rests till the first morning (until K1: 3240, the morning after)');
     });

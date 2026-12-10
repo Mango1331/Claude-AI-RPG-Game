@@ -149,12 +149,14 @@ test('ENT-311 the leg is the step PULSE decided: a passing event after the arriv
     // Arch-P3/4 (§13.4.1, §13.8): nobody on the way to the watchtower → the answer's no-arrival of step 1 is its halt line
     // (tools/extract_adapter.mjs): he stopped on the way to the watchtower, as in the older record below; PULSE's leg places
     // nothing at the reply any more (no passing point)
-    assert.deepEqual(moves(q), [DUSK, 'On the way to Old watchtower'], JSON.stringify(moves(q)));
+    // Mechanikrunde T5 (ENT-424): [DUSK, …] → the stop lies in the area he set out in: the ford is itself an area, so he
+    // stays at it, labelled on his way (as K14-M #29 at the willow dam)
+    assert.deepEqual(moves(q), [W1, 'On the way to Old watchtower'], JSON.stringify(moves(q)));
     assert.equal(pulseOutcome(q).passing_point, null);
     // protection: an older record (no auth.pulse.leg) keeps the rule before: the first step out on the land
     const old = await fromFord('trace', { legacy: true });
     const o = await old.reply('On the road fresh tracks cross the way; he goes on.', { expected: { 1: { arrived: false, at: null, with: null }, 2: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
-    assert.deepEqual(moves(o), [DUSK, 'On the way to Old watchtower']);
+    assert.deepEqual(moves(o), [W1, 'On the way to Old watchtower']);
 });
 
 // ------------------------------------------------------------------------------------------------ ENT-347 expiry

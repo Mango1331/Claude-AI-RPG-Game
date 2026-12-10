@@ -991,6 +991,9 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
     return { status: 'resolved', line: `USES — ${o.name}${n > 1 ? ` (${n})` : ''}; ${left > 0 ? `used up: ${n}, ${left} left` : 'it is used up'}.` };
 }
 
+/** How a way of his is carried in the reply (the GO line of a way he chose). */
+const WAY_PACE = ' Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.';
+
 /** N6 A: a thing he can use where it is: lying at his place, or held by someone present (never one inside a closed room). */
 function usableHere(s, o) {
     if (!o || o.holder?.consumed || (o.qty ?? 1) === 0) return false;
@@ -1422,6 +1425,9 @@ const HANDLERS = {
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
+        // Mechanikrunde N7 A (ENT-423): in Ruleset 2 such a way arrives by default (world.js madeDestination): where the story
+        // puts him at a place, that place is it; told "here in <the town>" and "nothing is booked" until then (K14 FP-07)
+        if (go.nearby && plan && !go.within) return { status: 'resolved', reason: 'place not known yet', line: `GOES — to ${name}, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it.${WAY_PACE}${only}` };
         if (go.nearby) return { status: 'resolved', reason: 'place not known yet', line: `GOES — to find ${name}${go.within ? ` within ${placeName(s, go.within)}` : ''}, here in ${placeName(s, settlementOf(s, s.scene.at) || dungeonOf(s, s.scene.at) || s.scene.at)}: where the story shows him get there, he is there; nothing else is booked for the way.${only}` };
         // Patch 6: a hidden hazard at the place he goes into springs as he enters it (src/v4/features.js), the engine's roll;
         // review of 32c7d2c: booked only where the reply's arrival there is confirmed (a conditional of the arrival)
@@ -1503,7 +1509,7 @@ const HANDLERS = {
         if (stopAt) return { status: 'authorized', line: `GOES — toward ${name}: the walk ends in ${placeName(s, stopAt)} (THE WAY below); ${name} is not reached in this reply. Leave the next movement to Alaric.${only}` };
         const knownDungeonWay = envx?.c && inside && trueDungeonOf(s, c.to);
         const pace = knownDungeonWay ? ' Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.' :
-            envx?.c ? ' Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.' : '';
+            envx?.c ? WAY_PACE : '';
         // §3.7 (E3): an exit says where it goes out into (out of a Dungeon's part it is the way back to its gate, the topology's:
         // the line of any way there); an approach to a building he knows goes up to it and stops before it, where World's cut
         // books him (movement.js stepsAllow, approachFront): the line promises no more (V8)

@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, goesFrom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { stepsOf, storedAuth, sceneRelation } from './movement.js';
+import { stepsOf, storedAuth, sceneRelation, covers } from './movement.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace } from './arrival.js';
 import { sceneSteps } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -44,7 +44,7 @@ import {
     PLACE_PARENTS, HALL_NAME, belongsAt, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf,
 } from './domain.js';
-import { takeOver, isArea } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area
+import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
 import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
@@ -1071,8 +1071,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 5 (review of c.6.6.13): "this area" is the very place it was left at (entity.left), never the settlement or
         // realm it shares with another place (the wolf of one cave is not the wolf of the next cave in Duskreach); at a
         // place of its own it is still there later (Patch 4: the quarry wolf after hours), on the open road only nearby
+        // Mechanikrunde T5 (ENT-424): the stop on the way may lie in an area now (the Umland he set out in): one left there on
+        // a stretch of his way (left.leg: a further leg from that same stop) is as on the open road, only nearby
         const leftHere = (e) => e.kind === 'creature' && statusOf(s, e.id) !== 'dead' && !e.expired && !s.scene.present.includes(e.id) && e.left?.at === s.scene.at
-            && (s.places[s.scene.at]?.kind === 'realm' ? nearby(e) : true);
+            && (s.places[s.scene.at]?.kind === 'realm' || e.left?.leg ? nearby(e) : true);
         // Patch 6 (the Patch 5 edge): "another one" (more true) is never the one he left here
         if (kind === 'creature' && (d.count || 1) === 1 && d.present !== false && d.more !== true) {
             const same = Object.values(s.entities).filter((e) => leftHere(e)
@@ -1297,7 +1299,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const bookOnTheWay = (g, said = [], { halt = true, minutes = 0 } = {}) => {
         if (s.encounter) return false;
         const start = s.scene.at;
-        const road = realmOf(s, start);
+        // Mechanikrunde T5 (ENT-424, §12.6): his stop on the way (a halt: PULSE's, the report's) lies in the area he sets out
+        // in (a settlement's Umland, the area he stands in, the area of a Dungeon he leaves), on the realm's road only where
+        // he sets out in none; until then always on the realm. A way on to find a place far out on the land is no halt: it
+        // stays on the realm's road
+        const openArea = (id) => {
+            const dun = trueDungeonOf(s, id);
+            const h = habitatOf(s, dun ? s.places[dun]?.parent : id);
+            return h && !trueDungeonOf(s, h) && ['region', 'wilderness'].includes(s.places[h]?.kind) ? h : null;
+        };
+        // (an area that is itself a goal of his ways is no stop short of it: the realm's road as before; a way to the realm
+        // itself has no stop short of it at all, as before)
+        const realm = realmOf(s, start), goals = new Set((auth.gos || []).map((x) => x.to)), area = openArea(start);
+        const road = halt && !goals.has(realm) && area && !goals.has(area) ? area : realm;
         // Arch-P3/4 fix (§13.4.1, §13.4.3): a way that stays in his settlement, his area or the Dungeon he is at (a known place
         // of it, a place not known yet nearby, a part of that Dungeon from its gate) and, but for PULSE's stop out on the road,
         // any way out of a Dungeon he is inside stops where he is: never on the realm road, never past rooms (and their traps)
@@ -1319,7 +1333,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (halt && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
         if (halt && local) haltStays = true;
         if (halt && local && !dun && (s.places[start]?.kind === 'settlement' || isArea(s, start))) haltOpen = true;
-        if (local || !road || s.places[road]?.kind !== 'realm' || (auth.gos || []).some((x) => x.to === road)) return false;
+        if (local || !road || !['realm', 'region', 'wilderness'].includes(s.places[road]?.kind) || (auth.gos || []).some((x) => x.to === road)) return false;
         const previousStep = step;
         step = { kind: 'engine' };
         // Arch-P3/4 fix (§13.4.1; Patch 5): a further leg on the road he is already on moves on as well where the reply tells
@@ -1404,6 +1418,35 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         && reportHalt?.g !== g && !reachedGoals.has(String(g.seq))) || null;
     // Arch-P3/4 fix (§13.4.3, §13.7.3): whether the reply reports where a find of his ends (a place line alaric_here)
     const findReported = (answer.deltas || []).some((x) => x?.type === 'place.reported' && x.alaric_here === true);
+    /**
+     * Mechanikrunde N7 A (ENT-423): the place the engine makes for his way `g` to a place not known yet, or the place he knows
+     * by that name there (resolvePlace: Guild hall, place book, same name under the same parent); null for a way that keeps
+     * its own path – an older ruleset, a Dungeon (its parts, a way from inside one), a quest's journey or goal, a step within
+     * the habitat he is in, a search, a Guild hall not established yet, and an outcome applied again after it took him on
+     * (movedOn: its find ended where an earlier reply put him). Where: the frame his way names (go.frame); out of a
+     * settlement its Umland (its realm where it has none) where the reply tells the way beyond the turn's frame, else the
+     * town itself; out of an area that area; on the open land the realm.
+     */
+    const madeDestination = (g) => {
+        if (movedOn || !auth.c || !cPath || rulesetOf(s) < 2 || s.encounter || !g.newName || g.journey || g.intent || g.along || g.within || g.search || g.guild_candidate) return null;
+        const start = s.scene.at;
+        if (dungeonOf(s, start)) return null;
+        // a find whose words name the place he stands at ("inside the eel keeper's steading" there) is no way elsewhere – the
+        // reading the command phase gives it already (Korrekturrunde 1, K1-02: movement.js covers): he is there
+        if (covers(placeName(s, start), g.newName)) return start;
+        const town = settlementOf(s, start);
+        // out of a settlement: its Umland where the reply tells his way beyond the turn's ordinary frame (Patch 5, K1-03
+        // outOfTown: he went out on the land), else a place of the town (P2-R: a walk in town stays a local walk)
+        const out = toldRoad > content.rules.time.default_cap_min;
+        const parent = g.frame && s.places[g.frame] && !dungeonOf(s, g.frame) ? g.frame
+            : town ? (out ? umlandOf(s, town) || realmOf(s, town) || town : town) : habitatOf(s, start) || realmOf(s, start) || start;
+        const previous = step;
+        step = { kind: 'engine' };
+        try {
+            const r = resolvePlace(s, { new: { name: String(g.newName).slice(0, 80), kind: 'site', parent } }, emit, 0, { c: true });
+            return r?.id && s.places[r.id] && !dungeonOf(s, r.id) ? r.id : null;
+        } finally { step = previous; }
+    };
     /** The default arrival of way `g` (the place it goes to: its stop, its Living Dungeon section, its gate); false where none. */
     const arriveOnWay = (g, i) => {
         let to = g.stop || (typeof g.to === 'string' ? g.to : null);
@@ -1491,16 +1534,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (g.halt === 'road') {
             // .278 B1 (1A): the PULSE halt of this leg, decided at authorization: his stop on the road (no arrival beyond it)
             const floor = typeof g.to === 'string' && s.places[g.to] ? arrivalFloor(s, content, startOf(i), g.to) : content.rules.time.engine_clock.go_min_elsewhere;
-            // Korrekturrunde 1 (K1-04): the told time places him (bookOnTheWay reads it as before); the time booked is at most
-            // the way's authorized duration (wayCap)
-            const said = wayShare(halts.find((h) => haltWay(h) === g) || null);
-            const share = said === null ? null : Math.min(said, wayCap(g, floor));
+            // Mechanikrunde T5 (ENT-424, §12.6; K1-04 kept): PULSE decided this stop when it authorized the way – he set out, and
+            // something stopped him on the road: the time booked is the share of the way up to the stop (half its authorized
+            // duration), never the report's minutes (K14-M #29 booked 0, R-53-T1 #79 the whole 60). A halt the report tells
+            // before he set out (0 minutes) is the report's halt below (K1-04), not PULSE's
+            const share = Math.floor(floor / 2);
             // Arch-P3/4 fix (§13.4.4): the way up to PULSE's stop is travel time, booked once as at the report's halt, for him
             // and the followers who set out with him (as before Arch-P3)
             const setOut = following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who);
-            const at = bookOnTheWay(g, leg.with, { minutes: said ?? 0 }) ? s.scene.at : null;
+            const at = bookOnTheWay(g, leg.with, { minutes: share }) ? s.scene.at : null;
             leg.booked.stop = at;
-            if (auth.c) bookRoadTime(share ?? Math.floor(floor / 2), [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
+            if (auth.c) bookRoadTime(share, [...new Set(['pc', ...setOut, ...following(s).filter((m) => s.scene.present.includes(m.who)).map((m) => m.who)])]);
             break;
         }
         if (reportHalt?.g === g) {
@@ -1531,6 +1575,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             break;
         }
         if (typeof g.to !== 'string' && !g.section) {
+            // Mechanikrunde N7 A (ENT-423, erweitert ENT-412): where the report puts him at no place (no place line alaric_here,
+            // no arrive line, no place in the step's answer) and halts nothing (its halt, PULSE's: above), his way to a place
+            // not known yet arrives by default as a way to a place he knows: the engine makes the ordinary place
+            // (madeDestination: in the area he sets out from or the frame his way names; a way told out of a settlement in its
+            // Umland, a walk in town in the town) and books the arrival and its flat time (arriveOnWay, arrivalFloor). A place line still
+            // ends the find where it says (K1-03, findScope). Until then such a find left him where he stood, the clock still
+            // (K14 FP-07; the report hints KR2-10/14, now gone)
+            const told = findReported || (answer.deltas || []).some((x) => x?.type === 'arrive') || expected[String(g.seq)]?.at != null;
+            const made = !told && madeDestination(g);
+            if (made) {
+                if (made === s.scene.at) { reachedGoals.set(String(g.seq), made); continue; }
+                if (!arriveOnWay({ ...g, to: made }, i)) break;
+                continue;
+            }
             // a place not known yet: inside his settlement or area the way resolves (the report's place.reported alaric_here
             // puts him there); outside it he is on his way to find it (the journey of a quest, a goal with no place yet)
             if (findsNearby(g)) {

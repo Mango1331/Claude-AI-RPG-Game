@@ -77,6 +77,9 @@ const hpOf = (s, id) => s.entities[id].profile?.hp ?? s.entities[id].profile?.ma
 const wolvesNew = (ref, count, band = 'MEDIUM', more = null, seq = 2) => ({ seq, type: 'creature.new', ref, species: 'wolf', anchor: 'wolf', desc: ['grey wolves'], count, present: true, band, stronger: null, threat: null, more });
 const BLACKGATE = { type: 'go', to: 'loc.blackgate', quote: 'I set out for Blackgate' };
 const CONTINUE = { type: 'journey.continue', quote: 'I continue my journey' };
+// Mechanikrunde T5 (ENT-424): his stop on the way out of Ashbridge lies in its Umland (the area he set out in), no longer on
+// the Duskreach road
+const DUSK_LAND = 'loc.ashbridge.umland';
 const NOT_THERE = { 1: { arrived: false, at: null, with: null } };
 
 /** The share of road legs that may bring an interruption, for one test (rules.travel.leg_event_pct). */
@@ -149,7 +152,7 @@ test('patch 5 (2, 4): a day on the road books its minutes once, puts him on the 
     const s = g.state();
     assert.equal(s.clock.minute - before.clock.minute, 480, 'the narrated day, once');
     // Arch-P3/4 (§13.4.1): 'Duskreach' (the realm road an added arrive booked) → the report's halt: on the way to Blackgate
-    assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'On the way to Blackgate']);
+    assert.deepEqual([s.scene.at, s.scene.place], [DUSK_LAND, 'On the way to Blackgate']);
     assert.notEqual(s.places['loc.blackgate'].known, 'visited');
     assert.equal(goal(s, 'loc.blackgate').status, 'active');
     // Korrekturrunde 1 (K1-04, §13.4.4 "höchstens die gebuchte Strecke"): [40, 48] → of the told day, travel up to his stop is at
@@ -219,7 +222,7 @@ test('patch 5 (6): no journey while a fight runs; the towers in sight are no arr
     await say(h, '*I continue my journey*', CONTINUE);
     r = await h.reply('By noon the black towers of Blackgate rise on the horizon, still half a day off.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 240 }] });
     const s = h.state();
-    assert.equal(s.scene.at, 'realm.duskreach');
+    assert.equal(s.scene.at, DUSK_LAND);
     assert.equal(goal(s, 'loc.blackgate').status, 'active');
 });
 async function roadFightStart(g) {
@@ -275,7 +278,7 @@ test('patch 5 (9): a leg that may bring an interruption: three bandits step onto
         const bandit = (ref, seq) => ({ seq, type: 'person.new', ref, name: null, role: 'bandit', desc: ['armed bandit'], present: true, relevant: true, threat: true, at: null, band: 'MEDIUM' });
         await g.reply('Three armed bandits step onto the road. "Toll," says the first.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 90 }, bandit('first bandit', 2), bandit('second bandit', 3), bandit('third bandit', 4)] });
         const s = g.state();
-        assert.equal(s.scene.at, 'realm.duskreach');
+        assert.equal(s.scene.at, DUSK_LAND);
         // Arch-P3/4 (§13.4.1): /Duskreach/ (an added arrive at the realm road) → the halt: on the way to Blackgate
         assert.match(s.scene.place, /On the way to Blackgate/);
         assert.equal(goal(s, 'loc.blackgate').status, 'active');
@@ -334,7 +337,7 @@ test('patch 5 (12, 13): an interruption still there is not made again: going on,
         await g.reply('He leaves them behind; the road climbs for three hours.', { expected: NOT_THERE, deltas: [{ seq: 1, type: 'time', minutes: 180 }] });
         s = g.state();
         assert.deepEqual(s.scene.present, ['pc'], 'they stay where they were');
-        assert.ok(three.every((id) => s.entities[id].left?.at === 'realm.duskreach'));
+        assert.ok(three.every((id) => s.entities[id].left?.at === DUSK_LAND));
     });
 });
 
@@ -376,7 +379,7 @@ test('patch 5 (16, 17): four wolves on the road, two attack: the others stay in 
         assert.ok(rest.every((id) => s.entities[id].status !== 'dead' && s.scene.present.includes(id)), 'the two that hung back are still there');
         assert.equal(goal(s, 'loc.blackgate').status, 'active');
         // Arch-P3/4 (§13.4.1): 'Duskreach' (an added arrive at the realm road) → the halt: on the way to Blackgate
-        assert.deepEqual([s.scene.at, s.scene.place], ['realm.duskreach', 'On the way to Blackgate']);
+        assert.deepEqual([s.scene.at, s.scene.place], [DUSK_LAND, 'On the way to Blackgate']);
         const xp = s.entities.pc.sheet.xp;
         const loot = Object.keys(s.objects).length;
         await say(g, '*I continue my journey*', CONTINUE);

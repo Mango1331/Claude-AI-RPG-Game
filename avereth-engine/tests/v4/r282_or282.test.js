@@ -183,7 +183,8 @@ test('B03/C05 protection: the known area (travel HUD) and a new destination in i
     const fresh = player(at('c209'), 209, 'I set out for the gorse bank.', [{ seq: 1, type: 'go', to: { new: 'the gorse bank above the wolf-road bowl' }, quote: 'I set out for the gorse bank.', within: null }]);
     // Arch-P3/4 (§13.4.3): "GOES — to the gorse bank …" → "GOES — to find the gorse bank …" (a way to a new place: where the
     // story shows him get there, he is there); still his one way
-    assert.match(lines(fresh), /^1\. GOES — to find the gorse bank above the wolf-road bowl/m);
+    // Mechanikrunde N7 A (ENT-423): the way to a place not known yet nearby reads as an ordinary way ("GOES — to find …, here in …: where the story shows him get there …" until then)
+    assert.match(lines(fresh), /^1\. GOES — to the gorse bank above the wolf-road bowl, a place not known yet/m);
     assert.equal(fresh.outcome.auth.gos.length, 1);
     const stay = player(at('c209'), 209, 'I stay here and wait for Corren.', [{ seq: 1, type: 'activity', kind: 'wait', what: 'wait for Corren', minutes: null, until: null, learn: null, teacher: null, material: null, quote: 'I stay here and wait for Corren.', tags: null, aspects: null, watch: null, shelter: null }]);
     assert.doesNotMatch(lines(stay), /LOCAL APPROACH|GOES/);

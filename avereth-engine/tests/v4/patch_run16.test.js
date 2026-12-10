@@ -108,6 +108,10 @@ test('Run16 same name under a different valid parent is not the current scene', 
     const s = before(70), a = structuredClone(f.t35.answer);
     const arrived = applyWorld(s, content, contractValue(a, s, content), { msg: 70, prose: f.t35.text }).state;
     arrived.places['realm.other'] = { id: 'realm.other', name: 'Other', kind: 'realm', parent: null };
+    // Mechanikrunde N7 A (ENT-423): the same outcome applied again after the first reply took him there – where the player
+    // turn left him is part of every outcome since the planner path records it (scene_at); the recorded run predates it.
+    // Without it his way would arrive by default once more (a second application is no new way)
+    arrived.last.outcome.scene_at ??= s.scene.at;
     a.scene.new.parent = 'realm.other';
     a.deltas = a.deltas.filter(d => d.type === 'person.new');
     a.expected = {}; // this reply only tests the mismatching local scene, not a new arrival

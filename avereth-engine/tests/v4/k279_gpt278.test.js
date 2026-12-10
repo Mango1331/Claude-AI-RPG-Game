@@ -14,6 +14,9 @@ import { campaign, say, walk, outcomeOf } from './patch8_lib.js';
 const content = await loadProductContent();
 const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
 const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens', BG = 'loc.blackgate';
+// Mechanikrunde T5 (ENT-424): the stop on the way lies in the open area he set out in (the town's Umland), no longer on
+// the realm's road; the realm stays the stop only where no area is around the way
+const DUSK_LAND = 'loc.ashbridge.umland';
 const OPEN = (kind, more = {}) => ({ open: true, kind, ...more });
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
 const rules = (r) => r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
@@ -27,7 +30,7 @@ async function onTheRoad() {
     await walk(g, AHALL, { text: '*I go into the Guild hall*' });
     await withForce(OPEN('trace'), () => say(g, '*I set out for Blackgate*', { type: 'go', to: BG, quote: 'I set out for Blackgate' }));
     await g.reply('Fresh boar tracks cross the road; he walks on into the afternoon.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 120 }] });
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
     return g;
 }
 
@@ -38,11 +41,11 @@ test('GPT-278-01: already on the road, his journey goes on, PULSE halts it, the 
     const o = outcomeOf(g);
     assert.deepEqual([o.auth.pulse.halt, o.auth.gos[0].halt], [true, 'road']);
     const r = await g.reply('Two riders block the road ahead; he slips past them and walks into Blackgate by dusk.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, ...ARRIVE(BG) }] });
-    assert.equal(g.state().scene.at, DUSK, 'until .278: he arrived at Blackgate past the halt');
+    assert.equal(g.state().scene.at, DUSK_LAND, 'until .278: he arrived at Blackgate past the halt');
     // Arch-P3/4 (§13.4.1, §13.7.2, §13.7.3): road_halt refusal of the reply's arrive + its correction → the arrive is no line any
     // more; the PULSE halt decided at authorization alone keeps him on the road (no arrival booked beyond it)
     assert.ok(!r.record.events.some((e) => e.t === 'scene.moved' && e.d.at === BG));
-    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK, 'the stop is where he stood');
+    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK_LAND, 'the stop is where he stood');
 });
 
 test('GPT-278-01: the halt is the interrupted step\'s: several steps, the later one refused and no arrival beyond; a forced move stands', async () => {
@@ -51,7 +54,7 @@ test('GPT-278-01: the halt is the interrupted step\'s: several steps, the later 
     const o = outcomeOf(g);
     assert.deepEqual(o.resolutions.map((x) => x.reason || x.status), ['authorized', 'road halted']);
     const r = await g.reply('Riders bar the road; he gets past and walks into the Blackgate Guild hall.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, ...ARRIVE(BG) }, { seq: 2, ...ARRIVE('loc.blackgate.guild_hall') }] });
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
     // Arch-P3/4 (§13.4.1, §13.7.2): road_halt refusals of the arrives → no arrive lines; nothing beyond the halt is booked
     assert.ok(!r.record.events.some((e) => e.t === 'scene.moved' && [BG, 'loc.blackgate.guild_hall'].includes(e.d.at)));
     // a move the story forces on him (the riders drive him off the road) is no arrival of his own
@@ -61,13 +64,13 @@ test('GPT-278-01: the halt is the interrupted step\'s: several steps, the later 
     // Arch-P3/4 (§13.4.3, §13.8): a forced move that stood by its evidence → forced_by relocation is removed: a change to another
     // settlement without a step of his own is never booked; he stays on the road where the PULSE halt met him
     const rf = await f.reply('The riders march him at spearpoint down the road and into Blackgate\'s lock-up yard.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: BG, with: null, forced_by: "The riders march him at spearpoint down the road and into Blackgate's lock-up yard" }] });
-    assert.equal(f.state().scene.at, DUSK);
+    assert.equal(f.state().scene.at, DUSK_LAND);
     assert.ok(!rf.record.events.some((e) => e.t === 'scene.moved' && e.d.at === BG));
     // an unproven claim of force is no way past the halt (until .281 any forced_by text let the arrival through)
     const u = await onTheRoad();
     await withForce(OPEN('danger'), () => say(u, '*I continue my journey*', { type: 'journey.continue', quote: 'I continue my journey' }));
     const rg = await u.reply('He walks on to Blackgate.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: BG, with: null, forced_by: 'the riders drive him at spearpoint into Blackgate' }] });
-    assert.equal(u.state().scene.at, DUSK, 'until .281: an unproven forced_by passed the halt'); // Arch-P3/4 (§13.4.1): road_halt refusal → he stays on the road
+    assert.equal(u.state().scene.at, DUSK_LAND, 'until .281: an unproven forced_by passed the halt'); // Arch-P3/4 (§13.4.1): road_halt refusal → he stays on the road
 });
 
 test('GPT-278-01: a place an earlier step of the message reached before the halted one stands; nothing beyond the halt', async () => {
@@ -80,8 +83,8 @@ test('GPT-278-01: a place an earlier step of the message reached before the halt
     assert.ok(r.record.events.some((e) => e.t === 'scene.moved' && e.d.at === 'loc.ashbridge.verge'), 'the verge, reached before the halt, stands');
     assert.notEqual(g.state().scene.at, BG);
     // Arch-P3/4 (§13.4.1, §13.7.2): road_halt refusal of the arrive → no arrive line; the PULSE halt leaves him on the road
-    assert.equal(g.state().scene.at, DUSK);
-    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
+    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK_LAND);
 });
 
 test('GPT-278-01 (User20 M49 played today): a halt on the leg out of a Dungeon to the Guild hall refuses the reply\'s arrival at the hall (until .278 booked: the leg began inside the Dungeon)', async () => {
@@ -109,7 +112,7 @@ test('GPT-278-01 protection: the first halt out of the hall still stops him on t
     await walk(g, AHALL, { text: '*I go into the Guild hall*' });
     await withForce(OPEN('danger'), () => say(g, '*I set out for Blackgate*', { type: 'go', to: BG, quote: 'I set out for Blackgate' }));
     await g.reply('Riders bar the road; he walks into Blackgate.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, ...ARRIVE(BG) }] });
-    assert.equal(g.state().scene.at, DUSK);
+    assert.equal(g.state().scene.at, DUSK_LAND);
     const q = await onTheRoad();
     await withForce({ open: false }, () => say(q, '*I continue my journey*', { type: 'journey.continue', quote: 'I continue my journey' }));
     await q.reply('He walks on and reaches Blackgate by dusk.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, ...ARRIVE(BG) }] });
@@ -171,18 +174,18 @@ test('GPT-278-02: a newcomer told on the way is on the road; one at his target i
     const rd = await d.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }] });
     // Arch-P3/4 (§13.7.3, §13.8): the hall the old answer named for a present clerk → a person line reported present is where he
     // is (the halt leaves him on the road); the line contract says "left at the hall" by away (ADAPTED MOCK below)
-    assert.equal(whereIs(d, newNpc(rd)[0]), DUSK, 'until .278: on the road');
-    assert.equal(d.state().scene.at, DUSK);
+    assert.equal(whereIs(d, newNpc(rd)[0]), DUSK_LAND, 'until .278: on the road');
+    assert.equal(d.state().scene.at, DUSK_LAND);
     const d2 = await fromHall();
     const rd2 = await d2.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.',
         [{ type: 'person', ref: 'young clerk', role: 'junior clerk', desc: ['young clerk with ink-stained fingers'], here: false, away: { where: AHALL } }, { type: 'halt', step: 1 }, { type: 'answer', step: 1, with: null, met: null }].map((x) => JSON.stringify(x)).join('\n'));
     assert.equal(whereIs(d2, newNpc(rd2)[0]), AHALL);
-    assert.equal(d2.state().scene.at, DUSK);
+    assert.equal(d2.state().scene.at, DUSK_LAND);
     // .280 (Fable F5): with no place in a passing window, before any arrival: the window's own, on the way (no word of the
     // way is read: "Halfway there, a peddler hails him" was at the hall in .279)
     const e = await fromHall();
     const re = await e.reply('The morning is cold and bright. Halfway there, a peddler with a handcart hails him.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...PEDDLER }] });
-    assert.equal(whereIs(e, newNpc(re)[0]), DUSK, 'in .279: at the hall');
+    assert.equal(whereIs(e, newNpc(re)[0]), DUSK_LAND, 'in .279: at the hall');
 });
 
 // ------------------------------------------------------------------------------------------------ GPT-278-03

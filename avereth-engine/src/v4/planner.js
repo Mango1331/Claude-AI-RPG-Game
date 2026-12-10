@@ -1030,9 +1030,17 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         const word = a ? APPROACH.exec(flat(a.quote || ''))?.[0] : null;
         const verb = word && !/to engaged$/.test(word) ? word.replace(/^(?:i|then)\s+(?:(?:quickly|suddenly|now|swiftly|silently|quietly|immediately|abruptly)\s+)?/, '') : null;
         const stem = verb ? verb.slice(0, 4) : null;
-        if (a && word && !(stem && (ctx.skills || []).some((s) => flat(s.name).split(' ').some((w) => w.startsWith(stem))))) {
-            const band = state.encounter?.combatants?.[a.target]?.current?.band || (!state.encounter ? state.scene?.positions?.[a.target]?.band : null);
-            const reach = skillOf(content, a.skill || ctx.basic, state)?.range?.band;
+        // MECH-03 (Mechanik-Naturtest, M1-E-31008 turn 10 "I charge the nearer lookout and cut it down", Warrior with Charge:
+        // the plan was Charge alone and "Charge must end ENGAGED; … too far (MEDIUM)"): a word that names the very skill he
+        // attacks with (Charge, Lunge) is that skill and his approach at once; its reach counts its own extra band. A word
+        // naming another skill he knows stays that skill's name (no step read from it), as before
+        const skill = skillOf(content, a?.skill || ctx.basic, state);
+        const namesOwn = !!stem && !!skill && flat(skill.name).split(' ').some((w) => w.startsWith(stem));
+        if (a && word && (namesOwn || !(stem && (ctx.skills || []).some((s) => flat(s.name).split(' ').some((w) => w.startsWith(stem)))))) {
+            // outside a fight one here without a band stands at MEDIUM, as the fight he starts places him (sceneStep)
+            const here = !state.encounter && (state.scene?.present || []).includes(a.target) && ['npc', 'creature'].includes(state.entities?.[a.target]?.kind);
+            const band = state.encounter?.combatants?.[a.target]?.current?.band || (!state.encounter ? state.scene?.positions?.[a.target]?.band || (here ? 'MEDIUM' : null) : null);
+            const reach = skill?.range?.extra_band ? 'SHORT' : skill?.range?.band;
             const order = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
             if (band && reach && order.indexOf(band) > order.indexOf(reach))
                 commands = commands.flatMap((c) => c === a ? [{ seq: c.seq, type: 'move', dir: 'closer', target: c.target, sprint: null, quote: c.quote }, c] : [c]);

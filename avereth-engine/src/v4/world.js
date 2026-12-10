@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, goesFrom } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, localKind, holderOf as placeHolder, narratedInside, placeBoundHome } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { stepsOf, storedAuth, sceneRelation, covers } from './movement.js';
+import { stepsOf, storedAuth, sceneRelation, covers, leavesSettlement } from './movement.js';
 import { arrivalEvents, arrivalFloor, travelTimeEvents, locationOf, nearbyNewPlace } from './arrival.js';
 import { sceneSteps } from './extract.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -1430,6 +1430,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * settlement its Umland (its realm where it has none) where the reply tells the way beyond the turn's frame, else the
      * town itself; out of an area that area; on the open land the realm.
      */
+    /**
+     * Where way `g` goes out of the settlement he sets out from (not in a Dungeon): the Umland of that town (its realm where
+     * it has none), else null. Out: the reply tells his way beyond the turn's ordinary frame (Patch 5, K1-03 outOfTown: he
+     * went out on the land), or – GPT-MECH-04 (Mechanik-Naturtest 10.12.2026) – his words for this way leave the town (its
+     * gate, its name, a compass heading from it: movement.js leavesSettlement) though the reply tells no way time beyond
+     * the frame; such a place lay in the town (K14-R #35, M-59 #39, M1-H-31014-T1 #5). One reading for the engine's own
+     * place (madeDestination) and the reply's new place without a parent of its own at the end of that way (M-51-T1 #13).
+     */
+    const leavingTown = (g) => {
+        const start = s.scene.at, town = settlementOf(s, start);
+        if (!town || dungeonOf(s, start)) return null;
+        const words = `${(outcome.resolutions || []).find((r) => r.seq === g.seq)?.quote || ''} ${g.newName || ''}`;
+        return toldRoad > content.rules.time.default_cap_min || leavesSettlement(words, placeName(s, town)) ? umlandOf(s, town) || realmOf(s, town) || town : null;
+    };
     const madeDestination = (g) => {
         if (movedOn || !auth.c || !cPath || rulesetOf(s) < 2 || s.encounter || !g.newName || g.journey || g.intent || g.along || g.within || g.search || g.guild_candidate) return null;
         const start = s.scene.at;
@@ -1445,11 +1459,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const inner = String(g.newName).replace(/^\s*(?:(?:the\s+)?(?:inside|interior)\s+of|inside|into|within)\s+/i, '');
         if ((g.relation === 'enter' || inner !== String(g.newName)) && /[a-z]{4}/i.test(inner) && covers(inner, placeName(s, start))) return start;
         const town = settlementOf(s, start);
-        // out of a settlement: its Umland where the reply tells his way beyond the turn's ordinary frame (Patch 5, K1-03
-        // outOfTown: he went out on the land), else a place of the town (P2-R: a walk in town stays a local walk)
-        const out = toldRoad > content.rules.time.default_cap_min;
+        // out of a settlement: its Umland where his way leaves it (leavingTown), else a place of the town (P2-R: a walk in
+        // town stays a local walk); his chosen frame (go.frame) comes first
         const parent = g.frame && s.places[g.frame] && !dungeonOf(s, g.frame) ? g.frame
-            : town ? (out ? umlandOf(s, town) || realmOf(s, town) || town : town) : habitatOf(s, start) || realmOf(s, start) || start;
+            : town ? leavingTown(g) || town : habitatOf(s, start) || realmOf(s, start) || start;
         const previous = step;
         step = { kind: 'engine' };
         try {
@@ -2312,6 +2325,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
                     const outside = !!scope && !!s.places[scope] && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !lineage(s, n.parent).includes(scope);
                     if (outside) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, scope)}, where his way went, not in ${placeName(s, n.parent)}`);
+                    // GPT-MECH-04: a new place without a parent of its own at the end of his way out of his settlement (no
+                    // frame) lies in its Umland, as the engine's own place for that way would (leavingTown)
+                    const leaving = !outside && !scope && !!n && !n.parent && !!within?.newName && !within.within ? leavingTown(within) : null;
                     // Korrekturrunde 1 (K1-03): the scope of his find nearby (findScope) – for a way without a frame of its own: a
                     // way the plan set in an area or town (within, go.frame) is bounded by that frame above, also when it lies
                     // outside his town (K1-10, chain b19-warrior #93: the third wall of the orchard terraces is no place of Alderwatch)
@@ -2320,7 +2336,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const into = strays ? snapInto(local, n.parent) : null;
                     if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);
                     const had = Object.keys(s.places).length;
-                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : ref, emit, 0, { c: cPath });
+                    const r = resolvePlace(s, outside ? { new: { ...n, parent: scope } } : strays ? { new: { ...n, parent: into } } : leaving ? { new: { ...n, parent: leaving } } : ref, emit, 0, { c: cPath });
                     if (r.error) { snap(d, 'place', r.error); break; }
                     // a place this line created lies where the structure put it from the scope of his find (a site found on
                     // the open flats lies beside them in the land); a place he knew already must lie in that scope

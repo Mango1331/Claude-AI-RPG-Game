@@ -27,6 +27,29 @@ import { normText } from '../util.js';
 export const GATE_WORDS = /\b(?:mouth|entrance|entry|gate|gates|threshold|opening|cleft|portal|doorway)\b/i;
 
 /**
+ * GPT-MECH-04 (Mechanik-Naturtest 10.12.2026): whether his words for a way leave the settlement `town` (its name): out
+ * through its gate or beyond its walls ("I head out the south gate"), out of or away from the town by its name or as the
+ * town ("I set out from Alderwatch on the east road", "the road away from Glassmere"), a compass heading set from it
+ * ("I set off east along the mill stream road", "I keep walking east"), a place named in a direction of it ("the treeline
+ * east of Alderwatch"). Read only where a way to a place not known yet names no frame (world.js madeDestination): the place
+ * then lies in the town's Umland, not in the town (ENT-423: "aus einer Siedlung hinaus im passenden Umland"). Going to its
+ * gate or toward it, a street, a house, an inn ("I walk toward the town gate", "three streets east") is none.
+ */
+const COMPASS = '(?:north|south|east|west)(?:-?(?:east|west))?(?:wards?)?';
+const OUT_GATE = /\b(?:out|outside|beyond)\b(?:\s+(?:through|by|past|of|at))?\s+(?:the\s+)?(?:[\w'-]+\s+){0,3}?(?:gate|gates|gatehouse|walls?)\b/i;
+const HEADING = new RegExp(`\\b(?:head(?:s|ed|ing)?|set(?:s|ting)? (?:off|out)|strike(?:s)? out|ride(?:s|ing)?|turn(?:s|ed|ing)?|make (?:my|his|our) way|walk(?:s|ed|ing)?|go(?:es|ing)?|continue(?:s|d)?|keep (?:walking|going|heading|riding))\\s+(?:out\\s+)?(?:due\\s+)?${COMPASS}\\b`, 'i');
+const escape = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function leavesSettlement(words, town) {
+    const t = String(words || '');
+    if (!t.trim()) return false;
+    const name = String(town || '').trim();
+    const it = `(?:the\\s+)?(?:town|city|village${name ? `|${escape(name)}` : ''})\\b`;
+    return OUT_GATE.test(t) || HEADING.test(t)
+        || new RegExp(`\\b(?:out of|outside|beyond|leav(?:e|es|ing)|left|away from|set(?:s|ting)? (?:off|out) from|depart(?:s|ing)?(?: from)?)\\s+${it}`, 'i').test(t)
+        || new RegExp(`\\b${COMPASS}\\s+of\\s+${it}`, 'i').test(t);
+}
+
+/**
  * Fachplan Reise/Ort/Szene §3.3 (E4a, replaces localReach/localRestricted of OR282-B03/C05): the settlement a step from `at`
  * stays in – the town of the building or the open ground he is in (scopeOf); none in a Dungeon, in a population's land or
  * out on the land. One reading for the planner's LOCAL REACH line of Ruleset 1 (byte for byte as before), the narrator's

@@ -78,7 +78,10 @@ test('N7 A protections: the report\'s halt before he set out (R-53-T1 #56, K1-04
     const made = Object.keys(told.after.places).filter((id) => !told.before.places[id]);
     assert.deepEqual(made, [told.after.scene.at]);
     assert.equal(told.after.places[told.after.scene.at].name, 'Reedlow Ford on the mill stream');
-    assert.deepEqual(travel(told), [T.go_min_same_settlement]);
+    // GPT-MECH-04 (Mechanik-Naturtest 10.12.2026): his words leave Ashbridge ("set off east along the mill stream road"), so
+    // the ford lies in its Umland and his way is one elsewhere (until af18150d: a place of the town, 15 minutes)
+    assert.ok(told.after.places[told.after.places[told.after.scene.at].parent]?.umland_of, 'in the Umland');
+    assert.deepEqual(travel(told), [T.go_min_elsewhere]);
 });
 
 test('N7 A KR2-10 rebuilt: a way to a place not known yet out on the land from the realm road arrives by default on the land, 60 minutes', async () => {

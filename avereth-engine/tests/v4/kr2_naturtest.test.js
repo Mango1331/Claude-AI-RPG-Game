@@ -327,3 +327,35 @@ test('KR2-05 in the world: the pair offer stands at its words\' two gold; a repo
         assert.ok(!wrong || wrong.lines[0].price_gold !== 3, 'three gold is not what the words carry: never offered at three');
     });
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-06
+// P1-D-31009 #4 ("I sign the form as Alaric and hand it back with twenty gold for the registration.") and P1-B-31004 #7
+// ("… and I pay her the four gold now."): the reader of his own outgoing coin (finance_evidence.js payArgument, §5.2
+// narrow core) read both as no hand-over – the coin given together with a thing of the same act, and the present of the
+// act after the money. #4 was refused as "no free payment was proposed" (twelve inputs to an active contract followed);
+// #7 as "NOT PAID — no hand-over". Original words, host path for the fee.
+import { payArgument } from '../../src/v4/finance_evidence.js';
+const PAY = (t, gold, money, quote, more = {}) => payArgument(t, { type: 'pay', to: 'npc.x', amount_gold: gold, for: null, money: { quote: money }, recipient_quote: null, quote, ...more }, { present: [] });
+
+test('KR2-06 the original registration words register him and pay the fee once', async () => {
+    const { g, clerk } = await atDesk();
+    const coin = gold(g);
+    const text = 'I sign the form as Alaric and hand it back with twenty gold for the registration.';
+    await act(g, text, REGISTER('I sign the form as Alaric'), FEE(clerk, 'twenty gold', 'hand it back with twenty gold for the registration', { for: 'registration' }));
+    assert.equal(member(g), 1, 'until KR2-06: "NOT REGISTERED — … no free payment was proposed"');
+    assert.equal(gold(g), coin - 20);
+});
+
+test('KR2-06 the reading: coin handed with a thing, and the present of the act; never without, a later time, a condition or a question of the fee', () => {
+    const orig = 'I accept the innkeeper\'s offer of four gold for the bed, meal, bread and ale, and I pay her the four gold now. Then I eat the meal.';
+    assert.equal(PAY(orig, 4, 'four gold', 'I pay her the four gold now', { recipient_quote: 'the innkeeper' }).act, 'outgoing', 'P1-B-31004 #7 (red: unclear)');
+    for (const t of ['I pay her the four gold right away.', 'I pay her the four gold at once.', 'I pay her the four gold now and leave.'])
+        assert.equal(PAY(t, 4, 'four gold', t.slice(0, -1)).act, 'outgoing', t);
+    for (const t of ['I hand it back with twenty gold.', 'I hand her the form with twenty gold.', 'I give her the form along with twenty gold.', 'I hand the clerk the form and twenty gold.'])
+        assert.equal(PAY(t, 20, 'twenty gold', t.slice(0, -1)).act, 'outgoing', t);
+    for (const t of ['I pay her the four gold tomorrow.', 'I pay her the four gold later.', 'I pay her the four gold now if she agrees.', 'I pay her the four gold when the room is ready.'])
+        assert.equal(PAY(t, 4, 'four gold', t.slice(0, -1)).act, 'unclear', t);
+    for (const t of ['I hand it back without twenty gold.', 'I hand it back with twenty gold still in my purse.', 'I hand him the map with twenty gold marked on it.',
+        'I hand it back with a question: is twenty gold the fee?', 'I hand it back and ask if twenty gold is fair.', 'I hand it back with twenty gold worth of gems.'])
+        assert.equal(PAY(t, 20, 'twenty gold', t.replace(/[.?]$/, '')).act, 'unclear', t);
+});

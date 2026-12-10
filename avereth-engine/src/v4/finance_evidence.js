@@ -458,6 +458,11 @@ export function payArgument(message, c, { present = [] } = {}) {
     const recipientWords = String.raw`(?:him|her|them|you|it|${[...payee, ...others].map((n) => escape(n).replace(/\s+/g, '\\s+')).join('|') || 'x^'}|the\s+[a-z'-]+(?:\s+[a-z'-]+)?)`;
     // the particles of the same verbs ("hand over", "pay back", "give back") belong to them; no further verbs
     const CORE = new RegExp(String.raw`${LEAD}${GIVING}\s+(?:(?:back|over)\s+)?(?:${recipientWords}\s+)?(?:(?:back|over)\s+)?${DET}$`, 'i');
+    // Naturtest KR2-06 (P1-D-31009 #4 "hand it back with twenty gold for the registration"): the coin handed together
+    // with a thing of the same act ("hand her the form with twenty gold", "give it back along with the fee's twenty") –
+    // the same giving verb, one short object, then with / along with / and and the money; never "without", never a
+    // second verb in between
+    const ALONG = new RegExp(String.raw`${LEAD}${GIVING}\s+(?:(?:back|over)\s+)?(?:${recipientWords}\s+)?(?:it|them|this|that|${DET}[a-z'-]+(?:\s+[a-z'-]+)?)\s+(?:(?:back|over)\s+)?(?:(?:along\s+|together\s+)?with|and)\s+${DET}$`, 'i');
     const money = c?.money && typeof c.money === 'object' ? c.money : null;
     const actText = within ? raw.slice(within.start, within.end) : String(c?.quote || '');
     if (!within) return { state: EVIDENCE.MISSING, act: 'unclear', gold: null, reason: 'no_action_anchor' };
@@ -499,13 +504,15 @@ export function payArgument(message, c, { present = [] } = {}) {
         const onSurface = new RegExp(String.raw`^\s*${SURFACE}`).test(after);
         const thenLaid = new RegExp(String.raw`^\s*,?\s*(?:and\s+(?:then\s+)?|then\s+)(?:put|puts|place|places|lay|lays|set|sets|push|pushes|slide|slides)\s+(?:them|it)\s+${SURFACE}`).test(after);
         const laid = ((layBefore || countBefore) && onSurface) || (countBefore && thenLaid);
-        let kind = CORE.test(before) || HANDING.test(before) || laid ? 'outgoing' : 'unclear';
+        let kind = CORE.test(before) || HANDING.test(before) || ALONG.test(before) || laid ? 'outgoing' : 'unclear';
         // Positive argument boundary, not a blacklist of goods/material names. OR282-A01: the payment's own purpose, as
         // the command names it, may stand right after the money ("pay the two silver registration fee" for the
         // registration fee): it is what the coin is for, no other goods
         const purpose = String(c?.for || '').toLowerCase().replace(/[‘’]/g, "'").trim().replace(/^(?:the|a|an|my|his|her|their|this|that)\s+/, '');
         const rest = purpose && after.trimStart().startsWith(purpose) ? after.trimStart().slice(purpose.length) : after;
-        if (!/^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:$|[,;.!?—–*]|(?:to|for|toward|towards|on|onto|across|over|as|and|then|i|we)\b)/i.test(rest)) kind = 'unclear';
+        // Naturtest KR2-06 (P1-B-31004 #7 "I pay her the four gold now"): the present of the act itself – now, right away, at
+        // once – stands where the act ends; a later time ("tomorrow", "when …") or a condition ("now if …") does not
+        if (!/^\s*(?:(?:coins?|pieces?|fee|payment)\b\s*)?(?:(?:(?:right\s+)?now|right\s+away|at\s+once|straight\s+away|immediately|here\s+and\s+now)\b\s*)?(?:$|[,;.!?—–*]|(?:to|for|toward|towards|on|onto|across|over|as|and|then|i|we)\b)/i.test(rest)) kind = 'unclear';
         // into his own purse, or coin someone gave him: not his outgoing coin
         if (kind === 'outgoing' && (/^\s*(?:back\s+)?(?:in|into|to)\s+(?:my|myself|his own|her own)\b/.test(after) || /^\s*(?:that\s+|which\s+)?(?:he|she|they|you)\s+(?:gave|paid|handed)\s+(?:me|us)\b/.test(after))) kind = 'unclear';
         if (claimsMoney(act) && kind !== 'outgoing') kind = 'claim';

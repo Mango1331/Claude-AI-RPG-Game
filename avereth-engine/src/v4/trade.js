@@ -596,7 +596,13 @@ export function paidServices(s, seller) {
     const since = socialSince(s, seller);
     const current = (x) => (since !== null ? (x.turn ?? -1) >= since : (s.scene?.present || []).includes(seller) && x.at === s.scene?.at);
     const given = usedLessons(s);
-    const owed = (x) => (lastingClaim(x) || (x.service === 'healing' && x.offer && x.line && !x.fulfilled && current(x)))
+    // Mechanik-Naturtest GELD-03 (M3-R-32053 #36-#38): a meal bought with a bed in one purchase (the lodging of the same
+    // offer and turn) is part of that stay and owed while the bed is (paidLodging's day); until then a served meal was
+    // given by its sale, and the breakfast paid with the bed was bought a second time in the morning
+    const now = s.clock?.minute ?? 0;
+    const stay = (x) => x.service === 'meal' && x.offer && x.line && !x.fulfilled && (s.services || []).some((b) => b.service === 'lodging'
+        && b.by === x.by && b.offer === x.offer && b.turn === x.turn && now - (b.minute ?? 0) <= 1440);
+    const owed = (x) => (lastingClaim(x) || (x.service === 'healing' && x.offer && x.line && !x.fulfilled && current(x)) || stay(x))
         && (x.service !== 'training' || !given.has(lessonKey(x)));
     return (s.services || []).filter((x) => x.by === seller && owed(x))
         .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x), ...(x.units > 1 ? { units: x.units, given: x.given ?? 0 } : {}) }))

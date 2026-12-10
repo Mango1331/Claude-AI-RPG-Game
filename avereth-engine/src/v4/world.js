@@ -4710,7 +4710,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // position, marked `anew` for the booking boundary (trade.js claimAgainWhy)
         const claims = paidServices(s, seller);
         const asked = [s.last?.input || '', ...orders.map((x) => x.what || '')].join('. ');
-        const claimOf = (l) => (l.kind === 'service' ? claims.find((x) => sameGoods(l.what, x.line.what)) : null);
+        // Mechanik-Naturtest GELD-03 (M3-R-32053 #37): a meal he is owed (trade.js paidServices: the breakfast paid with his
+        // bed) is also the meal line the price check below reads as its position (sameArticle), in whatever words: until then
+        // "the one gold we said" for "pottage and toasted yesterday's bread" priced the paid "bread and pottage in the
+        // morning" anew, and "the breakfast I paid for" bought it a second time
+        const claimOf = (l) => (l.kind === 'service' ? claims.find((x) => sameGoods(l.what, x.line.what)) : null)
+            || (l.kind === 'service' || l.service === 'meal' ? claims.find((x) => x.service === 'meal' && sameArticle(l, x.line)) : null);
         const claimed = lines.filter((l) => claimOf(l) && !askedAnew(asked, l.what));
         if (claimed.length) {
             system.push(`PAID ALREADY — ${claimed.map((l) => claimText(s, claimOf(l), entityLabel(s, seller))).join('; ')}; it is not offered or paid again. A new one is offered when he asks for another.`);

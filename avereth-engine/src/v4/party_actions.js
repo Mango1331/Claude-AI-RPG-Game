@@ -1,6 +1,6 @@
 import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
-import { truth, sharedHistory, historyText, regardLines, ownConcern } from '../knowledge.js';
+import { truth, sharedHistory, historyText, regardLines, ownConcern, anyLabel } from '../knowledge.js';
 import { Dice } from '../rng.js';
 import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk, invitationSituation, sameInvitationSituation } from '../party.js';
 import { payClaim, vestOnLeave } from '../party_rewards.js';
@@ -178,7 +178,14 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     const a=s.party?.agreements[ref];
     const ids=act==='accept' && a ? [a.who] : Object.keys(s.entities).filter(id=>
         (available(s,id) || active.some(m=>m.who===id)) && (id===ref || normText(s.entities[id].name)===normText(ref)));
-    if(ids.length!==1) return result('Select one identified companion or current offer.');
+    if(ids.length!==1){
+        // Mechanik-Naturtest PARTY-01 (M3-W-32057 #75-#82): inviting a creature he named (a wolf pup) answered "Select one
+        // identified companion or current offer." five times without saying why; only people join his party
+        const beast=!a && (s.scene.present || []).find(id=>id!=='pc' && s.entities[id] && s.entities[id].kind!=='npc' && s.entities[id].status!=='dead'
+            && (id===ref || normText(s.entities[id].name || '')===normText(ref) || normText(anyLabel(s,content,id) || '')===normText(ref)));
+        if(beast){const n=anyLabel(s,content,beast) || 'this creature'; return result(`${n[0].toUpperCase()}${n.slice(1)} is a creature, not a person: only people join the party. Nothing changed.`);}
+        return result('Select one identified companion or current offer.');
+    }
     const [who]=ids, person=s.entities[who], member=active.find(m=>m.who===who);
     const open=agreementsOf(s).filter(a=>a.who===who && a.phase==='open');
     if(act==='remove' && member){memberEvent(who,'left');return result(person.name+' left the party.');}

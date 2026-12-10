@@ -145,6 +145,15 @@ test('a terminal Extractor failure is not soft-continuable while ST still blocks
     assert.equal(nativeCompletionBlocksContinuation(null,replies),false);
 });
 
+test('Naturtest: an incomplete failed reading (§13.7.4) blocks nothing, the runner continues as the host does', () => {
+    const replies=[
+        {extra:{avereth:{extraction:{status:'failed',incomplete:true,error_kind:'model'}}}},
+        {extra:{avereth:{extraction:{status:'failed',incomplete:false}}}},
+    ];
+    assert.equal(nativeCompletionBlocksContinuation({kind:'extractor_failed',at:0},replies),false);
+    assert.equal(nativeCompletionBlocksContinuation({kind:'extractor_failed',at:1},replies),true);
+});
+
 test('the helper runner alone doubles all six Level-1 baseline stats in its isolated content and records the bonus', async () => {
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),'avereth-helper-stats-'));
     const inst=createInstance({runId:'helper-stats-test',runDir:dir});

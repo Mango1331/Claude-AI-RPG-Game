@@ -126,7 +126,7 @@ export function playerSystemPrompt(guide, { username, persona }) {
         '',
         PLAYER_COMMANDS,
         PLAYER_MECHANICS,
-        guide.openRun ? (gearPreparation(guide)?.prompt || PLAYER_SHOPPING) : '',
+        guide.openRun && guide.shopping !== false ? (gearPreparation(guide)?.prompt || PLAYER_SHOPPING) : '',
         '',
         `THE TEST: ${guide.brief}`,
         '',

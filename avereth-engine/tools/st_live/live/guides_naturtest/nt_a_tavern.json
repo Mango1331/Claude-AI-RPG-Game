@@ -1,0 +1,29 @@
+{
+ "id": "nt_a_tavern",
+ "title": "Naturtest A: an inn, its people and a return",
+ "openRun": {
+  "minTurns": 17
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: find an inn or tavern in town, get to know the innkeeper or a regular, chat about local life and maybe take a room or agree something small (a meal later, a message to pass on, a favour). Then leave for an errand elsewhere (another place in town or a short trip outside), come back to the same inn and talk to the same person again, referring to what you discussed or agreed. Later be away for a longer while (several hours or a night elsewhere) and return once more. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Pursue this run's goal over the remaining inputs (about 15 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 17,
+  "maxMinutes": 75,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: a friendly, talkative traveller who remembers names and likes to keep small promises.",
+  "Mage: a reserved scholar who asks careful questions and returns to people who were helpful."
+ ]
+}

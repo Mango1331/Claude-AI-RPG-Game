@@ -1,6 +1,6 @@
 import { loadContentPack } from '../../../src/content.js';
 import { validateState } from '../../../src/validate.js';
-import { foldChat } from '../../../src/host.js';
+import { ensureCampaign, foldChat } from '../../../src/host.js';
 import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
 // Automated live test in a real SillyTavern (docs/LIVE_RUNNER.md): the player's own SillyTavern program on an
 // isolated instance, the configuration taken read-only from the player's profile, the real provider, a player that
@@ -24,7 +24,7 @@ import { ENGINE, stamp, pick, isInside, changedSince, treeStat, treeDiff, sha256
 import { importProfile, describeImport, routeOf, routeText, modelKeyOf } from './import_profile.mjs';
 import { OPENROUTER_URL, OPENROUTER_MODEL, OPENROUTER_PROVIDER, OPENROUTER_REASONING_EFFORT, openRouterPlayerExtraBody, useOpenRouter } from './openrouter.mjs';
 import { probeModels, probeRows, probeBlocks, probePlayer, playerRows } from './preflight.mjs';
-import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE } from './profile.mjs';
+import { createInstance, writeConfig, seedProfile, chatFiles, removeKey, removeInstance, WORLD_FILE, FALLBACK_GREETING } from './profile.mjs';
 import { startServer, freePort } from './server.mjs';
 import { loadPlaywright, launchBrowser, Driver } from './driver.mjs';
 import { llmPlayer, scriptedPlayer, screenText, playerReasoning } from './players.mjs';
@@ -66,12 +66,34 @@ export function applyIsolatedHelperStartStats(inst, enabled = false) {
     return { kind: 'isolated_runner_start_stats', multiplier: 2, before, after };
 }
 
+// Naturtest 10.12.2026 (K1 lab's paired opening, ported): --campaign-seed <uint32> [--start-city Alderwatch|Glassmere|Ashbridge]
+// recreates only the unplayed greeting through the normal V4 start: city, rules and world RNG are fixed; --seed alone
+// selects the player persona. No player action, character choice or outcome is installed.
+export const START_CITIES = { Alderwatch: 'Valedorn Crown', Glassmere: 'Caelreth', Ashbridge: 'Duskreach' };
+export function pairedOpening(chat, content, seed, city = 'Glassmere') {
+    if (chat.length !== 1 || chat[0].is_user || chat[0].is_system
+        || chat[0].extra?.avereth?.events?.some(event => event.t !== 'campaign.started'))
+        throw new Error('A paired start requires a fresh, unplayed greeting');
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('invalid campaign seed');
+    if (!START_CITIES[city]) throw new Error(`unknown start city ${city}`);
+    const first = structuredClone(chat[0]);
+    first.mes = FALLBACK_GREETING.replace('outside Glassmere, Caelreth', `outside ${city}, ${START_CITIES[city]}`);
+    delete first.extra?.avereth;
+    const opening = [first];
+    if (ensureCampaign(opening, content, { seed, runtime: 'v4', planner: true }) !== 'created')
+        throw new Error('Could not create the paired campaign start');
+    return opening;
+}
+
 export const DEFAULT_RUNS = path.join(ENGINE, 'tools', 'st_live', 'runs');
-/** A failed X record still blocks the native ST Action HUD; another player message cannot resume it. */
+/** A pending X record still blocks the native ST Action HUD; another player message cannot resume it. Naturtest
+ * 10.12.2026: since Arch-Paket 4 (§13.7.4, index.js worldOpen, src/action_status.js) a failed reading marked incomplete
+ * booked the turn's standard results and blocks nothing ("Weltübernahme unvollständig · erneut übernehmen · Swipe",
+ * blocked:false); only a pending one, or a failed one without that mark (older records), still blocks. */
 export function nativeCompletionBlocksContinuation(fault, chat) {
     if (fault?.kind !== 'extractor_failed') return false;
-    const status = chat?.[fault.at]?.extra?.avereth?.extraction?.status;
-    return status === 'failed' || status === 'pending';
+    const x = chat?.[fault.at]?.extra?.avereth?.extraction;
+    return x?.status === 'pending' || (x?.status === 'failed' && x.incomplete !== true);
 }
 
 export const STUB_KEY = 'stub-key-not-a-real-key-0000';
@@ -109,6 +131,14 @@ export function options(argv = process.argv.slice(2), env = process.env) {
     if (arg('--scenario')) o.scenario = arg('--scenario');
     if (o.scenario) { scenarioById(o.scenario); if (o.fixture || o.player.type !== 'llm') throw new Error('scenarios require the LLM player and no fixture'); }
     if (arg('--seed')) o.seed = Number(arg('--seed'));
+    if (flag('--campaign-seed') || o.campaignSeed != null) {
+        const value = flag('--campaign-seed') ? arg('--campaign-seed') : o.campaignSeed;
+        if (!/^\d+$/.test(String(value)) || Number(value) > 0xffffffff || o.fixture)
+            throw new Error('--campaign-seed requires a uint32 and a fresh campaign without --fixture');
+        o.campaignSeed = Number(value);
+        o.startCity = arg('--start-city') || o.startCity || 'Glassmere';
+        if (!START_CITIES[o.startCity]) throw new Error(`--start-city must be one of ${Object.keys(START_CITIES).join(', ')}`);
+    }
     // A configured default must not silently shorten a guide's explicit open-world observation window.
     // Only the --max-turns CLI flag is a deliberate per-run override of that guide's horizon.
     o.maxTurnsExplicit = arg('--max-turns') !== null;
@@ -381,6 +411,14 @@ export async function run(o) {
             if (problem) { end = { kind: 'integrity_failed', why: `campaign start before turn 1: ${problem}`, turn: 0 }; log(`stopped: ${end.why}`); throw new Error('stop'); }
         }
 
+        if (o.campaignSeed != null) {
+            validationContent ||= await loadContentPack(async name => JSON.parse(fs.readFileSync(path.join(ENGINE,'content',name),'utf8')));
+            const opening = pairedOpening(await driver.chat(), validationContent, o.campaignSeed, o.startCity);
+            await driver.installFixture(opening);
+            opened.started = true;
+            setup.pairedStart = { seed: o.campaignSeed, city: o.startCity, location: opening[0].extra.avereth.events[0].d.location };
+            log(`paired opening: campaign seed ${o.campaignSeed}, ${o.startCity}`);
+        }
         if (o.fixture) {
             await driver.installFixture(await makeClassFixture(o.fixture, seed, setup.card));
             log(`EXPLICIT LEVEL-14 FIXTURE ${o.fixture}, seed ${seed}; historical feats are synthetic test data`);
@@ -438,7 +476,7 @@ export async function run(o) {
             log(`turn ${turn}: ${clip(d.message, 100)}`);
             sends.push({ turn, at: Date.now() });
             const r = await driver.send(d.message,{requireReady:true});
-            turnsLog.push({ turn, text: d.message, decision: d, decideMs, ...r });
+            turnsLog.push({ turn, text: d.message, decision: d, decideMs, ...r, uiSample: driver.uiSample });
             if (!r.ok && interrupted) { end = { kind: 'harness', why: `interrupted (Ctrl+C) in turn ${turn}` }; break; }
             if (!r.ok) {
                 // The browser may time out with a Planner abort (no assistant

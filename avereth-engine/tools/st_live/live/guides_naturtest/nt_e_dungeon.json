@@ -1,0 +1,29 @@
+{
+ "id": "nt_e_dungeon",
+ "title": "Naturtest E: into a dungeon and back",
+ "openRun": {
+  "minTurns": 22
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: find a dungeon suitable for a novice (ask at the Guild or around town; a Guild contract may point you to one), go there and enter it. Fight what you meet. If you get hurt, pull back and recover, then return to face the enemies that are still there. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Pursue this run's goal over the remaining inputs (about 20 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 22,
+  "maxMinutes": 75,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: a bold but sensible fighter who retreats when badly hurt.",
+  "Mage: a careful spellcaster who keeps an eye on mana and health."
+ ]
+}

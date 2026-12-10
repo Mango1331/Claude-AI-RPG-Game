@@ -251,7 +251,13 @@ export class Driver {
             const stop = document.querySelector('#mes_stop');
             const busy = !!stop && getComputedStyle(stop).display !== 'none';
             const i = c.chat.findLastIndex((m) => !m.is_user && !m.is_system);
-            return { busy, engineBlocked:status?.dataset.blocked === 'true', engineStatus:status?.textContent, len: c.chat.length, lastUser: c.chat.findLastIndex((m) => m.is_user), extraction: c.chat[i]?.extra?.avereth?.extraction?.status || null, dialogs: document.querySelectorAll('dialog[open]').length,
+            const el = document.querySelector('#chat .mes[mesid="' + i + '"] .mes_text');
+            let visible = el?.getClientRects().length ? el.innerText : '';
+            for (const panel of el?.querySelectorAll('details, .avereth-system-panel, .custom-avereth-system-panel, .avereth-board, .custom-avereth-board') || [])
+                visible = visible.replace(panel.innerText || '', '');
+            const send = document.querySelector('#send_but');
+            const input = document.querySelector('#send_textarea');
+            return { sampledReply: i, renderedProse: /[\p{L}\p{N}]{2}/u.test(visible), sendEnabled: !!(send?.getClientRects().length && getComputedStyle(send).visibility !== 'hidden' && !input?.disabled && !input?.readOnly), busy, engineBlocked:status?.dataset.blocked === 'true', engineStatus:status?.textContent, len: c.chat.length, lastUser: c.chat.findLastIndex((m) => m.is_user), extraction: c.chat[i]?.extra?.avereth?.extraction?.status || null, dialogs: document.querySelectorAll('dialog[open]').length,
                 online: c.onlineStatus, chatId: c.getCurrentChatId(), avatar: c.characters[c.characterId]?.avatar };
         });
     }
@@ -265,11 +271,13 @@ export class Driver {
         const t0 = Date.now();
         if (this.persistenceBlocked) return { ok: false, problem: 'chat persistence failed', ms: 0 };
         const before = await this.probe();
+        this.uiSample = {submittedAt:null, visibleMs:null, usableMs:null};
         const failuresBefore = this.saveFailures.length;
         if (requireReady && before.engineBlocked) return {ok:false, problem:before.engineStatus, ms:0};
         if (before.busy) return { ok: false, problem: 'busy before sending', ms: 0 };
         if (!before.online || before.online === 'no_connection') return { ok: false, problem: 'API disconnected before sending; no message entered', ms: 0 };
         if (!before.chatId || (this.testChat && (before.chatId !== this.testChat.chatId || before.avatar !== this.testChat.avatar))) return { ok: false, problem: 'wrong test chat before sending; no message entered', ms: 0 };
+        this.uiSample.submittedAt = Date.now();
         await p.evaluate((t) => { $('#send_textarea').val(t).trigger('input'); $('#send_but').trigger('click'); }, text);
         const arrived = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
         if (!arrived) return { ok: false, problem: 'the message did not arrive in the chat', ms: Date.now() - t0 };
@@ -284,6 +292,12 @@ export class Driver {
             const answered = last.len > last.lastUser + 1;
             if (answered && !replyAt) replyAt = Date.now();
             const done = !last.busy && last.extraction !== 'pending' && this.pendingSaves.size === 0;
+            const elapsed = Date.now() - this.uiSample.submittedAt;
+            if (answered && last.lastUser >= before.len && last.sampledReply > last.lastUser && last.renderedProse && this.uiSample.visibleMs === null)
+                this.uiSample.visibleMs = elapsed;
+            if (answered && last.lastUser >= before.len && done && !last.engineBlocked && last.sendEnabled && !last.dialogs)
+                this.uiSample.usableMs ??= elapsed;
+            else this.uiSample.usableMs = null;
             if (done) quietSince = quietSince ?? Date.now(); else quietSince = null;
             if (done && answered && Date.now() - quietSince >= this.quietMs) break;
             if (done && !answered && Date.now() - quietSince >= 20000) return { ok: false, problem: 'no reply after the message', ms: Date.now() - t0 };

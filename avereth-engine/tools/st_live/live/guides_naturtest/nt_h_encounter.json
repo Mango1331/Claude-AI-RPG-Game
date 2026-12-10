@@ -1,0 +1,29 @@
+{
+ "id": "nt_h_encounter",
+ "title": "Naturtest H: encounters in the wild",
+ "openRun": {
+  "minTurns": 17
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: leave town and explore the countryside or a road between settlements. When you meet someone or something, decide how to handle it: watch from cover, sneak past, talk, help, or fight. Follow up on what you find. Keep going until something worthwhile happens. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Pursue this run's goal over the remaining inputs (about 15 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 17,
+  "maxMinutes": 75,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: a watchful traveller who prefers to talk first but does not shy from a fight.",
+  "Rogue: a stealthy wanderer who observes before acting."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "nt_c_travel",
+ "title": "Naturtest C: on the road",
+ "openRun": {
+  "minTurns": 17
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: travel from this town to another town or village. Ask locals what lies nearby and how to get there, then go. If something happens on the way, deal with it (talk, help, avoid or fight) and then continue. When you set out, say in the same message what you will do on arrival (for example: go to the inn there and order a meal). If you meet a traveller or merchant heading the same way, you may try to travel together with them. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Pursue this run's goal over the remaining inputs (about 15 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 17,
+  "maxMinutes": 75,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Mage: a curious traveller who stops for anything interesting on the road.",
+  "Rogue: a cautious scout who keeps an eye on the road and the time."
+ ]
+}

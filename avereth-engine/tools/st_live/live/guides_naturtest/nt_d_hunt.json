@@ -1,0 +1,29 @@
+{
+ "id": "nt_d_hunt",
+ "title": "Naturtest D: a hunting contract",
+ "openRun": {
+  "minTurns": 22
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Your goal this run: earn your first Guild money with a hunt. Register at the Adventurers' Guild if needed, choose a hunting or monster contract suitable for a novice from the actual board, go to the area named in the contract, track down the creature, defeat it, then return to the Guild and turn the contract in for the reward. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Choose the class named in your style in the ordinary creation menu and pick two legal starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Pursue this run's goal over the remaining inputs (about 20 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 22,
+  "maxMinutes": 75,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: a straightforward fighter who likes clear jobs and fair pay.",
+  "Rogue: a careful hunter who scouts the prey before striking."
+ ]
+}

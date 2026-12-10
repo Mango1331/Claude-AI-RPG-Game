@@ -4780,7 +4780,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // binds stands (a conditional one cannot be accepted, .142), and the notice names the position it stands for
         // Mechanik-Naturtest PRICE-01 (M3-M-32059 #28, M3-R-32049-T1 #35, M1-A-31001 #10): a line that lists things beyond
         // the standing position (bed, stew and breakfast against the room) is a larger position, not that one raised
-        const lower = (l) => same.filter(binding).flatMap((o) => o.lines).find((x) => sameArticle(l, x) && !listsMore(l.what, x.what) && (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
+        // Mechanik-Naturtest PRICE-02 (M4-F-31013 #11: the wyvern hide and the salve for 26 were held at the lynx hide's 9,
+        // the two hides share the word "hide"): of the standing positions that share words with the line, the closest one
+        // (most shared key words) is the position it prices
+        const lower = (l) => closest(l.what, same.filter(binding).flatMap((o) => o.lines).filter((x) => sameArticle(l, x) && !listsMore(l.what, x.what))).find((x) => (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
             && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1));
         const raised = lines.filter((l) => lower(l));
         if (raised.length) {
@@ -4857,6 +4860,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the head of one of its parts (the last key word before of/from/for) is the ware's own head. A service on the ware
      * ("sharpening the longsword") or a thing for it ("a scabbard for the longsword and a whetstone") is none.
      */
+    // PRICE-02: the positions that share the most key words with the line
+    function closest(what, positions) {
+        const own = new Set(keyWords(String(what || '')));
+        const shared = (x) => new Set(keyWords(String(x.what || '')).filter((w) => own.has(w))).size;
+        const top = Math.max(0, ...positions.map(shared));
+        return positions.filter((x) => shared(x) === top);
+    }
     // PRICE-01: the position is one thing; the line lists several (and, plus, comma, &), one of which shares no word with it
     function listsMore(what, position) {
         const parts = (t) => normText(String(t || '')).split(/\b(?:and|plus)\b|,|&/).filter((x) => keyWords(x).length);

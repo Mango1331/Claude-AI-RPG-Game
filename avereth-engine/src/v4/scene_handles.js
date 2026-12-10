@@ -109,6 +109,21 @@ export function approachedBy(state, { move = null, moveTarget = null } = {}) {
 }
 
 /**
+ * T3 / N5 B (Mechanikrunde nach dem Naturtest, ENT-421; W-49 #34: Feral Dogs E had no band, "closing the forty paces"
+ * moved nobody and was lost): his step outside a fight. As approachedBy; the one he names who is here and has no band yet
+ * stands at MEDIUM, as a fight would place it, and comes one band nearer (or goes one farther). Never in a fight, never
+ * for an area (areaCaught keeps approachedBy).
+ */
+export function sceneStep(state, { move = null, moveTarget = null } = {}) {
+    const moved = approachedBy(state, { move, moveTarget });
+    if (moved.length || state.encounter || typeof moveTarget !== 'string' || !['closer', 'away'].includes(move)) return moved;
+    const e = state.entities?.[moveTarget];
+    if (moveTarget === 'pc' || !e || !['npc', 'creature'].includes(e.kind) || e.status === 'dead' || !(state.scene?.present || []).includes(moveTarget)
+        || BANDS.includes(state.scene.positions?.[moveTarget]?.band)) return moved;
+    return [{ id: moveTarget, from: 'MEDIUM', to: move === 'closer' ? 'SHORT' : 'LONG' }];
+}
+
+/**
  * Prototype C (4.3.0-c.6.6.6, live 18.10.2026: Feral Hounds B, C and D stood ENGAGED with Alaric, the fight held only
  * Hound A, and his Arcane Burst struck A alone): ENGAGED is how near someone is to him, not whether they fight. An area
  * attack centred on him catches everyone present ENGAGED with him after the one-band step he declares with it (see

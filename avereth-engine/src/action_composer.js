@@ -515,6 +515,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if (check.preview.band && main.band && check.preview.band!==main.band) label+=' · Angriffsband '+check.preview.band;
             label=choice.minorFirst?second+' → '+label:label+' → '+second;
             if(check.preview.costs.length) label+=' · '+check.preview.costs.map(c=>c.amount+' '+c.resource.toUpperCase()).join(' + ');
+            // N5 B (Mechanikrunde, ENT-421): before a fight the step is made, the attack still out of reach is not
+            if(check.preview.approach_only) label+=' · nur die Annäherung: der Angriff bleibt danach außer Reichweite';
         } else if(check.preview.cost && a.skill) {
             const resource=skillOf(content(),a.skill,state())?.cost?.resource;
             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();

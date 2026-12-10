@@ -575,10 +575,19 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
     const lines = [];
     const report = (text) => (v4 ? '' : text); // V4 campaigns: no fact report, the extractor reads the reply
     if (outcome.kind === 'combat') {
+        // N5 B (Mechanikrunde, ENT-421): his declared step closer was made, the attack still out of reach was not
+        const ap = outcome.approach;
+        const who = (id) => fightLabel(state, id, outcome.board?.labels);
+        if (outcome.not_started && ap) {
+            lines.push(`Alaric's declared step closer is MADE: he comes from ${ap.from} to ${ap.to} of ${who(ap.target)}. No combat started; tell the step and how they take it (unaware of him, or no threat to him), and put no one nearer or farther than this.`);
+            lines.push(`His declared attack is NOT made: ${ap.attack_not_made}. Nothing was spent or rolled for it; what he does next is still his decision.`);
+            return lines.join('\n');
+        }
         if (outcome.not_started) {
             lines.push(`Alaric's declared attack is NOT possible: ${outcome.illegal}. No combat started; nothing was spent or rolled. It is still Alaric's decision.`);
             return lines.join('\n');
         }
+        if (ap?.opened) lines.push(`Alaric's step closer toward ${who(ap.target)} opens the fight (${who(ap.target)} sees him come and is hostile): his declared Turn, the step with the attack, is played in Initiative order as the engine lines show.`);
         if (outcome.started) lines.push(`${outcome.started.joined ? outcome.started.reason : `Combat starts${outcome.c ? ' — ENTRY, BEFORE the attack' : ''} (${outcome.started.reason})`}. Turn order: ${outcome.started.order}.`);
         for (const r of outcome.records) {
             const label=id=>{
@@ -593,6 +602,8 @@ function outcomeLines(state, content, outcome, { v4 = false, hudSpeech = false, 
         if (stand.length) lines.push(`- Where everyone stands after these steps (end the narration with them there; a place they left, a den or cover, is behind them): ${stand.map((h) => `${fightLabel(state, h.id, outcome.board.labels)} ${h.band}${h.cover && h.cover !== 'none' ? ` (${h.cover} cover)` : ''}`).join(', ')}.`);
         if (outcome.negotiation_result==='accepted') lines.push('The agreed participants have accepted and the authorized handover is complete. Continue from that fact, with no second demand or confirmation.');
         if (outcome.note) lines.push(`- ${outcome.note}`);
+        // N5 B: in a fight his step closer was his action; the attack with it was still out of reach and is not made
+        for (const r of outcome.records.filter((r) => r.actor === 'pc' && r.attack_not_made)) lines.push(`- Alaric's declared attack is NOT made: ${r.attack_not_made}. His step closer was his action; nothing was spent for the attack.`);
         if (outcome.illegal) lines.push(`- Alaric's declared action is NOT possible now: ${outcome.illegal}. Nothing was spent or rolled for it; it is still Alaric's decision.`);
         if (outcome.ended) {
             const s = outcome.ended;

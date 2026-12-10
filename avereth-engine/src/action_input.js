@@ -6,7 +6,7 @@ import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive, sprintAction } from './combat.js';
-import { attackTargetHere, tacticalHere, sideOf, sceneHandle } from './v4/scene_handles.js';
+import { attackTargetHere, tacticalHere, sideOf, sceneHandle, sceneStep } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
@@ -78,7 +78,7 @@ export function lowerActionSelection(selection,state,content) {
     if(s.kind==='quest.accept')return {route:'v4',commands:[{seq:1,type:'quest.accept',quest:s.quest}]};
     if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?s.target:null}};
     if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
-    if(s.kind==='move')return {route:'v3',intent:{kind:'move',dir:s.dir,target:s.target}};
+    if(s.kind==='move')return state?.encounter ? {route:'v3',intent:{kind:'move',dir:s.dir,target:s.target}} : {route:'v4',commands:[{seq:1,type:'move',dir:s.dir,target:s.target ?? null}]};
     if(s.kind==='sprint')return {route:'v3',intent:{kind:'sprint',dir:s.dir,target:s.target ?? null}};
     const o=tradeObject(state,content,s.object),fx=o && itemEffectOf(content,o);
     if(fx?.attack)return {route:'v3',intent:{kind:'attack',skill:fx.id,item:o.id,target:s.target,target_how:'hud',move:null,move_target:null}};
@@ -113,6 +113,17 @@ function validatePhase(selection,state,content) {
         phase.push(checked.mapped.intent);
     }
     const checked = orderedPhase({enc,content,state:projected,c:true},phase,{preview:true});
+    // N5 B (Mechanikrunde, ENT-421): before a fight, his step closer first and then an attack still out of reach after
+    // it: the step is made and the attack is not (src/engine.js approachBeforeFight), as in free text; nothing else is
+    if (checked.illegal && !state.encounter && phase.length===2 && phase[0].kind==='move' && phase[0].dir==='closer' && phase[1].kind==='attack'
+        && (phase[0].target==null || phase[0].target===phase[1].target) && / reaches (?:ENGAGED|SHORT|MEDIUM|LONG) at most\b/.test(checked.illegal)) {
+        // only reach stands in its way: the same attack from within reach must be legal
+        const near=clone(enc),need=/ reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(checked.illegal)[1];
+        if(near.line) near.line.x.pc=near.line.x[phase[1].target]; else near.combatants[phase[1].target].current.band=need;
+        const there=attackAction({enc:near,content,state:projected,c:true},'pc',phase[1].target,phase[1].skill,{validateOnly:true,item:phase[1].item});
+        if(there.illegal) return refusal(there.illegal);
+        return {ok:true,mapped:{route:'v3',intent:{...phase[1],phase}},preview:{approach_only:true,attack_not_made:checked.illegal,costs:[],...firstUp(state,enc)}};
+    }
     if (checked.illegal) return refusal(checked.illegal);
     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
     const attack = checked.records.find(r => r.kind === 'attack');
@@ -368,7 +379,10 @@ export function validateActionSelection(selection,state,content,{ordered = false
             const step=projectedStep(enc,'pc',s.dir,s.target);
             if(step.illegal) return refusal(step.illegal);
         }
-        if(!state.encounter || !['closer','away'].includes(s.dir))return refusal('Bewegung braucht einen Kampf und eine gültige Richtung');
+        if(!['closer','away'].includes(s.dir))return refusal('Ungültige Bewegungsrichtung');
+        // N5 B (Mechanikrunde, ENT-421): before a fight his step is the scene's step (src/v4/commands.js moveStep), one band
+        // nearer to the one he names (from MEDIUM where it has no band) or back from those here; never a fight of its own
+        if(!state.encounter && !ordered && !sceneStep(state,{move:s.dir,moveTarget:s.target ?? null}).length) return refusal('Dieser Schritt bringt ihn niemandem hier näher oder ferner');
     }
     if(s.kind==='skill' && s.dir && !['closer','away'].includes(s.dir))return refusal('Ungültige Richtung');
     if(s.kind==='skill' && s.target && !attackTargetHere(state,s.target))return refusal('Ziel der Fähigkeit ist nicht aktiv anwesend');

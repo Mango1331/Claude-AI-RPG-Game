@@ -24,7 +24,7 @@ import { formatGold } from '../economy.js';
 import { spendsStatPoints, assignHint } from '../commands.js';
 import { mentionedSkills } from '../intent.js';
 import { activeHostiles } from '../combat.js';
-import { attackTargetHere, sceneHandle, tacticalHere, areaCaught, approachedBy, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
+import { attackTargetHere, sceneHandle, tacticalHere, areaCaught, sceneStep, burstAim, sideOf, uniqueAreaAim } from './scene_handles.js';
 import { routePlaces } from './catalog.js';
 import { itemEffectOf, rulesetOf, skillOf } from '../content.js';
 import { actionsOf, weaponAttackOf, weaponAttackNamed } from '../derived.js';
@@ -797,6 +797,8 @@ export function parsePlan(answer, vocab, ctx, message) {
         if (!FIELDS[type]) { errors.push(`${at}: "type" must be a story command or one of ${MECH_TYPES.join(', ')}`); continue; }
         if (c.seq === undefined) c.seq = i + 1;
         for (const k of NULLABLE[type] || []) if (c[k] === undefined) c[k] = null;
+        // T3 (Mechanikrunde, K13-W #78: "sprint": false cost the plan a repair and lost his step): no sprint is null
+        if (type === 'move' && c.sprint === false) c.sprint = null;
         const extra = Object.keys(c).filter((k) => k !== 'seq' && k !== 'type' && !FIELDS[type].includes(k));
         if (extra.length) errors.push(`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')} (the engine decides outcomes; write only ${FIELDS[type].join(', ')})`);
         for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && k === 'targets') && !(type === 'move' && k === 'sprint')) errors.push(`${at}: "${k}" is missing`);
@@ -946,10 +948,20 @@ function clarifyPanel(question, options, waiting = []) {
  */
 export function ineffectiveMoves(state, ctx, commands) {
     if (!state || ctx?.fight) return [];
-    const stepped = (c) => (c.target === null || c.target === undefined || typeof c.target === 'string') && approachedBy(state, { move: c.dir, moveTarget: c.target ?? null }).length > 0;
+    // T3 (Mechanikrunde, W-49 #34: "closing the forty paces" toward Feral Dogs E, who had no band yet, was asked again as a
+    // journey and lost): the scene's step (sceneStep: one he names without a band stands at MEDIUM)
+    const stepped = (c) => (c.target === null || c.target === undefined || typeof c.target === 'string') && sceneStep(state, { move: c.dir, moveTarget: c.target ?? null }).length > 0;
     return (commands || []).flatMap((c) => c.type === 'move' && !stepped(c)
         ? [`move seq ${c.seq}: this step moves him relative to nobody here (no fight, no one it brings him nearer to or farther from); if he goes somewhere, answer with go (back the way he came: RECENT ROUTE, or a known place), else leave this command out`]
         : c.type === 'flee' ? [`flee seq ${c.seq}: there is no fight to flee; if he goes somewhere, answer with go (back the way he came: RECENT ROUTE, or a known place), else leave this command out`] : []);
+}
+
+const STEP_WORD = /^(?:charg(?:e|es|ing)|rush(?:es|ing)?|lung(?:e|es|ing)|clos(?:e|es|ing) in|burst(?:s|ing)?(?: forward| in)?|dash(?:es|ing)?)(?: (?:at|in|toward|towards|forward))?$/;
+function stepWord(c, ctx, content, state) {
+    if (c?.type !== 'use_skill' || c.item) return null;
+    const name = isNew(c.skill) ? c.skill.new : typeof c.skill === 'string' && !(ctx.known || []).includes(c.skill) && !skillOf(content, c.skill, state) ? c.skill : null;
+    if (!name || !STEP_WORD.test(flat(name)) || (ctx.skills || []).some((s) => flat(s.name) === flat(name))) return null;
+    return { seq: c.seq, type: 'move', dir: 'closer', target: typeof c.target === 'string' ? c.target : null, sprint: null, quote: c.quote, ...(c.needs != null ? { needs: c.needs } : {}) };
 }
 
 export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], orderedTurn = false } = {}) {
@@ -967,6 +979,16 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     // steel" and the "continue" after it was dropped): a thing he holds, named where a skill would stand, is that thing
     // used, a story command among the others, never a skill
     commands = (commands || []).map((c) => heldUse(c, ctx) || c);
+    // T3 (Mechanikrunde, Fachplan FP-06): "charge", "rush", "lunge", "close in", "burst" named where a skill stands is his
+    // step closer to the one he names, unless a skill he knows is called so (then it is that skill); never a sprint
+    commands = commands.map((c) => stepWord(c, ctx, content, state) || c);
+    // T3 (Mechanikrunde, W-49 #34: "closing the forty paces" became go {scene} and was dropped before the attack): outside a
+    // fight, a spot of this scene he goes to before attacking one here, with no step of his own, is his step closer to that one
+    const strike = !ctx.fight && state ? commands.find((c) => c.type === 'use_skill' && typeof c.target === 'string' && (state.scene?.present || []).includes(c.target)) : null;
+    if (strike && !commands.some((c) => c.type === 'move')) {
+        const walk = commands.filter((c) => c.type === 'go' && c.to && typeof c.to === 'object' && typeof c.to.scene === 'string' && (c.seq ?? 0) < (strike.seq ?? 0) && c.needs == null);
+        if (walk.length === 1) commands = commands.map((c) => c === walk[0] ? { seq: c.seq, type: 'move', dir: 'closer', target: strike.target, sprint: null, quote: c.quote } : c);
+    }
     // An explicit destination band chooses direction, not a teleport or extra movement budget.
     commands = commands.map(c => {
         if (c.type !== 'move' || typeof c.target !== 'string' || !inMessage(message, c.quote || '')) return c;
@@ -992,7 +1014,10 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             (coversFlight(c,flight,message,content,state) || LATER.test(flat(flight.quote))));
         if (actions.length > 1 && !singleFlight) {
             if (actions.length > 2 || actions.some(c=>c.type==='flee')) return clarify('One major and one minor per turn. Flee takes the whole turn.');
-            if (actions.some(c=>c.needs!=null) || commands.some(c=>!actions.includes(c) && c.type!=='other'))
+            // T3 (Mechanikrunde, Fachplan FP-06): before a fight, his sneaking with a step closer and an attack is how he goes
+            // (the concealed approach below), not an additional action to ask about
+            const sneak = !ctx.fight ? commands.filter(c=>c.type==='stealth' && c.needs==null) : [];
+            if (actions.some(c=>c.needs!=null) || commands.some(c=>!actions.includes(c) && c.type!=='other' && !sneak.includes(c)))
                 return clarify('Separate conditional or additional actions from the combat phase.');
             const phase=[];
             for (const command of actions) {
@@ -1068,7 +1093,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         // 4.3.0-c.6.6.6: a step toward (or back from) the creatures or people of the scene is the engine's to set, one per
         // message; one that brings him nearer to no one, or toward something that is no one here ({new: "the well"}),
         // stays story fiction
-        const stepped = (c) => !!state && (c.target === null || typeof c.target === 'string') && approachedBy(state, { move: c.dir, moveTarget: c.target }).length > 0;
+        const stepped = (c) => !!state && (c.target === null || typeof c.target === 'string') && sceneStep(state, { move: c.dir, moveTarget: c.target }).length > 0;
         const steps = moves.filter(stepped);
         // .190 (4B): a step that moves him relative to nobody stays story fiction (the planner's repair was asked whether
         // he goes somewhere: ineffectiveMoves); a step that does move him stays the tactical step, never a journey

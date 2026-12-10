@@ -37,7 +37,9 @@ import { seedPlaces, lineage, encounterArea, namesYoung } from './v4/domain.js';
 import { habitatOf, populationOf, populationFor } from './v4/population.js';
 import { rankAt, dungeonOf, trueDungeonOf } from './v4/dungeon.js';
 import { syncEvents, levelSpan, livingOf } from './v4/living.js';
-import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sideOf, burstCaught, skillAreaTarget } from './v4/scene_handles.js';
+import { attackTargetHere, tacticalHere, areaCaught, areaBand, approachedBy, sceneStep, sideOf, burstCaught, skillAreaTarget } from './v4/scene_handles.js';
+import { actorTraits } from './v4/envelope.js';
+import { opensViolence } from './policy.js';
 import { lootEvents, speciesName } from './v4/loot.js';
 import { groupJoiners } from './v4/group_combat.js';
 import { tradeObject, heldAmmo, ammoSpent } from './v4/trade.js';
@@ -413,6 +415,69 @@ function engagementTurn(s, content, dice, emit, targets = [], { c = false } = {}
     };
 }
 
+/**
+ * N5 B (Mechanikrunde nach dem Naturtest, ENT-421): before a fight, he declared a step closer with an attack that is still
+ * out of reach after it. The step is made – one band toward the one he steps to (src/v4/scene_handles.js sceneStep, a
+ * stance without a band counts from MEDIUM, as a fight would place it) – and the attack is not made and costs nothing.
+ * Who sees him come: one aware of him who is a threat here does not let him walk up for free – the fight opens with
+ * the step as his action on his Turn and everyone acts in Initiative order (combatTurn, the engagement start); one
+ * unaware of him, or aware and no threat, lets him come one band nearer and nothing starts. A sprint, a skill's own
+ * extra band and every other refusal stay as they are. Returns the outcome or null.
+ */
+function approachBeforeFight(s, content, dice, emit, trigger, ids, illegal, { sides = null, c = false } = {}, situations = []) {
+    const phase = trigger.phase || null;
+    const attack = phase ? phase.find((a) => a.kind === 'attack') : trigger;
+    const step = phase ? (phase.length === 2 && phase[0].kind === 'move' && phase[0].dir === 'closer' && phase[1] === attack ? phase[0] : null)
+        : trigger.move === 'closer' ? { kind: 'move', dir: 'closer', target: trigger.move_target === undefined ? trigger.target : trigger.move_target } : null;
+    if (!attack?.target || !step || !/ at most /.test(String(illegal || ''))) return null;
+    const focus = step.target ?? attack.target;
+    if (!s.scene.present.includes(focus)) return null;
+    const from = s.scene.positions?.[focus]?.band || 'MEDIUM';
+    if (from === 'ENGAGED') return null;
+    const e = s.entities[focus];
+    // who sees him come and turns on him: aware of him (not 'unaware') and hostile by the engine's own rules (a creature
+    // unless marked harmless, as the road reads it; a person who is a marked threat or would open violence now)
+    const threat = s.scene.awareness?.[focus] !== 'unaware' && (e?.kind === 'creature' ? e.threat !== false
+        : (s.scene.threats || []).includes(focus) || opensViolence(actorTraits(s, content, focus, { c })).ok);
+    const bands = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+    const to = bands[Math.max(0, bands.indexOf(from) - 1)];
+    // T1: the band before, where the step brings him, the reach, and the next legal step
+    const m = /^(.+?) is at \w+; (?:his declared approach brings him to \w+; )?(.+?) reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(String(illegal));
+    const left = m ? bands.indexOf(to) - bands.indexOf(m[3]) : 0;
+    const notMade = m && left > 0 ? `${m[1]} was at ${from}; his step brings him to ${to}; ${m[2]} reaches ${m[3]} at most (${left} more band${left > 1 ? 's' : ''} to close: another step closer or a sprint first)` : illegal;
+    if (!m) return null;
+    // only reach stands in its way: the same attack from within reach must be legal (stamina, skill, item ...), checked as
+    // the opening is checked (a trial on a copy); a refusal of another kind is the turn's refusal, and nothing moves
+    {
+        const trial = clone(s);
+        const tdice = new Dice(dice.seed, dice.n);
+        trial.scene.positions = { ...(trial.scene.positions || {}), [focus]: { band: m[3], cover: s.scene.positions?.[focus]?.cover || 'none' } };
+        for (const id of ids) materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
+        const { phase: _p, move: _m, move_target: _t, ...plain } = trigger;
+        const tenc = initEncounter(trial, content, tdice, plain, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), 'trial', { c });
+        const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
+        if (tr.stopped === 'illegal' && !/ reaches (?:ENGAGED|SHORT|MEDIUM|LONG) at most/.test(tr.illegal || '')) return { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
+    }
+    if (threat) {
+        // the fight opens on his step: his Turn holds the step alone, the others act by Initiative (no free approach)
+        for (const id of ids) materialise(s, content, dice, emit, id);
+        const enc = initEncounter(s, content, dice, { actor: 'pc', target: focus, engage: true }, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), `enc.t${s.turn}`, { c });
+        Object.assign(enc.intents, s.pending_intents || {});
+        emit({ t: 'encounter.started', d: { encounter: enc } });
+        // his declared Turn as declared (the step with the attack): on his Turn the attack is made if it is in reach then
+        // (one who came to him), else his step is made and the attack is not (src/combat.js approachInstead)
+        const { actor, engage, ...declared } = trigger;
+        const out = combatTurn(s, content, dice, emit, { pcAction: { ...declared, kind: 'attack' }, c }, situations);
+        const { previewed, ...started } = out.started || {};
+        const made = out.records.some((r) => r.actor === 'pc' && r.attack_not_made);
+        return { ...out, ...(out.started ? { started: { ...started, engagement: true } } : {}), approach: { target: focus, from, to, opened: true, ...(made ? { attack_not_made: notMade } : {}) } };
+    }
+    // a scene step (src/v4/commands.js moveStep): the one he steps toward one band nearer, from MEDIUM where it had no band
+    const moved = sceneStep(s, { move: 'closer', moveTarget: focus });
+    for (const x of moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: s.scene.positions?.[x.id]?.cover || 'none' } });
+    return { kind: 'combat', records: [], not_started: true, illegal: null, approach: { target: focus, from, to, attack_not_made: notMade } };
+}
+
 /** Give an NPC/creature its locked combat profile once (Content #7 anchors / proposed human templates). */
 const FAMILY_CLASS = { bow: 'ranger', focus: 'mage', precision: 'duelist', heavy_melee: 'guardian', melee: 'warrior' };
 
@@ -685,7 +750,11 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
             for (const id of ids) materialise(trial, content, tdice, (e) => applyEvent(trial, e), id);
             const tenc = initEncounter(trial, content, tdice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), 'trial', { c });
             const tr = runCombat({ enc: tenc, content, dice: tdice, state: trial, c }, null);
-            if (tr.stopped === 'illegal' && !tr.records.length) return { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
+            if (tr.stopped === 'illegal' && !tr.records.length) {
+                // N5 B (Mechanikrunde, ENT-421): his declared step closer is made when the attack with it is still out of reach
+                const approach = c ? approachBeforeFight(s, content, dice, emit, trigger, ids, tr.illegal, { sides, c }, situations) : null;
+                return approach || { kind: 'combat', records: [], illegal: tr.illegal, not_started: true };
+            }
         }
         for (const id of ids) materialise(s, content, dice, emit, id);
         enc = initEncounter(s, content, dice, trigger, ids.map((id) => ({ id, side: sides?.[id] || 'hostile' })), `enc.t${s.turn}`, { c });

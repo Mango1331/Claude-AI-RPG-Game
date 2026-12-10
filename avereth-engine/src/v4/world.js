@@ -328,7 +328,7 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
-export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [], planned = [] } = {}) {
+export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [], planned = [], booked: bookedBands = [] } = {}) {
     // diagnosis of this reply's movement (extract.applied moves): Arch-P3 a coupled arrival the reply contradicts
     const moves = {};
     // Arch-P4 (§13.7.1, §13.8): the reply's lines as the one parser read them (extract.js parseExtraction). An authorized way
@@ -1896,7 +1896,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const ids = cPath ? r.ids.filter(presentHere) : r.ids.filter(who => !explicitTravel || s.entities[who]?.kind !== 'npc' || admitPresence(who, d));
                 // Arch-P4 (§13.4.6): of one not here the line is a snap (a diagnostic), nobody moves
                 if (!ids.length) { if (cPath && r.ids.length) snap(d, 'presence', `${r.ids.map((x) => entityLabel(s, x)).join(', ')} not here: a position is only of those present`); break; }
-                v3({ position: ids.map((who) => ({ who, band: d.band, cover: d.cover || undefined })) }, d);
+                // T2 (Mechanikrunde, ENT-421): a band the engine booked with his message (his step, his approach) is the
+                // engine's this turn; another band for the same one is a snap, nobody moves (the same band, cover or knot passes)
+                const bookedBand = new Map((bookedBands || []).map((x) => [x.id, x.band]));
+                const held = cPath ? ids.filter((who) => bookedBand.has(who) && String(d.band || '').toUpperCase() !== bookedBand.get(who)) : [];
+                if (held.length) snap(d, 'booked', `${held.map((x) => `${entityLabel(s, x)} at ${bookedBand.get(x)}`).join(', ')}: the band the engine booked with his message this turn stays`);
+                const moving = ids.filter((who) => !held.includes(who));
+                if (!moving.length) break;
+                v3({ position: moving.map((who) => ({ who, band: d.band, cover: d.cover || undefined })) }, d);
                 break;
             }
             case 'aware':

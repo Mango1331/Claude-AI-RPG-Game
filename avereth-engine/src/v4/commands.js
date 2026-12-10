@@ -62,7 +62,7 @@ import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose } from './trade.js';
-import { approachedBy, sceneHandle } from './scene_handles.js';
+import { sceneStep, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
@@ -2620,7 +2620,8 @@ export const COMMAND_TYPES = Object.keys(HANDLERS);
  * tells the step and how they answer it.
  */
 function moveStep(s, content, c, ctx, emit, envx) {
-    const moved = c.target === null || typeof c.target === 'string' ? approachedBy(s, { move: c.dir, moveTarget: c.target }) : [];
+    // T3 / N5 B (Mechanikrunde): the scene's step (sceneStep: one he names without a band stands at MEDIUM)
+    const moved = c.target === null || typeof c.target === 'string' ? sceneStep(s, { move: c.dir, moveTarget: c.target }) : [];
     if (!moved.length) return { status: 'resolved', line: `MOVES — ${c.dir === 'away' ? 'back' : 'closer'}: nobody here is nearer or farther for it; tell the step as it happens.` };
     for (const x of moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: s.scene.positions[x.id]?.cover || 'none' } });
     const label = (id) => sceneHandle(s, content, id);

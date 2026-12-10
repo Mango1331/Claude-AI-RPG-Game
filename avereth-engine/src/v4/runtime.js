@@ -1434,7 +1434,9 @@ function replyWorld(chat, id, content, state, answer, { ms = null, repaired = fa
     // engine refused before the reply (their goal is the command's, not the resolution's)
     const player = chat.slice(0, id).findLast((m) => activeMessage(m) && m.is_user);
     const planned = rec(player)?.events?.findLast((e) => e.t === 'cmd.interpreted')?.d?.commands || [];
-    return replyTurnV4(state, content, answer, { msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
+    // T2 (Mechanikrunde, ENT-421): the bands the engine booked with his message (his step, his approach): the reply tells them
+    const booked = (rec(player)?.events || []).filter((e) => e.t === 'scene.position').map((e) => ({ id: e.d.id, band: e.d.band }));
+    return replyTurnV4(state, content, answer, { msg: id, prose: chat[id].mes, ms, repaired, invalid, planned, moves, booked, chronicle: state.encounter || state.last?.outcome?.kind === 'combat' ? combatChronicle(chat.slice(0, id), messageEvents) : null });
 }
 
 /**

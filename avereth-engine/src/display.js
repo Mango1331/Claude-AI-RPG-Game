@@ -38,7 +38,7 @@ export function turnPanel(state, content, narratorCheck = null, reply = null) {
     const o = state.last?.outcome;
     const lines = [];
     // a combat step in which nothing happened is not shown when the reply's own fight lines follow (someone joined)
-    const idle = o?.kind === 'combat' && !o.records?.length && !o.note && !o.illegal && !o.started && !o.ended;
+    const idle = o?.kind === 'combat' && !o.records?.length && !o.note && !o.illegal && !o.started && !o.ended && !o.approach;
     if (o?.kind === 'combat' && !(idle && reply?.opened)) lines.push(...combatLines(state, content, o));
     if (o?.kind === 'check' && o.check) lines.push(checkLine(o.check));
     if (o?.kind === 'note' && o.notice) lines.push(sys(o.notice));
@@ -446,6 +446,9 @@ function checkLine(c) {
 }
 
 function combatLines(state, content, o) {
+    // N5 B (Mechanikrunde, ENT-421): the step closer made, the attack out of reach not made
+    if (o.not_started && o.approach) return [sys(`APPROACH — ${namer(state, o.board)(o.approach.target)}: ${o.approach.from} → ${o.approach.to}. No fight started.`),
+        sys(`ATTACK NOT MADE — ${o.approach.attack_not_made}. Nothing spent, nothing rolled.`)];
     if (o.not_started) return [sys(`COMBAT — not possible: ${o.illegal}. Nothing spent, nothing rolled.`)];
     const b = o.board;
     const name = namer(state, b);
@@ -541,6 +544,8 @@ function recordLines(name, r) {
     // Patch 7.2: a restorative drunk as his main action
     if (r.kind === 'item' && r.restore) return [sys(`${who}: ${r.step ? `moves (${String(r.step).replace(/ -> /g, ' → ')}), then ` : ''}drinks ${String(r.item_name).replace(/[<>`]/g, '')} → ${r.restore.resource.toUpperCase()} ${r.restore.before} + ${r.restore.amount} = ${r.restore.after}${r.restore.amount < r.restore.of ? ` (max ${r.restore.max})` : ''}${ammo}`)];
     const change = String(r.change || '').replace(/ -> /g, ' → ');
+    // N5 B (Mechanikrunde, ENT-421): his step made, the attack with it still out of reach not made
+    if (r.kind === 'move' && r.attack_not_made) return [sys(`${who}: moves ${r.dir}${change ? ` (${change})` : ''}`), sys(`ATTACK NOT MADE — ${r.attack_not_made}. Nothing spent for it.`)];
     if (r.kind === 'move' || r.kind === 'flee') return [sys(`${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`}${change ? ` (${change})` : ''}${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`)];
     // .282 K9 (S2): two steps, the whole turn
     if (r.kind === 'sprint') return [sys(`${who}: sprints ${r.dir} (whole turn${change ? `: ${change}` : ''})${r.why ? ` — ${r.why}` : ''}`)];

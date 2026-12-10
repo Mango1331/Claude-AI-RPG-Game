@@ -2,7 +2,634 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466.",
+ "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung.",
  "rules": [],
- "cases": {},
+ "causes": {
+  "T1": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
+  "N5-scene": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht.",
+  "N5-open": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt.",
+  "N5-fight": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt.",
+  "T2": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor."
+ },
+ "cases": {
+  "b16-rogue-sale#17": {
+   "fingerprint": "sha256:cefc50f01ed541842cdae7450de2b52bd0a95ca5f4f2cfd3dbbf02ae30e46d91",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Stranglewillow Sprout A is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b16-rogue-sale#33": {
+   "fingerprint": "sha256:5327e990ee6d695567ba45b16a4d9014c87ad7463c103021283f873c4e3b7f60",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound A is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b16-rogue-sale#47": {
+   "fingerprint": "sha256:e44728af0e8803d4123546d708cee5b1c694cbcb960c1fcbb4f363154dddffe9",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound B is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-mage#151": {
+   "fingerprint": "sha256:5a60f04848bd36cf4cfb469c238dc9f090beff67af1940da75dbfde7c8d27d71",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Quarry Gnoll A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first)"
+  },
+  "b17-mage#187": {
+   "fingerprint": "sha256:f263a1787bd08879ee58cf691b9fe915512575db2aaa027f191b5aadbd844566",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Quarry Gnoll G is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#51": {
+   "fingerprint": "sha256:ce8ba8c0f61221829c6cc5f27e29c2eb4dd075b5384ec02b6e53abf1e09cc046",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider C is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#56": {
+   "fingerprint": "sha256:193f94558806adf15251a67beb14851f6010761f64112cca3edb54798248d8a6",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a large bog strider gone still among the at LONG: the band the engine booked with his message this turn stays"
+  },
+  "b17-rogue#107": {
+   "fingerprint": "sha256:5dfb79e5d50b1a15bd670ec10bd5cbc774d6d77e65d989feef8151be029d768b",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.snakebanded_water MEDIUM→SHORT; Ablauf pc:move, mon.snakebanded_water:attack"
+  },
+  "b17-rogue#109": {
+   "fingerprint": "sha256:355eb2b8575caf5abd0210a01fb51cf97237a79e315c9e1dafb113407f436f62",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.snakebanded_water MEDIUM→SHORT; Ablauf pc:move, mon.snakebanded_water:attack"
+  },
+  "b17-rogue#111": {
+   "fingerprint": "sha256:2099289172aa949c60585c7bf6c55ea052f5b3c8681f792dda34a1ecb662d502",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Banded Water Snake B is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#141": {
+   "fingerprint": "sha256:0324b81e3bdc41489e11921ff3fb59bfd155927caf1eac37ced2b171acd738ff",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monstridertornpair_1 LONG→MEDIUM"
+  },
+  "b17-rogue#143": {
+   "fingerprint": "sha256:1f7c1b7fb418ed00142a75aeab4f652e187506533c1bd6372a8d9e2035760f60",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider J is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#179": {
+   "fingerprint": "sha256:da5faeb470b3f20d0113ff7358c274264fb59c7d7c6d5ad2f672a6dc477b051c",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Glass Beetle A is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#201": {
+   "fingerprint": "sha256:79b9cacb47a47ccb471fb7d0823f5f8520a06af14d2eddfb59f8b46c3ae3eb14",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Glimmer Queen is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#203": {
+   "fingerprint": "sha256:7d700c047f88fc3329deb427f5e684816f69ab6ec7d21251b35493df16bf089f",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Glimmer Queen is at LONG; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#205": {
+   "fingerprint": "sha256:da107b9b192a3507219863b6bdb73a87428c020bee56d0043afdce1a95113dfa",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.glimmerdeep_grotto_c1_l1_e3 LONG→MEDIUM"
+  },
+  "b17-rogue#207": {
+   "fingerprint": "sha256:66ce77f071411dfcdd4defacc9c8e84e737232ca0ab27e80641b34cbba627f0c",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.glimmerdeep_grotto_c1_l1_e3 MEDIUM→SHORT"
+  },
+  "b17-rogue#209": {
+   "fingerprint": "sha256:db6917210dac9423b1907679295fdc90a2ca518d26e3fc7a624b8631af7453ed",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Glimmer Queen is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#241": {
+   "fingerprint": "sha256:d91e270c6f7be5da79cf8dbf349d5c138a535ddc76b1dbda1c9bc555daf26719",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider L is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-rogue#255": {
+   "fingerprint": "sha256:9ba1fa089de0c1065655c79db64be57c3859a9dfc891ab9668587cf88276c293",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Bog Strider M is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#153": {
+   "fingerprint": "sha256:8c86106dd0f52d95d07bbd225b92f232bd9b62b6f744910ad17e028f0d1b9482",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#165": {
+   "fingerprint": "sha256:b844f3adb0cc033b1592cd1b1f13e821205eb39d823b004f76d4e6c96bea4951",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.waspboom1_1 MEDIUM→SHORT"
+  },
+  "b17-warrior#285": {
+   "fingerprint": "sha256:7b0c4e4403f98b58070cae0b2c4422348c6d62aaa6c8ab88b600ad7e7e033490",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Barrowfield Bramble Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#287": {
+   "fingerprint": "sha256:b7fc9a40486803ca418b6c6a5be5a0d53242ae78c4181b138b2423c4f9dcd3e0",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Barrowfield Bramble Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#307": {
+   "fingerprint": "sha256:514d5f1bf8f6a6ab0e2ca7c54da194def81ab38e95fb49b6bf9e9a73546b5407",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#309": {
+   "fingerprint": "sha256:b6cc3146f66fc4a26635a0638b71f5302f7733ff976417102d46c67ecc9211af",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturebig_marsh_adder LONG→MEDIUM; Ablauf pc:move, mon.creaturebig_marsh_adder:sprint"
+  },
+  "b17-warrior#315": {
+   "fingerprint": "sha256:ca82c6bc42f3542f3bfd5c8e4cb609376fb335b6209741ef38909592ec08a5cd",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#317": {
+   "fingerprint": "sha256:f8cefc67a0a7d8372431054ba87deecc671866b78ab88cf6ee672b19a2f1f696",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturebig_marsh_adder LONG→MEDIUM; Ablauf pc:move, mon.creaturebig_marsh_adder:sprint"
+  },
+  "b17-warrior#319": {
+   "fingerprint": "sha256:0f068a7f13b35b2a2307130b0748934889dd74d8e57656c9bb85f3dc89f7f274",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturebig_marsh_adder MEDIUM→SHORT; Ablauf pc:move, mon.creaturebig_marsh_adder:attack"
+  },
+  "b17-warrior#322": {
+   "fingerprint": "sha256:0350a9681583fc0bd0d5803d437be14ac490bfe3349994df1fd99d5a4ab11119",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the the big one: head broad as a dinner plat at LONG: the band the engine booked with his message this turn stays"
+  },
+  "b17-warrior#323": {
+   "fingerprint": "sha256:de863be6bda818f63ec6c333430dc36c4de68c6b8d024d6b0aaa8799973e47cf",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b17-warrior#329": {
+   "fingerprint": "sha256:f6918579c6bccd341608796ce01e9ff8481e6519618718ccd227a0fdea054761",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Marsh Adder B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-mage#44": {
+   "fingerprint": "sha256:cd8d26c1de49afb0da9791fd7ad140cad23a461f0fd8479500f07083fd1223bf",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a big mire pike, noticeably bigger than  at ENGAGED: the band the engine booked with his message this turn stays"
+  },
+  "b18-rogue#21": {
+   "fingerprint": "sha256:d0ed12ef99ab34c325e7a9c72df9145d97a06d2315175c16a662d86e50682802",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Gray Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#43": {
+   "fingerprint": "sha256:d3614b4090b458127ea9b4f0552e286f40faff35f065fce0baa09f12ac0aba67",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle B is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#53": {
+   "fingerprint": "sha256:f4cea3cb51902378f566851cb892b744fa270af9f3cd03191f647d2fd6041ec6",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle A is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#55": {
+   "fingerprint": "sha256:b81310e1b9eef25cb8868e4947e507a3c90b9e5023cdcfc6daea1bbb0ccd1c1f",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle A is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#75": {
+   "fingerprint": "sha256:1f5e76eaae19d2be79f497c4f4d531bcc6ce240d7921a523450f34c4cf16a578",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtle4 MEDIUM→SHORT; Ablauf pc:move, mon.monturtle4:attack"
+  },
+  "b18-rogue#77": {
+   "fingerprint": "sha256:5b17edc417fbe78107ca26cbeb63f0b0da66c6000c93852eaa37b4f3ed95f846",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtle4 MEDIUM→SHORT; Ablauf pc:move, mon.monturtle4:attack"
+  },
+  "b18-rogue#79": {
+   "fingerprint": "sha256:7283822e80d1d7bcdeef62a3ca420bcb81edde264a9552a4dfc11393dc38724e",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtle4 MEDIUM→SHORT; Ablauf pc:move, mon.monturtle4:attack"
+  },
+  "b18-rogue#81": {
+   "fingerprint": "sha256:52df7fceea8b2937afb049f2a8112db68be764caee71b35c223e0dcde6624057",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at MEDIUM; Fan of Blades reaches SHORT at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#105": {
+   "fingerprint": "sha256:2c5809e91c5b130e499cfeef68f7c27f4e2045d5c929909fa7571f72e0a62641",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle E is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#107": {
+   "fingerprint": "sha256:f882fcba330034539d4f74444ca3a20d6146db2d8c854e8f45509abe8f0c42ff",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.turtlebig_mossback MEDIUM→SHORT; Ablauf pc:move, mon.turtlebig_mossback:attack"
+  },
+  "b18-rogue#141": {
+   "fingerprint": "sha256:7a8f1d50ae2d46ef1ac7bb017e7cb5db3c4a5a2d0cff91251c303466825bd078",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturemillpond_turtles_1 MEDIUM→SHORT; Ablauf pc:move, mon.creaturemillpond_turtles_1:attack, mon.creaturemillpond_turtles_2:sprint, mon.creaturemillpond_turtles_3:sprint"
+  },
+  "b18-rogue#173": {
+   "fingerprint": "sha256:c936e61992b6247f651b52aa3118e923bb8b4791bd5d31e264d528345cdca64b",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#177": {
+   "fingerprint": "sha256:dc7455a2c0671cd778e55ffc243bf2ea4460779f3ee1dd7a551493dde903d007",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle D is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#203": {
+   "fingerprint": "sha256:d79fb490fd3e60f73824bfab0407dca3026b9d456884aa58ee7616bcc1167aab",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.turtlesunning MEDIUM→SHORT; Ablauf pc:move, mon.turtlesunning:attack"
+  },
+  "b18-rogue#217": {
+   "fingerprint": "sha256:b6dccdb950c4049bd68bba26b428f026dd878da8cfd2ec11ff0da32ac8a19dc2",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtlewake LONG→MEDIUM; Ablauf pc:move, mon.monturtlewake:sprint"
+  },
+  "b18-rogue#219": {
+   "fingerprint": "sha256:5a8dbd6f77027cef11665a021e3f26c87cef72b372fdb82ce48b2fee5b588cfb",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle M is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#221": {
+   "fingerprint": "sha256:be1e51d6106cb380e660e44d1614269b675fa63972be7d947c8e68c30d3d98de",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monturtlewake LONG→MEDIUM; Ablauf pc:move, mon.monturtlewake:sprint"
+  },
+  "b18-rogue#225": {
+   "fingerprint": "sha256:103ea4062f16e3c55b50d4815d307d1c297ed7974a370e97a79df0bbbf2a7883",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monturtlewake MEDIUM→SHORT"
+  },
+  "b18-rogue#230": {
+   "fingerprint": "sha256:b903a9a03e9552658bf1833a105a5e9dfac6e542e1ad3fe833739851ba634a34",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a second giant snapping turtle on the mo at SHORT: the band the engine booked with his message this turn stays"
+  },
+  "b18-rogue#239": {
+   "fingerprint": "sha256:d0da870636df937073c92d8d2f28056749b7b02ae094e5fc43cc3bc837fb522c",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle L is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#273": {
+   "fingerprint": "sha256:8906fe260bfec9bda6a8bb7c742b3c42fd26a23fc4398c92cf6b790eabec268a",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.creaturemillpondturtle1 MEDIUM→SHORT; Ablauf pc:move, mon.creaturemillpondturtle1:attack"
+  },
+  "b18-rogue#275": {
+   "fingerprint": "sha256:1ebb12ebb39b1c127f420b7ebb83ec5ab32a259a8d5a0c97556396105dd2f3db",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle O is at LONG; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#278": {
+   "fingerprint": "sha256:df365e68d01d1d564d0191f1c13ab5673d752c4598ce3af8fe520e8733d0d96c",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the a heavy turtle sitting motionless in the at SHORT: the band the engine booked with his message this turn stays"
+  },
+  "b18-rogue#297": {
+   "fingerprint": "sha256:e0c8051ee85ccc3fde18ca6350935a17e461895042db8e16f00f964e5fb9ece8",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#299": {
+   "fingerprint": "sha256:aae2d2ebda81a8a574f484e8b340b7d79e7039ca3500ec6861c5e64afc3d1667",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#385": {
+   "fingerprint": "sha256:6616f3441bd46024f75f24d766fe77078a7d34e639e9c57f4c7e98e16669f920",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle S is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-rogue#387": {
+   "fingerprint": "sha256:abfc08b32de96d059c319d3d2f95914868e0247af4cd8f797fe1629268bcb633",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle S is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#67": {
+   "fingerprint": "sha256:036d9d849b2803eaf20487db0424d0bc9e3e8091b51588e578d91f9cc6cba6fe",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Grey Long-Jawed Predator A is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#89": {
+   "fingerprint": "sha256:32edf1160a6bcd071ac79e5bf1e9936f871ea94907acc06fca3b02897450b1ca",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_2 LONG→MEDIUM; Ablauf pc:move, mon.monquarry_boar_2:sprint"
+  },
+  "b18-warrior#96": {
+   "fingerprint": "sha256:c4bb79c9785adbb17cfffe28161345c661ed2f4730378e04889c7f31b82dd71b",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the low and broad in the shadow of a fallen  at SHORT: the band the engine booked with his message this turn stays"
+  },
+  "b18-warrior#117": {
+   "fingerprint": "sha256:dc0433165caacb78334978eeb50f01b8839ac58444562cd31317a8b8e0493766",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#119": {
+   "fingerprint": "sha256:4635cec5aeaf45d93f24debdd454a0e1328bea09a21bcb306a22dd1345264fe1",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c LONG→MEDIUM; Ablauf pc:move, mon.monquarry_boar_c:sprint"
+  },
+  "b18-warrior#121": {
+   "fingerprint": "sha256:3d1c9a273ec4f21770048193bb208571fa2478f47ffeff58206e82a9ae933c30",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c LONG→MEDIUM; Ablauf pc:move, mon.monquarry_boar_c:sprint"
+  },
+  "b18-warrior#123": {
+   "fingerprint": "sha256:c51593fe4fd5b37e968e44eb2e68b8e5571e5db49ba5e87a81a7153a110798aa",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#141": {
+   "fingerprint": "sha256:e3ff396827d34acaa0fd03e82c850e62834dbe3803d5ef562da3e6e820eefc23",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c MEDIUM→SHORT; Ablauf pc:move, mon.monquarry_boar_c:attack"
+  },
+  "b18-warrior#143": {
+   "fingerprint": "sha256:9f595e6aaccd03bae85d1ed57402b00700aab1f6b191383438955c80809012cc",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#145": {
+   "fingerprint": "sha256:c7777c65119976173bc0563ad225f5d910e065e39673bc72882090cc5e09125c",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#147": {
+   "fingerprint": "sha256:506a05f062170530e8c671adff43044764a647c26d8c0c9c093ec9d441931f0d",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c MEDIUM→SHORT; Ablauf pc:move, mon.monquarry_boar_c:attack"
+  },
+  "b18-warrior#205": {
+   "fingerprint": "sha256:320c6cdcab0e2128e706bb2acfe34e8da017b8ddce7d31438e9814a726e1ade7",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#209": {
+   "fingerprint": "sha256:fee61d8d1bd225b82054a6650f699f063c040b5707aa54a9711aebd4224af419",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#265": {
+   "fingerprint": "sha256:d265f5f2567024baab492435d06dc0d5d943aed0708d1146bd494e430a7dcc33",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at MEDIUM; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#267": {
+   "fingerprint": "sha256:4beac2ddcdb199b3932196e8aa7dca4680893b45fc440a48720ffbfbb7b0a5f3",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.boar_ferns LONG→MEDIUM; Ablauf pc:move, mon.boar_ferns:sprint"
+  },
+  "b18-warrior#269": {
+   "fingerprint": "sha256:ecdfc0960b98cfa8ecc867f2fb1a382a9be5190ddee2745b8f7177ddc02a9444",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#271": {
+   "fingerprint": "sha256:f05b2d9046cf842f04db5cbbf7220faf71e780260d2cb41417a901b189460b77",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#289": {
+   "fingerprint": "sha256:c0ba63c0bc001e39217126d095adce10d61deac5252858b43affa7963b6570d1",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar Q is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#297": {
+   "fingerprint": "sha256:19df6c31c05389ba41b811fe71cb1e505a22d3c80cf93e4a6c0433c2b0abc20c",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar O is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#299": {
+   "fingerprint": "sha256:fa2f66e0e7481a7488d1f3020e96880f0f3e67ee265bdf240bca200b7742b73a",
+   "category": "mechanical",
+   "cause": "N5-fight",
+   "reason": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt. Fall: Tusked Quarry Boar O MEDIUM -> SHORT"
+  },
+  "b18-warrior#301": {
+   "fingerprint": "sha256:575f46f7dff445517d8c703a692d1483356b531d9e6a8d063069ec95e813b579",
+   "category": "mechanical",
+   "cause": "N5-fight",
+   "reason": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt. Fall: Tusked Quarry Boar O MEDIUM -> SHORT"
+  },
+  "b18-warrior#367": {
+   "fingerprint": "sha256:a9ea6498b70247d9088d0d2bbc789b4144754e3561ca334a708270b43c86440d",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar V is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#369": {
+   "fingerprint": "sha256:52e4677a9a90a0263c872b72a379d29302b42001e0cb88bade182bcebacfd4b4",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar V is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#379": {
+   "fingerprint": "sha256:af51adc81991837a02a33f42e4ff0a41053dd3ed9c0fc6645cfef36033ced1a5",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar W is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b18-warrior#381": {
+   "fingerprint": "sha256:245d50671cd5f7a5f1e767bf9752810416abffa5c723124bcddef4c60a71102b",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.monboar_sow_oak_fold LONG→MEDIUM"
+  },
+  "b18-warrior#393": {
+   "fingerprint": "sha256:b7b0080f7c77900ce6ed8cf496d62d77b85cbf9a34190720b73abfbae213de37",
+   "category": "mechanical",
+   "cause": "N5-scene",
+   "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.young_boar_oak_fold LONG→MEDIUM"
+  },
+  "b18-warrior#395": {
+   "fingerprint": "sha256:a5058c2cfa5595409ee06810663cfedabaafa2fd3783eb45bef8b8226be272ad",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.young_boar_oak_fold LONG→MEDIUM; Ablauf pc:move, mon.young_boar_oak_fold:sprint"
+  },
+  "b18-warrior#397": {
+   "fingerprint": "sha256:9a1aa851cfa4e2c77f51654ea329623eb5ea0505bc7daf7d3584d73474746bb5",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.boar_sow_oak_fold MEDIUM→SHORT; Ablauf pc:move, mon.boar_sow_oak_fold:attack"
+  },
+  "b18-warrior#399": {
+   "fingerprint": "sha256:3dbdc863d2d15c238af45c5fa6fc4ac3054d2bfc58f492a0e9ad4db8b3104aea",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar Y is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-mage#21": {
+   "fingerprint": "sha256:a2a66d5c55241b088450254a614798e9d83dca18cc5744472d92c2d588519321",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Gaunt Wolf A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first)"
+  },
+  "b19-mage#119": {
+   "fingerprint": "sha256:cbef53f5dfb0f44c07913782ef79d3d6ea174a63ea84f54fed867b54a6f25726",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Otterhound F is at LONG; Arcane Wave reaches MEDIUM at most and no movement was declared with it (step closer first)"
+  },
+  "b19-rogue#25": {
+   "fingerprint": "sha256:5b29f947ca836f8de61dac25b9241fc8a26a2967f846e0cfde5bc5ccb90bcb81",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Grey Lynx A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-rogue#64": {
+   "fingerprint": "sha256:fdda74a8880f3d459fc5a5b52656de0b147499e05d1c17efe246bc1b3fd081d6",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the grey-blue, heron-shaped but heavier thro at ENGAGED: the band the engine booked with his message this turn stays"
+  },
+  "b19-warrior#23": {
+   "fingerprint": "sha256:cf9173904c60e7531478fdc54235b7bd73cf7b3ca4405b6aba94b54508f63775",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Millpond Marsh Harrier A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#61": {
+   "fingerprint": "sha256:e10f05d355f8f193a056a1fe4610a57fb0f772b12d27e5fd97c9cda8f381542c",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#143": {
+   "fingerprint": "sha256:eb90cce741bbf615c4892a6322c6232d04f66e37a18ba2dc8fff9db77fdfd755",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#233": {
+   "fingerprint": "sha256:d55f32adfcf63e81e052bfdc1a4287d4f4c7c485a1511b377e9c7ad7fcc6dc68",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Yearling B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#275": {
+   "fingerprint": "sha256:233b6c4ef94269799f40fc886da8c8feaa377fe37220218600062c3cccb466cc",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Sow B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#277": {
+   "fingerprint": "sha256:95b738e76df366f5aa3e25116ac0f518ed283215b6532f78072e0725dbba1ccc",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Sow B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#359": {
+   "fingerprint": "sha256:74ebd479cfbf573334e01ac5ab30691c3cb43a47e00e26bfe24bba6494a79c31",
+   "category": "mechanical",
+   "cause": "N5-open",
+   "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.boar_old_notched LONG→MEDIUM; Ablauf pc:move, mon.boar_old_notched:sprint"
+  },
+  "b19-warrior#362": {
+   "fingerprint": "sha256:75a41c2ab197d23b76b84e4f4e199ecb2880653021433f93968a3f11134d1c00",
+   "category": "mechanical",
+   "cause": "T2",
+   "reason": "T2 (ENT-421, §12.6): Ein Band, das die Engine mit seiner Nachricht in diesem Zug gebucht hat (sein Schritt, seine Annäherung oder die Positionen am Kampfende), bleibt bestehen. Die widersprechende Positionszeile des Extraktors für dieselbe Figur wird zum Snap „booked“; andere Figuren bewegen sich wie zuvor. Fall: the an old boar with one ear notched and rag at MEDIUM: the band the engine booked with his message this turn stays"
+  },
+  "b19-warrior#379": {
+   "fingerprint": "sha256:8ca3e118122f69f5651b3fd67f164ff7d6e58085ac0910b9c6044343d86a76ad",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Q is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  },
+  "b19-warrior#393": {
+   "fingerprint": "sha256:4a93308fb381d892fddddb41cf2eaff6227ce57ba506dfe22752334a83511647",
+   "category": "semantic",
+   "cause": "T1",
+   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar R is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+  }
+ },
  "engine": "4.3.0-c.6.6.287"
 }

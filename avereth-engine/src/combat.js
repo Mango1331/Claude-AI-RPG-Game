@@ -481,8 +481,12 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
         err=shift('closer',extra.moveTarget || targetId);
     if(!err && attack?.range?.extra_band && distance(proposed,actorId,targetId)!=='ENGAGED') err=shift('closer',targetId);
     if(err) return {illegal:err};
-    if(!attack?.effects?.some(e=>e.kind==='area') && bandIndex(distance(proposed,actorId,targetId))>bandIndex(reach))
-        return {illegal:target.name+' is outside '+reach+' from '+actor.name};
+    if(!attack?.effects?.some(e=>e.kind==='area') && bandIndex(distance(proposed,actorId,targetId))>bandIndex(reach)) {
+        // T1 (Mechanikrunde): the band before, where his declared step brings him, and the next legal step (N5 B: range)
+        const before=distance(enc,actorId,targetId), after=distance(proposed,actorId,targetId), moved=proposed.line.x[actorId]!==from;
+        return {illegal:moved ? `${target.name} is at ${before}; his declared approach brings him to ${after}; ${attack.name || 'the attack'} reaches ${reach} at most (step closer again or sprint first)`
+            : target.name+' is outside '+reach+' from '+actor.name, range:{from:before,to:after,need:reach,moved:moved ? 1 : 0}};
+    }
     if (attack?.range?.extra_band && distance(proposed,actorId,targetId)!=='ENGAGED')
         return {illegal:'This skill must reach contact.'};
     const retreat=extra.move==='away' ? projectedStep(proposed,actorId,'away',extra.moveTarget || targetId) : null;
@@ -559,7 +563,12 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             }
             if (skill.range.extra_band && band !== 'ENGAGED') return { illegal: `${skill.name} must end ENGAGED; ${target.name} is too far (${bandBefore})` };
             if (!rangeReaches(skill.range.band, band)) {
-                return { illegal: `${target.name} is at ${bandBefore}; ${skill.name} reaches ${skill.range.band} at most and no declared movement brings it into range` };
+                // T1 (Mechanikrunde): the band before his step, where his declared step brings him, and the next legal step
+                const left = bandIndex(band) - bandIndex(skill.range.band);
+                const range = { from: bandBefore, to: band, need: skill.range.band, moved };
+                return { illegal: moved
+                    ? `${target.name} is at ${bandBefore}; his declared approach brings him to ${band}; ${skill.name} reaches ${skill.range.band} at most (${left} more band${left > 1 ? 's' : ''} to close: another step closer or a sprint first)`
+                    : `${target.name} is at ${bandBefore}; ${skill.name} reaches ${skill.range.band} at most and no movement was declared with it (step closer first)`, range };
             }
         }
         // Area legality is evaluated at the position the declared one-band move would actually create. This is only a
@@ -1630,6 +1639,36 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     return {records};
 }
 
+/**
+ * N5 B (Mechanikrunde nach dem Naturtest, ENT-421): the one case of a partial turn – he declared a step closer with an
+ * attack, and the attack is still out of reach after that step. The step is made as his action of this Turn (its own
+ * rules: one band, the line, his cover), the attack is not made and costs nothing (Core #24); the record carries why
+ * and what is left to close. A sprint stays a sprint (no partial), an extra-band skill (Charge) is no declared step, and
+ * every other refusal of a phase stays whole. Only on the planner path. Returns {records} or null.
+ */
+function approachInstead(ctx, act, result) {
+    // in a running fight only: before one, the opening decides (src/engine.js approachBeforeFight: who sees him come)
+    if (!ctx.c || !ctx.state?.encounter) return null;
+    const phase = act.phase || null;
+    const attack = phase ? phase.find((a) => a.kind === 'attack') : act.kind === 'attack' ? act : null;
+    const step = phase ? (phase.length === 2 && phase[0].kind === 'move' && phase[0].dir === 'closer' && phase[1] === attack ? phase[0] : null)
+        : act.move === 'closer' ? { kind: 'move', dir: 'closer', target: act.move_target === undefined ? act.target : act.move_target } : null;
+    if (!attack || !step) return null;
+    // only a refusal for reach (resolveAttack's range): checked again from where he stands now
+    const check = attackAction(ctx, 'pc', attack.target, attack.skill, { validateOnly: true, move: 'closer', moveTarget: step.target ?? null, item: attack.item });
+    if (!check.illegal || !check.range || check.range.to === check.range.from) return null;
+    // only reach stands in its way: the same attack from within reach must be legal (stamina, skill, item, cover ...);
+    // a refusal of another kind is the turn's refusal, and nothing moves
+    const near = clone(ctx.enc);
+    if (near.line) near.line.x.pc = near.line.x[attack.target];
+    else near.combatants[attack.target].current.band = check.range.need;
+    const there = attackAction({ ...ctx, enc: near }, 'pc', attack.target, attack.skill, { validateOnly: true, item: attack.item });
+    if (there.illegal) return { refuse: there.illegal };
+    const r = moveAction(ctx, 'pc', 'closer', step.target ?? attack.target);
+    if (r.illegal) return null;
+    return { records: [{ ...r, focus: step.target ?? attack.target, attack_not_made: check.illegal }] };
+}
+
 export function runCombat(ctx, pcAction) {
     const { enc } = ctx;
     const records = [];
@@ -1714,9 +1753,12 @@ export function runCombat(ctx, pcAction) {
                 : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
             if (!act) return { enc, records, stopped: 'pc_turn' };
-            const result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};
+            let result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};
             const illegal = result.illegal || result.records[0]?.illegal;
-            if (illegal) return { enc, records, stopped:'illegal', illegal };
+            // N5 B (Mechanikrunde, ENT-421): his declared approach is made when the attack with it is still out of reach
+            const approach = illegal ? approachInstead(ctx, act, result) : null;
+            if (approach?.records) result = approach;
+            else if (illegal) return { enc, records, stopped:'illegal', illegal: approach?.refuse || illegal };
             result.records.forEach(push);
             pcActed = true;
             endTurn(enc, 'pc');

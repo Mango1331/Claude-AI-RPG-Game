@@ -2,5 +2,15 @@
  "format": "avereth-modern-accepted-1",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "rules": [],
- "cases": {}
+ "cases": {
+  "moss-242#76": {
+   "entry": "d508c0323b1e205bb194a57b7c1e0923b82c6f77f25db8fe1199e44ff7ac3bbe",
+   "fields": {
+    "output": "892a3a60ecf5cb2cfe0a38691cc11ce5f0d295834bb851d1414d5cee8fd19bfd",
+    "world": "eaf061061d26b026e646b7d0038fbf19ac31efe85734fa543ba30b9976a9a8ab"
+   },
+   "cause": "T2",
+   "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert."
+  }
+ }
 }

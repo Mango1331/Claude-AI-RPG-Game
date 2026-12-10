@@ -515,9 +515,11 @@ export async function run(o) {
                 if (!looks.length) sends.push({ turn, at: Date.now() });
                 r = d.hud?.length ? await driver.act(d, { requireReady: true }) : await driver.send(d.message, { requireReady: true });
                 if (!r.looked) break;
-                looks.push({ hud: d.hud, steps: r.steps });
+                looks.push({ hud: d.hud, steps: r.steps, ...(r.note ? { note: r.note } : {}) });
                 if (looks.length > MAX_LOOKS) { r = { ok: false, problem: `${MAX_LOOKS} HUD looks in one turn without playing it` }; break; }
                 const again = await driver.view();
+                // HUD-02: what his last controls did, when they sent nothing (no such key, closed, a send the game refused)
+                if (r.note) again.lookNote = r.note;
                 d = await player.decide(again, { turn, maxTurns, milestone: playerMilestone, look: looks.length });
                 if (o.player.type === 'scripted') playerLog.push({ at: new Date().toISOString(), turn, look: looks.length, decision: d });
                 if (playerLog.length) playerLog.at(-1).screen = screenText(again);

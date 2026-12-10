@@ -341,6 +341,12 @@ export class Driver {
         const { before } = ready;
         const steps = [];
         const fail = (problem) => ({ ok: false, problem, steps, ms: Date.now() - t0 });
+        // HUD-02 (Mechanik-Naturtest 10.12.2026: M1-F-31010/M1-F-31013 "key=Mage" at creation, M1-G-31015/M1-E-31008 a send the
+        // product refused): a step that names no control on the screen, a closed control, or a send the product refuses (its
+        // status line says why; the typed words stay in the input) is no end of the run: nothing was sent, he sees the screen
+        // again with what happened (a look, at most MAX_LOOKS in a turn, run_live.mjs). A control that could not be used and a
+        // message lost without a refusal still stop the run.
+        const look = (note) => ({ ok: true, looked: true, note, steps, ms: Date.now() - t0 });
         const words = typeof d.message === 'string' && d.message.trim() ? d.message : null;
         if (words) await p.fill('#send_textarea', words);
         this.hudMark = (this.hudMark || 0);
@@ -348,11 +354,11 @@ export class Driver {
         for (const raw of d.hud || []) {
             if (sent) { steps.push({ step: raw, ok: false, problem: 'not done: an earlier step sent the turn' }); continue; }
             const step = parseStep(raw);
-            if (!step) return fail(`HUD step "${String(raw).slice(0, 80)}" is no key`);
+            if (!step) { steps.push({ step: raw, ok: false, problem: 'no key' }); return look(`your HUD step "${String(raw).slice(0, 80)}" is no key of a listed control; nothing was sent`); }
             const mark = `r${++this.hudMark}`;
             const m = await p.evaluate(markHud, [step.key, mark]);
-            if (!m) { steps.push({ step: raw, ok: false, problem: 'no such control on the screen' }); return fail(`no control "${step.key}" on the screen`); }
-            if (m.closed) { steps.push({ step: raw, ok: false, problem: 'closed' }); return fail(`the control "${step.key}" is closed`); }
+            if (!m) { steps.push({ step: raw, ok: false, problem: 'no such control on the screen' }); return look(`"${step.key}" is no control on the screen (use only the keys listed); nothing was sent`); }
+            if (m.closed) { steps.push({ step: raw, ok: false, problem: 'closed' }); return look(`the control "${step.key}" is closed; nothing was sent`); }
             const loc = p.locator(`[data-avereth-runner-target="${mark}"]`);
             if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
             try {
@@ -369,9 +375,20 @@ export class Driver {
             if ((await this.probe()).len > before.len) sent = true;
         }
         if (!sent && words) {
+            const status = () => document.getElementById('avereth-action-status')?.textContent?.trim() || '';
+            const was = await p.evaluate(status).catch(() => '');
             await p.click('#send_but', { timeout: 5000 }).catch(() => {});
-            sent = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
-            if (!sent) return fail('the message did not arrive in the chat');
+            // the message in the chat, or (HUD-02) the game's refusal: a new status line while his words stay in the input
+            const ended = await p.waitForFunction(([n, prev]) => SillyTavern.getContext().chat.length > n
+                || ((document.getElementById('avereth-action-status')?.textContent?.trim() || '') !== prev && !!document.getElementById('send_textarea')?.value.trim()),
+            [before.len, was], { timeout: 30000 }).then(() => true).catch(() => false);
+            if (ended) await p.waitForTimeout(1000);
+            sent = ended && (await this.probe()).len > before.len;
+            if (!sent) {
+                const kept = await p.evaluate(() => ({ text: document.getElementById('send_textarea')?.value || '', status: document.getElementById('avereth-action-status')?.textContent?.trim() || '' })).catch(() => null);
+                if (kept && kept.text.trim() && kept.status && (await this.probe()).len === before.len) return look(`the game did not send your turn: ${kept.status.slice(0, 300)}`);
+                return fail('the message did not arrive in the chat');
+            }
         }
         if (!sent) return { ok: true, looked: true, steps, ms: Date.now() - t0 };
         const r = await this.awaitTurn(before, t0, ready.failuresBefore);

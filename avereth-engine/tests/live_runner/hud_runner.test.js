@@ -101,7 +101,7 @@ const render = () => { document.getElementById('chat').innerHTML = chat.map((m, 
 render();
 const post = (text, reply) => { chat.push({ is_user: true, is_system: false, mes: text, extra: {} }); render(); setTimeout(() => { chat.push({ is_user: false, is_system: !!reply.system, mes: reply.text, extra: {} }); render(); }, 120); };
 const area = document.getElementById('send_textarea');
-document.getElementById('send_but').addEventListener('click', () => { if (!area.value.trim()) return; const t = area.value; area.value = ''; window.log.push(['send', t]); post(t, { text: 'The world answers.' }); });
+document.getElementById('send_but').addEventListener('click', () => { if (window.refuse) { document.getElementById('avereth-action-status').textContent = window.refuse; return; } if (!area.value.trim()) return; const t = area.value; area.value = ''; window.log.push(['send', t]); post(t, { text: 'The world answers.' }); });
 const choice = {};
 for (const b of document.querySelectorAll('[data-avereth-select-skill],[data-avereth-select-target]')) b.addEventListener('click', () => {
   const k = b.dataset.avereth ?? (b.hasAttribute('data-avereth-select-skill') ? 'skill' : 'target');
@@ -153,11 +153,15 @@ test('N10 B in Chromium: the runner sees the controls a player sees and uses the
     assert.equal(r.looked, true);
     assert.ok((await keys()).includes('pay-yes:dec.pay.t16.s1'));
     assert.ok((await keys()).includes('pay-no:dec.pay.t16.s1'));
-    // a closed or unknown control: nothing is done, nothing sent
+    // a closed or unknown control: nothing is done, nothing sent; HUD-02 (Mechanik-Naturtest 10.12.2026, M1-F-31010/31013
+    // "key=Mage"): no end of the run, a look with what happened (until then: {ok: false}, the run stopped)
     r = await driver.act({ hud: ['select-target:mon.a', 'action-send'] });
-    assert.deepEqual([r.ok, r.problem], [false, 'the control "select-target:mon.a" is closed']);
+    assert.deepEqual([r.ok, r.looked, r.note], [true, true, 'the control "select-target:mon.a" is closed; nothing was sent']);
     r = await driver.act({ hud: ['pay-yes:dec.other'] });
-    assert.deepEqual([r.ok, r.problem], [false, 'no control "pay-yes:dec.other" on the screen']);
+    assert.deepEqual([r.ok, r.looked, r.note], [true, true, '"pay-yes:dec.other" is no control on the screen (use only the keys listed); nothing was sent']);
+    r = await driver.act({ message: 'I choose Mage.', hud: ['key=Mage'] });
+    assert.deepEqual([r.ok, r.looked, r.steps[0].problem], [true, true, 'no such control on the screen']);
+    assert.match(screenText({ messages: [], lookNote: r.note }), /\[YOUR LAST HUD STEPS\]\n"key" is no control on the screen/);
     assert.equal((await page.evaluate(() => SillyTavern.getContext().chat.length)), 1);
     // the confirmation sends the turn (#pay through the product's own row); a step after it is not done
     r = await driver.act({ hud: ['pay-yes:dec.pay.t16.s1', 'action-send'] });
@@ -175,6 +179,17 @@ test('N10 B in Chromium: the runner sees the controls a player sees and uses the
     r = await driver.act({ message: 'I keep my distance.', hud: ['select-skill:mage.flame_lance'] });
     assert.equal(r.ok, true, r.problem);
     assert.deepEqual((await log()).at(-1), ['send', 'I keep my distance.']);
+    // HUD-02 (M1-G-31015, M1-E-31008): a send the game refuses (its status line says why, the words stay in the input) is a
+    // look with the refusal; a message lost without a refusal still stops the run
+    await page.evaluate(() => { window.refuse = 'HUD-Auswahl nicht sendbar: Ziel außer Reichweite.'; });
+    const t0 = Date.now();
+    r = await driver.act({ message: 'I swing at it.', hud: ['select-skill:mage.flame_lance'] });
+    assert.deepEqual([r.ok, r.looked, r.note], [true, true, 'the game did not send your turn: HUD-Auswahl nicht sendbar: Ziel außer Reichweite.']);
+    assert.ok(Date.now() - t0 < 15000, 'the refusal is seen at once, not after the send timeout');
+    await page.evaluate(() => { window.refuse = null; document.getElementById('avereth-action-status').textContent = ''; document.getElementById('send_but').disabled = true; });
+    r = await driver.act({ message: 'I swing at it.', hud: ['select-skill:mage.flame_lance'] });
+    assert.deepEqual([r.ok, r.problem], [false, 'the message did not arrive in the chat']);
+    await page.evaluate(() => { document.getElementById('send_but').disabled = false; document.getElementById('send_textarea').value = ''; });
     // the view carries the controls and the draft's status line
     await page.evaluate(() => { document.getElementById('avereth-action-status').textContent = 'Ziel außer Reichweite.'; });
     const view = await driver.view();

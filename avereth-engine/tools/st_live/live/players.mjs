@@ -71,6 +71,8 @@ export function screenText(view, { maxChars = 4000, hudChars = 3000 } = {}) {
     if (view.statusBar) parts.push(`[STATUS BAR — always on screen over the input]\n${clip(view.statusBar, 800)}`);
     // N10 B (P6): the tab he opened, as it shows (his character's HP, MP, STA and stats are in "Charakter")
     if (view.hudPane) parts.push(`[OPEN TAB — ${view.hudPane.name || 'tab'}]\n${clip(view.hudPane.text, hudChars)}`);
+    // HUD-02: what his last HUD steps did when they sent nothing
+    if (view.lookNote) parts.push(`[YOUR LAST HUD STEPS]\n${clip(view.lookNote, 400)}`);
     if (view.toasts?.length) parts.push(`[NOTICES ON SCREEN]\n${view.toasts.map((t) => `- (${t.kind}) ${clip(t.text, 400)}`).join('\n')}`);
     // N10 B: the controls he can use, with their keys, and the draft's status line
     // (the rules of their use stand here, with the controls, not in the system prompt: only when there are any)

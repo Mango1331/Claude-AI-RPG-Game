@@ -131,7 +131,7 @@ export function hudText(actions, { max = 60 } = {}) {
 }
 
 /** How to use the controls, said with them on the screen (players.mjs screenText): the system prompt stays as it was. */
-export const HUD_HOWTO = 'To use them, add "hud": [keys in order] to your JSON, with or without "message" (your words go with the controls); "key=value" sets a choice or a field. A control that sends (e.g. action-send, pay-yes:<id>) plays the turn; a tab or a selection alone shows you the screen again first. Only keys listed here; a closed one says why.';
+export const HUD_HOWTO = 'To use them, add "hud": [keys in order] to your JSON, with or without "message" (your words go with the controls); "<key>=<value>" sets a choice or a field (a listed key, e.g. action-mode=hud_free; never the word "key"). A control that sends (e.g. action-send, pay-yes:<id>) plays the turn; a tab or a selection alone shows you the screen again first. Only keys listed here; a closed one says why.';
 
 const sendKeys = /^(?:action-send|pay-yes:|take:|attack:|use-now:|equip:|unequip:|turnin:|board|talk:|invite:|give-yes:|drop-yes:|abandon-yes:|travel-to:|map-travel:|accept:|decline:|tactic-send)/;
 /** Whether a step's control usually sends (a hint for the report; the driver checks the chat itself). */

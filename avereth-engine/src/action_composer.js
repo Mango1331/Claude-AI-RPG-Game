@@ -461,6 +461,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         tacticMode();
     }
+    // HUD-01: a single attack out of reach that the step closer before it reaches – the hint says how to choose both
+    function reachHint(selection,check){
+        if(selection.kind!=='attack' || selection.approach || !/step closer first/.test(check.reason || ''))return '';
+        const step=minorChoices().find(m=>m.kind==='move' && m.dir==='closer');
+        const both=step && {id:selection.id,kind:'phase',steps:[{kind:'move',id:uid(),dir:'closer',target:selection.target},selection]};
+        return both && validateActionSelection(both,state(),content()).ok ? ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.' : '';
+    }
     function selectChoice(){
         drafts.delete(key());
         choice.hint='';
@@ -502,7 +509,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         selection=compose(main);
         if (!selection) return explain('Ziel für die Annäherung wählen.');
         const check=validateActionSelection(selection,state(),content());
-        if(!check.ok)return explain(check.reason);
+        if(!check.ok)return explain(check.reason+reachHint(selection,check));
         const affected=check.preview?.targets || [];
         // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
         let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
@@ -538,7 +545,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         d.selection=selection;d.label=`Reise: ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
     };
     direction.onchange=selectChoice;
-    minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;selectChoice();};
+    // HUD-01: a side action that steps closer goes before the attack unless he turns the order (⇄ Tauschen)
+    minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;else if(minorChoices().find(m=>m.key===minor.value)?.dir==='closer' && options.find(a=>a.key===choice.action)?.kind==='attack')choice.minorFirst=true;selectChoice();};
     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
     controls.querySelector('#avereth-action-clear').onclick=()=>{drafts.delete(key());clearControls();refresh();};
     // .279 (K4.2): asking is his turn: the drafted action is set aside first, said in the button and the note; only a
@@ -589,7 +597,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // pass, so /cut can delete what the lock names (review of .275)
         const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
         if(passSystem && textarea().value.trim()===passSystem)return null;
-        const d=draft();if(!d)return choice.hint || null;
+        // HUD-01: a mark that is no action yet stops the send and says that "Entfernen" sends his words alone
+        const d=draft();if(!d)return choice.hint ? `HUD-Auswahl nicht sendbar: ${choice.hint} (oder „Entfernen“: nur der Text wird gesendet)` : null;
         if(/^\s*[#/]/.test(textarea().value))return 'Systembefehl: Auswahl zuerst entfernen';
         if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Handelstext geändert. Bitte Auswahl entfernen und neu bestätigen.';
         rebaseKept();
@@ -644,6 +653,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         event.preventDefault();
         if(skill || action){
             const next=skill?`skill:${skill.dataset.averethSelectSkill}`:action.dataset.averethAction;
+            // HUD-01 (Mechanik-Naturtest 10.12.2026, M1-G-31015 Rogue, M1-E-31008 Warrior; ENT-421): "Näher gehen" and an
+            // attack chosen one after the other are both his choices – the attack with the step as its side action, the step
+            // first (the approach before the strike); neither replaces the other any more. Nothing is chosen for him.
+            const was=options.find(a=>a.key===choice.action),now=options.find(a=>a.key===next);
+            const step=[was,now].find(a=>a?.kind==='move' && a.dir==='closer'),strike=[was,now].find(a=>a?.kind==='attack');
+            if(step && strike && was!==now){
+                choice.action=strike.key;choice.band=null;refresh();
+                if([...minor.options].some(o=>o.value===step.key)){minor.value=step.key;choice.minorFirst=true;}
+                selectChoice();return;
+            }
             if(next!==choice.action){delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
             choice.action=next;choice.band=null;
         }

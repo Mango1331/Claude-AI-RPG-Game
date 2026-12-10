@@ -121,7 +121,10 @@ export function acceptanceWhy(c, offer, party, units = null) {
         // The offer already identifies its party. Descriptive words may name that person's known look/role;
         // a direct "Done, Tam" still has to address the name, not someone mentioned in a description.
         const label = directName ? party.split(',')[0] : party;
-        if (!contains(label, named.replace(/^the\s+/i, ''))) return `counterparty ${named} is not ${party}`;
+        // Naturtest KR2-09 (P1-C-31006-T1 #17 "I pay the innkeep three gold": "counterparty the innkeep is not innkeeper"):
+        // the short agent form of a role word (innkeep, barkeep, shopkeep) names the role its -er form names
+        const words = named.replace(/^the\s+/i, '');
+        if (!contains(label, words) && (directName || !contains(label, `${words}er`))) return `counterparty ${named} is not ${party}`;
     }
     const quote = String(c.quote || '');
     // Arch-P5 fix (GPT-P34-02): an order asked as a question that he pays in the same message (commands.js buy: c.paid,

@@ -426,3 +426,30 @@ test('KR2-08 the reading: the verb inside the money quote is the verb before the
     const dep = 'I hand over the two gold deposit and say: "Three gold ten agreed."';
     assert.equal(PAY(dep, 2, 'the two gold deposit', 'I hand over the two gold deposit').act, 'outgoing');
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-09
+// P1-C-31006-T1 #17 "I pay the innkeep three gold for the room and supper.": the planner gave his words for the party
+// ("the innkeep"); the party check found no whole word "innkeep" in "innkeeper, keeps the painted stag inn at Thornford"
+// and refused: "NOT AGREED — counterparty the innkeep is not innkeeper". The short agent form of a role word names the role
+// of its -er form; a direct address ("Done, Innkeep.") still has to say the name; other words stay another party.
+import { acceptanceWhy } from '../../src/v4/trade.js';
+const F147 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch22_fix147.json.gz', import.meta.url))));
+function partyWhy(party_words, label, quote = "I'll buy the common dagger and hand over the coins.") {
+    const offer = structuredClone(F147.offer);
+    offer.lines[2].said = 'Hand me the coins and take it; good work, I say.';
+    return acceptanceWhy({ seq: 1, type: 'offer.accept', offer: offer.id, lines: ['l4'], quote, agreed_gold: 80, party_words }, offer, label);
+}
+
+test('KR2-09 the short agent form of his role names the party: innkeep, barkeep, shopkeep', () => {
+    assert.equal(partyWhy('the innkeep', 'innkeeper, keeps the painted stag inn at Thornford'), null, 'red: counterparty the innkeep is not innkeeper');
+    assert.equal(partyWhy('the barkeep', 'barkeeper of the Gull'), null);
+    assert.equal(partyWhy('shopkeep', 'shopkeeper, sells rope and lamp oil'), null);
+    assert.equal(partyWhy('the innkeeper', 'innkeeper of the Painted Stag'), null, 'the full word, as before');
+});
+
+test('KR2-09 counter-cases: another word, a part of the word and a direct address stay another party', () => {
+    for (const [w, label] of [['the inn', 'innkeeper of the Painted Stag'], ['the keep', 'innkeeper of the Painted Stag'],
+        ['the fishmonger', 'innkeeper of the Painted Stag'], ['the innkeep', 'fishmonger at the quay'], ['the barkeep', 'innkeeper of the Painted Stag']])
+        assert.match(partyWhy(w, label) || '', /counterparty/, `${w} / ${label}`);
+    assert.match(partyWhy(null, 'Tam, innkeeper of the Painted Stag', "I'll buy the common dagger and hand over the coins. Done, Innkeep.") || '', /counterparty/, 'a direct address says the name');
+});

@@ -134,3 +134,68 @@ test('GELD-02 the Guild\'s side: the Guild, a desk role or the clerk by her look
     assert.deepEqual(['the clerk', 'Guild Registration Clerk', 'the Guild', 'the registrar', 'woman of fifty or so'].map(side), [true, true, true, true, true]);
     assert.deepEqual(['the farmer', 'Tam', 'the innkeeper'].map(side), [false, false, false]);
 });
+
+// Mechanik-Naturtest HAN-05 (M3-M-32051 #70–#82, Phase 3 on K4, Mage; evaluator: clarify_trade 8, offer_price_lock 2): the
+// ferryman Dowe had two lines on offer, the ferry to the midwater post for twelve gold (firm) and a plain plank crossing for
+// two gold, conditional ("not offered tonight", "… walked while Dowe holds the rope"). (1) His new study trip for four gold
+// was "raised" against the conditional two and the notice named the twelve ("PRICE STANDS"); (2) every acceptance of the
+// firm line failed the planner's check "selected goods omit a position in his explicit order": "Dowe", "plank" and "hold"
+// ordered the conditional line, and each repair became a generic trade clarification (#73–#76, #80); the trip was booked
+// at #82. A price that does not bind cannot be accepted (.142; the catalog shows it so): it neither stands against a new
+// price nor is it part of an order a selection must hold. (3) With the false clarification gone, #78 ('"… I hired Dowe to
+// pole me out to it …"', his answer to the crofter) was read as an acceptance of the open trip: in his own quoted words a
+// commitment told in the past tense with none of the act's present verbs reports an earlier deed (agency guard).
+const M51 = 'tests/replay/fixtures/mechnt/M3-M-32051.json.gz';
+const dropped = (r) => r.events.find((e) => e.t === 'cmd.interpreted')?.d?.dropped || [];
+const STEW_ROOM = { id: 'o', seller: 'npc.x', lines: [
+    { id: 'l1', what: 'bowl of stew with ale', price_gold: 2, qty: 1, terms: 'firm' },
+    { id: 'l2', what: 'the good room for the night', price_gold: 3, qty: 1, terms: 'firm' }] };
+const accept = (guard, message, quote) => guard(message, [{ seq: 1, type: 'offer.accept', offer: 'o', quote }], {});
+
+test('HAN-05 M3-M-32051 turn 70: Dowe\'s new study trip for four gold is offered at four; no PRICE STANDS against his conditional plank crossing', async () => {
+    const r = await replayTurn(E, M51, 70, {});
+    assert.deepEqual(r.errors, []);
+    const made = r.replyEvents.filter((e) => e.t === 'offer.created').map((e) => e.d.offer);
+    assert.deepEqual(made.map((o) => [o.seller, o.lines.map((l) => l.price_gold)]), [['npc.dowe', [4]]]);
+    const rec = E.host.rec(r.chat[r.index + 1]);
+    assert.ok(!(rec.corrections || []).some((x) => /higher price was not booked/.test(x)), JSON.stringify(rec.corrections));
+});
+
+test('HAN-05 M3-M-32051 turns 73–76 and 80: the firm study trip named with its price is bought; no clarification for the conditional line', async () => {
+    for (const t of [73, 74, 75, 76, 80]) {
+        const r = await replayTurn(E, M51, t, { reply: false });
+        assert.deepEqual(r.errors, [], `turn ${t}`);
+        assert.equal(r.action, 'context', `turn ${t}: no clarification panel`);
+        assert.ok(r.events.some((e) => e.t === 'cmd.resolved' && e.d.type === 'offer.accept' && e.d.status === 'resolved'), `turn ${t}`);
+        assert.equal(gold(r.after), gold(r.before) - 12, `turn ${t}`);
+    }
+});
+
+test('HAN-05 M3-M-32051 turn 78: "I hired Dowe to pole me out to it" in his answer to the crofter reports; nothing is bought', async () => {
+    const r = await replayTurn(E, M51, 78, { reply: false });
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(dropped(r).map((d) => [d.type, d.rule]), [['offer.accept', 'retrospective']]);
+    assert.equal(gold(r.after), gold(r.before));
+});
+
+test('HAN-05 guard: a firm position his words name is still part of his order; a past deed narrated outside his speech, a spoken acceptance and a turn-in told as his report still count', async () => {
+    const { acceptanceWhy } = await import('../../src/v4/trade.js');
+    const { guardCommands } = await import('../../src/v4/agency.js');
+    const c = { type: 'offer.accept', offer: 'o', lines: ['l1'], quote: 'I take the stew and the good room' };
+    assert.match(acceptanceWhy(c, STEW_ROOM, 'Tam, innkeeper') || '', /omit a position in his explicit order/);
+    assert.equal(accept(guardCommands, 'I hired Dowe to pole me out and paid him his twelve gold.', 'I hired Dowe to pole me out').kept.length, 1, 'narration counts');
+    assert.equal(accept(guardCommands, '"Twelve gold it is, Dowe. I take it."', 'Twelve gold it is, Dowe. I take it.').kept.length, 1, 'a spoken acceptance counts');
+    // a turn-in is his report of the deed by its nature (b17-mage#209)
+    const turnIn = guardCommands('"I killed six gnolls at the cut. I cleared six."', [{ seq: 1, type: 'quest.turn_in', quest: 'quest.cull', quote: 'I killed six gnolls at the cut. I cleared six.' }], {});
+    assert.equal(turnIn.kept.length, 1, 'a turn-in told as his report counts');
+});
+
+test('HAN-05 a position that does not bind is no part of his order; his spoken report of a payment buys nothing', async () => {
+    const { acceptanceWhy } = await import('../../src/v4/trade.js');
+    const { guardCommands } = await import('../../src/v4/agency.js');
+    const c = { type: 'offer.accept', offer: 'o', lines: ['l1'], quote: 'I take the stew and the good room' };
+    const conditional = { ...STEW_ROOM, lines: [STEW_ROOM.lines[0], { ...STEW_ROOM.lines[1], terms: 'conditional', condition: 'only tomorrow' }] };
+    assert.equal(acceptanceWhy(c, conditional, 'Tam, innkeeper'), null);
+    const g = accept(guardCommands, '"I paid you at the landing," I tell him.', 'I paid you at the landing');
+    assert.deepEqual([g.kept.length, g.dropped[0]?.rule], [0, 'retrospective']);
+});

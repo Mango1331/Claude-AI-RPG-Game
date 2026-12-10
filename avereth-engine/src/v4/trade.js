@@ -85,7 +85,12 @@ function selectionWhy(quote, offer, selected) {
     const bareOrder = text => offer.lines.some(line => names(text, line))
         && requestWords(text).every(word => articleWords.has(word) || ['too', 'also'].includes(word));
     const order = buying.length ? clauses.filter(text => buying.includes(text) || bareOrder(text)).join(' ') : quote;
-    const requested = references(order).map(ids => [...ids].filter(id => !exclusions.some(text => references(text).some(group => group.has(id)))))
+    // Mechanik-Naturtest HAN-05 (M3-M-32051 #73–#76, #78, #80): a position whose price does not bind cannot be accepted
+    // (.142; the catalog shows it so); it is no part of his order that a selection must hold. Dowe's conditional plank
+    // crossing ("not offered tonight", "…walked while Dowe holds the rope") was ordered by "Dowe", "plank" and "hold" in
+    // every acceptance of the firm study trip, and each became a generic trade clarification
+    const binds = new Set(offer.lines.filter(line => (line.terms ?? 'firm') === 'firm').map(line => line.id));
+    const requested = references(order).map(ids => [...ids].filter(id => binds.has(id) && !exclusions.some(text => references(text).some(group => group.has(id)))))
         .filter(ids => ids.length === 1); // an ambiguous shared name never orders every alternative
     if (selected.length && requested.some(ids => !selected.some(p => ids.includes(p.id))))
         return 'selected goods omit a position in his explicit order; clarify the offer positions';

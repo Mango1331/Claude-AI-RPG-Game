@@ -297,6 +297,23 @@ function otherSpeech(message, quote, context) {
     return false;
 }
 
+const REPORTED_TRADE = new Set(['offer.accept', 'buy', 'pay', 'sell']);
+/** HAN-05: a commitment told in the past tense ("i hired", "i paid", "i took") with none of the act's own present verbs. */
+function reported(type, evidence) {
+    const e = flat(evidence);
+    return new RegExp(`\\bi (?:have |had |'ve )?(?:${pastRe(type) || '$^'}|\\w+[^e\\W]ed)\\b`).test(e) && !new RegExp(`\\b(?:${lemmaRe(type) || '$^'})\\b`).test(e);
+}
+
+/** HAN-05: the quote lies in quoted words of the message (his own: someone else's are otherSpeech, checked apart). */
+function ownSpeech(message, quote) {
+    const src = normText(String(message ?? ''));
+    const q = tokens(quote).join(' ');
+    const re = /"([^"]+)"/g;
+    let m;
+    while ((m = re.exec(src))) if (q && tokens(m[1]).join(' ').includes(q)) return true;
+    return false;
+}
+
 function negated(text, type) {
     const lemmas = lemmaRe(type);
     if (!lemmas) return false;
@@ -388,6 +405,13 @@ export function guardCommands(message, commands, context = {}, { language = true
             drop(c, 'retrospective', 'the evidence only says where he came from'); continue;
         }
         if (RETRO_ANCHOR.test(text) && pastRe(type) && new RegExp(`\\b(?:${pastRe(type)})\\b`).test(text)) { drop(c, 'retrospective', 'the evidence recalls an earlier deed'); continue; }
+        // Mechanik-Naturtest HAN-05 (M3-M-32051 #78: '"I came to study that light, not make it. I hired Dowe to pole me out to
+        // it …"', his answer to the crofter, accepted Dowe's open study trip for twelve gold once the false clarification of
+        // the selection was gone): in his own quoted words, a trade or payment told in the past tense ("I hired", "I paid"),
+        // with none of the act's own present verbs, reports one that is done; his coin moves only for one he makes now. A
+        // deed he narrates in the past tense outside his speech still counts (the planner's rule); a turn-in is his report
+        // of the deed by its nature ("I killed six gnolls at the cut", b17-mage#209) and is not read here
+        if (REPORTED_TRADE.has(type) && reported(type, evidence) && ownSpeech(message, evidence)) { drop(c, 'retrospective', 'his own quoted words report a trade that is done'); continue; }
         if (planned(parts, type)) { drop(c, 'plan', 'the evidence plans it for later'); continue; }
         if (negated(text, type)) { drop(c, 'negation', 'the evidence negates it'); continue; }
         if (type === 'development.accept' && parts.every((p) => /\b(?:i'd|i would|i want|i wish|i hope)\s+(?:really\s+)?(?:(?:like|love)\s+)?to\s+(?:choose|select|pick|accept|take|embrace)\b/.test(p.text))) { drop(c, 'wish', 'the evidence only wishes to choose a development'); continue; }

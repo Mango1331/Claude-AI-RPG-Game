@@ -4748,11 +4748,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // separation: an offer made in the seller's present presence binds as well
         const presence = s.scene.since?.[seller];
         const binding = (o) => (span != null ? (o.turn ?? -1) >= span || (presence != null && (o.turn ?? -1) >= presence) : s.scene.present.includes(seller) && o.at === s.scene.at);
-        const raised = lines.filter((l) => same.some((o) => binding(o) && o.lines.some((x) => sameArticle(l, x) && (l.terms ?? 'firm') !== 'unverified'
-            && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1))));
+        // Mechanik-Naturtest HAN-05 (M3-M-32051 #70: Dowe's new study trip for four gold was "raised" against his conditional
+        // plank crossing for two, "not offered tonight", and the notice named the twelve-gold ferry line): only a price that
+        // binds stands (a conditional one cannot be accepted, .142), and the notice names the position it stands for
+        const lower = (l) => same.filter(binding).flatMap((o) => o.lines).find((x) => sameArticle(l, x) && (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
+            && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1));
+        const raised = lines.filter((l) => lower(l));
         if (raised.length) {
             for (const l of raised) {
-                const was = same.flatMap((o) => o.lines).find((x) => sameArticle(l, x));
+                const was = lower(l);
                 system.push(`PRICE STANDS — ${l.what}: ${was.price_gold} gold for ${was.qty ?? 1}, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).`);
                 corrections.push(`${entityLabel(s, seller)} offered ${l.what} at ${was.price_gold} gold in this encounter: that offer stands until they meet again later; the higher price was not booked.`);
             }

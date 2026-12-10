@@ -10,7 +10,7 @@ Grundlagen:
 - [Abschlussbericht des Naturtests](AVERETH_ARCHITEKTUR_NATURTEST_ABSCHLUSS.md), [Architekturfachplan §13/§14](AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md), Register ENT-409–417.
 - Kostenlose Gegenproben beider Phasen: [`auswertung/claude_gegenproben/`](../testrun_10b/openrouter-20261210-architektur-naturtest/auswertung/claude_gegenproben/README.md).
 
-**Antwortform:** Die Übersicht in [Abschnitt 10](#10--entscheidungsübersicht) lässt sich so beantworten: `N1: B, N2: A, N3: B, …`. Die Korrekturen der Kategorie 1 (Abschnitt 6) brauchen keine Wahl, nur die Freigabe einer Produktrunde.
+**Planungsstand nach Nutzerantwort vom 10.12.2026:** [§12 Vorläufige Nutzerentscheidungen und GPT-Präzisierungen](#12-vorläufige-nutzerentscheidungen-und-gpt-präzisierungen) enthält die ausgewählten Varianten und die für die weitere Planung maßgeblichen Einschränkungen. Die Optionen und ursprünglichen Claude-Empfehlungen in §§0–11 bleiben als historische Entscheidungsbegründung erhalten; §12 hat für die weitere Planung Vorrang. Keine Produkt- oder Budgetfreigabe.
 
 ---
 
@@ -267,13 +267,13 @@ Kategorien: **1** klarer technischer Fehler unter gültiger Regel · **2** Regel
 | N8 B oder C | §13.4.4 flache Reisezeit (ENT-411) | **ändert §13.4.4** |
 | N5, N6, N9, N10 | keine Registerentscheidung | neue Regeln innerhalb von §13 |
 
-Keine dieser Änderungen ist hier eingetragen. Registereinträge folgen erst nach der Wahl.
+Die vorläufige Auswahl und die Abweichungen gegenüber den ursprünglichen Empfehlungen sind in §12 dokumentiert. Verbindliche Registeränderungen folgen erst nach endgültiger Bestätigung.
 
 ---
 
 ## 6. Kategorie 1: Korrekturen ohne Entscheidungsbedarf
 
-Diese Fehler verletzen die geltenden Regeln oder deren erkennbare Absicht. Sie sind unabhängig von N1–N10 und können zuerst umgesetzt werden, sobald eine Produktrunde freigegeben ist.
+Ursprüngliche Claude-Einordnung: Diese Fehler verletzen die geltenden Regeln oder deren erkennbare Absicht. GPT hat T2, T3, T5 und T10 sowie die Abhängigkeiten präzisiert (siehe §12). Auch die technischen Korrekturen dürfen erst nach Freigabe einer Produktrunde umgesetzt werden.
 
 | T | Korrektur | Ort | Beleg / Rot-Grün |
 |---|---|---|---|
@@ -536,3 +536,57 @@ AP-5 Finanz         ◄── N9
 - Reisevergleich nur als Teilurteile; die eigene Auszählung (93 % / 87 %) nutzt ein anderes Raster als ABC2 und der .287-Vergleich.
 - Die Ursachengruppierung beruht auf Schlüsselwörtern in Freitextfeldern.
 - Kosten- und Kontextzahlen stammen aus dem Abschlussbericht und dem GPT-Review, nicht aus eigener Messung.
+
+---
+
+## 12. Vorläufige Nutzerentscheidungen und GPT-Präzisierungen
+
+**10.12.2026 · Planungsstand nach GPT-Gegenprüfung des Claude-Reviews und Nutzerantwort. Keine Produktimplementierung.** Grundlage: die beiden Berichte am Dokumentationsstand `047c6035`, unabhängiger Review `d55f24fb`, [GPT-/Nutzerfeedback](AVERETH_ARCHITEKTUR_NATURTEST_GPT_USERFEEDBACK.md) und die anschließende GPT-Gegenprüfung im Projektchat. Der Nutzer bezeichnet seine Auswahl ausdrücklich als vorläufig. Dieser Abschnitt ist die aktuelle Planungsbasis; er überschreibt widersprechende Empfehlungen in §§0–11 **für die weitere Planung**, nicht den geltenden Produktkanon.
+
+### 12.1 Auswahl des Nutzers (wörtlich hinsichtlich der Kennungen)
+
+| ID | Wahl | Konkretisierung für die weitere Planung |
+|---|---|---|
+| N1 | B | Kreaturenfamilie aus vorhandener Erkennung; Familie, lokale Population, individuelle Entität und Kampfprofil getrennt halten |
+| N2 | A | Lebensphase gemäß Vertrag; standardmäßig adult, Jungtiere zählen nur bei entsprechender Bedingung; verständliche Anzeige |
+| N3 | B | Allgemeine Jagd: stärkere Tiere oberhalb des Fensters zählen, schwächere unterhalb nicht; besondere Zielbedingungen bleiben bestehen |
+| N4 | B | Allgemeine Säuberung im passenden Umland bzw. Wildgebiet; besondere Jagd an bezeichnetem Ziel bzw. Ort |
+| N5 | B | Ausdrücklich gewählte zulässige Annäherung ausführen, noch nicht erreichbaren Angriff zurückstellen; Nahkampfeinstieg auch im HUD |
+| N6 | A | Benutzung vor Ort ohne Besitzwechsel; Verbrauch und Berechtigung separat schützen |
+| N7 | A | **A mit GPT-Präzisierung (A*)**: Standardankunft an bestimmten autorisierten Zielen; ergebnisoffene Suche bleibt ergebnisoffen |
+| N8 | A | Bestehende flache 15/60-Minuten-Pauschalen und bestehende Routenzeiten erhalten; Fehler des Gebietsvergleichs beheben |
+| N9 | B | Finanzleser nicht um weitere Phrasensammlungen erweitern; strukturierte Bestätigung nur für tatsächlich offene Zustimmung |
+| N10 | B | Kostenlose echte Browser-HUD-Gegenproben und später natürliche Tests mit tatsächlicher HUD-Nutzung und Freitext |
+
+Nutzerzusatz: „Die GPT-Präzisierungen berücksichtigen. Noch keine Produktimplementierung.“ N7 ist deshalb trotz der Kennung A als das im GPT-Gegenreview vorgeschlagene modifizierte A zu lesen, nicht als pauschale Ortsanlage bei jeder Suche. N8 A weicht ausdrücklich von Claudes Empfehlung B ab. Die Auswahl ist weder eine Freigabe der nächsten Produktrunde noch eine endgültige Kanon-/Registerentscheidung.
+
+### 12.2 Präzisierungen für die ausgewählten Regeln
+
+- **N1 – Familie ≠ Population.** Die Artgruppe bleibt auch bei mehreren passenden Populationen in einem Gebiet eindeutig, soweit die vorhandene Familienerkennung sie eindeutig bestimmt. Eine stabile Familienzuordnung soll nicht davon abhängen, ob gerade genau eine lokale Population vorhanden ist. Die konkrete Population bleibt eine separate Zuordnung für Habitat und mechanisches Profil. Bei uneindeutiger Populationswahl keine willkürliche Bindung, kein Zusammenlegen von Entitäten, keine Änderung bereits feststehender Werte. Vorhandene `kind_words`, `namesKind`, Kopfnomen und Körperbau als Zusatzprüfung bevorzugen; kein neues umfangreiches Taxonomiesystem. Fälle Wolf/Wildhund/Werwolf, Schlange/Aal, mehrere Wolfspopulationen, kreative Namen und Profile, Duplikate, Entstehung ohne Population sowie späterer Gebietswechsel gezielt prüfen. Sonderzuordnungen wie Dire Wolf transparent im bestehenden Inhaltsrahmen behandeln, nicht unbemerkt über bloßen Körperbau bestimmen. Run21-Familienregression beheben, aber neuere Schutzregeln (tatsächlicher Engine-Kampftod bzw. erlaubte Vertreibung, eigene Beteiligung, nach Vertragsannahme, je Entität einmal) erhalten.
+- **N2/N3 – Lebensphase und Stufe.** N2 A erhält die bisherige Lebensphasenregel und N3 B lockert nur die obere Grenze bei allgemeinen Jagden. Kein nachträgliches Neuwürfeln von Profilen, kein automatisches Absenken schwacher Tiere oder Ändern der XP/Beute. Sichtbare Zählgründe müssen aus den tatsächlichen mechanischen Bedingungen folgen. Spezielle Aufträge dürfen weiterhin ausdrücklich verlangte Zielidentität, Lebensphase, Rang oder Stufe voraussetzen. T10-Widerspruch gesondert beachten (unten).
+- **N4 – Gebiet und Vertragsart.** Explizit genannte Elternorte und andere Landschaften respektieren; nicht jedes Ziel in das Umland der Aushangsiedlung verschieben. Jagdort als bereits aufsuchbares Ziel in den Planerkatalog geben. Allgemeine Säuberung regional großzügig, besondere Jagd entsprechend ihrer konkreten Bedingung. Mehrfachanrechnung und überschneidende aktive Aufträge nach der breiteren Familien-/Gebietslogik tatsächlich prüfen; alte Annahmesperre ist kein Nachweis. Größere Fundfläche kann Erfüllungsdauer und Economy beeinflussen, daher Auswirkungen beobachten, keine pauschale Neubalance. Nicht automatisch neue Vertragstypen, IDs oder Gebietshierarchien anlegen, wenn bestehende Felder genügen.
+- **N5 – Kampfeinstieg.** Teilausführung gezielt für den bestätigten Fall Bewegung + unerreichbarer Angriff; nicht pauschal die atomare Prüfung anderer Kampfphasen aufgeben. Ausschließlich erklärte Bewegung, bestehende Ein-Band-, Sprint-, Aktionsbudget-, Reichweiten-, Initiative-, Ausdauer-, Wahrnehmungs- und Hinterhaltregeln. Vor Kampf zulässige Annäherung als mechanischer Schritt, mit tatsächlicher Wahrnehmung/Reaktion; keine kostenlose beliebig wiederholte Annäherung an bereits aufmerksame aggressive Gegner durch Unterdrückung ihrer Reaktion. Im laufenden Kampf regulärer Zug und Gegnerablauf, keine kostenlose Wiederholung. Eine ausdrücklich gewählte Sprintaktion nicht als gewöhnliche Ein-Band-Bewegung behandeln. HUD und Freitext sollen dieselbe Regel nutzen. Ungültiger Angriff verursacht keine Angriffskosten; eine ausgeführte Bewegung darf nur ihre eigenen regulären Kosten und Folgen haben. T1 benennt Ausgangsband, Ergebnis der Annäherung und nächsten legalen Schritt. T3-Vertragskorrekturen nur zielgerichtet; Reise/Warten vor Angriff nicht ungeprüft als allgemeine Teilbuchung implementieren, Abhängigkeiten und Aktionsgrenzen erhalten.
+- **N6 – Gebrauch ≠ Verbrauch ≠ Erwerb.** Berühren, kurzfristiges Halten, Trinken aus einem Gefäß, Seil benutzen oder Leiche verschieben erzeugen keinen Inventarbesitz. Eine mögliche Ortsveränderung des Gegenstands bleibt vom Erwerb getrennt. Fremde Verbrauchsgüter dürfen nicht allein wegen ihrer Anwesenheit frei verbraucht oder mechanisch wirksam genutzt werden; tatsächliche Berechtigung, Verfügbarkeit, Menge und Wirkung wie bisher prüfen. T8: Werkzeug nicht verbrauchen, Verbrauch ausschließlich aufgrund eines zulässigen Verbrauchspfads. Legitimer Erwerb, Geschenk, Kauf, Loot, Herstellung, Weitergabe und reservierte Questobjekte bleiben geschützt. Keine Verbliste als Hauptlösung.
+- **N7 A* – Zielreise ≠ Suche.** Bekanntes oder hinreichend bestimmtes, autorisiertes Ziel darf Standardankunft erhalten; Identität und gewählten Gebietsrahmen sinnvoll auflösen, bekannte Orte wiederverwenden. Bei ausdrücklich gewähltem bestimmtem, aber neuem Ziel kann ein gewöhnlicher Ort etabliert werden. Ergebnisoffene Suche (z. B. „im Wald nach einer verlassenen Hütte suchen“) garantiert weder Existenz noch Auffinden noch Zugang; geschützte Suchwürfe, Fundbedingungen, Questobjekte und Dungeonzutritt bleiben unverändert. Freie Erkundung darf nicht wegen fehlender Ortszeile die Uhr einfrieren: passende Handlungs-/Suchzeit, zulässige Ortsübernahme und keine künstliche Ankunft. Narratorfreiheit und gewöhnliche Ortsgestaltung erhalten. Keine ungewählten Gebietswechsel, keine neu erfundenen Erreichbarkeits-/Ankunftsnachweisketten. Offene bedingte Reise mit Nicht-Party-NPC gemäß §13.4.2 (abhängige P-Schritte für nächsten Zug), PULSE/Halt, gekoppelte Schritte und Zugangsbedingungen bleiben geschützt. KR2-10/14 nur dort rückbauen, wo die neue Lösung die Originale tatsächlich abdeckt.
+- **N8 – Zeit beibehalten.** T4 korrigiert nur die Gleichheit von Siedlung/Gebiet bzw. Dungeon; verschiedene Gebiete sind nicht lokal, auch wenn beide ein Habitat besitzen. 15 Minuten lokal, 60 sonst als bestehende Pauschalen, vorhandene feste Routen vorrangig; keine neuen 15/60/240-Klassen, keine Atlasarbeit. Reisezeit und separat gebuchte Ereigniszeit nicht doppeln. T5 muss K1-04 erhalten: kein Aufbruch = null Zeit, kein Ortswechsel; tatsächlicher Halt unterwegs = anteilige autorisierte Wegzeit, nicht darüber; reguläre Ankunft = volle autorisierte Wegzeit. Mechanisch entschiedenen PULSE-Halt von erzähltem Halt vor Aufbruch unterscheiden.
+- **N9 – Bestätigung statt Sprachregelkaskade.** Eindeutige autorisierte Zahlungen und Verkäufe direkt ausführen. Nur bei tatsächlich offener Zustimmung strukturierte Karte mit Betrag, Leistung/Angebot, Empfänger und Gültigkeit. Bestätigung an genau diese offene Transaktion binden; ein altes oder mehrdeutiges „ja“ genügt nicht. Bei Bestätigung Identität, Preis/Menge, Guthaben/Bestand, Anwesenheit und Gültigkeit erneut prüfen. Kein ungewählter Kauf, keine doppelte Buchung, keine Übernahme aus veralteter Karte. Bestehende Angebots-/Zahlpfade und Goldregel ENT-417 erhalten; keine neue Handelsarchitektur.
+- **N10 – Testen wie im Spiel.** Browser-HUD mit tatsächlichen Klicks/Composer/Senden, nicht nur nativen Befehlen als Text oder Vorprüffunktionen. Feste Vergleichszustände, Warrior/Rogue/Mage, Abstand, Wahrnehmung, vor/im Kampf; Freitext, HUD, gemischt. Getrennte Züge nicht mit Ein-Zug-Ausführung gleichsetzen. Erst kostenloser Nachweis, dann nach gesonderter Budgetfreigabe kurze natürliche Läufe mit HUD-fähigem Testspieler. Featherless ausschließlich persönlich durch Nutzer.
+
+### 12.3 Technische Korrekturen und offene Auslegungsfrage
+
+T1–T10 bleiben als Vorschlagsumfang erhalten, nicht als Arbeitsfreigabe. T1, T4, T6, T7, T8, T9 wie im Fachplan, unter den obigen Schutzgrenzen; T6 nur nach tatsächlich gültiger Zahlung/Leistung und Spielerwillen, T7 wahrer knapper Ablehnungsgrund, T9 keine unbegrenzte Kreaturenliste. T2 schützt primär bereits mechanisch gebuchte Kampfpositionen und Annäherungen vor widersprüchlicher Übernahme. Außerhalb des Kampfes bleiben tatsächliches erzähltes Nähern, Rückweichen und Flucht möglich. Keine allgemeine Bewegungszitat- oder Anwesenheitsbeweisarchitektur. T3/T5 nach §12.2.
+
+**T10:** Jungtierwörter (u. a. `young`) dürfen eine fehlende Lebensphasenangabe sinnvoll ergänzen; keine wachsende Sprachregelliste. Ein ausdrücklich gemeldetes `adult` neben „young stag“ ist ein Widerspruch. GPT hat darauf hingewiesen, dass sein Vorrang noch nicht festgelegt ist. Nicht still eine neue verbindliche Lebensphasenregel daraus machen. Die bestehende Entscheidung „Standard adult, wenn nicht anders gemeldet“ gilt bis zur Klärung; der spätere Auftrag soll die Gegenfälle und eine kleine konsistente Auflösung vorlegen, bei notwendiger fachlicher Regeländerung zur Nutzerentscheidung. N2 A selbst ist davon nicht offen.
+
+Die Korrekturen, die N1/N4 bereits voraussetzen, nicht als unabhängig freigegebene Pflichtänderungen behandeln. AP-0 und AP-1/AP-2/AP-4 nach tatsächlichen Abhängigkeiten ordnen.
+
+### 12.4 Abnahme und Berichtspräzisierungen
+
+- Die sechs Phase-1-Abbrüche aufgrund fehlerhafter `integrity_failed`-Meldungen sind als produktverursachte Fehlalarmabbrüche separat auszuweisen (keine tatsächliche Save-Korruption behaupten). Phase 2 bleibt getrennt. Originalberichte nicht umschreiben; Korrektur in der nächsten Auswertung kenntlich machen.
+- Kostenlose vergleichbare Auswertung repräsentativer alter und neuer Bewegungsoriginale unter einem gemeinsamen Raster nachholen. Keine bloße Gleichsetzung der 93/87-%-GO-gefilterten Werte mit vollständigen Reiseerfolgsquoten; Eingaben ohne GO, fehlerhafte Ankunft, Zeit, Folgehandlung und Blockadeketten berücksichtigen. Keine große neue Reisestudie.
+- Die verbindlichen Zielwerte aus §13.10.2 und Endbedingungen §13.10.4 bleiben erhalten. Mechanische Erfolgsquote, Blockade-Episoden und ursachengetrennte Wiederherstellung ergänzen sie, ersetzen sie nicht. Unklare/nicht messbare Fälle konsistent ausweisen; ursprüngliche Zähler/Nenner und Neuauswertung nicht vermischen. Eine Ursache kann viele beeinträchtigte Spielerzüge erzeugen, beide Kennzahlen berichten.
+- Bestehende Gegenproben belegen die Ursachen, nicht bereits die Wirksamkeit der vorgeschlagenen Lösungen. Kostenlose Kandidaten-/Originalvergleiche und echte HUD-Proben gehören in die spätere freizugebende Entwicklung/Abnahme. Kein neuer bezahlter Test ohne eigene Freigabe (Schätzung 0,6–0,9 USD bleibt unverbindlich).
+
+### 12.5 Status und nächste Freigabe
+
+Vorläufige Auswahl vollständig dokumentiert; kein Produktauftrag, keine neue formale Korrekturrunde begonnen, keine Providerkosten freigegeben. A0 `851f6278` regulär, K14 `11d7ab1b` Experiment, persönlicher Abnahmetest weiterhin NO-GO. Die alte Grenze von zwei Korrekturrunden ist ausgeschöpft. Nach endgültiger Bestätigung die geänderten Regeln (insbesondere N1/N3/N4, N7 A*) eindeutig den bisherigen Registerentscheidungen/§13 zuordnen und als neue bzw. ersetzende Entscheidungen dokumentieren, ohne historische Quellen umzuschreiben. N8 A erhält die bisherige Zeitregel. Der geltende Designkanon und die kanonische Register-JSON bleiben wegen der ausdrücklich vorläufigen Auswahl bis zur endgültigen Freigabe unverändert. Keine Save-Migration vor Beta.

@@ -285,6 +285,9 @@ export const CATALOG_HEADS = Object.freeze([
     // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here (not
     // found yet), by their reserved id, for the extractor's typed field object.new anchor; only in their search area
     { head: 'ANCHORS HERE', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'ungebundene Gegenstandsanker aktiver Verträge v2 mit diesem Ort im Suchbereich' }, wachstum: 'aktive Verträge v2' },
+    // Mechanik-Naturtest BAND-01: außerhalb eines Kampfes die Range Bands der Kreaturen und Bedrohungen der Szene (die der
+    // Engine), damit der Extractor ein etabliertes Band bewahren kann
+    { head: 'RANGE BANDS NOW', roles: ['X'], klasse: 'P', perspektive: 'welt', kappe: { regel: 'nur anwesende Kreaturen und Bedrohungen mit Band, nur außerhalb eines Kampfes, nur C-Pfad' }, wachstum: 'Szenengröße' },
     { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
     // T9 (Mechanikrunde, Fachplan §6): lebende Tiere, die seine Szene in diesem Gebiet verlassen haben (Wiederkehr = dasselbe Tier)
     { head: 'KNOWN CREATURES OF THIS AREA', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { n: 6, regel: 'lebend, im selben Umland/Gebiet verlassen, letzte 30 Züge' }, wachstum: 'Begegnungen im Gebiet' },

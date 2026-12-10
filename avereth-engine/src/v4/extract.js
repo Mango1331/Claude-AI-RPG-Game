@@ -519,6 +519,10 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
         if (bad.length || structural) {
             const why = `${spec.type}: ${(structural ? [structural] : bad).slice(0, 3).join('; ')}`;
             dropLine(r, `${why}${structural ? '' : lineRepairHint(why, x, spec, ids, r.line)}`, v);
+            // Mechanik-Naturtest EXT-03: a quest line for a known handle that is no Guild contract (an NPC request thread, one of
+            // his own goals, a credited coin handover) has no formal quest action to apply (FREE HELP); it is audited as
+            // refused, but the takeover is not incomplete for it (M3-M-32045 #80: the panel led to a retry that ended the run)
+            if (spec.type.startsWith('quest.') && freeHelpHandle(state, v.quest)) rejected[rejected.length - 1].free_help = true;
             if (spec.type === 'person') for (const k of [v.ref, v.id]) if (typeof k === 'string' && k.trim()) brokenPeople.set(normText(k), r.line);
             continue;
         }
@@ -565,7 +569,7 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     const want = Object.keys(expectedKeys || {});
     const missing = want.filter((k) => !expected[k]);
     const usable = usableLines.length + Object.keys(expected).length;
-    const dropped = rejected.filter((x) => !x.unasked).length;
+    const dropped = rejected.filter((x) => !x.unasked && !x.free_help).length;
     // Arch-P5 fix (GPT-P34-06): a go's answer line is optional evidence (with, met; Arch-Paket 3: his ways arrive by
     // default): the report of nothing while only ways are asked is a report, as while only desk steps are (above)
     const owed = want.filter((k) => expectedKeys[k] !== 'go');
@@ -575,6 +579,11 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
         rejected, issues, raw: all.every((r) => !r.incomplete),
     };
 }
+
+// Mechanik-Naturtest EXT-03: a known handle of the world that is no Guild contract: an NPC request or agreement thread, one
+// of his own goals, a credited coin handover
+const freeHelpHandle = (state, id) => typeof id === 'string' && !!id.trim() && !state?.quests?.[id]
+    && (!!state?.threads?.[id] || !!state?.intents?.[id] || (state?.credits || []).some((c) => (c?.id || c?.gift?.id) === id));
 
 /** What makes a schema-valid line unusable on its own (nothing to identify it by). */
 function lineProblem(x, type) {

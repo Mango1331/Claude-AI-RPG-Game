@@ -142,3 +142,38 @@ test('EXT-02 natural counter-case M3-M-32045 turns 65–68: he arrives at the Gu
     assert.doesNotMatch(said.join('\n'), /contracts are turned in at a Guild hall/);
     assert.match(said.join('\n'), /TURNS IN — "A Surveyor's Gauge-Pendant at the Old Quarry": the world has established the contract outcome; the Guild accepts the turn-in and pays 55 gold/);
 });
+
+// Mechanik-Naturtest EXT-03 (M3-M-32045 #80, M3-R-32043 #49/#60): the extractor filed a note under quest.detail/progress
+// for a known handle that is no Guild contract (an NPC request thread, one of his goals, a credited coin handover). The
+// catalog says FREE HELP: only Guild contracts have formal quest actions, so nothing applicable was lost; still the reply
+// showed "WORLD TAKEOVER INCOMPLETE … Erneut übernehmen", and at #80 the test player's retry ended the run.
+test('EXT-03 M3-M-32045 turn 80: a quest.detail line for a request thread leaves the takeover complete, still audited', async () => {
+    const r = await replayTurn(E, M45, 80);
+    assert.deepEqual(r.errors, []);
+    const rec = reply(r);
+    assert.ok(!rec.extraction.partial, JSON.stringify(rec.extraction));
+    assert.deepEqual(hintPanelLines(rec).filter((l) => l.startsWith('WORLD TAKEOVER INCOMPLETE')), []);
+    assert.ok((rec.rejected || []).some((x) => x.rule === 'schema' && /^line 6: quest\.detail: /.test(x.why)), JSON.stringify(rec.rejected));
+});
+
+const at80 = async () => {
+    const s = (await replayTurn(E, M45, 80)).before;
+    return (line) => parseExtraction(JSON.stringify(line), worldVocab(E.content.deltaVocab, s), { places: Object.keys(s.places), quests: Object.keys(s.quests), objects: [] }, {}, { state: s, content: E.content });
+};
+
+test('EXT-03 a quest line for one of his goals, a credit or a thread is no incomplete takeover (nothing applied)', async () => {
+    const parse = await at80();
+    for (const quest of ['intent.6', 'credit.48.729ccb0f', 'thread.t41.1']) {
+        for (const type of ['quest.detail', 'quest.progress']) {
+            const p = parse({ type, quest, note: 'the den lies under the broken shelf', objective: 'find the den', status: 'done' });
+            assert.deepEqual([p.dropped, p.rejected.length, p.value.deltas.length], [0, 1, 0], `${type} ${quest}`);
+        }
+    }
+});
+
+test('EXT-03 guard: an invented quest id (it may stand for a real contract) still makes the takeover incomplete; a contract id is read', async () => {
+    const parse = await at80();
+    for (const quest of ['Q_MASON_CHISEL', 'quest.no_such_contract']) assert.equal(parse({ type: 'quest.detail', quest, note: 'x' }).dropped, 1, quest);
+    const ok = parse({ type: 'quest.detail', quest: 'quest.a_surveyors_gauge_pendant_at_the_old_quarry', note: 'the pendant hangs at the third bracket' });
+    assert.deepEqual([ok.dropped, ok.value.deltas.length], [0, 1]);
+});

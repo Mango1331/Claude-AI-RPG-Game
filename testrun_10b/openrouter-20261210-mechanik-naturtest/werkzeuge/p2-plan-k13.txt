@@ -1,0 +1,4 @@
+# Naturtest Phase 2, labelled counter-probes of candidate K13 (d75211ce + KR2-13, loose coin amount words):
+# fresh seeds, own group p2k13, never mixed into the P2 comparison group (d75211ce)
+nt_p2_rogue 24061 Glassmere P2-K13-R-24061 0.30
+nt_p2_warrior 24063 Alderwatch P2-K13-W-24063 0.30

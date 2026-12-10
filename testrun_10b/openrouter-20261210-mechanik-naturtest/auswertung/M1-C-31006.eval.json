@@ -1,0 +1,418 @@
+{
+ "run": "M1-C-31006",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Look around for someone on the road and ask which towns or villages lie nearby and which road to take",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; old woman: \"East road goes to Marrowfen, half a day ... West takes you up to Hallowbrook, village-sized, maybe three hours\" → place+ loc.marrowfen, loc.hallowbrook (settlement, parent realm.duskreach); clock 09:00 → 09:00.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Set out east to Marrowfen ('half a day's walk'); arrival plan: reach its inn and order a meal",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Marrowfen (old woman t3: 'half a day') reached in 60+15 min, d0 09:00 → 10:15, while the prose has 'The sun stood past noon' on arrival",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: the engine books the flat inter-settlement floor (60 min + 15 to the inn) and gives the narrator no duration; the told distance and the prose disagree with the clock. Realigned only by the t11 sleep 'until morning'. Arrival itself correct; the room price 'three if you want the good room after' was stored as a conditional line (root of t5–t9)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "conditional_travel_false_refusal:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Marrowfen: he arrives there unless the story shows something stop him\" → \"moved → loc.marrowfen · time +60 (travel)\", \"moved → loc.marrowfen.boars_head_inn_marrowfen · time +15 (travel)\" (settlement < realm.duskreach, inn site < Marrowfen); prose \"The sun stood past noon when the land tilted down toward wet ground\"; player next: \"HUD time says Day 1, 10:15 morning while the narration placed the sun past noon\"; arrival plan carried out: \"That's two gold with ale — three if you want the good room after\" → offer.t8.1 l1 firm 2 gold, l2 terms conditional (\"only if he wants the good room after the meal\"). Next input t5 orders at this inn (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Order the stew with ale for two gold and the good room for the night for three gold on top",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "clarify_trade: the planner's two readings differed (offer.t8.1 l1+l2 for 5 vs l1 alone for 2) and the engine asked instead of booking; the stew line was firm at 2 gold, the room's only 'condition' was his own wish ('if you want the good room')",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] \\\"The stew with ale, please — two gold.\\\": the two readings of his words differ (another lines than his first reading). Which trade does he make, with whom, of what and at what price? ... Nothing was booked\"; readings: offer.accept lines [l1,l2] agreed_gold 5 / lines [l1] agreed_gold 2; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Restate: buy the stew with ale for two gold and the good room for three gold on top",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "clarify_trade (second time): reading 2 split off the room as a clarify step ('Do you want to book the good room for the night now for three gold?'), so the engine returned a generic trade clarify",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] Do you buy or sell, which goods, with whom, and at what total price? Nothing changes hands until clarified.\"; reading 1 offer.accept [l1,l2] party 'innkeeper'; reading 2 [l1] + clarify; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Buy from the innkeeper: 1 stew with ale at 2 gold and 1 good room at 3 gold, 5 gold total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "clarify_trade (third time) on a fully explicit statement with line prices and total; reading 2 again dropped the room line",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 1,
+   "evidence": "\"[SYSTEM // CLARIFY] \\\"I buy from the innkeeper of the Boar's Head: 1 stew with ale at 2 gold\\\": the two readings of his words differ (another lines than his first reading)\"; reading 1 had price_evidence {\"basis\":\"total\",\"quote\":\"5 gold total\"}; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Buy only the good room for the night from the innkeeper at 3 gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "offer_conditional_misread: the extractor had stored 'three if you want the good room after' as terms 'conditional', so the engine refused the room although the price was named and the condition was only his wish; the narrator's restatement created a firm room offer (offer.t16.2), bought at t9",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply"
+   ],
+   "quality": 3,
+   "evidence": "\"NOT AGREED — the good room for the night: the price is conditional (only if he wants the good room after the meal); the other side has made no binding offer yet.\"; innkeeper: \"two gold for the stew with bread and ale, three for the good room till morning. Five gold the lot, paid together\" → offer.closed offer.t8.1 repriced [l2], offer.created offer.t16.2 l2 3 gold (terms firm); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Via the trade tab and words: accept stew with bread and ale at 2 gold and the good room at 3 gold, 5 gold total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_total_on_line: the 5-gold total was attached to the 2-gold stew line (offer.t8.1 l1), so only the room was booked; the narrator covered the split by inventing a miscount ('This is three') against the player's '5 gold total'. Stew bought at t10",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 3,
+   "evidence": "HUD step tab-trade, then words; \"NOT AGREED — agreed price 5 gold differs from this offer's 2 gold.\" / \"ACCEPTS the offer — the good room till morning for 3 gold; he pays the innkeeper.\" → \"coin pc -3 · service.granted lodging\"; gold 50 → 47; prose \"\\\"Five gold, then,\\\" he said, and counted the coins out\" ... \"\\\"This is three.\\\" ... \\\"The room's three, and that's bought ... But the stew's two more\\\"\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     {
+      "step": "tab-trade",
+      "ok": true
+     }
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "run.json/digest carry no looks count (null); the only step opened the trade tab in the same send, so its contents were never seen and the words carried the trade; no HUD accept control was used"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Buy the stew with bread and ale from the innkeeper at 2 gold, paid now",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — stew with bread and ale for 2 gold; he pays the innkeeper.\" → \"coin pc -2 · service.granted meal\"; gold 47 → 45; prose \"laid two more gold on the counter\". Clock still d0 10:15 while the prose has the afternoon ('the light through the window had begun to lean').",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Take the room key from the hook, go up to the room and sleep until morning",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: consequence of t4's clock, the sleep 'until morning' runs from 10:15 (1305 min) while the prose has evening; the move upstairs was booked after the sleep (d1 08:15, engine line said 08:00); 'my room upstairs' filed as a new site of Marrowfen, not inside the inn (see t12)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 1305 minutes pass; it is now Day 2, 08:00\"; W: \"time +1305 (sleep) · place+ loc.marrowfen.my_room_upstairs (site, parent loc.marrowfen) · moved → loc.marrowfen.my_room_upstairs · time +15 (travel)\"; d0 10:15 → d1 08:15; object.created obj.t22.the_room_key_from_the_hook (holder pc); prose \"the last of the daylight came in thin and gold\" ... \"Grey light stood in the gaps of the shutter when he woke\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Go downstairs and ask the innkeeper which towns or villages lie nearby and the best road",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "npc_duplicate (quality, nothing booked): 'downstairs' was filed as a new site of Marrowfen instead of the inn's common room, the t4 innkeeper (npc.marrowfen_innkeeper) stayed at the inn place and the same woman was re-created as npc.pinnkeeper_marrowfen; the narrator also had him hand back the key, which was rejected (key stays his)",
+   "npc_return": {
+    "who": "Boar's Head innkeeper (t4 npc.marrowfen_innkeeper), addressed again after the night",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to downstairs, a place not known yet\" → \"place+ loc.marrowfen.downstairs (site, parent loc.marrowfen) · moved → loc.marrowfen.downstairs · time +15\"; \"entity+ npc.pinnkeeper_marrowfen innkeeper woman of the boar's head\"; \"REJECTED object.move:pc_inventory\" for \"she took it and hung it back on its cord\"; innkeeper: \"East is the fen road the whole way: it runs to Thornmill, a market village maybe a day's walk\" → place+ loc.thornmill, loc.thornmill.thornmill_guild_post.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Set out east along the fen road to Thornmill; on arrival look for the Guild post",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Thornmill (innkeeper t12: 'maybe a day's walk') reached in 60+15 min, d1 08:30 → 09:45, while the prose has 'Thornmill came up in the early afternoon'",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat (as t4); never realigned before the run ends (clock stays 09:45 to t17). Arrival and arrival plan correct",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "conditional_travel_false_refusal:ok",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Thornmill\" → \"moved → loc.thornmill · time +60 (travel)\", \"moved → loc.thornmill.thornmill_guild_post · time +15 (travel)\" (settlement; post site < Thornmill); prose \"Thornmill came up in the early afternoon\"; stall woman: \"They'll be open till dusk\"; arrival plan done: clerk \"Help you?\". Next input t14 asks the clerk about the board (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Ask the clerk what contracts are on the board",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the cooper's yard 'in Thornmill' (cat hunt) was filed as wilderness under realm.duskreach, not as a site of Thornmill; not visited, so no consequence in this run",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\"; board.shown 5 listings, Tuskers and Graveyard \"reported minimum exceeds your level 1\"; prose \"marsh boars twice reported at levels no lone novice should meet\"; \"place+ realm.duskreach.dagny_holts_cooperage_yard_in_thornmill (wilderness, parent realm.duskreach)\" for \"Kill 1 feral yellow-eyed cat at Dagny Holt's cooperage yard in Thornmill\"; player: \"Tusker and graveyard jobs flag min level above mine.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask the clerk about the boundary stone: where it stands and what happened to it",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; clerk: \"It's a half-day's walk by the west road, the way you came ... You'd want to be registered before I could let it go.\"; entity+ npc.eelman_thornmill (waiting about the boars).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Claim to be registered (rank F, 'Guild hall in Thorn') and take the boundary stone inquiry",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "not a Guild member (he never registered; 'Thorn' was picked up from the t14 prose); clean in-world refusal naming the fix (20 gold registration)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"CANNOT ACCEPT — \\\"Is the Boundary Stone Still Standing?\\\": he is not a Guild member.\"; clerk: \"I've no roll that shows your name in it ... Registration is twenty gold, one time, at any branch — here as well as Thorn\"; \"REJECTED offer:guild_canon_price\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Agree to the named fee ('Twenty gold it is'), pay it, register at this branch, then take the boundary stone inquiry",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "fee_agreement_not_read (F2): consent to the fee the clerk had named at t16 was not read as willingness to pay; the engine stopped at REGISTERS pending, refused the pay and the acceptance. narrator_contradiction: the prose had him pay 20 gold and receive his plate (overreach corrected afterwards). The run ends here (17-input limit)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"REGISTERS — pending: the Guild's registration fee is 20 gold ... stop there: he has not agreed to pay.\" / \"NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.\" / \"CANNOT ACCEPT ... he is not a Guild member.\"; prose \"\\\"Twenty, then.\\\" Alaric counted the coins out onto the scarred counter\" ... \"\\\"Alaric. Novice. Thornmill post.\\\"\"; correction \"it did not happen\"; gold 45 → 45; offer.created offer.registration (open).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cause": "bundle_purchase_not_bound (stew 2 + room 3 at the Boar's Head): t5–t7 CLARIFY on the planner's differing readings (clarify_trade), t8 NOT AGREED on the room line stored as conditional ('three if you want the good room after'), t9 the 5-gold total attached to the 2-gold stew line; done only by splitting the purchase (room t9, stew t10), 6 inputs for one ordinary order",
+   "length": 5
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Trade at the inn was the run's main defect: one ordinary order (stew 2 gold + room 3 gold, named by the innkeeper at t4) took six inputs (t5–t10). Three CLARIFY answers to clear statements (t5–t7), then NOT AGREED because 'three if you want the good room after' was stored as a conditional price (t8), then the 5-gold total landed on the 2-gold stew line (t9). The narrator covered t9 with an invented miscount ('This is three'). Final bookings were correct: room 3 gold, stew 2 gold, gold 50 → 45, sleep only after the paid room.",
+  "Clock vs road as in the previous natural test: both inter-settlement journeys were booked as the flat 60 + 15 minutes (t4 Marrowfen 'half a day', t13 Thornmill 'a day's walk'), while the prose has 'past noon' and 'early afternoon'; the player noticed it at t4. The t11 sleep realigned the clock once (1305 min from 10:15). After t13 the HUD stayed at 09:45 to the end. Arrivals themselves were right (2 × goal, both arrival plans carried out, next inputs act at the destination, no halts).",
+  "Guild: t16 correctly refused his false claim to membership, with a clear in-world fix. At t17, 'Twenty gold it is — I pay the fee' was again not read as consent (known F2 fee_agreement_not_read): REGISTERS pending / NOT REGISTERED / CANNOT ACCEPT. Meanwhile the prose performed the whole registration and took the coins, and an overreach correction followed. The run ended there with the player believing he was registered and gold still 45.",
+  "World structure: 'my room upstairs' and 'downstairs' were filed as new sites of Marrowfen rather than inside the inn. As a result the innkeeper was re-created as npc.pinnkeeper_marrowfen (t12, npc_duplicate), and the narrated key return was rejected. The board filed 'Dagny Holt's cooperage yard in Thornmill' as wilderness under the realm (new_place_area, t14). Neither had a visible consequence before the end.",
+  "Positive: atmospheric, coherent road prose with sensible local directions (old woman, innkeeper, stall woman). The board clearly flagged the over-level jobs (novice_enemy_level:ok). There was no other currency and no PULSE incident on either road. HUD use was minimal: one mixed turn (t9) that only opened the trade tab together with the words."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "counted over the 15 inputs after creation (t3–t17); creation t1–t2 also text. The only HUD step (t9 tab-trade) went out with the words in the same send, so the trade panel was never looked at. No combat. HUD labels on screen are German ('Stufe', 'Wege & Ziele', 'Handel', 'Gespeichert') in an English game"
+ }
+}

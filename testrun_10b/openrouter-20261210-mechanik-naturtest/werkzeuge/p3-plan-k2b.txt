@@ -1,0 +1,4 @@
+# Mechanik-Naturtest Phase 3, technical repeat on K2 = 5bbdab5e (60f0ae7c + HUD-04, runner only): M3-W-32041 (K1 b2336ed7)
+# ended after 42 turns as a harness failure (player model: three invalid JSON answers, turn 43). Own id, same guide/seed/city.
+# guide seed city id share
+nt_p2_warrior_hud 32041 Ashbridge M3-W-32041-T1 0.21

@@ -1,0 +1,8 @@
+# Mechanik-Naturtest Phase 3, remaining five runs on candidate K2 = 5bbdab5e (K1 b2336ed7 + B-01 WAY TIME 6011bc0b + GELD-01 60f0ae7c + HUD-04 runner 5bbdab5e). M3-W-32041 runs on K1 = b2336ed7 (started by the auto-starter before B-01 was in).
+# six free long campaigns (~80 inputs, guides nt_p2_*_hud), two per class, fresh seeds, the three start cities.
+# guide seed city id share
+nt_p2_rogue_hud 32043 Alderwatch M3-R-32043 0.21
+nt_p2_mage_hud 32045 Glassmere M3-M-32045 0.21
+nt_p2_warrior_hud 32047 Glassmere M3-W-32047 0.21
+nt_p2_rogue_hud 32049 Ashbridge M3-R-32049 0.21
+nt_p2_mage_hud 32051 Alderwatch M3-M-32051 0.21

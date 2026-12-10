@@ -1,0 +1,276 @@
+{
+ "run": "M1-E-31008",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Take the road into Ashbridge and go to the Adventurers' Guild hall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\" (09:00 → 09:15); prose \"He pushed into a hall smelling of lamp oil, old leather and rain-dried wool.\"; clerk npc.guild_clerk_ashbridge created.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the clerk which contracts or leads there are for a novice dungeon",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the clerk calls the Warrens 'half a day east' (engine books 60 min in t8)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\" (board.shown, 5 listings); prose \"if you're not in the rolls yet, that's twenty gold first\" and \"Mossback Warrens — goblin hill, half a day east ... level one's the shallow tunnels, F-rank\"; \"REJECTED fact:guild_canon\" with a correction that keeps the Warrens canon.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Put 20 gold on the counter to register, then take the Mossback Warrens level-1 clearing",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2): the fee was named in t4 ('that's twenty gold first') and he put 20 gold on the counter, but no payment was planned; registration left pending, so the accept failed as 'not a Guild member'. Registration recovered in t6, the contract only in t7 (second extra message)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [guild.register, quest.accept] (no pay); \"REGISTERS — pending: the Guild's registration fee is 20 gold ... stop there: he has not agreed to pay.\" / \"CANNOT ACCEPT — \\\"Clear Mossback Warrens Level 1\\\": he is not a Guild member.\"; gold 50 → 50; prose \"'Twenty gold,' the clerk said, before his palm had fully settled on the counter\" ... \"So — name, and I'll ink you in. Then the paper.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Give his name and have the twenty gold on the counter taken for registration",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner repair only",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Paid: 20 gold.\" → \"transaction.completed ... \\\"gold\\\":20 · coin pc -20 · guild.registered ... \\\"power_rank\\\":\\\"F\\\"\"; gold 50 → 30; prose \"The twenty gold vanished under her hand with a quick, practiced count\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Have the Mossback Warrens level-1 clearing made active in his name",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Clear Mossback Warrens Level 1\\\" at the Guild desk ... Payout (110 gold)\" → quest.status listed → active, contract slip created; prose \"Pay is at the desk when it's done — a hundred and ten gold, from us\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk east on the quarry track to the Warrens and sign the entry ledger at the Guild post",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor travel_time_flat: the clerk said 'half a day east' (t4, t7), the engine booked +60 min (09:20 → 10:20); the trip prose names no time",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Mossback Warrens\" / \"DOES — \\\"When I reach the Guild post there, I sign the entry ledger ...\\\"\" → \"dungeon.booked\", \"moved → loc.mossback_warrens ... time +60 (travel)\" ('Mossback Warrens < Duskreach'), \"entity+ npc.harl Harl\"; prose \"Alaric's line went in beneath the last one: name, hall, hour of the day.\"; next turn goes in at the gate (arrival recognised).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Walk through the gate into the dungeon, telling Harl he is going in",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — on into part 1 of level 1 of Mossback Warrens\" → \"moved → loc.mossback_warrens.l1_s1 · time +15 (travel)\"; two goblin lookouts created with \"level\":1 and \"level\":2 (slot scouts, minion) – ok for a level-1 Warrior; their band stays null (\"scene.entered ... \\\"band\\\":null\"); prose \"by the left-hand way ... sat the lookouts\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Charge the nearer lookout and cut it down with the sword before it can sling",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "charge_words / engine_false_refusal (rule gap): 'I charge' was read only as the Warrior skill Charge (planner T3 drops the approach reading of 'charge' when he knows a skill of that name), so the skill got only its own extra band from the lookout's unnarrated default band MEDIUM and the whole action was refused. The skill text allows combining with the normal one-band move, which the same word declares (the engine itself reads 'I charge' as a step when he lacks the skill). The extractor then set both lookouts to SHORT from the prose",
+   "npc_return": null,
+   "watch": [
+    "charge_words"
+   ],
+   "quality": 2,
+   "evidence": "Plan [use_skill warrior.charge → mon.mossback_warrens_c1_l1_e1_1]; outcome \"illegal\": \"Charge must end ENGAGED; Goblin Lookout A is too far (MEDIUM)\"; panel \"COMBAT — not possible: Charge must end ENGAGED; Goblin Lookout A is too far (MEDIUM). Nothing spent, nothing rolled.\"; creation card: Charge \"close 1 additional Range Band before the attack. This explicit extra shift may combine with the normal one-band Turn movement\"; prose \"The charge died in his legs before it began\"; afterwards \"scene.position ... \\\"band\\\":\\\"SHORT\\\"\" for both lookouts.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "only the 'Anwesende' tab was opened; no 'Kampf beginnen' controls were offered while the lookouts had no band, so the attack came from the words"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": true
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Step in close to the sling lookout and swing the sword at it (HUD: Basic Attack aimed at Goblin Lookout A)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "hud_mark_blocks_declared_step (HUD-01): lookout A at SHORT, the typed text declares the step ('I step in close'), so step + strike was admissible (the free-text path books approach + attack). The HUD validates only its own selection (Basic Attack, 'Keine Nebenaktion'), ignores the typed step, and its open hint holds back the send; the hint 'step closer first' does not point to the side action 'Näher gehen' (which only appears after an attack is chosen); the main-row 'Näher gehen' is replaced by the attack, as the look showed. The runner then ended the run",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "hud_text_mismatch"
+   ],
+   "quality": 1,
+   "evidence": "run.json turn 11: via \"mixed\", look [\"action:move:closer\",\"aim:mon.mossback_warrens_c1_l1_e1_1\",\"action:skill:warrior.basic_attack\"], then steps \"action:skill:warrior.basic_attack\", \"aim:mon.mossback_warrens_c1_l1_e1_1\" with the text \"I step in close to the sling-wielding lookout and swing my sword at it.\"; problem \"the message did not arrive in the chat\"; screens/turn-011-problem.png: \"Goblin Lookout A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\", \"Keine Nebenaktion\", \"Entfernen\"; the player's screen after the look listed \"minor=<value> — \\\"Nebenaktion\\\" (now —; values: ... move:closer \\\"Näher gehen\\\" ...)\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "aim:mon.mossback_warrens_c1_l1_e1_1"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "the HUD refused an admissible mixed turn: the step declared in the typed text does not count for the HUD check; selecting 'Näher gehen' in the main row is replaced by the attack; the side action (minor=move:closer) is only offered after the attack is chosen and is not named in the hint; the open hint blocks every send"
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11
+   ],
+   "cause": "declared approach in the player's own words not honoured for the opening melee strike (t10: 'I charge' read only as the Charge skill and refused from the default band MEDIUM; t11: the HUD selection without side action blocks the typed 'I step in close')",
+   "length": 2
+  }
+ ],
+ "product_abort": true,
+ "notes": [
+  "Run end is product-caused (product_abort true): in t11 the product refused an admissible mixed turn (lookout at SHORT, typed 'I step in close' + HUD Basic Attack) because the HUD checks only its own selection and its open hint holds back every send (HUD-01). The runner stops on a message that never reaches the chat and does not retry, but the trigger is the product's false block, not the player or the provider. 9 inputs rated (t3–t11).",
+  "Warrior melee entry failed twice in a row (combat entries 0/2, no fight began): t10 'I charge the nearer lookout' with the Charge skill was refused from an unnarrated default MEDIUM ('Charge must end ENGAGED') because the known-skill rule removes the approach reading of 'charge' (MECH-03 gap); t11 the HUD block. Both narrations then froze the scene (lookouts aware/suspicious).",
+  "F2 again at t5: 'I put 20 gold on the counter' right after the named fee left the registration pending and the accept refused; registered in t6, contract active only in t7.",
+  "Positive: Guild flow, board, contract (110 gold), walk to the Warrens with the entry ledger at Harl's post and the level-1 entry with level-1/2 lookouts are clean, coherent and atmospheric; immediate 6/9 legit inputs, no misbooking, no duplicate person.",
+  "Minor: the clerk's 'half a day east' vs 60 min booked (t8); the narrator uses engine terms in prose ('held their ground at SHORT range', t10); the HUD offered no 'Kampf beginnen' while the foes had no band (t10)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 7,
+  "combat_turns_hud": 2,
+  "refused_false": 1,
+  "harness": 0,
+  "remarks": "Counts over the 9 rated inputs. t10 mixed only by opening the 'Anwesende' tab (sent with the text; no combat controls offered while bands were unset). t11 combat start via HUD + text: refused_false (hud_block, hud_text_mismatch); one look before the send; the run ended there."
+ }
+}

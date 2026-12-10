@@ -1,0 +1,409 @@
+{
+ "run": "M1-A-31001",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk along the road into Glassmere and head for the first inn or tavern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Glassmere: he arrives there unless the story shows something stop him on the way\" → \"moved → loc.glassmere · time +15 (travel) · place+ loc.glassmere.lens_and_ladle (site, parent loc.glassmere)\", d0 09:00 → 09:15; prose \"The first inn announced itself before he had walked two streets in: the Lens and Ladle ... He was level with the doorway when the argument stopped being low.\" Next input steps in (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Step into the inn to the quarrelling pair, propose the house roll and stand them a round",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_scene_for_place: 'I step in' (from the inn's doorway) was booked as a scene move 'within Glassmere', so the PC never entered the inn place loc.glassmere.lens_and_ladle created at t3 and stays booked at city level for the whole tavern scene (root of the t5 duplicate place 'tavern at Glassmere' and the t17 duplicate barwoman). The round itself was correctly left pending: the barwoman named two alternative totals (2 or 3 gold, depending on whether he drinks) and waited for his nod; he chose in t5",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the table where Hab and Doss stand, within Glassmere: he stays at Glassmere; no other place is reached by this step.\" / \"BUYS — a round of drinks for Hab and Doss at any price\" → \"NOT BOUGHT — a round of drinks for Hab and Doss: the seller named no binding total for it in this reply\"; barwoman: \"Rye ale, two gold the round if it's them two. Three if the swordsman's drinking too.\" ... \"waiting on his nod before she'd pour anything\"; state stays loc.glassmere (Glassmere < Caelreth).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Accept the 3-gold round (he drinks too) and hold out three gold to the barwoman",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped → engine_false_refusal: the barwoman spoke and named the price in t4 but was not created as a person (t4 extraction deltas 0); the planner addressed {new: 'the barwoman'} and the engine answered 'not here'. She was only created in this turn (entity+ npc.barwoman). One extractor line dropped (WORLD TAKEOVER INCOMPLETE). The narrator then raised the deal to 'Nine the lot' without a coin word (currency_missing)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 2,
+   "evidence": "Plan pay {to: {new: 'the barwoman'}, amount_gold 3}; \"CANNOT PAY — the one he means to pay is not here.\"; player chip \"ACTION NOT POSSIBLE — \\\"Aye, pour it — three gold, I'm drinking too.\\\" → pay: nobody to pay\" and \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"; prose \"The gold never got further than his fingertips.\"; \"entity+ npc.barwoman\"; correction \"(the reply's words do not carry this price (currency_missing))\" for \"Nine the lot, if you're standing all three and buying the house throw\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Agree to 'nine the lot' (three rye ales + the sealed house throw) and ask her to pour",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_coin_word: the barwoman's 'Nine the lot' (t5) and his 'Then it's nine the lot' carry no coin word, so no offer was stored and his limit was not read (NOT AGREED IN ADVANCE); her reply then said 'Nine gold' with the coin word, but that price was not recorded either (no_action_anchor). Chip text bug 'for 4 three rye ales'",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"NOT AGREED IN ADVANCE — three rounds and the house throw with the sealed dice: the limit of 9 gold is not carried by his own words in this message (or not unambiguously), so he has agreed to no price yet.\"; reply \"Three rye ales and one throw of the house cup, sealed dice. Nine gold\" → correction \"No price was recorded for three rye ales and one throw of the hous (the reply's words do not carry this price (no_action_anchor))\"; chip \"PRICE OPEN — the barwoman for 4 three rye ales and one throw of the house cup with sealed dice: no binding total was named.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Pay the named nine gold for three rye ales and one house throw, pressing it into her palm",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "offer_not_recorded → free payment card: the 9-gold total named in t6 ('Nine gold') was not stored as an offer, so the pay became a confirmation card (#pay) instead of a purchase. narrator_contradiction: to explain NOT PAID the barwoman withdrew her own price ('Nine was before I started adding') and named 22. The extractor stored only one line of that speech, 'house throw of the sealed cup' at 10 gold (offer.t14.1), which later anchored a wrong lot price (t10)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT PAID — payment card dec.pay.t7.1: pay the barwoman 9 gold for three rye ales and one throw of the house cup. Wallet 50 gold → 41 gold. Nothing changed hands. Only the player's own message \\\"#pay dec.pay.t7.1\\\", sent on its own, pays exactly this; words do not.\"; HUD \"pay:dec.pay.t7.1 — \\\"Bezahlen…\\\"\"; prose \"Nine was before I started adding ... Twenty-two gold the lot. That's the sum, said once, plain.\"; offer.created offer.t14.1 lines [l1 \"house throw of the sealed cup\", price_gold 10, said \"The house throw, sealed cup, is another ten\"].",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Pay the newly named 22 gold for the three ales and the sealed house throw",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_price_words (F4-like): 'twenty-two gold' was not accepted as a single amount (money_not_found); the whole input was rejected",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.\"; run.json softFailure \"pay seq 1: the money \\\"twenty-two gold\\\" is no single amount in his message (money_not_found)\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Retry: hold out twenty-two gold to the barwoman and have her pour and bring the sealed cup",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (empty plan) + narrator_overreach: the narrator told the chosen payment, the pour and the dice throw; the engine discarded it and told the player the reply had decided for Alaric 'what he had not decided' although paying was his own explicit choice. The 9-gold card expired here",
+   "npc_return": null,
+   "watch": [
+    "new_issue:overreach_on_player_choice"
+   ],
+   "quality": 2,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The barwoman counted the coins out of his hand one by one onto her palm ... tipped them into the till\"; chip \"OVERREACH — the reply decided for Alaric what he had not decided (Alaric paid the barwoman twenty-two gold, once and plain ...); it was not applied · swipe to retell\"; decision.closed dec.pay.t7.1 expired; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Count out and offer the 22 gold to the barwoman for the three ales and the sealed cup",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (hand-over words 'offer it to the barwoman' not read as a hand-over) + price_anchor_misapplied: the engine's 'PRICE STANDS' bound the stored 10-gold line (house throw only, offer.t14.1 l1) to the whole lot of three ales + throw and told the player 10 gold stands",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "\"NOT PAID — three rye ales and the sealed house cup: his words name the money but the engine finds no hand-over of it to the seller now\"; chip \"PRICE STANDS — three rye ales and one throw of the sealed house cup: 10 gold for 1, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).\"; prose \"Set them on the wood and they're mine, and the pouring starts.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Accept the engine's standing 10-gold price for the lot and set ten gold on the trestle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (empty plan) although an open offer at 10 gold (offer.t14.1) existed and the barwoman accepted in the reply; the narrated payment was again flagged as overreach and not applied. The player read the prose as paid ('The 10-gold payment was taken this time') while the HUD still showed 50 gold",
+   "npc_return": null,
+   "watch": [
+    "new_issue:overreach_on_player_choice"
+   ],
+   "quality": 2,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK\"; prose \"She had the ten off the wood before the wax could cool ... and rang it into the till. \\\"Ten the lot, as I said.\\\"\"; \"overreach.noted {kind: purchase, ... paid ten gold ... though nothing was booked}\"; gold 50 → 50; player's next observation \"The 10-gold payment was taken this time (till rung); HUD shows 50 gold left, so coin dropped accordingly.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Sit with the two travellers and ask them about the village past the ford that went quiet",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; Orrin: \"Ford's the Hessian, a day and a half south ... Salven's End ... went silent three weeks back\", \"Three silver a telling at the Guild hall if you've got something to say about the roads south\"; entity.updated npc.trav_south_tall name Orrin, entity+ npc.dev Dev.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Thank the travellers, ask the barwoman to mind the house cup, promise to come back, and go to the Guild hall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:25 → 09:40; barwoman: \"Mind the cup I will, and welcome ... Still sealed. It'll keep.\"; board generated (quest.created ×5). Next input addresses the courier's man in the hall (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Tell the courier's man the Salven's End news for his payment",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected (REJECTED line:schema), panel WORLD TAKEOVER INCOMPLETE; play continued cleanly in t15 (whether the dropped line concerned the coin is not decidable). The payment itself is only laid out for him to take (nothing to book yet)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"He counted out a gold piece and laid it on the edge of the satchel for Alaric to take. \\\"Silver's the story on the road. Gold's the story at the counter.\\\"\"; \"REJECTED line:schema\"; status under the input \"Weltübernahme unvollständig · erneut übernehmen · Swipe\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Take the gold piece the courier laid out for him",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "the courier's one gold piece was booked as an inventory item 'the gold piece on the satchel's edge' (kind item, use tool) instead of +1 gold; gold stays 50",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "coin_as_item: the planner made a 'take object {new}' of the coin and the engine created an object, not a coin receipt; the narrator also called it 'heavier than ten silver'",
+   "npc_return": null,
+   "watch": [
+    "other_currency",
+    "new_issue:coin_as_item",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 2,
+   "evidence": "\"TAKES — the gold piece on the satchel's edge, if it is there\" → \"object.created obj.t30.the_gold_piece_on_the_satchels_edge ... kind item ... use tool ... holder pc\"; prose \"It rang into Alaric's pouch beside the rest\", \"heavier than ten silver should feel\"; gold 50 → 50; HUD Inventar1 → Inventar2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Take the gold piece again (the HUD still showed 50 gold)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "consequence of t15 coin_as_item: the engine correctly finds the object already held, so the coin never reaches the purse",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO DO — he holds the gold piece on the satchel's edge already.\"; prose \"it went into the pouch with the rest without ceremony\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Go back to the inn where he met Orrin and Dev and ask the barwoman whether the house cup is still safe",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "npc_duplicate (from place duplicate): the inn exists twice (loc.glassmere.lens_and_ladle t3, loc.glassmere.tavern_at_glassmere t5) and the PC and npc.barwoman were booked at loc.glassmere during the tavern scene (t13 'entity.updated npc.barwoman at loc.glassmere'); on the return a new npc.tavern_barwoman was created without the t13 promise, and she contradicts it (cup 'broke', 'Hab ... still lost' vs t9/t11 8 to 6 and the unbroken seal). The narrator also served an unpriced mug (overreach, not booked)",
+   "npc_return": {
+    "who": "barwoman (npc.barwoman)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate",
+    "memory_gap"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to tavern at Glassmere\" → \"moved → loc.glassmere.tavern_at_glassmere · time +15 (travel) · entity+ npc.tavern_barwoman barwoman\"; t13 \"Still sealed. It'll keep.\" vs t17 \"it didn't survive the morning's honesty. Hab threw fair and still lost, and the seal got broke proving it\"; overreach.noted \"the barwoman pours and serves him a mug of rye without any price named\"; present [\"barwoman[npc.tavern_barwoman]\"]. Run ends after this input.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "cause": "tavern_round_never_booked: one ordinary order (a round for Hab and Doss, later three rye ales + the sealed house throw) was refused or missed seven times in a row with changing sub-causes: t5 seller not created (CANNOT PAY 'nobody to pay'), t6 bare 'nine' without coin word / her 'Nine gold' not recorded, t7 payment card instead of purchase, t8 'twenty-two gold' planner failure, t9 and t11 empty plans (narrated payment flagged as overreach), t10 hand-over not read + 10-gold house-throw line bound to the whole lot. Gold 50 → 50, never recovered",
+   "length": 7
+  },
+  {
+   "turns": [
+    15,
+    16
+   ],
+   "cause": "coin_as_item: the courier's gold piece booked as an inventory object, the retake finds it held; gold stays 50",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Core defect: one ordinary tavern order was never booked over seven inputs (t5–t11, gold 50 → 50). Sub-causes: seller not yet an entity (t5 'nobody to pay'), prices without coin word ('Nine the lot', t5/t6) and a coin-word price not recorded (no_action_anchor, t6), payment card instead of purchase (t7), 'twenty-two gold' rejected by the planner (money_not_found, t8), empty plans at t9/t11 whose narrated payments were flagged 'OVERREACH — decided for Alaric what he had not decided' although paying was his own choice, and the chip 'PRICE STANDS ... 10 gold' that bound the stored 10-gold house-throw line to the whole lot (t10). To explain the refusals the narrator raised the price 9 → 22 → 10; at t11 the player believed he had paid while the HUD still showed 50.",
+  "Person/place continuity failed on the scenario's return: the inn (Lens and Ladle, t3) was never entered as a place (t4 scene move 'within Glassmere'), t5 created a second place 'tavern at Glassmere', and the PC and barwoman stayed booked at the city. On the planned return (t17) a new npc.tavern_barwoman was created who contradicts the original's promise ('Still sealed. It'll keep', t13 → 'it didn't survive the morning's honesty', t17): npc_duplicate + memory_gap, the goal 'talk to the same person again' was not reached.",
+  "Money from the courier (t14) was booked as an inventory item 'the gold piece on the satchel's edge' instead of +1 gold (t15); the retake (t16) is 'NOTHING TO DO'. Silver appears in prose three times (t12 'Three silver a telling', t14, t15).",
+  "Positive: lively, coherent tavern scene with well-voiced NPCs (Hab, Doss, Orrin and Dev, the courier), useful rumour hook (Salven's End), clean walk to the Guild hall with the board generated; integrity OK, 0 fold errors. Regular end 'done' at 17 inputs → product_abort false.",
+  "Minor: WORLD TAKEOVER INCOMPLETE panels at t5 and t14 (1 line each, play continued); chip text bugs ('PRICE OPEN — ... for 4 three rye ales', '... for 3 three mugs of rye ale'); one board hunt place filed under the realm rather than the Glassmere countryside (realm.caelreth.hardwell_sheepwalks_high_pasture_above_the_colbray_stream, while the Colbray mill sluice is umland; unclear, not rated)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17); no HUD control was used. HUD-relevant observations: after t7 the HUD offered the payment card 'pay:dec.pay.t7.1 — Bezahlen…' (9 gold), which the player deliberately did not use because the narrated price had changed to 22; it expired at t9. 'Erneut übernehmen' (action-retry) was offered after t5 and t14 and not used. The chips 'PRICE STANDS ... 10 gold' (t10) and 'OVERREACH' (t9, t11) misled the player; the gold display (50) contradicted the narrated payments."
+ }
+}

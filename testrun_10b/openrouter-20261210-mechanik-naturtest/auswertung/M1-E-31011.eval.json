@@ -1,0 +1,272 @@
+{
+ "run": "M1-E-31011",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere to the Adventurers' Guild hall to ask about novice dungeon contracts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; board generated on entry (quest.created ×5), hunt places filed under loc.glassmere.umland (wilderness); clerk \"Look first. Ask me after.\" Next input reads the board there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Read the five contract slips on the board, looking for a dungeon",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one report line dropped (deltas REJECTED fact:guild_canon, memory:schema), panel WORLD TAKEOVER INCOMPLETE without visible loss; t5 continued cleanly. Board warnings: the L4–7 cat cull carries 'reported minimum exceeds your level 1'; the grotto card shows only 'quest level 5', its risk is given in prose",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\" → board.shown (5 listings); prose \"the cleft in the hills a morning north of the city\", \"The slip's risk line was short and unlovely: groups and stronger foes, and a matching rank guaranteed nothing for someone who came alone\"; cards \"Cull the Sallowfen Feral Cats ... reported minimum exceeds your level 1\", \"Clear Glimmerdeep Grotto, Level 1 ... Novice · quest level 5 · reward: 60 gold\"; chip \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Take the Glimmerdeep Grotto slip to the clerk and accept it",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct refusal (not registered); the clerk names the 20-gold fee and keeps the slip under her palm",
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"CANNOT ACCEPT — \\\"Clear Glimmerdeep Grotto, Level 1\\\": he is not a Guild member.\"; clerk \"Contracts go to members. You're not registered ... Twenty gold, one time\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Pay the 20-gold registration fee, register and accept the Glimmerdeep contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: two content-free lines rejected (answer:schema ×2), panel WORLD TAKEOVER INCOMPLETE without visible loss; registration, fee and contract all booked in one input",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 5,
+   "evidence": "\"REGISTERS ... / PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... / ACCEPTS — \\\"Clear Glimmerdeep Grotto, Level 1\\\"\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · quest.status listed → active\"; gold 50 → 30; chip \"WORLD TAKEOVER INCOMPLETE — 2 lines of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Leave the hall and take the north road to Glimmerdeep Grotto (travel tab opened with the send)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: Glimmerdeep, 'a morning north of the city' (t4), reached with +60 min, d0 09:15 → 10:15 (HUD 10:15), while the prose arrives in the afternoon ('Glassmere's towers fell behind by midmorning ... The stream appeared in the afternoon')",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat: the flat 60-min floor is booked and the told distance ignored; never realigned before the run ended. Arrival itself correct (dungeon mouth, realm area). Cosmetic: correction 'action 1 ... not done' although the move was booked",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Glimmerdeep Grotto\" → \"dungeon.booked {to 615} · moved → loc.glimmerdeep_grotto · time +60 (travel)\"; state \"loc.glimmerdeep_grotto (Glimmerdeep Grotto < Caelreth)\"; prose \"The stream appeared in the afternoon\"; status bar \"Day 1, 10:15\"; dungeon gate card \"Fee: Waived — authorized contract\". Next input enters the grotto (arrival recognisable).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the travel tab was opened in the same send, so its contents were not seen; the way came from the words. run.json/digest carry no looks count"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Enter the grotto carefully and watch for anything moving",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "four beetles appear without band/position; the HUD then offers no combat-start control (see t9)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — on into part 1 of level 1 of Glimmerdeep Grotto\" → \"moved → loc.glimmerdeep_grotto.l1_s1 · time +15 (travel) · entity+ mon.glimmerdeep_grotto_c1_l1_e1_1 … _4\"; chip \"ENTERED — Glimmerdeep Grotto, Level 1 · Rank F\"; HUD \"4 glass beetle — 4 of 4 alive\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Open the fight: Flame Lance at the nearest beetle, the one that lifted its head from the water",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "target_clarify: the four beetles are identical entities without band, and the narrated head-lifter was not tied to an ID, so the engine asked A–D (nothing spent). The HUD offered no 'Kampf beginnen' / target controls while the beetles had no band, so the player could not pick the target there",
+   "npc_return": null,
+   "watch": [
+    "new_issue:no_hud_combat_start"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] Which glass beetle is the one that lifted its head from the water? Options: Glass Beetle A · Glass Beetle B · Glass Beetle C · Glass Beetle D. Nothing was spent or rolled\"; the HUD before this input listed only atmo controls and tabs (no open:combat-start); player's observation \"No combat action keys in HUD; use spell wording.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Cast Flame Lance at Glass Beetle B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "combat started and resolved correctly; the prose follows the engine (beetles sprint in, the lance kills B, three bites). The encounter is far above the level-1 mage: beetles L3, L4, L5 and L1, 25 HP lost in round 1; the dungeon HUD shows only 'Rank F'",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "Combat records: beetles \"sprint ... MEDIUM -> SHORT -> ENGAGED\"; Flame Lance \"16 + INT 6×2.375 + MATK 10 = 40.25\" → Glass Beetle B 38 → 0, defeated; bites 11, 9, 5 → HP 80 → 55; MP 72 → 56; levels: A 3, B 4, C 5, D 1; prose \"The lance took the head-bobbing beetle square in the shell ... He had three beetles on him\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "second input of the t9 attempt"
+   },
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Finish the smallest beetle (Glass Beetle D) with Flame Lance via the HUD",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "harness_key (HUD-02): the composer built the draft and showed the send button, but the test player named the non-existent key 'action:send' (the real key is action-send); the runner stopped and nothing was sent. Not a product failure",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "run.json turn 11: via \"hud\", steps \"select-target:mon.glimmerdeep_grotto_c1_l1_e1_4\" ok, \"select-skill:mage.flame_lance\" ok, \"action:send\" → \"no such control on the screen\"; end {kind: \"ui\", why: \"turn 11: no control \\\"action:send\\\" on the screen\"}; screens/turn-011-problem.png shows the draft \"Flame Lance → Glass Beetle D · 16 MP\" and the button \"Aktion senden\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.glimmerdeep_grotto_c1_l1_e1_4",
+     "select-skill:mage.flame_lance",
+     "action:send"
+    ],
+    "looks": 0,
+    "outcome": "harness",
+    "issue": "draft and 'Aktion senden' (action-send) were on screen after the two selections; 'action:send' is not a HUD key; run stopped before the turn was played"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "End was harness, not product: at t11 the HUD showed the draft 'Flame Lance → Glass Beetle D · 16 MP' and 'Aktion senden' (key action-send), and the test player named the non-existent 'action:send' (HUD-02, X-05). 9 inputs rated (t3–t11), 8 of them played; t11 is rated only for the HUD (immediate unclear).",
+  "Guild path clean: the board was read, the contract was correctly refused before registration (t5), and registration, fee and contract were all booked in one input (t6, gold 50 → 30). The dungeon gate card showed the fee waived by contract, and entry was booked (t8).",
+  "Travel time: Glimmerdeep, 'a morning north of the city' (t4), was booked at +60 min (09:15 → 10:15) while the prose arrives in the afternoon (t7). This is the known flat travel floor (travel_time_flat), counted as a time misbooking.",
+  "Combat entry for the Mage was text only and took 2 inputs. No 'Kampf beginnen' HUD control was offered while the four beetles had no band. The typed target 'the one that lifted its head' needed a CLARIFY (t9); t10 started the fight correctly (Flame Lance killed Beetle B; prose matches the engine). The encounter (beetles L3/L4/L5/L1 against a level-1 mage, −25 HP in round 1) is far above novice level. The only warnings were general risk prose on the board, and the card and dungeon HUD showed just 'quest level 5' / 'Rank F' (novice_enemy_level).",
+  "Minor: WORLD TAKEOVER INCOMPLETE at t4 (1 line) and t6 (2 lines), play continued without visible loss; t7 correction 'action 1 ... not done' although the move was booked. Atmospheric Guild, road and grotto prose."
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 1,
+  "turns_text": 7,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Counted over the 9 rated inputs (t3–t11). t7 mixed only by opening the travel tab in the same send. t11 is the only HUD combat turn: target + skill selected and the draft built correctly, then the invalid key 'action:send' (harness), so it was never sent. Before the fight (t8/t9) the HUD offered no combat-start or target controls while the beetles had no band, so the fight was opened in words (t9 CLARIFY, t10 ok)."
+ }
+}

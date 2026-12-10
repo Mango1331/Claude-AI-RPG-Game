@@ -1,0 +1,528 @@
+{
+ "run": "M1-G-31012",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Glassmere, go to the Guild hall and read the board for a novice retrieval job",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor narrator slip: all kill notices called 'posted at levels well above his', including the level-1 wolf cull",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Glassmere\" / \"GOES — to Adventurers' Guild hall, Glassmere\" / \"READS the Novice board, when he reaches the Guild hall\" → \"moved → loc.glassmere · time +15 (travel) · moved → loc.glassmere.guild_hall\" (09:00 → 09:30); board.shown with 5 listings; prose \"Ninety gold for bringing it back.\" (= payout 90).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Accept the cider-press ledger contract and confirm it with the clerk",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"CANNOT ACCEPT — \\\"Bring Back the Cider-Press Ledger from the Willow-Mark Ford\\\": he is not a Guild member.\"; prose \"Not registered. Can't take the paper, can't take the work.\" and \"You can register. It's twenty gold, once, at any branch\"; clerk npc.clerk_glassmere ('a wiry woman with ink to her second knuckle') created.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Pay the twenty-gold registration fee, fill in the form and ask to be registered",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "fee_agreement_not_read (F2): fee named in t4, a pay command with 20 gold to the clerk was planned but refused as 'no free payment was proposed' (the registration offer only opened in this turn); registration left pending. Recovered in t6 ('I pay the twenty-gold fee and sign the form'). Side effect: 'fill in the form' booked as taking the blank form",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan [take form, other, pay amount_gold 20 \"money\":{\"quote\":\"twenty-gold\"}, guild.register]; \"NOT REGISTERED — confirm registration at the Guild desk; no free payment was proposed.\" / \"REGISTERS — pending: ... Let the clerk name the fee and explain; stop there: he has not agreed to pay.\"; gold 50 → 50; prose \"Twenty gold and a signature, and the board's yours.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Pay the twenty-gold fee and sign the form",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Paid: 20 gold.\" → \"transaction.completed ... \\\"gold\\\":20 · coin pc -20 · guild.registered ... \\\"power_rank\\\":\\\"F\\\"\"; gold 50 → 30; prose \"The coins counted out in a neat stack — twenty gold\"; the clerk adds \"Half a day's walk west\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Accept the ledger contract now that he is registered and have it made active",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — ... Proof: ... (REACH willow-mark ford; RECOVER cider-press account ledger (search: willow-mark ford)) ... Payout (90 gold)\" → quest.status listed → active, contract slip created; prose \"passed him the contract slip\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Check the board maps and walk the west road to Willow-Mark Ford",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "time: the clerk's 'Half a day's walk west' (t6/t7) and the prose ('By early afternoon the ground had begun to speak of the river') against +60 min booked (09:30 → 10:30)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_time_flat (flat countryside travel floor); the reply also carried him on to the ferry-house (overreach noted and corrected)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to willow-mark ford\" → \"moved → loc.glassmere.umland.willow_mark_ford ... time +60 (travel)\"; \"overreach.noted {\\\"kind\\\":\\\"travel\\\",\\\"what\\\":\\\"the reply took Alaric to Willow-Mark ferry-house without a step of his\\\"}\"; prose \"The rain found him an hour out\" ... \"By early afternoon\"; HUD \"Day 1, 10:30 · Caelreth — willow-mark ford\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Enter the ferry-house and search it thoroughly for the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "note: the ferry-house is filed as its own countryside site (parent loc.glassmere.umland), not as part of the ford where the contract's ledger is anchored (see t10)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the ferry-house, a place not known yet\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 78) → FAILURE — he finds nothing new this way: say so plainly\" → \"moved → loc.glassmere.umland.willow_mark_ferry_house · time +15 (travel) · time +25 (activity)\"; prose \"The room simply did not have it.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Go back outside and search the drowned yard, the punt and the porch for the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "object: a look-alike 'Dole press accounts ledger' (obj.t20.dole_press_accounts_ledger, source how 'taken') booked to him without a take of his, while the contract's reserved ledger (obj.q.bring_back_the_cider_press_ledger_from_the_willow_mark_ford.a2, anchored at loc.glassmere.umland.willow_mark_ford) stays unfound",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "quest_anchor_place: 'the drowned yard' (like the ferry-house) was filed as a separate countryside site, not inside the ford, so the successful search could not yield the contract's object; the engine sent a generic 'SUCCESS — reveal a concrete discovery', the narrator revealed the ledger, the extractor booked a look-alike, quest.ready was rejected. Root of the false return (t11–t14) and the toll-book retcon (t14)",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object",
+    "new_issue:quest_find_outside_anchor_place"
+   ],
+   "quality": 3,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 13) → SUCCESS — reveal a concrete discovery\"; \"place+ loc.glassmere.umland.the_drowned_yard (site, parent loc.glassmere.umland)\"; \"object.created ... obj.t20.dole_press_accounts_ledger ... holder pc\"; \"REJECTED quest.ready:quest_goal\"; correction \"NOT READY for turn-in yet: cider-press account ledger has not been found\"; prose \"DOLE — PRESS ACCOUNTS\"; HUD after: \"RECOVER cider-press account ledger (search: willow-mark ford): open\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Walk the east road back to Glassmere, go to the Guild hall and hand in the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_halt: PULSE obstacle (flooded dip) stops him in the countryside, later steps NOT DONE (correct order); he asked a boy (t12) and reached Glassmere in t13, the hall and turn-in were never reached as planned. The turn-in would also have failed: the contract's ledger was not found (t10)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — toward Glassmere: on the way something stops him (THE ROAD below); Glassmere is not reached in this reply\" / \"NOT DONE — \\\"once there I go to the Guild hall\\\"\" / \"NOT DONE — \\\"to hand in the Dole cider-press ledger for the contract\\\"\"; pulse.outcome kind obstacle, halt true; time +30 (12:10 → 12:40); ok: boy (t12) \"Half an hour out of your way, maybe\", t13 +60 → 90 min = 60 out + 30 detour.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Call to the farm boy and ask about a way round the flooded dip",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"entity+ npc.boyfarm_south\"; prose \"You've got to go back west a bit, then take the Ivel track north — it's the lane with the stone cross at the turn.\"; place+ loc.glassmere.umland.the_ivel_track.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Take the Ivel track detour and reach Glassmere by the sheep gate",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction + npc_duplicate: the reply carries him into the Guild hall to a clerk ('the same man who had taken his registration that morning, thin at the temples, spectacles') while the engine booked only loc.glassmere; the registration clerk was the woman npc.clerk_glassmere, a second clerk entity was created. The unbooked hall caused the t14 refusal",
+   "npc_return": {
+    "who": "Glassmere Guild clerk who registered him (npc.clerk_glassmere)",
+    "reused": false
+   },
+   "watch": [
+    "go_frame_contradiction",
+    "npc_duplicate"
+   ],
+   "quality": 2,
+   "evidence": "\"CONTINUES — toward Glassmere, his own goal \\\"reach Glassmere\\\"\" → \"moved → loc.glassmere · time +60 (travel)\" (12:40 → 13:40; state loc.glassmere, HUD \"Glassmere · 1 present\"); \"entity+ npc.clerk_glassmere_guild guild clerk thin at the temples, spectacles\"; prose \"Inside: ... the clerk behind it — the same man who had taken his registration that morning\" vs t4 \"a wiry woman with ink to her second knuckle\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Hand the slip and the oilcloth-wrapped ledger to the clerk to turn in the contract",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: the refusal is right by state (he stands in loc.glassmere, not in the hall; the contract's ledger is not found), but the engine's reason contradicts the desk scene the narrator set in t13; the narrator gives another reason and retcons the t10 find into a toll book",
+   "npc_return": null,
+   "watch": [
+    "new_issue:found_item_retconned"
+   ],
+   "quality": 2,
+   "evidence": "\"CANNOT TURN IN — \\\"Bring Back the Cider-Press Ledger from the Willow-Mark Ford\\\": contracts are turned in at a Guild hall.\"; prose \"This isn't Dole's cider-press ledger ... What you've brought me is a toll book.\" (t10: \"DOLE — PRESS ACCOUNTS\"); player's note \"the engine refused the same action as 'not at a Guild hall' while I was at the desk\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask the clerk exactly where Dole's press stands south of the ford",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the told place was filed as a site of Glassmere town (consequence in t16)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"South side of the ford ... Dole's the next holding past it, half a mile on\"; \"place+ loc.glassmere.doles_press_farm_south_of_the_ford (site, parent loc.glassmere)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Walk from Glassmere past the ford along the ridge path to Dole's press",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "place/time: Dole's press farm, told 'south side of the ford ... half a mile on', is filed inside Glassmere town and reached in +15 min (13:40 → 13:55), while the ford alone was a 60-min countryside trip (t8)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "new_place_area (extractor filed a countryside place as a town site)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Dole's press farm south of the ford\" → \"moved → loc.glassmere.doles_press_farm_south_of_the_ford · time +15 (travel)\"; HUD \"Glassmere — Dole's press farm south of the ford\"; prose \"The ford showed brown and swollen\" ... \"Half a mile on, the poplar tops came up\"; next turn acts there (arrival recognised).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Approach the press-house door, read the prints, search inside for the ledger",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the press-house door, within Dole's press farm south of the ford\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 87) → FAILURE\"; prose \"Nothing written at all\" ... \"the ledger he was owed was not among them here\"; 13:55 → 14:05.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 18,
+   "intent": "Step into plain view and ask the woman what was taken and where Dole kept his accounts",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: story drift from the contract (client Brenna Dole 'left her farm's account ledger ... on a boulder at the willow-mark ford'; now it was stolen from the press house, the woman says 'Dole's my man' and treats the Guild visit as unasked)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:contract_story_drift"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to plain view in the yard, within Dole's press farm south of the ford\"; prose \"Dole's my man. Dole's been gone since the same day.\", \"every paper out of the press house\", \"the Guild sends a boy with a stick\"; npc.dole_boy created.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 19,
+   "intent": "Ask the boy which way the thieves went",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"Over the sheep-bridge. The footbridge past the orchard\"; \"place+ loc.glassmere.sheep_bridge_footbridge_past_the_orchard (site, parent loc.glassmere)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 20,
+   "intent": "Go to the sheep-bridge and follow the thieves' trail into the wood",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "object: the damp scrap was booked to him (source how 'taken') although the overreach note says the pick-up was not his decision and 'did not happen'",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "new_place_area (sheep-bridge filed in Glassmere town) + overreach take kept in the state",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Sheep-bridge footbridge past the orchard\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 19) → SUCCESS\" → \"moved → loc.glassmere.sheep_bridge_footbridge_past_the_orchard · time +15 (travel)\"; \"object.created ... damp scrap of paper with the word 'ledger' ... holder pc\" and \"overreach.noted {\\\"kind\\\":\\\"take\\\" ...}\", correction \"it did not happen\"; prose \"one clear word written small and neat in pencil: ledger\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 21,
+   "intent": "Follow the right fork along the low ground, tracking the mule and boots",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "new_place_area: the wood beyond the sheep-bridge is filed as a site of Glassmere town (HUD 'Glassmere — deeper into the wood along the low ground'); this turn's time matches the prose (two hours), the wrong area shows in t22",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to deeper into the wood along the low ground, a place not known yet\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 80) → FAILURE\" → \"place+ loc.glassmere.deeper_into_the_wood_along_the_low_ground (site, parent loc.glassmere)\", \"time +120 (activity)\" (14:45 → 17:00); prose \"The rain had won.\" / \"two hours' walking for it\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 22,
+   "intent": "Walk back to Glassmere and settle the contract for the partial 45 gold at the Guild hall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "time: 'The way back was three hours of road' (wood → ford → farm → Glassmere) booked as +15 min (17:00 → 17:15) because the wood is filed inside Glassmere",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_missed: the plan went to loc.glassmere and dropped 'at the Guild hall', so the partial turn-in (offered: 'settles for 45 gold if he chooses') was refused for location; the narrator set him at the hall and had the clerk refuse the partial on story grounds; plus new_place_area time",
+   "npc_return": {
+    "who": "Glassmere Guild clerk who registered him (npc.clerk_glassmere)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "Plan [go loc.glassmere, quest.turn_in partial:true]; \"GOES — to Glassmere: he arrives at Glassmere (booked)\" / \"CANNOT TURN IN — \\\"Bring Back the Cider-Press Ledger from the Willow-Mark Ford\\\": contracts are turned in at a Guild hall.\"; \"moved → loc.glassmere · time +15 (travel)\"; prose \"The way back was three hours of road\", \"the desk inside had the wiry clerk with ink to her second knuckle\", \"The Guild doesn't pay forty-five for half a job when the other half is still warm.\"; HUD before: \"The ford reached ... ✓ reached — settles for 45 gold if he chooses\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    20,
+    21,
+    22
+   ],
+   "cause": "new_place_area: countryside places past the ford (sheep-bridge, the wood; before them Dole's farm t15/t16) filed as sites of Glassmere town, so state and HUD show the wrong area and the way back is booked as a 15-min town walk (t22, plus the dropped hall leg)",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "Main defect: contract object vs place. The ledger is anchored at willow-mark ford; the ferry-house and 'the drowned yard' at that ford were filed as separate countryside sites, so the successful search in t10 yielded a look-alike ledger (narrated 'DOLE — PRESS ACCOUNTS'), quest.ready was rejected and the HUD kept 'RECOVER ... open'. The player walked back (halt t11), was refused at t14, the narrator retconned the find as a toll book, and a 12-turn chase (t15–t22) ended with neither the ledger nor the offered 45-gold partial.",
+  "MECH-04: Dole's press farm, the sheep-bridge and the wood beyond (told as south of the ford, in the countryside) were filed as sites of Glassmere town (t15, t19, t21): +15 min instead of countryside times (t16; t22 'three hours of road' booked as 15 min) and HUD lines 'Glassmere — …'.",
+  "Turn-in failures: t14 refusal correct by state but against the narrated desk scene (t13 overreach into the hall with a duplicate clerk claimed as 'the same man' for the female registration clerk); t22 the planner dropped 'at the Guild hall', the partial was refused for location and the narrator invented a story refusal ('doesn't pay forty-five for half a job').",
+  "Clean parts: board, membership refusal and registration (after F2 at t5, recovered t6), contract accept, PULSE flood halt with a real choice and a consistent detour time (t11–t13, halt_time_vs_route ok), search failures told plainly (t9, t17, t21), atmospheric tracking (t20). Immediate 9/18 legit inputs; 2 false refusals (t5, t22); 5 misbookings (t8, t10, t16, t20, t22).",
+  "Story/person drift: the contract (client Brenna Dole left the ledger on a boulder at the ford) turns into a theft from the press house with 'Dole's my man' (t18); the scrap take was kept in the inventory despite the overreach correction (t20). End 'done' at the regular end: no product abort; all 20 inputs typed, no HUD use."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 20,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "HUD not used for input. Visible HUD consequences: countryside places shown as town places ('Glassmere — Dole's press farm south of the ford', 'Glassmere — deeper into the wood along the low ground'); the quest panel correctly kept 'RECOVER cider-press account ledger (search: willow-mark ford): open' after the narrated find, which the player read as stale."
+ }
+}

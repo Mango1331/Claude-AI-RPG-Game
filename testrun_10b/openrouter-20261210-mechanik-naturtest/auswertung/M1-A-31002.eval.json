@@ -1,0 +1,405 @@
+{
+ "run": "M1-A-31002",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch and look for an inn or tavern where travellers gather",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the 'asking around' 10 minutes are booked before the 15-minute way into town (chip 'now Day 1, 09:10' while the clock ends at 09:25)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"FINDS — Alderwatch (city) has: inns and taverns (meals, rooms)\" → \"time +10 (asking around) · moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.the_stag · place+ loc.alderwatch.crossed_keys_inn\", d0 09:00 → 09:25; prose \"A painted stag over a wide doorway ... The Stag\". Next input steps into The Stag (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Step into The Stag, greet the innkeeper and ask for something warm and a word about the town",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the drink was only asked for ('could I get'), the innkeeper named the price and an offer was stored (correctly not bought). Cosmetic: correction 'action 1 ... not done' although the move was booked",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to The Stag\" → \"moved → loc.alderwatch.the_stag ... time +15 (travel) · entity+ npc.stag_innkeeper\"; innkeeper \"warm costs a copper more than cold — that's 2 gold, mulled\" → offer.created offer.t8.1 (mug of mulled warm ale, 2 gold, firm); correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Buy the mulled ale at 2 gold and ask how locals see a passing mage",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected (REJECTED answer:schema), panel WORLD TAKEOVER INCOMPLETE without visible loss; t6 extraction clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — mug of mulled warm ale for 2 gold; he pays the innkeeper.\" → \"transaction.completed {offer.t8.1, gold 2} · coin pc -2 · service.granted meal\"; gold 50 → 48; prose \"He set the two gold on the wood and her palm covered it\"; chip \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Ask what a room for tonight costs and whose name to ask for at the bar",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "price question correctly not booked. The extractor stored the room offer as terms 'conditional' because Berta offered to take the money now or on return (a payment-timing option read as a price condition: 'NOT A BINDING OFFER ... cannot be bought yet'); not tested, the room was later bought from a repriced firm offer (t13)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "sleep_price_from_reply:ok",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; Berta: \"Three gold for the night ... You can pay when you come back, or now if you'd rather not carry it.\" → offer.created offer.t12.2 (terms \"conditional\", condition \"pay now or on return before morning\"); chip \"NOT A BINDING OFFER — room for the night at The Stag (3 gold): it is conditional: pay now or on return before morning. It cannot be bought yet.\"; entity.updated npc.stag_innkeeper name Berta; gold 48 → 48.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Choose to pay for the room on return, then go to the temple to ask about the wardens' records",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the deferred room payment is nothing to book now; the planner nevertheless bound 'On return, thank you, Berta' to the sold-out ale offer offer.t8.1, which produced a harmless but confusing refusal line with a text bug ('CANNOT BUY null'); the walk was booked",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. CANNOT BUY null — nothing of mug of mulled warm ale is left on offer. / 2. GOES — to the temple\" → \"moved → loc.alderwatch.the_temple ... time +15 (travel) · entity+ npc.temple_warden_elder\"; chip \"ACTION NOT POSSIBLE — \\\"\\\"On return, thank you, Berta — I'll be back before the tenth bell.\\\"\\\" → offer.accept: not in that amount\"; next input talks to the warden there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Ask the warden respectfully to see the old burial rolls",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; warden: \"Berta sends us honest custom ... What do you want them for?\"; thread.set \"The warden will show Alaric the burial rolls only once he states what he wants them for\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "State an honest scholarly purpose (general study) and ask for access",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"For that much, no fee.\"; entity.updated npc.temple_warden_elder name \"Brother Deshard\"; entity+ npc.brother_hallam; thread.t8.1 resolved.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Follow Brother Deshard to the scriptorium and study the founding-era rolls against Hallam's transcriptions",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the scriptorium with Brother Deshard, within the temple\" / \"STUDIES ... (at most 120 minutes ...)\" → \"time +120 (activity)\", d0 09:55 → 11:55; prose \"Somewhere near the end of the second hour\"; \"Owed the temple six shillings, forgiven.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Greet Brother Hallam and share the copying slips he found",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Brother Hallam (npc.brother_hallam, named t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; \"scene.entered {id: npc.brother_hallam} · entity.updated npc.brother_hallam at loc.alderwatch.the_temple\"; Hallam: \"The 'n' for 'u' — yes, that's mine ... You've the eye, sir.\"; thread.t11.1 (unmatched line).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Take leave of the brothers and return to The Stag to settle the room with Berta before the tenth bell",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "the room price stated again as a firm offer (offer.t12.2 closed 'repriced', offer.t24.3 firm 3 gold); nothing bought yet, correctly",
+   "npc_return": {
+    "who": "Berta (npc.stag_innkeeper)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to The Stag\" → \"moved → loc.alderwatch.the_stag · scene.entered {id: npc.stag_innkeeper} · time +15 (travel)\", d0 11:55 → 12:10; Berta: \"You wanted to settle for the room before the tenth bell — that's what you said, and here you are ahead of it ... It's three gold the night\"; offer.created offer.t24.3. Next input pays her (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Pay Berta three gold for the room as agreed (trade tab opened with the send)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — night's lodging at The Stag, room still made up for 3 gold; he pays Berta.\" → \"transaction.completed {offer.t24.3, gold 3} · coin pc -3 · service.granted lodging · offer.closed accepted\"; gold 48 → 45; Berta \"Lodger now, not a guest\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the trade tab was opened in the same send, so its contents were not seen before sending; the purchase came from the words (offer.accept offer.t24.3). run.json/digest carry no looks count"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Order a bite to eat and sit a while by Berta's fire, asking what the town talks about",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_wrong_offer: 'I'll have a bite' was bound to the sold-out ale offer offer.t8.1 instead of an order at the price to be named, so the engine refused ('not in that amount'); Berta then named 'Two gold for the board' and the meal was bought one input later (t15). The rest duration was correctly asked (OPEN QUESTION). The extractor put the unpaid board 'On the ground' with a Take control in the HUD",
+   "npc_return": null,
+   "watch": [
+    "new_issue:unpaid_food_on_ground"
+   ],
+   "quality": 3,
+   "evidence": "\"1. CANNOT BUY null — nothing of mug of mulled warm ale is left on offer. / 2. OPEN QUESTION — \\\"sit a while by your fire\\\": How long does he want to rest?\"; chip \"ACTION NOT POSSIBLE — \\\"Then I'll have a bite\\\" → offer.accept: not in that amount\"; Berta: \"Two gold for the board\" → offer.created offer.t28.4; object.created obj.t28.board_with_dark_bread_and_hard_cheese holder {loc: loc.alderwatch.the_stag}; HUD \"On the ground board with dark bread and hard cheese portion ✎ Take\"; gold 45 → 45.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Accept the board for two gold, sit an hour by the fire and ask about the wardens gone upriver",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — board with bread, cheese and pickle jar for 2 gold; he pays Berta. / 2. WAITS ... for 60 minutes\" → \"coin pc -2 · service.granted meal · time +60 (wait)\"; gold 45 → 43; d0 12:10 → 13:10; prose \"The two gold crossed the bar ... The hour passed\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Take the room key, go to the Guild hall and read the board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: one line rejected, panel WORLD TAKEOVER INCOMPLETE without visible loss (key, move and board booked). Board: the tannery-lanes hound 'behind the east market' (a town lane) filed as a countryside wilderness place; 'Clear Old Crown Catacombs, Level 1' (quest level 5) carries no level warning on its card, while the boar card warns",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area",
+    "novice_enemy_level"
+   ],
+   "quality": 4,
+   "evidence": "\"TAKES — the room key\" / \"GOES — to Adventurers' Guild hall, Alderwatch ... (booked)\" / \"READS the Novice board\" → \"object.created obj.t32.the_room_key ... holder pc · moved → loc.alderwatch.guild_hall · time +15 (travel) · board.shown\"; \"place+ loc.alderwatch.umland.the_tannery_lanes_behind_the_east_market_alderwatch (wilderness, parent loc.alderwatch.umland)\"; card \"Clear Old Crown Catacombs, Level 1 ... Novice · quest level 5 · reward: 90 gold\" vs boar \"reported minimum exceeds your level 1\"; chip \"WORLD TAKEOVER INCOMPLETE — 1 line\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Take the ring-recovery notice to the clerk and accept it",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "correct refusal (not registered) with a clear in-world explanation of the 20-gold fee; extractor dropped one line and rejected three (guild canon price/fact, quest.detail schema); run ends after this input",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 5,
+   "evidence": "\"CANNOT ACCEPT — \\\"The Ring at the Ford Keeper's Hut\\\": he is not a Guild member.\"; clerk \"Contracts go to registered members only ... Registration's a one-time fee, twenty gold\"; \"REJECTED offer:guild_canon_price · REJECTED fact:guild_canon · REJECTED quest.detail:schema\"; extraction dropped 1.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Clean social and trade run: ale 2 (t5), room 3 (t13), board 2 with a 60-min wait (t15) and a 120-min study (t10), gold 50 → 43 exactly as agreed, no misbooking. The price question (t6) and the deferred room payment were not booked. The return to the innkeeper (t12) reused npc.stag_innkeeper (Berta), who remembered his promise; Brother Hallam (named t9) was reused at t11. Integrity OK, regular end 'done' → product_abort false.",
+  "Twice the planner bound a new order to the old, sold-out ale offer offer.t8.1. At t7 ('On return, thank you, Berta') this only produced a confusing refusal line. At t14 ('I'll have a bite') it cost one input for the meal, which was bought in t15. Text bug in the engine line 'CANNOT BUY null'.",
+  "The room offer was stored as 'conditional' because Berta let him pay now or on return ('NOT A BINDING OFFER ... cannot be bought yet', t6). This read a payment-timing option as a price condition. It had no effect here, because the repriced firm offer of t12 was bought.",
+  "Board (t16): the tannery-lanes hound 'behind the east market' (inside the town) was filed as a countryside wilderness place (new_place_area), and the Level-5 catacombs clearance on the Novice board had no level warning on its card. t17 refused the contract correctly (he was not registered), and the clerk explained the fee clearly.",
+  "Scenario: the longer absence (several hours or a night) was not reached within 17 inputs. Minor: WORLD TAKEOVER INCOMPLETE at t5 and t16 (t17 dropped 1), play continued; the unpaid board was shown in the HUD 'On the ground ... ✎ Take' (t14) and was still there after the paid meal; 'copper' (t4) and 'shillings' (t10) appear in prose; t4 correction 'action 1 ... not done' although the move was booked."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counted over the 15 rated inputs (t3–t17). The only HUD step, t13 'tab-trade', went out in the same send as the words, so the trade panel was never looked at; no HUD accept/pay control was used. 'Erneut übernehmen' was offered after t5 and t16 and not used. Visible HUD oddities: unpaid food shown 'On the ground ... ✎ Take' (t14–t15); present list 'Innkeeper Of The Stag In Alderwatch' before the name was learnt."
+ }
+}

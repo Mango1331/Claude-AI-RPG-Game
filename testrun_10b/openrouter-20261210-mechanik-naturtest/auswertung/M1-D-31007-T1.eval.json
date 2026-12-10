@@ -1,0 +1,198 @@
+{
+ "run": "M1-D-31007-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Head into Glassmere to the Adventurers' Guild and register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "registration correctly left pending: the fee was not yet known to him; the clerk named it and explained Guild rank vs Power Rank",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; clerk \"Twenty gold. Sign, or don't. Which is it?\"; board generated on entry, hunt places filed under loc.glassmere.umland (wilderness). Next input pays at this desk (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Pay the twenty gold and sign to register",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · object.created obj.guild_plate\"; gold 50 → 30.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Walk to the posting board and read the hunts for a Novice-suitable contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "board read; level warnings present on the cards above his level (boars, barrow) and the grotto's risk in prose. Minor: a hall NPC takes an unnamed notice off the board in prose, no effect",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"MOVES — to the posting board, within Adventurers' Guild hall, Glassmere\" / \"READS the Novice board\" → board.shown (5 listings); cards \"Boars in the Reedfield Orchards ... reported minimum exceeds your level 1\", \"Purge the Fennow Barrow ... reported minimum exceeds your level 1\"; prose \"groups and stronger foes; a matching rank does not guarantee a safe solo expedition\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Accept the Feral Dog on the Mill Ford Road contract (quests tab opened with the send)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "contract accepted. MECH-01 pattern (pre-X-03 build): the contract memory names the place ('killed at the Mill Ford') while the count rule is 'anywhere in Glassmere countryside'; harmless here, the player went to the ford",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Feral Dog on the Mill Ford Road\\\" ... Contract memory: 1 feral dog killed at the Mill Ford on the Glassmere road.\" → \"quest.status listed → active · object.created obj.slip.feral_dog_on_the_mill_ford_road\"; HUD \"counts: grown dog kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; clerk \"Ford's on the road out of the city, south side, maybe two hours on foot.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "the quests tab was opened in the same send, so its contents were not seen; the acceptance came from the words. run.json/digest carry no looks count"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Set out along the south road to the Mill Ford, keeping an eye out for the dog",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "travel and search booked; the successful search found the dog, which opened the fight (enemy-initiated, no player attack declared). Minor: the clerk's 'maybe two hours on foot' vs +60 min booked (the prose gives no duration, no misbooking claimed). Narration vs engine at the combat start: the prose ends with the dog 'ten paces off ... muscles gathering', and only the engine result shows it closing to ENGAGED and biting (2 HP)",
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the Mill Ford on the Glassmere road: he arrives ... (booked)\" / \"SEARCHES ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 22) → SUCCESS\" → \"moved → loc.glassmere.umland.the_mill_ford_on_the_glassmere_road · time +60 (travel) ... time +10 (activity)\", d0 09:15 → 10:25; chip \"COMBAT START — Feral Dog A attacks Alaric ... Feral Dog A (moves SHORT → ENGAGED): Bite → Alaric 2 damage → Alaric HP 85 - 2 = 83\"; prose \"It stood ten paces off with the dead bird's remains between them ... did not move aside.\" Next input attacks the dog (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Attack the feral dog with Heavy Slash (HUD skill chosen; then typed 'I strike the feral dog with Heavy Slash.')",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "harness_key (HUD-02) after a composer prompt: after the skill alone the composer made no draft, because no target was selected, and showed the chip 'Aktionsziel wählen.' (choose the target). The only enemy, Feral Dog A, was ENGAGED, so Heavy Slash (ENGAGED) was in reach; the original does not support 'out of reach'. In the look the player gave text plus the non-existent key 'action:send' (no send button exists without a draft); the runner stopped, nothing was sent. The chip text appears in the look screen only as one unflagged line among the panel labels. Whether the open hint would also have held back the typed text is not decidable",
+   "npc_return": null,
+   "watch": [
+    "new_issue:target_not_preselected_single_enemy"
+   ],
+   "quality": 3,
+   "evidence": "run.json turn 8: via \"mixed\", looks [{hud: [\"select-skill:warrior.heavy_slash\"]}], steps \"action:send\" → \"no such control on the screen\"; end {kind: \"ui\", why: \"turn 8: no control \\\"action:send\\\" on the screen\"}; look screen \"Feral Dog A 23/23 ENGAGED\", \"Heavy Slash ENGAGED (7 STA)\", \"Aktionsziel wählen.\", control list \"select-target:mon.cferal_dog — \\\"Feral Dog A\\\"\", \"select-skill:warrior.heavy_slash — \\\"Heavy Slash\\\" [selected]\"; screens/turn-008-problem.png chip \"Aktionsziel wählen.\"; player answer {message: \"I strike the feral dog with Heavy Slash.\", hud: [\"action:send\"]}.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action:send"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "no draft without a target although only one enemy was present (chip 'Aktionsziel wählen.', one extra selection needed); the reason was in the screen text but not marked as a hint; then the invalid key 'action:send' stopped the runner"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null,
+    "note": "first own attack in the encounter the dog opened at t7; not sent (harness); no approach step was needed (dog ENGAGED)"
+   },
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "The run did not end for a product reason (product_abort false). At t8 the composer made no draft because no target had been chosen and showed the chip 'Aktionsziel wählen.'. The test player then sent text plus the non-existent key 'action:send'. 6 inputs rated (t3–t8): 5 played, and t8 rated only for the HUD (immediate unclear).",
+  "Correction to the assumption in the assignment: in the original the dog was not out of reach. The engine's round 1 reads 'Feral Dog A (moves SHORT → ENGAGED): Bite → Alaric 2 damage'; the HUD table shows 'Feral Dog A 23/23 ENGAGED' and 'Heavy Slash ENGAGED (7 STA)'. The missing draft came from the missing target, not from range. The chip text also appears in the runner's look screen, but only as one unflagged line.",
+  "HUD friction: with a single enemy present, the composer does not preselect the target, so one more selection is needed before 'Aktion senden' appears. This is mild and was not a refusal.",
+  "Clean guild and hunt flow up to the fight: registration pending with the fee named (t3), paid (t4, 50 → 30), board read with level warnings (t5), contract accepted (t6), travel to the Mill Ford in the Glassmere countryside, search success and an enemy-initiated combat start (t7).",
+  "Narration vs engine at the combat start (t7): the prose leaves the dog 'ten paces off ... muscles gathering', while the engine result shows it closing to ENGAGED and biting. The narrated distance may be the source of the 'out of reach' reading. Minor: the clerk's 'maybe two hours on foot' vs +60 min; the contract memory 'killed at the Mill Ford' vs the count rule 'anywhere in Glassmere countryside' (MECH-01 pattern, harmless here)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 4,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Counted over the 6 rated inputs (t3–t8). t6 mixed only by opening the quests tab in the same send. t8 is the only HUD combat turn: skill selected (1 look), no draft without a target ('Aktionsziel wählen.'), then the invalid key 'action:send' (harness), never sent. No refused_false: the product refused nothing that had been selected completely."
+ }
+}

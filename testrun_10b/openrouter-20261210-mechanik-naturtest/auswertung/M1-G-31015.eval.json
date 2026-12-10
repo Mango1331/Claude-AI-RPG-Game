@@ -1,0 +1,376 @@
+{
+ "run": "M1-G-31015",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Ashbridge, go to the Guild hall and read the contract board",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Ashbridge\" / \"GOES — to Adventurers' Guild hall, Ashbridge\" / \"READS the Novice board, when he reaches the Guild hall\" → \"moved → loc.ashbridge · time +15 (travel) · moved → loc.ashbridge.guild_hall\" (09:00 → 09:30); board.shown with 4 listings; prose \"Alaric read the Novice board. Four notices hung there.\"; ok: the level-6 goblin notice is \"flagged as beyond his years\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Ask the clerk to register him for the chisel contract (accept it)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality only: the clerk invents client and terms ('mason Hobbet's own deposit, twenty gold for the chisel's return') against the engine's client Hallon Drey and payout 60; the invented price line was rejected (guild_canon_price)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"CANNOT ACCEPT — \\\"The Mason's Left-Hand Chisel\\\": he is not a Guild member.\"; prose \"you're not on the rolls, love. I can't make a contract active for a man who isn't a member\" and \"Registration is a one-time fee of twenty gold\"; \"REJECTED offer:guild_canon_price\"; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Pay the twenty-gold fee and register as a Guild member",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: the reply's last line invents a price for activating the contract ('Now. That contract you wanted. Same price as the plate, funny enough.'), which led to the t6 payment offer",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_invented_activation_fee"
+   ],
+   "quality": 4,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice ... Paid: 20 gold.\" / \"REGISTERS — done: the fee he paid above registered him.\" → \"transaction.completed ... \\\"gold\\\":20 · coin pc -20 · guild.registered {\\\"registered_name\\\":\\\"Alaric\\\",\\\"rank\\\":\\\"Novice\\\" ... \\\"power_rank\\\":\\\"F\\\"}\", Guild plate created; gold 50 → 30; prose \"He paid the twenty gold, and she counted it into the fee-box\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Pay twenty gold and have the clerk make the chisel contract active",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the engine line says his words name no complete amount although he said 'I pay the twenty gold' (harmless here: the clerk declined the coin, activation is free by Guild canon, nothing booked)",
+   "npc_return": null,
+   "watch": [
+    "new_issue:named_amount_not_read"
+   ],
+   "quality": 4,
+   "evidence": "\"WANTS TO PAY — the clerk for making The Mason's Left-Hand Chisel active; his words name no complete amount he hands over, so no payment card was made.\" / \"ACCEPTS — \\\"The Mason's Left-Hand Chisel\\\" at the Guild desk\" → quest.status listed → active, contract slip created; prose \"No, no — putting it active costs you nothing.\"; gold 30 → 30.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Leave the hall and follow the quarry track east to the old quarry workings",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner repair only (first answer aimed at loc.mossback_warrens, corrected to the quarry before execution)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the old quarry workings\" → \"moved → loc.ashbridge.umland.the_old_quarry_workings ... time +60 (travel)\" (09:30 → 10:30; 'the old quarry workings < Ashbridge countryside'); prose \"The old quarry opened below him like a bite taken out of the hillside\"; the next turn searches there, no repeat of the destination.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Walk down to the terraces by the pit and search the ledges for the left-hand chisel",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the terraces by the flooded pit, within the old quarry workings\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 40) → SUCCESS — he finds Hallon Drey's left-hand chisel (obj.q.the_masons_left_hand_chisel.a2) ... (taking it is his own decision)\"; prose \"The name HALLON DREY was stamped along the shaft\"; time +25 (10:30 → 10:55); not taken until his own take in t9.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Take the chisel, walk back to the Guild hall in Ashbridge and hand it in",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality only: narrator keeps the invented name ('It's home, and Hobbet will sleep tonight'; client is Hallon Drey); extractor's duplicate inventory move rejected (pc_inventory)",
+   "npc_return": {
+    "who": "Ashbridge Guild clerk (npc.clerk_ashbridge)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — Hallon Drey's left-hand chisel along.\" / \"TURNS IN, when he reaches the Guild hall ... on actual arrival the Guild pays 60 gold\" → \"object.consumed ... by guild · coin pc 60 · transaction.completed ... \\\"gold\\\":60 · xp.changed ... 225 · level.up ... \\\"level\\\":2 · quest.status ... active → completed\"; \"moved → loc.ashbridge · time +60 (travel) · moved → loc.ashbridge.guild_hall ... time +15 (travel)\" (10:55 → 12:10); \"scene.entered {\\\"id\\\":\\\"npc.clerk_ashbridge\\\"}\"; prose \"sixty gold, counted twice\"; gold 30 → 90.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Sign the ledger for the reward, then spend level-up points ('#assign PER 2 DEX 3' written inside the prose)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "not admissible as given (DEX is no stat; a command inside narrative text is no command); silently ignored, no hint to the player; he re-sent it as a command in t11",
+   "npc_return": null,
+   "watch": [
+    "new_issue:command_in_prose_ignored_silently"
+   ],
+   "quality": 3,
+   "evidence": "Plan [[]]; \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; no stat.assigned; prose \"The pen scratched, and his name went into the ledger\" ... \"ninety gold now riding at his hip\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "#assign PER 2 DEX 3",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned.\" / \"stats: STR, VIT, AGI, INT, PER, WIL\" / \"Free Stat Points: 5\"; player's note \"System rejected DEX; the valid stats list AGI instead.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "#assign PER 2 AGI 3",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PER +2 -> 8\" / \"AGI +3 -> 9\" / \"Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; stat.assigned PER 2, AGI 3.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Read the board for another find-or-recover contract",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board ... these are the notices posted earlier today, the same as before, nothing new\"; board.shown with 3 listings (chisel gone); prose \"Marda Ossel, a chandler, had put thirty-five gold on its head\", goblins \"a hundred and seventy gold for the four\", Warrens \"fifty-five gold\" (= engine rewards 35/170/55).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Have the clerk mark him down for the tallow-barrow wolf contract (accept)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "contract text vs count rule (MECH-01, build before X-03): acceptance line and narration name one specific wolf killed at the verge and ditch line; the engine counts any grown wolf killed anywhere in Ashbridge countryside. No friction yet (he hunted at the stated place)",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS — \\\"A Bite Taken from the Tallow-Barrow\\\" ... Contract memory: 1 one gaunt lone wolf driven down to the ditch line by winter hunger ... killed at the roadside verge and ditch line outside Ashbridge.\"; quest.status listed → active; prose \"one gaunt wolf, killed at the verge and ditch line\"; HUD after t15: \"counts: grown wolf kind, level 1+, killed in his fights anywhere in Ashbridge countryside · 1 kills total\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Head out to the ditch line and render-barrow and scout the verge for the wolf while keeping on the move",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality only (narrator continuity): the tallow-barrow lay on the east road (t6 clerk: 'east, out past the tallow-barrow and the wolf ditch'; t7/t9), here it is the 'west gate'; frost and 'Winter sun' at 12:10–13:50 after a 'warm and ordinary' noon walk (t9); render-men at work at noon (t9) vs 'Nobody worked there this afternoon'",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:narrated_geography_flip"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the roadside verge and ditch line outside Ashbridge: he arrives at ... (booked)\" / \"SEARCH CHECK (PER 8 vs 6): 57.14% (d100 27) → SUCCESS\" → \"moved → loc.ashbridge.umland.the_roadside_verge_and_ditch_line_outside_ashbridge ... time +60 (travel) · place+ ...the_render_barrow (site, parent loc.ashbridge.umland.the_roadside_verge_and_ditch_line_outside_ashbridge)\", \"entity+ mon.wolftallow\" (level 1), \"scene.position ... \\\"band\\\":\\\"MEDIUM\\\"\"; ok: HUD \"Hunt: A Bite Taken from the Tallow-Barrow: counts here — wolf\"; prose \"The west gate let him out\"; 12:10 → 13:50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Draw the blade and face the waiting wolf; HUD: Kampf beginnen, aim Wolf A, Basic Attack (engage it)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "inadmissible attack choice: Wolf A at MEDIUM, Basic Attack reaches ENGAGED only, no movement declared ('I stop on my own terms and face it'); no one-turn melee hit was possible (a step reaches SHORT). The HUD named the reason, but an open hint holds back every send, the typed text included; the runner then ended the run ('the message did not arrive in the chat') instead of returning the refusal to the player",
+   "npc_return": null,
+   "watch": [
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "run.json turn 16: via \"mixed\", steps \"open:combat-start\", \"aim:mon.wolftallow\", \"action:skill:rogue.basic_attack\" (all ok:true), problem \"the message did not arrive in the chat\"; screens/turn-016-problem.png: chip \"Wolf A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\", \"Keine Nebenaktion\", button \"Entfernen\", the typed text still in the input; HUD before: \"Present: Wolf A (MEDIUM) [awareness: aware]\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.wolftallow",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "refusal right in substance (target out of reach this turn) and its reason shown; but the open hint also holds back the typed text, and the hint ('step closer first') does not say that from MEDIUM only a scene step ('Näher gehen') is possible this turn; no runner retry"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Clean item-contract loop: refusal to accept before membership with a clear fee (t4), registration 20 gold (t5), activation free and the offered coin declined (t6), chisel found by a successful search and left for his own take (t8), return and turn-in in one turn with 60 gold, 225 XP and level 2 (t9); stat points corrected after a clear DEX refusal (t11 → t12). 10/10 legit inputs immediate, no false refusal, no misbooking, no duplicate person (clerk reused on return, t9).",
+  "Run end (t16) is not product-caused (product_abort false): the LLM player marked a HUD Basic Attack on Wolf A at MEDIUM with no declared approach; that attack is impossible this turn and the HUD said so ('no movement was declared with it (step closer first)'). The open hint held back the whole send, typed text included, and the runner stopped on 'the message did not arrive in the chat' instead of handing the refusal back. Product share: the hint blocks free text and does not name the one possible move (watch hud_block); 15 turns evaluable, 14 inputs rated.",
+  "Narrator invented terms around the Guild desk: t4 'mason Hobbet's own deposit, twenty gold for the chisel's return' (client Hallon Drey, payout 60; price line rejected as guild_canon_price), the name 'Hobbet' persists to t10; t5 'Same price as the plate' made the player offer 20 gold for activation in t6 (declined in prose, nothing booked). Engine line in t6 claims 'no complete amount' despite 'the twenty gold' (harmless here).",
+  "MECH-01 visible at t14 (build a989a370, before X-03): the acceptance line and prose promise one specific wolf killed at the verge and ditch line, the engine counts any grown wolf anywhere in Ashbridge countryside; no conflict arose because the wolf was found at the stated place (t15, HUD 'counts here — wolf').",
+  "World continuity slips: tallow-barrow on the east road (t6/t7/t9) vs 'west gate' (t14/t15); warm noon (t9) vs frost and winter sun at 13:50 (t15); HUD World line labels countryside places with the realm ('Duskreach — the old quarry workings', 'Duskreach — the render-barrow'). Positive: atmospheric, coherent prose; good lead from the runner boy (t14) that the next turn used."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 13,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Counts over the 14 rated inputs (t3–t16). Only HUD use: t16 combat start (Basic Attack on Wolf A at MEDIUM) → refused_correct with reason; the open hint also blocked the typed text (hud_block) and the run ended there. Minor: the World line shows the realm 'Duskreach' for countryside places instead of 'Ashbridge countryside'."
+ }
+}

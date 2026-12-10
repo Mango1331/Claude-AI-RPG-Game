@@ -1,0 +1,420 @@
+{
+ "run": "M1-F-31010-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk through Alderwatch's gate into the town to look for its market or shops",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.alderwatch_market (site, parent loc.alderwatch) · moved → loc.alderwatch.alderwatch_market · time +15 (travel)\", d0 09:00 → 09:30; prose \"temple bells somewhere ringing a flat half-hour note\" ... \"The market sat where two streets crossed.\" Next input enters the hunter's exchange seen there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Go into the hunter's exchange and check the prices of a rope, a flask of lamp oil and a lockpick set",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the slate prices with a coin word were stored (rope 8, flask 5, picks 12 in offer.t8.1). The cord's bare 'at 3' and the bare 'refill 2' were not (currency_missing). This is the root of the cord repricing (t5) and the refill repricing (t9)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the hunter's exchange, a place not known yet\" → \"place+ loc.alderwatch.hunters_exchange (site, parent loc.alderwatch) · moved → loc.alderwatch.hunters_exchange · time +15 (travel)\", 09:30 → 09:45; prose \"a coil of climbing line, ten arm-spans of it, slate-marked 8 gold. Thinner cord, for snares and lashing, hung beside it at 3.\", \"5 gold the flask, and the chalk noted *refill 2* beneath it\", \"12 gold the set\"; offer.created offer.t8.1; correction \"No price was recorded for thinner cord for snares and lashing (the reply's words do not carry this price (currency_missing))\"; entity+ npc.pexchange_keeper.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Buy the thin snare cord, one flask of lamp oil and the lockpick set, asking for the total",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "price_coin_word (currency_missing): flask and picks were booked at the slate prices (5 + 12 = 17, the total she then said). The cord, slate-marked 'at 3' without a coin word, had no stored price ('WANTS — ... no price is known'), and the narrator then had her ask four gold, against her own slate. The closing 'what's the total price?' did not hold the purchase back; with 'I want to buy' and the slate prices named, this counts as his choice (borderline). The cord was bought only at t8, for 4 gold",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bare_number_price_repriced"
+   ],
+   "quality": 3,
+   "evidence": "Plan [offer.accept offer.t8.1 lines l2,l3; buy 'thin snare cord' max_gold null]; \"ACCEPTS the offer — small clay flask of lamp oil, stoppered and sealed with wax, lockpick set (pick, hook, tension wrench, plain steel) for 17 gold; he pays the shopkeeper.\" / \"WANTS — thin snare cord; no price is known.\" → \"transaction.completed {offer.t8.1, lines l2,l3, gold 17} · coin pc -17\"; gold 50 → 33; correction \"NOT BOUGHT — thin snare cord: no agreed price or price limit.\"; shopkeeper \"Seventeen gold for the flask and the pick set together.\" ... \"Cord's four gold the coil.\"; player next: \"cord still unbought — she now asks 4 where the slate read 3.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Haggle for the cord: propose three and a half gold and shake on it now",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "proposal only; nothing to book is correct (she agreed and held out her hand, the shake was his to give). The narrator accepted a half-gold price in a whole-gold coinage. The extractor's offer line kept 4 gold with the 3.5 quote and was rejected (no_action_anchor), so the agreed 3.5 was not stored. Root of the t7 CLARIFY",
+   "npc_return": null,
+   "watch": [
+    "new_issue:fractional_gold_price"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; shopkeeper \"That slate's for cord bought with other goods ... On its own it's four.\" ... \"Then that's my last word on it: three and a half gold for the coil, shaken now\"; \"REJECTED offer:offer\"; correction \"No price was recorded for thin snare cord, sixty arm-spans of waxe (the reply's words do not carry this price (no_action_anchor))\"; gold 33 → 33.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Shake her hand and agree to three and a half gold for the coil",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "fractional price: 3.5 gold cannot be paid in whole-gold coin, and the only stored offer for the coil was 4 gold. The engine asked instead of booking, with two clear options and nothing spent (planner reading 1 had even turned the 3.5 into agreed_gold 3). The root is narrative (at t6 the shopkeeper accepted a half gold) plus the price not being stored. He chose 4 gold in the next input",
+   "npc_return": null,
+   "watch": [
+    "new_issue:fractional_gold_price"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] She named three and a half gold, but the recorded offer for the coil is four gold, and coin comes in whole gold. How do we book the deal? Options: accept the coil at the recorded 4 gold · let the shopkeeper settle a final whole-gold price. Nothing was spent or rolled\"; plan reading 1 offer.accept agreed_gold 3 (quote \"three and a half gold for the coil\"), reading 2 clarify; player next: \"Coin only comes in whole gold, so the 3.5 haggle can't be booked; accepting 4.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Take the coil at the recorded four gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the prose says 'forty-eight gold lighter', but he had spent 17 + 4 = 21 (the HUD shows 29). Her bare 'refills are two' was not stored (currency_missing)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — thin snare cord, sixty arm-spans of waxed hemp, a coil for 4 gold; he pays the shopkeeper.\" → \"transaction.completed {offer.t10.2, gold 4} · coin pc -4\"; gold 33 → 29; prose \"Four gold, then.\" ... \"the day stood open around him, forty-eight gold lighter and properly provisioned\"; \"If the oil burns low, refills are two.\" → correction \"No price was recorded for refill of lamp oil for the flask (the reply's words do not carry this price (currency_missing))\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Buy a lamp-oil refill for the flask at two gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_price_evidence_split: his words carry the limit ('at two gold — I'll take that too'), but the planner's second reading had no price_evidence, and the engine answered that the limit 'is not carried by his own words'. The seller's own price (slate 'refill 2', t8 'refills are two') had not been stored (bare numbers), and the narrator then named 'Three gold for the refill', above her slate and above what she had said a minute before. She also found the flask he had bought full and sealed at t5 'burned near to the dregs'. Recovered at t10, but at 3 gold instead of 2",
+   "npc_return": null,
+   "watch": [
+    "new_issue:bare_number_price_repriced"
+   ],
+   "quality": 2,
+   "evidence": "Plan reading 1 buy max_gold 2 price_evidence {total, 'two gold'}, reading 2 price_evidence null; \"NOT AGREED IN ADVANCE — a refill of lamp oil for the flask: the limit of 2 gold is not carried by his own words in this message (or not unambiguously), so he has agreed to no price yet.\"; correction \"NOT BOUGHT — a refill of lamp oil for the flask: no agreed price or price limit.\"; prose \"A half-inch of oil shifted at the bottom. 'Burned near to the dregs, you have.'\" ... \"Three gold for the refill, flask filled and sealed.\"; offer.created offer.t18.3 (3 gold); gold 29 → 29.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Accept the refill at her named three gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — full refill of lamp oil, flask filled and sealed with wax for 3 gold; he pays the shopkeeper.\" → \"transaction.completed {offer.t18.3, gold 3} · coin pc -3 · service.granted {service: other, what: full refill of lamp oil ...}\"; gold 29 → 26; d0 09:45 → 09:50 (+5 narration); prose \"'Done.' She took the three gold\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Ask whether she takes repair or custom work and where the cheapest honest bed is",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: lodging places filed as town sites, and the prices of absent sellers were correctly not stored as offers. Minor: 'the whole afternoon's rage' at 09:50",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; shopkeeper \"If it's leather, cord, small iron — leave it with me a day or two\" ... \"There's the Mitre and Key up by the gate — clean, warm, two gold a night ... There's a loft room behind the chandler's on the lane by the shrine, one gold\" ... \"Ask for Brenna.\" → \"place+ loc.alderwatch.mitre_and_key (site, parent loc.alderwatch)\", \"place+ loc.alderwatch.chandlers_loft_room (site, parent loc.alderwatch)\", \"REJECTED offer:offer\" ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Ask what she would charge to mend the cut pack strap and whether he can collect it tomorrow",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the price question was not booked; she named one gold and waited. Minor: the narrator had the strap taken off the pack before he had chosen the repair (object created with the shopkeeper as holder; it was never in his inventory)",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; prose \"She named her price. 'One gold, and it'll outlive the pack.'\" ... \"Come back tomorrow after the morning bell and it'll be done.\" ... \"The coin for the work stayed his until he said the word.\" → offer.created offer.t24.4 (1 gold), object.created obj.t24.pack_strap_leather_with_iron_buckle (holder npc.pexchange_keeper); gold 26 → 26.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Give his name for the slate, pay the gold for the repair now and collect the strap tomorrow after the morning bell",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "plan_readings_differ (consent to a named price not read, F2-like): 'I'll pay the gold for the repair now', after her 'One gold' (offer.t24.4), was dropped by the plan rule because the two readings differed (agreed_gold 1 vs null), so the engine said NOTHING TO BOOK. narrator_contradiction: the prose had the gold cross the counter ('One gold, paid'); this was flagged and corrected as OVERREACH, and gold stayed 26. Booked in the next input (t14)",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "Plan reading 1 offer.accept offer.t24.4 agreed_gold 1, reading 2 agreed_gold null; dropped [{type: offer.accept, rule: plan}]; \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The gold crossed the counter ... 'One gold, paid.'\" → \"overreach.noted {kind: payment ...}\", chip \"OVERREACH — the reply decided for Alaric what he had not decided ... it was not applied\"; gold 26 → 26; entity+ npc.brenna (named by the shopkeeper).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Settle the repair payment properly (trade tab opened together with the words)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: the open offer's 1 gold was booked once, although the t13 prose had already shown the coin cross; the narrator bridged it ('it's not coming out of you twice')",
+   "npc_return": null,
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "HUD step tab-trade (ok); \"ACCEPTS the offer — mending the pack strap — cut back past the bad part, new tongue and rivet, oiled whole for 1 gold; he pays the shopkeeper.\" → \"transaction.completed {offer.t24.4, gold 1} · coin pc -1 · service.granted\"; chip \"PURCHASE COMPLETE · -1 gold ... COIN: 26 → 25 gold\"; thread.set \"Shopkeeper will finish the pack-strap mending tonight; Alaric can collect it tomorrow after the morning bell\" (promise); prose \"One gold for the mending, paid and done — see, it's not coming out of you twice.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "run.json has no looks entry: the tab was opened in the same send, so the trade panel was not seen before the message and no HUD accept/pay control was used; the words carried the purchase"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Ask whether the chandler's is also where he'd get a bed, or whether there is a cheaper room she would trust",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor continuity: the Mitre and Key moved from 'up by the gate' (t11) to 'down by the water gate'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; shopkeeper \"There's a loft over the workshop, one gold the night, and it's clean. Ask for Brenna when you come\" ... \"If you want proper, it's the Mitre and Key, two gold, down by the water gate.\"; facts asserted (lodging advice, warning about the husband).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Walk to the chandler's past the shrine, ask for Brenna and take the loft room for tonight at one gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_answer_without_amount → engine_false_refusal: the walk was booked (+15 min), and Brenna named the price twice with its coin word ('Night's one gold', 'One gold the night'), within his limit of 1 gold. The extractor answered the buy step only with priced: true and no amount, and wrote the price as a fact (offers_lodging) with no offer line, so the engine reported 'the seller named no binding total'. WORLD TAKEOVER INCOMPLETE came from a content-free place line (REJECTED place:schema). Not recovered at t17",
+   "npc_return": {
+    "who": "Brenna (named by the shopkeeper at t13 as npc.brenna, met here)",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal",
+    "sleep_price_from_reply",
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to chandler's loft room: he arrives at chandler's loft room (booked)\" / \"BUYS — the loft room for tonight if the price is at most 1 gold\" → \"moved → loc.alderwatch.chandlers_loft_room · time +15 (travel)\", 09:50 → 10:05; Brenna \"Night's one gold. Straw bed, blanket, lamp with a good wick, water jug up there.\" ... \"One gold the night.\"; extractor {\"type\":\"answer\",\"step\":\"2\",\"priced\":true,\"taken_anyway\":false}, fact \"offers lodging ... loft room for the night at one gold\"; \"REJECTED place:schema\"; chip \"NOT BOUGHT — the loft room for tonight: the seller named no binding total for it in this reply (one total with its coin word, such as \\\"four gold\\\")\"; chip \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\". Next input pays Brenna there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Put one gold coin into Brenna's palm and take the loft room for tonight",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "handover_words_not_read: 'I put one gold coin into Brenna's palm' names the amount, the recipient and the hand-over, yet the engine found 'no hand-over' (its examples: 'I pay her', 'I give him'), so no payment and no card. There was still no lodging offer to accept (t16), and the extractor again stored none (reasoning: 'Brenna reaffirms the price (existing offer)'). The narrator then had Brenna ask again, 'Yes or no — say which'. The run ended at its 17-input limit without the room",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "extractor_failure_continuation",
+    "new_issue:palm_handover_not_read"
+   ],
+   "quality": 1,
+   "evidence": "Plan [pay to npc.brenna amount_gold 1 for 'the loft room for the night', money quote 'one gold coin']; \"NOT PAID — the loft room for the night: his words name the money but the engine finds no hand-over of it to the seller now (\\\"I pay her\\\", \\\"I give him\\\", \\\"I count it out onto the counter\\\"). Nothing changed hands and no payment card was made.\"; Brenna \"One gold for the loft, and it's yours till noon. Yes or no — say which.\"; gold 25 → 25; extractor reasoning \"Brenna reaffirms the price (existing offer)\"; entity+ npc.brenna_husband.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    16,
+    17
+   ],
+   "cause": "loft_price_never_bound: Brenna's 'One gold the night' was never stored as an offer (at t16 the answer line said 'priced' with no amount, at t17 there was no line at all). So the conditional buy was refused (t16, NOT BOUGHT 'no binding total') and the explicit coin hand-over was refused too (t17, NOT PAID 'no hand-over'). Never recovered; the run ended without the room",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "The run completed (end done, 17 inputs; product_abort false); 15 inputs rated (t3–t17). Every booking that happened was correct: flask + picks 17 (t5), cord 4 (t8), refill 3 (t10), strap repair 1 (t14). Gold went 50 → 25 with no misbooking, and there was no double booking although the t13 prose had already shown the repair coin change hands.",
+  "Lodging failed at the end (chain t16–t17). The walk to the chandler's was right, and Brenna named 'One gold the night' twice with the coin word, but no offer was ever stored. The conditional buy got NOT BOUGHT 'no binding total', and 'I put one gold coin into Brenna's palm' got NOT PAID 'no hand-over', with no payment card. The run ended without a bed (sleep_price_from_reply, conditional_travel_false_refusal).",
+  "Bare-number prices: the slate's 'at 3' (cord) and 'refill 2' / 'refills are two' were not stored (currency_missing). The narrator then raised both prices (cord 3 → 4 at t5, refill 2 → 3 at t9), and the player paid the higher ones. At t9 the engine also said, wrongly, that his 'at two gold' carried no limit (the planner's two readings split on price_evidence).",
+  "Repair with later pickup took two inputs. The price question was correctly not booked (t12, price_as_gift:ok). 'I'll pay the gold for the repair now' was dropped by the plan rule (readings agreed_gold 1 vs null), and the narrated payment was flagged as OVERREACH (t13). The next input (words + trade tab) booked it once and recorded the promise thread (t14). Haggling produced a half-gold agreement the coinage cannot carry; the CLARIFY handled it clearly (t6/t7).",
+  "The prose is lively (the shopkeeper, Brenna and her husband) but has slips: 'forty-eight gold lighter' (t8, when 21 had been spent); the full flask bought minutes earlier is 'burned near to the dregs' (t9); the Mitre and Key is 'up by the gate' at t11 but 'down by the water gate' at t15; 'afternoon' at 09:50 (t11). HUD use was minimal: one mixed turn (t14). The player's note 'Payment card 25 gold' before t17 matches nothing on screen (no card existed)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "Counted over the 15 rated inputs (t3–t17); creation t1–t2 were text. The only HUD step (t14 tab-trade) went out in the same send as the words, so the trade panel was never looked at. No combat, no payment card shown (confirm none throughout). run.json has no looks entries."
+ }
+}

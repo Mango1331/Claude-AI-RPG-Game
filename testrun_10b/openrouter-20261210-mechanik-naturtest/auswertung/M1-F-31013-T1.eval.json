@@ -1,0 +1,24 @@
+{
+ "run": "M1-F-31013-T1",
+ "creation_turns": [
+  1
+ ],
+ "inputs": [],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "No input outside character creation was played, so nothing is rated. The only turn (t1, creation: 'I choose the Mage class.') was never sent. The test player sent its words plus the invented HUD key 'key=class=Mage'. The runner found no control 'key' and stopped after 52 ms (run.json steps [{step: 'key=class=Mage', ok: false, problem: 'no such control on the screen'}], submittedAt null, 0 engine/narrator calls, digest empty, end {kind: 'ui', why: 'turn 1: no control \"key\" on the screen'}).",
+  "The abort came from the runner/guide side (harness), not the product. The t1 screen was the same as in M1-F-31010-T1 (same build 4.3.0-c.6.6.287 / a989a370, same guide nt_f_trade_hud): 'CHARACTER CREATION — STEP 1/2: choose a Base Class (Warrior, Mage, Rogue).', with only closed tabs ('closed: Charaktererstellung läuft.'). In 31010 the player typed words only ('I choose the Rogue class, ...'), and creation finished in two turns. Here the generic runner instruction '\"key=value\" sets a choice or a field' was taken literally, although the list offered no such field.",
+  "Runner behaviour: an unknown HUD key aborts the whole turn instead of being dropped while the words are still sent. The typed 'I choose the Mage class.' was left in the input (screens/turn-001-problem.png). A rerun with the same seed would very likely have gone on as in 31010.",
+  "Product: no finding. During creation the HUD has no class-choice control by design (creation is by words), which worked in 31010. Integrity OK, no page errors."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 0,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 1,
+  "note": "No rated input. The single turn t1 (character creation, not rated) was mixed (words + invalid key 'key=class=Mage') and was stopped by the runner before sending: counted here as 1 harness case"
+ }
+}

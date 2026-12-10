@@ -1,0 +1,49 @@
+{
+ "run": "M1-D-31009-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Head into Alderwatch and go to the Adventurers' Guild to register as a member",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "provider_transport: the board-generation call of this turn (calls.json n2, role board) got HTTP 429 ('z-ai/glm-5.3-flash is temporarily rate-limited upstream', server_overloaded) and no response; the engine sent no automatic retry, so no narration and no extraction followed. The engine's own part was booked before (go to the Guild hall +15, registration pending with offer.registration open, which is correct). Whether the arrival and the fee scene would have been told consistently is not decidable. Not a planner/product failure",
+   "npc_return": null,
+   "watch": [],
+   "quality": null,
+   "evidence": "Plan go loc.alderwatch.guild_hall + guild.register; \"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", offer.created offer.registration; digest \"No reply\"; calls.json n2 role board no_response true; server.log \"Too Many Requests ... code 429 ... server_overloaded\"; pageError \"Remote completion is unknown. No automatic retry was sent.\"; screen: HUD at \"Adventurers' Guild hall, Alderwatch · Day 1, 09:15\" with \"Remoteabschluss unbekannt – kein automatischer neuer Versuch [Abschluss prüfen / fortsetzen]\"; run.json end {kind: ui, why: 'turn 3: no reply after the message'}.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "unclear",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "End was provider, not product. In t3 the Guild board was generated as the hall was entered, and that model call got HTTP 429 from the provider (calls.json n2 role board, no_response; server.log 429 server_overloaded, Retry-After 2). The engine stopped deliberately without a blind retry ('Remote completion is unknown. No automatic retry was sent.'). It kept the turn's engine results and showed the resume control 'Abschluss prüfen / fortsetzen' under the input. The runner ended with 'turn 3: no reply after the message' without pressing it, so the resume path is untested here. Integrity OK, 0 fold errors.",
+  "Only one input after creation, and it had no reply. The engine part was correct as far as it went: the move was booked into the Guild hall (+15 min), and registration was correctly pending until the fee is named. The HUD already showed the new place and time without any narration. That is the expected interim state while the remote completion is unknown, not a booking error.",
+  "Creation: the player first named non-pool skills ('Stealth and Dagger Fighting'). The system re-offered the pool, and the second pick (Razor Cut + Piercing Thrust) was legal. Not evaluated (creation)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 1,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "counted over the single input after creation (t3); creation t1–t2 also text. No HUD control used; the only HUD element in play was the product's resume control after the provider error, which the runner did not press"
+ }
+}

@@ -1,0 +1,97 @@
+run | in | legit y/n/u | immediate | false ref | correct ref | misbook | recov | npc reuse | chains(>2) | q
+M1-A-31001 | 15 | 15/0/0 | 4/15 | 7 | 0 | 1 | 1/12 | 0/1 | 2(1) | 2.80
+M1-A-31002 | 15 | 14/1/0 | 13/14 | 1 | 1 | 0 | 3/4 | 2/2 | 0(0) | 4.73
+M1-C-31005-T1 | 15 | 14/1/0 | 11/14 | 0 | 1 | 1 | 1/3 | 1/1 | 0(0) | 3.73
+M1-C-31006 | 15 | 14/1/0 | 6/14 | 6 | 1 | 2 | 2/8 | 0/1 | 1(1) | 3.33
+M1-D-31007-T1 | 6 | 6/0/0 | 5/6 | 0 | 0 | 0 | 0/0 | 0/0 | 0(0) | 4.50
+M1-D-31007 | 2 | 2/0/0 | 2/2 | 0 | 0 | 0 | 0/0 | 0/0 | 0(0) | 5.00
+M1-D-31009-T1 | 1 | 1/0/0 | 0/1 | 0 | 0 | 0 | 0/1 | 0/0 | 0(0) | 0.00
+M1-D-31009-T2 | 9 | 8/1/0 | 6/8 | 1 | 1 | 0 | 2/5 | 0/0 | 2(0) | 3.56
+M1-E-31008 | 9 | 9/0/0 | 6/9 | 3 | 0 | 0 | 0/3 | 0/0 | 1(0) | 3.89
+M1-E-31011 | 9 | 8/1/0 | 5/8 | 1 | 1 | 1 | 3/4 | 0/0 | 0(0) | 4.22
+M1-F-31010-T1 | 15 | 14/1/0 | 9/14 | 5 | 1 | 0 | 2/5 | 1/1 | 1(0) | 3.47
+M1-F-31013-T1 | 0 | 0/0/0 | 0/0 | 0 | 0 | 0 | 0/0 | 0/0 | 0(0) | 0.00
+M1-G-31012 | 20 | 18/2/0 | 9/18 | 2 | 2 | 5 | 1/9 | 1/2 | 1(1) | 3.75
+M1-G-31015 | 14 | 10/4/0 | 10/10 | 0 | 3 | 0 | 0/0 | 1/1 | 0(0) | 4.21
+M1-H-31014-T1 | 15 | 15/0/0 | 14/15 | 0 | 0 | 1 | 1/2 | 0/0 | 0(0) | 4.07
+M1-H-31017-T1 | 15 | 15/0/0 | 15/15 | 0 | 1 | 0 | 1/1 | 1/1 | 0(0) | 4.40
+TOTAL inputs 175 | legit 163 not 12 unclear 0
+immediate success among legit 115/163 = 70.6 %
+recovered (legit: immediate, or recovered within 1 more input) 123/163 = 75.5 % | recovery opportunities recovered 17/57 = 29.8 %
+false refusals 26 | correct refusals 12 | misbookings 11 | NPC reuse 7/10 = 70.0 % | chains 8 >2: 3 | product aborts 1
+quality mean 3.87
+CAUSES:
+  extractor_dropped: 10 in 6 runs
+  travel_time_flat: 5 in 4 runs
+  planner_missed: 3 in 2 runs
+  clarify_trade: 3 in 1 runs
+  fee_agreement_not_read: 3 in 3 runs
+  new_place_area: 3 in 1 runs
+  planner_scene_for_place: 2 in 2 runs
+  price_coin_word: 2 in 2 runs
+  extractor_wrong_ref: 2 in 1 runs
+  offer_not_recorded: 1 in 1 runs
+  planner_price_words: 1 in 1 runs
+  engine_false_refusal: 1 in 1 runs
+  coin_as_item: 1 in 1 runs
+  consequence: 1 in 1 runs
+  npc_duplicate: 1 in 1 runs
+  planner_wrong_offer: 1 in 1 runs
+  correct: 1 in 1 runs
+  offer_conditional_misread: 1 in 1 runs
+  planner_total_on_line: 1 in 1 runs
+  provider_transport: 1 in 1 runs
+  extractor_individual_rank: 1 in 1 runs
+  charge_words: 1 in 1 runs
+  hud_mark_blocks_declared_step: 1 in 1 runs
+  target_clarify: 1 in 1 runs
+  planner_price_evidence_split: 1 in 1 runs
+  plan_readings_differ: 1 in 1 runs
+  extractor_answer_without_amount: 1 in 1 runs
+  handover_words_not_read: 1 in 1 runs
+  quest_anchor_place: 1 in 1 runs
+  travel_halt: 1 in 1 runs
+  narrator_contradiction: 1 in 1 runs
+  planner_known_place_binding: 1 in 1 runs
+  extractor_emergency: 1 in 1 runs
+WATCH:
+  new_place_area: 17
+  extractor_emergency: 14
+  new_place_area:ok: 11
+  extractor_failure_continuation:ok: 9
+  other_currency: 9
+  go_frame_contradiction: 8
+  halt_time_vs_route: 6
+  sleep_price_from_reply: 6
+  novice_enemy_level:ok: 6
+  price_as_gift:ok: 4
+  novice_enemy_level: 4
+  npc_duplicate: 3
+  sleep_price_from_reply:ok: 3
+  conditional_travel_false_refusal:ok: 3
+  hunt_terms_conflict: 3
+  hud_block: 3
+  new_issue:overreach_on_player_choice: 2
+  memory_gap:ok: 2
+  new_issue:creature_line_on_person_id: 2
+  new_issue:bare_number_price_repriced: 2
+  new_issue:fractional_gold_price: 2
+  halt_time_vs_route:ok: 2
+  new_issue:coin_as_item: 1
+  memory_gap: 1
+  new_issue:unpaid_food_on_ground: 1
+  new_issue:ui_in_fiction: 1
+  new_issue:npc_vanishes_when_approached: 1
+  new_issue:name_learn_rejected: 1
+  new_issue:narrator_denies_known_skills: 1
+  new_issue:target_not_preselected_single_enemy: 1
+  charge_words:ok: 1
+  new_issue:contract_creature_rank_E_level_21: 1
+  charge_words: 1
+  hud_text_mismatch: 1
+  new_issue:no_hud_combat_start: 1
+  money_without_amount: 1
+  money_without_amount:ok: 1
+  conditional_travel_false_refusal: 1
+  extractor_failure_continuation: 1
+  new_issue:palm_handover_not_read: 1

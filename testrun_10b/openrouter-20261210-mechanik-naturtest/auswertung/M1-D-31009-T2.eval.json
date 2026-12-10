@@ -1,0 +1,296 @@
+{
+ "run": "M1-D-31009-T2",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Walk into Alderwatch to the Adventurers' Guild, register, and look for a novice hunting contract",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: two content-free answer lines rejected (REJECTED answer:schema ×2), panel WORLD TAKEOVER INCOMPLETE without visible loss. Registration correctly left pending until the fee was named (he had not heard it yet); the board flags the L4–7 spider cull above his level",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Alderwatch: he arrives at Adventurers' Guild hall, Alderwatch (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\" / \"READS the Novice board\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", d0 09:00 → 09:15, offer.created offer.registration, board.shown (5 listings); clerk \"Twenty gold and a signature, and we're done.\"; board line \"Clear the Webbed Granary (3) · 3 kills total · reported individuals L4–7 ... reported minimum exceeds your level 1\"; extract.applied deltas 1, rejected 2; player next: \"WORLD TAKEOVER INCOMPLETE warnings on the last two engine results\". Next input pays at this desk (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sign the ledger and pay the 20-gold registration fee, then have the clerk book the grey wolf contract at Fenn Croft",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: content-free lines rejected (REJECTED fact:guild_canon, answer:schema), WORLD TAKEOVER INCOMPLETE without visible loss. Registration, fee and contract booked in one input (consent to the named fee read correctly, no F2). MECH-01 pattern (build a989a370, before X-03): the contract memory and the clerk name the place ('killed at Fenn Croft sheep pens', 'One wolf, Fenn Croft pens'), while the count rule is 'anywhere in Alderwatch countryside'; harmless here, he hunted at the pens",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\" / \"ACCEPTS — \\\"Cull the Pen-Breaking Grey Wolf\\\" at the Guild desk ... Contract memory: 1 grey wolf killed at Fenn Croft sheep pens in the Alderwatch countryside.\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · quest.status listed → active\"; gold 50 → 30; clerk \"One wolf, Fenn Croft pens — that's sheep country south of the city, under two hours' walk if the road's not mud.\"; HUD later \"counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Leave the Guild and head south out of the city to Fenn Croft and its sheep pens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: told distance 'under two hours' walk' (t4) vs +60 min booked; the prose gives no arrival hour ('morning sun'), so no contradiction; the place lies in the countryside (hunt 'counts here')",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Fenn Croft sheep pens in the Alderwatch countryside: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.alderwatch.umland.fenn_croft_sheep_pens_in_the_alderwatch_countryside ... time +60 (travel)\" (wilderness < Alderwatch countryside), d0 09:15 → 10:15; prose \"The south gate let him out ... The road ran white under morning sun ... Nothing stopped him.\" ... \"Fenn Croft opened below\"; shepherd \"Guild, is it? Then you'll be after our wolf.\"; entity+ npc.fenn_shepherd, npc.fenn_shepherds_boy. Next input questions the shepherd there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Ask the shepherd about the wolf's habits, then check the pale patch by the treeline and search the mud for tracks",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the pale patch by the treeline, within Fenn Croft sheep pens in the Alderwatch countryside\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 14) → SUCCESS\" → check.recorded success, quest.progressed \"learn the wolf's haunts at Fenn Croft\" done, d0 10:15 → 10:35; shepherd \"Comes in dark, always ... That's not a starving beast.\"; prose \"The trail ran straight for a gap in the hazel where the wood began\". 'before following it into the wood' was only announced and not booked (correct).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Tell the shepherd and the boy to stay back, then follow the drag trail into the wood, low and quiet, to scout the wolf's den",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_wrong_ref (silent gap in the world takeover): the move and the stealth check were booked, but the extractor reported the narrated wolf with the shepherd's id (creature line id npc.fenn_shepherd), so no wolf entered the scene. Instead the shepherd got a commoner sheet (HP 85) and the wolf's MEDIUM/partial position. There was no rejection and no WORLD TAKEOVER INCOMPLETE panel. This is the root of the t8 refusal; the wolf entered only at t10, as a new creature. Minor: the stealth was rolled against the shepherd he had just spoken to",
+   "npc_return": null,
+   "watch": [
+    "new_issue:creature_line_on_person_id"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the wood through the worn gap, within Fenn Croft sheep pens ... Detection awaits actual observers.\" → \"check.recorded Stealth (AGI 6) vs Detection of shepherd (PER 5) ... success\"; prose \"a lean grey shape lay with its jaws on its forepaws — the wolf, home early and dozing ... Between it and Alaric lay twenty paces of open ground\"; extractor lines {\"type\":\"creature\",\"id\":\"npc.fenn_shepherd\",\"species\":\"grey wolf\",\"count\":1,...} and {\"type\":\"position\",\"who\":\"npc.fenn_shepherd\",\"band\":\"MEDIUM\",\"cover\":\"partial\"} → events \"entity.sheet_set npc.fenn_shepherd ... hp 85 ... template commoner\", \"scene.position npc.fenn_shepherd MEDIUM partial\", pulse persisted creatures 0; extract.applied deltas 3, rejected 0; present after: shepherd, shepherd's boy.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Rush the last twenty paces and strike the dozing wolf with Piercing Thrust before it rises",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_wrong_ref → engine_false_refusal: the wolf narrated twenty paces off in t7 was never created (its creature line carried the shepherd's id), so the engine found no target. The planner read 'rush the last twenty paces' correctly as a sprinting approach (move closer, sprint: true). The refusal panel lists the shepherd with HP and band as if he were a combat target. Not recovered: t9 only looked at the present tab, the wolf entered at t10, and the next attack (t11) was never sent",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:creature_line_on_person_id"
+   ],
+   "quality": 2,
+   "evidence": "Plan [move closer {new: 'the dozing wolf'} sprint: true; use_skill rogue.piercing_thrust {new: 'the dozing grey wolf'}]; panel \"[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Piercing Thrust: \\\"the dozing grey wolf\\\" is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Shepherd · HP 85/85 · MEDIUM | Shepherd's Boy · SHORT\"; player next: \"System refused the wolf attack because the active scene lists only Shepherd and Boy\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Point out the missing wolf and open the present tab to check the scene before striking",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_cover: with nothing to book, the narrator made the story match the engine's scene by having the t7 wolf vanish into the den ('Either his eye had filled a shape out of the shadows ... or the wolf had risen and withdrawn'). This retcons t7 and does not repair the missing creature. The HUD panel is also told in-world with engine bands ('the shepherd, MEDIUM back toward the pens')",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "HUD step tab-present (ok); \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; prose \"The flick of a thought brought the panel up at the edge of his vision ... Present: the shepherd, MEDIUM back toward the pens. The boy, nearer. No wolf.\" ... \"The grey shape was gone.\"; \"REJECTED fact:engine_owned_fact\"; present after: shepherd, shepherd's boy; player next: \"The wolf vanished silently into the den; it is not in the present tab\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "run.json has no looks entry: the tab was opened in the same send as the words, so the player had not seen the present list when he wrote; nothing in the HUD could add the missing wolf"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Back off downwind of the den mouth to open ground and wait, still and quiet, to ambush the wolf when it comes out",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "extractor_individual_rank: the move and the wait were booked correctly (+40 min, prose 'past the half-hour'), and the wolf entered the scene (MEDIUM, aware). But the extractor gave it an unprompted individual_rank 'E' (the narration says 'no legend', 'wary and winded'). The engine turned that into level 21, rank E, HP 115, ATK 49, against the contract population 'reported individuals L1–1' and a level-1 Rogue (HP 80, DEF 3). The HUD still shows 'Known population: grey wolf · L1–1' and no level for Grey Wolf A, so there is no warning. Implausible takeover of world data, never corrected before the run ended",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level",
+    "new_issue:contract_creature_rank_E_level_21"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to open ground downwind of the den mouth\" / \"WAITS ... (at most 120 minutes; the story decides how long it takes and what it yields)\" → \"time +40 (activity)\", d0 10:35 → 11:15; prose \"Past the half-hour the wind faltered ... The wolf came out low ... It had winded him on the turn.\"; extractor line {\"type\":\"creature\",\"ref\":\"fenn_grey_wolf\",\"species\":\"grey wolf\",...,\"threat\":true,\"stronger\":null,\"individual_rank\":\"E\"} → \"entity+ mon.fenn_grey_wolf\", \"entity.updated {level: 21}\", profile {\"level\":21,\"rank\":\"E\",\"max_hp\":115,\"atk\":49,\"def\":4,\"init\":24}, \"scene.position MEDIUM partial\", awareness aware; HUD (t11 screen) \"Known population: grey wolf · L1–1 · visible 1\", \"Grey Wolf A · MEDIUM\"; player next: \"Grey Wolf A now appears in the scene — the earlier target issue is resolved.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Strike the wolf at the den mouth with Piercing Thrust now (HUD: aim at Grey Wolf A, Piercing Thrust)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "inadmissible attack choice: Grey Wolf A was at MEDIUM, Piercing Thrust reaches ENGAGED only, and no movement was declared in words or in the HUD; the HUD said so. Its open hint also held back the typed text, and the runner ended the run ('the message did not arrive in the chat') instead of returning the refusal to the player. The hint 'step closer first' does not say how ENGAGED can be reached from MEDIUM this turn. Had it gone through, the target was the level-21 wolf (HP 115, ATK 49) against a level-1 Rogue, with no level shown",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "novice_enemy_level"
+   ],
+   "quality": 2,
+   "evidence": "run.json turn 11: via \"mixed\", steps \"aim:mon.fenn_grey_wolf\" ok, \"action:skill:rogue.piercing_thrust\" ok, problem \"the message did not arrive in the chat\"; end {kind: \"ui\", why: \"turn 11: the message did not arrive in the chat\"}; screens/turn-011-problem.png: \"Grey Wolf A is at MEDIUM; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)\", \"Kampf beginnen\", \"Näher gehen\", \"Grey Wolf A · MEDIUM\", \"Keine Nebenaktion\", \"Entfernen\"; the typed text was still in the input.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.fenn_grey_wolf",
+     "action:skill:rogue.piercing_thrust"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "refusal right in substance (target out of reach this turn) and its reason shown; but the open hint also holds back the typed text, the hint does not say how to reach ENGAGED from MEDIUM in one turn, and the runner did not retry"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    3,
+    4
+   ],
+   "cause": "extractor_dropped: content-free lines rejected (answer:schema, fact:guild_canon) with the WORLD TAKEOVER INCOMPLETE panel in two turns in a row. No visible loss and both recovered at once; harmless, but the player later blamed the missing wolf on these warnings",
+   "length": 2
+  },
+  {
+   "turns": [
+    7,
+    8
+   ],
+   "cause": "extractor_wrong_ref: the narrated wolf was reported with the shepherd's id, so it never entered the scene (t7), and the ambush with Piercing Thrust was refused as 'not a valid target' (t8). Not recovered: the wolf was only created at t10, as a level-21 rank-E creature",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "notes": [
+  "The run did not end for a product reason (product_abort false). At t11 the HUD correctly refused an attack that was not possible: the wolf was at MEDIUM, Piercing Thrust needs ENGAGED, and no movement was declared. But the hint also held back the typed text, and the runner stopped on 'the message did not arrive in the chat' (same pattern as G-31015 t16; hud_block). 9 inputs rated (t3–t11).",
+  "Main defect: the contract wolf. At t7 the narrated wolf was reported with the shepherd's id (silent, no panel). At t8 the ambush got 'not a valid target', a false refusal whose panel shows the shepherd with HP as if he were a target. At t9 the narrator retconned the wolf into the den. At t10 the wolf came back as a new creature, but the extractor's unprompted individual_rank 'E' made it level 21, rank E, HP 115, ATK 49, against an L1–1 contract and a level-1 Rogue. The HUD kept showing 'Known population: grey wolf · L1–1' and no level for the wolf. No fight took place, but it would have been lethal and the player had no warning.",
+  "The Guild flow was clean: the fee stayed pending until named (t3), and fee and contract were booked in one input with consent read correctly (t4, gold 50 → 30, no F2). The board flagged the L4–7 spiders. MECH-01 wording: the acceptance text names the pens, the count rule says anywhere in the countryside (harmless). WORLD TAKEOVER INCOMPLETE at t3/t4 came without any loss.",
+  "Travel: 2 goal arrivals (Guild hall +15; Fenn Croft countryside +60, which fits the clerk's 'under two hours' walk' with no contradicting hour in the prose) and 3 moves within the scene. Each arrival was recognisable from the next input.",
+  "Positive: the careful-hunter play was rewarded with coherent, atmospheric prose: the shepherd's account, a successful track search (t6), stealth, the den and the wind turning (t10). 'rush the last twenty paces' was read correctly as a sprinting approach (charge_words:ok). HUD labels are German ('Kampf beginnen', 'Näher gehen', 'Keine Nebenaktion') in an English game."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 7,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "Counted over the 9 rated inputs (t3–t11); creation t1–t2 were text. t9 was mixed only because the present tab was opened in the same send. t11 is the only HUD combat turn: aim + skill without an approach gave refused_correct, and the open hint also blocked the typed text (hud_block); the run ended there. run.json has no looks entries (0 looks)."
+ }
+}

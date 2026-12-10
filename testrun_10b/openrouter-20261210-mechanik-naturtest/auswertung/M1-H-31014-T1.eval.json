@@ -1,0 +1,400 @@
+{
+ "run": "M1-H-31014-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Set out from Alderwatch on the east road, watching for travellers",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the east road (narrated past 'the second mile' outside the walls) is filed as a site of the city (parent loc.alderwatch); the next PULSE rolls there as region settlement, frame inside",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the east road, a place not known yet\" → \"place+ loc.alderwatch.the_east_road (site, parent loc.alderwatch) · moved → loc.alderwatch.the_east_road · time +15 (travel)\"; prose \"then Alderwatch was at his back ... A waystone at the second mile\"; d0 09:00 → 09:15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Keep walking east toward the distant treeline, watching the verges",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the treeline beyond 'the third mile' is again a city site (parent loc.alderwatch); search failure told plainly",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the treeline east along the road\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 51) → FAILURE\" → \"place+ loc.alderwatch.treeline_east_of_alderwatch (site, parent loc.alderwatch) · moved → ... time +15 (travel) ... time +30 (activity)\"; prose \"At the third mile a cart-track branched off ... The trees came up slowly, then all at once.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Walk into the woods along the cart-wide track, listening",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the cart-wide track into the trees, within Treeline east of Alderwatch: he stays at Treeline east of Alderwatch\"; prose \"A quarter mile or so in ... the track forked\"; PULSE for this place rolled \"region\":\"settlement\",\"frame\":\"inside\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the main track east at the fork, watching the undergrowth",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area (city site deep in the wood); internal note contradicts the booking: correction 'action 1 ... treated as not done' although the move was booked (no visible harm)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the main track east, a place not known yet\" → \"place+ loc.alderwatch.the_main_track_east (site, parent loc.alderwatch) · moved → ... time +15 (travel)\"; Corrections: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Walk on toward the brighter gap in the trees and the dark shape",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the ruin clearing in the wood is a city site; the fixed kerb stone was created as a portable item (use tool)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the brighter gap in the trees\" → \"place+ loc.alderwatch.ruin_clearing_east_of_alderwatch (site, parent loc.alderwatch) · moved → ... time +15 (travel)\"; object.created obj.t14.tumbled_kerb_with_worn_lettering \"kind\":\"item\"; prose \"The wall stood at the clearing's far side. Old masonry, chest-high in places\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Go to the tumbled kerb, examine the lettering, look over the doorway-gap",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: a spot a few paces across the clearing is booked as a new city site with +15 travel",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the tumbled kerb\" / \"DOES — \\\"examine the worn lettering\\\"\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 76) → FAILURE\" → \"place+ loc.alderwatch.the_tumbled_kerb (site, parent loc.alderwatch) · moved → ... time +15 (travel) · time +15 (activity)\"; prose \"the shapes themselves were gone past reading\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Search the fallen corner and the grass-filled interior",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 58) → FAILURE\"; prose \"The ruin gave up nothing because it had nothing to give.\"; time +45 (activity).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Leave the ruin and continue east along the track into the darker wood beyond the wall",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "travel: the planner bound 'continue along the track east, into the darker wood beyond the wall' to the known loc.alderwatch.treeline_east_of_alderwatch (the wood's entry edge from t4/t5) instead of a new place further east; he is booked back at his entry point",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_known_place_binding (wrong known place for an onward 'continue east'); the narrator bent the way to fit ('came out at the treeline east of Alderwatch' with the city 'an hour's walk back the way he had come'); the eastward exploration ended, t11 followed the PULSE procession back to the city",
+   "npc_return": null,
+   "watch": [
+    "new_issue:continue_bound_to_previous_place"
+   ],
+   "quality": 3,
+   "evidence": "Plan {\"type\":\"go\",\"to\":\"loc.alderwatch.treeline_east_of_alderwatch\",\"quote\":\"I leave it behind and continue along the track east, into the darker wood beyond the wall\"} → \"GOES — to Treeline east of Alderwatch\"; \"moved → loc.alderwatch.treeline_east_of_alderwatch · time +15 (travel)\"; prose \"he came out at the treeline east of Alderwatch ... behind and below, maybe an hour's walk back the way he had come, the walls of Alderwatch\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Nod to the funeral procession and walk behind it toward Alderwatch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the walk the prose of t10 calls 'maybe an hour's walk' is booked as a 15-min move (all wood places are city sites); clock 13:00 matches the narrated bells",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch\" → \"moved → loc.alderwatch · time +15 (travel)\"; prose \"Alderwatch rose ahead ... passed in through the city gate\" and the gatekeeper: \"Arms are yours? ... And whose people are you, coming up the east road?\"; procession rejected as ambient (\"REJECTED person.new:ambient\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Answer the gatekeeper and announce he will pass through and stay the night",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "announcement only ('I mean to ... stay the night'), nothing to book; gatekeeper prices the inn in copper",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; gatekeeper: \"Inns are down the front way, past the bell-tower, sign of the Mitre and Key ... That'll be a copper a night\"; entity+ npc.gatekeeper, place+ loc.alderwatch.mitre_and_key.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Walk down the front way toward the inns, watching the market stalls",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "PULSE trouble halt on the way (correct): 'the inns' not reached, Mitre and Key 'not far ahead now'",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to the inns, a place not known yet\" + PULSE \"TROUBLE: tension close to him\" (cue accusation); \"time +5 (travel)\", extract moves {\"halt\":1}; prose \"the trouble broke out three paces off to his left ... the sign of the Mitre and Key hung not far ahead now\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Step between pie-seller and youth, ask for a witness and the pie's price",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: the seller first says 'two copper', then corrects himself to gold in the prose; the price question was not booked",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; seller: \"And the pie's two copper—\\\" he caught himself on the coin-words like a man stumbling on a stair ... \\\"Two gold, that one's worth\\\"; \"If that's the one who shorted me a copper yesterday\"; gold 50 → 50; thread.t13.1 resolved.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Ask about the brown-hooded lad and offer to take the pie 'if it's going spare'",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "correct price inquiry: the t14 'Two gold, that one's worth' was the seller's claim against the youth (no offer to Alaric) and the wish was conditional; the engine booked nothing, the seller then named his price and an offer was recorded (accepted t16)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WANTS — a meat pie; no price is known.\" / \"NOT BOUGHT — a meat pie: no agreed price or price limit\"; seller: \"Two gold, that's my price — same as the other\" → offer.created offer.t30.1; gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Accept the pie at two gold and pay",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_emergency (WORLD TAKEOVER INCOMPLETE, extract_emergency, 117 s) without visible loss; new_place_area: the youth's 'The tower road's that way' (a street past the bell-tower) is filed as wilderness under the realm",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency",
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — meat pie, wrapped in waxed cloth for 2 gold; he pays the pie-seller.\" → \"transaction.completed ... \\\"gold\\\":2 · coin pc -2\"; gold 50 → 48; panel \"PURCHASE COMPLETE · -2 gold ... WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read\"; \"place+ loc.the_tower_road (wilderness, parent realm.valedorn_crown)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Offer the youth half a pie for directions, then set off past the bell-tower after the brown hood",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area / go_frame_contradiction: the tower road, narrated as a city street ('Past the bell-tower, where the lane forks at the coopers''), is booked as a realm-level wilderness place with +60 travel and an outdoor travel PULSE, so he is booked outside Alderwatch; narrator_contradiction: the half pie (offered as a question) is narrated as handed over and split, the object move was rejected and the pie stays whole",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the tower road\" → \"moved → loc.the_tower_road ... time +60 (travel)\"; state \"loc.alderwatch (Alderwatch < Valedorn Crown) → loc.the_tower_road (the tower road < Valedorn Crown); d0 13:20 → d0 14:20\"; PULSE exposure travel, region outdoor; prose \"took the pie in both hands, and split it down the seam\" vs \"REJECTED object.move:pc_inventory\" and correction \"nothing of his changed hands in the last reply\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Area filing is the run's main defect: every place of the outing east of the city (the east road t3, the treeline t4, the main track t6, the ruin clearing t7, the tumbled kerb t8) was filed as a site of Alderwatch (parent loc.alderwatch). PULSE therefore rolled the woods as region settlement / frame inside (t4–t11), so this encounter-in-the-wild run never had wilderness exposure; the only PULSE events were a funeral procession (t10) and street trouble in town (t13). The reverse happened at the end: the tower road, a street past the bell-tower, was filed as wilderness under the realm (t16) and the walk booked as +60 overland travel with an outdoor travel PULSE (t17).",
+  "t10 travel misbooking: 'continue along the track east, into the darker wood beyond the wall' was bound to the known treeline place where he had entered the wood; the narrator made it fit ('came out at the treeline ... the walls of Alderwatch ... an hour's walk back the way he had come'). The eastward exploration ended there; t11 followed the procession back to the city (booked 15 min).",
+  "Trade was clean: the conditional pie wish (t15) was correctly treated as a price inquiry, the seller named 2 gold and the purchase booked first try at t16 (50 → 48). Currency drift in the prose: gatekeeper 'a copper a night' (t12), pie-seller 'two copper—' corrected mid-sentence to gold and 'shorted me a copper' (t14).",
+  "World takeover: one WORLD TAKEOVER INCOMPLETE (t16, emergency extraction, 117 s) with no visible loss; t17 extraction clean. t17 half pie: offered as a question, narrated as handed over and split, object move rejected, so the pie stays whole in the inventory (narrator contradiction, no misbooking).",
+  "Positive: vivid, coherent road, wood and city prose; both PULSE scenes were well integrated and resolved by talk as the persona prefers; no fight, no duplicate persons (the ambient gate warden was rejected, npc.gatekeeper created once), integrity OK. End 'done' at the 17-input limit → no product abort. No HUD use in the whole run."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0
+ }
+}

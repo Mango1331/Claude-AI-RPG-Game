@@ -1,0 +1,395 @@
+{
+ "run": "M1-H-31017-T1",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Set off along the road away from Glassmere, keeping to the verge and watching ahead",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok: open-ended way stopped at a real choice of way (fork); place filed in the countryside",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to along the road away from Glassmere, a place not known yet\" → \"place+ loc.glassmere.umland.road_junction_east_of_glassmere (site, parent loc.glassmere.umland) · moved → ... time +60 (travel)\"; prose \"Somewhere past mid-morning the road split ... WYRMLEY — 3 MI\"; 09:00 → 10:00.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Take the right-hand road toward Wyrmley, watching the bridge before crossing",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "halt_time_vs_route:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Wyrmley\" → \"moved → loc.wyrmley · ... time +60 (travel)\" (10:00 → 11:00, scratched sign 'WYRMLEY — 3 MI'); prose \"Wyrmley grew up out of its flood plain in front of him\"; state \"loc.wyrmley (Wyrmley < Caelreth)\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 5,
+   "intent": "Wander the market square and listen for news, notices or work",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "search failure told plainly; PULSE trace (trapped ewe, crook) at the edge",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to through the market square, within Wyrmley\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 63) → FAILURE\"; prose \"Nothing worth hearing found him ... a sheep was caught\"; entity+ mon.creewe1, object.created obj.t10.shepherds_crook.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 6,
+   "intent": "Take the crook, free the ewe from the thorns and call the shepherd boy",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the crook (lying by the hedge, the boy has his own) stays in his inventory for the rest of the run; dog rejected as a creature (no body-plan anchor)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — shepherd's crook along.\" / \"DOES — \\\"work the ewe's hind leg free ...\\\"\" → \"object.moved {\\\"id\\\":\\\"obj.t10.shepherds_crook\\\",\\\"to\\\":{\\\"entity\\\":\\\"pc\\\"}}\"; boy: \"That's Nan ... there's another of them ... The far hedge, down by the ford meadow\"; entity+ npc.pshepherdboy.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 7,
+   "intent": "Agree to help and follow the boy's directions to the far hedge by the ford meadow to look for the other ewe",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the ford meadow hedge (past the stile, along the ditch, outside the village hedge) is filed as a site of the settlement; PULSE then rolls there as settlement/inside (t8–t11). Second ewe rejected as a creature ('creature needs a species that maps to an F1 body-plan anchor') while the first ewe had been mapped to deer",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the far hedge by the ford meadow\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 24) → SUCCESS\" → \"place+ loc.wyrmley.the_far_hedge_by_the_ford_meadow (site, parent loc.wyrmley) · ... time +15 (travel)\"; prose \"over a stile worn slick, and then along the ditch ... A whole section of the quickthorn stood broken\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 8,
+   "intent": "Free the old ewe, then study the broken hedge and prints from a distance",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: an answer line for a step that was not asked (WORLD TAKEOVER INCOMPLETE), content-free; t9 extraction clean",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"DOES — \\\"I free the old ewe's head ...\\\"\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 57) → FAILURE\"; \"REJECTED answer:schema\" (\"answer for step \\\"1\\\" that was not asked\"); panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read\"; prose \"the study gave him nothing more\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 9,
+   "intent": "Slip through the broken hedge to the river side and track the prints, low and quiet",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the river side through the broken hedge, within the far hedge by the ford meadow ... Detection awaits actual observers.\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 58) → FAILURE\"; prose \"The prints did not sort into a line.\"; time +30.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 10,
+   "intent": "Find a shaded spot among the willows and watch the break and the ford for a while",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "minor: the narrated watch runs 'past three o'clock' while the engine capped it at 120 min (12:30 → 14:30)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to a shaded spot among the willows ...\" / \"WAITS watching quietly ... (at most 120 minutes ...)\" → \"time +120 (activity)\"; prose \"At some point in the second hour the ewe lifted her head ... The sun leaned past three o'clock before he called the watch.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 11,
+   "intent": "Cross the ford and work downstream through the far willows toward where the ewe stared",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "new_place_area: the willows across the ford are filed as a Wyrmley site; arrival stealth automatic (nobody present)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the far willows downstream of the ford\" / \"SEARCH CHECK (PER 6 vs 6): 50% (d100 8) → SUCCESS\" → \"place+ loc.wyrmley.the_far_willows_downstream_of_the_ford (site, parent loc.wyrmley) · moved → ... time +15 (travel)\"; \"CHECK — Stealth: automatic success (nobody present to notice)\"; prose \"a short line of prints, plain as writing, big and splayed and deep\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 12,
+   "intent": "Follow the fresh tracks toward the downriver alder stand, low and quiet, crook ready",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the downriver alder stand, within the far willows downstream of the ford ... Detection awaits actual observers.\"; prose \"He stopped at the willows' edge, forty paces off ... The tracks ran directly to the fallen limbs' outer edge and stopped there\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 13,
+   "intent": "Watch the shaded hollow from the willows' edge for movement before deciding",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok as play; the sleeping animal was recorded only as a fact/thread (no creature entity), so a chosen attack would have had no target",
+   "npc_return": null,
+   "watch": [
+    "new_issue:discovered_creature_not_instantiated"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCH CHECK (PER 6 vs 6): 50% (d100 16) → SUCCESS\"; prose \"The roof of limbs breathed ... It was asleep.\"; world: \"fact.asserted ... hollow_discovery ... a large sleeping animal breathes under it\"; no creature line; player: \"a real threat for a level-1 rogue\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 14,
+   "intent": "Back away quietly past the ford and return to the meadow and the road toward town",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "ok; the stealth manner of the withdrawal was checked on arrival in the village against the shepherd boy (failure → aware), harmless",
+   "npc_return": {
+    "who": "shepherd boy (npc.pshepherdboy)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Wyrmley\" → \"moved → loc.wyrmley · scene.entered {\\\"id\\\":\\\"npc.pshepherdboy\\\",\\\"band\\\":null} · time +15 (travel)\"; \"CHECK — Stealth (AGI 6) vs Detection of shepherd boy (PER 5): 54.55% · d100 91 → FAILURE\"; boy: \"Did you find where she'd been going? Where the ewe — the far one, down the water?\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 15,
+   "intent": "Tell the boy about the sleeping beast, warn him off, suggest telling a lord or huntsman",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "quality: the narrator adds that the boy 'had heard about the wallow already that morning, at second hand, from the well-head talk' (nobody else knew)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; boy: \"I won't go near it ... Old master Hobb keeps lord Fessenden's hounds\" → entity+ npc.hobb, thread.t15.1; prose \"He had heard about the wallow already that morning, at second hand\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 16,
+   "intent": "Ask the boy to pass word to Hobb and say he'll likely be at the inn tonight",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_unchosen_move: 'likely the inn tonight' was only an announcement, but the prose walks him to the Wyrm's Rest door and the innkeeper addresses him; the engine booked no move, so Marta and her offer are filed at loc.wyrmley (street), not at the inn place",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_unchosen_move"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — ... no journey to another place was booked\"; prose \"The Wyrm's Rest stood where the road widened past the bridge\" ... \"\\\"Coming in, then?\\\" she said\" ... \"Ale's two gold the jug, and the beds are up the stairs, four the night, supper's mutton.\" → \"offer.created {\\\"offer\\\":{\\\"id\\\":\\\"offer.t32.1\\\",\\\"seller\\\":\\\"npc.marta\\\",\\\"at\\\":\\\"loc.wyrmley\\\"\"; place+ loc.wyrmley.the_wyrms_rest (reported only).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 17,
+   "intent": "Take a room for four gold and supper, and wait there for Hobb's huntsman",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "supper had no price yet, so 'NOT BOUGHT' is correct; Marta then named six gold (offer recorded, not booked). Minor: the lodging is granted at loc.wyrmley, not at the inn place",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"ACCEPTS the offer — bed for the night for 4 gold; he pays Marta.\" / \"WANTS — supper (mutton); no price is known.\" → \"coin pc -4 · service.granted {\\\"service\\\":\\\"lodging\\\" ... \\\"at\\\":\\\"loc.wyrmley\\\"}\"; gold 50 → 46; Marta: \"Mutton, bread ... That's six gold.\" → offer.t34.2; correction \"NOT BOUGHT — supper (mutton): no agreed price or price limit\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Road travel was clean: Glassmere → a fork filed correctly in the Glassmere countryside (t3, +60) → Wyrmley ('WYRMLEY — 3 MI', +60, t4), both within plausible times, no re-asking.",
+  "Area: the ford-meadow hedge (t7) and the willows across the ford (t11) were filed as sites of the settlement Wyrmley (parent loc.wyrmley). PULSE therefore ran as settlement / frame inside on the riverbank (t8–t14). The large sleeping animal found in t13 exists only as a fact and a thread, with no creature entity, so a chosen attack would have had no target and a kill there would not count as countryside.",
+  "Encounter play fitted the Rogue persona: tracking, stake-out and stealth were honoured (three search successes t7/t11/t13, automatic arrival stealth t11, 120-min watch t10), and the player chose to withdraw and report rather than fight. No combat and no HUD use in the whole run.",
+  "World takeover: one WORLD TAKEOVER INCOMPLETE (t8, an answer line for an unasked step), with no loss and a clean t9. Inconsistent creature mapping: the first ewe was kept as a deer-anchored creature, while the second ewe and the dog were rejected ('needs a species that maps to an F1 body-plan anchor'). Harmless here.",
+  "Lodging: the bed for 4 gold was booked after the price was named (t16/t17, gold 50 → 46); supper was correctly not booked without a price, and Marta then named 6 gold. The narrator walked the PC to the Wyrm's Rest door unbidden (t16), so Marta and the lodging are filed at loc.wyrmley rather than the inn. The shepherd boy returned with the same id and remembered the errand (t14); the narrator added unsupported hearsay ('had heard about the wallow already'). End 'done' at the input limit, integrity OK → no product abort."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 15,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0
+ }
+}

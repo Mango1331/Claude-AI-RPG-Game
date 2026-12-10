@@ -1,0 +1,77 @@
+{
+ "run": "M1-D-31007",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Head into Glassmere and find the Adventurers' Guild to register as a novice hunter",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "registration correctly left pending: the fee was not yet known to him; the clerk named it. Minor: one content-free extractor line dropped (REJECTED answer:schema, step-2 'fee_named/status' fields), no takeover panel",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked)\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold ... he has not agreed to pay.\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; clerk: \"Twenty gold, one time, and it's yours for life ... Twenty gold. That suit you?\"; board generated on entry (quest.created ×5; hunt places filed under loc.glassmere.umland as wilderness). Next input t4 registers at this desk (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null
+  },
+  {
+   "turn": 4,
+   "intent": "Hand the clerk twenty gold and register as a Novice adventurer",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate.\" → \"transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, branch loc.glassmere, power_rank F} · object.created obj.guild_plate\"; gold 50 → 30; prose \"That's you registered. Welcome to the Guild.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "End was harness/provider, not product: after t4 the test player's own model call got HTTP 429 (run.json end {kind: harness, why: 'player failure: remote completion unknown (HTTP 429: Provider returned error). No retry sent.'}). The game was idle after a clean t4 (integrity OK, 0 fold errors). Only 2 inputs after creation, so the run's goal was never reached: no board read, contract, hunt, fight, HUD combat or turn-in.",
+  "Registration was textbook. At t3 the go was booked into the Guild hall (+15) and registration was left pending, with the clerk naming the fee and explaining Guild rank vs Power Rank. At t4 'I hand the clerk twenty gold' became PAYS 20 → Novice, Power Rank F, plate; gold 50 → 30. This contrasts with M1-C-31006 t17, where 'Twenty gold it is — I pay the fee' was not read (F2).",
+  "The board was generated on entering the hall at t3: 5 Novice listings, hunt places filed correctly under loc.glassmere.umland. It was not yet read by the player. Cosmetic issues would have shown on reading: a truncated title 'Cull one wolf at the sheep pastures of the Lower Fold, a short walk south of Gla' and task grammar 'Kill 3 the boars rooting up the cider rows'. Also two Novice listings at level 5 ('Cull the Sawmill Goblins' dangerous, 'Clear Glimmerdeep Grotto, Level 1'), whose warnings were not tested.",
+  "Positive: atmospheric arrival in Glassmere; the clerk scene is clear and in character; ambient bread-eaters were correctly not created as persons (REJECTED person.new:ambient)."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 0,
+  "turns_text": 2,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "note": "counted over the 2 inputs after creation (t3–t4); creation t1–t2 also text. No HUD control was used before the provider end"
+ }
+}

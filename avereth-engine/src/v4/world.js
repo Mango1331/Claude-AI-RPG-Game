@@ -3547,6 +3547,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // its money words) whose amount the reply's words do not carry (missing) is his card to confirm (receiptCard),
         // never booked; money the words leave open ("3 gold, and a few more": incomplete) or contradict has no one amount
         // for a card and stays refused
+        // GPT-MECH-05: coin the engine credited from this giver just now is told as that coin (engine_booked), not as missing
+        // words: the correction must not tell the narrator that his purse did not change when the engine paid him
+        const credited = ev.state === 'missing' && from && from !== 'pc' ? coinRefusal(d, from, false) : null;
+        if (credited?.credited) return refuse(credited.rule, credited.why, credited.fix);
         if (ev.state === 'missing' && !notNow && receiptCard(d, from, giftId, money)) return;
         if (ev.state !== 'verified' || notNow)
             return refuse('coin_evidence', ev.state === 'incomplete' ? 'the handed-over amount is not complete in the reply' : 'a gift needs the exact words of a current handover with its full amount; promises, recounts and invented quotes do not pay', 'the reply does not show this amount handed over now');
@@ -3570,7 +3574,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      */
     function receiptCard(d, from, giftId, money) {
         if (!from || from === 'pc' || !s.entities[from] || !s.scene.present.includes(from) || statusOf(s, from) === 'dead') return false;
-        if (!Number.isInteger(d.gold) || d.gold <= 0 || coinRefusal(d, from)) return false;
+        if (!Number.isInteger(d.gold) || d.gold <= 0 || coinRefusal(d, from, false)) return false;
         const id = `dec.pay.t${s.turn}.r${d.seq ?? 0}`;
         if ((s.decisions || []).some((x) => x.id === id) || events.some((x) => x.t === 'decision.opened' && x.d.decision?.gift === giftId)) return false;
         const why = String(d.why || 'a gift').slice(0, 120);
@@ -3581,7 +3585,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         return true;
     }
 
-    function coinRefusal(d, from) {
+    function coinRefusal(d, from, told = true) {
         const giver = from ? s.entities[from] : null;
         // Preserve the transaction's purpose across turns: pocketing a paid sale is no second payment.
         // A distinct gift/thanks/bonus is allowed, even from the same buyer for the same amount.
@@ -3598,6 +3602,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Build .138 (batch 20 T32: "these sale proceeds are already in his purse" for a shard that was never sold): the
         // refusal names the sale the engine actually credited, and claims no payment for anything else
         if (paidSale) return { rule: 'engine_booked', why: `sale proceeds come only through an accepted bid; the sale credited here (${String(paidSale.for).slice(0, 80)}, ${paidSale.gold} gold) is not paid again`, fix: `only the sale of ${String(paidSale.for).slice(0, 80)} was credited (${paidSale.gold} gold); a recount is not another handover, and anything else is not sold until its bid is accepted` };
+        // GPT-MECH-05 (Mechanik-Naturtest; domain.js credits: "coin the story then shows him pick up there that day is
+        // this coin, not new coin"): coin the engine itself credited him from this giver in this turn or the last one (a
+        // sale at its accepted bid, wages, a payout), or in this reply, is that coin when the reply shows it handed over,
+        // whatever else the report's why says, unless the handover is named a separate extra (thanks, a tip, a bonus: its
+        // words or its why, as .142 and PJ11 allow it beside a sale or wages). Without the amount in the reply's words
+        // (told false: the receipt card's case) the report's amount equal to that credit is that coin even so. Never a
+        // second booking and never a card to confirm (a989a370: "payment for the sale" or "for the goods" booked a sale
+        // twice, and without amount words the receipt card offered it again).
+        const separate = extra || /\b(?:another|additional|extra|bonus|gift|tip|thanks|thank\w*|separate)\b/i.test(d.why || '');
+        const credited = from ? [...events.filter((e) => e.t === 'transaction.completed' && e.d.to === 'pc' && e.d.from === from && !e.d.gift).map((e) => e.d),
+            ...(s.credits || []).filter((c) => !c.gift && c.from === from && Number.isInteger(c.turn) && c.turn >= s.turn - 1)]
+            .find((c) => !separate || (!told && c.gold === d.gold)) : null;
+        if (credited) return { credited: true, rule: 'engine_booked', why: `the engine credited ${entityLabel(s, from)}'s ${credited.gold} gold (${String(credited.for || 'a payment').slice(0, 80)}) to him already; the reply shows that coin handed over, not new coin`, fix: `the ${credited.gold} gold for ${String(credited.for || 'that payment').slice(0, 80)} are already in his purse; a separate gift needs words that make it one` };
         // Build .142 (§4.3 "Quell-, Transaktions-… prüfungen bleiben nötig"; batch 20 T26): coin whose own why names it the
         // payment for goods Alaric still holds is the price of a sale that did not happen – whatever relation the report
         // gives it; the sale pays only through its accepted bid, the goods stay his.

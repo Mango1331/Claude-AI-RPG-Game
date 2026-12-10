@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import { replayTurn } from '../../tools/replay/naturtest.mjs';
+import { isLooseCoin } from '../../src/v4/domain.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const C06 = 'tests/replay/fixtures/mechnt/M1-C-31006.json.gz';
@@ -72,4 +73,21 @@ test('P1-HAN-02 M1-G-31012 turn 5: "I pay the twenty-gold registration fee, fill
     assert.equal(r.before.entities.pc.sheet.gold - r.after.entities.pc.sheet.gold, 20);
     assert.ok(member(r));
     assert.equal(r.events.filter((e) => e.t === 'guild.registered').length, 1);
+});
+
+const A01 = 'tests/replay/fixtures/mechnt/M1-A-31001.json.gz';
+
+test('P1-GELD-01 M1-A-31001 turn 15: "I take the gold from the satchel\'s edge" (the courier\'s pay, planned as the new thing "the gold piece on the satchel\'s edge") is coin for his purse, no inventory object', async () => {
+    const r = await replayTurn(E, A01, 15, { reply: true });
+    assert.deepEqual(r.errors, []);
+    assert.match(actions(r).join('\n'), /^1\. TAKES — the gold piece on the satchel's edge, if it is there; coin counts in his purse/m);
+    assert.ok(!r.events.some((e) => e.t === 'object.created'));
+    assert.deepEqual(Object.values(r.after.objects || {}).filter((o) => /gold/i.test(o.name || '')), []);
+});
+
+test('P1-GELD-01 guard: whose coin it was is read before where it lies; a purse, a letter or a ring in gold stays a thing', () => {
+    for (const n of ["the gold piece on the satchel's edge", "the coin from the bandit's purse", "the bandit's coins", "the fold's thanks in coin", 'the silver on the counter', 'twenty-two gold'])
+        assert.equal(isLooseCoin(n), true, n);
+    for (const n of ['a coin purse', "the merchant's purse", 'a ring in gold', "the courier's letter", "the purse on the satchel's edge"])
+        assert.equal(isLooseCoin(n), false, n);
 });

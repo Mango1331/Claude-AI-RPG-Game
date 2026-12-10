@@ -653,11 +653,14 @@ const COIN_AMOUNT = new RegExp(String.raw`^(?:the|my|his|her|their|our|some|of|h
  */
 export function isLooseCoin(name) {
     // the coin itself, not whose it was or where it lies ("the bandit's coins", "the silver on the counter")
-    const own = normText(name || '').replace(/^.*\b[a-z]+'s?\s+/, '');
+    const flat = normText(name || '');
     // Arch-P5 (Korpus P1-geld-als-objekt, A0-24049 #46): a sum given "in coin" is coin ("the fold's thanks in coin"), not a
     // thing lying in it; a metal after "in" stays a material ("a ring in gold")
-    if (/\sin\s+(?:coins?|money)$/.test(own)) return true;
-    const phrase = own.split(/\s+(?:in|on|from|at|inside|under|behind|beneath|off)\s+/)[0];
+    if (/\sin\s+(?:coins?|money)$/.test(flat)) return true;
+    // Mechanik-Naturtest P1-GELD-01 (M1-A-31001 #15 "the gold piece on the satchel's edge" became an inventory object, the
+    // courier's pay never reached his purse): whose it was is read before the place it lies; until here a possessive of the
+    // place ("the satchel's edge", "the bandit's purse") cut the coin words away
+    const phrase = flat.split(/\s+(?:in|on|from|at|inside|under|behind|beneath|off)\s+/)[0].replace(/^.*\b[a-z]+'s?\s+/, '');
     const w = phrase.split(/\s+/).filter((x) => x && !COIN_AMOUNT.test(x));
     return w.length > 0 && w.every((x) => COIN_WORDS.has(x)) && w.some((x) => !['quest', 'guild'].includes(x));
 }

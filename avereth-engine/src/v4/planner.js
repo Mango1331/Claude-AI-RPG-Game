@@ -842,7 +842,7 @@ export function parsePlan(answer, vocab, ctx, message) {
         }
     }
     if (conversation.size) value.commands = value.commands.filter(c => !conversation.has(c));
-    errors.push(...amountErrors(value.commands, ctx.catalog, message));
+    errors.push(...amountErrors(value.commands, ctx.catalog, message, { unproven: !!ctx.unprovenEvidence }));
     for (const [c, job] of jobs) c.job = job;
     for (const [c, manner] of manners) c.manner = manner;
     for (const [c, u] of unlisted) c.unlisted = u;

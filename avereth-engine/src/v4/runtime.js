@@ -222,6 +222,7 @@ export async function interpretMessage(llm, content, catalog, text) {
 
 // ------------------------------------------------------------------------------------------------ planner (prototype C)
 /** Prototype C (src/v4/planner.js): the planner call with its one repair, as the interpreter's. */
+const PRICE_WORDS_ERROR = /^(?:buy|sell|offer\.accept) seq \d+: (?:the price words "|(?:max_gold|min_gold|agreed_gold) \d+ is not what his price words ")/;
 export async function planMessage(llm, content, ctx, text, { recent = '', isCurrent = () => true, moveHints = null } = {}) {
     const vocab = content.commandVocab;
     const req = plannerRequest(vocab, ctx, text, { recent });
@@ -267,6 +268,12 @@ export async function planMessage(llm, content, ctx, text, { recent = '', isCurr
         if (second.ok) {
             raw.push(String(second.content).slice(0, 2000));
             p = parsePlan(second.content, vocab, ctx, text);
+            // Naturtest KR2-03: a repaired plan whose only defect left is price words that do not carry his number keeps
+            // his steps with that number unproven (no limit, no consent, nothing booked) instead of losing the message
+            if (!p.commands && (p.errors || []).length && p.errors.every((e) => PRICE_WORDS_ERROR.test(e))) {
+                const q = parsePlan(second.content, vocab, { ...ctx, unprovenEvidence: true }, text);
+                if (q.commands) { p = q; recovery = 'unproven_price'; }
+            }
             // Paket 1B: the repair corrects the form of his steps, never widens his consent (interpret.js narrowConsent)
             if (p.commands) p = { ...p, commands: narrowConsent(p.commands, first.content, text, ctx.catalog) };
             consentClarify ||= !!p.tradeConflict;

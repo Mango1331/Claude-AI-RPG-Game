@@ -76,7 +76,7 @@ test('KR2-01 counter-cases: a lot of goods, a meal tied to a thing shown and a b
 // institutional service needs the service chosen, the price known and its staff present; an explicitly chosen fee is
 // not blocked. Host path (prepareGenerationAsync) with scripted planner and SYNTHETIC extractor answers.
 import { newCampaign, act, answer, only, who, gold, all, HALL, PERSON, listed } from './chain_lib.js';
-import { say, GO, inject } from './patch8_lib.js';
+import { say, GO, inject, lastUser } from './patch8_lib.js';
 import { agreesToAmount } from '../../src/v4/finance_evidence.js';
 
 async function atDesk() {
@@ -138,4 +138,63 @@ test('KR2-02 the reading of agreement: echo and agreement, never a question, ref
     for (const [t, q] of [['Twenty gold? That\'s steep.', 'Twenty gold'], ['Twenty gold — no deal.', 'Twenty gold'], ['Twenty gold — done?', 'Twenty gold'], ['If it\'s twenty gold, deal.', 'twenty gold'],
         ['Twenty gold? Done? I don\'t think so.', 'Twenty gold'], ['I register. Twenty gold.', 'Twenty gold'], ['Twenty gold, they say — done, I suppose.', 'Twenty gold'], ['Twenty gold — done.', 'Thirty gold']])
         assert.equal(agreesToAmount(t, q), false, t);
+});
+
+// ------------------------------------------------------------------------------------------------ KR2-03
+// P1-B-31003 #16/#17 (Ashbridge market, Manfrey): the reply priced a jar of teeth ("a gold, and I'm being friendly"), the
+// extractor stored no offer; the player: "I'll take the cheap jar at the gold you named, if the offer stands." The plan
+// quoted the narrator's words as his price evidence, the one repair "at the gold you named": the message was lost as
+// "NOT EXECUTED — planner failed". Missing evidence already leaves a number unproven (no limit, no consent, nothing
+// booked); a repaired plan whose only defect is price words that do not carry his number now does the same.
+import { sayRepaired, outcomeOf, linesOf } from './patch8_lib.js';
+
+async function atStall() {
+    const g = await newCampaign();
+    await act(g, 'I look around the market.');
+    await answer(g, 'At the trestle, Manfrey, a parts dealer, rocks a jar of teeth. "A gold, and I\'m being friendly."', PERSON({ ref: 'Manfrey', name: 'Manfrey', role: 'parts dealer', desc: ['parts dealer'] }));
+    const seller = who(g, 'Manfrey');
+    assert.ok(seller);
+    return { g, seller };
+}
+const JAR = (seller, quote) => ({ type: 'buy', what: 'the cheap jar of wolf fangs', from: seller, qty: null, max_gold: 1, any_price: false, price_evidence: { basis: 'total', quote }, quote: 'I\'ll take the cheap jar at the gold you named, if the offer stands.' });
+const TEXT = '"Call it a keepsake for a friend who fancies charms," I say. "I\'ll take the cheap jar at the gold you named, if the offer stands."';
+
+test('KR2-03 the original: price words that never carry his number leave the buy open and unproven, not the message lost', async () => {
+    const { g, seller } = await atStall();
+    const coin = gold(g);
+    const { r } = await sayRepaired(g, TEXT, [JAR(seller, "a gold, and I'm being friendly")], [JAR(seller, 'at the gold you named')]);
+    const plan = lastUser(g).plan;
+    assert.equal(plan.failed, false, 'until KR2-03: NOT EXECUTED — planner failed');
+    assert.equal(plan.recovery, 'unproven_price');
+    const res = outcomeOf(g).resolutions.find((x) => x.type === 'buy');
+    assert.equal(res.status, 'pending');
+    assert.match(linesOf(g), /NOT AGREED IN ADVANCE|no price/);
+    assert.equal(gold(g), coin, 'nothing changes hands');
+    assert.ok(r);
+});
+
+test('KR2-03 counter-cases: a proven price still binds, other defects still fail, a mismatched price never books either amount', async () => {
+    // his own complete price words after the repair: the limit is proven as before (nothing is softened)
+    {
+        const { g, seller } = await atStall();
+        await sayRepaired(g, 'I\'ll take the cheap jar for one gold.', [JAR(seller, 'a gold, and I\'m being friendly')], [{ ...JAR(seller, 'one gold'), quote: 'I\'ll take the cheap jar for one gold.' }]);
+        assert.equal(lastUser(g).plan.recovery, undefined);
+        assert.equal(lastUser(g).plan.failed, false);
+    }
+    // a defect that is no price evidence (an unknown seller id) keeps failing after the repair
+    {
+        const { g } = await atStall();
+        await sayRepaired(g, TEXT, [JAR('npc.nobody', 'at the gold you named')], [JAR('npc.nobody', 'at the gold you named')]);
+        assert.equal(lastUser(g).plan.failed, true);
+    }
+    // his words name 3 gold, the plan 5: after the repair neither amount binds; nothing is booked
+    {
+        const { g, seller } = await atStall();
+        const coin = gold(g);
+        const five = { ...JAR(seller, 'three gold'), max_gold: 5, quote: 'I\'ll take the cheap jar for three gold.' };
+        await sayRepaired(g, 'I\'ll take the cheap jar for three gold.', [five], [five]);
+        assert.equal(lastUser(g).plan.failed, false);
+        assert.notEqual(outcomeOf(g).resolutions.find((x) => x.type === 'buy')?.status, 'resolved');
+        assert.equal(gold(g), coin);
+    }
 });

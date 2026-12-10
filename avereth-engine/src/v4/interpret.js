@@ -270,7 +270,7 @@ export function interpreterSchema(vocab, catalog, { toless = false } = {}) {
 // incomplete amount goes back to the one repair with both readings; missing evidence is no error here: the handler then
 // treats the number as unproven (no payment, no limit, no price consent), never as given.
 const PRICE_FIELDS = { buy: 'max_gold', sell: 'min_gold', 'offer.accept': 'agreed_gold' };
-export function amountErrors(commands, catalog = {}, message = null) {
+export function amountErrors(commands, catalog = {}, message = null, { unproven = false } = {}) {
     const errors = [];
     for (const c of commands || []) {
         if (!c || typeof c !== 'object') continue;
@@ -294,6 +294,11 @@ export function amountErrors(commands, catalog = {}, message = null) {
         // Build .144 (S2, plan §10.2 Nr. 3): a limit or agreed price binds only as his TOTAL. A price per unit for several
         // units is a wish, not an error: no repair, the handler leaves the number unproven (no limit, no consent in advance)
         if (r.reason === 'unit_price_as_total' || r.reason === 'total_required' || r.reason === 'other_coin') continue;
+        // Naturtest KR2-03 (P1-B-31003 #17: "I'll take the cheap jar at the gold you named" quoted the narrator's price as
+        // his, then "at the gold you named": the whole message was lost as NOT EXECUTED after the one repair): once the
+        // repair is spent, price words that do not carry his number leave the number unproven, as missing evidence does
+        // (commands.js provenLimit: no limit, no consent in advance, nothing booked); never a failed message
+        if (unproven && !(r.state === 'verified' && r.gold === c[f])) { c.price_evidence = null; continue; }
         if (r.state === 'verified' && r.gold !== c[f]) errors.push(`${c.type} seq ${c.seq}: ${f} ${c[f]} is not what his price words "${String(c.price_evidence.quote).slice(0, 40)}" give (${r.gold} gold); ${f} is his TOTAL for the selected quantity`);
         else if (r.state !== 'verified') errors.push(`${c.type} seq ${c.seq}: the price words "${String(c.price_evidence.quote).slice(0, 40)}" ${r.state === 'incomplete' ? 'are not a complete amount' : r.reason === 'price_range' ? 'are a range, not one price' : r.state === 'contradicted' ? 'are several different amounts' : `carry no single amount in his message (${r.reason})`}; quote exactly his one price, or set price_evidence to null`);
     }

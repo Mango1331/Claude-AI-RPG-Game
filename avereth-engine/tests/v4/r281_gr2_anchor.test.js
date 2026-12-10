@@ -158,10 +158,11 @@ test('Nr. 4 (§6.3, GPT-FG-01, O2-B): the thing is bound only where he finds it:
         let s = g.state();
         assert.ok(!s.anchors[a2].bound?.self, `until Gruppe 2: bound at ${JSON.stringify(s.objects[ref]?.holder)}`);
         assert.ok(!s.objects[ref], 'the reserved identity stays unused');
-        assert.ok(correctionsOf(far, g).some((c) => /is not the miller's heirloom sword of the contract \(the miller's heirloom sword is found where he searches for it, not at /.test(c)));
+        // Nutzertest D4 (ENT-431): found where he is, anywhere (until D4: "where he searches for it", in its search area)
+        assert.ok(correctionsOf(far, g).some((c) => /is not the miller's heirloom sword of the contract \(the miller's heirloom sword is found where he is, not at /.test(c)));
         // the shared check on its own: a place outside, a person away; with him, a person here, its place or one within it
         const probe = (holder) => A.bindAnchorEvents(structuredClone(s), a2, { how: 'object.new', holder, contract: s.quests[q.id] });
-        assert.match(probe({ loc: HALL }).error, /is found where he searches for it, not at /);
+        assert.match(probe({ loc: HALL }).error, /is found where he is, not at /);
         assert.ok(!s.scene.present.includes('npc.miller'));
         assert.match(probe({ entity: 'npc.miller' }).error, /is found only with him or with someone here with him/, 'a person away');
         for (const ok of [{ entity: 'pc' }, { loc: at }, null]) assert.equal(probe(ok).error, undefined, JSON.stringify(ok));

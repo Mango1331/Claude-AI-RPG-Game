@@ -441,12 +441,14 @@ test('Context register (Fachplan D §7.2): the pursued contract\'s data in the s
         assert.equal(REGISTER.get('contract_scene').kappe.entries, 2);
         // the quest pane and the HUD: each objective with ✓ once met, the partial tier and its amount
         const pane = questsModel(g.state(), content).find((x) => x.id === q.id);
-        assert.deepEqual(pane.goals.map((x) => [x.text, x.done]), [['Bergen: brass survey seal (Suchgebiet: the collapsed tally hut)', false], ['Aufsuchen: the collapsed tally hut', true]]);
+        // Nutzertest D4 (ENT-431): lost at a place, found anywhere; the REACH no condition of the full goal (until D4:
+        // "Bergen: brass survey seal (Suchgebiet: the collapsed tally hut)", "Aufsuchen: the collapsed tally hut")
+        assert.deepEqual(pane.goals.map((x) => [x.text, x.done]), [['Bergen: brass survey seal (verloren bei: the collapsed tally hut; ein Fund anderswo zählt auch)', false], ['Aufsuchen: the collapsed tally hut (für das volle Ziel nicht nötig)', true]]);
         assert.deepEqual(pane.partial, { name: 'the hut reached', reached: true, pay: 45 });
         const html = questsHtml([pane]);
-        assert.match(html, /<li>✓ Aufsuchen: the collapsed tally hut<\/li>/);
+        assert.match(html, /<li>✓ Aufsuchen: the collapsed tally hut \(für das volle Ziel nicht nötig\)<\/li>/);
         assert.match(html, /Teilstufe: the hut reached — erreicht; auf ausdrücklichen Wunsch abrechenbar \(45 gold\)/);
-        assert.match(Guild.goalText(g.state(), content, g.state().quests[q.id]), /REACH the collapsed tally hut: done ✓ \(part: the hut reached ✓ reached — settles for 45 gold if he chooses\)/);
+        assert.match(Guild.goalText(g.state(), content, g.state().quests[q.id]), /REACH the collapsed tally hut \(not needed for the full goal\): done ✓ \(part: the hut reached ✓ reached — settles for 45 gold if he chooses\)/);
         assert.ok(at);
     });
 });

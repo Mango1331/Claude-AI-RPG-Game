@@ -27,8 +27,12 @@ export const SITE = 'site';
 export const ANCHOR_KINDS = [SITE, 'object'];
 export const ANCHOR_ORIGINS = ['content', 'plan', 'guild'];
 export const FOUND_STAGES = ['located', 'content'];
-/** The world events a binding may come from: an object the story brings into its search area, a successful search. */
-export const BIND_HOW = ['object.new', 'search'];
+/**
+ * The world events a binding may come from: an object the story brings into the story as the thing, a successful search
+ * in its search area, and (Nutzertest D4) a thing of the story that came into his hands in this record and is the
+ * contract's thing (recovery.js heldEvents).
+ */
+export const BIND_HOW = ['object.new', 'search', 'held'];
 export const ANCHOR_EVENTS = ['anchor.established', 'anchor.bound', 'anchor.found'];
 /** Who may see what of the anchors (Fachplan D §6.4, G §9.4). */
 export const AUDIENCES = ['player', 'planner', 'narrator', 'extractor', 'engine'];
@@ -274,13 +278,19 @@ export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, tu
     const known = ref && s.objects?.[ref] && !s.objects[ref].holder?.consumed ? ref : null;
     if (ref && !known) return { events: [], error: `${ref} is no thing of the world` };
     if (!bindableNow(s, a)) return { events: [], error: `${anchorName(s, a)} belongs to a contract that is not his active one` };
-    if (!inScope(s, id, at, { contract })) return { events: [], error: `${anchorName(s, a)} is not to be found at ${s.places?.[at]?.name || at}` };
+    // Nutzertest D4 (recovery contracts, variant C; ENT-431): a contract's thing is central, not the place. The search area
+    // its notice names is a hint of the story: found by the story elsewhere (the amulet lost at the river turns up on a
+    // bandit or in a hut), it is that thing. Only the engine's own search places it in its area (how 'search'); a world
+    // anchor keeps its area. What stays: his active contract, a world event of the step, no halt, one identity, the thing
+    // where he is (below). Until D4 every binding needed his place and the thing's in the search area
+    const anywhere = a.owner?.kind === 'quest' && how !== 'search';
+    if (!anywhere && !inScope(s, id, at, { contract })) return { events: [], error: `${anchorName(s, a)} is not to be found at ${s.places?.[at]?.name || at}` };
     // .281 Gegenreview 2 (3.): where the thing is (a thing of the world: where it is now; a new one: the holder the event names)
     const where = known ? s.objects[known].holder : holder || { loc: at };
     if (where?.loc) {
         const here = lineage(s, at);
-        if (!inScope(s, id, where.loc, { contract }) || !(here.includes(where.loc) || lineage(s, where.loc).includes(at)))
-            return { events: [], error: `${anchorName(s, a)} is found where he searches for it, not at ${s.places?.[where.loc]?.name || where.loc}` };
+        if ((!anywhere && !inScope(s, id, where.loc, { contract })) || !(here.includes(where.loc) || lineage(s, where.loc).includes(at)))
+            return { events: [], error: `${anchorName(s, a)} is found where he ${anywhere ? 'is' : 'searches for it'}, not at ${s.places?.[where.loc]?.name || where.loc}` };
     } else if (where?.entity !== 'pc' && !(where?.entity && (s.scene?.present || []).includes(where.entity)))
         return { events: [], error: `${anchorName(s, a)} is found only with him or with someone here with him` };
     const other = known && anchorOfObject(s, known);

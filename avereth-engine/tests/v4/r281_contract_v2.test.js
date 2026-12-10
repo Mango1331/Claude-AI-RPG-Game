@@ -222,7 +222,9 @@ test('T03/T05 (O2-B, N2, §5.4): the contract v2 is the existing contract object
         assert.equal(s.places[a1.place].known, 'reported');
         assert.match(s.places[a1.place].reports.at(-1).where, /^the Guild's notice: The Lost Survey Seal/);
         // the board and the catalog show the goal (no XP, no partial amount of the generator)
-        assert.match(Guild.goalText(s, content, s.quests[q.id], { board: true }), /RECOVER brass survey seal \(search: the collapsed tally hut\); REACH the collapsed tally hut \(part: the hut reached\)/);
+        // Nutzertest D4 (ENT-431): the place is where the thing was lost, a hint; its REACH no condition of the full goal
+        // (until D4: "RECOVER brass survey seal (search: the collapsed tally hut); REACH the collapsed tally hut")
+        assert.match(Guild.goalText(s, content, s.quests[q.id], { board: true }), /RECOVER brass survey seal \(lost at: the collapsed tally hut; found anywhere, it counts\); REACH the collapsed tally hut \(not needed for the full goal\) \(part: the hut reached\)/);
         whole(g, 'r281_v2_publication');
         // §5.4 (E-W3): a site under an established population takes its level span (nearest bound, noted); a dangerous
         // type without an established danger is standard (noted); an existing place is that place (no duplicate)

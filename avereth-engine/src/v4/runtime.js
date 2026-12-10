@@ -34,6 +34,7 @@ import {
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
+import { nearbyNewPlace } from './arrival.js';
 import { recordLine, loreKeys } from '../context.js';
 import { extractReport } from '../delta.js';
 import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
@@ -1264,6 +1265,12 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // stops it only with its halt
     for (const g of (o.auth?.gos || []).filter((x) => (x.after || x.guide) && !x.booked))
         actions += `\nStep ${g.seq} waits for ${[g.after ? `"${g.after}"` : null, g.guide ? `${g.guide} to lead him` : null].filter(Boolean).join(' and ')}: when the reply does not show him get there, report halt with step ${g.seq}.`;
+    // Naturtest KR2-10 (P1-H-31017 #5, #15, #16: "NOT ARRIVED — … he was stopped on the way" while the reply took him there,
+    // no travel time for twelve inputs): a way of his to a place not known yet out on the land ends only where the report's
+    // place line puts him (world.js openFindGoal, §13.4.3); the GO answer's "the engine books it" holds for a known place.
+    // The report is told so for exactly that way
+    for (const g of (o.auth?.gos || []).filter((x) => !x.booked && typeof x.to !== 'string' && !x.section && !x.nearby && !nearbyNewPlace(state, x)))
+        actions += `\nGO ${g.seq} goes to find ${g.newName || g.name || 'a place'}, a place not known yet, out on the land: the engine cannot book this arrival. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true (its name as the reply has it); only where something stops him or the reply ends with him still on the road, report halt with step ${g.seq}.`;
     for (const line of travelTargetLines(state,content,o)) actions += '\n'+line;
     for (const go of o.auth?.gos || []) {
         if (!go.section) continue;

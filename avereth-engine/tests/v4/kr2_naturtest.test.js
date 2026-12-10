@@ -453,3 +453,38 @@ test('KR2-09 counter-cases: another word, a part of the word and a direct addres
         assert.match(partyWhy(w, label) || '', /counterparty/, `${w} / ${label}`);
     assert.match(partyWhy(null, 'Tam, innkeeper of the Painted Stag', "I'll buy the common dagger and hand over the coins. Done, Innkeep.") || '', /counterparty/, 'a direct address says the name');
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-10
+// P1-H-31017 #5, #15, #16: his ways to a place not known yet out on the land ("the wooded hills" from the realm road) never
+// arrived: the engine ends such a find only where the report's place line puts him (world.js openFindGoal, §13.4.3), but
+// the report was told of every GO "nothing to answer about his arrival (the engine books it)"; it reported none, and he
+// stayed "On the way to the wooded hills" with no travel time for twelve inputs ("NOT ARRIVED — … stopped on the way").
+// The report is now told, for exactly such a way, that the engine cannot book this arrival and how it ends.
+import { extractionRequest, processReplyAny } from '../../src/v4/runtime.js';
+async function requestAfter(text, to, { onLand = true, calls = ['plan'] } = {}) {
+    const g = await newCampaign();
+    if (onLand) inject(g, [{ t: 'scene.moved', d: { at: 'realm.caelreth', location: 'realm.caelreth', place: 'Caelreth', reset_present: true } }]);
+    await only(g, calls, () => say(g, text, GO(to, text)));
+    const prose = 'He walks on under the trees.';
+    const id = g.chat.push({ mes: prose, is_user: false, is_system: false, extra: {}, swipe_id: 0, swipes: [prose], swipe_info: [{ extra: {} }] }) - 1;
+    processReplyAny(g.chat, id, content);
+    const req = extractionRequest(g.chat, id, content);
+    return { g, user: (req?.messages || []).map((m) => m.content).join('\n') };
+}
+const FIND_HINT = /GO 1 goes to find the wooded hills, a place not known yet, out on the land: the engine cannot book this arrival\. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true/;
+
+test('KR2-10 a way to a place not known yet out on the land tells the report that only its place line ends it', async () => {
+    const { g, user } = await requestAfter('I take the right fork toward the wooded hills.', { new: 'the wooded hills' });
+    assert.equal(g.state().places[g.state().scene.at]?.kind, 'realm', 'set out from the realm road');
+    assert.match(user, FIND_HINT, 'red: only "nothing to answer about his arrival (the engine books it)"');
+    assert.match(user, /nothing to answer about his arrival \(the engine books it\)/, 'the answer line of the GO is unchanged');
+});
+
+test('KR2-10 counter-cases: a known place and a place not known yet in his town keep the GO answer alone', async () => {
+    const known = await requestAfter('I walk to the Alderwatch Guild hall.', HALL, { onLand: false, calls: ['plan', 'board'] });
+    assert.match(known.user, /nothing to answer about his arrival/);
+    assert.doesNotMatch(known.user, /goes to find/);
+    const town = await requestAfter("I look for the cooper's yard.", { new: "the cooper's yard" }, { onLand: false });
+    assert.ok(town.user.length > 0);
+    assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
+});

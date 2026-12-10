@@ -34,7 +34,7 @@ import {
 } from '../host.js';
 import { negotiationReaction, playerTurn } from '../engine.js';
 import { travelTargetLines } from './movement.js';
-import { nearbyNewPlace } from './arrival.js';
+import { nearbyNewPlace, nearbyOnTheLand } from './arrival.js';
 import { recordLine, loreKeys } from '../context.js';
 import { extractReport } from '../delta.js';
 import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
@@ -50,7 +50,7 @@ import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, postBoard, startBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks } from './domain.js';
+import { hallOf, settlementOf, placeName, sameSettlement, membership, boardKey, today, sameDay, listingsOf, supportedRanks } from './domain.js';
 import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
 import { passiveDrafts, offerPassives, deedEvidence } from './passive_growth.js';
@@ -1271,6 +1271,11 @@ export function extractionRequest(chat, id, content, { catalogCaps = true } = {}
     // The report is told so for exactly that way
     for (const g of (o.auth?.gos || []).filter((x) => !x.booked && typeof x.to !== 'string' && !x.section && !x.nearby && !nearbyNewPlace(state, x)))
         actions += `\nGO ${g.seq} goes to find ${g.newName || g.name || 'a place'}, a place not known yet, out on the land: the engine cannot book this arrival. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true (its name as the reply has it); only where something stops him or the reply ends with him still on the road, report halt with step ${g.seq}.`;
+    // KR2-14 (P2-R-24053-T1 #43–#44, #56–#58: "GOES — to find the west drove track, here in Gill's Point", the reply walked
+    // them off, no place line, location and clock stayed for three inputs; 23 of 31 such finds in 8 runs never arrived): a
+    // find nearby that starts out on the land (arrival.js nearbyOnTheLand) ends the same way, only by the place line
+    for (const g of (o.auth?.gos || []).filter((x) => !x.booked && typeof x.to !== 'string' && !x.section && nearbyOnTheLand(state, x)))
+        actions += `\nGO ${g.seq} goes to find ${g.newName || g.name || 'a place'}, a place not known yet near ${placeName(state, state.scene.at)}: the engine cannot book this arrival. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true (its name as the reply has it); only where something stops him or the reply ends with him still on the way, report halt with step ${g.seq}.`;
     for (const line of travelTargetLines(state,content,o)) actions += '\n'+line;
     for (const go of o.auth?.gos || []) {
         if (!go.section) continue;

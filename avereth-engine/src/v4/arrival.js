@@ -118,3 +118,14 @@ export function nearbyNewPlace(s, g) {
     const here = s.scene.at;
     return !!settlementOf(s, here) || !!dungeonOf(s, here) || !['realm', 'region'].includes(s.places[here]?.kind);
 }
+
+/**
+ * Naturtest KR2-14 (P2-R-24053-T1 #43–#44, #56–#58; P2-R-24046; P1-A-31002): a find nearby that starts out on the land – at a
+ * place of an area or the land, in no settlement and no Dungeon, with no frame of its own (within). Like a way to a place
+ * not known yet further out (KR2-10), it ends only where the report's place line puts him (world.js findScope).
+ */
+export function nearbyOnTheLand(s, g) {
+    if (!nearbyNewPlace(s, g) || g.within) return false;
+    const here = s.scene.at;
+    return !settlementOf(s, here) && !dungeonOf(s, here) && !!s.places[here];
+}

@@ -490,6 +490,44 @@ test('KR2-10 counter-cases: a known place and a place not known yet in his town 
     assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
 });
 
+// ------------------------------------------------------------------------------------------------ KR2-14
+// Naturtest Phase 2, P2-R-24053-T1 #43–#44 and #56–#58: at a place out on the land (the warden's office at Hollow Bridge,
+// Gill's Point, sites of the Alderwatch countryside) his ways to places not known yet ("up the west drove track") were finds
+// nearby: "GOES — to find …, here in Gill's Point". The reply walked them off, the report gave no place line, and location
+// and clock stayed for three inputs. Such a find ends only by the report's place line (world.js findScope), as KR2-10's way
+// further out; the KR2-10 hint excluded every find nearby. Recorded requests of all 779 replies: the hint now stands in 31
+// turns of 8 runs, 23 of which never arrived. The GO answer and the narrator's line are unchanged.
+const GILLS = 'loc.alderwatch.umland.gills_point';
+async function requestFrom(at, text, to, extra = {}) {
+    const g = await newCampaign();
+    if (at) inject(g, [
+        { t: 'place.created', d: { place: { id: at, name: "Gill's Point", kind: 'site', parent: 'loc.alderwatch.umland', realm: 'realm.valedorn_crown', tags: [], by: 'reply', created: { turn: 1, minute: 0 }, known: 'reported', reports: [] } } },
+        { t: 'scene.moved', d: { at, location: at, place: "Gill's Point", reset_present: true } }]);
+    await only(g, ['plan'], () => say(g, text, { ...GO(to, text), ...extra }));
+    const prose = 'They go on up the track.';
+    const id = g.chat.push({ mes: prose, is_user: false, is_system: false, extra: {}, swipe_id: 0, swipes: [prose], swipe_info: [{ extra: {} }] }) - 1;
+    processReplyAny(g.chat, id, content);
+    const req = extractionRequest(g.chat, id, content);
+    return { g, user: (req?.messages || []).map((m) => m.content).join('\n') };
+}
+
+test('KR2-14 a find nearby out on the land tells the report that only its place line ends it', async () => {
+    const { g, user } = await requestFrom(GILLS, 'We back away quiet up the west drove track.', { new: 'the west drove track' });
+    assert.equal(g.state().scene.at, GILLS, 'set out from a site of the countryside');
+    assert.match(user, /here in Gill's Point/, 'the GO answer is unchanged');
+    assert.match(user, /GO 1 goes to find the west drove track, a place not known yet near Gill's Point: the engine cannot book this arrival\. Where the reply shows him get there, or end that way at a place, report that place as a place line with alaric_here true/,
+        'red: only "here in Gill\'s Point" (the KR2-10 hint left out every find nearby)');
+});
+
+test('KR2-14 counter-cases: a find in his town and a find within a place he names keep the GO answer alone', async () => {
+    const town = await requestFrom(null, "I look for the cooper's yard.", { new: "the cooper's yard" });
+    assert.ok(town.user.length > 0);
+    assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
+    const within = await requestFrom(GILLS, 'I walk down to the reed line.', { new: 'the reed line' }, { within: GILLS });
+    assert.ok(within.user.length > 0);
+    assert.doesNotMatch(within.user, /goes to find/, 'a find within a place he named keeps its own frame');
+});
+
 // ------------------------------------------------------------------------------------------------ KR2-11
 // P1-E-31008 #16 "I sheathe my sword and call out to the spear goblin": the planner read unequip, the engine emptied his
 // weapon slot (UNEQUIPS — Starter Longsword) in a goblin den. The command's own definition (content/commands.json):

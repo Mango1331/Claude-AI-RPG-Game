@@ -564,6 +564,38 @@ test('K1-03: mehrere offene Wege – zwei nahe Suchen rasten beide ein; ein beka
     });
 });
 
+// Nachkorrektur in K1-10 (Kontextkette b19-warrior #93, „I climb carefully toward the third wall where the windfall apples
+// are“, Plan go {new} within dem Wildnisgebiet der Obstterrassen): ein Ort, den er ausdrücklich in einem anderen Gebiet sucht,
+// ist kein Fund in seiner Siedlung. Der Rahmen seines Weges (within) begrenzt den Fund (Arch-P3/4); der Bereich der nahen Suche
+// (K1-03) gilt nur für einen Weg ohne eigenen Rahmen. Am Stand b1436de0 rastete die Ortszeile in Alderwatch ein (15 statt 60 min).
+test('K1-03 rot→grün (Kette b19-warrior #93): ein ausdrücklich in einem anderen Gebiet gesuchter Ort (go within) liegt dort, mit dem Weg dorthin – kein Einrasten in die Siedlung', async () => {
+    await withForce(QUIET, async () => {
+        const { g } = await registered();
+        const wood = 'realm.valedorn_crown.oak_wood_1';
+        assert.equal(g.state().places[wood]?.kind, 'wilderness');
+        assert.equal(townOf(g), 'loc.alderwatch', 'he sets out from the hall in Alderwatch');
+        const find = async (text, name, parent) => {
+            const minute = clock(g);
+            await act(g, text, { ...GO({ new: name }, text.replace(/\.$/, '')), within: wood });
+            const reply = await answer(g, `Among the oaks he finds the ${name}.`, PLACE({ ref: name, name, parent }));
+            return { minutes: clock(g) - minute, snaps: JSON.stringify((reply.record.events || []).filter((e) => e.t === 'extract.applied').map((e) => e.d.snaps)) };
+        };
+        const a = await find('I head out to Oak Wood 1 and look for the old charcoal kiln there.', 'old charcoal kiln', wood);
+        const at = g.state().scene.at;
+        assert.equal(g.state().places[at]?.name, 'old charcoal kiln');
+        assert.equal(g.state().places[at].parent, wood, 'in the area of his way (b1436de0: snapped into Alderwatch)');
+        assert.equal(townOf(g), null, 'not in Alderwatch');
+        assert.equal(a.minutes, content.rules.time.engine_clock.go_min_elsewhere, `the way out to the area (b1436de0: ${content.rules.time.engine_clock.go_min_same_settlement})`);
+        assert.doesNotMatch(a.snaps, /where he searched/);
+        // Gegenprobe (Arch-P3/4, unverändert): the line hangs the next find in Alderwatch – it lies in the area of his way
+        const b = await find('I look for the woodcutters\' shelter in Oak Wood 1.', 'woodcutters\' shelter', 'loc.alderwatch');
+        assert.equal(g.state().places[g.state().scene.at].parent, wood, 'snapped into the area of his way, not into the town');
+        assert.match(b.snaps, /where his way went/);
+        assert.ok(b.minutes <= content.rules.time.engine_clock.go_min_same_settlement, `a find inside the area he is in (${b.minutes})`);
+        whole(g, 'K1-03 within');
+    });
+});
+
 // ------------------------------------------------------------------------------------------------ K1-03/K1-02 Originalfall
 //   W-rueckkehr-npc-identitaet (K2-24049, Eingabe 61, Folge 62; aufgezeichnete Planer- und Extractorantworten, Original
 //   unverändert): auf den Schilfflächen vor Glassmere „start back along the flats toward the keeper's place to wait out the

@@ -28,7 +28,11 @@ const STEP = { 'quest.turn_in': 'Auftrag nicht abgegeben', 'quest.accept': 'Auft
     equip: 'Nicht ausgerüstet', unequip: 'Nicht abgelegt', drop: 'Nicht fallen gelassen', 'guild.promote': 'Aufstieg nicht erfolgt' };
 // neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275); .276
 // (review C1): a step that waits for an arrival was refused for good in this message, so it is said as such
-const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'erst nach der Ankunft möglich' };
+// Korrekturrunde 1 (K1-01): a step at the end of a conditional way (guide, after) is not done in this message, also when the
+// reply has him arrive – his own decision again once he is there: said like a step that waits for the arrival
+const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'erst nach der Ankunft möglich',
+    'way conditional': 'erst nach der Ankunft möglich' };
+const AGAIN = new Set(['arrival pending', 'way conditional']);
 /**
  * .276 (review B3): the reasons a player can read, in German (a fixed table: a handler's own words can be technical or
  * name what is hidden, so any other reason stays unnamed and the step is told without it).
@@ -188,7 +192,7 @@ export function turnChanges(before, after, player, answer, content) {
     const again = settled && lastGo && lastGo !== before.scene.at && reached(lastGo) ? '; jetzt erneut senden' : '';
     for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) {
         const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${quoteOf(r) || r.type}`;
-        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}${r.reason === 'arrival pending' ? again : ''}`);
+        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}${AGAIN.has(r.reason) ? again : ''}`);
         // with the roll passed: a step at the destination waits for the arrival; a later walk is told above; any other step
         // is a condition that did not come
         else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}${again}`);

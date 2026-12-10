@@ -2221,12 +2221,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // in that area – one the line hangs outside it (a den in the realm beside the hunting area) snaps into it (no
                     // new area of its own: the hunt's area stays his habitat)
                     const within = placeRoute();
-                    const scope = within?.within || null;
+                    // Korrekturrunde 1 (K1-10): the frame of a way to an area or town elsewhere (go.frame) bounds its find the same way
+                    const scope = within?.within || within?.frame || null;
                     const n = ref?.new && typeof ref.new === 'object' ? ref.new : null;
                     const outside = !!scope && !!s.places[scope] && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !lineage(s, n.parent).includes(scope);
                     if (outside) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, scope)}, where his way went, not in ${placeName(s, n.parent)}`);
-                    // Korrekturrunde 1 (K1-03): the scope of his find nearby (findScope)
-                    const local = !outside && !!within?.nearby && !farOpen() ? findScope() : null;
+                    // Korrekturrunde 1 (K1-03): the scope of his find nearby (findScope) – for a way without a frame of its own: a
+                    // way the plan set in an area or town (within, go.frame) is bounded by that frame above, also when it lies
+                    // outside his town (K1-10, chain b19-warrior #93: the third wall of the orchard terraces is no place of Alderwatch)
+                    const local = !outside && !(scope && s.places[scope]) && !!within?.nearby && !farOpen() ? findScope() : null;
                     const strays = !!local && !!n && typeof n.parent === 'string' && !!s.places[n.parent] && !inScope(local, n.parent);
                     const into = strays ? snapInto(local, n.parent) : null;
                     if (strays) snap(d, 'place', `${String(n.name).slice(0, 60)} lies in ${placeName(s, into)}, where he searched, not in ${placeName(s, n.parent)}`);

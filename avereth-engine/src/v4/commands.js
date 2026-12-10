@@ -1305,6 +1305,11 @@ const HANDLERS = {
             return { status: 'refused', reason: 'invalid local habitat scope', line: `CANNOT GO — past the gate of ${placeName(s, c.within)} he goes only by entering it as the first step of his message; "${String(c.to?.new || 'there').slice(0, 80)}" is no part of it he can go to from here. Nothing moved.` };
         // Arch-Paket 3 (§13.4.3, §13.4.5): a new part of the area he is in is his step within it (go.within → go.nearby below,
         // nothing booked); a scope he is not in is no scope – the step is an ordinary one by its name (no refusal)
+        // Korrekturrunde 1 (K1-03, nachgeführt in K1-10): a known area or town elsewhere that the plan names as the frame of a way
+        // to a place not known yet (within: the orchard terraces, from the hall in town) is no scope of a step within, but where
+        // his chosen way goes: its find stays bounded by that frame, not by the town he sets out from (go.frame, world.js)
+        const frame = envx?.c && rulesetOf(s) >= 2 && c.within != null && !known && !!s.places[c.within] && !lineage(s, s.scene.at).includes(c.within)
+            && !dungeonOf(s, c.within) ? c.within : null;
         if (c.within != null && (!envx?.c || rulesetOf(s) < 2 || known || !lineage(s, s.scene.at).includes(c.within))) c = { ...c, within: null };
         const name = known ? placeName(s, c.to) : section ? section.name : String(c.to?.new || 'somewhere');
         const t = content.rules.time;
@@ -1315,6 +1320,7 @@ const HANDLERS = {
                 ? { guild_candidate: true, guild_settlement: guildSettlement || (known ? settlementOf(s, c.to) : null) } : {}) };
         // Arch-Paket 3 (§13.4.3): a new part of the habitat he is in is no way of his: no movement is booked (go.nearby, below)
         if (c.within) go.within = c.within;
+        else if (frame) go.frame = frame;
         // he sets off while a quest's journey is ready with its people here: an arrival out of the settlement starts it
         const ready = journeyReady(s, { c: !!envx?.c });
         const startsJourney = !!(ready?.contact && s.quests[ready.id]?.status === 'active' && !s.quests[ready.id].journey);

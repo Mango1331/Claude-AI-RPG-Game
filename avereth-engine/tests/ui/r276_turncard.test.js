@@ -148,7 +148,10 @@ test('C1: a step that had to wait for the arrival is said as such; after the con
     const chat = await replay([{ seq: 1, type: 'go', to: HALL, after: 'the rain has stopped', quote: 'once the rain has stopped I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
         { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
     const o = outcomeOf(rec(chat[49]));
-    assert.ok(o.resolutions.some((r) => r.type === 'activity' && r.reason === 'arrival pending'), JSON.stringify(o.resolutions));
+    // Korrekturrunde 1 (K1-01, §13.4.2 last paragraph): the step after a way that waits for a prerequisite (after) is refused
+    // as "way conditional" (until K1: "arrival pending", then booked by the extractor once the reply had him arrive); the
+    // card says it the same way, with the invitation to send it again – the wording this test holds is unchanged
+    assert.ok(o.resolutions.some((r) => r.type === 'activity' && r.reason === 'way conditional'), JSON.stringify(o.resolutions));
     const c = card(chat, 49, 50);
     assert.equal(foldChat(chat).state.scene.at, HALL);
     assert.ok(c.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich; jetzt erneut senden$/.test(t)), JSON.stringify(c.texts));

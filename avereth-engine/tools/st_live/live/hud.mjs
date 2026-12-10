@@ -22,6 +22,10 @@ export function scanHud() {
     // the newest combat panel in the chat (the composer's own; older ones are history)
     const panels = [...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')];
     if (panels.length) roots.push(panels.at(-1));
+    // HUD-09 (M3-R-32049-T1 turns 5–7): the newest Guild board in the chat ("Annehmen" per contract, data-avereth-quest), as a
+    // player sees and clicks it under the reply that read it
+    const boards = [...document.querySelectorAll('#chat :is(.avereth-board,.custom-avereth-board)')];
+    if (boards.length) roots.push(boards.at(-1));
     const seen = new Set();
     const shown = (el) => !!el && (typeof el.checkVisibility === 'function' ? el.checkVisibility() : el.getClientRects().length > 0) && !el.closest('[hidden]');
     const keyOf = (el) => {
@@ -46,6 +50,7 @@ export function scanHud() {
         const pane = el.closest('[role="tabpanel"][aria-labelledby^="avereth-tab-"]');
         if (pane) return pane.getAttribute('aria-labelledby').slice('avereth-tab-'.length);
         if (el.closest('#avereth-tabs')) return 'tabs';
+        if (el.closest('.avereth-board, .custom-avereth-board')) return 'board';
         if (el.closest('#chat')) return 'combat';
         return 'draft';
     };
@@ -117,7 +122,7 @@ export function parseStep(step) {
 /** The HUD as text for the player: one line per control, with its key; closed ones with their reason. */
 export function hudText(actions, { max = 60 } = {}) {
     if (!actions?.length) return '';
-    const names = { draft: 'action draft', combat: 'combat panel', tabs: 'tab row' };
+    const names = { draft: 'action draft', combat: 'combat panel', tabs: 'tab row', board: 'Guild board (in the chat)' };
     const line = (a) => {
         const label = a.label ? ` — "${a.label}"` : '';
         if (a.kind === 'choice') return `- ${a.key}=<value>${label} (now ${a.value || '—'}; values: ${a.options.map((o) => `${o.value} "${o.label}"`).join(', ')})`;
@@ -135,6 +140,6 @@ export function hudText(actions, { max = 60 } = {}) {
 /** How to use the controls, said with them on the screen (players.mjs screenText): the system prompt stays as it was. */
 export const HUD_HOWTO = 'To use them, add "hud": [keys in order] to your JSON, with or without "message" (your words go with the controls); "<key>=<value>" sets a choice or a field (a listed key, e.g. action-mode=hud_free; never the word "key"). A control that sends (e.g. action-send, pay-yes:<id>) plays the turn; a tab or a selection alone shows you the screen again first. Only keys listed here; a closed one says why.';
 
-const sendKeys = /^(?:action-send|pay-yes:|take:|attack:|use-now:|equip:|unequip:|turnin:|board|talk:|invite:|give-yes:|drop-yes:|abandon-yes:|travel-to:|map-travel:|accept:|decline:|tactic-send)/;
+const sendKeys = /^(?:action-send|quest:|pay-yes:|take:|attack:|use-now:|equip:|unequip:|turnin:|board|talk:|invite:|give-yes:|drop-yes:|abandon-yes:|travel-to:|map-travel:|accept:|decline:|tactic-send)/;
 /** Whether a step's control usually sends (a hint for the report; the driver checks the chat itself). */
 export const sendsByKey = (key) => sendKeys.test(String(key || ''));

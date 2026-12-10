@@ -14,6 +14,8 @@ Grundlagen:
 
 > **Verbindlicher Abschluss · 10.12.2026 (Auftrag „Fachplanabschluss und Implementierung der Mechanikverbesserungen“).** Der Nutzer hat die Auswahl endgültig bestätigt: **N1 B, N2 A, N3 B, N4 B, N5 B, N6 A, N7 A** (ursprüngliche Claude-Variante, nicht GPT A\*), **N8 A, N9 B, N10 B**. **T10 entfällt:** Die Lebensphasenangabe des Extractors gilt, ohne Angabe adult; keine Namensprüfung. Der Nutzer hat eine gezielte Produktrunde auf K14 `11d7ab1b` freigegeben (keine Wiedereröffnung der Architekturtransformation, Providerbudget 0 USD). **Maßgeblich sind §12 mit dem bereinigten Umsetzungsrahmen [§12.6](#126-bereinigter-umsetzungsrahmen-verbindlich).** §§0–11 bleiben als Begründung stehen; wo sie anderes empfehlen (N8 B mit 15/60/240, T10, Entfernungsklassen in AP-4, „Entscheidungsvorlage“), gelten sie nicht mehr. Register: ENT-418–427.
 
+> **Umsetzung und technische Abnahme abgeschlossen · 10.12.2026.** N1–N10 und T1–T9 sind auf `experiment/287-architecture-simplification` ab K14 umgesetzt (P0–P6, letzter Produktcommit `a989a370`). Die technische Abnahme ist grün: Release, Batch und Modern, Gebietsreplayprobe, Werkzeuge, HUD-Matrix im echten Browser, isolierter Host-Smoke, zwölf Originalketten. Das ist keine natürliche Spielabnahme. Empfehlung: GO für einen gesondert zu beauftragenden natürlichen OpenRouter-Test; der persönliche Featherless-Test bleibt NO-GO. Bericht: [Umsetzung der Mechanikverbesserungen](AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md).
+
 ---
 
 ## 0. Kurzfassung
@@ -596,6 +598,8 @@ Die Korrekturen, die N1/N4 bereits voraussetzen, nicht als unabhängig freigegeb
 - Bestehende Gegenproben belegen die Ursachen, nicht bereits die Wirksamkeit der vorgeschlagenen Lösungen. Kostenlose Kandidaten-/Originalvergleiche und echte HUD-Proben gehören in die spätere freizugebende Entwicklung/Abnahme. Kein neuer bezahlter Test ohne eigene Freigabe (Schätzung 0,6–0,9 USD bleibt unverbindlich).
 
 ### 12.5 Status und nächste Freigabe
+
+**Stand nach Umsetzung (10.12.2026):** Alle Pakete 0–6 sind umgesetzt und technisch abgenommen; letzter Produktcommit `a989a370` auf dem Experimentbranch. Die gewählten Regeln sind unverändert; Auslegungen und Restbefunde stehen im [Umsetzungsbericht §2 und §15](AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md). Keine Versionsanhebung, keine Übernahme, geltender Kanon unverändert, Providerkosten 0 USD. Die Runde ist beendet. Ein natürlicher OpenRouter-Test braucht eine eigene Beauftragung und Budgetfreigabe (Empfehlung GO, Bericht §17).
 
 **Stand nach endgültiger Bestätigung (10.12.2026):** Auswahl verbindlich, T10 entschieden, gezielte Mechanikrunde auf K14 `11d7ab1b` freigegeben (ENT-427), ausschließlich auf `experiment/287-architecture-simplification`. Keine Wiedereröffnung der Architekturtransformation, keine reguläre Versionsanhebung, keine Produktübernahme, keine Umstellung des geltenden Designkanons (nur Kanonentwurf), Providerbudget 0 USD, keine natürlichen oder persönlichen Tests in dieser Runde. Nach Umsetzung und technischer Abnahme stoppen; eine natürliche Abnahme wird gesondert beauftragt. Registereinträge: ENT-418–427; fortgeschrieben ENT-411, ENT-412, ENT-414, ENT-415.
 

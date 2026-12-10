@@ -209,7 +209,7 @@ Die folgenden Punkte hat die Umsetzung innerhalb von §13 ausgelegt. Sie sind ke
 
 ## 10. Zielregeln der Mechanikrunde nach dem Naturtest (ENT-418–427)
 
-Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 `11d7ab1b`. Der Umsetzungsstand steht im Umsetzungsbericht `recherche/AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md`, sobald er veröffentlicht ist. Diese Regeln ersetzen die markierten Teile von §4 für den Experimentstand; `02_DESIGN_KANON.md` bleibt unverändert.
+Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 `11d7ab1b`. Umgesetzt und technisch abgenommen bis `a989a370` (keine natürliche Abnahme); Belege und Restbefunde im [Umsetzungsbericht](AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md). Diese Regeln ersetzen die markierten Teile von §4 für den Experimentstand; `02_DESIGN_KANON.md` bleibt unverändert.
 
 - **Jagd – Familie (ENT-418, N1 B):** Ein allgemeiner Jagdauftrag zählt die Kreaturenfamilie aus den vorhandenen Mechanismen (Kopfnomen, `kind_words`, `namesKind`/`kindOf`; Körperbau nur als Zusatzhilfe). Familie, lokale Population, Einzeltier, Kampfprofil und Name bleiben getrennt. Wolf ≠ Wildhund ≠ Werwolf, Schlange ≠ Aal.
 - **Jagd – Lebensphase (ENT-418, N2 A, T10 entfällt):** Es zählen ausgewachsene Tiere. Maßgeblich ist die Extractorangabe (`young`/`adult`, ohne Angabe adult); keine Prüfung über Namen.
@@ -222,4 +222,14 @@ Vom Nutzer am 10.12.2026 entschieden; Umsetzung auf dem Experimentbranch ab K14 
 - **Reisezeit (ENT-424, N8 A):** 15/60 und feste Routenzeiten bleiben; verschiedene Gebiete sind nie lokal (T4); Halt-Zeiten nach K1-04 (T5).
 - **Geld (ENT-425, N9 B):** Strukturierte Bestätigung nur bei tatsächlich offener Zustimmung, mit erneuter Prüfung bei Bestätigung und ohne Doppelbuchung; ENT-417 unverändert.
 - **Test (ENT-426, N10 B):** HUD-Proben über die tatsächliche Oberfläche; künftige Testspieler können HUD und Freitext wählen.
+- **Auslegungen der Umsetzung** (zur Bestätigung, Bericht §2):
+  - **[Auslegung] N5 B nach Wahrnehmung:**
+    - an ein unaufmerksames Ziel die verdeckte Annäherung als Hinterhalt;
+    - an ein aufmerksames, bedrohliches Tier der Kampfbeginn mit dem Schritt als Zug;
+    - sonst außer Reichweite ein Szenenschritt.
+  - **[Auslegung] N5 B im Kampf:** Der Schritt ist sein Zug.
+  - **[Auslegung] N5 B, Reichweite:** Die Regel deckt die Reichweite eines Einzelziels. Ein Flächenangriff ohne Ziel ENGAGED nach dem Schritt bleibt abgelehnt.
+  - **[Auslegung] T3:** Seine eigenen Annäherungsworte bei einem Einzelangriff außer Reichweite sind der Schritt. Nicht bei einer bekannten Fähigkeit dieses Namens, nicht bei Worten der Kreatur.
+  - **[Auslegung] N7 A:** Der neue Ort liegt im Gebiet des Startorts, aus einer Siedlung über die Zugkappung hinaus im Umland. Ein Innenraum des Standorts bleibt der Standort.
+  - **[Auslegung] N9 B:** drei Kartenwege, Kauf, Verkauf und Übergabe (nur bei fehlendem Betrag); bestätigt nur durch `#pay <id>`.
 

@@ -30,6 +30,13 @@
     "extract_emergency"
    ],
    "reason": "Mechanik-Naturtest 10.12.2026, B-02 (M1-D-31009-T2 #10: der Wolf eines L1-Auftrags kam mit individual_rank \"E\" und wurde Stufe 21, HP 115, ohne Population; die Erzählung sagte \"no legend\", \"wary and winded\"): das Feld individual_rank der Kreaturzeile hatte im Extractor-Vertrag keine Erklärung. content/deltas.json nennt es jetzt: nur für ein einzelnes Tier, das die Antwort selbst als außergewöhnlich weit über seiner Art etabliert (berühmt oder ungeheuer), nie für ein gewöhnliches, scheues, verletztes oder vernarbtes oder für die Beute eines Auftrags. Nur der Extractorprompt ändert sich; Ausgabe und Welt aller 298 Fälle unverändert (die 5 exakten Einträge und vale-242#24/#34 mit neuem Fingerabdruck, Ausgabe/Welt geprüft gleich)."
+  },
+  {
+   "prompts": [
+    "extract",
+    "extract_emergency"
+   ],
+   "reason": "Mechanik-Naturtest 10.12.2026, HAN-04 (M1-F-31010-T1 #16: Brenna nannte den Preis des Dachzimmers zweimal mit Münzwort, der Extractor antwortete priced: true, meldete den Preis aber nur als fact \"offers lodging … at one gold\", nie als ihre offer-Zeile: NOT BOUGHT, danach NOT PAID ohne Angebot; zwei natürliche Korpora: 51 buy-Antworten, alle priced true, 12 ohne offer-Zeile, 7 davon NOT BOUGHT): die Antwortzeile eines buy-Schritts (content/deltas.json expected.buy.summary) sagt, dass ein genannter Preis auch die offer-Zeile des Verkäufers ist, nie nur ein fact. Ändert nur den extract-Prompt von Zügen mit einem buy-Schritt; Ausgabe und Welt der Aufzeichnungen gleich (tests/replay/mechnt_offer.test.js). Finanzleser unverändert (N9 B)."
   }
  ],
  "cases": {

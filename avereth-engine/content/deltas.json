@@ -55,7 +55,7 @@
       }
     },
     "buy": {
-      "summary": "did someone name a price; did the reply show Alaric take, use, consume or pay for it before he himself agreed to that price (a nod or consent the reply invents for him is no agreement)",
+      "summary": "did someone name a price (priced true: report that price as the seller's offer line too (he can buy it now), never only as a fact); did the reply show Alaric take, use, consume or pay for it before he himself agreed to that price (a nod or consent the reply invents for him is no agreement)",
       "shape": {
         "priced": "true|false",
         "taken_anyway": "true|false"

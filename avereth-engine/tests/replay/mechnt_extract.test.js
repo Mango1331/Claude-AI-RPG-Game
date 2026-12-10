@@ -122,3 +122,23 @@ test('EXT-02 guard: a new place still needs its name, a creature not known by it
         assert.deepEqual([p.dropped, p.rejected.map((x) => x.why)], [1, [why]], JSON.stringify(line));
     }
 });
+
+// Natural counter-case from a run the change was not derived from (M3-M-32045, candidate K2 without EXT-02): the extractor
+// reported the Guild hall of Glassmere and the city by id only; both lines were dropped, he stayed at the city, and nine
+// inputs (#65–#78) to hand in the READY pendant contract were refused as "contracts are turned in at a Guild hall".
+const M45 = 'tests/replay/fixtures/mechnt/M3-M-32045.json.gz';
+test('EXT-02 natural counter-case M3-M-32045 turns 65–68: he arrives at the Guild hall; the desk then pays the pendant contract', async () => {
+    const r = await replayTurn(E, M45, 65);
+    assert.deepEqual(r.errors, []);
+    assert.ok(!reply(r).extraction.partial, JSON.stringify(reply(r).extraction));
+    assert.equal(r.after.scene.at, 'loc.glassmere.guild_hall');
+    const run = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`../../${M45}`, import.meta.url))));
+    let prev = r; const said = [];
+    for (const t of [66, 67, 68]) {
+        prev = await replayTurn(E, M45, t, { chat: [...prev.chat, ...structuredClone(run.messages.slice(prev.chat.length))] });
+        assert.deepEqual(prev.errors, []);
+        said.push(...prev.events.filter((e) => e.t === 'outcome.recorded').flatMap((e) => e.d.outcome.actions || []));
+    }
+    assert.doesNotMatch(said.join('\n'), /contracts are turned in at a Guild hall/);
+    assert.match(said.join('\n'), /TURNS IN — "A Surveyor's Gauge-Pendant at the Old Quarry": the world has established the contract outcome; the Guild accepts the turn-in and pays 55 gold/);
+});

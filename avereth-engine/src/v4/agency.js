@@ -27,6 +27,11 @@
 //   state         drop/give/sell/use/equip of something he does not hold; a turn-in of a    not_held, same_message,
 //                 contract taken in the same message; a registration already under way, or   redundant
 //                 of a member ("*i sign the card*" after he paid)
+//   referent      giving up a contract (it cannot be undone) whose words neither give it   unnamed
+//                 up nor name it (the planner's own examples: abandon, give up, cancel, quit,
+//                 drop; quest, contract, job, slip; or the contract's name): "Strike that one
+//                 from my name", Mechanik-Naturtest M3-M-32045 #46, an answer about a told
+//                 listing, gave up his only contract
 //
 // Only clear cases are removed. Everything else goes to the engine, whose guards refuse what cannot be done there.
 import { normText } from '../util.js';
@@ -123,6 +128,12 @@ const PRONOUNS = new Set(['he', 'she', 'they']);
 // words of a person's label that name no one ("Guild clerk": the clerk; "the guild" is no person)
 const STOP = new Set(['the', 'a', 'an', 'of', 'at', 'in', 'on', 'and', 'guild', "guild's", "adventurers'", 'adventurers', 'hall']);
 
+// QAB-01: what the planner prompt teaches as giving a contract up (planner.js CONTRACT_RULES: "I abandon the quest", "I give
+// up this contract", "I cancel this job", handing its slip back; LEMMAS: quit, drop): its verbs, its nouns for a contract,
+// or the contract's own name
+const GIVE_UP = /\b(?:abandon(?:s|ed|ing)?|quit(?:s|ting)?|drop(?:s|ped|ping)?|cancel(?:s|led|ling|ed|ing)?|giv(?:e|es|ing)\s+(?:(?:it|this|that|them|the\s+\w+|my\s+\w+)\s+)?up)\b/;
+const CONTRACT_NOUN = /\b(?:quests?|contracts?|jobs?|slips?)\b/;
+const namesContract = (text, title) => CONTRACT_NOUN.test(text) || thingWords(title).filter((w) => w !== 'guild').some((w) => thingWords(text).includes(w));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const lemmaRe = (type) => (LEMMAS[type] || []).map(esc).join('|');
 const pastRe = (type) => (PAST[type] || []).map(esc).join('|');
@@ -406,6 +417,13 @@ export function guardCommands(message, commands, context = {}, { language = true
         if (type === 'pay' && payArgument(message, c, { present: context.present || [] }).act === 'claim') { drop(c, 'not_paying', 'the evidence asks for money owed to him; asking for or taking his own money pays nobody'); continue; }
         const goesToHall = kept.some((k) => k.type === 'go' && (halls.has(idOf(k.to)) || /guild/i.test(String(k.to?.new ?? '')) || context.guildJourney?.(k)));
         if (GUILD_ACTS.has(type) && PURPOSE.test(text) && !context.inGuildHall && !goesToHall) { drop(c, 'purpose', 'the evidence names the purpose of a later visit to a Guild hall, not an act here'); continue; }
+        // QAB-01 (M3-M-32045 #46): his only active contract given up for "Strike that one from my name …", his answer to the
+        // clerk's question about a listing the narrator had told; the slip was taken back, no way to undo it
+        // (read in the sentences that carry the quote itself: the sentences it merely shares a few words with, here "… his word on
+        // the chisel.", name nothing it gives up)
+        const contract = type === 'quest.abandon' ? context.quests?.get?.(idOf(c.quest)) : null;
+        const own = contract && (parts.filter((p) => p.text.includes(evidence) || evidence.includes(p.text.replace(/[.!?]+$/, ''))).map((p) => p.text).join(' ') || evidence);
+        if (contract && !GIVE_UP.test(own) && !namesContract(own, contract.title || '')) { drop(c, 'unnamed', 'the evidence neither gives the contract up nor names it or its slip'); continue; }
         if (stateCheck(c, text)) continue;
         kept.push(c);
     }

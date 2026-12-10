@@ -708,7 +708,7 @@ export function extractorCatalog(state, content, opts = {}) {
     };
 }
 
-/** The agency guard's view (src/v4/agency.js): Guild halls, who is present by which names, what Alaric holds. */
+/** The agency guard's view (src/v4/agency.js): Guild halls, who is present by which names, what Alaric holds, his contracts. */
 export function guardContext(state, content, catalog = buildCatalog(state, content)) {
     const reg = (catalog.offers || []).find((o) => o.id === 'offer.registration');
     const objects = new Map();
@@ -725,5 +725,7 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         registrationPending: !!reg,
         registrationOffer: reg ? reg.id : null,
         member: !!membership(state),
+        // QAB-01: his active contracts by title (giving one up needs words that give it up or name it)
+        quests: new Map((catalog.quests || []).map((q) => [q.id, { title: q.title }])),
     };
 }

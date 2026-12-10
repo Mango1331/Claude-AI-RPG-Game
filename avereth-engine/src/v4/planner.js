@@ -42,7 +42,7 @@ import { openGoals, goalText, inFight } from './growth.js';
 import { composerFunctions } from '../skill_composer.js';
 import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
-import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
+import { acceptanceWhy, rateUnits, tradeObject, tradeTermsWhy } from './trade.js';
 import { unlistedOf, beingField } from './unlisted.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
@@ -778,7 +778,11 @@ export function parsePlan(answer, vocab, ctx, message) {
                     const why = `${at}: party_words must copy the counterparty from the player message`;
                     errors.push(why); tradeErrors.push(why);
                 }
-                if (offer) {
+                // P1-HAN-01 (Mechanik-Naturtest 10.12.2026, M1-C-31006 #9–#15): an offer whose price the other side has not made
+                // binding is no form error of his plan: a repair cannot bind it (it dropped the line, and the changed reading
+                // became a clarification three times in a row). The step stays; its handler answers NOT AGREED with the reason
+                // and the story lets the other side name a binding price.
+                if (offer && !tradeTermsWhy(offer, c.lines)) {
                     const why = acceptanceWhy(c, offer, offer.seller, ctx.bidUnits?.[offer.id] ?? null);
                     // Build .138 (batch 20 T59–T77: a stored 4 gold bid against his 56 gold showed only "Do you buy or sell
                     // …?"): the mechanical facts of a known price conflict, for the safe clarification

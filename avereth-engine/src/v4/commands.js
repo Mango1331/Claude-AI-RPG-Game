@@ -2077,7 +2077,14 @@ const HANDLERS = {
         // words name must be the fee; registration alone, a question or a refusal still pays nothing
         const feeAgreed = !will && registrationFee && theFee && ev.state === 'verified' && ev.gold === fee
             && agreesToAmount(env(ctx).text || c.quote || '', c.money?.quote);
-        const willing = will || feeAgreed;
+        // Mechanik-Naturtest P1-HAN-02 (M1-C-31006 #33 "Twenty gold it is — I pay the fee and ask the clerk to register me":
+        // "NOT REGISTERED — no free payment was proposed", told as paid and registered): his plain "I pay" in the words of
+        // this very step is his will to pay the fee whose exact amount his words name in another clause of them; the same
+        // reading as a payment without coin words (payArgument). A question or a refusal stays none
+        const feeStated = !will && !feeAgreed && registrationFee && theFee && ev.state === 'verified' && ev.gold === fee && ev.act === 'unclear'
+            && !/\?|\b(?:not|never|no)\b|n't\b/i.test(c.quote || '')
+            && payArgument(env(ctx).text || c.quote || '', { ...c, money: null }, { content, present: presentNames(s) }).act === 'will';
+        const willing = will || feeAgreed || feeStated;
         if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee) {
             if (membership(s)) return { status: 'refused', reason: 'already a member', line: 'NOT PAID — already registered; no second registration fee.' };
             if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'NOT PAID — registration requires arrival inside a Guild hall; the registration fee stays with Alaric.' };

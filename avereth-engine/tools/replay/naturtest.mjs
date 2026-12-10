@@ -14,9 +14,10 @@ import { engineAt } from './replay.mjs';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 export const NATURTEST_DIR = path.join(root, 'tests/replay/naturtest');
 const cache = new Map();
-/** A run of the corpus: {id, source, sha256, messages, answers}. */
+/** A run of the corpus: {id, source, sha256, messages, answers}. An id with a slash is a file of that form elsewhere
+ * (Mechanik-Naturtest: the Phase-1 originals of tests/replay/fixtures/mechnt, kept out of the corpus' chain runs). */
 export function loadNaturtest(id) {
-    if (!cache.has(id)) cache.set(id, JSON.parse(gunzipSync(fs.readFileSync(path.join(NATURTEST_DIR, `${id}.json.gz`)))));
+    if (!cache.has(id)) cache.set(id, JSON.parse(gunzipSync(fs.readFileSync(id.includes('/') ? path.resolve(root, id) : path.join(NATURTEST_DIR, `${id}.json.gz`)))));
     return cache.get(id);
 }
 /** The chat index of the n-th player message (the evaluation's turn, 1-based). */

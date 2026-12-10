@@ -40,11 +40,38 @@ function scripted(answers = []) {
 }
 
 /**
+ * Chain mode (Mechanikrunde P6, gekoppelte Originalketten): a recorded answer names the ids of the state it was made in.
+ * Where the chain's state made the same thing under another id (N4 B lays a hunting ground in the town's Umland,
+ * loc.glassmere.umland.the_reed_beds… instead of realm.caelreth.the_reed_beds…), an id the state does not know becomes
+ * the one id the state knows with the same name in the original's own state at that point (a creature the chain made under
+ * another population id), else with the same last name segment, of the same kind (loc/realm, mon, npc, obj, quest). The
+ * recordings stay as they are; nothing else of an answer changes. Returns the answers and the ids it carried over.
+ */
+export function carryIds(answers, state, original = null) {
+    const known = new Set([...Object.keys(state.places || {}), ...Object.keys(state.entities || {}), ...Object.keys(state.quests || {}), ...Object.keys(state.objects || {})]);
+    const kind = (x) => (/^(?:loc|realm|area)\./.test(x) ? 'place' : x.split('.')[0]);
+    const tail = (x) => x.split('.').at(-1);
+    const byTail = new Map();
+    for (const k of known) { const key = `${kind(k)}:${tail(k)}`; byTail.set(key, byTail.has(key) ? null : k); }
+    const carried = {};
+    const out = (answers || []).map((a) => (typeof a.content !== 'string' ? a : { ...a, content: a.content.replace(/"((?:loc|realm|area|mon|npc|obj|quest)\.[A-Za-z0-9_.]+)"/g, (m, x) => {
+        if (known.has(x)) return m;
+        const name = (original?.entities?.[x] || original?.places?.[x])?.name;
+        const same = name ? [...known].filter((k) => kind(k) === kind(x) && (state.entities?.[k] || state.places?.[k])?.name === name && (!state.entities?.[k] || state.entities[k].status !== 'dead' || original.entities?.[x]?.status === 'dead')) : [];
+        const to = same.length === 1 ? same[0] : byTail.get(`${kind(x)}:${tail(x)}`);
+        if (!to) return m;
+        carried[x] = to;
+        return `"${to}"`;
+    }) }));
+    return { answers: out, carried };
+}
+
+/**
  * Replay player turn `turn` of run `id` on engine E (tools/replay/replay.mjs engineAt). With `chat` (a chat of an earlier
  * replay: chain mode) the prefix is that chat instead of the original. Returns {chat, index, before, after, events,
  * replyEvents, action, asked, errors}. answers: planner answers in place of the recorded ones ({purpose, content}); text: his words in place of the recorded ones (with answers that quote them).
  */
-export async function replayTurn(E, id, turn, { reply = true, chat = null, answers = null, text = null } = {}) {
+export async function replayTurn(E, id, turn, { reply = true, chat = null, answers = null, text = null, carry = false } = {}) {
     const run = loadNaturtest(id);
     const i = userIndex(run, turn);
     const prefix = chat ? chat.slice(0, i) : run.messages.slice(0, i);
@@ -58,13 +85,15 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     const errors = [];
     // answers: other planner answers for this turn (a counter-check of the same state, e.g. the plan the corrected
     // planner rule asks for); the recorded ones otherwise
-    const plan = scripted(answers || run.answers[i]);
+    const carried = {};
+    const carryOver = (list, at) => { if (!carry || !list) return list; const c = carryIds(list, E.host.foldChat(copy, at).state, E.host.foldChat(run.messages, at).state); Object.assign(carried, c.carried); return c.answers; };
+    const plan = scripted(answers || carryOver(run.answers[i], i));
     let action = null;
     try { action = (await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm })).action; }
     catch (e) { errors.push(`plan: ${e.message}`); }
     const events = E.host.rec(copy[i])?.events || [];
     let replyEvents = [];
-    const extract = scripted(run.answers[i + 1]);
+    const extract = scripted(reply && run.messages[i + 1] && !run.messages[i + 1].is_user ? carryOver(run.answers[i + 1], i + 1) : run.answers[i + 1]);
     if (reply && run.messages[i + 1] && !run.messages[i + 1].is_user) {
         const narr = structuredClone(run.messages[i + 1]);
         delete narr.extra.avereth;
@@ -76,7 +105,7 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     const before = E.host.foldChat(copy, i).state;
     const folded = E.host.foldChat(copy);
     if (folded.errors?.length) errors.push(...folded.errors.map((e) => `fold: ${e.message || e}`));
-    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, asked: [...plan.asked, ...extract.asked], errors };
+    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, asked: [...plan.asked, ...extract.asked], errors, carried };
 }
 
 /** Replay player turns from..to in a chain: each on the chat the previous replay left (narrator texts stay the original). */

@@ -54,7 +54,8 @@ export function guideErrors(g) {
         if (g.limits?.maxTurns && g.openRun.minTurns > g.limits.maxTurns) errors.push('openRun.minTurns exceeds maxTurns');
     }
     for (const [i, st] of (g.scripted || []).entries()) {
-        if (!st.say) errors.push(`scripted step ${i + 1}: say missing`);
+        // N10 B: a step may use the HUD alone ({hud: [keys]}, no words)
+        if (!st.say && !(Array.isArray(st.hud) && st.hud.length)) errors.push(`scripted step ${i + 1}: say missing`);
         if (st.until) { try { new RegExp(st.until, 'i'); } catch (e) { errors.push(`scripted step ${i + 1}: until is no regular expression (${e.message})`); } }
     }
     return errors;

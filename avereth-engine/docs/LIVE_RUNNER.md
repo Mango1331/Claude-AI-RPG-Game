@@ -473,6 +473,51 @@ Fold, Ereignisse und Records bekommt er nie. Einen eigenen Inventar- oder Zustan
 
 **Runner-Abnahme 30.10.2026:** Dritte Pflichtetappe ergänzt; fünf betroffene Prüfungen waren vor der Änderung rot. Runner-Suite **133/133**, vollständiges `npm test -- --test-concurrency=4` **2373/2373**. Level15, bloßes Angebot und erfundene Evolution genügen nicht; echte Annahme mit erhaltenen Skills/PP sowie JSON-Reload und verworfener Swipe geprüft. Klassenetappen verwenden nun wie der Fold nur die Events der aktuellen Antwort. Bestehende Guides und drei Guild-Profile bleiben kompatibel; Brief gestrafft, Gesamtprompt bleibt unter8500Zeichen. Engine-Build `.122`, PP und Preise unverändert. Kein neuer ST-Smoke bei reiner Runner-/Guideänderung und kein neuer natürlicher GLM-Nachweis.
 
+### HUD-Bedienung (Mechanikrunde N10 B, 10.12.2026)
+
+Der Runner kann den HUD bedienen, wie ein Spieler ihn bedient: mit echten Klicks, Auswahlen und Eingaben im Browser. Die Engine wird dabei nicht direkt aufgerufen, und es werden keine Befehle als Text nachgebildet (Fachplan §12.6, §116). Standard ist `--hud on`. Mit `--hud off` sieht der Spieler wie bisher nur Text und HUD-Anzeige.
+
+**Was der Spieler zusätzlich sieht.** Unter dem HUD-Abschnitt steht „HUD — CONTROLS YOU CAN USE (key — label)“. Das ist die Liste der Bedienelemente, die die Seite gerade zeigt (`hud.mjs scanHud`), in Seitenreihenfolge:
+- der Aktionsentwurf (`#avereth-action-composer`) mit Kampfstart, Ziel, Nebenaktion, Reihenfolge, Modus und Senden;
+- das neueste Kampfpanel im Chat;
+- die Reiterleiste und der offene Reiter;
+- die Zahlungskarte in der Statuszeile (N9).
+
+Geschlossene Bedienelemente stehen mit ihrem Grund in der Liste. Steht unter der Eingabe ein Status („Diese Aktion benötigt einen Kampf“), sieht der Spieler ihn als `status under the input`. Engine-Zustand, Records und Fold bekommt er weiterhin nicht.
+
+**Statusleiste und offener Reiter (P6).** Seit dem UI-Masterplan zeigt der HUD unter einer Antwort nur noch die Weltzeile. Stufe, HP, MP, STA, XP, Münzen, Ort und Zeit stehen in der Statusleiste über der Eingabe, Werte und Gepäck in den Reitern. Der Runner las beides nicht: Der Spieler sah seine HP nur in Systemmeldungen, und die Selbsttestprüfung `playerSeesTheHud` war seitdem rot.
+- Jetzt steht die Statusleiste, wie sie auf dem Bildschirm steht, als „STATUS BAR — always on screen over the input“ hinter dem HUD-Abschnitt (`HP 90/90 · MP … · STA … · XP …`). Das gilt auch mit `--hud off`, denn sie ist Anzeige, kein Bedienelement.
+- Hat der Spieler einen Reiter geöffnet, sieht er dessen sichtbaren Text als „OPEN TAB — <Reiter>“.
+
+**Schlüssel.** Jedes Bedienelement trägt einen stabilen Schlüssel aus seinem eigenen Namen in der Seite:
+- die ID ohne `avereth-`: `action-send`, `action-mode`, `action-clear`, `minor`, `order`, `tab-trade` …;
+- sonst das erste `data-av-*`/`data-avereth-*`-Attribut mit Wert: `action:skill:warrior.basic_attack`, `action:move:closer`, `aim:mon.clynx_trench`, `select-skill:mage.arcane_bolt`, `select-target:mon.cbarley_boars_2`, `pay:<id>`, `pay-yes:<id>`, `pay-no:<id>`, `take:<id>` …;
+- ein eingeklappter Abschnitt (`<details>`) als `open:<name>`, z. B. `open:combat-start` für „Kampf beginnen“. Das Öffnen ist ein Blick, kein Zug.
+
+Ein Schritt ist ein Schlüssel oder `schlüssel=wert` für eine Auswahl oder ein Feld: `minor=move:closer`, `action-mode=hud_free`, `travel-stealth=on`.
+
+**Entscheidung.** Die Entscheidung des Spielers darf zusätzlich zu `message` (oder statt ihr) `"hud": [schritte]` enthalten, höchstens acht (`MAX_HUD_STEPS`). `Driver.act` führt sie in dieser Reihenfolge aus:
+1. Worte kommen zuerst ins Eingabefeld.
+2. Jeder Schritt wird geklickt, gewählt, angehakt oder ausgefüllt.
+3. Sobald ein Schritt eine Nachricht in den Chat bringt (`action-send`, `pay-yes:<id>` …), ist der Zug gesendet. Spätere Schritte werden nicht mehr ausgeführt und als „not done“ protokolliert.
+4. Sendet kein Schritt, aber Worte stehen da, sendet der Sendeknopf von SillyTavern.
+5. Sendet nichts (nur ein Reiter oder eine Auswahl), ist das ein **Blick**: Der Spieler sieht den Bildschirm neu und entscheidet erneut. Höchstens vier Blicke je Zug (`MAX_LOOKS`), danach endet der Lauf als UI-Problem.
+
+Fehlt ein Schlüssel auf der Seite oder ist das Element geschlossen, endet der Zug mit diesem Grund. Der Runner korrigiert und wiederholt nichts. Danach wartet `act` den Zug genau wie `send` ab: Generierung, Extraktor, Speicherbarriere, 1,5 s Ruhe.
+
+`turns.json` hält je Zug `via` fest: `text`, `hud` (nur Bedienelemente) oder `mixed` (Worte mit Bedienelementen, z. B. Modus `hud_free`). Dazu kommen die ausgeführten Schritte und gegebenenfalls die Blicke. Getrennte Züge werden getrennt gezählt (Fachplan §116).
+
+**Regelbasierter Spieler.** Ein Schritt `{hud: [...], say?}` bedient den HUD. `~präfix` nimmt den ersten offenen Schlüssel auf dem Bildschirm, der so beginnt, z. B. `~travel:` für das erste Reiseziel oder `~pay-yes:` für die Zahlungskarte. `~präfix=wert` setzt dazu einen Wert. Gibt es keinen solchen Schlüssel, bleibt der Schritt wie geschrieben und scheitert sichtbar.
+
+**Nachweis mit Skript-Provider** (Abnahme §12.6 Punkt 3):
+- Der Selbsttest (§10) spielt einen HUD-Lauf mit Stub-Provider: Erstellung, Reiter öffnen (Blick), Reiseziel über `~travel:` und `action-send`, danach Worte mit Reiterwechsel.
+- `npm run smoke:st:isolated -- --mode hud_matrix` spielt im isolierten echten SillyTavern die HUD-Matrix (`tools/st_live/hud_matrix_cases.mjs`, 58 Fälle). Jeder Fall läuft über den HUD per Klick, als Freitext und als HUD mit Worten. Ein fester Skript-Provider antwortet (`hud_matrix_smoke.mjs`).
+- Die Erwartung jedes Falls kommt aus der Regel, nicht aus dem Ist-Zustand (Fachplan §9.4). Geprüft wird außerdem:
+  - Alle Wege derselben Gruppe kommen zum gleichen Ergebnis.
+  - Persistenz: Neuladen, Swipe ohne erneute Planung, Zurückswipen.
+  - Eine Bearbeitung der gebuchten HUD-Nachricht wird abgelehnt; die Wiederherstellung gibt den alten Stand zurück.
+  - N9-Zahlungskarte: Ablehnen bucht nichts, Bestätigen verkauft genau einmal, nach dem Neuladen bleibt es bei einem Verkauf.
+
 ## 7. Auswertung
 
 `evaluator.mjs` liest den Chat mit den Records der Engine. Der Spieler sieht davon nichts. Der Runner nutzt die Auswertung zwischen den Zügen nur zur Laufsteuerung:
@@ -643,7 +688,13 @@ Der Selbsttest ist für die Cloud und für jede Änderung am Runner gedacht.
   - Lorebook und ein persönlicher Chat;
   - als Köder eine `secrets.json` mit Schlüssel, ein Authorization-Header und ein Proxy-Passwort.
 - Das Profil trägt wie das des ersten Livetests `custom_include_body` mit `clear_thinking` und `reasoning_effort`.
-- Dann spielt er vier Läufe: mit dem LLM-Spieler (über den Stub), mit dem regelbasierten Spieler, über den Reverse-Proxy-Weg, und einen regelbasierten Lauf, dessen vierte Nachricht die Stub-Marke `[stub-empty]` trägt: Der Stub antwortet dem Erzähler darauf ohne Text mit `finish_reason: length`.
+- Dann spielt er sechs Läufe:
+  - mit dem LLM-Spieler (über den Stub);
+  - mit dem regelbasierten Spieler;
+  - über den Reverse-Proxy-Weg;
+  - einen regelbasierten Lauf, dessen vierte Nachricht die Stub-Marke `[stub-empty]` trägt: Der Stub antwortet dem Erzähler darauf ohne Text mit `finish_reason: length`;
+  - den Level-Leitfaden mit bewusster Grenze von vier Eingaben;
+  - seit N10 B einen regelbasierten HUD-Lauf (§6 „HUD-Bedienung“).
 
 Geprüft wird:
 - Fake-Profil und SillyTavern-Checkout bleiben unverändert.
@@ -656,6 +707,7 @@ Geprüft wird:
 - `#status` ist ein System-Zug, kein leerer. Der dauerhaft leere Testzug endet nach genau einem Host-Regenerate (zwei Narratoraufrufe) als `narrator_empty`, mit Versuchsmarkierung, Grund, Bildschirmfoto und Exporten. Der Runner sendet die Spielerhandlung nicht erneut.
 - Der Bericht kennzeichnet den Stub, der Scan ist sauber.
 - Patch 9A: Die neue Kampagne spielt nach Regelstand 2, der Mage des Leitfadens (Flame Lance + Blink) bleibt gültig, der Bericht nennt beides.
+- N10 B (sechster Lauf, regelbasiert mit `guide-hud.json`): Ein Reiter allein ist ein Blick ohne Zug. Der Reisezug über `~travel:` und `action-send` ist als HUD-Eingabe gebucht (Auswahl `go`, Modus `hud_roleplay`), ohne Planner-Aufruf. Worte mit Reiterwechsel ergeben einen gemischten Zug. Der Spieler sah die Bedienelemente. Das Laufprofil bleibt unverändert.
 - Es gibt keine Seiten- und keine Serverfehler.
 
 Der Bericht eines Stub-Laufs trägt oben: **„STUB-SELBSTTEST — kein echter Livetest.“** Über das Verhalten der Engine oder eines Modells sagt er nichts.

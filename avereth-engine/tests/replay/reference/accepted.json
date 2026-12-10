@@ -14,14 +14,17 @@
   "N7-default": "N7 A (ENT-423): Die Antwort meldet für das neue Ziel weder Ort noch Halt. Die Engine legt den gewöhnlichen Ort im Gebiet des Startorts an (aus einer Siedlung heraus in ihr bzw. bei mehr als der Kappungszeit ins Umland; ohne Siedlung im Gebiet bzw. Reich), bucht die Standardankunft dorthin und die Wegzeit nach §13.4.4 (15 lokal, 60 sonst); erzählte Zeit desselben Zuges wird nicht doppelt gebucht. Ein bekannter Ort wird nach dem bestehenden Namensabgleich wiederverwendet. Bisher blieb er stehen, die Uhr lief nur mit der Erzählzeit.",
   "N7-adapter": "N7 A (ENT-423) an einer Adapterantwort (ADAPTED MOCK, tools/extract_adapter.mjs): Die alte Antwort meldete die Ankunft in einer Form, die der Adapter nicht als Ankunftszeile überträgt (arrive an einer bekannten Ortskennung → nichts, Standardankunft des alten Vertrags; arrive nach place.reported desselben neuen Orts → Ortszeile known told). Ohne Ankunftszeile bucht N7 A die Standardankunft an einem neu angelegten Ort mit dem Plannernamen. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Name, der den gegenwärtigen oder einen schon bekannten Ort anders nennt, wird ein zweiter Ort; der aktuelle Vertrag meldet die Ankunft als Ortszeile known here alaric_here (dann kein neuer Ort). Kein Engineeingriff für historische Adapterformen.",
   "T4": "T4 (ENT-424, N8 A): arrivalFloor ist nur innerhalb derselben Siedlung bzw. desselben Gebiets (Habitat) oder Dungeons lokal (15 Minuten). Ein Weg in ein anderes Gebiet, an einen Ort direkt im Reich oder in einen Dungeon bucht die bestehende 60-Minuten-Pauschale (bzw. ihren Rest nach erzählter Zeit); 15/60 und feste Routen bleiben unverändert. Bisher reichte, dass beide Orte irgendein Gebiet haben.",
-  "N9": "N9 B (ENT-425, Fachplan §12.6): Wo die Zustimmung des Spielers die offene Frage ist, macht die Engine eine strukturierte Bestätigungskarte (Betrag, Leistung bzw. Ware, Gegenüber, gültig nur in diesem Zug an diesem Ort) statt einer Ablehnung; gebucht wird erst durch seine eigene Nachricht „#pay <id>“ (die HUD-Schaltfläche), mit erneuter Prüfung über die bestehenden Buchungswege. Hier: ein von der Antwort erzählter Verkauf zu einem Preis, den sein Verkauf zulässt (bisher sale_evidence abgelehnt), wird eine Verkaufskarte; verlässt er den Ort in derselben Antwort, verfällt sie dort und wird als verfallen gemeldet. Vor der Bestätigung wechselt nichts den Besitzer."
+  "N9": "N9 B (ENT-425, Fachplan §12.6): Wo die Zustimmung des Spielers die offene Frage ist, macht die Engine eine strukturierte Bestätigungskarte (Betrag, Leistung bzw. Ware, Gegenüber, gültig nur in diesem Zug an diesem Ort) statt einer Ablehnung; gebucht wird erst durch seine eigene Nachricht „#pay <id>“ (die HUD-Schaltfläche), mit erneuter Prüfung über die bestehenden Buchungswege. Hier: ein von der Antwort erzählter Verkauf zu einem Preis, den sein Verkauf zulässt (bisher sale_evidence abgelehnt), wird eine Verkaufskarte; verlässt er den Ort in derselben Antwort, verfällt sie dort und wird als verfallen gemeldet. Vor der Bestätigung wechselt nichts den Besitzer.",
+  "T3-words": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet.",
+  "T3-hint": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit.",
+  "T3-area": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht)."
  },
  "cases": {
   "b16-rogue-sale#17": {
-   "fingerprint": "sha256:cefc50f01ed541842cdae7450de2b52bd0a95ca5f4f2cfd3dbbf02ae30e46d91",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Stranglewillow Sprout A is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:1cbfd3c97b922174fba553a52c350781f71f37127339f274ec8cc0ca5c188955",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the reeds … Razor Cut; unaufmerksam an SHORT → echter Hinterhalt (Annäherung im Schlag). Ersetzt die Annahme T1 aus Paket 2."
   },
   "b16-rogue-sale#33": {
    "fingerprint": "sha256:5327e990ee6d695567ba45b16a4d9014c87ad7463c103021283f873c4e3b7f60",
@@ -72,10 +75,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.snakebanded_water MEDIUM→SHORT; Ablauf pc:move, mon.snakebanded_water:attack"
   },
   "b17-rogue#111": {
-   "fingerprint": "sha256:2099289172aa949c60585c7bf6c55ea052f5b3c8681f792dda34a1ecb662d502",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Banded Water Snake B is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:cff00d7156758d92a2802e0a39cde0ec299f868cd0a759825dda606ea85c4b0d",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I dash the last few paces … Razor Cut; misstrauisch an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b17-rogue#141": {
    "fingerprint": "sha256:0324b81e3bdc41489e11921ff3fb59bfd155927caf1eac37ced2b171acd738ff",
@@ -150,10 +153,10 @@
    "reason": "N5 B (ENT-421): Erklärte Annäherung (Schritt näher + noch unerreichbarer Angriff) vor Kampfbeginn an ein unaufmerksames oder harmloses Ziel: Die Engine bucht den Schritt um ein Band als Szenenbewegung (scene.position). Der Angriff wird nicht gemacht und kostet nichts. Die Meldung nennt Ausgangsband, Ergebnis und Restreichweite (T1). Kein Kampfstart. Bisher wurde nichts gebucht. Fall: mon.waspboom1_1 MEDIUM→SHORT"
   },
   "b17-warrior#285": {
-   "fingerprint": "sha256:7b0c4e4403f98b58070cae0b2c4422348c6d62aaa6c8ab88b600ad7e7e033490",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Barrowfield Bramble Wolf D is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:200ebe10ecb8b7c81d2b0e5e2321b811697c6248deec75ede969e6e6394db51a",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge the fourth wolf … Basic Attack (Charge unbekannt); aufmerksam an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b17-warrior#287": {
    "fingerprint": "sha256:b7fc9a40486803ca418b6c6a5be5a0d53242ae78c4181b138b2423c4f9dcd3e0",
@@ -222,10 +225,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Gray Wolf A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b18-rogue#43": {
-   "fingerprint": "sha256:d3614b4090b458127ea9b4f0552e286f40faff35f065fce0baa09f12ac0aba67",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle B is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:bf70d2df87698ce0bb098eb4593bd163850b63a95adf3929011d5eb88d76add1",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the reeds … Piercing Thrust; misstrauisch an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-rogue#53": {
    "fingerprint": "sha256:f4cea3cb51902378f566851cb892b744fa270af9f3cd03191f647d2fd6041ec6",
@@ -366,10 +369,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle Q is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b18-rogue#385": {
-   "fingerprint": "sha256:6616f3441bd46024f75f24d766fe77078a7d34e639e9c57f4c7e98e16669f920",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Giant Snapping Turtle S is at SHORT; Piercing Thrust reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:c71e3a232e36f29b076367f9bd2a9cdcfd04cf2efde3797964e7af7e07cc489f",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I lunge from the bank … Piercing Thrust (Long Lunge unbekannt); an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-rogue#387": {
    "fingerprint": "sha256:abfc08b32de96d059c319d3d2f95914868e0247af4cd8f797fe1629268bcb633",
@@ -426,10 +429,10 @@
    "reason": "N5 B nach §12.6 (tatsächliche Wahrnehmung/Reaktion, keine kostenlose wiederholte Annäherung an aufmerksame Gegner): Die erklärte Annäherung an ein nicht unaufmerksames, bedrohliches Tier eröffnet den Kampf ohne Hinterhalt. Sein Zug ist der Schritt um ein Band; der unerreichbare Angriff wird nicht gemacht und kostet nichts. Das Tier handelt in Initiativreihenfolge. Bisher wurde der Zug ganz abgelehnt. Fall: mon.monquarry_boar_c MEDIUM→SHORT; Ablauf pc:move, mon.monquarry_boar_c:attack"
   },
   "b18-warrior#143": {
-   "fingerprint": "sha256:9f595e6aaccd03bae85d1ed57402b00700aab1f6b191383438955c80809012cc",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar C is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:80bbf7f0bba7c7124a3b6c727f54d4863689af5db0c6988d40e0fe32760ef390",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush the remaining distance … Basic Attack; MEDIUM → SHORT, Kampf eröffnet auf seinen Schritt, Angriff nicht gemacht (N5 B). Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-warrior#145": {
    "fingerprint": "sha256:c7777c65119976173bc0563ad225f5d910e065e39673bc72882090cc5e09125c",
@@ -456,10 +459,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar E is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b18-warrior#265": {
-   "fingerprint": "sha256:d265f5f2567024baab492435d06dc0d5d943aed0708d1146bd494e430a7dcc33",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at MEDIUM; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:ac6af1d0c70c0a734119eaaf065a11cc5060ea26cba5f1075fd657f0a63e81cd",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge the boar and use Quick Slash; MEDIUM → SHORT, Kampf eröffnet, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-warrior#267": {
    "fingerprint": "sha256:4beac2ddcdb199b3932196e8aa7dca4680893b45fc440a48720ffbfbb7b0a5f3",
@@ -480,10 +483,10 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar N is at SHORT; Quick Slash reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b18-warrior#289": {
-   "fingerprint": "sha256:c0ba63c0bc001e39217126d095adce10d61deac5252858b43affa7963b6570d1",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar Q is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:e9c31afe6024d349950794d883b694405184a55454bed714a95c431a54c454aa",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge downslope at Boar Q … Basic Attack; LONG → MEDIUM, Kampf eröffnet, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-warrior#297": {
    "fingerprint": "sha256:19df6c31c05389ba41b811fe71cb1e505a22d3c80cf93e4a6c0433c2b0abc20c",
@@ -504,10 +507,10 @@
    "reason": "N5 B im laufenden Kampf: Der erklärte Schritt näher ist sein regulärer Zug, der danach noch unerreichbare Angriff wird nicht gemacht und kostet nichts (attack_not_made mit Restreichweite); der Gegnerablauf bleibt regulär. Bisher wurde die ganze Phase abgelehnt. Fall: Tusked Quarry Boar O MEDIUM -> SHORT"
   },
   "b18-warrior#367": {
-   "fingerprint": "sha256:a9ea6498b70247d9088d0d2bbc789b4144754e3561ca334a708270b43c86440d",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Tusked Quarry Boar V is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:51682e25ae86c5f7bda2ec81a61f108418cd30051ee9a62f0fe0785146fdd86e",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush from the bracken … Basic Attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b18-warrior#369": {
    "fingerprint": "sha256:52e4677a9a90a0263c872b72a379d29302b42001e0cb88bade182bcebacfd4b4",
@@ -594,22 +597,22 @@
    "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar E is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
   },
   "b19-warrior#233": {
-   "fingerprint": "sha256:d55f32adfcf63e81e052bfdc1a4287d4f4c7c485a1511b377e9c7ad7fcc6dc68",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Yearling B is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:cd77fa5925b87aa2758ea621f95555b357562a26f27f323547e4d5912c366381",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I rush the lone yearling … basic attack; MEDIUM → SHORT als Szenenschritt, kein Kampfbeginn, Angriff nicht gemacht. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b19-warrior#275": {
-   "fingerprint": "sha256:233b6c4ef94269799f40fc886da8c8feaa377fe37220218600062c3cccb466cc",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Sow B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:69997d95b6aa9c2a05c6284ba56c4ce87b62f8042d41eccc023b62ce568d8141",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the row's cover … Basic Attack; unaufmerksam an SHORT → echter Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b19-warrior#277": {
-   "fingerprint": "sha256:95b738e76df366f5aa3e25116ac0f518ed283215b6532f78072e0725dbba1ccc",
-   "category": "semantic",
-   "cause": "T1",
-   "reason": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts. Fall: Wild Boar Sow B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)"
+   "fingerprint": "sha256:d6aca0a10c627f5dd751409e1a198f4027be499ebda23c27506d251a88d983eb",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge the remaining ten feet … Basic Attack; aufmerksam an SHORT → Kampfbeginn ohne Hinterhalt. Ersetzt die Annahme T1 aus Paket 2."
   },
   "b19-warrior#359": {
    "fingerprint": "sha256:74ebd479cfbf573334e01ac5ab30691c3cb43a47e00e26bfe24bba6494a79c31",
@@ -1039,7 +1042,7 @@
   },
   "b16-rogue-sale#80": {
    "fingerprint": "sha256:4fc28190ba1889f761ee988daea68ac97fd6e90f5b08b17332ed1251f2eb0b5e",
-   "category": "diagnostic",
+   "category": "protocol",
    "cause": "N9",
    "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge."
   },
@@ -1054,6 +1057,42 @@
    "category": "mechanical",
    "cause": "N9",
    "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Die Starter-Schwerrüstung an Harl Bexley für 40 Gold „as agreed“ (seine Untergrenze 40); die Antwort erzählt die 40 Gold widersprüchlich („There's your ten“). Verkaufskarte über 40 Gold statt sale_evidence-Ablehnung; verkauft erst durch #pay."
+  },
+  "b17-warrior#327": {
+   "fingerprint": "sha256:b947742e7bc94405104bdde15519802ab91144d7ff75659335c373064a1506f9",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the windlass shadow and use Cleave; misstrauisch → Kampfbeginn ohne Hinterhalt (bisher Cleave-Ablehnung)."
+  },
+  "b18-warrior#263": {
+   "fingerprint": "sha256:9ce89f0cc65cba49b25806705831814891f34ca6740d736cc89b3cc531d7adcb",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I charge the boar … attack (Fähigkeit offen, Charge unbekannt); MEDIUM → SHORT, Kampf eröffnet, Angriff nicht gemacht; bisher Rückfrage."
+  },
+  "b19-warrior#59": {
+   "fingerprint": "sha256:4575675643ccbd7f2d1c252a05898850248ee129ab6021cd74257392e72a45ac",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I lunge from the hummock's edge and strike Wild Boar A (Fähigkeit offen); Kampfbeginn ohne Hinterhalt; bisher Rückfrage."
+  },
+  "b19-warrior#121": {
+   "fingerprint": "sha256:83da64082c749d6268ca102841f5647c111806b0610f567c65d71368a5ae9a8a",
+   "category": "mechanical",
+   "cause": "T3-hint",
+   "reason": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit. Fall: I attack again … as the boar coils to charge; Grundangriff im laufenden Kampf statt Rückfrage nach „Charge“."
+  },
+  "b19-warrior#141": {
+   "fingerprint": "sha256:a1a4696210b157686e1deea9ed25a8c3b9c4c54d91a40eb2f51fb51a0c042820",
+   "category": "mechanical",
+   "cause": "T3-area",
+   "reason": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht). Fall: I charge the last few paces and strike the sow with Cleave; MEDIUM, Cleave braucht ENGAGED → not_executed mit derselben Begründung."
+  },
+  "b19-warrior#273": {
+   "fingerprint": "sha256:88ef58b91d21f5243760c8951bc5ee9e4f08c85976e9dc8ddda8da06b76e4ec3",
+   "category": "mechanical",
+   "cause": "T3-words",
+   "reason": "T3 (ENT-421, Paket 6): Seine eigenen Annäherungsworte („I burst from …“, „I charge …“, „I rush …“, „I lunge from …“, „I dash …“) bei einem einzelnen Angriff, dessen Ziel außer Reichweite steht, sind sein erklärter Schritt näher; der Planner hatte nur den Angriff geliefert. N5 B entscheidet den Rest: an ein unaufmerksames Ziel der Hinterhalt mit der Annäherung im Schlag, an ein aufmerksames der Kampfbeginn (mit seinem Schritt als Zug, der Angriff wird gemacht, wenn er dann reicht), an ein harmloses oder unaufmerksames außer Reichweite der Schritt als Szenenbewegung. Keine Annäherung aus Worten der Kreatur, aus einer bekannten Fähigkeit dieses Namens, bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder neben einer weiteren Handlung. Bisher wurde der Zug als „no movement was declared“ abgelehnt oder als Rückfrage beantwortet. Fall: I burst from the row's cover … longsword (Fähigkeit offen); unaufmerksam an SHORT → echter Hinterhalt; bisher Rückfrage."
   }
  },
  "engine": "4.3.0-c.6.6.287"

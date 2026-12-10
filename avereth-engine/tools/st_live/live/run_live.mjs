@@ -15,6 +15,8 @@ import { makeClassFixture, CLASS_FIXTURES } from './class_fixture.mjs';
 // <handle> --card <name> --preset profile|repo --guide <id|file> --player llm|scripted --seed <n> --max-turns <n>
 // --headed --browser auto|chromium|msedge|chrome --port <n> --runs <dir> --keep-profile --st-data <data root>
 // --read-pause-ms <0..60000> (natural batch defaults to 5000; single runs default to 0)
+// --hud on|off (Mechanikrunde N10 B, default on: the player sees the HUD's controls with their keys and may play a turn
+// with them; the driver performs them as real clicks in the page, docs/LIVE_RUNNER.md §6 „HUD-Bedienung“)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -38,7 +40,9 @@ import { buildReport } from './report.mjs';
 import { startStub, STUB_MODEL } from './stub_provider.mjs';
 import { npcPulseExports, npcPulseFailed, withAnalysisReport } from './npc_pulse.mjs';
 
-export const CONFIG_FILE = path.join(ENGINE, 'tools', 'st_live', 'live.config.json');
+export // N10 B: HUD steps that send nothing (a tab, a selection) before the turn is played
+const MAX_LOOKS = 4;
+const CONFIG_FILE = path.join(ENGINE, 'tools', 'st_live', 'live.config.json');
 
 /** The terminal fixture check uses the same restored chat as the start, never a fresh welcome-screen campaign. */
 export async function verifyFixtureReload(driver, chat) {
@@ -169,6 +173,9 @@ export function options(argv = process.argv.slice(2), env = process.env) {
         o.readPauseMs = 5000;
     if (!Number.isInteger(o.readPauseMs) || o.readPauseMs < 0 || o.readPauseMs > 60000)
         throw new Error('--read-pause-ms must be an integer from 0 to 60000');
+    // N10 B: the HUD-capable player (default on; "off" plays with messages only, as before)
+    if (arg('--hud')) o.hud = arg('--hud');
+    o.hud = o.hud == null ? true : o.hud === true || o.hud === 'on';
     o.stub = flag('--stub');
     o.check = flag('--check');
     o.inspect = flag('--inspect');
@@ -434,7 +441,9 @@ export async function run(o) {
                 guide, username: imp.username, persona,
                 url: playerUrl, model: playerModel, key: playerKey,
                 temperature: o.player.temperature, maxTokens: o.player.maxTokens, body: playerSetup.reasoning?.body, extraBody: o.player.extraBody, record: (e) => playerLog.push({ at: new Date().toISOString(), ...e }),
+                hud: o.hud,
             });
+        driver.hudOff = !o.hud;
         if (o.player.type === 'llm' && !playerUrl) throw new Error('the LLM player needs an OpenAI-compatible URL: player.url in live.config.json');
         if (o.player.type === 'llm' && !o.stub && o.readPauseMs) log(`LLM player reading pause: ${o.readPauseMs} ms before each player decision after the first`);
         const maxTurns = guide.limits.maxTurns;
@@ -469,7 +478,7 @@ export async function run(o) {
             }
             const view = await driver.view();
             const td = Date.now();
-            const d = await player.decide(view, { turn, maxTurns, milestone: playerMilestone });
+            let d = await player.decide(view, { turn, maxTurns, milestone: playerMilestone });
             const decideMs = Date.now() - td;
             if (!firstTurnAt) firstTurnAt = td;
             if (o.player.type === 'scripted') playerLog.push({ at: new Date().toISOString(), turn, decision: d });
@@ -496,10 +505,31 @@ export async function run(o) {
                 end = {kind:'harness', why:`interrupted before sending turn ${turn}`};
                 break;
             }
-            log(`turn ${turn}: ${clip(d.message, 100)}`);
-            sends.push({ turn, at: Date.now() });
-            const r = await driver.send(d.message,{requireReady:true});
-            turnsLog.push({ turn, text: d.message, decision: d, decideMs, ...r, uiSample: driver.uiSample });
+            // N10 B: a decision with HUD steps is played in the page (driver.act); steps that send nothing (a tab opened)
+            // show him the screen again before he decides the turn (at most MAX_LOOKS such looks in one turn)
+            const looks = [];
+            let r = null;
+            let lookStop = null;
+            for (;;) {
+                log(`turn ${turn}${looks.length ? ` (look ${looks.length})` : ''}: ${d.hud?.length ? `[HUD ${d.hud.join(' · ')}] ` : ''}${clip(d.message, 100)}`);
+                if (!looks.length) sends.push({ turn, at: Date.now() });
+                r = d.hud?.length ? await driver.act(d, { requireReady: true }) : await driver.send(d.message, { requireReady: true });
+                if (!r.looked) break;
+                looks.push({ hud: d.hud, steps: r.steps });
+                if (looks.length > MAX_LOOKS) { r = { ok: false, problem: `${MAX_LOOKS} HUD looks in one turn without playing it` }; break; }
+                const again = await driver.view();
+                d = await player.decide(again, { turn, maxTurns, milestone: playerMilestone, look: looks.length });
+                if (o.player.type === 'scripted') playerLog.push({ at: new Date().toISOString(), turn, look: looks.length, decision: d });
+                if (playerLog.length) playerLog.at(-1).screen = screenText(again);
+                if (d.stop) { lookStop = d; break; }
+            }
+            if (lookStop) {
+                end = lookStop.harness ? { kind: 'harness', why: lookStop.stop_reason } : { kind: 'player_stop', why: lookStop.stop_reason };
+                log(`player stops after a HUD look: ${lookStop.stop_reason}`);
+                break;
+            }
+            const via = d.hud?.length ? (d.message ? 'mixed' : 'hud') : 'text';
+            turnsLog.push({ turn, text: d.message, via, ...(looks.length ? { looks } : {}), decision: d, decideMs, ...r, uiSample: driver.uiSample });
             if (!r.ok && interrupted) { end = { kind: 'harness', why: `interrupted (Ctrl+C) in turn ${turn}` }; break; }
             if (!r.ok) {
                 // The browser may time out with a Planner abort (no assistant

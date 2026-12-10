@@ -102,6 +102,27 @@ function validatePhase(selection,state,content) {
         return refusal('Unerlaubte Kombination');
     const target = selection.steps.find(a => a.kind === 'attack' || a.kind === 'use' && a.target)?.target;
     const enc = target ? previewEncounter(state,content,target) : state.encounter;
+    // N10 B / N5 B (HUD matrix, ENT-421/426): before a fight his step closer and then an attack on one unaware of him is
+    // the concealed approach, as in free text (src/v4/planner.js mapPlan): one opening action, the step inside the strike
+    // (Ambush rules unchanged); with the attack still out of reach after the step, the step is the scene's and the attack
+    // is not made (src/engine.js approachBeforeFight). The selection stays what he chose; only its lowering is the
+    // concealed approach. Any other combination of an ambush still asks for the attack alone.
+    const [first,second] = selection.steps;
+    if (!state.encounter && first.kind==='move' && first.dir==='closer' && second.kind==='attack' && (first.target==null || first.target===second.target)
+        && state.scene?.awareness?.[second.target]==='unaware') {
+        const single = {id:selection.id,kind:'attack',skill:second.skill,target:second.target,approach:true,...(second.band!==undefined?{band:second.band}:{}),...(second.aim!==undefined?{aim:second.aim}:{})};
+        const checked = validateActionSelection(single,state,content);
+        const resource = skillOf(content,second.skill,state)?.cost?.resource;
+        if (checked.ok) return {...checked,preview:{...checked.preview,costs:checked.preview.cost && resource?[{amount:checked.preview.cost,resource}]:[]}};
+        const need = / reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(checked.reason || '')?.[1];
+        if (!need || !enc) return checked;
+        // only reach stands in its way: the same attack from within reach must be legal
+        const near = clone(enc);
+        if (near.line) near.line.x.pc = near.line.x[second.target]; else near.combatants[second.target].current.band = need;
+        const there = attackAction({enc:near,content,state,c:true},'pc',second.target,second.skill,{validateOnly:true});
+        if (there.illegal) return refusal(there.illegal);
+        return {ok:true,mapped:lowerActionSelection(single,state,content),preview:{approach_only:true,attack_not_made:checked.reason,costs:[]}};
+    }
     if (!state.encounter && enc?.ambush) return refusal('Hinterhalt: Der erste Zug erlaubt eine einzelne Eröffnungsaktion. Wähle nur den Angriff.');
     if (!enc || !state.encounter && !target) return refusal('Eine Kombination braucht einen regulären Kampfzug oder offenen Erstschlag');
     const projected = {...state, encounter:enc};
@@ -113,9 +134,10 @@ function validatePhase(selection,state,content) {
         phase.push(checked.mapped.intent);
     }
     const checked = orderedPhase({enc,content,state:projected,c:true},phase,{preview:true});
-    // N5 B (Mechanikrunde, ENT-421): before a fight, his step closer first and then an attack still out of reach after
-    // it: the step is made and the attack is not (src/engine.js approachBeforeFight), as in free text; nothing else is
-    if (checked.illegal && !state.encounter && phase.length===2 && phase[0].kind==='move' && phase[0].dir==='closer' && phase[1].kind==='attack'
+    // N5 B (Mechanikrunde, ENT-421): his step closer first and then an attack still out of reach after it: the step is
+    // made and the attack is not, as in free text; before a fight src/engine.js approachBeforeFight, in a fight his
+    // Turn's step (src/combat.js, N10 B HUD matrix: the HUD no longer refuses what free text books); nothing else is
+    if (checked.illegal && phase.length===2 && phase[0].kind==='move' && phase[0].dir==='closer' && phase[1].kind==='attack'
         && (phase[0].target==null || phase[0].target===phase[1].target) && / reaches (?:ENGAGED|SHORT|MEDIUM|LONG) at most\b/.test(checked.illegal)) {
         // only reach stands in its way: the same attack from within reach must be legal
         const near=clone(enc),need=/ reaches (ENGAGED|SHORT|MEDIUM|LONG) at most/.exec(checked.illegal)[1];

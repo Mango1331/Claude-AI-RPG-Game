@@ -60,6 +60,9 @@ const MODES = {
     campaign278: { AVERETH_SMOKE_CAMPAIGN278: '1' },
     // .279 (K4): the combat line and "Taktik anfragen" in the action draft (tools/st_live/line279_smoke.mjs)
     line279: { AVERETH_SMOKE_LINE279: '1' },
+    // Mechanikrunde N10 B (ENT-426): the HUD matrix with real clicks, its persistence and revision counter-checks and the N9
+    // card through the HUD (tools/st_live/hud_matrix_smoke.mjs, cases tools/st_live/hud_matrix_cases.mjs)
+    hud_matrix: { AVERETH_SMOKE_HUD_MATRIX: '1' },
     // the standing mock campaign (default): campaign279's run with the hooks of .281 and .282 and every later build
     // (tools/st_live/campaign_current_smoke.mjs; replaces the modes campaign279, campaign281, campaign282)
     campaign_current: { AVERETH_SMOKE_CAMPAIGN_CURRENT: '1' },

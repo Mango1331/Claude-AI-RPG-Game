@@ -209,3 +209,71 @@ test('N5 B protection: only reach may stand in the way — out of stamina, his s
     assert.match(r.outcome.illegal, /lacks STA/);
     assert.equal(r.state.scene.positions[DOG], undefined, 'nothing moved');
 });
+
+// T3 completed in Paket 6 (the K14-R originals, reproducible since the salvage in Paket 5): the real planner wrote his
+// approach in the attack's own words or as a sneaking walk, not as a step command.
+//   #32 "lunge from four paces" and #51 "charge the twelve paces" (skill null): K14 asked which skill ("names lunge",
+//       "names charge": duelist Lunge, warrior Charge, skills he does not know). #40 "the last three strides to ENGAGED",
+//       #48 "burst from the gorse", #57 "rush her with Razor Cut": K14 refused the attack from SHORT ("no movement was
+//       declared"). #58 a go with the stealth manner before his Basic Attack: K14 asked a repair and then a question.
+//   Now each is his step closer and his attack (N5 B: the fight opens, an unaware wolf is his Ambush).
+// Protections: words without an approach (#33, #39) stay refused for reach; a wait, sneaking and a strike in one message
+// (#30) still ask; a skill he knows by the word, a target in reach, a HUD choice: no step is read from words.
+const k14r = loadNaturtest('K14-R');
+const k14rBefore = (n) => foldChat(structuredClone(k14r.messages.slice(0, userIndex(k14r, n)))).state;
+const opened = (t) => [...t.events, ...t.replyEvents].some((e) => e.t === 'encounter.started');
+const outcomeOf = (t) => rec(t.chat[t.index])?.command?.outcome || rec(t.chat[t.index])?.outcome || null;
+
+test('T3 (P6) K14-R #32/#40/#48/#51/#57/#58: his approach in the attack\'s words or as a sneaking walk is his step and his attack (K14: a question or "no movement was declared")', async () => {
+    for (const n of [32, 40, 48, 51, 57, 58]) {
+        const t = await replayTurn(E, 'K14-R', n, { reply: false });
+        assert.deepEqual(t.errors, [], `#${n}`);
+        assert.deepEqual(t.asked, ['plan'], `#${n}: no repair, no question`);
+        assert.equal(t.action === 'panels', false, `#${n}: no panel`);
+        assert.ok(opened(t), `#${n}: the fight opens`);
+        assert.ok(!/no movement was declared/.test(JSON.stringify(rec(t.chat[t.index]) || {})), `#${n}: no reach refusal`);
+    }
+});
+
+test('T3 (P6) protections: no approach in his words (#33, #39) stays refused for reach; wait + sneaking + strike (#30) still asks', async () => {
+    for (const n of [33, 39]) {
+        const t = await replayTurn(E, 'K14-R', n, { reply: false });
+        assert.ok(!opened(t), `#${n}`);
+        assert.match(JSON.stringify(rec(t.chat[t.index]) || {}), /no movement was declared with it/, `#${n}`);
+    }
+    const t30 = await replayTurn(E, 'K14-R', 30, { reply: false });
+    assert.deepEqual(t30.asked, ['plan', 'plan_repair']);
+    assert.equal(t30.action, 'panels');
+    assert.ok(!opened(t30));
+});
+
+test('T3 (P6) protections: a skill he knows by the word, a target already in reach and a HUD choice get no step from words', () => {
+    const s = k14rBefore(48);
+    const WOLF = 'mon.creshe_wolf', PT = 'rogue.piercing_thrust';
+    const ctx = withContentSkills(planContext(s, content, buildCatalog(s, content)), content, s);
+    const text = 'I burst from the gorse and drive Piercing Thrust into her broadside.';
+    const cmd = { seq: 1, type: 'use_skill', skill: PT, target: WOLF, quote: text };
+    const moves = (m) => JSON.stringify(m).includes('"move":"closer"') || (m.commands || []).some((c) => c.type === 'move') || (m.intent?.phase || []).some((a) => a.kind === 'move');
+    assert.ok(moves(mapPlan([structuredClone(cmd)], ctx, content, text, s, { orderedTurn: true })), 'the original: his step');
+    // a skill he knows called by the word is that skill's, not a step (Warrior Charge)
+    const charge = 'I charge her and drive Piercing Thrust into her broadside.';
+    const withCharge = { ...ctx, skills: [...ctx.skills, { id: 'warrior.charge', name: 'Charge', text: '' }] };
+    assert.ok(!moves(mapPlan([{ ...cmd, quote: charge }], withCharge, content, charge, s, { orderedTurn: true })));
+    // in reach already: nothing to close
+    const near = structuredClone(s);
+    near.scene.positions[WOLF] = { ...near.scene.positions[WOLF], band: 'ENGAGED' };
+    assert.ok(!moves(mapPlan([structuredClone(cmd)], ctx, content, text, near, { orderedTurn: true })));
+    // the HUD's choice is what he chose: no step read from the words of a HUD-bound attack
+    assert.ok(!moves(mapPlan([structuredClone(cmd)], ctx, content, text, s, { orderedTurn: true, hudSeqs: [1] })));
+    // Ruleset 1 / not an ordered turn: unchanged
+    assert.ok(!moves(mapPlan([structuredClone(cmd)], ctx, content, text, s, { orderedTurn: false })));
+});
+
+test('T3 (P6) R-46 #68: "targets": null on his single shot is no list (K14: the repaired plan failed and the turn was lost); his sneaking walk with the shot is his step, the shot waits for reach (N5 B)', async () => {
+    const t = await replayTurn(E, 'R-46', 68, { reply: false });
+    assert.deepEqual(t.errors, []);
+    assert.deepEqual(t.asked, ['plan', 'plan_repair'], 'the first answer is no JSON; the repaired one stands');
+    assert.notEqual(t.action, 'not_executed');
+    assert.ok(t.events.some((e) => e.t === 'scene.position'), 'his step is booked');
+    assert.ok(!opened(t), 'the deer is unaware and still out of reach: nothing starts, nothing is spent');
+});

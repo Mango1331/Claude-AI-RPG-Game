@@ -1437,6 +1437,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // a find whose words name the place he stands at ("inside the eel keeper's steading" there) is no way elsewhere – the
         // reading the command phase gives it already (Korrekturrunde 1, K1-02: movement.js covers): he is there
         if (covers(placeName(s, start), g.newName)) return start;
+        // Mechanikrunde P6 (gekoppelte Originalkette W-49 #11/#12): going into the place he stands at ("I lift the latch and
+        // go inside the hut" at the streamside shelter hut: go {new: "inside the shelter hut", relation: enter}) is no way to
+        // another place either: its inside is that place, where the search of the same message finds the warden's ledger and
+        // the next message takes it (protected: Questobjekt-Fundbedingungen, gekoppelte Schritte, Fachplan §12.6 Paket 4).
+        // Every content word of what he enters, its "inside" aside, in the name of the place he stands at (covers).
+        const inner = String(g.newName).replace(/^\s*(?:(?:the\s+)?(?:inside|interior)\s+of|inside|into|within)\s+/i, '');
+        if ((g.relation === 'enter' || inner !== String(g.newName)) && /[a-z]{4}/i.test(inner) && covers(inner, placeName(s, start))) return start;
         const town = settlementOf(s, start);
         // out of a settlement: its Umland where the reply tells his way beyond the turn's ordinary frame (Patch 5, K1-03
         // outOfTown: he went out on the land), else a place of the town (P2-R: a walk in town stays a local walk)

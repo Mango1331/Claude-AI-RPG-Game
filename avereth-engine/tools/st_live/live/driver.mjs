@@ -2,6 +2,9 @@
 // instance. It does what a player does in SillyTavern's page and nothing else: connect, open the card, type a message
 // and send it, wait, look at the chat (the HUD under the newest reply unfolded, as a player clicks it open) and at the
 // notices. It never swipes, regenerates, edits or deletes a message, and never touches the engine's state.
+// Mechanikrunde N10 B (ENT-426): it also uses the HUD as a player does (hud.mjs): the controls on the screen with their
+// keys in view(), and act() performs a decision's HUD steps as real clicks, choices and field entries in the page, then
+// sends with the control that sends, or with SillyTavern's send button for the words typed with them.
 //
 // Two views come out of it, kept apart: view() is what the player sees (visible text of the chat and the notices) and
 // the only thing a player gets; chat() is SillyTavern's chat array with the engine's records, for the evaluation only.
@@ -9,6 +12,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { sleep } from './lib.mjs';
+import { scanHud, markHud, parseStep } from './hud.mjs';
 
 /** Playwright (or playwright-core), local or global; null when none is installed. */
 export function loadPlaywright() {
@@ -296,6 +300,18 @@ export class Driver {
     async send(text, {requireReady = false} = {}) {
         const p = this.page;
         const t0 = Date.now();
+        const ready = await this.ready({ requireReady });
+        if (!ready.ok) return ready;
+        const { before } = ready;
+        this.uiSample.submittedAt = Date.now();
+        await p.evaluate((t) => { $('#send_textarea').val(t).trigger('input'); $('#send_but').trigger('click'); }, text);
+        const arrived = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
+        if (!arrived) return { ok: false, problem: 'the message did not arrive in the chat', ms: Date.now() - t0 };
+        return this.awaitTurn(before, t0, ready.failuresBefore);
+    }
+
+    /** The checks before any input: nothing is entered when the page is busy, blocked, offline or in another chat. */
+    async ready({ requireReady = false } = {}) {
         if (this.persistenceBlocked) return { ok: false, problem: 'chat persistence failed', ms: 0 };
         const before = await this.probe();
         this.uiSample = {submittedAt:null, visibleMs:null, usableMs:null};
@@ -304,10 +320,67 @@ export class Driver {
         if (before.busy) return { ok: false, problem: 'busy before sending', ms: 0 };
         if (!before.online || before.online === 'no_connection') return { ok: false, problem: 'API disconnected before sending; no message entered', ms: 0 };
         if (!before.chatId || (this.testChat && (before.chatId !== this.testChat.chatId || before.avatar !== this.testChat.avatar))) return { ok: false, problem: 'wrong test chat before sending; no message entered', ms: 0 };
-        this.uiSample.submittedAt = Date.now();
-        await p.evaluate((t) => { $('#send_textarea').val(t).trigger('input'); $('#send_but').trigger('click'); }, text);
-        const arrived = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
-        if (!arrived) return { ok: false, problem: 'the message did not arrive in the chat', ms: Date.now() - t0 };
+        return { ok: true, before, failuresBefore };
+    }
+
+    /** The controls of the HUD on the screen now, with their keys (hud.mjs scanHud): what the player can use. */
+    async hudActions() { return this.page.evaluate(scanHud).catch(() => []); }
+
+    /**
+     * N10 B: a decision's HUD steps as a player performs them: the words (if any) typed into SillyTavern's input first,
+     * then each step a real action on the newest visible control of its key (click, choice, toggle, field). A step whose
+     * action puts a message into the chat sends the turn (the steps after it are not done); without one, the typed words
+     * go with SillyTavern's send button (real click); with neither, nothing is sent: {looked: true}, the screen changed.
+     * Returns send()'s result with the steps done ({step, ok, problem}).
+     */
+    async act(d, { requireReady = false } = {}) {
+        const p = this.page;
+        const t0 = Date.now();
+        const ready = await this.ready({ requireReady });
+        if (!ready.ok) return ready;
+        const { before } = ready;
+        const steps = [];
+        const fail = (problem) => ({ ok: false, problem, steps, ms: Date.now() - t0 });
+        const words = typeof d.message === 'string' && d.message.trim() ? d.message : null;
+        if (words) await p.fill('#send_textarea', words);
+        this.hudMark = (this.hudMark || 0);
+        let sent = false;
+        for (const raw of d.hud || []) {
+            if (sent) { steps.push({ step: raw, ok: false, problem: 'not done: an earlier step sent the turn' }); continue; }
+            const step = parseStep(raw);
+            if (!step) return fail(`HUD step "${String(raw).slice(0, 80)}" is no key`);
+            const mark = `r${++this.hudMark}`;
+            const m = await p.evaluate(markHud, [step.key, mark]);
+            if (!m) { steps.push({ step: raw, ok: false, problem: 'no such control on the screen' }); return fail(`no control "${step.key}" on the screen`); }
+            if (m.closed) { steps.push({ step: raw, ok: false, problem: 'closed' }); return fail(`the control "${step.key}" is closed`); }
+            const loc = p.locator(`[data-avereth-runner-target="${mark}"]`);
+            if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
+            try {
+                if (m.tag === 'select') await loc.selectOption(String(step.value ?? ''), { timeout: 5000 });
+                else if (m.type === 'checkbox') await (step.value === 'off' ? loc.uncheck({ timeout: 5000 }) : loc.check({ timeout: 5000 }));
+                else if (m.tag === 'input') await loc.fill(String(step.value ?? ''), { timeout: 5000 });
+                else await loc.click({ timeout: 5000 });
+            } catch (e) {
+                steps.push({ step: raw, ok: false, problem: String(e?.message || e).split('\n')[0].slice(0, 160) });
+                return fail(`the control "${step.key}" could not be used`);
+            }
+            steps.push({ step: raw, ok: true });
+            await p.waitForTimeout(250);
+            if ((await this.probe()).len > before.len) sent = true;
+        }
+        if (!sent && words) {
+            await p.click('#send_but', { timeout: 5000 }).catch(() => {});
+            sent = await p.waitForFunction((n) => SillyTavern.getContext().chat.length > n, before.len, { timeout: 30000 }).then(() => true).catch(() => false);
+            if (!sent) return fail('the message did not arrive in the chat');
+        }
+        if (!sent) return { ok: true, looked: true, steps, ms: Date.now() - t0 };
+        const r = await this.awaitTurn(before, t0, ready.failuresBefore);
+        return { ...r, steps };
+    }
+
+    /** After an input reached the chat: wait until the turn is over (see send). */
+    async awaitTurn(before, t0, failuresBefore) {
+        const p = this.page;
         let quietSince = null;
         let last = null;
         let replyAt = null;
@@ -381,7 +454,30 @@ export class Driver {
         const all = await this.toasts();
         const toasts = all.slice(this.toastsSeen).filter((t) => t.origin !== 'runner');
         this.toastsSeen = all.length;
-        return { messages, hud, hudStale: hudStale(messages, hudMesid), toasts };
+        // N10 B: the controls he can use now (the draft, the combat panel, the tab row and the open pane)
+        const hudActions = this.hudOff ? [] : await this.hudActions();
+        // the action draft's own status line under the input (a refusal of a HUD step is said there)
+        const hudStatus = this.hudOff ? null : await this.page.evaluate(() => document.getElementById('avereth-action-status')?.textContent?.trim() || null).catch(() => null);
+        // N10 B (P6): what the tab he opened shows, as he reads it there (the hub keeps HP, MP, STA, stats and the pack in
+        // its tabs since the UI masterplan; the HUD under a reply is the world line): his opened "Charakter" shows his HP
+        const hudPane = this.hudOff ? null : await this.page.evaluate(() => {
+            const p = [...document.querySelectorAll('[role="tabpanel"][aria-labelledby^="avereth-tab-"]')].find((x) => x.open && (typeof x.checkVisibility !== 'function' || x.checkVisibility()));
+            if (!p) return null;
+            const tab = document.getElementById(p.getAttribute('aria-labelledby'));
+            const name = (tab?.querySelector('.av-tab-label')?.innerText || tab?.innerText || '').trim();
+            const text = (p.querySelector('.av-pane-body') || p).innerText.replace(/\n{3,}/g, '\n\n').trim();
+            return text ? { name, text } : null;
+        }).catch(() => null);
+        // P6: the status bar over the input, always on screen (since the UI masterplan the HUD under a reply is the world
+        // line; his name, level, HP, MP, STA, XP, coin, place and time stand here): read as a player reads it
+        const statusBar = await this.page.evaluate(() => {
+            const bar = document.getElementById('avereth-statusbar');
+            if (!bar || (typeof bar.checkVisibility === 'function' && !bar.checkVisibility())) return null;
+            const line = (sel) => (bar.querySelector(sel)?.innerText || '').replace(/\s*\n\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+            const meters = [...bar.querySelectorAll('[role="meter"]')].map((m) => `${m.getAttribute('aria-label')} ${m.getAttribute('aria-valuenow')}/${m.getAttribute('aria-valuemax')}`).join(' · ');
+            return [line('.av-status-id'), meters, line('.av-status-world'), line('.av-status-extra')].filter(Boolean).join('\n') || null;
+        }).catch(() => null);
+        return { messages, hud, hudStale: hudStale(messages, hudMesid), toasts, hudActions, hudStatus, hudPane, statusBar };
     }
 
     async verifySaved(chat, { complete = false } = {}) {

@@ -6,9 +6,13 @@
 //   - llm: a language model plays by the guide's milestones, in its own words and tactics (an OpenAI-compatible
 //     endpoint called from here, not through SillyTavern: its calls are kept apart from the game's, in player.jsonl);
 //   - scripted: fixed steps from the guide (reproducible comparison runs; the selftest).
+// Mechanikrunde N10 B (ENT-426): the screen also lists the HUD's controls with their keys (hud.mjs), and a decision may
+// name HUD steps ("hud") instead of or with its message; the driver performs them in the page (driver.mjs act).
 import { clip } from './lib.mjs';
+import { hudText, parseStep, HUD_HOWTO } from './hud.mjs';
 
-export const DECISION_KEYS = ['message', 'milestone', 'intent', 'stop', 'stop_reason', 'observations'];
+export const DECISION_KEYS = ['message', 'hud', 'milestone', 'intent', 'stop', 'stop_reason', 'observations'];
+export const MAX_HUD_STEPS = 8;
 
 /** The decision in a model's answer: the first JSON object (fences and text around it allowed), checked. */
 export function parseDecision(text) {
@@ -32,14 +36,19 @@ export function parseDecision(text) {
     try { d = JSON.parse(body.slice(start, end + 1)); } catch (e) { return { ok: false, error: `not valid JSON: ${e.message}` }; }
     const errors = [];
     const stop = d.stop === true;
-    if (!stop && (typeof d.message !== 'string' || !d.message.trim())) errors.push('"message" must be the player\'s next message (a non-empty string) unless "stop" is true');
+    // N10 B: HUD steps, each a key the screen lists (a value after "=" for a choice or a field)
+    const hud = d.hud == null || (Array.isArray(d.hud) && !d.hud.length) ? null : d.hud;
+    if (hud && (!Array.isArray(hud) || hud.length > MAX_HUD_STEPS || hud.some((x) => !parseStep(x))))
+        errors.push(`"hud" must be a list of at most ${MAX_HUD_STEPS} control keys from the screen (strings, "key" or "key=value")`);
+    if (!stop && !hud && (typeof d.message !== 'string' || !d.message.trim())) errors.push('"message" must be the player\'s next message (a non-empty string) unless "stop" is true or "hud" names controls');
     if (stop && (typeof d.stop_reason !== 'string' || !d.stop_reason.trim())) errors.push('"stop_reason" must say why you stop');
     if (d.milestone != null && typeof d.milestone !== 'string') errors.push('"milestone" must be a milestone id');
     if (errors.length) return { ok: false, error: errors.join('; ') };
     return {
         ok: true,
         decision: {
-            message: stop ? (typeof d.message === 'string' ? d.message.trim() : '') : d.message.trim(),
+            message: typeof d.message === 'string' ? d.message.trim() : '',
+            ...(hud && !stop ? { hud: hud.map((x) => String(x).trim()) } : {}),
             milestone: d.milestone || null, intent: typeof d.intent === 'string' ? d.intent : null,
             stop, stop_reason: stop ? d.stop_reason.trim() : null, observations: typeof d.observations === 'string' ? d.observations : null,
         },
@@ -58,7 +67,14 @@ export function screenText(view, { maxChars = 4000, hudChars = 3000 } = {}) {
     ]);
     // Patch 8.4.2: a HUD older than the System answer below it is said to be so (that answer is the newer state)
     if (view.hud) parts.push(`${view.hudStale ? '[YOUR CHARACTER AND THE WORLD — the HUD of an EARLIER reply, NOT updated since: the System answer above is newer and what it says counts]' : '[YOUR CHARACTER AND THE WORLD — the HUD under the newest reply]'}\n${clip(view.hud, hudChars)}`);
+    // P6: the status bar over the input (always on screen: level, HP, MP, STA, XP, coin, place, time)
+    if (view.statusBar) parts.push(`[STATUS BAR — always on screen over the input]\n${clip(view.statusBar, 800)}`);
+    // N10 B (P6): the tab he opened, as it shows (his character's HP, MP, STA and stats are in "Charakter")
+    if (view.hudPane) parts.push(`[OPEN TAB — ${view.hudPane.name || 'tab'}]\n${clip(view.hudPane.text, hudChars)}`);
     if (view.toasts?.length) parts.push(`[NOTICES ON SCREEN]\n${view.toasts.map((t) => `- (${t.kind}) ${clip(t.text, 400)}`).join('\n')}`);
+    // N10 B: the controls he can use, with their keys, and the draft's status line
+    // (the rules of their use stand here, with the controls, not in the system prompt: only when there are any)
+    if (view.hudActions?.length) parts.push(`[HUD — CONTROLS YOU CAN USE (key — label)]\n${HUD_HOWTO}\n${hudText(view.hudActions)}${view.hudStatus ? `\nstatus under the input: ${clip(view.hudStatus, 300)}` : ''}`);
     return parts.join('\n\n');
 }
 
@@ -96,7 +112,7 @@ export const PLAYER_MECHANICS = [
     '- After a refusal, address its stated cause: place, presence, offer, price, ownership, target or timing. If the same cause persists without changed conditions, check once or try another sensible opportunity. Record contradictions in observations and continue when possible; three failed attempts at one optional purchase are not a campaign blocker.',
 ].join('\n');
 
-const NEXT_DECISION = 'NEXT DECISION: use the newest System result; do not assume an unconfirmed success. Return decision JSON, with your action only in "message".';
+const NEXT_DECISION = 'NEXT DECISION: use the newest System result; do not assume an unconfirmed success. Return decision JSON, with your action only in "message" (and, if you use the HUD, its keys in "hud").';
 
 const PLAYER_SHOPPING = 'GEAR CHECK: Early and on town returns with new income/loot, sell surplus and visit a weapons/armour merchant for an upgrade offer. Buy/equip useful affordable gear; reserve recovery money. If none, note it and continue. Recheck only with substantially more money, a new merchant or confirmed stock changes.';
 
@@ -181,7 +197,7 @@ export const LONG_MESSAGE = 600; // characters: a player's turn, not a paragraph
  * reasoning (players.mjs playerReasoning: the profile's own for the game's endpoint and model), sent with every call.
  * record(entry) receives every call (strategy, prompt size, answer, finish, tokens, cause; never the key).
  */
-export function llmPlayer({ guide, username, persona, url, model, key, temperature = 0.8, maxTokens = 3000, body = null, extraBody = null, timeoutMs = 180000, record = () => {}, fetchImpl = fetch }) {
+export function llmPlayer({ guide, username, persona, url, model, key, temperature = 0.8, maxTokens = 3000, body = null, extraBody = null, timeoutMs = 180000, record = () => {}, fetchImpl = fetch, hud = true }) {
     const notes = [];
     const system = playerSystemPrompt(guide, { username, persona });
     const shoppingReminder = gearPreparation(guide)?.reminder || null;
@@ -219,7 +235,7 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
     }
     return {
         name: 'llm',
-        describe: () => ({ type: 'llm', model, endpoint: new URL(endpoint).host, temperature, maxTokens, persona, reasoning: steer }),
+        describe: () => ({ type: 'llm', model, endpoint: new URL(endpoint).host, temperature, maxTokens, persona, reasoning: steer, hud }),
         notes,
         async decide(view, { turn, maxTurns, milestone: confirmedMilestone = null }) {
             const classStage = confirmedMilestone === 'class_accepted' && guide.openRun?.targetLevel;
@@ -328,7 +344,8 @@ export function playerReasoning(imp, player = {}) {
 /**
  * The scripted player: the guide's steps in order. A step {say, until, max, milestone} says its text (a list: one after
  * the other, the last again); with `until` (a regular expression over the newest messages' visible text) it stays on
- * the step until the screen shows it, at most `max` times, then the run stops as blocked.
+ * the step until the screen shows it, at most `max` times, then the run stops as blocked. N10 B: a step {hud: [keys],
+ * say?} uses the HUD's controls (with its words, if any); a step that only opens a tab is a look at the screen.
  */
 export function scriptedPlayer({ steps }) {
     let i = 0;
@@ -345,9 +362,17 @@ export function scriptedPlayer({ steps }) {
                 if (n > 0 && (!st.until || new RegExp(st.until, 'i').test(lastText(view)))) { i += 1; n = 0; continue; }
                 if (n >= (st.until ? st.max ?? 6 : 1)) return { message: '', milestone: st.milestone || null, intent: null, stop: true, stop_reason: `blocked: step ${i + 1} (${st.milestone || 'no milestone'}) did not reach /${st.until}/ in ${n} tries`, observations: null };
                 const says = Array.isArray(st.say) ? st.say : [st.say];
-                const message = says[Math.min(n, says.length - 1)];
+                const message = says[Math.min(n, says.length - 1)] ?? '';
                 n += 1;
-                const d = { message, milestone: st.milestone || null, intent: st.intent || null, stop: false, stop_reason: null, observations: null };
+                // N10 B: "~prefix" names the first open control on the screen whose key starts with it (a destination, a
+                // payment card: keys the page makes), "~prefix=value" with its value; a step without such a control stays as written
+                const pick = (k) => {
+                    if (!k.startsWith('~')) return k;
+                    const [want, value] = k.slice(1).split(/=(.*)/s);
+                    const hit = (view.hudActions || []).find((a) => a.key.startsWith(want) && !a.closed);
+                    return `${hit ? hit.key : want}${value !== undefined ? `=${value}` : ''}`;
+                };
+                const d = { message, ...(st.hud?.length ? { hud: st.hud.map(pick) } : {}), milestone: st.milestone || null, intent: st.intent || null, stop: false, stop_reason: null, observations: null };
                 notes.push({ turn, ...d });
                 return d;
             }

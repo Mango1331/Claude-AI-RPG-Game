@@ -799,6 +799,8 @@ export function parsePlan(answer, vocab, ctx, message) {
         for (const k of NULLABLE[type] || []) if (c[k] === undefined) c[k] = null;
         // T3 (Mechanikrunde, K13-W #78: "sprint": false cost the plan a repair and lost his step): no sprint is null
         if (type === 'move' && c.sprint === false) c.sprint = null;
+        // T3 (P6, R-46 #68: "targets": null on a single attack failed the repaired plan, his shot was lost): no list is none
+        if (type === 'use_skill' && c.targets === null) delete c.targets;
         const extra = Object.keys(c).filter((k) => k !== 'seq' && k !== 'type' && !FIELDS[type].includes(k));
         if (extra.length) errors.push(`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')} (the engine decides outcomes; write only ${FIELDS[type].join(', ')})`);
         for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && k === 'targets') && !(type === 'move' && k === 'sprint')) errors.push(`${at}: "${k}" is missing`);
@@ -848,7 +850,22 @@ export function parsePlan(answer, vocab, ctx, message) {
     for (const [c, job] of jobs) c.job = job;
     for (const [c, manner] of manners) c.manner = manner;
     for (const [c, u] of unlisted) c.unlisted = u;
-    if (manners.size && value.commands.some(c => ['use_skill', 'ability_world', 'flee'].includes(c?.type)))
+    // T3 (Mechanikrunde P6, original K14-R #58: the planner writes his sneaking up before a strike as a go to a spot of this
+    // scene with the stealth manner): before a fight, on Ruleset 2, that go and then one attack with a skill he knows on one
+    // here, and nothing else he does, is his concealed approach (mapPlan: his sneaking, his step closer, his attack; Ambush
+    // rules unchanged), no question; a skill he leaves open is read as for any attack (named weapon, Basic Attack, or the
+    // question which skill). With a wait or another deed in the message the question stays.
+    const sneakUp = (() => {
+        if (ctx.fight || !contract || manners.size !== 1) return false;
+        const [[g, m]] = [...manners];
+        const acts = value.commands.filter(c => ['use_skill', 'ability_world', 'flee'].includes(c?.type));
+        const rest = value.commands.filter(c => c !== g && !acts.includes(c) && c?.type !== 'other');
+        return g.type === 'go' && m.scope === 'action' && g.needs == null && g.to && typeof g.to === 'object' && typeof g.to.scene === 'string'
+            && acts.length === 1 && acts[0].type === 'use_skill' && typeof acts[0].target === 'string' && people.has(acts[0].target)
+            && (acts[0].skill === null || (typeof acts[0].skill === 'string' && (ctx.known || []).includes(acts[0].skill)))
+            && acts[0].needs == null && (acts[0].seq ?? 0) > (g.seq ?? 0) && !rest.length;
+    })();
+    if (manners.size && !sneakUp && value.commands.some(c => ['use_skill', 'ability_world', 'flee'].includes(c?.type)))
         errors.push('A quiet movement is not a free hide/move/attack or skill combination. Clarify the separate main action instead of dropping the movement or granting another action.');
     if ([...manners.keys()].some(c => c.type !== 'move') && value.commands.filter(c => ['go', 'journey.continue'].includes(c?.type)).length > 1)
         errors.push('A stealth approach resolves one actual travel leg at a time; clarify this multi-leg movement before acting. Ordinary multi-leg travel without manner is unchanged.');
@@ -904,7 +921,10 @@ function scopeOf(message, quote, others) {
 export function skillHint(message, cmd, others, ctx, content, state = null) {
     const text = scopeOf(message, cmd.quote, others);
     if (!text) return null;
-    const named = mentionedSkills(text, content, state).filter((n) => n !== 'basic attack');
+    // T3 (Mechanikrunde P6, originals K14-R #32 "lunge from four paces", #51 "charge the twelve paces"): on Ruleset 2 a step
+    // word that is the name of a skill he does not know (duelist Lunge, warrior Charge) is his approach, no skill he names
+    const known = (n) => (ctx.skills || []).some((s) => flat(s.name) === n);
+    const named = mentionedSkills(text, content, state).filter((n) => n !== 'basic attack' && (ctx.ruleset < 2 || !STEP_WORD.test(n) || known(n)));
     if (named.length) return `names ${named[0]}`;
     const words = text.split(/[^a-z']+/).filter(Boolean);
     const joined = words.join('');
@@ -956,6 +976,9 @@ export function ineffectiveMoves(state, ctx, commands) {
         : c.type === 'flee' ? [`flee seq ${c.seq}: there is no fight to flee; if he goes somewhere, answer with go (back the way he came: RECENT ROUTE, or a known place), else leave this command out`] : []);
 }
 
+// T3 (P6): his own words of closing on the one he attacks (see mapPlan): "I charge", "I burst from", "then rush", or his
+// own step "to ENGAGED"; never the creature's ("as she charges", "meet its charge", "as it closes in", "gathers to lunge")
+const APPROACH = /\b(?:i|then)\s+(?:(?:quickly|suddenly|now|swiftly|silently|quietly|immediately|abruptly)\s+)?(?:charge|rush|lunge|dash|burst (?:from|out|forward|in)|close (?:in|with))\b|\bi\s+(?:\w+\s+)?(?:step|move|close|advance|walk|creep|edge)\b[^.;!?]{0,60}\bto engaged\b/;
 const STEP_WORD = /^(?:charg(?:e|es|ing)|rush(?:es|ing)?|lung(?:e|es|ing)|clos(?:e|es|ing) in|burst(?:s|ing)?(?: forward| in)?|dash(?:es|ing)?)(?: (?:at|in|toward|towards|forward))?$/;
 function stepWord(c, ctx, content, state) {
     if (c?.type !== 'use_skill' || c.item) return null;
@@ -987,7 +1010,29 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     const strike = !ctx.fight && state ? commands.find((c) => c.type === 'use_skill' && typeof c.target === 'string' && (state.scene?.present || []).includes(c.target)) : null;
     if (strike && !commands.some((c) => c.type === 'move')) {
         const walk = commands.filter((c) => c.type === 'go' && c.to && typeof c.to === 'object' && typeof c.to.scene === 'string' && (c.seq ?? 0) < (strike.seq ?? 0) && c.needs == null);
-        if (walk.length === 1) commands = commands.map((c) => c === walk[0] ? { seq: c.seq, type: 'move', dir: 'closer', target: strike.target, sprint: null, quote: c.quote } : c);
+        // T3 (P6, K14-R #58): with the stealth manner that walk is his sneaking up: his sneaking and his step (the concealed
+        // approach below), as when the planner writes them as stealth and move
+        if (walk.length === 1) commands = commands.flatMap((c) => c === walk[0] ? [...(orderedTurn && c.manner?.kind === 'stealth' ? [{ seq: c.seq, type: 'stealth', quote: c.quote, walk: true }] : []), { seq: c.seq, type: 'move', dir: 'closer', target: strike.target, sprint: null, quote: c.quote }] : [c]);
+    }
+    // T3 (Mechanikrunde P6, originals K14-R #48 "I burst from the gorse and drive Piercing Thrust", #57 "rush her with Razor
+    // Cut", #40 "the last three strides to ENGAGED"): on Ruleset 2 an attack whose own words close on the one he attacks
+    // (charge, rush, lunge, close in or with, burst from, dash; or ENGAGED named as where he goes) and that does not reach
+    // that one yet is his step closer and then the attack, unless a skill he knows is called by that word (Warrior Charge).
+    // One band, N5 B decides the rest (the step may be made and the attack not); a HUD choice is never read from words.
+    // Only an attack alone in his message (beside story 'other'): with a wait or another deed the plan stays as it is.
+    if (orderedTurn && state && !commands.some((c) => c.type === 'move')) {
+        const attacks = commands.filter((c) => c.type === 'use_skill' && typeof c.target === 'string' && !hudSeqs.includes(c.seq));
+        const a = attacks.length === 1 && commands.every((c) => c === attacks[0] || c.type === 'other') ? attacks[0] : null;
+        const word = a ? APPROACH.exec(flat(a.quote || ''))?.[0] : null;
+        const verb = word && !/to engaged$/.test(word) ? word.replace(/^(?:i|then)\s+(?:(?:quickly|suddenly|now|swiftly|silently|quietly|immediately|abruptly)\s+)?/, '') : null;
+        const stem = verb ? verb.slice(0, 4) : null;
+        if (a && word && !(stem && (ctx.skills || []).some((s) => flat(s.name).split(' ').some((w) => w.startsWith(stem))))) {
+            const band = state.encounter?.combatants?.[a.target]?.current?.band || (!state.encounter ? state.scene?.positions?.[a.target]?.band : null);
+            const reach = skillOf(content, a.skill || ctx.basic, state)?.range?.band;
+            const order = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+            if (band && reach && order.indexOf(band) > order.indexOf(reach))
+                commands = commands.flatMap((c) => c === a ? [{ seq: c.seq, type: 'move', dir: 'closer', target: c.target, sprint: null, quote: c.quote }, c] : [c]);
+        }
     }
     // An explicit destination band chooses direction, not a teleport or extra movement budget.
     commands = commands.map(c => {
@@ -1005,7 +1050,9 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     // Patch 7.2: in a fight a restorative he drinks is his main action, as a skill (one per Turn, Core #12/#24)
     if (ctx.fight) commands = commands.map((c) => itemRestore(c, content, state) || c);
     const actions = commands.filter(c => ['use_skill','move','sidestep','ability_world','flee'].includes(c.type));
-    if (orderedTurn && actions.length && (ctx.fight || actions.some(c => c.type === 'use_skill' && skillOf(content,c.skill,state)?.attack))) {
+    // T3 (P6): after his sneaking walk an attack whose skill he left open is read in the phase (single mapPlan below)
+    const sneakWalk = commands.some(c => c.type === 'stealth' && c.walk);
+    if (orderedTurn && actions.length && (ctx.fight || actions.some(c => c.type === 'use_skill' && (skillOf(content,c.skill,state)?.attack || (c.skill == null && sneakWalk))))) {
         const clarify = text => ({route:'panel',panel:clarifyPanel(text,[]),notes:[],refused:true});
         if (actions.length === 1 && actions[0].type === 'sidestep') return {route:'v3',intent:{kind:'sidestep'},notes:[]};
         const flight = actions.find(c => c.type==='flee');

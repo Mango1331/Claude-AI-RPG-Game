@@ -11,6 +11,7 @@ import { fixSmoke, fixResponse, campaignSmoke } from './fix276_smoke.mjs';
 import { campaign277Smoke, campaign277Response } from './campaign277_smoke.mjs';
 import { campaign278Smoke, campaign278Response, CAMPAIGN278_FORCE } from './campaign278_smoke.mjs';
 import { line279Smoke, line279Response } from './line279_smoke.mjs';
+import { hudMatrixSmoke, hudMatrixResponse } from './hud_matrix_smoke.mjs';
 import { campaignBaseResponse, CAMPAIGN_BASE_FORCE } from './campaign_base_smoke.mjs';
 import { PLANNER_VERSION } from '../../src/v4/planner.js';
 import { toJsonLines } from '../extract_adapter.mjs';
@@ -223,7 +224,7 @@ const mock = http.createServer(async (req, res) => {
         narrated.set(t?.key, n);
         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
     }
-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
+    text=hudMatrixResponse(purpose,j) ?? partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? campaign277Response(purpose,j) ?? campaign278Response(purpose,j) ?? line279Response(purpose,j) ?? campaignBaseResponse(purpose,j) ?? text;
     // ADAPTED MOCK (Arch-P4, Fachplan §13.7.1): the scripted extractor answers above are old-contract objects; the engine
     // reads JSON Lines only, so the answer is converted on its way out (tools/extract_adapter.mjs). The scripts themselves
     // stay unchanged; garbage, empty answers and answers already in lines pass as they are.
@@ -435,6 +436,15 @@ try {
     if (process.env.AVERETH_SMOKE_LINE279 === '1') {
         stealthProbeMode = true;
         line279Checks = await line279Smoke({ page, idle, calls, out: HERE, onReload: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
+        stealthProbeMode = false;
+    }
+    // Mechanikrunde N10 B (ENT-426): the HUD matrix with real clicks, its counter-checks and the N9 card through the HUD
+    // (tools/st_live/hud_matrix_smoke.mjs; AVERETH_HUD_MATRIX_ONLY: a pattern of case ids, for a targeted look)
+    let hudMatrixChecks = null;
+    if (process.env.AVERETH_SMOKE_HUD_MATRIX === '1') {
+        stealthProbeMode = true;
+        hudMatrixChecks = await hudMatrixSmoke({ page, idle, calls, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); },
+            only: process.env.AVERETH_HUD_MATRIX_ONLY ? new RegExp(process.env.AVERETH_HUD_MATRIX_ONLY) : null });
         stealthProbeMode = false;
     }
     const startStatsFive = await page.evaluate(async () => {
@@ -739,7 +749,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { rereadChecks, hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { rereadChecks, hostContractChecks, travelChecks, hubChecks, bgChecks, atmosphereChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaignCurrentChecks, line279Checks, hudMatrixChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -783,6 +793,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.campaign277Checks || {}).map(([k,v]) => [`campaign277_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.campaign278Checks || {}).map(([k,v]) => [`campaign278_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.line279Checks || {}).map(([k,v]) => [`line279_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.hudMatrixChecks || {}).map(([k,v]) => [`hudMatrix_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.campaignCurrentChecks || {}).map(([k,v]) => [`campaign_current_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),

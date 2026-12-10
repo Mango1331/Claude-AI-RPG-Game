@@ -348,11 +348,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const home=activePanel || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);
         const button=(a)=>`<button type="button" data-avereth-action="${escape(a.key)}" aria-pressed="${choice.action===a.key}">${escape(a.label)}</button>`;
         const items=options.filter(a=>a.kind==='use');
-        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack') && (!activePanel || ['move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
+        // N5 B / N10 B (HUD matrix, ENT-421/426): before a fight "Näher gehen" and "Zurückweichen" stand beside the attacks
+        // (the scene's step, one band; nothing starts): the step alone the engine accepts there had no button of its own
+        const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack' || a.kind==='move') && (!activePanel || ['move','sprint','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
-        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.</div></details>`:'';
+        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.${actions.some(a=>a.kind==='move')?' „Näher gehen“ allein ist ein Schritt in der Szene, kein Kampfbeginn.':''}</div></details>`:'';
         controls.querySelector('#avereth-action-choices').innerHTML=`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`;
         const a=options.find(a=>a.key===choice.action);
         const offer=controls.querySelector('#avereth-surrender-terms');

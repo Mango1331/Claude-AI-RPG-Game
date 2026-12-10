@@ -1,6 +1,6 @@
 # Tests der Avereth Engine: Profile und Abnahmeumfang
 
-Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen und aktive Replay-Referenz auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Architekturtransformation Paket 5 (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
+Stand: Repository-Konsolidierung 02.12.2026, Build 4.3.0-c.6.6.282; Atmosphäre-Modus und IMM-Tests seit Build .283; Dateizahlen auf dem Experimentbranch `experiment/287-architecture-simplification` Stand Mechanikrunde Paket 6 (10.12.2026), aktive Replay-Referenz `b7e4dc9a` mit der begründeten Abweichungsliste `tests/replay/reference/accepted.json` (reguläre .287: `b4abc8ab`). Verbindliche Regeln dazu, welche Prüfung zu welcher Änderung gehört, stehen in der Arbeitsweise auf `main` (`01_ARBEITSWEISE_GPT_CODEX.md`, Abschnitt „Abnahmestrategie“). Diese Datei beschreibt die Befehle.
 
 ## Profile
 
@@ -9,15 +9,15 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 | Befehl | Inhalt | Dateien | Zweck |
 |---|---|---|---|
 | `npm run test:quick -- <Filter> …` | Dateien aus core, ui, replay und host, deren Pfad einen Filter enthält | nach Filter | gezielte Tests der geänderten Funktion, Rot/Grün |
-| `npm test` | core + ui + replay | 430 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
-| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 381 | Mechanik, Zustand, Fold, Save, Revision |
+| `npm test` | core + ui + replay | 443 | aktueller Produktbestand, ohne Korpusvergleiche, Werkzeuge und Legacy |
+| `npm run test:core` | mechanische Produktregressionen, Node-Hostkampagnen | 386 | Mechanik, Zustand, Fold, Save, Revision |
 | `npm run test:ui` | HUD, Darstellung, Bedienung, Projektionen | 36 | kosmetische und UI-Änderungen |
-| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 13 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
+| `npm run test:replay` | Replay-Tests, dann Batch- und Modern-Korpus gegen die aktive Referenz | 21 + 2 Vergleiche | Modellvertrag, Fold, Extraktion, Planner |
 | `npm run test:host` | Sandbox-Schutztests | 1 | danach gezielt `npm run smoke:st:isolated` |
-| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 431 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
-| `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 37 | nur bei Änderungen an diesen Werkzeugen |
+| `npm run test:release` | core + ui + replay + host, danach beide Korpusvergleiche | 444 + 2 Vergleiche | vollständige aktuelle Abnahme am Abschlussstand |
+| `npm run test:tools` | Live-Runner, Simulator, P0-Werkzeuge, Berichts- und Benchmarkwerkzeuge | 38 | nur bei Änderungen an diesen Werkzeugen |
 | `npm run test:legacy` | historische V3-Testrun-Fixtures (Testruns 1–11, Runtime V3) | 12 | nur bei Änderungen am V3-Hostpfad (`src/host.js` `prepareGeneration`/`processReply`, `src/engine.js`, `src/intent.js`, `src/commands.js`) |
-| `npm run test:all` | alle Klassen | 480 | nur bei konkretem Bedarf |
+| `npm run test:all` | alle Klassen | 494 | nur bei konkretem Bedarf |
 
 `npm run test:… -- --list` zeigt die Dateien eines Profils, ohne sie auszuführen. Der Ausgangsstand vor der Konsolidierung: `npm test` führte alle 437 Dateien mit 4.301 Einzeltests in rund 95 s Wandzeit aus (4 Kerne). Korpusvergleiche und Hostläufe kamen jeweils als eigene, oft wiederholte Läufe hinzu.
 
@@ -144,3 +144,52 @@ Jede Testdatei gehört genau einer Klasse an: `core`, `ui`, `replay`, `host`, `t
 - **Replay (K1-10):** Batch gegen `720e7466` 2.235 Fälle, 7 abweichend (K1-02/K1-04), alle 7 mit exaktem Fingerabdruck und Begründung; Modern 298 Fälle, 0 offen, 252 über zwei Promptregeln (Vertragssätze K1-09), `vale-242#24/#34` einzeln. Gegenprobe mit den Vertragstexten von `e8b14676`: 0 offen. Die Nachkorrektur `b7e4dc9a` ändert keinen weiteren Fall. Rebase auf `b7e4dc9a`; die Abnahmelisten liegen in `tests/replay/reference/arch5/k1_accepted.json`.
 - **Kontextkette (K1-10):** `node tools/replay/context_chain.mjs` am Endstand gegen `e8b14676`: 10 Läufe, 1.203 Spielerzüge, 1.032 Antworten, 0 Fehler; Planner- und Extractoraufrufe gleich (893 / 1.049), Systemprompts +26 (Planner) und +76 Zeichen (Extractor). Einziger Zustandsunterschied b19-mage #38: Eine nahe Suche aus einem Gebiet setzt ihn nicht mehr ungewählt in die Gildenhalle von Ashbridge (60 min, R11-Fehlerklasse), der Fund liegt im Gebiet (15 min).
 - **Abnahme (Commit 4 der Korrekturrunde):** `npm run test:release` 435 Testdateien + 2 Korpusvergleiche, 4.306/4.306 Tests (nichts übersprungen, kein `todo`), Batch 2.235 Fälle 0 abweichend, Modern 298 Fälle 0 offen (259 s). `npm run test:tools` 249/249. `npm run smoke:st:isolated` 72/72 (Anlass: Zugkartenzeile in `src/ui/model/turn_changes.js`); weitere Host-Modi nicht ausgeführt, kein Host-, Persistenz- oder Revisionspfad geändert. Der Release-Lauf lief nach allen Code-, Test- und Referenzänderungen; danach änderte sich nur die Dokumentation. `src/` und `content/` sind seit `b7e4dc9a` unverändert.
+
+## Mechanikrunde nach dem Naturtest (Experiment, Pakete 0–6, ENT-418–427)
+
+Grundlage: Fachplan `recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md` §12.6 auf `main`, Basis K14 `11d7ab1b`. Die reguläre .287 bleibt unverändert, die Paketversion bleibt `4.3.0-c.6.6.287`.
+
+- **Originalnachstellung (Paket 0):** `tests/replay/naturtest/` enthält die zwölf Läufe des Naturtests als gzip-Korpus mit den aufgezeichneten Planner- und Extractorantworten. K14-R ist aus Chat und Bodies geborgen. Erzeugt werden die Dateien mit `tools/replay/build_naturtest.mjs`, nachgespielt mit `tools/replay/naturtest.mjs`:
+  - `replayTurn`: ein Zug auf dem Originalpräfix, also mit den Würfeln und dem gebuchten Stand des Originals;
+  - `replayChain`: mehrere Züge als Kette.
+  - Im Kettenmodus (`carry: true`) überträgt `carryIds` eine ID der Aufzeichnung über den Namen auf die ID, unter der die Kette dasselbe angelegt hat, z. B. ein Jagdgebiet im Umland nach N4 B. Die Aufzeichnungen selbst bleiben unverändert.
+- **Rot/Grün an den Originalen:** `tests/replay/naturtest_hunt.test.js` (P1), `naturtest_combat.test.js` (P2), `naturtest_possession.test.js` (P3), `naturtest_travel.test.js` (P4), `naturtest_finance.test.js` (P5); dazu `tests/v4/mech_hunt.test.js` (P1, Schutzfälle). Jede Zielprobe ist an K14 rot und am Kandidaten grün; geänderte Bestandstests sind als „gewählte Regel“ gekennzeichnet.
+- **HUD-Matrix (N10 B, Paket 6):**
+  - `tools/st_live/hud_matrix_cases.mjs` enthält 58 Fälle: Warrior/Rogue/Mage × ENGAGED/SHORT/MEDIUM/LONG × aufmerksam/unaufmerksam × vor/im Kampf × Annäherung/Sprint/Angriff/Schritt/getrennte Züge × HUD/Freitext/gemischt. Die Fälle sind repräsentativ ausgewählt, nicht vollständig kombiniert; getrennte Züge sind eigene Fälle.
+  - Die Erwartung jedes Falls kommt aus der Regel (`judge`), nicht aus dem Ist-Zustand.
+  - `tests/replay/naturtest_hud_matrix.test.js` (Klasse `replay`) spielt alle Fälle über die Engine und prüft, dass die Wege einer Lage übereinstimmen.
+  - Im echten Browser: `node tools/st_live/isolated.mjs --mode hud_matrix` (`tools/st_live/hud_matrix_smoke.mjs`). Der HUD-Weg läuft dort mit echten Klicks über den Runner-Treiber, mit festem Skript-Provider.
+  - Dazu kommen Gegenproben nach der neuen Aktion: Neuladen, Swipe ohne neue Planung, Zurückswipen, abgelehnte und wiederhergestellte Bearbeitung der gebuchten HUD-Nachricht, Neuladen nach der Revision. Außerdem die N9-Zahlungskarte in der Statuszeile: Ablehnen, Bestätigen, einmal verkauft, Neuladen.
+  - Mit `AVERETH_HUD_MATRIX_ONLY='<regex>'` laufen nur ausgewählte Fälle.
+- **Gekoppelte Originalketten (Paket 6):** `tests/replay/naturtest_chains.test.js` spielt die zusammenhängenden Ketten aus §12.6 an Originalen:
+  - Jagdvertrag → Kampf → Kill → Abgabe → einmalige Auszahlung (K13-R #1–#20);
+  - Nahkampf aus MEDIUM (W-49 #33–#34);
+  - neuer Ort → Ankunft → Folgehandlung (W-49 #10–#12, W-57-T1 #1–#10);
+  - unterbrochene Reise → Fortsetzung → Zeit (R-53-T1 #79–#81);
+  - Gebrauch ohne Besitzwechsel (W-57-T1 #6–#8);
+  - Zahlungskarte → `#pay` → einmalige Buchung (M-59 #71/#72).
+
+  Nach jeder Kette werden Speichern/Laden, Swipe und an der Abgabe eine Bearbeitung geprüft. `node tools/replay/naturtest_chains.mjs [--base <Engine-Verzeichnis>]` misst alle zwölf Originale als ganze Ketten: Replay- und Faltfehler, Zustandsprobleme, Speichergleichheit, Züge, deren aufgezeichnete Antworten nicht mehr passen, und die erste Abweichung gegenüber einer Basis.
+- **HUD-fähiger Runner:** `tests/live_runner/hud_runner.test.js` (Klasse `tools`) und der Selbsttest mit Stub-Provider `npm run live:st:selftest`, sechster Lauf (docs/LIVE_RUNNER.md §6 „HUD-Bedienung“, §10).
+- **T3-Vervollständigung (Paket 6):** Die Kampfeinstiege der Originale K14-R #32/#40/#48/#51/#57/#58 und R-46 #68 waren nach Paket 2 noch blockiert. `naturtest_combat.test.js` prüft sie jetzt mit vier zusätzlichen Fällen (an P5 rot, am Kandidaten grün):
+  - Seine eigenen Annäherungsworte („I burst from the gorse and drive …“, „then charge …“, „I step … to ENGAGED“) sind sein Schritt näher, wenn der Angriff allein im Plan steht und das Ziel außer Reichweite ist. N5 B entscheidet den Rest.
+  - Ein schleichender Gang mit genau einem Angriff vor dem Kampf ist die verdeckte Annäherung, keine verbotene Kombination.
+  - Bei einem Einzelangriff zählt `"targets": null` als fehlende Liste.
+  - Schutzfälle: Worte der Kreatur („as she charges“) erzeugen keinen Schritt. Ebenso keiner bei einer bekannten Fähigkeit dieses Namens (Warrior Charge), bei einem Ziel schon in Reichweite, bei einer HUD-Wahl oder bei einer weiteren Handlung im Plan. „No movement was declared“ bleibt die Antwort, wo keine Annäherung gesagt ist (K14-R #33/#39).
+  - Bleibt ein Flächenangriff (Cleave) auch nach dem Schritt außer Reichweite, wird der Zug abgelehnt wie beim ausdrücklichen „Schritt + Cleave“ in HUD und Freitext: Die N5-B-Annäherung deckt nur die Reichweite eines Einzelziels (b19-warrior#141).
+- **Reisebewertung (§12.4):** `node tools/replay/naturtest_travel_eval.mjs --base <Engine-Verzeichnis> [--json <Datei>]` bewertet jeden Bewegungszug der zwölf Originale auf seinem Originalpräfix, für zwei Engines mit denselben Eingaben. Erfasst werden:
+  - Ergebnis: angekommen, Halt, geblieben, Szene, offen;
+  - gebuchte Minuten und Blockadeepisoden (zwei Bewegungszüge in Folge ohne Bewegung);
+  - Ziel: bekannt, neu, Szene, Fortsetzung, Vorhaben;
+  - Spannweite: lokal, Tor, Gebiet;
+  - offenes PULSE-Fenster;
+  - nach jeder Ankunft die Folgehandlung als Kette: ok, NOT DONE oder Fehler.
+  
+  Jeder Verbleib wird mit seiner Ursache aufgeführt.
+- **Abnahme (Paket 6, Abschlussstand):**
+  - `npm run test:release`: 444 Dateien, 4.417/4.417 Tests (nichts übersprungen, kein `todo`), mit der Gebietsreplayprobe `area_k_chain` (4/4); Batch 2.235 Fälle, 179 abweichend, alle mit exaktem Fingerabdruck, Ursache und Begründung angenommen; Modern 298 Fälle, 0 offen (5:12 min).
+  - `npm run test:tools` 254/254; Runner-Selbsttest mit Stub-Provider OK, 58/58 Prüfungen (`AVERETH_ST_DIR` auf die Sandbox-Checkout).
+  - HUD-Matrix im Browser 96/96 Prüfungen, 0 Seitenfehler; `npm run smoke:st:isolated` (`campaign_current`) 72/72.
+  - Originalketten: zwölf Läufe, 755 Züge, 0 Replay-, Fold- und Zustandsfehler, Speichern/Laden gleich.
+  - Die Abweichungen der Mechanikrunde (P2: T1, N5, T2; P4: N7, T4; P5: N9; P6: T3) stehen mit ihren Ursachentexten unter `causes` in `accepted.json`. Die Referenzbasis bleibt `b7e4dc9a`; ein Rebase gehört zu einer späteren Übernahme.
+  - Bericht: `recherche/AVERETH_MECHANIKVERBESSERUNGEN_UMSETZUNG.md` auf `main`.

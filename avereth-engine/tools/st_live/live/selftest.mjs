@@ -99,6 +99,19 @@ const r5 = await run(o5);
 const evaluation5 = JSON.parse(fs.readFileSync(path.join(r5.runDir, 'evaluation.json'), 'utf8'));
 const report5 = fs.readFileSync(path.join(r5.runDir, 'report.md'), 'utf8');
 
+// N10 B (ENT-426): the HUD-capable runner with the script provider on this SillyTavern: two tabs opened (looks: nothing
+// sent, the screen shown again in the same turn; the opened "Charakter" shows his HP), a destination of "Wege & Ziele" sent with "Aktion senden" (HUD alone:
+// real clicks, no planner), then words with a tab (mixed: the words go with SillyTavern's own send button)
+const guide6 = path.join(base, 'guide-hud.json');
+g.write(guide6, JSON.stringify({ id: 'selftest_hud', extends: 'guild_dungeon_loop', brief: 'selftest: HUD steps of the scripted player', scripted: [{ say: 'Mage' }, { say: 'Flame Lance + Blink' }, { hud: ['tab-sheet'] }, { hud: ['tab-travel'] }, { hud: ['~travel:', 'action-send'] }, { say: '*i look around the roadside*', hud: ['tab-sheet'] }] }, null, 1));
+const o6 = options(['--stub', '--st', ST, '--st-data', data, '--runs', path.join(base, 'runs'), '--player', 'scripted', '--guide', guide6, '--max-turns', '4'], { ...process.env, AVERETH_LIVE_API_KEY: '' });
+o6.configFile = null;
+const r6 = await run(o6);
+const chat6 = fs.readFileSync(path.join(r6.runDir, 'chat.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).filter((m) => 'mes' in m);
+const calls6 = JSON.parse(fs.readFileSync(path.join(r6.runDir, 'calls.json'), 'utf8'));
+const players6 = fs.readFileSync(path.join(r6.runDir, 'player.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const users6 = chat6.filter((m) => m.is_user);
+
 // ------------------------------------------------------------------------------------------------ checks
 const has = (f) => fs.existsSync(path.join(r.runDir, f));
 const read = (f) => (has(f) ? fs.readFileSync(path.join(r.runDir, f), 'utf8') : '');
@@ -162,12 +175,16 @@ const checks = {
     playerSeesTheHud: players.slice(3).length >= 1 && players.slice(3).every((p) => {
         const [msgs, hud = ''] = p.screen.split('[YOUR CHARACTER AND THE WORLD');
         const hp = evaluation.turns.find((t) => t.turn === p.about_turn)?.hp;
+        // P6: since the UI masterplan HP stands in the status bar over the input (shown after the HUD), no longer in the
+        // HUD under the reply; the runner did not read it, and this check was red from then until P6
         return Number.isFinite(hp) && hud.includes(`HP ${hp}/${hp}`) && /World — Day 1/.test(hud) && !/World — Day 1/.test(msgs);
     }),
     runnerToastsNotForThePlayer: (run1.toasts || []).every((t) => t.origin === 'runner' || t.origin === 'game') && (run1.toasts || []).filter((t) => t.origin === 'runner').every((t) => !players.some((p) => p.screen.includes(String(t.text || '').slice(0, 40)))),
     observationsMapped: players.every((p) => p.about_turn === p.turn - 1),
     // the empty narrator reply
-    systemTurnIsNoEmptyReply: r4.turnsLog[3]?.text === '#status' && r4.turnsLog[3]?.outcome === 'system' && r4.turnsLog[2]?.outcome === 'story' && r4.turnsLog[0]?.outcome === 'engine',
+    // a story reply whose world extraction was safely continued (build .105: soft_continued; the stub extractor answers no
+    // step) is a story reply as well; before P6 this asked for "story" only (red since then)
+    systemTurnIsNoEmptyReply: r4.turnsLog[3]?.text === '#status' && r4.turnsLog[3]?.outcome === 'system' && ['story', 'soft_continued'].includes(r4.turnsLog[2]?.outcome) && r4.turnsLog[0]?.outcome === 'engine',
     // Patch 8.4.2: after #status he sees his command as he wrote it and the HUD of the reply before as not updated;
     // after a story reply the HUD is the newest
     ownCommandAndOlderHud: (() => { const p = players4.find((x) => x.turn === 5)?.screen || ''; return /\[YOU\]\n#status\n/.test(p) && /the HUD of an EARLIER reply, NOT updated since: the System answer above is newer/.test(p); })()
@@ -181,6 +198,16 @@ const checks = {
         return msgs[0]?.name === 'Avereth V4' && (msgs[0].extra?.avereth?.events || []).some((e) => e.t === 'campaign.started') && msgs.every((m) => m.is_user || ['Avereth V4', 'Avereth System'].includes(m.name)) && !runJson(x.runDir).notes.some((n) => /no campaign at the greeting/.test(n));
     }),
     eventsExported: JSON.parse(read('avereth-events.json') || '[]').some((x) => x.events.some((e) => e.t === 'campaign.started')),
+    // N10 B: the scripted HUD player on SillyTavern (real clicks): a look, a HUD turn without the planner, a mixed turn
+    hudLookThenHudTurn: r6.turnsLog[2]?.via === 'hud' && r6.turnsLog[2]?.looks?.length === 2 && r6.turnsLog[2].looks.every((l) => l.steps?.every((x) => x.ok))
+        && r6.turnsLog[2].steps?.map((x) => x.ok).join() === 'true,true' && /^travel:/.test(r6.turnsLog[2].decision?.hud?.[0] || '') && r6.turnsLog[2].ok === true,
+    hudTurnBoundAsHudInput: users6[2]?.extra?.avereth_action_input?.selection?.kind === 'go' && users6[2].extra.avereth_action_input.mode === 'hud_roleplay',
+    hudTurnWithoutPlanner: calls6.some((c) => c.turn === 3 && c.role === 'narrator') && !calls6.some((c) => c.turn === 3 && c.role === 'plan'),
+    hudMixedTurn: r6.turnsLog[3]?.via === 'mixed' && r6.turnsLog[3]?.steps?.[0]?.ok === true && users6[3]?.mes === '*i look around the roadside*' && r6.turnsLog[3].ok === true,
+    hudPlayerSawTheControls: players6.some((p) => /\[HUD — CONTROLS YOU CAN USE \(key — label\)\]/.test(p.screen || '') && /- tab-travel/.test(p.screen || '')) && players6.some((p) => p.look === 1),
+    // P6: the tab he opened shows on his screen as it shows in the page ("Charakter": his stats)
+    hudPlayerSeesTheOpenTab: players6.some((p) => p.look === 1 && /\[OPEN TAB — Charakter\]/.test(p.screen || '')) && players6.some((p) => p.look === 2 && /\[OPEN TAB — Wege & Ziele\]/.test(p.screen || '')),
+    hudRunProfileUntouched: r6.protection.unchanged && r6.scan.hits.length === 0 && treeDiff(profileBefore, treeStat(data)).same,
 };
 console.log(JSON.stringify(checks, null, 1));
 console.log(`run folder: ${r.runDir}`);

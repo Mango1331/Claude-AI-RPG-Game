@@ -73,7 +73,7 @@ import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit,
+    promotion, takenByOthers, postBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement, settlementSplit, huntTermsText,
 } from './guild.js';
 import { goalState } from './objectives.js';
 
@@ -2420,7 +2420,8 @@ const HANDLERS = {
             // steward's inspection and signature a condition of the payout)
             // Prototype C (4.3.0-c.6): a hunt by its slip, goods by the goods (src/v4/guild.js proofTerms)
             const proof = envx?.c ? proofTerms(q, content) : isHunt(q, content) ? ` Proof: ${trophyText(q)} brought to a Guild hall; no local inspection, witness or signature is required.` : '';
-            const terms = `Contract memory: ${q.desired_end_state || objectiveText(q)}.${proof} The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (${q.payout_gold} gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in.`;
+            // Mechanik-Naturtest MECH-01: a world hunt's terms are its count rule; the notice's beast or farm is only its report
+            const terms = `Contract memory: ${huntTermsText(s, q) || q.desired_end_state || objectiveText(q)}.${proof} The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (${q.payout_gold} gold), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in.`;
             if (there) return { status: 'conditional', condition: 'arrive_guild_hall', line: `ACCEPTS, when he reaches the Guild hall — ${questLine(q)}: the clerk logs it and hands him its contract slip. ${terms} If the reply does not reach the hall, nothing is accepted.` };
             return { status: 'resolved', line: `ACCEPTS — ${questLine(q)} at the Guild desk; the clerk logs it and hands him its contract slip. ${terms}` };
         }

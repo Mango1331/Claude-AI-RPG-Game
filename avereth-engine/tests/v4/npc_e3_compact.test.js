@@ -13,6 +13,7 @@ import { run191 } from './batch191_lib.js';
 
 import { estimateTokens } from '../../src/util.js';
 import { placeName } from '../../src/v4/domain.js';
+import { huntTermsText, objectiveText } from '../../src/v4/guild.js';
 // Preserve the .199 capture. Verify the current wording before projecting only the
 // individually reviewed text changes back onto it. The full reconstructed byte stream,
 // each section's token count, each block hash and all measured card fields are still compared.
@@ -113,6 +114,15 @@ function measure(x) {
                 return q ? `- ${q.id} ${m[2]}` : line;
             }).join('\n');
             section = 'relevant';
+        } else if (block.startsWith('ACTIVE QUEST') && block.includes(', not a condition')) {
+            // Mechanik-Naturtest MECH-01 (guild.js huntTermsText): an active world hunt's quest memory states its count rule
+            // as its desired outcome, the notice's beast and place only as where they were seen, in place of the notice's
+            // outcome and its remembered work; back to the captured line, every other line as it was
+            historical = block.split('\n').map(line => {
+                const q = Object.values(x.state.quests).find(q => line.startsWith(`- ${q.title} | desired outcome: `) && huntTermsText(x.state, q));
+                return q ? line.replace(` | desired outcome: ${huntTermsText(x.state, q)}`, ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}`) : line;
+            }).join('\n');
+            section = 'quests';
         } else if (block.split('\n').includes('PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):')) {
             historical = block.replace(/^PLAYER ACTIONS [^\n]+/m, old);
             if (block.startsWith('PLAYER ACTIONS')) section = 'resolved';

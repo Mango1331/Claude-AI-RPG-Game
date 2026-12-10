@@ -527,7 +527,9 @@ export function goalText(s, content, q, { board = false, danger = false } = {}) 
     const kills = (q.objectives || []).filter((o) => o.verb === 'DEFEAT' && Number.isInteger(o.qty) && o.qty > 0);
     if (!kills.length) return '';
     const risk = danger ? ` · ${kills.map(o => o.qty).join(' + ')} kills total · ${huntDangerText(s, q)}` : '';
-    if (board || q.status !== 'active') return ` (${kills.map((o) => o.qty).join(' + ')})${risk}${q.status === 'listed' && activeHuntConflict(s, content, q) ? ' — ALREADY ACTIVE under another hunt; cannot take the same targets twice' : ''}`;
+    // MECH-01: the board says what counts before he takes it (huntTermsText), not only the HUD once taken
+    const rule = board && huntRuleText(s, q) ? ` · ${huntRuleText(s, q)}` : '';
+    if (board || q.status !== 'active') return ` (${kills.map((o) => o.qty).join(' + ')})${rule}${risk}${q.status === 'listed' && activeHuntConflict(s, content, q) ? ' — ALREADY ACTIVE under another hunt; cannot take the same targets twice' : ''}`;
     // T7 (Mechanikrunde): what the count of a world hunt takes, and why its latest ends of the family did not count
     const tally = defeatTally(s, content, q);
     const not = tally.flatMap((t) => t.not || []).slice(0, 2);
@@ -545,6 +547,22 @@ export function huntRuleText(s, q) {
     const levels = Array.isArray(h.levels) && h.levels.length === 2 ? h.levels : null;
     const lv = levels ? (h.age === 'young' ? `, level ${levels[0]}–${levels[1]}` : `, level ${levels[0]}+`) : '';
     return `counts: ${h.age === 'young' ? 'young' : 'grown'} ${head} kind${lv}, killed in his fights anywhere in ${placeName(s, huntRegion(s, h.area))}`;
+}
+
+/**
+ * Mechanik-Naturtest MECH-01 (ENT-420 N4 B, limited to the kind of contract the engine supports): a world hunt's terms as
+ * every reader gets them – the board, the clerk at acceptance, the quest panel, the narrator's quest memory and the
+ * catalog. A board hunt is a cull of its kind in its countryside (huntWhyNot); the beast, den, pack or farm its notice
+ * describes is where they were reported, never a further condition: no individual, leader or single farm is checked.
+ * (Natural test X-D-31103 #15–#22: the notice's "one large adder nesting … by the milestones" stood as the contract's
+ * whole terms, and the clerk sent him back for "the one the contract wants".) '' for any other contract.
+ */
+export function huntTermsText(s, q, { report = true } = {}) {
+    const rule = huntRuleText(s, q);
+    const o = rule ? (q.objectives || []).find((x) => x.verb === 'DEFEAT' && Number.isInteger(x.qty) && x.qty > 0) : null;
+    if (!o) return '';
+    const seen = report && o.what ? `; the notice's ${String(o.what).trim()}${o.where ? ` at ${String(o.where).trim()}` : ''} is only where they were seen, not a condition` : '';
+    return `${o.qty} kill${o.qty === 1 ? '' : 's'} — ${rule}${seen}`;
 }
 
 /** Does the contract allow its targets to be driven off ("driven off or destroyed", "Clear the hounds from …")? */

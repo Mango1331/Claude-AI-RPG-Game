@@ -163,6 +163,15 @@
    },
    "cause": "N7-GO",
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
+  },
+  "heron-250#115": {
+   "entry": "e9b74100591c637f0d99244243d216a4829989b0249235b9ed8712e52d1721e0",
+   "fields": {
+    "output": "2a89e40bfc2e64ddbbce9d754a693771d4bab7cf19007e38843d69f541350435",
+    "world": "fafe52ac8a2db8206370e3423379f50c411564caf6eb5c32d51114ab8d3c6c89"
+   },
+   "cause": "MECH01-board",
+   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit."
   }
  }
 }

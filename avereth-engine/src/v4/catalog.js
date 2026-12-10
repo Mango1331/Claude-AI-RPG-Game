@@ -21,7 +21,7 @@ import {
     approachingHere, lineage, belongsAt,
 } from './domain.js';
 import { catalogText } from './interpret.js';
-import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText, huntRuleText, huntRegion } from './guild.js';
+import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText, huntRuleText, huntRegion, huntTermsText } from './guild.js';
 import { knownNote, reportedPlaces } from './known.js';
 import { spoiled, profileOf, sourceText, gearText, gearMarketText, gearMarketHint } from './items.js';
 import { continueOptions, goalLines } from './intents.js';
@@ -366,7 +366,8 @@ function questInfo(state, content, q, { c = false } = {}) {
             q.hunt?.area && state.places[q.hunt.area] ? `target population: ${q.hunt.species} of ${q.hunt.area} (${state.places[q.hunt.area].name})${q.hunt.at && q.hunt.at !== q.hunt.area ? `, hunting ground ${q.hunt.at}` : ''}, body-plan ${q.hunt.anchor}, levels ${(q.hunt.levels || []).join('-')}${q.hunt.age === 'young' ? ', the young' : ''}; ${huntRuleText(state, q)} (${huntRegion(state, q.hunt.area)}); kills elsewhere are not this contract` : null,
             c && goalText(state, content, q, { danger: true }) ? `goal${goalText(state, content, q, { danger: true }).replace(/^ — | \(/, ': ').replace(/\)$/, '')}` : null,
             q.count_rule ? `fixed count rule: ${q.count_rule}; no narrative second condition or substitute; turn in explicitly at the Guild` : null,
-            q.desired_end_state ? `desired outcome: ${q.desired_end_state}` : null,
+            // Mechanik-Naturtest MECH-01: a world hunt's outcome is its count, the notice's beast or farm only its report
+            huntTermsText(state, q) ? `desired outcome: ${huntTermsText(state, q, { report: false })}; its notice is only where they were seen, not a condition` : q.desired_end_state ? `desired outcome: ${q.desired_end_state}` : null,
             (q.objectives || []).length ? `job memory: ${objectiveText(q)}` : null,
             progress ? `progress: ${progress}` : null,
             q.status === 'active' && defeatTally(state, content, q).length ? `defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : null,

@@ -2,7 +2,7 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466.",
- "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open.",
+ "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen).",
  "rules": [],
  "causes": {
   "T1": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
@@ -19,7 +19,8 @@
   "T3-hint": "T3 (ENT-421, Paket 6): Ein Wort für eine Bewegung in seiner Nachricht nennt keine Fähigkeit, die er nicht kennt („as the boar coils to charge“ ist die Bewegung des Tiers, nicht Warrior Charge). Der Planner-Angriff ohne Fähigkeit läuft als Grundangriff; bisher kam die Rückfrage nach der genannten, unbekannten Fähigkeit.",
   "T3-area": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht).",
   "MECH02-T1": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): Ein Flächenangriff um ihn (Cleave, Arcane Burst), dessen Ziel nach der erklärten Bewegung außer Reichweite steht, wird mit der Reichweitenmeldung eines Einzelangriffs abgelehnt (T1: Band des Ziels, Reichweite, „no movement was declared with it (step closer first)“) statt „Cleave needs a valid target ENGAGED with Alaric after the declared movement“. Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
-  "MECH02-open": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): N5 B gilt auch für einen Flächenangriff um ihn (Cleave, Arcane Burst). Erklärter Schritt näher + Flächenangriff, dessen Ziel nach dem Schritt noch außer Reichweite steht: vor einem Kampf an ein aufmerksames, bedrohliches Tier öffnet der Kampf ohne Hinterhalt mit seinem Schritt als Zug (das Tier handelt in Initiativreihenfolge; reicht der Angriff dann, wird er gemacht), an ein unaufmerksames oder harmloses ist der Schritt eine Szenenbewegung; im Kampf ist der Schritt sein Zug und der Angriff wird nicht gemacht und kostet nichts. Bisher wurde der ganze Zug abgelehnt („needs a valid target ENGAGED … after the declared movement“), weil die Flächenablehnung keine Reichweitenmeldung war."
+  "MECH02-open": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): N5 B gilt auch für einen Flächenangriff um ihn (Cleave, Arcane Burst). Erklärter Schritt näher + Flächenangriff, dessen Ziel nach dem Schritt noch außer Reichweite steht: vor einem Kampf an ein aufmerksames, bedrohliches Tier öffnet der Kampf ohne Hinterhalt mit seinem Schritt als Zug (das Tier handelt in Initiativreihenfolge; reicht der Angriff dann, wird er gemacht), an ein unaufmerksames oder harmloses ist der Schritt eine Szenenbewegung; im Kampf ist der Schritt sein Zug und der Angriff wird nicht gemacht und kostet nichts. Bisher wurde der ganze Zug abgelehnt („needs a valid target ENGAGED … after the declared movement“), weil die Flächenablehnung keine Reichweitenmeldung war.",
+  "MECH01-board": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettzeilen einer Weltjagd nennen ihre Zählregel (guild.js huntRuleText: „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“), bevor er den Vertrag annimmt; bisher nur das HUD nach der Annahme. Nur der Text der Brettlesung (outcome.actions, engine_lines) ändert sich; Verträge, Populationen, Zählung, Buchungen und Welt bleiben gleich."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1257,6 +1258,156 @@
    "category": "mechanical",
    "cause": "MECH02-open",
    "reason": "„I charge downslope to ENGAGED range … open with Cleave“ (LONG): Kampfbeginn mit der Rotte, Schritt LONG→MEDIUM, Cleave nicht gemacht; bisher not_executed."
+  },
+  "b16-rogue-sale#5": {
+   "fingerprint": "sha256:0a0587d90f7023abaa750a82ce6b184767b5ddd290fe35df99e687ce98ea869b",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-mage#5": {
+   "fingerprint": "sha256:82ba20279d57bccc92f34904adf156fb82688533b2dd528f4b8a7aa1bc2ffc2f",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-mage#71": {
+   "fingerprint": "sha256:3bb5e9831aaacac399eda35c97bf88fddcadb54f22983d73ca314aa98818a669",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-mage#141": {
+   "fingerprint": "sha256:14228177a92ece6da132ccbc8885c9c6f2fcfa83875ec7d4069650c49fd8c48f",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-rogue#5": {
+   "fingerprint": "sha256:f337c0f8f63b8882397f53b994bff56d5413c78c93b7795d8993eb1d414709d4",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-rogue#97": {
+   "fingerprint": "sha256:3265b99e014c4d9647d1cb508029e06a9f48919460bf2619a9ccfbe37de15fd2",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-rogue#219": {
+   "fingerprint": "sha256:df01b73cf23960937aeca63c25ddf1ec3748104a9c8f3519391745050fbd0b71",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#11": {
+   "fingerprint": "sha256:3ac037661f57e3da96763763fd6b0800bb6d2e3ca73b05a017a3b81026ed36af",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#25": {
+   "fingerprint": "sha256:60402e1c24d5c1723f4218b937ad1296f6a6c90221a146169971e0dbd325c01b",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#135": {
+   "fingerprint": "sha256:438ba84dd974b750e4016fa85c2268b281b61c1bf8b52326ff29b22fcf8a8bce",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#159": {
+   "fingerprint": "sha256:c487899c96f32d3553753cc0907a00f64817d1196e7d1724ee62d0110d3d6f48",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#217": {
+   "fingerprint": "sha256:3f79b186084b9b2bf5072ef7c305bc1275dded056935fda61ff0aa6de3699135",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#261": {
+   "fingerprint": "sha256:5d45e7ed1c722deb2fd4ff4b1e1dc213a45dd80bc6f4575e210b8a071810a3c3",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b17-warrior#295": {
+   "fingerprint": "sha256:3bad0f11d016683319e7fdfca37f51ad8bf82516fd5816babaf3d82a89a167b5",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b18-mage#7": {
+   "fingerprint": "sha256:fcffd10849290fa0d93297c4719e71f1d6c132af7ad0a4c44c7edea6d4f2e7b4",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b18-rogue#5": {
+   "fingerprint": "sha256:2f7aaf9496390b4bc100a013d8bc1ac984aa7981146904628e97641f9a958a4d",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b18-warrior#5": {
+   "fingerprint": "sha256:6c542c7be86d23c4593d5724f472d2208b523ce44ee629e2b2111d399d878ace",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b18-warrior#191": {
+   "fingerprint": "sha256:c1ba3fdbf60b4f67450a4174bc2987b6d6d2c4068409e14c9d9907a7cd387106",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b18-warrior#325": {
+   "fingerprint": "sha256:66a1030dd8334c10a8d8242710f8814345d51435ef0ade5a66fa4dfb42b1dd30",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-mage#13": {
+   "fingerprint": "sha256:9eb54fc5123c9bcb3ca35cbc76a5fd690de848428c52708aa99819f261702a5a",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-mage#167": {
+   "fingerprint": "sha256:d66e0cc3526fa45019098a64766bf9c59d640194ff1ceb7590a4a5078eaad815",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-rogue#13": {
+   "fingerprint": "sha256:ad21bf6acad1bd18b55c06b9f34f879fac2963752651551cc03aecc215e1e0f9",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-warrior#7": {
+   "fingerprint": "sha256:a3f6c491a9afb6ad8814e40a3f6e316baac7717f1f8eb89f1c32c0c79a204c8f",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-warrior#171": {
+   "fingerprint": "sha256:a11b42f4f1854b2eb625695545e1519568248bb917e8a81d2fd87936a5c68748",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b19-warrior#351": {
+   "fingerprint": "sha256:ef359b776760f4fe989dfcfd47cb03edcfaa78da2d6f39b47f1cd5bff8999e08",
+   "category": "protocol",
+   "cause": "MECH01-board",
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   }
  },
  "engine": "4.3.0-c.6.6.287"

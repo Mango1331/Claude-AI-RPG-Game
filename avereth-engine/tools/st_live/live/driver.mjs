@@ -70,9 +70,10 @@ export function toastOrigin(t, spans, now = Date.now()) {
 }
 
 export class Driver {
-    constructor(page, { turnTimeoutMs = 15 * 60 * 1000, quietMs = 1500, connectTimeoutMs = 20000, log = () => {} } = {}) {
+    constructor(page, { turnTimeoutMs = 15 * 60 * 1000, quietMs = 1500, connectTimeoutMs = 20000, settleMs = 120000, log = () => {} } = {}) {
         this.page = page;
         this.turnTimeoutMs = turnTimeoutMs;
+        this.settleMs = settleMs;
         this.quietMs = quietMs;
         this.connectTimeoutMs = connectTimeoutMs;
         this.log = log;
@@ -311,9 +312,26 @@ export class Driver {
     }
 
     /** The checks before any input: nothing is entered when the page is busy, blocked, offline or in another chat. */
+    /**
+     * HUD-11 (Mechanik-Naturtest 10.12.2026, M3-R-32061 turn 45): a world takeover or a save the page itself is running
+     * ("Weltabgleich läuft", "Speichern läuft"; src/action_status.js, retry:false) ends by itself. He had pressed "Erneut
+     * übernehmen" with his words; the send came while the takeover ran (4 s), the page kept the words (right), and the next
+     * look found the page still running and ended the run. A player waits for it, as for a reply: at most settleMs, then the
+     * page is read as it is (a block that does not end still stops the run).
+     */
+    async settled() {
+        const t0 = Date.now();
+        let last = await this.probe();
+        while (last.engineBlocked && /läuft/.test(last.engineStatus || '') && Date.now() - t0 < this.settleMs) {
+            await this.page.waitForTimeout(500);
+            last = await this.probe();
+        }
+        return last;
+    }
+
     async ready({ requireReady = false } = {}) {
         if (this.persistenceBlocked) return { ok: false, problem: 'chat persistence failed', ms: 0 };
-        const before = await this.probe();
+        const before = requireReady ? await this.settled() : await this.probe();
         this.uiSample = {submittedAt:null, visibleMs:null, usableMs:null};
         const failuresBefore = this.saveFailures.length;
         if (requireReady && before.engineBlocked) return {ok:false, problem:before.engineStatus, ms:0};
@@ -373,6 +391,7 @@ export class Driver {
             steps.push({ step: raw, ok: true });
             await p.waitForTimeout(250);
             if ((await this.probe()).len > before.len) sent = true;
+            else if ((await this.settled()).len > before.len) sent = true;
         }
         if (!sent && words) {
             if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();

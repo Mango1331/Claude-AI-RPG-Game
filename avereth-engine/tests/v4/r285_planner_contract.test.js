@@ -338,9 +338,12 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         sizes.push(before.length);
         // the lines the contract replaced, and no other line (a fight has no go line and no travel_frame)
         const was = linesOnly(before, now), is = linesOnly(now, before);
-        assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', 'travel_frame']), '1', '7b', '7d'], JSON.stringify({ fight, privateQuests }));
+        // Mechanikrunde N6 A (ENT-422): Ruleset 2's use line (content/commands.json plan_summary) adds his use of a thing
+        // where it is; Ruleset 1 keeps the use line of plan-c0.5
+        assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', '- use {object, qty}', 'travel_frame']), '1', '7b', '7d'], JSON.stringify({ fight, privateQuests }));
         // Arch-Paket 4 (§13.6): Ruleset 2's story prompt adds the unlisted rule after the relation rule (UNLISTED_RULE)
-        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : [''])]);
+        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', '- use {object, qty}', 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : [''])]);
+        if (!fight) assert.equal(is[1], `${was[1]} Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.`);
         // rule 1 without the way to 7d; 7b with go.to {scene} for an approach here; 7d with "whenever she is ready" among the
         // cases of no movement, never a go with after
         assert.match(was[was.length - 3], /a plan or a condition for later \("if it moves, I'll …", "next time …"\), a memory/);
@@ -351,7 +354,7 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         // the go line of Runtime V4-A (P1) and the travel_frame instruction where the relation rule stands
         assert.equal(was[0], '- go {to, within}: For local movement toward a perceptible person, sign or vantage in this scene use to:{"scene":"focus in his words"}. Looking alone takes no GO. Following directions out of a building or into another site changes the location. For actual travel, entry or crossing use the established place id, or {"new":"place name"} for a genuinely new site. within is only the established habitat for exploring an unnamed part of it.');
         assert.ok(before.includes('\n\ntravel_frame: "stay" for directions only, refusal, postponement or an unaccepted proposal; "local" if ordinary scene details are unrestricted. For a chosen or requested continuation without unconditional GO: {"choice":"literal player words","to":"destination in choice","with":"present guide ID","after":"short literal subject of the prerequisite"}; use null for absent details. This books no departure. An actual walk to someone or to trade at a visible nearby business is GO to its established place; moving up to someone already present is ordinary scene action.\n\n'));
-        assert.equal(is[1], RELATION_RULE);
+        assert.equal(is[2], RELATION_RULE);
     }
     // Paket 1C: the same prompt but its money in gold (rule 11, the max/min/amount/agreed field names, the bed and ferry examples):
     // until A0 [51004, 50441, 21344, 20948]

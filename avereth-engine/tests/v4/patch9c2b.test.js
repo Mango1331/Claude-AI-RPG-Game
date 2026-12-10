@@ -218,9 +218,13 @@ test('9C-2b (4): no Skill without possession, a named technique, the Rank, outsi
         assert.equal(lastUser(g).events.some((e) => ['skill.defined', 'object.consumed', 'growth.opened'].includes(e.t)), false);
         await reply(g);
     };
-    // a stone in someone else's hands: the agency guard takes no use of it (nothing he holds)
+    // a stone in someone else's hands: nothing he holds. Mechanikrunde N6 A (ENT-422): his use of a thing where it is (here
+    // in Tobin's hands) is kept and resolved as a use in place, which books no power and changes no possession; until
+    // then the agency guard dropped it (not_held)
     await use(g, '*i wake the skill stone*', 'obj.his');
-    assert.deepEqual(lastUser(g).plan.dropped.map((x) => x.rule), ['not_held']);
+    assert.deepEqual(lastUser(g).plan.dropped.map((x) => x.rule), []);
+    assert.match(outcomeOf(g).actions.join(' '), /USES HERE — Skill Stone of Embers, where it is: it is not his; nothing of it is used up and the engine books no effect of it \(no meal, no healing, no power\), and it stays Tobin's/);
+    assert.deepEqual(g.state().objects['obj.his'].holder, { entity: 'npc.tobin' });
     assert.equal(lastUser(g).events.some((e) => ['skill.defined', 'object.consumed'].includes(e.t)), false);
     await reply(g);
     await refused('obj.vague', /what technique it holds was never established/);

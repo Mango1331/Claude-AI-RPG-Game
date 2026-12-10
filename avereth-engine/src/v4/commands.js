@@ -53,7 +53,7 @@ import { resolvePlaceRef } from './place_book.js';
 import { stepFields, GATE_WORDS, settlementArea, scopeOf, marksOf, placeSide, exitOf, approachFront, covers } from './movement.js';
 import { makeResolver } from '../delta.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
-import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
+import { freeObjectId, useOf, usedUpByUse, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, gearProfile, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
 import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
@@ -978,6 +978,8 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
     // achieves is the story's, in the world; a Skill, Learning Progress or a new ability only the engine books
     const growth = c && rulesetOf(s) >= 2 ? ' Using it gives him no Skill, no Learning Progress and no new ability or power: the engine books those, and it booked none here.' : '';
     if (use === 'tool' || use === 'equipment') return { status: 'resolved', line: `USES — ${o.name} (a tool: it stays with him, not used up; the story tells what it achieves).${growth}` };
+    // T8 (Mechanikrunde, ENT-422): a resource or material he uses as he would a tool is not used up (crafting spends it)
+    if (!usedUpByUse(content, o)) return { status: 'resolved', line: `USES — ${o.name} (it stays with him, not used up: a material is spent only by crafting; the story tells what it achieves).${growth}` };
     const n = Math.min(units, o.qty ?? 1);
     const left = (o.qty ?? 1) - n;
     if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -n, why: 'used' } });
@@ -987,6 +989,27 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
         return { status: 'resolved', line: `EATS — ${unitsOf(n, o.unit || 'portion')} of ${o.name}; ${left > 0 ? `${unitsOf(left, o.unit || 'portion')} left, still his` : 'none left'}.${off} No other meal is eaten or used up.` };
     }
     return { status: 'resolved', line: `USES — ${o.name}${n > 1 ? ` (${n})` : ''}; ${left > 0 ? `used up: ${n}, ${left} left` : 'it is used up'}.` };
+}
+
+/** N6 A: a thing he can use where it is: lying at his place, or held by someone present (never one inside a closed room). */
+function usableHere(s, o) {
+    if (!o || o.holder?.consumed || (o.qty ?? 1) === 0) return false;
+    if (o.holder?.loc) return o.holder.loc === s.scene.at;
+    return !!o.holder?.entity && o.holder.entity !== 'pc' && (s.scene.present || []).includes(o.holder.entity);
+}
+
+/**
+ * N6 A (Mechanikrunde nach dem Naturtest, ENT-422): his use of a thing where it is. No change of possession, nothing
+ * used up; a consumable or food that is not his gives no effect of the engine (tried in K13/K14: the measuring stone, a
+ * jug, a rope, a second dead snake ended in his pack for the rest of the run). Taking it along stays take; buying,
+ * a gift, loot, crafting, handing over and reserved contract things keep their own paths.
+ */
+function useInPlace(s, content, o) {
+    const keeper = o.holder?.entity ? who(s, o.holder.entity) : null;
+    const where = keeper ? `it stays ${keeper}'s` : 'it stays where it lies';
+    if (usedUpByUse(content, o) || restoreOf(content, o) || itemEffectOf(content, o)?.attack || o.return_stone || profileOf(content, o)?.kind === 'skill_source')
+        return { status: 'resolved', reason: 'used where it is', line: `USES HERE — ${o.name}, where it is: it is not his; nothing of it is used up and the engine books no effect of it (no meal, no healing, no power), and ${where}. Using it does not make it his.` };
+    return { status: 'resolved', reason: 'used where it is', line: `USES HERE — ${o.name}, where it is: using it does not make it his, and ${where}; the story tells what it achieves.` };
 }
 
 /**
@@ -1971,6 +1994,10 @@ const HANDLERS = {
             return { status: 'resolved', line: `USES — ${content.items.get(tpl)?.name || tpl} (his gear: it stays equipped and is not used up; the story tells what it does).` };
         }
         const o = objectOf(s, content, c.object);
+        // N6 A (Mechanikrunde nach dem Naturtest, ENT-422): a thing here he only uses where it is (touches, drinks from,
+        // pulls a little way, holds a moment) does not become his: no change of possession. What is not his is not used
+        // up and gives no effect the engine books (no meal, no healing, no stone woken); a thing of his own is used as before
+        if (o && o.holder?.entity !== 'pc' && envx?.c && rulesetOf(s) >= 2 && usableHere(s, o)) return useInPlace(s, content, o);
         if (!o || o.holder?.entity !== 'pc') return { status: 'refused', reason: 'he does not hold it', line: `CANNOT USE — he does not hold ${o ? o.name : 'that'}.` };
         return useItem(s, content, o, { qty: c.qty, seq: c.seq, ctx, emit, c: !!envx?.c });
     },

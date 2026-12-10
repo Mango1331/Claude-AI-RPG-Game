@@ -54,6 +54,22 @@ export function freeObjectId(state, base) {
 }
 
 /**
+ * T8 (Mechanikrunde nach dem Naturtest, ENT-422; K13-R #49: a sound crystal shard he lowered on canvas as a lure was
+ * used up): whether his use of a thing uses it up. Only what he eats (food) and a consumable by its kind (content rules
+ * item_patterns consumable: potions, oil, torches, bandages, arrows …; ammunition) is used up by use; a tool, gear, a
+ * document, and a resource or material he uses as he would a tool are not (crafting spends materials: activity craft).
+ */
+export function usedUpByUse(content, o) {
+    const use = useOf(content, o);
+    if (use === 'food') return true;
+    if (use !== 'consumable') return false;
+    const gear = o?.profile === null && !o?.template ? null : gearOf(content, o?.template || o?.name);
+    if (gear?.slot === 'ammo') return true;
+    const p = patterns(content), w = words(o?.name);
+    return !!(p.food?.test(w) || p.consumable?.test(w));
+}
+
+/**
  * The behaviour of a thing: 'equipment' | 'tool' | 'consumable' | 'food'.
  * @param {{name: string, kind?: string, use?: string, template?: string}} o an object, or a sheet item
  */

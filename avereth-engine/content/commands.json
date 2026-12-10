@@ -260,6 +260,7 @@
     {
       "type": "use",
       "summary": "Alaric uses something he holds: a tool (flint and steel, a rope: it stays his), food he eats (qty: the portions he eats, one meal is 1; cooking it first is activity craft), a potion he drinks, oil he burns. A thing he holds is never a skill. A thing he takes in this message: {\"new\": \"<it>\"} after its take. A Skill Stone he activates now is use with its id (the engine decides what he learns from it).",
+      "plan_summary": "Alaric uses something he holds: a tool (flint and steel, a rope: it stays his), food he eats (qty: the portions he eats, one meal is 1; cooking it first is activity craft), a potion he drinks, oil he burns. A thing he holds is never a skill. A thing he takes in this message: {\"new\": \"<it>\"} after its take. A Skill Stone he activates now is use with its id (the engine decides what he learns from it). Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.",
       "args": {
         "object": {
           "ref": "object"

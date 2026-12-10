@@ -706,6 +706,8 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         inGuildHall: !!hallOf(state, state.scene.at),
         guildHalls: new Set([catalog.here.id, ...catalog.places.map((p) => p.id)].filter((id) => hallOf(state, id) === id)),
         guildJourney: c => rulesetOf(state) >= 2 && guildJourney(state, c),
+        // N6 A (Mechanikrunde, ENT-422): Ruleset 2 resolves his use of a thing where it is (commands.js useInPlace)
+        useInPlace: rulesetOf(state) >= 2,
         present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean) })),
         objects,
         registrationPending: !!reg,

@@ -1,7 +1,15 @@
 {
  "format": "avereth-modern-accepted-1",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "rules": [],
+ "rules": [
+  {
+   "prompts": [
+    "plan",
+    "plan_repair"
+   ],
+   "reason": "Mechanikrunde Paket 3, N6 A (ENT-422, §12.6): die Befehlszeile use des Planervertrags (content/commands.json plan_summary, nur Ruleset 2, nur Story-Prompt) nennt zusätzlich den Gebrauch einer fremden Sache dort, wo sie ist („Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.“, +199 Zeichen). Geprüft gegen 2a4ce04c: Planer-Systemprompt Ruleset 2 Story mit und ohne private Aufträge unterscheidet sich nur in dieser einen Zeile; Kampfprompts, Ruleset-1-Prompts (plan-c0.5) und der Interpreterprompt (V4-A) byte-gleich. 117 Fälle ändern nur Prompt-Fingerabdrücke (plan in 117, plan_repair in 10); Ausgabe und Welt aller 298 Fälle unverändert."
+  }
+ ],
  "cases": {
   "moss-242#76": {
    "entry": "d508c0323b1e205bb194a57b7c1e0923b82c6f77f25db8fe1199e44ff7ac3bbe",

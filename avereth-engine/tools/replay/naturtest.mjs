@@ -42,9 +42,9 @@ function scripted(answers = []) {
 /**
  * Replay player turn `turn` of run `id` on engine E (tools/replay/replay.mjs engineAt). With `chat` (a chat of an earlier
  * replay: chain mode) the prefix is that chat instead of the original. Returns {chat, index, before, after, events,
- * replyEvents, action, asked, errors}.
+ * replyEvents, action, asked, errors}. answers: planner answers in place of the recorded ones ({purpose, content}); text: his words in place of the recorded ones (with answers that quote them).
  */
-export async function replayTurn(E, id, turn, { reply = true, chat = null } = {}) {
+export async function replayTurn(E, id, turn, { reply = true, chat = null, answers = null, text = null } = {}) {
     const run = loadNaturtest(id);
     const i = userIndex(run, turn);
     const prefix = chat ? chat.slice(0, i) : run.messages.slice(0, i);
@@ -53,9 +53,12 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null } = {}
     const command = !!user.extra?.avereth?.command;
     delete user.extra.avereth;
     if (command) user.is_system = false;
+    if (text != null) user.mes = text;
     copy.push(user);
     const errors = [];
-    const plan = scripted(run.answers[i]);
+    // answers: other planner answers for this turn (a counter-check of the same state, e.g. the plan the corrected
+    // planner rule asks for); the recorded ones otherwise
+    const plan = scripted(answers || run.answers[i]);
     let action = null;
     try { action = (await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm })).action; }
     catch (e) { errors.push(`plan: ${e.message}`); }

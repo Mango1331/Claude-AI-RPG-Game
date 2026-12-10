@@ -249,7 +249,7 @@
           "nullable": true
         }
       },
-      "summary": "an animal or monster the reply shows (count for a group of one kind): species its in-world name, anchor the nearest body plan, desc a few identifying words; a known one by id. young: true only for a juvenile. here: false for one only seen far off or elsewhere. threat false for one that is no foe (livestock, a pet, a pack animal); stronger true only for one clearly bigger or stronger than ordinary ones of its kind; more true when they join others of the kind already here; across: the reply's words when seen through the entrance of the Dungeon he approaches."
+      "summary": "an animal or monster the reply shows (count for a group of one kind): species its in-world name, anchor the nearest body plan, desc a few identifying words; a known one by id. young: true only for a juvenile. here: false for one only seen far off or elsewhere. threat false for one that is no foe (livestock, a pet, a pack animal); stronger true only for one clearly bigger or stronger than ordinary ones of its kind; individual_rank \"E\" only for a single one the reply itself establishes as an exceptional individual far beyond its kind (a famed or monstrous one), never for an ordinary, wary, hurt or scarred one or the quarry of a contract; more true when they join others of the kind already here; across: the reply's words when seen through the entrance of the Dungeon he approaches."
     },
     {
       "type": "dead",

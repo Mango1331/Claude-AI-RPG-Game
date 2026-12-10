@@ -28,16 +28,17 @@ export function userIndex(run, turn) {
 }
 function scripted(answers = []) {
     const queue = [...answers];
-    const asked = [];
+    const asked = [], prompts = [];
     const role = (p) => String(p).replace(/_(?:repair|recovery|emergency)$/, '');
-    const llm = async ({ purpose }) => {
+    const llm = async ({ purpose, messages }) => {
         asked.push(purpose);
+        prompts.push({ purpose, messages });
         const next = queue.shift();
         if (!next || role(next.purpose) !== role(purpose)) throw Object.assign(new Error(`replay: recorded ${next?.purpose || 'nothing'}, asked ${purpose}`), { code: 'REPLAY_UNSCRIPTED' });
         if (next.error) throw Object.assign(new Error('replayed provider error'), { code: 'LLM_PROVIDER' });
         return next.content;
     };
-    return { llm, asked, unused: () => queue.length };
+    return { llm, asked, prompts, unused: () => queue.length };
 }
 
 /**
@@ -106,7 +107,7 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     const before = E.host.foldChat(copy, i).state;
     const folded = E.host.foldChat(copy);
     if (folded.errors?.length) errors.push(...folded.errors.map((e) => `fold: ${e.message || e}`));
-    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, context, asked: [...plan.asked, ...extract.asked], errors, carried };
+    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, context, asked: [...plan.asked, ...extract.asked], prompts: [...plan.prompts, ...extract.prompts], errors, carried };
 }
 
 /** Replay player turns from..to in a chain: each on the chat the previous replay left (narrator texts stay the original). */

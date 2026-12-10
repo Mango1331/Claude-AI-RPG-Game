@@ -23,38 +23,45 @@
     "plan_repair"
    ],
    "reason": "Mechanik-Naturtest 10.12.2026, B-01 (travel_time_flat): der Erzählerkontext (src/context.js wayTimeLine) nennt unter TRAVEL THIS TURN die Zeit, die die Welt für einen Weg zu einem bekannten Ort außerhalb eines Dungeons bucht (arrival.js arrivalFloor, die festen 15/60), und die ungefähre Ankunftszeit: „WAY TIME — the engine books N minutes on the road for this way: he arrives at about HH:MM (Tageszeit). Let the way's length and the light match it.“ 28 Fälle ändern nur den Erzählerprompt (Fingerabdruck narrator); Ausgabe, Welt und alle übrigen Prompts unverändert; in allen 28 stimmt die genannte Zeit mit der gebuchten überein (15 oder 60 Minuten). Die Regel nennt plan und plan_repair mit, weil 24 dieser Fälle schon den nach der Regel N6 A angenommenen Planerprompt geändert haben (eine Regel deckt einen Fall nur ganz); für plan und plan_repair nimmt sie nichts an, was N6 A nicht schon annimmt."
+  },
+  {
+   "prompts": [
+    "extract",
+    "extract_emergency"
+   ],
+   "reason": "Mechanik-Naturtest 10.12.2026, B-02 (M1-D-31009-T2 #10: der Wolf eines L1-Auftrags kam mit individual_rank \"E\" und wurde Stufe 21, HP 115, ohne Population; die Erzählung sagte \"no legend\", \"wary and winded\"): das Feld individual_rank der Kreaturzeile hatte im Extractor-Vertrag keine Erklärung. content/deltas.json nennt es jetzt: nur für ein einzelnes Tier, das die Antwort selbst als außergewöhnlich weit über seiner Art etabliert (berühmt oder ungeheuer), nie für ein gewöhnliches, scheues, verletztes oder vernarbtes oder für die Beute eines Auftrags. Nur der Extractorprompt ändert sich; Ausgabe und Welt aller 298 Fälle unverändert (die 5 exakten Einträge und vale-242#24/#34 mit neuem Fingerabdruck, Ausgabe/Welt geprüft gleich)."
   }
  ],
  "cases": {
   "moss-242#76": {
-   "entry": "9074ff37b4727bde243499a319c074dbe16668cfa3c5d6d4036b83eed233c97a",
+   "entry": "9dc07062efeff739a9a5415a06235a8393c99bcc0a29bf62182bd66d1f576cc7",
    "fields": {
     "output": "892a3a60ecf5cb2cfe0a38691cc11ce5f0d295834bb851d1414d5cee8fd19bfd",
     "world": "eaf061061d26b026e646b7d0038fbf19ac31efe85734fa543ba30b9976a9a8ab",
     "prompts": [
      [
       "extract",
-      "469fee1d9128ede0f89d257010c7a6ce34fc63b8b9d338bb6ce056dc14bbb259"
+      "d1d734d3b9b40c9e1c40f6e17783c1bfe0ce060fdc542dbb994aa5bf0997af98"
      ]
     ]
    },
    "cause": "T2",
-   "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu."
+   "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "aa-234#43": {
-   "entry": "e6b2161bc5df4ee2988279d4b4afd1254be827fb342e996670931098705e3d40",
+   "entry": "9852dc22ca9fde720952948555b9a642ced82ca5b5e6280a6e80bb51efc9eaba",
    "fields": {
     "output": "9f50e964d24c09bca43eb6a6800a19e923aaae87e26a6a1b1e5756227b126b43",
     "world": "d5581b6e54eeaffeed4609c8628049bd68d6836feab541fcecd059ed6d9749b3",
     "prompts": [
      [
       "extract",
-      "2d4e6143c0ec95850012c3f82fc956ea389a2af4e34128e3feb6072b430f94b5"
+      "1c2f538a39300502872cfba4650d02a5e12d8cb2e53ec70c6aa5a50a268b4d22"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "ak-235#72": {
    "entry": "38eb0bcd3ac8c1c9f392af8026b3aa8be37f0a54899f027c376715cd4e22220e",
@@ -75,19 +82,19 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
   },
   "flint-243#44": {
-   "entry": "121996061fda810a34c10dc30ea02f9e6dde7bb298f01bb9ab10ebe5c4dbef5e",
+   "entry": "d297758ec8751789fa2a455af99c1cb442d7f5e75e3c24f94a8a4c6163ef8192",
    "fields": {
     "output": "ebc0d11f961c5ac1983a0be8d20e3b94a33bf559f00201e6ae9c27b6d29859bf",
     "world": "720f902c52ebcab77faf50f3528ce375ad051a6f3237b843fb0bc1881240487f",
     "prompts": [
      [
       "extract",
-      "0e8a6ec14bcd264960226d0fdc356be92b7604284e9375a0f17d92d078a5784d"
+      "d74b6b10cac345c331753a3861facff388533d5862a0e16eaf5e738ec40f6d2f"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft im ersten Abschnitt der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft im ersten Abschnitt der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "hazel-248#21": {
    "entry": "265477d94eeee3c15a78e3c7651a2507b6a55a8f098edd240990e1e204bde5ed",
@@ -153,19 +160,19 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the manual counter“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the manual counter, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
   },
   "quill-244#86": {
-   "entry": "70117a70443691aa75c6293513006a62fc00c63b6f707c4558a2330da7736fdd",
+   "entry": "d318c2bba0edc950214f6d92983e97ad753ffe280eedc3d914133922c4311210",
    "fields": {
     "output": "cd09e0d15c1da789761c73b481129c2d296f6982df27e7fe90dcff52a5fb31d8",
     "world": "c21345b3af9ea7444676195ab06899a25ce79a8a31bd4cad0c9b00505f14281b",
     "prompts": [
      [
       "extract",
-      "7cf5543b6b387ce221903ce25e4a85ffc112f4e41eb3417e1c8e7a45c3cd0a7c"
+      "314abafb30429fba210ed60dd83d8d385fc3a71db9c88be523f1fcdce966dc27"
      ]
     ]
    },
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "rook-250#11": {
    "entry": "a21857db5b469fe04dcb8d35bfffef420bececf1eda26d1819c8de59d518012a",
@@ -186,19 +193,19 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market district“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market district, here in Ashbridge“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
   },
   "slate-242#44": {
-   "entry": "03f5660959f2c67510f07756b08766a285b362e5e42bb10ef9b5d73db7333852",
+   "entry": "9da97def23fffde65aa19ab2bd9ad00f0206667f4708a4ab6c9573778c2f7b43",
    "fields": {
     "output": "01cf1af53dde1c014038f00cd1290e3f0cc84fe51f84e5bc1926b6eda937435e",
     "world": "84b49796fa0af6686feaa3aaa6d309122e21b2440b4e639c81232c765e3e153d",
     "prompts": [
      [
       "extract",
-      "826168bebc1de8d1ea235050b5dbdc32c40c7e000a4b2ae46cb003694eb9cc46"
+      "245c5844535cfc389dbccae783b739e59f46747b410dfc64b3d3484be0e3a646"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "vale-242#19": {
    "entry": "24cfcd637a3d6604c1e0f0de12a92ebb60c60f94fece59ba80f66860b64c4e1d",
@@ -219,32 +226,32 @@
    "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit."
   },
   "vale-242#24": {
-   "entry": "aba0c6cf9dc5d96f57e4b51f87d845480ffda85c61a0959f7786dde38c5d589c",
+   "entry": "088c1346f21bfcfa7029bf7f9bcd6b719f8566a30e850ba50463eefc50993b64",
    "fields": {
     "prompts": [
      [
       "extract",
-      "3b37bd575f0bf3419b7b08fffc1917e37810aff7b2fdd9eb7f3432e2c3dded02"
+      "0facc853a7004bfdc619025875335ae3d16fc77e11af8bc36568217e47de5033"
      ]
     ]
    },
    "known_error": true,
    "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu."
+   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   },
   "vale-242#34": {
-   "entry": "0c813c06bd1232802e1aa5e9a211232c5621bc0062ae7c87a6c1b767a6e0c1f5",
+   "entry": "93b3f75847dac596fc37d0675b56d315fe8692a341eae9301f61323b128ff5a3",
    "fields": {
     "prompts": [
      [
       "extract",
-      "f894669437e36884bfdc84b4f37770b043b2fa8fd20a412448df2e8cfba0075f"
+      "a526716e621acb55276d1e4b798da265fbfd8b91c53ed68f49e1ba48afc124d1"
      ]
     ]
    },
    "known_error": true,
    "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu."
+   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
   }
  }
 }

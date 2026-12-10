@@ -23,6 +23,7 @@
 //   links      id -> a way between two rooms of a dungeon (Patch 7, src/v4/dungeon.js)
 //   anchors    id -> an anchor of the world or of a Guild contract, made with the first one (.281 Etappe 12, src/v4/anchors.js)
 import { clone, normText, hash32 } from '../util.js';
+import { NUMBER_WORDS } from '../economy.js';
 import { applyLivingEvent, clearTarget } from './living.js';
 import { applyAnchorEvent } from './anchors.js';
 
@@ -640,7 +641,10 @@ export function placeName(state, id) {
 }
 
 const COIN_WORDS = new Set(['coin', 'coins', 'copper', 'coppers', 'silver', 'silvers', 'gold', 'golds', 'piece', 'pieces', 'money', 'reward', 'payout', 'payment', 'quest', 'guild']);
-const COIN_AMOUNT = /^(?:the|my|his|her|their|our|some|a|an|of|handful|few|several|pile|stack|\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)$/;
+// KR2-13 (Naturtest P2-R-24046 #63, „take the eighteen coins“ became an item): the amount words are the shared number
+// words of economy.js (thirteen..nineteen, dozen were missing here), a hyphenated amount ("twenty-five") included
+const AMOUNT_WORD = `(?:${[...NUMBER_WORDS, 'hundred', 'thousand'].join('|')})`;
+const COIN_AMOUNT = new RegExp(String.raw`^(?:the|my|his|her|their|our|some|of|handful|few|several|pile|stack|[\d,.]*\d|${AMOUNT_WORD}(?:-${AMOUNT_WORD})*)$`);
 
 /**
  * Loose coin ("the copper", "90 copper", "a pile of coins", "the reward"), not a thing that holds coin ("a coin

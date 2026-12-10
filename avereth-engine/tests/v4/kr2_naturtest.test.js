@@ -11,6 +11,7 @@ import { playerTurnV4 } from './adapted/turn.js';
 import { recording } from '../../tools/gold/convert.mjs';
 import { validateState } from '../../src/validate.js';
 import { servedLine, purchaseQuantityLimit } from '../../src/v4/trade.js';
+import { isLooseCoin } from '../../src/v4/domain.js';
 
 const content = await loadProductContent();
 const CORPUS = new URL('../corpus/target/', import.meta.url);
@@ -507,4 +508,23 @@ test('KR2-11 counter-cases: taking off, stowing or removing stays an unequip', (
     for (const [m, q] of [['I take off my armor.', 'I take off my armor'], ['I sheathe my sword and stow it in my pack.', 'I sheathe my sword and stow it in my pack'],
         ['I remove the sheath from my belt.', 'I remove the sheath from my belt'], ['I unbuckle and take off my sword belt.', 'take off my sword belt'], ['I unequip my bow.', 'I unequip my bow']])
         assert.deepEqual(unequipRules(m, q), [], m);
+});
+
+// ------------------------------------------------------------------------------------------------ KR2-13
+// Naturtest Phase 2, P2-R-24046 #63 (message 125): "I sweep the eighteen coins into my purse" after the stag's sale price
+// (18 gold, engine-booked). The plan took {"new":"the eighteen coins"}; "eighteen" was not among the amount words of the
+// loose-coin reading (thirteen..nineteen, "dozen" and "twenty-five" were missing there, though economy.js reads them), so
+// the take was a thing: "TAKES — the eighteen coins … (the story decides)" and obj.t126.the_eighteen_coins, an item, in his
+// pack. Free reproduction on the original record (replay of the run at the fixed engine): the coin line, no object.
+test('KR2-13 an amount in the shared number words is loose coin: the teens, a dozen, a hyphenated or grouped amount', () => {
+    for (const t of ['the eighteen coins', 'eighteen coins', 'the eighteen gold coins', 'his eighteen coins', 'thirteen coins', 'the nineteen silver',
+        'twenty-five coins', 'a dozen coins', '1,200 gold'])
+        assert.equal(isLooseCoin(t), true, `${t} (until KR2-13: an item)`);
+});
+
+test('KR2-13 counter-cases: amounts read before stay coin; a holder, a thing of metal or a count of other things stays a thing', () => {
+    for (const t of ['18 coins', 'the coins', 'twenty gold', 'the 18 gold', 'a few coins', 'the hundred gold', 'the guild reward']) assert.equal(isLooseCoin(t), true, t);
+    for (const t of ['a coin purse', 'coin purse', 'the purse of coins', 'a pouch of coins', 'a ring in gold', 'the gold ring', 'eighteen arrows',
+        'the eighteen-gold sword', 'a seventeen-year-old coin', 'a pair of small gold pieces', 'quest'])
+        assert.equal(isLooseCoin(t), false, t);
 });

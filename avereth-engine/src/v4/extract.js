@@ -288,6 +288,14 @@ function softLine(raw, spec, state) {
     // (P1-B-31003 #3: four places of Ashbridge dropped). A listed thread updated or resolved by its id keeps its words and
     // kind where the line leaves them out (P1-D-31009 #7, P1-G-31012 #18, P1-H-31014 #10: "status resolved, resolution …")
     if (t === 'place' && x.known === 'here' && x.how === 'seen') x.how = null;
+    // Mechanik-Naturtest EXT-02: the contract names a known place by its id as ref and a known creature by its id; the name
+    // or species such a line leaves out is the record's own, as a thread's words are (until then the line was dropped for
+    // its missing name or species: 34 place and 5 creature lines of the natural tests, the only cause of 36 of 147
+    // "WORLD TAKEOVER INCOMPLETE" panels). A known place named by "id" is that place's ref. A new one still needs its name
+    if (t === 'place' && x.ref == null && typeof raw.id === 'string' && state?.places?.[raw.id]) x.ref = raw.id;
+    if (t === 'place' && (typeof x.name !== 'string' || !x.name.trim()) && typeof x.ref === 'string' && typeof state?.places?.[x.ref]?.name === 'string') x.name = state.places[x.ref].name;
+    if (t === 'creature' && (typeof x.species !== 'string' || !x.species.trim()) && typeof x.id === 'string' && state?.entities?.[x.id]?.kind === 'creature'
+        && typeof state.entities[x.id].species === 'string' && state.entities[x.id].species.trim()) x.species = state.entities[x.id].species;
     if (t === 'thread' && typeof x.id === 'string' && x.id.trim() && state?.threads) {
         const known = threadById(state, x.id);
         if (known && (typeof x.text !== 'string' || !x.text.trim()) && typeof known.text === 'string') x.text = known.text;

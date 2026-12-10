@@ -8,7 +8,9 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import { replayTurn } from '../../tools/replay/naturtest.mjs';
-import { parseExtraction } from '../../src/v4/extract.js';
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { parseExtraction, worldVocab } from '../../src/v4/extract.js';
 import { hintPanelLines } from '../../src/v4/reply_hints.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -62,4 +64,61 @@ test('EXT-01 a report of nothing beside an answer for an unasked step is a clean
     assert.equal(unasked.rejected.length, 1);
     assert.equal(unasked.nothing, true);
     assert.equal(unasked.valid, true);
+});
+
+// Mechanik-Naturtest EXT-02 (Phase 1 and 3, cause "extractor_dropped"; the line contract names a known place by its id as
+// ref and a known creature by its id, the line schema still wanted its name or species): the extractor's
+// {"type":"place","ref":"loc.glassmere.guild_hall","known":"here","alaric_here":true} and M3-R-32043's
+// {"type":"creature","id":"mon.npcdannetdog","here":true} were dropped (34 place and 5 creature lines, the only cause of
+// 36 of 147 incomplete panels). The name or species such a line leaves out is the record's own, as a thread's words are.
+const F10 = 'tests/replay/fixtures/mechnt/M1-F-31010-T1.json.gz';
+const G12 = 'tests/replay/fixtures/mechnt/M1-G-31012.json.gz';
+const W41 = 'tests/replay/fixtures/mechnt/M3-W-32041.json.gz';
+
+test('EXT-02 M1-F-31010-T1 turn 16 and M3-W-32041 turn 3: a known place by its id as ref is read; no incomplete panel for it', async () => {
+    for (const [fx, turn, left] of [[F10, 16, []], [W41, 3, ['line 2: answer for step "2" that was not asked']]]) {
+        const r = await replayTurn(E, fx, turn);
+        assert.deepEqual(r.errors, []);
+        const rec = reply(r);
+        assert.ok(!rec.extraction.partial, `${fx} ${turn}: ${JSON.stringify(rec.extraction)}`);
+        assert.deepEqual((rec.rejected || []).map((x) => x.why), left);
+    }
+});
+
+test('EXT-02 M1-G-31012 turns 13/14: the Guild hall the reply took him into is where he is; at the desk the turn-in is no longer refused as "not at a Guild hall"', async () => {
+    const r = await replayTurn(E, G12, 13);
+    assert.deepEqual(r.errors, []);
+    assert.ok(!reply(r).extraction.partial);
+    assert.equal(r.after.scene.at, 'loc.glassmere.guild_hall');
+    const run = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`../../${G12}`, import.meta.url))));
+    const next = await replayTurn(E, G12, 14, { chat: [...r.chat, ...structuredClone(run.messages.slice(r.chat.length))] });
+    const said = next.events.filter((e) => e.t === 'outcome.recorded').flatMap((e) => e.d.outcome.actions || []).join('\n');
+    assert.doesNotMatch(said, /contracts are turned in at a Guild hall/);
+    assert.match(said, /^1\. TURNS IN — "Bring Back the Cider-Press Ledger from the Willow-Mark Ford": the desk does not settle it, cider-press account ledger has not been found/m);
+});
+
+test('EXT-02 a known creature by its id (no species) is that creature; a known place may be named by "id"', async () => {
+    const r = await replayTurn(E, W41, 36);
+    const s = r.before;
+    const parse = (lines) => parseExtraction(lines.map((l) => JSON.stringify(l)).join('\n'), worldVocab(E.content.deltaVocab, s), { places: Object.keys(s.places), quests: [], objects: [] }, {}, { state: s, content: E.content });
+    const c = parse([{ type: 'creature', id: 'mon.w1_1', here: true, desc: 'still circling the carcass' }]);
+    assert.deepEqual([c.dropped, c.rejected], [0, []]);
+    assert.deepEqual([c.value.deltas[0].type, c.value.deltas[0].id, c.value.deltas[0].species], ['creature.new', 'mon.w1_1', 'wolf']);
+    const p = parse([{ type: 'place', id: s.scene.at, known: 'here', alaric_here: true }]);
+    assert.deepEqual([p.dropped, p.value.deltas[0].type, p.value.deltas[0].place], [0, 'place.reported', s.scene.at]);
+});
+
+test('EXT-02 guard: a new place still needs its name, a creature not known by its id still needs its species', async () => {
+    const r = await replayTurn(E, W41, 36);
+    const s = r.before;
+    const parse = (line) => parseExtraction(JSON.stringify(line), worldVocab(E.content.deltaVocab, s), { places: Object.keys(s.places), quests: [], objects: [] }, {}, { state: s, content: E.content });
+    for (const [line, why] of [
+        [{ type: 'place', ref: 'old_mill', known: 'told' }, 'line 1: place: $.name: expected string, got undefined'],
+        [{ type: 'place', id: 'loc.nowhere.at_all', known: 'here', alaric_here: true }, 'line 1: place: $.name: expected string, got undefined'],
+        [{ type: 'creature', id: 'mon.unknown_beast', here: true }, 'line 1: creature: $.species: expected string, got undefined'],
+        [{ type: 'creature', id: 'npc.personashbridge_guild_clerk', here: true }, 'line 1: creature: $.species: expected string, got undefined'],
+    ]) {
+        const p = parse(line);
+        assert.deepEqual([p.dropped, p.rejected.map((x) => x.why)], [1, [why]], JSON.stringify(line));
+    }
 });

@@ -296,6 +296,12 @@ function softLine(raw, spec, state) {
     if (t === 'place' && (typeof x.name !== 'string' || !x.name.trim()) && typeof x.ref === 'string' && typeof state?.places?.[x.ref]?.name === 'string') x.name = state.places[x.ref].name;
     if (t === 'creature' && (typeof x.species !== 'string' || !x.species.trim()) && typeof x.id === 'string' && state?.entities?.[x.id]?.kind === 'creature'
         && typeof state.entities[x.id].species === 'string' && state.entities[x.id].species.trim()) x.species = state.entities[x.id].species;
+    // Mechanik-Naturtest EXT-04: the same for a known object "by its OBJECTS id as ref, with mark" (its name is the object's
+    // own; M3-R-32049-T1 #14: the stamp on his entry slip was dropped), and a memory that carries only how someone regards
+    // Alaric is that moment in the regard's own note (M1-G-31012 #18, M3-M-32045 #56, M3-R-32049-T1 #23; 6 such lines in
+    // Phase 3, each an incomplete panel). A new object still needs its name, a memory with neither still its text
+    if (t === 'object' && (typeof x.name !== 'string' || !x.name.trim()) && typeof x.ref === 'string' && typeof state?.objects?.[x.ref]?.name === 'string') x.name = state.objects[x.ref].name;
+    if (t === 'memory' && (typeof x.text !== 'string' || !x.text.trim()) && typeof x.regard?.note === 'string' && x.regard.note.trim()) x.text = x.regard.note;
     if (t === 'thread' && typeof x.id === 'string' && x.id.trim() && state?.threads) {
         const known = threadById(state, x.id);
         if (known && (typeof x.text !== 'string' || !x.text.trim()) && typeof known.text === 'string') x.text = known.text;

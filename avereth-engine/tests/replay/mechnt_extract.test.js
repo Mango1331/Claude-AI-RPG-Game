@@ -177,3 +177,54 @@ test('EXT-03 guard: an invented quest id (it may stand for a real contract) stil
     const ok = parse({ type: 'quest.detail', quest: 'quest.a_surveyors_gauge_pendant_at_the_old_quarry', note: 'the pendant hangs at the third bracket' });
     assert.deepEqual([ok.dropped, ok.value.deltas.length], [0, 1]);
 });
+
+// Mechanik-Naturtest EXT-04 (Phase 3, cause "extractor_dropped", every one a recovery opportunity with the incomplete panel
+// and its retry button): the line contract names a known object "by its OBJECTS id as ref, with mark" and a memory with
+// "regard: how one of them regards Alaric since"; the line schema still wanted the object's name and the memory's text. In
+// M3-R-32049-T1 #14 the stamp on his entry slip ({"type":"object","ref":"obj.t26.days_entry_slip","mark":"stamped …"}) was
+// dropped; regard-only memories were dropped in M1-G-31012 #18, M3-M-32045 #56 and M3-R-32049-T1 #23 (6 in Phase 3). The
+// name such an object line leaves out is the object's own (as for a known place, EXT-02); a memory that carries only how
+// someone regards Alaric is that moment in the regard's own note. A new object still needs its name, a memory with neither
+// still its text.
+const R49 = 'tests/replay/fixtures/mechnt/M3-R-32049-T1.json.gz';
+test('EXT-04 M3-R-32049-T1 turn 14: the mark on his known entry slip is read (object.marked); no incomplete panel for it', async () => {
+    const r = await replayTurn(E, R49, 14);
+    assert.deepEqual(r.errors, []);
+    const rec = reply(r);
+    assert.ok(!rec.extraction.partial, JSON.stringify(rec.extraction));
+    const marked = (r.replyEvents || []).filter((e) => e.t === 'object.marked');
+    assert.deepEqual(marked.map((e) => [e.d.id, e.d.mark]), [['obj.t26.days_entry_slip', "stamped with the Guild's entry mark at the clerk's counter"]]);
+});
+
+test('EXT-04 M1-G-31012 #18, M3-M-32045 #56, M3-R-32049-T1 #23: a memory with only a regard is that moment; no incomplete panel for it', async () => {
+    for (const [fx, turn] of [[G12, 18], [M45, 56], [R49, 23]]) {
+        const r = await replayTurn(E, fx, turn);
+        assert.deepEqual(r.errors, []);
+        const rec = reply(r);
+        assert.ok(!rec.extraction.partial, `${fx} ${turn}: ${JSON.stringify(rec.rejected)}`);
+        assert.ok(!(rec.rejected || []).some((x) => /memory: \$\.text/.test(x.why)), `${fx} ${turn}`);
+    }
+});
+
+test('EXT-04 guard: an object line with an unknown ref still needs its name; a memory with neither text nor a regard note still its text', async () => {
+    const r = await replayTurn(E, R49, 14);
+    const s = r.before;
+    const parse = (lines) => parseExtraction(lines.map((l) => JSON.stringify(l)).join('\n'), worldVocab(E.content.deltaVocab, s), { places: Object.keys(s.places), quests: [], objects: Object.keys(s.objects) }, {}, { state: s, content: E.content });
+    const unknown = parse([{ type: 'object', ref: 'obj.t999.no_such_slip', mark: 'stamped' }]);
+    assert.equal(unknown.dropped, 1);
+    const bare = parse([{ type: 'memory', who: ['npc.p1laborer'], imp: 7, regard: null }]);
+    assert.equal(bare.dropped, 1);
+});
+
+test('EXT-04 a known object by its ref with a mark is an object.mark; a regard-only memory keeps the regard and takes its note as text', async () => {
+    const r = await replayTurn(E, R49, 14);
+    const s = r.before;
+    const parse = (lines) => parseExtraction(lines.map((l) => JSON.stringify(l)).join('\n'), worldVocab(E.content.deltaVocab, s), { places: Object.keys(s.places), quests: [], objects: Object.keys(s.objects) }, {}, { state: s, content: E.content });
+    const known = parse([{ type: 'object', ref: 'obj.t26.days_entry_slip', mark: 'stamped' }]);
+    assert.deepEqual([known.dropped, known.value.deltas[0]?.type, known.value.deltas[0]?.object], [0, 'object.mark', 'obj.t26.days_entry_slip']);
+    const regard = { holder: 'npc.p1laborer', facet: 'warmth', note: 'trusts him with the owed half', evidence: 'we\'ll call it square' };
+    const m = parse([{ type: 'memory', who: ['npc.p1laborer'], imp: 7, regard }]);
+    assert.equal(m.dropped, 0);
+    assert.equal(m.value.deltas[0]?.text, 'trusts him with the owed half');
+    assert.equal(m.value.deltas[0]?.regard?.note, 'trusts him with the owed half');
+});

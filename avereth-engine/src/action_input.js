@@ -525,6 +525,22 @@ export function hudCommands(selection) {
     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
     return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
 }
+const ordinaryStep=c=>c.sprint==null || c.sprint===false;
+/** HUD-05: the seqs of the one run of plan commands that is exactly the selection's steps in order (no condition, no
+ * other field), when the planner's binding names only part of that run; else null. */
+function fullBinding(expected,commands,seqs,ignored) {
+    if(expected.length<2 || !seqs.length || seqs.length>=expected.length)return null;
+    const sorted=[...commands].sort((a,b)=>a.seq-b.seq);
+    const same=(c,e)=>{
+        const {seq,...fields}=e;
+        if(c.needs!=null || c.targets?.length || c.item || c.area)return false;
+        if(Object.keys(c).some(k=>!['seq','quote',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c))))return false;
+        return Object.entries(fields).every(([k,v])=>canonical(c[k]??null)===canonical(v??null));
+    };
+    const runs=[];
+    for(let i=0;i+expected.length<=sorted.length;i++)if(expected.every((e,j)=>same(sorted[i+j],e)))runs.push(sorted.slice(i,i+expected.length).map(c=>c.seq));
+    return runs.length===1 && seqs.every(q=>runs[0].includes(q)) ? runs[0] : null;
+}
 export function reconcileHudPlan(input,commands,binding) {
     if(!Array.isArray(commands) || commands.some(c=>!c || typeof c!=='object' || !Number.isInteger(c.seq) || c.seq<1)
         || new Set(commands.map(c=>c.seq)).size!==commands.length)return refusal('Unvollständige Kommandobindung');
@@ -540,14 +556,19 @@ export function reconcileHudPlan(input,commands,binding) {
         }
     }
     if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))return refusal('HUD und Freitext sind noch nicht eindeutig verbunden');
-    const expected=hudCommands(input.selection),bound=commands.filter(c=>binding.seqs.includes(c.seq));
-    if(bound.length!==expected.length || binding.seqs.length!==expected.length || new Set(binding.seqs).size!==expected.length)return refusal('Auswahlbindung fehlt oder ist doppelt');
+    const expected=hudCommands(input.selection);
+    // Mechanik-Naturtest HUD-05 (M3-W-32041 t33/t34): a selection of several steps (step closer, then the attack) that the
+    // plan carries exactly, once and in order, but binds only in part ("seqs":[2] or [1]) is that selection: the binding
+    // takes the plan's steps. Nothing is added to the plan; any other mismatch is refused below as before
+    const seqs=fullBinding(expected,commands,binding.seqs,SELECTION_TYPES[input.selection.kind]?.ignored || []) || binding.seqs;
+    const bound=commands.filter(c=>seqs.includes(c.seq));
+    if(bound.length!==expected.length || seqs.length!==expected.length || new Set(seqs).size!==expected.length)return refusal('Auswahlbindung fehlt oder ist doppelt');
     // a host-guided type of the table: fields the host sets itself may stand in the planner's command, never decide
     const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
-        // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step
-        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && c.sprint==null)))return refusal('Unbekannte Felder in der Auswahlbindung');
+        // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false
+        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c))))return refusal('Unbekannte Felder in der Auswahlbindung');
         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
         if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null)) || c.targets?.length || c.item || c.area)
             return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');

@@ -263,6 +263,33 @@ export class Driver {
     }
 
     /**
+     * Naturtest 10.12.2026: the product's own release of "Remoteabschluss unbekannt": its button "Abschluss prüfen /
+     * fortsetzen" and its one confirmation, accepted once as a person would after checking the provider usage (the lab's
+     * budget guard keeps the unknown request reserved). Waits until the block is gone or the timeout ends.
+     */
+    async resumeUnknown({ timeoutMs = 180000 } = {}) {
+        const p = this.page;
+        const clicked = await p.evaluate(() => {
+            const b = document.querySelector('#avereth-action-retry');
+            if (!b || b.hidden) return { ok: false, error: 'no release button' };
+            const was = window.confirm;
+            window.confirm = (text) => { window.confirm = was; window.__averethResumeConfirm = String(text || '').slice(0, 200); return true; };
+            b.click();
+            return { ok: true };
+        });
+        if (!clicked.ok) return clicked;
+        const t0 = Date.now();
+        let last = null;
+        while (Date.now() - t0 < timeoutMs) {
+            await p.waitForTimeout(1000);
+            last = await this.probe();
+            if (!last.busy && !last.engineBlocked) break;
+        }
+        const confirmText = await p.evaluate(() => window.__averethResumeConfirm || null);
+        return { ok: !!last && !last.busy && !last.engineBlocked, status: last?.engineStatus || null, confirm: confirmText, ms: Date.now() - t0 };
+    }
+
+    /**
      * Send one player message and wait until the turn is over: the generation ended, the newest reply has been read by
      * the extractor, and the page stayed quiet for a moment. Only a completed failed save may be retried, never play.
      */

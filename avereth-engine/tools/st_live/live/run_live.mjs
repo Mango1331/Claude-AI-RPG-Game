@@ -144,6 +144,9 @@ export function options(argv = process.argv.slice(2), env = process.env) {
     o.maxTurnsExplicit = arg('--max-turns') !== null;
     if (o.maxTurnsExplicit) o.maxTurns = Number(arg('--max-turns'));
     if (arg('--port')) o.port = Number(arg('--port'));
+    // Naturtest 10.12.2026: bounded releases of the product's unknown-completion block (0 = stop as before)
+    o.transportResumes = arg('--transport-resumes') !== null ? Number(arg('--transport-resumes')) : 2;
+    if (!(Number.isInteger(o.transportResumes) && o.transportResumes >= 0 && o.transportResumes <= 3)) throw new Error('--transport-resumes must be 0 to 3');
     const pauseIndex = argv.indexOf('--read-pause-ms');
     if (pauseIndex >= 0) o.readPauseMs = Number(argv[pauseIndex + 1]);
     if (flag('--headed')) o.headless = false;
@@ -350,6 +353,7 @@ export async function run(o) {
 
     const playerLog = [];
     const turnsLog = [];
+    const transportResumes = [], earlyDone = []; // Naturtest 10.12.2026: lab recoveries, reported in run.json
     const sends = [];
     let server = null;
     let br = null;
@@ -446,7 +450,18 @@ export async function run(o) {
                 end = { kind: 'harness', why: `interrupted before player request ${turn} (reading pause)` };
                 break;
             }
-            const ready = await driver.probe();
+            let ready = await driver.probe();
+            // Naturtest 10.12.2026: a provider request that ended without a known completion (connection terminated) holds
+            // the product's own block "Remoteabschluss unbekannt – kein automatischer neuer Versuch". A person checks the
+            // provider usage and confirms the product's one release ("Abschluss prüfen / fortsetzen"); the lab's budget guard
+            // keeps the unknown request reserved. At most --transport-resumes such releases per run (default 2), each logged
+            if (ready.engineBlocked && /^Remoteabschluss unbekannt/.test(ready.engineStatus || '') && transportResumes.length < o.transportResumes) {
+                const at = new Date().toISOString();
+                const r = await driver.resumeUnknown();
+                transportResumes.push({ at, turn, ...r });
+                log(`transport resume ${transportResumes.length}/${o.transportResumes} before turn ${turn}: ${r.ok ? 'released' : `not released (${r.status || r.error})`}`);
+                ready = await driver.probe();
+            }
             if (ready.busy || ready.engineBlocked || driver.persistenceBlocked) {
                 end = {kind:'engine_blocked', why:ready.engineStatus || 'engine busy or save unconfirmed', turn};
                 log(`stopped before player request: ${end.why}`);
@@ -461,6 +476,14 @@ export async function run(o) {
             // Patch 8.4.1: what he saw is the result of the turn before (0: the start); his notes are about that turn
             for (const e of playerLog.filter((x) => x.turn === turn)) e.about_turn = turn - 1;
             if (playerLog.length) playerLog.at(-1).screen = screenText(view);
+            // Naturtest 10.12.2026: in an open run his "done" before the run's minimum of turns is no end (the run's length
+            // is the test, not his scenario goal); a message he sent with it is played, an empty one ends the run as before
+            if (d.stop && d.stop_reason === 'done' && !d.harness && guide.openRun?.minTurns && turn <= guide.openRun.minTurns
+                && typeof d.message === 'string' && d.message.trim()) {
+                earlyDone.push({ turn, at: new Date().toISOString() });
+                log(`player "done" before turn ${guide.openRun.minTurns} of the open run: ignored, his message is played`);
+                d.stop = false;
+            }
             if (d.stop) {
                 // Patch 8.4.2 (live 22.10.2026 07:49: "done" after 7 of 8 required milestones was taken as done): his "done"
                 // is checked against what the engine booked, after his decision; he is never told
@@ -655,7 +678,7 @@ export async function run(o) {
         }
         const driverNotes = [...(driver?.setupNotes || []), ...callErrors.slice(0, 5).map((e) => `server log: ${e}`)];
         driverNotes.push(`Final saved-state integrity: ${finalCheck.integrity.ok ? 'OK' : 'FAILED'} (${finalCheck.integrity.foldErrors.length} fold errors, ${finalCheck.integrity.problems.length} validation problems).`);
-        put('run.json', JSON.stringify({ runId, build: buildOf(), git: gitInfo(), scenario: guide.scenario || null, stub: !!stub, seed, fixture: o.fixture || null, fixtureReload, persona, guide: { id: guide.id, chain: guide.chain, files: guide.files.map((f) => path.relative(ENGINE, f)) }, end, analysis: npcPulse?.status, timing, preflight: preflightResult, route: imp.route, player: { type: o.player.type, readPauseMs, ...playerSetup }, setup, conn, chatId: opened?.chatId || null, safeContinuations: turnsLog.filter(t=>t.outcome === 'soft_continued').length, turns: turnsLog.map(({ decision, ...t }) => ({ ...t, milestone: decision?.milestone || null })), status: statusLine, toasts, pageErrors: driver?.pageErrors || [], serverErrors: server?.errors || [], notes: driverNotes, stubCalls: stub ? stub.calls : undefined }, null, 1), 'Ablauf des Laufs: Züge, Zeiten, Hinweise, Seitenfehler, Statuszeile');
+        put('run.json', JSON.stringify({ runId, build: buildOf(), git: gitInfo(), scenario: guide.scenario || null, stub: !!stub, seed, fixture: o.fixture || null, fixtureReload, persona, guide: { id: guide.id, chain: guide.chain, files: guide.files.map((f) => path.relative(ENGINE, f)) }, end, analysis: npcPulse?.status, timing, preflight: preflightResult, route: imp.route, player: { type: o.player.type, readPauseMs, ...playerSetup }, setup, conn, chatId: opened?.chatId || null, safeContinuations: turnsLog.filter(t=>t.outcome === 'soft_continued').length, transportResumes, earlyDone, turns: turnsLog.map(({ decision, ...t }) => ({ ...t, milestone: decision?.milestone || null })), status: statusLine, toasts, pageErrors: driver?.pageErrors || [], serverErrors: server?.errors || [], notes: driverNotes, stubCalls: stub ? stub.calls : undefined }, null, 1), 'Ablauf des Laufs: Züge, Zeiten, Hinweise, Seitenfehler, Statuszeile');
         put('import.json', JSON.stringify({ ...imp, preset: { ...imp.preset, text: undefined, sha256: imp.preset.text ? sha256(Buffer.from(imp.preset.text)) : null } }, null, 1), 'was aus dem Profil übernommen wurde (ohne Schlüssel)');
 
         const changedRead = changedSince(imp.read);

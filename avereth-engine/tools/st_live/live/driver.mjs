@@ -377,6 +377,10 @@ export class Driver {
             const m = await p.evaluate(markHud, [step.key, mark]);
             if (!m) { steps.push({ step: raw, ok: false, problem: 'no such control on the screen' }); return look(`"${step.key}" is no control on the screen (use only the keys listed); nothing was sent`); }
             if (m.closed) { steps.push({ step: raw, ok: false, problem: 'closed' }); return look(`the control "${step.key}" is closed; nothing was sent`); }
+            // HUD-12 (Mechanik-Naturtest 10.12.2026, M4-E-31025 turn 10, K17; 29 times in 12 runs): "open:<section>" names
+            // opening; on a section that is already open a player clicks nothing. The click folded the open combat panel,
+            // the next step found no control, and the looks alternated until the look limit ended the run
+            if (m.tag === 'summary' && m.open && step.key.startsWith('open:')) { steps.push({ step: raw, ok: true, note: 'already open: not clicked' }); continue; }
             const loc = p.locator(`[data-avereth-runner-target="${mark}"]`);
             if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
             try {

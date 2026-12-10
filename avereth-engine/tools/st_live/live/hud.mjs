@@ -105,7 +105,7 @@ export function markHud([key, mark]) {
     if (!hit) return null;
     if (hit.disabled || hit.getAttribute('aria-disabled') === 'true') return { closed: true };
     hit.setAttribute('data-avereth-runner-target', mark);
-    return { tag: hit.tagName.toLowerCase(), type: hit.type || null };
+    return { tag: hit.tagName.toLowerCase(), type: hit.type || null, ...(hit.tagName === 'SUMMARY' ? { open: !!hit.parentElement?.open } : {}) };
 }
 
 /** A step of the player's decision: {key, value}; null for anything else. */

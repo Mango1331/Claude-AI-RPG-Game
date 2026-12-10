@@ -6,7 +6,7 @@ import {SurrenderTransferError} from './commands.js';
 import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
-import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
+import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided, hudConflict } from '../action_input.js';
 import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard, introOnly } from './guild.js';
 import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
@@ -391,8 +391,11 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     if (pl.failed && before.encounter?.negotiation)
         return actionRefused(inputHash,'Die offene Verhandlung konnte nicht eindeutig gelesen werden. Eingabe erneut versuchen oder die HUD-Antwort wählen.',{plan,interp});
     if (pl.failed) return { v: RECORD_V4, input_hash: inputHash, route: 'v4', ir: { v: IR_VERSION, route: 'v4', reason: 'planner', links: ir.links, acts: [] }, plan, interp, events: [], command: null };
-    const hud=actionInput ? reconcileHudPlan(actionInput,pl.commands,pl.hud_binding) : null;
-    if(hud && !hud.ok)return actionRefused(inputHash,hud.reason,{plan,interp});
+    const hud=actionInput ? reconcileHudPlan(actionInput,pl.commands,pl.hud_binding,{state:before,content}) : null;
+    // Nutzertest D6 (ENT-433): the player reads why and how to correct it; the internal reason stays in the plan record
+    if(hud && !hud.ok)return actionRefused(inputHash,hud.reason,{plan:{...plan,hud_conflict:hud.code},interp});
+    // D6: words that only restate the selection planned no step of their own; the selection's own steps are the plan
+    if(hud?.filled)pl.commands=hud.commands;
     const pending=before.encounter?.negotiation;
     if (pending && !pl.commands.some(c=>c.type==='negotiation_answer')) {
         if (pending.stage==='offered')
@@ -410,7 +413,13 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
     if (combatChoice) {
         const supplementary = pl.commands.filter(c=>!hud.bound.includes(c.seq));
         const guard = guardCommands(msg.mes,supplementary,guardContext(before,content,catalog));
-        if (guard.dropped.length) return actionRefused(inputHash,'Zusätzliche Kampfhandlung nicht autorisiert.',{plan,interp});
+        if (guard.dropped.length) {
+            const extra=guard.dropped[0]?.command;
+            const r=hudConflict(actionInput,{code:'Zusätzliche Kampfhandlung nicht autorisiert.',view:{state:before,content},
+                why:'neben der gewählten Kampffolge beschreibt dein Text eine weitere Handlung, die in diesem Zug nicht zusätzlich geht',
+                said:extra?.quote ? `„${String(extra.quote).slice(0,140)}“` : null,fix:['die weitere Handlung im nächsten Zug senden']});
+            return actionRefused(inputHash,r.reason,{plan:{...plan,hud_conflict:r.code},interp});
+        }
         const valid = validateActionSelection(combatChoice,before,content);
         if (!valid.ok) return actionRefused(inputHash,valid.reason,{plan,interp});
         return executeMappedTurn(chat,content,{u,before,m:valid.mapped,inputHash,llm,previous,boardPrior,plan,interp,typed:true,
@@ -478,7 +487,16 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         const kept=chosen.route===m.route && (m.route==='v3'
             ? Object.entries(chosen.intent).filter(([k])=>!['target_how','expected_band'].includes(k)).every(([k,v])=>(m.intent[k]??null)===(v??null))
             : m.commands?.some(c=>hud.bound.includes(c.seq)));
-        if(!kept)return actionRefused(inputHash,'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten',{plan,interp});
+        if(!kept) {
+            // D6: which part of the chosen action the plan of his words did not keep, said in the player's terms
+            const diff=m.route==='v3' && chosen.route==='v3' ? Object.entries(chosen.intent).filter(([k])=>!['target_how','expected_band'].includes(k))
+                .filter(([k,v])=>(m.intent[k]??null)!==(v??null)).map(([k])=>k) : [];
+            const r=hudConflict(actionInput,{code:'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten',view:{state:before,content},
+                why:diff.length ? `dein Text führt zu einer anderen Handlung als der ausgewählten (abweichend: ${diff.map(k=>({kind:'Art der Handlung',skill:'Fähigkeit',target:'Ziel',move:'Bewegung',move_target:'Bewegungsziel',item:'Gegenstand',dir:'Richtung'})[k] || k).join(', ')})`
+                    : 'die Planung deines Textes hat die ausgewählte Aktion nicht so übernommen, wie du sie gewählt hast',
+                fix:[]});
+            return actionRefused(inputHash,r.reason,{plan:{...plan,hud_conflict:r.code},interp});
+        }
         // .281 (GPT-280-05, ENT-308): the planner names no band; the band he chose stays bound in the planned turn too
         if(m.route==='v3' && chosen.intent.expected_band)m.intent.expected_band=chosen.intent.expected_band;
     }

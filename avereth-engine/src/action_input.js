@@ -548,9 +548,88 @@ function fullBinding(expected,commands,seqs,ignored) {
     for(let i=0;i+expected.length<=sorted.length;i++)if(expected.every((e,j)=>same(sorted[i+j],e)))runs.push(sorted.slice(i,i+expected.length).map(c=>c.seq));
     return runs.length===1 && seqs.every(q=>runs[0].includes(q)) ? runs[0] : null;
 }
-export function reconcileHudPlan(input,commands,binding) {
+// Nutzertest D6 (ENT-433, Variante C): a real contradiction between the chosen HUD action and the words typed with it
+// is not decided by the engine. The player is told, in plain German, which action was chosen, what in his text
+// contradicts it and how to correct it simply; the internal reason stays in the record (code). Roleplay words beside
+// the action (speech, manner, flavour) are no contradiction, and planner noise that changes nothing (a field left
+// empty, a person named for a surrender the selection leaves open) does not block either.
+const KIND_TEXT={attack:'Angriff',skill:'Fähigkeit',use_skill:'Fähigkeit',sidestep:'Ausweichen',flee:'Flucht',move:'Bewegung',sprint:'Sprint',
+    use:'Gegenstand benutzen',surrender:'Kapitulation',negotiation_answer:'Antwort auf das Angebot','quest.accept':'Vertrag annehmen',
+    'quest.turn_in':'Vertrag abgeben','quest.abandon':'Vertrag aufgeben','board.read':'Aushang lesen',go:'Reise','journey.continue':'Weiterreise',
+    buy:'Kauf',sell:'Verkauf',pay:'Zahlung',give:'Übergabe',drop:'Ablegen',take:'Nehmen','offer.accept':'Angebot annehmen',
+    'guild.register':'Gildenregistrierung',activity:'Tätigkeit',attempt:'Versuch','development.accept':'Entwicklung annehmen',
+    'development.decline':'Entwicklung ablehnen'};
+const COMBAT_TYPES=new Set(['attack','use_skill','skill','sidestep','flee','move','sprint']);
+const humanId=id=>String(id ?? '').replace(/^[a-z]+\./,'').replace(/[_.]+/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase()).trim();
+function hudNames(view) {
+    const st=view?.state, ct=view?.content;
+    const safe=(f,id)=>{try{return f() || humanId(id);}catch{return humanId(id);}};
+    return {
+        who:id=>id==null ? null : safe(()=>st && actionLabel(st,ct,id),id),
+        skill:id=>id==null ? null : safe(()=>st && ct && skillOf(ct,id,st)?.name,id),
+        thing:id=>id==null ? null : safe(()=>st?.objects?.[id]?.name,id),
+        quest:id=>id==null ? null : safe(()=>st?.quests?.[id]?.title,id),
+        place:id=>id==null ? null : safe(()=>st && typeof id==='string' && placeName(st,id),id),
+    };
+}
+const termsText=terms=>!terms?.length ? 'ohne Gegenleistung' : terms.map(t=>t.quote ? `„${String(t.quote).slice(0,60)}“` : `${t.qty ?? ''} ${humanId(t.object)}`.trim()).join(', ');
+/** One planned (or selected) step in the player's words: kind, skill or thing, target or destination. */
+function stepText(c,names) {
+    const kind=c.type || c.kind;
+    const what=c.skill ? names.skill(c.skill) : c.object ? names.thing(c.object) : c.quest ? `„${names.quest(c.quest)}“` : null;
+    const to=c.target ? names.who(c.target) : typeof c.to==='string' ? names.place(c.to) : null;
+    const dir=c.dir==='closer' ? 'näher' : c.dir==='away' ? 'zurück' : null;
+    // a skill is named by its own name ("Heavy Slash → Wolf A"), every other step by its kind first
+    const head=c.skill && ['use_skill','skill','attack'].includes(kind) ? null : KIND_TEXT[kind] || kind;
+    return [head, what, dir, to ? `→ ${to}` : null, kind==='surrender' ? termsText(c.terms) : null].filter(Boolean).join(' ');
+}
+const saidText=(c,names)=>c ? `${typeof c.quote==='string' && c.quote.trim() ? `„${c.quote.trim().slice(0,140)}“ – ` : ''}geplant als ${stepText(c,names)}` : null;
+/** The explained refusal of a HUD input: what was chosen, what contradicts it, how to correct it. */
+export function hudConflict(input,{code,why,said=null,fix=[],view=null,real=true}) {
+    const chosen=input?.label ? `„${input.label}“` : input?.selection ? stepText(input.selection,hudNames(view)) : 'eine HUD-Aktion';
+    const ways=[...fix,
+        'nur den Text gelten lassen: die Nachricht ohne HUD-Auswahl erneut senden',
+        'nur die Auswahl gelten lassen: die Aktion erneut wählen und „Text ist nur Rollenspiel“ einstellen oder den Text passend zur Auswahl schreiben'];
+    const reason=[
+        real ? 'Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich; die Engine entscheidet das nicht selbst.'
+            : 'Nicht ausgeführt – Auswahl und Text konnten nicht sicher verbunden werden; die Engine rät nicht.',
+        `Ausgewählt: ${chosen}.`,
+        said ? `Dein Text: ${said}.` : null,
+        `${real ? 'Widerspruch' : 'Problem'}: ${why}.`,
+        `So korrigierst du es: ${ways.map((w,i)=>i ? w : w[0].toUpperCase()+w.slice(1)).join('; oder ')}.`,
+    ].filter(Boolean).join('\n');
+    return {ok:false,reason,code};
+}
+const emptyValue=v=>v==null || (Array.isArray(v) && !v.length);
+const FIELD_TEXT={target:'Ziel',skill:'Fähigkeit',object:'Gegenstand',quest:'Vertrag',dir:'Richtung',to:'Ziel der Reise',terms:'Gegenleistung',offer:'Angebot',
+    learn:'Lernziel',teacher:'Lehrer',material:'Material',minutes:'Dauer',until:'Ende',rank:'Rang',qty:'Menge',kind:'Art der Tätigkeit',replace:'Ersatz',move:'Reiseart'};
+function fieldValue(k,v,names) {
+    if(v==null)return 'nichts';
+    if(k==='target')return names.who(v);
+    if(k==='skill')return names.skill(v);
+    if(k==='object')return names.thing(v);
+    if(k==='quest')return `„${names.quest(v)}“`;
+    if(k==='to')return typeof v==='string' ? names.place(v) : 'ein anderer Ort';
+    if(k==='terms')return termsText(v);
+    if(k==='dir')return v==='closer' ? 'näher' : v==='away' ? 'zurück' : String(v);
+    return typeof v==='object' ? JSON.stringify(v).slice(0,60) : String(v);
+}
+/** The HUD hint for doing both: the chosen Minor beside a typed attack is chosen in the HUD as its Nebenaktion. */
+function bothHint(selection,extra,names) {
+    const minorKinds=['sidestep','move','sprint'];
+    const attackTypes=['attack','use_skill','skill'];
+    if(minorKinds.includes(selection.kind) && attackTypes.includes(extra?.type || extra?.kind))
+        return `für beides: ${stepText(extra,names)} als Aktion wählen und „${KIND_TEXT[selection.kind]}“ darunter als Nebenaktion, dann mit deinem Text senden`;
+    if(['attack','skill'].includes(selection.kind) && minorKinds.includes(extra?.type || extra?.kind))
+        return `für beides: die ausgewählte Aktion behalten und „${KIND_TEXT[extra.type || extra.kind]}“ als Nebenaktion dazuwählen, dann senden`;
+    return null;
+}
+export function reconcileHudPlan(input,commands,binding,view=null) {
+    const names=hudNames(view);
+    const unsure=(code,why,extra={})=>hudConflict(input,{code,why,view,real:false,...extra});
+    const real=(code,why,extra={})=>hudConflict(input,{code,why,view,...extra});
     if(!Array.isArray(commands) || commands.some(c=>!c || typeof c!=='object' || !Number.isInteger(c.seq) || c.seq<1)
-        || new Set(commands.map(c=>c.seq)).size!==commands.length)return refusal('Unvollständige Kommandobindung');
+        || new Set(commands.map(c=>c.seq)).size!==commands.length)return unsure('Unvollständige Kommandobindung','die Planung deiner Eingabe war unvollständig',{fix:['dieselbe Eingabe einfach erneut senden']});
     if (binding?.decision === 'conflict' && binding.id === input.selection.id && Array.isArray(binding.seqs) && !binding.seqs.length &&
         input.selection.kind === 'attack' && !input.selection.approach && commands.length === 1) {
         const c = commands[0], words = String(input.text || '').trim().replace(/^\*|\*$/g,'').trim();
@@ -562,33 +641,67 @@ export function reconcileHudPlan(input,commands,binding) {
             return {ok:true,bound:[],commands,phase:{kind:'phase',id:input.selection.id,steps:after.test(words)?[input.selection,minor]:[minor,input.selection]}};
         }
     }
-    if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))return refusal('HUD und Freitext sind noch nicht eindeutig verbunden');
+    // D6: the planner's own judgement that his words contradict the selection, said as such
+    if(binding?.id===input.selection.id && binding.decision==='conflict') {
+        const other=commands.find(c=>c.type!=='other') || null;
+        return real('HUD und Freitext sind noch nicht eindeutig verbunden (conflict)','dein Text beschreibt etwas anderes als die ausgewählte Aktion (eine andere Handlung, ein anderes Ziel oder eine Verneinung)',
+            {said:other ? saidText(other,names) : input.text ? `„${String(input.text).slice(0,140)}“` : null,fix:[bothHint(input.selection,other,names)].filter(Boolean)});
+    }
+    if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))
+        return unsure('HUD und Freitext sind noch nicht eindeutig verbunden','die Planung hat deinen Text nicht mit der ausgewählten Aktion verbunden',{fix:['dieselbe Eingabe erneut senden']});
     const expected=hudCommands(input.selection);
+    // D6 (M3-W-32063 #150: "I start the fight, aim at it, move closer and strike" with the chosen approach and attack, the
+    // plan empty but bound to both steps): words that only restate the selection plan no step of their own; the selection
+    // alone is the turn, as without text. Nothing beyond the selection's own steps is added
+    if(!commands.length && binding.seqs.length && binding.seqs.every((q,i)=>q===expected[i]?.seq) && binding.seqs.length===expected.length)
+        return {ok:true,bound:expected.map(c=>c.seq),commands:clone(expected),filled:true};
     // Mechanik-Naturtest HUD-05 (M3-W-32041 t33/t34): a selection of several steps (step closer, then the attack) that the
     // plan carries exactly, once and in order, but binds only in part ("seqs":[2] or [1]) is that selection: the binding
     // takes the plan's steps. Nothing is added to the plan; any other mismatch is refused below as before
     const seqs=fullBinding(expected,commands,binding.seqs,SELECTION_TYPES[input.selection.kind]?.ignored || []) || binding.seqs;
     const bound=commands.filter(c=>seqs.includes(c.seq));
-    if(bound.length!==expected.length || seqs.length!==expected.length || new Set(seqs).size!==expected.length)return refusal('Auswahlbindung fehlt oder ist doppelt');
+    if(bound.length!==expected.length || seqs.length!==expected.length || new Set(seqs).size!==expected.length) {
+        const extra=commands.find(c=>!bound.includes(c) && c.type!=='other');
+        return unsure('Auswahlbindung fehlt oder ist doppelt',`die Planung hat ${bound.length ? 'nur einen Teil der' : 'keinen Schritt der'} ausgewählten Aktion in deinem Text gefunden`,
+            {said:extra ? saidText(extra,names) : null,fix:[bothHint(input.selection,extra,names),'dieselbe Eingabe erneut senden'].filter(Boolean)});
+    }
     // a host-guided type of the table: fields the host sets itself may stand in the planner's command, never decide
     const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
+    const steps=input.selection.kind==='phase' ? input.selection.steps : [input.selection];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
-        // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false
-        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c))))return refusal('Unbekannte Felder in der Auswahlbindung');
-        if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
+        // D6: another kind of action than the chosen one (Ausweichen chosen, an attack typed: M3-W-32063 #17)
+        if(c.type!==fields.type)
+            return real('Unbekannte Felder in der Auswahlbindung',`dein Text beschreibt eine andere Handlung als die ausgewählte (${stepText(c,names)} statt ${stepText(steps[i] || expected[i],names)})`,
+                {said:saidText(c,names),fix:[bothHint(input.selection,c,names)].filter(Boolean)});
+        // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false. D6: any
+        // other field the planner names empty (null, []) changes nothing of the selection and is no reason to refuse
+        const unknown=Object.keys(c).filter(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c)) && !emptyValue(c[k]));
+        if(unknown.length)return real('Unbekannte Felder in der Auswahlbindung',`dein Text ergänzt die Auswahl um etwas, das sie nicht enthält (${unknown.map(k=>FIELD_TEXT[k] || k).join(', ')}: ${unknown.map(k=>fieldValue(k,c[k],names)).join(', ')})`,
+            {said:saidText(c,names)});
+        if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return unsure('Ungültige Bedingung','die Planung hat die Auswahl an eine Bedingung geknüpft, die es in deinem Text nicht gibt',{fix:['dieselbe Eingabe erneut senden']});
         // Mechanik-Naturtest HUD-06 (M3-R-32049 t11): in a chosen combat phase the host runs the selection's own steps, so a
-        // field the plan leaves empty (skill null for "strike at the wolf") changes nothing; a different value still does
-        if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null) && !(input.selection.kind==='phase' && c[k]==null))
-            || c.targets?.length || c.item || c.area)
-            return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+        // field the plan leaves empty (skill null for "strike at the wolf") changes nothing; a different value still does.
+        // D6 (M4-G-31015-T1 #15: "Enough — you win. I surrender." with "Kapitulieren", the planner naming the band's leader):
+        // a surrender the selection leaves open to all is run as selected (plannedNegotiation takes the selection's step);
+        // a person the planner adds to it changes nothing as long as no hand-over needs a recipient
+        const differs=Object.entries(fields).filter(([k,v])=>canonical(c[k]??null)!==canonical(v??null) && !(input.selection.kind==='phase' && c[k]==null)
+            && !(fields.type==='surrender' && k==='target' && v==null && !(c.terms || []).some(t=>t.mode==='give')));
+        if(differs.length)
+            return real('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert',differs.map(([k,v])=>`${FIELD_TEXT[k] || k}: ausgewählt ${fieldValue(k,v,names)}, dein Text ${fieldValue(k,c[k]??null,names)}`).join('; '),
+                {said:saidText(c,names),fix:fields.type==='surrender' && differs.some(([k])=>k==='terms') ? ['soll das Teil deines Angebots sein, wähle es im HUD unter „Angebot“ aus und sende erneut'] : []});
+        if(c.targets?.length || c.item || c.area)
+            return real('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert',`dein Text nennt ${c.item ? `zusätzlich einen Gegenstand (${names.thing(c.item)})` : c.area ? 'ein Gebiet statt des ausgewählten Ziels' : 'mehrere Ziele statt des ausgewählten'}`,
+                {said:saidText(c,names)});
     }
     // One trade per structured input. Extra speech and travel can accompany a price enquiry;
     // an extra economic command would grant authority independent of the displayed choice.
-    if (input.selection.kind.startsWith('trade.') && commands.some(c => !bound.includes(c)
-        && ['buy','sell','pay','give','drop','take','offer.accept','guild.register'].includes(c.type)))
-        return refusal('Zusätzlichen Handel als eigene freie Eingabe klären.');
-    if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
+    const trade=input.selection.kind.startsWith('trade.') && commands.find(c => !bound.includes(c)
+        && ['buy','sell','pay','give','drop','take','offer.accept','guild.register'].includes(c.type));
+    if (trade)
+        return real('Zusätzlichen Handel als eigene freie Eingabe klären.','neben dem ausgewählten Handel beschreibt dein Text ein weiteres Geschäft; je Eingabe gilt ein Handel',
+            {said:saidText(trade,names),fix:['erst den ausgewählten Handel senden und das weitere Geschäft danach als eigene Eingabe']});
+    const twice=commands.find(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
         // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
         || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'
         // E6: the same contract or the board a second time
@@ -598,14 +711,20 @@ export function reconcileHudPlan(input,commands,binding) {
         // nothing. An opposite answer is no duplicate but a contradiction: the planner's decision "conflict" (UI-R1)
         || c.offer===e.offer && c.offer
         || (c.type==='activity' && c.kind===e.kind && ['learn','material','teacher'].some(k=>c[k]!=null)
-            && ['learn','material','teacher'].every(k=>c[k]==null || c[k]===e[k]))))))
-        return refusal('Die ausgewählte Aktion steht nochmals im Plan');
+            && ['learn','material','teacher'].every(k=>c[k]==null || c[k]===e[k])))));
+    if(twice)
+        return real('Die ausgewählte Aktion steht nochmals im Plan','dein Text beschreibt die ausgewählte Aktion ein zweites Mal als eigene Handlung; sie würde doppelt zählen',
+            {said:saidText(twice,names),fix:['die Handlung nur einmal nennen: entweder über die Auswahl oder im Text']});
     // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
     // so it checks the rule itself here
     if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)
-        return refusal('Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden.');
-    if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null))
-        return refusal('Zusatzhandlung und gewählte Kampffolge getrennt klären');
+        return real('Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden.','leise unterwegs geht nur eine Reiseetappe je Zug, dein Text nennt eine weitere',
+            {fix:['die weitere Etappe danach als eigene Eingabe senden']});
+    if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null)) {
+        const extra=commands.find(c=>!bound.includes(c));
+        return real('Zusatzhandlung und gewählte Kampffolge getrennt klären','neben der gewählten Kampffolge beschreibt dein Text eine weitere Handlung; ein Zug hat nur die gewählte Aktion und Nebenaktion',
+            {said:extra ? saidText(extra,names) : null,fix:['die weitere Handlung im nächsten Zug senden']});
+    }
     if (input.selection.kind === 'attack' && !input.selection.approach && bound.length === 1 && commands.length === 2) {
         const c = commands.find(x=>x!==bound[0]);
         if (c.type === 'move' && c.needs==null && bound[0].needs==null && typeof c.quote==='string' && c.quote.trim() && input.text.includes(c.quote) && ['closer','away'].includes(c.dir)) {
@@ -613,6 +732,13 @@ export function reconcileHudPlan(input,commands,binding) {
             return {ok:true,bound:[bound[0].seq],commands,phase:{id:input.selection.id,kind:'phase',steps:c.seq<bound[0].seq?[move,input.selection]:[input.selection,move]}};
         }
     }
+    // D6 (M4-E-31008 #17: "Ausweichen" chosen, "Heavy Slash at Goblin Lookout A" typed beside it): in a fight another combat
+    // action beside the chosen one is not added by the engine; the player is shown how to choose both in the HUD
+    const fight=!!view?.state?.encounter || ['attack','skill','sidestep','flee','sprint'].includes(input.selection.kind);
+    const combat=fight && commands.find(c=>!bound.includes(c) && COMBAT_TYPES.has(c.type));
+    if (combat && !['surrender','negotiation_answer'].includes(input.selection.kind))
+        return real('Zusätzliche Kampfhandlung neben der Auswahl',`neben der ausgewählten Aktion beschreibt dein Text eine weitere Kampfhandlung (${stepText(combat,names)}); die Engine fügt sie nicht selbst hinzu`,
+            {said:saidText(combat,names),fix:[bothHint(input.selection,combat,names)].filter(Boolean)});
     return {ok:true,bound:bound.map(c=>c.seq),commands:clone(commands)};
 }
 

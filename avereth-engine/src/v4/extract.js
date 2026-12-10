@@ -487,7 +487,10 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
             const step = v.step ?? v.seq ?? v.key;
             const k = step === null || step === undefined ? '' : String(step).trim();
             const t = expectedKeys?.[k];
-            if (!t) { dropLine(r, `answer for step "${k}" that was not asked`, v); continue; }
+            // Mechanik-Naturtest EXT-01: an answer for a step that asks none carries nothing the engine could apply (a step's
+            // answer has the shape of its type); it is audited as refused, but the takeover is not incomplete for it (27 of 100
+            // incomplete panels of the architecture natural test, 7 of 25 in its Phase 1, had no other cause)
+            if (!t) { dropLine(r, `answer for step "${k}" that was not asked`, v); rejected[rejected.length - 1].unasked = true; continue; }
             const shape = expectedShape(t);
             const answer = {};
             for (const [f, s] of Object.entries(shape.properties)) answer[f] = v[f] === undefined && nullableSchema(s) ? null : v[f];
@@ -554,7 +557,7 @@ export function parseExtraction(text, vocab, ids = {}, expectedKeys = {}, { stat
     const want = Object.keys(expectedKeys || {});
     const missing = want.filter((k) => !expected[k]);
     const usable = usableLines.length + Object.keys(expected).length;
-    const dropped = rejected.length;
+    const dropped = rejected.filter((x) => !x.unasked).length;
     // Arch-P5 fix (GPT-P34-06): a go's answer line is optional evidence (with, met; Arch-Paket 3: his ways arrive by
     // default): the report of nothing while only ways are asked is a report, as while only desk steps are (above)
     const owed = want.filter((k) => expectedKeys[k] !== 'go');

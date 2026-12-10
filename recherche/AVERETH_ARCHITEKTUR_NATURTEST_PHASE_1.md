@@ -60,7 +60,8 @@ Gezählt wird nach §13.10.1. Jede Eingabe wurde einzeln an Originalantwort, Pla
 | Kennzahl | Ziel | Phase 1 | Gegenproben X (`0158f8ef`) |
 |---|---|---|---|
 | Unmittelbar erfolgreich | ≥ 95 % | **176/234 = 75,2 %** | **82/109 = 75,2 %** |
-| Wiederhergestellt (angenähert) | ≥ 99 % | 205/234 = 87,6 % | 97/109 = 89,0 % |
+| Wiederhergestellt (Nenner: Wiederherstellungsgelegenheiten) | ≥ 99 % | **29/94 = 30,9 %** (korrigiert, s. u.) | **15/42 = 35,7 %** (korrigiert) |
+| Hilfsgröße: legitime Eingabe sofort oder nach höchstens einer weiteren Eingabe ausgeführt | – | 189/234 = 80,8 % | 87/109 = 79,8 % |
 | Unzulässige Handlungen | – | 29 (davon 27 korrekt abgelehnt) | 6 (4 korrekt abgelehnt) |
 | Falsche Ablehnungen | – | 43 | 15 |
 | Ketten (> 2 Züge) | keine wiederkehrende | 17 (5) | 7 (2) |
@@ -69,6 +70,8 @@ Gezählt wird nach §13.10.1. Jede Eingabe wurde einzeln an Originalantwort, Pla
 | NPC-Wiederverwendung | ≥ 90 % | 17/23 = 73,9 % | 7/8 = 87,5 % |
 | Save/Reload/Edit/Swipe/Regenerate | 100 % | nicht natürlich erzeugt; Host-Smoke am Kandidaten 72/72 | – |
 | Spielqualität (1–5, Mittel) | – | 3,54 | 3,71 |
+
+**Korrektur (10. Dezember 2026, mit dem Abschlussbericht):** Zuerst veröffentlicht waren 205/234 = 87,6 % und 97/109 = 89,0 %. Diese Zahl war falsch. Sie stand auf dem Nenner „legitime Eingaben“ und zählte alle erholten Wiederherstellungsgelegenheiten zu den sofortigen Erfolgen hinzu, auch Gelegenheiten bei ohnehin sofort erfolgreichen Eingaben. In einem Phase-2-Lauf ergab das über 100 %. §13.10.2 rechnet „Wiederhergestellt“ ausdrücklich **nur** über die Wiederherstellungsgelegenheiten. Richtig sind deshalb 29/94 = 30,9 % in Phase 1 und 15/42 = 35,7 % in den Gegenproben. In Phase 1 sind 56 Gelegenheiten nicht erholt, 9 nicht messbar, weil der Lauf vorher endete; nicht messbare Fälle zählen nicht als Erfolg. Die frühere Hilfsgröße mit dem Nenner „legitime Eingaben“ steht nur noch als solche in der Tabelle. Die Originalformel ist im Archiv unter `auswertung/discarded/` erhalten. Alle anderen Zahlen bleiben unverändert.
 
 Die Quote der korrekten Ablehnungen im Schutzkorpus (Ziel 100 %) wird nicht natürlich gemessen. Das Release-Profil am Kandidaten hält alle Schutzzusicherungen.
 

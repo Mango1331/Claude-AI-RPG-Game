@@ -15,6 +15,18 @@ export const DECISION_KEYS = ['message', 'hud', 'milestone', 'intent', 'stop', '
 export const MAX_HUD_STEPS = 8;
 
 /** The decision in a model's answer: the first JSON object (fences and text around it allowed), checked. */
+/**
+ * HUD-04: the words of a player's turn in an answer whose JSON is missing or broken ("I keep downwind … Wolf G.\n\n\"intent\":…"):
+ * the text before the first JSON fragment ({, a quoted key, a fence), one short turn of plain words; null otherwise.
+ */
+export function salvagedMessage(text) {
+    const s = String(text ?? '').replace(/^\uFEFF/, '');
+    const cut = s.search(/```|\{|"\s*[a-z_]+"\s*:/i);
+    const words = (cut < 0 ? s : s.slice(0, cut)).trim();
+    if (!words || words.length > LONG_MESSAGE || /^#/.test(words) || !/[a-z]{2}/i.test(words)) return null;
+    return words;
+}
+
 export function parseDecision(text) {
     const s = String(text ?? '').replace(/^﻿/, '');
     const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(s);
@@ -251,8 +263,10 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
             let strategy = 'full';
             let temp = temperature;
             const causes = [];
+            let lastAnswer = null;
             for (let attempt = 0; attempt < 3; attempt++) {
                 const r = await call(messages, temp);
+                lastAnswer = r.ok ? r.content : null;
                 // the reasoning took the whole budget and left no answer: the same request again would do the same
                 const exhausted = r.ok && r.finish === 'length' && !String(r.content || '').trim();
                 let parsed = r.ok && !exhausted ? parseDecision(r.content) : { ok: false, error: r.ok ? 'the reasoning used the whole token budget and left no answer (finish_reason length)' : r.error };
@@ -284,6 +298,17 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
                 }
                 strategy = 'repair';
                 messages = [...full, ...(r.content ? [{ role: 'assistant', content: r.content }] : []), { role: 'user', content: `That answer could not be used: ${parsed.error}. Answer again with only the JSON object.` }];
+            }
+            // Mechanik-Naturtest HUD-04 (M3-W-32041 turn 43: three answers "I keep to the wind's advantage and open the fight on the
+            // unaware Wolf G …", the JSON frame lost or broken each time, and a 42-turn campaign ended as a harness failure): after
+            // three invalid answers, the words of his turn in the last one (the text before any JSON fragment, one short player's
+            // turn) are what he sends, marked as salvaged; nothing else of the decision (no HUD step, no stop) is guessed
+            const words = causes.length === 3 && causes.every((c) => c === 'invalid_json') ? salvagedMessage(lastAnswer) : null;
+            if (words) {
+                const decision = { message: words, milestone: null, intent: null, stop: false, stop_reason: null, observations: null, salvaged: true };
+                record({ turn, attempt: 3, strategy: 'salvage', ok: true, cause: null, answer: lastAnswer, decision });
+                notes.push({ turn, ...decision });
+                return decision;
             }
             const why = causes.every((c) => c === 'reasoning_exhausted')
                 ? `the model spent its whole budget (${maxTokens} tokens) on reasoning in all 3 attempts (finish_reason length, no answer), also with the shorter prompts`

@@ -29,6 +29,7 @@ import { featuresAt, featureText } from './v4/features.js';
 import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitText, roomLabel, wayBetween } from './v4/dungeon.js';
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
+import { arrivalFloor } from './v4/arrival.js';
 import { endBridge } from './v4/turn_end.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere, boardKey, today } from './v4/domain.js';
@@ -1708,6 +1709,26 @@ function journeyLine(state, here) {
     return `JOURNEY — his journey to ${name} stopped${stop ? ` at ${stop}` : ''} and ${name} is not reached. ${here.charAt(0).toUpperCase() + here.slice(1)} is a side way he chose himself; what happens here is this side matter, not ${name}. No way from here into ${name} is established. Going on to ${name} later is his choice.`;
 }
 
+/**
+ * Mechanik-Naturtest B-01 (travel_time_flat, Phase 1: 5 turns in 4 runs; M1-C-31006 #4 "half a day's walk" to Marrowfen,
+ * booked 09:00 → 10:15, told "the sun stood past noon"): the World books the fixed time of each way he takes to a place
+ * he knows (arrival.js arrivalFloor: 15 minutes within a settlement or area, 60 elsewhere), and the narrator was told no
+ * duration, so the story's light and the clock parted and never met again. The time of the ways still open (a coupled
+ * way is booked already and the head's clock shows it), the same sum the World books; a halt on the way books less.
+ */
+function wayTimeLine(state, content, outcome) {
+    if (!outcome?.auth?.c || !Number.isFinite(state.clock?.minute)) return '';
+    let from = state.scene.at, minutes = 0;
+    for (const g of outcome.auth.gos || []) {
+        if (g.booked) continue;
+        if (g.halt || g.nearby || typeof g.to !== 'string' || !state.places?.[g.to] || dungeonOf(state, g.to) || trueDungeonOf(state, g.to) || dungeonOf(state, from)) return '';
+        if (g.to !== from) minutes += arrivalFloor(state, content, from, g.to);
+        from = g.to;
+    }
+    if (!minutes) return '';
+    return `WAY TIME — the engine books ${minutes} minutes on the road for this way: he arrives at about ${formatClock(state.clock.minute + minutes).replace(/^Day \d+, /, '')}. Let the way's length and the light match it.`;
+}
+
 function whereLines(state, input, opts, content, notHere = null) {
     const here = placeName(state, state.scene.at);
     const town = state.scene.location && state.places?.[state.scene.location]?.name;
@@ -1749,6 +1770,7 @@ function whereLines(state, input, opts, content, notHere = null) {
         journeyLine(state, here),
         ...travelTargetLines(state,content,opts.outcome,true),
         `TRAVEL THIS TURN — ${steps.length ? steps.join('; ') : unbooked}.`,
+        steps.length ? wayTimeLine(state, content, opts.outcome) : '',
         roster ? 'OBSERVED ACROSS THIS THRESHOLD — '+roster+'. Keep each individual’s current condition.' : '',
         absent.length ? `NOT HERE — ${absent.map((e) => `${e.name}${lastPlace(e) ? ` (${lastPlace(e)})` : ''}`).join(', ')}: he speaks of them from where he is; they answer only if the story brings them here.` : '',
     ].filter(Boolean).join('\n');

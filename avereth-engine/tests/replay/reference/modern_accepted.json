@@ -15,6 +15,14 @@
     "extract_emergency"
    ],
    "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). 121 Fälle ändern nur Prompt-Fingerabdrücke (extract, extract_emergency); Ausgabe und Welt aller 298 Fälle unverändert (die 5 Fälle mit exaktem Eintrag und die 2 bekannten Fehlerfälle stehen einzeln unter cases)."
+  },
+  {
+   "prompts": [
+    "narrator",
+    "plan",
+    "plan_repair"
+   ],
+   "reason": "Mechanik-Naturtest 10.12.2026, B-01 (travel_time_flat): der Erzählerkontext (src/context.js wayTimeLine) nennt unter TRAVEL THIS TURN die Zeit, die die Welt für einen Weg zu einem bekannten Ort außerhalb eines Dungeons bucht (arrival.js arrivalFloor, die festen 15/60), und die ungefähre Ankunftszeit: „WAY TIME — the engine books N minutes on the road for this way: he arrives at about HH:MM (Tageszeit). Let the way's length and the light match it.“ 28 Fälle ändern nur den Erzählerprompt (Fingerabdruck narrator); Ausgabe, Welt und alle übrigen Prompts unverändert; in allen 28 stimmt die genannte Zeit mit der gebuchten überein (15 oder 60 Minuten). Die Regel nennt plan und plan_repair mit, weil 24 dieser Fälle schon den nach der Regel N6 A angenommenen Planerprompt geändert haben (eine Regel deckt einen Fall nur ganz); für plan und plan_repair nimmt sie nichts an, was N6 A nicht schon annimmt."
   }
  ],
  "cases": {

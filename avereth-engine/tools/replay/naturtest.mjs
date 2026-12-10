@@ -89,8 +89,8 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     const carried = {};
     const carryOver = (list, at) => { if (!carry || !list) return list; const c = carryIds(list, E.host.foldChat(copy, at).state, E.host.foldChat(run.messages, at).state); Object.assign(carried, c.carried); return c.answers; };
     const plan = scripted(answers || carryOver(run.answers[i], i));
-    let action = null;
-    try { action = (await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm })).action; }
+    let action = null, context = null;
+    try { const prepared = await E.runtime.prepareGenerationAsync(copy, E.content, { llm: plan.llm }); action = prepared.action; context = prepared.context?.text ?? null; }
     catch (e) { errors.push(`plan: ${e.message}`); }
     const events = E.host.rec(copy[i])?.events || [];
     let replyEvents = [];
@@ -106,7 +106,7 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     const before = E.host.foldChat(copy, i).state;
     const folded = E.host.foldChat(copy);
     if (folded.errors?.length) errors.push(...folded.errors.map((e) => `fold: ${e.message || e}`));
-    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, asked: [...plan.asked, ...extract.asked], errors, carried };
+    return { chat: copy, index: i, before, after: folded.state, events, replyEvents, action, context, asked: [...plan.asked, ...extract.asked], errors, carried };
 }
 
 /** Replay player turns from..to in a chain: each on the chat the previous replay left (narrator texts stay the original). */

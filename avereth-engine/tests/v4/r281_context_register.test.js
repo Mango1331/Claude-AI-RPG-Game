@@ -347,8 +347,13 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // state are met again byte for byte apart from the token counters (checked), so nothing else of a block changed
 // ADAPTED (Arch-P3, area model): the b17 recordings' hunts predate areas; their QUESTS lines no longer name a place
 // population (the population is its area's: catalog.js/context.js), so these eight digests were taken anew
+// Mechanik-Naturtest B-01 (WAY TIME, context.js wayTimeLine): the travel turn b16-rogue-sale#5 (GO to the Guild hall,
+// Glassmere) carries the line "WAY TIME — the engine books 15 minutes on the road for this way: he arrives at about 09:15
+// (morning). …" under TRAVEL THIS TURN; both its blocks are captured again (until here 615aea5a8c82f5c8 / 184509f57c5393ff).
+// With that line removed the text of both is the old one; only the where section's and the block's token counters grow
+// (+34), the same sections are dropped (checked); the other 24 digests are unchanged
 const LEGACY = {
-    'b16-rogue-sale#1@1400': '3653867721c83289', 'b16-rogue-sale#1@600': 'ddc173e0f64bc2c4', 'b16-rogue-sale#5@1400': '615aea5a8c82f5c8', 'b16-rogue-sale#5@600': '184509f57c5393ff', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
+    'b16-rogue-sale#1@1400': '3653867721c83289', 'b16-rogue-sale#1@600': 'ddc173e0f64bc2c4', 'b16-rogue-sale#5@1400': '8c280fb0b48e5b92', 'b16-rogue-sale#5@600': '8b2ae898cda3369b', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
     'b16-rogue-sale#7@1400': 'edcf5e86d123cc71', 'b16-rogue-sale#7@600': '6cbd44fe609d8978', 'b16-rogue-sale#9@1400': '4bf8b31bb38c76d8', 'b16-rogue-sale#9@600': 'ee7ed7a4e198cd54',
     'b16-rogue-sale#35@1400': 'f14c7835462a5a38', 'b16-rogue-sale#35@600': '2691e26d29d1a00e', 'b16-rogue-sale#71@1400': '7ada9b5f72b8d000', 'b16-rogue-sale#71@600': '4352fce9577e3d68',
     'b17-mage#33@1400': 'c3bb88d57739295a', 'b17-mage#33@600': '663fd895bc54f1bf', 'b17-mage#87@1400': '4c215ee2a636da4c', 'b17-mage#87@600': '4502a26de40c0c35',

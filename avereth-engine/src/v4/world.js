@@ -4372,6 +4372,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (g) { handedBought(d, g); return; }
             if (!settling && awaitsPurchase(o.name, o.holder.entity, units, d.seq)) { pendingSteps.add(d); deferred.push(d); return; }
         }
+        // Mechanik-Naturtest BUY-01 (M4-F-31010 #10: "Fourteen gold the lot", his coin refused, the reply's own overreach
+        // "Alaric buys the lot of pelts and tusks from the trader for fourteen gold, unbooked", and the bundle moved into his
+        // pack all the same): from someone's hands, a thing of a purchase the reply itself calls unbooked is that
+        // purchase's ware, no gift; it becomes his by buying it
+        if (to.entity === 'pc' && o.holder?.entity && o.holder.entity !== 'pc'
+            && (answer.deltas || []).some((x) => x?.type === 'overreach' && ['purchase', 'payment'].includes(x.kind) && sameWant(o.name, String(x.what || '')))) {
+            reject(d, 'purchase_unbooked', `${o.name} is the ware of a purchase the reply calls unbooked; it becomes his by buying it`);
+            return;
+        }
         if (cPath && rulesetOf(s) >= 2 && to.entity === 'pc') {
             const giver = o.holder?.entity;
             if (giver === 'pc') { reject(d, 'engine_booked', 'Alaric already holds this object'); return; }

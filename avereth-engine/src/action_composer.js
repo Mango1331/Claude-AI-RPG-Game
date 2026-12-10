@@ -86,7 +86,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     rest.id = 'avereth-rest'; rest.className = 'avereth-shop';
     // E6 (action catalog §3.3): "bis Tagesanbruch" and "bis zum Morgen" are #rest until dawn/morning: the planner command's
     // own `until` (rules.time.until 06:00 and 08:00), the same minutes, PULSE and recovery as any rest
-    rest.innerHTML = '<summary>Rasten</summary><select aria-label="Rastdauer"><option value="30">30 Minuten</option><option value="60">1 Stunde</option><option value="120">2 Stunden</option><option value="until dawn">Bis Tagesanbruch (06:00)</option><option value="until morning">Bis zum Morgen (08:00)</option><option value="">Eigene Dauer</option></select> <input aria-label="Rastdauer in Minuten" type="number" min="1" max="1440" value="30" hidden> <button type="button" aria-describedby="avereth-rest-reason">Rast beginnen</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
+    // HUD-07 (Mechanik-Naturtest M3-R-32049-T1 turn 39): the pane's controls carry ids like every other control of the
+    // composer, so a keyboard or test path names them (avereth-rest-duration/-minutes/-start); nothing else changes
+    rest.innerHTML = '<summary>Rasten</summary><select id="avereth-rest-duration" aria-label="Rastdauer"><option value="30">30 Minuten</option><option value="60">1 Stunde</option><option value="120">2 Stunden</option><option value="until dawn">Bis Tagesanbruch (06:00)</option><option value="until morning">Bis zum Morgen (08:00)</option><option value="">Eigene Dauer</option></select> <input id="avereth-rest-minutes" aria-label="Rastdauer in Minuten" type="number" min="1" max="1440" value="30" hidden> <button id="avereth-rest-start" type="button" aria-describedby="avereth-rest-reason">Rast beginnen</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
     box.append(rest);
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
         blocked:()=>blocked() || (generating?'Erzählung läuft.':null) ||

@@ -12,7 +12,8 @@ function numberField(parent, id, title, maximum, step = 1) {
     const label = element('label', title);
     const input = element('input');
     input.type = 'number'; input.min = '0'; input.max = String(maximum); input.step = String(step);
-    input.value = '0'; input.dataset.row = id; input.disabled = maximum <= 0;
+    input.value = '0'; input.dataset.row = id; input.dataset.avQty = id; input.disabled = maximum <= 0;
+    input.setAttribute('aria-label', 'Menge: ' + title);
     label.append(input); parent.append(label);
 }
 function quantities(parent) {
@@ -39,7 +40,13 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         else notice(result.reason);
     });
     const companionLabel = element('label','Zusatztext ist nur Rollenspiel ');
-    const companion = element('input'); companion.type = 'checkbox'; companionLabel.append(companion);
+    const companion = element('input'); companion.type = 'checkbox'; companion.setAttribute('aria-label','Zusatztext ist nur Rollenspiel'); companionLabel.append(companion);
+    // HUD-07 (Mechanik-Naturtest: the trade tab opened eleven times in Phases 1–3, its offer rows never used through the HUD): the
+    // controls carry ids like every other control of the composer (a quantity its data-av-qty), so a keyboard or test path
+    // names them; a closed confirmation names its reason (the price line) for assistive technology. Nothing else changes.
+    party.id = 'avereth-trade-party'; source.id = 'avereth-trade-offer'; output.id = 'avereth-trade-why';
+    confirm.id = 'avereth-trade-confirm'; ask.id = 'avereth-trade-ask'; free.id = 'avereth-trade-draft'; companion.id = 'avereth-trade-roleplay';
+    confirm.setAttribute('aria-describedby','avereth-trade-why'); free.setAttribute('aria-describedby','avereth-trade-why');
     buttons.append(confirm,ask,free,companionLabel); trade.append(title,party,source,purse,rows,output,buttons); parent.append(trade);
 
     let s, content, stamp, offers = [], selectedLot = false;

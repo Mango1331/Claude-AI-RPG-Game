@@ -57,7 +57,9 @@ export function scanHud() {
             const key = keyOf(el);
             if (!key) continue;
             const disabled = el.disabled || el.getAttribute('aria-disabled') === 'true';
-            const why = disabled ? (el.title || el.closest('div,li,section')?.querySelector('.av-why')?.textContent || 'closed').replace(/\s+/g, ' ').trim().slice(0, 120) : null;
+            // HUD-07: a reason the control names itself (aria-describedby, e.g. the rest pane's "#avereth-rest-reason") counts
+            const described = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+            const why = disabled ? (el.title || described || el.closest('div,li,section')?.querySelector('.av-why')?.textContent || 'closed').replace(/\s+/g, ' ').trim().slice(0, 120) : null;
             const tag = el.tagName.toLowerCase();
             const kind = tag === 'select' ? 'choice' : tag === 'input' ? (el.type === 'checkbox' ? 'toggle' : 'field') : 'button';
             const item = { key, kind, label: text(el), where: where(el), ...(why ? { closed: why } : {}) };

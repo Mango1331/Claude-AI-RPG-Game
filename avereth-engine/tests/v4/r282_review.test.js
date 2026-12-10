@@ -149,7 +149,7 @@ test('review (area 4): an ally who fled the fight shares no development; the HUD
     assert.equal(reconcileHudPlan({ ...input }, raw.commands, raw.hud_binding).ok, true, 'until the review: "HUD und Freitext sind noch nicht eindeutig verbunden"');
 });
 
-test('review (area 4, GPT-282-03): a raised price stays refused after a rest in the same presence (no reset by time passing)', () => {
+test('review (area 4, GPT-282-03; Nutzertest D2): a raised price after a rest in the same presence is the offer (no encounter binding since D2)', () => {
     const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch20_finance138.json.gz', import.meta.url)))).records;
     const T50 = R[99], TAM = T50.commands[0].to;
     const next = (s) => { s.turn += 1; return s; };
@@ -162,7 +162,9 @@ test('review (area 4, GPT-282-03): a raised price stays refused after a rest in 
     applyEvent(s, { t: 'time.advanced', d: { minutes: 400, why: 'wait' } });
     applyEvent(s, { t: 'time.advanced', d: { minutes: 60, why: 'rest' } });
     const raised = run(next(s), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."');
-    assert.ok(raised.system.some((x) => /^PRICE STANDS — water bottle: 9 gold/.test(x)), `until the review: 15 cp booked (${raised.system})`);
+    // Nutzertest D2 (ENT-429): a raised price is the seller's offer now, in the same presence too (until D2: PRICE STANDS)
+    assert.ok(!raised.system.some((x) => /PRICE STANDS/.test(x)), String(raised.system));
+    assert.ok(Object.values(raised.state.offers).some((o) => o.status === 'open' && o.seller === TAM && o.lines.some((l) => l.what === 'water bottle' && l.price_gold === 15)));
 });
 
 // ------------------------------------------------------------------------------------------------ area 3: combat

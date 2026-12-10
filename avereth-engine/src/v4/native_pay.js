@@ -20,9 +20,12 @@ import { cardSnapshot } from './domain.js';
 import { applyEvent } from '../state.js';
 import { clone, slug } from '../util.js';
 import { bookPurchase, bookSale, pricePositions, picksText } from './trade.js';
+import { REGISTRATION_OFFER, registerEvents } from './guild.js';
+import { hallOf, membership } from './domain.js';
 
 /** The kinds of card "#pay <id>" confirms (Build .144 free payments; N9 B purchase, sale and receipt). */
-export const CARD_ROUTES = Object.freeze(['free', 'offer', 'sale', 'receipt']);
+// Nutzertest D1 (ENT-428): the registration card (commands.js registrationCard) pays the Guild's canon fee and registers him
+export const CARD_ROUTES = Object.freeze(['free', 'offer', 'sale', 'receipt', 'registration']);
 /** An open card of any of these kinds (the HUD, the System block and the catalog list exactly these). */
 export const openCard = (d) => d?.kind === 'payment' && CARD_ROUTES.includes(d.route) && d.state === 'needs_confirmation'
     && Number.isInteger(d.amount_gold) && d.amount_gold > 0;
@@ -54,7 +57,7 @@ export function nativePay(s, content, text) {
     head = { sale: 'NOT SOLD', receipt: 'NOT BOOKED' }[d.route] || head;
     if (d.turn !== s.turn) return no(`the payment card ${id} lapsed with his next action.`);
     if (d.at !== s.scene.at) return no(`the payment card ${id} lapsed: he is no longer where it was made.`);
-    if (!present(s, d.seller)) return no(`${entityLabel(s, d.seller)} is not here any more.`);
+    if (d.route === 'registration' ? !hallOf(s, s.scene.at) : !present(s, d.seller)) return no(d.route === 'registration' ? 'he is no longer at the Guild hall.' : `${entityLabel(s, d.seller)} is not here any more.`);
     const coin = s.entities.pc.sheet.gold;
     const what = d.what && d.what !== 'a payment' ? d.what : null;
     const name = entityLabel(s, d.seller);
@@ -93,6 +96,21 @@ export function nativePay(s, content, text) {
         if (total !== d.amount_gold) return no(`the offer lines of card ${id} no longer cost ${formatGold(d.amount_gold)}.`);
         return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name} for ${what} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
     }
+    // Nutzertest D1 (ENT-428): the Guild's fee at its hall, once; the same booking as his words (commands.js offer.accept)
+    if (d.route === 'registration') {
+        if (membership(w)) return no('he is already registered; there is no second registration fee.');
+        const o = w.offers?.[REGISTRATION_OFFER];
+        if (!o || o.status !== 'open') return no('the Guild registration is no longer open.');
+        const sel = pricePositions(o, [{ id: 'l1', units: 1 }]);
+        if (sel.error || sel.gold !== d.amount_gold) return no(`the Guild's fee is no longer ${formatGold(d.amount_gold)}.`);
+        const out = [];
+        const r = bookPurchase(w, (e) => out.push(e), { offer: o, picks: sel.picks, gold: sel.gold, objectId: (x) => `obj.t${s.turn}.card.${slug(x)}`, content });
+        if (r?.error) return no(r.error === 'not enough coin' ? `${formatGold(d.amount_gold)} needed, he has ${coin} gold.` : `the registration fee: ${r.error}.`);
+        out.forEach((e) => add(mark(e)));
+        const power = registerEvents(w, content, add).power;
+        for (const x of (w.decisions || []).filter((x) => x.id !== id && (x.offer === REGISTRATION_OFFER || x.kind === 'registration') && !['accepted', 'declined', 'replaced', 'expired'].includes(x.status))) add({ t: 'decision.closed', d: { id: x.id, status: 'accepted' } });
+        return { events, paid: true, line: `REGISTERED — the Guild registration fee, ${formatGold(d.amount_gold)}, paid at the desk (card ${id}): Guild Rank ${content.rules.guild.ranks[0]}, Power Rank ${power}, Guild plate. Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
+    }
     if (d.route === 'sale') {
         const out = [];
         const r = bookSale(w, (e) => out.push(e), { ref: d.object, units: d.units, buyer: d.seller, gold: d.amount_gold, what, splitId: `${d.object}_c${s.turn}`, floor: d.floor ?? null });
@@ -116,6 +134,7 @@ export function paidCardFacts(s, events) {
         const who = entityLabel(s, c.seller), what = c.what && c.what !== 'a payment' ? c.what : null;
         if (c.route === 'sale') return `SOLD BEFORE THIS INPUT (#pay ${e.d.id}): Alaric sold ${what} to ${who} for ${c.amount_gold} gold; the coin is his. It is done: narrate it as agreed, ask for no further confirmation and do not book it again.`;
         if (c.route === 'receipt') return `RECEIVED BEFORE THIS INPUT (#pay ${e.d.id}): Alaric took the ${c.amount_gold} gold ${who} handed him${what ? ` (${what})` : ''}. It is booked: narrate it as given and do not hand it over again.`;
+        if (c.route === 'registration') return `REGISTERED BEFORE THIS INPUT (#pay ${e.d.id}): Alaric paid the Guild's registration fee (${c.amount_gold} gold) at the desk; he is on the Guild's rolls at its first rank, the crystal has read him and he holds his Guild plate. It is done: narrate it as done, ask for no further confirmation and do not take the fee again.`;
         if (c.route === 'offer') return `PAID BEFORE THIS INPUT (#pay ${e.d.id}): Alaric handed ${who} ${c.amount_gold} gold for ${what}, the offer's own lines; they are his. It is done: narrate it as given, ask for no further confirmation and do not pay it again.`;
         return x ? `PAID BEFORE THIS INPUT (#pay ${e.d.id}): Alaric handed ${entityLabel(s, x.d.to)} ${x.d.gold} gold${x.d.for ? ` for ${x.d.for}` : ''}. It is done: narrate it as given, ask for no further confirmation and do not pay it again.` : null;
     }).filter(Boolean);

@@ -240,7 +240,8 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         onSwipedV4(g.chat, reply);
         settledOnce('swiped back');
 
-        // ---- 6. a merchant: a raised price in the same encounter is not booked (S13, GPT-282-03); part of the lot bought
+        // ---- 6. a merchant raises his price in the same encounter: the new price is his offer (Nutzertest D2, ENT-429;
+        // until D2 "PRICE STANDS", S13/GPT-282-03); part of the lot bought at the price he accepts
         await act(g, 'I walk over to the Alderwatch Chandlery.', GO({ new: 'Alderwatch Chandlery' }, 'I walk over to the Alderwatch Chandlery'));
         await answer(g, 'Alaric enters the Alderwatch Chandlery. Tam, the chandler, nods.', { expected: { 1: { arrived: true, at: SHOP, with: null } },
             deltas: [{ seq: 2, type: 'person.new', ref: 'Tam', name: 'Tam', role: 'chandler', desc: ['chandler'], present: true, relevant: true, band: 'SHORT', scene: SHOP }] });
@@ -248,21 +249,25 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         await act(g, 'What do you have for the road?');
         await answer(g, 'Tam sets three bottles on the counter. "9 gold for the bottles of lamp oil."',
             { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: tam, lines: [LINE('bottles of lamp oil', 9, '9 gold', 3)] }] });
-        const offer = Object.values(g.state().offers).find((o) => o.seller === tam && !o.bid && o.status === 'open');
+        let offer = Object.values(g.state().offers).find((o) => o.seller === tam && !o.bid && o.status === 'open');
         await act(g, 'Is that your best price?');
         const raised = await answer(g, 'Tam grins. "15 gold for the bottles of lamp oil, now."',
             { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: tam, lines: [LINE('bottles of lamp oil', 15, '15 gold', 3)] }] });
-        assert.match((raised.record.system || []).join('\n'), /^PRICE STANDS — bottles of lamp oil: 9 gold for 3/m);
+        assert.doesNotMatch((raised.record.system || []).join('\n'), /PRICE STANDS/);
         const standing = Object.values(g.state().offers).filter((o) => o.seller === tam && !o.bid && o.status === 'open');
-        assert.deepEqual(standing.map((o) => [o.id, o.lines[0].price_gold]), [[offer.id, 9]], 'the price of this encounter stands');
+        assert.deepEqual(standing.map((o) => o.lines[0].price_gold), [15], 'D2: the new price is the offer');
+        assert.notEqual(g.state().offers[offer.id].status, 'open', 'the old position was repriced');
+        const old = offer;
+        offer = standing[0];
         const lot = offer.lines[0].id;
         const purse = sheet(g).gold;
         const before = g.state();
         const BUY2 = 'I buy two of the bottles of lamp oil.';
         await act(g, BUY2, { type: 'offer.accept', offer: offer.id, lines: [lot], qty: 2, quote: BUY2 });
-        assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — 2 bottles of lamp oil for 6 gold/);
-        await answer(g, 'Tam wraps two bottles and takes 6 gold.');
-        assert.equal(sheet(g).gold, purse - 6);
+        assert.match(outcomeOf(g).actions[0], /ACCEPTS the offer — 2 bottles of lamp oil for 10 gold/);
+        await answer(g, 'Tam wraps two bottles and takes 10 gold.');
+        assert.equal(sheet(g).gold, purse - 10);
+        void old;
         assert.deepEqual(oil(g.state()), [[2, 2]]);
         // the purchase message edited: refolded from its words, the new plan books once
         const input = g.chat.length - 2;
@@ -272,11 +277,11 @@ test('.282 campaign (Gesamtabnahme): start city, start board with its introducto
         assert.deepEqual(g.state(), before, 'the edited message is unplayed');
         nextPlan(g, BUY1, { type: 'offer.accept', offer: offer.id, lines: [lot], qty: 1 });
         const edited = await only(g, ['plan'], () => prepareGenerationAsync(g.chat, content, { type: 'swipe', settings: { planner: true }, llm: g.llm }));
-        assert.match(block(edited.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 6 gold for them/);
-        await swipe(g, input + 1, 'Tam wraps one bottle and takes 3 gold.', { expected: {}, deltas: [] });
-        assert.equal(sheet(g).gold, purse - 3, 'the edited purchase, once');
+        assert.match(block(edited.context?.text, 'TRADE HERE NOW'), /bottles of lamp oil: [^·]+ · 2 left, 10 gold for them/);
+        await swipe(g, input + 1, 'Tam wraps one bottle and takes 5 gold.', { expected: {}, deltas: [] });
+        assert.equal(sheet(g).gold, purse - 5, 'the edited purchase, once');
         assert.deepEqual(oil(g.state()), [[1, 1]]);
-        assert.deepEqual(active(g, 'transaction.completed').filter((e) => e.d.offer === offer.id).map((e) => [e.d.units, e.d.gold]), [[[1], 3]]);
+        assert.deepEqual(active(g, 'transaction.completed').filter((e) => e.d.offer === offer.id).map((e) => [e.d.units, e.d.gold]), [[[1], 5]]);
 
         // ---- 7. save and load: the JSON round trip folds to the same state; play continues from it
         const live = g.state();

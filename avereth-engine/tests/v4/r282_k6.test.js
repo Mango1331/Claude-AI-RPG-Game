@@ -104,7 +104,7 @@ test('(4) E5-05: an amount the reader cannot hold whole is unclear, never a part
     assert.equal(goldEvidence('1200 gold').gold, 1200);
 });
 
-test('(5) E5-07, S13, GPT-282-03: an unchanged position keeps what is sold of it; no raised price in the same encounter; a later encounter may; a shared deed is none', () => {
+test('(5) E5-07; Nutzertest D2: an unchanged position keeps what is sold of it; a new price of the seller is the offer, in the same encounter too; what he bought stays at its price', () => {
     const offered = world(next(hall()), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 9, '9 gold', 3)] }], 'Tam sets out three water bottles. "9 gold for the three."').state;
     const o = tamOffer(offered);
     const bought = turn(next(clone(offered)), 'I buy two water bottles.', [{ seq: 1, type: 'offer.accept', offer: o.id, lines: [o.lines[0].id], qty: 2, quote: 'I buy two water bottles.' }]).state;
@@ -115,15 +115,16 @@ test('(5) E5-07, S13, GPT-282-03: an unchanged position keeps what is sold of it
     const bottles = Object.values(again.offers).filter((x) => x.status === 'open' && x.seller === TAM && x.lines.some((l) => l.what === 'water bottle'));
     assert.deepEqual(bottles.map((x) => [x.id, x.lines.find((l) => l.what === 'water bottle').sold]), [[o.id, 2]], 'until .281: closed as repriced, a new lot of three');
     assert.ok(Object.values(again.offers).some((x) => x.status === 'open' && x.lines.some((l) => l.what === 'loaf of bread')));
-    // a raised price in the same encounter is not booked; the old stands
-    const raised = world(next(clone(offered)), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."');
-    assert.equal(tamOffer(raised.state).lines[0].price_gold, 9, 'until .281: repriced to 15 in the same encounter');
-    assert.match(raised.system.join('\n'), /PRICE STANDS/);
-    // a shared deed with him (a fight together) is no new encounter: still not booked (GPT-282-03)
+    // Nutzertest D2 (ENT-429, variant B): the seller may raise the price in the same encounter; the new price is the offer
+    // (until D2: "PRICE STANDS", the old 9 kept, ENT-376/383). What he bought stays bought at the price he accepted
+    const raised = world(next(clone(bought)), [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."');
+    assert.equal(tamOffer(raised.state).lines[0].price_gold, 15, 'D2: repriced in the same encounter');
+    assert.doesNotMatch(raised.system.join('\n'), /PRICE STANDS/);
+    assert.equal(raised.state.entities.pc.sheet.gold, bought.entities.pc.sheet.gold, 'D2: the bottles he bought cost nothing more');
+    // a shared deed or a later encounter changes nothing of that
     const deed = next(clone(offered));
     deed.memories = [...(deed.memories || []), { id: 'm.k6', kind: 'combat', text: 'x', who: [TAM, 'pc'], witnesses: [], turn: deed.turn, minute: deed.clock.minute, fight: { allies: ['pc', TAM], foes: [], bosses: [], fates: {} } }];
-    assert.equal(tamOffer(world(deed, [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."').state).lines[0].price_gold, 9);
-    // a later encounter (they met again after a real separation) may price anew
+    assert.equal(tamOffer(world(deed, [{ seq: 1, type: 'offer', seller: TAM, lines: [L('water bottle', 15, '15 gold', 3)] }], 'Tam grins. "15 gold for the three, now."').state).lines[0].price_gold, 15);
     const later = next(clone(offered));
     later.scene.since = { ...(later.scene.since || {}), [TAM]: later.turn };
     later.social = { ...(later.social || {}), since: { ...(later.social?.since || {}), [TAM]: later.turn }, from: {}, apart: {} };

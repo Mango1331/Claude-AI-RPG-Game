@@ -149,31 +149,34 @@ test('Gegenprobe D – Handel und Leistungen: Angebot, stehender Preis, Kauf, Ve
         assert.equal(offer.lines[0].price_gold, 9);
         await act(g, 'Is that your best price?');
         const raised = await answer(g, 'Tam grins. "15 gold for the three bottles of lamp oil, now."', OFFER(tam, [LINE('bottles of lamp oil', 15, '15 gold for the three bottles', 3)]));
-        assert.match((raised.record.system || []).join('\n'), /^PRICE STANDS — bottles of lamp oil: 9 gold for 3/m);
+        // Nutzertest D2 (ENT-429): the raised price is the offer now (until D2: "PRICE STANDS", the 9 kept); he buys at it
+        assert.doesNotMatch((raised.record.system || []).join('\n'), /PRICE STANDS/);
+        const now = openOffer(g, tam, /lamp oil/);
+        assert.equal(now.lines[0].price_gold, 15);
         const coin = gold(g);
-        await act(g, 'I buy the lamp oil.', { type: 'offer.accept', offer: offer.id, lines: [offer.lines[0].id], qty: null, quote: 'I buy the lamp oil' });
-        assert.equal(gold(g), coin - 9, 'at the standing price');
+        await act(g, 'I buy the lamp oil.', { type: 'offer.accept', offer: now.id, lines: [now.lines[0].id], qty: null, quote: 'I buy the lamp oil' });
+        assert.equal(gold(g), coin - 15, 'at the price he accepted');
         assert.equal(g.state().scene.at, shop, 'the trade takes place in the chandlery');
         const oil = Object.values(g.state().objects).find((o) => o.holder?.entity === 'pc' && /lamp oil/.test(o.name));
         assert.equal(oil?.qty, 3);
-        await answer(g, 'Tam wraps the bottles; Alaric pays 9 gold.');
-        assert.equal(gold(g), coin - 9, 'the reply books nothing twice');
+        await answer(g, 'Tam wraps the bottles; Alaric pays 15 gold.');
+        assert.equal(gold(g), coin - 15, 'the reply books nothing twice');
         // he sells one bottle back: the buyer's bid is a line of the reply, his acceptance books it (Build .142 sale evidence)
         await act(g, 'Would you buy one bottle back?');
         await answer(g, 'Tam turns a bottle in his hand. "2 gold for one bottle."', JSON.stringify({ type: 'bid', buyer: tam, lines: [{ object: oil.id, qty: 1 }], price_gold: 2, said: '2 gold for one bottle', phase: 'firm', condition: null, pricing: { basis: 'total', quote: '2 gold for one bottle' } }));
         const bid = Object.values(g.state().offers).find((o) => o.status === 'open' && o.bid && o.buyer === tam) || Object.values(g.state().offers).find((o) => o.status === 'open' && o.bid);
         assert.ok(bid, 'his bid stands');
         await act(g, 'Deal.', { type: 'offer.accept', offer: bid.id, lines: null, qty: null, quote: 'Deal.' });
-        assert.equal(gold(g), coin - 9 + 2);
+        assert.equal(gold(g), coin - 15 + 2);
         assert.equal(g.state().objects[oil.id]?.qty, 2);
         await answer(g, 'Tam pays him 2 gold for the bottle.');
-        assert.equal(gold(g), coin - 9 + 2, 'the reply books nothing twice');
+        assert.equal(gold(g), coin - 15 + 2, 'the reply books nothing twice');
         // a made-to-measure work: the payment books the claim; the hand-over in a later reply gives it, once
         await act(g, 'Can you make me a lantern with my crest?');
         await answer(g, 'Tam nods. "6 gold and I make you a lantern with your crest."', OFFER(tam, [LINE('making a lantern with his crest', 6, '6 gold and I make you a lantern with your crest', 1, { kind: 'service', service: 'other' })]));
         const work = openOffer(g, tam, /lantern with his crest/);
         await act(g, 'I pay you to make it.', { type: 'offer.accept', offer: work.id, lines: [work.lines[0].id], qty: null, quote: 'I pay you to make it' });
-        assert.equal(gold(g), coin - 9 + 2 - 6);
+        assert.equal(gold(g), coin - 15 + 2 - 6);
         await answer(g, 'Tam pockets the coins. "Come back in an hour."');
         assert.equal(all(g, 'service.fulfilled').length, 0, 'paid, not given');
         assert.ok(!Object.values(g.state().objects).some((o) => o.holder?.entity === 'pc' && /lantern/.test(o.name)));
@@ -184,7 +187,7 @@ test('Gegenprobe D – Handel und Leistungen: Angebot, stehender Preis, Kauf, Ve
         await act(g, 'I thank Tam.');
         await answer(g, 'Tam waves him off.');
         assert.equal(all(g, 'service.fulfilled').length, 1);
-        assert.equal(gold(g), coin - 9 + 2 - 6);
+        assert.equal(gold(g), coin - 15 + 2 - 6);
         whole(g, 'D');
     });
 });

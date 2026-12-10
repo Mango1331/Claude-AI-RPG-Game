@@ -398,7 +398,9 @@ export function guardCommands(message, commands, context = {}, { language = true
         // imperative with a question mark is a request too ("Register me, please?")
         // … and so is asking the listener to do it for him ("Can you register me?", "could you sign me up for the dog?")
         const request = (p) => new RegExp(`^(?:(?:can|could|would|will) you (?:please )?)?(?:${lemmaRe(type) || '$^'})\\b.*(?:\\bme\\b|\\bplease\\b)`).test(p.text);
-        if (type !== 'buy' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)))) { drop(c, 'question', 'the evidence is a question'); continue; }
+        // Nutzertest D1 (ENT-428): a question about registering at the Guild ("how do I register?") is his asking for it:
+        // guild.register only names the fee and books nothing without his payment (commands.js), so it is kept
+        if (type !== 'buy' && type !== 'guild.register' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)))) { drop(c, 'question', 'the evidence is a question'); continue; }
         // "I walk back the way I came from" is a current GO; only drop an actual
         // retrospective travel claim, not a subordinate route description.
         if (type === 'go' && CAME_FROM.test(evidence) && !/\b(?:walk|walking|head|heading|go|going|travel|travelling|traveling|return|returning|leave|leaving|ride|riding|set off)\b/.test(evidence.replace(/\bcame (?:here |over |in |down |up )?from\b/g, ''))) {

@@ -726,10 +726,8 @@ export function parsePlan(answer, vocab, ctx, message) {
             else if (named.length > 1) errors.push(`${at}: choose exactly one offered class name`);
             else if (options.length && /\bas my class\b/.test(words(c.quote)) && /^(?:dec\.)?class\./.test(c.offer || '')) errors.push(`${at}: that class name is not an offered option`);
         }
-        // An information question is not consent. Let the existing bounded repair recover any omitted GO;
-        // never manufacture a destination or registration on behalf of the player.
-        if (type === 'guild.register' && /\bhow (?:I|we) (?:can |could |do |would |should )?(?:register|join|sign up)\b/i.test(c.quote || ''))
-            errors.push(`${at}: this is an information question, not registration consent; preserve actual approach as GO to the known Guild hall, and leave the question as dialogue`);
+        // Nutzertest D1 (ENT-428): a question how to register is no repair any more – guild.register only names the fee and
+        // books nothing without his payment (commands.js); a destination is still never manufactured for him
         if (story.has(type)) {
             // Fachplan Reise/Ort/Szene §7.1 (E3): the optional arguments (go: relation, mark, after, guide, alone) are checked
             // apart (interpret.js optionalArgs) and put back after the schema: never a repair, never null on the command

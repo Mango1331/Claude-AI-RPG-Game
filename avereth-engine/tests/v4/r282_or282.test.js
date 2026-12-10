@@ -10,7 +10,8 @@ import zlib from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { playerTurnV4 } from '../../src/v4/turn.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
-import { buildCatalog } from '../../src/v4/catalog.js';
+import { buildCatalog, guardContext } from '../../src/v4/catalog.js';
+import { guardCommands } from '../../src/v4/agency.js';
 import { catalogText } from '../../src/v4/interpret.js';
 import { planContext, plannerUser, plannerSystem, RELATION_RULE } from '../../src/v4/planner.js';
 import { travelOptions, travelCommands } from '../../src/v4/travel_options.js';
@@ -32,7 +33,7 @@ const lines = (t) => (t.outcome.actions || []).join('\n');
 const catalogOf = (s) => catalogText(buildCatalog(s, content, { c: true }));
 
 // ------------------------------------------------------------------------------------------------ Wirtschaft
-test('C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded keeps its price; a meal alone is its own line', () => {
+test('C01: the package he ordered is bought once at its total and is the bed he paid; the same loft named dearer, shorter or reworded is a new offer and charges nothing (D2); a meal alone is its own line', () => {
     const c = R.c236; // M235 "I buy the lot — loft, stew and bread for two — for four coppers total"; M236 Whitlow names 4 cp the lot
     const line = c.raw.deltas[0].lines[0];
     const reply = (more) => { const said = more.said; return { raw: { ...c.raw, deltas: [{ ...c.raw.deltas[0], lines: [{ ...line, ...more, pricing: { basis: 'total', quote: said.split(' for ')[0] } }] }] }, prose: `"${said}," Whitlow said.` }; };
@@ -59,7 +60,9 @@ test('C01: the package he ordered is bought once at its total and is the bed he 
     const short = run(reply({ what: 'the loft', service: 'lodging', price_gold: 4, said: '4 gold for the loft' }));
     // a rewording with a word of its own is still the same loft (Mend manual / Primer of Mend, modern quill-244#86)
     const reworded = run(reply({ what: 'warm loft above the barn for the night', service: 'lodging', price_gold: 4, said: '4 gold for the warm loft above the barn for the night' }));
-    for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.match(x.system, /PRICE STANDS — .*2 gold for 2, as offered in this encounter/); }
+    // Nutzertest D2 (ENT-429): the same loft named dearer is Whitlow's new offer (until D2: PRICE STANDS, the old 2 gold
+    // kept); nothing is charged for it without his own new decision
+    for (const x of [dearer, short, reworded]) { assert.equal(x.paid, 0); assert.doesNotMatch(x.system, /PRICE STANDS/); assert.ok(x.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].price_gold === 4)); }
     const meal = run(reply({ what: 'stew with bread for two', service: 'meal', price_gold: 2, said: '2 gold for the stew with bread for two' }));
     assert.doesNotMatch(meal.system, /PRICE STANDS/);
     assert.ok(meal.r.events.some((e) => e.t === 'offer.created' && e.d.offer.lines[0].what === 'stew with bread for two' && e.d.offer.lines[0].service === 'meal'), 'a meal alone is its own line, of its own kind');
@@ -116,8 +119,14 @@ test('A01/B01: his own canonical registration fee is paid once from his words; a
     const none = (s, msg, text, cmds) => { const t = player(s, msg, text, cmds); assert.equal(coin(t.state), coin(s), text); assert.ok(!t.state.guild?.membership, text); };
     const q = 'Is the registration fee 20 gold?';
     none(at('a7'), 7, q, [{ ...reg, quote: q }, { ...pay, quote: q }]);
+    // Nutzertest D1 (ENT-428): the clerk's own words quoted in his message are no payment of his – since D1 the guard's alone
+    // (agency.js otherSpeech, "npc_speech"), which every planned step passes before the handlers; the fee itself no longer
+    // asks the frozen reader for a hand-over (before D1 asserted here on the handler path: none(...))
     const f = 'The clerk says, "That will be 20 gold for the registration fee." I sign the ledger.';
-    none(at('a7'), 7, f, [{ ...reg, quote: 'I sign the ledger.' }, { ...pay, quote: 'That will be 20 gold for the registration fee.' }]);
+    const sf = at('a7');
+    const guarded = guardCommands(f, [{ ...reg, seq: 1, quote: 'I sign the ledger.' }, { ...pay, seq: 2, quote: 'That will be 20 gold for the registration fee.' }], guardContext(sf, content, buildCatalog(sf, content, { known: true, c: true })));
+    assert.deepEqual(guarded.kept.map((c) => c.type), ['guild.register'], f);
+    none(sf, 7, f, guarded.kept);
     const w = 'I sign the ledger and pay 10 gold for the registration fee.';
     none(at('a7'), 7, w, [{ ...reg, quote: 'I sign the ledger' }, { ...pay, amount_gold: 10, quote: w, money: { quote: '10 gold' } }]);
     // Architekturtransformation Paket 1B (Fachplan §13.2.2 b, ENT-413): until then "an unnamed recipient pays nothing" –

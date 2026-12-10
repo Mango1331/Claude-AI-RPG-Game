@@ -246,6 +246,8 @@ function paymentCardLines(s, content) {
             const other = s.entities[d.seller] ? playerLabel(s, d.seller) : d.seller;
             const what = d.what && d.what !== 'a payment' ? t(d.what).slice(0, 80) : null;
             if (d.route === 'sale') return sys(`SALE CARD — NOT SOLD: ${what} to ${t(other)} for ${d.amount_gold} gold · wallet ${coin} gold → ${coin + d.amount_gold} gold · to sell exactly this, send on its own: #pay ${t(d.id)}`);
+            // Nutzertest D1 (ENT-428): the Guild's registration fee at its hall
+            if (d.route === 'registration') return sys(`REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, ${d.amount_gold} gold (one-time) · wallet ${coin} gold → ${coin - d.amount_gold < 0 ? 'not enough coin' : `${coin - d.amount_gold} gold`} · to pay it and register, send on its own: #pay ${t(d.id)}`);
             if (d.route === 'receipt') return sys(`RECEIPT CARD — NOT BOOKED: ${d.amount_gold} gold from ${t(other)}${what ? ` (${what})` : ''} · wallet ${coin} gold → ${coin + d.amount_gold} gold · to take exactly this, send on its own: #pay ${t(d.id)}`);
             const after = coin - d.amount_gold;
             return sys(`${d.route === 'offer' ? 'PURCHASE CARD' : 'PAYMENT CARD'} — NOT PAID: ${d.amount_gold} gold to ${t(other)}${what ? ` for ${what}` : ''} · wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`} · to pay exactly this, send on its own: #pay ${t(d.id)}`);

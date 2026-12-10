@@ -193,7 +193,9 @@ test('held-out sets (written after the guard\'s first design; each changed it on
         result[path.basename(f)] = r;
     }
     // first runs, before any change the sets prompted: 32/36 & 39/41 (set 1), 25/28 & 33/34 (set 2); docs/P0_BERICHT.md §10
-    assert.deepEqual(result['commands_holdout.jsonl'], { neg: 36, caught: 35, pos: 41, keptPos: 40 });
+    // Nutzertest D1 (ENT-428): ho_q_06 "How do I register here?" at the hall is kept on purpose since D1 – guild.register only
+    // names the fee there and books nothing without his payment (before D1: caught 35)
+    assert.deepEqual(result['commands_holdout.jsonl'], { neg: 36, caught: 34, pos: 41, keptPos: 40 });
     assert.deepEqual(result['commands_holdout2.jsonl'], { neg: 28, caught: 27, pos: 34, keptPos: 34 });
 });
 

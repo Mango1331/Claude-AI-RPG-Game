@@ -276,6 +276,55 @@ function purchaseCard(s, content, c, ctx, emit, ev) {
         extra: [`OPEN DECISION — Alaric has NOT paid ${who(s, c.to)}; he may offer or reach for the coin, but no coin changes hands in this reply. Narrate no handover of coin.`],
     };
 }
+/**
+ * Nutzertest D1 (variant C, ENT-428): the Guild's registration fee as a confirmation card. Where the registration stays
+ * open at a Guild hall in this message – he asks to register without paying, his payment of the fee is unclear (a
+ * question, a refusal, a condition, a later time, or a fee nobody named to him yet), or a contract waits for his
+ * membership – one card per message binds exactly the canon fee (offer.registration, line l1) at this hall. "#pay <id>"
+ * (the card's HUD button) registers him through the booking his own words use (native_pay.js route "registration").
+ * The open card closes with the registration (offer.accept closes the decisions of its offer).
+ */
+function registrationCard(s, content, c, ctx, emit) {
+    if (!hallOf(s, s.scene.at) || membership(s)) return null;
+    const fee = openRegistration(s, content, emit);
+    const open = (s.decisions || []).find((d) => d.kind === 'payment' && d.route === 'registration' && d.state === 'needs_confirmation' && d.turn === s.turn && d.at === s.scene.at);
+    if (open) return open.id;
+    const id = `dec.pay.t${s.turn}.${c.seq ?? 0}`;
+    const source = { message: env(ctx).msg ?? null, seq: c.seq ?? null, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'registration', seller: 'guild', offer: REGISTRATION_OFFER, at: s.scene.at, amount_gold: fee,
+        what: 'Guild registration fee', picks: [{ offer: REGISTRATION_OFFER, line: 'l1', units: 1, gold: fee }], turn: s.turn, source } } });
+    return id;
+}
+/** The narrator's lines while the registration stays open (Nutzertest D1): what is open, the fee, the card; never told as done. */
+function registrationOpen(s, content, head, why, id) {
+    const fee = feeOf(content);
+    return {
+        status: 'pending', reason: 'fee',
+        line: `${head} — ${why}. The Guild's registration fee is ${formatGold(fee)}, one-time; ${rankCanon(content)}. The clerk may name the fee and wait for his yes; nothing is paid and he is not on the Guild's rolls in this reply.${id ? ` Registration card ${id}: his own clear words in a message of his, or the card's button ("#pay ${id}"), pay exactly this fee and register him.` : ''}`,
+        extra: [`OPEN DECISION — Alaric has NOT paid the Guild's registration fee and is NOT registered. Narrate no coin handed over for it, no signing into the rolls, no crystal reading and no Guild plate.`],
+    };
+}
+// Nutzertest D1 (ENT-428): his words for the Guild's fee choose to pay it unless they ask, refuse, set a condition or put it
+// off. No list of payment phrases: the planner's payment of the fee is the act, these words only stop it. Read are the
+// sentences of his step (its quote, widened to whole sentences) that carry the coin or a word of giving, paying or
+// agreeing; one of them free of such a stop is his choice ("20 gold, was it?" I count out 20 gold and slide them across).
+// What is unclear gets the registration card (registrationCard), never a booking
+const FEE_UNCLEAR = /\?|\b(?:if|unless|whether|maybe|perhaps|might|could|should|not|never|no|nor|later|tomorrow|tonight|someday|eventually)\b|\bwould(?!\s+(?:like|love)\b)|n't\b|\b(?:next|another|some\s+other)\s+time\b|\b(?:when|once|after|until)\s+(?:i|we|he|she|they|you|it)\b|\bthink\s+(?:about|on|it\s+over)\b/i;
+const FEE_ACT = /\b(?:pay\w*|paid|here(?:'s|\s+is|\s+are)|take|takes|count\w*|slide\w*|hand\w*|give\w*|gave|put\w*|place\w*|lay\w*|set|push\w*|toss\w*|drop\w*|done|deal|agreed?|yes|fine|settled?|register\w*|sign\w*|join\w*|fee|gold|coins?|silver)\b/i;
+function feeWords(text, c) {
+    const raw = String(text || '').replace(/[‘’]/g, "'"), q = String(c.quote || '').replace(/[‘’]/g, "'").trim();
+    const at = q ? raw.toLowerCase().indexOf(q.toLowerCase()) : -1;
+    if (at < 0) return q || raw;
+    const start = Math.max(raw.lastIndexOf('.', at - 1), raw.lastIndexOf('!', at - 1), raw.lastIndexOf('?', at - 1)) + 1;
+    const rest = raw.slice(at + q.length), end = /[.!?]/.exec(rest);
+    return raw.slice(start, at + q.length + (end ? end.index + 1 : rest.length));
+}
+export function feeConsent(text, c) {
+    const sentences = (feeWords(text, c).match(/[^.!?]+[.!?]*/g) || []).map((x) => x.trim()).filter(Boolean);
+    const money = String(c.money?.quote || '').toLowerCase();
+    const relevant = sentences.filter((x) => FEE_ACT.test(x) || (money && x.toLowerCase().includes(money)));
+    return relevant.some((x) => !FEE_UNCLEAR.test(x));
+}
 // OR282-C03: a share of a recent payout the engine already paid to this payee (party_rewards.js settledShares): the card says
 // so; a payment to them stays possible, as an additional one of his own
 const settledNote = (s, content, to) => settledShares(s, { who: to }).map((x) => ` ${who(s, x.who)}'s share of "${x.title}" (${formatGold(x.paid)}) was already paid by the engine at its turn-in; this card would be an additional payment.`).join('');
@@ -2091,6 +2140,22 @@ const HANDLERS = {
             if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'NOT PAID — registration requires arrival inside a Guild hall; the registration fee stays with Alaric.' };
         }
         if (desk && !deskTaker(s, c, env(ctx).text || c.quote)) return { status: 'clarify', reason: 'fee to someone else', line: `NOT PAID — the Guild's registration fee is paid at its desk; his words hand it to "${String(c.recipient_quote).slice(0, 60)}", who does not take it for the Guild. Nothing changed hands and he is not registered.` };
+        // Nutzertest D1 (ENT-428, variant C; M4-G-31027 #6 "Here's twenty gold — I'd like to register", M4-E-31025-T1 #5 "Yes,
+        // register me — twenty gold for the Guild registration": "NOT REGISTERED — … no free payment was proposed", told as
+        // paid, contracts refused for turns): the planner's payment of the Guild's fee at its hall is his choice to pay it,
+        // where the fee is known to him (his words name it, or it was named to him before this message) and his words ask,
+        // refuse, set a condition or put off nothing (feeConsent). Anything else at the desk is the registration card. This
+        // replaces the reader's proof of a hand-over (payArgument will, KR2-02 agreesToAmount, P1-HAN-02 feeStated) on the
+        // planner's path; membership, the one fee, its amount, the desk and his coin are checked as before
+        if (ctx.auth.c && rulesetOf(s) >= 2 && registrationFee && theFee && !independentPayment(c) && hallOf(s, s.scene.at) && !membership(s)) {
+            const known = (ev.state === 'verified' && ev.gold === fee) || (reg?.status === 'open' && reg.turn < s.turn);
+            if (known && ev.act !== 'other' && feeConsent(env(ctx).text || c.quote, c)) {
+                openRegistration(s, content, emit);
+                return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
+            }
+            const id = registrationCard(s, content, c, ctx, emit);
+            return registrationOpen(s, content, 'NOT YET REGISTERED', known ? 'his words for the fee ask, doubt, set a condition or put it off, so the engine does not take them as his yes' : 'the fee was not named to him before and his words name no amount, so he has not chosen to pay it yet', id);
+        }
         if (willing && reg?.status === 'open' && hallOf(s, s.scene.at) && theFee && !independentPayment(c) && (!c.for || registrationFee)) {
             return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: REGISTRATION_OFFER, lines: null }, ctx, emit);
         }
@@ -2408,6 +2473,13 @@ const HANDLERS = {
             if (q.status !== 'listed') return { status: 'refused', reason: `the listing is ${q.status}`, line: `CANNOT ACCEPT — ${questLine(q)} is no longer on the board.` };
             // Prototype C (4.3.0-c.6): the board is the day's; a notice of an earlier day came down with its day
             if (envx?.c && !listedToday(s, q)) return { status: 'refused', reason: 'the listing expired', line: `CANNOT ACCEPT — ${questLine(q)} is no longer on the board: the Guild renews its board every day, and that notice came down with its day.` };
+            // Nutzertest D1 (ENT-428; M4-A-31029 #7 "I take the adder cull — I'll pay the twenty gold registration if I need it",
+            // M4-G-31027 #5, M4-E-31025-T1 #4): at a Guild hall the contract waits for his registration, whose fee is named
+            // now and open as the canon offer and its card; nothing is paid for him
+            if (!membership(s) && envx?.c && rulesetOf(s) >= 2 && hallOf(s, s.scene.at)) {
+                const r = registrationOpen(s, content, 'CANNOT ACCEPT YET', `${questLine(q)}: contracts are taken by Guild members and he is not registered yet`, registrationCard(s, content, c, ctx, emit));
+                return { ...r, status: 'refused', reason: 'not a Guild member' };
+            }
             if (!membership(s)) return { status: 'refused', reason: 'not a Guild member', line: `CANNOT ACCEPT — ${questLine(q)}: he is not a Guild member.` };
             const ranks = content.rules.guild.ranks;
             if (ranks.indexOf(q.rank) > ranks.indexOf(membership(s).rank)) return { status: 'refused', reason: 'rank too high', line: `CANNOT ACCEPT — ${questLine(q)} is ${q.rank} work; he is ${membership(s).rank}.` };
@@ -2515,7 +2587,9 @@ const HANDLERS = {
         if (membership(s) && ctx.booked.registration) return { status: 'resolved', line: 'REGISTERS — done: the fee he paid above registered him.' };
         if (membership(s)) return { status: 'refused', reason: 'already a member', done: true, line: 'NOTHING TO DO — he is already a member.' };
         const fee = openRegistration(s, content, emit, ahead ? hallOf(s, ahead.to) : s.scene.at);
-        return { status: 'pending', reason: 'fee', line: `REGISTERS${ahead ? ', when he reaches the Guild hall' : ''} — pending: the Guild's registration fee is ${formatGold(fee)}, one-time; ${rankCanon(content)}. Let the clerk name the fee and explain; stop there: he has not agreed to pay.` };
+        // Nutzertest D1 (ENT-428): at the hall itself the fee named now is also the registration card
+        const id = envx?.c && rulesetOf(s) >= 2 && !ahead ? registrationCard(s, content, c, ctx, emit) : null;
+        return { status: 'pending', reason: 'fee', line: `REGISTERS${ahead ? ', when he reaches the Guild hall' : ''} — pending: the Guild's registration fee is ${formatGold(fee)}, one-time; ${rankCanon(content)}. Let the clerk name the fee and explain; stop there: he has not agreed to pay.${id ? ` Registration card ${id}: his own clear words in a message of his, or the card's button ("#pay ${id}"), pay exactly this fee and register him.` : ''}` };
     },
     'guild.promote'(s, content, c, ctx, emit) {
         if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'CANNOT ASK FOR PROMOTION — only at a Guild hall.' };

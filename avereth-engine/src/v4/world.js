@@ -45,7 +45,7 @@ import {
     progressKey, sameKinds, kindOf, realmOf, encounterArea, sameSpecies, umlandOf,
 } from './domain.js';
 import { takeOver, isArea, habitatOf } from './population.js'; // Arch-P3/4 fix (§13.4.3): isArea for a halt out in his area; T5: the area of a halt
-import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
+import { completeContract, settlementSplit, contractReady, contractSettlement, reportEvents, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, openRegistration, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
 import { latchEvents, isHalt, goalState } from './objectives.js';
 import { bindAnchorEvents, anchorName } from './anchors.js';
 import { isV2 } from './contract_terms.js';
@@ -470,6 +470,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const inventedWorkTime = acceptanceOnly && fw.accept.some(d => d.type === 'quest.close' && d.status === 'completed'
         && jobOf(s, d.quest) && !jobOf(s, d.quest).work);
     for (const x of fw.reject) reject(x.delta, x.rule, x.why);
+    // Nutzertest D1 (ENT-428; M4-G-31027 #5: the clerk named "Registration is twenty gold" while the contract was refused, the
+    // reported fee line was refused as the Guild's canon and nothing of it stayed open): the Guild's registration fee the
+    // reply's desk names at its hall opens the canon offer at the canon fee (the story's own price is never booked), so
+    // that his next "I pay" pays it
+    if (cPath && rulesetOf(s) >= 2 && hallOf(s, s.scene.at) && !membership(s) && s.offers[REGISTRATION_OFFER]?.status !== 'open'
+        && fw.reject.some((x) => x.rule === 'guild_canon_price' && (x.delta?.lines || []).some((l) => /\b(?:regist\w*|membership|fee)\b/i.test(String(l?.what || '')))))
+        openRegistration(s, content, emit);
     // Prototype C (4.3.0-c.6.6.3): what of Alaric's the story moved to someone else without his hand-over (quest.ready below)
     const refusedMoves = new Set(fw.reject.filter((x) => x.rule === 'pc_inventory' && x.delta?.type === 'object.move').map((x) => objectRef(x.delta.object)?.id).filter(Boolean));
     const acceptedSteps = new Set();
@@ -4774,36 +4781,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // only the new or newly priced ones are offered (until .281 the water bottle reported beside the bread came back
         // whole, its two sold units forgotten)
         lines = lines.filter((l) => !unchanged(l));
-        // .282 K6 (S13, ENT-376; GPT-282-03, ENT-383): an offer binds through the encounter it was made in. A seller raising
-        // the price of an open position in the same encounter (the seller's social span with him: state.js socialMet; a
-        // shared deed or a new trait is none) is not booked, the old price stands; a lower price stays possible, and a
-        // later encounter (they met again after a real separation) may price anew. No time limit, no stock economy
-        const span = socialSince(s, seller);
-        // (a state folded before the social span index: the same visit, the seller here where the offer was made)
-        // .282 Gegenreview (area 4, no. 3; GPT-282-03): a rest that renews a long shared stretch (state.js socialRest) is no
-        // separation: an offer made in the seller's present presence binds as well
-        const presence = s.scene.since?.[seller];
-        const binding = (o) => (span != null ? (o.turn ?? -1) >= span || (presence != null && (o.turn ?? -1) >= presence) : s.scene.present.includes(seller) && o.at === s.scene.at);
-        // Mechanik-Naturtest HAN-05 (M3-M-32051 #70: Dowe's new study trip for four gold was "raised" against his conditional
-        // plank crossing for two, "not offered tonight", and the notice named the twelve-gold ferry line): only a price that
-        // binds stands (a conditional one cannot be accepted, .142), and the notice names the position it stands for
-        // Mechanik-Naturtest PRICE-01 (M3-M-32059 #28, M3-R-32049-T1 #35, M1-A-31001 #10): a line that lists things beyond
-        // the standing position (bed, stew and breakfast against the room) is a larger position, not that one raised
-        // Mechanik-Naturtest PRICE-02 (M4-F-31013 #11: the wyvern hide and the salve for 26 were held at the lynx hide's 9,
-        // the two hides share the word "hide"): of the standing positions that share words with the line, the closest one
-        // (most shared key words) is the position it prices
-        const lower = (l) => closest(l.what, same.filter(binding).flatMap((o) => o.lines).filter((x) => sameArticle(l, x) && !listsMore(l.what, x.what))).find((x) => (x.terms ?? 'firm') === 'firm' && (l.terms ?? 'firm') !== 'unverified'
-            && Number.isInteger(x.price_gold) && Number.isInteger(l.price_gold) && l.price_gold / (l.qty ?? 1) > x.price_gold / (x.qty ?? 1));
-        const raised = lines.filter((l) => lower(l));
-        if (raised.length) {
-            for (const l of raised) {
-                const was = lower(l);
-                system.push(`PRICE STANDS — ${l.what}: ${was.price_gold} gold for ${was.qty ?? 1}, as offered in this encounter (a raised price of the same seller in the same encounter is not booked).`);
-                corrections.push(`${entityLabel(s, seller)} offered ${l.what} at ${was.price_gold} gold in this encounter: that offer stands until they meet again later; the higher price was not booked.`);
-            }
-            lines = lines.filter((l) => !raised.includes(l));
-            if (!lines.length) return;
-        }
+        // Nutzertest D2 (ENT-429, variant B): a seller may change an offer and its price, also within one encounter; a new
+        // price replaces the position it prices (below). What binds is his own accepted purchase: the engine books it at the
+        // price he accepted (offer.accept, buy within his limit, a card) and never charges more without his new decision.
+        // Removed: the encounter binding "PRICE STANDS" (.282 K6 S13, ENT-376/383) and its word-similarity repairs
+        // (Mechanik-Naturtest PRICE-01 listsMore, PRICE-02 closest, HAN-05 notice)
         // .281 Etappe 5 (Wirtschaftsreview B5; ENT-354, ENT-360): a new price replaces exactly the positions it prices
         // anew; the seller's other positions stay on offer (until .281 the whole offer closed)
         for (const o of same) closeLines(s, emit, o.id, o.lines.filter((x) => !kept.has(`${o.id}|${x.id}`) && lines.some((l) => (l.terms ?? 'firm') !== 'unverified' && sameArticle(l, x))).map((x) => x.id), 'repriced');
@@ -4869,20 +4851,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      * the head of one of its parts (the last key word before of/from/for) is the ware's own head. A service on the ware
      * ("sharpening the longsword") or a thing for it ("a scabbard for the longsword and a whetstone") is none.
      */
-    // PRICE-02: the positions that share the most key words with the line
-    function closest(what, positions) {
-        const own = new Set(keyWords(String(what || '')));
-        const shared = (x) => new Set(keyWords(String(x.what || '')).filter((w) => own.has(w))).size;
-        const top = Math.max(0, ...positions.map(shared));
-        return positions.filter((x) => shared(x) === top);
-    }
-    // PRICE-01: the position is one thing; the line lists several (and, plus, comma, &), one of which shares no word with it
-    function listsMore(what, position) {
-        const parts = (t) => normText(String(t || '')).split(/\b(?:and|plus)\b|,|&/).filter((x) => keyWords(x).length);
-        const own = keyWords(String(position || ''));
-        return parts(position).length === 1 && parts(what).length > 1 && parts(what).some((x) => !keyWords(x).some((w) => own.includes(w)));
-    }
-
     function takesIn(what, ware) {
         const head = (t) => keyWords(` ${normText(String(t || '')).replace(/[^a-z0-9]+/g, ' ')} `.split(/\b(?:of|from|for)\b/)[0]).at(-1);
         const own = head(String(ware || '').split(/\b(?:with)\b|,/i)[0]);

@@ -238,8 +238,9 @@ test('.180 P2-1 ruleset 2 against: one pay per place of the 20 gold – the seco
     assert.equal(s.entities.pc.sheet.gold, 30);
     assert.deepEqual(r.events.filter((e) => e.t === 'coin.changed').map((e) => e.d.delta), [-20]);
     assert.match(r.lines, /^2\. NOT PAID — already registered; no second registration fee\./m);
+    // Nutzertest D1 (ENT-428): '"I'll register." I count out 20 gold.' at the desk is his clear choice of the fee since D1
+    // (the planner's payment, no question, condition or later time) and registers him; it left this list (d1_registration)
     for (const [text, cs] of [['"I\'ll register. 20 gold, was it?"', [REGISTER("I'll register."), R2PAY('20 gold, was it?', '20 gold')]],
-        ['"I\'ll register." I count out 20 gold.', [REGISTER("I'll register."), R2PAY('I count out 20 gold', '20 gold')]],
         ['"I\'ll register." I count out 10 gold and slide it across the counter.', [REGISTER("I'll register."), R2PAY('I count out 10 gold and slide it across the counter', '10 gold', 10)]]]) {
         const t = r2hall();
         const x = r2turn(t, text, cs);

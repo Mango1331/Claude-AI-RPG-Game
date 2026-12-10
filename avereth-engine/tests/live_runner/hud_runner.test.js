@@ -48,6 +48,9 @@ test('N10 B screen: the controls with their keys and the rules of their use stan
     assert.match(s, /- action-mode=<value> — "Bedeutung des Begleittexts" \(now hud_free; values: hud_free "Auch Handlungen", hud_roleplay "Nur Rollenspiel"\)/);
     assert.match(s, /tab row:\n- tab-trade — "Handel" \[selected\]/);
     assert.match(s, /status under the input: Ziel außer Reichweite\./);
+    // HUD-03 (M1-D-31007-T1 turn 8): the chip says what he chose, or why nothing can be sent yet, before the status line
+    assert.match(screenText({ ...view, hudChip: 'Basic Attack → Wolf A: step closer first — „Näher gehen“ zusätzlich wählen' }), /\nyour HUD choice: Basic Attack → Wolf A: step closer first — „Näher gehen“ zusätzlich wählen\nstatus under the input:/);
+    assert.doesNotMatch(s, /your HUD choice/);
     // without controls on the screen nothing of it is shown, as before
     assert.doesNotMatch(screenText({ ...view, hudActions: [] }), /HUD — CONTROLS/);
     assert.doesNotMatch(playerSystemPrompt(loadGuide('current_test'), { username: 'Alaric' }), /CONTROLS YOU CAN USE|"hud"/);
@@ -196,6 +199,13 @@ test('N10 B in Chromium: the runner sees the controls a player sees and uses the
     assert.ok(view.hudActions.some((a) => a.key === 'action-send'));
     assert.equal(view.hudStatus, 'Ziel außer Reichweite.');
     assert.match(screenText(view), /status under the input: Ziel außer Reichweite\./);
+    // HUD-03: the chip's own words while it is shown, none while it is hidden
+    assert.equal(view.hudChip, null);
+    await page.evaluate(() => { const c = document.createElement('div'); c.id = 'avereth-action-chip'; c.innerHTML = '<span role="status">Basic Attack → Wolf A:  step closer first</span><button id="avereth-action-clear" type="button">Entfernen</button>'; document.getElementById('avereth-action-composer').append(c); });
+    assert.equal((await driver.view()).hudChip, 'Basic Attack → Wolf A: step closer first');
+    await page.evaluate(() => { document.getElementById('avereth-action-chip').hidden = true; });
+    assert.equal((await driver.view()).hudChip, null);
+    await page.evaluate(() => document.getElementById('avereth-action-chip').remove());
     driver.hudOff = true;
     assert.deepEqual((await driver.view()).hudActions, []);
     // scanHud is self-contained (it runs in the page): no reference to this module's scope

@@ -76,7 +76,7 @@ export function screenText(view, { maxChars = 4000, hudChars = 3000 } = {}) {
     if (view.toasts?.length) parts.push(`[NOTICES ON SCREEN]\n${view.toasts.map((t) => `- (${t.kind}) ${clip(t.text, 400)}`).join('\n')}`);
     // N10 B: the controls he can use, with their keys, and the draft's status line
     // (the rules of their use stand here, with the controls, not in the system prompt: only when there are any)
-    if (view.hudActions?.length) parts.push(`[HUD — CONTROLS YOU CAN USE (key — label)]\n${HUD_HOWTO}\n${hudText(view.hudActions)}${view.hudStatus ? `\nstatus under the input: ${clip(view.hudStatus, 300)}` : ''}`);
+    if (view.hudActions?.length) parts.push(`[HUD — CONTROLS YOU CAN USE (key — label)]\n${HUD_HOWTO}\n${hudText(view.hudActions)}${view.hudChip ? `\nyour HUD choice: ${clip(view.hudChip, 400)}` : ''}${view.hudStatus ? `\nstatus under the input: ${clip(view.hudStatus, 300)}` : ''}`);
     return parts.join('\n\n');
 }
 

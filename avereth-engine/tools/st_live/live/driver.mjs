@@ -475,6 +475,14 @@ export class Driver {
         const hudActions = this.hudOff ? [] : await this.hudActions();
         // the action draft's own status line under the input (a refusal of a HUD step is said there)
         const hudStatus = this.hudOff ? null : await this.page.evaluate(() => document.getElementById('avereth-action-status')?.textContent?.trim() || null).catch(() => null);
+        // Mechanik-Naturtest HUD-03 (M1-D-31007-T1 turn 8, M1-E-31011 turn 11): the chip above "Aktion senden" says what he has
+        // chosen, or why there is nothing to send yet ("… step closer first — „Näher gehen“ zusätzlich wählen …"); a player sees
+        // it on the screen, the test player did not (he guessed a send key that was not there)
+        const hudChip = this.hudOff ? null : await this.page.evaluate(() => {
+            const chip = document.getElementById('avereth-action-chip');
+            if (!chip || chip.hidden || (typeof chip.checkVisibility === 'function' && !chip.checkVisibility())) return null;
+            return chip.querySelector('span[role="status"]')?.textContent?.replace(/\s+/g, ' ').trim() || null;
+        }).catch(() => null);
         // N10 B (P6): what the tab he opened shows, as he reads it there (the hub keeps HP, MP, STA, stats and the pack in
         // its tabs since the UI masterplan; the HUD under a reply is the world line): his opened "Charakter" shows his HP
         const hudPane = this.hudOff ? null : await this.page.evaluate(() => {
@@ -494,7 +502,7 @@ export class Driver {
             const meters = [...bar.querySelectorAll('[role="meter"]')].map((m) => `${m.getAttribute('aria-label')} ${m.getAttribute('aria-valuenow')}/${m.getAttribute('aria-valuemax')}`).join(' · ');
             return [line('.av-status-id'), meters, line('.av-status-world'), line('.av-status-extra')].filter(Boolean).join('\n') || null;
         }).catch(() => null);
-        return { messages, hud, hudStale: hudStale(messages, hudMesid), toasts, hudActions, hudStatus, hudPane, statusBar };
+        return { messages, hud, hudStale: hudStale(messages, hudMesid), toasts, hudActions, hudStatus, hudChip, hudPane, statusBar };
     }
 
     async verifySaved(chat, { complete = false } = {}) {

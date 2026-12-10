@@ -49,3 +49,17 @@ Weitere Aufrufe derselben Skripte: `/tmp/w57_chat.jsonl 138 mon.creyearlingsflat
 | HUD, alle drei Zustände | Kombination „Näher“ + Angriff: dieselbe Ablehnung vor dem Senden; Einzelangriff mit Annäherung: „… is at MEDIUM …“ | beide gültig | abgelehnt |
 | HUD, Annäherung allein vor Kampfbeginn (K14-R Zeile 98) | „Bewegung braucht einen Kampf und eine gültige Richtung“; Sprint: „Diese Aktion benötigt einen Kampf“ | | |
 | Run21 wie aufgezeichnet | K14: `KILLED COUNTED = 0`; A0-Originaltest verlangt und erhält 1 | | |
+
+## Ergänzung für den Fachplan (Phase B, nach Veröffentlichung des Gegenreviews)
+
+Belege zu [`recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md`](../../../../recherche/AVERETH_FACHPLAN_NATURTEST_MECHANIKVERBESSERUNGEN.md). Der Gegenreview selbst bleibt unverändert.
+
+| Skript | Frage | Aufruf |
+|---|---|---|
+| `species_family.mjs` | Was sagen die vorhandenen Funktionen `kindOf`, `sameSpecies`, `namesKind` (mit `kind_words`) und `speciesAnchor` zu typischen Namenspaaren? | `ROOT=/tmp/k14/avereth-engine node species_family.mjs` |
+| `arrival_floor.mjs` | Bucht `arrivalFloor` zwischen Orten verschiedener Gebiete außerhalb von Siedlungen die lokale Pauschale? | `xz -dc kampagnen/phase2/P2-R-24053-T1/20261210-034907Z-nt_p2_rogue/chat.jsonl.xz > /tmp/r53_chat.jsonl` und `ROOT=/tmp/k14/avereth-engine node arrival_floor.mjs /tmp/r53_chat.jsonl` |
+
+Ergebnisse (K14 `11d7ab1b`):
+
+- `sameSpecies` ist für alle Paare mit Zusatzwort falsch. `namesKind` mit `kind_words` ist wahr für wolf/grey wolf, wolf/grey she-wolf, wolf/alpha wolf, wolf/dire wolf, adder/large adder, adder/scarred adder, serpent/reed serpent, serpent/water snake, stag/young stag, arthropod/grey-green shell dam arthropod, feral dog/feral hound, boar/wild boar, lynx/scarred old lynx, rat/giant rat; falsch für wolf/wild dog, wolf/werewolf, wolf/wolfhound, snake/eel, stag/red deer. Körperbau (`speciesAnchor`): wolf, wild dog und feral dog teilen den Anker `wolf`; snake/serpent/adder `serpent`, eel `aquatic`; stag und red deer `deer`; werewolf und wolfhound ohne Anker.
+- `arrivalFloor`: Alderwatch-Umland → Glassmere-, Ashbridge-, Thornheart-Umland, Dungeons und eine eigene Landschaft jeweils **15 Minuten** (lokale Pauschale), obwohl die Gebiete verschieden sind.

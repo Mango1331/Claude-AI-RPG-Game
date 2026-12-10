@@ -91,3 +91,11 @@ test('P1-GELD-01 guard: whose coin it was is read before where it lies; a purse,
     for (const n of ['a coin purse', "the merchant's purse", 'a ring in gold', "the courier's letter", "the purse on the satchel's edge"])
         assert.equal(isLooseCoin(n), false, n);
 });
+
+test('P1-GELD-01 natural counter-case M3-W-32041 turn 19 (Phase 3 on b2336ed7, before GELD-01: an inventory item "the ten gold from the counter\'s edge"): coin for his purse, no object', async () => {
+    const r = await replayTurn(E, 'tests/replay/fixtures/mechnt/M3-W-32041.json.gz', 19, {});
+    assert.deepEqual(r.errors, []);
+    assert.match(actions(r).join('\n'), /^2\. TAKES — the ten gold from the counter's edge, if it is there; coin counts in his purse/m);
+    assert.ok(![...r.events, ...r.replyEvents].some((e) => e.t === 'object.created'));
+    assert.deepEqual(Object.values(r.after.objects || {}).filter((o) => /gold/i.test(o.name || '')), []);
+});

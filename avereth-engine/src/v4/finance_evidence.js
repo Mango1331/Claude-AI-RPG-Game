@@ -489,11 +489,19 @@ export function payArgument(message, c, { present = [] } = {}) {
     function moneyAct(at) {
         const sentence = sentenceOf(raw, at.start, at.end);
         const lit = moneyLiteral(raw, money.quote, { within: sentence });
+        // Naturtest KR2-08 (P1-D-31007-T1 #4 "I pay the twenty gold and sign the registration form", money quote "I pay
+        // the twenty gold": "NOT REGISTERED — no free payment was proposed"): a money quote that carries his giving verb
+        // before the coin is read as the bare coin would be, the act around the coin itself (before and after it). One
+        // coin inside the quote only; a quote without the verb ("the two gold deposit") keeps its own bounds as before
+        const coin = lit.state === EVIDENCE.VERIFIED && lit.source?.money?.length === 1 ? lit.source.money[0] : null;
+        const swallowed = coin && coin.start > at.start && coin.end <= at.end
+            && new RegExp(String.raw`(?:^|[^a-z'])${GIVING}\b`, 'i').test(raw.slice(at.start, coin.start));
+        const inner = swallowed ? coin : at;
         // the act around the money: from the clause start (last , ; — before the verb is allowed) to the clause end
-        const before = raw.slice(sentence.start, at.start).toLowerCase().replace(/[‘’]/g, "'");
-        const after = raw.slice(at.end, sentence.end).toLowerCase();
+        const before = raw.slice(sentence.start, inner.start).toLowerCase().replace(/[‘’]/g, "'");
+        const after = raw.slice(inner.end, sentence.end).toLowerCase();
         const clauseAfter = after.split(/[,;—–]/)[0];
-        const act = `${before} ${raw.slice(at.start, at.end)} ${clauseAfter}`;
+        const act = `${before} ${raw.slice(inner.start, inner.end)} ${clauseAfter}`;
         // coin laid down for the other side: "I put two silver on the counter", "slide the coins across the desk"; since
         // .180 (P2-1, batch 12./13.11.2026 Rogue T5) also coin counted out and laid down there in the same clause: "I count
         // out two silver and slide them across the counter", "count out two silver onto the desk"

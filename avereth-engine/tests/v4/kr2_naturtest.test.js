@@ -397,3 +397,32 @@ test('KR2-07 counter-cases: a told place with how "seen", a new thread without w
     const unknown = parsed(s, [{ type: 'thread', id: 'thread.t99.9', status: 'resolved', resolution: 'done', who: ['pc'] }]);
     assert.equal((unknown.rejected || []).length, 1, 'an unknown id brings no words of its own');
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-08
+// P1-D-31007-T1 #4 "I pay the twenty gold and sign the registration form." The plan's money quote held his verb with the
+// coin ("I pay the twenty gold"); the act was read only before the quote (nothing), so his plain payment read as no
+// hand-over: "NOT REGISTERED — no free payment was proposed", the plate told anyway, no contract for the rest of the run.
+// A money quote that carries his giving verb before the coin reads as the bare coin would; one without it as before.
+test('KR2-08 the original words: pay first, then sign – registered, the fee paid once', async () => {
+    const { g, clerk } = await atDesk();
+    const coin = gold(g);
+    await act(g, 'I pay the twenty gold and sign the registration form.', FEE(clerk, 'I pay the twenty gold', 'I pay the twenty gold', { for: 'registration' }), REGISTER('sign the registration form'));
+    assert.equal(member(g), 1, 'until KR2-08: "NOT REGISTERED — … no free payment was proposed"');
+    assert.equal(gold(g), coin - 20);
+});
+
+test('KR2-08 the reading: the verb inside the money quote is the verb before the coin; time, condition, claim and a quote without the verb as before', () => {
+    const t = 'I pay the twenty gold and sign the registration form.';
+    assert.equal(PAY(t, 20, 'I pay the twenty gold', 'I pay the twenty gold').act, 'outgoing', 'red: unclear');
+    assert.equal(PAY(t, 20, 'twenty gold', 'I pay the twenty gold').act, 'outgoing', 'the bare coin, as before');
+    for (const [w, q, want] of [
+        ['I pay the twenty gold tomorrow.', 'I pay the twenty gold tomorrow', 'unclear'],
+        ['I pay the twenty gold if she signs.', 'I pay the twenty gold if she signs', 'unclear'],
+        ['I hand her the twenty gold into my purse.', 'I hand her the twenty gold into my purse', 'unclear'],
+        ['Pay me the twenty gold.', 'Pay me the twenty gold', 'claim'],
+        ['I ask whether twenty gold is fair.', 'whether twenty gold is fair', 'unclear'],
+    ]) assert.equal(PAY(w, 20, q, w.replace(/[.?]$/, '')).act, want, w);
+    // P1-F-31013 #13: the money quote without his verb keeps the quote's own bounds (its "deposit")
+    const dep = 'I hand over the two gold deposit and say: "Three gold ten agreed."';
+    assert.equal(PAY(dep, 2, 'the two gold deposit', 'I hand over the two gold deposit').act, 'outgoing');
+});

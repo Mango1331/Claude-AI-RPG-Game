@@ -266,3 +266,52 @@ test('KR2-04 counter-cases: place line first unchanged; one met before the move 
         assert.equal(s.entities[wenna].at ?? verge, verge);
     });
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-05
+// P1-A-31001 #10 (Glassmere, original words): Merrick named "A gold the bundle" and "I'll say two gold the pair and throw
+// in a twist of yarrow"; the extractor gave the pair line its said with an editorial ellipsis ("Two bundles, and ... I'll
+// say two gold the pair …") and that clause as its quote. The anchor took only a longer part around the quote, none
+// existed, and the true offer was refused ("a price the reply does not name", no_action_anchor); #11 then met "only 1
+// … is on offer". A part that is the quote itself is the offer's commercial clause; a bid keeps its stricter reading.
+import { commercialAnchor, findQuote } from '../../src/v4/finance_evidence.js';
+const MERRICK = 'He gave the price plain. "Dried nettle keeps a season. A gold the bundle. Two bundles, and because you stood a round for the sake of that fool Osric\'s purse — I\'ll say two gold the pair and throw in a twist of yarrow for the kitchen pot."';
+const PAIR_QUOTE = "I'll say two gold the pair and throw in a twist of yarrow for the kitchen pot";
+
+test('KR2-05 an elided said whose part is the price quote anchors the offer at that part', () => {
+    const at = commercialAnchor(MERRICK, `Two bundles, and ... ${PAIR_QUOTE}`, { basis: 'total', quote: PAIR_QUOTE });
+    assert.equal(at.state, 'found');
+    assert.equal(MERRICK.slice(at.start, at.end), PAIR_QUOTE);
+    // a longer part around the quote stays the anchor it was
+    const longer = commercialAnchor(MERRICK, `Two bundles, and ... ${PAIR_QUOTE}`, { basis: 'total', quote: 'two gold the pair' });
+    assert.equal(MERRICK.slice(longer.start, longer.end), PAIR_QUOTE);
+});
+
+test('KR2-05 counter-cases: parts out of order or not in the reply, a said found whole, and a bid are read as before', () => {
+    const pricing = { basis: 'total', quote: PAIR_QUOTE };
+    assert.equal(commercialAnchor(MERRICK, `${PAIR_QUOTE} ... Two bundles, and`, pricing).state, 'missing', 'parts out of the reply\'s order');
+    assert.equal(commercialAnchor(MERRICK, `Three bundles, and ... ${PAIR_QUOTE}`, pricing).state, 'missing', 'a part the reply does not carry');
+    assert.deepEqual(commercialAnchor(MERRICK, PAIR_QUOTE, pricing), findQuote(MERRICK, PAIR_QUOTE), 'a whole said is its own place');
+    const bid = commercialAnchor(MERRICK, `Two bundles, and ... ${PAIR_QUOTE}`, pricing, { buyer: 'npc.merrick', people: [], goods: ['nettle'] });
+    assert.notEqual(bid.state, 'found', 'a bid needs a part beyond its quote, as before');
+});
+
+test('KR2-05 in the world: the pair offer stands at its words\' two gold; a reported price its words do not carry stays refused', async () => {
+    await withForce(QUIET, async () => {
+        const g = await newCampaign();
+        await act(g, 'I ask the herbalist for nettle.');
+        await answer(g, `A herbalist named Merrick sits at the verge with his sacks. ${MERRICK}`, J(PERSON({ ref: 'Merrick', name: 'Merrick', role: 'herbalist', relevant: true }),
+            OFFER('Merrick', [LINE('dried nettle, a bundle', 1, 'A gold the bundle', 1, { pricing: { basis: 'total', quote: 'A gold the bundle' } })]),
+            OFFER('Merrick', [LINE('dried nettle, two bundles, plus a twist of yarrow', 2, `Two bundles, and ... ${PAIR_QUOTE}`, 2, { pricing: { basis: 'total', quote: PAIR_QUOTE } })])));
+        const merrick = who(g, 'Merrick');
+        const pair = openOffer(g, merrick, /two bundles/);
+        assert.ok(pair, 'the pair offer stands (red: a price the reply does not name)');
+        assert.equal(pair.lines[0].price_gold, 2);
+        assert.equal(pair.lines[0].qty, 2);
+        const h = await newCampaign();
+        await act(h, 'I ask the herbalist for nettle.');
+        await answer(h, `A herbalist named Merrick sits at the verge with his sacks. ${MERRICK}`, J(PERSON({ ref: 'Merrick', name: 'Merrick', role: 'herbalist', relevant: true }),
+            OFFER('Merrick', [LINE('dried nettle, two bundles, plus a twist of yarrow', 3, `Two bundles, and ... ${PAIR_QUOTE}`, 2, { pricing: { basis: 'total', quote: PAIR_QUOTE } })])));
+        const wrong = openOffer(h, who(h, 'Merrick'), /two bundles/);
+        assert.ok(!wrong || wrong.lines[0].price_gold !== 3, 'three gold is not what the words carry: never offered at three');
+    });
+});

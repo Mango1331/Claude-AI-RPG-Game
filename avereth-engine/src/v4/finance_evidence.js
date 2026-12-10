@@ -105,6 +105,9 @@ export function commercialAnchor(source, said, pricing, bid = null) {
     let previousEnd = 0;
     let anchor;
     let recoveredPrice;
+    // Naturtest KR2-05: a part that is the price quote itself ("Two bundles … I'll say two gold the pair and throw in …"
+    // with that clause as its quote) is the commercial clause of an offer when no longer part carries the quote
+    let quoted;
     for (const part of parts) {
         const at = findQuote(raw, part);
         if (at.state !== 'found' || at.start < previousEnd) return missing;
@@ -124,8 +127,9 @@ export function commercialAnchor(source, said, pricing, bid = null) {
             if (!named.length || !goodsHere) continue;
         }
         if (!anchor && flatten(part) !== flatten(pricing.quote) && findQuote(raw, pricing.quote, at).state === 'found') anchor = at;
+        if (!bid && !quoted && flatten(part) === flatten(pricing.quote)) quoted = at;
     }
-    return anchor || missing;
+    return anchor || quoted || missing;
 }
 
 /** The sentence (raw range) around a range: from after the last . ! ? ; or line break before it to the next one. */

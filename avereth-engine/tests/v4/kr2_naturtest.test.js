@@ -488,3 +488,23 @@ test('KR2-10 counter-cases: a known place and a place not known yet in his town 
     assert.ok(town.user.length > 0);
     assert.doesNotMatch(town.user, /goes to find/, 'a find in his town ends where the story shows him (§13.4.3)');
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-11
+// P1-E-31008 #16 "I sheathe my sword and call out to the spear goblin": the planner read unequip, the engine emptied his
+// weapon slot (UNEQUIPS — Starter Longsword) in a goblin den. The command's own definition (content/commands.json):
+// "Not sheathing or slinging the weapon he keeps." The guard drops exactly that; taking off or stowing stays an unequip.
+import { guardCommands } from '../../src/v4/agency.js';
+const UNEQUIP = (quote, object = 'item.starter_longsword_r2') => ({ seq: 1, type: 'unequip', object, quote });
+const unequipRules = (message, quote) => (guardCommands(message, [UNEQUIP(quote)], {}).dropped || []).map((d) => d.rule);
+
+test('KR2-11 sheathing or slinging the weapon he keeps is no unequip', () => {
+    assert.deepEqual(unequipRules('I sheathe my sword and call out to the spear goblin: "Sword is down."', 'I sheathe my sword'), ['keeps_weapon'], 'red: UNEQUIPS — Starter Longsword');
+    assert.deepEqual(unequipRules('I sling my bow over my shoulder.', 'I sling my bow over my shoulder'), ['keeps_weapon']);
+    assert.deepEqual(unequipRules('I slide the dagger back into its sheath.', 'I slide the dagger back into its sheath'), ['keeps_weapon']);
+});
+
+test('KR2-11 counter-cases: taking off, stowing or removing stays an unequip', () => {
+    for (const [m, q] of [['I take off my armor.', 'I take off my armor'], ['I sheathe my sword and stow it in my pack.', 'I sheathe my sword and stow it in my pack'],
+        ['I remove the sheath from my belt.', 'I remove the sheath from my belt'], ['I unbuckle and take off my sword belt.', 'take off my sword belt'], ['I unequip my bow.', 'I unequip my bow']])
+        assert.deepEqual(unequipRules(m, q), [], m);
+});

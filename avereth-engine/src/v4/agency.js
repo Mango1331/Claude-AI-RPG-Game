@@ -383,6 +383,11 @@ export function guardCommands(message, commands, context = {}, { language = true
         if (type === 'activity' && LEARNING_KINDS.has(c.kind) && WISH.test(evidence)) { drop(c, 'wish', 'the evidence wishes or asks to learn; no lesson happens now'); continue; }
         // Patch 9C-2b: wanting to use a Skill Stone is no activation
         if (type === 'use' && objects.get(idOf(c.object))?.source === 'stone' && WISH.test(evidence)) { drop(c, 'wish', 'the evidence wishes to use the Skill Stone; it is not activated now'); continue; }
+        // Naturtest KR2-11 (P1-E-31008 #16 "I sheathe my sword": unequip, the weapon slot emptied before the next fight): the
+        // command's own definition – sheathing or slinging the weapon he keeps is no unequip; taking it off or stowing it in
+        // the same words still is
+        if (type === 'unequip' && /\b(?:sheath(?:e|es|ed|ing)?|sling|slings|slinging|slung|holster(?:s|ed|ing)?)\b/i.test(evidence)
+            && !new RegExp(`\\b(?:${lemmaRe(type)})\\b`, 'i').test(evidence)) { drop(c, 'keeps_weapon', 'sheathing or slinging a weapon he keeps is no unequip'); continue; }
         if (otherSpeech(message, evidence, context)) { drop(c, 'npc_speech', "the evidence is someone else's quoted words"); continue; }
         // In a tactical request “Name, guard me”, the vocative identifies the addressee.
         // The party handler validates the addressee and action; attributed NPC dialogue was excluded above.

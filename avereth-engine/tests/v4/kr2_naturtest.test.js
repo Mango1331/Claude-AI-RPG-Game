@@ -198,3 +198,66 @@ test('KR2-03 counter-cases: a proven price still binds, other defects still fail
         assert.equal(gold(g), coin);
     }
 });
+
+// ------------------------------------------------------------------------------------------------ KR2-04
+// P1-B-31003 #4 (Ashbridge, original lines): the extractor gave the innkeeper's person line (here: true) before the inn's
+// place line (alaric_here: true). The move booked by the place line left the scene behind (reset_present), the innkeeper
+// stayed on the street, and his breakfast offer was refused ("the seller … is not present"); the meal chain of #4–#10
+// followed. By the contract "here" is with Alaric now: one the reply brought in comes along to the place the same reply
+// has him reach. Synthetic campaign (Alderwatch), the same line shapes as the original.
+import { J, OFFER, LINE, ANSWER, openOffer, withForce, QUIET } from './chain_lib.js';
+const INN = (o = {}) => JSON.stringify({ type: 'place', ref: 'loc.alderwatch.broken_spear', name: 'Broken Spear', kind: 'site', known: 'here', alaric_here: true, parent: 'loc.alderwatch', function: 'other', ...o });
+const KEEPER = (o = {}) => PERSON({ ref: 'innkeeper.brokenspear', role: 'innkeeper', desc: ['broad man, flour on one sleeve'], relevant: true, ...o });
+const BREAKFAST = OFFER('innkeeper.brokenspear', [LINE('breakfast (bacon, eggs, bread)', 1, "Breakfast's 1 gold", 1, { kind: 'service', service: 'meal' })]);
+async function toInn(lines) {
+    const g = await newCampaign();
+    await act(g, 'I head into the Broken Spear for breakfast.', GO({ new: 'Broken Spear' }, 'I head into the Broken Spear'));
+    const r = await answer(g, 'Alaric pushes into the Broken Spear. A broad innkeeper wipes the counter. "Breakfast\'s 1 gold."', J(ANSWER(1, { with: null, met: null }), ...lines));
+    const s = g.state();
+    const keeper = Object.values(s.entities).find((e) => e.kind === 'npc' && (e.descriptors || []).includes('innkeeper'))?.id || null;
+    return { g, r, s, keeper };
+}
+
+test('KR2-04 the innkeeper whose line comes before the inn\'s place line is in the inn with him; his offer stands', async () => {
+    await withForce(QUIET, async () => {
+        const { g, s, keeper } = await toInn([KEEPER(), INN(), BREAKFAST]);
+        assert.equal(s.places[s.scene.at]?.name, 'Broken Spear', 'he is in the inn');
+        assert.ok(keeper, 'the innkeeper exists');
+        assert.ok(s.scene.present.includes(keeper), 'the innkeeper is with him in the inn (red: left on the street)');
+        assert.equal(s.entities[keeper].at, s.scene.at, 'recorded at the inn');
+        assert.ok(openOffer(g, keeper, /breakfast/), 'the breakfast offer stands (red: seller not present)');
+        assert.equal(Object.values(s.entities).filter((e) => e.kind === 'npc' && (e.descriptors || []).includes('innkeeper')).length, 1, 'one innkeeper');
+    });
+});
+
+test('KR2-04 counter-cases: place line first unchanged; one reported away, or gone in the reply, or here when it began stays behind', async () => {
+    await withForce(QUIET, async () => {
+        // the order the contract shows first: unchanged
+        const first = await toInn([INN(), KEEPER(), BREAKFAST]);
+        assert.ok(first.s.scene.present.includes(first.keeper));
+        assert.ok(openOffer(first.g, first.keeper, /breakfast/));
+        // a person the reply reports elsewhere is not brought along
+        const away = await toInn([PERSON({ ref: 'cook', name: 'Hilde', role: 'cook', here: false, away: { where: null } }), KEEPER(), INN(), BREAKFAST]);
+        const hilde = who(away.g, 'Hilde');
+        assert.ok(!hilde || !away.s.scene.present.includes(hilde), 'the cook reported away is not with him');
+        assert.ok(away.s.scene.present.includes(away.keeper));
+        // one who comes and goes in the same reply (a gone line) stays gone
+        const gone = await toInn([PERSON({ ref: 'boy', name: 'Pell', role: 'stable boy', relevant: true }), JSON.stringify({ type: 'gone', who: 'boy', where: null }), INN()]);
+        const pell = who(gone.g, 'Pell');
+        assert.ok(pell, 'the stable boy exists');
+        assert.ok(!gone.s.scene.present.includes(pell), 'the boy who went off is not carried into the inn');
+        // one with him at the roadside when the reply began (no companion) is not carried by a here line
+        const g = await newCampaign();
+        await act(g, 'I greet the woman at the verge.');
+        await answer(g, 'A woman named Wenna mends a net at the verge.', PERSON({ ref: 'Wenna', name: 'Wenna', role: 'netmender', relevant: true }));
+        const wenna = who(g, 'Wenna');
+        const verge = g.state().scene.at;
+        assert.ok(g.state().scene.present.includes(wenna));
+        await act(g, 'I head into the Broken Spear for breakfast.', GO({ new: 'Broken Spear' }, 'I head into the Broken Spear'));
+        await answer(g, 'Alaric leaves Wenna at her nets and pushes into the Broken Spear.', J(ANSWER(1, { with: null, met: null }), PERSON({ id: wenna, ref: 'Wenna', name: 'Wenna', role: 'netmender' }), INN()));
+        const s = g.state();
+        assert.equal(s.places[s.scene.at]?.name, 'Broken Spear');
+        assert.ok(!s.scene.present.includes(wenna), 'Wenna, here when the reply began, stays at the verge');
+        assert.equal(s.entities[wenna].at ?? verge, verge);
+    });
+});

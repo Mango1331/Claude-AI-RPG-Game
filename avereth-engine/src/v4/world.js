@@ -367,6 +367,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const presentAtStart = new Set([...(Array.isArray(state.last?.outcome?.present_at_start) ? state.last.outcome.present_at_start : []), ...state.scene.present]);
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
     const metAtArrival = new Set(); // .286 (OPT A3): who the report has "with" him at the place the world keeps them (companions)
+    // Naturtest KR2-04: who a line of this reply brought into his scene (a person here, an enter) – by the contract "here" is
+    // with him now, so one of them a later place line of the same reply moves him away from comes along (below)
+    const cameInReply = new Set();
     // Arch-Paket 2 (§13.5): the place he is at as a person's home reads it (an older campaign's room: the place that holds it)
     // Arch-Paket 2 (§13.4.6): present in the current scene now (a position or awareness is only about them)
     const presentHere = (who) => s.scene.present.includes(who);
@@ -1718,6 +1721,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // a home the line gives a new person (a known place); otherwise their role's place where they were met
                 const id = refs.get(normText(d.ref)) || made?.[0];
                 if (id) for (const k of d.aliases || []) refs.set(normText(k), id);
+                if (id && s.scene.present.includes(id)) cameInReply.add(id);
                 if (cPath && id && s.entities[id] && typeof d.home === 'string' && s.places[d.home] && s.entities[id].home !== d.home)
                     emit({ t: 'entity.updated', d: { id, set: { home: d.home } } });
                 break;
@@ -1853,6 +1857,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const who = mapRef(d.who, { returning: true });
                 if (explicitTravel && s.entities[who]?.kind === 'npc') admitPresence(who, d);
                 else enterKnown(who, d);
+                if (s.scene.present.includes(who)) cameInReply.add(who);
                 break;
             }
             case 'leave': {
@@ -2275,8 +2280,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         // who goes with him is that way's company – a way he went on alone takes nobody along to its stop
                         const stopWay = haltOpen && !haltPlaceTold ? reportHalt?.g || null : null;
                         const party = stopWay?.solo ? [] : [...new Set([...joined, ...(route ? [] : following(s).filter((m) => m.standard && s.scene.present.includes(m.who)).map((m) => m.who))])];
+                        const herePrior = new Set(s.scene.present);
                         bookArrival(to, party, true, route);
                         if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });
+                        // Naturtest KR2-04 (P1-B-31003 T4: the innkeeper's line came before the inn's place line and stayed on the
+                        // street, his offer refused): one this reply brought here, not with him when it began and not going in it,
+                        // is with him at the place he reached (admitPresence: the recorded state still decides)
+                        if (s.scene.at === to) for (const id of cameInReply) {
+                            if (herePrior.has(id) && !presentAtStart.has(id) && !s.scene.present.includes(id)
+                                && ![...leavesInReply].some((r) => r === id || mapRef(r) === id)) admitPresence(id, { seq: d.seq ?? 0, type: 'person' });
+                        }
                         if (found && s.scene.at === to) {
                             reachedGoals.set(String(found.seq), to);
                             for (const id of metAtArrival) admitPresence(id, { seq: found.seq, type: 'expected' });

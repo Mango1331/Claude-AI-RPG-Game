@@ -367,9 +367,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const presentAtStart = new Set([...(Array.isArray(state.last?.outcome?.present_at_start) ? state.last.outcome.present_at_start : []), ...state.scene.present]);
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
     const metAtArrival = new Set(); // .286 (OPT A3): who the report has "with" him at the place the world keeps them (companions)
-    // Naturtest KR2-04: who a line of this reply brought into his scene (a person here, an enter) – by the contract "here" is
-    // with him now, so one of them a later place line of the same reply moves him away from comes along (below)
-    const cameInReply = new Set();
+    // Naturtest KR2-04: who a line of this reply brought into his scene (a person here, an enter), with the place the line
+    // itself gives them, if any; and those of them a later place line of the same reply moved him away from (left). The
+    // order of lines alone does not tell where they were met (b19-warrior #252: the innkeeper at the hearth he left); one
+    // of them who deals with him after the move (their offer to him) is with him at the place he reached (offerLines)
+    const cameInReply = new Map();
+    const leftByMove = new Map();
     // Arch-Paket 2 (§13.5): the place he is at as a person's home reads it (an older campaign's room: the place that holds it)
     // Arch-Paket 2 (§13.4.6): present in the current scene now (a position or awareness is only about them)
     const presentHere = (who) => s.scene.present.includes(who);
@@ -1721,7 +1724,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // a home the line gives a new person (a known place); otherwise their role's place where they were met
                 const id = refs.get(normText(d.ref)) || made?.[0];
                 if (id) for (const k of d.aliases || []) refs.set(normText(k), id);
-                if (id && s.scene.present.includes(id)) cameInReply.add(id);
+                if (id && s.scene.present.includes(id) && !cameInReply.has(id)) cameInReply.set(id, d.at ?? null);
                 if (cPath && id && s.entities[id] && typeof d.home === 'string' && s.places[d.home] && s.entities[id].home !== d.home)
                     emit({ t: 'entity.updated', d: { id, set: { home: d.home } } });
                 break;
@@ -1857,7 +1860,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const who = mapRef(d.who, { returning: true });
                 if (explicitTravel && s.entities[who]?.kind === 'npc') admitPresence(who, d);
                 else enterKnown(who, d);
-                if (s.scene.present.includes(who)) cameInReply.add(who);
+                if (s.scene.present.includes(who) && !cameInReply.has(who)) cameInReply.set(who, d.at ?? null);
                 break;
             }
             case 'leave': {
@@ -2285,10 +2288,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         if (s.scene.at === to) travel.push({ seq: d.seq ?? 0, ok: true });
                         // Naturtest KR2-04 (P1-B-31003 T4: the innkeeper's line came before the inn's place line and stayed on the
                         // street, his offer refused): one this reply brought here, not with him when it began and not going in it,
-                        // is with him at the place he reached (admitPresence: the recorded state still decides)
-                        if (s.scene.at === to) for (const id of cameInReply) {
-                            if (herePrior.has(id) && !presentAtStart.has(id) && !s.scene.present.includes(id)
-                                && ![...leavesInReply].some((r) => r === id || mapRef(r) === id)) admitPresence(id, { seq: d.seq ?? 0, type: 'person' });
+                        // whom the move left behind – with him again only by their own dealing with him here (offerLines)
+                        if (s.scene.at === to) for (const [id, stated] of cameInReply) {
+                            if ((stated == null || stated === to) && herePrior.has(id) && !presentAtStart.has(id) && !s.scene.present.includes(id)
+                                && ![...leavesInReply].some((r) => r === id || mapRef(r) === id)) leftByMove.set(id, to);
                         }
                         if (found && s.scene.at === to) {
                             reachedGoals.set(String(found.seq), to);
@@ -4383,6 +4386,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     function offerLines(d) {
         const seller = idOf(d.seller);
+        // Naturtest KR2-04: a seller this reply brought in and its move left behind offers him at the place he reached: they
+        // are with him there – the engine's own reading of the reply's lines, as at the arrival (admitPresence: the dead, a
+        // companion waiting elsewhere, one bound in a fight stay)
+        if (seller && leftByMove.get(seller) === s.scene.at && !s.scene.present.includes(seller)) {
+            const was = step; step = { kind: 'engine' };
+            try { admitPresence(seller, { seq: d.seq ?? 0, type: 'person' }); } finally { step = was; }
+        }
         if (!seller || seller === 'pc' || !s.scene.present.includes(seller)) { reject(d, 'offer', `the seller ${String(d.seller).slice(0, 40)} is not present`); return; }
         // Patch 8.1 (live 21.10.2026 10:17: the watchman's own "entry, 10 cp" was paid and no pass followed): at a Living
         // Dungeon's gate, entry is sold only by the gate's own fee, the engine's; his other wares (a torch) stand

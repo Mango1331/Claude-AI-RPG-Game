@@ -887,5 +887,6 @@ export function cardSnapshot(d) {
         source: d.source ? { message: d.source.message ?? null, seq: d.source.seq ?? null, input_hash: d.source.input_hash ?? null } : null,
         ...(d.picks ? { picks: d.picks.map((p) => ({ offer: p.offer, line: p.line, units: p.units, gold: p.gold })) } : {}),
         ...(d.object ? { object: d.object, units: d.units ?? null, floor: d.floor ?? null } : {}),
+        ...(d.items ? { items: d.items.map((x) => ({ object: x.object, units: x.units })) } : {}),
         ...(d.gift ? { gift: d.gift } : {}) };
 }

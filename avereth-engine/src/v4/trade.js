@@ -27,7 +27,7 @@ export function bidAnchor(source, bid, state, content, { buyer = bid.buyer, pres
     goods = (bid.lines || []).map(line => tradeObject(state, content, line.object)?.name).filter(Boolean) } = {}) {
     const people = [...new Set([...present, buyer])].map(id => ({ id,
         names: [...new Set([state.entities[id]?.name, state.entities[id]?.known_name].filter(Boolean))] }));
-    return { ...commercialAnchor(source, bid.said, bid.pricing, { buyer, people, goods, content }), goods };
+    return { ...commercialAnchor(source, bid.said, bid.pricing, { buyer, people, goods, content }), goods, bid: { buyer, people } };
 }
 
 /** In a sale-only exchange, goods prices must not silently become PC purchases.

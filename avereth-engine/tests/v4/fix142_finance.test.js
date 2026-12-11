@@ -218,7 +218,10 @@ test('.142 price basis (.144): "4 gold each" for fourteen is no bid; "56 gold fo
 test('.142 price basis (.144): stacks 7+14 bind by their named total (84), never by the rate; a different quality is no shared rate', () => {
     const lines = [{ object: ENC37, qty: 7 }, { object: ENC40, qty: 14 }];
     const prose = '"I\'ll give you 4 gold the plate. That\'s 84 gold for all of them."';
-    assert.deepEqual(offersOf(bidReply(prose, { price: 84, pricing: UNIT('4 gold'), lines, consent: null })).map((o) => o.price_gold), []);
+    // Nutzertest D3 (ENT-430): "That's 84 gold for all of them" in his own words is the total; the report's unit basis
+    // no longer hides a total the words name (before D3: no bid)
+    assert.deepEqual(offersOf(bidReply(prose, { price: 84, pricing: UNIT('4 gold'), lines, consent: null })).map((o) => o.price_gold), [84]);
+    assert.deepEqual(offersOf(bidReply(prose, { price: 4, pricing: UNIT('4 gold'), lines, consent: null })).filter((o) => o.terms === 'firm').map((o) => o.price_gold), [], 'the rate is never the lot');
     assert.deepEqual(offersOf(bidReply(prose, { price: 84, pricing: TOTAL('84 gold'), lines, consent: null })).map((o) => o.price_gold), [84]);
     const s = clone(PLATES.state);
     s.objects[ENC37] = { ...s.objects[ENC37], quality: 'fine' };

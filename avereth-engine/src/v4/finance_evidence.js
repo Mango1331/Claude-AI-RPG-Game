@@ -16,6 +16,13 @@
 // open question – a payment of an offer's exact lines, a sale the reply told, coin handed to him – the engine makes a
 // confirmation card instead (native_pay.js, commands.js purchaseCard, world.js saleCard/receiptCard). Any change of
 // this file needs a decision of its own (tests/replay/naturtest_finance.test.js holds its digest).
+//
+// Nutzertest D3 (ENT-430, variant B, decision of 10.12.2026): the extractor's reported price of an offer or bid is trusted
+// where the report's own words say that amount in gold (reportedPrice): the reader confirms the number, it no longer
+// derives it from one exact quote. Interrupted speech ("— she counted on her fingers —"), the same price said twice, or
+// goods counts beside it ("five fangs, three sacs") no longer lose a named total; money elsewhere in the reply is none. Kept: one coin (silver, copper and foreign coin never become
+// gold), a price per piece is no lot total, a range is no price, an open condition keeps an offer from binding, a price
+// of another speaker is none, and the player still accepts every offer himself.
 import { goldEvidence, numberRuns, NUMBER_WORDS } from '../economy.js';
 
 export const EVIDENCE = Object.freeze({ VERIFIED: 'verified', MISSING: 'missing', INCOMPLETE: 'incomplete', CONTRADICTED: 'contradicted' });
@@ -299,6 +306,76 @@ export function priceEvidence(pricing, { source, units = 1, reported = null, wit
 }
 
 /**
+ * Nutzertest D3 (ENT-430): the reported price of an offer or bid, confirmed by the reply's own words. Where the strict
+ * reading above finds no single amount (no unique place of its words, several numbers, an interrupted quote), the reported
+ * number binds when the report's own words (`said`, found whole or in its parts between dashes and ellipses, at every place
+ * they stand; or `within`) say it as money: a whole gold sum, or a bare number in a sentence that names no other coin and
+ * is no count of things ("fifty-six nails", "five fangs"). Money elsewhere in the reply (his purse, another speaker, the
+ * player's own offer) is none. Sentences with another coin, an incomplete sum or a range carry none. With more than one unit
+ * a rate after it ("four gold each") makes it a unit price, never the total.
+ */
+const RATE_WORD = /^\s*(?:each|apiece|a\s+piece|per)\b/i;
+const BARE_NUMBER = new RegExp(String.raw`\b${NUMBER_WORD}(?:[-\s]+${NUMBER_WORD})*\b`, 'gi');
+// what may follow a bare price: the end of its clause, "for …", "the lot", "in all / in coin / total", "whole"
+const BARE_AFTER = /^\s*(?:$|[,.;:!?—–"”’)]|(?:for|whole|total|altogether|flat|even|the\s+lot|in\s+(?:all|coin|total|full))\b)/i;
+// a price "for" other goods than these ("4 gold for the staff" for the robe) is that article's, never this lot's; a
+// generic word ("for the lot", "for all of it", "for the night") names no other article
+const FOR_GOODS = /^\s*,?\s*for\s+([^,.;:!?—–"”()]+)/i;
+const GENERIC_GOODS = /^\s*(?:(?:the|a|an|this|that|these|those|all|of|my|your|whole|it|them|both|each|every|one)\s+)*(?:lot|all|everything|it|them|both|the\s+lot|set|pair|bunch|whole|total|one|each|night|day|week|now|today|you|me)\b/i;
+const otherGoods = (after, goods) => { const m = after.match(FOR_GOODS); return !!m && goods.length > 0 && !GENERIC_GOODS.test(m[1]) && !goodsMentioned(m[1], goods); };
+function saidZones(source, said) {
+    const raw = String(source ?? '');
+    const whole = findQuote(raw, said);
+    if (whole.state === 'found') return [whole];
+    if (whole.state === 'ambiguous') return whole.hits;
+    return String(said || '').split(/\s*(?:—|–|--|\.{3}|…)\s*/).filter((part) => flatten(part).length >= 8).flatMap((part) => {
+        const at = findQuote(raw, part);
+        return at.state === 'found' ? [at] : at.state === 'ambiguous' ? at.hits : [];
+    });
+}
+export function reportedPrice(source, reported, { within = null, said = null, units = 1, goods = [], bid = null } = {}) {
+    if (!Number.isSafeInteger(reported) || reported < 0) return result(EVIDENCE.MISSING, { reason: 'no_reported_price' });
+    const raw = String(source ?? '');
+    const zones = within ? [within] : said ? saidZones(raw, said) : [];
+    // a bid's words in the speech of another person here are no words of its buyer (commercialAnchor's check)
+    const passages = bid ? speechPassages(raw) : [];
+    if (bid && zones.some((z) => namedSpeakers(raw, passageAt(passages, z), z, bid.people).some((p) => p.id !== bid.buyer)))
+        return result(EVIDENCE.CONTRADICTED, { reason: 'bid_evidence_conflict' });
+    const hits = [];
+    for (const zone of zones) {
+        // the zone's sentences, whole (a price said right after the quoted words belongs to them)
+        const sen = sentenceOf(raw, zone.start, zone.end);
+        for (const m of raw.slice(sen.start, sen.end).matchAll(/[^.!?;\n]+/g)) {
+            const start = sen.start + m.index, text = m[0];
+            const ev = goldEvidence(text);
+            const sums = ev.sums || [];
+            if (!ev.complete || sums.some((x) => x.other || x.gold === null)) continue;
+            for (const x of sums) {
+                if (x.gold !== reported) continue;
+                const at = { start: start + x.raw_start, end: start + x.raw_end };
+                const own = sentenceOf(raw, at.start, at.end);
+                if (RANGE_AFTER.test(raw.slice(at.end, own.end)) || RANGE_BEFORE.test(raw.slice(own.start, at.start))) continue;
+                if (otherGoods(raw.slice(at.end, own.end), goods)) continue;
+                hits.push({ ...at, rate: units !== 1 ? rateAfter(raw, at.end, goods) : null });
+            }
+            if (sums.length || kindsIn(text).size) continue;
+            for (const n of text.matchAll(BARE_NUMBER)) {
+                if (numberRuns(n[0]).length !== 1 || numberRuns(n[0])[0] !== reported) continue;
+                const after = text.slice(n.index + n[0].length);
+                const rate = RATE_WORD.test(after);
+                if ((!rate && !BARE_AFTER.test(after)) || otherGoods(after, goods)) continue;
+                hits.push({ start: start + n.index, end: start + n.index + n[0].length, rate: rate && units !== 1 ? 'rate' : null });
+            }
+        }
+    }
+    if (!hits.length) return result(EVIDENCE.MISSING, { reason: 'reported_not_in_reply' });
+    const firm = hits.find((h) => !h.rate);
+    if (!firm) return result(EVIDENCE.CONTRADICTED, { reason: 'unit_price_as_total', source: { ranges: [hits[0]] }, calculation: { basis: 'total', amounts: [reported], rate: hits[0].rate } });
+    const at = { start: firm.start, end: firm.end };
+    return result(EVIDENCE.VERIFIED, { gold: reported, reason: 'reported_in_reply', source: { ranges: [at], money: [at] }, calculation: { basis: 'total', amounts: [reported], quantities: [] } });
+}
+
+/**
  * A condition the narration states around a price that the model may have missed (§4.2): only strong open-condition
  * words, in the sentence of the price and the next one. This can only make an offer non-binding (and ask the existing
  * repair); it never proves that an offer binds. A plain choice ("if you want it") is no such word.
@@ -536,7 +613,13 @@ export function payArgument(message, c, { present = [] } = {}) {
             const inSentence = findQuote(raw, c.recipient_quote, sentence);
             const r = inSentence.state === 'found' ? inSentence : findQuote(raw, c.recipient_quote);
             const words = r.state === 'found' ? label(raw.slice(r.start, r.end)) : null;
-            if (!words || (payee.length && !payee.some((n) => namesHead(words, n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words))) kind = kind === 'claim' ? 'claim' : 'other';
+            // Nutzertest D3 (ENT-430; M4-G-31027 #16 "the big drover" for the drovers): the planner's payee stands where his
+            // recipient words only describe someone; they name another payee when they name another person here, or name the
+            // payee as the owner of someone else ("Petch's sister"); recipient words that are not his own (the planner's label,
+            // not in his message) decide nothing
+            const another = words && others.some((n) => namesHead(words, n) || n.includes(words) || words.includes(n));
+            const owner = words && payee.some((n) => new RegExp(`\\b${escape(n)}\\b`).test(words));
+            if (words && payee.length && !payee.some((n) => namesHead(words, n) || n.includes(words)) && !/^(?:him|her|them|you)$/.test(words) && (another || owner)) kind = kind === 'claim' ? 'claim' : 'other';
         }
         // the act pays someone else who is present and named, not the payee
         const actLow = act.toLowerCase();

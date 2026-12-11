@@ -113,10 +113,12 @@ export function nativePay(s, content, text) {
     }
     if (d.route === 'sale') {
         const out = [];
-        const r = bookSale(w, (e) => out.push(e), { ref: d.object, units: d.units, buyer: d.seller, gold: d.amount_gold, what, splitId: `${d.object}_c${s.turn}`, floor: d.floor ?? null });
+        // Nutzertest D3 (ENT-430): a card for a lot (items) sells all of it for its one total, or nothing
+        const lot = Array.isArray(d.items) && d.items.length ? d.items : [{ object: d.object, units: d.units }];
+        const r = bookSale(w, (e) => out.push(e), { items: lot.map((x) => ({ ref: x.object, units: x.units, splitId: `${x.object}_c${s.turn}` })), buyer: d.seller, gold: d.amount_gold, what, floor: d.floor ?? null });
         if (r?.error) return no(`${what}: ${r.error}.`);
         out.forEach((e) => add(mark(e)));
-        for (const x of (w.decisions || []).filter((x) => x.kind === 'sale' && x.object === d.object)) add({ t: 'decision.closed', d: { id: x.id, status: 'sold' } });
+        for (const x of (w.decisions || []).filter((x) => x.kind === 'sale' && lot.some((y) => y.object === x.object))) add({ t: 'decision.closed', d: { id: x.id, status: 'sold' } });
         return { events, paid: true, line: `SOLD — ${what} to ${name} for ${formatGold(d.amount_gold)} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
     }
     // receipt: the coin the reply told him handed, once (the gift's own identity, as the free path books it)

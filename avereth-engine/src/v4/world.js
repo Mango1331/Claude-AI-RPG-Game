@@ -51,7 +51,7 @@ import { bindAnchorEvents, anchorName } from './anchors.js';
 import { heldEvents, taggedThing, searchFailedNow } from './recovery.js';
 import { isV2 } from './contract_terms.js';
 import { paidWorkLine, paidServices, claimText, askedAnew, keyWords, sameWords, tradeObject, pickLines, linePrice, claimsGiven, tradeContradictions, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
-import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
+import { commercialAnchor, findQuote, priceEvidence, reportedPrice, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, boardPlaceEvents, knownByName } from './known.js'; // Arch-P3/4 fix (§13.4.3): knownByName for a find's name
 import { setIntentEvents, endIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt, placeState } from './features.js';
@@ -420,6 +420,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Mechanikrunde N9 B: the System line of a card this reply makes, said at its end (a card his way on in the same reply
     // lapsed is told as lapsed, never offered for #pay)
     const cardLines = new Map();
+    const lotCards = new Set(); // Nutzertest D3: the things of a sale card for a lot (saleCard)
     const reject = (d, rule, why) => {
         rejected.push({ seq: d?.seq ?? 0, type: d?.type ?? 'expected', rule, why });
         emit({ t: 'delta.rejected', d: { item: d, rule, reason: why } });
@@ -4914,9 +4915,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const phase = ['firm', 'conditional', 'unclear'].includes(x.phase) ? x.phase : 'unclear';
         const condition = typeof x.condition === 'string' && x.condition.trim() ? x.condition.trim().slice(0, 160) : null;
         const within = saidAt.state === 'found' ? saidAt : null;
-        const ev = Number.isInteger(enginePrice)
+        let ev = Number.isInteger(enginePrice)
             ? { state: 'verified', gold: enginePrice, reason: 'engine_price', source: null }
             : priceEvidence(x.pricing, { source: prose, units, reported, within, goods: [...goods, x.what].filter(Boolean), ownCurrency: true });
+        // Nutzertest D3 (ENT-430, variant B): where the strict reading finds no single amount, the reported price binds as
+        // the reply says it in gold (finance_evidence.reportedPrice); its contradictions (another coin, a price per piece
+        // as the lot's total) stay none. The price is never derived beyond the number the report gives
+        if (ev.state === 'missing' && Number.isInteger(reported) && saidAt.state !== 'contradicted') {
+            const r = reportedPrice(prose, reported, { within, said: typeof x.said === 'string' ? x.said : null, units, goods: [...goods, x.what].filter(Boolean), bid: saidAt.bid || null });
+            if (r.state !== 'missing') ev = { ...r, reported_gold: reported, reported_mismatch: false };
+        }
         const anchor = ev.source?.money?.[0] || ev.source?.ranges?.[0] || within;
         const marker = anchor ? openConditionNear(prose, anchor.start, anchor.end, within) : null;
         const evidence = { source_reference: { message: msg, text_hash: hash32(prose) }, ranges: [...(within ? [{ start: within.start, end: within.end }] : []), ...(ev.source?.ranges || [])].slice(0, 4),
@@ -5096,16 +5104,34 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      */
     function saleCard(k, e) {
         const dec = s.decisions.find((x) => x.kind === 'sale' && String(x.seq) === String(k) && x.turn === s.turn);
+        if (dec && lotCards.has(dec.object)) return true;
         const price = Number.isInteger(e.price_gold) ? e.price_gold : null;
         if (!dec || !price || price < 0 || (Number.isInteger(dec.min_gold) && price < dec.min_gold)) return false;
         const buyer = dec.seller;
         if (!buyer || !s.scene.present.includes(buyer) || statusOf(s, buyer) === 'dead') return false;
         const n = saleUnits(s, dec.object, dec.qty ?? null);
         if (n.error) return false;
+        // Nutzertest D3 (ENT-430; M3-M-32059-T1 #76/#77: "thirty-one gold … for the shed skin, the five fangs and the three
+        // sacs", one SELL of the skin, the reply handing over all three for 31: the card sold the skin alone for the lot's
+        // total): the told price is the lot's that this reply hands to the same buyer – his other sale steps to that buyer
+        // in this message and his things the reply moves to the buyer (refused as story moves). The card names the whole
+        // lot; "#pay" sells exactly it for that one total, or nothing
+        const items = [{ object: dec.object, units: n.units, what: dec.what }];
+        const addItem = (object, qty, what) => {
+            const o = object && s.objects[object];
+            if (!o || o.holder?.entity !== 'pc' || items.some((x) => x.object === object)) return;
+            const m = saleUnits(s, object, Number.isInteger(qty) && qty > 0 ? qty : null);
+            if (!m.error) items.push({ object, units: m.units, what: what || o.name });
+        };
+        for (const x of s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn && x.seller === buyer && x !== dec && String(x.seq) !== String(k))) addItem(x.object, x.qty, x.what);
+        for (const x of events.filter((x) => x.t === 'delta.rejected' && x.d.rule === 'pc_inventory' && x.d.item?.type === 'object.move' && idOf(x.d.item.to) === buyer))
+            addItem(objectRef(x.d.item.object)?.id ?? x.d.item.object, x.d.item.qty);
         const id = `dec.pay.t${s.turn}.s${k}`;
-        const what = unitsText(dec.what, n.units);
+        const what = items.map((x) => unitsText(x.what, x.units)).join(', ');
+        for (const x of items) lotCards.add(x.object);
         emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'sale', seller: buyer, at: s.scene.at, amount_gold: price, what,
-            object: dec.object, units: n.units, floor: Number.isInteger(dec.min_gold) ? dec.min_gold : null, turn: s.turn, source: { message: msg, seq: Number(k), input_hash: null } } } });
+            object: dec.object, units: n.units, floor: Number.isInteger(dec.min_gold) ? dec.min_gold : null, ...(items.length > 1 ? { items: items.map((x) => ({ object: x.object, units: x.units })) } : {}),
+            turn: s.turn, source: { message: msg, seq: Number(k), input_hash: null } } } });
         cardLines.set(id, { open: `SALE CARD — NOT SOLD YET: ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it; the engine books a sale only by an accepted bid. To sell exactly this, send on its own: #pay ${id}`,
             lapsed: `SALE CARD LAPSED — ${what} to ${entityLabel(s, buyer)} for ${price} gold, as the reply tells it, was not sold: he is no longer where it was made. Nothing changed hands.` });
         return true;

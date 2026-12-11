@@ -1936,6 +1936,22 @@ const HANDLERS = {
             if (matches.length === 1) c = {...c, object:matches[0].id};
             else return {status:'refused', reason:'no identified camp object', line:'CANNOT TAKE — identify an existing object here; the camp inspection establishes no further supply.'};
         }
+        // Nutzertest D3 (ENT-430): goods a seller here has on open offer are bought, never taken by a TAKE of a new thing
+        // ("A torch, 2 gold." – "I take the torch and walk out" put a free torch in his pack). Exactly one such line: his
+        // confirmation card for it at the offer's own price (purchaseCard); several: the question which. Nothing is taken
+        if (envx?.c && rulesetOf(s) >= 2 && c.object && typeof c.object === 'object' && !isLooseCoin(c.object.new)) {
+            const rows = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.bid && !o.gate && o.at === s.scene.at && present(s, o.seller))
+                .flatMap((o) => wantedLines(String(c.object.new), o.lines.filter((l) => (l.kind || 'goods') === 'goods' && selectableLine(o, l) && Number.isInteger(l.price_gold))).map((l) => ({ o, l })));
+            if (rows.length === 1) {
+                const { o, l } = rows[0];
+                const gold = pricePositions(o, [{ id: l.id, units: Number(l.qty) || 1 }]).gold;
+                const card = Number.isInteger(gold) && gold > 0 ? purchaseCard(s, content, { ...c, type: 'pay', to: o.seller, amount_gold: gold, for: l.what }, ctx, emit, { state: 'verified', gold, act: 'unclear' }) : null;
+                const id = card ? `dec.pay.t${s.turn}.${c.seq}` : null;
+                return { status: 'pending', reason: 'for sale', line: `NOT TAKEN — ${l.what} is ${who(s, o.seller)}'s ware for sale (${formatGold(l.price_gold)}); it becomes his by buying it, not by taking it.${id ? ` Confirmation card ${id}: buy it for ${formatGold(gold)}; only "#pay ${id}" (the card's button) or his clear words to buy it pay.` : ''} Nothing changed hands.`,
+                    extra: [`OPEN DECISION — Alaric has NOT bought ${l.what}: it stays ${who(s, o.seller)}'s, and he does not take it in this reply.`] };
+            }
+            if (rows.length > 1) return { status: 'clarify', reason: 'which ware?', line: `CLARIFY — which of the wares for sale does he mean: ${rows.map(({ l }) => `${l.what} (${formatGold(l.price_gold)})`).join(' or ')}? They are bought, not taken.` };
+        }
         if (c.object && typeof c.object === 'object') {
             ctx.auth.take.push(c.seq);
             ctx.auth.takeNames = { ...(ctx.auth.takeNames || {}), [String(c.seq)]: String(c.object.new).slice(0, 80) };
@@ -2120,7 +2136,16 @@ const HANDLERS = {
         if (ev.act === 'claim') return { status: 'refused', reason: 'asks for his own money', line: `NOT PAID — his words ask for money owed to Alaric; asking for or taking his own money pays nobody. His coin stays ${formatGold(s.entities.pc.sheet.gold)}.` };
         // a known obligation (the Guild fee, an offer, a purchase) gives the amount, never the will to pay: that is his
         // own act of paying, proven or at least a plain "I pay …" of his
-        const will = ev.act === 'outgoing' || ev.act === 'will';
+        // Nutzertest D3 (ENT-430, variant B; M3-W-32063 #31 "I book the cot for the night at five gold, pay the innkeeper":
+        // "NOT PAID — … the engine finds no hand-over of it"): on the planner's path his own "pay" in the words of this step is
+        // his will to pay where they ask, doubt, refuse, set a condition or put off nothing (feeConsent) and name no other
+        // amount; the hand-over of the coin need not stand in the same clause. Words that give something else for the money
+        // ("I give Tam two plates for the 50 gold") are no payment. A free payment without an offer stays a card
+        const plainPay = !!ctx.auth.c && rulesetOf(s) >= 2 && ev.act !== 'claim' && ev.act !== 'other'
+            && !['incomplete', 'contradicted'].includes(ev.state) && (ev.state !== 'verified' || !Number.isInteger(c.amount_gold) || ev.gold === c.amount_gold)
+            && feeConsent(env(ctx).text || c.quote, c)
+            && payArgument(env(ctx).text || c.quote || '', { ...c, money: null }, { content, present: presentNames(s) }).act === 'will';
+        const will = ev.act === 'outgoing' || ev.act === 'will' || plainPay;
         // Naturtest KR2-02 (§13.2.2 b; P1-A-31001 #16 "Twenty gold the once — done. I'll register, sign your rolls": refused
         // as "no free payment was proposed", told as registered, then explained away): the Guild's fee is an institutional
         // service; his own agreement to exactly that fee in his words chooses its payment as "I pay" does. The amount his
@@ -2206,7 +2231,7 @@ const HANDLERS = {
             if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT BUY — the seller is not here; nothing was paid.' };
             if (!c.for) return { status: 'clarify', reason: 'purchase purpose missing', line: 'NOT PAID — which offered goods or service is this payment for? Nothing changes hands.' };
             // Build .142: the coin his own words hand over for it is his limit; an amount they do not carry is none
-            const proven = ev.state === 'verified' && ev.gold === c.amount_gold && ['outgoing', 'will'].includes(ev.act) && c.money?.quote;
+            const proven = ev.state === 'verified' && ev.gold === c.amount_gold && (['outgoing', 'will'].includes(ev.act) || plainPay) && c.money?.quote;
             // Arch-P5 fix (GPT-P34-02): qty stays open; the buy reads the count his purpose names ("for two fish stews")
             // from what (trade.js wantedUnits)
             const buy = {...c, type:'buy', what:c.for, from:c.to, qty:null, max_gold:c.amount_gold ?? null, any_price:false,

@@ -119,8 +119,10 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const standing = ctx.resolutions.filter((r) => r.status !== 'clarify' && !(r.status === 'refused' && /^needs step/.test(r.reason || '')));
     if (clarify && !standing.length) {
         // an ambiguous reference: the System asks, nothing is booked, no story turn (plan §4.4)
-        const line = ctx.actions.find((a) => a.startsWith(`${clarify.seq}. CLARIFY`)) || 'CLARIFY — which one?';
-        return { events: [], outcome: null, state, command: { panels: [`[SYSTEM // CLARIFY]\n${line.replace(/^\d+\. CLARIFY — /, '')}\nNothing was booked; name it and send the message again.`], llm: null } };
+        // Nutzertest D3 (ENT-430; M4-G-31027 #16 "CLARIFY — which one?" for a payment whose own line said what was open):
+        // a step that asks with another line than CLARIFY (NOT PAID — …) is shown with that line, never a bare question
+        const line = ctx.actions.find((a) => a.startsWith(`${clarify.seq}. CLARIFY`)) || ctx.actions.find((a) => a.startsWith(`${clarify.seq}. `)) || 'CLARIFY — which one?';
+        return { events: [], outcome: null, state, command: { panels: [`[SYSTEM // CLARIFY]\n${line.replace(/^\d+\. (?:CLARIFY — )?/, '')}\nNothing was booked; name it and send the message again.`], llm: null } };
     }
     for (const q of ctx.resolutions.filter((r) => r.status === 'clarify')) {
         const i = ctx.actions.findIndex((a) => a.startsWith(`${q.seq}. CLARIFY`));

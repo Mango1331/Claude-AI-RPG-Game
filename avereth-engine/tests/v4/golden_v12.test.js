@@ -154,7 +154,8 @@ function current(t) {
     // Build .142: the room (four copper) and the bath ("two more", in the sentence of the copper) stand; see EXPECTED_REFUSALS
     // Build .144 (S2): the room binds (four copper); the bath's "two more" takes its coin from the sentence and is no
     // total of its own any more; one PRICE CONTRACT correction names bath, wash and stew
-    if (c.id === 't8' && c.after_reply) Object.assign(c.after_reply, { offers_open_lines: [4,2], corrections: 3 });
+    // Nutzertest D3 (ENT-430): "stew's two" in the innkeeper's own words is its price (one coin, gold): a third open line
+    if (c.id === 't8' && c.after_reply) Object.assign(c.after_reply, { offers_open_lines: [4,2,2], corrections: 3 });
     return c;
 }
 /** A board line of the gold ("Title · 80 gold") as the title-first line of the board now. */
@@ -257,13 +258,14 @@ test('E11: looking for an inn books no price: buy pending, the inn\'s offer 4/2/
     const e = excerpt(t8.afterReply);
     // Build .142: the room and the bath; the wash and the stew name no price of their own words (EXPECTED_REFUSALS)
     // Build .144 (S2): "hot bath two more" names no coin of its own: only the room binds
-    assert.deepEqual(e.offers_open_lines, [4,2]);
+    // Nutzertest D3 (ENT-430): the stew's bare "two" in her own words binds (one coin); the wash names no amount
+    assert.deepEqual(e.offers_open_lines, [4,2,2]);
     assert.equal(e.gold, 70);
     assert.deepEqual(e.decisions, ['purchase'], 'the wish for a room waits for his agreement, at the inn');
     const rec = t8.rep.record;
     assert.ok(rec.system.some((x) => x.startsWith('NOT APPLIED')));
     assert.equal(rec.corrections.length, 3);
-    assert.ok(rec.corrections.some((x) => /^PRICE CONTRACT: .*named no binding total for .*wash.*stew/.test(x)), rec.corrections.join('\n'));
+    assert.ok(rec.corrections.some((x) => /^PRICE CONTRACT: .*named no binding total for .*wash/.test(x) && !/stew/.test(x)), rec.corrections.join('\n'));
     assert.ok(rec.system.some((x) => /^PRICE OPEN — /.test(x)));
     // Patch 10A.2: the refusal is routine bookkeeping: kept in the raw panel record (#audit), not on the player's card
     assert.match(main.chat[t8.rep.id].extra.avereth.panel, /NOT APPLIED/);

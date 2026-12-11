@@ -402,3 +402,48 @@ Nicht enthalten und bewusst offen: COND-01 (Nutzerentscheidung), alle Befunde na
 - `werkzeuge/`: Labor-Werkzeuge, Leitfäden und Laufpläne.
 
 Kein Schlüssel, keine E-Mail-Adresse und keine persönlichen SillyTavern-Daten; die Archivskripte brechen bei schlüsselähnlichen Werten und E-Mail-Adressen ab.
+
+## 17. GPT-Gegenreview und nachfolgende Nutzerentscheidungen E1–E6 (11.12.2026)
+
+**Eigenständiger Gegenreview, kein Ersatz des Claude-Originalberichts.** Prüfgrundlage main `117fc83b`, Experiment N8 `b7dc955981df9ede03a1774e5bde36ca20a7c2e7`, K18 `be606453`, A0 unverändert `851f6278`. Geprüft: Remote-HEADs, Commitvergleich (17 Commits, 109 Dateien, davon 27 Produktdateien), wesentliche Abschnitte der vier Berichte, ausgewählte tatsächliche Implementierungen (u. a. recovery, anchors, objectives, native_pay, finance_evidence, Spielerprofil und dessen Wissensgrenzentest), alle neun N8-Bewertungsdateien, ausgewählte Originalverläufe und Revisionsprotokoll. Keine eigene dynamische Suite, keine Provideranfragen; keine Vollprüfung aller 33 Einzelkorrekturen, 258 Replayabweichungen, Archivprüfsummen oder Rohabrechnung. Die Prüfzahlen sind daher teilweise berichtete, nicht unabhängig neu ausgeführte Nachweise.
+
+### 17.1 Befund und Abnahmewiderspruch
+
+- N8: 338/379 = 89,2 % unmittelbar erfolgreich; längste drei Läufe 185/204 = 90,7 % (W 80, R 75, M 64 Eingaben). Wiederherstellung alt 23/40, tatsächlich wiederholt 4/8, in diesen drei Läufen 2/6. NPC-Wiederverwendung 115/118, Ortsidentität bei Rückkehr nur 11/20.
+- Das Nutzerprofil ist gegenüber dem alten Spieler ein Fortschritt, aber kein hinreichend treues Abbild der HUD-Ära: Median 16 statt 9 Wörter, Bedienzüge 35 statt 60 %, wortlose Bedienung 17 statt 80 %. Mensch: 36/40 Ortswechsel per Reiseknopf; N8: 71/96 Wege Text, 24 gemischt, 1 ausschließlich HUD. Unterschiedliche Nenner und Bedientypen beachten. Vergleich alter/neuer Spieler auf N1 nur 27 legitime Eingaben des alten Spielers, keine isolierte kausale Produktverbesserung ableitbar. Kein konkretes Avereth-Metawissen nachgewiesen; keine Garantie seiner Abwesenheit. DEX/MAG-Versuche und Blickgrenzen sind weitere Profil-/Runnerprobleme.
+- D1/D2/D6 grundsätzlich gelungen; D3/D4/D5 mit Restproblemen. D4 lockert die Fundortbindung tatsächlich. `fullTiers()` entfernt REACH bei Vorhandensein eines RECOVER-Ziels; prüfen, dass nur redundante Fundortbedingungen gewöhnlicher Bergungsaufträge betroffen sind, nicht etwa unabhängige Ziele künftiger Mischaufträge. Keine neue Geografie.
+- Technisch laut Protokoll Release 4647/4647, Smoke 72/72, Revision 3059/3059, 129 nicht messbar, Batch 258 Abweichungen angenommen und 0 offen, Modern 0 offen. Kein Anlass zu einer neuen Speicherarchitektur.
+- **Abnahme nach D7:** 85-%-Ziel erfüllt, Wiederherstellung gemessen, Langkampagnen mit Einschränkung (Mage 64); kein als produktbedingt klassifizierter N8-Laufabbruch. Aber wiederkehrende schwere Zielblockaden sind NICHT ausreichend beseitigt, insbesondere der zusätzliche Rogue-Lauf mit 66 Eingaben und zwei blockierten Aufträgen. Fehlender Lohn ist ein relevanter Finanzfehler, auch wenn keine falsche Abbuchung stattfand; drei Besitzfehler sind getrennt zu bewerten. Toleranz harmloser Dubletten bedeutet nicht Toleranz verschwundener Gegner oder verlorenen Questfortschritts.
+- **GPT-Urteil:** GO für N8 als Entwicklungsgrundlage, NO-GO für eine uneingeschränkte persönliche Abnahme nach den vereinbarten Kriterien bis zur gezielten Korrektur und erneuten Prüfung. Keine allgemeine Architekturüberarbeitung, kein Produktmerge, keine Installationsfreigabe. Die langfristigen Ziele bleiben unerreicht. Das abweichende Claude-Urteil in §12 bleibt als Original unverändert.
+
+### 17.2 Priorisierte Korrekturgrundlage
+
+| GPT-ID | Befund | Original / Konsequenz |
+|---|---|---|
+| GPT-NU-01 | Spielerprofil v4 | Zielentscheidung von Bedienwahl trennen; passende sichtbare HUD-Aktion, insbesondere Reise, bevorzugt tatsächlich anklicken und absenden. Freitext wenn keine passende Aktion oder Rollenspiel gewünscht. Keine erzwungene Quote, kein Einbau versteckten Wissens. Mehr Prompttext allein hat bislang nicht genügt. Testbedingte Blickgrenzen untersuchen; Profiltreue getrennt vom Produkt messen. |
+| GPT-NU-02 | RETURN-01 | P3-R-43002-N8-T1 #37–41: Bossgegnerin erzählt anwesend, mechanisch keine anwesenden Gegner; Angriff #40 nicht möglich. Ursache living/arrival nachprüfen, etablierte lebende Identität erhalten. |
+| GPT-NU-03 | N2-06-Variante | P3-R-43002-N8-T1 #49: tatsächlich aufgehobener Kompass nicht gebunden; Firewall-Ausnahme erwartet for_quest, Bericht meldet anchor. Eindeutige Referenz statt weiterer Orts-/Namensheuristik, Schutz von Besitz und Suchhindernissen bewahren. |
+| GPT-NU-04 | GIVE-DESK | P3-R-43002 (N7) #23–24: Linse an zuständige Schreiberin übergeben, als Geschenk gebucht, anschließend nicht mehr im Besitz. E2 A unten. |
+| GPT-NU-05 | WAGE-01 | P3-R-43002-N8-T3 #51–52: 5 Gold Lohn und 2 Gold Verkauf erzählt, nur 2 gebucht; erneutes Einstecken erfolglos. Doppelbuchungsschutz nach Transaktion unterscheiden, keine pauschale Sperre desselben Gebers. |
+| GPT-NU-06 | Kartenverfall | P3-W-43001-N8 #22–24 und #43–46: klare Zahlung bzw. Empfang nicht gebucht, anschließende Kartenbestätigung verfallen. native_pay bindet Karte an s.turn. Empfehlung: Karte solange zugrunde liegendes Angebot aktuell und erfüllbar ist; bei Bestätigung Empfänger, Ort, Betrag, Besitz, Guthaben, Angebotsstatus und bereits erfolgte Buchung revalidieren. Keine pauschale Lockerung der Spielerhoheit. |
+
+Weitere gezielte Restfehler: OFFER-PAID (CANNOT BUY null), HUD-Annäherung beim ersten Kampfzug, irreführende Kampfmeldung, relevante Ortsdrift. Kleine Besitzdubletten und Narrator-Arbeitsnotizen nach praktischer Bedeutung priorisieren; nicht jeder seltene Sonderfall erfordert einen neuen Validator.
+
+Der archivierte COND-01-Vorschlag ergänzt in CONDITIONAL_IF lediglich agree/say yes/aye. Er deckt die ganze Fehlerfamilie nicht ab. Der Nutzer hat eine gezielte Vereinfachung des Finanzlesers inzwischen ausdrücklich freigegeben (E1 C); eine technische SHA-Sperre ist nicht selbst das Designziel.
+
+### 17.3 Nutzerentscheidungen nach diesem Gegenreview (verbindliche Planungsgrundlage, noch nicht implementiert)
+
+Die folgenden lokalen E-Kennungen bezeichnen die Entscheidungen zu diesem Nutzertest, nicht ältere gleichnamige Fachplankennungen. Nutzerwortlaut der Ergänzung: „Die Stückwaren sind wieder so ein spezieller fall wo ich nicht weiß wo ich den nutzen würde.“
+
+| Entscheidung | Nutzerwahl | Festlegung / Grenzen |
+|---|---|---|
+| E1 Finanzleser | C | Finanzleser für gezielte Vereinfachungen freigeben. Echte offene Bedingungen von bereits erfüllten Bedingungen und bloßen sprachlichen Wendungen unterscheiden; D3 (direkte klare Geschäfte, Karte bei echter Unklarheit) umsetzen. Keine Pflicht, den alten SHA oder eine Phrasensammlung zu erhalten. Schutz vor ungewollten Abbuchungen und Doppelbuchungen bleibt. |
+| E2 Questabgabe | A | Eindeutige Übergabe des zugehörigen aktiven Questgegenstands an den zuständigen Gildenschreiber als Abgabe behandeln, sofern nicht ausdrücklich anders beabsichtigt. Normale mechanische Abgabe-/Auszahlungsprüfung und Einmaligkeit bleiben. |
+| E3 Kampfbalance | A | Bisherige Schwierigkeit beibehalten; keine Absenkung der Gegnerstärke oder neue Balanceüberarbeitung allein aufgrund dieser LLM-Läufe. Tatsächliche Kampf-/Fluchtfehler bleiben korrigierbar. |
+| E4 Stückwaren | B | Gewöhnliche Stückwaren ohne ausdrückliche Mengenbeschränkung als ausreichend verfügbar behandeln. Einzelstücke und ausdrücklich begrenzter Vorrat bleiben begrenzt. Wegen geringer praktischer Relevanz kein eigenes Warenwirtschaftssystem und keine umfangreiche Sonderfallentwicklung; nur kleine allgemeine Vereinfachung, sonst zurückstellen. |
+| E5 Ausrüstungspreise | B | Listenpreis als Orientierung, nicht zwingende Ersetzung eines glaubwürdigen konkreten Händlerpreises. D2 und Schutz des akzeptierten Preises gelten; keine allgemeine Ökonomie-Neubalance. |
+| E6 Questgegenstände kaufen | B | Tatsächlicher zugehöriger Questgegenstand darf auch rechtmäßig gekauft/zurückgekauft werden. Nicht irgendein ähnlich benannter Gegenstand; eindeutige Questidentität, tatsächlicher Besitz, einmalige Abgabe/Auszahlung bleiben. |
+
+Die zuletzt erwähnten weiteren Grundregeln (Schleichen/Überfall, Anzahlungen, zusätzliche HUD-Kombinationen) werden zunächst zurückgestellt. D1–D7 und sonstige unveränderte Entscheidungen gelten weiter. Keine neue Produktimplementierung durch diesen Eintrag.
+
+**Nächster Schritt:** ausdrücklich beauftragter unabhängiger GPT-Work-Gegenreview des N8-Runs auf Originalen und Produktcode einschließlich kritischer Prüfung dieses GPT-Reviews. Danach zusammenhängender gezielter Korrekturplan, Registerzuordnung und Spielerprofil v4, anschließend auf einem eingefrorenen Endstand drei freie nutzerorientierte Langkampagnen je eine pro Klasse. Neue Providerkosten bedürfen gesonderter Freigabe. E1–E6 hier als Entscheidungsquelle gesichert; kanonische Registerzuordnung und generierte Ansichten beim nächsten gebündelten Dokumentations-/Fachplanauftrag nachziehen. Kein neuer Fachplan oder Produktcommit in diesem reinen Berichts-Nachtrag.

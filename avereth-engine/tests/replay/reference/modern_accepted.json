@@ -355,7 +355,7 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
   },
   "heron-250#115": {
-   "entry": "410256a7016109c2177800328c0e5d208bf678c6d49265141d538bc61005544e",
+   "entry": "599e223e8acc5e5162cf64356d58f1e6c2f975d5e4278e5793d47fa995b4ff2d",
    "fields": {
     "output": "2a89e40bfc2e64ddbbce9d754a693771d4bab7cf19007e38843d69f541350435",
     "world": "fafe52ac8a2db8206370e3423379f50c411564caf6eb5c32d51114ab8d3c6c89",
@@ -366,7 +366,7 @@
      ],
      [
       "board",
-      "551b04851873522a65357a831b178d5e33604016bb630f67c46118cfd16c2f56"
+      "b2c196941dcec64dc04afb6539e08bba87d642ab38ba48945b57cbfc5c72f579"
      ],
      [
       "narrator",
@@ -374,8 +374,8 @@
      ]
     ]
    },
-   "cause": "MECH01-board",
-   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich; Ausgabe und Welt gegenüber der bisherigen Annahme unverändert.",
+   "cause": "MECH01-board"
   },
   "vale-242#24": {
    "entry": "088c1346f21bfcfa7029bf7f9bcd6b719f8566a30e850ba50463eefc50993b64",
@@ -478,6 +478,134 @@
    },
    "cause": "N2-price-notice",
    "reason": "Nutzertest Phase 1 (N1-T-41004 #10, Kandidat N2): Eine Zeile, die noch nicht bindend ist (hier „superior F-Rank staff (260 gold)“ mit offener Bedingung „when the“), behält nur ihren Hinweis „NOT A BINDING OFFER“ mit dem Engine-Preis; das zusätzliche „PRICE CONFIRMED … The engine price is binding“ für dieselbe Zeile entfällt. Sonst gleich (die drei festen Zeilen behalten ihr PRICE CONFIRMED, Welt unverändert); der geänderte Extraktor-Prompt folgt aus der kürzeren Hinweisliste."
+  },
+  "sage-248#97": {
+   "entry": "d62997fb65e2305e37b9e20f4298f9428687e74874db7b34bcaf71e178ef4c2e",
+   "fields": {
+    "prompts": [
+     [
+      "plan",
+      "663e324b58b23a241be6911e535f7d31823354b6592f4aa47e94b8b9b6d9774e"
+     ],
+     [
+      "board",
+      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+     ],
+     [
+      "narrator",
+      "b6c4670b944c60727580f9654670ac4443b137fa3e1c445c4f8e13bb6d20a593"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "cause": "N9-04-board-prompt"
+  },
+  "sage-248#99": {
+   "entry": "1d7183639470a76b12aa6128e068d3ea97c537e8a05c6c6f6b39dda7e9b794ad",
+   "fields": {
+    "prompts": [
+     [
+      "plan",
+      "7d69ee5bd6c23b3e9bb8ad7c3dc8c0f381cd6066bcf90454df345409a91e678d"
+     ],
+     [
+      "board",
+      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+     ],
+     [
+      "narrator",
+      "d7027ee169ce9b9a748d450a11e6d086f01bd78677a0b76028196efea0cac475"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "cause": "N9-04-board-prompt"
+  },
+  "sage-248#101": {
+   "entry": "3ecf653b0ff26a0256cbf2d22b3aa8c56e471989775e3c8e123d5a3312500426",
+   "fields": {
+    "prompts": [
+     [
+      "plan",
+      "9e2f13300f788925380d23a904fd6597467ec5adadf08ff75c44045bce7ae66f"
+     ],
+     [
+      "board",
+      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+     ],
+     [
+      "narrator",
+      "c14cfd62c7278565545c11780ddff845505c784e7736f327ed080d430e4acfe1"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "cause": "N9-04-board-prompt"
+  },
+  "sage-248#105": {
+   "entry": "0cc4c2a82c9f94691b9f8628db4fec26c417b3f395b2bb656ba7187718b062f6",
+   "fields": {
+    "prompts": [
+     [
+      "plan",
+      "0b6076d191bd0df4a71a99e7804ac4a621fbcfa3860a3796261596e0b0631175"
+     ],
+     [
+      "board",
+      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+     ],
+     [
+      "narrator",
+      "27550b9173b134dd6e8cd0fe975ab3869dbf92de40308aee32024546a9499bf0"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "cause": "N9-04-board-prompt"
+  },
+  "sage-248#109": {
+   "entry": "c4064ff94ee201de40c592c76b3cba994dddfe037f5be51d0e0c7b8c6878b4c8",
+   "fields": {
+    "prompts": [
+     [
+      "plan",
+      "d2d9f36d56c2819ccf363d32efdeca255ec36160ffaa8e5c2fe08d60bbc16613"
+     ],
+     [
+      "board",
+      "b2c196941dcec64dc04afb6539e08bba87d642ab38ba48945b57cbfc5c72f579"
+     ],
+     [
+      "forge",
+      "38ae055d216a4c19b10cde393380586ec0ded04b9df83c237e9c6be8447b8b69"
+     ],
+     [
+      "forge_repair",
+      "30d02102efcc918c5f087b5f0ab96540d4f4f57378a7f9ca35673860dfdd9447"
+     ],
+     [
+      "narrator",
+      "51450a9e1ffa014eb3b5b4446c12a7e6f036bc1cac342a2d779ff89d9d49be9e"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "cause": "N9-04-board-prompt"
+  },
+  "martin-251#16": {
+   "entry": "d2a16ce21bc2a440eb8239fb01359bc70941c1aacfd0f0f6b7f7fe65ac53df5d",
+   "fields": {
+    "output": "c03637ef1db9e7531878bd2e8275816d727419bd0c3df5e179e6e909166ef432",
+    "world": "8385cd594da46906473a83dcc57cbbca3d4a5a621074ff791881c8904ad6b597",
+    "prompts": [
+     [
+      "extract",
+      "358317a7466443ef31f3a75e10dde25660b240b17f117cf99c778483fa3c006e"
+     ]
+    ]
+   },
+   "reason": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js): Geprüft im Audit gegen N8 b7dc9559: einzige Abweichung ist entity.updated left von mon.crgeese_shallows an loc.alderwatch.old_bridge mit zusätzlich standing: true (at, minute, turn, leg unverändert); die zurückgelassenen Gänse stehen bei seiner Rückkehr wieder da. Dadurch ändern sich Ausgabe, Welt und der Extraktorprompt dieses Falls.",
+   "cause": "N9-01-RETURN"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage).",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing).",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -28,7 +28,8 @@
   "D4-desk": "Nutzertest Phase 1 (N1-G-41001-T1 #13, Kandidat N2): Ein Schalterschritt (quest.turn_in, guild.register, guild.promote) in einer Stadt mit bekannter Gildenhalle, außerhalb der Halle, ohne eigenen Weg davor, außerhalb von Kampf und Dungeon, geht als gekoppelter Weg zuerst in die Halle (commands.js deskWay, 15 min wie ein Stadtweg); der Schritt prüft am Schalter wie sonst. Vorher „contracts are turned in at a Guild hall“, und der Erzähler erfand einen geschlossenen Schalter.",
   "N3-YEAR-01": "Nutzertest N3 YEAR-01 (guild.js habitatWhy): Ein Jagdauftrag auf Erwachsene nennt die gejagte Art im Titel nicht jung (Jungtierwort der Engine unmittelbar vor einem Wort der Art). Ein solcher Aushang wird wie andere abgelehnt, der Ersatz der Antwort füllt den Platz. Natürlicher Anlass: N2-M-42003 „Drive the Yearling Wolves“ mit life_stage adult, zwei getötete Jährlinge zählten 0 von 2.",
   "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67.",
-  "N4-BACK-01": "Nutzertest N4 BACK-01 (world.js, D5): Zeigt eine Antwort weniger Tiere einer Art, als hier kürzlich zurückgelassen wurden, sind es welche von ihnen (so verletzt wie sie waren, zuerst eine ganze Gruppe genau dieser Größe, sonst der Reihe nach), statt die Rückkehr als group_unclear abzulehnen. Nie unverletzte Kopien; Tote und lange Zurückgelassene bleiben außen vor. Natürlicher Anlass: N3-W-42004 Zug 23–29 (sechs Eingaben ohne Ziel)."
+  "N4-BACK-01": "Nutzertest N4 BACK-01 (world.js, D5): Zeigt eine Antwort weniger Tiere einer Art, als hier kürzlich zurückgelassen wurden, sind es welche von ihnen (so verletzt wie sie waren, zuerst eine ganze Gruppe genau dieser Größe, sonst der Reihe nach), statt die Rückkehr als group_unclear abzulehnen. Nie unverletzte Kopien; Tote und lange Zurückgelassene bleiben außen vor. Natürlicher Anlass: N3-W-42004 Zug 23–29 (sechs Eingaben ohne Ziel).",
+  "N9-01-RETURN": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js, living.js): Verlässt Alaric einen Ort, an dem eine gesehene, nicht bekämpfte lebende Kreatur bleibt, schreibt ihr Abschied jetzt left.standing: true (bei einer Sichtung von woanders nicht). witnessedOccupants las das Feld, aber niemand schrieb es; bei seiner Rückkehr stand die Kreatur deshalb mechanisch nicht mehr da. Identität, Lebenspunkte und Zustand unverändert, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Natürlicher Anlass: P3-R-43002-N8-T1 #37–#41."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1578,6 +1579,120 @@
    "category": "mechanical",
    "cause": "N4-BACK-01",
    "reason": "„I rest here another two hours … then move quietly toward the rooting sounds beyond the bramble rise.“ Die Antwort zeigt die große Sau und den jüngeren Keiler im Suhlenkessel, je als ein Tier (count 1); beide waren hier zurückgelassen. Bisher zweimal group_unclear und kein Tier da; jetzt sind es genau die beiden ursprünglichen Tiere (mon.monboar_sow_oak_fold, mon.monboar_young_oak_fold), keine Kopie, keine neue Kreatur."
+  },
+  "b17-mage#102": {
+   "fingerprint": "sha256:bcb62bfe30ee80a3a8de45746a6df9510499ee8d732834e53616331ce07064b9",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monheron an loc.eel_fishers_weir trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-mage#106": {
+   "fingerprint": "sha256:efe1a792e219c7cee13cca4d6cefad9c2e5703012a90a97650262e1365266560",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monheron an loc.eel_fishers_hut trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-mage#174": {
+   "fingerprint": "sha256:ae2e944217d84eabbcdf82ea6536f7709962c53c5f557f59f41111f964e3a025",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monquarry_gnoll_limping, mon.monquarry_gnoll_watcher an realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-rogue#91": {
+   "fingerprint": "sha256:327045e3c6f517d333b921b23393d2eb63de89fd9cf20e6e7ec5a3283f35fe7a",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-rogue#92": {
+   "fingerprint": "sha256:b48e2ba168dfb8c62bcaa7086ded634b9bbe9b5871135bdf830dc083fb60dd6b",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-warrior#226": {
+   "fingerprint": "sha256:eeccef6be58f6f20c68a949f31c1c5a59b74011f270f28830905f94886a0588d",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.creaturecamp_dog an loc.charcoal_burners_camps trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b17-warrior#238": {
+   "fingerprint": "sha256:507769bbc4eac6cfe263f2d7a2fb0781effe2a2b83a16d415e38ec53f4e10471",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar2 an loc.bramble_gap_on_the_east_side trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-rogue#84": {
+   "fingerprint": "sha256:f947303e439af4a8f98187b092e13c96a2ab08a60711e9274157670bdef57929",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monturtle4 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-rogue#212": {
+   "fingerprint": "sha256:68cd3de1992f91357d1eab9442d2bce747354f85454763868518bbc8c6a8f62d",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monturtleinlet, mon.monturtlewake an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-rogue#308": {
+   "fingerprint": "sha256:cc0093424163ff4e1bacc861482672a098b06b9ffe2b0dd0128860a91760044a",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.creaturemoorhen1, mon.monturtle4_2 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-rogue#390": {
+   "fingerprint": "sha256:ec787bc30e66be96c30c64130d90381e2d37b24dbbc322fe501c3c952b66f823",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.turtle_cut an loc.the_cut_below_the_gravel_margin trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-warrior#114": {
+   "fingerprint": "sha256:c8b4de14b1ed10f89738d42b25d858b5ff8e9789cc83ad835e3b923c390f99b3",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monmill_dog an loc.the_millrace_millhouse trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-warrior#202": {
+   "fingerprint": "sha256:23774f1628665a6b0e66aff5243449b14c30e00942390cee841b11262858b301",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 9 Ereignisse): entity.updated left von mon.creaturebig_sow, mon.creaturesounder_1, mon.creaturesounder_2, mon.creaturesounder_3, mon.creaturesounder_4, mon.creaturesounder_5, mon.creaturesounder_6, mon.creaturesounder_7, mon.creaturesounder_8 an loc.boar_wallow_hollow trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-warrior#220": {
+   "fingerprint": "sha256:df1e078f9a12b04a46fa43342f95eed52ad522327694a33d4b27f1036c4e161f",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 8 Ereignisse): entity.updated left von mon.creaturesounder_1, mon.creaturesounder_2, mon.creaturesounder_3, mon.creaturesounder_4, mon.creaturesounder_5, mon.creaturesounder_6, mon.creaturesounder_7, mon.creaturesounder_8 an loc.boar_bed_at_the_quarry_edge trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b18-warrior#386": {
+   "fingerprint": "sha256:197df0cd2e47b36836e2ab651f5029d73a639c73a5d486909cc3ce8a9bac9baf",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monboar_sow_oak_fold, mon.monboar_young_oak_fold an loc.bramble_rise_above_the_oak_fold trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b19-warrior#22": {
+   "fingerprint": "sha256:5a1a7a229e8747da5bd796178036fcef0547ab6c452fe8a976c62b55ee993106",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.harrier an loc.the_sluice_of_the_alderwatch_millpond trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b19-warrior#26": {
+   "fingerprint": "sha256:d00b547a964cceabd749938323a0f783609f5d444c56b929b08e60553af6b528",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.harrier an loc.the_moss_grown_plank_walk_beside_the_sluice trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b19-warrior#108": {
+   "fingerprint": "sha256:a0a1d72b6063da2501b6ca01d5a861fda9bfa20c4a64974e692fd5c07338ae61",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar_bedded_windfall an loc.the_third_wall_and_windfall_apples trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b19-warrior#240": {
+   "fingerprint": "sha256:7392447562dbb9cd0a597db78101d90228c2bf07f18ac4f6ee0276274d3b5c21",
+   "category": "mechanical",
+   "cause": "N9-01-RETURN",
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.boar_sow_a, mon.boar_sow_b an loc.the_reed_beds_along_the_near_channel trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
   }
  },
  "engine": "4.3.0-c.6.6.287"

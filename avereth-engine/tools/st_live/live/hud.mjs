@@ -26,6 +26,11 @@ export function scanHud() {
     // player sees and clicks it under the reply that read it
     const boards = [...document.querySelectorAll('#chat :is(.avereth-board,.custom-avereth-board)')];
     if (boards.length) roots.push(boards.at(-1));
+    // Nutzertest 11.12.2026 (N1-B-41003 turn 10): the newest "On the ground" list (World panel of the newest HUD, which the
+    // view unfolds): "✎ Take" per item (data-avereth-draft) puts "I take …" into the input; it was in his screen text but
+    // no control of his
+    const grounds = [...document.querySelectorAll('#chat :is(.avereth-ground,.custom-avereth-ground)')];
+    if (grounds.length) roots.push(grounds.at(-1));
     const seen = new Set();
     const shown = (el) => !!el && (typeof el.checkVisibility === 'function' ? el.checkVisibility() : el.getClientRects().length > 0) && !el.closest('[hidden]');
     const keyOf = (el) => {
@@ -51,6 +56,7 @@ export function scanHud() {
         if (pane) return pane.getAttribute('aria-labelledby').slice('avereth-tab-'.length);
         if (el.closest('#avereth-tabs')) return 'tabs';
         if (el.closest('.avereth-board, .custom-avereth-board')) return 'board';
+        if (el.closest('.avereth-ground, .custom-avereth-ground')) return 'ground';
         if (el.closest('#chat')) return 'combat';
         return 'draft';
     };
@@ -122,7 +128,7 @@ export function parseStep(step) {
 /** The HUD as text for the player: one line per control, with its key; closed ones with their reason. */
 export function hudText(actions, { max = 60 } = {}) {
     if (!actions?.length) return '';
-    const names = { draft: 'action draft', combat: 'combat panel', tabs: 'tab row', board: 'Guild board (in the chat)' };
+    const names = { draft: 'action draft', combat: 'combat panel', tabs: 'tab row', board: 'Guild board (in the chat)', ground: 'On the ground (World panel; puts the words into your input, sent with your turn)' };
     const line = (a) => {
         const label = a.label ? ` — "${a.label}"` : '';
         if (a.kind === 'choice') return `- ${a.key}=<value>${label} (now ${a.value || '—'}; values: ${a.options.map((o) => `${o.value} "${o.label}"`).join(', ')})`;

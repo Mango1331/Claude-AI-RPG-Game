@@ -43,7 +43,7 @@ import { openGoals, goalText, inFight } from './growth.js';
 import { composerFunctions } from '../skill_composer.js';
 import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
-import { acceptanceWhy, rateUnits, tradeObject, tradeTermsWhy } from './trade.js';
+import { PRICE_QUESTION, acceptanceWhy, rateUnits, tradeObject, tradeTermsWhy } from './trade.js';
 import { unlistedOf, beingField } from './unlisted.js';
 
 // .281 (Fable review .279 V1): plan-c0.3 – rule 8b, the camp's watch and shelter as fields of the activity (cmd-1.10)
@@ -343,6 +343,13 @@ const MECH_RULES_C05 = MECH_RULES.split('\n').map((r) => PLAN_C05_RULES.find(([a
 // the engine checks state and identity only (src/v4/unlisted.js). Ruleset 2 (the planner contract) only
 export const UNLISTED_RULE = 'Unlisted targets: a person, creature, thing or place his command needs (to, from, object, who, teacher, target) without a CATALOG or OPPONENTS id is {"new": "<his words>"} (one known by name who is not PRESENT may keep the id he names), and that command gets unlisted: {"kind": "person"|"creature"|"object"|"place", "name": "<words of his message or RECENT>", "here": true|false}. here: true only when the end of RECENT shows it right where Alaric is now; else false.';
 
+// Nutzertest N2-09 (N1-TX-41004-T1 #18, M3-R-32061 #37): the vocabulary's rule for the old interpreter (Runtime V4-A,
+// whose fight reader took attacks) stood in the planner's story prompt beside "Actions with skills", and the planner read
+// "I creep the last few paces … and strike for the sleeping wolf's throat" as nothing to book. In the planner's story
+// prompt of Ruleset 2 it says what it means there; the vocabulary, the interpreter and Ruleset 1 (plan-c0.5) keep it.
+export const ELSEWHERE_RULE = 'Attacks, sneaking and # commands are handled elsewhere: no command.';
+export const PLAN_ELSEWHERE_RULE = '# commands (#assign, #skills, #quests and the like) are handled elsewhere: no command for them. Attacks and sneaking are actions with skills (below), also outside a fight: an attack he makes now on a creature or person is use_skill, also right after he sneaks up; readying a weapon or spell, a threat or an attack for later is no command.';
+
 /**
  * The system prompt. Story mode: the interpreter's prompt as P0/S1 measured it, followed by the planner's types.
  * Fight mode (a running fight or one committed to): the planner role, rules, types and examples, the fight's rules,
@@ -359,7 +366,8 @@ export function plannerSystem(vocab, { fight = false, privateQuests = true, rule
         const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) }, { plan: contract });
         return [PLANNER_ROLE, '', mech, '', FIGHT_RULES, '', 'Story commands (the same list):', story, '', 'Answer with {"commands": [...]}; an empty list when the message contains no action of his.', '', PLAIN_FORMAT].join('\n');
     }
-    return [interpreterSystem(vocab, { needs: true, plan: contract }), '', contract ? RELATION_RULE : PLAN_C05_FRAME, '', ...(contract ? [UNLISTED_RULE, ''] : []), CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
+    const storyVocab = contract ? { ...vocab, rules: vocab.rules.map((r) => r === ELSEWHERE_RULE ? PLAN_ELSEWHERE_RULE : r) } : vocab;
+    return [interpreterSystem(storyVocab, { needs: true, plan: contract }), '', contract ? RELATION_RULE : PLAN_C05_FRAME, '', ...(contract ? [UNLISTED_RULE, ''] : []), CONTRACT_RULES, '', HANDOVER_RULES, '', ORDER_RULES, '', LEARNING_RULES, '', mech, '', PLAIN_FORMAT].join('\n');
 }
 
 function skillText(skill) {
@@ -588,9 +596,15 @@ function learningErrors(c, ctx, at) {
 }
 
 /** Build .138: what the player is told when his stated price differs from the standing offer or bid; nothing moved. */
-export function priceConflictNote(offer, standing, named) {
+export function priceConflictNote(offer, standing, named, lineIds = null) {
     const coin = formatGold;
-    const goods = (offer.lines || []).map((l) => `${Number.isInteger(l.qty) && l.qty > 1 ? `${l.qty} × ` : ''}${l.what}`).join(', ');
+    // Nutzertest Phase 1 (N1-T-41003 #8): the positions he chose, as often as he chose them, not every line of the offer
+    const times = new Map();
+    for (const id of Array.isArray(lineIds) ? lineIds : []) times.set(id, (times.get(id) || 0) + 1);
+    const goods = (offer.lines || []).filter((l) => !times.size || times.has(l.id)).map((l) => {
+        const n = (times.get(l.id) || 1) * (Number.isInteger(l.qty) && l.qty > 0 ? l.qty : 1);
+        return `${n > 1 ? `${n} × ` : ''}${l.what}`;
+    }).join(', ');
     const kind = offer.bid ? 'bid' : 'offer';
     return `${offer.seller ? `${String(offer.seller).split(',')[0]}'s` : 'The'} standing ${kind} is ${coin(standing)}${goods ? ` for ${goods}` : ''}; you named ${coin(named)}. Nothing changed hands. Accept the standing ${kind} at its price, have it corrected, or deal with someone else?`;
 }
@@ -789,8 +803,12 @@ export function parsePlan(answer, vocab, ctx, message) {
                     // Build .138 (batch 20 T59–T77: a stored 4 gold bid against his 56 gold showed only "Do you buy or sell
                     // …?"): the mechanical facts of a known price conflict, for the safe clarification
                     const differs = why?.match(/^agreed price (\d+) gold differs from this offer's (\d+) gold$/);
-                    if (differs && !tradeNote) tradeNote = priceConflictNote(offer, Number(differs[2]), Number(differs[1]));
-                    if (why) {
+                    if (differs && !tradeNote) tradeNote = priceConflictNote(offer, Number(differs[2]), Number(differs[1]), c.lines);
+                    // Nutzertest N2-10 (D3; N1-TX-41004-T1 #6): his order asked as a question, with lines and an agreed price,
+                    // is no form error either: a repair lost his lines ("his words choose none of them"); the step stays and
+                    // its handler checks lines and price and makes the confirmation card (commands.js questionCard)
+                    const asked = why === PRICE_QUESTION && Array.isArray(c.lines) && c.lines.length > 0 && Number.isInteger(c.agreed_gold);
+                    if (why && !asked) {
                         const error = `${at}: ${why}; clarify instead of substituting an offer`;
                         errors.push(error);
                         tradeErrors.push(error);

@@ -468,7 +468,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(selection.kind!=='attack' || selection.approach || !/step closer first/.test(check.reason || ''))return '';
         const step=minorChoices().find(m=>m.kind==='move' && m.dir==='closer');
         const both=step && {id:selection.id,kind:'phase',steps:[{kind:'move',id:uid(),dir:'closer',target:selection.target},selection]};
-        return both && validateActionSelection(both,state(),content()).ok ? ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.' : '';
+        // N1-B-41003 Zug 15: Bei LONG bringt der Schritt nur auf MEDIUM; die Kombination ist gültig (ENT-421 N5 B), aber der
+        // Angriff bleibt aus (preview.approach_only). Der Hinweis verspricht dann nicht mehr, dass beides zusammen geht.
+        const v=both && validateActionSelection(both,state(),content());
+        if(!v?.ok)return '';
+        return v.preview?.approach_only ? ' — „Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus).' : ' — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.';
     }
     function selectChoice(){
         drafts.delete(key());

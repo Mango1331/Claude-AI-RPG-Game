@@ -1528,7 +1528,11 @@ export function applyExtraction(chat, id, content, parsed, { hash, ms = null, re
     }
     const res = replyWorld(chat, id, content, state, parsed.value, { ms, repaired, invalid: parsed.rejected, moves: parsed.moves || null });
     const corrections = [...res.corrections];
-    if (!parsed.complete) corrections.push(leftOpen(parsed.missing));
+    // Nutzertest Phase 1 (N1-G-41001-T1 #8/#12, N1-B-41003 #24): a way he took asks no answer line (below); the line for the
+    // next narrator named it as "not done" although its arrival was booked. Only the steps that owe an answer are named
+    const goKeys = state.last?.outcome?.expected_keys || {};
+    const notDone = (parsed.missing || []).filter((k) => goKeys[k] !== 'go');
+    if (!parsed.complete && notDone.length) corrections.push(leftOpen(notDone));
     // §13.7.4/§13.7.5: lines the parser dropped (or an answer of the emergency contract) leave the takeover incomplete.
     // Arch-P5 fix (GPT-P34-06): so does an answer line a step asks that the answer left out, and an answer the call stopped
     // at its length limit; a clean empty report (nothing asked, nothing cut) stays complete. No further call for either.

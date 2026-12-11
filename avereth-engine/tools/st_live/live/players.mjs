@@ -227,6 +227,10 @@ export function profileSystemPrompt(guide, profile, { username, persona }) {
         '',
         'Your whole answer is one JSON object; only "message" is typed into the game, "hud" lists the controls you press (keys exactly as the screen lists them). intent: a few words; observations: anything odd you noticed, one short sentence, "" if nothing.',
         `{"message":"*i look for a smith*","milestone":"${guide.exampleMilestone || guide.milestones.at(-1).id}","intent":"sell loot","stop":false,"stop_reason":null,"observations":""}`,
+        // Nutzertest Phase 1 (N1-G-41001-T1 #7 "*i press accept on the ring contract*" with the board's accept control on
+        // screen): pressing a control is its key in "hud"; words that say a press press nothing
+        'Pressing a control: put its key, exactly as the screen lists it, into "hud" (words are optional); writing that you press something presses nothing.',
+        `{"message":"","hud":["<key of the control as the screen lists it>"],"milestone":"${guide.exampleMilestone || guide.milestones.at(-1).id}","intent":"take the job","stop":false,"stop_reason":null,"observations":""}`,
     ].filter((x) => x !== '').join('\n');
 }
 

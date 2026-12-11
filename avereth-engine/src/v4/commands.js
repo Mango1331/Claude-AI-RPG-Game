@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
+import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
 import { sceneStep, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -278,6 +278,37 @@ function purchaseCard(s, content, c, ctx, emit, ev) {
         status: 'pending', reason: 'payment_unconfirmed',
         line: `NOT PAID — ${c.for}: his words name ${formatGold(c.amount_gold)} for it, but the engine reads no hand-over of the coin in them. Confirmation card ${id}: buy ${priced} from ${who(s, c.to)} for ${formatGold(c.amount_gold)}, the open offer's own prices. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
         extra: [`OPEN DECISION — Alaric has NOT paid ${who(s, c.to)}; he may offer or reach for the coin, but no coin changes hands in this reply. Narrate no handover of coin.`],
+    };
+}
+/**
+ * Nutzertest N2-10 (D3 variant B, ENT-430; N1-TX-41004-T1 #6 "I'll take a flint and tinder kit and a day's road rations —
+ * that's 6 gold, right?" I count out the coins.): his acceptance of these lines asked as a question (trade.js
+ * PRICE_QUESTION), with the price his plan agrees to exactly their stored total, is unclear consent, not none: a
+ * confirmation card for exactly those lines at that price ("#pay <id>" buys them, native_pay.js route "offer", which
+ * prices them again). Until N2 a refusal, and the planner's repair for it lost his lines ("his words choose none of
+ * them"). No lines of his, another price, a quantity to clarify, a bid, the Guild's or a gate's offer: no card.
+ */
+function questionCard(s, content, c, o, ctx, emit) {
+    if (o.bid || o.canon || o.gate || !c.lines?.length || !Number.isInteger(c.agreed_gold) || c.agreed_gold <= 0) return null;
+    if (o.at !== s.scene.at || !present(s, o.seller) || offerAvailability(s, o)) return null;
+    const picked = pickLines(o, c.lines, c.qty ?? null);
+    if (!picked.picks?.length || picked.gold !== c.agreed_gold) return null;
+    const sel = pricePositions(o, picked.picks.map((p) => ({ id: p.line.id, units: p.units })));
+    if (sel.error || sel.gold !== c.agreed_gold) return null;
+    const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === o.seller);
+    for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
+    const id = `dec.pay.t${s.turn}.${c.seq}`;
+    const coin = s.entities.pc.sheet.gold;
+    const what = picked.picks.map((p) => unitsText(p.line.what, p.units)).join('; ');
+    const priced = picked.picks.map((p) => `${unitsText(p.line.what, p.units)} (${formatGold(p.gold)})`).join('; ');
+    const source = { message: env(ctx).msg ?? null, seq: c.seq, input_hash: hash32(String(env(ctx).text ?? c.quote ?? '')) };
+    emit({ t: 'decision.opened', d: { decision: { id, kind: 'payment', state: 'needs_confirmation', route: 'offer', seller: o.seller, at: s.scene.at, amount_gold: c.agreed_gold, what,
+        picks: picked.picks.map((p) => ({ offer: o.id, line: p.line.id, units: p.units, gold: p.gold })), turn: s.turn, source } } });
+    const after = coin - c.agreed_gold;
+    return {
+        status: 'pending', reason: 'payment_unconfirmed',
+        line: `NOT PAID YET — his words ask whether ${what} come to ${formatGold(c.agreed_gold)}: yes, that is the open offer's price. Confirmation card ${id}: buy ${priced} from ${who(s, o.seller)} for ${formatGold(c.agreed_gold)}. Wallet ${coin} gold → ${after < 0 ? 'not enough coin' : `${after} gold`}. Nothing changed hands. Only the player's own message "#pay ${id}", sent on its own (the card's button), buys exactly this; words do not.`,
+        extra: [`OPEN DECISION — the seller may confirm the price; Alaric has NOT paid ${who(s, o.seller)} yet, and no coin or goods change hands in this reply. Narrate no handover.`],
     };
 }
 /**
@@ -2366,7 +2397,12 @@ const HANDLERS = {
             const units = o.bid ? rateUnits(o.lines, (id) => s.objects[id]) : (pickLines(o, c.lines, c.qty ?? null).picks || []).reduce((n, p) => n + p.units, 0) || 1;
             if (unitOnly(c, 'agreed_gold', content, ctx, units)) return unitAsk('AGREED', o.lines.map((l) => unitsText(l.what, l.qty ?? 1)).join(', '), c.price_evidence.quote);
             // GELD-02: a Guild offer is sold through the people at its desk (guild.js guildSide)
-            const why = acceptanceWhy(c, o, personLabel(s, content, o.seller), o.bid ? rateUnits(o.lines, (id) => objectOf(s, content, id)) : null, { side: o.canon ? guildSide(s) : null });
+            // Nutzertest N2-10: one the guard kept as asked (agency.js) is never booked by its words, whatever its quote
+            const why = acceptanceWhy(c, o, personLabel(s, content, o.seller), o.bid ? rateUnits(o.lines, (id) => objectOf(s, content, id)) : null, { side: o.canon ? guildSide(s) : null })
+                ?? (c.asked ? PRICE_QUESTION : null);
+            // Nutzertest N2-10 (D3): his order asked as a question at exactly the price of the lines he chose is a card
+            const card = why === PRICE_QUESTION ? questionCard(s, content, c, o, ctx, emit) : null;
+            if (card) return card;
             if (why) return { status: 'refused', reason: why, line: `NOT AGREED — ${why}. Nothing changes hands; clarify the party or price.` };
         }
         if (o.bid) return acceptBid(s, content, c, ctx, emit, o);
@@ -2945,6 +2981,29 @@ function roomFirst(s, ordered) {
     return out;
 }
 
+/**
+ * Nutzertest Phase 1 (N1-G-41001-T1 #12/#13, Stand N1 a4f346c6): the way back was booked to Alderwatch, the story told
+ * him to the Guild counter; "*i walk up to the counter and put the ring on the boards*" planned the turn-in without a way
+ * into the hall: "CANNOT TURN IN — contracts are turned in at a Guild hall", and the story invented a clerk's lunch.
+ * A desk step (turn-in, registration, promotion) of his message in a town whose Guild hall the world knows, with no way
+ * of his before it, goes to that hall first: a plain go there, which the go handler books as a coupled way (Arch-Paket 3:
+ * a known place, a step there after it) with its time, and the step runs at the desk with its own checks. D4 (no
+ * micro-geography): the town is where its hall is. Outside a town, in a Dungeon, in a fight or after a way of his own: as
+ * before. The steps after it move one number on.
+ */
+const DESK_STEPS = new Set(['quest.turn_in', 'guild.register', 'guild.promote']);
+export function deskWay(s, ordered) {
+    if (rulesetOf(s) < 2 || s.encounter || hallOf(s, s.scene.at) || dungeonOf(s, s.scene.at) || trueDungeonOf(s, s.scene.at)) return ordered;
+    const i = ordered.findIndex((c) => DESK_STEPS.has(c.type));
+    if (i < 0 || ordered.slice(0, i).some((c) => ['go', 'journey.continue'].includes(c.type))) return ordered;
+    const town = settlementOf(s, s.scene.at);
+    const hall = town && hallOfSettlement(s, town);
+    if (!hall) return ordered;
+    const desk = ordered[i];
+    const go = { seq: desk.seq, type: 'go', to: hall, quote: typeof desk.quote === 'string' ? desk.quote : null, desk_way: true };
+    return [...ordered.slice(0, i), go, ...ordered.slice(i).map((c) => ({ ...c, seq: (c.seq ?? 0) + 1 }))];
+}
+
 // A series of explicit dispositions cannot spend the same counted unit twice. A TAKE or other
 // operation on that object breaks the calculation; orders that depend on earlier outcomes settle normally.
 function overdrawnDispositions(s, content, commands) {
@@ -3006,7 +3065,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     if (envx.c) ctx.auth.c = true;
     ctx.engineLines = [];
     const sorted = [...commands].sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0));
-    const ordered = envx.c ? roomFirst(s, sorted) : sorted;
+    const ordered = envx.c ? deskWay(s, roomFirst(s, sorted)) : sorted;
     ctx.env = { msg: envx.msg ?? s.turn, commands: ordered, text: envx.text || '' };
     // PULSE package A: this turn's one event window (src/v4/pulse.js); null outside a ruleset-2 planner campaign
     ctx.pulse = envx.skipPulse ? null : pulseBegin(s, content, ordered, envx);

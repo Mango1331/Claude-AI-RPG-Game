@@ -82,6 +82,11 @@ const ACT_COMMANDS = {
 const LASTING_MARK = /\b(?:lost|loses|missing|severed|scar\w*|maimed|crippled|blinded|permanent\w*|tattoo\w*|brand\w*)\b/i;
 
 let OWNERSHIP_ASSERT = false;
+
+// Nutzertest Phase 1 (N1-G-41004-T1 #9, D4 ENT-431): he took a thing that is here himself in this turn (his TAKE of it by
+// its id, booked: "*i take the cloth bundle and check it*"); what the story then finds in his hands as his contract's thing
+// is found in that take, not merely mentioned
+const tookHereNow = (outcome) => (outcome?.resolutions || []).some((r) => r.type === 'take' && r.status === 'resolved' && r.reason !== 'used where it lies');
 export function assertOwnership(on = true) { OWNERSHIP_ASSERT = !!on; }
 
 // the kind a story handle starts with ("npc.drossell_shopkeeper"), never a name
@@ -149,6 +154,12 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         // (a record from before the local steps keeps its search as the pass it was)
         auth: { go: !!(auth.gos || []).length || !!auth.go || !!(auth.local || []).length, roam: !!auth.roam && !auth.local, take: !!(auth.take || []).length, gather: !!auth.gather, forced: false },
         heldByPc: (ref) => s.objects?.[ref]?.holder?.entity === 'pc' || (typeof ref === 'string' && ref.startsWith('item.') && !!s.entities.pc.sheet.inventory[ref.slice(5)]),
+        // Nutzertest Phase 1 (N1-G-41004-T1 #9, D4 ENT-431): the contract's thing the story finds in what he took himself in
+        // this turn ("*i take the cloth bundle and check it*": the ledger in it), tied by the report to his active contract
+        // (for_quest) and named as that contract's thing, is his find as if he had taken it by name; anything else found in
+        // it still needs his own take (objectNew binds it or refuses it, nothing else enters his pack this way)
+        foundInTake: (d) => !!(auth.c || o.c) && rulesetOf(s) >= 2 && typeof d?.name === 'string' && tookHereNow(o)
+            && !!taggedThing(s, typeof d.for_quest === 'string' ? d.for_quest : Object.values(s.quests || {}).find((q) => normText(q.title) === normText(d.for_quest?.new || ''))?.id, d.name),
         // Prototype C (4.3.0-c.6.6.3): what he set out to hand over where he went in this turn (commands.js give)
         handingOver: (ref) => (o.conditionals || []).some((k) => k.kind === 'give' && (k.object === ref || normText(s.objects?.[k.object]?.name || '') === normText(ref))),
         isGuildContractRef: (ref) => {
@@ -4199,6 +4210,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const tagged = cPath && rulesetOf(s) >= 2 && !settling && !(typeof d.anchor === 'string' && d.anchor.trim()) && d.for_quest
             ? taggedThing(s, questRef(d.for_quest)?.id, d.name) : null;
         if (tagged && bindReported({ ...d, anchor: tagged }, holder)) return;
+        // what the firewall let through only as a find in his own take (foundInTake) is his only as the contract's thing
+        if (holder.entity === 'pc' && !(auth.take || []).length && !auth.gather && !settling) {
+            reject(d, 'pc_inventory', 'found in what he took, a thing is his only as his contract\'s thing; anything else needs his own take'); return;
+        }
         // A real source (featureKey) can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
         if (holder.entity === 'pc' && cPath && rulesetOf(s) >= 2 && auth.take?.length) {
@@ -4342,7 +4357,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             reject(d, 'search_failed', 'his search in this turn found nothing: the contract\'s thing is not found by the story either');
             return true;
         }
-        const takes = holder.entity === 'pc' && takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k));
+        const takes = holder.entity === 'pc' && (takeStepsFor(a.spec?.name, d.name).some((k) => takeStepsFor(a.spec?.name).includes(k)) || tookHereNow(outcome));
         const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;
         if (holder.entity === 'pc' && !takes) foundNotTaken.push(anchorName(s, a));
         const contract = Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
@@ -4731,7 +4746,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if (l.price_changed || (Number.isInteger(retail) && !existing && line.price_gold !== retail * line.qty)) {
                 correctedPrices.add(line.id);
                 line.price_gold = retail * line.qty;
-                system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_gold} gold for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
+                // Nutzertest Phase 1 (N1-T-41004 #10): a line that is not binding yet (conditional: "three days' wait for
+                // the made blade") has its "NOT A BINDING OFFER" notice; "binding" beside it said the opposite of the same line
+                if (!(l.terms && l.terms !== 'firm')) system.push(`PRICE CONFIRMED — ${line.what}: ${line.price_gold} gold for ${line.qty}. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.`);
             }
             const audit = priceAudit(content, profile, line.price_gold, line.qty);
             return { ...line, profile, ...(audit ? { audit } : {}) };

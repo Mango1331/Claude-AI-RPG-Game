@@ -97,6 +97,13 @@ test('HUD-01: both melee classes start a fight from the HUD with "Näher gehen" 
             await t.click(`[data-avereth-action="${scene.attack}"]`);
             assert.equal(await t.draft(), null, `${who}: the attack alone stays out of reach (no approach without his choice)`);
             assert.match(await t.chip(), /no movement was declared with it \(step closer first\) — „Näher gehen“ zusätzlich wählen/, who);
+            // N1-B-41003 Zug 15: the hint promises the attack only where the step brings it into reach. Wolf A at MEDIUM
+            // (Rogue): the step reaches SHORT and the attack stays out (ENT-421 N5 B, approach only); the Goblin Lookout
+            // at SHORT (Warrior): step and attack go together. Until the N1 fix both said "gehen dann zusammen".
+            if (who === 'Rogue') {
+                assert.match(await t.chip(), /der Schritt bringt dich näher, für den Angriff reicht er noch nicht \(er bleibt aus\)/, who);
+                assert.doesNotMatch(await t.chip(), /gehen dann zusammen/, who);
+            } else assert.match(await t.chip(), /Schritt und Angriff gehen dann zusammen/, who);
             await t.click(`[data-avereth-action="move:closer"]`);
             d = await t.draft();
             assert.deepEqual(shape(d?.selection), ['move:closer', `attack:${scene.attack.slice(6)}`], who);

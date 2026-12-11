@@ -397,7 +397,10 @@ export class Driver {
             if ((await this.probe()).len > before.len) sent = true;
             else if ((await this.settled()).len > before.len) sent = true;
         }
-        if (!sent && words) {
+        // a draft control ("✎ Take" on the ground, data-avereth-draft) writes its words into the input and sends nothing: as a
+        // player he sends them then with SillyTavern's send button (with his own words, when he typed some)
+        const drafted = steps.some((x) => x.ok && /^draft:/.test(String(x.step)));
+        if (!sent && (words || drafted)) {
             if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
             const status = () => document.getElementById('avereth-action-status')?.textContent?.trim() || '';
             const was = await p.evaluate(status).catch(() => '');

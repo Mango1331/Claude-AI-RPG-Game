@@ -329,7 +329,10 @@ test('X5: an answer without an expected key is incomplete, not invalid; the repa
     const rec = r.at(-1).rep.record;
     assert.equal(rec.extraction.status, 'applied');
     assert.deepEqual(rec.extraction.missing, ['2']);
-    assert.ok(rec.corrections.some((c) => /left open what happened to: action 2/.test(c)));
+    // Nutzertest Phase 1 (N1-G-41001-T1 #8/#12, N1-B-41003 #24): action 2 is his way to the hall, which arrives by default
+    // (below); the next narrator is no longer told it was "not done" (runtime.js applyExtraction names only the steps that
+    // owe a line). Until then this line was asserted here beside the booked arrival it contradicted
+    assert.ok(!rec.corrections.some((c) => /left open what happened to/.test(c)));
     // old → the arrive delta takes him to the hall; new → his way to the hall arrives by default (the arrive is no line):
     // the hall is reached and the conditional turn-in fires (P unchanged: completed)
     assert.equal(r.at(-1).afterReply.scene.at, 'loc.redmarch.guild_hall');

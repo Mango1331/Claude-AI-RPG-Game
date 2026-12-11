@@ -251,7 +251,7 @@ export function firewall(deltas, ctx = {}) {
                         no(d, 'engine_booked', 'a Guild contract\'s slip is the engine\'s: it hands it over when the contract is accepted');
                         continue;
                     }
-                    if (!auth.take && !auth.gather) {
+                    if (!auth.take && !auth.gather && !ctx.foundInTake?.(d)) {
                         no(d, 'pc_inventory', 'a newly introduced object enters Alaric\'s inventory only from his TAKE/GATHER; an NPC gift is created on the NPC and then object.move to pc');
                         continue;
                     }

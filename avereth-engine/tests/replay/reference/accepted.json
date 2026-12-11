@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft).",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage).",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen).",
  "rules": [],
  "causes": {
@@ -24,7 +24,8 @@
   "D1-card": "Nutzertest D1 (ENT-428, Variante C): Wo die Anmeldung in dieser Nachricht offen bleibt (er bittet ohne Zahlung um die Anmeldung, seine Zustimmung zur Gebühr ist unklar oder ein Auftrag wartet auf die Mitgliedschaft), bindet eine Registrierungskarte (Zahlungskarte, Route registration) genau die kanonische Gebühr an dieser Halle; erst sein #pay meldet ihn an. Eine Antwort, die die Anmeldung erzählt, öffnet das kanonische Angebot offer.registration (mechanisch verfügbar), bucht aber nichts. Keine Münze, keine Mitgliedschaft ohne seine Zustimmung; Mitgliedschaft, einmalige Gebühr, Guthaben und Plakette bleiben geschützt.",
   "D2-price": "Nutzertest D2 (ENT-429, Variante B): Händler dürfen Angebote und Preise ändern; geschützt ist nur der Preis eines bereits angenommenen Kaufs. Eine Preisänderung desselben Verkäufers in derselben Begegnung wird gebucht (offer.closed repriced, neues Angebot), solange er nicht angenommen hat; vorher „PRICE STANDS“.",
   "D3-price": "Nutzertest D3 (ENT-430, Variante B): Ein vom Extraktor gemeldeter Preis gilt, wenn die eigenen Worte der Meldung (said) ihn in der Antwort nennen (finance_evidence.reportedPrice): ganze Sätze der Rede, vollständige Goldsummen oder eine nackte Zahl am Satzende; Spannen, Stückpreise für mehrere, andere Münzen und Geld für andere Waren binden nicht, Gebote prüfen den Sprecher. Vorher „no sum the reply carries“ bzw. „a price the reply does not name“ und PRICE OPEN. Angelegt wird nur das Angebot bzw. Gebot; gekauft oder verkauft wird erst mit seiner Zustimmung.",
-  "D3-lot": "Nutzertest D3 (ENT-430): Der Verkauf, den die Antwort für eine Partie zu einem Gesamtpreis erzählt, ist eine Verkaufskarte für die ganze Partie (items, ein Gesamtpreis); vorher je Gegenstand eine Karte mit demselben Gesamtpreis (zweimal #pay hätte doppelt verkauft). Eigens bepreiste Verkaufsschritte bleiben eigene Karten (b18-rogue#196 unverändert)."
+  "D3-lot": "Nutzertest D3 (ENT-430): Der Verkauf, den die Antwort für eine Partie zu einem Gesamtpreis erzählt, ist eine Verkaufskarte für die ganze Partie (items, ein Gesamtpreis); vorher je Gegenstand eine Karte mit demselben Gesamtpreis (zweimal #pay hätte doppelt verkauft). Eigens bepreiste Verkaufsschritte bleiben eigene Karten (b18-rogue#196 unverändert).",
+  "D4-desk": "Nutzertest Phase 1 (N1-G-41001-T1 #13, Kandidat N2): Ein Schalterschritt (quest.turn_in, guild.register, guild.promote) in einer Stadt mit bekannter Gildenhalle, außerhalb der Halle, ohne eigenen Weg davor, außerhalb von Kampf und Dungeon, geht als gekoppelter Weg zuerst in die Halle (commands.js deskWay, 15 min wie ein Stadtweg); der Schritt prüft am Schalter wie sonst. Vorher „contracts are turned in at a Guild hall“, und der Erzähler erfand einen geschlossenen Schalter."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1526,6 +1527,24 @@
    "category": "mechanical",
    "cause": "D3-price",
    "reason": "„Add honey or dripping, four.“: Zeile Porridge mit Honig zu 4 gold fest; die Variante mit Ale bleibt offen."
+  },
+  "b17-mage#201": {
+   "fingerprint": "sha256:a8ade7a9e32d13dba16c57fcad54236744d1f3037f356433eba74b67031fb1ee",
+   "category": "mechanical",
+   "cause": "D4-desk",
+   "reason": "„I turn in the completed gnoll cull contract at the counter“ in Ashbridge (Stadt, nicht Halle; der Erzähler hatte ihn schon am Schalter): jetzt Weg in die Halle (+15 min), dann die Abgabe am Schalter, dort mit dem wahren Grund abgelehnt („the engine counts 0 of 6 quarry gnoll“, historische Zählung dieses Laufs) statt „not at a Guild hall“; vorher erfand der Erzähler „Can’t close anything at this counter till half a bell past midday“."
+  },
+  "b17-mage#205": {
+   "fingerprint": "sha256:ce788bf2beca2fb5939156dba09ac8f51065463fc63e57925997e848f75305a9",
+   "category": "mechanical",
+   "cause": "D4-desk",
+   "reason": "„I bring the contract slip to Master Verill’s counter“: wie #201 (Zustand aus dem Original weiter in der Stadt): Weg in die Halle, Abgabe am Schalter mit dem Zählgrund abgelehnt."
+  },
+  "b17-mage#209": {
+   "fingerprint": "sha256:f141951e44edae5e4a75651c0ffeebf951cff1c3d516087664cc4cd2c1e0e7da",
+   "category": "mechanical",
+   "cause": "D4-desk",
+   "reason": "Antwort an den Schreiber, vom Planer als Abgabe gelesen: wie #201, Weg in die Halle, Abgabe am Schalter mit dem Zählgrund abgelehnt."
   }
  },
  "engine": "4.3.0-c.6.6.287"

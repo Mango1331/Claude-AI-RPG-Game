@@ -115,6 +115,9 @@ export function wordsChoose(quote, offer, selected) {
     return selected.some((l) => requestWords(l.what).some((w) => words.has(w)));
 }
 
+/** acceptanceWhy's reason for an acceptance asked as a question (Nutzertest N2-10: commands.js questionCard). */
+export const PRICE_QUESTION = 'a price or availability question does not accept an offer';
+
 /** Explicit consent constraints, shared by the planner repair and the command handler. No inferred new party. */
 export function acceptanceWhy(c, offer, party, units = null, { side = null } = {}) {
     // Build .142 (§6.2, I4): his consent never makes the other side's open or unconfirmed price binding
@@ -136,7 +139,7 @@ export function acceptanceWhy(c, offer, party, units = null, { side = null } = {
     const quote = String(c.quote || '');
     // Arch-P5 fix (GPT-P34-02): an order asked as a question that he pays in the same message (commands.js buy: c.paid,
     // finance_evidence.orderPaidNow) accepts the stored price, if the amount his question names is that price
-    if (/^\s*[^.!?;]+\?\s*$/.test(quote) && !c.paid) return 'a price or availability question does not accept an offer';
+    if (/^\s*[^.!?;]+\?\s*$/.test(quote) && !c.paid) return PRICE_QUESTION;
     const lines = (offer.lines || []).filter(l => !c.lines?.length || c.lines.includes(l.id));
     const picked = offer.bid ? null : pickLines(offer, c.lines, c.qty ?? null);
     const selection = !offer.bid && selectionWhy(quote, offer, lines);
@@ -229,11 +232,17 @@ export function pickLines(offer, lineIds = null, units = null) {
     const lines = Array.isArray(lineIds) && lineIds.length ? offer.lines.filter((l) => lineIds.includes(l.id)) : offer.lines;
     if (!lines.length) return { error: 'the offer has no such item' };
     if (units && lines.length > 1) return { clarify: lines.map((l) => l.what) };
+    // Nutzertest Phase 1 (N1-T-41003 #8 "the small draft twice and the full draught *i say and pay 10 gold*", lines
+    // ["l1","l1","l2"]): a line the plan names again is one more lot of it. Read once, the 10 gold he agreed became a
+    // "standing offer of 8 gold"; counted, the price is his 10 and the supply check (bookPurchase) says what is on offer
+    const times = new Map();
+    for (const id of Array.isArray(lineIds) ? lineIds : []) times.set(id, (times.get(id) || 0) + 1);
     const picks = [];
     for (const line of lines) {
         const left = lotLeft(offer, line);
         if (left === 0) return { error: `nothing of ${line.what} is left on offer` };
-        const p = linePrice(line, units ?? left);
+        const again = !units && (times.get(line.id) || 0) > 1 ? times.get(line.id) * (Number.isInteger(line.qty) && line.qty > 0 ? line.qty : 1) : null;
+        const p = linePrice(line, units ?? again ?? left);
         if (p.error) return { error: p.error };
         picks.push({ line, units: p.units, gold: p.gold });
     }

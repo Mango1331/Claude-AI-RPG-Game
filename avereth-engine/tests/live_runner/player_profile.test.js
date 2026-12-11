@@ -16,18 +16,30 @@ const guide = {
 const view = { messages: [{ text: 'The clerk looks up from the ledger.', user: false }], hud: '', toasts: [] };
 const queuePlayer = /You are a (?:human )?test player of "Avereth"/; // harness wafer-queue.mjs, budget_guard.mjs
 
+// user_v2 (Phase 2 and 3): v1 after the profile fidelity of Phase 1 (eval/fidelity_N1.json), shorter inputs and controls
+// "usually" pressed; everything else is v1's.
+const PROFILES = ['user_v1', 'user_v2'];
+
 test('the profile loads and is checked (style, habits, setbacks, examples)', () => {
-    const p = loadPlayerProfile('user_v1');
-    assert.equal(p.id, 'user_v1');
-    assert.ok(p.style.length && p.habits.length && p.setbacks.length && p.examples.length >= 10);
-    assert.equal(p.maxChars, 220);
-    assert.deepEqual(p.provenance.holdout, ['User16', 'User24', 'User26']);
+    for (const id of PROFILES) {
+        const p = loadPlayerProfile(id);
+        assert.equal(p.id, id);
+        assert.ok(p.style.length && p.habits.length && p.setbacks.length && p.examples.length >= 10);
+        assert.equal(p.maxChars, 220);
+        assert.deepEqual(p.provenance.holdout, ['User16', 'User24', 'User26']);
+    }
+    const [v1, v2] = PROFILES.map((id) => loadPlayerProfile(id));
+    assert.deepEqual(v2.examples, v1.examples);
+    assert.deepEqual(v2.setbacks, v1.setbacks);
+    assert.match(v2.style[0], /usually 4 to 10 words/);
+    assert.ok(v2.habits.some((x) => /you usually press it instead of typing it out/.test(x)));
     const bad = path.join(PLAYER_PROFILES, '..', 'nonexistent_profile.json');
     assert.throws(() => loadPlayerProfile(bad), /no player profile/);
 });
 
 test('knowledge boundary: the profile names no price, fee, coin amount, place, person or quest of the personal tests', () => {
-    const text = fs.readFileSync(path.join(PLAYER_PROFILES, 'user_v1.json'), 'utf8');
+  for (const id of PROFILES) {
+    const text = fs.readFileSync(path.join(PLAYER_PROFILES, `${id}.json`), 'utf8');
     const p = JSON.parse(text);
     const shown = JSON.stringify([p.style, p.habits, p.setbacks, p.commands, p.examples]);
     assert.doesNotMatch(shown, /\b\d+\s*(?:gold|silver|copper|gp|sp|cp)\b/i, 'no coin amount');
@@ -38,6 +50,7 @@ test('knowledge boundary: the profile names no price, fee, coin amount, place, p
     // what the screen showed stands as a placeholder
     assert.ok(p.examples.some((x) => /<fee the clerk named>/.test(x.message)));
     assert.ok(p.examples.every((x) => !/registration fee is|costs? \d/i.test(x.situation)));
+  }
 });
 
 test('his prompt: the profile, the brief and the screen rules; none of the comparison player\'s conventions or the guide\'s focus', () => {
@@ -51,6 +64,11 @@ test('his prompt: the profile, the brief and the screen rules; none of the compa
     assert.match(sys, /no prices, fees, places, people, quest solutions or enemies before the screen shows them/);
     assert.match(sys, /YOUR CHARACTER THIS GAME: Warrior: plain and quick\./);
     assert.ok(sys.includes(guide.brief));
+    // Phase 1 (N1-G-41001-T1 #7): a press is a key in "hud", shown by its own example; the example parses as a decision
+    assert.match(sys, /writing that you press something presses nothing/);
+    const hudExample = JSON.parse(sys.split('\n').at(-1));
+    assert.deepEqual(hudExample.hud, ['<key of the control as the screen lists it>']);
+    assert.equal(hudExample.message, '');
     // the comparison player keeps its prompt
     const old = playerSystemPrompt({ ...guide, profile: undefined }, { username: 'Kael', persona: null });
     assert.ok(old.includes(PLAYER_MECHANICS));

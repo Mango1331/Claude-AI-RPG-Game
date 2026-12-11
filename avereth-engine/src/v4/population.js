@@ -27,7 +27,14 @@ export function habitatOf(s, at) {
     if (dungeon) return dungeon;
     for (const id of lineage(s, at)) {
         if (isArea(s, id)) return id;
-        if (s.places[id].kind === 'settlement') return umlandOf(s, id);
+        // Nutzertest Phase 1 (N1-GX-41001-T2 #7–#14): a settlement the story places inside the wilds ("Mill Ford" under the
+        // grassy banks of the Mill Ford in Alderwatch's Umland) has no Umland of its own; it lies in the area around it.
+        // Until then its creatures had no habitat, and four adders killed there for a contract that counts kills
+        // "anywhere in Alderwatch countryside" were "not in Alderwatch countryside"
+        if (s.places[id].kind === 'settlement') {
+            const own = umlandOf(s, id);
+            if (own) return own;
+        }
     }
     return null;
 }

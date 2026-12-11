@@ -227,3 +227,54 @@ test('D3 protection: an offered ware he only "takes" stays the seller\'s; a purc
     assert.equal(mine().length, 1, 'bought once');
     reloaded(g);
 });
+
+// Nutzertest Phase 1, N1-T-41003 #8 (Stand N1 a4f346c6): „the small draft twice and the full draught *i say and pay 10
+// gold*“; der Planer nannte die Zeilen ["l1","l1","l2"]. pickLines las l1 einmal: „standing offer is 8 gold for small
+// draft …, full draught …, concentrate …“ (alle Zeilen), eine falsche Ablehnung seiner richtigen 10 Gold.
+async function apothecary() {
+    const g = await campaign(content, { cls: 'Mage', skills: 'Arcane Bolt + Arcane Ward' });
+    const GOODS = (what, price_gold, said) => ({ ...LINE(what, price_gold, said), kind: 'goods', service: null, equipment: false });
+    await walk(g, 'loc.alderwatch', { text: '*i walk to the apothecary*', at: { new: { name: 'Apothecary', kind: 'site', parent: 'loc.alderwatch' } },
+        deltas: [PERSON('keeper', 'Wenna', 'apothecary'), { seq: 2, type: 'offer', seller: 'keeper', lines: [GOODS('small draft mana potion', 2, 'Two gold'), GOODS('full draught mana potion', 6, 'Six gold'), GOODS('mana concentrate', 4, 'Four gold')] }],
+        prose: 'Wenna sets out three vials. "Small draft, two gold. Full draught, six gold. The concentrate, four gold."' });
+    return { g, offer: open(g, (o) => o.seller === idOf(g, 'Wenna'))[0] };
+}
+
+test('Nutzertest N1-T-41003 #8: a line the plan names twice is counted twice; his 10 gold is no price conflict, the supply answers', async () => {
+    const { g, offer } = await apothecary();
+    const before = coin(g);
+    await say(g, 'the small draft twice and the full draught *i say and pay 10 gold*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l1', 'l2'], qty: null, party_words: null,
+        agreed_gold: 10, price_evidence: { basis: 'total', quote: 'i say and pay 10 gold' }, quote: 'the small draft twice and the full draught *i say and pay 10 gold*' });
+    const out = steps(g);
+    assert.doesNotMatch(out, /standing offer is 8 gold|differs from this offer's 8 gold/, 'his 10 gold is the price of what he chose');
+    assert.match(out, /only 1 of small draft mana potion is on offer/, 'one small draft is stored; the supply rule says so');
+    assert.equal(coin(g), before, 'nothing bought, nothing paid');
+    reloaded(g);
+});
+
+test('Nutzertest N1-T-41003 #8 protection: the counted lines price exactly; another amount stays a conflict naming only his choice', async () => {
+    const { pickLines } = await import('../../src/v4/trade.js');
+    const { priceConflictNote } = await import('../../src/v4/planner.js');
+    const offer = { seller: 'Wenna', lines: [{ id: 'l1', what: 'stew', kind: 'service', service: 'meal', qty: 1, price_gold: 3 }, { id: 'l2', what: 'bread', kind: 'goods', qty: 1, price_gold: 1 }, { id: 'l3', what: 'ale', kind: 'goods', qty: 1, price_gold: 2 }] };
+    const two = pickLines(offer, ['l1', 'l1', 'l2']);
+    assert.equal(two.gold, 7);
+    assert.deepEqual(two.picks.map((p) => [p.line.id, p.units]), [['l1', 2], ['l2', 1]]);
+    assert.equal(pickLines(offer, ['l1', 'l2']).gold, 4, 'named once: one lot each, as before');
+    assert.equal(pickLines(offer, ['l1'], 3).gold, 9, 'a quantity of one line, as before');
+    assert.ok(pickLines(offer, ['l1', 'l1', 'l2'], 2).clarify, 'one quantity for several positions stays a question');
+    assert.match(priceConflictNote(offer, 7, 10, ['l1', 'l1', 'l2']), /^Wenna's standing offer is 7 gold for 2 × stew, bread; you named 10 gold/);
+    assert.match(priceConflictNote(offer, 6, 5, null), /for stew, bread, ale;/, 'without a choice every line, as before');
+});
+
+test('Nutzertest N1-T-41003 #8 protection: a served meal named twice is two servings, bought once for their total', async () => {
+    const g = await inn();
+    const keeper = idOf(g, 'Brenna');
+    await say(g, 'I ask about supper.');
+    await g.reply('"Stew, three gold a bowl," Brenna said.', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: keeper, lines: [{ ...LINE('bowl of stew', 3, 'three gold a bowl'), service: 'meal' }] }] });
+    const offer = open(g, (o) => o.seller === keeper)[0];
+    const before = coin(g);
+    await say(g, 'two bowls of stew *i say and pay 6 gold*', { type: 'offer.accept', offer: offer.id, lines: ['l1', 'l1'], qty: null, party_words: null, agreed_gold: 6,
+        price_evidence: { basis: 'total', quote: 'i say and pay 6 gold' }, quote: 'two bowls of stew *i say and pay 6 gold*' });
+    assert.equal(coin(g), before - 6, 'two servings for 6, once');
+    reloaded(g);
+});

@@ -400,7 +400,17 @@ export function guardCommands(message, commands, context = {}, { language = true
         const request = (p) => new RegExp(`^(?:(?:can|could|would|will) you (?:please )?)?(?:${lemmaRe(type) || '$^'})\\b.*(?:\\bme\\b|\\bplease\\b)`).test(p.text);
         // Nutzertest D1 (ENT-428): a question about registering at the Guild ("how do I register?") is his asking for it:
         // guild.register only names the fee and books nothing without his payment (commands.js), so it is kept
-        if (type !== 'buy' && type !== 'guild.register' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)))) { drop(c, 'question', 'the evidence is a question'); continue; }
+        const asked = type !== 'buy' && type !== 'guild.register' && parts.every((p) => isQuestion(p) && !request(p) && !(type === 'go' && questionBeside(p.text, evidence)));
+        // Nutzertest N2-10 (D3 variant B; N1-TX-41004-T1 #6 "I'll take a flint and tinder kit and a day's road rations —
+        // that's 6 gold, right?"): his acceptance of offer lines at a price his plan names, asked as a question, is kept
+        // marked asked: its handler never books it, it only makes a confirmation card for exactly those lines at that price
+        // (commands.js questionCard), like the Guild's registration above; without lines or price it stays dropped
+        if (asked && type === 'offer.accept' && Array.isArray(c.lines) && c.lines.length > 0 && Number.isInteger(c.agreed_gold)) {
+            const marked = { ...c, asked: true };
+            if (!stateCheck(marked)) kept.push(marked);
+            continue;
+        }
+        if (asked) { drop(c, 'question', 'the evidence is a question'); continue; }
         // "I walk back the way I came from" is a current GO; only drop an actual
         // retrospective travel claim, not a subordinate route description.
         if (type === 'go' && CAME_FROM.test(evidence) && !/\b(?:walk|walking|head|heading|go|going|travel|travelling|traveling|return|returning|leave|leaving|ride|riding|set off)\b/.test(evidence.replace(/\bcame (?:here |over |in |down |up )?from\b/g, ''))) {

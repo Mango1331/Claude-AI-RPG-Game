@@ -368,7 +368,12 @@ export function validateActionSelection(selection,state,content,{ordered = false
     if(s.approach!==undefined && typeof s.approach!=='boolean')return refusal('Ungültige Annäherung');
     if(s.kind==='quest.accept') {
         const q=state.quests[s.quest];
-        if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal('Dieser Vertrag ist hier nicht mehr annehmbar');
+        // Nutzertest N5 BOARD-03 (N4-M-42009 #40: "Annehmen" on the board card of the day before for the contract he had turned in
+        // and been paid for; the refusal gave no reason): the refusal says why where the engine knows it
+        const because=state.encounter || state.pending_combat?.length ? ' (nicht während eines Kampfes)'
+            : q?.kind!=='guild_contract' ? '' : q.status==='completed' ? ' (er hat ihn schon abgegeben und ist bezahlt)'
+            : q.status==='active' ? ' (er gehört ihm schon: Reiter Quests)' : q.status==='failed' ? ' (er ist gescheitert)' : '';
+        if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal(`Dieser Vertrag ist hier nicht mehr annehmbar${because}`);
         // Use the authoritative handler on a private copy: membership, branch, current board and duplicate hunts.
         const result=previewQuestAcceptance(state,content,s.quest);
         // Nutzertest N5 BOARD-02 (N4-R-42008 #32: "Annehmen" on the board of the day before, five times "the listing expired" and
@@ -652,8 +657,13 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         // (#17) or repeated the selection's own steps (#18), and "Dein Text: geplant als clarify" / "… → Wild Boar F" hid the
         // contradiction): then "Dein Text" shows his own words
         const expected=hudCommands(input.selection);
-        const mirrors=own.length===expected.length && expected.every(({seq,...f},i)=>own[i].type===f.type && Object.entries(f).every(([k,v])=>canonical(own[i][k]??null)===canonical(v??null)));
-        const other=own.find(c=>c.type!=='clarify') && !mirrors ? own[0] : null;
+        const same=(c,f)=>!!c && !!f && c.type===f.type && Object.entries(f).every(([k,v])=>k==='seq' || canonical(c[k]??null)===canonical(v??null));
+        const mirrors=own.length===expected.length && expected.every((f,i)=>same(own[i],f));
+        // Nutzertest N5 HUD-19 (N4-M-42009 #71: "Näher gehen → Arcane Bolt → Wild Boar A", "*i step closer and loose the bolt at
+        // the big one*"; the plan's step closer was the selection's own, its bolt went at Wild Boar B): "Dein Text" shows the
+        // first step of his plan that differs from the selection's step in its place, not the first step of all
+        const differs=own.find((c,i)=>c.type!=='clarify' && !same(c,expected[i]));
+        const other=own.find(c=>c.type!=='clarify') && !mirrors ? differs || own[0] : null;
         return real('HUD und Freitext sind noch nicht eindeutig verbunden (conflict)','dein Text beschreibt etwas anderes als die ausgewählte Aktion (eine andere Handlung, ein anderes Ziel oder eine Verneinung)',
             {said:other ? saidText(other,names) : input.text ? `„${String(input.text).trim().slice(0,140)}“` : null,fix:[bothHint(input.selection,other,names)].filter(Boolean)});
     }

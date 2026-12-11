@@ -331,6 +331,8 @@ function anchorRefusal(s, id, p, value, anchored) {
 // Build .142 (§4.3): a coin handover told as a promise or a recount ("he will give", "already paid"). Since .281 (U2/S6,
 // ENT-365) it is read only in the clause of the handover's own money words (finance_evidence.clauseOf), never over the
 // whole sentence the report quotes.
+// Nutzertest N5 RCPT-01: a clause that hands coin over (world.js giftFree, money words beside the handover's own words)
+const HANDS_OVER = /\b(?:counts?|counted|press(?:es|ed)?|hands?|handed|gives?|gave|pays?|paid|drops?|dropped|toss(?:es|ed)?|puts?|slides?|slid|pass(?:es|ed)|tips?|tipped)\b[^.!?;]*\b(?:into|to|over|across|in)\b/i;
 const PROMISED_OR_PAST = /\b(?:promis(?:e|es|ed)\s+to\s+|(?:will|would|could|might)\s+|(?:i|he|she|they)['’]ll\s+)(?:give|pay|hand|pass|put|transfer)\b|\b(?:already|previously)\s+(?:gave|paid|handed|passed|put|transferred)\b/i;
 // Hessa's occupation and first descriptor "null")
 const NO_ROLE = /^\s*(?:null|none|undefined|n\/a)?\s*$/i;
@@ -3553,7 +3555,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const within = saidAt.state === 'found' ? saidAt : null;
         const literal = (w) => moneyLiteral(prose, money.quote, { within: w });
         const near = money && within ? literal(within) : null;
-        const ev = near || { state: 'missing', reason: 'no_action_anchor', source: null };
+        // Nutzertest N5 RCPT-01 (N4-M-42009 #56: "… and counted twenty gold into Alaric's palm, whole coins … 'Twenty, as
+        // agreed.'"): money words that stand once beside the handover's own words, in the same paragraph, read there exactly
+        // and in a clause that itself hands coin over ("counted twenty gold into his palm", not "mentions 50 gold in his
+        // purse"), are that handover's money (D3: a clear handover is booked); anything less stays the receipt card
+        const line = within ? { start: prose.lastIndexOf('\n', within.start - 1) + 1, end: prose.indexOf('\n', within.end) < 0 ? prose.length : prose.indexOf('\n', within.end) } : null;
+        const beside = near?.state === 'missing' && near.reason === 'quote_not_found' ? literal(line) : null;
+        const handsOver = (r) => { const c = clauseOf(prose, r.start, r.end); return HANDS_OVER.test(prose.slice(c.start, c.end)); };
+        const besideOk = beside?.state === 'verified' && (beside.source?.money?.length ? beside.source.money : beside.source?.ranges || []).every(handsOver);
+        const ev = (besideOk ? beside : near) || { state: 'missing', reason: 'no_action_anchor', source: null };
         const at = ev.source?.ranges?.[0] || null;
         // the record identity of a gift stays its reported handover (said), as before: the same money words or the same
         // amount from the same giver alone are no repetition (§7.2)

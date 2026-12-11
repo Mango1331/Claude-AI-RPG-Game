@@ -3264,7 +3264,12 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const findsHere = (g) => covers(placeName(s, s.scene.at), g.newName || g.name || '');
         const afterFind = envx.c && rulesetOf(s) >= 2 && c.type === 'activity' && clockBound && !lodged.size && !lodgedAt(s, s.scene.at) && !room
             && ctx.auth.gos.some((g) => g.nearby && !g.booked && (g.seq ?? 0) < (c.seq ?? 0) && !findsHere(g));
-        let afterTravel = (envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere
+        // Nutzertest N5 FORD-01 (N4-M-42009 #45: halted on his way to Coldford mill yard at the flooded ford where he stands,
+        // "right then, the broad shallows it is *i wade in*" continued the journey and was refused as "arrival pending"):
+        // getting past an obstacle that stands here is the way itself, not a step at its end; it is rolled here
+        const wayHere = c.type === 'attempt' && c.aim === 'pass' && typeof c.feature === 'string'
+            && featuresAt(s, s.scene.at).some((f) => f.id === c.feature && !f.hidden);
+        let afterTravel = (envx.c && rulesetOf(s) >= 2 && gos.length > 0 && !restInTown && !searchThere && !wayHere
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type)) && !(tradeSearch && gos.every(outInto))) || afterFind;
         ctx.searchAt = searchThere ? lastTo : null;
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the

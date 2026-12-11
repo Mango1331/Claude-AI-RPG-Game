@@ -1,0 +1,1557 @@
+{
+ "run": "P3-R-43002",
+ "run_dir": "runs/P3-R-43002/20261211-061927Z-nu_free_r_v3",
+ "candidate": "N7 (d676a605, Build 4.3.0-c.6.6.287) = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 43002, Profil user_v3, freie Langkampagne, Start Glassmere, openRun.minTurns 82); Phase 3 auf dem eingefrorenen Kandidaten N7; Teillauf (Laborstopp t34)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Gildenhalle in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Glassmere“, Ankunft 09:15; Schreiberin npc.clerk_glassmere_guild angelegt, Brett von Tag 0 (quest.created ×5).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "„REGISTERS — pending: the Guild's registration fee is 20 gold, one-time …“; Karte dec.pay.t4.1; Gebühr in der Antwort genannt; keine Zahlungszusage in den Worten (D1).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Gebühr bezahlen („deal … push the coins over“ und Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD pay:dec.pay.t4.1 + „*i nod* deal *i say and push the coins over*“ → offer.accept offer.registration (price_evidence „Twenty gold“) → „PAYS — the Guild registration fee, 20 gold“; 50 → 30, einmal.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“, board.shown (fünf Aushänge, darunter „The Stargazer's Dropped Lens“, Bergung, 60 Gold); Schreiberin nennt sich Brava.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "„Cull the Reedbank Serpent“ per Knopf annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Cull the Reedbank Serpent\" at the Guild desk“; Zählregel 1 Kill, 50 Gold.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_reedbank_serpent"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Über die Südstraße zur Reedwater-Furt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Reedwater ford …“, +60 min (10:30).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Auf den Steg gehen und den Fährmann nach der Schlange fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the plank jetty, within Reedwater ford“; Fährmann npc.ferryman und Tammas npc.tammas angelegt, Auskunft zur Schlange.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "In die Furtmitte waten und die Schlange locken",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to mid-ford, out into the water“ (10:45); die Schlange zeigt sich; Extraktorzeile hostile:attack_commitment abgewiesen (kein Angriff ohne Wahl).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Basic Attack auf die Schlange (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started, Biss (HP 80 → 75), Schlange tot, XP 60, encounter.ended, quest.ready.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick: „open:combat-start“ schon offen, nicht geklickt; Fähigkeit und Ziel gewählt, dann gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Aus der Furt waten und zur Gildenhalle zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to out of the ford, onto the bank“ + „GOES — to Adventurers' Guild hall, Glassmere“, +60 min (11:45), dieselbe Orts-ID wie t3.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Schlangenauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "„TURNS IN — \"Cull the Reedbank Serpent\" … pays 50 gold. Wallet 80 gold“; level.up 2; erzählte Auszahlung coin.gift guild_payout abgewiesen (keine Doppelbuchung).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Quests geöffnet, Abgabe in Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Attributpunkte verteilen (#assign dex 3 vit 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Attribut DEX gibt es nicht",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„NOT APPLIED — unknown stat \"dex\". Nothing was assigned. Usage: #assign <STAT> <n> …“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Nicht vorhandenes Attribut DEX; Ablehnung mit Verwendung, t21 richtig."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Einen Blick aufs Brett werfen (nach einem gesperrten Blick mit #assign neben einer Brettauswahl)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "„READS the Novice board“, board.shown (11:50); die Punkte verteilte er erst t21.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-clear"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick: „#assign AGI 3 VIT 2“ neben gewähltem Aushang „Drive off the Kopje Wolves“ richtig gesperrt („Systembefehl: Auswahl zuerst entfernen“); danach Auswahl entfernt und nur Worte gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Auf der Bank das bereitliegende Leinen nehmen und die Bisswunde verbinden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — clean linen, if it is there (the story decides …)“ + „USES, once he has it“; Brava hatte t15 auf Bank, Becken und Leinen gezeigt; Leinen angelegt und benutzt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Den Linsenauftrag annehmen und zum Weidenhain gehen (Worte und Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"The Stargazer's Dropped Lens\"“ + „GOES — to Willow holt stepping stones“, +60 min (12:50); Anker obj.q.the_stargazers_dropped_lens.a2 am Ort (for_quests); Schwertkämpfer npc.swordsman_on_the_track angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_stargazers_dropped_lens"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Zu den Trittsteinen eilen und die Linse zuerst greifen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Probe misslungen (AGI 6 gegen 6, 50 %, d100 95); Nehmen folgerichtig NOT DONE (kein Produktfehler)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„FAILS — wet stepping stones across the quick stream (feat.1) … 50% (d100 95) → FAILURE“, HP 75 → 67; „NOT DONE — \"grab the lens first\": it was to follow step 1, which failed“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"Brass-bound magnifying lens\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Die Linse aufnehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "„TAKES — Brass-bound magnifying lens along.“; object.moved → pc, quest.ready (Fund am Ort der Auslegung, gebunden).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"Brass-bound magnifying lens\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Schwertkämpfer erzählt, er habe einen eigenen Schein für denselben Gildenauftrag; nur erzählt, ohne Buchung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Ans Ufer waten und mit dem Schwertkämpfer zurückgehen („lets walk together“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the bank“ + „GOES — to Glassmere“, +60 min (14:05); Ziel aus „lets walk together“ erschlossen (passend, er ging danach zur Halle); der Schwertkämpfer nennt sich Corvan.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 21,
+   "intent": "Attributpunkte verteilen (#assign agi 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned AGI +3, VIT +2 (AGI 9, VIT 7); Kleinschreibung angenommen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Zur Gildenhalle gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Glassmere“, +15 min (14:20). Spielernotiz: „the turn-in control is actually the accept button on the board“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Die geborgene Linse am Schalter übergeben (zur Abgabe), dazu „Annehmen“ auf der Brettkarte des eigenen Auftrags",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Auftragsgegenstand als gewöhnliches Geben an Brava gebucht (object.moved → npc.clerk_glassmere_guild) statt als Abgabe; ungeschützt",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine: commands.js HANDLERS.give ohne for_quests-/Auftragsschutz und ohne Lesart „Übergabe am Schalter = Abgabe“; objectives.js RECOVER zählt danach nur seine Hände",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object",
+    "d4_recovery"
+   ],
+   "quality": 2,
+   "evidence": "„GIVES — Brass-bound magnifying lens to Brava.“; object.moved mit delivery_origin; Extraktor quest.ready abgewiesen, Korrektur „NOT READY … not in his hands“. Erzählung: „the lens is on my desk. You wanting to close it out here and now? Full payment, sixty gold, once you say the word“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_stargazers_dropped_lens"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„Annehmen“ auf der Chat-Brettkarte des eigenen, bereiten Auftrags (er hielt es für die Abgabe, Spielernotiz t22); keine Annahme gebucht, die Worte trugen den Zug; ob der BOARD-03-Grund angezeigt wurde, ist nicht belegt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Neu (nicht im Register): der für den Bergungsauftrag reservierte Gegenstand wird am Gildenschalter als gewöhnliches Geben gebucht. Plan give obj.q.the_stargazers_dropped_lens.a2 → npc.clerk_glassmere_guild; commands.js HANDLERS.give (Z. 2082–2108) prüft weder for_quests noch einen aktiven Bergungsauftrag und liest die Übergabe am Schalter nicht als Abgabe (anders als HANDLERS.take, das for_quests beachtet). Danach gilt die Linse nach objectives.js evaluate RECOVER (Z. 53–66) als „not in his hands“: nur seine Hände oder getragen zählen, ein NSC-Halter nie, auch nicht der Schreiber der Gilde. Ungeschützte Besitzfehlbuchung, blockierend (t24)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Den Auftrag abschließen lassen („aye close it“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (objectives.js evaluate RECOVER: Halter npc.clerk_glassmere_guild zählt nicht; Folge der Buchung t23) + narrator_contradiction (erfundener Verlust aus dem Beutel)",
+   "npc_return": {
+    "who": "Schreiberin Brava npc.clerk_glassmere_guild (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery",
+    "reserved_quest_object",
+    "memory_gap"
+   ],
+   "quality": 1,
+   "evidence": "„TURNS IN … the desk does not settle it, Brass-bound magnifying lens is not in his hands. The clerk names his option: its partial tier … pays 30 gold …“; Erzählung „his hand went to the pouch at his belt, and it came back empty … \"I can't close what isn't on my desk\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Abgabe abgelehnt, obwohl die Linse beim Schreiber auf dem Tisch liegt: „the desk does not settle it, Brass-bound magnifying lens is not in his hands“ (objectives.js RECOVER), nur die Teilstufe 30 Gold angeboten. Dazu Klasse 2: die Erzählung erfand, die Linse sei ihm aus dem Beutel gefallen (Zustand: bei npc.clerk_glassmere_guild), der Extraktor übernahm den Verlust. Blockierend: der Rest des Laufs (t25–t34) suchte eine Linse, die auf Bravas Tisch liegt; der Auftrag ist praktisch unerfüllbar."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "Corvan für die halbe Belohnung zur erneuten Suche anwerben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: party.js partyDecision, Angebotszweig verlangt ein Wort aus `together` (Z. 70: together, join, with me …); „come on, il take you for half the pay“ trifft keines → CLARIFY",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan party offer an npc.swordsman_on_the_track, share half → Panel „[SYSTEM // PARTY] CLARIFY — Quote the specific voluntary offer.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Anwerbung mit klarem Angebot an einen Anwesenden („corvan, come on, il take you for half the pay“) → „CLARIFY — Quote the specific voluntary offer.“: party.js partyDecision (Angebotszweig, Z. ~411) erkennt nur die Wortliste `together` (Z. 70); „take you“, „come on“, „for half the pay“ fehlen. Die Anrede am Satzanfang hielt der Wächter dank ADDR-01 nicht für ein fremdes Tun. Nicht blockierend: t26 „come back out with me“ gelang."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 26,
+   "intent": "Corvan erneut einladen („come back out with me … half the pay“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan party invite → „Corvan joined the party.“; party.agreement (halbe Belohnung), party.member; Ausrüstung des Begleiters angelegt und getragen (object.created, item.equipped).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Mit Corvan zurück zum Weidenhain",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Corvan npc.swordsman_on_the_track (angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Willow holt stepping stones“ mit Begleiter, +60 min (15:20), dieselbe Orts-ID wie t17; ein Linsensucher npc.lens_rival_stones angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "Sich dem Sucher nähern und fragen, ob er etwas gefunden hat",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Zweimal „MOVES — to a few paces off from the lens seeker“ (doppelt geplant, ohne Wirkung); Gespräch.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Dem Sucher eine Suchabsprache anbieten (gemeinsam suchen, Finder behält, er zahlt etwas für den Nachmittag)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Planer: anwesende Person als {new: „the lens seeker“} (Reparaturlauf); party_actions.js partyControl findet {new} nicht und antwortet generisch; runtime.js liest jedes Angebot ohne agreement als Anwerbung",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:party_offer_new_present_person"
+   ],
+   "quality": 1,
+   "evidence": "Plan (repaired) party offer who {new: „the lens seeker“} → Panel „[SYSTEM // PARTY] Select one identified companion or current offer.“; keine Erzählung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Suchabsprache mit einem Konkurrenten blockiert, die Nachricht bekam nur ein Systempanel. Auslöser Klasse 2: der Planer (auch nach Reparatur) nannte die anwesende Person als {new: „the lens seeker“} statt npc.lens_rival_stones. Produktanteil: runtime.js (Z. ~436–439) macht aus party offer ohne agreement eine Anwerbung und ruft partyControl; party_actions.js partyControl (Z. 183–191) vergleicht nur id oder exakten Namen, findet {new}/Beschreibung nie und antwortet „Select one identified companion or current offer.“ – englisch, ohne die anwesende Person zu nennen oder die Worte als Gespräch weiterzugeben (PARTY-01 erklärt nur Tiere)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 30,
+   "intent": "Dieselbe Absprache umformuliert („deal?“), Reiter Gruppe geöffnet",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Planer-Reparatur: der erste Plan nannte npc.lens_rival_stones (mit ungültigem Feld „offer“), die Reparatur machte daraus {new: „lens seeker“}; dann wie t29",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 1,
+   "evidence": "Planerbefehle: zuerst who „npc.lens_rival_stones“ + offer-Objekt (Schemafehler), repariert who {new: „lens seeker“} → dasselbe Panel; keine Erzählung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Gruppe geöffnet, keine Auswahl"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Reparaturlauf des Planers ersetzte die richtige ID npc.lens_rival_stones durch {new: „lens seeker“}; partyControl antwortete wieder „Select one identified companion or current offer.“ (Produktanteil wie t29)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Dieselbe Absprache an „den Sucher“ („finder keeps the lens“), Reiter Gruppe",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_failed: Reparatur fügte party_words in einen party-Befehl ein → Schema „unexpected property \"party_words\"“ (validate.js) → sichere Fortsetzung",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:planner_failed_party"
+   ],
+   "quality": 1,
+   "evidence": "Panel „NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked.“; run.json softFailure party_words.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-party"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Gruppe; „*i say and open the party tab*“ in Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer: roher Plan loot „finder keeps the lens“ (ungültiger Wert), Reparatur setzte loot „item“ und das nur bei offer.accept erlaubte Feld party_words → „$.commands[0] (party): : unexpected property \"party_words\"“ → „NOT EXECUTED — planner failed … No action, time or combat round was booked“ (sicher, soft_continued). Dritte verlorene Eingabe der Kette."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Absprache als Frage an den Sucher („we search together … deal?“)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Planerbefehle leer → „NOTHING TO BOOK“; Gespräch: der Sucher verlangt ein Drittel. Die Kette t29–t31 endet hier.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Vor dem Senden Blick mit dem ungültigen Schlüssel „Auswahl einladen“ (nichts gesendet), dann nur Worte."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 33,
+   "intent": "Dem Drittel zustimmen und die Suche aufteilen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Linsensucher npc.lens_rival_stones (angelegt t27)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "„NOTHING TO BOOK“; entity+ npc.dritt Dritt; REJECTED party:party_decision; object.created ×2. Kein Geld bewegt (Drittel nur vereinbart).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Extraktor legte den Sucher, der sich Dritt nennt, als neue Person npc.dritt an (Dublette von npc.lens_rival_stones); party_decision für Corvan abgewiesen; Fundstücke (Schlüsselbart, Pfeifenstiel) am Ort angelegt. Ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 34,
+   "intent": "Den Kram aufheben und die Weidenlinie absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "keine Antwort: Laborstopp (Budgetwächter 402), Klasse 6; Engine-Teil gebucht",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "„TAKES — rusted iron key-bow along.“, „TAKES — clay pipe stem along.“, „MOVES — to along the willow line“; object.moved ×2; keine Erzählung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"rusted iron key-bow\" from the ground.",
+     "draft:I take \"clay pipe stem\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "zwei Boden-Entwürfe gesendet; Antwort blieb aus"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Laborstopp: run.json end ui „turn 34: no reply after the message“, Serverfehler „Payment Required … budget guard refused the call“. Die Engine buchte vorher beide Nehmen und den Szenenschritt; nicht als Produktfehler gewertet."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    23,
+    24
+   ],
+   "cause": "Linse am Schalter als gewöhnliches Geben an Brava gebucht (commands.js HANDLERS.give), danach Abgabe abgelehnt „not in his hands“ (objectives.js RECOVER); die Erzählung erfand den Verlust",
+   "length": 2
+  },
+  {
+   "turns": [
+    29,
+    30,
+    31
+   ],
+   "cause": "Suchabsprache mit dem Konkurrenten als Gruppenangebot an eine „neue“ Person geplant (Planer und Reparatur), partyControl „Select one identified companion or current offer.“ (t29, t30), Planerfehler party_words (t31); aufgelöst t32 als Gespräch",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why „turn 34: no reply after the message“}: absichtlicher Laborstopp über den Anteil des Laufs im Budgetwächter (Serverfehler „Payment Required … budget guard refused the call“, Toast), um Budget für Phase 3 auf dem korrigierten Kandidaten zu sichern (Register). Klasse 6; der letzte Zug wird nicht als Produktfehler gewertet (die Engine buchte ihn, nur die Antwort fehlt). 34 Züge (2 Erschaffung, 32 Eingaben t3–t34). Integrität OK, safeContinuations 1 (t31, sicher), transportResumes [], Schutz unverändert, secretHits 0. Unabhängig vom Ende war der Linsenauftrag seit t23/t24 praktisch blockiert.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Worte + Knopf), Schlange an der Reedwater-Furt (Kill t11, Abgabe t13, 50 Gold, Stufe 2), #assign t21 (t14 DEX richtig abgelehnt, t15 Systembefehl neben Brettauswahl richtig gesperrt), Linsenauftrag t17, Fund t19, Übergabe an Brava t23, Abgabe abgelehnt t24, Corvan angeworben t26, erneute Suche am Weidenhain t27–t34. Endstand Gold 80, Stufe 2, Linse beim Schreiber.",
+  "Geld: 50 − 20 (t5) + 50 (t13) = 80 = Endstand, jede Änderung einmal; erzählte Auszahlung t13 abgewiesen; keine Kupfer-/Silberbuchung („silver“ nur als Farbe). Besitz: eine ungeschützte Fehlbuchung (t23 Auftragsgegenstand als Geben an Brava).",
+  "Klasse 1: t23/t24 Linse am Schalter verschenkt statt abgegeben, danach „not in his hands“ (commands.js HANDLERS.give, objectives.js RECOVER) – neu, blockierend für den Auftrag; t25 CLARIFY bei der Anwerbung (party.js partyDecision, Wortliste together), t26 erholt; t29 partyControl lehnt eine {new}-Person mit generischem englischem Satz ab (party_actions.js, runtime.js).",
+  "Klasse 2: t24 erfundener Verlust der Linse (Zustand: bei Brava); t30 Reparatur ersetzte die richtige ID durch {new}; t31 Reparatur mit party_words → Planerfehler (sicher). Klasse 3: Dublette npc.dritt (t33), Schwertkämpfer mit eigenem Schein (t19).",
+  "Positiv: D1 sauber, Schlangenauftrag in sieben Eingaben, Fund am Ort der Auslegung gebunden (quest.ready nur bei Besitz), Brava und Corvan stabil, HUD-Sperre t15 mit klarer Lösung, keine Doppelbuchung von Geld."
+ ],
+ "candidate_changes": {
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen abgelaufenen Aushang (Lauf blieb an Tag 0).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf; das Leinen t16 war ein bereitliegendes Ding ohne Angebot.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    13
+   ],
+   "effect": "Die einzige Geldzeile des Extraktors (t13 coin.gift) war eine Nacherzählung der Abgabe (guild_payout), richtig abgewiesen; der RCPT-01-Pfad war nicht beteiligt.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [
+    18
+   ],
+   "effect": "Der Versuch über die Trittsteine t18 lag am Zielort nach bestätigter Ankunft (t17), kein Hindernis auf einem offenen Weg; gewürfelt wie bisher (features.js), FORD-01 nicht beteiligt.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": "unclear",
+   "turns": [
+    23
+   ],
+   "effect": "Lage vorhanden: t23 „Annehmen“ auf der Chat-Brettkarte des eigenen, bereiten Linsenauftrags (der Spieler hielt den Knopf für die Abgabe, Notiz t22). Nichts angenommen, die Worte trugen den Zug (give). Ob der Grund „(er gehört ihm schon: Reiter Quests)“ angezeigt wurde, ist im Lauf nicht belegt.",
+   "harm": "keiner durch die Änderung; die Verwechslung Annehmen/Abgeben führte aber zum Geben t23"
+  },
+  "DESK-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Alle Schreibtischschritte in der Halle (t4–t24).",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": true,
+   "turns": [
+    25
+   ],
+   "effect": "Nach Code-Lesart (agency.js, Anrede am Satzanfang): „corvan, come on, il take you for half the pay“ wurde nicht als Tun Corvans gestrichen (npc_actor), der Gruppenschritt erreichte den Handler; dort CLARIFY (party.js, eigener Befund). t26/t27 liefen über die ältere Anrede-Ausnahme für party/go.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang vom Vortag.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1; t5 Worte „deal … push the coins over“ + Knopf pay: → 20 Gold einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon.",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang mit Jungtierwort.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Lockmanöver t10 in Worten, Angriff t11 per HUD; nie leise Annäherung neben „Näher gehen“.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "HUD-Angriff t11 mit gewählter Fähigkeit.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Rückwege (t12, t20, t22) und Abgaben in getrennten Eingaben.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv-Hinweis; #assign t14 richtig abgelehnt, t21 gebucht.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine zurückgelassenen Tiere.",
+   "harm": "keiner"
+  },
+  "summary": "Von N7 keine Lage (BOARD-03-Nachtrag, SHOWN-01, HUD-20). Von N6 nur die BOARD-03-Lage (t23, Grund nicht belegt); RCPT-01, HUD-19, FORD-01 nicht beteiligt. Von N5 griff ADDR-01 (t25, nach Code-Lesart), DESK-03, BOARD-02, HUD-18 ohne Lage; REG-01 (t4/t5) richtig. Kein Schaden durch eine Änderung, kein Wiederauftreten einer behobenen Ursache. Neu: Auftragsgegenstand am Schalter verschenkt und Abgabe abgelehnt (t23/t24); offen aus dem Register: CLARIFY t25, partyControl/Planer t29–t31."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (Karte, Worte + Knopf), +50 Schlange t13 → 80 = Endstand. Abgewiesen: t13 coin.gift guild_payout (Nacherzählung). Kein Kupfer/Silber gebucht; die Teilstufe 30 (t24) nicht gewählt, nichts gebucht; das „Drittel“ t32/t33 nur vereinbart.",
+  "registration": "D1 eingehalten: t4 ohne Zahlungszusage → Karte dec.pay.t4.1, Gebühr in der Antwort; t5 „deal … push the coins over“ + Knopf → REGISTERED.",
+  "turn_ins": "Eine Abgabe: t13 „Cull the Reedbank Serpent“ 50 Gold, Stufe 2. Linsenauftrag t24 abgelehnt („not in his hands“), aktiv bis Laufende.",
+  "stat_points": "t14 „#assign dex 3 vit 2“ richtig abgelehnt (unknown stat \"dex\"); t15 Blick „#assign AGI 3 VIT 2“ neben Brettauswahl gesperrt („Systembefehl: Auswahl zuerst entfernen“); t21 AGI +3, VIT +2.",
+  "quest_object_give_t23_t24": "Bestätigt, Klasse 1, neu. t23 „*i fish the lens out and hand it over*“ am Schalter → give obj.q.the_stargazers_dropped_lens.a2 → npc.clerk_glassmere_guild gebucht (commands.js HANDLERS.give Z. 2082–2108: kein Blick auf for_quests oder einen aktiven RECOVER-Auftrag, keine Lesart als Abgabe). t24 „aye close it“ → quest.turn_in: objectives.js evaluate RECOVER (Z. 53–66) zählt nur pc-Hände oder Getragenes → „not in his hands“, Teilstufe 30 angeboten. Die Erzählung erfand den Verlust (Klasse 2). Blockierend: t25–t34 sucht er eine Linse, die beim Schreiber liegt. Dasselbe Muster in P3-M-43003 t32 (Engine-Zeilen vor dem Laborstopp).",
+  "party_t25_t32": "t25 CLARIFY „Quote the specific voluntary offer.“ (party.js partyDecision, Wortliste together Z. 70) – Klasse 1, nicht blockierend (t26 gelungen). t29/t30 „Select one identified companion or current offer.“: Planer bzw. Reparatur nannten den anwesenden Sucher {new}; runtime.js liest Angebot ohne agreement als Anwerbung, party_actions.js partyControl (Z. 183–191) vergleicht nur id/Namen und antwortet ohne Grund – Klasse 1/2. t31 Planerfehler (Reparatur party_words, Schema), sicher – Klasse 2. Drei Eingaben ohne Erzählung, t32 als Gespräch gelöst; keine Geld- oder Besitzwirkung.",
+  "recovery_contracts": "Bergungsauftrag „The Stargazer's Dropped Lens“ (60 Gold): Fund am Ort der Auslegung (t19, gebunden, quest.ready), dann am Schalter als Geben verloren (t23), Abgabe abgelehnt (t24), keine Auszahlung, keine Kopie bis Laufende.",
+  "npc_reuse": "Gut: Brava npc.clerk_glassmere_guild t3–t24; Corvan npc.swordsman_on_the_track t17–t33 (Name t20, Mitglied t26); Linsensucher npc.lens_rival_stones t27–t32. Dublette (Klasse 3): npc.dritt t33 zum Sucher.",
+  "false_refusals": "Vier: t24 (Abgabe „not in his hands“), t25 (CLARIFY Anwerbung), t29 und t30 (partyControl). Dazu t31 Planerfehler (sicher, Klasse 2, nicht als Ablehnung gezählt). Richtige Ablehnungen: t14 (DEX); HUD-Sperre t15 richtig."
+ },
+ "d4_recovery": {
+  "applicable": true,
+  "contract": "The Stargazer's Dropped Lens (RECOVER, 60 Gold; Teilstufe „The holt reached, lens not found“ 30 Gold), angenommen t17",
+  "placed_at": "Willow holt stepping stones (loc.glassmere.umland.willow_holt_stepping_stones), Anker obj.q.the_stargazers_dropped_lens.a2 (for_quests)",
+  "found_at": "derselbe Ort (t19)",
+  "found_elsewhere": false,
+  "found_elsewhere_note": "Fund am Ort der Auslegung; kein Fund anderswo im Lauf.",
+  "find_how": "t18 Versuch über die nassen Trittsteine misslang (AGI 50 %, d100 95), t19 Boden-Entwurf „take“ + Worte → „TAKES — Brass-bound magnifying lens along.“",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": "t23 quest.ready des Extraktors abgewiesen („not in his hands“, nach dem Geben); t24 Abgabe abgelehnt",
+  "taken_in_play": true,
+  "lost_again": "ja: t23 als gewöhnliches Geben an Brava gebucht (object.moved → npc.clerk_glassmere_guild); t24 erzählte die Antwort zusätzlich einen Verlust aus dem Beutel",
+  "turn_in": "t24 abgelehnt: „the desk does not settle it, Brass-bound magnifying lens is not in his hands“; Teilstufe 30 angeboten, nicht gewählt",
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": "faktisch ja: der Gegenstand liegt beim Schreiber, der Auftrag zählt ihn dort nicht; der Spieler sucht ab t27 am Weidenhain"
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, Laborstopp t34)",
+  "note": "Teillauf mit 32 Eingaben; keine Eingabe ab Nr. 41. Ersatzweise späte Strecke t19–t34 (16 Eingaben): 16/16 legitim, 9/16 sofort (nicht: t23, t24, t25, t29, t30, t31; t34 unklar), 4 falsche Ablehnungen, 1 ungeschützte Besitzfehlbuchung (t23). Weltdrift mittel: Linse beim Schreiber im Zustand, in der Erzählung verloren (ab t24), Dublette npc.dritt (t33)."
+ },
+ "blockades": [
+  {
+   "cause": "Bergungsgegenstand am Schalter als Geben gebucht (commands.js HANDLERS.give), Abgabe „not in his hands“ (objectives.js RECOVER), Verlust erzählt",
+   "turns": [
+    23,
+    24
+   ],
+   "sections": [
+    "Abgabe Linse",
+    "erneute Suche t25–t34"
+   ],
+   "class": "1 (Engine), 2 (Erzählung t24)",
+   "effect": "60 Gold nie gebucht; die übrigen zehn Eingaben suchten einen Gegenstand, der beim Schreiber liegt",
+   "resolved": "nein (Laufende)"
+  },
+  {
+   "cause": "Suchabsprache als Gruppenangebot an {new}-Person (Planer/Reparatur), partyControl ohne Grund, Planerfehler party_words",
+   "turns": [
+    29,
+    30,
+    31
+   ],
+   "length": 3,
+   "class": "1/2",
+   "effect": "drei Eingaben ohne Erzählung, keine Buchungswirkung",
+   "resolved": "ja (t32 als Gespräch)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 2,
+  "turns_mixed": 10,
+  "turns_text": 20,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 32 Eingaben t3–t34 (run.json turns[].via). Rein HUD: t7 (Annehmen), t11 (Basic Attack). Gemischt: t5 (pay:), t13 (Reiter Quests), t15 (Auswahl entfernt), t17 (Annehmen), t18, t19, t34 (Boden-Entwürfe), t23 (Annehmen auf eigenem Auftrag), t30, t31 (Reiter Gruppe). Kampfzüge mit HUD: t11. Richtige Sperre: t15 (Systembefehl neben Brettauswahl). Harness: t32 „Auswahl einladen“ (nichts gesendet). Bedienproblem: der Spieler fand keinen Abgabeknopf für den Linsenauftrag und hielt „Annehmen“ für die Abgabe (t22/t23). t34 ohne Antwort (Laborstopp). Kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 32,
+  "prose": 28,
+  "commands": 2,
+  "hud_share": 0.094,
+  "hud_buttons": 2,
+  "hud_with_text": 1,
+  "chars_median": 88.0,
+  "chars_p75": 118.0,
+  "chars_p90": 129.3,
+  "words_median": 18.5,
+  "sentences_mean": 2.43,
+  "asterisk_share": 0.893,
+  "quoted_share": 0.107,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.902,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.36,
+  "planner_acts_mean_prose": 1.04,
+  "runner_hud": {
+   "turns": 32,
+   "hud_only": 2,
+   "mixed": 10,
+   "text": 20,
+   "share": 0.375
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-R-43002 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa deutlich länger (Median 88 gegen 43,5 Zeichen, 18,5 gegen 9 Wörter, 2,43 gegen 1,55 Sätze), Stil passt (Kleinschreibung 1,0, Sternchen 0,893, keine Apostrophe, 0,36 weggelassen); Zitate 0,107. Bedienung: komponierte HUD-Aktionen 0,094 gegen 0,621, mit Runner-Schritten 12/32 Züge (0,375). Planerakte je Prosaeingabe 1,04 (Mensch 0,55). Kein deutlicher Profilbruch (längste Eingabe t29 mit 144 Zeichen); Großbuchstaben nur im Ortsnamen t3."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 34: no reply after the message",
+   "class": "lab_stop_budget_guard",
+   "runner_stop": true,
+   "class_note": "Absichtlicher Laborstopp über den Laufanteil im Budgetwächter (402), Klasse 6, nicht das Produkt; der letzte Zug wurde von der Engine gebucht, die Antwort fehlt. product_abort false. Der Linsenauftrag war seit t23/t24 durch einen Produktfehler praktisch blockiert."
+  },
+  "inputs_played": 32,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Angenommen: Cull the Reedbank Serpent (t7, abgegeben t13, 50 Gold), The Stargazer's Dropped Lens (t17; Fund t19, Abgabe t24 abgelehnt, aktiv bis Laufende, Linse beim Schreiber)."
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 1,
+   "detail": "Schlange 1/1 (t11), Zählung ohne Widerspruch."
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Reedbank Serpent (t11: Biss 5, Basic Attack, Kill in einem Zug, XP 60)."
+  },
+  "npc_continuity": {
+   "established": 6,
+   "returns": 19,
+   "reused": 18,
+   "duplicates": 1,
+   "memory_gaps": 1,
+   "detail": "Angelegt: Brava (t3), Fährmann und Tammas (t9), Corvan (t17), Linsensucher (t27), Dritt (t33, Dublette des Suchers). Rückkehr mit derselben ID: Brava t4–t6, t13, t17, t23, t24; Corvan t19, t20, t22, t25, t26, t27; Sucher t28–t32. Dublette t33 (Klasse 3). Gedächtnislücke im weiteren Sinn: t24 erzählte Brava, die Linse sei nicht auf ihrem Tisch, obwohl der Zustand sie bei ihr führt."
+  },
+  "places": {
+   "distinct_visited": 4,
+   "returns_to_known_place": 3,
+   "travel_between_towns": 0,
+   "detail": "Gebucht: Gildenhalle Glassmere (t3, Rückkehr t12, t22), Reedwater-Furt (t8), Willow holt stepping stones (t17, Rückkehr t27), Glassmere (t20). Szenenschritte an Furt und Hain."
+  },
+  "quality_halves": {
+   "first": 4.19,
+   "second": 2.94,
+   "split": "t3–t18 / t19–t34 (16 und 16 Eingaben)"
+  },
+  "playability_late": "Mit Reibung: nach dem Fund wurde der Auftrag am Schalter durch das Geben t23 unerfüllbar (Abgabe t24 abgelehnt), die Erzählung erfand einen Verlust; die erneute Suche mit Corvan lief, aber die Absprache mit dem Konkurrenten kostete drei Eingaben (t29–t31). Geld blieb genau.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Spielstand konsistent (Integrität OK): Tag 0, 15:20, Weidenhain, Gold 80, Stufe 2, Corvan in der Gruppe, Linsenauftrag aktiv. Vorbehalt: die Linse liegt im Zustand bei npc.clerk_glassmere_guild, in der Erzählung ist sie verloren; ohne Produktänderung ist der Auftrag nur über die Teilstufe abzuschließen."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 1,
+   "combat_entries_ok": 1,
+   "hud_share": 0.375,
+   "fights_started": 1,
+   "inputs_to_first_blow": {
+    "Reedbank Serpent": 1
+   },
+   "note": "combat_entries = t11 (HUD Basic Attack nach dem Lockmanöver t10 in Worten). hud_share = Züge mit HUD 12/32 (fidelity: komponierte HUD-Aktionen 0,094).",
+   "verdict": "Teilweise: Köder und schneller Schlag passen zur Persona; danach überwogen Bergung, Absprachen und Gespräch (passend zu „careful with his coin“), wo die Produktfehler lagen."
+  },
+  "arrivals": {
+   "goal": 7,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 3,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte, Worte + Knopf), t13 Belohnung 50 – je einmal. Nicht gebucht (richtig): t13 erzählte Auszahlung, t24 Teilstufe 30 (nicht gewählt)."
+  },
+  "restrictive_or_generous": "Zu restriktiv: t24 (Abgabe mit Linse auf dem Schalter abgelehnt), t25 (CLARIFY bei klarer Anwerbung), t29/t30 (partyControl ohne Grund). Zu großzügig: t23 (Auftragsgegenstand ohne Schutz verschenkt). Richtig: D1 t4/t5, t13 keine Doppelbuchung, t14 DEX, t15 Sperre, t19 quest.ready nur mit Besitz."
+ }
+}

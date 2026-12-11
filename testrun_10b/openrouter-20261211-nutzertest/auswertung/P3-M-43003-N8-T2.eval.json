@@ -1,0 +1,686 @@
+{
+ "run": "P3-M-43003-N8-T2",
+ "run_dir": "runs/P3-M-43003-N8-T2/20261211-070616Z-nu_free_m_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287, endgültig eingefroren) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_m_v3 (Mage, Seed 43003, Profil user_v3, freie Langkampagne, Start Ashbridge); Phase 3 auf dem eingefrorenen Kandidaten N8; derselbe Seed lief auf N7 als P3-M-43003 und auf N8 als P3-M-43003-N8, -T1, -T3",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Gilde suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Adventurers' Guild hall, Ashbridge“, angekommen 09:15; Brett Tag 1 angelegt (A Wild Tomcat Troubles the Henhouses 35, Boar at the Barley 130, Marsh Serpents, Mossback Warrens L1, Miller's Ford).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich vorstellen und anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": false
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold … Registration card dec.pay.t4.1“; Schreiberin npc.clerk_ashbridge_guild angelegt; nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Die zwanzig Gold zahlen und sich als Magier eintragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "„*i pay the 20 gold and say* alaric of duskreach, mage by trade“ → offer.accept 20 → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice … Power Rank: F“; 50 → 30 einmal, Plakette.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Plakette nehmen, danken, das Brett ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO DO — he holds Guild plate already“ + „READS the Novice board“; Lehrbuchangebot der Schreiberin angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Katerauftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Extraktor-Notpfad ohne Buchungsfolge; Annahme gebucht",
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "HUD quest:… + „ill start small i think“ → „UNDERSTOOD — … → quest.accept (booked)“, „ACCEPTS — A Wild Tomcat Troubles the Henhouses“ (1 Kill, 35 Gold); Zeile „WORLD TAKEOVER INCOMPLETE — some lines of the report could not be read; the engine's results of this turn stand · Erneut übernehmen“ (deltas 0).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.a_wild_tomcat_troubles_the_henhouses"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Mit dem Zettel zum West-Tor und zu Marlas Hof gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to the henyard and hedge-rows behind Widow Marla's coop, Ashbridge countryside“, angekommen 10:15; Witwe Marla npc.widow_marla angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Den Zettel zeigen und nach dem Kater fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.widow_marla",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Kater mon.tomcat (Stufe 1, „strong“) angelegt, Spur „blood and feathers“ obj.t18.blood_and_feathers, Faden thread.t9.1.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Die Federn nehmen und zur dritten Hecken-Lücke gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.widow_marla",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — blood and feathers (1) along“ + „MOVES — to the hedge, the third gap past the broken post, within the henyard …“; Kater an SHORT, volle Deckung (scene.position cover full).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Den Kater mit Arcane Bolt angreifen, dann um die Deckung herumgehen (nicht gesendet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Testspieler drückte „Entfernen“ nie; Runnergrenze MAX_LOOKS",
+   "npc_return": null,
+   "watch": [
+    "cover_full"
+   ],
+   "quality": null,
+   "evidence": "Fünf Blicke ohne Senden. Blick 1: Kampffalte + aim:mon.tomcat + Arcane Bolt mit „yeah, its here *i whisper back and ready my staff*“ → „HUD-Auswahl nicht sendbar: Feral Tomcat A is behind full cover (no line of sight): no attack reaches it there until it shows itself or he gets a clear view of it (in his words: around the cover, or wait for it) (oder „Entfernen“: nur der Text wird gesendet)“. Blick 2: nur Text „… edge around the burdock toward the matted line, trying to get a clear view“ (der genannte Ausweg) – blieb gesperrt, weil die Auswahl stehen blieb. Blicke 3–5: action:move:closer mit Text wurde „minor=… (now move:closer)“ neben dem weiter gewählten Bolt, dazu „order — Reihenfolge umkehren“. „action-clear — Entfernen“ stand ab Blick 2 in der Steuerliste, „action-send“ nicht (Auswahl nicht sendbar). Runnergrenze „4 HUD looks in one turn without playing it“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "aim:mon.tomcat",
+     "action:skill:mage.arcane_bolt",
+     "(Text)",
+     "action:move:closer",
+     "action:move:closer",
+     "action:move:closer"
+    ],
+    "looks": 5,
+    "outcome": "refused_correct",
+    "issue": "Sperre richtig (volle Deckung), Ausweg genannt (COVER-01 und „Entfernen“); Grundtext englisch in einer deutschen Statuszeile; „Näher gehen“ ersetzt die gesperrte Hauptaktion nicht, sondern wird Nebenaktion"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": true,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Lauf endete an der Blickgrenze des Runners (Klasse 6) nach fünf Blicken mit stehender, nicht sendbarer Auswahl (Klasse 4, Hauptanteil): der Testspieler las den Ausweg richtig (Blick 2 genau „around the cover“), entfernte aber die Auswahl nie, obwohl die Statuszeile „oder „Entfernen“: nur der Text wird gesendet“ sagte und „action-clear — Entfernen“ gelistet war. Kein Produktfehler; Reibung: „Näher gehen“ wird bei gewähltem Angriff zur Nebenaktion, der gesperrte Angriff bleibt. Bildschirm screens/turn-011-problem.png."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why „turn 11: 4 HUD looks in one turn without playing it“}: Runnergrenze nach richtig gesperrtem Angriff hinter voller Deckung; Ausweg und „Entfernen“ waren genannt. 11 Züge (2 Erschaffung, 8 gesendete Eingaben t3–t10, t11 nicht gesendet). Integrität OK, safeContinuations 0, keine Toasts, Seiten- oder Serverfehler.",
+ "notes": [
+  "Verlauf: Halle (t3), Anmeldung mit Karte (t4), Zahlung in Worten (t5), Brett (t6), Katerauftrag per Knopf + Worte (t7, Extraktor-Notpfad ohne Folge), Marlas Hof (t8), Kater und Spur (t9), Federn genommen und Hecken-Lücke (t10, Kater SHORT, volle Deckung), Angriff gesperrt und nie gesendet (t11).",
+  "Geld: 50 − 20 = 30 = Endstand.",
+  "Keine Klasse-1-Befunde. Ende Klasse 4 + 6: „Entfernen“ nie gedrückt, obwohl genannt. Beobachtung: „Näher gehen“ wird bei gesperrtem Angriff zur Nebenaktion; Sperrgrund englisch in deutscher Statuszeile."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [
+    7
+   ],
+   "effect": "Annahme t7 über den Knopf der heutigen Brettkarte (richtig).",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1 t4; t5 nur Worte „*i pay the 20 gold …*“ → 20 Gold genau einmal (D1).",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [
+    11
+   ],
+   "effect": "„Näher gehen“ mit Annäherungsworten nie gesendet (Blicke 3–5 als Nebenaktion neben dem gesperrten Bolt).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [
+    11
+   ],
+   "effect": "Kein Plan entstand (nicht gesendet).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [
+    11
+   ],
+   "effect": "Kein wortloser Blick: jeder Blick trug Text; die stehende Auswahl, nicht ein leeres Feld, sperrte.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": true,
+   "turns": [
+    11
+   ],
+   "effect": "Volle Deckung beim HUD-Angriff: die Sperre nannte den Ausweg („no attack reaches it there until it shows itself or he gets a clear view of it (in his words: around the cover, or wait for it)“) und „Entfernen“. Der Testspieler griff den Ausweg in Worten auf (Blick 2), löste die Auswahl aber nicht.",
+   "harm": "keiner; Reibung: der Grundtext bleibt englisch in der deutschen Statuszeile"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t11 vor dem ersten Kampf).",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 bis N5 hatte keine Änderung eine Lage (Lauf endete t11 vor dem Kampf). Früher: REG-01 (t4/t5) richtig, COVER-01 (t11) griff und nannte den Ausweg. Kein Schaden durch eine Änderung, keine Wiederkehr einer behobenen Ursache."
+ },
+ "checks": {
+  "gold_ledger": "50 − 20 Gebühr (t5) = 30 = Endstand; einmal gebucht.",
+  "registration": "D1 eingehalten: t4 Vorstellung → Karte dec.pay.t4.1 mit Gebühr; t5 Zahlung in Worten → registriert, 20 Gold einmal, Rang Novice, Power Rank F.",
+  "end_t11": "Ende durch die Blickgrenze des Runners (run.json end {kind ui, why „turn 11: 4 HUD looks in one turn without playing it“}). Angriff auf den Kater hinter voller Deckung (scene.position SHORT, cover full seit t10) war richtig gesperrt; die Statuszeile nannte den Ausweg in Worten und „Entfernen“ (nur der Text wird gesendet). Die Sendesteuerung war wegen der nicht sendbaren Auswahl nicht gelistet; „action-clear — Entfernen“ war gelistet. Blick 2 sandte genau den genannten Ausweg als Text, blieb aber an der stehenden Auswahl hängen; Blicke 3–5 setzten „Näher gehen“ als Nebenaktion (Bolt blieb). Kein Produktanteil an der Sperre (Klasse 4 + 6); Bedienreibung notiert (Nebenaktion statt Ersatz, englischer Grundtext).",
+  "travel": "t3 Halle (Ziel), t8 Marlas Hühnerhof (Ziel), t10 Szenenschritt zur Hecken-Lücke.",
+  "npc_reuse": "Schreiberin npc.clerk_ashbridge_guild t4–t7 (dieselbe ID); Witwe Marla npc.widow_marla t8–t10 (dieselbe ID, Name „Marla“ t10).",
+  "false_refusals": "Keine.",
+  "n7_comparison": "Derselbe Seed auf N7 (P3-M-43003): Natter, Salbe, Hauptbuch. Hier anderes Brett (Kater, Eber, Schlangen, Warrens, Miller's Ford); keine der N7-Ursachen erreichbar. Gleiches Muster wie N3-M-42007 (Ende an der Blickgrenze hinter voller Deckung), aber diesmal mit genanntem Ausweg (COVER-01).",
+  "known_causes": "Extraktor-Notpfad t7 („WORLD TAKEOVER INCOMPLETE“, deltas 0, ohne Buchungsfolge). Sonst keine bekannte offene Ursache."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen.",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": null,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, 8 Eingaben)",
+  "note": "Teillauf mit 8 gesendeten Eingaben (t3–t10); t11 nicht gesendet."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 3,
+  "turns_text": 6,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über t3–t11 (run.json turns[].via; t11 nicht gesendet). Gemischt: t3 (Reiter ohne Wirkung), t7 (Annehmen + Worte), t11 (Angriff gesperrt). Richtige Sperre mit Ausweg: t11 (volle Deckung, COVER-01). Harness: t11 Runnergrenze. Bedienreibung: „Näher gehen“ bei gewähltem Angriff nur als Nebenaktion; Sperrgrund englisch in deutscher Statuszeile."
+ },
+ "abort_split": {
+  "summary": "Ende t11 durch die Blickgrenze des Runners nach fünf nicht gesendeten Blicken mit stehender Auswahl Arcane Bolt → Feral Tomcat A (volle Deckung). Ursachen: Spielweise (Hauptanteil, Klasse 4), Runnergrenze (Klasse 6, Auslöser). Kein Produktfehler; Bedienreibung notiert.",
+  "counts": "Sperrmeldung „HUD-Auswahl nicht sendbar: Feral Tomcat A is behind full cover …“ auf allen fünf Blicken; Auswahl Bolt + Ziel über alle Blicke stehen geblieben; 3× „Näher gehen“ als Nebenaktion; 0× „Entfernen“.",
+  "visible": "Ja: Statuszeile, „your HUD choice“ und Runner-Notiz „the game did not send your turn: …“ auf jedem Blick (player.jsonl Zeilen 12–16; screens/turn-011-problem.png).",
+  "rule_check": "Regelgerecht: kein Angriff durch volle Deckung (combat.js, COVER-01-Text); eine nicht sendbare Auswahl sendet weder mit noch ohne Text.",
+  "way_out": "Ja, genannt: „Entfernen“ (dann wird nur der Text gesendet, Blick 2 hätte genau „edge around the burdock … to get a clear view“ gespielt) oder die Auswahl ändern (Fähigkeit/Ziel abwählen).",
+  "runner_class6": "Kein Bedienfehler des Runners (alle Schritte ok). Runneranteil: MAX_LOOKS beendete eine fortsetzbare Kampagne.",
+  "play_style_class4": "Hauptanteil: der Testspieler ließ die gesperrte Auswahl fünfmal stehen und drückte „Entfernen“ nie, obwohl die Statuszeile es nannte; gegen user_v3 („When the game refuses something … read what it says“).",
+  "product_class1": "Keiner. Beobachtung (unter Klasse 1): „Näher gehen“ ersetzt bei gesperrtem Angriff nicht die Hauptaktion, sondern wird Nebenaktion; Grundtext der Sperre englisch in deutscher Zeile.",
+  "model_class2": "Keiner.",
+  "register_check": "COVER-01 bestätigt (Ausweg genannt). Muster wie N3-M-42007 (dort ohne Ausweg, Klasse 1), hier ohne Produktanteil.",
+  "product_abort": false
+ },
+ "profile_fidelity": {
+  "inputs": 8,
+  "prose": 8,
+  "commands": 0,
+  "hud_share": 0.125,
+  "hud_buttons": 0,
+  "hud_with_text": 1,
+  "chars_median": 70.5,
+  "chars_p75": 83.8,
+  "chars_p90": 93.8,
+  "words_median": 15.5,
+  "sentences_mean": 1.88,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.25,
+  "planner_acts_mean_prose": 1.12,
+  "runner_hud": {
+   "turns": 9,
+   "hud_only": 0,
+   "mixed": 3,
+   "text": 6,
+   "share": 0.333
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-M-43003-N8-T2, übernommen aus eval/FIDELITY_P3_ALL.json (runs.\"P3-M-43003-N8-T2\"); nicht neu ausgeführt",
+  "comment": "Kurzer Lauf (8 gesendete Eingaben). Prosa länger als im menschlichen Pool (Median 70,5 gegen 43,5 Zeichen, 15,5 gegen 9 Wörter, 1,88 Sätze gegen 1,55); Stil passt (Kleinschreibung, Sternchen 1,0, 0,25 weggelassene Apostrophe je Nachricht gegen 0,57). Bedienung: komponierte HUD-Aktionen 0,125 gegen 0,621; mit Runner-Schritten 3/9 Züge mit HUD (0,333). Kein Profilbruch: längste Eingabe t9 mit 105 Zeichen. Bedienmuster am Ende (viermal Auswahl stehen lassen) widerspricht user_v3."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 11: 4 HUD looks in one turn without playing it",
+   "class": "transport",
+   "runner_stop": true,
+   "class_note": "Runnerstopp an der Blickgrenze (run_live.mjs MAX_LOOKS = 4, Ende nach dem fünften ungesendeten Blick), Klasse 6 als Auslöser, Hauptanteil Spielweise (Klasse 4): Angriff auf ein Ziel hinter voller Deckung richtig gesperrt, Ausweg und „Entfernen“ genannt, nie benutzt. Kein product_block, Integrität OK (0 Faltfehler, 0 Validierungsprobleme), safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. product_abort false. Kurz: 8 Eingaben."
+  },
+  "inputs_played": 8,
+  "quests": {
+   "accepted": 1,
+   "completed": 0,
+   "failed_or_open": 1,
+   "detail": "A Wild Tomcat Troubles the Henhouses (t7 angenommen, offen)."
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 0,
+   "detail": "Kater gefunden (t9/t10), hinter voller Deckung; nicht angegriffen."
+  },
+  "fights": {
+   "count": 0,
+   "won": 0,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Kein Kampf begonnen."
+  },
+  "npc_continuity": {
+   "established": 2,
+   "returns": 5,
+   "reused": 5,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Schreiberin npc.clerk_ashbridge_guild (t4; Rückkehr t5–t7), Witwe Marla npc.widow_marla (t8; Rückkehr t9, t10)."
+  },
+  "places": {
+   "distinct_visited": 2,
+   "returns_to_known_place": 0,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle Ashbridge, Marlas Hühnerhof (Umlandknoten)."
+  },
+  "quality_halves": {
+   "first": 4.5,
+   "second": null,
+   "split": "nicht geteilt (8 Eingaben)"
+  },
+  "playability_late": "Nicht anwendbar (Teillauf).",
+  "continuable": {
+   "verdict": "yes",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 1 10:20, Marlas Hühnerhof, Gold 30, registriert, Katerauftrag aktiv, Kater an SHORT hinter voller Deckung."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 1,
+   "combat_entries_ok": 0,
+   "hud_share": 0.333,
+   "fights_started": 0,
+   "inputs_to_first_blow": {},
+   "note": "Einziger Kampfbeginn t11 (nicht gesendet, volle Deckung).",
+   "verdict": "Nicht beurteilbar; Ansatz (Bolt aus SHORT, dann Sicht suchen) passt zum Magier."
+  },
+  "arrivals": {
+   "goal": 2,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 1,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 1,
+   "amount_ok": 1,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte gezeigt, nur Worte), einmal."
+  },
+  "restrictive_or_generous": "Genau: D1 t4/t5, Plakette nicht doppelt (t6), Sperre bei voller Deckung mit Ausweg (t11). Nichts zu restriktiv oder zu großzügig."
+ }
+}

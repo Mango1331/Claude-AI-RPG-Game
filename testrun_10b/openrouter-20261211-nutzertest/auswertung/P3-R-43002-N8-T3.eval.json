@@ -1,0 +1,3051 @@
+{
+ "run": "P3-R-43002-N8-T3",
+ "run_dir": "runs/P3-R-43002-N8-T3/20261211-070824Z-nu_free_r_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287, endgültig eingefroren) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 43002, Profil user_v3, freie Langkampagne, Start Glassmere); Phase 3 auf dem eingefrorenen Kandidaten N8; derselbe Seed lief auf N7 als P3-R-43002 und auf N8 als P3-R-43002-N8, -T1, -T2",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES — to Adventurers' Guild hall, Glassmere“, 09:00 → 09:20; Schreiber npc.n_guildclerk angelegt; Brett Tag 1 angelegt (Cull Feral Dogs at the Tannery Flats 80, Glimmerdeep L1, Cull one wolf at the roadside coppice 30, Check the Milestone Ford 40).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich vorstellen und anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold … Registration card dec.pay.t4.2“; Schreiber nennt die Gebühr, nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Die genannte Gebühr von zwanzig Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "„yes twenty it is *i say and pay the fee*“ + Knopf pay:dec.pay.t4.2 → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice … Power Rank: F“; coin pc −20 (50 → 30), genau einmal.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2 („Bezahlen…“)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Das Novizenbrett lesen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "board.read → „READS the Novice board“; Brettkarten im Chat.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Wolfsauftrag am Gebüsch annehmen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„Annehmen“ → „ACCEPTS — Cull one wolf at the roadside coppice east of Glassmere“, Vertragszettel; Auftraggeberin Dagny Orrick angelegt. Erzähler führte ihn aus der Halle → OVERREACH-Zeile auf dem Bildschirm, nicht übernommen.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_wolf_at_the_roadside_coppice_east_of_glassmere"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler ließ ihn die Halle verlassen; als OVERREACH sichtbar zurückgenommen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Zum Gebüsch östlich der Stadt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the roadside coppice east of Glassmere“, angekommen (+60 min).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Spuren lesen und ins Gebüsch schleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„SEARCHES … SEARCH CHECK (PER 6 vs 6): 50% (d100 45) → SUCCESS“; Wolf A an SHORT.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Per HUD näher gehen und Razor Cut auf Wolf A",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "„COMBAT START … Wolf A“ (Wolf zuerst am Zug), sein Schritt näher wurde gemacht, Razor Cut traf; Wolf A DEFEATED, XP 60, Beute, quest.ready.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.crlwolf_coppice",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Blick 2 mit ungültigem Schlüssel „aim=…“ (Testspieler, nichts gesendet); danach richtig gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Unterarm verbinden und nach Glassmere zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„DOES — i wrap my forearm … It books nothing“ + „GOES — to Glassmere“, angekommen 11:45.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung, die Worte trugen den Zug"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Zum Schalter gehen und den Wolfsauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "In Glassmere: „GOES — to Adventurers' Guild hall, Glassmere … (booked)“ + „TURNS IN … pays 30 gold“; Gold 30 → 60 einmal; Stufe 2 (DESK-03-Pfad).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Punkte verteilen (dex 3, vit 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Wert DEX (Regel)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \"dex\". Nothing was assigned … stats: STR, VIT, AGI, INT, PER, WIL“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Punkte verteilen (AGI 3, VIT 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„AGI +3 … VIT +2 … Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Den Hundeauftrag an der Gerberei annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Worte + „Annehmen“ → „ACCEPTS — Cull the Feral Dogs at the Tannery Flats“ (4 Kills, 80 Gold); Wexlow angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_feral_dogs_at_the_tannery_flats"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Zu den Gerbereiflächen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the tannery scrap flats south of Glassmere“, angekommen; Arbeiter npc.tannery_worker_1.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Zum Zählschuppen gehen, um Wexlow zu finden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {new: counting shed} → Halt unterwegs (moves halt:1) durch drei Hunde; Zählschuppen als Unterort angelegt; erzählter Angriff abgewiesen („has not committed an attack … no attack or damage was booked“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Klinge ziehen und den Kampf mit dem nächsten Hund beginnen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Reichweitenregel: Angriff an SHORT ohne erklärten Schritt",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "use_skill null auf Hund an SHORT → „COMBAT — not possible: Feral Dog B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)“, nichts verbraucht.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Falte war schon offen; die Worte trugen den Zug"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Den nahen Hund angreifen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD Basic Attack → Hund B + Worte: „COMBAT START … Alaric: Basic Attack → Feral Dog B … DEFEATED“; D und C bissen (HP 74 → 61). „VISIBLE THREATS“ sichtbar.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.basic_attack",
+     "aim:mon.cferal_dogs_flats_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Sich losreißen und den Hund am Bein schneiden (Razor Cut auf Hund D)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: „wrench free“ als Rückzug gelesen; die Reichweitenmeldung nannte den Abstand nach dem Rückzug als jetzigen",
+   "npc_return": null,
+   "watch": [
+    "hud_text_mismatch",
+    "new_issue:range_message_after_minor_move"
+   ],
+   "quality": 2,
+   "evidence": "Auswahl Razor Cut → Feral Dog D (Panel: D ENGAGED); Plan move away („i wrench free“) + Razor Cut → Systemzeile „Feral Dog D is at SHORT; Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first)“, nichts verbraucht.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cferal_dogs_flats_3",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "Auswahl allein war zulässig (D ENGAGED); der Textschritt „wrench free“ kam als Rückzug dazu, die Meldung widersprach dem Panel"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Spieler: „*i wrench free and cut at the dog on my leg*“ + HUD Razor Cut → Feral Dog D (ENGAGED). Engine: Planer las „wrench free“ als move away (Nebenaktion neben der Auswahl), der Probelauf wich erst zurück und fand D dann an SHORT → „Feral Dog D is at SHORT … no movement was declared with it (step closer first)“. Hauptursache Planer (Klasse 2). Produktanteil: die Meldung aus src/combat.js resolveAttack (illegal-Text mit bandBefore) nennt den Abstand nach seinem eigenen Rückzug als jetzigen und behauptet „no movement was declared“, obwohl eine Bewegung erklärt war; das Panel zeigte D an ENGAGED. Gleiche Meldung t42 Blick 4 (Evasive Step näher: „Feral Dog G is at MEDIUM … no movement was declared“). Nicht blockierend: t21 Razor Cut per HUD allein."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Razor Cut auf Hund C (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Buchung; Extraktor verwarf 2 Zeilen (Weltübernahme unvollständig angezeigt)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "„Alaric: Razor Cut → Feral Dog C … DEFEATED“; D biss (HP 53). „WORLD TAKEOVER INCOMPLETE — 2 lines … could not be read“ auf dem Bildschirm.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.cferal_dogs_flats_2",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Den letzten Hund vom Bein schneiden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Basic Attack → Feral Dog D 27 (HP 28 → 1); D biss (HP 44).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cferal_dogs_flats_3",
+     "select-skill:rogue.basic_attack"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Blick mit „action-send“, das nicht auf dem Bildschirm stand (Testspieler); gesendet mit Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Hund D mit Razor Cut erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„Razor Cut → Feral Dog D … DEFEATED … COMBAT END … +240 XP … LEVEL UP → Level 3“; Beute 3 Felle, 6 Fänge.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.razor_cut",
+     "select-target:mon.cferal_dogs_flats_3",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Punkte verteilen (STR 3, VIT 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„STR +3 -> 8 · VIT +2 -> 9“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Vorsichtig zum Haufen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the big heap, within the tannery scrap flats“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Zurücktreten und warten, bis der Hund herauskommt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„WAITS for the feral dog to come out of the den“; Korrekturen: Hund der Erzählung nicht angelegt (Gruppe unklar), erzählter Angriff von „mon.cferal_dogs_flats_4“ nicht gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler ließ einen Hund angreifen, den die Engine nicht führte (Angriff nicht gebucht, Korrektur an den Erzähler); der Spieler reagierte t27 auf diesen erzählten Ansprung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Ausweichen und dem anspringenden Hund an die Kehle stechen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Ansprung nur erzählt (t26); Hund an MEDIUM, kein Kampf; Ausweichschritt außerhalb des Kampfs wirkungslos",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan Evasive Step + use_skill null → „Skill not executed outside combat (nothing spent, no effect)“ und „NOT TAKEN — not taken this turn (one main action per turn): \"stab for its throat as it lunges\"“. Hund A stand an MEDIUM (t28).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Reaktion auf einen nur erzählten Ansprung. Ablehnung im Ergebnis richtig, die genannte Begründung („one main action per turn“) traf aber nicht den eigentlichen Grund (Abstand MEDIUM); der Planer machte den Ausweichschritt zur Hauptaktion."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Herumwirbeln und den Dolch in den Nacken treiben",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Reichweitenregel (MEDIUM ohne Schritt); Meldung nennt die Lösung",
+   "npc_return": {
+    "who": "npc.wexlow",
+    "reused": true
+   },
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "„COMBAT — not possible: Feral Dog A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.“ Wexlow: „you'll have to cross to it“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Die Lücke überqueren und zustechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan move closer + Angriff → „COMBAT START … Feral Dog A › Alaric“; der Hund sprang zuerst (Biss), sein Schritt und Basic Attack folgten; HP 37 → 30.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Falte geöffnet, Worte trugen Schritt und Angriff"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Hund A erledigen (HUD Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„Basic Attack → Feral Dog A … DEFEATED“, XP 120; Auftrag 4/4 bereit. Korrektur an den Erzähler „The engine's fights have killed none of the fourth …“ (falsch: A war getötet).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Falsche Todeskorrektur aus combat_truth („killed none of the fourth“, t31 „killed 5 of the four feral dogs (1 still alive here)“): bekannte offene Ursache (Welle D, combat_truth.js / arrivalEvents). Ohne Wirkung auf Zählung und Abgabe (t33 80 Gold)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Nach dem Preis für Wasser und Lappen fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.wexlow",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Bildschirm „PRICE OPEN — Wexlow for rag and dipper of clean water: no binding total…“; Wexlow: „Nothing, man“. Lappen/Schöpfer als Ding am Boden.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Bisse waschen und verbinden, dann zur Gilde",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„USES HERE — wet rag and scoop of water … stays where it lies“ + „GOES — to Adventurers' Guild hall, Glassmere“, angekommen 14:11. Der Boden-Entwurf „I take …“ wurde als Benutzen gelesen (passend zu den Worten).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"wet rag and scoop of water\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Entwurf „Take“ wurde zu „use here“, ohne Schaden"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Hundeauftrag abgeben und die angebotene Salbe nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Buchung; Extraktor verwarf 1 Zeile",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "„TURNS IN … pays 80 gold. Wallet 140 gold“ + „TAKES — pot of salve“; Stufe 4. Bildschirm „WORLD TAKEOVER INCOMPLETE — 1 line“; coin.gift (schema) abgewiesen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 34,
+   "intent": "Salbe nehmen und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO DO — he holds pot of marigold salve already“ + „READS the Novice board“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Den Furtauftrag nehmen, erst zur Furt, dann rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "„ACCEPTS — Check the Milestone Ford After the Storms“ + „GOES — to Milestone Ford … (booked)“ + „OPEN QUESTION — then rest: How long …“. Doppelter Schreiber npc.clerk angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Zweite Schreiber-Entität npc.clerk neben npc.n_guildclerk (ohne Folgen; ab t55 wieder npc.n_guildclerk)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Punkte verteilen (str 3, vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„STR +3 · VIT +2“ (Kleinschreibung angenommen).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Drei Stunden rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„RESTS for 180 minutes … HP 30→67/125, STA 65→100/100“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Zum Haus der Zöllnerin in Harrowfield gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to toll-keeper's house at Harrowfield“, angekommen; Zöllnerin npc.toll_keeper_harrowfield_woman, Hofhund.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 39,
+   "intent": "Bericht geben und den Zettel übergeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GIVES — Guild contract slip: Check the Milestone Ford … to the toll-keeper“ + quest.ready („the toll-keeper has the report“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Vertragszettel blieb bei der Zöllnerin; die Abgabe t56 („the ford slip first *i … hold it out*“) ging trotzdem durch (großzügig, ohne Schaden)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 40,
+   "intent": "Abendessen annehmen und eintreten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Kauf ohne genannten Gesamtpreis richtig nicht gebucht (D3); das Eintreten gelang",
+   "npc_return": {
+    "who": "npc.toll_keeper_harrowfield_woman",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "buy any_price → „NOT BOUGHT — bread and supper from the pot: the seller named no binding total“; nach der Antwort Angebot offer.t80.3 (2 Gold) angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Zwei Gold für das Abendessen zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS the offer — bowl of barley, leeks and salt meat with sliced bread for 2 gold“; coin −2 (140 → 138), Schale angelegt. Drei Furthunde erscheinen an LONG.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "Hinausschlüpfen und den nächsten Hund angehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "„COMBAT START … Alaric: moves closer (Feral Dog G LONG → MEDIUM) · ATTACK NOT MADE — … his declared approach brings him to MEDIUM; Razor Cut reaches ENGAGED at most (2 more bands …)“; Hunde sprinten heran.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.crgford_dogs_2",
+     "minor=move:closer"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "Blick 1 Basic Attack an LONG richtig gesperrt mit Hinweis „Näher gehen“; Blick 3 „action-send“ nicht auf dem Bildschirm (Testspieler); Blick 4 mit Evasive Step näher gesperrt mit irreführender Zeile „Feral Dog G is at MEDIUM … no movement was declared“; gesendet mit Näher gehen"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 43,
+   "intent": "Razor Cut auf Hund G (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„Razor Cut → Feral Dog G … DEFEATED“; HP 57.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.razor_cut",
+     "select-target:mon.crgford_dogs_2",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 44,
+   "intent": "Razor Cut auf Hund F (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„Razor Cut → Feral Dog F … DEFEATED“; HP 52. Erzähler ließ H abziehen, im Zustand lief der Kampf weiter.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.crgford_dogs_1",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählung „H weicht zurück“ bei laufendem Kampf; t45/t46 folgten daraus."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 45,
+   "intent": "Den letzten Hund laufen lassen und von der Furt zurücktreten",
+   "mechanical": true,
+   "legit": "unclear",
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Widerspruch HUD (Angriff aus Blick 1 blieb gewählt) und Text (Verneinung); D6 richtig erklärt",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 4,
+   "evidence": "D6: „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Razor Cut → Feral Dog H → Evasive Step · zurück“ … Dein Text: „let it go its done …“ – geplant als Bewegung zurück“ + drei Lösungen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=skill:rogue.evasive_step:away",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "Razor Cut → H aus dem Blick blieb gewählt; Meldung auf Deutsch mit Lösungen (HUD-19)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 46,
+   "intent": "Der Zöllnerin zum Haus folgen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Reise im laufenden Kampf (Regel, Lösung genannt)",
+   "npc_return": {
+    "who": "npc.toll_keeper_harrowfield_woman",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT TAKEN — travel is not possible during a fight; to get away, flee: \"i follow her up to the house\"“; Hund H kam wieder.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Herumdrehen und Hund H schneiden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„Razor Cut → Feral Dog H … DEFEATED … +180 XP … LEVEL UP → Level 5“; Razor Cut P2.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.crgford_dogs_3",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 48,
+   "intent": "Punkte verteilen (VIT 3, STA 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "STA ist kein Attribut (Regel)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \"STA\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 49,
+   "intent": "Punkte verteilen (VIT 3, AGI 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„VIT +3 -> 14 · AGI +2 -> 11“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 50,
+   "intent": "Arm versorgen lassen, Salbe und Eintopf nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.toll_keeper_harrowfield_woman",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — crock of waxy grey salve“ + „TAKES — bowl of barley, root and salt pork stew“; danach Gebot der Zöllnerin offer.t100.4 (2 Gold für alle Felle und Fänge) und erzählter Lohn „for the work … I can give five. Five gold“ (nicht als Angebot gemeldet).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"crock of waxy grey salve\" from the ground.",
+     "draft:I take \"bowl of barley, root and salt pork stew\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 51,
+   "intent": "Lohn von fünf Gold annehmen und ihr Felle und Fänge lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: Lohn von 5 Gold vom Verkaufserlös 2 Gold desselben Gebers verschluckt (world.js coinRefusal, credited-Zweig)",
+   "npc_return": {
+    "who": "npc.toll_keeper_harrowfield_woman",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift",
+    "money_without_amount",
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "Plan nur offer.accept offer.t100.4 → „SALE COMPLETE · +2 gold“ (138 → 140). Antwort: „Five for the work … And the two for the skins … So seven all told“. Extraktor coin.gift 5 (relation independent, why „pay for the night's work at the ford, on top of the skins already paid“) → REJECTED engine_booked: „the engine credited the toll-keeper's 2 gold (…) to him already; the reply shows that coin handed over, not new coin“. Bildschirm zeigte nur SALE COMPLETE und PRICE OPEN (Unterkunft).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Spieler: „*i nod* deal, five gold for the work. i leave you the pelts and fangs, theyd only weigh me down“. Engine: Verkauf der Beute für 2 Gold gebucht (richtig); der in der Antwort übergebene Lohn „Five for the work“ (coin.gift 5, independent) wurde mit engine_booked abgewiesen, still (keine Quittungskarte, keine Zeile auf dem Bildschirm, Korrektur nur an den Erzähler). Ursache: src/v4/world.js, giftFree-Pfad für coin.gift: die Geldworte „Five for the work“ tragen kein Münzwort → ev.state missing → vor receiptCard ruft der credited-Zweig coinRefusal(d, from, false); dort sucht .find((c) => !separate || (!told && c.gold === d.gold)) jede Gutschrift desselben Gebers aus diesem oder dem letzten Zug und vergleicht den Betrag nur, wenn das why ein „separate“-Wort enthält; „on top of“ steht nicht in der Liste → die 2-Gold-Verkaufsgutschrift „ist“ der 5-Gold-Lohn. Modellanteil: der Lohn aus t50 („I can give five. Five gold“) wurde nie als Angebot gemeldet, und t52 meldete der Extraktor die sieben Gold als trade_settlement. Nicht blockierend für das Spiel; 5 Gold im Erleben erhalten, im Zustand nie gebucht. Gleiches Symptom wie RCPT-01 (klar erzählte Zahlung nicht gebucht), anderer Pfad."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Am Feuer übernachten und die sieben Gold nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Folge von t51: die 5 Gold Lohn blieben ungebucht; Extraktor meldete die Übergabe als Verkaufserlös",
+   "npc_return": {
+    "who": "npc.toll_keeper_harrowfield_woman",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift",
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "„TAKES — the seven gold on the table … (coin the engine already paid him is not counted again)“ + „RESTS … until morning … 806 minutes … HP 52→145/145“; coin.gift 7 (trade_settlement) → REJECTED engine_booked „proceeds of a trade are paid only through its accepted bid or offer“. Erzählung: „she counted them into his palm … the seven weighed good and heavy“. Gold bleibt 140.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Die Übergabe „seven all told“ (5 Lohn + 2 Verkauf, schon gebucht) meldete der Extraktor als trade_settlement → richtig nach Regel abgewiesen, doch der Lohnanteil ging damit endgültig verloren. Erzählung und Zustand weichen um 5 Gold ab (Fehlbuchung im Erleben)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Etwas Haferbrei essen und hinausgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Buchung; Extraktor verwarf 1 Zeile; „stepping out“ als Weg in den allgemeinen Umlandknoten",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "„USES HERE — pot of porridge … it is not his“ + „GOES — to Glassmere countryside“ (allgemeiner Umlandknoten, +15 min); Zöllnerin mit ihm dorthin verschoben. „WORLD TAKEOVER INCOMPLETE — 1 line“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"pot of porridge\" from the ground.",
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Entwurf „Take“ wurde „use here“ (Brei gehörte ihr)"
+   },
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Leichte Ortsdrift: „before stepping out“ führte in loc.glassmere.umland statt vor das Haus; die Zöllnerin wurde mit verschoben. Ohne Folgen (t54 nach Glassmere)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 54,
+   "intent": "Nach Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Glassmere“, angekommen 09:15 Tag 2.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 55,
+   "intent": "Zum Schalterfenster gehen und das Brett ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "In Glassmere: „GOES — to Adventurers' Guild hall, Glassmere … (booked)“ + „READS the Novice board“; Glimmerdeep (Tag 1) expired; Tag-2-Brett (Hunde 65 ×4, Wolf 40, Harrowfield-Eber 130, Glimmerdeep #2, Deed Box 60/30).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 56,
+   "intent": "Furtauftrag abgeben und den neuen Hundeauftrag nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TURNS IN — Check the Milestone Ford … pays 40 gold. Wallet 180 gold“ + „ACCEPTS — Cull the feral dogs on the tannery scrap flats“; Perrin npc.tanner_lad angelegt. Erzählung „Twenty-two gold in two days“ (falsche Summe).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_feral_dogs_on_the_tannery_scrap_flats"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählte Summe „Twenty-two gold in two days“ falsch; Abgabe ohne den Zettel im Besitz (t39 an die Zöllnerin gegeben) angenommen."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 57,
+   "intent": "Den Deed-Box-Auftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — The tanners' deed box in the counting shed“ (RECOVER, lost at counting shed, found anywhere counts; 60 Gold, 30 für REACH).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_tanners_deed_box_in_the_counting_shed"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 58,
+   "intent": "Mit Perrin als Führer zu den Gerbereiflächen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.tanner_lad",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the tannery scrap flats … Only with Perrin leading him“, angekommen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Perrin am dritten Gestell vorbei folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to past the third range, toward the scrap-heaps“; Planer nannte als Führer npc.wexlow statt Perrin.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Führer im Plan Wexlow statt Perrin; Szenenschritt ohne Folgen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 60,
+   "intent": "Zurücktreten, Perrin zurückschicken, die Tunnel beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Reparierter Plan: Rückschritt gestrichen → „NOTHING TO BOOK“; Hunde und Welpe erscheinen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planerreparatur strich den Rückschritt (außerhalb des Kampfs ohne Wirkung)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 61,
+   "intent": "Abwarten, bis der Hund sich festlegt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS letting the feral dog make the first move“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Falte war offen, Worte trugen den Zug"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 62,
+   "intent": "Schnell herantreten und den Hund mit dem Riss im Ohr schneiden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Näher gehen + Razor Cut → „COMBAT START … moves closer … Razor Cut → torn-ear dog … DEFEATED“; Stufe 6.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "aim:mon.monscrapflat_torn_ear_dog",
+     "action:move:closer",
+     "open:combat-start"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 63,
+   "intent": "Punkte verteilen (AGI 3, STA 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "STA ist kein Attribut (Regel, zweites Mal)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \"STA\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 64,
+   "intent": "Punkte verteilen (AGI 3, INT 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„AGI +3 -> 14 · INT +2 -> 7“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 65,
+   "intent": "Lappen nehmen und auf den nächsten Hund losgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "zwei gleichwertige Ziele: Nachfrage richtig; das Nehmen des Lappens wartete mit (t66 ohne Lappen beantwortet, genommen erst t71); Optionen mit internen IDs",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "CLARIFY „Which dog do you go for? Options: mon.monscrapflat_pack_in_tunnel_1 (Feral Dog I in the tunnel · mon.monscrapflat_pack_in_tunnel_2 (Feral Dog J in the tunnel … Also waiting with it: \"i pick up the rag …\"“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"wet rag and scoop of water\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Entwurf wartete mit der Nachfrage"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Optionen der Nachfrage zeigten interne IDs („mon.monscrapflat_pack_in_tunnel_1 (Feral Dog I in the tunnel“) statt der Namen; verständlich, aber roh."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 66,
+   "intent": "Auf den ersten Hund im Tunnel losgehen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Reichweitenregel („go for“ ohne Schritt)",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "„COMBAT — not possible: Feral Dog I is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first).“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Meldung nannte I an MEDIUM, t67 rückte er „LONG → MEDIUM“: der Abstand wechselte zwischen den Zügen ohne Engine-Schritt (Erzählung/Extraktor)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 67,
+   "intent": "Auf den Hund am Tunnelmund zugehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "„MOVED — Feral Dog I LONG → MEDIUM“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.monscrapflat_pack_in_tunnel_1",
+     "action:move:closer",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick 1 ohne Ziel richtig gesperrt („Aktionsziel wählen.“)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 68,
+   "intent": "Bis an den Tunnelmund treten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVED — Feral Dog I MEDIUM → SHORT“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.monscrapflat_pack_in_tunnel_1",
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 69,
+   "intent": "Den anstürmenden Hund mit Razor Cut empfangen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "„COMBAT START … Alaric 21 … moves closer (Feral Dog I SHORT → ENGAGED) · Razor Cut → Feral Dog I … DEFEATED“; J sprintet heran.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "action:move:closer",
+     "aim:mon.monscrapflat_pack_in_tunnel_1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick 1 ohne Schritt richtig gesperrt mit Hinweis „„Näher gehen“ zusätzlich wählen“"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Näher gehen und Razor Cut auf Hund J (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„moves closer (Feral Dog J SHORT → ENGAGED) · Razor Cut … DEFEATED … +300 XP“; Zählung 3/4 (Welpe zählt nicht: „grown dog kind“).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.monscrapflat_pack_in_tunnel_2",
+     "action:move:closer",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "Lappen nehmen, Klinge abwischen, zum Zählschuppen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — wet rag and scoop of water“ + „USES“ + „GOES — to counting shed“; REACH erledigt; OVERREACH (Lappen zurückgelassen) auf dem Bildschirm zurückgenommen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"wet rag and scoop of water\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 72,
+   "intent": "Leise in den Schuppen schleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the lighter patch in the dark, within counting shed“; „LOCAL STEALTH — counting shed: SUCCESS“; Welpe im Schuppen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "Zur Tür zurückweichen und dem Welpen den Weg lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — one step back from Feral Dog K (SHORT → MEDIUM)“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 74,
+   "intent": "Unter der Bank und in den Stapeln nach der Kiste suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "„SEARCH CHECK (PER 6 vs 6): 50% (d100 50) → SUCCESS — he finds the tanners' deed box (obj.q.the_tanners_deed_box_in_the_counting_shed.a2)“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 75,
+   "intent": "Die Kiste nehmen und hinausgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "„TAKES — the tanners' deed box“ + „GOES — out into the tannery scrap flats“; Auftrag READY erst mit Besitz.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"the tanners' deed box\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 76,
+   "intent": "Den Welpen meiden und zurück in die Stadt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to Glassmere“, angekommen 13:00.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-clear"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick 1 Razor Cut auf den Welpen an SHORT richtig gesperrt mit Hinweis „Näher gehen“; „Entfernen“ genutzt"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "In die Halle gehen und Hundeauftrag und Kiste abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Hundeauftrag richtig abgewiesen (3/4); Kistenabgabe gebucht",
+   "npc_return": {
+    "who": "npc.n_guildclerk",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "Reparierter Plan: „GOES — to Adventurers' Guild hall, Glassmere (booked)“ + „TURNS IN — Cull the feral dogs …: the desk refuses it, the engine counts 3 of 4 feral dogs“ + „TURNS IN — The tanners' deed box …: pays 60 gold. Wallet 240 gold. He hands over the tanners' deed box“; Stufe 7.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    51,
+    52
+   ],
+   "cause": "Lohn der Zöllnerin (5 Gold) nie gebucht: t51 vom Verkaufserlös desselben Gebers verschluckt (world.js coinRefusal, credited-Zweig), t52 die sieben Gold als Verkaufserlös abgewiesen; aufgegeben",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind harness, why „player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary … below the turn reserve 0.03: no new turn)). No retry sent.“}: Laborbudgetgrenze je Lauf, Klasse 6. 77 Züge (2 Erschaffung, 75 Eingaben t3–t77). Integrität OK, safeContinuations 0, transportResumes [], keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Knopf + Worte, 20 Gold), Wolf am Gebüsch (t10, Abgabe t12 über DESK-03, 30, Stufe 2), Hunde an der Gerberei (t17 Halt, Kämpfe t19–t30, Abgabe t33, 80, Stufe 4), Furt (t35, REACH) und Haus der Zöllnerin (t38–t53: Bericht, Abendessen 2 Gold, Furthunde t42–t47, Stufe 5, Verkauf der Beute 2 Gold, Lohn 5 Gold verloren, Nacht am Feuer), Tag 2: Abgabe Furt 40 (t56), Hunde 3/4 (t62–t70, Stufe 6), Deed Box gefunden t74 und abgegeben t77 (60, Stufe 7). Endstand Gold 240, Stufe 7.",
+  "Geld: 50 − 20 + 30 + 80 − 2 + 2 + 40 + 60 = 240 = Endstand, jede Änderung genau einmal; Kupfer/Silber nie gebucht. Nicht gebucht: 5 Gold Lohn der Zöllnerin (t51/t52), im Erleben erhalten.",
+  "Klasse 1: t51 Lohn „Five for the work“ vom Verkaufserlös 2 Gold desselben Gebers verschluckt (world.js giftFree → credited-Zweig coinRefusal: Betrag nur bei „separate“-Wort verglichen), still, nicht blockierend, 5 Gold verloren; Modellanteil (Lohn t50 nicht als Angebot gemeldet, t52 als trade_settlement). Klasse 2 mit Produktanteil: t20 „wrench free“ als Rückzug dazugeplant, Meldung „D is at SHORT … no movement was declared“ gegen das Panel (combat.js resolveAttack), ebenso t42 Blick 4.",
+  "Bekannte offene Ursachen: falsche Todeskorrektur combat_truth t30/t31 (ohne Wirkung), leichte Ortsdrift t53; Extraktor-Notpfad t21/t33/t53. Nicht aufgetreten: GIVE-DESK (Kiste mit „turn in“ abgegeben), COND-01, verfallene Karten, Rivalen-Ablehnungen, npc_actor-Adjektiv, verlorene Annäherung beim Kampfbeginn.",
+  "Positiv: D1, D4 (Suche, Bindung mit Besitz, eine Auszahlung, keine Kopie) und D6 (t45 mit Lösungen) sauber; HUD-Annäherung beim Kampfbeginn fünfmal richtig; Reichweitensperren nannten die Lösung; Schreiber über zwei Tage dieselbe ID; zweite Hälfte so gut wie die erste (4,14 gegen 4,17). Vergleich N7: Linse/Rivale traten nicht auf (anderes Brett)."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Kapitulation, keine Forderung, kein Angebot an Gegner; alle sechs Kämpfe gewonnen.",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [
+    55,
+    56,
+    57
+   ],
+   "effect": "Tag-2-Brett t55 (Glimmerdeep vom Tag 1 expired); Klicks t56/t57 nur auf neue Aushänge, kein abgelaufener Aushang angeklickt.",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [
+    41
+   ],
+   "effect": "Kauf t41 (Abendessen 2 Gold) ohne vorher gezeigtes Ding; die Schale entstand beim Kauf, keine Kopie. t50 Salbe und Eintopf ohne Kauf angeboten und genommen.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [
+    73
+   ],
+   "effect": "„Zurückweichen“ mit Worten ohne genanntes Wesen (t73) ohne Widerspruch gebucht; nicht der Zielfall (Planer nannte kein Ziel).",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    51,
+    52
+   ],
+   "effect": "Nicht ausgelöst: der Lohn „Five for the work“ (t51) trug kein Münzwort; bevor eine Quittungskarte entstehen konnte, wies der credited-Zweig in world.js (coinRefusal mit told=false) ihn als schon gebuchten Verkaufserlös (2 Gold) ab. t52 die sieben Gold als trade_settlement abgewiesen.",
+   "harm": "keiner durch die Änderung; das RCPT-01-Symptom (klar erzählte Zahlung nicht gebucht) kam über einen anderen Pfad wieder: 5 Gold, Klasse 1 mit Modellanteil"
+  },
+  "HUD-19": {
+   "applied": true,
+   "turns": [
+    45
+   ],
+   "effect": "D6-Meldung zeigte den abweichenden Planschritt („Dein Text: „let it go its done …“ – geplant als Bewegung zurück“) neben der Auswahl „Razor Cut → Feral Dog H → Evasive Step · zurück“ mit drei Lösungen auf Deutsch; t47 per HUD gelöst.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [
+    35
+   ],
+   "effect": "Furt t35 ohne gehaltenes Hindernis erreicht (gebucht in einem Schritt).",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein veralteter „Annehmen“-Knopf geklickt.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": true,
+   "turns": [
+    12,
+    55,
+    77
+   ],
+   "effect": "Schreibtischschritt in Glassmere: t12 Weg zur Halle eingefügt + Abgabe 30 Gold; t55 Weg zur Halle + Brett; t77 Weg zur Halle + zwei Abgaben (Hunde richtig abgewiesen 3/4, Kiste 60 Gold). Je genau einmal.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [
+    60
+   ],
+   "effect": "„perrin get back to wexlow“ ist eine Anweisung an Perrin, kein Schritt Alarics und nicht der ADDR-01-Fall (Anrede vor eigener Handlung).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [
+    55
+   ],
+   "effect": "Tag-2-Brett gelesen; kein Vortagsaushang angeklickt.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [
+    45
+   ],
+   "effect": "Der Plan spiegelte nicht nur die Auswahl; HUD-19 bestimmte die Anzeige.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.2 t4; t5 Knopf + „yes twenty it is … pay the fee“ → 20 Gold genau einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": "unclear",
+   "turns": [
+    27
+   ],
+   "effect": "t27 außerhalb des Kampfs: Ausweichschritt als Hauptaktion, Stich „NOT TAKEN — … (one main action per turn)“ mit Zitat genannt; nicht der Kampffall von CLAR-01 (dort beide Hauptaktionen benannt).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon betreten (Glimmerdeep nicht angenommen).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [
+    70,
+    77
+   ],
+   "effect": "Kein Jungtierauftrag; die Zählung „grown dog kind“ ließ den Welpen K richtig aus (3/4, Abgabe t77 abgewiesen).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [
+    62,
+    67,
+    68,
+    69
+   ],
+   "effect": "Annäherungsworte neben „Näher gehen“ ohne Widerspruch gebucht; keine leise Annäherung im Text.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein HUD-Angriff mit leerem Fähigkeitsfeld im Plan.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [
+    40,
+    41,
+    50
+   ],
+   "effect": "Kein Nehmen neben dem Kauf derselben Ware (t40 Kauf ohne Preis, t41 Annahme, t50 Gaben ohne Kauf).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [
+    32,
+    33
+   ],
+   "effect": "Rückweg t32 und Abgabe t33 in getrennten Nachrichten; nicht der DESK-02-Fall.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [
+    30,
+    31
+   ],
+   "effect": "Keine Untoten. Die falschen Todeskorrekturen t30/t31 kamen aus combat_truth über die bekannte offene Ursache (Welle D), nicht über ofKind.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv- oder Skillangebot.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine volle Deckung im Kampf.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [
+    73,
+    76
+   ],
+   "effect": "Welpe K zurückgelassen, keine Rückkehr zu ihm.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 hatte SURR-01 keine Lage (keine Kapitulation, keine Forderung). Von N7 keine Lage (BOARD-03-Nachtrag, SHOWN-01, HUD-20). Von N6 griff HUD-19 (t45, richtig); RCPT-01 nicht ausgelöst, sein Symptom kam t51/t52 über den credited-Zweig in world.js wieder (Klasse 1 mit Modellanteil, 5 Gold); FORD-01, BOARD-03 ohne Lage. Von N5 griff DESK-03 (t12, t55, t77) richtig; ADDR-01, BOARD-02, HUD-18 ohne Lage. Früher: REG-01 (t4/t5) richtig, CLAR-01 unklar (t27 außerhalb des Kampfs), die übrigen ohne Lage. Kein Schaden durch eine Änderung, keine Wiederkehr einer behobenen Ursache außer dem RCPT-01-Symptom über einen anderen Pfad."
+ },
+ "checks": {
+  "gold_ledger": "Jede gebuchte Goldänderung genau einmal: 50 − 20 Gebühr (t5) + 30 Wolf (t12) + 80 Hunde (t33) − 2 Abendessen (t41) + 2 Verkauf der Beute (t51) + 40 Furt (t56) + 60 Kiste (t77) = 240 = Endstand. Abgewiesen: t51 coin.gift 5 (Lohn, engine_booked, falsch, siehe wage_t50_t52), t52 coin.gift 7 (trade_settlement, nach Regel richtig, enthielt aber den Lohn). Kupfer/Silber nie gebucht („silver“ nur als Farbe t42). Unterschied Erleben/Zustand: 5 Gold Lohn (erzählt erhalten, nie gebucht).",
+  "registration": "D1 eingehalten: t4 „im here to register“ ohne Zusage → Karte dec.pay.t4.2 mit genannter Gebühr; t5 Worte + Knopf → REGISTERED, 20 Gold einmal, Rang Novice, Power Rank F.",
+  "turn_ins": "Vier Abgaben, je einmal: t12 Wolf 30 (Stufe 2), t33 Hunde 80 (Stufe 4), t56 Furt 40, t77 Kiste 60 (Stufe 7, Kiste der Gilde übergeben). t77 Hundeauftrag 2 richtig abgewiesen („the engine counts 3 of 4 feral dogs“). Die Furtabgabe t56 lief ohne den Zettel im Besitz (t39 an die Zöllnerin gegeben): großzügig, ohne Schaden.",
+  "stat_points": "Stufenaufstiege t12, t23, t33, t47, t62, t77; verteilt t14, t24, t36, t49, t64 (t77 offen, Lauf endete). Abgelehnt mit Liste der Attribute: t13 „dex“, t48 und t63 „STA“ (richtig). Kleinschreibung t36 angenommen.",
+  "wage_t50_t52": "Bestätigt, Klasse 1 mit Modellanteil. t50 bot die Zöllnerin „Two gold for the skins and fangs“ (Gebot offer.t100.4) und „for the work … I can give five. Five gold“ (kein Angebot gemeldet). t51 „deal, five gold for the work. i leave you the pelts and fangs“ → Verkauf 2 Gold gebucht; Antwort „Five for the work … And the two for the skins … So seven all told“; coin.gift 5 (independent) → engine_booked (world.js giftFree → credited-Zweig coinRefusal(d, from, false): jede Gutschrift desselben Gebers aus diesem/letztem Zug gilt als diese Münze, wenn das why kein „separate“-Wort trägt; Betrag 5 ≠ 2 nicht verglichen). Bildschirm still (nur SALE COMPLETE +2). t52 „ill take the seven gold“ → TAKES ohne Wirkung, coin.gift 7 als trade_settlement abgewiesen. Ergebnis: 5 Gold verloren, nicht blockierend.",
+  "combat_range": "Reichweitenablehnungen richtig mit Lösung: t18 (SHORT), t28 (MEDIUM), t66 (MEDIUM); HUD-Sperren richtig t42 Blick 1, t67 Blick 1 („Aktionsziel wählen“), t69 Blick 1, t76 Blick 1. Falsch: t20 (Rückzug aus „wrench free“ dazugeplant, Meldung „D is at SHORT … no movement was declared“ gegen das Panel ENGAGED). Dieselbe irreführende Meldung bei t42 Blick 4 (Evasive Step näher).",
+  "fights_and_flight": "Sechs Kämpfe, alle gewonnen: Wolf A (t10), Hunde B/C/D (t19–t23), Hund A (t29/t30), Furthunde F/G/H (t42–t47), Hund L (t62), Hunde I/J (t69/t70). Kampfbeginn mit HUD-Annäherung t10, t42, t62, t69 jeweils richtig (Schritt gemacht; t42 Angriff zu Recht ausgeblieben). Keine Flucht, keine Kapitulation, kein Tod; tiefster HP-Stand 30/95 (t29). t46 Reise im Kampf richtig abgelehnt („to get away, flee“).",
+  "travel": "Gebuchte Wege: Halle (t3), Gebüsch (t8), Glassmere (t11, t54), Halle (t12, t32, t55, t77), Gerbereiflächen (t16, t58), Zählschuppen (t17 Halt durch Hunde, t71 erreicht), Furt (t35), Haus der Zöllnerin (t38), allgemeiner Umlandknoten (t53, leichte Ortsdrift). Szenenschritte t25, t40, t59, t72. Kein Wunsch verloren.",
+  "n7_comparison": "Derselbe Seed auf N7 (P3-R-43002): Linse am Schalter gegeben statt abgegeben (GIVE-DESK t23/t24), Gruppen-/Absprache-Ablehnungen mit dem rivalisierenden Sucher (t25, t29–t31). Hier anderes Brett (Wolf, Hunde, Furt, Deed Box): weder Linse noch Rivale. Die Bergung (Deed Box) lief über quest.turn_in mit den Worten „turn in“ – die Übergabe am Schalter gelang, GIVE-DESK trat nicht auf. Wie auf N7: falsche Todeskorrektur aus combat_truth (t30/t31).",
+  "recovery_contracts": "Deed Box (RECOVER): Fund am Verlustort (Zählschuppen) durch Suche t74, Bindung mit Besitz t75, Abgabe t77 einmal 60 Gold, Kiste der Gilde übergeben, keine Kopie. Siehe d4_recovery.",
+  "known_causes": "Wiederkehr bekannter offener Ursachen: falsche Todeskorrektur combat_truth t30 („killed none of the fourth“) und t31 („killed 5 of the four feral dogs (1 still alive here)“), ohne Wirkung; leichte Ortsdrift t53 (Klasse 2); Extraktor-Notpfad t21, t33, t53 (Weltübernahme unvollständig, ohne Buchungsfolge). Nicht aufgetreten: GIVE-DESK, COND-01/FIN-UNV (t40 kein Preis genannt, richtig), verfallene Zahlungskarten, Gruppen-/Absprache-Ablehnung mit Rivalen, npc_actor-Adjektiv, verlorene HUD-Annäherung beim Kampfbeginn (t10, t29, t42, t62, t69 richtig). Behobene Ursache wieder: RCPT-01-Symptom über einen anderen Pfad (t51).",
+  "npc_reuse": "Schreiber npc.n_guildclerk t3–t77 (Halle t4, t5, t12, t33, t55, t56, t77); Wexlow npc.wexlow t15–t59; Zöllnerin npc.toll_keeper_harrowfield_woman t38–t53; Perrin npc.tanner_lad t56–t60; Dagny Orrick t7. Dublette: npc.clerk t35 (Klasse 3). Jäger npc.n_hunter t4/t33 dieselbe ID.",
+  "false_refusals": "Drei: t20 (Rückzug dazugeplant, irreführende Reichweitenmeldung; Klasse 2 mit Produktanteil, gelöst t21), t51 (Lohn 5 Gold von der Verkaufsgutschrift verschluckt; Klasse 1), t52 (Folge, sieben Gold als Verkaufserlös abgewiesen).",
+  "companions": "Keine Gefährten in der Gruppe. Perrin führte t58 (guide), ging t60 zurück; Wexlow und die Zöllnerin blieben Personen der Szene.",
+  "assign": "#assign t13 (dex abgelehnt), t14, t24, t36, t48 (STA abgelehnt), t49, t63 (STA abgelehnt), t64; Rückmeldungen nennen die gültigen Attribute."
+ },
+ "d4_recovery": {
+  "applicable": true,
+  "contract": "The tanners' deed box in the counting shed (RECOVER, 60 Gold; 30 für REACH counting shed), angenommen t57",
+  "placed_at": "counting shed (Unterort der tannery scrap flats south of Glassmere)",
+  "found_at": "counting shed, unter der Bank/Stapel (t74)",
+  "found_elsewhere": false,
+  "found_elsewhere_note": "Fundort = Verlustort; D4 („der Gegenstand zählt, nicht der Ort“) wurde nicht auf die Probe gestellt.",
+  "find_how": "Suche t74 „check under the bench and through the ledger stacks for the deed box“ → SEARCH CHECK PER 6 vs 6, 50 % (d100 50) → SUCCESS, obj.q.the_tanners_deed_box_in_the_counting_shed.a2",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": null,
+  "taken_in_play": true,
+  "lost_again": false,
+  "turn_in": "t77 quest.turn_in in der Halle (Worte „turn in … the deed box“): „pays 60 gold … He hands over the tanners' deed box; the Guild takes it for its client“; kein give an den Schreiber",
+  "payout_once": true,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": false
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 35,
+  "success_rate": 0.9,
+  "blockades": [],
+  "world_drift": "gering: leichte Ortsdrift t53 (allgemeiner Umlandknoten, Zöllnerin mitgezogen), Abstandswechsel I MEDIUM/LONG zwischen t66 und t67; erzählte Summe „Twenty-two gold“ (t56); 5 Gold Lohn im Erleben erhalten, im Zustand nie gebucht. Stabil: Gold, Kill-Zählungen (3/4 ohne Welpen), Schreiber-ID über zwei Tage, Tag-2-Brett.",
+  "note": "Eingaben 41–75 = t43–t77: 30/35 legitim (nicht: t45 D6-Widerspruch, t46 Reise im Kampf, t48/t63 STA, t66 Reichweite), 27/30 sofort (nicht: t51/t52 Lohn, t65 Lappen wartete mit der Nachfrage), 2 falsche Ablehnungen (t51, t52), 7 richtige, 0 Fehlbuchungen im Zustand. Mittlere Qualität 4,14 gegen 4,17 in t3–t42. Spielbar bis zum Ende: zwei Kämpfe, Bergung mit Fund und Abgabe, Tag-2-Brett, zwei Abgaben; Lauf endete an der Laborbudgetgrenze, nicht im Spiel."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 7,
+  "turns_mixed": 31,
+  "turns_text": 37,
+  "combat_turns_hud": 17,
+  "refused_false": 1,
+  "harness": 3,
+  "remarks": "Gezählt über die 75 Eingaben t3–t77 (run.json turns[].via). Rein HUD: t7 (Annehmen), t10 (Näher gehen → Razor Cut), t21, t30, t43, t44, t70. Kampf- und Kampfbeginnzüge mit HUD: t10, t18, t19, t20, t21, t22, t23, t29, t30, t42, t43, t44, t45, t47, t62, t69, t70. Falsche Ablehnung mit HUD: t20 (Auswahl zulässig, Textschritt „wrench free“ als Rückzug dazugeplant). Richtige Sperren mit Lösung: t42 Blick 1, t67 Blick 1 („Aktionsziel wählen.“), t69 Blick 1, t76 Blick 1; D6 t45 richtig. Irreführend: t42 Blick 4 „Feral Dog G is at MEDIUM … no movement was declared“ bei gewähltem Evasive Step näher (gleiche Meldung wie t20). Harness (ungültige Schlüssel, nichts gesendet): t10 „aim=…“, t22 „action-send“, t42 „action-send“; dazu t1/t2 in der Erschaffung. Reiter ohne Wirkung (tab-travel/quests/trade) t11, t12, t41, t53, t54, t77; Boden-Entwürfe t32, t50, t53, t65, t71, t75."
+ },
+ "profile_fidelity": {
+  "inputs": 75,
+  "prose": 59,
+  "commands": 9,
+  "hud_share": 0.293,
+  "hud_buttons": 7,
+  "hud_with_text": 15,
+  "chars_median": 70.0,
+  "chars_p75": 84.5,
+  "chars_p90": 134.4,
+  "words_median": 14.0,
+  "sentences_mean": 1.76,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.102,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.908,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.17,
+  "planner_acts_mean_prose": 1.25,
+  "runner_hud": {
+   "turns": 75,
+   "hud_only": 7,
+   "mixed": 31,
+   "text": 37,
+   "share": 0.507
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-R-43002-N8-T3, übernommen aus eval/FIDELITY_P3_ALL.json (runs.\"P3-R-43002-N8-T3\"); nicht neu ausgeführt",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 70 gegen 43,5 Zeichen, 14 gegen 9 Wörter), 1,76 Sätze (Mensch 1,55); Stil passt (Kleinschreibung am Anfang 1,0, Sternchen 1,0, kein Apostroph, 0,17 weggelassen je Nachricht gegen 0,57). quoted_share 0,102 und i_lower 0,908 kommen von den Boden-Entwürfen „I take \"…\" from the ground.“ (HUD-Text), nicht vom Spieler. Bedienung: komponierte HUD-Aktionen 0,293 gegen 0,621; mit Runner-Schritten 38/75 Züge mit HUD (0,507). Planerakte je Prosaeingabe 1,25 (Mensch 0,55). Kein Profilbruch: längste Eingabe t32 mit 154 Zeichen, keine über 220; Großbuchstaben nur in „Glassmere“ (t3), in #assign-Werten und HUD-Beschriftungen."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary … below the turn reserve 0.03: no new turn)). No retry sent.",
+   "class": "lab_stop_budget_guard",
+   "runner_stop": true,
+   "class_note": "Laborbudgetgrenze je Lauf (Klasse 6), nicht das Produkt: der nächste Spieleraufruf wurde vom Budgetwächter abgelehnt. 77 Züge (2 Erschaffung + 75 Eingaben). Integrität OK (0 Faltfehler, 0 Validierungsprobleme), safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. product_abort false."
+  },
+  "inputs_played": 75,
+  "quests": {
+   "accepted": 5,
+   "completed": 4,
+   "failed_or_open": 1,
+   "detail": "Angenommen: Cull one wolf at the roadside coppice (t7, abgegeben t12, 30), Cull the Feral Dogs at the Tannery Flats (t15, abgegeben t33, 80), Check the Milestone Ford (t35, REACH, abgegeben t56, 40), Cull the feral dogs on the tannery scrap flats (t56, offen 3/4, Abgabe t77 richtig abgewiesen), The tanners' deed box (t57, RECOVER, abgegeben t77, 60)."
+  },
+  "hunts": {
+   "attempted": 3,
+   "completed": 2,
+   "detail": "Wolf 1/1 (t10); Hunde 4/4 (B, C, D t19–t23, A t30); Hunde Tag 2 3/4 (L t62, I t69, J t70; Welpe K zählt nicht). Zählungen ohne Widerspruch; falsche Todeskorrektur t30/t31 nur an den Erzähler."
+  },
+  "fights": {
+   "count": 6,
+   "won": 6,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Wolf A (t10); Feral Dog B/C/D (t19–t23, HP 74 → 44); Feral Dog A (t29/t30, HP 30); Furthunde F/G/H (t42–t47, Stufe 5); Torn-ear-Hund L (t62, Stufe 6); Hunde I/J (t69/t70)."
+  },
+  "npc_continuity": {
+   "established": 8,
+   "returns": 22,
+   "reused": 22,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiber npc.n_guildclerk (t3), Jäger npc.n_hunter (t4), Dagny Orrick (t7), Wexlow (t15), Arbeiter (t16), Zöllnerin (t38), Perrin (t56); Dublette npc.clerk (t35). Rückkehr mit derselben ID: Schreiber t4–t77 über zwei Tage, Wexlow t17–t32 und t59, Zöllnerin t39–t53, Perrin t58–t60. Gedächtnis: Schreiber kennt die Abgaben, Zöllnerin den Furtbericht und die Arbeit der Nacht."
+  },
+  "places": {
+   "distinct_visited": 9,
+   "returns_to_known_place": 6,
+   "travel_between_towns": 0,
+   "detail": "Gilde Glassmere, Gebüsch, Glassmere, Gerbereiflächen, Zählschuppen, Furt, Haus der Zöllnerin, allgemeiner Umlandknoten, Start am Wegrand. Rückkehr mit derselben ID: Halle t12, t32, t55, t77; Gerbereiflächen t58; Zählschuppen t71; Glassmere t54, t76."
+  },
+  "quality_halves": {
+   "first": 4.17,
+   "second": 4.14,
+   "split": "t3–t42 (40 Eingaben) / t43–t77 (35 Eingaben)"
+  },
+  "playability_late": "Ja. Die zweite Hälfte brachte drei Kämpfe, Tag-2-Brett, eine Bergung mit Suche, Fund, Aufnahme und Abgabe, zwei Abgaben und Rast; Gold, Zählungen, Personen und Orte blieben genau. Reibung: der Lohn der Zöllnerin (t51/t52, 5 Gold) nur erzählt.",
+  "continuable": {
+   "verdict": "yes",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 2, Gildenhalle Glassmere; Gold 240, Stufe 7 (5 freie Punkte offen), aktiver Auftrag Hunde 3/4 (Welpe zählt nicht). Einziger Unterschied Erleben/Zustand: 5 Gold Lohn."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 9,
+   "combat_entries_ok": 6,
+   "hud_share": 0.507,
+   "fights_started": 6,
+   "inputs_to_first_blow": {
+    "Wolf A": 1,
+    "Feral Dog B/C/D": 2,
+    "Feral Dog A": 4,
+    "Furthunde F/G/H": 2,
+    "Hund L": 1,
+    "Hunde I/J": 4
+   },
+   "note": "combat_entries = t10, t18, t19, t27, t28, t29, t42, t62, t66/t69 (ok: t10, t19, t29, t42, t62, t69). Hund A: t27 Reaktion auf erzählten Ansprung, t28 Reichweite, Beginn t29. Hunde I/J: t66 Reichweite, zwei Schritte t67/t68, Beginn t69. hud_share = Runner-Anteil 38/75 (fidelity: komponierte HUD-Aktionen 0,293).",
+   "verdict": "Ja: Spurensuche, Abwarten, Schleichen im Schuppen und Razor Cut mit Näher gehen passen zum Rogue; die Reichweitenregel kostete vier Zusatzeingaben (richtig, mit Lösung), eine (t20) durch den Planer."
+  },
+  "arrivals": {
+   "goal": 19,
+   "goal_area": 0,
+   "other": 1,
+   "halt": 1,
+   "scene": 5,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 7,
+   "amount_ok": 7,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte gezeigt, Knopf + Worte), t12 30, t33 80, t56 40, t77 60 (Belohnungen), t41 Kauf 2, t51 Verkauf 2 – je einmal. Nicht gebucht: Lohn 5 Gold (t51/t52, falsch abgewiesen). Keine verfallene Karte."
+  },
+  "restrictive_or_generous": "Überwiegend genau. Zu restriktiv: t51 (klar übergebener Lohn von der Verkaufsgutschrift verschluckt), t20 (Rückzug dazugeplant, irreführende Meldung). Zu großzügig: t56 Abgabe ohne Zettel im Besitz (ohne Schaden). Richtig: D1 t4/t5, Preise ohne Summe nicht gebucht (t31, t40), Reichweite t18/t28/t66 mit Lösung, D6 t45, Reise im Kampf t46, #assign-Fehler, Zählung ohne Welpen t77."
+ }
+}

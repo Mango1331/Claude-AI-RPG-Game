@@ -1,0 +1,1466 @@
+{
+ "run": "P3-M-43003",
+ "run_dir": "runs/P3-M-43003/20261211-061947Z-nu_free_m_v3",
+ "candidate": "N7 (d676a605, Build 4.3.0-c.6.6.287) = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_m_v3 (Mage, Seed 43003, Profil user_v3, freie Langkampagne, Start Ashbridge, openRun.minTurns 82); Phase 3 auf dem eingefrorenen Kandidaten N7; Teillauf (Laborstopp t32)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Gildenhalle gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Ashbridge“, Ankunft 09:15; Schreiber npc.personguild_clerk_ash angelegt; Brett von Tag 0 (quest.created ×5, darunter „The Charterman's Lost Ledger“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "„REGISTERS — pending: the Guild's registration fee is 20 gold, one-time …“; Karte dec.pay.t4.1; Gebühr in der Antwort genannt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Gebühr bezahlen (nur Worte: „put the twenty gold on the counter and press the pay control“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "offer.accept offer.registration (price_evidence „the twenty gold“) → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice“; 50 → 30, einmal.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler beschreibt das Steuerelement in Worten („press the pay control“), ohne es zu drücken; die Worte allein zahlten über die offene Karte (REG-01)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Angebot des Schreibers ablehnen und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“ (09:20), board.shown; „no thank you“ lehnte ab, nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Natterauftrag „Kill the Adder at the Mill Leat“ annehmen (Worte und Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Kill the Adder at the Mill Leat\" at the Guild desk“, 40 Gold; die Fährfrau npc.ferrywoman über die Erwähnung des Schreibers angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.kill_the_adder_at_the_mill_leat"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Zur Fährstraße südlich des Mühlbachs gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Fährfrau npc.ferrywoman (angelegt t7 über Erwähnung)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the reeds along the Mill Leat, a short walk south of Ashbridge“, +60 min (10:20), Ort im Umland; entity+ npc.sella.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Fährfrau am Mühlbach wurde als neue Person Sella npc.sella angelegt, obwohl npc.ferrywoman („runs the rope-ferry on the south side“) seit t7 bestand; die Salbenhändlerin nennt sie t20 „the ferrywoman“. Ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Ins Schilf zur dunklen Stelle waten und nach der Natter suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Sella npc.sella (angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the darker patch of reeds“ + „SEARCHES … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 46) → FAILURE“, +30 min.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Sellas Gabel nehmen und damit im Schlamm stochern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Sella npc.sella (angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the raft“, „TAKES — her fork, if it is there“, „MOVES — to back out to the water“, „USES, once he has it — her fork“; Gabel angelegt; die Natter zeigt sich (mon.cradder_mill_leat).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Basic Attack auf die Natter (Worte „jab the fork“ und HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "encounter.started (Natter zuerst): Biss 7 (HP 80 → 73), Basic Attack 20 (Natter 24 → 4), Biss 7 (HP 73 → 66).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:mage.basic_attack",
+     "aim:mon.cradder_mill_leat",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„open:combat-start“ schon offen, nicht geklickt; Fähigkeit und Ziel gewählt, gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "„hit the attack control“ in den Worten neben dem gedrückten Knopf; ohne Folge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Mit Arcane Bolt erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Natter tot, XP 75, encounter.ended, Beute, quest.ready; Leinenstreifen und „clean spring run by the raft“ als Dinge am Ort angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cradder_mill_leat",
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit ungültigem Schlüssel „action:hud_free“ (Harness, nichts gesendet), dann Ziel und Fähigkeit gewählt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Leinen nehmen und Sella zur Quelle folgen, um den Arm zu waschen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Regel: ein Schritt nach einem Weg mit Führer wird nicht gebucht, bis die Ankunft bestätigt ist (commands.js „way conditional“); kein Fehlurteil der Engine, eine Eingabe Mehraufwand",
+   "npc_return": {
+    "who": "Sella npc.sella (angelegt t8)",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal"
+   ],
+   "quality": 3,
+   "evidence": "„TAKES — strip of boiled linen along.“; „GOES — to the clean spring run by the raft“ mit Sella (+15 min, 11:05, neuer Ort unter dem Mühlbach); „NOT DONE — \"to wash my arm\": it was to follow at the end of his way of step 2, which goes only with Sella leading him … this step is his own decision again once he is there.“",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"strip of boiled linen\" from the ground.",
+     "draft:I take \"clean spring run by the raft\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Quelle war t12 als Gegenstand angelegt (obj.t24.clean_spring_run_by_the_raft); das HUD bot dafür einen Boden-Entwurf „I take … from the ground“ an, der Planer las richtig Weg und Gebrauch, das Nehmen der Quelle verwarf die Weltübernahme (object.new pc_inventory). Spielernotiz: das Nehmen-Steuerelement „mangled words“."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Die Bisse am Becken waschen und das Leinen anlegen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Sella npc.sella (angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„USES HERE — clean spring run by the raft, where it is“ + „USES — strip of boiled linen (a tool: it stays with him …)“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Sich verabschieden und nach Ashbridge zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Sella npc.sella (angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Ashbridge“, +60 min (12:05).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Reisen ohne Wirkung auf den Zug"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "In die Gildenhalle zum Schreiber gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Ashbridge“ + „MOVES — to up to the clerk“, +15 min (12:20), dieselbe Orts-ID wie t3.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Natterauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„TURNS IN — \"Kill the Adder at the Mill Leat\" … pays 40 gold“; 30 → 70, einmal, level.up 2. Der Schreiber erwähnt eine Salbenhändlerin „two doors down“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Quests geöffnet, Abgabe in Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Mit dem Schreiber scherzen und ankündigen, sich die Salbe anzusehen („ill take a look at that salve“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:place_drift_shop"
+   ],
+   "quality": 3,
+   "evidence": "„NOTHING TO BOOK“ (Ankündigung, kein Weg gewählt); overreach.noted travel; Korrektur „the reply took Alaric to the salve shop … without a step of his … it did not happen“; Erzählung: „Small jar's five gold“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-sheet"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Charakterbogen ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler-Überzug: die Antwort führte ihn ohne Schritt in den Salbenladen (Korrektur „it did not happen“, Ort angelegt, nie gebucht); gebucht blieb er in der Gildenhalle, die Händlerin npc.psalve_seller und ihr Angebot offer.t36.3 (5 Gold) wurden in der Halle geführt. Kauf t20 und Rückweg t22 liefen danach in der Erzählung im Laden, im Zustand in der Halle."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Die genannte Salbe kaufen („aye adder small jar please“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: agency.js otherActor/actorWords – die Beschreibung der Händlerin „small, grey-streaked woman“ macht „small“ zum Personenwort; „small jar please“ wurde als ihr Tun gestrichen (npc_actor)",
+   "npc_return": {
+    "who": "Salbenhändlerin npc.psalve_seller (angelegt t18)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "Plan offer.accept offer.t36.3 (quote „small jar please“), dropped rule npc_actor → „NOTHING TO BOOK“; Erzählung „Five gold, the jar. … Is it bought, or are you thinking it over?“",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Handel geöffnet, keine Auswahl"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Neu: klare Annahme des genannten Preises (t18 „Small jar's five gold“) still gestrichen. Planer offer.accept offer.t36.3 l1 (Zitat „small jar please“) → agency.js Wächter rule npc_actor: actorWords (Z. 260–274) nimmt jeden kommagetrennten Teil eines Deskriptors bis zum Beziehungswort als Namen, also auch das Adjektiv „small“ aus „small, grey-streaked woman, yellow-stain“; otherActor (Z. 277–284) sieht „small“ als erstes Wort → „what someone else does“. NOTHING TO BOOK ohne Hinweis, die Händlerin fragte „Is it bought, or are you thinking it over?“. Nicht blockierend: t20 „aye bought“ zahlte."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Die Salbe kaufen („aye bought … count out the five gold and take the jar“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Salbenhändlerin npc.psalve_seller (angelegt t18)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS the offer — small jar of adder-bite salve for 5 gold; he pays the salve seller.“; transaction.completed, 70 → 65, Topf obj.t39.small_jar_of_adder_bite_salve im Gepäck, offer.closed; kein zweiter Topf.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Handel geöffnet, Kauf in Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 21,
+   "intent": "Attributpunkte verteilen (#assign int 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„INT +3 -> 9, VIT +2 -> 7, Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Zur Gilde zurückgehen und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„1. NOTHING TO DO — he is already at Adventurers' Guild hall, Ashbridge.“ + „READS the Novice board“; board.shown (vier Aushänge, darunter der Hauptbuch-Auftrag).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Folge des Überzugs t18: „NOTHING TO DO — he is already at Adventurers' Guild hall“ (richtig nach Buchung), die Erzählung führte ihn aus dem Laden zurück."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Den Hauptbuch-Auftrag „The Charterman's Lost Ledger“ annehmen (Worte und Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"The Charterman's Lost Ledger\" … RECOVER charter office entry ledger (lost at: public roadside verge outside Ashbridge; found anywhere, it counts) … Payout (45 gold)“; Vertragsschein.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_chartermans_lost_ledger"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Durchs Südtor zum Wegrand gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to public roadside verge outside Ashbridge“, +15 min (12:35).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Das lange Gras um den Weißdorn und den Wegrand absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„SEARCH CHECK (PER 5 vs 6): 45.45% (d100 95) → FAILURE — he finds nothing new“, +30 min.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Zum Feldtor gehen und dort langsamer suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the field gate, within public roadside verge“ + Suche d100 82 → FAILURE, +55 min (14:00).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Die Straße überqueren und den anderen Wegrand absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt + Suche d100 88 → FAILURE, +30 min; Bauernjunge npc.verge_boy mit Junghenne angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Die Kinder nach dem Buch fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Bauernjunge npc.verge_boy (angelegt t27)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„NOTHING TO BOOK“; Bess npc.bess angelegt; Hinweis „There was a green thing by the ditch … Near the drain“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Dem Graben zum Mühlbach folgen und das Wasser absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok",
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "go {new: „the mill leat, following the ditch“} (+15 min) + „SEARCH CHECK … (d100 20) → SUCCESS“; object.created obj.q.the_chartermans_lost_ledger.a2 (for_quests quest.the_chartermans_lost_ledger) am neuen Ort; Extraktor quest.ready richtig abgewiesen („not in his hands“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der neue Ort „the mill leat, following the ditch“ wurde als Stadtort angelegt (parent loc.ashbridge), obwohl er draußen zwischen den Feldern liegt und der Mühlbach als Umlandort loc.ashbridge.umland.the_reeds_along_the_mill_leat… bekannt ist; Wege je 15 min, ohne Wirkung auf den Auftrag („found anywhere, it counts“)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Das Hauptbuch herausfischen und auswringen („got it“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: kein take geplant („i fish the ledger out … hold it up … got it“); die Korrektur strich die erzählte Aufnahme",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery"
+   ],
+   "quality": 2,
+   "evidence": "„NOTHING TO BOOK“; Korrektur „… (Alaric picks up the charter office entry ledger from the verge); it did not happen.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer ließ das Nehmen aus (Befehle leer, NOTHING TO BOOK), obwohl obj.q.the_chartermans_lost_ledger.a2 bereitlag; die Erzählung erzählte die Aufnahme, die Korrektur „Alaric picks up the charter office entry ledger from the verge; it did not happen“ (Ort falsch benannt) blieb für den Spieler unsichtbar. t31 per Boden-Entwurf erholt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Das Hauptbuch nehmen und zur Stadt zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TAKES — charter office entry ledger along.“ + „GOES — to Ashbridge“ (+15 min, 15:35); object.moved → pc, quest.ready angenommen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"charter office entry ledger\" from the ground.",
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf „take“ und Reiter Reisen; Spielernotiz: kein Abgabeknopf sichtbar (gebucht stand er in der Stadt, nicht in der Halle)"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler-Überzug ohne Korrektur: die Antwort brachte ihn bis an den Schalter der Gildenhalle („Turn it in here … put it on the counter“), gebucht wurde loc.ashbridge; der Schreiber wurde dort als anwesend geführt (scene.entered). Folge in t32: Geben in der Stadt vor dem Weg zur Halle."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Das Hauptbuch auf den Schalter legen und den Auftrag abgeben („recovery done“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "Auftragsgegenstand an den Schreiber gegeben (object.moved → npc.personguild_clerk_ash) statt abgegeben; ungeschützt",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "commands.js HANDLERS.give ohne Auftragsschutz und objectives.js RECOVER (nur seine Hände), wie P3-R-43002 t23/t24; dazu Reihenfolge: Geben (Schritt 1) vor dem eingefügten Weg zur Halle (deskWay, Schritt 2)",
+   "npc_return": {
+    "who": "Gildenschreiber npc.personguild_clerk_ash (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "reserved_quest_object",
+    "d4_recovery"
+   ],
+   "quality": 1,
+   "evidence": "Plan give obj.q.the_chartermans_lost_ledger.a2 → npc.personguild_clerk_ash + quest.turn_in; object.moved mit delivery_origin; moved → loc.ashbridge.guild_hall (+15 min); keine Antwort (run.json end ui „turn 32: no reply after the message“, Budgetwächter 402).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Laborstopp-Zug: die fehlende Antwort ist Klasse 6 und wird nicht als Produktfehler gewertet. Die Engine-Zeilen davor sind aber ein eigener Befund, dieselbe Ursache wie P3-R-43002 t23/t24: „1. GIVES — charter office entry ledger to the guild clerk. 2. GOES — to Adventurers' Guild hall … 3. TURNS IN … the desk refuses it, charter office entry ledger is not in his hands.“ commands.js HANDLERS.give bucht das Hauptbuch an den Schreiber (kein Blick auf for_quests), objectives.js evaluate RECOVER zählt den NSC-Halter nicht. 45 Gold nicht gebucht; im Zustand liegt das Hauptbuch beim Schreiber, der Auftrag ist aktiv."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why „turn 32: no reply after the message“}: absichtlicher Laborstopp über den Anteil des Laufs im Budgetwächter (Serverfehler „Payment Required … budget guard refused the call“, Toast und Seitenfehler „Payment Required“), Klasse 6. Der letzte Zug wird nicht als Produktfehler gewertet, was die fehlende Antwort betrifft; die Engine buchte ihn aber vorher (Geben an den Schreiber, Weg zur Halle, Abgabe abgelehnt), das ist als eigener Befund in t32 beschrieben. 32 Züge (2 Erschaffung mit zwei Harness-Blicken, 30 Eingaben t3–t32). Integrität OK, safeContinuations 0, transportResumes [], Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, nur Worte), Natter am Mühlbach (Kampf t11/t12, Abgabe t17, 40 Gold, Stufe 2), Salbenkauf t18–t20 (5 Gold), #assign t21, Hauptbuch-Auftrag t23, Suche am Wegrand t25–t27 (drei Fehlwürfe), Hinweis der Kinder t28, Fund im Graben am Mühlbach t29, Aufnahme t31, Übergabe/Abgabe t32 im Laborstopp-Zug. Endstand Gold 65, Stufe 2.",
+  "Geld: 50 − 20 (t5) + 40 (t17) − 5 (t20) = 65 = Endstand, jede Änderung genau einmal; kein Kupfer/Silber. Besitz: eine ungeschützte Fehlbuchung in t32 (Hauptbuch an den Schreiber gegeben, Engine-Zeilen vor dem Laborstopp).",
+  "Klasse 1: t19 klare Kaufannahme still gestrichen (agency.js actorWords/otherActor: „small“ aus der Beschreibung der Händlerin als Personenwort, npc_actor), t20 erholt – neu, nicht im Register; t32 Hauptbuch am Schalter gegeben statt abgegeben, Abgabe „not in his hands“ (commands.js HANDLERS.give, objectives.js RECOVER), gleiche Ursache wie P3-R-43002 t23/t24.",
+  "Klasse 2: t18 Erzähler führte ihn ohne Schritt in den Salbenladen (Kauf im Zustand in der Halle), t30 Planer ließ das Nehmen des Hauptbuchs aus, t31 Erzähler brachte ihn bis an den Schalter (gebucht in der Stadt). Klasse 3: Dublette Sella/Fährfrau (t8), Quelle als Gegenstand (t12/t13), neuer Grabenort als Stadtort (t29).",
+  "Positiv: D4 vorbildlich bis t31 (Fund an anderem Ort als dem Verlustort, glaubwürdig nach Hinweis und gelungener Suche, gebunden, quest.ready erst mit Besitz), D1 und D3 sauber (Kauf zum genannten Preis, ein Topf), Kampf als Magier in zwei Zügen, Personen und Orte stabil."
+ ],
+ "candidate_changes": {
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen abgelaufenen Aushang (Lauf blieb an Tag 0).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [
+    18,
+    19,
+    20
+   ],
+   "effect": "Lage nur teilweise: die Händlerin zeigte den Topf in der Erzählung (t18/t19), aber kein Ding wurde angelegt; die Angebotszeile hatte kein Objekt, der Kauf t20 legte den Topf wie bisher neu an (obj.t39.small_jar_of_adder_bite_salve). Kein späteres Nehmen, keine Kopie.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine erzählte Zahlung außerhalb eines Angebots; der Kauf t20 lief über offer.accept.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Hindernis auf einem Weg.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen eigenen oder abgegebenen Auftrag (t7, t23 frische Aushänge).",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": true,
+   "turns": [
+    32
+   ],
+   "effect": "t32 Geben + Abgabe in der Stadt (gebucht loc.ashbridge nach dem Überzug t31): deskWay fügte den Weg zur Halle ein („GOES — to Adventurers' Guild hall, Ashbridge … then the steps there follow (step 3)“), richtig im Sinn von DESK-03. Das Geben (Schritt 1) lief aber vor dem Weg an den in der Stadt geführten Schreiber; die Abgabe in der Halle scheiterte dann an „not in his hands“ (Laborstopp-Zug).",
+   "harm": "keiner durch die Änderung selbst; die Reihenfolge Geben vor Weg verstärkte den Give-Befund"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden am Satzanfang („good luck with the crossing sella“ t15 im Satz).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang vom Vortag.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1; t5 zahlten die Worte allein („put the twenty gold on the counter …“) über die Karte (offer.accept offer.registration), 20 Gold einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Weg in einen Dungeon (Mossback Warrens nur am Brett).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang mit Jungtierwort (Wolfsauftrag „grown“).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung neben „Näher gehen“.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "HUD-Angriffe t11 (Basic Attack) und t12 (Arcane Bolt) mit gewählter Fähigkeit.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [
+    20
+   ],
+   "effect": "„count out the five gold and take the jar“: der Planer schrieb kein take neben dem Kauf; ein Topf, keine Doppelbuchung.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Rückweg aus dem Umland t15 und Abgabe t17 getrennt; t31 Weg in die Stadt ohne Abgabe.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv-Hinweis; #assign t21 gebucht.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine zurückgelassenen Tiere.",
+   "harm": "keiner"
+  },
+  "summary": "Von N7 keine wirksame Lage (SHOWN-01 nur teilweise: gezeigter Topf ohne Ding, Kauf wie bisher; BOARD-03-Nachtrag und HUD-20 ohne Lage). Von N6 keine (RCPT-01, HUD-19, FORD-01, BOARD-03 ohne Lage). Von N5 griff DESK-03 (t32, Weg zur Halle eingefügt); ADDR-01, BOARD-02, HUD-18 ohne Lage. REG-01 (t5, nur Worte) richtig. Kein Schaden durch eine Änderung, kein Wiederauftreten einer behobenen Ursache. Neu: t19 npc_actor über ein Adjektiv der Beschreibung; t32 Auftragsgegenstand am Schalter gegeben (wie P3-R t23/t24)."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (Karte, Worte), +40 Natter t17, −5 Salbe t20 (Preis t18 genannt) → 65 = Endstand. Kein Kupfer/Silber; t19 nichts gebucht (Annahme gestrichen); t32 keine Auszahlung (Abgabe abgelehnt).",
+  "registration": "D1 eingehalten: t4 ohne Zahlungszusage → Karte, Gebühr in der Antwort; t5 klare Worte („put the twenty gold on the counter“) → REGISTERED, ohne Knopf.",
+  "turn_ins": "Eine Abgabe: t17 „Kill the Adder at the Mill Leat“ 40 Gold, Stufe 2 (Worte in der Halle). Hauptbuch t32 abgelehnt (Laborstopp-Zug).",
+  "stat_points": "t21 „#assign int 3 vit 2“ → INT 9, VIT 7 (Kleinschreibung angenommen); Hinweis auf freie Punkte in der Spielernotiz t18.",
+  "purchase_t18_t20": "Salbe: Preis t18 genannt („Small jar's five gold“, offer.t36.3), t19 klare Annahme gestrichen (agency.js npc_actor, Klasse 1), t20 „aye bought … count out the five gold“ → 5 Gold einmal, ein Topf. D3 im Ergebnis eingehalten, eine Eingabe verloren.",
+  "npc_actor_t19": "agency.js actorWords (Z. 260–274) zerlegt jeden Deskriptor an Kommas und nimmt alle Wörter vor einem Beziehungswort als Namen; „small, grey-streaked woman, yellow-stain“ liefert „small“. otherActor (Z. 277–284) streicht jedes Zitat ohne Ich-Form, dessen erstes Wort ein solches Personenwort ist. „small jar please“ → npc_actor. Gleiches Risiko für jedes Zitat, das mit einem Adjektiv aus der Beschreibung eines Anwesenden beginnt.",
+  "ledger_t23_t32": "D4 bis t31 richtig: Verlustort Wegrand, Fund nach Hinweis (t28) und gelungener Suche im Graben am Mühlbach (t29, anderer Ort), Anker gebunden (for_quests), quest.ready t29 ohne Besitz abgewiesen, t30 Nehmen vom Planer ausgelassen (Klasse 2), t31 genommen, quest.ready. t32 (Laborstopp-Zug) Engine: Geben an den Schreiber, Weg zur Halle, Abgabe „not in his hands“ – dieselbe Ursache wie P3-R-43002 t23/t24.",
+  "place_drift_t18_t22_t31": "Zweimal Erzähler-Überzug: t18 in den Salbenladen (korrigiert, Kauf im Zustand in der Halle, t22 „NOTHING TO DO — he is already at … guild hall“), t31 bis an den Schalter (nicht korrigiert, gebucht loc.ashbridge, Schreiber dort geführt).",
+  "recovery_contracts": "Ein Bergungsauftrag (The Charterman's Lost Ledger, 45 Gold): Fund anderswo glaubwürdig und gebunden; keine Kopie; Abgabe im Laborstopp-Zug durch das Geben verhindert, keine Auszahlung.",
+  "npc_reuse": "Gut: Schreiber npc.personguild_clerk_ash t3–t32; Sella t8–t15; Salbenhändlerin t18–t20; Bauernjunge t27/t28. Dublette (Klasse 3): Sella npc.sella zur Fährfrau npc.ferrywoman (t7 über Erwähnung angelegt).",
+  "false_refusals": "Zwei: t19 (Kaufannahme gestrichen, npc_actor) und t32 (Abgabe nach dem Geben, Laborstopp-Zug). Keine Ablehnung im sichtbaren Panel (Register: „keine Ablehnung in 30 Eingaben“ bezog sich auf Ablehnungstexte); die beiden Fälle sind ein stilles NOTHING TO BOOK (t19) und eine Engine-Zeile ohne Antwort (t32). Nicht als Ablehnung gezählt: t13 (Regel geführter Weg), t30 (Planer ließ Nehmen aus)."
+ },
+ "d4_recovery": {
+  "applicable": true,
+  "contract": "The Charterman's Lost Ledger (RECOVER, 45 Gold; verloren am Wegrand vor Ashbridge, „found anywhere, it counts“), angenommen t23",
+  "placed_at": "laut Vertrag public roadside verge outside Ashbridge (loc.ashbridge.verge); als Ding erst beim Fund t29 angelegt",
+  "found_at": "loc.ashbridge.the_mill_leat_following_the_ditch (Graben am Mühlbach, neuer Ort t29)",
+  "found_elsewhere": true,
+  "found_elsewhere_note": "Fund an anderem Ort als dem Verlustort; drei Fehlwürfe am Wegrand (t25–t27), Hinweis der Kinder „green thing by the ditch“ (t28), gelungene Suche im Graben (t29). D4 eingehalten: der Gegenstand zählt, nicht der Ort.",
+  "find_how": "activity search „the water in the ditch for the ledger“ (PER 45 %, d100 20) → object.created obj.q.the_chartermans_lost_ledger.a2 mit for_quests",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": "t29 quest.ready des Extraktors abgewiesen (noch nicht in seinen Händen, richtig); t30 erzählte Aufnahme ohne take korrigiert",
+  "taken_in_play": true,
+  "lost_again": "ja (t32, Engine-Zeile vor dem Laborstopp): als Geben an den Schreiber gebucht",
+  "turn_in": "t32 abgelehnt: „the desk refuses it, charter office entry ledger is not in his hands“ (Laborstopp-Zug, keine Antwort)",
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": "nein bis t31; nach t32 faktisch ja (Hauptbuch beim Schreiber, Auftrag zählt es dort nicht)"
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, Laborstopp t32)",
+  "note": "Teillauf mit 30 Eingaben; keine Eingabe ab Nr. 41. Ersatzweise späte Strecke t18–t32 (15 Eingaben): 15/15 legitim, 12/15 sofort (nicht: t19, t30, t32; t18 mit Ortsdrift als sofort gezählt, Abweichung erzählerisch), 2 falsche Ablehnungen (t19, t32), 1 Fehlbuchung (t32, Laborstopp-Zug). Weltdrift gering bis mittel: Salbenladen erzählt, Halle gebucht (t18–t22); Schalter erzählt, Stadt gebucht (t31)."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 11,
+  "turns_text": 19,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 30 Eingaben t3–t32 (run.json turns[].via). Rein HUD: keine. Gemischt: t7, t23 (Annehmen), t11, t12 (Kampf), t13, t31 (Boden-Entwürfe), t15 (Reiter Reisen), t17 (Reiter Quests), t18 (Charakterbogen), t19, t20 (Reiter Handel). Kampfzüge mit HUD: t11, t12. Harness: t12 „action:hud_free“ (nichts gesendet); dazu t1 in der Erschaffung („class-mage“, „action-mode“). Steuerelemente in Worten: t5 „press the pay control“, t11 „hit the attack control“. Spielernotiz t31: kein Abgabeknopf sichtbar (gebucht in der Stadt). t32 ohne Antwort (Laborstopp). Kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 30,
+  "prose": 29,
+  "commands": 1,
+  "hud_share": 0.133,
+  "hud_buttons": 0,
+  "hud_with_text": 4,
+  "chars_median": 79.0,
+  "chars_p75": 102.0,
+  "chars_p90": 132.8,
+  "words_median": 16.0,
+  "sentences_mean": 2.1,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.069,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.917,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.1,
+  "planner_acts_mean_prose": 1.38,
+  "runner_hud": {
+   "turns": 30,
+   "hud_only": 0,
+   "mixed": 11,
+   "text": 19,
+   "share": 0.367
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-M-43003 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa deutlich länger (Median 79 gegen 43,5 Zeichen, 16 gegen 9 Wörter, 2,1 gegen 1,55 Sätze), Stil passt (Kleinschreibung 1,0, Sternchen 1,0, keine Apostrophe; weggelassen nur 0,1 je Nachricht). Bedienung: komponierte HUD-Aktionen 0,133 (keine reinen Knöpfe), mit Runner-Schritten 11/30 Züge (0,367). Planerakte je Prosaeingabe 1,38, der höchste Wert der drei Läufe (Mensch 0,55). Kein deutlicher Profilbruch (längste Eingabe t30 mit 144 Zeichen); Steuerelemente in Worten (t5, t11) sind Spielweise (Klasse 4)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 32: no reply after the message",
+   "class": "lab_stop_budget_guard",
+   "runner_stop": true,
+   "class_note": "Absichtlicher Laborstopp über den Laufanteil im Budgetwächter (402), Klasse 6, nicht das Produkt. Die Engine buchte den letzten Zug vorher (Geben, Weg, abgelehnte Abgabe); das ist als eigener Befund in t32 vermerkt. product_abort false."
+  },
+  "inputs_played": 30,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Angenommen: Kill the Adder at the Mill Leat (t7, abgegeben t17, 40 Gold), The Charterman's Lost Ledger (t23; Fund t29, genommen t31, Abgabe t32 abgelehnt, aktiv bis Laufende, Hauptbuch beim Schreiber)."
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 1,
+   "detail": "Natter 1/1 (t12), Zählung ohne Widerspruch."
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Natter am Mühlbach enc.t11 (t11: Bisse 7/7, Basic Attack 20; t12: Arcane Bolt, Kill, XP 75)."
+  },
+  "npc_continuity": {
+   "established": 6,
+   "returns": 18,
+   "reused": 17,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiber (t3), Fährfrau über Erwähnung (t7), Sella (t8, Dublette der Fährfrau), Salbenhändlerin (t18), Bauernjunge (t27), Bess (t28). Rückkehr mit derselben ID: Schreiber t4–t7, t17, t18, t23, t31, t32; Sella t9, t10, t13–t15; Händlerin t19, t20; Junge t28; Dublette t8 (Fährfrau als Sella neu angelegt)."
+  },
+  "places": {
+   "distinct_visited": 6,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Gebucht: Gildenhalle Ashbridge (t3, Rückkehr t16; t32 Engine-Weg im Laborstopp-Zug), Schilf am Mühlbach (t8), Quelle am Floß (t13, neu), Ashbridge (t15, Rückkehr t31), Wegrand vor Ashbridge (t24), Graben am Mühlbach (t29, neu, als Stadtort). Nie gebucht: Salbenladen (t18 angelegt, nur erzählt)."
+  },
+  "quality_halves": {
+   "first": 4.13,
+   "second": 3.8,
+   "split": "t3–t17 / t18–t32 (15 und 15 Eingaben)"
+  },
+  "playability_late": "Ja, mit Reibung: Kauf, Auftragsannahme, Suche und Fund liefen; verloren gingen t19 (Kauf gestrichen) und t30 (Nehmen ausgelassen), jeweils sofort erholt. Der Abschluss des Bergungsauftrags scheiterte im Laborstopp-Zug am selben Produktfehler wie im Rogue-Lauf.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Spielstand konsistent (Integrität OK): Tag 0, 15:50, Gildenhalle Ashbridge, Gold 65, Stufe 2, Hauptbuch-Auftrag aktiv. Vorbehalt: das Hauptbuch liegt im Zustand beim Schreiber (t32), der Auftrag zählt es dort nicht; der Zug t32 hat keine Antwort."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 1,
+   "combat_entries_ok": 1,
+   "hud_share": 0.367,
+   "fights_started": 1,
+   "inputs_to_first_blow": {
+    "Adder at the Mill Leat": 1
+   },
+   "note": "combat_entries = t11 (HUD Basic Attack mit Worten „jab the fork“), Kill t12 mit Arcane Bolt. hud_share = Züge mit HUD 11/30 (fidelity: komponierte HUD-Aktionen 0,133).",
+   "verdict": "Ja: neugierig, freundlich, Gespräch mit Sella, Händlerin und Kindern trägt Suche und Fund (Persona „curious … about the people he works with“); Magie im Kampf richtig gebucht."
+  },
+  "arrivals": {
+   "goal": 9,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 4,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 3,
+   "amount_ok": 3,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte offen, nur Worte), t17 Belohnung 40, t20 Salbe 5 – je einmal. Nicht gebucht: t19 (Annahme gestrichen, Klasse 1), t32 (Abgabe abgelehnt)."
+  },
+  "restrictive_or_generous": "Zu restriktiv: t19 (klare Kaufannahme gestrichen), t32 (Abgabe nach dem Geben). Zu großzügig: t32 (Auftragsgegenstand ohne Schutz gegeben). Richtig: D1 t4/t5, D3 t20 (ein Topf, Preis aus der Antwort), D4 t29 (Fund anderswo zählt, quest.ready erst mit Besitz), t13 Warten auf die Ankunft nach Regel."
+ }
+}

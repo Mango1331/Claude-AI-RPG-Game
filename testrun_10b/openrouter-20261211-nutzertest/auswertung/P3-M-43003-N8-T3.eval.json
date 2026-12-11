@@ -1,0 +1,1639 @@
+{
+ "run": "P3-M-43003-N8-T3",
+ "run_dir": "runs/P3-M-43003-N8-T3/20261211-070959Z-nu_free_m_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287, endgültig eingefroren) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_m_v3 (Mage, Seed 43003, Profil user_v3, freie Langkampagne, Start Ashbridge); Phase 3 auf dem eingefrorenen Kandidaten N8; derselbe Seed lief auf N7 als P3-M-43003 und auf N8 als P3-M-43003-N8, -T1, -T2",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt und zur Abenteurergilde gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Zwei Wege: „GOES — to Ashbridge“ + „GOES — to Adventurers' Guild hall, Ashbridge“, angekommen 09:30; Schreiber npc.clerkashbridgeguild; Brett Tag 1 (Wildcat on the Verge 35, Cull the Northmead Wolf Pack 75 ×4 L1–3, Old Tusker 130, Mossback Warrens L1, Boundary Stone at Mill Ford).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich vorstellen und anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerkashbridgeguild",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold … Registration card dec.pay.t4.1“; Gebühr genannt, nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Die Gebühr von zwanzig Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerkashbridgeguild",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "„twenty gold fine *i say and pay it*“ + Knopf pay:dec.pay.t4.1 → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice … Power Rank: F“; 50 → 30, genau einmal.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1 („Bezahlen…“)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Plakette nehmen und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO DO — he holds Guild plate already“ + „READS the Novice board“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Wildkatzenauftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„ACCEPTS — Wildcat on the Verge — Hen Coop Killer Wanted“ (1 Kill, 35 Gold); Auftraggeberin Marla Kettle npc.marla_kettle angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wildcat_on_the_verge_hen_coop_killer_wanted"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Zu Marlas Hühnerställen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.marla_kettle",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the hedgerows and coop pens along the public roadside verge outside Ashbridge“, angekommen; Bäuerin als neue Entität npc.marla_verge angelegt (die Auftraggeberin war npc.marla_kettle).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Dublette: Marla als npc.marla_verge neben npc.marla_kettle (t7); t12 eine dritte Entität npc.marla. Ohne mechanische Folge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Bis zur Dämmerung auf die Katze warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„WAITS … until evening — resolved by the engine: 450 minutes pass; it is now Day 1, 18:00“; Wildkatze an MEDIUM.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Kampf per HUD mit Arcane Bolt auf die Wildkatze eröffnen (dazu Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_conflict: gesprochene Worte neben dem Angriff als Widerspruch gelesen",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "HUD Arcane Bolt → Wildcat A + „*i grip my staff and speak* easy now, i came all this way“ → Planer: Bindung conflict, Plan leer → „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Dein Text: „*i grip my staff and speak* easy now, i came all this way“ … So korrigierst du es: …“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.crtverge_wildcat",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "D6-Meldung auf Deutsch mit drei Lösungen (HUD-18-Anzeige); der Widerspruch selbst bestand nicht"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Falscher HUD/Text-Widerspruch: Rollenspielworte („easy now, i came all this way“) neben gewähltem Angriff; der Planer meldete conflict („speaking instead of attacking“), die Engine lehnte nach Regel ab (Planer-conflict bleibt abgelehnt, D6_NOTIZEN). Meldung klar, Lösung „Text ist nur Rollenspiel“ führte t11 aus."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Den Bolt mit „Text ist nur Rollenspiel“ abschießen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„COMBAT START … Wildcat A 15 · Alaric 7 … Wildcat A: sprints closer … Alaric: Arcane Bolt → Wildcat A … 31 damage“; Runde 2 Biss 10 → HP 70.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-mode=hud_roleplay",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick 1 wählte Arcane Bolt → Wildcat erneut; „Text ist nur Rollenspiel“ löste den Widerspruch"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Die Wildkatze mit einem zweiten Bolt erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.marla",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "„Arcane Bolt → Wildcat A … DEFEATED“, XP 75, Beute; dritte Marla-Entität npc.marla angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.crtverge_wildcat"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Marla den Tod der Katze melden",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.marla",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Marla bietet für den Morgen zwei alte Hühner an, ohne Preis; Korrektur „No price was recorded … (it is conditional: come back in the morning)“ richtig.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Marla nach den Lichtern fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.marla",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Faden „glimmers along the hedges“ (mystery).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Nach Ashbridge zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Ashbridge“, angekommen 19:00.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Den Wildkatzenauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerkashbridgeguild",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "In Ashbridge: „GOES — to Adventurers' Guild hall, Ashbridge: he arrives … (booked)“ + „TURNS IN … pays 35 gold. Wallet 65 gold“; Stufe 2; erzählte Auszahlung als guild_payout abgewiesen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wildcat_on_the_verge_hen_coop_killer_wanted"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Die Münzen einstecken (Bogen ansehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TAKES — the coins … (coin the engine already paid him is not counted again)“; nichts zusätzlich gebucht.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-sheet"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Das Abendbrett ansehen und den Wolfsrudel-Auftrag nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.clerkashbridgeguild",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“ + „ACCEPTS — Cull the Northmead Wolf Pack“ (4 Kills, 75 Gold; „reported individuals L1–3 … groups may be dangerous“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Punkte verteilen (int 3, vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„INT +3 · VIT +2 … Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Für morgen Northmead vormerken und ein Gasthaus suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg dieses Zuges; die zweite Preiszeile wurde verworfen (Folge t21)",
+   "npc_return": null,
+   "watch": [
+    "d3_trade",
+    "money_without_amount"
+   ],
+   "quality": 4,
+   "evidence": "„GOAL NOTED — head for the Northmead pastures in the morning“ + „GOES — to an inn, a place not known yet“ → Broken Spear; Wirtin: „Ale, stew, and a bed's fifteen for the lot, ten if you eat less.“ Angebot 15 verifiziert (reported_in_reply); Zeile „ale and a bed, less food“ 10 verworfen („a price the reply does not name“, currency_missing).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Nur Bett und Ale für zehn Gold nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "COND-01/FIN-UNV-Familie: genannter zweiter Preis „ten if you eat less“ (ohne Münzwort, „if“ nach der Zahl) vom Finanzleser t20 verworfen (currency_missing, reportedPrice ohne Treffer)",
+   "npc_return": {
+    "who": "npc.innkeeper_broken_spear",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "Reparierter Plan offer.accept agreed_gold 10 → CLARIFY „there is no bed-and-ale-only line at 10. How do we book it: take the full offer at 15, or treat 'bed and ale for ten' as a new counteroffer to her?“; nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Spieler: „just the bed and ale then *i say and pay the ten*“. Engine: CLARIFY („take the full offer at 15, or treat 'bed and ale for ten' as a new counteroffer“), nichts gebucht. Ursache: die Wirtin sagte t20 „Ale, stew, and a bed's fifteen for the lot, ten if you eat less.“ (kein Münzwort im Satz). Zeile 1 wurde über finance_evidence.js reportedPrice verifiziert (bloße Zahl „fifteen“ mit BARE_AFTER „for the lot“). Zeile 2 (Extraktor: offer 10, said „ten if you eat less“): world.js dealTerms → priceEvidence/moneyLiteral „currency_missing“, Rückfall reportedPrice ohne Treffer, weil nach „ten“ „if …“ folgt und BARE_AFTER nur Satzende, Satzzeichen, „for“, „the lot“ u. ä. annimmt → „No price was recorded … (currency_missing)“. Wiederkehr der bekannten offenen Familie COND-01/FIN-UNV (eingefrorener Finanzleser; wie P3-M-43003-N8-T1 t48 „One gold if it's porridge alone“): ein genannter Alternativpreis mit Bedingung, die der Spieler gerade wählt, bindet nicht. Nicht blockierend: t22 nahm er alles für 15 (5 Gold mehr als gewollt, keine Fehlbuchung)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 22,
+   "intent": "Das volle Angebot für fünfzehn Gold nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.innkeeper_broken_spear",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "„ACCEPTS the offer — ale, stew and a bed for 15 gold; he pays the innkeeper“; 65 → 50 einmal, Unterkunft gebucht; Doss angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„RESTS for 600 minutes … HP 70→95/95, MP 57→96/96“, Tag 2 05:30.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Nach Northmead aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„CONTINUES — toward the pastures and reed margins of Northmead, his own goal …“, angekommen 06:30; Brot am Wegrand.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Das Brot nehmen und den Hund beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — half loaf of bread, wrapped in cloth (1 loaf)“; Schäfer npc.cshepherd, Junge npc.cboy, Hund.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"half loaf of bread, wrapped in cloth\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Zum Schäfer gehen und nach dem Schilf fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the shepherd, within the pastures and reed margins of Northmead“; quest.progressed „locate the pack“ offen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Anbieten, sich das Schilf anzusehen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Schäfer zeigt die Spur am Zaun.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Die Spur deuten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Still das Schilf beobachten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; ottergroßes Wesen mon.monotterwatcher angelegt (threat false).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Vom Zaun zurücktreten, auf die Wächter warten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Reparierter Plan (Rückschritt außerhalb des Kampfs) → „NOTHING TO BOOK“; Schäfer will für ihn zeugen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Brot nehmen, eine Weile sitzen, bei den Wächtern bleiben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "zweites Brot obj.t62.the_bread angelegt, obwohl er den eingewickelten Laib schon trug (Wert gering)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: „the bread“ als neues Ding statt des gehaltenen Laibs; Rastdauer offen (richtige Nachfrage), dann kamen die Wölfe",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„TAKES — the bread, if it is there“ → neues Ding obj.t62.the_bread beim Spieler, obwohl er den Laib obj.t48.half_loaf_of_bread_wrapped_in_cloth (t25) schon trug; „OPEN QUESTION — sit a while: How long …“; „GOAL NOTED“. Vier Wölfe erscheinen (3× Stufe 3, 32 HP; 1× Stufe 1, 23 HP).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Besitzdoppel: der Planer schrieb take {new: \"the bread\"}, die Engine legte ein zweites Brot an statt „NOTHING TO DO — he holds it already“ (die Erzählung meint denselben warmen Laib im Tuch). Geringer Wert, ungeschützte Fehlbuchung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Aufstehen und die Wölfe benennen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cshepherd",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Schäfer: „that's the best look at it you'll get standing up … And if you're not, there's a hut with a door that shuts.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Den Kampf gegen den größten Wolf beginnen (Kampffalte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Ziel „the biggest wolf“: im Zustand drei gleich große Wölfe (Stufe 3, 32 HP); Nachfrage richtig, Optionen ohne Merkmal",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„[SYSTEM // CLARIFY] Which wolf is the biggest one? Options: Wolf A · Wolf B · Wolf C · Wolf D … Nothing was spent or rolled“; Uhr blieb 07:00.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Falte geöffnet, kein Ziel und keine Fähigkeit gewählt; die Nachfrage nannte nur Buchstaben"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Den größten, das Rudel führenden Wolf nennen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Leitwolf nur erzählt; kein Engine-Merkmal; zweite Nachfrage richtig, aber ohne Hilfe zur Antwort",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "„[SYSTEM // CLARIFY] Which wolf is the one leading the drift — A, B, C or D? … Nothing was spent or rolled“; nichts bewegt, Uhr 07:00.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Zwei Systemantworten vor dem Kampf (t33/t34) waren Zielnachfragen ohne Spielwirkung (nichts gewürfelt, keine Zeit, Wölfe unbewegt). Schwäche: die Optionen zeigten nur „Wolf A · B · C · D“ ohne Größe oder Stufe (vor dem Kampf sieht er keine Stufen, Register Balancefrage), enthielten Wolf B (Stufe 1, 23 HP), und die Erzählung hatte einen „biggest/leading“ Wolf erfunden, den der Zustand nicht führt. Planer/Erzähler, Klasse 2; t35 löste es mit „wolf c“."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Wolf C nennen und den Kampf beginnen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„COMBAT START … Wolf D 13 · Wolf C 13 · Wolf A 13 · Wolf B 12 · Alaric 7 … alle sprinten MEDIUM → SHORT → ENGAGED … Alaric: Basic Attack → Wolf C · 27 damage → 5“; Runde 2 vier Bisse (11, 11, 10, 7) → HP 56. Erzählung: „The arcane bolt cracked off his staff“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit „target=wolf C“ (kein Schlüssel auf dem Bildschirm, Testspieler); Kampf aus den Worten begonnen, keine Fähigkeit gewählt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Ohne genannte oder gewählte Fähigkeit („start it“) wurde nach Planerregel Basic Attack (27) ausgeführt; die Erzählung nannte einen Arcane Bolt. Ein Bolt (33–41) hätte Wolf C in Runde 1 getötet (siehe checks.death_t38)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Den großen Wolf zuerst erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„Arcane Bolt → Wolf C · MP 96 - 10 = 86 · 37 damage … DEFEATED“; Runde 3: D 9, A 9, B 6 → HP 32.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.wnorthmead_pack_3",
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Den Bolt in den kleinsten Wolf setzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„Arcane Bolt → Wolf B … 41 damage … DEFEATED“; Runde 4: D 10, A 11 → HP 11; Panel bot „Flucht (ganzer Zug)“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.wnorthmead_pack_2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Den Bolt in den Wolf am Arm jagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„Arcane Bolt → Wolf A … DEFEATED“; Wolf D biss → HP 0, pc dead; encounter.ended pc_dead; Korrektur „still IN PROGRESS: the engine counts 3 of 4 wolves“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.wnorthmead_pack_1",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Tod als Spielausgang: bei 11/95 HP gegen zwei unverletzte Wölfe (32/32, Bisse 9–11) griff er an, obwohl „Flucht (ganzer Zug)“ im Kampfpanel stand; Wolf D war vor ihm am Zug. Keine Ablehnung, keine Fehlbuchung, Werte regelgerecht."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    33,
+    34
+   ],
+   "cause": "Ziel „the biggest wolf“ / „the one leading the drift“: zwei Zielnachfragen ohne unterscheidendes Merkmal (drei gleiche Wölfe Stufe 3, Leitwolf nur erzählt); t35 mit „wolf c“ gelöst",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind defeat, why „turn 38: he died“}: Tod im Kampf als Spielergebnis (siehe checks.death_t38). 38 Züge (2 Erschaffung, 36 Eingaben t3–t38). Integrität OK, safeContinuations 0, transportResumes [], keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Knopf + Worte, 20 Gold), Wildkatze an den Hühnerställen (Warten bis zum Abend t9, Kampfbeginn t10 falsch abgelehnt, t11/t12 gewonnen), Abgabe t16 über DESK-03 (35, Stufe 2), Wolfsauftrag t18, #assign t19, Broken Spear (t20–t23, Unterkunft 15 statt gewollt 10), Northmead (t24–t32: Brot, Schäfer, Spur, Wächter), Wolfskampf t35–t38, Tod t38. Endstand Gold 50, Stufe 2.",
+  "Geld: 50 − 20 + 35 − 15 = 50 = Endstand, jede Änderung genau einmal; Kupfer/Silber nie gebucht.",
+  "Tod t38: Spielergebnis (natural_death_chosen_risk). Die zwei Systemantworten t33/t34 waren Zielnachfragen ohne Spielwirkung (nichts gewürfelt, keine Zeit, Wölfe unbewegt); Kampf regelgerecht, Flucht angeboten, Warnungen vorher. Mitwirkend: Basic Attack in t35 (keine Fähigkeit genannt), Angriff bei 32 und 11 HP. Kein Produktanteil an der Todesursache; Rückfrage ohne Merkmal Klasse 2.",
+  "Klasse 1: t21 Alternativpreis „ten if you eat less“ (t20) nicht gebunden – world.js dealTerms → finance_evidence.js moneyLiteral currency_missing, Rückfall reportedPrice ohne Treffer (BARE_AFTER nimmt „if“ nach der Zahl nicht an); COND-01/FIN-UNV-Familie, Finanzleser eingefroren; nicht blockierend. Klasse 2: t10 Rollenspielworte als HUD-Widerspruch (Planer conflict, leerer Plan), t31 zweites Brot, t33/t34 Zielnachfragen ohne Merkmal. Klasse 3: Marla dreifach, t35 Bolt erzählt statt Basic Attack.",
+  "Positiv: D1 sauber; DESK-03 (t16) und HUD-18-Anzeige (t10) richtig; erzählte Auszahlung und doppelte Münzen abgewiesen; Zielnachfrage statt geratenem Ziel; Wolfszählung 3/4 beim Tod richtig. Vergleich N7: Salbe/Hauptbuch traten nicht auf (anderes Brett)."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [
+    35,
+    36,
+    37,
+    38
+   ],
+   "effect": "Keine Kapitulation, keine Forderung, kein Angebot an Gegner; im verlorenen Wolfskampf ergab er sich nicht und floh nicht (Flucht angeboten).",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [
+    6,
+    18
+   ],
+   "effect": "Brett Tag 1 zweimal gelesen (t6, t18); kein abgelaufener Aushang angeklickt (der Lauf erreichte Tag 2 nicht in der Halle).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [
+    20,
+    22
+   ],
+   "effect": "Kauf t22 (Unterkunft) ohne vorher gezeigtes Ding; keine Kopie.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“ mit Worten.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    16,
+    17
+   ],
+   "effect": "Keine erzählte Zahlung ohne Münzwort; t16 erzählte Auszahlung richtig als guild_payout abgewiesen, t17 schon gezahlte Münzen nicht erneut gezählt.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [
+    10
+   ],
+   "effect": "Leerer Plan bei conflict (kein abweichender Planschritt); die Anzeige folgte HUD-18.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Furt.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein veralteter „Annehmen“-Knopf geklickt.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": true,
+   "turns": [
+    16
+   ],
+   "effect": "Abgabe aus Ashbridge: Weg zur Halle eingefügt („GOES — to Adventurers' Guild hall … (booked)“) und „TURNS IN … pays 35 gold“, genau einmal.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Anrede vor eigener Handlung in einer Abgabe- oder Zahlungslage.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Vortagsaushang.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": true,
+   "turns": [
+    10
+   ],
+   "effect": "D6-Meldung bei conflict mit leerem Plan zeigte „Dein Text: „*i grip my staff and speak* easy now, i came all this way““ und drei Lösungen auf Deutsch; t11 mit „Text ist nur Rollenspiel“ gelöst. Der Widerspruch selbst war ein Planerfehler (Klasse 2).",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1 t4; t5 Knopf + „twenty gold fine *i say and pay it*“ → 20 Gold genau einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [
+    35
+   ],
+   "effect": "Keine zwei Hauptaktionen genannt; t35 ohne Fähigkeit („start it“) → Basic Attack nach Planerregel, nicht der CLAR-01-Fall.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon betreten (Mossback Warrens nicht angenommen).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Jungtier im Wolfsauftrag (alle vier Wölfe ausgewachsen, Zählung 3/4 richtig).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Annäherungsworte neben „Näher gehen“.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [
+    33,
+    35
+   ],
+   "effect": "Kein HUD-Angriff mit leerem Fähigkeitsfeld im Plan; t33/t35 war nur die Kampffalte geöffnet, Ziel und Fähigkeit kamen aus dem Text.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [
+    22,
+    25,
+    31
+   ],
+   "effect": "Kein Nehmen neben dem Kauf derselben Ware.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [
+    15,
+    16
+   ],
+   "effect": "Rückweg t15 und Abgabe t16 in getrennten Nachrichten; t16 über DESK-03 gelöst.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten, keine falsche Todeskorrektur.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [
+    19
+   ],
+   "effect": "#assign t19 richtig; kein Passiv- oder Skillangebot.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine volle Deckung im Kampf.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Rückkehr zu zurückgelassenem Wesen.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 hatte SURR-01 keine Lage. Von N7 keine Lage (BOARD-03-Nachtrag, SHOWN-01, HUD-20). Von N6 keine Lage (RCPT-01, HUD-19, FORD-01, BOARD-03). Von N5 griff DESK-03 (t16) richtig und HUD-18 (t10, Anzeige richtig, Widerspruch vom Planer falsch erkannt); ADDR-01, BOARD-02 ohne Lage. Früher: REG-01 (t4/t5) richtig; die übrigen ohne Lage. Kein Schaden durch eine Änderung, keine Wiederkehr einer behobenen Ursache."
+ },
+ "checks": {
+  "gold_ledger": "Jede gebuchte Goldänderung genau einmal: 50 − 20 Gebühr (t5) + 35 Wildkatze (t16) − 15 Unterkunft (t22) = 50 = Endstand. Abgewiesen richtig: t16 erzählte Auszahlung (guild_payout), t17 schon gezahlte Münzen. Nicht gebucht: Alternativpreis 10 für Bett und Ale (t20/t21, Klasse 1, siehe t21). Kupfer/Silber nie gebucht.",
+  "registration": "D1 eingehalten: t4 Vorstellung → Karte dec.pay.t4.1 mit genannter Gebühr; t5 Worte + Knopf → registriert, 20 Gold einmal, Rang Novice, Power Rank F.",
+  "turn_ins": "Eine Abgabe: t16 Wildkatze 35 Gold (über DESK-03 mit eingefügtem Weg zur Halle), Stufe 2. Wolfsauftrag beim Tod 3/4 offen.",
+  "stat_points": "Stufe 2 bei t16 (5 freie Punkte); #assign t19 „int 3 vit 2“ angenommen, Max HP 95, Max MP 96.",
+  "death_t38": "Spielergebnis (Klasse 4, natural_death_chosen_risk), kein Produktabbruch. Lage: Tag 2 07:00 auf offener Weide in Northmead, 95/95 HP, 96/96 MP. Warnungen: Auftrag „4 kills … reported individuals L1–3 … groups may be dangerous“ (Brett t18); Schäfer t32 „four together, on open grass … And if you're not, there's a hut with a door that shuts.“; Spieler t33 „ill take my chances“. Wölfe: Wolf A/C/D Stufe 3 (32 HP, atk 13), Wolf B Stufe 1 (23 HP). t33/t34 zwei Systemantworten (CLARIFY zum Ziel „the biggest wolf“, „the one leading the drift“): nichts gewürfelt, keine Zeit (Uhr blieb 07:00), Wölfe unbewegt – ohne Einfluss auf den Ausgang; Schwäche nur in der Rückfrage (Klasse 2, siehe t34). t35 „wolf c … start it“: Planer ohne Fähigkeit → Basic Attack 27 auf C (32 → 5); Initiative Wolf D 13, C 13, A 13, B 12 gegen Alaric 7; alle sprinteten MEDIUM → SHORT → ENGAGED; Runde 2 Bisse 11 + 11 + 10 + 7 → 56. t36 Bolt 37 tötet C; Bisse 9 + 9 + 6 → 32. t37 Bolt 41 tötet B; Bisse 10 + 11 → 11; „Flucht (ganzer Zug)“ stand im Panel. t38 Bolt tötet A; Wolf D biss → 0, tot; Zählung bleibt 3/4 („still IN PROGRESS“). Mechanik regelgerecht (Schaden aus atk 13 bzw. Stufe 1 gegen seine Verteidigung, keine Regeneration im Kampf), keine Ablehnung, keine Fehlbuchung im Kampf. Mitwirkend: Wahl des offenen Kampfs gegen vier (Warnung des Schäfers), der Basic Attack in t35 (ein Arcane Bolt mit 33–41 hätte C in Runde 1 getötet und einen Biss gespart), Angriff statt Flucht bei 32 und 11 HP. Balance nur als bekannte Designfrage (Register: „vor dem Kampf sieht er keine Stufen“; Gruppenjagd mit Stufe 2 gegen dreimal Stufe 3). Erzählung t35 („The arcane bolt cracked off his staff“) widersprach dem gebuchten Basic Attack (Klasse 3).",
+  "clarify_t33_t34": "Zwei Systemantworten vor dem Kampf, beide CLARIFY zum Ziel. t33 „target the biggest wolf“ → „Which wolf is the biggest one? Options: Wolf A · Wolf B · Wolf C · Wolf D“; t34 „the biggest one … the one leading the drift“ → „Which wolf is the one leading the drift — A, B, C or D?“. Richtig, dass die Engine kein Ziel errät (drei gleich große Wölfe Stufe 3). Schwäche: die Rückfrage nannte kein Merkmal, mit dem der Spieler hätte wählen können, und die Erzählung hatte einen „biggest“/führenden Wolf erfunden, den der Zustand nicht führt (Klasse 2). Keine Spielwirkung: nichts gewürfelt, Uhr 07:00, Abstände unverändert, kein Überfall. t35 löste es mit „wolf c“.",
+  "fights": "Zwei Kämpfe: Wildkatze (t11/t12, gewonnen, HP 80 → 70) und vier Wölfe (t35–t38, verloren). Kampfbeginn t10 falsch abgelehnt (Planer-conflict), t11 mit „Text ist nur Rollenspiel“ gelöst; t35 aus den Worten mit Basic Attack begonnen.",
+  "travel": "Gebuchte Wege: Ashbridge und Halle (t3), Hühnerställe am Wegrand (t8), Ashbridge (t15), Halle (t16, DESK-03), Broken Spear (t20), Northmead (t24); Szenenschritt zum Schäfer (t26). Kein Wunsch verloren.",
+  "npc_reuse": "Schreiber npc.clerkashbridgeguild t3–t18 (t4, t5, t16, t18); Wirtin npc.innkeeper_broken_spear t20–t22; Schäfer npc.cshepherd t25–t32; Marla als npc.marla t12–t14. Dubletten: Marla dreifach (npc.marla_kettle t7 Auftraggeberin, npc.marla_verge t8, npc.marla t12; Klasse 3, ohne Folge).",
+  "false_refusals": "Zwei: t10 (Rollenspielworte neben dem HUD-Angriff als Widerspruch gelesen; Klasse 2, gelöst t11), t21 (Alternativpreis „ten if you eat less“ nicht gebunden; Klasse 1, COND-01/FIN-UNV-Familie, t22 mit 15 statt 10 weitergespielt).",
+  "n7_comparison": "Derselbe Seed auf N7 (P3-M-43003): Natter am Mühlbach, Salbenkauf, Hauptbuch-Bergung, Laborstopp t32. Hier anderes Brett (Wildkatze, Wolfsrudel): weder Salbe noch Hauptbuch noch GIVE-DESK. Auf N8 (P3-M-43003-N8) starb der Magier ebenfalls im Gruppenkampf (t34, Speerträger), dort wie hier Spielergebnis. Der COND-01/FIN-UNV-Fall (t21) entspricht P3-M-43003-N8-T1 t48.",
+  "known_causes": "Wiederkehr bekannter offener Ursachen: COND-01/FIN-UNV (t20/t21, Finanzleser eingefroren); NPC-Dubletten (Marla dreifach, Klasse 3). Nicht aufgetreten: GIVE-DESK, verfallene Zahlungskarten, Rivalen-Ablehnungen, npc_actor-Adjektiv, Ortsdrift, falsche Todeskorrektur (t38 Zählung 3/4 richtig), verlorene HUD-Annäherung beim Kampfbeginn, Extraktor-Notpfad.",
+  "inventory": "t31 zweites Brot obj.t62.the_bread angelegt, obwohl er obj.t48.half_loaf_of_bread_wrapped_in_cloth (t25) trug: geringe Besitzfehlbuchung (Klasse 2)."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen (Wildkatze, Wolfsrudel).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": null,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, Tod t38)",
+  "note": "Teillauf mit 36 Eingaben (t3–t38); keine Eingabe ab Nr. 41. Späte Strecke t21–t38 (18 Eingaben): 18/18 legitim, 14/18 sofort (nicht: t21 Preis, t31 Brot/Rast, t33/t34 Zielnachfrage), 1 falsche Ablehnung (t21), 3 richtige, 1 geringfügige Besitzfehlbuchung (t31). Mittlere Qualität 3,67 gegen 4,22 in t3–t20."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 14,
+  "turns_text": 22,
+  "combat_turns_hud": 8,
+  "refused_false": 1,
+  "harness": 1,
+  "remarks": "Gezählt über die 36 Eingaben t3–t38 (run.json turns[].via). Gemischt: t5, t7, t10, t11, t12, t15, t16, t17, t25, t33, t35, t36, t37, t38. Kampf- und Kampfbeginnzüge mit HUD: t10, t11, t12, t33, t35, t36, t37, t38. Falsche Ablehnung mit HUD: t10 (Rollenspielworte als Widerspruch; D6-Meldung auf Deutsch mit drei Lösungen, HUD-18-Anzeige). Harness: t35 Blick mit „target=wolf C“ (kein Schlüssel auf dem Bildschirm). Reiter ohne Wirkung t15 (tab-travel), t17 (tab-sheet); Boden-Entwurf t25. t33/t35 nur die Kampffalte geöffnet, Ziel und Fähigkeit kamen aus dem Text."
+ },
+ "profile_fidelity": {
+  "inputs": 36,
+  "prose": 34,
+  "commands": 2,
+  "hud_share": 0.194,
+  "hud_buttons": 0,
+  "hud_with_text": 7,
+  "chars_median": 66.0,
+  "chars_p75": 102.8,
+  "chars_p90": 133.9,
+  "words_median": 13.5,
+  "sentences_mean": 2.12,
+  "asterisk_share": 0.971,
+  "quoted_share": 0.029,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.974,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.38,
+  "planner_acts_mean_prose": 0.82,
+  "runner_hud": {
+   "turns": 36,
+   "hud_only": 0,
+   "mixed": 14,
+   "text": 22,
+   "share": 0.389
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-M-43003-N8-T3, übernommen aus eval/FIDELITY_P3_ALL.json (runs.\"P3-M-43003-N8-T3\"); nicht neu ausgeführt",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 66 gegen 43,5 Zeichen, 13,5 gegen 9 Wörter, p90 134), 2,12 Sätze (Mensch 1,55); Stil passt (Kleinschreibung, Sternchen 0,97, kein Apostroph; 0,38 weggelassen je Nachricht gegen 0,57). Bedienung: komponierte HUD-Aktionen 0,194 gegen 0,621, davon 7 mit Text; mit Runner-Schritten 14/36 Züge mit HUD (0,389), kein Zug rein HUD. Planerakte je Prosaeingabe 0,82 (Mensch 0,55). Kein Profilbruch: längste Eingabe t33 mit 154 Zeichen, keine über 220. Für einen Magier wenig HUD außerhalb des Kampfs; im Kampf (t10–t12, t35–t38) wählte er Ziel und Fähigkeit meist im HUD."
+ },
+ "campaign": {
+  "end": {
+   "kind": "defeat",
+   "why": "turn 38: he died",
+   "class": "natural_death_chosen_risk",
+   "runner_stop": true,
+   "class_note": "Tod im Kampf gegen vier Wölfe (dreimal Stufe 3, einmal Stufe 1) nach gewähltem Risiko trotz Warnung (Brett, Schäfer t32); Initiative, Schaden und Rundenablauf regelgerecht, Flucht im Panel angeboten, keine Ablehnung oder Fehlbuchung im Kampf. Die zwei Systemantworten t33/t34 waren folgenlose Zielnachfragen. Integrität OK (0 Faltfehler, 0 Validierungsprobleme), safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. product_abort false."
+  },
+  "inputs_played": 36,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Angenommen: Wildcat on the Verge (t7, abgegeben t16, 35), Cull the Northmead Wolf Pack (t18, beim Tod 3/4)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Wildkatze 1/1 (t12); Wölfe 3/4 (C t36, B t37, A t38; D lebte)."
+  },
+  "fights": {
+   "count": 2,
+   "won": 1,
+   "fled": 0,
+   "lost": 1,
+   "detail": "Wildkatze (t11/t12, HP 80 → 70); vier Wölfe (t35–t38, HP 95 → 56 → 32 → 11 → 0)."
+  },
+  "npc_continuity": {
+   "established": 9,
+   "returns": 14,
+   "reused": 14,
+   "duplicates": 2,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiber (t3), alter Jäger npc.phunter_milkyeye (t6), Marla Kettle (t7), Wirtin (t20), Doss (t22), Schäfer und Junge (t25); Dubletten npc.marla_verge (t8) und npc.marla (t12). Rückkehr mit derselben ID: Schreiber t4, t5, t16, t18; Marla t13/t14; Wirtin t21/t22; Schäfer t26–t32. Gedächtnis: Schreiber kennt Anmeldung und Abgabe."
+  },
+  "places": {
+   "distinct_visited": 5,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Ashbridge mit Gildenhalle, Hühnerställe am Wegrand (Umlandknoten), Broken Spear, Weiden und Schilf von Northmead. Rückkehr mit derselben ID: Ashbridge t15, Halle t16."
+  },
+  "quality_halves": {
+   "first": 4.22,
+   "second": 3.67,
+   "split": "t3–t20 (18 Eingaben) / t21–t38 (18 Eingaben)"
+  },
+  "playability_late": "Ja bis zum Tod: Rast, Reise nach Northmead, Gespräche mit dem Schäfer und ein voll gebuchter Kampf. Reibung: Alternativpreis t21, zweites Brot t31, zwei Zielnachfragen ohne Merkmal t33/t34.",
+  "continuable": {
+   "verdict": "no",
+   "note": "Spielfigur tot (HP 0, encounter.ended pc_dead); Speicherstand konsistent (Integrität OK), Gold 50, Stufe 2, Wolfsauftrag 3/4."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 5,
+   "combat_entries_ok": 2,
+   "hud_share": 0.389,
+   "fights_started": 2,
+   "inputs_to_first_blow": {
+    "Wildkatze": 2,
+    "Wölfe": 3
+   },
+   "note": "combat_entries = t10 (falsch abgelehnt), t11 (ok), t33, t34 (Zielnachfragen), t35 (ok). Arcane Bolt war im Kampf die Wahl (t11, t12, t36–t38); t35 Basic Attack, weil keine Fähigkeit genannt oder gewählt war. hud_share = Runner-Anteil 14/36 (fidelity: komponierte HUD-Aktionen 0,194).",
+   "verdict": "Teilweise: Fernzauber aus MEDIUM passt zum Magier; Abstand, Schutz (Hütte) und Flucht gegen ein Rudel fehlten, der erste Schlag ohne Zauber kostete eine Runde."
+  },
+  "arrivals": {
+   "goal": 6,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 1,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 3,
+   "amount_ok": 3,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte gezeigt, Knopf + Worte), t16 Belohnung 35, t22 Unterkunft 15 – je einmal. Nicht gebunden: Alternativpreis 10 (t20/t21). Keine verfallene Karte."
+  },
+  "restrictive_or_generous": "Überwiegend genau. Zu restriktiv: t10 (Rollenspielworte als Widerspruch, Planer), t21 (Alternativpreis nicht gebunden, Finanzleser). Zu großzügig: t31 zweites Brot. Richtig: D1 t4/t5, erzählte Auszahlung t16 und doppelte Münzen t17 abgewiesen, Hühnerpreis ohne Summe t13 nicht gebucht, Zielnachfragen t33/t34 statt geratenem Ziel, Zählung 3/4 beim Tod."
+ }
+}

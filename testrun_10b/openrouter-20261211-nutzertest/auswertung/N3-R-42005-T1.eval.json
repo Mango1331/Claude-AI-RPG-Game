@@ -1,0 +1,1037 @@
+{
+ "run": "N3-R-42005-T1",
+ "run_dir": "runs/N3-R-42005-T1/20261211-033227Z-nu_free_r_v3",
+ "candidate": "N3R (avereth-engine a96fc6b6 = Produkt a8fe547c + Runner HUD-17)",
+ "guide": "nu_free_r_v3 (Rogue – nicht Waldläufer –, Seed 42005, Profil user_v3, Start Alderwatch)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Kleidung abklopfen und zur Abenteurergilde in Alderwatch gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Weg +15 (09:00 → 09:15), Schreiber(in) npc.personclerk_alderwatch angelegt; Brett mit fünf Aushängen erzeugt (Hound L1, Goblins L4, Bear, Catacombs, Brass Weight), neue Außenorte (Thornhollow camp, Oat Hollow, old Aldermill) richtig unter loc.alderwatch.umland.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch.guild_hall → \"GOES — to Adventurers' Guild hall, Alderwatch: he arrives there unless the story shows something stop him on the way.\"; State verge → guild_hall, d0 09:00 → 09:15; quest.created quest.one_bitten_hayward_a_hound_at_the_verge, quest.goblins_in_the_woodcutters_camp (level 4), quest.stop_the_pasture_breaking_bear …",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter als Alaric registrieren",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: Gebühr im Lauf noch nicht genannt, nicht vorausgesetzt; Anmeldung offen, Registrierungskarte dec.pay.t4.1 mit 20 Gold. REG-01-Satz in der Engine-Zeile; die Karte auf dem Bildschirm sagt weiter nur „send on its own: #pay dec.pay.t4.1“ (ohne Folge).",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time … Registration card dec.pay.t4.1: his own clear words in a message of his, or the card's button (\\\"#pay dec.pay.t4.1\\\"), pay exactly this fee and register him.\"; offer.created offer.registration; Gold bleibt 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Namen bestätigen und die 20 Gold hinschieben (Zahlknopf der Karte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; REG-01 greift: klare Zahlungsworte bei offener Registrierungskarte → genau einmal 20 Gold, Karte accepted geschlossen, Rang Novice, Power Rank F, Plakette.",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan pay 20 \"Guild registration fee\" (money quote \"the 20 gold\") → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F … Paid: 20 gold.\"; transaction.completed gold 20, coin pc -20, offer.closed accepted, guild.registered; Gold 50 → 30.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay: öffnet nur die Bestätigung; gebucht wurde über die Worte (REG-01), Karte danach geschlossen, keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Danke sagen und das Brett ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Novizenbrett gelesen. Warnung sichtbar: Goblinauftrag „reported individuals L4–7 … groups may be dangerous · reported minimum exceeds your level 1“. Bram (npc.bram) angelegt.",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan board.read → \"READS the Novice board — BOARD …\"; board.shown (5 listings); Bildschirm (ab t7) \"4 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 1\"; Prosa \"reported levels that made the woman at the board glance his way and dismiss him\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Hundeauftrag annehmen (nur Brettknopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; genau eine Annahme, Zettel; Zählregel „grown dog kind, level 1+ … anywhere in Alderwatch countryside“. Der Erzähler legt Alaric einen Satz in den Mund („Here's the one I want.“).",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD quest:quest.one_bitten_hayward_a_hound_at_the_verge → \"ACCEPTS — \\\"One Bitten Hayward: a Hound at the Verge\\\" … 1 kill — counts: grown dog kind, level 1+\"; quest.status listed → active; object.created obj.slip.one_bitten_hayward_a_hound_at_the_verge; Prosa \"\\\"Here's the one I want.\\\" Alaric laid the hay-merchant's notice on the counter\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.one_bitten_hayward_a_hound_at_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler spricht für die Spielfigur (Satz bei einem reinen Knopfzug), ohne Buchungsfolge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Zettel einstecken und zum Wegrand an der Heustraße gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Weg +15 zurück zum Startort (09:17 → 09:32), Hund L1 an MEDIUM.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch.verge → \"GOES — to public roadside verge outside Alderwatch\"; State guild_hall → verge; present mon.feral_dog_verge; HUD \"Known population: feral dog · L1–1 · visible 1\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Dolch ziehen und tief auf den Hund zugleiten (HUD Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; ein Schritt MEDIUM → SHORT, noch kein Kampf. „slip low“ wurde als einfache Annäherung gelesen (move ohne manner, kein Schleichwurf); die Lesart ist vertretbar, eine Schleichabsicht nicht sicher (unklar, ohne Befund). Folge: Bewusstheit des Hundes blieb unbekannt, t10 kein Überfall.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan move closer mon.feral_dog_verge → \"MOVES — one step closer to Feral Dog A (MEDIUM → SHORT)\"; object.created obj.t18.dead_hen (story) am Wegrand.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:move:closer",
+     "aim:mon.feral_dog_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„open:combat-start“ schon offen (nicht geklickt)"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Heranstürmen und in die Flanke stechen (HUD Näher gehen + Piercing Thrust)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Kampf im selben Zug: Hund zuerst (Init 12 > 9, Biss 6), Piercing Thrust 29 tötet (23 HP), +60 XP, Auftrag READY, Beute Pelz und Zähne. Kein Überfall (Bewusstheit unbekannt), regelgerecht.",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok",
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "Blick 1 gehalten: \"Feral Dog A is at SHORT; Piercing Thrust reaches ENGAGED … „Näher gehen“ zusätzlich wählen\"; Plan move closer + use_skill rogue.piercing_thrust; \"target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn\", order \"Feral Dog A > Alaric\"; hp 80 → 74; entity.status mon.feral_dog_verge dead; xp +60.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:move:closer",
+     "action:skill:rogue.piercing_thrust"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick 1 (Piercing Thrust an SHORT ohne Schritt) zu Recht gehalten mit Lösungshinweis, im selben Zug mit Schritt gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Henne nehmen, Klinge abwischen, zur Gilde zurück und den Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; alle drei Teile im selben Zug: Henne genommen, Weg +15 zur Halle (09:32 → 09:47), Abgabe 40 Gold, +115 XP, Stufe 2 (5 freie Punkte). DESK-02 nicht berührt (Weg zur Halle selbst, bestehender Pfad). Das Panel zeigt kein LEVEL-UP, der Streifen „Was hat sich geändert?“ und die Statusleiste zeigen es (Spieler verstand es, t12).",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — dead hen along. / 2. GOES — … he arrives at Adventurers' Guild hall, Alderwatch (booked), then the steps there follow (step 3) … / 3. TURNS IN — … pays 40 gold. Wallet 70 gold.\"; coin pc 40, quest.status active → completed, level.up level 2 free_points 5.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"dead hen\" from the ground.",
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf ✎ Take für die Henne; Reiter ohne eigene Wirkung, der Weg kam aus den Worten"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Punkte verteilen (#assign str 3 dex 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Wert DEX gibt es nicht; richtig abgelehnt mit Liste der Werte, nichts verteilt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"dex\\\". Nothing was assigned. … stats: STR, VIT, AGI, INT, PER, WIL / Free Stat Points: 5\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler nutzt einen Wert, den es nicht gibt (DEX, wie im Vorlauf t13); #assign selbst ist Profilwissen (user_v3 „Game commands you know“), kein Metawissen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Punkte verteilen (#assign str 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; STR 8, VIT 7 (max HP 95), freie Punkte 0.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 8 / VIT +2 -> 7 / Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; stat.assigned STR 3, VIT 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Verteilung ist wörtlich das Beispiel aus dem Profil (user_v3 „e.g. #assign str 3 vit 2“); STR wirkt nicht auf Rogue-Angriffe (Basic Raw = 4 + AGI×1,25 + ATK). Spielweise, ohne Einfluss auf den späteren Ausgang."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Dem Schreiber die Henne geben („keep that for the pot maybe“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Übergabe gebucht. Das Geschlecht der Schreibkraft kippt (t4–t7 „she“, ab t14 „he said“), ohne Buchungsfolge.",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan give obj.t18.dead_hen → npc.personclerk_alderwatch → \"GIVES — dead hen to the guild clerk.\"; object.moved; Prosa \"he said, and turned to set it on the shelf behind the ledger\" (t7: \"She stamped it with the Guild seal\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler wechselt das Geschlecht der etablierten Schreibkraft (gleiche ID)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Dem Schreiber zunicken und den Goblinauftrag nehmen (Brettknopf + Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; genau eine Annahme (Bindung seqs [1]), Zählregel 4 erwachsene Goblins L4+ überall im Umland. Mündliche Warnung des Schreibers; Holzfäller Osric genannt (npc.osric angelegt, met false).",
+   "npc_return": {
+    "who": "Gildenschreiber(in) npc.personclerk_alderwatch",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Goblins in the Woodcutter's Camp\\\" … 4 kills — counts: grown goblin kind, level 4+, killed in his fights anywhere in Alderwatch countryside\"; Prosa \"\\\"Novice rank, four grown goblins, alone. They fight dirtier than the dog did.\\\"\", \"Woodcutter's a man named Osric\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.goblins_in_the_woodcutters_camp"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Leise nach Thornhollow camp reisen (HUD Reise + „Leise gehen“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg des Weges: Ankunft im Lager, +60 (09:47 → 10:47). Der Schalter „Leise gehen“ ging verloren: er wurde vor dem erneuten Klick auf das schon gewählte Ziel gesetzt, der Klick legte einen neuen Entwurf ohne Schalter an (action_composer.js proposeTravel); gesendet „Reise: Thornhollow camp in the eastern woods“ ohne „· leise gehen“. Ohne Folge (Lager friedlich, t17 eigener Schleichwurf). Erzählt „around the second hour“ gegen +60 gebucht.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:travel_stealth_reset_on_reselect"
+   ],
+   "quality": 4,
+   "evidence": "HUD-Schritte travel-stealth=on, travel:go:…thornhollow_camp_in_the_eastern_woods:, action-send; Nachricht \"Reise: Thornhollow camp in the eastern woods\"; cmd go relation reach ohne manner; \"GOES — to Thornhollow camp in the eastern woods\"; Prosa \"The woods took him in around the second hour\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "travel-stealth=on",
+     "travel:go:loc.alderwatch.umland.thornhollow_camp_in_the_eastern_woods:",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "sent",
+    "issue": "3 freiwillige Vorschau-Blicke (Reiter, zweimal Ziel); Leise-Schalter durch erneute Zielwahl zurückgesetzt"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Reihenfolge der HUD-Schritte (Schalter vor erneuter Zielwahl) hob den Leise-Wunsch auf; das Label zeigte es. Anregung ohne Fehlerwertung: Schalter bei Wahl desselben Ziels behalten."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Leise den Hang hinab zur Stimme, tief zwischen den Bäumen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Szenenbewegung mit eigenem Schleichwurf (AGI 6 vs PER 5, 54,55 %, d100 85 → FAILURE), ehrlich erzählt. Der Holzfäller wurde als neue Person npc.sawyer angelegt, obwohl Osric (npc.osric, Holzfäller des Lagers) seit t15 besteht: Dublette.",
+   "npc_return": {
+    "who": "Holzfäller Osric (npc.osric seit t15) → neu npc.sawyer",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the voice downslope, within Thornhollow camp … Detection awaits actual observers.\"; check.recorded \"Stealth (AGI 6) vs Detection of woodcutter (PER 5)\" chance 54.55, roll 85, false; Korrektur \"LOCAL STEALTH — … FAILURE\"; entity+ npc.sawyer (\"owns\" Thornhollow camp).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "NPC-Dublette Osric/npc.sawyer (harmlos, der Holzfäller blieb namenlos und konsistent)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Geduckt bleiben und den Rauch hinter dem Stamm beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Warten +5 (10:47 → 10:52), der Holzfäller tritt vor.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"WAITS watching the smoke behind the fallen trunk … (at most 120 minutes …)\"; Prosa \"I sent word to the Guild myself, so maybe that's the answer.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Aufstehen, sich als Gildennovize vorstellen und den Auftrag nennen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; reines Gespräch, nichts zu buchen; Teilziel „locate the goblin den“ angelegt.",
+   "npc_return": {
+    "who": "Holzfäller npc.sawyer",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; quest.progressed objective \"locate the goblin den\" open.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Den Fisch nehmen, etwas essen und nach der Schlucht fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Fisch (1 Portion) ins Gepäck. „eat a little“ nicht gebucht (Portion bleibt), Erzählung ungenau (der Holzfäller isst, Alaric bekommt die Hälfte). Weitere Warnung des Holzfällers: „Four, likely. Could be five“, nicht mittags hinein.",
+   "npc_return": {
+    "who": "Holzfäller npc.sawyer",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan take {new \"the fish\"} → \"TAKES — the fish, if it is there\"; object.created obj.t40.the_fish qty 1 portion holder pc; Prosa \"Gully's maybe half a mile west\", \"I'd not go in by either at midday. They see you coming\", \"Four, likely. Could be five\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Essen erzählt-angedeutet, aber nicht gebucht (Portion bleibt); ohne Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Danken, Wasserschlauch füllen und nach Westen zur Schlucht gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner_scene_for_distant_place: der Planer schrieb go {scene \"the gully\"} für die laut Holzfäller eine halbe Meile entfernte Schlucht; die Engine buchte eine Szenenbewegung („he stays at Thornhollow camp … no other place is reached“, 0 min), der Erzähler ließ ihn den Weg gehen, der Extraktor legte die Schlucht als site unter dem Lager an und die Ankunft wurde zu Recht abgewiesen. Ort bleibt das Lager, Zeit 0 statt eines kurzen Weges; das Spiel ging ohne Wiederholung weiter (t22 Teilziel erledigt). Wasserschlauch: kein solcher Gegenstand (erfundene ID obj.alric.waterskin, Reparatur ließ den Teil fallen), nichts zu buchen.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan (repariert) go {scene \"the gully\"} → \"MOVES — to the gully, within Thornhollow camp in the eastern woods: he stays at Thornhollow camp in the eastern woods; no other place is reached by this step.\"; d0 10:52 → 10:52; place+ …thornhollow_camp_in_the_eastern_woods.the_gully_in_the_eastern_woods (site); snap \"no way or search of his this turn goes to the gully in the eastern woods: he stays at Thornhollow camp in the eastern woods\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer liest einen Weg zu einem entfernten Ort als Szenenbewegung; gebuchter Ort/Zeit weichen ab (Wirkung gering: gleiche Population, 0 min)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Leise den Bachgrund hinauf, das Felsband beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; leise Szenenbewegung ohne Beobachter (kein Wurf, richtig), Teilziel „locate the goblin den“ erledigt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go {scene \"the shelf with the dark openings\"} manner stealth → \"MOVES — … Detection awaits actual observers. Do not decide concealment.\"; quest.progressed \"locate the goblin den\" done.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Im Schatten warten, Löcher beobachten und die Stimmen zählen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Warten +60 (10:52 → 11:52), PULSE: drei Goblins treten aus dem Bau, an SHORT, nicht angreifend; Angriffsbehauptung des Extraktors richtig abgewiesen, Wahl bleibt bei Alaric. Erzählung: „Four voices“, ein vierter Goblin ungesehen (nicht gebucht), Waffen/Positionen weichen von der Engine ab; alle drei Goblins tragen denselben verstümmelten Namen „wiry crooked-knife goblin; small sling-a“ (HUD zeigt Goblin A/B/C).",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"WAITS … (at most 120 minutes …)\"; entity+ mon.gobpatrolscree_1/_2/_3; Korrektur \"… has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked.\"; Panel \"VISIBLE THREATS — 3 visible; … A step back is not a completed escape.\", \"Goblin A · HP 90/90 · SHORT\", \"Goblin C · HP 99/99 · SHORT\"; HUD \"Known population: goblin · L4–7 · visible 3\", \"counts here — goblin, goblin, goblin\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler erfindet einen vierten (größeren) Goblin und abweichende Waffen; Extraktor gibt drei Kreaturen denselben verstümmelten Namen. Ohne Buchungsfolge, die Warnung wirkte eher verstärkend."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Den nächsten Goblin angreifen (HUD Näher gehen → Basic Attack → Goblin A)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Mechanik; Kampf im selben Zug, regelgerecht: Bewusstheit unbekannt → kein Überfall, Reihenfolge Goblin C › B › A › Alaric (Init 10 > 9). Runde 1: 23 + 20 + 21 = 64 Schaden (74 → 10), dann sein Basic Attack 19 (A 90 → 71); Runde 2: Goblin C 24 → 0, tot. Gewarnt durch Brett, Schreiber, Holzfäller, HUD und das Label „vor ihm am Zug möglich“. Erzählung: Reihenfolge A, B, C statt C, B, A und ein vierter Goblin am Ende (Klasse 3, ohne Wirkung).",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok",
+    "hud_block:ok",
+    "new_issue:novice_group_lethal_by_design"
+   ],
+   "quality": 4,
+   "evidence": "Label \"Näher gehen → Basic Attack → Goblin A · 5 STA · vor ihm am Zug möglich: Goblin A, Goblin B, Goblin C\"; started \"target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn\", order [gobpatrolscree_3, _2, _1, pc]; resource.changed pc hp 0, entity.status pc dead, encounter.ended pc_dead true; Spielernotiz vor dem Zug \"combat not formally started; trying basic attack on Goblin A\", Blick 2 \"also a fourth unshown goblin in the den\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.basic_attack",
+     "aim:mon.gobpatrolscree_1",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Blick 1 (Basic Attack an SHORT ohne Schritt) zu Recht gehalten mit Hinweis „„Näher gehen“ zusätzlich wählen“; Blick 2 Vorschau mit Schritt; gesendet mit dem Schritt aus Blick 2"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler greift trotz eigener Notiz („i am only level 2 so i need care“), Persona („likes to slip past trouble“), aller Warnungen und erkanntem vierten Goblin allein drei Goblins L6–7 an; Zurückweichen war angeboten."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind \"defeat\", why \"turn 24: he died\"}: legitimer Tod im ersten Goblinkampf (Mechanik nachgerechnet, mehrfach gewarnt, Rückzug war offen; siehe death_review). Integrität OK (0 Faltfehler, 0 Prüfprobleme), keine Seiten-/Serverfehler, safeContinuations 0, transportResumes []. 22 Eingaben t3–t24 bewertet, keine runner_not_sent.",
+ "notes": [
+  "Kurze, stimmige Kampagne (22 Eingaben, Rogue): Anmeldung (REG-01 t4/t5), Hund am Wegrand (t8–t10), Abgabe mit Stufe 2 und 40 Gold (t11), Goblinauftrag (t15), Reise ins Thornhollow camp (t16), Holzfäller (t17–t20), Schlucht und Bau (t21–t23), Tod im ersten Goblinkampf (t24).",
+  "Tod t24 regelgerecht und gewarnt: drei Goblins L6/L6/L7 (Init 10 > 9) handeln vor ihm, 64 Schaden vor seinem ersten Schlag (74 → 10), sein Basic Attack 19, Runde 2 Goblin C 24 → 0. Warnungen von Brett, Schreiber, Holzfäller, Panel und HUD („vor ihm am Zug möglich: Goblin A, Goblin B, Goblin C“); Zurückweichen war angeboten. Klasse 4 (Spielweise), kein Produktabbruch.",
+  "Balance als Designfrage an den Nutzer (keine Fehlerklasse): das Novizenbrett bietet nach Regel L4–7-Jagden mit qualitativer Gruppenwarnung; eine sichtbare Dreiergruppe ist für Stufe 2 allein nicht überlebbar (auch bei voller HP). Zweiter Goblin-Gruppentod der Welle B (N3-M-42006).",
+  "Einziger Klasse-2-Befund t21: Weg zur eine halbe Meile entfernten Schlucht als Szenenbewegung gebucht (Ort bleibt das Lager, 0 min), Wirkung gering. Klasse 3: Geschlecht der Schreibkraft (t14), NPC-Dublette Osric/npc.sawyer (t17), Essen nicht gebucht (t20), erfundener vierter Goblin und gleiche Namen (t23/t24). Keine Fehlbuchung, keine falsche Ablehnung.",
+  "N3-Änderungen: nur REG-01 griff, ohne Schaden; HUD-17 ohne Anlass. Anzeige: Brett zeigt angenommene Aufträge weiter mit „Annehmen“, nach dem Tod bleiben Kampfknöpfe angeboten (Klasse 1, ohne Wirkung); t16 hob die Schrittfolge den Leise-Schalter auf (Klasse 4)."
+ ],
+ "n3_changes": {
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Engine-Zeile der offenen Registrierungskarte nennt eigene klare Worte als Zahlweg; „*i say and push the 20 gold over*“ → pay 20, genau einmal, Karte dec.pay.t4.1 accepted geschlossen, angemeldet.",
+   "harm": "keiner; kleine Unstimmigkeit wie im Vorlauf: die sichtbare Karte sagt weiter nur „send on its own: #pay dec.pay.t4.1“."
+  },
+  "CLAR-01": {
+   "applied": false,
+   "effect": "keine Ablehnung zweier Hauptaktionen; t11 (nehmen, gehen, abgeben) lief vollständig durch.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "effect": "kein Weg in einen Dungeon (Catacombs nur am Brett und in der Wegeliste).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "effect": "kein Aushang mit Jungtierwort; Hund und Goblins zählen erwachsene Tiere, wie erzählt.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "effect": "t9 „slip low toward it“ + Näher gehen: der Plan schrieb move closer (ohne manner), kein go {scene} – der HUD-15-Pfad wurde nicht berührt; ob Schleichen gemeint war, bleibt offen. t17/t22 Schleichen nur im Text (go {scene} stealth).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "effect": "t10 Plan nannte die Fähigkeit (piercing_thrust); t24 reiner HUD-Zug ohne Plan.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "effect": "Nehmen nie neben einem Kauf (Henne t11, Fisch t20 geschenkt).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "effect": "t11 Weg direkt zur Gildenhalle + Abgabe im selben Zug über den bestehenden Pfad („arrives … (booked), then the steps there follow (step 3)“).",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [
+    10,
+    16,
+    24
+   ],
+   "effect": "Blicke und Züge ohne Worte kamen vor (t10 Blick 1, t16 drei Blicke und Senden, t24 zwei Blicke und Senden), das Eingabefeld war jeweils schon leer: die Leerung hatte nie etwas zu tun. Kein Runnerabbruch, Lauf endete durch den Tod.",
+   "harm": "keiner"
+  },
+  "summary": "Nur REG-01 griff, richtig und ohne Schaden; HUD-17 lief mit, ohne Anlass. Der Klasse-2-Befund t21 und der Tod t24 liegen außerhalb der N3-Änderungen."
+ },
+ "death_review": {
+  "verdict": "legitimer Tod, Mechanik regelgerecht, Risiko gewählt (natural_death_chosen_risk); kein Produktabbruch",
+  "sources": "chat.jsonl Nachricht 48/49 extra.avereth (outcome.recorded records, encounter enc.t22), digest t23/t24, player.jsonl t23/t24 (Bildschirm), content/monsters.json, src/combat.js resolveStrike, content/rules.json guild.outdoor_boards.Novice",
+  "combatants": "Alaric Rogue L2: HP 74/95, ATK 10, DEF 3, Init 9 (AGI 6), STA 91. Goblin A L6 (Crude knife): HP 90, ATK 23, DEF 3, Init 10; Goblin B L6 (Crude spear): 90/23/3/10; Goblin C L7 (Crude knife): 99/26/3/10.",
+  "scaling_check": "Goblin L1 45/11/1/1/8 mit g = Stufe − 1: L6 HP 45×2,0 = 90, ATK 11×2,1 = 23,1 → 23, DEF (1+1)×2,0 − 1 = 3, Init 8×1,25 = 10; L7 HP 45×2,2 = 99, ATK 11×2,32 = 25,5 → 26, DEF 3,4 → 3, Init 8×1,3 = 10,4 → 10. Stimmt. Unklar, ohne Nachteil für den Spieler: die Waffen-ATK (+2) der Goblins ist nicht im Profil-ATK enthalten.",
+  "initiative": "Alle drei Goblins Init 10 > Alaric 9; Bewusstheit „unknown“ → kein Überfall, die Auslöserhandlung wartet auf seinen Zug (Regel). Reihenfolge C › B › A › Alaric. Kein Überfall war erreichbar: t22 leise ohne Beobachter (kein Wurf), in t23 traten die Goblins durch PULSE heraus und sahen ihn.",
+  "damage": [
+   "R1 Goblin C: SHORT → ENGAGED, (26 − 3) = 23 × 1,02 → 23 (74 → 51)",
+   "R1 Goblin B: (23 − 3) = 20 × 0,98 → 20 (51 → 31)",
+   "R1 Goblin A: 20 × 1,06 → 21 (31 → 10)",
+   "R1 Alaric: Näher gehen (schon ENGAGED, ohne Wirkung) + Basic Attack Raw 4 + 6×1,25 + 10 = 21,5, (21,5 − 3) = 18,5 × 1,03 → 19 (A 90 → 71), STA 91 → 86",
+   "R2 Goblin C: 23 × 1,03 = 23,69 → 24 (10 → 0) → DEFEATED, pc dead"
+  ],
+  "defense": "Seine DEF 3 wird von jedem Treffer abgezogen, die Mindestschadensregel (10 % Raw) greift nicht; Varianz 0,98–1,06 im erlaubten Band, einmal gerundet. Alle Zahlen nachgerechnet und richtig.",
+  "escape": "Vor dem Angriff offen: die Goblins hatten nicht angegriffen (Korrektur t23: „leave negotiation and Alaric's next choice open“), „Zurückweichen“ war angeboten, das Panel sagte „A step back is not a completed escape.“ (Ausgang einer Flucht nicht geprüft, nichts nachgespielt). Nach dem Senden keine Entscheidung mehr: Tod im ersten Zug der Runde 2 vor seiner zweiten Handlung (Register „zwei Salven“ genauer: eine volle Salve, dann der erste Treffer der zweiten Runde).",
+  "warnings": [
+   "t6/t7 Brettkarte: „4 kills total · reported individuals L4–7 · … groups may be dangerous · reported minimum exceeds your level 1“",
+   "t15 Engine „4 kills — counts: grown goblin kind, level 4+“; Schreiber „Novice rank, four grown goblins, alone. They fight dirtier than the dog did.“",
+   "t20 Holzfäller „Four, likely. Could be five“, „I'd not go in by either at midday. They see you coming … before you see them.“",
+   "t23 Panel: drei HP-Zeilen 90/90, 90/90, 99/99 neben seinen 74/95; „VISIBLE THREATS — 3 visible“; HUD „Known population: goblin · L4–7 · visible 3“; Auftrag „reported minimum exceeds your level 2“",
+   "t24 Label „vor ihm am Zug möglich: Goblin A, Goblin B, Goblin C“",
+   "Eigene Notizen: nach t20 „contract wants 4 kills of L4+ goblins, i am only level 2 so i need care“; t24 Blick 2 „also a fourth unshown goblin in the den“"
+  ],
+  "not_shown": "Einzelstufen (L6/L7), Angriffswerte und erwarteter Schaden je Runde stehen nicht auf dem Bildschirm (HUD nur Populationsband L4–7, hud.js); die Warnungen sind qualitativ („may be dangerous“).",
+  "strength_plausible": "Nach den Inhaltsregeln ja: das Novizenbrett ist „never scaled to the player“ und soll mindestens eine Jagd L4–7 enthalten, mit Warnung auch vor Gruppen; die PULSE-Gruppe folgt der Population des Landes. Für Stufe 2 allein nicht überlebbar: ≈64 Schaden je Runde gegen 74 HP (bei vollen 95 HP ebenfalls Tod in Runde 2), 279 Gruppen-HP gegen ≈19 (Basic) bzw. ≈28 (Piercing Thrust) je Treffer. Rast oder bessere Werte hätten nichts geändert; nur Meiden/Zurückweichen war tragfähig.",
+  "balance": {
+   "problem_seen": "nur als Designfrage, kein Umsetzungsfehler",
+   "class": null,
+   "class_note": "Keine Klasse 1: Regel (rules.json Novice-Brett, Warnpflicht) und Umsetzung stimmen, die Warnungen kamen mehrfach und die Wahl war erkennbar (WATCH novice_enemy_level:ok). Falls als Befund geführt: Klasse 1 Inhalt/Design, Schwere gering bis mittel.",
+   "question_for_user": "Reicht eine qualitative Warnung („groups may be dangerous“, „reported minimum exceeds your level“), wenn eine sichtbare Gruppe einen Novizen in einer Runde auf ≈14 % HP bringt? Zweiter Goblin-Gruppentod der Welle B (N3-M-42006 Zug 37, zwei Speerträger); im Vorlauf N3-R-42005 wich der Testspieler vor drei Wölfen zurück und überlebte."
+  },
+  "comparison_prior_run": "N3-R-42005 (a8fe547c, gleiches Produkt): anderes, modellerzeugtes Brett trotz gleichem Seed (Wolf L1, Wolves L3 u. a.), daher keine identische Begegnung; dort t26 Rückzug vor drei Wölfen, Ende durch den Runner t30 (HUD-17). Hier gleiche Lage (Gruppe von drei), andere Wahl des Testspielers.",
+  "product_abort": false
+ },
+ "checks": {
+  "class_label": "Der Auftrag nennt „Waldläufer/Ranger“; der Lauf spielt Rogue (t1 „rogue“, CLASS SELECTED: ROGUE, Persona „Rogue: quiet and quick …“, Leitfaden-Titel Rogue). Avereth kennt nur Warrior/Mage/Rogue.",
+  "product_identity": "git diff a8fe547c..a96fc6b6 berührt nur tests/live_runner/hud17_clear_input.test.js und tools/st_live/live/driver.mjs: Produkt identisch mit N3.",
+  "t11_levelup_display": "Das Weltpanel zeigt bei Nicht-Kampfzügen kein LEVEL-UP/XP (display.js), der Streifen „Was hat sich geändert?“ (turn_changes.js) und die Statusleiste („5 freie Attributpunkte“) zeigen es; der Spieler verstand es (Notiz nach t11, #assign t12). Kein Befund.",
+  "post_death_display": "Nach dem Tod (screens/turn-024-defeat.png, final.png) ist „Wege & Ziele, Rasten: Alaric ist tot.“ geschlossen, der Abschnitt „Kampf beginnen“ bietet aber weiter Basic Attack, Razor Cut, Piercing Thrust, Näher gehen, Zurückweichen und Ziele an (Klasse 1, Anzeige, ohne Wirkung, Lauf beendet).",
+  "integrity": "run.json: „Final saved-state integrity: OK (0 fold errors, 0 validation problems)“, pageErrors/serverErrors leer, safeContinuations 0, transportResumes []."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Lauf endete nach 22 Eingaben (Tod t24); keine Eingabe ab Nr. 41. Ersatzweise späte Hälfte t14–t24: 11/11 legitim, 11/11 sofort, 0 falsche Ablehnungen, 0 Fehlbuchungen; Weltdrift gering (Geschlecht der Schreibkraft t14, Dublette Holzfäller t17, Schlucht nur als Szene t21, vierter Goblin nur erzählt t23/t24)."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 3,
+  "turns_mixed": 5,
+  "turns_text": 14,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 22 Eingaben t3–t24 (via aus run.json): nur HUD t7, t16, t24; gemischt t5, t9, t10, t11, t15; Text 14. Kampfzüge t10 und t24 beide mit HUD (dazu die Annäherung t9). Zu Recht gehaltene Blicke: t10 und t24 Blick 1 (Angriff an SHORT ohne Schritt, Hinweis „„Näher gehen“ zusätzlich wählen“), jeweils im selben Zug gelöst. Freiwillige Vorschau-Blicke: t16 (3), t24 Blick 2. Wirkungslos „open:combat-start“ (schon offen) t9, t10, t24. t16: Leise-Schalter vor erneuter Zielwahl gesetzt und dadurch zurückgesetzt (Klasse 4). Anzeige: Brett im Chat zeigt angenommene Aufträge weiter mit „Annehmen“ (bekannt); nach dem Tod bleiben Kampfknöpfe angeboten (Klasse 1, ohne Wirkung); Registrierungskarte nennt nur „#pay … on its own“."
+ },
+ "profile_fidelity": {
+  "inputs": 22,
+  "prose": 17,
+  "commands": 2,
+  "hud_share": 0.273,
+  "hud_buttons": 3,
+  "hud_with_text": 3,
+  "chars_median": 73.0,
+  "chars_p75": 90.0,
+  "chars_p90": 142.2,
+  "words_median": 15.0,
+  "sentences_mean": 1.59,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.059,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.95,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.18,
+  "planner_acts_mean_prose": 1,
+  "runner_hud": {
+   "turns": 22,
+   "hud_only": 3,
+   "mixed": 5,
+   "text": 14,
+   "share": 0.364
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N3-R-42005-T1 (lokal, nur lesend, Staging im Scratchpad)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 73 gegen 43,5 Zeichen, 15 gegen 9 Wörter; user_v3-Ziel 3–8 Wörter), p90 142 über dem Menschen (98); Bedienanteil 0,273 bzw. 8/22 Eingaben mit Steuerelement (Mensch 0,621), nur 3 reine Knopfzüge. Stil passt (Kleinschreibung 1,0, Sternchen 1,0, keine Apostrophe). Gegenüber dem Vorlauf N3-R-42005: Zeichen 72 → 73, Wörter 15 → 15, Sätze 1,61 → 1,59. Keine deutlichen Profilbrüche (keine Eingabe über 220 Zeichen, keine Bedienworte); t11 mit drei Handlungen bleibt natürlich; t13 ist wörtlich das Profilbeispiel."
+ },
+ "campaign": {
+  "end": {
+   "kind": "defeat",
+   "why": "turn 24: he died",
+   "class": "natural_death_chosen_risk",
+   "runner_stop": false,
+   "class_note": "Tod im ersten Kampf gegen drei Goblins L6–7: Initiative, Schaden und Verteidigung nachgerechnet und regelgerecht; Warnungen mehrfach (Brett, Schreiber, Holzfäller, Panel, HUD-Label), Rückzug vor dem Angriff offen. Keine Produktsperre, kein Runnerfehler. Balance nur als Designfrage (death_review.balance)."
+  },
+  "inputs_played": 22,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "angenommen: One Bitten Hayward: a Hound at the Verge (t7), Goblins in the Woodcutter's Camp (t15); abgegeben: Hund (t11, 40 Gold, 115 XP, Stufe 2); offen bei Tod: Goblins 0/4, Teilziel „locate the goblin den“ erledigt (t22)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Hund am Wegrand (t10 getötet, READY, t11 abgegeben); Goblins 0 von 4 (t24 Tod)."
+  },
+  "fights": {
+   "count": 2,
+   "won": 1,
+   "fled": 0,
+   "lost": 1,
+   "detail": "enc.t10 Feral Dog A (L1): Hund zuerst (6), Piercing Thrust 29 tötet; enc.t22 (Lauf-t24) Goblin A/B/C (L6/L6/L7): 64 Schaden in Runde 1, sein Basic Attack 19, Tod in Runde 2."
+  },
+  "npc_continuity": {
+   "established": 4,
+   "returns": 9,
+   "reused": 8,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "angelegt: Schreibkraft npc.personclerk_alderwatch t3, Bram npc.bram t6, Osric npc.osric t15 (nur genannt), Holzfäller npc.sawyer t17 (Dublette zu Osric). Wiederansprache mit derselben ID: Schreibkraft t4, t5, t7, t11 (nach dem Weg), t14, t15; Holzfäller t19, t20. Dublette t17 (Klasse 3). Geschlecht der Schreibkraft kippt ab t14 (Klasse 3). Keine Erinnerungslücken."
+  },
+  "places": {
+   "distinct_visited": 3,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "besucht: Wegrand vor Alderwatch (Start), Gildenhalle, Thornhollow camp (Umland). Rückkehr: Wegrand t8, Gildenhalle t11. Die Schlucht wurde nur als site unter dem Lager angelegt und nie betreten (t21, Klasse 2); alle neuen Außenorte richtig unter loc.alderwatch.umland."
+  },
+  "quality_halves": {
+   "first": 4.82,
+   "second": 4.36,
+   "split": "t3–t13 / t14–t24"
+  },
+  "playability_late": "Für 40–80 Eingaben nicht beurteilbar (Tod nach 22 Eingaben). Bis dahin übersichtlich und spielbar: Geld 50 → 30 → 70 ohne Abweichung, Aufträge und Zähler stimmig, Personen konsistent bis auf Dublette und Geschlechtswechsel; Reibung nur t21.",
+  "continuable": {
+   "value": false,
+   "state": "Alaric tot (d0 11:52, Schlucht bei Thornhollow camp, 70 Gold, Stufe 2); gespeicherter Stand integer, mit dieser Figur nicht fortsetzbar"
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 2,
+   "combat_entries_ok": 2,
+   "hud_share": 0.364,
+   "fights_started": 2,
+   "inputs_to_first_blow": {
+    "feral_dog": 1,
+    "goblins": 1
+   },
+   "note": "combat_entries = t10, t24, beide im selben Zug begonnen (t9 war freie Annäherung ohne Kampfabsicht). hud_share = 8/22 Eingaben mit Steuerelement; beide Kampfzüge mit HUD, je ein zu Recht gehaltener Blick mit Lösungshinweis.",
+   "verdict": "Der Kampfeinstieg lief glatt; der Rogue-Stil (leise nähern) brachte keinen Überfall, weil keine Schleichprobe gegen die Gegner zustande kam (t9 als einfache Annäherung gelesen, t22 ohne Beobachter, t23 kamen die Goblins heraus). Gegen eine L6–7-Gruppe hat die Klasse auf Stufe 2 keine Mittel."
+  },
+  "arrivals": {
+   "goal": 4,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 4,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "Gebühr 20 (t5, Worte bei offener Registrierungskarte dec.pay.t4.1, Karte accepted geschlossen), Belohnung 40 (t11). Keine andere Währung, keine Fehlbuchung."
+  },
+  "restrictive_or_generous": "Ausgewogen. Streng und begründet: DEX unbekannt (t12), Angriffsbehauptung ohne Angriff abgewiesen (t23, Wahl blieb bei ihm). Eher zu eng: die Schlucht nur als Szene (t21, Planer). Nirgends zu großzügig: Gebühr erst nach Nennung und einmal (t4/t5), Abgabe genau einmal 40 Gold (t11). Hart ist allein die Kampfbalance gegen Gruppen (t24, gewarnt)."
+ }
+}

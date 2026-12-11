@@ -1,0 +1,3207 @@
+{
+ "run": "N6-R-42010-T1",
+ "run_dir": "runs/N6-R-42010-T1/20261211-051536Z-nu_free_r_v3",
+ "candidate": "N6 (adb2d3ca, Build 4.3.0-c.6.6.287) = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 42010, Profil user_v3, freie Langkampagne, Start Glassmere, maxTurns 82, openRun.minTurns 82); Wiederholung von N6-R-42010",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Gildenhalle gehen, um sich anzumelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES — to Adventurers' Guild hall, Glassmere“; 09:00 → 09:15. Die Schreiberin nennt die Gebühr selbst: „If it's registration, it's twenty gold, one time, at every branch“. Brett von Tag 1 angelegt (fünf Aushänge).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Anmeldung verlangen und den Namen buchstabieren („registration … alaric, thats A-l-a-r-i-c“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; „registration“ nennt die Anmeldung, aber keine Zahlungszusage → Karte (D1, unklare Zustimmung)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold … he has not agreed to pay. Registration card dec.pay.t4.1: his own clear words … or the card's button (\"#pay dec.pay.t4.1\")“; offer.registration angelegt, Gold 50 unverändert. Gebühr war in t3 genannt, nicht vorausgesetzt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Die Registrierungskarte per Knopf bezahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "transaction.completed offer.registration 20 Gold (decision dec.pay.t4.1), coin pc −20, guild.registered Novice, Power Rank F, obj.guild_plate; Systemzeile „REGISTERED — the Guild registration fee, 20 gold … Wallet 50 gold → 30 gold.“ Genau einmal gebucht.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: pay:dec.pay.t4.1 (öffnet die Bestätigung)",
+     "pay-yes:dec.pay.t4.1 → „#pay dec.pay.t4.1“ gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Durch die Seitentür zum Messstein gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; das Seitenzimmer blieb Teil der Halle (kein neuer Ort angelegt)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {new: the side room with the stone} → „GOES — to the side room with the stone, a place not known yet“; Ort bleibt loc.glassmere.guild_hall, Gold 30 unverändert; Korrekturen overreach payment/register.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler erzählt die in t5 gebuchte Gebühr noch einmal („the twenty gold crossed it … into the drawer“) und liest den Stein erneut. Die Engine bucht nichts doppelt (overreach.noted payment/register); der Wortlaut der Korrektur „… Alaric's registration … completed without a booked action; it did not happen“ widerspricht der gebuchten Anmeldung, ohne sichtbare Folge."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Zum Auftragsbrett gehen und lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan board.read → „READS the Novice board“; board.shown fünf Aushänge (A Serpent in the Millrace, Wolves at the Shepherd Folds, Clear the Outer Grottos of Glimmerdeep, Feral Dogs on the Verge, Check the Charcoal-Burner's Hut at Sorrel Hollow); Handbuchangebot der Schreiberin angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung; die Worte trugen das Brettlesen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "„A Serpent in the Millrace“ per Knopf annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"A Serpent in the Millrace\" at the Guild desk; the clerk logs it and hands him its contract slip“; quest.status listed → active, obj.slip.a_serpent_in_the_millrace. Zählregel „grown serpent kind, level 1+ … anywhere in Glassmere countryside“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.a_serpent_in_the_millrace"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Den Flussweg nach Süden zur Coldford-Mühle gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.umland.the_millpond_and_millrace_at_coldford_mill → „GOES — to the millpond and millrace at Coldford Mill“; 09:15 → 10:30; Müller npc.the_miller angelegt, Objekt „abandoned pitchfork“ (obj.t18.abandoned_pitchfork) aus der Erzählung.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Zum Müller gehen und sich als Gildenmann für die Natter vorstellen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {scene: the miller} → „MOVES — to the miller, within Coldford Mill“; Gespräch über die Natter, die sich nur zeigt, wenn niemand hinsieht.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Auftraggeber laut Aushang „Halda Oswin“, der Erzähler führt den Müller „Hobb“ und eine Frau Meg; nur Namen, ohne Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Teich und Mühlgraben nach der Natter absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan activity search → „SEARCH CHECK (PER 6 vs 6): 50% (d100 52) → FAILURE — he finds nothing new this way“; 10:30 → 11:15. Ehrlicher Fehlschlag; „maybe i can fix that“ ist Ankündigung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Die Mistgabel nehmen und Hobb um Köder bitten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan take obj.t18.abandoned_pitchfork → „TAKES — abandoned pitchfork along“, object.moved → pc; der Erzähler bringt Köder, Objekt „dead duck bait in a bucket“ (obj.t24) angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Den Entenköder nehmen, Hobb und Meg hinters Haus schicken, beim Eimer warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — dead duck bait in a bucket (1) along“ und „WAITS by the bucket at the bank … (at most 120 minutes)“; 11:15 → 12:45; die Natter kommt an den Köder.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"dead duck bait in a bucket\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Stillhalten und mit der Gabel auf den Kopf der Natter stoßen (Piercing Thrust)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t13: Natter beißt zuerst (5, HP 80 → 75), Piercing Thrust 31 → Marsh Serpent B tot; XP 60, Haut und Fangzahn; quest.ready „the marsh serpent is dead“ (Zählung 1/1).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen)",
+     "action:skill:rogue.piercing_thrust",
+     "aim:mon.crmarsh_serpent"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Hobbs Angebot annehmen und den Arm im Haus versorgen lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {scene: the house with the clean cloth and well water} → „MOVES … within Coldford Mill“; PULSE-Fund „old serpent shed skin“ (obj.t30). Korrekturen: overreach („took Alaric to Coldford Mill house without a step of his“) und die falsche Todeskorrektur.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Todeskorrektur: „The engine's fights have killed none of the one alaric: the deaths the last reply told of beyond that did not happen“. Spieler: „got lucky i guess … lets look at this arm“; Engine: Szenenschritt zum Haus, danach diese Korrektur an den Erzähler (die Klausel fällt aus den Speichern). Ursache: src/v4/combat_truth.js combatTruth, Zählzweig (Z. 133–156): das Nomen „one alaric“ findet keine Art (ofKind leer), die Ausnahme für fremde Tode (Z. 146 „if (!kind.length && !ALARIC.test(c)) return null“) greift nicht, weil die Klausel „alaric/he/his“ enthält → fell 0 → „killed none“. Nicht blockierend, ohne sichtbare Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Die alte Natternhaut aufheben, um sie zu verkaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — old serpent shed skin (1) along“, object.moved → pc.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"old serpent shed skin\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Sich von Hobb verabschieden und zurück in die Stadt aufbrechen („ill let the guild know its handled“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; DESK-02: der Weg in die Stadt führte am Schreibtischschritt weiter zur Halle",
+   "npc_return": {
+    "who": "Müller Hobb npc.the_miller (angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere + quest.turn_in → „GOES — to Glassmere“, „GOES — to Adventurers' Guild hall“, „TURNS IN, when he reaches the Guild hall“; coin pc 40, transaction.completed 40 „A Serpent in the Millrace“, Quest-XP 115, Stufe 2; 12:45 → 14:00.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Großzügig: „ill let the guild know“ ist eine Ankündigung; der Planer schrieb go Glassmere + quest.turn_in, deskWay (DESK-02) führte zur Halle und zahlte aus. Ohne Schaden, der Spieler setzte das Gespräch am Schalter fort (t18)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Der Schreiberin von einer zweiten, größeren Natter im Mühlgraben erzählen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Extraktor coin.gift abgewiesen (guild_payout), Korrektur „The Guild pays a contract's reward only when Alaric turns it in at a Guild hall; no other payment by the Guild was booked.“ Keine Doppelauszahlung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Die Schreiberin bitten, einen künftigen Aushang für ihn vorzumerken",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„NOTHING TO BOOK“; die Schreiberin notiert es erzählerisch. Eine Vormerkung kennt die Engine nicht; richtig nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Hinausgehen, um Natternhaut und Fänge zu verkaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {new: out into the city} → neuer Stadtort loc.glassmere.rendering_and_materials_shop; npc.rendering_and_materials_buyer gibt drei Gebote (offer.t40.3 Fänge 12, t40.4 Haut 22, t40.5 alte Natternhaut 30); nichts gebucht vor der Annahme. 14:05 → 14:20.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Fänge und Haut verkaufen, die alte Natternhaut fürs Materialhaus behalten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ankäufer npc.rendering_and_materials_buyer (angelegt t20)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„SELLS — F-Rank Marsh Serpent Fang ×2 … for 12 gold“, „SELLS — F-Rank Marsh Serpent Skin ×1 … for 22 gold“, „DECLINES — rendering and materials buyer's offer“; zwei transaction.completed (12, 22), Gold 70 → 104; Teilverkauf richtig.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 22,
+   "intent": "Münzen und Natternhaut nehmen und zur Scriers Lane gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO DO — he holds old serpent shed skin already“ (richtig, kein Doppel), „GOES — to material house on Scrier's Lane“; 14:20 → 14:35; Schreiber npc.intake_clerk angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Die Natternhaut auf den Tresen legen und anbieten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan sell an npc.intake_clerk → „WANTS TO SELL — old serpent shed skin; no price is agreed“; Gebot offer.t46.6 vom Extraktor.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Namen nennen, unabhängig, Fundort der Natter",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; zwei Extraktorzeilen verworfen (line:schema). „alaric.“ am Satzanfang ist sein eigener Name (kein ADDR-01-Fall).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "Den Preis von 45 Gold für die Natternhaut annehmen und einschlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repariert) offer.accept offer.t46.6 agreed_gold 45 → „SELLS — old serpent shed skin ×1 to intake clerk for 45 gold“; transaction.completed 45, Gold 104 → 149; Nacherzählung als coin.gift abgewiesen (coin_already_received) mit Korrektur „it recounts a handover already booked“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 26,
+   "intent": "Fünf freie Punkte verteilen: #assign AGI 3 PER 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned AGI +3, PER +2. Ein Blick davor mit „#assign dex 3 sta 2“ als HUD-Schlüssel → „no such control on the screen … nothing was sent“ (Harness, ohne Wirkung).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Zurück zur Gilde, direkt ans Brett",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall + board.read → „GOES … (booked), then the steps there follow“, „READS the Novice board“; 14:35 → 14:50. Der Knopfdruck auf den abgegebenen Auftrag nahm nichts an; die Worte trugen den Zug.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel",
+     "quest:quest.a_serpent_in_the_millrace (Annehmen auf der Chat-Brettkarte; Auftrag seit t17 abgegeben)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Klick auf den abgegebenen Auftrag ohne Buchung; ob die BOARD-03-Begründung angezeigt wurde, ist im Lauf nicht belegt (kein Statustext in player.jsonl/run.json)"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "„Feral Dogs on the Verge“ annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "„ACCEPTS — \"Feral Dogs on the Verge\" …“, quest.status listed → active, Zettel angelegt; Extraktor coin.gift guild_payout abgewiesen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.feral_dogs_on_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Todeskorrektur: „The engine's fights have killed none of the grown dogs: the deaths the last reply told of beyond that did not happen“, ausgelöst durch die Regelerklärung der Schreiberin („You kill three grown dogs anywhere …“). Spieler: „*i take the feral dogs slip*“; Engine: Annahme richtig, dann diese Korrektur. Ursache wie t15: combat_truth.js Zählzweig, keine angelegte Art (die Hunde gibt es erst ab t29), Klausel mit he/his → fell 0. Nicht blockierend, ohne sichtbare Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Zum Osttor hinaus zu den Hunden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.umland.the_roadside_verge_and_drovers_lane_outside_the_east_gate → „GOES“; 14:50 → 15:50; Frau mit Schilfkarren npc.traveller angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Leise dem geknickten Gras zur Mauer folgen und die Hunde suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go {scene: the bent grass toward the wall} → „MOVES … within the roadside verge“; check.recorded Stealth (AGI 9) vs Detection (PER 5) SUCCESS; Korrektur „LOCAL STEALTH … SUCCESS; use the engine concealment“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Per HUD auf Hund A zugehen (Näher gehen → Razor Cut, nur die Annäherung)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "encounter.started enc.t29: Hunde A und C sprinten heran, Razor Cut 32 → Feral Dog A tot; Hund C beißt (9, HP 75 → 66).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: action:skill:rogue.razor_cut · aim:mon.dogs_verge_pack_1 · open:combat-start → nicht sendbar an LONG, Lösung „Näher gehen“ genannt",
+     "minor=move:closer · action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Blick zu Recht nicht sendbar, Lösung genannt; die Annäherung „openly commits“ vergab den Schleichvorteil aus t30 (bekannte Regelfrage)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Razor Cut auf Hund C",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Razor Cut 31 → Feral Dog C tot; Hund B beißt (6, HP 66 → 60).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: select-target:mon.dogs_verge_pack_3 · select-skill:rogue.razor_cut",
+     "action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Razor Cut auf Hund B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Razor Cut 31 → Feral Dog B tot; XP 300 (120/120/60), Stufe 3; drei Felle, acht Fänge; Zählung 3/3.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: select-skill:rogue.razor_cut · select-target:mon.dogs_verge_pack_2",
+     "action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Punkte verteilen mit „#assign DEX 3 VIT 2“",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Wert DEX (die Werte heißen AGI); Ablehnung mit Verwendungshinweis",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Befehl abgelehnt („unknown stat DEX“ mit Verwendung), nichts gebucht, 5 freie Punkte bleiben.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Spieler nutzt „DEX“ statt AGI; Spielernotiz „the stat list has no DEX, its AGI here“; in t35 richtig wiederholt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "#assign AGI 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned AGI +3, VIT +2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Die Hunde nach Brauchbarem durchsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„SEARCH CHECK (PER 8 vs 6): 57.14% (d100 33) → SUCCESS“; Funde angelegt: worn leather dog collar, wet hemp rope with tied loop, glazed clay crock; 15:50 → 15:58.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Krug und Seil nehmen und zum Tor zurück, bevor der Karren nahe ist",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — wet hemp rope …“, „TAKES — glazed clay crock along“, „MOVES — to back toward the east gate, within the roadside verge“; beide object.moved → pc.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"wet hemp rope with tied loop\" from the ground.",
+     "draft:I take \"glazed clay crock\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Fuhrfrau npc.reed_cart_woman neu angelegt; möglicherweise dieselbe wie die Frau mit Schilfkarren npc.traveller (t29) – unklar, ohne Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Den Fuhrleuten zunicken und durchs Osttor zur Gilde gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES“; 16:00 → 17:00.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 39,
+   "intent": "Die drei Hunde melden und den Zettel abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„TURNS IN — \"Feral Dogs on the Verge\" …“; coin pc 45, transaction.completed 45, Quest-XP 225, Stufe 4; Gold 149 → 194; Nacherzählung als coin.gift guild_payout abgewiesen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 40,
+   "intent": "#assign AGI 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned AGI +3, VIT +2 (Endstand AGI 15, PER 8, VIT 9).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Münzen einstecken, der Schreiberin danken; ankündigen, Felle und Fänge ins Materialhaus zu bringen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die Ankündigung wurde richtig als Ziel vermerkt (GOAL NOTED), nicht als Weg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„GOAL NOTED — \"take the pelts and fangs to the material house\" (material house on Scrier's Lane): his own decision, remembered“. Gebot offer.t82.7 (39 Gold) mit Korrektur „not binding: the reply names an open condition (\"if\")“ – Zitat „Thirty-nine gold the lot, cash at this counter if you say yes tonight.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler führte ihn ohne Schritt ins Materialhaus („took Alaric to material house on Scrier's Lane without a step of his“, korrigiert); der Extraktor legte den Ankäufer npc.material_house_buyer in der gebuchten Gildenhalle an. Das vermerkte Ziel intent „take the pelts and fangs to the material house“ bleibt nach dem Verkauf (t43) aktiv (Folge t55–t58)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 42,
+   "intent": "Den genannten Preis annehmen: „aye, thirty-nine for the lot suits me“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: das Gebot galt als unverbindlich, weil sein Satz „if you say yes tonight“ als offene Bedingung gelesen wurde – die Bedingung ist die Zustimmung selbst",
+   "npc_return": {
+    "who": "Ankäufer npc.material_house_buyer (angelegt t41)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "Plan (repariert) sell ×2 an npc.material_house_buyer → „NOT AGREED …“, „NOT TRADED …“; offer.t82.7 expired, neues Gebot offer.t84.8 (39) aus „thirty-nine gold the lot … no condition on it“. Gold 194 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Ablehnung eines klaren Geschäfts (D3). t41 Ankäufer: „Thirty-nine gold the lot, cash at this counter if you say yes tonight.“ t42 Spieler: „aye, thirty-nine for the lot suits me“ → „NOT AGREED — the price is not confirmed by the story; the other side has made no binding offer yet“, „NOT TRADED“. Ursache: src/v4/finance_evidence.js CONDITIONAL_IF (Z. 389) / openConditionNear (Z. 397): die Ausnahmen kennen „if you want/like/choose/prefer/accept …“, nicht „if you say yes“; world.js dealTerms (um Z. 4940–4976) stuft das feste Gebot deshalb als „unverified“ ein („the reply names an open condition (\"if\")“), trade.js (Z. 314–315) lehnt ab. Verwandt mit der offenen Regelfrage FIN-UNV (Register Welle A), hier aber ein neuer Fall: die Bedingung ist die Annahme selbst. Nicht blockierend: der Erzähler wiederholte das Gebot „no condition on it“, t43 ging durch."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 43,
+   "intent": "„aye thirty-nine the lot … deal“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Buchung; Extraktor-Notpfad (Weltübernahme unvollständig angezeigt)",
+   "npc_return": {
+    "who": "Ankäufer npc.material_house_buyer (angelegt t41)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "Plan (repariert) offer.accept offer.t84.8 agreed_gold 39 → „SELLS — F-Rank Feral Dog Pelt ×3, F-Rank Feral Dog Fang ×8 to the material house buyer for 39 gold“; transaction.completed 39 at loc.glassmere.guild_hall, Gold 194 → 233. Extraktion emergency (extract + extract_emergency), eine Zeile verworfen (regard:schema). Spielernotiz „world takeover incomplete again, one report line unread“. Erzählt im Materialhaus, gebucht in der Gildenhalle.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 44,
+   "intent": "Novizenrang bestätigen, Hand schütteln, Wiederkommen ankündigen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg; zweiter Notpfad in Folge, das Spiel lief sauber weiter",
+   "npc_return": {
+    "who": "Ankäufer npc.material_house_buyer (angelegt t41)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Extraktion emergency; Objekt „crate of shards“ (obj.t88, Halter: der Ort) angelegt; der Erzähler lässt ihn das Materialhaus verlassen, gebucht bleibt die Halle.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 45,
+   "intent": "Zwei Stunden rasten (#rest 120)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 19:00“; HP 60 → 83.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: tab-rest",
+     "Blick: rest-duration=120 · rest-start → „the control \"rest-start\" is closed; nothing was sent“",
+     "rest-start → gesendet"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "ein Blick traf den noch geschlossenen Knopf (Harness-Reihenfolge), danach gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 46,
+   "intent": "Die Kiste mit Splittern per Boden-Entwurf nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "„TAKES — crate of shards (1) along“, object.moved → pc; die Gelehrten protestieren, der Ankäufer verlangt Erklärung.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "draft:I take \"crate of shards\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Extraktor legte die versiegelte Kiste der Gelehrten mit Halter = Ort an (kein Besitzer); die Bodenliste bot „✎ Take“, die Engine buchte das Nehmen. Erzählung: „That's ours … weighed and paid“. Anteil Spielweise (Klasse 4): Knopfdruck ohne Worte auf fremde Ware."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Die Kiste absetzen: nur hereingetragen, die Felle seien seine",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gelehrte npc.college_woman_tall/short (angelegt t46)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„DROPS — crate of shards; it stays here“, object.moved → loc.glassmere.guild_hall.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "„the pelts are mine to sell“: die Felle waren in t43 verkauft und erzählt übergeben; Spieler übersieht den Verkauf."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 48,
+   "intent": "Von der Kiste zurücktreten; wegen der Felle hier",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ankäufer npc.material_house_buyer (angelegt t41)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 3,
+   "evidence": "Plan (repariert) move away + go {scene: the material house buyer} → „MOVES … within Adventurers' Guild hall“; object.moved obj.t88.crate_of_shards → npc.college_woman_short.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler erzählt den gebuchten Verkauf aus t43 neu (Felle „waiting by the scale“, Münzen in einen Sack „Thirty-nine the lot, as spoken“). Der Extraktor meldete coin.gift mit phase „recount“, verworfen (schema) – keine Doppelbuchung; die Kiste ging an npc.college_woman_short."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 49,
+   "intent": "Den Münzsack ungezählt einstecken, gute Nacht",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die 39 Gold waren seit t43 gebucht, der Sack ist die Nacherzählung – richtig nichts doppelt gebucht",
+   "npc_return": {
+    "who": "Ankäufer npc.material_house_buyer (angelegt t41)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 3,
+   "evidence": "„NOTHING TO BOOK“; Gold 233 unverändert. Korrektur an den Erzähler: „the narrator has Alaric walk from the material house on Scrier's Lane to the Adventurers' Guild hall at night … it did not happen“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 50,
+   "intent": "Hinausgehen und ein Gasthaus suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {new: an inn} → loc.glassmere.the_inn_of_the_lens_and_ladle; 19:00 → 19:15; Schankfrau npc.serving_woman_lensladle nennt das Zimmer für zwei Gold (offer.t100.9).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 51,
+   "intent": "„just the room *i say and pay the two gold*“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schankfrau npc.serving_woman_lensladle (angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS the offer — a bed for the night (clean straw, Master Odo's room by the wall) for 2 gold“; transaction.completed 2, service.granted lodging, Gold 233 → 231. Suppe ohne Preis nicht gebucht („pricing_unknown“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schankfrau npc.serving_woman_lensladle (angelegt t50)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„SLEEPS until morning — resolved by the engine: 765 minutes pass; it is now Day 2, 08:00 … HP 83→115/115“; Frühstücksangebot offer.t104.10 angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "„just the eggs and bread *i say and pay the four gold*“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schankfrau npc.serving_woman_lensladle (angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repariert) offer.accept offer.t104.10 (Zeile l2) agreed_gold 4 → „ACCEPTS the offer — eggs and bread for 4 gold“; transaction.completed 4, Gold 231 → 227; obj.t105.eggs_and_bread.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 54,
+   "intent": "Aufessen und aufstehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schankfrau npc.serving_woman_lensladle (angelegt t50)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„EATS — 1 portion of eggs and bread; none left“, object.consumed.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "Aus dem Gasthaus treten und den Weg zum Materialhaus nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan go (exit) + journey.continue → „GOES — out into Glassmere“, „CONTINUES — toward material house …, his own goal …“; Ankunft loc.glassmere.material_house_on_scriers_lane, 08:00 → 08:30.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung; der Bildschirm zeigte weiter das Ziel „take the pelts and fangs to the material house“"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Veraltetes Ziel treibt einen Phantomverkauf. Das in t41 vermerkte Ziel „take the pelts and fangs to the material house“ blieb nach dem Verkauf der Felle (t43) aktiv und stand im HUD. Spieler: „*i step out of the inn and check my way to the material house*“; Engine: journey.continue „CONTINUES — toward material house on Scrier's Lane, his own goal \"take the pelts and fangs to the material house\" … He set off saying \"ill take them to the material house then\": that is still his way.“ – der Erzähler gab ihm daraufhin die längst verkauften Felle mit („the pelts and fangs traveled with it“). Ursache: src/v4/intents.js – Ziele enden nur mit der Ankunft am Zielort (reachedEvents) oder ausdrücklich, nicht wenn die genannte Ware verkauft ist; continueOptions (Z. 82–86) und commands.js journey.continue (Z. 1162–1187) geben den Zielsatz samt Ware wörtlich an den Erzähler. Folge t56–t58 (vier Eingaben ohne Ertrag), geschützt: nichts falsch gebucht. Nicht blockierend."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 56,
+   "intent": "In der Schlange mit Fellen und Fängen warten, zum Abliefern",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Voraussetzung fehlt: Felle und Fänge seit t43 verkauft (veraltetes Ziel, Erzähler gibt sie ihm mit); gebucht wurde nur das Warten",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:stale_goal_phantom_goods"
+   ],
+   "quality": 2,
+   "evidence": "„WAITS in the queue at the material house …“ 08:30 → 09:00; Inventar ohne Felle/Fänge; die Annahmeschreiberin (dieselbe ID wie am Vortag) begutachtet in der Erzählung „pelts first … the fangs“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 57,
+   "intent": "„ay im independent … go on then, tell me the number“",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Buchungsfehler (Preisfrage, nichts zu buchen); die Erzählung beruht auf Phantomware",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "„NOTHING TO BOOK“; delta.rejected bid price_gold 29 (schema).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler nennt einen Preis für nicht vorhandene Ware („Twenty-nine the lot“); der Extraktor meldete ein Gebot ohne Warenzeilen → verworfen (bid: $.lines fewer than 1 items), Statuszeile „Weltübernahme unvollständig“ (Spielernotiz „engine result was incomplete again“)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "„thats fine, count it *i say and take the 29 gold*“",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "narrator_contradiction: kein Verkauf, keine Ware, kein bindendes Gebot; die Engine buchte die erzählten 29 Gold richtig nicht, sagte es aber nur dem Erzähler",
+   "npc_return": {
+    "who": "Annahmeschreiberin npc.intake_clerk (angelegt t22)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok",
+    "new_issue:stale_goal_phantom_goods"
+   ],
+   "quality": 2,
+   "evidence": "Plan other „counts and takes the 29 gold“ → „DOES … It books nothing“; coin.gift 29 abgewiesen (coin_relation: „the report does not say whether this coin is a gift or part of a trade“), Korrektur „Alaric's purse did not change: the 29 gold … were not booked“. Erzählung: „Twenty-nine, no more, no fewer … Gone from the book as sold“. Gold 227 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Münzen einstecken und zum Gildenbrett gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; „pocket the coin“ betrifft die nicht gebuchten 29 Gold (nichts gebucht, richtig), der Weg ging durch",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall“; 09:00 → 09:15; Brettwechsel Tag 2: drei Tag-1-Aushänge expired („by board“), fünf neue (u. a. Cull the Marsh Serpents …, Fetch the Burner's Brass Kettle …).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 60,
+   "intent": "Die fünf Aushänge lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“, board.shown Tag 2. Spieler las bewusst zuerst das Brett statt der alten Chat-Knöpfe („my notes flagged these quest buttons as stale“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 61,
+   "intent": "Den Coldford-Natternauftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Cull the Marsh Serpents in the Millrace at Coldford Mill\" …“, quest.status listed → active, Zettel angelegt; Zählung 2 Nattern.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_marsh_serpents_in_the_millrace_at_coldford_mill"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Schreiberin wird hier „he“ genannt (sonst „she“), ohne Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 62,
+   "intent": "Zettel nehmen, danken, aufbrechen („ill be off then“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Buchungsfehler: der Zettel war seit t61 seiner (NOTHING TO DO), „ill be off then“ wählt kein Ziel",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan quest.accept → „NOTHING TO DO — \"Cull the Marsh Serpents …\" is already his“; Ort bleibt loc.glassmere.guild_hall, 09:15.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Beginn der Ortsdrift: der Erzähler führte ihn ohne Schritt an den Coldford-Mühlteich; die Korrektur „the reply took Alaric to the millpond … it did not happen“ hielt die Erzählung nicht. Ab t63 erzählt am Teich, gebucht in der Gildenhalle."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 63,
+   "intent": "Am Wehrrad hocken und die Schlammspuren untersuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "„SEARCHES the mud smears by the sluice … SEARCH CHECK (PER 8 vs 6): 57.14% (d100 81) → FAILURE“; 09:15 → 09:35; Ort loc.glassmere.guild_hall, Schreiberin anwesend.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Folge der Ortsdrift (Modell: Erzähler-Überzug t62, Korrektur wirkungslos). Produktanteil: die Engine nimmt Szenenschritte zu Schilf, Wehr und Uferdeckung „within Adventurers' Guild hall“ an und meldet dem Spieler den Widerspruch nicht (kein D6-artiger Hinweis); ähnlich N4-R-42008 #25, N3-W-42004 #24–29, N1-G-41004 #8."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 64,
+   "intent": "Ins Schilf waten und die Spur der Natter suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "„MOVES — to the reedbed where the reeds stand broken, within Adventurers' Guild hall, Glassmere“, Suche d100 89 → FAILURE; 09:35 → 09:55.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 65,
+   "intent": "Aus dem Wasser zurück, Deckung am Ufer, auf Kräuseln warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "„MOVES — to cover by the bank, within Adventurers' Guild hall“, „WAITS … watch the pond“; 09:55 → 10:55; quest.progressed „Serpent sighting …“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 66,
+   "intent": "Warten, bis der Kopf vorbei ist, dann von hinten zuschlagen (Razor Cut)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“)",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 3,
+   "evidence": "encounter enc.t61: Überfall-Krit („true Ambush: every strike is a Critical Hit ×1.5“) Razor Cut 60 → Marsh Serpent C tot; XP 60; Korrektur „still IN PROGRESS: the engine counts 1 of 2 marsh serpent defeated“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen)",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.serppond_head"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Spielernotiz: „HUD location says guild hall though the scene is at the millpond“"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Kampf in der Gildenhalle gebucht: Erinnerung „Fight at Adventurers' Guild hall“, die Schreiberin npc.clerk_glassmere als Zeugin „wary“ (enc.t61). Kill zählt 1/2 (Lebensraum Umland); Erzähler-READY „two down“ richtig abgewiesen (quest_count). Ursache wie t63 (Ortsdrift, Produktanteil ohne Hinweis)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 67,
+   "intent": "Den Fangzahn ziehen und der Uferlinie zum Wehr folgen, wohin der Partner ging",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "„MOVES — to the drawn sluice, within Adventurers' Guild hall“, Suche d100 34 → SUCCESS; der Partner mon.monserppond_mate erzählt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 68,
+   "intent": "Den Ködereimer die Böschung hinaufziehen und im Schilf das Becken beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Ortsdrift seit t62: erzählt am Coldford-Mühlteich, gebucht in loc.glassmere.guild_hall (Szenenschritte „within Adventurers' Guild hall“); das Beobachten wurde nicht geplant",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "Plan take obj.t24.dead_duck_bait_in_a_bucket → „NOTHING TO DO — he holds dead duck bait in a bucket already“; kein Warten gebucht, Uhr 11:10 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Mit Starterdolch zu schwach: zurück in die Stadt, Beute verkaufen, ausrüsten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Buchung; Zeit aus dem falschen Ausgangsort: Weg ab der Gildenhalle (15 min) statt vom Mühlteich",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan go loc.glassmere → „GOES — to Glassmere“; Ort loc.glassmere.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Ende der Ortsdrift t62–t68: der Hinweg nach Coldford und der Rückweg wurden nie gebucht; 11:10 → 11:25 für die Strecke, die t9 und t75 je 60–75 min kostete."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Zum Materialhaus in der Scriers Lane, Haut und Fang wiegen und verkaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: Verkauf an einen neuen Käufer {new: the material house} immer „not here“; danach strich der Erzähler das Materialhaus („REMOVED“)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "„GOES — to material house on Scrier's Lane: he arrives at material house on Scrier's Lane (booked)“, „CANNOT SELL — the material house is not here.“ ×2; 11:25 → 11:45; Extraktorantworten zum Verkauf als „not asked“ verworfen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "„CANNOT SELL — the material house is not here.“ Spieler: „*i nod to the clerk and head for the material house on Scriers Lane to weigh and sell the skin and fang*“; Engine: Weg gebucht und angekommen, dann zweimal CANNOT SELL. Ursache: src/v4/commands.js HANDLERS.sell (Z. 2347 „if (c.to && !present(s, c.to))“) mit present() (Z. 240), das nur eine Zeichenketten-ID kennt: ein vom Planer als {new: …} genannter Käufer ist immer „not here“; erwartet war wie in t23 „WANTS TO SELL — … no price is agreed“. Planeranteil: der Ort als Käufer. Folge: der Erzähler erfand das Materialhaus als „REMOVED“, umgezogen zur Wool Exchange (ein etablierter Ort gelöscht); verkauft erst t73. Nicht blockierend, drei Eingaben."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 71,
+   "intent": "Dem Fingerzeig der Jungen folgen, zur Wool Exchange",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan go loc.glassmere.the_wool_exchange → „GOES“; 11:45 → 12:00.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "In der Reihe warten, bis Haut und Fang gewogen werden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "„WAITS standing in line …“ 12:00 → 12:30; Gebot offer.t144.11 (12 Gold) von npc.bellhouselonger.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "„twelve for the pair then“ – Hand für die Münzen hinhalten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Bellhouselonger npc.bellhouselonger (angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan (repariert) offer.accept offer.t144.11 agreed_gold 12 → „SELLS — F-Rank Marsh Serpent Skin ×1, F-Rank Marsh Serpent Fang ×1 to Bellhouselonger for 12 gold“; transaction.completed 12, Gold 227 → 239; Nacherzählung abgewiesen (coin_already_received). Spielernotiz: Auftrag zeigt 1/2, „journal earlier said 2 kills“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 74,
+   "intent": "Hinaus auf den Hof, eine Natter fehlt noch",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {scene: out into the court} → „GOES — out into Glassmere“; loc.glassmere, 12:30 → 12:45.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 75,
+   "intent": "Die Osttorstraße nach Coldford zum Wehr, nach Scheuerspuren des Großen suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.glassmere.umland.the_millpond_and_millrace_at_coldford_mill → „GOES“; 12:45 → 13:45 (gleiche Orts-ID wie t9); der Partner mon.monserppond_mate erscheint mit derselben ID wie in t67.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 76,
+   "intent": "Per HUD an Marsh Serpent D herangehen (nur Annäherung)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "encounter enc.t71: move closer, der Partner beißt (5, HP 115 → 110); kein Angriff (außer Reichweite, wie angezeigt).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: action:move:closer · aim:mon.monserppond_mate · open:combat-start",
+     "open:combat-start · action:skill:rogue.razor_cut · aim:mon.monserppond_mate · action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "Piercing Thrust auf Marsh Serpent D",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Piercing Thrust 49 → Marsh Serpent D tot; XP 75; Haut und Fang; quest.ready „The second, larger serpent is slain“; Spielernotiz „contract kill count finally matches the journal, 2/2“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick: select-skill:rogue.piercing_thrust",
+     "action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Todeskorrektur im Zug des echten Kills: „The engine's fights have killed none of the huge mate: the deaths the last reply told of beyond that did not happen, and nothing remembers them.“ Spieler: Piercing Thrust (HUD); Engine: Partner tot, Zählung 2/2, quest.ready – und zugleich diese Korrektur aus der Extraktorzeile „the huge mate is dead“ (thread abgewiesen: engine_owned_combat). Ursache: combat_truth.js Zählzweig: ofKind(„huge mate“) findet den gebuchten mon.monserppond_mate nicht (Art/descriptors[0] ohne „mate“), die Klausel enthält he/his → Z. 146 lässt durch, fell 0. Ohne sichtbare Wirkung (Abgabe t78 sauber)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 78,
+   "intent": "Gebissenen Arm verbinden und zur Gilde, Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_glassmere (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan other + go loc.glassmere.guild_hall + quest.turn_in → „DOES … It books nothing“ (Verband ohne HP, richtig), „GOES … (booked)“, „TURNS IN …“; coin pc 55, transaction.completed 55, Quest-XP 115; Gold 239 → 294; 13:45 → 14:45.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 79,
+   "intent": "Münzen einstecken, zur Wool Exchange wegen der Natternannahme",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; „pocket the coin“ betrifft die in t78 gebuchten 55 Gold – nichts doppelt gebucht",
+   "npc_return": null,
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the Wool Exchange“; 14:45 → 15:00; Dienstangebot offer.t158.12 (Wiegen 1 Gold) angelegt, nie angenommen; Erzählung „a few coppers counted into a knitted purse“ zwischen NSCs, nicht gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Spielernotiz „XP shown 350/400 but combat only gave +75 to 235“: die Quest-XP der Abgabe (115, t78) übersehen; ohne Wirkung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 80,
+   "intent": "Haut und Fang auf den Tresen legen und zur Begutachtung anbieten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; der Planer schrieb kein sell, das Gebot kam vom Extraktor",
+   "npc_return": {
+    "who": "Bellhouselonger npc.bellhouselonger (angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "d2_reprice:ok"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Gebot offer.t160.13 47 Gold („forty gold the hide … eight for the fang … a gold lighter under the door rule — forty-seven“), offen bis Laufende; nichts gebucht. Derselbe Käufer zahlte t73 12 für Haut und Fang der kleineren Natter (D2: neuer Preis für neue Ware).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Neu angelegter Fuhrmann npc.carter_west_yard mit derselben Klage („crate … west yard … third time this month“) wie der Fuhrmann npc.cart_driver_scriers_lane aus t56 – mögliche Dublette, unklar, ohne Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    63,
+    64,
+    65,
+    66,
+    67,
+    68
+   ],
+   "cause": "Ortsdrift nach Erzähler-Überzug t62 (Mühlteich ohne Schritt, Korrektur wirkungslos): Suche, Szenenschritte, Warten und Kampf in loc.glassmere.guild_hall gebucht („within Adventurers' Guild hall“), erzählt am Coldford-Mühlteich; endet mit dem Weg in die Stadt t69",
+   "length": 6
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind harness, why „player failure: provider rejected the request (HTTP 402: budget guard refused the call (turn boundary: 0.0309 USD left for run N6-R-42010-T1 …, below the turn reserve 0.03: no new turn)). No retry sent.“}: Budgetgrenze des Labors je Lauf, Klasse 6 (Runner/Infrastruktur), nicht das Produkt. 80 Züge (2 Erschaffung, 78 Eingaben t3–t80). Integrität OK („Final saved-state integrity: OK (0 fold errors, 0 validation problems)“, Status „integrity: OK“), safeContinuations 0, transportResumes [], keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. Der Spielstand ist fortsetzbar.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, per Knopf bezahlt), Natter im Mühlgraben (Kill t14, Abgabe t17 über DESK-02, 40 Gold, Stufe 2), Verkäufe Fänge/Haut t21 (12 + 22) und alte Natternhaut t25 (45), Hunde am Osttor (drei Kills t31–t33, Abgabe t39, 45 Gold, Stufe 4), Fellverkauf t43 (39), Gasthaus t50–t54, Tag 2: Coldford-Auftrag (t61, Kill C t66 in der Ortsdrift, Kill D t77, Abgabe t78, 55 Gold), Verkauf t73 (12), Gebot 47 offen bei Laufende. Vier Kämpfe, alle gewonnen. Endstand Gold 294, Stufe 4, XP 350/400, HP 110/115, Tag 2 15:00 an der Wool Exchange.",
+  "Geld: elf transaction.completed, alle genau einmal: 50 − 20 (t5) + 40 (t17) + 12 + 22 (t21) + 45 (t25) + 45 (t39) + 39 (t43) − 2 (t51) − 4 (t53) + 12 (t73) + 55 (t78) = 294 = Endstand. Alle Nacherzählungen abgewiesen (t18, t28, t39 guild_payout; t25, t73 coin_already_received; t48 schema recount; t58 coin_relation für erzählte 29 Gold aus Phantomware). „pocket the coin“ t59/t79 buchte nichts, richtig; Gebot 47 Gold (t80, alles in Gold) nicht angenommen, nichts gebucht. Kupfer nur in der Erzählung zwischen NSCs (t79), nie gebucht. Fehlbuchungen: 0.",
+  "Klasse 1: t42 Gebot „if you say yes tonight“ als offene Bedingung → NOT AGREED (finance_evidence CONDITIONAL_IF, eine Eingabe); t55 veraltetes Ziel „take the pelts and fangs to the material house“ nach dem Verkauf → Phantomverkauf t56–t58 (intents.js/journey.continue, geschützt); t70 CANNOT SELL an {new}-Käufer (commands.js HANDLERS.sell/present), danach Materialhaus vom Erzähler gestrichen; t15, t28, t77 falsche „killed none“-Korrekturen (combat_truth.js Zählzweig Z. 146), ohne sichtbare Wirkung.",
+  "Klasse 2: Ortsdrift zweimal mit derselben Ursache (Erzähler führt ihn ohne Schritt woanders hin, Korrektur hält die Erzählung nicht): t41–t49 erzählt im Materialhaus, gebucht in der Halle (nur erzählerisch); t62–t68 erzählt am Mühlteich, Suche/Warten/Kampf in der Halle gebucht (mechanisch, Kampf mit Zeugin Schreiberin, Rückweg 15 min). Dazu t46 fremde Kiste als herrenlos nehmbar, t48 Verkauf neu erzählt (abgewiesen), t17 Ankündigung als Abgabe (großzügig, ohne Schaden).",
+  "Positiv: Kill-Zählung schützt (Erzähler-READY 2/2 bei 1/2 abgewiesen t66), Anmeldung nach D1, Teilverkauf t21, Preisänderung des Händlers ohne Folge (t73/t80), #assign-Fehler mit Hinweis (t34), Schlaf und Mahlzeit nur zum genannten Preis, Personen stabil (Schreiberin, Hobb, Annahmeschreiberin nach einem Tag mit derselben ID, Bellhouselonger), Partner-Natter mit derselben ID am echten Ort zurück (t75). Kandidatenänderungen: DESK-02 griff (t17) ohne Schaden; von N5/N6 keine Lage außer der BOARD-03-Lage t27 (Grund nicht belegt)."
+ ],
+ "candidate_changes": {
+  "DESK-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Nicht ausgelöst: jeder Schreibtischschritt hatte einen eigenen Weg zur Halle (t27, t38, t59, t78) oder lag in der Halle (t4, t39, t61); kein „im here to …“ außerhalb der Halle. t17 lief über DESK-02 (Weg aus dem Umland in die Stadt).",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden am Satzanfang; „alaric.“/„alaric,“ am Anfang (t24, t42) ist sein eigener Name, die Anrede „hobb“ steht im Satz (t12, t17).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen abgelaufenen Aushang: der Brettwechsel t59 ließ drei Tag-1-Aushänge ablaufen, die alten Chat-Knöpfe sah der Spieler t51–t58 und ließ sie bewusst liegen; t60 las er das heutige Brett in Worten.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text (keine Planerbindung conflict; „Dein Text“ nie angezeigt).",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    18,
+    25,
+    28,
+    39,
+    48,
+    58,
+    73
+   ],
+   "effect": "Keine Quittungskarte und kein Buchen nach RCPT-01: alle coin.gift des Extraktors waren Nacherzählungen gebuchter Zahlungen (coin_already_received t25, t73; guild_payout t18, t28, t39; schema recount t48) oder ohne Beziehung (t58 coin_relation, erzählte 29 Gold für nicht vorhandene Ware – richtig nicht gebucht). Der neue Pfad (Geldworte neben said) war nicht beteiligt.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung im Lauf.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Hindernis auf einem Weg, kein PULSE-Halt; alle Wege kamen an.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": "unclear",
+   "turns": [
+    27
+   ],
+   "effect": "Lage vorhanden: t27 „Annehmen“ auf der Chat-Brettkarte für den in t17 abgegebenen Auftrag „A Serpent in the Millrace“ (zusammen mit Worten). Nichts angenommen, die Worte trugen Weg und Brettlesen. Ob die neue Begründung „(er hat ihn schon abgegeben und ist bezahlt)“ angezeigt wurde, ist im Lauf nicht belegt (run.json nur ok true, kein Statustext in player.jsonl). Kein Klick auf einen abgelaufenen Aushang (die bekannte Lücke expired, BOARD-03-Nachtrag N7, trat nicht auf).",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": false,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1 mit der Zeile „his own clear words … or the card's button“ vorhanden; bezahlt wurde per Knopf (#pay, t5), der Wortpfad wurde nicht gebraucht.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Weg in einen Dungeon (Glimmerdeep nur am Brett).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Aushangtitel mit Jungtierwort an den Brettern von Tag 1 und Tag 2.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [
+    30,
+    31
+   ],
+   "effect": "Leise Annäherung nur in Worten (t30, Stealth SUCCESS), „Näher gehen“ danach ohne Worte (t31); nie beides in einem Zug. Die HUD-Annäherung „openly commits“ verschenkte den Schleichvorteil (bekannte Regelfrage, kein HUD-15-Fall).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein HUD-Angriff mit leerem Fähigkeitsfeld (t14 piercing_thrust, t66 razor_cut, t32/t33/t77 Fähigkeit gewählt).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Nehmen neben einem Kauf derselben Ware (Käufe t51 Zimmer, t53 Frühstück ohne Nehmen).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": true,
+   "turns": [
+    17
+   ],
+   "effect": "t17 go Glassmere + quest.turn_in aus dem Umland: deskWay führte weiter zur Gildenhalle, „TURNS IN, when he reaches the Guild hall“, 40 Gold einmal. Großzügig, weil „ill let the guild know“ eine Ankündigung war; der Spieler setzte am Schalter fort.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Eingabefeld nachweisbar; wortlose Züge (t5, t8, t31–t33, t45, t46, t76, t77) liefen normal.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [
+    15,
+    28,
+    77
+   ],
+   "effect": "Keine Skelette oder Untoten. Dieselbe Prüfung (combat_truth.js) lieferte aber drei falsche „killed none“-Korrekturen über den Zählzweig (Z. 133–156, Ausnahme Z. 146 mit ALARIC-Muster), nicht über ofKind-Aliasse; der KIND-01-Fix ist nicht beteiligt.",
+   "harm": "keiner durch die Änderung"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „POSSIBLE PASSIVE“ und kein #passives/#skills; #assign über den bestehenden Befehl (t26, t35, t40; t34 richtig abgelehnt).",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine volle Deckung eines Gegners.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [
+    67,
+    75
+   ],
+   "effect": "Die Partner-Natter mon.monserppond_mate wurde t67 (in der Ortsdrift) erzählt und kam t75 am echten Mühlteich mit derselben ID zurück; kein zurückgelassenes Kampftier, der BACK-01-Pfad war nicht nötig.",
+   "harm": "keiner"
+  },
+  "summary": "Von den N6-Änderungen trat nur die BOARD-03-Lage auf (t27, abgegebener Auftrag; Anzeige des Grundes nicht belegt); RCPT-01, HUD-19, FORD-01 ohne Lage. Von N5 keine (DESK-03, ADDR-01, BOARD-02, HUD-18 ohne Lage). Von den früheren griff DESK-02 (t17) ohne Schaden; REG-01-Karte vorhanden, per Knopf bezahlt. Kein Schaden durch eine Änderung, kein Wiederauftreten einer behobenen Ursache. Neu bzw. außerhalb der Änderungen: t42 (Bedingung „if you say yes“), t55–t58 (veraltetes Ziel), t70 (CANNOT SELL an {new}), falsche „killed none“-Korrekturen (t15, t28, t77), Ortsdrift t62–t68."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (Karte, Knopf), +40 Natter t17, +12 Fänge und +22 Haut t21 (Preise t20 genannt), +45 alte Natternhaut t25, +45 Hunde t39, +39 Felle ×3 und Fänge ×8 t43 (gebucht in der Halle), −2 Zimmer t51 (Preis t50), −4 Eier und Brot t53 (Preis t52), +12 Haut und Fang t73 (Wool Exchange), +55 Coldford-Auftrag t78 → 294 = Endstand. Abgewiesene Nachbuchungen: t18/t28/t39 guild_payout, t25/t73 coin_already_received, t48 schema (recount), t58 coin_relation (29 Gold, Phantomware), t6 overreach (Gebühr neu erzählt). t79 „pocket the coin“: nichts gebucht (55 seit t78 gebucht). t80 Gebot 47 Gold (40 Haut + 8 Fang − 1 Wiegegebühr, alles Gold) offen, nicht angenommen, nichts gebucht. Kupfer/Silber nie als Gold gebucht (nur t79 „a few coppers“ zwischen NSCs).",
+  "registration": "D1 eingehalten. t3 nannte die Schreiberin „twenty gold, one time“; t4 „registration … alaric, thats A-l-a-r-i-c“ (keine Zahlungszusage) → „REGISTERS — pending … he has not agreed to pay“, Karte dec.pay.t4.1; t5 „#pay dec.pay.t4.1“ (HUD pay-yes) → REGISTERED, 50 → 30, Novice F, Plakette. t6 erzählte die Gebühr erneut, nicht doppelt gebucht.",
+  "turn_ins": "Drei Abgaben, je einmal: t17 „A Serpent in the Millrace“ 40 Gold, 115 XP (DESK-02 aus dem Umland); t39 „Feral Dogs on the Verge“ 45 Gold, 225 XP; t78 „Cull the Marsh Serpents in the Millrace at Coldford Mill“ 55 Gold, 115 XP. Erzähler-READY bei 1/2 (t66) abgewiesen, READY erst mit dem zweiten Kill (t77).",
+  "stat_points": "Drei Verteilungen: t26 AGI +3 PER +2 (vorher Harness-Blick „#assign dex 3 sta 2“ als HUD-Schlüssel, nichts gesendet), t34 „#assign DEX 3 VIT 2“ richtig abgelehnt („unknown stat DEX“ mit Verwendung), t35 AGI +3 VIT +2, t40 AGI +3 VIT +2. Endwerte AGI 15, PER 8, VIT 9.",
+  "conditional_bid_t41_t43": "Bestätigt, Klasse 1. t41 „Thirty-nine gold the lot, cash at this counter if you say yes tonight.“ → offer.t82.7 unverified („the reply names an open condition (\"if\")“). t42 „aye, thirty-nine for the lot suits me“ → „NOT AGREED — the price is not confirmed by the story“; t43 nach „no condition on it“ verkauft. Ursache finance_evidence.js CONDITIONAL_IF (Z. 389): die Ausnahmeliste kennt „if you say yes“ nicht; world.js dealTerms stuft ein, trade.js Z. 315 lehnt ab. Verwandt mit FIN-UNV (offene Regelfrage Welle A), hier ist die Bedingung die Annahme selbst. Eine Eingabe verloren.",
+  "stale_goal_t55_t59": "Bestätigt, Klasse 1 mit Erzähleranteil. intent „take the pelts and fangs to the material house“ (t41) blieb nach dem Verkauf t43 aktiv (HUD „Goals“). t55 journey.continue: „CONTINUES … his own goal … that is still his way“ → Erzähler gibt ihm die verkauften Felle mit; t56 Warten „with the pelts and fangs“, t57 Preis 29 für Phantomware (Gebot ohne Zeilen verworfen), t58 „take the 29 gold“ → coin_relation abgewiesen, Korrektur nur an den Erzähler; t59 „pocket the coin“. Geschützt (nichts gebucht), aber für den Spieler stumm; vier Eingaben ohne Ertrag. Ursache intents.js (Ziel endet nur mit Ankunft), commands.js Z. 1185–1187 (Zielsatz mit Ware an den Erzähler). Mitursache t48: Erzähler erzählte den Verkauf neu, Felle „waiting by the scale“.",
+  "location_drift_t62_t69": "Bestätigt, Klasse 2 mit Produktanteil. t62 Erzähler führt ihn ohne Schritt an den Mühlteich (Korrektur „it did not happen“ ohne Wirkung auf die Erzählung). Gebucht in loc.glassmere.guild_hall: t63 Suche, t64 „MOVES — to the reedbed … within Adventurers' Guild hall“, t65 Deckung und Warten (60 min), t66 Überfallkill Natter C (Erinnerung „Fight at Adventurers' Guild hall“, Schreiberin wary, Zählung 1/2), t67 Wehr, t68 Eimer. t66 Spielernotiz „HUD location says guild hall though the scene is at the millpond“. t69 Rückweg Halle → Glassmere 15 min (Coldford-Strecke nie gebucht). Der Partner kam t75 am echten Teich mit derselben ID. Produktanteil: Szenenschritte zu Schilf und Wehr in einer Gildenhalle werden angenommen, kein Hinweis an den Spieler. Frühere Fälle: N4-R-42008 #25, N3-W-42004 #24–29, N1-G-41004 #8.",
+  "cannot_sell_t70": "Bestätigt, Klasse 1 mit Planeranteil. sell to {new: \"the material house\"} → „CANNOT SELL — the material house is not here.“ (commands.js Z. 2347, present() Z. 240 nur für Zeichenketten-IDs). Erwartet „WANTS TO SELL — … no price is agreed“ wie t23. Der Erzähler strich danach das Materialhaus („REMOVED“, umgezogen zur Wool Exchange); Verkauf erst t73 (12 Gold). Ein etablierter Ort ist in der Erzählung weg, im Zustand noch da.",
+  "false_kill_corrections": "Bestätigt, Klasse 1 ohne sichtbare Wirkung. t15 „killed none of the one alaric“, t28 „killed none of the grown dogs“ (Regelsatz der Schreiberin), t77 „killed none of the huge mate“ im Zug des gebuchten Kills. combat_truth.js combatTruth, Zählzweig: ofKind findet keine Art (Nomen „one alaric“, noch nicht angelegte Hunde, „huge mate“ ohne Artwort), die Ausnahme für fremde Tode (Z. 146) entfällt, sobald die Klausel alaric/he/him/his enthält → fell 0. Folge: die Klausel fällt aus Erinnerung/Thread/Questnotiz (world.js trueDeaths Z. 795), der Erzähler hört eine falsche Korrektur.",
+  "crate_t46_t48": "Klasse 2 mit Spielweisenanteil: obj.t88.crate_of_shards mit Halter = Ort (die versiegelte Kiste der Gelehrten), Bodenliste „✎ Take“, t46 ohne Worte genommen, t47 abgesetzt, t48 nahm die Gelehrte sie (object.moved → npc.college_woman_short). Keine bleibende Fehlbuchung.",
+  "stale_board_buttons": "Die Chat-Brettkarten behielten „Annehmen“ für den abgegebenen Natternauftrag (Spielernotizen t11–t21) und nach dem Brettwechsel für abgelaufene Aushänge (t51–t58). t27 ein Klick auf den abgegebenen Auftrag, ohne Buchung; Begründungstext nicht belegt. Bekannt (statisches HTML, Register BOARD-03-Nachtrag); kein Klick auf abgelaufene Aushänge.",
+  "recovery_contracts": "Kein Bergungs- oder Holauftrag angenommen („Check the Charcoal-Burner's Hut“ Tag 1, „Fetch the Burner's Brass Kettle“ Tag 2 nur am Brett); D4 nicht anwendbar.",
+  "npc_reuse": "Gut: Schreiberin npc.clerk_glassmere durchgehend (t3–t78), Hobb npc.the_miller t9–t17, Annahmeschreiberin npc.intake_clerk t22–t25 und am nächsten Tag t56–t58, Ankäufer npc.material_house_buyer t41–t49, Schankfrau t50–t54, Bellhouselonger t72–t73 und t79–t80, Fuhrmann npc.cart_driver_scriers_lane t56 → t70. Mögliche Dubletten (unklar, Klasse 3): npc.reed_cart_woman (t37) zu npc.traveller (t29), npc.carter_west_yard (t80) zu npc.cart_driver_scriers_lane (t56). Geschlecht der Schreiberin t61 „he“.",
+  "false_refusals": "Zwei: t42 (NOT AGREED, Bedingung „if you say yes“) und t70 (CANNOT SELL an {new}-Käufer). Richtige Ablehnungen: t34 (DEX), t58 (29 Gold ohne Ware, still). Keine falsche HUD-Ablehnung; Blicke t31 (an LONG nicht sendbar, Lösung genannt) und t45 (rest-start geschlossen) richtig."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen; nur Jagdaufträge (Natter, Hunde, zwei Nattern).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 38,
+  "success_rate": 0.806,
+  "blockades": [],
+  "world_drift": "mittel: zweimal Ortsdrift derselben Ursache (t41–t49 Materialhaus erzählt, Halle gebucht; t62–t68 Mühlteich erzählt, Halle gebucht, mit Kampf und Zeugin), Materialhaus vom Erzähler gestrichen (t70), Phantomware aus dem veralteten Ziel (t55–t58), Verkauf neu erzählt (t48). Stabil: Gold, Zählungen (1/2 → 2/2), Personen-IDs (Annahmeschreiberin, Bellhouselonger, Schreiberin), Partner-Natter mit alter ID am echten Ort.",
+  "note": "Eingaben 41–78 = t43–t80: 36/38 legitim (nicht: t56, t58 Phantomware), 29/36 sofort (nicht: t63–t68 Ortsdrift, t70), 1 falsche Ablehnung (t70), 1 richtige (t58), 0 Fehlbuchungen. Mittlere Qualität 3.61 gegen 4.20 in t3–t42 (39/40 legitim, 38/39 sofort, 1 falsche Ablehnung t42). Keine Blockade (keine Ursache hielt ihn fest; die Drift kostete Ortsrichtigkeit, nicht den Fortschritt)."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 9,
+  "turns_mixed": 13,
+  "turns_text": 56,
+  "combat_turns_hud": 7,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 78 Eingaben t3–t80 (run.json turns[].via). Rein HUD: t5 (pay-yes), t8 (Annehmen), t31–t33 (Hunde), t45 (#rest), t46 (Boden-Entwurf), t76, t77 (Natter D). Gemischt: t7, t22, t29, t55, t75 (Reiter ohne Wirkung), t13, t16, t37 (Boden-Entwürfe), t14, t66 (Kampf), t27, t28, t61 (Brettknöpfe). Kampfzüge mit HUD: t14, t31, t32, t33, t66, t76, t77. Blicke mit richtiger Sperre: t31 (an LONG nicht sendbar, „Näher gehen“ genannt), t45 (rest-start geschlossen). Harness: t26 „#assign dex 3 sta 2“ als HUD-Schlüssel (nichts gesendet; dazu t1 in der Erschaffung). t27 Klick auf einen abgegebenen Auftrag ohne Buchung. Status „Weltübernahme unvollständig“ nach t43/t44 (Notpfad) und t57 (verworfenes Gebot). Kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 78,
+  "prose": 66,
+  "commands": 6,
+  "hud_share": 0.128,
+  "hud_buttons": 6,
+  "hud_with_text": 4,
+  "chars_median": 80.5,
+  "chars_p75": 99.5,
+  "chars_p90": 124.0,
+  "words_median": 16.0,
+  "sentences_mean": 2.12,
+  "asterisk_share": 0.985,
+  "quoted_share": 0.061,
+  "starts_lower_share": 0.985,
+  "i_lower_share": 0.938,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.32,
+  "planner_acts_mean_prose": 1.15,
+  "runner_hud": {
+   "turns": 78,
+   "hud_only": 9,
+   "mixed": 13,
+   "text": 56,
+   "share": 0.282
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für N6-R-42010-T1 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa deutlich länger (Median 80,5 gegen 43,5 Zeichen, 16 gegen 9 Wörter), 2,12 Sätze (Mensch 1,55); Stil passt (Kleinschreibung 0,985, Sternchen 0,985, keine Apostrophe, 0,32 weggelassen je Nachricht). Bedienung: komponierte HUD-Aktionen 0,128 gegen 0,621; mit Runner-Schritten 22/78 Züge mit HUD (0,282). Planerakte je Prosaeingabe 1,15 (Mensch 0,55). Kein deutlicher Profilbruch (keine Eingabe über 220 Zeichen; längste t11, t67 mit zwei Handlungen). Großbuchstaben nur in Namen und Befehlen (t26, t34, t35, t40, t70, t75)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "harness",
+   "why": "player failure: provider rejected the request (HTTP 402: budget guard refused the call … below the turn reserve 0.03: no new turn). No retry sent.",
+   "class": "budget_guard",
+   "runner_stop": true,
+   "class_note": "Budgetgrenze des Labors je Lauf, Klasse 6 (nicht das Produkt). 80 Züge, davon 2 Erschaffung und 78 Eingaben; Leitfaden maxTurns 82. Integrität OK, safeContinuations 0, keine Transport-, Seiten- oder Serverfehler. product_abort false."
+  },
+  "inputs_played": 78,
+  "quests": {
+   "accepted": 3,
+   "completed": 3,
+   "failed_or_open": 0,
+   "detail": "Angenommen: A Serpent in the Millrace (t8, abgegeben t17, 40 Gold), Feral Dogs on the Verge (t28, abgegeben t39, 45 Gold), Cull the Marsh Serpents in the Millrace at Coldford Mill (t61, abgegeben t78, 55 Gold). Tag-1-Aushänge Wolves, Glimmerdeep, Charcoal-Burner's Hut liefen mit dem Brettwechsel t59 ab; Tag 2 nur Coldford angenommen."
+  },
+  "hunts": {
+   "attempted": 3,
+   "completed": 3,
+   "detail": "Natter 1/1 (B t14); Hunde 3/3 (t31–t33); Coldford 2/2 (C t66 in der Ortsdrift, D t77). Zählregeln ohne Widerspruch; Erzähler-READY bei 1/2 abgewiesen (t66)."
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t13 Marsh Serpent B (t14: Biss 5, Piercing Thrust 31); enc.t29 drei Feral Dogs (t31–t33: Razor Cut 32/31/31, Bisse 9 und 6, HP 75 → 60, XP 300, Stufe 3); enc.t61 Marsh Serpent C (t66: Überfall-Krit 60, in der Halle gebucht); enc.t71 Marsh Serpent D (t76 Annäherung, Biss 5; t77 Piercing Thrust 49)."
+  },
+  "npc_continuity": {
+   "established": 19,
+   "returns": 46,
+   "reused": 46,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Angelegt u. a.: Schreiberin npc.clerk_glassmere (t3), Hobb npc.the_miller (t9), Broadbent (t10), Ankäufer npc.rendering_and_materials_buyer (t20), Annahmeschreiberin npc.intake_clerk (t22), Frau mit Schilfkarren npc.traveller (t29), npc.reed_cart_woman (t37), Ankäufer npc.material_house_buyer (t41), zwei Gelehrte (t46), Schankfrau und Master Odo (t50/t52), Fuhrmann und Aalhändler (t56), npc.npc_chandler_boy (t70), npc.horn_bundle_fellow (t71), Bellhouselonger (t72), npc.carter_west_yard und npc.ledger_boy (t80). Rückkehren mit derselben ID (46 Eingaben mit npc_return). Bestätigte Dubletten 0; zwei mögliche (t37, t80, unklar). Erzähler: Ankäufer erzählt in t48 den Verkauf aus t43 neu (kein Gedächtnisverlust im Zustand)."
+  },
+  "places": {
+   "distinct_visited": 8,
+   "returns_to_known_place": 11,
+   "travel_between_towns": 0,
+   "detail": "Gebucht besucht: Gildenhalle (t3), Coldford-Mühlteich (t9), Glassmere (t17 über deskWay, t69, t74), Rendering and Materials shop (t20), Materialhaus Scrier's Lane (t22), Wegrand am Osttor (t29), Gasthaus Lens and Ladle (t50), Wool Exchange (t71); Start am Wegrand vor Glassmere. Rückkehr mit derselben ID: Halle t17, t27, t38, t59, t78; Materialhaus t55, t70; Mühlteich t75; Wool Exchange t79; Glassmere t69, t74. Nie gebucht: der zweite Weg nach Coldford t62 (Ortsdrift)."
+  },
+  "quality_halves": {
+   "first": 4.2,
+   "second": 3.61,
+   "split": "t3–t42 / t43–t80 (40 und 38 Eingaben)"
+  },
+  "playability_late": "Ja, mit Reibung. Die zweite Hälfte brachte einen Verkauf (39), Gasthaus und Frühstück, einen Auftrag mit zwei Kills und Abgabe (55) und einen weiteren Verkauf (12); Geld und Zählungen blieben genau. Reibung: Phantomverkauf aus dem veralteten Ziel (t55–t58), Ortsdrift mit Kampf in der Gildenhalle (t62–t68), CANNOT SELL und gestrichenes Materialhaus (t70).",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 2, 15:00, Wool Exchange; Gold 294, Stufe 4, XP 350/400, HP 110/115; offenes Gebot offer.t160.13 (47 Gold) für Haut und Fang; keine aktiven Aufträge. Vorbehalte: das Materialhaus ist in der Erzählung „REMOVED“, im Zustand vorhanden; das Brett von Tag 2 hängt mit vier offenen Aushängen."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 4,
+   "combat_entries_ok": 4,
+   "hud_share": 0.282,
+   "fights_started": 4,
+   "inputs_to_first_blow": {
+    "Marsh Serpent B": 1,
+    "Feral Dogs": 1,
+    "Marsh Serpent C": 1,
+    "Marsh Serpent D": 2
+   },
+   "note": "combat_entries = t14, t31, t66, t76. Hunde: Schleichen t30 gelang, die HUD-Annäherung t31 gab den Vorteil auf, die Hunde kamen selbst heran. Natter C: echter Überfall (Krit ×1,5). Natter D: Annäherung per HUD, Schlag im Folgezug. hud_share = Züge mit HUD 22/78 (fidelity: komponierte HUD-Aktionen 0,128).",
+   "verdict": "Ja: Köder, Warten und Überfall passen zur Persona („quiet and quick … careful with his coin“); Piercing Thrust und Razor Cut trugen alle Kämpfe, Reichweitenhalte nannten die Lösung. Schwäche: der Überfallkill t66 lag in der Ortsdrift (gebucht in der Halle)."
+  },
+  "arrivals": {
+   "goal": 18,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 8,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 11,
+   "amount_ok": 11,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte, Knopf), t17 Belohnung 40, t21 Verkauf 12 + 22, t25 Verkauf 45, t39 Belohnung 45, t43 Verkauf 39, t51 Zimmer 2, t53 Frühstück 4, t73 Verkauf 12, t78 Belohnung 55 – alle genau einmal. Nicht gebucht (richtig): t58 erzählte 29 Gold für Phantomware, t49 Nacherzählung der 39, t80 Gebot 47 (offen). Andere Münzen nie gebucht."
+  },
+  "restrictive_or_generous": "Beides. Zu restriktiv: t42 (klare Zusage zum genannten Preis wegen „if you say yes“ abgelehnt), t70 (CANNOT SELL am Materialhaus). Zu großzügig: t17 (Ankündigung als Abgabe), t46 (fremde Kiste nehmbar). Stumm, aber richtig: t58 (29 Gold für Phantomware nur dem Erzähler abgelehnt). Richtig: t4/t5 D1, t21 Teilverkauf, t34 DEX, t51/t53 Preis aus der Antwort, t66 READY 1/2, alle Nacherzählungen ohne Doppelbuchung."
+ }
+}

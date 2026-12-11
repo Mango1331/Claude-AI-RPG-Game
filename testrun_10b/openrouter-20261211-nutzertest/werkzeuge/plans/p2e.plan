@@ -1,0 +1,5 @@
+# Phase 2 Welle C2 auf Kandidat N5 (DESK-03, ADDR-01, BOARD-02, HUD-18 auf N4), Profil user_v3: Rogue braucht eine zweite
+# Langkampagne (N4-R-42008 endete in Zug 32 an DESK-03/BOARD-02). Gleicher Seed in Ashbridge als Gegenprobe am Lauf, dazu ein
+# zweiter Rogue in Glassmere (Absicherung gegen frühen Tod; beide zählen, wenn sie die Länge erreichen).
+nu_free_r3 42008 Ashbridge N5-R-42008 0.19
+nu_free_r3 42010 Glassmere N5-R-42010 0.19

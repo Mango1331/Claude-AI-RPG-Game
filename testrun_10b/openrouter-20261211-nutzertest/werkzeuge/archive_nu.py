@@ -73,13 +73,44 @@ ABORTED = {
     'N2-W-42001': 'runner (HUD-14, class 6, test tool only): at turn 39 the profile player chose the minor value "closer" '
                   'that the control does not list; the runner ended the run ("the control \"minor\" could not ..."). '
                   '38 inputs, evaluated (eval/N2-W-42001.eval.json); runner fixed in c8b496b4, repeat -T1 on N2H',
+    'N3-R-42005': 'runner (HUD-17, class 6, test tool only): at turn 30 the player sent words with "rest-start" (closed while the '
+                  'input holds text); his next looks had no words but the runner left the old words in the input; after 4 looks '
+                  'the runner ended the run. 29 inputs, evaluated (eval/N3-R-42005.eval.json); runner fixed in a96fc6b6, '
+                  'repeat -T1 on N3R',
+    'N5-R-42008': 'OpenRouter account out of credit (402 in_flight_budget_exhausted; total_credits 20, total_usage 20.158) at '
+                  'turn 13 (HUD turn-in, no narrator reply); class 6, no product finding; guard halted (meter/halt.json)',
+    'N5-R-42010': 'OpenRouter account out of credit (402) at turn 11 (extractor failed, safe continuation, then engine_blocked); '
+                  'class 6, no product finding',
+    'N6-R-42010': 'provider output degeneration (class 6): from turn 18 every planner answer was word salad (six in a row, some '
+                  'cut at the length limit), beginning with a longer cached prompt prefix at the provider; three safe continuations, '
+                  'no misbooking; the runner ended at turn 20 (repeated_model_failure); repeat -T1 on N6',
+    'P3-W-43001': 'phase 3 on N7 d676a605: death at turn 25 after three refused surrenders with gold (product finding SURR-01, '
+                  'class 1); 23 inputs, evaluated; phase 3 restarted on the corrected candidate N8 (P3-W-43001-N8)',
+    'P3-R-43002': 'phase 3 on N7: lab stop (class 6) after P3-W-43001 showed SURR-01: the guard share was lowered to the spend, '
+                  'the next call was refused at turn 34 ("no reply after the message"); 32 inputs, evaluated; restarted on N8',
+    'P3-M-43003': 'phase 3 on N7: lab stop (class 6) as P3-R-43002, at turn 32; 30 inputs, evaluated; restarted on N8',
+    'P3-R-43002-N8': 'phase 3 on N8: the provider answered the narrator call of turn 32 with HTTP 429 (class 6, the only 429 of '
+                     'the round); no reply in the chat, the runner ended the run; 30 inputs; repeat -T1 on N8',
+    'P3-M-43003-N8': 'phase 3 on N8: death at turn 34 in level 1 of the Mossback Warrens against two goblin spearmen at 16 HP, '
+                     'no refusal before it (game outcome; combat weight for a solo level-3 character is an open balance question '
+                     'for the user); 32 inputs, evaluated; repeat -T1 on N8',
+    'P3-R-43002-N8-T2': 'phase 3 on N8: runner look limit at turn 9 (class 4/6): the test player selected the travel target '
+                        '"travel:go:loc.glassmere.verge:" four times without sending; 6 inputs; repeat -T3 on N8',
+    'P3-M-43003-N8-T2': 'phase 3 on N8: runner look limit at turn 11 (class 4/6): the test player kept an attack selection on a '
+                        'target behind full cover that the HUD named unsendable (with the way out "Entfernen"); 8 inputs; '
+                        'repeat -T3 on N8',
+    'P3-M-43003-N8-T3': 'phase 3 on N8: death at turn 38 (level 2, 95 HP) after he chose to fight four wolves of a pack on open '
+                        'grass alone (game outcome; combat weight is an open balance question for the user); 36 inputs; no '
+                        'budget left for a further Mage repeat (the long Mage campaign on N8 is P3-M-43003-N8-T1, 64 inputs)',
 }
+# Phase 3 repeats ended by the provider after many inputs (class 6) stay in kampagnen/phase3 as long campaigns with a note:
+# P3-R-43002-N8-T1 (#68) and P3-M-43003-N8-T1 (#66): HTTP 429 concurrency_limit_exceeded before generation, then -T2
 COMPARISON = lambda rid: re.match(r'N1-[A-Z]X-', rid) is not None  # the old stress/comparison player
 runs(lambda rid: rid.startswith('N1-') and not COMPARISON(rid), 'kampagnen/phase1_nutzerprofil', skip=tuple(ABORTED))
 runs(lambda rid: rid.startswith('N1-') and COMPARISON(rid), 'kampagnen/phase1_vergleichsspieler', skip=tuple(ABORTED))
 runs(lambda rid: rid in ABORTED, 'kampagnen/abgebrochen')
 # phase 2: wave A on N2/N2H (N2-…), wave B on N3 (N3-…; the prefix names the candidate); phase 3 on the frozen candidate (P3-…)
-runs(lambda rid: rid.startswith(('N2-', 'N3-', 'N4-', 'N5-')), 'kampagnen/phase2', skip=tuple(ABORTED))
+runs(lambda rid: rid.startswith(('N2-', 'N3-', 'N4-', 'N5-', 'N6-')), 'kampagnen/phase2', skip=tuple(ABORTED))
 runs(lambda rid: rid.startswith('P3-'), 'kampagnen/phase3', skip=tuple(ABORTED))
 for rid, why in ABORTED.items():
     d = os.path.join(target, 'kampagnen/abgebrochen', rid)
@@ -96,7 +127,7 @@ tree(os.path.join(lab, 'meter'), os.path.join(target, 'messung/meter'),
      skip=lambda rel, fn: fn == 'inflight.json' or (fn.startswith('bodies-') and not fn.startswith('bodies-X-')
                                                     and not finished(fn[len('bodies-'):-len('.jsonl')])))
 for fn in sorted(os.listdir(os.path.join(lab, 'logs'))):
-    if not re.match(r'N\d-', fn) and not fn.endswith('.pid'):
+    if not re.match(r'(N\d|P3)-', fn) and not fn.endswith('.pid'):  # run logs go to runner/ of each run
         put(os.path.join(lab, 'logs', fn), os.path.join(target, 'messung/protokolle'))
 ev = os.path.join(lab, 'eval')
 for root, _, files in os.walk(ev):

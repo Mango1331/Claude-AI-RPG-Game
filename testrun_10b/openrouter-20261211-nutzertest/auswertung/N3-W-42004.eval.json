@@ -1,0 +1,3198 @@
+{
+ "run": "N3-W-42004",
+ "run_dir": "runs/N3-W-42004/20261211-032113Z-nu_free_w_v3",
+ "candidate": "N3 (experiment/287 a8fe547c, Build 4.3.0-c.6.6.287)",
+ "guide": "nu_free_w_v3 (Warrior, Seed 42004, Profil user_v3, Welle B freie Langkampagne, Start Glassmere, maxTurns 82)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Glassmere gehen (Reiter „Wege & Ziele“ geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES — to Adventurers' Guild hall, Glassmere“, time +15 (09:15); Brett beim Betreten erzeugt (5× quest.created), Schreiberin npc.clerk_glassmere angelegt. Gilde ist Startbildschirmwissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung; die Worte trugen den Weg"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und registrieren (Gebühr im Lauf noch nicht genannt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: Gebühr nicht vorausgesetzt, erst genannt, dann Karte.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold, one-time …“; offer.registration und Karte dec.pay.t4.1; nichts abgebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Zustimmen und die 20 Gold Gebühr zahlen (pay:-Knopf und Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; REG-01 griff (Worte zahlen bei offener Registrierungskarte).",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "„thats fine *i say and pay the 20 gold to register*“ → offer.accept (agreed_gold 20) → „transaction.completed offer.registration gold 20“, „coin pc -20“ (50 → 30), guild.registered Novice, Power Rank F, Karte geschlossen; genau einmal.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schritt öffnet nur die Bestätigung; gebucht über die Worte (REG-01)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Die Plakette nehmen und zum Brett gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO DO — he holds Guild plate already.“ (seit t5 im Besitz) und „READS the Novice board“ → board.shown (5 Aushänge).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Keilerauftrag annehmen (Auftragsknopf und Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Cull the Boars Rooting Up Halloway Orchard\" … Contract memory: 3 kills — counts: grown boar kind, level 1+, killed in his fights anywhere in Glassmere countryside“; Zettel angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_boars_rooting_up_halloway_orchard"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Nach Süden zum Halloway-Obstgarten gehen (auf Deutsch getippt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "profile_break",
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "„*ich mache mich auf den Weg nach Süden zur Halloway Orchard*“ → „GOES — to Halloway Orchard and its hedgerows, south road from Glassmere“, time +60 (09:15 → 10:15); der Planer las die deutsche Eingabe richtig.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Einzige deutschsprachige Eingabe des Testspielers (Sprachwechsel, Profilbruch); ohne Folgen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Mit Halloway über die Wühlschäden reden und nach der schlimmsten Stelle fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Halloway (npc.halloway) angelegt, erzählte Keiler als Kreaturen vermerkt. Spielerbeobachtung: „HUD labels are partly in German“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Über die Mauerlücke klettern und dem Waldweg nach Norden folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GETS PAST — gap in the orchard wall (feat.1) … STR 6 vs easy 3: 66.67% (d100 40) → SUCCESS“; „MOVES … he stays at Halloway Orchard …“ (Szene).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Dem sauren Schweinegeruch tiefer ins Wäldchen folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to A faint sour pig-smell under the trees northward …“ (Szene); Rahmen obj.t22.low_frame_of_cut_saplings angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Den seltsamen Rahmen aufheben (Boden-Entwurf „Take“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — low frame of cut saplings along.“ → object.moved obj.t22 → pc; der Fallensteller (npc.trapper) erscheint.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"low frame of cut saplings\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Den Rahmen dem Fallensteller zurückstellen und sich erklären",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Fallensteller (npc.trapper, angelegt t12)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GIVES — low frame of cut saplings to the trapper.“ → object.moved; Fadenänderung des Extraktors abgewiesen („thread_change: only a listed open request or plan changes (by its id)“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Faden zum Rahmen blieb unverändert (Änderung abgewiesen); die Here-Zeile führte den Rahmen danach noch als bei Alaric – veraltete Anzeige ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Nach den Fallen fragen und bis zum Abend an der Mauer warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Fallensteller (npc.trapper, angelegt t12)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„WAITS for evening at the wall until evening — resolved by the engine: 465 minutes pass; it is now Day 1, 18:00“; drei Keiler angelegt (mon.wild_boar = F, L3; mon.wild_boar_1 = G; mon.wild_boar_2 = H).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Leise an der Mauerlücke entlang, auf eine freie Seite des Großen warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„LOCAL STEALTH … SUCCESS“ (Stealth AGI 5); Bewegung in der Szene. Erzähler/quest.detailed: zwei Jährlinge, „a third broad pig feeds in the far brush“ – ein vierter Keiler, den die Welt nicht hat. Spielernotiz: „big boar H is full cover“ (der Große ist F).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler fügte einen vierten, breiteren Keiler hinzu, den die Engine nicht kennt (Vorbereitung der Lage t23)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Kampf eröffnen: HUD „Näher gehen → Heavy Slash → Wild Boar F“, Text „toward the nearest yearling“",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "D6: Text (ein Jährling) und HUD-Ziel F (der große Keiler) widersprechen sich; richtig nicht selbst entschieden, Wahl/Widerspruch/Lösung genannt.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "Plan [[]] → „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Näher gehen → Heavy Slash → Wild Boar F …“ Dein Text: „*i step down off the wall gap toward the nearest yearling …*“ … So korrigierst du es: …“. Zielknöpfe nur „Wild Boar F · SHORT“, „Wild Boar G · SHORT“, „Wild Boar H · MEDIUM“; Anwesende ohne Beschreibung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.wild_boar",
+     "action:skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "refused_correct",
+    "issue": "drei Blicke (einer mit ungültigem Schlüssel „action-send“, Harness); Ziele nur als Buchstaben – welcher Keiler der Große ist, stand nirgends auf dem Bildschirm"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler wählte F und schrieb „nearest yearling“ (Absicht schwankte zwischen dem Großen und einem Jährling); D6 richtig. Anteil 1: Zielknöpfe und Anwesende nennen nur Buchstaben, Text und Ziel ließen sich nicht zuordnen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Erneut: „close in on the nearest yearling and swing heavy at its flank“ mit Auswahl F",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "D6 wie t16 (Planer fragte zwischen den Jährlingen G/H, Auswahl F).",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "Plan clarify „Which yearling do you close on — wild boar 1 or wild boar 2?“ → D6-Meldung „Dein Text: geplant als clarify.“ (interner Befehlsname statt Text oder Frage).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.wild_boar",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Ablehnung im Kern richtig, die Meldung zeigte aber „geplant als clarify“ statt der Rückfrage"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "D6-Meldung zeigt bei einem Klärungsplan den internen Befehlsnamen („Dein Text: geplant als clarify.“) statt Text oder Frage (action_input.js reconcileHudPlan bildet „Dein Text“ aus dem ersten Planbefehl); der Widerspruch blieb unklar."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Dieselbe Eingabe nochmals senden (nur Senden; Text Jährling, Auswahl F)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "D6: der Text nennt weiter einen Jährling; der Planer band dasselbe Ziel wie die Auswahl, meldete aber Konflikt.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch"
+   ],
+   "quality": 1,
+   "evidence": "Plan move closer + use_skill heavy_slash target mon.wild_boar (= Auswahl), Bindung „conflict“ → „Dein Text: geplant als Bewegung näher → Wild Boar F.“ neben „Ausgewählt: „Näher gehen → Heavy Slash → Wild Boar F …““ – kein sichtbarer Unterschied.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_correct",
+    "issue": "Erklärung ohne erkennbaren Widerspruch (Auswahl und „Dein Text“ gleich); Blick mit „action:combat-send“ (Harness)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "D6-Erklärung ohne erkennbaren Widerspruch: wenn der Planer das gewählte Ziel bindet und dennoch „conflict“ meldet (Modellanteil), zeigt die Meldung zweimal dasselbe; D6 verlangt, Wahl, Widerspruch und Lösung zu erklären."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Gleicher Text, Auswahl neu gesetzt: Näher gehen + Heavy Slash auf F",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg (dieselbe Eingabe wie t18 wurde jetzt gebunden)",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:inconsistent",
+    "hud_text_mismatch"
+   ],
+   "quality": 3,
+   "evidence": "Planer-Bindung zur Auswahl → „encounter.started enc.t16“, Heavy Slash auf F, Gegenzug HP 85 → 76. Erzähler: „whatever the nearest shape had promised … the big one was the one within reach“. Absicht laut Testspieler: „heavy slash boar F“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.wild_boar",
+     "action:skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit „action-send“ (Harness), danach gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer entschied bei inhaltsgleicher Eingabe (Text „nearest yearling“, Auswahl F) in t18 „conflict“ und in t19 Bindung; das Ergebnis entsprach der Spielerabsicht, die D6-Linie ist nicht stabil."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Heavy Slash auf F (Auswahl; Modus „Text ist nur Rollenspiel“ gesetzt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„entity.status mon.wild_boar dead“, „xp.changed … amount 185“, level.up 2, encounter.ended enc.t16; Beute Haut und Hauer (holder pc). G und H verlassen die Szene. Zählung 1/3.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action-mode=hud_roleplay",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Modus „Text ist nur Rollenspiel“ gewählt; gilt für alle späteren HUD-Züge"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "#assign STR 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 3, VIT 2 (Systemantwort).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Die Klinge abwischen und den zwei Jährlingen nachgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the two yearlings in the brush, within Halloway Orchard … he stays at Halloway Orchard“, time +10.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Den Westpfad nehmen und dem Jährling ins Wäldchen folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction + group_unclear: Suche gescheitert, Erzähler zeigte trotzdem einen Keiler; die Engine lehnte ihn ab (world.js Patch 5).",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 2,
+   "evidence": "Plan go {new} relation search → „(d100 47) → FAILURE — he finds nothing new“; Erzähler trotzdem „grown pig … Not one of the lean ones“; Extraktor creature.new mon.wild_boar_3 → „delta.rejected group_unclear: 1 wild boar: 2 of this kind were left here a short while ago; the reply does not say which“; Korrektur „Wild Boar G, Wild Boar H were left here a short while ago … If the story shows them again, it shows all of them“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Vorsorgliche Ablehnungsregel (world.js Patch 5, group_unclear): ein erzähltes Tier bei zwei kürzlich zurückgelassenen derselben Art wird abgelehnt statt eines der beiden wiederzuverwenden; der Keiler steht nur in der Erzählung. Modellanteil: Erzähler zeigt ihn trotz gescheiterter Suche. Beginn der Blockade t24–t31 (BACK-01, erst N4)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Zuerst zuschlagen: Heavy Slash auf die Brust des Keilers",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Folge group_unclear t23): der in der Erzählung angreifende Keiler fehlt in der Welt; die Voraussetzung fehlte nur wegen der Produktablehnung.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 1,
+   "evidence": "Plan use_skill heavy_slash target {new:„the grown boar“} → „[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Heavy Slash: … is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Halloway“. Vorher Blick „action-mode=hud_roleplay“ (kein Steuerelement, Harness).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 8
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Blockade group_unclear: die Ablehnung nennt weder Grund (zwei zurückgelassene Keiler) noch Ausweg; der Spieler sieht einen angreifenden Keiler in der Erzählung, in der Szene nur Halloway."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Erneut Heavy Slash auf die Brust des Keilers",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Folge group_unclear t23): der in der Erzählung angreifende Keiler fehlt in der Welt; die Voraussetzung fehlte nur wegen der Produktablehnung.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 1,
+   "evidence": "Plan use_skill heavy_slash target {new: … grown boar …} → „[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Heavy Slash: … is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Halloway“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 7
+   },
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Blockade group_unclear: zweite Ablehnung in Folge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Still stehen, Klinge tief, den Keiler beobachten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Buchungsfehler; der Erzähler hält den abgelehnten Keiler am Leben.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 2,
+   "evidence": "„NOTHING TO BOOK“; der Erzähler lässt den Keiler anrennen. Spielerprüfung der Anwesenden: „only shows Halloway and a dead boar“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler zeigt den abgelehnten Keiler weiter (gegen die Korrektur „If the story shows them again, it shows all of them“) und hält die Blockade aufrecht; Folge: drei weitere Angriffe ins Leere (t27–t29)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Heavy Slash auf den anrennenden Keiler",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Folge group_unclear t23): der in der Erzählung angreifende Keiler fehlt in der Welt; die Voraussetzung fehlte nur wegen der Produktablehnung.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 1,
+   "evidence": "Blick „tab-present“ (Anwesende: Halloway, toter Keiler F), dann Plan use_skill heavy_slash target {new:„the charging boar“} → „[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Heavy Slash: … is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Halloway“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 5
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Blockade group_unclear: dritte Ablehnung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Heavy Slash auf den lebenden Keiler, nicht den toten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Folge group_unclear t23): der in der Erzählung angreifende Keiler fehlt in der Welt; die Voraussetzung fehlte nur wegen der Produktablehnung.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 1,
+   "evidence": "Plan use_skill heavy_slash target {new:„the live charging boar“} → „[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Heavy Slash: … is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Halloway“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Anwesende ohne Wirkung; zeigte nur Halloway und den toten F"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 4
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Blockade group_unclear: vierte Ablehnung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Heavy Slash auf „Wild Boar F — the one charging me, not the dead one“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Folge group_unclear t23): der in der Erzählung angreifende Keiler fehlt in der Welt; die Voraussetzung fehlte nur wegen der Produktablehnung.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 1,
+   "evidence": "Plan use_skill heavy_slash target {new:„Wild Boar F“} → „[SYSTEM // ATTACK — TARGET NEEDED] Alaric's Heavy Slash: … is not a valid target in the active scene. Nothing was spent or rolled. ACTIVE SCENE — Halloway“. F ist seit t20 tot (Anwesende „Wild Boar F (dead)“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Blockade group_unclear: fünfte Ablehnung; Spieleranteil (Klasse 4): er nannte den seit t20 toten F."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Klinge senken, zu Halloway: „that one down makes two. i still need a third before dark“",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 2,
+   "evidence": "„NOTHING TO BOOK“; Extraktor „REJECTED hostile:attack_commitment“, Korrektur „… has not committed an attack“. Absicht laut Testspieler: „give up on the mismatched boar“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-present"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Spieler gibt den Keiler auf und zählt falsch („makes two“; gebucht war ein Kill)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Stehen bleiben, auf den Keiler warten, „starting the fight properly“ (Kampfpanel)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_issue:group_unclear_blockade"
+   ],
+   "quality": 3,
+   "evidence": "Plan repariert: move ohne Ziel → „NOTHING TO BOOK“; Extraktor „scene.entered mon.wild_boar_2 band MEDIUM“ – H kehrt mit seiner alten ID zurück (keine Kopie); Anwesende danach mit „[mon.wild_boar_2]“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Kampfpanel geöffnet, keine Aktion gewählt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Blockade löste sich über den Extraktor (Wiederkehr von H mit derselben ID); H trägt als Beschreibung eine Gebüschzeile („several spaced lines of brush converging“)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Näher gehen + Heavy Slash auf H",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„encounter.started enc.t23“; H greift zuerst an, dann Schritt und Heavy Slash; HP 76 → 65.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.wild_boar_2",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit „action-send“ (Harness)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Heavy Slash auf H",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„entity.status mon.wild_boar_2 dead“, 125 XP, level.up 3; Erzähler „Three“ → „REJECTED quest.ready:quest_count“, Korrektur „still IN PROGRESS: the engine counts 2 of 3“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.wild_boar_2",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler zählte drei Keiler (den abgelehnten mitgezählt); die Engine wies das READY ab und korrigierte auf 2/3."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "#assign str 3 vit 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 3, VIT 2. Spielernotiz: „quests still show 2/3 defeated even though Wild Boar H died“ (Zählung richtig: F und H).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Zu Halloway gehen, „thats three boars down“, Auftragszettel ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„MOVES — to focus in his words …“ (Szene); quest.detailed: „… two of three kills counted; the first evening kill, the boar that died up the slope by the wall gap, stands outside …“ – erfundene Begründung (gebucht und gezählt sind F und H).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Extraktor übernahm die erfundene Begründung des Erzählers in die Auftragsdetails (erster Kill zähle nicht); die Zählung selbst (2/3) blieb richtig."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 36,
+   "intent": "Eimer und Bank annehmen, sagen, dass noch ein Keiler fehlt",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„DOES — \"thanks, id take that bucket and bench\" … It books nothing“; Eimer, Bank, Leinen (obj.t72.*) angelegt; time +20.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 37,
+   "intent": "Leinen nehmen, Wunde verbinden, nach einem Schlafplatz fragen (Boden-Entwurf und Reiter Rast)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Angebot ohne Betrag richtig nicht gebucht (D3).",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TAKES — folded linen …“, „USES — …“; Halloways Unterkunft ohne Preis nicht gebucht: „PRICE CONTRACT: Halloway named no binding total for loft over the press house …“. Frau des Obstbauern angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"folded linen and small clay jug of vinegar and water\" from the ground.",
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Rast ohne eigene Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 38,
+   "intent": "Fragen, was Dachboden und Abendessen kosten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Halloway: „Call it four gold for the pair, loft and supper both“ → offer.t76.3 (4 Gold) und als Alternative „Help me dress and hang it before full dark and we'll call the loft square“. Dazu „a copper's worth at most“ nur als Redewendung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 39,
+   "intent": "Beim Zerlegen helfen statt zu zahlen („loft and supper square that way“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_dropped: der vom Händler angebotene Arbeitstausch wurde nicht als Preisänderung erfasst (D2); das Geldangebot blieb offen.",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "d2_reprice",
+    "d3_trade"
+   ],
+   "quality": 3,
+   "evidence": "„CRAFTS helping Halloway dress and hang the third boar carcass, loft and supper square that way until nightfall — … 188 minutes pass; it is now Day 1, 22:00“; kein Angebotsereignis, offer.t76.3 bleibt mit 4 Gold offen. Absicht laut Testspieler: „pay with labor, not coin“. Erzähler zerlegt einen „dritten Kadaver“ (gebucht sind zwei Kills). Der Spieler hielt den Tausch für vereinbart (t40).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Arbeit statt Geld (von Halloway angeboten, vom Spieler angenommen) nicht erfasst; das 4-Gold-Angebot blieb offen und wurde in t40 gebucht."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 40,
+   "intent": "Auf den Dachboden steigen und bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "4 Gold ohne Wahl abgebucht: offer.accept aus „i climb up to the loft“ ohne Zahlwort und ohne Preisbeleg, obwohl Arbeit statt Geld vereinbart war; ungeschützt",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "planner_missed (Annahme ohne Zahlwort) als Folge von t39; Produktanteil: commands.js offer.accept bucht ein offenes Angebot ohne price_evidence zum Angebotspreis, keine Karte bei unklarer Zustimmung.",
+   "npc_return": null,
+   "watch": [
+    "d2_reprice",
+    "d3_trade",
+    "sleep_price_from_reply",
+    "money_without_amount",
+    "new_place_area:ok"
+   ],
+   "quality": 2,
+   "evidence": "Plan offer.accept offer.t76.3 (agreed_gold null, price_evidence null, quote „i climb up to the loft“) + go {new: the loft} + sleep → „ACCEPTS the offer — night's loft and supper (pottage) together for 4 gold; he pays Halloway.“, „transaction.completed offer.t76.3 gold 4“, „coin pc -4“ (30 → 26); Schlaf 600 min, HP 65 → 115. Spielernotiz: „the purchase charged 4 gold despite my offer to pay with labor“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": false,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer las das Hinaufsteigen als Annahme des 4-Gold-Angebots; Anteil 1: der D3-Schutz greift nicht, weil offer.accept ohne Preisbeleg direkt bucht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Hinunter, Frühstück, zum Hang gehen und einen Keiler suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel: go {scene: the slope} innerhalb des Unterorts „the loft“ (aus t40) – Ort bleibt der Dachboden.",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "„MOVES — to the slope, within the loft: he stays at the loft; no other place is reached by this step.“; Suche „(d100 60) → FAILURE“ ehrlich erzählt. Spielernotiz: „HUD lists it as the loft again while i was on the slope“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer schrieb eine Szenenbewegung statt des Wegs aus dem Unterort; der Ort blieb t41/t42 „the loft“, während die Erzählung ihn draußen am Hang zeigte (Anteil 1: der Dachboden als eigener Unterort aus go {new} in t40)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 42,
+   "intent": "Zurück zum Dachboden, Halloway nach den Liegeplätzen fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Blick „tab-present“; „MOVES — to Halloway at the loft, within the loft: he stays at the loft“; Halloway nennt den Sumpf hinter dem Durchlass (quest.detailed).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 43,
+   "intent": "Brot nehmen, leise außen herum zum Sumpf gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Frau des Obstbauern (npc.orchardists_wife, angelegt t37)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "„TAKES — bread, if it is there“ (obj.t86 Brot); „GOES — to the boggy stream-bed south and west of the far fence“ → time +15; „ARRIVAL STEALTH … SUCCESS“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 44,
+   "intent": "Leise näher an die Liegeplätze",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„LOCAL STEALTH … FAILURE; use the engine observer awareness. Detection alone is not an attack.“; mon.cboar_big (I) und drei Frischlinge.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 45,
+   "intent": "Schnell durch den Schlamm auf den Großen zu (Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok",
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "Blick 2 gehalten: „HUD-Auswahl nicht sendbar: Wild Boar I is at MEDIUM; Heavy Slash reaches ENGA[GED] …“; gesendet → „encounter.started enc.t35“, der Keiler sprintet heran, Schritt und Heavy Slash 37 (49 → 12), HP 115 → 110.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Blick 1 „action-send“ (Harness); Blick 2 Reichweitenhalt mit Lösung „Näher gehen“"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 46,
+   "intent": "Den Großen mit Heavy Slash erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„entity.status mon.cboar_big dead“, 75 XP; „quest.ready … the contract's third kill stands“ (F, H, I = 3/3); Zettel READY.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cboar_big",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit „action-send“ (Harness)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Wunde im Bach auswaschen und verbinden, zurück zur Gilde",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„USES — folded linen …“; „GOES — to Adventurers' Guild hall, Glassmere“, time +60 (09:45 → 10:45).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 48,
+   "intent": "Haut und Hauer vorlegen und den Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„TURNS IN … the Guild accepts the turn-in and pays 70 gold. Wallet 96 gold.“ → „transaction.completed … gold 70“, „coin pc 70“ (26 → 96), 300 XP, level.up 4, quest.status active → completed; genau einmal. Brett Tag 2, alte Aushänge expired.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Das Geschlecht der Schreiberin wechselt in der Erzählung (sie/er/sie), dieselbe ID."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 49,
+   "intent": "#assign str 3 vit 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 3, VIT 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 50,
+   "intent": "Die fünf Aushänge ansehen und einen Auftrag wählen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“ → board.shown (Tag 2); der geklickte Annehmen-Knopf des abgelaufenen Tag-1-Aushangs („Cull one wolf …“, expired in t48) blieb ohne Wirkung und ohne Rückmeldung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_wolf_at_milliards_sheep_pasture_a_half_day_west_of_glassmere"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "veralteter Annehmen-Knopf im alten Chat-Brett klickbar, nichts gebucht, keine Rückmeldung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Anzeige: abgelaufene Aushänge des Vortags bleiben im Chat-Brett mit „Annehmen“ klickbar (bekannt aus Welle A), harmlos."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 51,
+   "intent": "Den Glockenauftrag vom Brett nehmen und annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"The Ferryman's Brass Bell at the Old Ford\" …“ (RECOVER „found anywhere, it counts“, REACH der Furt); Ferrow (npc.ferrow) angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Ferrow fragen, wo im Schilf zu suchen ist",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrow (npc.ferrow, angelegt t51)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; quest.detailed: Glocke am unteren Ende der Furt, Kiesbank; Warnung vor dem Schlammloch.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Mit Ferrow langsam zur Furt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrow (npc.ferrow, angelegt t51)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the old ferry ford“, time +60; quest.objective o2 met (REACH); Ferrow danach nicht unter den Anwesenden, in t54 mit derselben ID zurück.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Führer wurde beim Weg nicht mitgeführt (fehlte in der Ankunftsszene) und kehrte einen Zug später mit derselben ID zurück."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 54,
+   "intent": "Verband wechseln, von der Kiesbank aus im Wasser suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrow (npc.ferrow, angelegt t51)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "„SEARCHES the ferryman's brass bell … (d100 61) → FAILURE — … no false lead“; Erzähler dennoch: jemand habe die Glocke herausgeholt (Lager, Kochtopf, Stiefelspuren; quest.detailed).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler gab nach gescheiterter Suche eine Spur (Glocke herausgefischt), gegen „no false lead“; erzählerisch später eingelöst (t78)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "Zum Aalfischersteg und dem eingeschnittenen Zeichen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the eel-fisher platform and the carved mark, within the old ferry ford“ (Szene); Kreis mit Strich.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 56,
+   "intent": "Ferrow sagen, das Zeichen sei unbekannt, in der Halle nachfragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrow (npc.ferrow, angelegt t51)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 57,
+   "intent": "Zur Gilde zurück und der Schreiberin vom Verlust und dem Zeichen berichten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Glassmere“, time +65 (12:35 → 13:40).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Keine Menschenjagd – der Auftrag galt der Glocke",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; quest.detailed: „the bell contract pays only if the bell is brought in to her counter …“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Glockenauftrag offen lassen, aufs Brett schauen und den Keilerauftrag nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„READS the Novice board“ + „ACCEPTS — \"Cull 4 Wild Boar in Halloway Orchard\" … Contract memory: 4 kills — counts: grown boar kind, level 1+ …“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 60,
+   "intent": "Verabschieden und zum Obstgarten gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_glassmere, angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Halloway Orchard and its hedgerows …“, time +60 (13:40 → 14:40); Ort und Halloway mit denselben IDs.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 61,
+   "intent": "Halloway zunicken und zum unteren Feld am Wasser gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Halloway (npc.halloway, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the lower field toward the water meadow, a place not known yet“, time +15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 62,
+   "intent": "Leise auf die Weiden zugehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the willows, within the lower field …“ (Szene).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 63,
+   "intent": "Der schweren Spur flussauf zur umgestürzten Weide folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the fallen willow half bridging the water, upstream, a place not known yet“, +15; „ARRIVAL STEALTH … SUCCESS“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 64,
+   "intent": "Hinter den Wurzelteller schleichen und ins Schilf spähen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to behind the root-plate, looking over it into the reed-bed …“ (Szene).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 65,
+   "intent": "Die Axt lösen und auf einen freien Schlag warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS watching the reed-bed for a clear shot at the boar … (at most 120 minutes …)“, +25 min; mon.moncboar_big_bay (M) erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler nennt seine Waffe ab hier „axe“ (er trägt ein Schwert, vgl. t15/t41); der Erzähler übernimmt es."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 66,
+   "intent": "Näher gehen + Heavy Slash auf M",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "Blicke 1–2 gehalten: „HUD-Auswahl nicht sendbar: Wild Boar M is at MEDIUM; Heavy Slash reaches ENGA[GED] …“; gesendet → „encounter.started enc.t55“, der Keiler sprintet heran, Schritt und Heavy Slash 35, HP 110 → 103.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.moncboar_big_bay",
+     "action-send"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "zwei Reichweitenhalte mit Lösung, zwei Blicke mit ungültigen Schlüsseln („action-send“, „aim=“; Harness); die Worte des vierten Blicks („big one *i mutter …*“) blieben im Feld und gingen mit (run.json text leer)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Worte aus einem Blick blieben im Eingabefeld und wurden mit dem reinen HUD-Zug gesendet (Runner, verwandt mit HUD-17); ohne Wirkung im Rollenspielmodus."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 67,
+   "intent": "„finish it“ – erneut zuschlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan use_skill skill null → Basic Attack 31 → „entity.status mon.moncboar_big_bay dead“, 160 XP; Auftrag 1/4.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 68,
+   "intent": "Der schwereren Spur flussauf folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„SEARCHES the heavier boar tracks upstream … (d100 30) → SUCCESS“; mon.cbigboar2 (N, L3) erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 69,
+   "intent": "Leise über die Weide herangehen (Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_text_mismatch"
+   ],
+   "quality": 4,
+   "evidence": "„MOVES — one step closer to Wild Boar N (LONG → MEDIUM)“; kein Schleichwurf (Modus „Text ist nur Rollenspiel“ seit t20, kein Planer); Extraktor „scene.awareness mon.cbigboar2 suspicious“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„open:combat-start“ schon offen (nicht geklickt); „low and quiet“ im Rollenspielmodus ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Leise Annäherung nur im Text, während der vom Spieler gesetzte Modus „Text ist nur Rollenspiel“ galt; die HUD-Bewegung ging folgerichtig ohne Schleichen ab."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Einen Schritt näher und zuschlagen (HUD Basic Attack + Näher gehen; Text „heavy slash“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok",
+    "hud_text_mismatch",
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "Blick 1 gehalten: „Wild Boar N is at MEDIUM; Heavy Slash reaches ENGA[GED] …“; gesendet Basic Attack + minor move → „encounter.started enc.t59“, der Keiler sprintet heran, Schritt und Basic Attack 32, HP 103 → 92. Spielernotiz: „combat panel partly shows german labels, controls work anyway“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.basic_attack",
+     "minor=move:closer",
+     "aim:mon.cbigboar2",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Reichweitenhalt richtig; Blick 2 „action-send“ (Harness); Text „heavy slash“ im Rollenspielmodus ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "„finish it *i swing again, aiming past its guard*“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: planner.js skillHint – „guard“ nennt die Verteidigungsfertigkeit Guard; daraus eine Rückfrage zwischen den Angriffen statt des Standardangriffs.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan use_skill skill null target mon.cbigboar2 → „[SYSTEM // CLARIFY] Which skill does Alaric use for \"finish it *i swing again, aiming past its guard*\"? (names guard) Options: Basic Attack · Heavy Slash … Nothing was spent or rolled“. In t67 wurde „finish it“ ohne Fähigkeitswort direkt als Basic Attack gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Wortheuristik skillHint: „aiming past its guard“ löst über den Fertigkeitsnamen Guard eine Rückfrage aus, obwohl Guard kein Angriff ist; eine Eingabe verloren."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "Heavy Slash wählen und zuschlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„entity.status mon.cbigboar2 dead“, 230 XP, level.up 5; „quest.progressed … engine count 2 of 4“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "#assign STR 3 VIT 2 mit Rollenspielzeile in derselben Nachricht",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Befehl mit angehängter Prosa; richtig abgelehnt, Gebrauch genannt.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 3,
+   "evidence": "„[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \"*i\". Nothing was assigned. Usage: #assign <STAT> <n> …“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Kombinierte Eingabe (Befehl und Rollenspiel in einer Nachricht); t74 ging."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 74,
+   "intent": "#assign str 3 vit 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 3, VIT 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 75,
+   "intent": "Das leere Nest absuchen, dann das Schilf beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Gegenstand ohne Wahl: Holztäfelchen obj.t150 im Besitz (holder pc), obwohl die Überschreitungskorrektur es als nicht geschehen erklärt; Story-Objekt ohne Wert; ungeschützt",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Extraktor legte den Fund direkt im Besitz an; die Überschreitungsprüfung korrigierte nur den Erzähler, nicht die Buchung.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Zwei Suchen „(d100 23) → SUCCESS“, „(d100 7) → SUCCESS“; „object.created obj.t150.willow_wood_tally_with_the_circle_and_bar_mark … holder pc“ trotz Korrektur „Alaric ends up holding the marked wooden tally … it did not happen“; mon.creedboar (O) erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Widerspruch zwischen Korrektur und Buchung beim Fund (Täfelchen gilt als nicht genommen, liegt aber im Gepäck); gering, der Spieler nutzte es danach gern."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 76,
+   "intent": "Am Ufer heranschleichen, dann hineinstürmen und Heavy Slash",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff außer Reichweite: ein Schritt bringt von MEDIUM nur bis SHORT; der Schritt wurde gebucht, der Angriff richtig nicht (Erklärung nur in der Prosa).",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "Plan repariert (move closer sprint true + heavy_slash; die Schleichangabe fiel bei der Reparatur weg) → Schritt MEDIUM → SHORT, „attack_not_made: Wild Boar O was at MEDIUM; his step brings him to SHORT; Heavy Slash reaches ENGAGED at most“; Erzähler: „One more stride and it was his.“ Erste Spielerantwort ohne JSON verworfen und repariert (Runner).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit ungültigen Schlüsseln „action-mode=skill“, „action-target=…“ (Harness)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "Den letzten Schritt hinein und Heavy Slash an den Hals",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„encounter.started enc.t63“, Heavy Slash als Eröffnungsschlag, „entity.status mon.creedboar dead“, 185 XP; Auftrag 3/4.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 78,
+   "intent": "Den Stiefelspuren zum Kopf der Bucht folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "„SEARCHES the head of the bay … (d100 22) → SUCCESS“ → obj.t156.the_ferrymans_brass_bell und obj.t156.green_tarred_flat_bottomed_punt am Ort; „quest.progressed … RECOVER the ferryman's brass bell (lost at: the old ferry ford; found anywhere, it counts)“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Zwei Otter als Kreaturen mit Wolfsprofil („Wolf / canid“, aggressive) angelegt; ohne Folgen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 79,
+   "intent": "Die Glocke nehmen und schultern, der schwereren Spur flussauf folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TAKES — the ferryman's brass bell along.“ → object.moved obj.t156.the_ferrymans_brass_bell → pc (RECOVER damit erfüllt, gelesen bei der Abgabe); Suche „(d100 85) → FAILURE … no false lead“, der Erzähler zeigt dennoch eine frische Suhle.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"the ferryman's brass bell\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Nach gescheiterter Suche erzählt der Erzähler eine frische Suhle (Spur), gegen „no false lead“; ohne Buchung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 80,
+   "intent": "Über den Uferabbruch klettern, an der Suhle lauern und warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GETS PAST — slumped bank … STR 18 vs easy 3 … (d100 6) → SUCCESS“; „MOVES — to the fresh wallow … he stays at the fallen willow“; „WAITS … at most 120 minutes“ → +120; mon.monwallboar_1 (P) erscheint, unaware.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 81,
+   "intent": "Den Hang hinunterstürmen und Heavy Slash in die Flanke",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Blick gehalten: „HUD-Auswahl nicht sendbar: Wild Boar P is at SHORT; Heavy Slash reaches ENGAG[ED] …“; gesendet Näher gehen + Heavy Slash → „encounter.started enc.t67“, Eröffnungsschlag, „entity.status mon.monwallboar_1 dead“, 60 XP; „quest.ready … completing the contract's four kills“ (M, N, O, P = 4/4).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.monwallboar_1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Reichweitenhalt mit Lösung „Näher gehen“"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler schreibt „the engine dropped them into his pouch“ (vierte Wand); ohne Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 82,
+   "intent": "Axt schultern, hinunterklettern, den Kahn nehmen und zum Obstgarten zurückstaken",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — green-tarred flat-bottomed punt along.“ → object.moved obj.t156.green_tarred_flat_bottomed_punt → pc; „GOES — to the lower field toward the water meadow“ → +15; Erzähler „seven hides and eleven tusks“ (gebucht 7 Häute, 11 Hauer).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"green-tarred flat-bottomed punt\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Ein Kahn als Inventargegenstand (vom Spieler über den Boden-Entwurf gewählt), erzählerisch als Boot benutzt; ohne Folgen."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    23,
+    24,
+    25
+   ],
+   "cause": "group_unclear (world.js Patch 5): der erzählte Keiler wurde abgelehnt (t23), zwei Angriffe auf ihn „ATTACK — TARGET NEEDED“ (t24, t25)",
+   "length": 3
+  },
+  {
+   "turns": [
+    27,
+    28,
+    29
+   ],
+   "cause": "dieselbe Ursache nach dem Wartezug t26 (Erzähler hielt den Keiler am Leben): drei weitere „TARGET NEEDED“",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regulärer Abschluss „done“ bei maxTurns 82 (run.json end {kind done, why null}; openRun.minTurns 82). Integrität OK („Final saved-state integrity: OK (0 fold errors, 0 validation problems)“), safeContinuations 0, keine Transportfortsetzungen, keine Seiten- oder Serverfehler, Schutz unverändert. Kein Produktabbruch.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (REG-01 sauber), Keilerauftrag 3 Kills (t7–t48: F t20, H t33, I t46; Abgabe t48, 70 Gold, 300 XP), Glockenauftrag (t51, Suche an der Furt verfehlt t54), zweiter Keilerauftrag „Cull 4“ (t59–t81: M, N, O, P; am Ende READY, nicht abgegeben), Glocke an der Bucht gefunden (t78) und genommen (t79). Sieben Kämpfe, alle gewonnen. Endstand Gold 96, Stufe 5, XP 320, HP 92, Tag 2 19:27 am unteren Feld.",
+  "Besonderheit 1 (belegt): Wildschwein-Blockade t23–t31. Nach gescheiterter Suche erzählte der Erzähler einen Keiler; world.js Patch 5 lehnte ihn ab („group_unclear: 1 wild boar: 2 of this kind were left here a short while ago; the reply does not say which“). Fünf Angriffe „ATTACK — TARGET NEEDED“ (t24, t25, t27, t28, t29), dazwischen Warten (t26), Aufgabe t30; gelöst t31, als der Extraktor H mit seiner alten ID zurückbrachte (Kampf t32, Kill t33). 8 Eingaben bis zum ersten Schlag. Keine falschen Kills, keine Kopie, Zählung 2/3 richtig (Erzähler-READY t33 abgewiesen), keine Fehlbuchung. Klasse 1 (Patch 5 + Ablehnung ohne Grund und Ausweg), Modellanteil Erzähler.",
+  "Besonderheit 2: Meilensteine 2/2 (creation_complete t1/t2, open_run_duration bis t82). Geld: Gebühr 20 einmal (t5), Belohnung 70 einmal (t48), kein Doppel, keine Kopie von Glocke oder Tieren. Eine Fehlbuchung mit Geld: t40 4 Gold für Dachboden und Abendessen, obwohl Halloway Arbeit statt Geld angeboten und der Spieler angenommen hatte (t38/t39); ungeschützt (Klasse 2: Arbeitstausch nicht erfasst, offer.accept ohne Zahlwort; Anteil 1: offer.accept bucht ohne Preisbeleg). Dazu t75 Holztäfelchen ohne Wahl im Gepäck (Klasse 1, gering).",
+  "Weitere Klasse 1/2: D6-Meldungen t17 („geplant als clarify“) und t18 (Auswahl und „Dein Text“ gleich) erklären den Widerspruch nicht (Klasse 1), t19 dieselbe Eingabe plötzlich gebunden (Klasse 2); t71 Rückfrage wegen „guard“ (skillHint, Klasse 1); t41/t42 Ort blieb „the loft“ (Szenenbewegung im Unterort, Klasse 2). Positiv: Personen stabil (5 angelegt, 26 Rückkehren, keine Dublette), Suchwürfe ehrlich, Zeit genau, Kill-Zählung schützt (t33), Reichweitenhalte mit Lösung (t45, t66, t70, t81).",
+  "N3-Änderungen: nur REG-01 kam vor und wirkte wie beabsichtigt (t5, ohne Schaden). CLAR-01, DUN-01, YEAR-01, HUD-15, HUD-16, TAKE-01 und DESK-02 wurden nicht ausgelöst, kein Schaden. HUD-Züge liefen ab t20 im vom Spieler gewählten Modus „Text ist nur Rollenspiel“ (kein Planer), daher keine HUD-15/HUD-16-Lage. BACK-01 (N4) war nicht aktiv; seine Befundzeile im Register ist zu ergänzen: die Blockade endete nicht mit der Aufgabe in t30, sondern löste sich in t31."
+ ],
+ "n3_changes": {
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "t4 Gebühr erst genannt, Karte dec.pay.t4.1; t5 „thats fine *i say and pay the 20 gold to register*“ (+ pay:-Schritt) → offer.accept agreed_gold 20 → einmal 20 Gold, guild.registered, Karte geschlossen.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "effect": "kein Zug mit zwei Hauptaktionen; die Meldung kam nie vor.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "effect": "kein Weg in einen Dungeon (Glimmerdeep nur am Brett).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "effect": "keine Aushänge mit Jungtierwort vor der gejagten Art (Tag 1: „Cull the Boars Rooting Up Halloway Orchard“, Tag 2: „Cull 4 Wild Boar in Halloway Orchard“, beide „grown boar kind“). Die Frischlinge (t15, t44) wurden nie angegriffen; als „young“ erzählte Keiler O und P zählten (Engine-Stufe erwachsen).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "effect": "t16–t18 (vor dem Modus) ohne go {scene} des Planers (leer, clarify, move); ab t20 Modus „Text ist nur Rollenspiel“: t69 „Näher gehen“ + „low and quiet“ ohne Planer und ohne Schleichwurf – Folge des gewählten Modus, nicht von HUD-15.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "effect": "kein HUD-Angriff mit leerem Fähigkeitsfeld im Plan; t71 (skill null) war ein reiner Textzug (Rückfrage aus skillHint, andere Ursache).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "effect": "Nehmen nie neben einem Kauf derselben Ware (t12 Rahmen, t37 Leinen, t43 Brot, t79 Glocke, t82 Kahn); t40 Annahme einer Dienstleistung ohne Nehmen.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "effect": "Rückweg zur Halle selbst (t47) und Abgabe getrennt (t48).",
+   "harm": "keiner"
+  },
+  "summary": "Nur REG-01 griff, richtig und ohne Schaden. Die Befunde dieses Laufs (group_unclear-Blockade, D6-Meldungen t17/t18, skillHint t71, Arbeitstausch t39/t40, Täfelchen t75, Unterort t41) liegen außerhalb der N3-Änderungen."
+ },
+ "checks": {
+  "boar_blockade_t23_t31": "Bestätigt mit Präzisierung. Auslöser t23: Suche „(d100 47) → FAILURE“, Erzähler zeigt einen „grown pig … Not one of the lean ones“, Extraktor creature.new mon.wild_boar_3 → delta.rejected group_unclear (world.js Patch 5: weniger erzählte Tiere als zurückgelassene → Ablehnung; Patch 6 greift nur bei genau einem zurückgelassenen Tier). Versuche: t24 {new:„the grown boar“}, t25 gleich (retry same), t26 Warten (Erzähler lässt ihn anrennen, nichts gebucht), t27 {new:„the charging boar“}, t28 {new:„the live charging boar“}, t29 {new:„Wild Boar F“} (der tote F) – je „ATTACK — TARGET NEEDED … ACTIVE SCENE — Halloway“, nichts ausgegeben oder gewürfelt. t30 aufgegeben („give up on the mismatched boar“), Extraktor-Angriff des Keilers abgewiesen (attack_commitment). t31 nahm er wieder auf („wait for the boar — starting the fight properly“); der Extraktor setzte „scene.entered mon.wild_boar_2 band MEDIUM“ (H, alte ID, keine Kopie). t32 Kampf enc.t23, t33 H tot. Kosten: 6 Eingaben t24–t29 ohne Wirkung (5 Fehlablehnungen + Warten), 8 Eingaben bis zum ersten Schlag (t24–t31). Mechanische Folgen: keine falschen Kills, keine Kopie, Zählung 2/3 richtig (t33 „REJECTED quest.ready:quest_count“), keine Belohnungswirkung. Klasse 1 (Patch 5 und eine Ablehnung ohne Grund und Ausweg), Modellanteil (Erzähler gegen gescheiterte Suche und gegen die Korrektur; Planer {new}). Das Register (BACK-01) nennt „in Zug 30 gab er den Keiler auf … Blockade von 6 Eingaben“ – richtig für t24–t29, aber die Lage löste sich in t31; die Welle-B-Notiz „viermal“ sind fünf TARGET NEEDED.",
+  "milestones_and_rewards": "Meilensteine 2/2 (run.json milestone creation_complete t1/t2, open_run_duration t3–t82; end done). Buchungen: t5 Gebühr 20 (einmal), t40 4 Gold (Fehlbuchung, s. o.), t48 Belohnung 70 (einmal, quest.status completed; keine zweite Abgabe). „Cull 4“ READY (quest.ready i=162, 4/4 aus M, N, O, P), nicht abgegeben; Glockenauftrag: Glocke einmal angelegt (obj.t156), genommen t79, nicht abgegeben – keine Zahlung offen gebucht, keine Kopie. Gold 50 → 30 → 26 → 96 (Ende 96), XP 320, Stufe 5. Beute: 7 Häute, 11 Hauer aus 7 Kills (Erzählung t82 stimmt).",
+  "d6_series_t16_t19": "t16–t18 richtige D6-Ablehnungen (Text „nearest yearling“ gegen Auswahl F), aber t17/t18 mit unklarer Meldung; t19 wurde die inhaltsgleiche Eingabe gebunden (Klasse 2, uneinheitlich). Kampfbeginn nach 3 Zusatzeingaben."
+ },
+ "d4_recovery": {
+  "contract": "quest.the_ferrymans_brass_bell_at_the_old_ford",
+  "placed_at": "Brett Tag 2: lost at „the old ferry ford“ (REACH o2, RECOVER o1)",
+  "found_at": "Kopf der Bucht am Wasser des Halloway-Obstgartens bei der umgestürzten Weide, im Kahn unter Schilf (t78), Meilen flussab der Furt",
+  "found_elsewhere": true,
+  "found_elsewhere_note": "Fund an anderem Ort, erzählerisch vorbereitet (herausgefischt t54, Kreis-mit-Strich-Zeichen t55/t75, Stiefelspuren); nach D4 zählt der Gegenstand, nicht der Ort.",
+  "find_how": "Engine-Suche PER 5 vs 6, d100 22 → SUCCESS (t78) nach verfehlter Suche an der Furt (t54, d100 61)",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": null,
+  "taken_in_play": "t79 Boden-Entwurf „Take“ → object.moved obj.t156.the_ferrymans_brass_bell → pc (RECOVER wird bei der Abgabe gelesen)",
+  "lost_again": null,
+  "turn_in": "nicht erreicht (Lauf endet t82)",
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": false
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 40,
+  "success_rate": 0.947,
+  "blockades": [],
+  "world_drift": "gering: Waffe „axe“ statt Schwert (Spieler, vom Erzähler übernommen, ab t65); Holztäfelchen ohne Wahl im Gepäck (t75); Otter mit Wolfsprofil (t78); Erzähler nennt „the engine“ (t81); Kahn als Inventargegenstand (t82); Spuren nach gescheiterter Suche (t54, t79). Personen, Orte, Uhr und Zählungen stabil.",
+  "note": "Eingaben 41–80 = t43–t82: 38/40 legitim, 36/38 sofort, 2 richtige Ablehnungen (t73 Befehl mit Prosa, t76 Reichweite), 1 falsche Ablehnung (t71 skillHint, im nächsten Zug wiederhergestellt), 1 Fehlbuchung (t75 Täfelchen, gering). Mittlere Qualität 4.25 gegen 3.38 in der ersten Hälfte."
+ },
+ "blockades": [
+  {
+   "cause": "group_unclear (world.js Patch 5): erzählter Keiler nach gescheiterter Suche abgelehnt; Angriffe „ATTACK — TARGET NEEDED“ ohne Grund und Ausweg; Erzähler hielt den Keiler am Leben",
+   "turns": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "length": 8,
+   "effect": "8 Eingaben bis zum ersten Schlag (t24–t31), davon 5 Fehlablehnungen; keine Fehlbuchung, Zählung richtig",
+   "resolved": "ja (t31: Extraktor bringt H mit alter ID zurück; Kampf t32, Kill t33)"
+  },
+  {
+   "cause": "D6-Folge t16–t18: Text „nearest yearling“ gegen Auswahl F; Ziele ohne Beschreibung; Meldungen t17/t18 ohne erkennbaren Widerspruch",
+   "turns": [
+    16,
+    17,
+    18
+   ],
+   "length": 3,
+   "effect": "Kampfbeginn 3 Eingaben später; inhaltsgleiche Eingabe t19 dann gebunden",
+   "resolved": "ja (t19)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 4,
+  "turns_mixed": 25,
+  "turns_text": 51,
+  "combat_turns_hud": 14,
+  "refused_false": 0,
+  "harness": 10,
+  "remarks": "Gezählt über die 80 Eingaben t3–t82 (run.json turns[].via). Rein HUD: t20, t32, t33, t66. Kampfzüge mit HUD-Aktion: t16–t20, t32, t33, t45, t46, t66, t69, t70, t72, t81 (dazu nur „open:combat-start“ t31, t76). D6 t16–t18 refused_correct, t17/t18 mit unklarer Erklärung. Reichweitenhalte mit Lösung „Näher gehen“: t45, t66 (2), t70, t81. Harness (ungültige Schlüssel, nichts gesendet): t16, t18, t19, t24, t32, t45, t46, t66 (2), t70, t76 (dazu t1, t2 in der Erschaffung). Ab t20 Modus „Text ist nur Rollenspiel“: Worte in HUD-Zügen ohne Wirkung (t69 leise, t70 „heavy slash“). Veralteter Annehmen-Knopf eines abgelaufenen Aushangs (t50). Spielerbeobachtung: HUD teils deutsch (t9, t70). t66: Worte eines Blicks im Feld mitgesendet (Runner)."
+ },
+ "profile_fidelity": {
+  "inputs": 80,
+  "prose": 72,
+  "commands": 5,
+  "hud_share": 0.188,
+  "hud_buttons": 3,
+  "hud_with_text": 12,
+  "chars_median": 82.0,
+  "chars_p75": 104.2,
+  "chars_p90": 131.6,
+  "words_median": 17.0,
+  "sentences_mean": 1.67,
+  "asterisk_share": 0.986,
+  "quoted_share": 0.056,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.953,
+  "apostrophe_used_per_msg": 0.01,
+  "apostrophe_dropped_per_msg": 0.24,
+  "planner_acts_mean_prose": 0.99,
+  "runner_hud": {
+   "turns": 80,
+   "hud_only": 4,
+   "mixed": 25,
+   "text": 51,
+   "share": 0.362
+  },
+  "source": "eval/fidelity_N3.json, runs.N3-W-42004 (vorhandene Messung mit profil/scripts/fidelity.py; für diese Bewertung nur gelesen, nichts ausgeführt)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa deutlich länger (Median 82 gegen 43,5 Zeichen, 17 gegen 9 Wörter; user_v3-Ziel 3–8 Wörter verfehlt), Sätze 1,67 (Mensch 1,55); Stil passt (Kleinschreibung 1,0, Sternchen 0,986, kaum Apostrophe). Bedienung: komponierte HUD-Aktionen 0,188 gegen 0,621, reine Knopfeingaben 3 (Mensch 42 von 95); mit Runner-Schritten 29/80 Züge mit HUD (0,362). Profilbrüche: t8 Deutsch, t73 Befehl mit Rollenspiel; Planerakte je Prosaeingabe 0,99 (Mensch 0,55)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "Grenze des Leitfadens erreicht (limits.maxTurns 82, openRun.minTurns 82); 82 Züge, davon 2 Erschaffung und 80 Eingaben. Integrität OK, safeContinuations 0, keine Transport-, Seiten- oder Serverfehler; eine ungültige erste JSON-Antwort des Testspielers repariert (t76). product_abort false."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 3,
+   "completed": 1,
+   "failed_or_open": 2,
+   "detail": "Angenommen: Cull the Boars Rooting Up Halloway Orchard (t7), The Ferryman's Brass Bell at the Old Ford (t51), Cull 4 Wild Boar in Halloway Orchard (t59). Abgeschlossen: Keiler 3/3, Abgabe t48 (70 Gold, 300 XP). Offen: „Cull 4“ READY 4/4 (nicht abgegeben), Glocke gefunden und im Besitz (nicht abgegeben). Brettwechsel Tag 2 ließ die übrigen Tag-1-Aushänge ablaufen (t48)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 2,
+   "detail": "Keiler 3/3 (F t20, H t33, I t46; Erzähler-READY bei 2/3 in t33 abgewiesen) und abgegeben; Keiler 4/4 (M t67, N t72, O t77, P t81) READY, nicht abgegeben. Zählregel „grown boar kind“ ohne Widerspruch zum Titel."
+  },
+  "fights": {
+   "count": 7,
+   "won": 7,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t16 F (t19/t20, HP 85 → 76, Stufe 2); enc.t23 H (t32/t33, HP 76 → 65, Stufe 3); enc.t35 I (t45/t46, HP 115 → 110); enc.t55 M (t66/t67, HP 110 → 103); enc.t59 N (t70–t72, HP 103 → 92, Stufe 5); enc.t63 O (t77, ein Schlag); enc.t67 P (t81, ein Schlag). Alle Keiler; Frischlinge nie angegriffen."
+  },
+  "npc_continuity": {
+   "established": 5,
+   "returns": 26,
+   "reused": 26,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiberin npc.clerk_glassmere (t3), Halloway (t9), Fallensteller npc.trapper (t12), Frau des Obstbauern npc.orchardists_wife (t37), Ferrow (t51); dazu eine Hintergrundfigur in der Halle (npc.mudbooted_woman, t50). Rückkehren immer mit derselben ID; ein abgewiesener Zweiteintrag (npc.halloway_stone_mason, t8) erzeugte keine Dublette. Ferrow fehlte einmal nach dem gemeinsamen Weg (t53), t54 wieder da. Geschlecht der Schreiberin in der Erzählung schwankend (t48)."
+  },
+  "places": {
+   "distinct_visited": 7,
+   "returns_to_known_place": 4,
+   "travel_between_towns": 0,
+   "detail": "Besucht: Gildenhalle (t3), Halloway-Obstgarten (t8), Unterort „the loft“ (t40), Sumpf hinter dem Durchlass (t43), alte Fährfurt (t53), unteres Feld (t61), umgestürzte Weide (t63). Rückkehren mit derselben ID: Gilde t47, t57; Obstgarten t60; unteres Feld t82. Abweichung: t41/t42 blieb der Ort „the loft“, während die Erzählung ihn draußen zeigte."
+  },
+  "quality_halves": {
+   "first": 3.38,
+   "second": 4.25,
+   "split": "t3–t42 / t43–t82 (je 40 Eingaben)"
+  },
+  "playability_late": "Ja. Die zweite Hälfte lief flüssig: zwei Ortsketten zu neuen Unterorten, vier Kämpfe mit je ein bis zwei Eingaben, Glocke gefunden, Zählung 4/4 richtig; nur t71 (Rückfrage wegen „guard“) und t75 (Täfelchen) hakten. Die schwere Reibung lag in der ersten Hälfte (Blockade t23–t31, D6-Kette t16–t18, 4 Gold t40).",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 2, 19:27, unteres Feld am Obstgarten; Gold 96, Stufe 5, XP 320, HP 92; „Cull 4“ READY und Glocke im Besitz, beide abzugeben. Vorbehalte: 4 Gold für den Dachboden trotz Arbeitstausch abgebucht; Kahn und Täfelchen im Gepäck."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 18,
+   "combat_entries_ok": 8,
+   "hud_share": 0.362,
+   "fights_started": 7,
+   "inputs_to_first_blow": {
+    "F": 4,
+    "H": 9,
+    "I": 1,
+    "M": 1,
+    "N": 2,
+    "O": 2,
+    "P": 1
+   },
+   "note": "combat_entries = jede Eingabe, die einen Kampf eröffnen sollte (t16–t19, t24, t25, t27–t29, t31, t32, t45, t66, t69 Annäherung, t70, t76, t77, t81). Eingaben bis zum ersten Schlag: F 4 (D6-Folge), H 9 (Blockade t23–t31), N 2 (Annäherung t69 + t70), O 2 (Reichweite t76). hud_share = Züge mit HUD 29/80 (fidelity: komponierte HUD-Aktionen 0,188).",
+   "verdict": "Ja, sobald das Ziel in der Welt stand: Näher gehen + Heavy Slash eröffnete Kämpfe im selben Zug, Reichweitenhalte nannten die Lösung, Gegner sprinteten regelgerecht heran, HP/STA genau. Reibung: D6-Kette ohne verständliche Erklärung (t16–t18), Angriffe ins Leere gegen einen nur erzählten Keiler (t24–t29), Rückfrage wegen „guard“ (t71)."
+  },
+  "arrivals": {
+   "goal": 11,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 12,
+   "block": 0,
+   "stayed": 1,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 3,
+   "amount_ok": 2,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 1,
+   "detail": "t5 Gebühr 20 (Registrierungskarte aus t4 offen, über die Worte gebucht, REG-01), t40 Dachboden und Abendessen 4 (ohne Zahlwort, Arbeitstausch übergangen: Fehlbuchung, ungeschützt), t48 Belohnung 70. Kein Doppel, keine andere Währung gebucht."
+  },
+  "restrictive_or_generous": "Beides. Zu restriktiv: t23–t29 (erzählter Keiler abgelehnt, fünf TARGET NEEDED), t71 (Rückfrage wegen „guard“), t17/t18 (D6-Meldung ohne erkennbaren Widerspruch). Zu großzügig: t40 (4 Gold ohne Zahlwort trotz Arbeitstausch), t75 (Täfelchen ohne Wahl ins Gepäck), t19 (dieselbe widersprüchliche Eingabe plötzlich gebunden). Richtig: t4/t5 Gebühr, t33 Erzähler-READY abgewiesen, t37 Angebot ohne Preis nicht gebucht, t73 Befehl, t76 Reichweite."
+ }
+}

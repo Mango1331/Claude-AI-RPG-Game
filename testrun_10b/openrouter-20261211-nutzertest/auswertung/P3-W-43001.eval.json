@@ -1,0 +1,1198 @@
+{
+ "run": "P3-W-43001",
+ "run_dir": "runs/P3-W-43001/20261211-061907Z-nu_free_w_v3",
+ "candidate": "N7 (d676a605, Build 4.3.0-c.6.6.287) = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_w_v3 (Warrior, Seed 43001, Profil user_v3, freie Langkampagne, Start Alderwatch, openRun.minTurns 82); Phase 3 auf dem eingefrorenen Kandidaten N7",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Gildenhalle gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.alderwatch… → „GOES — to Adventurers' Guild hall, Alderwatch“, Ankunft 09:15; Schreiber npc.clerk_guild_alderwatch angelegt, Brett von Tag 0 mit fünf Aushängen (quest.created ×5).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich anmelden („im here to register“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "„REGISTERS — pending: the Guild's registration fee is 20 gold, one-time …“; Karte dec.pay.t4.1. Keine Zahlungszusage in den Worten, also Karte (D1); der Schreiber nennt die Gebühr in der Antwort.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Gebühr von 20 Gold bezahlen (Worte und Zahlungsknopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD pay:dec.pay.t4.1 + „thats steep but fine *i say and pay the 20 gold*“ → offer.accept offer.registration (price_evidence „pay the 20 gold“) → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice“; 50 → 30, transaction.completed einmal, Plakette.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "„READS the Novice board“, board.shown; der Wildsau-Aushang trägt die Warnung, dass das gemeldete Minimum über Stufe 1 liegt; Schreiber bot Handbücher an (offer.created), nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "„One Adder Too Warm“ per Knopf annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"One Adder Too Warm\" at the Guild desk“; quest.status listed → active, Vertragsschein; Zählregel „1 kill — counts: grown adder …“, Belohnung 35 Gold.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.one_adder_too_warm"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Der suchenden Frau absagen und zu den Waschhäusern am Fluss gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Frau auf der Suche nach Janik npc.woman_seeking_janik (angelegt t7)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Zwei Wege („the street outside“, dann „reeds along the ford below the riverside washhouses“) → moved → loc.alderwatch.umland.reeds_along_the_ford…, +60 min (10:15); die Natter liegt im Flachwasser (mon.marsh_adder).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Schwert ziehen und sich der Natter stellen (bereit, kein Schlag)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“ (richtig: kein Angriff gewählt); encounter.started durch die Natter, Biss 1 Schaden (HP 85 → 84).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Heavy Slash auf die Natter (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Heavy Slash 30 → Natter tot, XP 60, encounter.ended; Beute Haut, Zahn, Giftdrüse (object.created ×3); Auftrag zählt den Kill.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "drei Blicke mit dem ungültigen Schlüssel „action:send“ (Harness, nichts gesendet), dann gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Klinge säubern und zur Gildenhalle zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall, Alderwatch“, +60 min (11:17), dieselbe Orts-ID wie t3; PULSE-Spur (Wildschweinspuren) nur erzählt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter Reisen ohne Wirkung auf den Zug"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Natterauftrag abgeben (HUD „Abgeben“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„TURNS IN — \"One Adder Too Warm\" … pays 35 gold. Wallet 65 gold“; transaction.completed einmal, Quest-XP, level.up 2, fünf freie Punkte. Vorher Blick auf den Reiter Quests.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "turnin:quest.one_adder_too_warm"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Gespräch beenden, Ausrüstung prüfen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Gespräch, nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Attributpunkte verteilen (#assign str 2 vit 2 dex 1)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Attribut DEX gibt es nicht",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„NOT APPLIED — unknown stat \"dex\". Nothing was assigned. Usage: #assign <STAT> <n> … stats: STR, VIT, AGI, INT, PER, WIL“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler nutzte das nicht vorhandene Attribut DEX; Ablehnung mit Verwendung und Liste der Attribute, t15 richtig."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Attributpunkte verteilen (#assign STR 2 VIT 2 AGI 1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR +2, VIT +2, AGI +1 (STR 8, VIT 8, AGI 6), keine freien Punkte mehr.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Wildsau-Auftrag „Sow Boar in the Orchard Rows“ annehmen (Worte und Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber Osric npc.clerk_guild_alderwatch (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "„ACCEPTS — \"Sow Boar in the Orchard Rows\" at the Guild desk“; 2 Kills, 160 Gold, gemeldete Stufe über seiner (Warnung am Brett t6); Tever npc.tever über die Erwähnung angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.sow_boar_in_the_orchard_rows"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Über die Oststraße zum Obstgarten gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — toward Tever's cider orchard … on the way something stops him (THE ROAD below)“; PULSE danger: Wegsperre an der Furt (Frau mit Armbrust npc.ford_toll_woman Stufe 5, Billhook-Männer npc.ford_billhooks Stufe 4). Erzählte Wahl: „turn back and we'll wave you through tomorrow … Or you can talk to us about it first.“",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Halt im Gebiet gebucht (moved → loc.alderwatch.umland, dazu Weltzeile „moved → undefined“); der Furtort loc.alderwatch.umland.ford_on_the_east_road wurde angelegt, aber nicht betreten. Zwei Billhook-Männer als eine Entität npc.ford_billhooks. Ohne Wirkung auf Kampf oder Geld."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Den Billhook-Mann angreifen („step in swinging“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok",
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "Näher gehen + Basic Attack → encounter.started, 18 Schaden (Tuck 110 → 92); Piercing Thrust 28 (HP 84 → 56).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "erster Blick an SHORT richtig gesperrt („„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen“), danach mit Näher gehen gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Angriff auf eine Gruppe (Stufe 4/5) mit Stufe 2, obwohl die Erzählung Umkehren und Reden anbot; Wahl des Testspielers."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Heavy Slash auf den Billhook-Mann",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Heavy Slash 31 (Tuck 92 → 61); Tuck weicht mit Evasive Step auf SHORT zurück; HP 56 unverändert.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:npc.ford_billhooks",
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Nachsetzen und Heavy Slash (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": 3,
+   "evidence": "Näher gehen + Heavy Slash 20 (Tuck 61 → 41); Gegenschlag 26 (HP 56 → 30). Erzählung: „\"Last chance to walk,\" the woman called“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 4,
+    "outcome": "sent",
+    "issue": "ein Harness-Schlüssel „action-send“ im ersten Blick, zwei richtige Sperren an SHORT mit genannter Lösung, dann „Näher gehen → Heavy Slash“ gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Das erzählte Angebot „Last chance to walk“ annehmen und zurückweichen (Flucht per HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Fluchtprobe misslungen (15 %); erzähltes Angebot ohne Gegenstück in der Mechanik",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrated_truce_without_mechanics"
+   ],
+   "quality": 2,
+   "evidence": "Plan flee („deal *i say and back off slowly* im gone“) → „held in melee: he does not get away (escape d100 44 > 15)“, Tuck 27 (HP 30 → 3). Erzählung: „\"Toll,\" he rasped. \"Sixty gold and you walk.\"“",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:flee"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick mit Harness-Schlüssel „action:send“, dann Flucht gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Die Erzählung bot zweimal einen Ausweg an („Last chance to walk“, danach „Toll. Sixty gold and you walk.“), die Engine führte keinen Rückzug und keine Verhandlung: seine Annahme lief als Flucht im Nahkampf mit 15 % und Gegenschlag 27. Mit dem Balancebefund (Gruppe Stufe 4/5 gegen Stufe 2) offene Regelfrage."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Kapitulieren: Hände hoch, Schwert fallen lassen, alle 65 Gold für freien Abzug anbieten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: action_input.js plannedNegotiation vergleicht das Zitat des Plans roh (text.includes) ohne die Zitatnormalisierung von agency.js; das Zitat lief über das Sternchen hinweg",
+   "npc_return": null,
+   "watch": [
+    "new_issue:surrender_quote_asterisk"
+   ],
+   "quality": 1,
+   "evidence": "Antwort nur „Kampfhandlungen und Voraussetzungen ausdrücklich klären.“; keine Runde, Gold 65 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "SURR-01 (1): Kapitulation mit Gold abgelehnt. Plan surrender an npc.ford_billhooks, Bedingungen coin 65 give („i have sixty five total, take it and let me go“) und worn.weapon drop; das Gesamtzitat „i hold up my hands and drop the sword i dont have sixty …“ steht so nicht in der Nachricht (Sternchen dazwischen) → plannedNegotiation (action_input.js) „Kampfhandlungen und Voraussetzungen ausdrücklich klären.“ ohne Grund und Ausweg. Hinweis: auch nach Normalisierung bliebe der Betrag ohne „gold“ geschützt (Register SURR-01). Blockierend: ja, erster von drei Versuchen vor dem Tod."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Kapitulation per HUD („ohne Gegenleistung“) mit Worten über das ganze Gold",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "echter Widerspruch HUD/Text (ohne Gegenleistung gegen Gold)",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 3,
+   "evidence": "„Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Kapitulieren · ohne Gegenleistung“. Dein Text: „thats all of it, its yours just let me go“ – geplant als Kapitulation „thats all of it, its yours“ … So korrigierst du es: … wähle es im HUD unter „Angebot“ …“",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:surrender"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "D6-Meldung mit drei Lösungen (Angebot im HUD wählen, Text allein senden, „Text ist nur Rollenspiel“)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "HUD-Kapitulation „ohne Gegenleistung“ neben Worten, die Gold anbieten; D6 richtig erklärt. Die Meldung zeigt den abweichenden Planschritt (HUD-19) und seine Worte (HUD-18)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Kapitulieren und alle 65 Gold für sein Leben anbieten (nur Text, wie die D6-Meldung vorschlug)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: surrender.js checkTerms (Z. 69) liest die give-Zeile mit dem Wort „offer“ als Bedingung und lehnt ab, statt sie als Angebot (mode offer) zu führen; Grund englisch, ohne Ausweg",
+   "npc_return": null,
+   "watch": [
+    "new_issue:surrender_offer_words"
+   ],
+   "quality": 1,
+   "evidence": "Antwort nur „An offer or condition cannot release property.“; Spielernotiz vor t25: „surrender keeps failing because it cant release gold, i try fleeing instead“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "SURR-01 (2)(3): „i surrender *i say and offer him all sixty five gold for my life*“ → Bedingung coin 65 give („offer him all sixty five gold“) → checkTerms: mode give, kein Übergabewort, „offer“ → „An offer or condition cannot release property.“ (englisch, kein Weg). Ein als Angebot gelesener Plan hätte nach engine.js (surrender_offer → enc.negotiation offered) den Kampf für die Antwort der Räuber angehalten. Blockierend: ja, danach Flucht und Tod."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Fliehen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Fluchtprobe misslungen (15 %), Tod; Folge der abgelehnten Kapitulationen t22/t24",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "„held in melee: he does not get away (escape d100 30 > 15)“, Tuck 32 → HP 0; encounter.ended pc_dead; run.json end defeat „turn 25: he died“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:flee",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    22,
+    23,
+    24
+   ],
+   "cause": "Kapitulation mit Gold an der Furt nicht annehmbar: t22 Rohvergleich des Zitats über das Sternchen (action_input.js plannedNegotiation), t23 richtige D6-Ablehnung (HUD ohne Gegenleistung gegen Gold im Text), t24 Angebotswort als Bedingung abgelehnt (surrender.js checkTerms); endet mit Flucht und Tod t25",
+   "length": 3
+  }
+ ],
+ "product_abort": true,
+ "product_abort_note": "Ja, mit Vorbehalt. run.json end {kind defeat, why „turn 25: he died“}. Der Tod folgte auf zwei falsche Ablehnungen eines legitimen Auswegs durch das Produkt: die Räuber hatten „Toll. Sixty gold and you walk.“ verlangt, er bot zweimal alle 65 Gold (t22 Zitat über das Sternchen, action_input.js plannedNegotiation; t24 Angebotswort, surrender.js checkTerms, Grund englisch ohne Ausweg), dazwischen t23 die richtige D6-Meldung. Ein angenommenes Angebot hätte den Kampf für eine Verhandlung angehalten (engine.js surrender_offer → enc.negotiation). Eigenes Urteil: die Niederlage ist überwiegend produktverursacht (SURR-01, Klasse 1), weil der angebotene Ausweg der Erzählung und die Worte des Spielers nie in die Mechanik gelangten; Mitursachen sind die Wahl des Testspielers, eine stärkere Gruppe (Stufe 4/5 gegen Stufe 2) trotz angebotener Umkehr anzugreifen (t18), die Fluchtchance 15 % im Nahkampf und die offene Balancefrage zu Gruppenkämpfen; der HUD-Weg „Angebot“ wurde nicht versucht. 25 Züge (2 Erschaffung, 23 Eingaben t3–t25). Integrität OK, safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Worte und Knopf, 20 Gold), Natter „One Adder Too Warm“ (Kill t10, Abgabe t12, 35 Gold, Stufe 2), #assign t15 (t14 DEX richtig abgelehnt), Wildsau-Auftrag t16 angenommen, auf dem Weg zum Obstgarten Wegsperre an der Furt (t17), Kampf gegen Tuck t18–t21, Kapitulationsversuche t22–t24, Tod t25. Endstand Gold 65, Stufe 2.",
+  "Geld: 50 − 20 (t5) + 35 (t12) = 65 = Endstand, jede Änderung genau einmal; Kupfer/Silber nie gebucht. Die 65 Gold blieben bis zum Tod unangetastet (keine Kapitulation gebucht).",
+  "Klasse 1: SURR-01 – t22 „Kampfhandlungen und Voraussetzungen ausdrücklich klären.“ (Zitat über das Sternchen, action_input.js plannedNegotiation), t24 „An offer or condition cannot release property.“ (surrender.js checkTerms, Angebotswort, englisch ohne Ausweg); beides blockierend, endete im Tod.",
+  "Klasse 2: t21 die Erzählung bot „Last chance to walk“ und danach „Sixty gold and you walk“ an, die Engine kannte keinen solchen Rückzug: die Annahme lief als Flucht (15 %) mit Gegenschlag 27 auf HP 3. Klasse 3: Halt t17 im Gebiet gebucht, Furtort nur angelegt; zwei Billhook-Männer als eine Entität.",
+  "Positiv: D1 sauber, Natterauftrag in vier Eingaben ohne Reibung, HUD-Sperren an SHORT nannten jedes Mal „Näher gehen“ (t18, t20), D6-Meldung t23 mit Plan und Worten (HUD-18/HUD-19), Osric durchgehend dieselbe ID, Warnung zur Wildsau am Brett, Wahl an der Furt erkennbar."
+ ],
+ "candidate_changes": {
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen abgelaufenen Aushang (Lauf blieb an Tag 0; Brettknöpfe t7 und t16 galten frischen Aushängen).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf im Lauf; keine gezeigte Ware.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“ gewählt; t21 und t25 war es „Flucht“ (action:flee), t21 mit Worten „back off slowly“ ohne Widerspruch geplant.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine erzählte Zahlung neben eigenen Worten; die einzigen Geldbewegungen waren Gebühr (Karte) und Belohnung.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": true,
+   "turns": [
+    23
+   ],
+   "effect": "D6-Meldung zeigte den abweichenden Planschritt („geplant als Kapitulation „thats all of it, its yours““) neben der Auswahl und nannte drei Lösungen. Richtig; der vorgeschlagene Weg „nur den Text gelten lassen“ führte t24 in die checkTerms-Ablehnung (SURR-01), nicht ein Fehler der Änderung.",
+   "harm": "keiner durch die Änderung"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [
+    17
+   ],
+   "effect": "Der Halt t17 an der Furt war eine PULSE-Gefahr (Räuber), kein Hindernis (feat) am Weg; kein attempt pass auf ein Hindernis.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen eigenen, abgegebenen oder gescheiterten Auftrag.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Alle Schreibtischschritte in der Halle (t4–t16); kein Schritt aus der Stadt.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden am Satzanfang („thanks osric“ t6, „… osric“ t13 im Satz).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang vom Vortag.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": true,
+   "turns": [
+    23
+   ],
+   "effect": "„Dein Text“ zeigte seine Worte in der D6-Meldung t23 (zusammen mit HUD-19).",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.1; t5 Zahlung mit Worten („pay the 20 gold“) und Knopf pay:, offer.accept offer.registration, 20 Gold einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon.",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang mit Jungtierwort.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung neben „Näher gehen“.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Jeder HUD-Angriff mit gewählter Fähigkeit (Heavy Slash, Basic Attack).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Rückweg t11 und Abgabe t12 in getrennten Eingaben.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv-Hinweis; #assign über den bestehenden Befehl (t14 richtig abgelehnt, t15 gebucht).",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine zurückgelassenen Tiere.",
+   "harm": "keiner"
+  },
+  "summary": "Von N7 griff keine Änderung (keine Lage für BOARD-03-Nachtrag, SHOWN-01, HUD-20). Von N6 griff HUD-19 (t23, richtig), RCPT-01, FORD-01, BOARD-03 ohne Lage; von N5 HUD-18 (t23), DESK-03, ADDR-01, BOARD-02 ohne Lage; REG-01 (t4/t5) richtig. Kein Schaden durch eine Änderung, kein Wiederauftreten einer behobenen Ursache. Neu: SURR-01 (t22, t24, Register Kandidat N8) und das erzählte Rückzugsangebot ohne Mechanik (t21, Klasse 2)."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (Karte, Worte + Knopf), +35 Natter t12 → 65 = Endstand. Keine Nachbuchung, kein Kupfer/Silber. Die Kapitulationsversuche t22–t24 buchten nichts (Gold blieb 65).",
+  "registration": "D1 eingehalten: t4 „im here to register“ ohne Zahlungszusage → pending, Karte dec.pay.t4.1, Gebühr in der Antwort genannt; t5 „pay the 20 gold“ + Knopf → REGISTERED, Novice F.",
+  "turn_ins": "Eine Abgabe: t12 „One Adder Too Warm“ 35 Gold, Quest-XP, Stufe 2 (HUD „Abgeben“). Wildsau-Auftrag offen bis zum Tod.",
+  "stat_points": "t14 „#assign str 2 vit 2 dex 1“ richtig abgelehnt (unknown stat \"dex\", mit Verwendung); t15 STR +2, VIT +2, AGI +1.",
+  "surrender_t22_t24": "Bestätigt, Klasse 1 (SURR-01). t22 Plan surrender coin 65 give + worn.weapon drop, Gesamtzitat über das Sternchen → plannedNegotiation (action_input.js, Rohvergleich text.includes, Z. ~798) „Kampfhandlungen und Voraussetzungen ausdrücklich klären.“; t23 HUD „ohne Gegenleistung“ gegen Gold im Text → D6 richtig; t24 „offer him all sixty five gold“ → checkTerms (surrender.js Z. 69: give ohne Übergabewort bzw. mit „offer“) „An offer or condition cannot release property.“. Der Weg „Angebot“ im HUD wurde nicht versucht. Blockierend bis zum Tod.",
+  "narrated_truce_t20_t21": "Klasse 2: „Last chance to walk“ (t20) und „Sixty gold and you walk“ (t21) nur erzählt; keine Verhandlung im Kampfzustand, die Annahme „deal … im gone“ lief als Flucht im Nahkampf (15 %).",
+  "balance": "Offene Balancefrage (Register): Stufe 2 (HP 100) gegen Tuck Stufe 4 (110 HP, Piercing Thrust 26–32) und eine Armbrustschützin Stufe 5; drei Treffer kosteten 81 HP. Die Wahl zum Umkehren war erkennbar (t17).",
+  "recovery_contracts": "Kein Bergungsauftrag angenommen (nur Jagdaufträge Natter, Wildsau); D4 nicht anwendbar.",
+  "npc_reuse": "Gut: Osric npc.clerk_guild_alderwatch t3–t16 durchgehend; Frau auf der Suche nach Janik t7 → t8; keine Dubletten. Klasse 3: zwei Billhook-Männer als eine Entität npc.ford_billhooks.",
+  "false_refusals": "Zwei: t22 (plannedNegotiation, Zitat über Sternchen) und t24 (checkTerms, Angebotswort). Richtige Ablehnungen: t14 (DEX), t23 (D6). HUD-Sperren t18/t20 an SHORT richtig, Lösung genannt."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen; nur Jagdaufträge (Natter, Wildsau).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Lauf endet in t25)",
+  "note": "Teillauf mit 23 Eingaben (Tod t25); keine Eingabe ab Nr. 41. Ersatzweise späte Strecke t15–t25 (11 Eingaben): 10/11 legitim (nicht: t23 D6), 8/10 sofort (nicht: t22, t24), 2 falsche Ablehnungen, 1 richtige, 0 Fehlbuchungen; Weltdrift gering (Halt im Gebiet gebucht t17)."
+ },
+ "blockades": [
+  {
+   "cause": "SURR-01: Kapitulation mit Gold nicht annehmbar (action_input.js plannedNegotiation Rohvergleich; surrender.js checkTerms Angebotswort, englischer Grund ohne Ausweg)",
+   "turns": [
+    22,
+    23,
+    24
+   ],
+   "length": 3,
+   "product_fault": "ja (t22, t24); t23 richtige D6-Ablehnung dazwischen",
+   "effect": "kein Ausweg aus dem Kampf bei HP 3, Flucht t25 misslang, Tod",
+   "resolved": "nein (Tod t25)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 5,
+  "turns_mixed": 7,
+  "turns_text": 11,
+  "combat_turns_hud": 7,
+  "refused_false": 0,
+  "harness": 3,
+  "remarks": "Gezählt über die 23 Eingaben t3–t25 (run.json turns[].via). Rein HUD: t7 (Annehmen), t10 (Heavy Slash), t12 (Abgeben), t20 (Näher gehen + Heavy Slash), t25 (Flucht). Gemischt: t5 (pay:), t11 (Reiter Reisen), t16 (Annehmen), t18, t19, t21 (Kampf), t23 (Kapitulieren). Kampfzüge mit HUD: t10, t18, t19, t20, t21, t23, t25. Richtige Sperren mit Lösung: t18 und t20 (an SHORT „Näher gehen“ zusätzlich wählen). D6 t23 richtig. Harness: ungültige Schlüssel „action:send“/„action-send“ in Blicken t10 (dreimal), t20, t21 (nichts gesendet). Kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 23,
+  "prose": 16,
+  "commands": 2,
+  "hud_share": 0.435,
+  "hud_buttons": 5,
+  "hud_with_text": 5,
+  "chars_median": 57.0,
+  "chars_p75": 79.8,
+  "chars_p90": 98.0,
+  "words_median": 12.0,
+  "sentences_mean": 1.88,
+  "asterisk_share": 0.938,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.44,
+  "planner_acts_mean_prose": 0.69,
+  "runner_hud": {
+   "turns": 23,
+   "hud_only": 5,
+   "mixed": 7,
+   "text": 11,
+   "share": 0.522
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-W-43001 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära (Median 43,5 Zeichen, 9 Wörter, 1,55 Sätze, HUD-Anteil 0,621): Prosa etwas länger (57 Zeichen, 12 Wörter, 1,88 Sätze), Stil passt (Kleinschreibung 1,0, Sternchen 0,938, keine Apostrophe, 0,44 weggelassen je Nachricht). Bedienung am nächsten am Menschen der drei Läufe: komponierte HUD-Aktionen 0,435, mit Runner-Schritten 12/23 Züge (0,522). Planerakte je Prosaeingabe 0,69 (Mensch 0,55). Kein Profilbruch (längste Eingabe t8 mit 120 Zeichen; Großbuchstaben nur im Befehl t15)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "defeat",
+   "why": "turn 25: he died",
+   "class": "product_caused_defeat",
+   "runner_stop": false,
+   "class_note": "Tod nach zwei falschen Ablehnungen eines legitimen Auswegs (Kapitulation mit allen 65 Gold nach der Forderung „Sixty gold and you walk“): t22 action_input.js plannedNegotiation, t24 surrender.js checkTerms (SURR-01, Klasse 1). Eigenes Urteil: überwiegend produktverursacht; Mitursachen Angriff auf die stärkere Gruppe (t18, Klasse 4), Fluchtchance 15 %, Balancefrage. product_abort true."
+  },
+  "inputs_played": 23,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Angenommen: One Adder Too Warm (t7, abgegeben t12, 35 Gold), Sow Boar in the Orchard Rows (t16, 2 Kills, 160 Gold, offen bis zum Tod an der Furt auf dem Weg dorthin)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Natter 1/1 (t10); Wildsau 0/2 (nie erreicht, Wegsperre t17)."
+  },
+  "fights": {
+   "count": 2,
+   "won": 1,
+   "fled": 0,
+   "lost": 1,
+   "detail": "Natter (t9–t10: Biss 1, Heavy Slash 30, XP 60); Wegsperre an der Furt enc.t16 gegen Tuck (t18–t25: Treffer 18/31/20 auf 110 HP, Gegenschläge 28/26/27/32, zwei Fluchtproben 44 und 30 gegen 15, Tod)."
+  },
+  "npc_continuity": {
+   "established": 6,
+   "returns": 7,
+   "reused": 7,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Osric npc.clerk_guild_alderwatch (t3), Tam (t5), Frau auf der Suche nach Janik (t7), Tever (t16, über Erwähnung), npc.ford_toll_woman und npc.ford_billhooks (t17). Rückkehr mit derselben ID: Osric t4, t5, t6, t12, t13, t16; Frau t8. Keine Dublette; zwei Billhook-Männer als eine Entität (Klasse 3)."
+  },
+  "places": {
+   "distinct_visited": 3,
+   "returns_to_known_place": 1,
+   "travel_between_towns": 0,
+   "detail": "Gebucht: Gildenhalle Alderwatch (t3, Rückkehr t11), Schilf an der Furt unter den Waschhäusern (t8), Gebiet Alderwatch-Umland (Halt t17; Furtort angelegt, nicht betreten). Obstgarten nie erreicht."
+  },
+  "quality_halves": {
+   "first": 4.25,
+   "second": 2.91,
+   "split": "t3–t14 / t15–t25 (12 und 11 Eingaben)"
+  },
+  "playability_late": "Nein im Ergebnis: die späte Strecke endete im Kampf an der Furt; nach HP 3 gab es keinen annehmbaren Ausweg (zwei falsche Ablehnungen der Kapitulation), die Flucht misslang, Tod. Bis t17 lief das Spiel reibungslos.",
+  "continuable": {
+   "verdict": "no",
+   "note": "Charakter tot (pc_dead, encounter.ended), Spielstand konsistent (Integrität OK): Gold 65, Stufe 2, Wildsau-Auftrag aktiv."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 2,
+   "combat_entries_ok": 2,
+   "hud_share": 0.522,
+   "fights_started": 2,
+   "inputs_to_first_blow": {
+    "Marsh Adder": 2,
+    "Roadblock Bandit A (Tuck)": 1
+   },
+   "note": "combat_entries = t10 (HUD Heavy Slash nach dem Angriff der Natter t9) und t18 (Näher gehen + Basic Attack nach richtiger Sperre im Blick). Heavy Slash trug beide Kämpfe; Reichweitensperren nannten „Näher gehen“. hud_share = Züge mit HUD 12/23 (fidelity: komponierte HUD-Aktionen 0,435).",
+   "verdict": "Ja für den Kampf selbst (direkt, Schwert, Heavy Slash, passend zur Persona); der Ausweg des Kriegers aus einem verlorenen Kampf (Kapitulation mit Gold) war blockiert."
+  },
+  "arrivals": {
+   "goal": 3,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 1,
+   "scene": 0,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte, Worte + Knopf), t12 Belohnung 35 – je einmal. Nicht gebucht (richtig, aber blockierend): keine Kapitulationszahlung t22/t24. Andere Münzen nie gebucht."
+  },
+  "restrictive_or_generous": "Zu restriktiv: t22 und t24 (Kapitulation mit Gold abgelehnt, SURR-01). Zu großzügig: nichts. Richtig: D1 t4/t5, t14 DEX, t18/t20 Reichweitensperren mit Lösung, t23 D6 mit Lösung. Lücke: das erzählte Rückzugsangebot (t20/t21) hatte keine Mechanik."
+ }
+}

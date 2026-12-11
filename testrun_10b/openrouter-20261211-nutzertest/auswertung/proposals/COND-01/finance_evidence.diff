@@ -1,0 +1,16 @@
+diff --git a/avereth-engine/src/v4/finance_evidence.js b/avereth-engine/src/v4/finance_evidence.js
+index 8ca42d68..1c8845b6 100644
+--- a/avereth-engine/src/v4/finance_evidence.js
++++ b/avereth-engine/src/v4/finance_evidence.js
+@@ -386,7 +386,10 @@ export function reportedPrice(source, reported, { within = null, said = null, un
+ const PAST = String.raw`(?:[a-z]+ed|was|were|had|did|caught|saw|came|went|took|gave|said|paid|made|got|left|found|told|knew|brought|sold|bought|held|kept|set|put|ran|sat|stood|began|spoke|met|heard|felt|lay|led|meant|rose|fell|threw|wore|won|wrote|drew|grew|struck|swung|broke|chose|drove|ate|drank|hung|shook|spent|sent|built|lost|thought|caught)`;
+ const SUBJECT = String.raw`(?:the|he|she|they|it|i|we|my|his|her|our|their)`;
+ const OPEN_CONDITION = new RegExp(String.raw`\b(?:unless|pending|provided(?:\s+that)?|providing|assuming|subject\s+to|as\s+soon\s+as|depending\s+on|(?:once|after)\s+(?:${SUBJECT}|you)\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|when\s+${SUBJECT}\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|only\s+(?:if|for|when|once)\b|approv(?:e|es|al|ing)\b)\b`, 'i');
+-const CONDITIONAL_IF = /\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b)/i;
++// Nutzertest N7 COND-01 (N6-R-42010-T1 #42: "Thirty-nine gold the lot, cash at this counter if you say yes tonight", "aye,
++// thirty-nine for the lot suits me" → NOT AGREED): a condition that is only his own yes ("if you say yes", "if you agree")
++// is met by his acceptance, as "if you accept" already was
++const CONDITIONAL_IF = /\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|agree|say\s+(?:yes|aye)|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b)/i;
+ const PRICE_TIMING = /^(?:\s+for\s+[^,;"”]+?)?\s+(?:tomorrow|the next day)\s*[,"”]?\s*$/i;
+ const TRADE_RETURN = /^(?:tomorrow,?\s+)?(?:you (?:must|have to|need to)\s+)?(?:bring\s+(.+?)(?=\s+(?:back|again|tomorrow)\b)|(?:come back|return)(?:\s+(?:tomorrow|later))?\s+with\s+([^"”]+))/i;
+ function tradeReturn(text, goods) {

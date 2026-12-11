@@ -1,0 +1,3186 @@
+{
+ "run": "P3-W-43001-N8",
+ "run_dir": "runs/P3-W-43001-N8/20261211-063909Z-nu_free_w_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287, endgültig eingefroren) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_w_v3 (Warrior, Seed 43001, Profil user_v3, freie Langkampagne, Start Alderwatch, maxTurns 82, openRun.minTurns 82); Phase 3 auf dem eingefrorenen Kandidaten N8; derselbe Seed lief auf N7 als P3-W-43001 (Tod t25)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt zur Abenteurergilde gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.alderwatch.guild_hall → „GOES — to Adventurers' Guild hall, Alderwatch“; 09:00 → 09:15, Schreiberin npc.alderwatchguild_clerk anwesend. Brett Tag 1 angelegt (fünf Aushänge, u. a. Marsh Adder, Wolf Cull, Boars in the Cider Orchard, Old Crown Catacombs, Verger's Silver Censer).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich an der Theke als Alaric anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; „im here to register“ ohne Zahlungszusage und ohne zuvor genannte Gebühr → pending mit Karte (D1)",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "„REGISTERS — pending: the Guild's registration fee is 20 gold … he has not agreed to pay“, Karte dec.pay.t4.1; die Schreiberin nennt erst jetzt: „Registration is a one-time fee of twenty gold.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Die genannte Gebühr von zwanzig Gold zahlen und Herkunft angeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan offer.accept offer.registration, agreed_gold 20, Zitat „i pay the twenty gold“ → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice … Power Rank: F“; coin pc −20 (50 → 30), guild.registered, Gildenplakette; Karte danach accepted.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1 („Bezahlen…“, öffnet nur die Bestätigung)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„Ja, zahlen“ nicht geklickt; gezahlt haben die Worte (REG-01-Pfad), keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Danken und das Brett ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "board.read → „READS the Novice board“, board.shown mit fünf Aushängen; Gast am Kamin npc.fireplace_bigman neu.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Natternaushang nehmen und an der Theke annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Marsh Adder in the Reed Court\" at the Guild desk“, quest.status listed → active, Vertragszettel; Auftraggeberin Beth (npc.beth) in der Halle angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.marsh_adder_in_the_reed_court"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Sich von Beth verabschieden und den Treidelpfad nach Osten zum Wehr gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.beth",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the reed beds at the Reed Court, Alderwatch countryside“; 09:20 → 10:20, Beth dort anwesend (dieselbe ID). „thanks beth“ steht im Satz, kein ADDR-01-Fall.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Zu den Stangen gehen und Beth nach der Natter fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.beth",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "„MOVES — to the poles with hooked knives, within the reed beds“. Beths „an hour of my wages“ ohne Summe: Korrektur „No price was recorded … A price stands only as the story names it.“ (richtig, nichts gebucht).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Beth zuschauen lassen und sich die Weide zeigen lassen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.beth",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "NOTHING TO BOOK; Beth zeigt den Weg zur alten Weide und setzt sich ans Ufer; kein Preis, keine Buchung (Extraktion applied, dropped 1 ohne sichtbare Folge).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Am Ufer zur Weide schleichen, Blick aufs Wasser",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the willow, within the reed beds“; 10:25 → 10:30, die Natter (mon.cradder) erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Beth warnen, Schwert bereit, zu der Stelle gehen, wo die Natter abtauchte",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.beth",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to where the adder sank, within the reed beds“; Natter weiter anwesend.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Fest stehen und den ersten Biss der Natter abwarten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Abwarten ohne Buchung, die Welt griff nicht an",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "NOTHING TO BOOK; die Natter greift in der Erzählung nicht an, 10:30 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Weiter abwarten, Klinge tief",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; zweites Abwarten ohne Wirkung (Erzähler zögert, harmlos)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "NOTHING TO BOOK; erst t15 eröffnet er selbst.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Beim Zustoßen der Natter die Klinge hochreißen (Kampfbeginn)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "encounter.started enc.t15 (Basic Attack), Biss: HP 85 → 79, STA 95; Erzählung „steel edge finding the ridged snout mid-strike“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen)",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.cradder"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Mit Heavy Slash nachsetzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "mon.cradder tot, XP +75 („Combat XP (Giant Marsh Adder A 75)“), encounter.ended, Beute Haut und Fang; Auftrag READY.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Klinge säubern, sich von Beth verabschieden, zur Gilde zurück und abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die Ankündigung „ill head back to the guild and turn this in“ wurde mit dem Weg als Abgabe gebucht (DESK-02, großzügig, ohne Schaden)",
+   "npc_return": {
+    "who": "npc.beth",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — … he arrives at Adventurers' Guild hall, Alderwatch (booked)“ + „TURNS IN — \"Marsh Adder in the Reed Court\" … pays 40 gold. Wallet 70 gold“; XP +115 → Stufe 2.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Unterschreiben, danken, Münzen einstecken",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "NOTHING TO BOOK (Belohnung seit t17 gebucht), keine Doppelbuchung; Kupfer nur in der Erzählung („a copper's worth of prayer“). Schreiberin steht t17–t20 nicht in present (Klasse 3, ohne Folge).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Freie Punkte verteilen (#assign str 2 vit 2 con 1)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Wert „con“; Ablehnung mit Verwendungshinweis",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \"con\". Nothing was assigned. Usage: #assign <STAT> <n> …“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler nutzt „con“, das das Spiel nicht kennt; Ablehnung „unknown stat \"con\" … stats: STR, VIT, AGI, INT, PER, WIL“, t20 richtig wiederholt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Freie Punkte verteilen (#assign str 2 vit 2 agi 1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„STR +2 -> 8 · VIT +2 -> 8 · AGI +1 -> 6 · Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Zum Tempel gehen, um die Bisswunden versorgen zu lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to one of the temples, a place not known yet“ → Temple of the Shepherd of Waters (neu), 11:30 → 11:45. Priester: „That's a one-gold offering to the pool, if you've it.“ Korrektur: „… is not binding: the reply names an open condition (\"if\")“ (finance_evidence CONDITIONAL_IF).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Gebet und Salbe wählen und das eine Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: das genannte Tempelangebot galt wegen „if you've it“ als offene Bedingung (COND-01/FIN-UNV) → freie Zahlungskarte statt Kauf; dazu narrator_contradiction (Erzähler erzählte Zahlung und Behandlung)",
+   "npc_return": {
+    "who": "npc.the_old_priest / npc.the_young_priest",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "„NOT PAID — payment card dec.pay.t20.1: pay the young priest 1 gold for the prayer and salve treatment. Wallet 70 gold → 69 gold. Nothing changed hands.“ Korrektur: „Your last reply had Alaric decide something he had not decided (1 gold … which the old priest took …)“. Vorher ungültiger HUD-Blick „pay-yes:temple_salve“ (Harness, nichts gesendet).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Wiederkehr der bekannten offenen Ursache COND-01/FIN-UNV. Spieler: „the prayer and salve *i say and pay the one gold*“ nach dem Angebot „That's a one-gold offering to the pool, if you've it.“ Engine: „NOT PAID — payment card dec.pay.t20.1 … Only the player's own message \"#pay dec.pay.t20.1\", sent on its own, pays exactly this; words do not.“ Die Bedingung betrifft nur, ob er das Gold hat; Preis und Leistung waren genannt, seine Zusage klar (D3: klares Geschäft geht direkt). Ursache: src/v4/finance_evidence.js CONDITIONAL_IF/openConditionNear liest „if you've it“ als offene Bedingung → Angebot unverified (offer.t42.3), eine Bestätigung macht es nie bindend (FIN-UNV, Build .142 §6.2), nur die freie Karte bleibt. Der Erzähler erzählte Zahlung und Behandlung trotzdem (Korrektur overreach). Blockierend für dieses Ziel: Teil der Kette t22–t24, die Behandlung wurde aufgegeben (HP blieb 79/85 bis zur Rast t61)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Mit dem Kartenknopf zahlen und um Gebet und Salbe bitten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Karte nur geöffnet (pay: ohne pay-yes), Worte ohne Zahlung → dec.pay.t20.1 verfiel (decision.closed expired); der Priester nannte den Preis neu und fest (offer.t46.4, 1 Gold)",
+   "npc_return": {
+    "who": "npc.the_old_priest / npc.the_young_priest",
+    "reused": true
+   },
+   "watch": [
+    "payment_card_lost",
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "NOTHING TO BOOK; decision.closed dec.pay.t20.1 expired; offer.closed offer.t42.3 repriced, neues Angebot 1 Gold fest; Erzählung: „Then it's one gold to the pool, and we'll have you right.“",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t20.1 („Bezahlen…“, öffnet nur die Bestätigung)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„Ja, zahlen“ (pay-yes) nicht geklickt; gesendet wurden nur die Worte ohne Zahlung, die Karte verfiel mit dieser Nachricht"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler klickte nur den ersten Kartenschritt „Bezahlen…“ und schickte eine Bitte ohne Zahlungswort; die Karte verfiel nach Design mit der nächsten Handlung (RCPT-01-Entscheidung: Verfall bleibt). Mitwirkend: kein Hinweis im Zug, dass die Karte verfallen ist; das neue feste Angebot (offer.t46.4) war nur in der Erzählung sichtbar („Then it's one gold to the pool“)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Mit #pay die Tempelkarte bezahlen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Karte seit t23 verfallen; richtige Ablehnung, aber ohne Hinweis auf das offene feste Angebot",
+   "npc_return": {
+    "who": "npc.the_old_priest / npc.the_young_priest",
+    "reused": true
+   },
+   "watch": [
+    "payment_card_lost"
+   ],
+   "quality": 2,
+   "evidence": "„[SYSTEM // PAY] NOT PAID — there is no open payment card dec.pay.t20.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Zahlung mit der verfallenen Karte (vorher Harness-Blick „#pay dec.pay.t20.1“ als HUD-Schlüssel). Ablehnung richtig; der Hinweis „it was paid, replaced, or lapsed …“ nennt das neue feste Angebot (offer.t46.4) nicht, mit dem seine Worte jetzt gezahlt hätten. t25 gab er die Behandlung auf."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "Den Priestern danken, zur Gilde zurück und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Adventurers' Guild hall“ + „READS the Novice board“; 11:45 → 12:00. Behandlung aufgegeben (HP 79/85).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 26,
+   "intent": "Den Wolfsauftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Wolf Cull at Sheepcote Downs\" at the Guild desk“, quest.status listed → active (4 Wölfe), Zettel.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wolf_cull_at_sheepcote_downs"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Nach Westen zu den Sheepcote Downs aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 5,
+   "evidence": "„GOES — to Sheepcote Downs, Alderwatch countryside“, 12:05 → 13:05; Hulda (npc.hulda) und zwei Hunde angelegt, Pferch gesichtet. Brückenzoll nur erzählt („the toll a copper nothing that cost him only a nod“), nichts gebucht.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung; die Worte trugen den Weg"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "Zu Hulda gehen und nach den Wölfen fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to Hulda, within Sheepcote Downs“; Hulda beschreibt Rudel, Kadaver und Abendstunde.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Extraktor legte das erzählte Rudel als vier Kreaturen an (wolf_pack_sheepcote_1–4); keine davon kam wieder vor, die späteren Wölfe sind neue IDs (mon.mongray_wolves_a_*, monwolves_dray_a_*). Mögliche Kreatur-Dubletten ohne Wirkung auf Zählung oder Kampf."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "Am Kadaver ansetzen, über den Kamm gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to over the ridge“ + „SEARCHES the wolf carcass …“ (check.recorded PER); 13:07 → 13:37.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Hinter dem Weißdorn auf die Dämmerung warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS behind the hawthorn near the carcass until evening — resolved by the engine“; → 18:00, Fuchs erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Still bleiben und den Fuchs beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS still, watching what the fox does for a while (at most 120 …)“; → 19:30, zwei Wölfe (mon.mongray_wolves_a_1/2) erscheinen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Schwert ziehen, aus dem Weißdorn treten, Kadaver im Rücken",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to out of the hawthorn, with the carcass at his back“. Korrektur: „The engine holds Gray Wolf E, Gray Wolf F here; the gray wolf of the last reply was not added …“ (richtig, keine Dublette).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Auf den kreisenden Wolf zugehen, Klinge tief (Kampfbeginn)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; der Planer las „blade low“ als Heavy Slash, passend zur zuvor im HUD gewählten Fähigkeit (großzügig)",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan move closer + use_skill heavy_slash → encounter.started enc.t30, HP 79 → 78, mon.mongray_wolves_a_2 tot, quest.progressed (1 von 4).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick: open:combat-start · aim:mon.mongray_wolves_a_2 · Heavy Slash · action-send → „\"action-send\" is no control on the screen“ (Harness-Schlüssel, nichts gesendet); danach Schritt näher plus Worte"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Heavy Slash gegen den großen Wolf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "mon.mongray_wolves_a_1 tot, XP +120, Stufe 3, encounter.ended, Fell und Fang. Korrekturen richtig: „still IN PROGRESS: the engine counts 2 of 4“ und „The engine's fights have killed none of the second …“ (der Erzähler hatte einen dritten toten Wolf erfunden; keine falsche Todeskorrektur).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.mongray_wolves_a_1",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Freie Punkte verteilen (#assign str 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„STR +3 -> 11 · VIT +2 -> 10 · Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Auf das Schwert gestützt nach den zwei übrigen Wölfen lauschen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„SEARCHES listening for the other two wolves for a while“ (check.recorded PER); 19:30 → 19:40.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Zum Mutterschaf zurück und Wache halten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the ewe“ + „WAITS standing guard over the ewe …“; → 21:40.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Mit dem Schwert bereit den Hang am Abzug beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS watching the slope by the drain for the third wolf for a while“; → 23:40.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 39,
+   "intent": "Am Abzug bis zum ersten Licht warten, dann der Spur folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS at the drain, waiting for first light until dawn“ + „SEARCHES tracking the wolves from the drain“; Tag 1 06:00, zwei Wölfe im Bau (mon.monwolves_dray_a_1/2). Korrektur: „… has not committed an attack“ (Erzähler-Überzug richtig zurückgenommen).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 40,
+   "intent": "Den großen Wolf mit Heavy Slash empfangen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t36, HP 78 → 73, mon.monwolves_dray_a_1 tot; Korrektur „still IN PROGRESS: the engine counts 3 of 4“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Heavy Slash auf Gray Wolf H",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "mon.monwolves_dray_a_2 tot, XP +180, encounter.ended, +2 Felle, +5 Fänge; Auftrag 4/4 READY.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick: select-target:mon.monwolves_dray_a_2 · select-skill:warrior.heavy_slash, dann gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "Zum Gehöft zurück und das Mutterschaf heimbringen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the steading, a place not known yet“ → shepherd's fold on Sheepcote Downs (seit t27 bekannte ID, wiederverwendet); Hulda bietet Essen an, Korrektur „No price was recorded for a meal …“ (gratis, richtig).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 43,
+   "intent": "Sich an Huldas Tisch setzen, danken und ihr Felle und Fänge schenken",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg für seine Gabe; Huldas erzählte Zahlung von acht Gold kam nur als Quittungskarte (Extraktor money null)",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount",
+    "d3_trade"
+   ],
+   "quality": 4,
+   "evidence": "„GIVES — F-Rank Gray Wolf Pelt to Hulda.“ + „GIVES — F-Rank Gray Wolf Fang to Hulda.“ (gewollt); decision.opened dec.pay.t39.r1 „needs_confirmation“, amount_gold 8, said „She counted out coins on the table between the bowls: eight gold“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Huldas Zahlung „She counted out coins on the table between the bowls: eight gold … She pushed them his way“ meldete der Extraktor als coin.gift ohne money-Feld; world.js giftFree liest die Geldworte nur über money.quote (near = money && within ? …), obwohl said „eight gold“ enthält → ev missing (no_action_anchor) → Quittungskarte dec.pay.t39.r1 (8 Gold, route receipt) statt Buchung. Gleiches Symptom wie der RCPT-01-Befund, andere Variante (RCPT-01 prüft nur Geldworte neben said bei vorhandenem money.quote, nicht beteiligt). Klasse 2 (Extraktor) mit Produktanteil. Daneben Klasse 3: Erzählung „four fangs, two pelts“, gebucht wurden alle 4 Felle und 7 Fänge (ein zusätzlicher split-Eintrag für 2 Felle, harmlos)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 44,
+   "intent": "Die Münzen über die Karte annehmen, Grütze essen und von den Bauen berichten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Karte nur geöffnet (pay: ohne pay-yes), Worte ohne Annahme → dec.pay.t39.r1 verfiel (decision.closed expired)",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [
+    "payment_card_lost"
+   ],
+   "quality": 2,
+   "evidence": "NOTHING TO BOOK; decision.closed dec.pay.t39.r1 expired; Gold bleibt 70.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t39.r1 („Annehmen…“, öffnet nur die Bestätigung)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„Ja, annehmen“ nicht geklickt; gesendet wurden nur die Worte ohne Annahme, die Quittungskarte verfiel mit dieser Nachricht"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Wie t23: nur der erste Kartenschritt „Annehmen…“, dazu Worte über Grütze und Baue; die Quittungskarte verfiel nach Design mit der nächsten Handlung. Kein Hinweis im Zug auf den Verfall. Planer-Nebenschritt use pottage verworfen (not_held), ohne Folge."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 45,
+   "intent": "Mit #pay die Quittungskarte annehmen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Karte seit t44 verfallen; richtige Ablehnung ohne Weg zum Geld",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [
+    "payment_card_lost"
+   ],
+   "quality": 2,
+   "evidence": "„[SYSTEM // PAY] NOT PAID — there is no open payment card dec.pay.t39.r1 (it was paid, replaced, or lapsed …). Nothing changed hands.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Annahme mit der verfallenen Karte; Ablehnung richtig. Nach dem Verfall gibt es keinen offenen Geschenkdatensatz mehr (keine neue Karte), der Hinweis nennt keinen Weg."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 46,
+   "intent": "Nach den Münzen auf dem Tisch greifen und sich verabschieden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Geschenk nicht mehr buchbar: Quittungskarte seit t44 verfallen, der Planer hatte keinen Befehl, der Extraktor meldete die neu erzählte Annahme nicht; narrator_contradiction (der Erzähler erzählt die Münzen als genommen)",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount",
+    "payment_card_lost"
+   ],
+   "quality": 2,
+   "evidence": "NOTHING TO BOOK; Gold 70 vor und nach dem Zug; Hulda: „See that you do. And mind — the Guild will take your word and mine both for it“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung; die Worte trugen den Zug"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„*i reach for the coins on the table* your coin then, hulda“ → NOTHING TO BOOK; Erzählung „She watched his hand close over the coins and gave a nod“. Die 8 Gold sind im Erleben genommen, im Zustand nie gebucht (Gold 70); kein Hinweis an den Spieler. Klasse 2 (Planer/Extraktor ohne Meldung der Annahme) mit Produktanteil (nach dem Kartenverfall kein Weg zum Geld). Geld geschützt, keine Fehlbuchung im Zustand, aber 8 Gold für ihn verloren. Ende der Kette t43–t46 (Blockade „Karte verfällt vor der Bestätigung“, zweiter Abschnitt)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 47,
+   "intent": "Am Tor Huldas Arbeit zusagen und vom dritten Wolf unter der Senke erzählen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; private Arbeit nur als Gespräch und offener Faden (thread request), keine Absprache-Mechanik nötig, keine Ablehnung",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "NOTHING TO BOOK; Hulda: „The combe. … That's where I lost two lambs at dark-moon“. Keine Gruppen-/Absprache-Ablehnung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 48,
+   "intent": "Nicken und die Oststraße hinunter nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the east road down, a place not known yet“ → neuer Ort the east road down (unter Sheepcote Downs), 06:20 → 06:35.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung; die Worte trugen den Weg"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 49,
+   "intent": "Den linken Pfad nach Alderwatch nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Alderwatch“ → loc.alderwatch, 06:35 → 07:35.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung; die Worte trugen den Weg"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Extraktor setzte die Schreiberin (npc.alderwatchguild_clerk) beim Stadteintritt nach loc.alderwatch (present ohne Halle); ohne Wirkung, t50 holte DESK-03 den Weg zur Halle nach."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 50,
+   "intent": "An der Theke den Wolfsauftrag abgeben und den Lohn verlangen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; DESK-03 fügte den Weg zur Halle ein (er stand im Stadtknoten)",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "„MOVES — to the counter, within Alderwatch“ → „GOES — to Adventurers' Guild hall … (booked)“ → „TURNS IN — \"Wolf Cull at Sheepcote Downs\" … pays 70 gold. Wallet 140 gold“; XP +450 → Stufe 4; Brett Tag 1 abgelaufen (Boars, Catacombs, Censer expired). Erzählung: „the same broad, ink-stained woman as before“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 51,
+   "intent": "Sich dem Brett zuwenden und die Aushänge lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“ (Brett Tag 2).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Den Aushang für Deadman's Rise an der Theke annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Walk the Hut on Deadman's Rise\" at the Guild desk“, quest.status listed → active (REACH), Zettel. Kein Bergungsauftrag.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Freie Punkte verteilen (#assign str 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„STR +3 -> 14 · VIT +2 -> 12 · Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 54,
+   "intent": "Den Zettel nehmen, aufbrechen und im Reisepanel den Weg nach Westen ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to shepherd's hut on Deadman's Rise“; 07:50 → 08:50, quest.progressed REACH erfüllt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung; die Worte trugen den Weg"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Bedienwort im Spieltext („check the travel panel for the way west“); der Planer machte daraus eine Spielhandlung („DOES — … It books nothing“), harmlos. „NOTHING TO DO — he holds Guild contract slip … already“ richtig."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 55,
+   "intent": "Den heruntergefallenen Kaminstein nehmen und in die Hütte treten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„TAKES — fallen chimney stone along.“ + „GOES — to inside the hut, a place not known yet“; gebucht blieb er an der Hütte (kein neuer Ort), richtig.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"fallen chimney stone\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 56,
+   "intent": "Den Stein am Herd ablegen und den Zettel prüfen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„DROPS — fallen chimney stone; it stays here“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 57,
+   "intent": "Die Wölfe sein lassen und zur Gilde zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Adventurers' Guild hall, Alderwatch“; 08:50 → 09:50, quest.ready („Alaric has returned to Alderwatch …“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Den Zettel hinlegen und die Erledigung melden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "„TURNS IN — \"Walk the Hut on Deadman's Rise\"“, coin pc +50 (140 → 190), XP +225 → Stufe 5 (need 400); nacherzählte Auszahlung abgewiesen (REJECTED coin.gift:guild_payout, Korrektur „The Guild pays a contract's reward only when Alaric turns it in …“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Unterschreiben, die Münzstapel nehmen, dem Mann im Umhang zunicken",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 4,
+   "evidence": "NOTHING TO BOOK (50 Gold seit t58 gebucht); Erzählung „The two stacks of gold went into his palm“, Korrektur zur Nacherzählung; keine Doppelbuchung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 60,
+   "intent": "Freie Punkte verteilen (#assign vit 5)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„VIT +5 -> 17 · Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 61,
+   "intent": "In der Gildenhalle bis zum Morgen rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„RESTS until morning — resolved by the engine: 1330 minutes pass; it is now Day 3, 08:00 … HP 73→160/160, STA 60→100/100“; kostenlos.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "rest-duration=until morning",
+     "rest-start"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Blick 1: tab-rest; Blick 2: rest-start noch geschlossen („nothing was sent“, richtige Sperre), dann gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 62,
+   "intent": "Sich strecken und das Brett ansehen (dazu Klick auf einen alten Aushang)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; der Knopf auf den Vortagsaushang wurde richtig nicht angenommen, das Brettlesen gelang",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„READS the Novice board“; Brett Tag 3, alte Aushänge expired (u. a. quest.wolves_bolding_down_on_sheepcote). Neu auch ein Bergungsaushang („A silver-shod shepherd's crook left at the hut on Deadman's Rise … Forty-five gold“), nicht angenommen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.wolves_bolding_down_on_sheepcote"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Aushang vom Vortag (Brett Tag 2): validateActionSelection → previewQuestAcceptance „the listing expired“ mit dem BOARD-02-Text per tell, keine Auswahl angehängt (Anzeige des Textes im Lauf nicht belegt); die Worte lasen das heutige Brett"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 63,
+   "intent": "Den Wolfsjagd-Aushang annehmen (siebzig für drei Wölfe)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.alderwatchguild_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"Drive Down the Sheepcote Wolves\" at the Guild desk“, quest.status listed → active (3 Wölfe), Zettel.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.drive_down_the_sheepcote_wolves"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 64,
+   "intent": "Dem Mann im Umhang zunicken und zum Schäferpfad auf den Nordhängen aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.cloaked_adventurer",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to Sheepcote Downs, Alderwatch countryside“ → the combe below the north-edge scree, Sheepcote Downs (neuer Teilort im bekannten Gebiet); 08:05 → 09:20.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 65,
+   "intent": "Das Zeichen lesen und den Spuren zum Abzug folgen, Axt bereit",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„GOES — to the two prints toward the drain, a place not known yet“; Wolf I (mon.monwolfcombe_drain_1) erscheint; Korrektur „… has not committed an attack“ (Erzähler-Überzug zurückgenommen).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Neuer Ort mit dem Namen „the two prints toward the drain“ (Spurbeschreibung als Ortsname); Spieler und Erzähler sprechen ab hier von einer Axt, obwohl er das Starter-Langschwert führt (t76 wieder „longsword“). Ohne mechanische Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 66,
+   "intent": "Füße setzen und zuschlagen, wenn der Wolf heran ist",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Wolf an MEDIUM, kein Schritt erklärt (ein Schlag „as it closes“ hat keine Engine-Form); richtige Ablehnung mit Lösung; dazu Weltübernahme unvollständig (1 Zeile verworfen)",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "„COMBAT — not possible: Gray Wolf I is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.“ + „WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand“; t67 ohne Folgeschaden.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 67,
+   "intent": "Sich stemmen und den Ansprung abfangen (Guard)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Guard außerhalb eines Kampfes nicht ausführbar (der Wolf hatte laut Engine noch nicht angegriffen); richtige Ablehnung ohne Ausweg; narrator_contradiction",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "outcome note „Guard: NOT EXECUTED — this non-restorative Skill is resolved in combat only. No cost or defensive effect was applied“; sichtbar: „Skill not executed outside combat (nothing spent, no effect)“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter; den Zug spielten die Worte"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Der Erzähler erzählte t66/t67 den Ansprung und ein Ringen „chest to chest“, die Engine hatte keinen Angriff des Wolfs gebucht (Korrektur t65). Spieler: „*i brace and meet its lunge*“ → „Skill not executed outside combat (nothing spent, no effect)“ – richtig, aber englisch und ohne Weg (Angriff mit Schritt näher oder Warten). Klasse 2 (Erzähler) mit geringem Produktanteil (Meldung ohne Ausweg); nicht blockierend, t68 begann der Kampf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 68,
+   "intent": "Die Hüfte aus den Kiefern reißen und mit Heavy Slash auf den Schädel schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "„COMBAT START Initiative: Gray Wolf I 13 · Alaric 9“; Biss HP 160 → 157, Heavy Slash tötet Wolf I, XP +180, Beute Fell und Fang. Kampfbeginn nach zwei Zusatzeingaben (t66, t67).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen)",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.monwolfcombe_drain_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählung bzw. extrahierter Fortschrittstext nannte nach dem ersten Kill dieses Auftrags „2 of 3“; die Engine zählte 1 von 3 (t80 Korrektur „2 of 3“ nach dem zweiten). Ohne Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 69,
+   "intent": "Die Axt abwischen und am Abzug lauschen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„WAITS listening at the drain, blade ready for a while (at most 120 …)“; 09:35 → 10:45.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Noch einmal zum Abzug sehen, zurücktreten und zum Pfad gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the trail, a place not known yet“ → neuer Teilort the trail, 10:45 → 11:00.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "Dem Pfad zu Dächern und Rauch folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to the roofs and smoke, within the trail“; Wolfspaar J/K (mon.monwolves_trail_pair_1/2) erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "Die Wölfe ankündigen („two more pelts for the count“) und die Axt anheben",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Drohung ohne Angriffswahl, die Wölfe zogen sich zurück",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "NOTHING TO BOOK; das Paar verlässt die Szene (present leer), kehrt t77 mit denselben IDs zurück.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "Weiter zum Pferch gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to shepherd's fold on Sheepcote Downs“ (bekannte ID, Rückkehr), Hulda und Hunde dieselben IDs; Hulda: „Still in one piece, then.“ … „There's water in the butt and bread on the table“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 74,
+   "intent": "Fragen, wo die Wölfe hereinkommen, und sich am Wasserfass waschen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„DOES — \"i sit by the water butt to clean up\" … It books nothing“; Hulda zeigt die Lücke im Gatter und die Spuren des Paars.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 75,
+   "intent": "Brot und Käse (angeboten) essen und den Hinterhalt an der Lücke ankündigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "npc.hulda",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Angebot t74 „There's bread and the rest of the cheese on the table if you've not eaten“ → „TAKES — bread and the rest of the cheese (1 portion)“, „EATS …“, „GOAL NOTED — \"set an ambush …\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 76,
+   "intent": "Schnur und Hürde aus dem Stall holen, an der Lücke aufbauen, bis zur Dämmerung warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Hulda hatte die Werkzeuge angeboten („the tools are on the pegs in the byre“); „TAKES — strong cord …“, „TAKES — spare hurdle …“, „MOVES — to the rail gap“, „DOES — \"rig them near the gap\"“, „WAITS for dusk until evening … 405 minutes“ (Planer einmal repariert).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "Sich an die Böschung setzen, Hand an der Schnur, auf volle Dunkelheit warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„WAITS settled against the bank …“; → 19:40, das Wolfspaar J/K kommt mit denselben IDs zurück.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 78,
+   "intent": "Von der Böschung aufspringen und den Rüden an der Lücke mit Heavy Slash nehmen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Rüde an SHORT, kein Schritt erklärt (der Planer las nur den Schlag; „come up off the bank“ ist keine ausdrückliche Annäherung); richtige Ablehnung mit Lösung",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„COMBAT — not possible: Gray Wolf K is at SHORT; Heavy Slash reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.“",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 79,
+   "intent": "Per HUD näher gehen und Heavy Slash auf Gray Wolf K",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: beim Kampfbeginn handelte der Gegner zuerst; die erklärte Annäherung ging verloren (weder approachBeforeFight noch approachInstead), Meldung mit veraltetem Abstand und falschem Grund",
+   "npc_return": null,
+   "watch": [
+    "new_issue:approach_lost_at_combat_start"
+   ],
+   "quality": 2,
+   "evidence": "encounter.started enc.t72 (Reihenfolge K › Alaric, „target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn“), Record K „move away SHORT -> MEDIUM“, dann illegal; kein Schritt, nichts gebucht.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.monwolves_trail_pair_2",
+     "action:skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "refused_false",
+    "issue": "Blick 1 richtig gesperrt („HUD-Auswahl nicht sendbar: Aktionsziel wählen.“); gesendet „Näher gehen → Heavy Slash → Gray Wolf K“: Kampf begann, K wich zuerst aus, sein erklärter Schritt wurde nicht gemacht und der Grund lautet „no movement was declared“"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "hud",
+    "ok": false,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Spieler (HUD): „Näher gehen → Heavy Slash → Gray Wolf K“. Engine: „COMBAT START … Gray Wolf K: moves away (SHORT → MEDIUM) — narrated intent · Alaric: not possible — Gray Wolf K is at SHORT; Heavy Slash reaches ENGAGED at most and no movement was declared with it (step closer first) (nothing spent, nothing rolled)“. Erwartet nach der Annäherungsregel (N5 B, ENT-421): der Schritt wird gemacht, nur der Schlag nicht. Ursache: src/engine.js combatTurn ruft approachBeforeFight nur, wenn der Probelauf illegal ist und keine Records hat (hier hatte K schon gehandelt); src/combat.js runCombat prüft die Auslöseaktion im eigenen Zug und ruft approachInstead, das mit „if (!ctx.c || !ctx.state?.encounter) return null“ beginnt – beim Kampfbeginn im selben Zug ist state.encounter noch nicht gesetzt, also kein Schritt; die Meldung aus attackAction nennt den alten Abstand. Dazu Bericht group_stayed_out: Gray Wolf J blieb zunächst außerhalb des Kampfes. Nicht blockierend: t80 tötete er J mit derselben HUD-Wahl."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 80,
+   "intent": "Per HUD näher gehen und Heavy Slash auf Gray Wolf J",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "mon.monwolves_trail_pair_1 tot (STA 88); Korrektur „\"Drive Down the Sheepcote Wolves\" is still IN PROGRESS: the engine counts 2 of 3“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "select-skill:warrior.heavy_slash",
+     "select-target:mon.monwolves_trail_pair_1",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "zwei Blicke mit dem ungültigen Schlüssel „action:send“ (Harness, nichts gesendet), dann gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 81,
+   "intent": "Das Schwert senken, den letzten Wolf laufen lassen, nach den Schafen sehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: der Planer machte die Worte zur Arbeit „checking on the ewes“ (mode fight) und ließ das Abwarten weg → Ablehnung des ganzen Satzes",
+   "npc_return": null,
+   "watch": [
+    "new_issue:no_pass_in_fight"
+   ],
+   "quality": 2,
+   "evidence": "Plan activity kind work „checking on the ewes“, Notiz „not possible during a fight“; nichts gebucht; Korrektur „2 of 3“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„*i lower my sword and let the last one run, then check on the ewes*“ → „NOT TAKEN — not possible during a fight: \"i lower my sword and let the last one run, then check on the ewes\"“. Das Laufenlassen ist ein Abwarten im Kampf (t82 „keep the blade up and wait“ ging durch); der Planer plante nur activity work. Klasse 2 (Planer) mit Produktanteil: die Ablehnung nennt keinen Weg (Warten/Passen), ein Pass-Steuerelement ist im Lauf nicht belegt. Nicht blockierend (t82)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 82,
+   "intent": "Klinge oben halten und abwarten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Wolf K flieht (escaped), encounter.ended, XP +145 („Combat XP (Gray Wolf J 145)“), Fell und Fang; XP 490/500 auf Stufe 5 (kein Aufstieg fällig: 5 × 100). Auftrag 2/3 offen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    22,
+    23,
+    24
+   ],
+   "cause": "Tempelbehandlung für 1 Gold nie gebucht: t22 das Angebot „if you've it“ galt als offene Bedingung (COND-01/FIN-UNV) → freie Zahlungskarte statt Kauf (falsche Ablehnung); t23 nur „Bezahlen…“ geklickt, Worte ohne Zahlung, Karte verfiel; t24 #pay auf die verfallene Karte richtig abgelehnt, ohne Hinweis auf das neue feste Angebot; t25 aufgegeben",
+   "length": 3
+  },
+  {
+   "turns": [
+    44,
+    45,
+    46
+   ],
+   "cause": "Huldas acht Gold nie gebucht: t43 Quittungskarte statt Buchung (Extraktor ohne money, giftFree liest said nicht), t44 nur „Annehmen…“ geklickt, Karte verfiel; t45 #pay richtig abgelehnt; t46 Griff nach den Münzen ohne Buchung, der Erzähler erzählt sie als genommen; danach aufgegeben",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind done, why null}: der Leitfaden lief planmäßig bis maxTurns 82 (2 Erschaffung + 80 Eingaben), report „abgeschlossen: alle Pflicht-Etappen erreicht“. Speicherstand „integrity: OK“ (0 fold errors, 0 validation problems), safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Profil unverändert, Geheimnis-Scan sauber.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Worte zahlten, 20 Gold), Marsh Adder (Kampf t15/t16, Abgabe t17 über DESK-02, 40 Gold, Stufe 2), Tempel t21–t24 ohne Behandlung, Wolf Cull an den Sheepcote Downs (vier Kills t33/t34 und t40/t41, Abgabe t50 über DESK-03, 70 Gold, Stufe 4), Hulda t42–t47 (Geschenk der Felle, ihre acht Gold nie gebucht), Walk the Hut on Deadman's Rise (REACH, t52–t58, 50 Gold, Stufe 5), Rast t61, Drive Down the Sheepcote Wolves (t63; Wolf I t68, J t80, K entkam t82; offen 2/3). Fünf Kämpfe, keiner verloren, kein Rückzug, keine Kapitulation. Endstand Gold 190, Stufe 5, XP 490/500, HP 157/160, Tag 3 19:40 am Pferch.",
+  "Geld: vier Buchungen, jede genau einmal: 50 − 20 (t5) + 40 (t17) + 70 (t50) + 50 (t58) = 190 = Endstand. Nacherzählungen abgewiesen (t58 coin.gift guild_payout, t59 Stapel nacherzählt, t18 „pocket the coin“ ohne Buchung). Kupfer nur erzählt (t18, t27 Brückenzoll „a copper nothing“), nie gebucht. Nicht gebucht: 1 Gold Tempel (t22–t24) und 8 Gold von Hulda (t43–t46, im Erleben genommen). Fehlbuchungen im Zustand: 0.",
+  "Klasse 1: t22 Tempelangebot „That's a one-gold offering to the pool, if you've it.“ → freie Zahlungskarte statt Kauf (Wiederkehr COND-01/FIN-UNV, finance_evidence CONDITIONAL_IF); t79 HUD „Näher gehen → Heavy Slash → Gray Wolf K“ beim Kampfbeginn: der Wolf handelte zuerst, sein Schritt ging verloren, Grund „no movement was declared“ (engine.js combatTurn/approachBeforeFight, combat.js approachInstead verlangt state.encounter). Beide nicht spielblockierend; t22 kostete das Ziel Behandlung.",
+  "Klasse 2: t43 Huldas klar erzählte Zahlung („eight gold … pushed them his way“) nur als Quittungskarte (Extraktor ohne money; world.js giftFree liest said nicht, Produktanteil), t46 Münzen erzählt genommen, nichts gebucht; t67 Erzähler erzählt Ansprung und Ringen ohne Engine-Angriff, Guard außerhalb des Kampfes ohne Ausweg; t81 „let the last one run“ als Arbeit geplant → NOT TAKEN statt Abwarten. Klasse 4: t23/t44 nur der erste Kartenschritt (Bezahlen…/Annehmen…) plus Worte, Karten verfielen; t19 „con“; t54 „travel panel“.",
+  "Positiv: D1 genau (t4 Karte, t5 Worte zahlten), drei Abgaben ohne Doppelbuchung, DESK-02 (t17) und DESK-03 (t50) griffen richtig, BOARD-02 (t62) wies den Vortagsaushang ab und die Worte lasen das neue Brett; Kill-Zählung stabil (2/4, 3/4, 4/4; 2/3), Erzähler-Todesüberzug t34 richtig zurückgenommen; Hulda, Schreiberin, Hunde und Wolfspaar J/K mit denselben IDs über Tage; keine Ortsdrift; Reichweitenablehnungen t66/t78 nannten die Lösung. Gegenüber N7 (Tod t25 an der Furt) kam keine Zoll- oder Kapitulationslage: der Spieler ging nach Westen; SURR-01 blieb ungeprüft."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage: kein Kampf gegen Personen, keine Forderung, kein Kapitulations- oder Angebotsversuch; alle fünf Kämpfe gegen Tiere, niedrigste HP 73 (t40), nie in Not. Die N7-Lage (Furtzoll auf der Oststraße, t17–t25) entstand nicht, weil der Spieler den Natternauftrag, den Tempel und dann die Wölfe im Westen wählte; der einzige Zoll (Sheep Bridge t27) wurde erzählt erlassen („a copper nothing that cost him only a nod“).",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen Aushang mit Status expired. Der Klick t62 galt einem Vortagsaushang, der zum Klickzeitpunkt noch „listed“ war (listedToday falsch) → BOARD-02-Pfad, nicht der Nachtrag.",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf, keine gezeigte Ware (Brot t75 und Werkzeug t76 waren angeboten und gratis).",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“ gewählt.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    43
+   ],
+   "effect": "Nicht ausgelöst: t43 meldete der Extraktor Huldas Zahlung ohne money-Feld; giftFree prüft Geldworte neben said (RCPT-01) nur mit money.quote, ohne money greift weder said noch der neue Pfad → Quittungskarte. Gleiches Symptom wie im RCPT-01-Befund (klar erzählte Zahlung nicht gebucht), andere Variante; die Karte verfiel t44 (Spieler klickte nur „Annehmen…“).",
+   "harm": "keiner durch die Änderung; das Symptom kehrte über einen anderen Pfad wieder (8 Gold verloren, Klasse 2 mit Produktanteil)"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text, keine D6-Meldung (t79 war eine Engine-Ablehnung im Kampf, kein Planwiderspruch).",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Hindernis am Weg; alle Wege kamen an.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen eigenen, abgegebenen oder gescheiterten Auftrag.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": true,
+   "turns": [
+    50
+   ],
+   "effect": "t50 stand er nach „take the left track toward alderwatch“ im Stadtknoten loc.alderwatch; „walk to the counter … wheres my wage?“ → „MOVES — to the counter, within Alderwatch“, „GOES — to Adventurers' Guild hall … (booked)“, „TURNS IN … pays 70 gold“. Richtig, 70 Gold genau einmal.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden mit Komma/Punkt am Satzanfang vor einer Handlung: „thanks beth“ (t8) und „your coin then, hulda“ (t46) stehen im Satz; „beth? im here about your adder“ (t9, Fragezeichen) betraf keine Handlung.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": true,
+   "turns": [
+    62
+   ],
+   "effect": "t62 „Annehmen“ auf dem Vortagsaushang quest.wolves_bolding_down_on_sheepcote: validateActionSelection → previewQuestAcceptance „the listing expired“ mit dem BOARD-02-Text (per tell; die Anzeige ist im Lauf nicht belegt), keine Auswahl; seine Worte lasen das Brett von Tag 3, t63 nahm er den neuen Wolfsaushang an.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "t4 pending mit Karte dec.pay.t4.1 (Gebühr erst in dieser Antwort genannt); t5 „*i pay the twenty gold*“ neben dem Knopf pay: (nur Bestätigung) → offer.accept, 20 Gold einmal, Novice F, Karte accepted.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon betreten (Old Crown Catacombs nur am Brett).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein angenommener Aushang mit Jungtierwort; alle Wolfsaufträge zählten ausgewachsene Wölfe ohne Widerspruch.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung im Text neben „Näher gehen“ (t79/t80 nur HUD).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Jeder HUD-Angriff mit gewählter Fähigkeit (Basic Attack t15, Heavy Slash t34, t41, t68, t79, t80).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf; Nehmen nur von Herrenlosem bzw. Angebotenem (Kaminstein t55, Brot t75, Schnur und Hürde t76).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": true,
+   "turns": [
+    17
+   ],
+   "effect": "t17 „ill head back to the guild and turn this in *i … head back toward town*“ → go loc.alderwatch.guild_hall + quest.turn_in in einer Nachricht: angekommen, 40 Gold einmal (großzügig gelesen, ohne Schaden).",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar (t61: rest-start im Blick geschlossen, dann gesendet).",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten; die einzige Todeskorrektur (t34 „killed none of the second“) war richtig.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv- oder Skill-Hinweis mit #passives; #assign über den bestehenden Befehl (t19 richtig abgelehnt, t20/t35/t53/t60 gebucht).",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Das Wolfspaar J/K zog sich t72 zurück und kam t77 mit denselben IDs wieder, ohne group_unclear-Ablehnung; der BACK-01-Pfad war nicht nötig.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 hatte SURR-01 keine Lage (keine Kapitulation, keine Forderung; der Spieler mied die Oststraße der N7-Todeslage). Von N7 keine Lage (BOARD-03-Nachtrag, SHOWN-01, HUD-20). Von N6 keine Lage (HUD-19, FORD-01, BOARD-03); RCPT-01 nicht ausgelöst, sein Symptom kam t43 über den money-null-Pfad wieder (Klasse 2 mit Produktanteil). Von N5 griffen DESK-03 (t50) und BOARD-02 (t62) richtig, ADDR-01 und HUD-18 ohne Lage. Früher: REG-01 (t4/t5) und DESK-02 (t17) richtig, die übrigen ohne Lage. Kein Schaden durch eine Änderung, keine Wiederkehr einer behobenen Ursache. Wiederkehr der bekannten offenen Ursache COND-01/FIN-UNV (t21/t22). Neu: t79 verlorene Annäherung beim Kampfbeginn (Klasse 1)."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (offer.accept über die Worte, Karte daneben), +40 Marsh Adder t17, +70 Wolf Cull t50, +50 Walk the Hut t58 → 190 = Endstand (run.json-Status und Digest). Abgewiesene Nachbuchungen: t58 REJECTED coin.gift:guild_payout (Auszahlung nacherzählt), t59 Korrektur zur erneut erzählten Übergabe der Stapel, t18 „pocket the coin“ ohne Buchung. Nicht gebucht: 1 Gold Tempel (Karte dec.pay.t20.1 verfallen), 8 Gold von Hulda (Quittungskarte dec.pay.t39.r1 verfallen; t46 erzählt genommen). Kupfer/Silber nie als Gold gebucht (t18 „a copper's worth of prayer“, t27 Brückenzoll „a copper nothing“ nur erzählt). Fehlbuchungen im Zustand 0; im Erleben 1 (t46, 8 Gold).",
+  "registration": "D1 eingehalten. t4 „good morning my name is alaric and im here to register“ → „REGISTERS — pending … he has not agreed to pay“, Karte dec.pay.t4.1; die Schreiberin nannte erst in dieser Antwort „a one-time fee of twenty gold“. t5 „*i pay the twenty gold* alaric, from here in alderwatch“ + HUD pay: (öffnet nur die Bestätigung) → offer.accept, coin −20, guild.registered Novice, Power Rank F, Gildenplakette, Karte accepted. Keine Doppelbuchung.",
+  "turn_ins": "Drei Abgaben, je einmal: t17 Marsh Adder in the Reed Court 40 Gold, XP 115 (DESK-02, Weg und Abgabe in einer Nachricht); t50 Wolf Cull at Sheepcote Downs 70 Gold, XP 450 (DESK-03, aus dem Stadtknoten); t58 Walk the Hut on Deadman's Rise 50 Gold, XP 225 (REACH, quest.ready t57). Offen bei Laufende: Drive Down the Sheepcote Wolves 2/3 (K entkam t82). Keine Trophäen verlangt; Beute blieb sein bzw. wurde t43 Hulda geschenkt.",
+  "stat_points": "Vier Verteilungen nach den Aufstiegen t17 (→2), t34 (→3), t50 (→4), t58 (→5): t19 „#assign str 2 vit 2 con 1“ richtig abgelehnt („unknown stat \"con\"“ mit Verwendung), t20 STR+2 VIT+2 AGI+1, t35 STR+3 VIT+2, t53 STR+3 VIT+2, t60 VIT+5. Endwerte STR 14, VIT 17, AGI 6. Kein Aufstieg bei t82 fällig: XP 490 < 5 × 100 (progression.js awardXp, xp_to_next_per_level 100).",
+  "temple_payment_t21_t25": "Bestätigt, Klasse 1 (bekannt offen). t21 Priester: „That's a one-gold offering to the pool, if you've it.“ → Korrektur „not binding: the reply names an open condition (\"if\")“. t22 „the prayer and salve *i say and pay the one gold*“ → Plan pay → „NOT PAID — payment card dec.pay.t20.1 … words do not“; der Erzähler erzählte Zahlung und Behandlung (Korrektur overreach). t23 HUD „Bezahlen…“ + Bitte ohne Zahlungswort → Karte verfiel, Priester nennt neu „one gold to the pool“ (offer.t46.4 fest). t24 „#pay dec.pay.t20.1“ → keine offene Karte. t25 aufgegeben. Ursache: finance_evidence.js CONDITIONAL_IF/openConditionNear („if you've it“), FIN-UNV (eine Bestätigung macht den unbestätigten Preis nie bindend). Geld geschützt, Ziel verloren.",
+  "hulda_gift_t43_t46": "Bestätigt, Klasse 2 mit Produktanteil. t43 schenkte er Hulda Felle und Fänge (gebucht, gewollt). Die Erzählung zahlte ihm „eight gold … pushed them his way“; der Extraktor meldete coin.gift ohne money → world.js giftFree: near nur mit money.quote, said („She counted out coins on the table between the bowls: eight gold“) wird ohne money nicht gelesen → Quittungskarte dec.pay.t39.r1 (8 Gold). t44 nur „Annehmen…“ + Worte → verfallen; t45 #pay → keine Karte; t46 „*i reach for the coins on the table*“ → NOTHING TO BOOK, Erzählung „She watched his hand close over the coins“. 8 Gold im Erleben, nie im Zustand.",
+  "combat_approach_t66_t79": "t66 (Wolf I an MEDIUM, Worte ohne Schritt) und t78 (Wolf K an SHORT) richtig abgelehnt mit „step closer first“. t79 HUD „Näher gehen → Heavy Slash → Gray Wolf K“: Kampfbeginn, K (Initiative 15) wich zuerst aus (SHORT → MEDIUM), danach „Alaric: not possible — Gray Wolf K is at SHORT … no movement was declared with it“ – sein erklärter Schritt fiel weg (Klasse 1). engine.js combatTurn: approachBeforeFight nur bei illegalem Probelauf ohne Records; combat.js approachInstead gibt ohne state.encounter null zurück. Vergleich t33: dort handelte er zuerst, die Annäherung ging durch. t80 dieselbe Wahl auf J gelang.",
+  "pass_in_fight_t81": "„*i lower my sword and let the last one run, then check on the ewes*“ → Plan activity work „checking on the ewes“ → „NOT TAKEN — not possible during a fight“. Das Abwarten fehlte im Plan; t82 „keep the blade up and wait“ ließ K entkommen und beendete den Kampf. Klasse 2 (Planer) mit Produktanteil (Ablehnung ohne Weg).",
+  "fights_and_flight": "Fünf Kämpfe, alle gewonnen bzw. Gegner entkam: enc.t15 Natter (t15/t16), enc.t30 Wölfe E/F (t33/t34), enc.t36 Wölfe G/H (t40/t41), enc.t61 Wolf I (t68), enc.t72 Paar J/K (t79–t82, K floh). Kein eigener Rückzug, keine Flucht, keine Kapitulation, kein Tod. Niedrigste HP 73 (t40). XP-Buchungen je Kampfende, keine Doppelzählung.",
+  "travel": "16 Wege mit Ziel, alle angekommen (Gildenhalle t3, t17, t25, t50, t57; Schilfbeete t8; Tempel t21; Sheepcote Downs t27, t64; Pferch t42, t73; Oststraße t48; Alderwatch t49; Hütte Deadman's Rise t54; Zwei Spuren t65; Pfad t70), 10 Szenenschritte. Kein Halt unterwegs, kein verlorener Wunsch, keine Reise zwischen Städten. Seltsame Ortsnamen ohne Wirkung (t65 „the two prints toward the drain“).",
+  "n7_comparison": "Derselbe Seed starb auf N7 (P3-W-43001) in t25 am Furtzoll der Oststraße nach abgelehnten Kapitulationen. Auf N8 wählte der Spieler nach der Anmeldung den Natternauftrag, den Tempel und den Wolfsauftrag im Westen; der Weg zum Obstgarten (Boars in the Cider Orchard, Stufe 4) wurde nie begangen. Eine Zoll-, Forderungs- oder Kapitulationslage trat nicht auf; der Brückenzoll t27 wurde erzählt erlassen. SURR-01 ist mit diesem Lauf weder bestätigt noch widerlegt.",
+  "recovery_contracts": "Kein Bergungsauftrag angenommen; Bergungsaushänge nur am Brett (The Verger's Silver Censer Tag 1, der Schäferstab auf Deadman's Rise Tag 3). D4 nicht anwendbar; GIVE-DESK hatte keine Lage.",
+  "known_causes": "Wiederkehr bekannter offener Ursachen: COND-01/FIN-UNV t21/t22 (Tempel, „if you've it“). Keine Lage für GIVE-DESK (kein Vertragsgegenstand), keine Gruppen-/Absprache-Ablehnung (t47 Zusage an Hulda ohne Ablehnung), keine Ortsdrift (alle Buchungen am erzählten Ort), keine falsche Todeskorrektur aus combat_truth (t34 richtig). Keine Wiederkehr einer behobenen Ursache; das RCPT-01-Symptom kam über einen anderen Pfad (t43, money null).",
+  "npc_reuse": "Gut: Schreiberin npc.alderwatchguild_clerk t3–t63 (t50 „the same broad, ink-stained woman as before“), Beth t7–t17, Priester t21–t24, Hulda t27–t82 über drei Tage (t73 „Still in one piece, then.“), Hunde t27–t82, Gast am Kamin t6–t63, Mann im Umhang t62–t64, Wolfspaar J/K t71 und t77 mit denselben IDs. Bestätigte Dubletten 0. Mögliche Kreatur-Dubletten (Klasse 3): erzähltes Rudel wolf_pack_sheepcote_1–4 (t28) nie wiederverwendet. Schreiberin t17–t20 nicht in present, t49 in den Stadtknoten gesetzt (Klasse 3).",
+  "false_refusals": "Drei: t22 (Tempelangebot als offene Bedingung, freie Karte statt Kauf, COND-01), t79 (HUD-Annäherung beim Kampfbeginn verloren), t81 (Laufenlassen im Kampf als Arbeit geplant, NOT TAKEN). Richtige Ablehnungen: t19 (con), t24 und t45 (verfallene Karten), t66 und t78 (Reichweite, Lösung genannt), t67 (Guard außerhalb des Kampfes). HUD: t62 Vortagsaushang richtig abgewiesen, t79 Blick 1 richtig gesperrt („Aktionsziel wählen“), t61 rest-start im Blick geschlossen."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen; angenommen wurden drei Jagdaufträge und ein REACH-Auftrag (Walk the Hut on Deadman's Rise). Bergungsaushänge (Silberweihrauchfass Tag 1, Schäferstab Tag 3) nur am Brett.",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 40,
+  "success_rate": 0.889,
+  "blockades": [
+   "t44–t46 Huldas acht Gold: Quittungskarte verfiel vor der Bestätigung, danach kein Weg zum Geld (aufgegeben)"
+  ],
+  "world_drift": "gering: keine Ortsdrift, Orte und Personen stabil (Hulda, Schreiberin, Hunde, Wolfspaar mit denselben IDs über Tage); Abweichungen nur erzählerisch: 8 Gold im Erleben genommen, im Zustand nie (t46), Axt statt Langschwert (t65–t75), Spurname als Ort (t65), Fortschrittstext „2 of 3“ nach dem ersten Kill (t68), Ansprung ohne Engine-Angriff (t66/t67).",
+  "note": "Eingaben 41–80 = t43–t82: 36/40 legitim (nicht: t45, t66, t67, t78), 32/36 sofort (nicht: t44, t46 Huldas Karte; t79 Annäherung verloren; t81 Abwarten als Arbeit), 2 falsche Ablehnungen (t79, t81), 4 richtige, 0 Fehlbuchungen im Zustand. Mittlere Qualität 3.85 gegen 4.05 in t3–t42 (38/40 legitim, 36/38 sofort, 1 falsche Ablehnung t22). Spielbar bis zum Ende: zwei Aufträge angenommen, einer abgegeben, ein dritter 2/3, Rast und neue Tageszeit ohne Fehler."
+ },
+ "blockades": [
+  {
+   "cause": "Zahlungskarte verfällt vor der Bestätigung, danach kein Weg zur Leistung (Tempel): Auslöser COND-01 (t22, Klasse 1), dann nur „Bezahlen…“ geklickt (t23, Klasse 4), #pay auf die verfallene Karte (t24)",
+   "turns": [
+    22,
+    23,
+    24
+   ],
+   "length": 3,
+   "product_fault": "ja (t22, bekannte offene Ursache COND-01/FIN-UNV); t23/t24 Spielweise mit stummem Kartenverfall",
+   "effect": "Behandlung für 1 Gold nie gebucht, HP blieben 79/85 bis zur Rast t61; Spiel lief weiter",
+   "resolved": "nein (t25 aufgegeben)"
+  },
+  {
+   "cause": "Quittungskarte verfällt vor der Bestätigung, danach kein Weg zum Geld (Hulda): Auslöser Extraktor ohne money (t43, Klasse 2 mit Produktanteil giftFree), nur „Annehmen…“ geklickt (t44, Klasse 4), #pay auf die verfallene Karte (t45), Griff nach den Münzen ohne Buchung (t46)",
+   "turns": [
+    44,
+    45,
+    46
+   ],
+   "length": 3,
+   "product_fault": "teilweise (giftFree liest said nicht ohne money; Kartenverfall ohne Hinweis); Hauptauslöser Modell und Spielweise",
+   "effect": "8 Gold im Erleben genommen, im Zustand nie gebucht; Spiel lief weiter",
+   "resolved": "nein (aufgegeben)",
+   "note": "Derselbe Mechanismus (Karte verfällt mit der nächsten Handlung, der Spieler hatte nur den ersten Kartenschritt geklickt) trat in zwei Abschnitten auf; das erfüllt auch das Kriterium „≥2 Abschnitte“."
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 4,
+  "turns_mixed": 20,
+  "turns_text": 56,
+  "combat_turns_hud": 8,
+  "refused_false": 1,
+  "harness": 4,
+  "remarks": "Gezählt über die 80 Eingaben t3–t82 (run.json turns[].via). Rein HUD: t41 (Heavy Slash), t61 (#rest until morning), t79 und t80 (Näher gehen → Heavy Slash). Gemischt: t5, t23, t44 (Kartenknöpfe, nur der erste Schritt), t7, t26, t62, t63 (Brettknöpfe), t15, t33, t34, t67, t68 (Kampf), t27, t46, t48, t49, t54, t56, t59 (Reiter ohne Wirkung), t55 (Boden-Entwurf). Kampfzüge mit HUD: t15, t33, t34, t41, t67, t68, t79, t80. Falsche HUD-Ablehnung: t79 (Schritt beim Kampfbeginn verloren). Richtige Sperren: t62 Vortagsaushang, t79 Blick 1 „Aktionsziel wählen“, t61 rest-start geschlossen. Harness (ungültige Schlüssel, nichts gesendet): t22 „pay-yes:temple_salve“, t24 „#pay dec.pay.t20.1“, t33 „action-send“ (nicht auf dem Bildschirm), t80 zweimal „action:send“; dazu t1 in der Erschaffung. Kartenknöpfe „Bezahlen…“/„Annehmen…“ öffnen nur die Bestätigung (hub.js paymentsHtml); t5 zahlten die Worte, t23 und t44 verfielen die Karten. Kein runner_not_sent. Spielerseitig 31 ungültige JSON-Entscheidungen und eine zu lange Nachricht (t47, nachgefragt), Klasse 6 ohne Wirkung auf das Spiel."
+ },
+ "profile_fidelity": {
+  "inputs": 80,
+  "prose": 69,
+  "commands": 8,
+  "hud_share": 0.125,
+  "hud_buttons": 3,
+  "hud_with_text": 7,
+  "chars_median": 72.0,
+  "chars_p75": 87.0,
+  "chars_p90": 116.0,
+  "words_median": 16.0,
+  "sentences_mean": 1.74,
+  "asterisk_share": 0.986,
+  "quoted_share": 0.014,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.987,
+  "apostrophe_used_per_msg": 0.01,
+  "apostrophe_dropped_per_msg": 0.2,
+  "planner_acts_mean_prose": 1.1,
+  "runner_hud": {
+   "turns": 80,
+   "hud_only": 4,
+   "mixed": 20,
+   "text": 56,
+   "share": 0.3
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-W-43001-N8 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 72 gegen 43,5 Zeichen, 16 gegen 9 Wörter), 1,74 Sätze (Mensch 1,55); Stil passt (Kleinschreibung 1,0, Sternchen 0,986, ein Apostroph in 80 Eingaben, 0,2 weggelassen je Nachricht gegen 0,57). Bedienung: komponierte HUD-Aktionen 0,125 gegen 0,621; mit Runner-Schritten 24/80 Züge mit HUD (0,3). Planerakte je Prosaeingabe 1,1 (Mensch 0,55). Kein Profilbruch (längste Eingabe t17 mit 140 Zeichen, keine über 220); Großbuchstaben nur in den HUD-Beschriftungen t41, t79, t80."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "runner_stop": true,
+   "class_note": "Planmäßiges Ende nach maxTurns 82 des Leitfadens (2 Erschaffung + 80 Eingaben), Bericht „abgeschlossen: alle Pflicht-Etappen erreicht“ (2/2). Integrität OK, safeContinuations 0, keine Transport-, Seiten- oder Serverfehler. Kein Tod, kein Produktabbruch; product_abort false."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "Angenommen: Marsh Adder in the Reed Court (t7, abgegeben t17, 40 Gold), Wolf Cull at Sheepcote Downs (t26, abgegeben t50, 70 Gold), Walk the Hut on Deadman's Rise (t52, REACH, abgegeben t58, 50 Gold), Drive Down the Sheepcote Wolves (t63, offen 2/3). Tag-1-Aushänge liefen mit der Abgabe t50 ab, Tag-2-Aushänge mit dem Brett t62; t62 Klick auf einen Vortagsaushang richtig abgewiesen."
+  },
+  "hunts": {
+   "attempted": 3,
+   "completed": 2,
+   "detail": "Natter 1/1 (t16); Wolf Cull 4/4 (E t33, F t34, G t40, H t41); Drive Down 2/3 (I t68, J t80; K entkam t82). Zählungen ohne Widerspruch; Korrekturen „2 of 4“, „3 of 4“, „2 of 3“ richtig; Erzähler-Todesüberzug t34 zurückgenommen."
+  },
+  "fights": {
+   "count": 5,
+   "won": 5,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t15 Giant Marsh Adder A (t15 Basic Attack per HUD, Biss 6; t16 Heavy Slash, XP 75); enc.t30 Gray Wolf E/F (t33 Annäherung + Heavy Slash, t34 Heavy Slash, XP 120, Stufe 3); enc.t36 Gray Wolf G/H (t40, t41, HP 78 → 73, XP 180); enc.t61 Gray Wolf I (t66 Reichweite, t67 Guard außerhalb, t68 Beginn per HUD, Biss 3, Heavy Slash, XP 180); enc.t72 Gray Wolf J/K (t78 Reichweite, t79 Beginn mit verlorenem Schritt, t80 J tot, t81 NOT TAKEN, t82 K entkommen, XP 145). „won“ zählt t82 mit (Gegner floh)."
+  },
+  "npc_continuity": {
+   "established": 7,
+   "returns": 34,
+   "reused": 34,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiberin npc.alderwatchguild_clerk (t3), npc.fireplace_bigman (t6), Beth npc.beth (t7), npc.the_old_priest und npc.the_young_priest (t21), Hulda npc.hulda (t27), npc.cloaked_adventurer (t62). Rückkehr mit derselben ID in 34 Eingaben (Schreiberin über drei Tage, Hulda t27–t82, Beth t7–t17, Priester t21–t24, Mann im Umhang t64). Tiere: Hunde t27–t82, Wolfspaar J/K t71/t77 dieselben IDs. Bestätigte Dubletten 0; mögliche Kreatur-Dubletten wolf_pack_sheepcote_1–4 (t28, Klasse 3). Gedächtnis: Hulda erinnert Nacht, Baue und Arbeit (t73–t75), die Schreiberin den früheren Besuch (t50)."
+  },
+  "places": {
+   "distinct_visited": 11,
+   "returns_to_known_place": 6,
+   "travel_between_towns": 0,
+   "detail": "Gebucht besucht: Gildenhalle (t3), Schilfbeete am Reed Court (t8), Tempel des Shepherd of Waters (t21), Sheepcote Downs (t27), Pferch auf den Downs (t42, seit t27 bekannt), the east road down (t48), Alderwatch (t49), Hütte auf Deadman's Rise (t54), Senke unter dem Geröll (t64), the two prints toward the drain (t65), the trail (t70); Start am Wegrand vor Alderwatch. Rückkehr mit derselben ID: Halle t17, t25, t50, t57; Downs t64; Pferch t73. Keine Ortsdrift."
+  },
+  "quality_halves": {
+   "first": 4.05,
+   "second": 3.85,
+   "split": "t3–t42 / t43–t82 (je 40 Eingaben)"
+  },
+  "playability_late": "Ja. Die zweite Hälfte brachte die Abgabe des Wolfsauftrags (70), einen REACH-Auftrag mit Abgabe (50), Rast bis zum Morgen, einen neuen Jagdauftrag mit zwei Kills und einen geplanten Hinterhalt mit Huldas Werkzeug; Geld, Zählungen, Orte und Personen blieben genau. Reibung: Huldas acht Gold (t43–t46) nur erzählt, Kampfbeginn mit Ansprung ohne Engine-Angriff (t66/t67), verlorene Annäherung t79 und NOT TAKEN t81 (je eine Eingabe).",
+  "continuable": {
+   "verdict": "yes",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 3, 19:40, Pferch auf den Sheepcote Downs; Gold 190, Stufe 5, XP 490/500, HP 157/160, keine freien Punkte offen; aktiver Auftrag Drive Down the Sheepcote Wolves 2/3 (Wolf K geflohen, Erzählung „She would not come back tonight“). Einziger Unterschied Erleben/Zustand: Huldas 8 Gold (erzählt genommen, nicht gebucht)."
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 7,
+   "combat_entries_ok": 4,
+   "hud_share": 0.3,
+   "fights_started": 5,
+   "inputs_to_first_blow": {
+    "Giant Marsh Adder A": 1,
+    "Gray Wolf E/F": 1,
+    "Gray Wolf G/H": 1,
+    "Gray Wolf I": 3,
+    "Gray Wolf J/K": 3
+   },
+   "note": "combat_entries = t15, t33, t40, t66, t68, t78, t79 (ok: t15, t33, t40, t68). Wolf I: t66 Schlag „as it closes“ an MEDIUM und t67 Guard vor dem Kampf abgelehnt, Beginn t68. Paar J/K: t78 Schlag an SHORT abgelehnt, t79 Kampfbeginn ohne seinen Schritt, erster Treffer t80. hud_share = Züge mit HUD 24/80 (fidelity: komponierte HUD-Aktionen 0,125).",
+   "verdict": "Ja: Lauern am Kadaver, Wache bis zum Morgen, Spurensuche und Hinterhalt an der Gatterlücke passen zur Persona („blunt and practical, likes clear jobs and a fair fight“); Heavy Slash trug alle Kämpfe. Schwächen: Reichweitenregel kostete drei Zusatzeingaben (zwei richtig, t79 Produktfehler), Abwarten im Kampf nur in einer Form verstanden (t81/t82)."
+  },
+  "arrivals": {
+   "goal": 16,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 10,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 4,
+   "amount_ok": 4,
+   "card_shown": 3,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte gezeigt, Worte zahlten), t17 Belohnung 40, t50 Belohnung 70, t58 Belohnung 50 – alle genau einmal. Karten ohne Buchung: dec.pay.t20.1 (Tempel, 1 Gold, verfallen t23), dec.pay.t39.r1 (Quittung Hulda, 8 Gold, verfallen t44). Nicht gebucht (richtig): t58/t59 nacherzählte Auszahlung. Andere Münzen nie gebucht."
+  },
+  "restrictive_or_generous": "Beides, überwiegend genau. Zu restriktiv: t22 (klare Zusage zum genannten Tempelpreis wegen „if you've it“ nur als Karte), t79 (erklärte Annäherung beim Kampfbeginn verworfen), t81 (Laufenlassen im Kampf abgelehnt). Zu großzügig: t17 (Ankündigung als Abgabe, ohne Schaden), t33 („blade low“ als Heavy Slash, passend zu seinem HUD-Blick). Stumm: t23/t44 Kartenverfall ohne Hinweis, t46 erzählte Münzen ohne Buchung. Richtig: D1 t4/t5, Preise ohne Summe nicht gebucht (t9, t42), Reichweite t66/t78 mit Lösung, Vortagsaushang t62, Nacherzählungen ohne Doppelbuchung (t58/t59), #assign-Fehler t19."
+ }
+}

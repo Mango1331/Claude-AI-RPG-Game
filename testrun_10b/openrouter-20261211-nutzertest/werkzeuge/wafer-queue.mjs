@@ -22,6 +22,9 @@ const isPreflight = (b) => /single word OK/.test(String(b?.messages?.[0]?.conten
 // out by the product on the modern host (index.js v4Llm: after LLM_TIMEOUT_MS it only shows "Provider antwortet noch",
 // modernHost()), nor by SillyTavern's backend (node-fetch, timeout 0), nor by the runner before its 15-minute turn
 // limit; its window is therefore 270 s. The player (players.mjs, 180 s, a tool of the fixed checkout) keeps 165 s.
+// 11.12.2026 07:05 UTC (Nutzertest Phase 3 on N8, P3-R-43002-N8 #32, -T1 #68, P3-M-43003-N8-T1 #66 lost): the shared pool also
+// refuses before generation with provider_error_code concurrency_limit_exceeded (Retry-After 1 s, no id/choices/usage);
+// the same admission refusal as server_overloaded, retried the same way (free, each attempt its own guard reservation).
 const windowMs = (b) => isPlayer(b) ? 165000 : isPreflight(b) ? 50000 : Number(process.env.PRODUCT_WINDOW_MS || 270000);
 async function enter() {
     if (active < LIMIT) { active++; return; }
@@ -62,7 +65,7 @@ const server=http.createServer(async (req,res)=>{
             if (response.status===429) { try{j=JSON.parse(body);}catch{} }
             const m=j?.error?.metadata;
             const explicit=post && j?.error?.code===429 && !j.id && !j.choices && !j.usage &&
-                m?.provider_name==='Wafer' && m?.limit_source==='upstream_provider_shared_pool' && m?.provider_error_code==='server_overloaded';
+                m?.provider_name==='Wafer' && m?.limit_source==='upstream_provider_shared_pool' && ['server_overloaded','concurrency_limit_exceeded'].includes(m?.provider_error_code);
             const waitMs=explicit ? Math.max(1000*(m.retry_after_seconds || 0),5000+Math.floor(Math.random()*2000)) : 0;
             const canRetry=explicit && attempt < MAX_ATTEMPTS && Date.now()+waitMs < until;
             if(post) record({group,run:path,attempt,status:response.status,waitMs,queueWait});

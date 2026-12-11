@@ -1,0 +1,5 @@
+# Phase 2 Welle D auf Kandidat N6 (RCPT-01, HUD-19, FORD-01, BOARD-03 auf N5), Profil user_v3: Rogue braucht die zweite
+# Langkampagne (N5-R-42008/N5-R-42010 endeten am 402 des Kontos, Klasse 6). Wiederholung derselben Seeds und Städte auf N6;
+# beide zählen, wenn sie die Länge erreichen. Guthaben vom Nutzer ergänzt (11.12.2026).
+nu_free_r3 42008 Ashbridge N6-R-42008 0.19
+nu_free_r3 42010 Glassmere N6-R-42010 0.19

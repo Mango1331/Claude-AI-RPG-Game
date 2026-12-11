@@ -1,0 +1,5 @@
+# Zweite Wiederholung Rogue und Mage auf N8 (P3-R-43002-N8-T1 #68 und P3-M-43003-N8-T1 #66 endeten durch Anbieter-429
+# concurrency_limit_exceeded, Klasse 6; Warteschlange seit 07:05 UTC wiederholt auch diesen Code). Gleicher Kandidat, Seed,
+# Stadt. Anteil 0,185 je Lauf (Restbudget bis zur Gesamtgrenze 0,384 USD).
+nu_free_r3 43002 Glassmere P3-R-43002-N8-T2 0.185
+nu_free_m3 43003 Ashbridge P3-M-43003-N8-T2 0.185

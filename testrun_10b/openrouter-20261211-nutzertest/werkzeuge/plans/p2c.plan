@@ -1,0 +1,4 @@
+# Phase 2 Welle B, Nachläufe auf Kandidat N3R (= N3 a8fe547c + Runner HUD-17 a96fc6b6, Produkt unverändert), Profil user_v3:
+# R-Wiederholung nach dem Runner-Abbruch (Zug 30, HUD-17); M neu nach dem Tod in Zug 37 (N3-M-42006, legitime Niederlage), andere Stadt
+nu_free_r3 42005 Alderwatch N3-R-42005-T1 0.21
+nu_free_m3 42007 Glassmere N3-M-42007 0.21

@@ -1,0 +1,6 @@
+# Phase 3 neu auf dem korrigierten Abschlusskandidaten N8 (N7 d676a605 + SURR-01): dieselben Seeds, Städte, Leitfäden und das
+# Profil user_v3 wie die auf N7 gestoppten Läufe P3-W-43001 (Tod nach SURR-01), P3-R-43002, P3-M-43003 (Laborstopp), damit
+# die Startbedingungen gleich bleiben; Anteil 0,21 je Lauf.
+nu_free_w3 43001 Alderwatch P3-W-43001-N8 0.21
+nu_free_r3 43002 Glassmere P3-R-43002-N8 0.21
+nu_free_m3 43003 Ashbridge P3-M-43003-N8 0.21

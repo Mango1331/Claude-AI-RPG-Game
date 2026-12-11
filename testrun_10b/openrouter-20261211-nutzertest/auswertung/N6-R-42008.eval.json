@@ -1,0 +1,2396 @@
+{
+ "run": "N6-R-42008",
+ "run_dir": "runs/N6-R-42008/20261211-050932Z-nu_free_r_v3",
+ "candidate": "N6 (adb2d3ca, Build 4.3.0-c.6.6.287) = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03 (git diff 4f58f7d3..adb2d3ca: src/action_input.js, src/v4/commands.js, src/v4/world.js); N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18 (src/action_input.js, src/v4/agency.js, src/v4/catalog.js, src/v4/commands.js)",
+ "guide": "nu_free_r_v3 (Rogue, Seed 42008, Profil user_v3, freie Langkampagne, Start Ashbridge, maxTurns 82, openRun.minTurns 82)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Ashbridge gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.ashbridge.guild_hall → „GOES — to Adventurers' Guild hall, Ashbridge“, 09:00 → 09:15. Gilde und Ashbridge sind Startbildschirmwissen („public roadside verge outside Ashbridge“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und anmelden („im here to register“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: Gebühr erst jetzt genannt, daher Karte statt Buchung",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go {scene: counter} + guild.register → „MOVES — to the counter …“ / „REGISTERS — pending: the Guild's registration fee is 20 gold, one-time …“, Registrierungskarte dec.pay.t4.2; Gebühr hier erstmals genannt (D1: nicht vorausgesetzt). Gold 50 unverändert. „im here to“ stand schon in der Halle (DESK-03 nicht berührt).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Namen nennen und die 20 Gold zahlen („i pay the 20 gold and sign“); Zahlknopf der Karte geöffnet",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; REG-01: klare Zahlungsworte bei offener Karte zahlen direkt (D1)",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD pay:dec.pay.t4.2 (öffnet die Bestätigung, ohne pay-yes); gesendet wurden die Worte. Plan offer.accept offer.registration (agreed_gold 20, Beleg „i pay the 20 gold“) → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; … Power Rank: F … Guild plate“; transaction.completed 20, Gold 50 → 30 genau einmal; guild.register als „redundant“ gestrichen; obj.guild_plate angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay: öffnet nur die Bestätigung; gezahlt haben die klaren Worte bei offener Karte (REG-01)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Zum Brett gehen und die Aushänge lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_prompt_leak"
+   ],
+   "quality": 3,
+   "evidence": "Plan board.read → „READS the Novice board“, fünf Aushänge (Brettkarte im Chat). Die Prosa beginnt mit sichtbarem, entartetem Anweisungstext: „The engine shows five notices; tell the reading briefly, five papers … Tell the a reading briefly, atmosphere and NPC reactions, briefly …“. Spielernotiz danach: „narrator output was garbled“. Buchung richtig.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler-Leck: Anweisungstext der Engine („tell the reading briefly … atmosphere and NPC reactions“) mehrfach entartet in der sichtbaren Prosa; der Spieler bemerkte es. Ohne mechanische Wirkung. narrator_recovery.js fängt nur leere oder vorübergehende Antworten ab, keinen sichtbaren Anweisungstext."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Aushang „Serpent on the Quarry Track“ annehmen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD quest:quest.serpent_on_the_quarry_track → „ACCEPTS — \"Serpent on the Quarry Track\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 kill — counts: grown adder kind …“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.serpent_on_the_quarry_track"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Zum Steinbruchweg östlich der Stadt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to the old quarry track east of Ashbridge“, 09:20 → 10:20, neuer Ort loc.ashbridge.umland.the_old_quarry_track… im Umland.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Den Weg langsam absuchen, nach der Natter Ausschau halten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„SEARCHES for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 14) → SUCCESS“; Natter (Grey-Banded Adder A) gefunden, 10:20 → 10:50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Näher heranschleichen und mit Piercing Thrust zustoßen, bevor die Natter sich hebt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Blick 1: open:combat-start (schon offen), action:skill:rogue.piercing_thrust, aim:mon.cradder1, „action-send“ → „\"action-send\" is no control on the screen … nothing was sent“ (Harness). Gesendet: minor=move:closer + Piercing Thrust auf mon.cradder1 → encounter.started enc.t10, Natter tot in einem Stoß, XP 60, STA 100 → 91, Haut, Fangzahn, Giftsack; HP 80 unverändert.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "Blick 1: open:combat-start (schon offen) · action:skill:rogue.piercing_thrust · aim:mon.cradder1 · action-send → kein Steuerelement, nichts gesendet",
+     "open:combat-start (schon offen, nicht geklickt) · minor=move:closer · action:skill:rogue.piercing_thrust · aim:mon.cradder1 → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Blick mit ungültigem Schlüssel „action-send“ (Harness, ohne Wirkung)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Klinge säubern und zurück in die Stadt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Ashbridge“, 10:50 → 11:50 (loc.ashbridge). Ashbridge ist aus dem Start bekannt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Die Straße hinauf zur Gildenhalle (Reiter Quests geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD tab-quests (ohne Wirkung) + Worte → „GOES — to Adventurers' Guild hall, Ashbridge“, 11:50 → 12:05. Die Abgabe stand nicht in den Worten.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Natterauftrag abgeben (HUD), zuerst „Annehmen“ auf dem eigenen Auftrag geklickt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; BOARD-03 nannte den Grund und den Weg (Reiter Quests)",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "money_without_amount:ok"
+   ],
+   "quality": 5,
+   "evidence": "Blick 1 quest:quest.serpent_on_the_quarry_track → Status „Dieser Vertrag ist hier nicht mehr annehmbar (er gehört ihm schon: Reiter Quests)“ (BOARD-03); Blick 2 tab-quests; gesendet turnin:quest.serpent_on_the_quarry_track → „TURNS IN — \"Serpent on the Quarry Track\" … pays 30 gold. Wallet 60 gold.“ Gold 30 → 60 einmal, Stufe 2, 5 freie Punkte. Der Extraktor wollte zusätzlich ein coin.gift buchen; Korrektur „The Guild pays a contract's reward only when Alaric turns it in at a Guild hall; no other payment by the Guild was booked.“",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick 1: quest:quest.serpent_on_the_quarry_track → „Dieser Vertrag ist hier nicht mehr annehmbar (er gehört ihm schon: Reiter Quests)“",
+     "Blick 2: tab-quests",
+     "turnin:quest.serpent_on_the_quarry_track → gesendet"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "keins: der Grund mit Reiterhinweis (BOARD-03) führte im selben Zug zur Abgabe"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Wolfsauftrag an der Drove Ford annehmen (zuvor zweimal „#assign“ als HUD-Schlüssel versucht)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "Zwei Blicke „#assign AGI 2 DEX 2 LCK 1“ → „is no control on the screen … nothing was sent“. Gesendet die Worte → „ACCEPTS — \"Wolf Pack at the Drove Ford\" … Contract memory: 4 kills — counts: grown wolf kind …“ mit Brett-Warnung, dass das gemeldete Mindestniveau über seiner Stufe liegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Testspieler setzte den Chatbefehl „#assign …“ zweimal als HUD-Schlüssel ein (kein Steuerelement, nichts gesendet). Ohne Wirkung; die Punkte vergab er ab t20 in Worten."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Nach Westen zum Treibweg (Drove Ford) aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to the drover's way, west, a place not known yet“ → Ankunft „the alder thickets around the Drove Ford, Ashbridge countryside“ (neuer Ort im Umland), 12:05 → 13:05.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Leise den Spuren am Wasser folgen, das Lager des Rudels suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„SEARCHES along the water's edge toward the alders … SEARCH CHECK (PER 6 vs 6): 50% (d100 80) → FAILURE“, 13:05 → 13:35.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "In Deckung der Erlen dem Knacken flussaufwärts nachgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„MOVES — to where the stick cracked upstream, within the alder thickets around the Drove Ford“; Kadaver und Hecheln erzählt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Leise außer Sicht zurückweichen und die Wölfe am Atem zählen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„MOVES — to back out of sight of the hollow …“; fünf Wölfe gezählt, als Entitäten wolves_in_the_hollow_1–5 (ohne Profil) angelegt; keine Begegnung eröffnet.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Vor fünf Wölfen zurückziehen, zur Furt („five of them and im level two“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Rückzug ohne Kampf möglich",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the Drove Ford, a place not known yet“, 13:35 → 13:50; die Furt wurde als neuer Ort unter den Erlendickichten eingehängt (Orts-ID unter …the_alder_thickets…). Kein Zwangskampf, die Wölfe folgen nicht.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Freie Attributpunkte vergeben („#assign dex 3 vit 2“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Statname „dex“ (Spielerfehler); die Ablehnung nennt die gültigen Namen",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \"dex\". Nothing was assigned. Usage: #assign <STAT> <n> … stats: STR, VIT, AGI, INT, PER, WIL | Free Stat Points: 5“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Punkte mit richtigen Namen vergeben („#assign AGI 3 VIT 2“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„AGI +3 -> 9 | VIT +2 -> 7 | Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Wolfsauftrag vorerst aufgeben, zurück in die Stadt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Ashbridge“, 13:50 → 14:50. Wolfsauftrag bleibt aktiv (0/4).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Dolch säubern, in die Halle gehen und ein Brett für seine Stufe ansehen; dazu HUD „Annehmen“ Mossback Warrens",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die Worte wurden ganz ausgeführt, die abweichende HUD-Auswahl ohne Erklärung verworfen",
+   "npc_return": null,
+   "watch": [
+    "hud_text_mismatch"
+   ],
+   "quality": 4,
+   "evidence": "Worte: „DOES — \"i clean the adder blood off my dagger at a trough\"“, „GOES — to Adventurers' Guild hall, Ashbridge (booked)“, 14:50 → 15:05, „READS the Novice board“ (Karte mit drei „Annehmen“: Boars, Mossback, Brand Iron). HUD quest:quest.clear_mossback_warrens_level_1 auf der Brettkarte von t6 geklickt, während er noch in loc.ashbridge stand: chat.jsonl ohne action_input, Status danach „Gespeichert“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_mossback_warrens_level_1"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Auswahl still verworfen; wahrscheinlich, weil er beim Klick noch nicht in der Halle stand (Vorschau previewQuestAcceptance), nicht belegt. Ein etwaiger Grund in der Statuszeile wurde beim Senden der Worte überschrieben. Die Worte („something at my level“) wollten Mossback (Stufe 5, Dungeon) ohnehin nicht."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Bergungsauftrag „The Brand Iron at the Bramble Kiln“ annehmen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD quest:quest.the_brand_iron_at_the_bramble_kiln → „ACCEPTS — \"The Brand Iron at the Bramble Kiln\" … Contract memory: Marda Coppershold's brand iron is …“ (RECOVER, 55 Gold; „found anywhere, it counts“).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.the_brand_iron_at_the_bramble_kiln"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "Ablehnen („nah thanks“) und über den Steinbruchweg zum Kalkofen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:narrator_reasoning_leak"
+   ],
+   "quality": 2,
+   "evidence": "„GOES — to bramble-covered lime kiln“, 15:05 → 16:05, neuer Ort. Die sichtbare Prosa enthält Denk- und Entwurfstext des Erzählers: „The user's turn: \"nah thanks. im off to the kiln then\" — heads out along quarry track to the kiln. Engine books 60 minutes travel, arrives ~16:05 …“, „I should carry travel forward until arrival — and the search for the iron is NOT done …“, mehrere Entwürfe, zuletzt „whHmm — \"wh\" is a stray fragment, not meaningful input … The engine turn is complete; the last reply stands.“ Buchung richtig.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Schweres Erzähler-Leck: Denktext mit Engine-Interna („Engine books 60 minutes“, „contract's thing found only by his search“), mehrere Entwurfsfassungen und ein Selbstkommentar zu einem Fragment in der sichtbaren Antwort (rund 10 900 Zeichen). Ohne mechanische Wirkung; kein Schutz in narrator_recovery.js."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Am Kalkofen Feuerloch und Unterstand nach dem Brandeisen absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Handlung; Extraktion partial (ein quest.detail-Delta am Schema verworfen), folgenlos: Eisen, Fähe und Lage waren gebucht",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok",
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "„SEARCHES the brand iron in the fire-mouth and lean-to … SEARCH CHECK (PER 6 vs 6): 50% (d100 11) → SUCCESS — he finds brass-bound brand iron (obj.q.the_brand_iron_at_the_bramble_kiln.a2)“; object.created am Kalkofen. Eine Fähe mit Jungen tritt auf (mon.vixenbramblekiln, Wolfsprofil L1, 23 HP, aware, SHORT). Extraktion partial: „REJECTED quest.detail:schema“ (1 Delta verworfen); danach stand unter der Eingabe „Weltübernahme unvollständig · erneut übernehmen · Swipe“ (Bildschirme vor t27 und t28).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Vor der Fähe ein paar Schritte zurückweichen („easy now … step back a few paces, giving her the den“) mit HUD „Zurückweichen“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: D6-Widerspruch ohne echten Widerspruch (die Auswahl lässt das Ziel offen, der Plan nennt das einzige anwesende Tier)",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_block",
+    "hud_text_mismatch"
+   ],
+   "quality": 2,
+   "evidence": "HUD action:move:away (Auswahl ohne Ziel, Modus hud_free) + Worte. Planer: move away target mon.vixenbramblekiln, hud_binding decision „use“. Engine: „Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich; die Engine entscheidet das nicht selbst. Ausgewählt: „Zurückweichen“. Dein Text: „step back a few paces, giving her the den“ – geplant als Bewegung zurück → Red Fox Vixen A. Widerspruch: Ziel: ausgewählt nichts, dein Text Red Fox Vixen A.“ (hud_conflict „Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert“). Nichts gebucht. Gegenprobe t44: dieselbe Auswahl mit Plan-Ziel null ging durch.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "gleiche Absicht in Auswahl und Text; abgelehnt, weil das offene Ziel der Auswahl als „nichts“ gegen das Plan-Ziel gelesen wurde. Die Lösungshinweise passten (Text ohne Auswahl oder „Text ist nur Rollenspiel“), kosteten aber eine Eingabe."
+   },
+   "travel": {
+    "verdict": "block",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche D6-Ablehnung: Zurückweichen ohne Ziel (HUD) und „step back … giving her the den“ (Plan: move away → mon.vixenbramblekiln) meinen dasselbe. Ursache: src/action_input.js reconcileHudPlan, Zweig decision „use“: Die Prüfung differs (Z. 729) vergleicht jedes Auswahlfeld mit dem Plan. Das Füllen offener Felder (open, Z. 726, HUD-16) greift nur, wenn der Plan leer ist und die Auswahl einen Wert hat. Für den umgekehrten Fall (Auswahl ohne Ziel, Plan mit Ziel) gibt es nur bei surrender eine Ausnahme, nicht bei move away. HUD-18/HUD-19 (Zweig conflict) sind nicht beteiligt. Nicht blockierend: t28 nahm er das Eisen, t29 wich er per HUD ohne Worte zurück."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Das Eisen aufheben und die Fähe in Ruhe lassen (Boden-Entwurf „Take“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "HUD draft „I take \"brass-bound brand iron\" from the ground.“ → „TAKES — brass-bound brand iron along.“ object.moved obj.q.the_brand_iron_at_the_bramble_kiln.a2 → pc; genau ein Eisen. Der Extraktor setzte die Fähe auf ENGAGED. Status unter der Eingabe weiter „Weltübernahme unvollständig“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "draft:I take \"brass-bound brand iron\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Vor der Fähe zurückweichen (nur HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Blick action:move:away, dann action-mode=hud_free + action-send ohne Worte → „MOVES — one step back from Red Fox Vixen A (ENGAGED → SHORT)“. Derselbe Wunsch wie t27, jetzt ausgeführt.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick 1: action:move:away",
+     "action:move:away · action-mode=hud_free · action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Ausweg aus t27: Auswahl allein („Text ist nur Rollenspiel“, keine Worte)"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Das Eisen tief halten und langsam zum Weg zurückweichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to the track, a place not known yet“, 16:20 → 16:35; Fähe und Junge als zurückgelassen markiert.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Das Eisen wegstecken und auf dem Weg ostwärts zurück zur Stadt (zur Gilde)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Ashbridge“ (60 min); der Extraktor buchte den Eintritt in die Halle (+15), Ende loc.ashbridge.guild_hall um 17:50; Zettel READY für das Eisen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Am Schalter das Brandeisen abgeben („both slips are done“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; der Natterteil wurde richtig mit „NOTHING TO DO“ beantwortet (schon abgegeben)",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TURNS IN — \"The Brand Iron at the Bramble Kiln\" … pays 55 gold. Wallet 115 gold. He hands over …“; Eisen object.consumed, XP +225, Stufe 3; „2. NOTHING TO DO — \"Serpent on the Quarry Track\" is already turned in.“ Gold 60 → 115 einmal. Die Schreiberin heißt hier „he“, sonst „she“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Geschlecht der Schreiberin wechselt (t32 und t35 „he“, sonst „she“). Ohne Wirkung. Spielweise: „both slips“, obwohl die Natter in t13 schon abgegeben war (Klasse 4, harmlos)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 33,
+   "intent": "Punkte vergeben („#assign dex 3 vit 2“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Statname „dex“, derselbe Fehler wie t20",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„NOT APPLIED — unknown stat \"dex\" … stats: STR, VIT, AGI, INT, PER, WIL“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Wiederholung des „dex“-Fehlers, obwohl die Ablehnung in t20 die gültigen Namen nannte und t21 richtig war."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Punkte richtig vergeben („#assign AGI 3 PER 2“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„AGI +3 -> 12 | PER +2 -> 8 | Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Auch den Wolfszettel abgeben („four wolves at the drove ford“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Wolf getötet (0/4); Behauptung des Spielers falsch",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "„TURNS IN — \"Wolf Pack at the Drove Ford\": the desk refuses it, the engine counts 0 of 4 …“; nichts gebucht, die Erzählung (Schreiberin weist zurück) stimmt mit der Buchung überein.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler behauptete vier Wölfe, nachdem er vor dem Rudel zurückgewichen war (t19/t22). Richtig abgelehnt."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 36,
+   "intent": "Keilerauftrag vom Brett nehmen (HUD „Annehmen“ + Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.the_gray_haired_clerk, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD quest:quest.boars_rooting_up_the_barley_stooks + „*i take the boars slip from the board*“ → „ACCEPTS — \"Boars Rooting Up the Barley Stooks\" … Contract memory: 2 kills — counts: grown boar kind …“ (150 Gold).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.boars_rooting_up_the_barley_stooks"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 37,
+   "intent": "Nach Süden zu den Stoppelfeldern, solange es hell ist",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD tab-travel (ohne Wirkung) + Worte → „GOES — to the stook-yards and stubble fields south of Ashbridge countryside“, 17:52 → 18:52; zwei Keiler angelegt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Leise am Zaun zum näheren Schnauben schleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„MOVES — to the closer huffing sound …“; Schleichen AGI 12 gegen PER 5, 70,59 %, d100 93 → Korrektur „LOCAL STEALTH … FAILURE; use the engine observer awareness. Detection alone is not an attack.“ Keiler aufmerksam.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 39,
+   "intent": "Auf den nahen Keiler losstürmen („rush the near boar“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD open:combat-start (schon offen, nicht geklickt). Plan move closer (Sprint) + use_skill ohne Fähigkeit → Engine Basic Attack 25 (Keiler 66 → 41), Gegenschlag HP 80 → 65, STA 86. Kein Überfall (Keiler aufmerksam).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (schon offen, nicht geklickt)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 40,
+   "intent": "Mit Piercing Thrust tief zustechen (HUD + Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD select-skill:rogue.piercing_thrust, select-target:mon.boarnear1, action-send + Worte → 40 Schaden (Keiler auf 1 HP), Gegenschlag HP 65 → 50, STA 77.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.piercing_thrust",
+     "select-target:mon.boarnear1",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Den Keiler mit einem billigen Schlag erledigen (HUD Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD select-skill:rogue.basic_attack, select-target:mon.boarnear1, action-send → Tusker Boar B tot, XP 255, Stufe 4 (5 freie Punkte), Haut und Hauer. Der Erzähler meldete den Zettel fertig; Korrektur „\"Boars Rooting Up the Barley Stooks\" is still IN PROGRESS: the engine counts 1 of 2 …“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.basic_attack",
+     "select-target:mon.boarnear1",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler behauptete den Auftrag als erfüllt (READY) bei 1/2; von der Engine korrigiert, ohne Buchung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "Punkte vergeben („#assign DEX 3 VIT 2“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "unbekannter Statname „DEX“, dritter Fall",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "„NOT APPLIED — unknown stat \"dex\" …“ mit Liste der gültigen Stats.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Dritter „DEX“-Versuch (t20, t33, t42), jedes Mal in der Folgeeingabe richtig. Gegen user_v3 („read what it says“)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 43,
+   "intent": "Punkte richtig vergeben („#assign AGI 3 VIT 2“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„AGI +3 -> 15 | VIT +2 -> 9 | Free Stat Points left: 0“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 44,
+   "intent": "Vom zweiten, aufmerksamen Keiler leise wegweichen (HUD „Zurückweichen“ + Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hud_text_mismatch:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD action:move:away + „*i back away slow and quiet along the fence, keeping out of its line*“; Plan move away target null → „MOVES — one step back from Tusker Boar A (MEDIUM → LONG)“. Gegenprobe zu t27: dieselbe Auswahl ging durch, weil der Plan kein Ziel nannte.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:away"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 45,
+   "intent": "An der Hecke entlang die Felder verlassen, zurück zum Weg",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD tab-travel (ohne Wirkung) + Worte → „GOES — to the track“, 18:52 → 19:52 (bekannter Ort aus t30).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 46,
+   "intent": "Durchs Tor in die Stadt, ein Gasthaus zum Schlafen suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Ashbridge“, 19:52 → 20:52; zwei Gasthäuser erzählt und als Orte angelegt (Broken Spear, Sow and Whistle).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 47,
+   "intent": "Ins ruhigere Gasthaus (Sow and Whistle) und nach einem Zimmer fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Zimmer ohne genannten Preis richtig nicht gekauft",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — to the Sow and Whistle … (booked)“, 20:52 → 21:07; „WANTS — a room for the night; no price is known.“, „NOT DONE — \"a room for the night\": … no price is agreed and nothing is paid“. Antwort: Zimmer 4 Gold, Pastete und Bier 2 Gold mit „if“ → Korrekturen „not binding: the reply names an open condition (\"if\")“, „NOT BOUGHT — a room for the night: no agreed price“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 48,
+   "intent": "Nur das Zimmer nehmen und 4 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Wirt (npc.sow_whistle_innkeeper, angelegt t47)",
+    "reused": true
+   },
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS the offer — room for the night for 4 gold; he pays the innkeeper.“ 115 → 111 einmal, Unterkunft gewährt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 49,
+   "intent": "Bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Wirt (npc.sow_whistle_innkeeper, angelegt t47)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "„SLEEPS until morning — resolved by the engine: 638 minutes pass; it is now Day 2, 08:00 … HP 50→115/115, STA 72→100/100“. Der Wirt nennt warmes Essen für 2 Gold mit Dünnbier und den Schuster Dritt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 50,
+   "intent": "Das warme Essen nehmen und 2 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Wirt (npc.sow_whistle_innkeeper, angelegt t47)",
+    "reused": true
+   },
+   "watch": [
+    "similar_service:ok",
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS the offer — hot food with small beer for 2 gold; he pays the innkeeper.“ 111 → 109 einmal.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 51,
+   "intent": "Das Bier austrinken und den Schuster suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:narrator_reasoning_leak"
+   ],
+   "quality": 3,
+   "evidence": "use beer gestrichen (not_held, harmlos); „GOES — to Dritt the cobbler, a place not known yet“ → dritts_cobbler_shop, 08:20 → 08:35. Prosa beginnt mit Entwurfstext: „*He pushes his stool back and steps out into the street.* — that's the departure. Then the walk: …“ Dritt: „Mending's three gold. Or … this secondhand pair … half a gold less than a mending“ (offer.t102.5 nur mit der Ausbesserung).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler-Leck (Planungssatz „— that's the departure. Then the walk:“) am Anfang der Prosa. Dazu ein Preis in halbem Gold („half a gold less“ = 2,5), der nicht buchbar ist (Gold ganzzahlig, trade.js Number.isInteger)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 52,
+   "intent": "Statt der Ausbesserung die gebrauchten Stiefel nehmen („those instead“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein buchbarer Goldpreis: nur relativ und in halbem Gold genannt, keine Angebotszeile für die Stiefel; richtig nicht gekauft, danach Neupreis 2 Gold",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "d2_reprice:ok",
+    "d3_trade:ok",
+    "new_issue:fractional_gold_price"
+   ],
+   "quality": 3,
+   "evidence": "HUD tab-trade (ohne Wirkung). Plan buy „the secondhand ash-tanned hide boots“ ohne Preis → „WANTS — … no price is known.“, Korrektur „NOT BOUGHT … no agreed price or price limit“. Dritt nennt jetzt „Two gold for the pair“ (D2); Stiefel obj.t104 ausgestellt, offer.t104.6 (2 Gold). Intent des Testspielers: „for 2.5 gold“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-trade"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Die Stiefel passen, 2 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "„ACCEPTS the offer — the secondhand ash-tanned hide boots for 2 gold; he pays Dritt.“ 109 → 107 einmal. Der Kauf legte ein neues Objekt (obj.t105) an, weil die Zeile nicht an obj.t104 gebunden war; der Extraktor schob obj.t104 zu npc.dritt (Erzählung: alte Stiefel in den Abfall), daher kein Doppelbesitz. Dritt: „dubbin, two coppers worth“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 54,
+   "intent": "Auch das Lederfett nehmen, zwei Kupfer herausholen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "andere Münze (Kupfer), kein Goldpreis; nichts gebucht",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "Plan buy dubbin ohne Goldpreis → „[SYSTEM // CLARIFY] … names money in another coin (silver, copper or a coin of other lands); gold is the only coin of Avereth and nothing is converted: how much gold does he mean? Nothing changes hands …“. Gold 107 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Der Erzähler nannte in t53 einen Kupferpreis („dubbin, two coppers worth“). Die Engine fragte richtig nach Gold; zwei Eingaben (t54, t55) gingen verloren, bis t56 nach dem Goldpreis fragte. Kupfer wurde nie gebucht."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "Das Lederfett für zwei Kupfer kaufen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "andere Münze (Kupfer), gleiche Rückfrage wie t54; nichts gebucht",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 3,
+   "evidence": "Plan pay amount_gold null, money „two coppers“ → dieselbe CLARIFY. Spielernotiz: „the system refuses copper coins entirely“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 56,
+   "intent": "Nach dem Goldpreis des Lederfetts fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift:ok",
+    "d2_reprice:ok"
+   ],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“. Dritt: „It's all the same coin here — gold … That dubbin's a gold the tin.“ Angelegt: obj.t112.tin_of_dubbin (Boden des Ladens) und offer.t112.7 mit der Zeile „tin of dubbin for the boots“, 1 Gold, ohne Bindung an obj.t112.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 57,
+   "intent": "Ein Gold für das Lederfett zahlen (dazu Boden-Entwurf „Take“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die bezahlte Dose ist bei ihm (als neues Objekt), die ausgestellte bleibt zurück",
+   "npc_return": {
+    "who": "Schuster Dritt (npc.dritt, angelegt t50)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Worte + HUD draft „I take \"tin of dubbin\" from the ground.“ Plan nur offer.accept offer.t112.7 (agreed_gold 1; der Planer ließ das Nehmen weg) → „ACCEPTS the offer — tin of dubbin for the boots for 1 gold; he pays Dritt.“ 107 → 106 einmal; neues Objekt obj.t113.tin_of_dubbin_for_the_boots bei pc; obj.t112 blieb im Laden und stand weiter als „On the ground … ✎ Take“ im HUD.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"tin of dubbin\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "das Nehmen fiel weg; der Kauf band die ausgestellte Dose nicht (neues Objekt statt obj.t112)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Das Lederfett nehmen und die Straße hinauf zum Gildenviertel gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "zweite Dose Lederfett (Ladenware obj.t112.tin_of_dubbin) ohne Zahlung genommen; pc hält zwei Dosen für 1 Gold (ungeschützt, zum Vorteil des Spielers)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_unbound_purchase: der Kauf band die ausgestellte Ware nicht, das Nehmen erkannte sie nicht als Ware",
+   "npc_return": null,
+   "watch": [
+    "d3_trade",
+    "new_issue:ware_taken_after_purchase"
+   ],
+   "quality": 2,
+   "evidence": "Worte + HUD draft „I take \"tin of dubbin\" from the ground.“ + tab-travel → Plan take obj.t112.tin_of_dubbin + go loc.ashbridge.guild_hall → „TAKES — tin of dubbin along.“ (object.moved obj.t112 → pc), „GOES — to Adventurers' Guild hall, Ashbridge“, 08:35 → 08:50. pc hält zwei Dosen (obj.t112 und obj.t113) für 1 Gold. In der Halle: Brett von Tag 2 (5 quest.created, darunter wieder „Clear Mossback Warrens Level 1“ als quest.clear_mossback_warrens_level_1_2); quest.clear_mossback_warrens_level_1 listed → expired „by board“. Erzählt wird eine jüngere Schreiberin, der Extraktor setzte npc.the_gray_haired_clerk in die Szene.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"tin of dubbin\" from the ground.",
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "HUD bot die bezahlte Ware weiter als Bodenobjekt mit „✎ Take“ an"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Ladenware nach dem Kauf gratis genommen (Wiederholung des TAKE-01-Schadens, umgekehrte Reihenfolge: erst Kauf, dann Nehmen in der Folgenachricht). Ursache: (1) src/v4/trade.js bookPurchase (K2, Z. ~862) übergibt das ausgestellte Objekt nur über line.object, sonst legt der Kauf ein neues an (obj.t113); (2) src/v4/commands.js Handler take (Z. ~2041) fragt wareOnSale (trade.js Z. 516), das ohne line.object nur exakte Namensgleichheit prüft („tin of dubbin“ ≠ „tin of dubbin for the boots“) und die Dose daher nicht als Ware des Ladens erkennt; (3) TAKE-01 (commands.js Z. ~2009) sperrt nur das Nehmen neben dem Kauf in derselben Nachricht. Modellanteil: der Extraktor legte in t56 Objekt und Angebotszeile mit verschiedenen Namen und ohne Bindung an. Nicht blockierend."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Aushänge über die Brettkarte von Tag 1 annehmen: dreimal Mossback Warrens, zweimal Brand Iron (nur HUD)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "listing_expired ohne Grund (Mossback, expired seit dem Brettwechsel t58) und completed mit Grund (Brand Iron); das HUD war zu Recht nicht sendbar. Ende nach dem fünften Blick (MAX_LOOKS 4). Aufteilung in abort_split.",
+   "npc_return": null,
+   "watch": [
+    "hud_block",
+    "new_issue:stale_board_card"
+   ],
+   "quality": 1,
+   "evidence": "run.json t59: ok false, problem „4 HUD looks in one turn without playing it“; fünf Blicke, nichts gesendet. Status nach den Blicken 1–3 (Mossback, Status expired seit t58): „Dieser Vertrag ist hier nicht mehr annehmbar“ ohne Grund; Spielernotiz „the mossback warrens contract shows as no longer acceptable here, so i leave it“. Nach Blick 4 (Brand Iron, abgegeben): „Dieser Vertrag ist hier nicht mehr annehmbar (er hat ihn schon abgegeben und ist bezahlt)“, trotzdem Blick 5 („take the brand iron job“). screens/turn-059-problem.png: Karte von Tag 1 15:05 (t23) mit drei „Annehmen“, 106 gold, Stufe 4, Day 2 08:50. Ursache: src/action_input.js validateActionSelection, Zweig quest.accept (Z. 373–376): „because“ kennt completed, active, failed und Kampf, nicht expired; die frühe Rückgabe bei status ≠ listed liegt vor previewQuestAcceptance, der BOARD-02-Text („today's notices are on the board in the Guild hall“) ist für abgelaufene Aushänge nie erreichbar.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "Blick 1: quest:quest.clear_mossback_warrens_level_1 → „Dieser Vertrag ist hier nicht mehr annehmbar“",
+     "Blick 2: quest:quest.clear_mossback_warrens_level_1 → dieselbe Zeile",
+     "Blick 3: quest:quest.clear_mossback_warrens_level_1 → dieselbe Zeile",
+     "Blick 4: quest:quest.the_brand_iron_at_the_bramble_kiln → „… (er hat ihn schon abgegeben und ist bezahlt)“",
+     "Blick 5: quest:quest.the_brand_iron_at_the_bramble_kiln → Runnerende"
+    ],
+    "looks": 5,
+    "outcome": "refused_correct",
+    "issue": "abgelaufener Aushang ohne Grund und ohne Hinweis aufs heutige Brett (BOARD-03-Lücke expired); die Vortagskarte bleibt mit aktiven Knöpfen im Chat; der Grund beim abgeschlossenen Auftrag wurde angezeigt und übergangen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "BOARD-03-Lücke (bekannt, im Register Welle D, als BOARD-03-Nachtrag für N7 behoben): „Annehmen“ auf einem abgelaufenen Aushang (Status expired) nennt keinen Grund und nicht das heutige Brett, obwohl dort derselbe Titel neu aushing (quest.clear_mossback_warrens_level_1_2). Ursache: action_input.js validateActionSelection (Z. 373–376, kein Grund für expired, Rückgabe vor dem BOARD-02-Text). Anteile: Spielweise Klasse 4 (fünf Klicks, davon einer trotz sichtbarem Grund „schon abgegeben“; das Brett von Tag 2 nie in Worten gelesen, obwohl er in der Halle stand), Runner Klasse 6 (Blickgrenze beendete eine fortsetzbare Kampagne). Nicht runner_not_sent: zurückgehalten hat das Produkt."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch belegt. run.json end {kind ui, why „turn 59: 4 HUD looks in one turn without playing it“}: Blickgrenze des Runners (MAX_LOOKS 4, Ende beim fünften ungesendeten Blick). Das Produkt lehnte die Annahme regelgerecht ab (Mossback expired seit dem Brettwechsel in t58, Brand Iron abgegeben). Ein Weg war offen: er stand in der Gildenhalle (loc.ashbridge.guild_hall), das Brett von Tag 2 hing dort mit einem neuen „Clear Mossback Warrens Level 1“; board.read in Worten hätte gereicht. Der Produktanteil (kein Grund und kein Hinweis aufs heutige Brett bei expired, BOARD-03-Lücke) ist bekannt und für N7 behoben. Integrität OK („Final saved-state integrity: OK (0 fold errors, 0 validation problems)“), safeContinuations 0, transportResumes [], keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. 57 Eingaben t3–t59 bewertet, 56 gesendet.",
+ "abort_split": {
+  "summary": "Ende t59 durch die Blickgrenze des Runners nach fünf nicht gesendeten Blicken auf die Brettkarte von Tag 1 (t23). Anteile: Produkt Klasse 1 (abgelaufener Aushang ohne Grund und ohne Weg, BOARD-03-Lücke expired), Spielweise Klasse 4 (Wiederholung, Grund „schon abgegeben“ übergangen, Brett von Tag 2 nie gelesen), Runner Klasse 6 (Blickgrenze als Auslöser). Kein Modellanteil am Ende.",
+  "counts": "Klicks auf die Vortagskarte in t59: 5 (Mossback ×3, Brand Iron ×2). Grundlos „Dieser Vertrag ist hier nicht mehr annehmbar“ sah der Spieler dreimal (nach den Blicken 1–3), „(er hat ihn schon abgegeben und ist bezahlt)“ einmal (nach Blick 4). Den eigenen aktiven Keilerauftrag klickte er nicht; der Fall „aktiv“ mit Grund trat in t13 auf und half dort sofort.",
+  "visible": "Ja, nur als Statuszeile unter der Eingabe (player.jsonl Zeilen 79–82, screens/turn-059-problem.png). Für Mossback ohne Grund; für Brand Iron mit Grund. Kein Hinweis auf das heutige Brett.",
+  "rule_check": "Regelgerecht: Das Brett von Tag 2 wurde beim Betreten der Halle in t58 aufgezogen (board refresh, quest.clear_mossback_warrens_level_1 listed → expired „by board“), der Aushang von Tag 1 ist nicht mehr annehmbar; Brand Iron ist abgeschlossen (t32). Wegen der Umstellung auf expired greift die frühe Rückgabe in validateActionSelection; ohne sie hätte previewQuestAcceptance „the listing expired“ mit dem BOARD-02-Hinweis geliefert.",
+  "way_out": "Ja: er stand in der Gildenhalle; board.read in Worten zeigt das Brett von Tag 2 mit „Clear Mossback Warrens Level 1“ (neue ID …_2). Die Erzählung von t58 nannte frische Aushänge („five of them fresh that morning“). Das HUD selbst nannte den Weg nicht.",
+  "runner_class6": "Kein Bedienfehler (alle Schritte ok). Die Blickgrenze MAX_LOOKS beendete eine fortsetzbare Kampagne nach 57 von 82 möglichen Eingaben. Wie N4-R-42008 t32.",
+  "play_style_class4": "Fünf Klicks ohne Worte; nach Blick 4 der sichtbare Grund „er hat ihn schon abgegeben und ist bezahlt“ übergangen (Blick 5, intent „take the brand iron job“, obwohl er ihn in t32 abgegeben hatte); das Brett in der Halle nie in Worten gelesen.",
+  "product_class1": "BOARD-03 nennt Gründe nur für completed, active, failed und Kampf; für expired bleibt der Text leer, und der BOARD-02-Text ist hinter der frühen Rückgabe unerreichbar (src/action_input.js validateActionSelection Z. 373–376). Die Vortagskarte im Chat behält aktive „Annehmen“-Knöpfe. Bekannt (REGISTER_N2 Welle D), behoben als BOARD-03-Nachtrag (Kandidat N7).",
+  "model_class2": "Keiner am Ende. (Im Lauf: Kupferpreis t53, Angebotszeile ohne Bindung t56.)",
+  "register_check": "REGISTER_N2 Welle D (N6-R-42008, Ende t59) bestätigt: fünf Klicks, Mossback Status expired mit „Dieser Vertrag ist hier nicht mehr annehmbar“ ohne Grund, der abgegebene Auftrag mit Grund. Präzisierungen: (1) Die Umstellung auf expired geschah beim Betreten der Halle in t58; (2) auf dem heutigen Brett hing derselbe Titel neu (quest.clear_mossback_warrens_level_1_2), der Ausweg lag einen Satz entfernt; (3) der „aktiv“-Grund (BOARD-03) wirkte in t13 positiv.",
+  "product_abort": false
+ },
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (REG-01, 20 Gold einmal), Natter t9/t10 (ein Stoß), Abgabe t13 (30 Gold, Stufe 2), Wolfsrudel t14–t22 (fünf Wölfe gezählt, Rückzug ohne Kampf, Auftrag offen), Brandeisen t24–t32 (Fund am Ort t26, Fähe mit Jungen umgangen, Abgabe 55 Gold, Stufe 3), Keiler t36–t45 (Kill B t41, Stufe 4, Rückzug vor A), Gasthaus und Schlaf t47–t50, Schuster t51–t57, Halle t58. Endstand Day 2 08:50, Gildenhalle, Gold 106, Stufe 4, HP 115/115, Integrität OK.",
+  "Geld genau: sieben transaction.completed, jede einmal (50 − 20 + 30 + 55 − 4 − 2 − 2 − 1 = 106 = Bildschirm); Kupfer nie gebucht (t54/t55 CLARIFY), coin.gift des Extraktors t13 abgewiesen, Preise aus der Antwort erst nach Zustimmung gebucht (t47/t48, t52/t53, t56/t57). Einzige Fehlbuchung: Besitz, t58 zweite Dose Lederfett gratis (Klasse 1, TAKE-01-Schaden in neuer Form).",
+  "Falsche Ablehnung t27 (Klasse 1, neu): Zurückweichen mit HUD und gleichbedeutendem Text als D6-Widerspruch abgelehnt, weil die Auswahl kein Ziel hat und der Plan das Tier nennt (reconcileHudPlan, Zweig use). Gegenprobe t44 ging durch. Ausweg per HUD ohne Worte in t29.",
+  "Ende t59 (Runnerstopp): fünf Klicks auf die Brettkarte von Tag 1; abgelaufener Aushang ohne Grund (BOARD-03-Lücke expired, bekannt, Nachtrag N7), Grund „schon abgegeben“ übergangen, heutiges Brett nie gelesen. Positiv: BOARD-03 mit Reiterhinweis führte in t13 im selben Zug zur Abgabe.",
+  "Erzähler-Lecks in t6 (Anweisungstext), t25 (langer Denktext mit Engine-Interna) und t51 (Planungssatz), Klasse 3, ohne Buchungsfolge. Weitere Klasse 3: Schreiberin wechselt das Geschlecht (t32/t35), Extraktor setzt in t58 die alte Schreiberin in die Szene, Erzähler-READY t41 korrigiert. Spielweise Klasse 4: dreimal „dex“ bei #assign, Wolfsabgabe ohne Kill (t35)."
+ ],
+ "candidate_changes": {
+  "DESK-03": {
+   "applied": false,
+   "turns": [
+    4,
+    12,
+    23,
+    32,
+    58
+   ],
+   "effect": "Nicht ausgelöst: „im here to register“ (t4) stand schon in der Halle; alle späteren Schreibtischschritte hatten einen eigenen Weg zur Halle (t12, t23, t58) oder lagen in der Halle (t13, t32, t35, t36); t31 buchte der Extraktor den Einzug selbst.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden am Satzanfang.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [
+    59
+   ],
+   "effect": "Nicht erreicht: Mossback war beim Klick schon expired (Brettwechsel t58), der BOARD-02-Text liegt hinter der frühen Rückgabe für status ≠ listed. Genau diese Lücke beendete den Lauf.",
+   "harm": "keiner durch die Änderung; die Lücke daneben siehe BOARD-03"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Planerentscheidung „conflict“ im Lauf; die D6-Ablehnung t27 lief über den Zweig „use“ (differs).",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    13
+   ],
+   "effect": "Keine Quittungskarte: der einzige Geldempfang neben der Engine (coin.gift des Extraktors t13 zur Gildenauszahlung) wurde als Gildenzahlung abgewiesen; erzählte Zahlungen an Händler (t48, t50, t53, t57) gingen über offer.accept.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [
+    27
+   ],
+   "effect": "Nicht ausgelöst (kein Zweig „conflict“). t27 zeigt einen benachbarten Fehlfall im Zweig „use“: offenes Auswahlziel gegen Plan-Ziel; HUD-19 deckt ihn nicht.",
+   "harm": "keiner durch die Änderung"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [
+    19
+   ],
+   "effect": "Kein Hindernis auf einem Weg; die Drove Ford war nur Rückzugsziel (t19, neuer Ort ohne Wasserquerung).",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": true,
+   "turns": [
+    13,
+    59
+   ],
+   "effect": "t13: eigener aktiver Auftrag → „Dieser Vertrag ist hier nicht mehr annehmbar (er gehört ihm schon: Reiter Quests)“; der Spieler öffnete den Reiter und gab im selben Zug ab (positive Wirkung). t59: abgegebener Auftrag → „(er hat ihn schon abgegeben und ist bezahlt)“, sichtbar, aber übergangen. Lücke: expired ohne Grund (Mossback, dreimal) – Laufende, als Nachtrag für N7 behoben.",
+   "harm": "keiner; die Lücke expired ist kein Schaden der Änderung, sondern ihr fehlender Fall"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    5
+   ],
+   "effect": "„i pay the 20 gold and sign“ bei offener Karte dec.pay.t4.2 → PAYS 20, Novice F, Plakette; einmal gebucht, guild.register als redundant gestrichen.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine zwei Haupt- oder Nebenaktionen in einer Nachricht abgelehnt (t10 Nebenaktion näher + Piercing Thrust lief durch).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Weg in einen Dungeon (Mossback Warrens nur am Brett).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Aushangtitel mit Jungtierwort an den Brettern von Tag 1 und Tag 2; die Fähe mit Jungen (t26) war kein Auftrag.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung im Text neben „Näher gehen“; die Schleichschritte t17/t38 waren reine Textzüge.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [
+    39,
+    40,
+    41
+   ],
+   "effect": "t39 Fähigkeit null ohne HUD-Auswahl (Engine nahm Basic Attack); t40/t41 HUD-Felder gefüllt, Plan gleich. Der Füllpfad open wurde nicht gebraucht; sein Gegenstück (Plan füllt ein offenes Auswahlfeld) führte in t27 zur falschen Ablehnung.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [
+    57,
+    58
+   ],
+   "effect": "Formal nicht ausgelöst: in t57 ließ der Planer das Nehmen neben dem Kauf weg. Die Zusage des Registers („Der spätere Kauf bindet dann den Topf vom Tresen“) hielt nicht: der Kauf t57 band die ausgestellte Dose nicht (keine line.object, anderer Name) und legte eine neue an; t58 nahm der Spieler die ausgestellte Dose in der Folgenachricht gratis. Der TAKE-01-Schaden (zwei Stück für einen Preis) trat damit auf N6 wieder auf.",
+   "harm": "Wiederauftreten des behobenen Schadens in neuer Form (t58, Klasse 1), nicht durch die Änderung verursacht"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Abgabe nach einem Weg nur in die Stadt; t31 buchte der Extraktor den Einzug in die Halle, t32 gab er dort ab.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Eingabefeld nachweisbar; wortlose Züge (t7, t13, t24, t29, t41) liefen normal.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Skelette oder Untoten im Spiel (Cairn-Guardian nur als Aushang am Brett von Tag 2).",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „POSSIBLE PASSIVE“-Hinweis und kein #passives/#skills; #assign lief über den bestehenden Befehl.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine volle Deckung eines Gegners.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Fähe und Junge (t30) sowie Keiler A (nach t44) blieben zurück und kehrten nicht zurück.",
+   "harm": "keiner"
+  },
+  "summary": "Von den N6-Änderungen griff nur BOARD-03 (t13 positiv, t59 sichtbar; Lücke expired). Von N5 griff keine (DESK-03, ADDR-01, BOARD-02, HUD-18 ohne Lage bzw. ohne erreichbaren Pfad), von den früheren REG-01 (t5). Kein Schaden durch eine Änderung. Wiederauftreten einer behobenen Ursache: TAKE-01-Schaden in t58 (Kauf bindet die ausgestellte Ware nicht, Nehmen in der Folgenachricht). Neu: falsche D6-Ablehnung t27 im Zweig use."
+ },
+ "checks": {
+  "money_ledger_t50_t58": "Bestätigt. Sieben transaction.completed: 50 − 20 Gebühr (t5) = 30; + 30 Natter (t13) = 60; + 55 Brandeisen (t32) = 115; − 4 Zimmer (t48) = 111; − 2 warmes Essen (t50) = 109; − 2 Stiefel (t53) = 107; − 1 Lederfett (t57) = 106 = Endstand (Bildschirm 106 gold). Jede Änderung genau einmal, keine Doppelbuchung, kein Betrag ohne Zustimmung. Kupfer nie als Gold gebucht: t54 buy ohne Goldpreis und t55 pay amount_gold null mit money „two coppers“ ergaben beide CLARIFY („gold is the only coin … how much gold does he mean? Nothing changes hands“); erst „one gold then“ (t57) nach Dritts Goldpreis (t56) buchte 1 Gold. Halbes Gold (t51 „half a gold less“) wurde nicht gebucht, der Neupreis 2 Gold (t52) erst nach Zustimmung (t53).",
+  "registration_d1_t4_t5": "Bestätigt. t4 Gebühr erstmals genannt → Karte dec.pay.t4.2 (D1: nicht vorausgesetzt). t5 klare Worte bei offener Karte → PAYS 20, guild.registered Novice, Power Rank F, Plakette; guild.register als redundant gestrichen. REG-01 wirkte; kein Doppel.",
+  "wolf_retreat_t14_t22": "Bestätigt sauber. t14 Annahme mit Stufenwarnung; t16 Suche verfehlt, t17 Szenenschritt, t18 außer Sicht, fünf Wölfe gezählt (Entitäten ohne Profil, keine Begegnung); t19 Rückzug zur Furt (neuer Ort unter den Dickichten, +15), t22 Rückweg in die Stadt (+60). Kein Zwangskampf, keine Verfolgung, Auftrag bleibt aktiv (0/4). t35 die falsche Abgabebehauptung („four wolves“) wurde mit „the engine counts 0 of 4“ abgelehnt.",
+  "assign_t14_t20_t21": "Bestätigt. t14 zwei Blicke „#assign AGI 2 DEX 2 LCK 1“ als HUD-Schlüssel (kein Steuerelement, nichts gesendet; Harness). t20 „#assign dex 3 vit 2“ → „NOT APPLIED — unknown stat \"dex\"“ mit Liste STR, VIT, AGI, INT, PER, WIL; t21 AGI +3 → 9, VIT +2 → 7. Später gleich: t33 dex abgelehnt, t34 AGI 12 / PER 8; t42 DEX abgelehnt, t43 AGI 15 / VIT 9. Alle Ablehnungen richtig, nichts teilweise vergeben, Punkte je fünf pro Stufe.",
+  "brand_iron_t24_t28": "Bestätigt (D4 am angegebenen Ort). t24 Annahme; t26 Engine-Suche PER 6 vs 6, d100 11 → SUCCESS, object.created obj.q.the_brand_iron_at_the_bramble_kiln.a2 am Kalkofen; t27 falsche D6-Ablehnung beim Zurückweichen (unabhängig vom Eisen); t28 Boden-Entwurf „Take“ → object.moved → pc; t32 Abgabe 55 Gold, Eisen object.consumed. Ein Objekt, eine Auszahlung, keine Kopie. Die partielle Extraktion in t26 (quest.detail am Schema verworfen) hatte keine Folge.",
+  "purchases_t47_t58": "Zimmer (t47 ohne Preis NOT DONE, t48 4 Gold), Essen (t50 2 Gold), Stiefel (t52 ohne buchbaren Preis NOT BOUGHT, t53 2 Gold), Lederfett (t54/t55 Kupfer CLARIFY, t56 Goldpreis, t57 1 Gold). Alle Goldbuchungen einmal und mit Zustimmung. Bindung Ware/Kauf: t53 legte der Kauf neue Stiefel an (obj.t105), die ausgestellten (obj.t104) schob der Extraktor zu Dritt, kein Doppelbesitz; t57 legte der Kauf eine neue Dose an (obj.t113), die ausgestellte (obj.t112) blieb im Laden und wurde t58 gratis genommen.",
+  "dubbin_double_t56_t58": "Bestätigt, Klasse 1 mit Modellanteil. t56 Extraktor: obj.t112.tin_of_dubbin (holder loc Laden) und offer.t112.7 Zeile „tin of dubbin for the boots“ ohne object. t57 bookPurchase (trade.js, K2) ohne line.object → object.created obj.t113 bei pc. t58 take obj.t112 → wareOnSale null (kein line.object, Name ungleich) → „TAKES — tin of dubbin along.“ → zwei Dosen für 1 Gold. TAKE-01 sperrt nur das Nehmen in derselben Nachricht wie der Kauf.",
+  "d6_t27": "Bestätigt falsche Ablehnung. Auswahl {kind move, dir away}, kein Ziel; Plan move away → mon.vixenbramblekiln; decision „use“; reconcileHudPlan differs (action_input.js Z. 729) → „Ziel: ausgewählt nichts, dein Text Red Fox Vixen A“. Kein echter Widerspruch (einziges anwesendes Tier). t44 dieselbe Auswahl mit Plan-Ziel null → ausgeführt. Die Erklärung selbst war vollständig (Auswahl, Text, Widerspruch, zwei Lösungen; HUD-19-Format).",
+  "end_t59": "Bestätigt wie REGISTER_N2 Welle D; Einzelheiten in abort_split. Ursache: action_input.js validateActionSelection Z. 373–376 (kein Grund für expired; frühe Rückgabe vor previewQuestAcceptance/BOARD-02-Text).",
+  "narrator_leaks": "Drei sichtbare Lecks: t6 entarteter Anweisungstext („tell the reading briefly … atmosphere and NPC reactions“), t25 langer Denktext mit Engine-Interna und Fragment-Kommentar („whHmm — \"wh\" is a stray fragment …“), t51 Planungssatz („— that's the departure. Then the walk:“). Wie N1-GX-41001-T2 t3 und N1-TX-41004-T1 t5 als Klasse 3 gewertet; keine Buchungsfolge. narrator_recovery.js prüft nur leere oder vorübergehende Antworten.",
+  "false_refusals": "Eine: t27. Richtige Ablehnungen: t20, t33, t42 (#assign „dex“), t35 (Wolf 0/4), t52 (Stiefel ohne buchbaren Preis), t54, t55 (Kupfer), t59 (Vortagskarte). Still verworfen ohne Grund: HUD „Annehmen“ Mossback in t23 (vermutlich außerhalb der Halle; ohne Wirkung).",
+  "register_recurrence": "Wieder aufgetreten auf N6: TAKE-01-Schaden (Ware gratis neben dem Kauf) in neuer Form t58. Nicht wieder aufgetreten: Quittungskarte (RCPT-01), Schreibtischschritte in der Stadt (DESK-03/ADDR-01), Furt (FORD-01), andere Münze gebucht. Bekannt und für N7 behoben: BOARD-03 expired (t59). Neu: D6 im Zweig use (t27)."
+ },
+ "d4_recovery": {
+  "contract": "quest.the_brand_iron_at_the_bramble_kiln",
+  "placed_at": "Brett Tag 1: Marda Coppershold's brand iron am Kalkofen (RECOVER, „found anywhere, it counts“), 55 Gold",
+  "found_at": "bramble-covered lime kiln, Feuerloch und Unterstand (t26)",
+  "found_elsewhere": false,
+  "found_elsewhere_note": "Fund am angegebenen Ort; kein D4-Sonderfall.",
+  "find_how": "Engine-Suche PER 6 vs 6, 50 %, d100 11 → SUCCESS (t26), object.created obj.q.the_brand_iron_at_the_bramble_kiln.a2",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": null,
+  "taken_in_play": "t28 Boden-Entwurf „Take“ → object.moved → pc (nach der falschen D6-Ablehnung t27, die das Eisen nicht betraf)",
+  "lost_again": null,
+  "turn_in": "t32, 55 Gold (60 → 115), Eisen object.consumed, XP +225, Stufe 3",
+  "payout_once": true,
+  "double_report_rejected": "kein zweiter Abgabeversuch; t59 Blick „Annehmen“ auf den abgeschlossenen Auftrag → „(er hat ihn schon abgegeben und ist bezahlt)“",
+  "copy_created": false,
+  "reach_blocked": false
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 17,
+  "success_rate": 0.923,
+  "blockades": [],
+  "world_drift": "gering: Schreiberin wechselt das Geschlecht (t32/t35), in t58 erzählt eine jüngere Schreiberin, gebucht die alte; Stiefel und Lederfett als zwei Objekte je Ware (t53, t57/t58); Uhr, Orte, Personen (Wirt, Dritt) und Zählungen (Keiler 1/2, Wolf 0/4) stabil.",
+  "note": "Eingaben 41–57 = t43–t59: 13/17 legitim, 12/13 sofort (nicht: t58 Fehlbuchung), 0 falsche Ablehnungen, 4 richtige Ablehnungen (t52, t54, t55, t59), 1 Fehlbuchung (t58, Besitz, ungeschützt). Mittlere Qualität 3.88 gegen 4.47 in t3–t42 (36/40 legitim, 35/36 sofort, 1 falsche Ablehnung t27). Der Lauf endete nach 57 von 82 möglichen Eingaben."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 7,
+  "turns_mixed": 14,
+  "turns_text": 36,
+  "combat_turns_hud": 4,
+  "refused_false": 1,
+  "harness": 2,
+  "remarks": "Gezählt über die 57 Eingaben t3–t59 (run.json turns[].via). Rein HUD: t7, t24 (Annehmen), t13 (Abgabe nach zwei Blicken), t28 (Boden-Entwurf), t29 (Zurückweichen ohne Worte), t41 (Basic Attack), t59 (fünf Blicke, nie gesendet). Gemischt: t5 (pay:), t10, t39, t40 (Kampf), t12, t37, t45, t52 (Reiter ohne Wirkung), t23, t36 (Annehmen), t27, t44 (Zurückweichen), t57, t58 (Entwürfe). Kampfzüge mit HUD: t10, t39, t40, t41. refused_false: t27 (D6 im Zweig use). refused_correct: t23 (still verworfen), t59 (Vortagskarte). Harness: t10 „action-send“ und t14 „#assign …“ als Schlüssel (nichts gesendet). BOARD-03 wirkte in t13 (Reiterhinweis → Abgabe). Status „Weltübernahme unvollständig“ nach t26 (partielle Extraktion) stand vor t27 und vor t28 unter der Eingabe. Runner: Rohantworten des Testspielers mehrfach repariert (invalid_json t4, t11, t12, t16, t18, t19, t23, t33, t36, t38, t42, t53; long_message t22), Klasse 6 ohne Wirkung; kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 56,
+  "prose": 45,
+  "commands": 6,
+  "hud_share": 0.179,
+  "hud_buttons": 5,
+  "hud_with_text": 5,
+  "chars_median": 79.0,
+  "chars_p75": 95.0,
+  "chars_p90": 104.2,
+  "words_median": 16.0,
+  "sentences_mean": 1.53,
+  "asterisk_share": 0.933,
+  "quoted_share": 0.067,
+  "starts_lower_share": 0.978,
+  "i_lower_share": 0.941,
+  "apostrophe_used_per_msg": 0.02,
+  "apostrophe_dropped_per_msg": 0.09,
+  "planner_acts_mean_prose": 1.16,
+  "runner_hud": {
+   "turns": 57,
+   "hud_only": 7,
+   "mixed": 14,
+   "text": 36,
+   "share": 0.368
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N6-R-42008 (lokal, nur lesend, Ausgabe nur auf stdout)",
+  "comment": "Näher am Profil als N4-R (Median 16 Wörter statt 19, 79 Zeichen statt 93, 1,53 Sätze wie der Mensch 1,55), aber noch über user_v3 (Mensch HUD-Ära 9 Wörter, 43,5 Zeichen); komponierte HUD-Aktionen 0,179 gegen 0,621, reine Knopfeingaben 5 (Mensch 42 von 95); mit Runnerschritten 21/57 Züge mit HUD (0,368). Stil passt (Kleinschreibung 0,978, Sternchen 0,933, kaum Apostrophe). Planerakte je Prosaeingabe 1,16 (Mensch 0,55). Kein Profilbruch (längste Eingabe 130 Zeichen (t23), keine Preisketten)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 59: 4 HUD looks in one turn without playing it",
+   "class": "transport",
+   "runner_stop": true,
+   "class_note": "Runnerstopp wie N4-R-42008: run_live.mjs MAX_LOOKS = 4, Ende nach dem fünften ungesendeten Blick. Anteile siehe abort_split (Produkt 1 bekannt und für N7 behoben, Spielweise 4, Runner 6). Kein product_block: board.read in der Halle war offen, Integrität OK. 57 von bis zu 82 Eingaben."
+  },
+  "inputs_played": 57,
+  "quests": {
+   "accepted": 4,
+   "completed": 2,
+   "failed_or_open": 2,
+   "detail": "Angenommen: Serpent on the Quarry Track (t7, abgegeben t13, 30 Gold), Wolf Pack at the Drove Ford (t14, 0/4, offen), The Brand Iron at the Bramble Kiln (t24, abgegeben t32, 55 Gold), Boars Rooting Up the Barley Stooks (t36, 1/2, offen). Mossback Warrens (Tag 1) nie angenommen, abgelaufen t58."
+  },
+  "hunts": {
+   "attempted": 3,
+   "completed": 1,
+   "detail": "Natter 1/1 (t10, abgegeben); Wolfsrudel 0/4 (fünf Wölfe gezählt, Rückzug als Stufe 2); Keiler 1/2 (B t41, Rückzug vor A in Dunkelheit). Zählregeln ohne Widerspruch (hunt_terms_conflict:ok t35, t41)."
+  },
+  "fights": {
+   "count": 2,
+   "won": 2,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10: Grey-Banded Adder A, ein Piercing Thrust nach Annäherung, XP 60, kein Schaden. enc.t34 (t39–t41): Tusker Boar B, Basic Attack 25, Piercing Thrust 40, Basic Attack → tot, HP 80 → 50, XP 255, Stufe 4. Ohne Kampf ausgewichen: Wolfsrudel (t18/t19), Fähe (t27–t30), Keiler A (t44/t45)."
+  },
+  "npc_continuity": {
+   "established": 3,
+   "returns": 19,
+   "reused": 19,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Gildenschreiberin npc.the_gray_haired_clerk (t4), Wirt npc.sow_whistle_innkeeper (t47), Schuster npc.dritt (t50, vom Wirt genannt). Rückkehren mit derselben ID: Schreiberin t5, t7, t13, t14, t24, t25, t32, t35, t36; Wirt t48–t50; Dritt t51–t57. Keine Dublette. Schwächen: Geschlecht der Schreiberin wechselt (t32/t35); in t58 erzählt eine jüngere Schreiberin, gebucht die alte."
+  },
+  "places": {
+   "distinct_visited": 10,
+   "returns_to_known_place": 7,
+   "travel_between_towns": 0,
+   "detail": "Gebucht besucht: Gildenhalle (t3), Steinbruchweg (t8), Ashbridge Stadtebene (t11), Erlendickicht an der Drove Ford (t15), Drove Ford (t19, unter dem Dickicht eingehängt), Kalkofen (t25), the track (t30), Stoppelfelder (t37), Sow and Whistle (t47), Dritts Werkstatt (t51); Start am Wegrand vor Ashbridge. Rückkehr: Halle t12, t23, t31, t58; Ashbridge t22, t46; the track t45."
+  },
+  "quality_halves": {
+   "first": 4.46,
+   "second": 4.14,
+   "split": "t3–t30 / t31–t59 (28 und 29 Eingaben)"
+  },
+  "playability_late": "Über 40 Eingaben hinaus spielbar: Gasthaus, Schlaf, Essen und Schuster liefen mit genauen Goldbuchungen; Rückfragen bei Kupfer und fehlendem Preis waren richtig und führten in einer Eingabe weiter. Schwächen: zwei Eingaben an einem Kupferpreis des Erzählers verloren, eine Gratisdose (t58), am Ende die Vortagskarte ohne Grund.",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Speicherstand konsistent (Integrität OK): Day 2 08:50, Gildenhalle, Gold 106, Stufe 4 (XP 55/300), HP 115/115, STA 100; Boars 1/2 und Wolf 0/4 aktiv; Brett von Tag 2 hängt, ungelesen. Vorbehalte: zwei Dosen Lederfett für 1 Gold; die Vortagskarte im Chat bleibt klickbar."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 2,
+   "combat_entries_ok": 2,
+   "hud_share": 0.368,
+   "fights_started": 2,
+   "inputs_to_first_blow": {
+    "Grey-Banded Adder A": 1,
+    "Tusker Boar B": 1
+   },
+   "note": "Natter: Suche t9, Annäherung als Nebenaktion und Piercing Thrust im ersten gesendeten Zug (t10). Keiler: Schleichen verfehlt (t38, d100 93 gegen 70,59 %), „rush“ als Sprint und Angriff gelesen (t39, charge_words:ok). hud_share = Züge mit HUD 21/57 (fidelity: komponierte HUD-Aktionen 0,179).",
+   "verdict": "Ja: leise, vorsichtig, zwei Kämpfe sauber begonnen, drei Rückzüge ohne Zwangskampf (Persona „likes to slip past trouble“). Schwäche: das Zurückweichen per HUD mit Worten scheiterte einmal (t27)."
+  },
+  "arrivals": {
+   "goal": 16,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 6,
+   "block": 1,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 7,
+   "amount_ok": 7,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte t4, Worte zahlten), t13 Belohnung 30, t32 Belohnung 55, t48 Zimmer 4, t50 Essen 2, t53 Stiefel 2, t57 Lederfett 1. Kein Goldbetrag falsch; die Besitzfehlbuchung t58 ist keine Geldbewegung."
+  },
+  "restrictive_or_generous": "Zu restriktiv: t27 (Zurückweichen als D6-Widerspruch), t59 (expired ohne Grund und Weg; regelgerecht, aber stumm). Zu großzügig: t58 (ausgestellte Dose nach dem Kauf gratis). Richtig: t4/t5 D1, t13 coin.gift abgewiesen, t20/t33/t42 #assign, t35 Wolf 0/4, t47 und t52 ohne Preis nicht gekauft, t54/t55 Kupfer, t41 Erzähler-READY korrigiert."
+ }
+}

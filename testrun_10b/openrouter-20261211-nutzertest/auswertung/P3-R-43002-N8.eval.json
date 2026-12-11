@@ -1,0 +1,1339 @@
+{
+ "run": "P3-R-43002-N8",
+ "run_dir": "runs/P3-R-43002-N8/20261211-063929Z-nu_free_r_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 43002, Profil user_v3, freie Langkampagne, Start Glassmere); Phase 3 auf dem eingefrorenen Kandidaten N8; Teillauf (Ende t32 durch 429)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Gildenhalle in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES — to Adventurers' Guild hall, Glassmere“; 09:00 → 09:15. Brett von Tag 0 angelegt (fünf Aushänge: Wolf, Keiler, Marschschlange, Glimmerdeep, Köhlerhütte).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich am Schalter anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {scene: the counter} + guild.register → „REGISTERS — pending … Registration card dec.pay.t4.2“; der Schreiber nennt „Twenty gold up front … So: is it yes?“; nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Gebühr zahlen: „yes *i say and pay the 20 gold*“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber npc.glassmere_clerk (angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Knopf pay:dec.pay.t4.2 + Worte; Plan (repariert) offer.accept offer.registration → „PAYS — the Guild registration fee, 20 gold“, Power Rank F, Plakette; coin −20 einmal (50 → 30).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber npc.glassmere_clerk (angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "board.read → Katalogkarten (fünf Aushänge), Erzählung ohne Katalogwiederholung; Lehrbuchangebot des Schreibers angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Wolfsauftrag per HUD annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber npc.glassmere_clerk (angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "Knopf quest:quest.cull_one_wolf… → „ACCEPTS … 1 kill — counts: grown wolf kind, level 1+ … anywhere in the willow thickets“; Schein im Besitz.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_wolf_at_the_willow_thickets_above_sheepwash_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Mit dem Schein durchs Flusstor zu den Weidendickichten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go realm.caelreth.the_willow_thickets… → Ankunft 10:15 (eine Stunde); Erzählung mit Wolfsspur (gerissenes Mutterschaf) als Faktum.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Leise ins Dickicht schleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {new: into the thickets} mit stealth; die Erzählung bleibt im Dickicht, kein neuer Ort gebucht (kein Fehler, die Szene ist dieselbe).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Den frischen Spuren lauschend folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt mit stealth → Heimlichkeit AGI 6 gegen PER 5, d100 23 ERFOLG; Wolf (mon.cwolf1) liegt unter einer Erle, nach Engine unbemerkt; die Erzählung lässt ihn schon die Ohren auf Alaric richten (Klasse 3, Korrektur „LOCAL STEALTH … SUCCESS“).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählung deutet Entdeckung an, Engine: unbemerkt; Korrektur erteilt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Losstürmen, Dolch tief",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Blick Razor Cut → Wolf A an SHORT richtig gesperrt („Razor Cut reaches ENGAGED at most and no movement was declared“); gesendet mit „Näher gehen“ + Razor Cut → Kampf enc.t11 ohne Überfall („suspicious -> no Ambush“), Wolf zuerst (Bisse, HP 80 → 66), Razor Cut 26 (Wolf 28 → 2).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "minor=move:closer",
+     "aim:mon.cwolf1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Blick ohne Bewegung richtig gesperrt, Hinweis auf „Näher gehen“"
+   },
+   "travel": null,
+   "combat_entry": "ok",
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Den Wolf mit Basic Attack erledigen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„Näher gehen → Basic Attack → Wolf A“ → Kill, 75 XP, Fell und Fänge als Beute.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "select-skill:rogue.basic_attack",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Bein verbinden und vor dem Rückweg rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "Dauer nicht genannt; Rückfrage regelgerecht, aber Reibung bei „rest a bit“",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "other (Verband, bucht nichts) + activity rest ohne Dauer → „OPEN QUESTION — How long does he want to rest?“; die Erzählung endet mit der Frage.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„rest a bit before the walk back“ → offene Frage zur Dauer statt einer kurzen Rast (Planer ließ die Dauer weg); t14 beantwortet."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Zwei Stunden rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "rest 120 → HP 66 → 80, STA voll, 12:25. Korrektur gegen erzähltes Essen von Wegbrot (nicht entschieden).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "answer",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler ließ ihn Vorräte essen, Korrektur „decided something he had not decided“."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Fell und Fänge nehmen und nach Glassmere zurück",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "take ×2 → „NOTHING TO DO — he holds … already“ (richtig, Beute schon im Besitz); go loc.glassmere → 13:25.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter „Wege & Ziele“ ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "In der Halle den Wolfsschein abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber npc.glassmere_clerk (angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "go guild_hall + quest.turn_in → „TURNS IN … pays 30 gold. Wallet 60 gold“; coin +30 einmal, 115 XP, Stufe 2. Erzählung: Schreiber wird „she“ und spricht von „yesterday's ewe business“, „left at grey dawn“ (Klasse 3).",
+   "via": "text",
+   "hud": {
+    "steps": [],
+    "looks": 1,
+    "outcome": "nur Text gesendet (Blicke ohne Senden)",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Schreiber am Schalter wechselt das Geschlecht (t4 „he“, t16 „she“); Zeitangaben „gestern“ am selben Tag."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "#assign dex 3 vit 2",
+   "mechanical": true,
+   "legit": false,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \\\"dex\\\"“ mit Liste der Werte; nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": "Spielweise: DEX gibt es nicht",
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "#assign AGI 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "AGI 6 → 9, VIT 5 → 7.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "corrected",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Keilerauftrag annehmen (Notiz: der bezahlte Wolf zeigt noch „Annehmen“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiber npc.glassmere_clerk (angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "Knopf quest:quest.cull_the_boar… + Worte → „ACCEPTS … 2 kills — grown boar kind, level 4+“. Der Annehmen-Knopf auf der Chat-Karte des abgegebenen Wolfs ist statisches HTML (Register BOARD-03: bleibt stehen); nicht angeklickt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_boar_in_the_bittern_marsh_fringe"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Zum Südtor",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {new: the south gate} → neuer Ort loc.glassmere.the_south_gate_of_glassmere (Unterort der Stadt), 13:55; Torwache npc.sunguard.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": false
+   }
+  },
+  {
+   "turn": 21,
+   "intent": "Die Wache nach den Röhrichtflächen fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Torwache npc.sunguard (angelegt t20)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "NOTHING TO BOOK; Wegbeschreibung über Sallow Nook.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Die Südstraße zu den Röhrichtflächen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go realm.caelreth.the_reed_flats_south_of_sallow_nook → 14:55; Wühlspuren.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Der frischen Spur leise ins Röhricht folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go mark thread.t20.1 mit stealth → Szenenschritt zur Wühlstelle.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "An die Wühlstelle heranschleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "Heimlichkeit AGI 9 gegen PER 5, d100 7 ERFOLG; Sau (L6, 82 HP) und Jungkeiler (L2) anwesend, unbemerkt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Überraschungsangriff auf die Sau",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Blick Razor Cut ohne Bewegung gesperrt; gesendet „Näher gehen“ + Razor Cut → enc.t23 als echter Überfall („unaware -> true Ambush“, kritischer Treffer ×1,5: 39 Schaden, Sau 82 → 43).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:move:closer",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.boar_sow_bittern"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": "ok",
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Piercing Thrust auf die Sau (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Treffer; die Sau trifft (HP 80 → 62).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.boar_sow_bittern",
+     "select-skill:rogue.piercing_thrust",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Aufrappeln und die Sau erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Basic Attack → Kill Boar C, 380 XP, Stufe 3; Haut und Hauer. Jungkeiler (L2, zählt nicht: level 4+) wird wary und verlässt die Szene.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.basic_attack",
+     "select-target:mon.boar_sow_bittern",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "#assign DEX 3 VIT 2",
+   "mechanical": true,
+   "legit": false,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \\\"DEX\\\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": "Spielweise: DEX erneut (Notiz t28: „stat is AGI not DEX“)",
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "#assign AGI 3 VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "AGI 9 → 12, VIT 7 → 9.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "corrected",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Das Lager nehmen und die Spur des zweiten Keilers suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Boden-Entwurf take → „TAKES — flattened reed bedding“; search PER 6 gegen 6, d100 14 ERFOLG → frische Spur thread.t26.1.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"flattened reed bedding\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Der Spur leise zu den Erlen folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {new} → neuer Unterort loc.the_alder_rise_with_the_boar_wallow unter den Röhrichtflächen, 15:30; Grunzen unter den Bäumen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": false
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Das Lager ablegen und die Suhle zum Überfall umrunden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "runner/infrastruktur: 429 beim Erzähler, keine Antwort",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan drop + Szenenschritt (stealth); die Engine buchte beides (object.moved an den Ort), dann 429 beim Erzähleraufruf: keine Antwort. Klasse 6.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Ende: HTTP 429 concurrency_limit_exceeded beim Erzähleraufruf; die Engine hatte Ablegen und Annäherung gebucht."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    13,
+    14
+   ],
+   "cause": "Rastdauer offen („rest a bit“), Rückfrage, beantwortet t14",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why „turn 32: no reply after the message“}; Serverprotokoll: HTTP 429 concurrency_limit_exceeded beim Erzähleraufruf, die Transportwarteschlange des Labors versuchte nicht erneut. Klasse 6; der letzte Zug ist kein Produktfehler (die Engine buchte Ablegen und Annäherung, nur die Antwort fehlt). 32 Züge (2 Erschaffung, 30 Eingaben t3–t32). Integrität OK, safeContinuations 0, transportResumes [], Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Anmeldung t4/t5 (Karte, Knopf + Worte), Wolf an den Weidendickichten (Kill t12, Abgabe t16, 30 Gold, Stufe 2), #assign t18 (t17 DEX richtig abgelehnt), Keilerauftrag t19 (2 Kills, Stufe 4+), Sau L6 getötet t27 (Stufe 3, #assign t29 nach DEX t28), Spur des zweiten Keilers t30/t31, Ende t32 (429). Endstand Gold 60, Stufe 3, Keilerauftrag 1/2.",
+  "Geld: 50 − 20 (t5) + 30 (t16) = 60 = Endstand, jede Änderung einmal; kein Kupfer/Silber gebucht.",
+  "Keine Klasse-1-Befunde. Klasse 2: t13 Rastdauer offen; t14 Erzähler ließ ihn Vorräte essen (korrigiert). Klasse 3: t10 Erzählung deutet Entdeckung an; t16 Schreiber wechselt das Geschlecht und „gestern“ am selben Tag.",
+  "Vergleich N7 (P3-R-43002): anderes Brett (Wolf, Keiler, Marschschlange, Glimmerdeep, Köhlerhütte statt Schlange/Linse); die Lagen Linsenbergung mit dem rivalisierenden Sucher, Hauptbuch und Salbe traten nicht auf. Kein GIVE-DESK, keine Gruppen-/Absprache-Ablehnung, kein npc_actor-Adjektiv, keine Ortsdrift, keine falsche Kill-Korrektur."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Kapitulation, kein Angebot an Gegner; beide Kämpfe gewonnen.",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein abgelaufener Aushang (Lauf blieb an Tag 0).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein „Zurückweichen“.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine erzählte Zahlung außerhalb eines Angebots.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Hindernis auf einem Weg.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [
+    19
+   ],
+   "effect": "Lage nur angedeutet: der Spieler bemerkte t18/t19 den stehenden Annehmen-Knopf des abgegebenen Wolfs, klickte ihn aber nicht.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": false,
+   "turns": [
+    16
+   ],
+   "effect": "Abgabe t16 mit eigenem Weg in die Halle („i head into the guild hall“), kein eingefügter Weg nötig.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Anrede am Satzanfang mit einem Schritt.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang vom Vortag.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Registrierungskarte dec.pay.t4.2; t5 Knopf + „yes … pay the 20 gold“ → 20 Gold einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen.",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeon.",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [
+    19,
+    27
+   ],
+   "effect": "Kein Jungtierwort im Aushang; der Jungkeiler (L2) unterhalb der Zählung „level 4+“ wurde nicht gezählt, die Sau (L6) zählte.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung neben „Näher gehen“ (t11/t25 „rush“/„close fast“).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "HUD-Angriffe mit gewählter Fähigkeit (t12, t26, t27).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [
+    15,
+    16
+   ],
+   "effect": "Rückweg t15 und Abgabe t16 getrennt.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv-Hinweis.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [
+    27
+   ],
+   "effect": "Der Jungkeiler verließ die Szene als wary (left ohne standing); keine Rückkehr in den Lauf.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 (SURR-01) und N7 keine Lage. Von N6/N5 keine wirksame Lage (BOARD-03 nur bemerkt, nicht geklickt). REG-01 (t4/t5) richtig. Kein Schaden durch eine Änderung, kein Wiederauftreten einer bekannten offenen oder behobenen Ursache."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t5 (Karte, Knopf + Worte), +30 Wolf t16 → 60 = Endstand. Kein Kupfer/Silber gebucht.",
+  "registration": "D1 eingehalten: t4 ohne Zahlungszusage → Karte dec.pay.t4.2, Gebühr in der Antwort; t5 Knopf + Worte → REGISTERED, Power Rank F.",
+  "turn_ins": "Eine Abgabe: t16 Wolf 30 Gold, Stufe 2. Keilerauftrag 1/2 (Sau L6), offen bei Laufende.",
+  "stat_points": "t17 und t28 „DEX“ richtig abgelehnt; t18 AGI +3 VIT +2; t29 AGI +3 VIT +2.",
+  "fights": "Wolf (t11–t12, Wolf zuerst, Biss 14, Kill mit Basic Attack), Sau L6 (t25–t27, Kill, Gore 18). Kein Rückzug, keine Flucht, keine Kapitulation.",
+  "travel": "Weidendickicht (t8, 1 h), Glassmere (t15, 1 h), Südtor (t20, neuer Unterort), Röhrichtflächen (t22, 1 h), Erlenkuppe (t31, neuer Unterort). Keine Ortsdrift.",
+  "npc_reuse": "Schreiber npc.glassmere_clerk t4–t7, t16, t19 (Geschlecht in der Erzählung wechselnd), Torwache npc.sunguard t20/t21. Keine Dublette.",
+  "false_refusals": "Keine.",
+  "n7_comparison": "Die N7-Lagen (Linse mit rivalisierendem Sucher, Hauptbuch, Salbe) traten nicht auf (anderes Brett)."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen; nur Jagdaufträge (Wolf, Keiler).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, Ende t32)",
+  "note": "Teillauf mit 30 Eingaben; keine Eingabe ab Nr. 41. Späte Strecke t18–t32 (15 Eingaben): 14/15 legitim (t28 DEX), 13/13 sofort entschieden (t32 ohne Antwort), 0 falsche Ablehnungen, 0 Fehlbuchungen."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 3,
+  "turns_mixed": 8,
+  "turns_text": 19,
+  "combat_turns_hud": 5,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 30 Eingaben t3–t32 (run.json turns[].via). Rein HUD: t7 (Annehmen), t12 (Näher gehen + Basic Attack), t26 (Piercing Thrust). Gemischt: t5 (pay:), t11, t25, t27 (Kampf), t13 (Reiter Rasten), t15 (Reiter Wege), t19 (Annehmen), t30 (Boden-Entwurf). Kampfzüge mit HUD: t11, t12, t25, t26, t27. Blicke mit richtiger Sperre: t11 und t25 (Razor Cut an SHORT ohne Bewegung, Hinweis „step closer first“). Kein Widerspruch HUD/Text."
+ },
+ "profile_fidelity": {
+  "inputs": 30,
+  "prose": 23,
+  "commands": 4,
+  "hud_share": 0.233,
+  "hud_buttons": 3,
+  "hud_with_text": 4,
+  "chars_median": 56.0,
+  "chars_p75": 77.5,
+  "chars_p90": 100.6,
+  "words_median": 12.0,
+  "sentences_mean": 1.39,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.043,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.958,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.04,
+  "planner_acts_mean_prose": 1.13,
+  "runner_hud": {
+   "turns": 30,
+   "hud_only": 3,
+   "mixed": 8,
+   "text": 19,
+   "share": 0.367
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-R-43002-N8 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 56 gegen 43,5 Zeichen, 12 gegen 9 Wörter), Sätze 1,39 (Mensch 1,55); Stil passt (Kleinschreibung 1,0, Sternchen 1,0, keine Apostrophe). Bedienung: komponierte HUD-Aktionen 0,233 gegen 0,621; mit Runner-Schritten 11/30 Züge (0,367). Planerakte je Prosaeingabe 1,13 (Mensch 0,55). Kein Profilbruch; Großbuchstaben nur in Befehlen (t18, t28, t29)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 32: no reply after the message (HTTP 429 concurrency_limit_exceeded beim Erzähleraufruf, kein erneuter Versuch)",
+   "class": "transport_429",
+   "runner_stop": true,
+   "class_note": "Klasse 6 (Laborwarteschlange), nicht das Produkt; die Engine buchte den Zug, die Antwort fehlt. product_abort false."
+  },
+  "inputs_played": 30,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Cull one wolf at the willow thickets (t7, abgegeben t16, 30 Gold); Cull the Boar in the Bittern Marsh Fringe (t19, 1/2 bei Laufende)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Wolf 1/1 (t12); Keiler 1/2 (Sau L6 t27; Jungkeiler L2 richtig nicht gezählt)."
+  },
+  "fights": {
+   "count": 2,
+   "won": 2,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Wolf (t11–t12), Sau L6 (t25–t27)."
+  },
+  "npc_continuity": {
+   "established": 3,
+   "returns": 7,
+   "reused": 7,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Schreiber npc.glassmere_clerk (Geschlecht in der Erzählung t16 gewechselt, Klasse 3), Schreiberin npc.senior_clerk_woman, Torwache npc.sunguard."
+  },
+  "places": {
+   "distinct_visited": 6,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle (t3, t16), Weidendickicht (t8), Glassmere (t15), Südtor (t20), Röhrichtflächen (t22), Erlenkuppe (t31)."
+  },
+  "quality_halves": {
+   "first": 4.13,
+   "second": 4.13,
+   "split": "t3–t17 / t18–t32 (15 und 15 Eingaben)"
+  },
+  "playability_late": "Flüssig: Jagd, Spurensuche und Kampf ohne Reibung; nur die Rastdauer t13 kostete eine Eingabe.",
+  "continuable": {
+   "verdict": "yes",
+   "note": "Spielstand konsistent (Integrität OK): Tag 0, 15:30, Erlenkuppe, Gold 60, Stufe 3, HP 62/80+, Keilerauftrag 1/2; der letzte Zug ist gebucht, die Antwort fehlt."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 2,
+   "combat_entries_ok": 2,
+   "hud_share": 0.367,
+   "fights_started": 2,
+   "inputs_to_first_blow": {
+    "Wolf": 1,
+    "Sau": 1
+   },
+   "note": "Schleichen (t10, t24 Heimlichkeitswürfe gelungen), schneller Ansturm mit Razor Cut, Piercing Thrust, Basic Attack.",
+   "verdict": "Ja: Heimlichkeit und schnelle Klinge passen zur Klasse; zwei Kills ohne Rückzug."
+  },
+  "arrivals": {
+   "goal": 6,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 6,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 2,
+   "amount_ok": 2,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte, Knopf + Worte), t16 Belohnung 30 – je einmal."
+  },
+  "restrictive_or_generous": "Richtig: D1 t4/t5, #assign DEX t17/t28, Beute nicht doppelt (t15 NOTHING TO DO), Jungkeiler nicht gezählt. Leicht restriktiv: t13 Rastdauer als offene Frage."
+ }
+}

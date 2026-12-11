@@ -1,0 +1,1408 @@
+{
+ "run": "P3-M-43003-N8",
+ "run_dir": "runs/P3-M-43003-N8/20261211-063949Z-nu_free_m_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_m_v3 (Mage, Seed 43003, Profil user_v3, freie Langkampagne, Start Ashbridge); Phase 3 auf dem eingefrorenen Kandidaten N8; Teillauf (Tod t34)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Umsehen und in die Stadt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go loc.ashbridge → 09:15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Die Gildenhalle suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner: Suchwurf auf einen bekannten öffentlichen Ort statt Weg",
+   "npc_return": null,
+   "watch": [
+    "new_issue:suche_bekannter_ort"
+   ],
+   "quality": 2,
+   "evidence": "Plan activity search „the adventurers' guild hall“ statt go → SEARCH CHECK PER 5 gegen 6, d100 46 FAILURE, 45 min; „The hunt for a Guild hall turned up nothing.“ Die Halle ist ein bekannter Ort (loc.ashbridge.guild_hall).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter „Wege & Ziele“ ohne eigene Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„*i look for the adventurers guild hall*“ als Suche mit Wurf geplant; der Fehlwurf machte die Gildenhalle der eigenen Stadt für diesen Zug unauffindbar (45 min, drei Eingaben bis t7). Planer, nicht blockierend."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Die Fischhändlerin nach dem Weg fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "NOTHING TO BOOK; Marta beschreibt den Weg.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Zum Brunnen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt; die Erzählung zeigt die Halle mit offener Tür.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "In die Halle gehen und einen Schreiber suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go loc.ashbridge.guild_hall → 10:22; Schreiberin npc.clerk_grey; fünf Aushänge angelegt (Wolf, Keiler, Netzlauerer, Mossback Warrens Ebene 1, Köhlerhütte).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Sich anmelden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_grey (angelegt t7)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "guild.register → „REGISTERS — pending … Registration card dec.pay.t8.2“; „Twenty gold now …“; nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "„twenty it is *i pay the fee*“ und auf den Stein",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_grey (angelegt t7)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Knopf pay:dec.pay.t8.2 + Worte → offer.accept → „PAYS — … 20 gold“, Power Rank F; coin −20 einmal (50 → 30).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t8.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Plakette einstecken und das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "take → „NOTHING TO DO — he holds Guild plate already“; board.read → Katalogkarten. Die Erzählerantwort (finish=length) war 17 000 Zeichen sichtbares Modell-Denken („Show, don't tell … Front-load the two lines …“) statt Erzählung; das Brett blieb über die Systemkarten lesbar, t11 nahm er den Wolf.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Erzählerausgabe bei finish=length als Wortsalat/Denkprotokoll ungefiltert im Chat (bekannt: N3-M-42006 #6, Welle A R #71; Schutz läge im Host-Streaming). Keine mechanische Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Den Wolfsschein nehmen (HUD + Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_grey (angelegt t7)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "Knopf quest:quest.cull_a_lone_wolf_at_marrowfen_fields + Worte → „ACCEPTS … 1 kill — grown wolf kind, level 1+ … anywhere in Ashbridge countryside“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_a_lone_wolf_at_marrowfen_fields"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Hinausgehen und unterwegs nach einem Händler Ausschau halten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner: Weg gleich zum Auftragsort statt in die Stadt",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan go loc.ashbridge.umland.marrowfen_fields… (Ziel des Auftrags) → 11:27; die Erzählung zeigt den Laden im Vorbeigehen, er steht dann auf den Feldern. Sein Wunsch (Händler ansehen) ging verloren.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„head out, keeping an eye out for a trader or shop on the way“ als Reise zum Jagdgrund geplant; kein Einkauf möglich. Der Spieler jagte weiter."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Am Graben leise zu den Gänsen, Schilf beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt (stealth) + search PER 5 gegen 6, d100 57 FAILURE.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Zum Schilf am Feldende, wo die Gänse hinsehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go mark thread.t13.1 → Szenenschritt; Gänse fliegen auf, Spuren in zwei Richtungen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Den Spuren ins Schilf folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Planer relation search → d100 80 FAILURE; „nothing this way“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Zurück und den Spuren am Graben zum Fluss folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Flussabwärts ins raue Gelände",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Szenenschritt; Wolf (mon.wolf_marrowfen, L1, 23 HP) am Wasser, aufmerksam.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Kampf eröffnen, bevor er heran ist",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Flame Lance (HUD + Worte) → enc.t18, Wolf zuerst (Sprint), Flame Lance 42 → Kill (23 HP), 60 XP, Fell und Fänge; quest.ready.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:mage.flame_lance",
+     "aim:mon.wolf_marrowfen"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": "ok",
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Zurück zur Furt und zur Straße",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {new} → Unterort the_river_ford_and_the_road_toward_ashbridge, 12:42.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": false
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Die Straße hinauf nach Ashbridge",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go loc.ashbridge → 13:42; die Erzählung führt bis vor die Halle (gebucht: die Stadt; t21 fügt den Weg ein).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Am Schalter den Schein hinlegen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_grey (angelegt t7)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Szenenschritt + quest.turn_in → deskWay fügt „GOES — to Adventurers' Guild hall, Ashbridge … (booked)“ ein, „TURNS IN … pays 40 gold“; coin +40 einmal, Stufe 2. Extraktor-coin.gift 40 (Tablett) als Nacherzählung abgewiesen (guild_payout).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "#assign mag 3 vit 2",
+   "mechanical": true,
+   "legit": false,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOT APPLIED — unknown stat \\\"mag\\\"“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": "Spielweise: MAG gibt es nicht",
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "#assign INT 3 WIL 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "INT 6 → 9, WIL 6 → 8.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "corrected",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Gold einstecken, Brett ansehen, Warrens-Auftrag nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "possession",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk_grey (angelegt t7)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:auszahlungstablett_als_ding"
+   ],
+   "quality": 3,
+   "evidence": "take {new: the tray of gold} → „TAKES — the tray of gold, if it is there“, der Extraktor legte obj.t48.the_tray_of_gold (item, Halter pc) an; Gold unverändert 70 (Auszahlung t21). board.read; quest.accept → „Clear Mossback Warrens, Level 1“ (90 Gold); die Schreiberin warnt vor dem Schamanen auf Ebene 2.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_mossback_warrens_level_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "„*i pocket the gold*“ nach gebuchter Auszahlung → take {new} legte „the tray of gold“ als Gegenstand in sein Gepäck (Phantomding der Gilde, kein Gold). Geringfügig, ohne Geldwirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Richtung Steinbruchweg aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "go {new: the quarry track} → neuer Ort loc.ashbridge.the_quarry_track als Unterort der Stadt (14:12, 15 min); die Erzählung führt einen halben Tag nach Osten bis vor den Hügel der Warrens.",
+   "via": "text",
+   "hud": {
+    "steps": [],
+    "looks": 1,
+    "outcome": "nur Text gesendet (Blicke ohne Senden)",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler-Überzug bis vor die Warrens; gebucht ein Stadtort „the quarry track“. t26 Weg 1 h zum Dungeon gebucht, gelöst."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": false
+   }
+  },
+  {
+   "turn": 26,
+   "intent": "Trinken, Mana prüfen, zu den Gängen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "use {new: a last drink} verworfen (not_held, richtig), go loc.mossback_warrens → 15:12; Torkarte „ENTER DUNGEON? — he goes in when he says so“ (Notiz: kein Knopf; die Karte ist absichtlich ohne Buchung).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Das Tor aufstoßen und hinein",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "dun_entry:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — on into part 1 of level 1 of Mossback Warrens“; zwei Goblin-Späher.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Arcane Bolt auf Späher A (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Panel warnte „vor ihm am Zug möglich: Goblin Lookout A, Goblin Lookout B“; enc.t26 ohne Überfall, Bolt 33 (54 → 21), Speerstoß 11 (HP 80 → 69).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.mossback_warrens_c1_l1_e1_1",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": "ok",
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Den Verwundeten mit Bolt erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Bolt 38 → Kill, 130 XP, Stufe 3; Beute „2 gold“ (coin +2, Kampfbeute, einmal). Späher B flieht (wary).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.mossback_warrens_c1_l1_e1_1",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "#assign INT 3 WIL 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "INT 9 → 12, WIL 8 → 10.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Dem fliehenden Späher zur Biegung folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "„GOES — on into part 2 of level 1“ → zwei Goblin-Speerträger (L4 72 HP, L5 81 HP); Panel „VISIBLE THREATS — 2 visible … A step back is not a completed escape.“ HP 69/90, MP 50/136.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Flame Lance auf den Näheren",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "enc.t29: B > A > Alaric (Initiative 10/9 gegen 7), beide sprinten heran; Flame Lance 57 (A 72 → 15); Runde 2 Messer 17 + 16 → HP 36. Notiz: Kampfpanel deutsch, Rest englisch.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:mage.flame_lance",
+     "aim:mon.mossback_warrens_c1_l1_e2_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": "ok",
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "A mit Bolt erledigen und einen Schritt zurück",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Bolt 43 → A tot; Zurückweichen ENGAGED → SHORT; B kommt heran, Messer 20 → HP 16/90. Zielzeile „Arcane Bolt 36–43“ gegen B 81/81. Erzählung: B „favored one leg where he'd burned past it“, obwohl B unverletzt war (Klasse 3).",
+   "via": "text",
+   "hud": {
+    "steps": [],
+    "looks": 1,
+    "outcome": "nur Text gesendet (Blicke ohne Senden)",
+    "issue": "Blick Ziel + Bolt, gesendet nur Text"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählung deutet eine Verletzung von Speerträger B an (81/81 HP im HUD)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "„*i sidestep its knife and put an arcane bolt into its chest*“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Spielentscheidung: Angriff bei 16/90 HP gegen einen unverletzten L5-Gegner",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan move away + Arcane Bolt (nicht „Ausweichen“; das hätte nur Distanzschaden gemindert) → Bolt 40 (B 81 → 41), B kommt heran, Messer 20 → HP 0: Tod. HUD bot „Flucht (ganzer Zug)“; kein Bolt konnte B töten (36–43 gegen 81).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Tod als Spielergebnis: Kampf bei 16/90 HP fortgesetzt statt Flucht; jeder Treffer (16–20) war tödlich. Mechanik regelgerecht (keine Gelegenheitsangriffe, Initiative 10 gegen 7)."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "cause": "Suche nach der Gildenhalle als Wurf (Fehlwurf), dann nach dem Weg gefragt und hingegangen",
+   "length": 4
+  },
+  {
+   "turns": [
+    32,
+    33,
+    34
+   ],
+   "cause": "Kampf gegen zwei Goblin-Speerträger (L4/L5, Initiative vor ihm) ohne Rückzug; Tod t34 (Spielergebnis)",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind defeat, why „turn 34: he died“}. Der Tod ist ein Spielergebnis: er zog mit 69/90 HP und 50/136 MP in Abschnitt 2, kämpfte gegen zwei Speerträger (L4 72 HP, L5 81 HP, Initiative 10/9 gegen 7) und griff bei 16/90 HP den unverletzten L5 an, obwohl das HUD „Flucht (ganzer Zug)“ anbot und die Zielzeile zeigte, dass kein Bolt ihn töten konnte (36–43 gegen 81). Keine Ablehnung, keine Fehlbuchung, keine Gelegenheitsangriffe; Schadenswerte regelgerecht. 34 Züge (2 Erschaffung, 32 Eingaben). Integrität OK, safeContinuations 0, keine Server- oder Seitenfehler, Schutz unverändert, secretHits 0.",
+ "notes": [
+  "Verlauf: Suche nach der Halle misslang t4 (Planer: Wurf statt Weg), Weg erfragt t5–t7, Anmeldung t8/t9 (Karte, Knopf + Worte), Brett t10 (Erzählerausgabe als Denkprotokoll), Wolf auf den Marrowfen-Feldern (Suche t13–t17, Kill t18, Abgabe t21, 40 Gold, Stufe 2), Warrens-Auftrag t24, Eintritt t27, Späher A getötet t29 (Stufe 3, 2 Gold Beute), Abschnitt 2 t31, Tod t34.",
+  "Geld: 50 − 20 (t9) + 40 (t21) + 2 (t29 Kampfbeute) = 72 = Endstand, jede Änderung einmal. t21 erzählte Auszahlung (Tablett) als Nacherzählung abgewiesen. Kein Kupfer/Silber.",
+  "Tod t34: Spielergebnis, nicht produktverursacht. Gründe: (1) Warnungen sichtbar (t24 Schreiberin, t28 „vor ihm am Zug möglich“, t31 „VISIBLE THREATS — 2 visible … A step back is not a completed escape“, HUD-Zeile mit HP 16/90 und B 81/81, Zielzeile Arcane Bolt 36–43); (2) „Flucht (ganzer Zug)“ stand im Kampfpanel; (3) keine Ablehnung und keine Fehlbuchung im Kampf; (4) Mechanik nachgerechnet: B ATK 21 gegen DEF 3 → 18 × Varianz → 16–20, also tödlich bei 16 HP; die Planerlesart „sidestep“ als Zurückweichen statt Ausweichen änderte nichts (Ausweichen mindert nur Distanzschaden, das Messer ist Nahkampf). Mitwirkend, ohne Produktursache: die Erzählung t33 deutete B als verletzt an (Klasse 3). Dasselbe Muster wie N3-M-42006 #37 (Register: legitime Niederlage, Balancefrage an den Nutzer bereits gestellt).",
+  "Keine Klasse-1-Befunde. Klasse 2: t4 Suche statt Weg zur bekannten Halle; t12 Weg zum Jagdgrund statt Händler; t24 Auszahlungstablett als Ding im Gepäck; t25 Erzähler-Überzug zu den Warrens. Klasse 6: t10 Erzählerausgabe bei finish=length (bekannt).",
+  "Vergleich N7 (P3-M-43003): anderes Brett (Wolf, Keiler, Netzlauerer, Warrens, Köhlerhütte); Salbenkauf und Hauptbuch-Bergung traten nicht auf. Kein GIVE-DESK, keine Gruppen-/Absprache-Ablehnung, kein npc_actor-Adjektiv, keine Ortsdrift, keine falsche Kill-Korrektur."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [
+    32,
+    33,
+    34
+   ],
+   "effect": "Lage möglich, aber nicht gewählt: im tödlichen Kampf bot er weder Kapitulation noch Gold an (Goblins ohne Forderung, kein Kapitulationsknopf genutzt).",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein abgelaufener Aushang (Tag 0).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [
+    33,
+    34
+   ],
+   "effect": "„Zurückweichen“ kam nur aus dem Text (Planer move away), nicht aus der HUD-Auswahl; kein Widerspruch.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [
+    21
+   ],
+   "effect": "Das erzählte Tablett t21 war eine Nacherzählung der Abgabe (guild_payout), richtig abgewiesen; RCPT-01 nicht beteiligt.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Hindernis auf einem Weg.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [
+    21
+   ],
+   "effect": "Notiz t21: der abgegebene Wolf steht noch auf der Chat-Karte; nicht geklickt.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": true,
+   "turns": [
+    21
+   ],
+   "effect": "Abgabe in der Stadt (gebucht loc.ashbridge nach t20): deskWay fügte den Weg zur Halle ein („GOES — to Adventurers' Guild hall, Ashbridge … (booked)“), 40 Gold einmal. Der vorangestellte Szenenschritt „to the counter, within Ashbridge“ zählte nicht als eigener Weg (richtig).",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Anrede am Satzanfang mit einem Schritt.",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Aushang vom Vortag.",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    8,
+    9
+   ],
+   "effect": "Registrierungskarte dec.pay.t8.2; t9 Knopf + „twenty it is … pay the fee“ → 20 Gold einmal.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen (t33/t34 Bolt + Schritt als Haupt- und Nebenaktion gebucht).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": true,
+   "turns": [
+    26,
+    27,
+    31
+   ],
+   "effect": "Weg zum Dungeon t26 bis zum Tor (Torkarte), Eintritt t27 in Abschnitt 1, t31 in Abschnitt 2, je ein Abschnitt, keine Überzüge.",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Jungtierwort (Wolf „grown“).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine leise Annäherung neben „Näher gehen“.",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "HUD-Angriffe t18, t28, t29, t32 mit gewählter Fähigkeit.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf (t24 Nehmen des Auszahlungstabletts ist eine andere Lage, siehe Befund).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [
+    20,
+    21
+   ],
+   "effect": "Rückweg t20 und Abgabe t21 getrennt; der Weg in die Halle kam über DESK-03.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein wortloser Blick vor gefülltem Feld nachweisbar.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Untoten.",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Passiv-Hinweis.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [
+    29,
+    31
+   ],
+   "effect": "Späher B floh (wary); nicht zurückgekehrt vor Laufende.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 (SURR-01) keine Lage: im tödlichen Kampf keine Kapitulation versucht. Von N7 keine Lage. Von N5 griff DESK-03 (t21, Weg zur Halle eingefügt); DUN-01 (t26/t27/t31) und REG-01 (t8/t9) richtig. Kein Schaden durch eine Änderung, kein Wiederauftreten einer bekannten Ursache."
+ },
+ "checks": {
+  "gold_ledger": "Bestätigt, jede Goldänderung genau einmal: −20 Gebühr t9, +40 Wolf t21, +2 Kampfbeute t29 (LOOT ACQUIRED „2 gold“, coin pc 2 aus dem Kampfende, kein Geschenk und kein RCPT-01) → 72 = Endstand. Abgewiesen: t21 coin.gift 40 (Tablett, guild_payout). Kein Kupfer/Silber.",
+  "registration": "D1 eingehalten: t8 ohne Zusage → Karte dec.pay.t8.2; t9 Knopf + Worte → REGISTERED.",
+  "turn_ins": "Eine Abgabe: t21 Wolf 40 Gold, Stufe 2 (Weg zur Halle eingefügt). Warrens-Auftrag aktiv bis zum Tod.",
+  "stat_points": "t22 „mag“ richtig abgelehnt; t23 INT +3 WIL +2; t30 INT +3 WIL +2.",
+  "death_t34": "Spielergebnis (siehe notes). Vor dem Kampf: 69/90 HP, 50/136 MP, keine Rast nach dem Späherkampf. Runde 1 (t32): beide Speerträger sprinten (Initiative 10/9 gegen 7), Flame Lance 57 auf A, Runde 2 Messer 17 + 16. t33 A getötet, Zurückweichen, B holt auf, 20. t34 bei 16/90 HP Bolt 40 auf B (81 → 41), B 20 → 0. Flucht war angeboten; Ausweichen hätte das Messer nicht gemindert. Kein Produktanteil an der Ursache; Erzählung t33 („favored one leg“) mitwirkend, Klasse 3.",
+  "fights": "Wolf (t18, Kill mit einem Flame Lance), Späher A (t28–t29), Speerträger A (t32–t33), Tod gegen Speerträger B (t34). Keine Flucht, keine Kapitulation.",
+  "travel": "Ashbridge (t3), Halle (t7), Marrowfen-Felder (t12, statt Händler), Furt (t19), Ashbridge (t20), Steinbruchweg (t25, Stadtort, Überzug), Warrens (t26), Abschnitte 1/2 (t27, t31). Keine Ortsdrift.",
+  "npc_reuse": "Schreiberin npc.clerk_grey t7–t11, t21–t25; Fischhändlerin Marta t5. Keine Dublette.",
+  "false_refusals": "Keine.",
+  "n7_comparison": "Salbenkauf und Hauptbuch-Bergung traten nicht auf (anderes Brett)."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen (Wolf, Warrens).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, Tod t34)",
+  "note": "Teillauf mit 32 Eingaben; keine Eingabe ab Nr. 41. Späte Strecke t19–t34 (16 Eingaben): 15/16 legitim (t22 „mag“), 15/15 sofort, 0 falsche Ablehnungen, 1 geringfügige Besitzfehlbuchung (t24 Tablett)."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 7,
+  "turns_text": 24,
+  "combat_turns_hud": 4,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 32 Eingaben t3–t34 (run.json turns[].via). Rein HUD: t28 (Arcane Bolt). Gemischt: t4 (Reiter Wege, ohne Wirkung), t9 (pay:), t11, t24 (Annehmen), t18, t29, t32 (Kampf). Kampfzüge mit HUD: t18, t28, t29, t32. t33 Blick mit Ziel und Bolt, dann nur Text. Torkarte t26 „ENTER DUNGEON? — he goes in when he says so“ ohne Knopf (absichtlich, Notiz des Spielers). Notizen t32/t33: Kampfpanel deutsch, Rest englisch."
+ },
+ "profile_fidelity": {
+  "inputs": 32,
+  "prose": 28,
+  "commands": 3,
+  "hud_share": 0.219,
+  "hud_buttons": 1,
+  "hud_with_text": 6,
+  "chars_median": 71.5,
+  "chars_p75": 83.5,
+  "chars_p90": 98.3,
+  "words_median": 14.0,
+  "sentences_mean": 1.39,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.04,
+  "planner_acts_mean_prose": 1.25,
+  "runner_hud": {
+   "turns": 32,
+   "hud_only": 1,
+   "mixed": 7,
+   "text": 24,
+   "share": 0.25
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-M-43003-N8 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 71,5 gegen 43,5 Zeichen, 14 gegen 9 Wörter), Sätze 1,39 (Mensch 1,55); Stil passt (Kleinschreibung 1,0, Sternchen 1,0, keine Apostrophe). Bedienung: komponierte HUD-Aktionen 0,219 gegen 0,621; mit Runner-Schritten 8/32 Züge (0,25). Planerakte je Prosaeingabe 1,25 (Mensch 0,55). Kein Profilbruch; Großbuchstaben nur in Befehlen (t23, t30)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "defeat",
+   "why": "turn 34: he died",
+   "class": "player_death",
+   "runner_stop": true,
+   "class_note": "Tod im Spiel (Klasse 4, Spielergebnis), nicht das Produkt; Mechanik regelgerecht, Flucht angeboten, keine Ablehnung. product_abort false."
+  },
+  "inputs_played": 32,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "Cull a Lone Wolf at Marrowfen Fields (t11, abgegeben t21, 40 Gold); Clear Mossback Warrens, Level 1 (t24, 90 Gold, offen beim Tod: 2 Späher-/Speerträger getötet)."
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 1,
+   "detail": "Wolf 1/1 (t18)."
+  },
+  "fights": {
+   "count": 3,
+   "won": 2,
+   "fled": 0,
+   "lost": 1,
+   "detail": "Wolf (t18), Späher A (t28–t29), Speerträger (t32–t34, A getötet, Tod gegen B)."
+  },
+  "npc_continuity": {
+   "established": 3,
+   "returns": 8,
+   "reused": 8,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Schreiberin npc.clerk_grey, Fischhändlerin Marta, Bogenschütze/Streitende am Brunnen (t6). Keine Dublette."
+  },
+  "places": {
+   "distinct_visited": 8,
+   "returns_to_known_place": 2,
+   "travel_between_towns": 0,
+   "detail": "Ashbridge, Halle, Marrowfen-Felder, Furt (neu), Steinbruchweg (neu), Warrens-Tor, Abschnitt 1, Abschnitt 2."
+  },
+  "quality_halves": {
+   "first": 3.81,
+   "second": 4.06,
+   "split": "t3–t18 / t19–t34 (16 und 16 Eingaben)"
+  },
+  "playability_late": "Flüssig bis zum Tod: Dungeon, Kämpfe und Abgabe ohne Reibung; der Tod folgte aus der eigenen Entscheidung.",
+  "continuable": {
+   "verdict": "no",
+   "note": "Charakter tot (pc dead, Tag 0, 15:42, Warrens Abschnitt 2); Spielstand konsistent (Integrität OK), aber nur als Ende."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 3,
+   "combat_entries_ok": 3,
+   "hud_share": 0.25,
+   "fights_started": 3,
+   "inputs_to_first_blow": {
+    "Wolf": 1,
+    "Späher": 1,
+    "Speerträger": 1
+   },
+   "note": "Fernzauber aus Abstand (Flame Lance, Arcane Bolt); kein Rückzug zum Rasten trotz halbem MP; im Nahkampf geblieben.",
+   "verdict": "Teilweise: Zauberwahl passt, Abstandsspiel und Rückzug fehlten im letzten Kampf."
+  },
+  "arrivals": {
+   "goal": 6,
+   "goal_area": 0,
+   "other": 2,
+   "halt": 0,
+   "scene": 8,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 1
+  },
+  "payments": {
+   "count": 3,
+   "amount_ok": 3,
+   "card_shown": 1,
+   "card_confirmed": 1,
+   "misbooked": 0,
+   "detail": "t9 Gebühr 20 (Karte, Knopf + Worte), t21 Belohnung 40, t29 Beute 2 – je einmal. t21 erzählte Auszahlung abgewiesen."
+  },
+  "restrictive_or_generous": "Zu großzügig: t24 (Auszahlungstablett als Ding). Richtig: D1 t8/t9, t21 keine Doppelbuchung, t22 „mag“, t26 Trinken ohne Getränk verworfen. Leicht restriktiv im Ergebnis: t4 Suchwurf auf einen bekannten Ort."
+ }
+}

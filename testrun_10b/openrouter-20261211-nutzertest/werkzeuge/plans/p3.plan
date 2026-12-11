@@ -1,0 +1,6 @@
+# Phase 3: eingefrorener Abschlusskandidat (alle drei Läufe auf demselben Stand), Profil user_v3, je eine freie Langkampagne
+# Warrior, Rogue, Mage (~80 Eingaben). Neue Seeds, Städte gegenüber Phase 2 gedreht. Anteil 0,21 je Lauf (0,19 reichte in
+# N6-R-42010-T1 nur für 80 Züge).
+nu_free_w3 43001 Alderwatch P3-W-43001 0.21
+nu_free_r3 43002 Glassmere P3-R-43002 0.21
+nu_free_m3 43003 Ashbridge P3-M-43003 0.21

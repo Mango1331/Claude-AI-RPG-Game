@@ -1,0 +1,882 @@
+{
+ "run": "N6-R-42010",
+ "run_dir": "runs/N6-R-42010/20261211-050952Z-nu_free_r_v3",
+ "candidate": "N6 (adb2d3ca, Build 4.3.0-c.6.6.287) = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 42010, Profil user_v3, freie Langkampagne, Start Glassmere, maxTurns 82); kurz bewertet bis t17",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.guild_hall → „GOES — to Adventurers' Guild hall, Glassmere“; 09:00 → 09:15; Schreiberin npc.clerk angelegt, Brett von Tag 1 mit fünf Aushängen (u. a. A Wildcat Takes the Common, 35 Gold).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter Namen nennen und sich anmelden („im here to register“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; die Gebühr war im Lauf noch nicht genannt → nicht vorausgesetzt, Karte (D1)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan guild.register → „REGISTERS — pending: the Guild's registration fee is 20 gold … he has not agreed to pay. Registration card dec.pay.t4.1“; die Schreiberin nennt erst jetzt „Twenty gold, one time, and it's yours for life“; offer.registration, Gold 50 unverändert. Er stand schon in der Halle (kein DESK-03-Fall).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "„thats fine *i pay the 20 gold and spell my name for the ledger*“, Zahlknopf der Karte geöffnet",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; REG-01: klare Zahlungsworte bei offener Karte zahlen direkt (D1)",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repariert) offer.accept offer.registration agreed_gold 20 (Beleg „i pay the 20 gold“) → „PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; … Power Rank: F … Guild plate“; transaction.completed 20, coin pc −20, Gold 50 → 30 genau einmal; obj.guild_plate.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1 (öffnet die Bestätigung, ohne pay-yes)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay: öffnet nur die Bestätigung; gezahlt haben die klaren Worte bei offener Karte (REG-01)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Handbuchangebot ablehnen und zum Auftragsbrett gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk (angelegt t3)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan board.read → „READS the Novice board“; board.shown fünf Aushänge; Handbuchangebot offer.manuals angelegt, nichts gekauft.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "„A Wildcat Takes the Common“ per Knopf annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Schreiberin npc.clerk (angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "„ACCEPTS — \"A Wildcat Takes the Common\" at the Guild desk … Contract memory: 1 kill — counts: grown wildcat kind, level 1+, killed in his fights anywhere in Glassmere countryside“; quest.status listed → active, obj.slip.a_wildcat_takes_the_common.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.a_wildcat_takes_the_common"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Durchs Westtor hinaus zur North Common",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.glassmere.umland.north_common → „GOES — to North Common“; 09:15 → 10:15; Hütte mit Kettenhund (mon.cherdsdog).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Die Schleifspuren lesen und ihnen leise zum Grat folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go {scene: the ridgeline} manner stealth → „MOVES — to the ridgeline, within North Common“; check.recorded Stealth (AGI 6) vs Detection des Kettenhunds (PER 5) 54,55 %, d100 90 → FAILURE; die Wildkatze mon.cferal_wildcat erscheint.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Näher heran und mit dem Messer in die Flanke stoßen (Näher gehen + Piercing Thrust)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t10: die Katze sprintet heran, er tritt näher, Piercing Thrust 28 (HP der Katze 36 → 8); Krallen 9 (HP 80 → 71). „step in closer“ als Annäherung gelesen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "Blick 1: open:combat-start (schon offen)",
+     "Blick 2: open:combat-start · action:skill:rogue.piercing_thrust · aim:mon.cferal_wildcat → „HUD-Auswahl nicht sendbar: Feral Wildcat A is at MEDIUM; Piercing Thrust reaches ENGAGED at most … „Näher gehen“ zusätzlich wählen“",
+     "action:move:closer · action:skill:rogue.piercing_thrust → gesendet"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "ein Blick zu Recht nicht sendbar, Lösung genannt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Nachsetzen: noch ein Stoß, bevor sie wieder springt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Piercing Thrust 30 → Feral Wildcat A tot; XP 75; F-Rank Feral Wildcat Pelt und Claw (Wert 12 und 2 Gold); encounter.ended.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "Blick: select-skill:rogue.piercing_thrust",
+     "action-send → gesendet"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Der Frau an der Hütte zurufen: Wildkatze tot, Lämmer unter dem Ginster",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "„NOTHING TO BOOK“; Hirtin npc.w_herder angelegt; sie zählt fünf verlorene Lämmer.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Zum Ginsterbusch klettern und die toten Lämmer herausziehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Hirtin npc.w_herder (angelegt t12)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„MOVES — to The drag-marks lead to a gorse clump …, within North Common“, „TAKES — the dead lambs under the gorse“ (obj.t26 angelegt, Halter pc); quest.ready (Extraktor, Zählung erfüllt seit dem Kill t11); 20 min Arbeit als Zeit abgewiesen (time_authority).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Sich als Gildenmann vorstellen, das letzte Lamm auf den Weg ziehen, zur Schubkarre gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Hirtin npc.w_herder (angelegt t12)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "„GOES — to the barrow, a place not known yet“; 10:15 → 10:30; obj.t28.two_wheeled_barrow und obj.t28.carved_ring_stone (Halter: der neue Ort).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer machte die Schubkarre zum Ort: go {new: the barrow} → neuer Unterort loc.glassmere.umland.north_common.the_barrow; Karre und PULSE-Fund (carved ring stone) liegen an diesem Ort. Folge: die Hirtin bleibt im Elternort zurück, der Extraktor legt sie in t15 neu an (Dublette)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "intent": "Den geschnitzten Ringstein loshebeln und mit der Katze auf die Karre heben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Buchung; Personendublette ohne Wirkung",
+   "npc_return": {
+    "who": "Hirtin, neu als npc.shep1 statt npc.w_herder",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "„TAKES — carved ring stone along“, object.moved → pc; Brot und Käse (obj.t30) bei npc.shep1 angelegt; Faden „the barrow is for the cat and the lambs; the man from the Hearn farm can bring it back“.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"carved ring stone\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Harmlose Dublette: die Hirtin (npc.w_herder, t12) wird als „the shepherd's wife at the hut“ npc.shep1 neu angelegt, weil sie nach dem Ortswechsel t14 im Elternort stand. Brot und Käse sowie der Faden zur Karre hängen an npc.shep1."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Danken, Brot und Käse nehmen, die Karre greifen und Richtung Nordtor schieben (Karre später beim Hearn-Hof lassen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Hirtin npc.shep1 (angelegt t15)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "„REQUESTS — the shepherd holds cheese and a heel of bread … It changes hands only if they complete the handover“ → übergeben (object.moved → pc); „TAKES — two-wheeled barrow along“; „GOES — to the north gate, a place not known yet“ → loc.glassmere.umland.north_common.the_north_gate (Unterort der North Common); 10:30 → 10:45. Erzählt weiter „through the arch into Glassmere's northern streets“. Profil: drei verkettete Handlungen, rund 150 Zeichen (leicht).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Die Karre durch die Straßen schieben und den Hearn-Hof oder jemanden zum Fragen suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "Ortsdrift (Klasse 2): Szenenschritt „within the north gate“ (bleibt, 0 min), Erzählung zwei Straßen weiter an den Tannereien vorbei bis zum Hof; Extraktor hängt den Hof unter die North Common und bewegt ihn nicht",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "new_place_area",
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "Plan go {scene: the hearn farm or someone who can point me to it} → „MOVES … within the north gate: he stays at the north gate“; Uhr 10:45 unverändert. Extraktor: npc.hearn angelegt, Ort loc.glassmere.umland.north_common.hearn_farm_yard ohne Ortswechsel, PULSE-Hindernis „dung cart blocking the lane“ verworfen (feature:schema, Status „Weltübernahme unvollständig“ laut Spielernotiz nach t17).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Reiter ohne eigene Wirkung"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Todeskorrektur: „The engine's fights have killed none of the lambs: the deaths the last reply told of beyond that did not happen, and nothing remembers them.“ Spieler: „*i wheel the barrow through the streets and look for the hearn farm …*“; Engine: Szenenschritt, dann diese Korrektur an den Erzähler (die Lämmer riss die Wildkatze vor Spielbeginn; die Klausel fällt aus den Speichern). Ursache: src/v4/combat_truth.js combatTruth, Zählzweig (Z. 133–156): „lambs“ ist keine angelegte Art (ofKind leer), die Ausnahme für fremde Tode (Z. 146) entfällt, weil die Klausel he/his enthält → fell 0. Derselbe Fehler wie N6-R-42010-T1 t15/t28/t77. Nicht blockierend; die Folgezüge t18–t20 brachen am Anbieter ab (Klasse 6)."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind repeated_model_failure, why „three model failures without mechanical progress“, turn 20}: ab t18 war jede Planerantwort Zeichensalat (softFailure „report is not valid JSON“ in t18, t19, t20), drei sichere Fortsetzungen (safeContinuations 3), keine Buchung in t18–t20 (Engine-Zugzähler blieb bei 17). Klasse 6 (Anbieter/Modellausgabe, Register Welle D). Integrität OK („Final saved-state integrity: OK (0 fold errors, 0 validation problems)“), transportResumes [], Schutz unverändert, secretHits 0. Bewertet: t3–t17 (15 Eingaben); t18–t20 nicht bewertet.",
+ "notes": [
+  "Verlauf bis t17: Anmeldung t4/t5 (Gebühr erst in t4 genannt, Karte, Worte zahlten), Wildkatze angenommen (t7), North Common (t8), Schleichen misslungen (t9), Kampf t10/t11 (zwei Piercing Thrusts, HP 80 → 71, XP 75, Fell und Klaue), tote Lämmer geborgen (t13, Auftrag READY), Karre und Ringstein (t14/t15), Brot und Käse geschenkt, Karre zum Nordtor (t16), Suche nach dem Hearn-Hof (t17). Stand t17: Gold 30, Stufe 1, XP 75, HP 71/80, Wildkatze READY, nicht abgegeben.",
+  "Geld: eine Buchung, 50 − 20 (t5) = 30. Keine andere Münze, keine Doppelbuchung. Das Geschenk (Brot und Käse) ging über REQUESTS und Übergabe ohne Preis.",
+  "Klasse 1: t17 falsche „killed none of the lambs“-Korrektur (combat_truth.js Zählzweig Z. 146), ohne sichtbare Wirkung – derselbe Fehler wie im Langlauf T1.",
+  "Klasse 2/3: t14 Schubkarre als neuer Ort (Szene geteilt), t15 Hirtin als Dublette (harmlos, Klasse 3), t16/t17 Nordtor als Umland-Unterort, Erzählung in den Stadtstraßen und am Hearn-Hof, gebucht am Nordtor ohne Zeit (Ortsdrift).",
+  "Positiv: D1 genau (Gebühr nicht vorausgesetzt, Worte zahlten bei offener Karte), Reichweitenhalt t10 mit Lösung, Kill zählt nach der Vertragsregel, Geschenk korrekt übergeben, Schreiberin stabil. Ende durch Anbieterausfall, nicht durch das Produkt."
+ ],
+ "candidate_changes": {
+  "DESK-03": {
+   "applied": false,
+   "turns": [
+    4
+   ],
+   "effect": "„im here to register“ (t4) stand schon in der Halle (t3 gebucht); kein Schreibtischschritt außerhalb der Halle.",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Name eines Anwesenden am Satzanfang („guild man, …“ t14 ist Selbstbezeichnung).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen Aushang vom Vortag (Lauf endet an Tag 1).",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Widerspruch HUD/Text.",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Geldempfang im bewerteten Teil.",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine D6-Meldung.",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [
+    17
+   ],
+   "effect": "Das PULSE-Hindernis t17 (Mistkarren in der Gasse) kam in einem Szenenschritt, nicht auf einem Weg, und wurde vom Extraktor verworfen (feature ohne Namen); kein attempt pass.",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Klick auf einen veralteten Knopf.",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    4,
+    5
+   ],
+   "effect": "Karte dec.pay.t4.1 nach der ersten Nennung der Gebühr; t5 „thats fine *i pay the 20 gold …*“ bei offener Karte (dazu pay: öffnet nur die Bestätigung) → PAYS 20 einmal, Novice F, Plakette.",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Ablehnung zweier Hauptaktionen (t16 drei Schritte, alle ausgeführt).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Dungeonweg.",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Jungtierworte in den Aushangtiteln.",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [
+    9,
+    10
+   ],
+   "effect": "Schleichen nur in Worten (t9); t10 „Näher gehen“ mit „step in closer“ (nicht leise).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Fähigkeitsfeld in t10/t11 gefüllt.",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein Kauf.",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Abgabe im bewerteten Teil.",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [],
+   "effect": "Wortlose Züge (t7) liefen normal.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [
+    17
+   ],
+   "effect": "Keine Untoten; die falsche Korrektur t17 kam aus dem Zählzweig derselben Prüfung, nicht aus ofKind.",
+   "harm": "keiner durch die Änderung"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Befehle.",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Deckung.",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Kein zurückgelassenes Tier.",
+   "harm": "keiner"
+  },
+  "summary": "Bis t17 griff nur REG-01 (t5), richtig und ohne Schaden. Keine N5- oder N6-Lage. Kein Schaden durch eine Änderung, kein Wiederauftreten einer behobenen Ursache."
+ },
+ "checks": {
+  "registration": "D1 eingehalten. t4 „hello my name is alaric and im here to register“ – Gebühr bis dahin nicht genannt → „REGISTERS — pending … he has not agreed to pay“, Karte dec.pay.t4.1, die Schreiberin nennt „Twenty gold, one time“. t5 klare Zahlungsworte bei offener Karte → PAYS 20, 50 → 30, einmal.",
+  "wildcat_contract": "t7 angenommen (Zählregel grown wildcat kind, level 1+, anywhere in Glassmere countryside). Kill t11 (enc.t10, zwei Piercing Thrusts 28/30), XP 75, Fell und Klaue als Beute. quest.ready erst t13 über die Extraktornotiz („… its cached lambs are retrieved and the shepherd has seen the proof“), von der Engine-Zählung gedeckt. Nicht abgegeben (Lauf endet vorher). hunt_terms_conflict:ok.",
+  "lambs_barrow_errand": "t12 Meldung an die Hirtin (NOTHING TO BOOK), t13 tote Lämmer genommen (Objekt beim Spieler), t14 Weg zur Karre als neuer Ort „the barrow“ (Planer), Karre und Ringstein dort angelegt, t15 Ringstein genommen, Hirtin als Dublette npc.shep1, Faden „the man from the Hearn farm can bring it back“, t16 Brot und Käse über REQUESTS übergeben, Karre genommen (geliehen, kein Besitzwechsel durch Kauf, kein Geld), Weg zum Nordtor (neuer Umland-Unterort). t17 Hof gefunden nur in der Erzählung; gebucht bleibt er am Nordtor, npc.hearn anwesend. Kein Gold, keine Belohnung, keine Fehlbuchung.",
+  "gold_ledger": "50 − 20 (t5, Gebühr) = 30 = Stand t17. Keine weitere Geldbewegung; Beute (Fell 12, Klaue 2 Gold Wert) nicht verkauft.",
+  "false_kill_correction_t17": "Klasse 1 ohne sichtbare Wirkung: „killed none of the lambs“. combat_truth.js Zählzweig, Ausnahme Z. 146 entfällt bei he/his in der Klausel. Wie T1 t15/t28/t77.",
+  "places_t14_t17": "Klasse 2: Schubkarre als Ort (t14), Nordtor der Stadt als Unterort der North Common (t16), Hearn-Hof „past the tanneries“ in der Stadt erzählt, aber unter der North Common angelegt und nicht betreten (t17); Zeit t17 0 min für zwei Straßen und drei Nachfragen. new_place_area und go_frame_contradiction.",
+  "npc_reuse": "Schreiberin npc.clerk t3–t7 stabil; Hirtin npc.w_herder t12–t14, dann Dublette npc.shep1 (t15, harmlos, Klasse 3); npc.hearn t17 neu.",
+  "false_refusals": "Keine. Richtige Sperre: t10 Blick ohne „Näher gehen“ an MEDIUM nicht sendbar, Lösung genannt.",
+  "run_end": "t18–t20 nicht bewertet: Planerausgabe Zeichensalat, „report is not valid JSON“, drei sichere Fortsetzungen ohne Buchung; Ende repeated_model_failure (Klasse 6)."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag; die Lämmer waren kein Auftragsgegenstand (der Wildkatzenauftrag zählt nur den Kill).",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Lauf endet in t20)",
+  "note": "Nur 15 bewertete Eingaben (t3–t17): 15/15 legitim, 14/15 sofort (nicht: t17 Ortsdrift), 0 falsche Ablehnungen, 0 Fehlbuchungen, mittlere Qualität 4.2."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 5,
+  "turns_text": 9,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über t3–t17 (run.json turns[].via; t18–t20 Text, nicht bewertet). Rein HUD: t7 (Annehmen). Gemischt: t5 (pay:), t10, t11 (Kampf), t15 (Boden-Entwurf), t17 (Reiter ohne Wirkung). Richtige Sperre mit Lösung: t10 (Piercing Thrust an MEDIUM ohne „Näher gehen“). Keine Harness-Fehler, kein runner_not_sent."
+ },
+ "profile_fidelity": {
+  "inputs": 18,
+  "prose": 17,
+  "commands": 0,
+  "hud_share": 0.167,
+  "hud_buttons": 1,
+  "hud_with_text": 2,
+  "chars_median": 91.0,
+  "chars_p75": 111.0,
+  "chars_p90": 137.2,
+  "words_median": 18.0,
+  "sentences_mean": 2.12,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.059,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.955,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.47,
+  "planner_acts_mean_prose": 0.88,
+  "runner_hud": {
+   "turns": 18,
+   "hud_only": 1,
+   "mixed": 5,
+   "text": 12,
+   "share": 0.333
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für N6-R-42010 (eigene Ausführung nur lesend, python3 -I -B, Ausgabe nur auf stdout); gemessen über alle 18 Eingaben t3–t20",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Prosa länger (Median 91 gegen 43,5 Zeichen, 18 gegen 9 Wörter), 2,12 Sätze (Mensch 1,55); Stil passt (Kleinschreibung 1,0, Sternchen 1,0, keine Apostrophe). Bedienung: 0,167 komponierte HUD-Aktionen (Mensch 0,621), mit Runner-Schritten 6/18 (0,333). Leichter Profilbruch t16 (drei verkettete Handlungen)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "repeated_model_failure",
+   "why": "three model failures without mechanical progress",
+   "turn": 20,
+   "class": "provider_degeneration",
+   "runner_stop": true,
+   "class_note": "Ab t18 Zeichensalat in jeder Planerantwort (softFailure „report is not valid JSON“), drei sichere Fortsetzungen, keine Buchung; Klasse 6. product_abort false. Wiederholt als N6-R-42010-T1."
+  },
+  "inputs_played": 18,
+  "inputs_evaluated": 15,
+  "quests": {
+   "accepted": 1,
+   "completed": 0,
+   "failed_or_open": 1,
+   "detail": "A Wildcat Takes the Common (t7) READY seit t13, nicht abgegeben."
+  },
+  "hunts": {
+   "attempted": 1,
+   "completed": 1,
+   "detail": "Wildkatze 1/1 (t11), Zählregel ohne Widerspruch."
+  },
+  "fights": {
+   "count": 1,
+   "won": 1,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t10 Feral Wildcat A (t10/t11): Piercing Thrust 28 und 30, Krallen 9, HP 80 → 71, XP 75."
+  },
+  "npc_continuity": {
+   "established": 4,
+   "returns": 8,
+   "reused": 7,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiberin npc.clerk (t3), Hirtin npc.w_herder (t12), npc.shep1 (t15, Dublette der Hirtin), npc.hearn (t17). Rückkehren: Schreiberin t4–t7, Hirtin t13, t14 (gleiche ID), t15 Dublette, t16 npc.shep1."
+  },
+  "places": {
+   "distinct_visited": 4,
+   "returns_to_known_place": 0,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle (t3), North Common (t8), Unterort „the barrow“ (t14), Unterort „the north gate“ (t16); Hearn-Hof angelegt, nicht gebucht betreten."
+  },
+  "quality_halves": {
+   "first": 4.2,
+   "second": null,
+   "split": "nur t3–t17 bewertet"
+  },
+  "playability_late": "nicht anwendbar (Anbieterausfall ab t18)",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Speicherstand konsistent (Integrität OK) bei t17: Gold 30, Stufe 1, XP 75, HP 71/80, Wildkatze READY; Vorbehalte: Spieler gebucht am Nordtor (Umland), erzählt am Hearn-Hof in der Stadt; Hirtin doppelt."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 1,
+   "combat_entries_ok": 1,
+   "hud_share": 0.333,
+   "fights_started": 1,
+   "inputs_to_first_blow": {
+    "Feral Wildcat A": 1
+   },
+   "note": "Schleichen t9 misslang ehrlich (54,55 %, d100 90); t10 Annäherung und Stoß im ersten gesendeten Zug nach einem richtig gesperrten Blick.",
+   "verdict": "Ja: Spuren lesen, leise folgen, zwei Stöße – passend zur Persona; Hilfsbereitschaft gegenüber der Hirtin ohne Mechanikreibung bis auf die Ortsfragen."
+  },
+  "arrivals": {
+   "goal": 4,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 3,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 1,
+   "amount_ok": 1,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Karte t4, Worte zahlten). Sonst kein Geld."
+  },
+  "restrictive_or_generous": "Richtig: D1 (t4 Karte, t5 Worte), t10 Reichweitenhalt, t16 Geschenk über REQUESTS. Zu großzügig im Ort: t14 Karre als Ort, t16 Nordtor im Umland. Keine falsche Ablehnung."
+ }
+}

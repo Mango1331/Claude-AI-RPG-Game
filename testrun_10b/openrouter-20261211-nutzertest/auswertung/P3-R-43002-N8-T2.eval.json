@@ -1,0 +1,598 @@
+{
+ "run": "P3-R-43002-N8-T2",
+ "run_dir": "runs/P3-R-43002-N8-T2/20261211-070556Z-nu_free_r_v3",
+ "candidate": "N8 (b7dc9559, Build 4.3.0-c.6.6.287, endgültig eingefroren) = N7 d676a605 + SURR-01; N7 = N6 adb2d3ca + BOARD-03-Nachtrag, SHOWN-01, HUD-20; N6 = N5 4f58f7d3 + RCPT-01, HUD-19, FORD-01, BOARD-03; N5 = N4 2dc1cfc3 + DESK-03, ADDR-01, BOARD-02, HUD-18",
+ "guide": "nu_free_r_v3 (Rogue, Seed 43002, Profil user_v3, freie Langkampagne, Start Glassmere); Phase 3 auf dem eingefrorenen Kandidaten N8; derselbe Seed lief auf N7 als P3-R-43002 und auf N8 als P3-R-43002-N8, -T1, -T3",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„GOES — to Adventurers' Guild hall, Glassmere“, angekommen 09:15; Brett Tag 1 angelegt (A Cat Gone Bad at the Verge 30, Wolves at the Sheep Walks, Old Tusker of Harrow Fen, Outer Grottos of Glimmerdeep, Word From Heron Ford).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Das Brett lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "„READS the Novice board“ mit Brettkarte; Korrektur „A Cat Gone Bad at the Verge is still LISTED“ an den Erzähler; Gast npc.scarred_woman angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Den Katzenaushang nehmen und siegeln",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "D1: nicht registriert; Gebühr und Weg genannt (richtig)",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "„CANNOT ACCEPT YET — … contracts are taken by Guild members and he is not registered yet. The Guild's registration fee is 20 gold …“ + „REGISTRATION CARD — NOT REGISTERED … send on its own: #pay dec.pay.t5.1“.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Zustimmen und die Gebühr von zwanzig Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Knopf pay:dec.pay.t5.1 + „aye do it *i say and pay the 20 gold fee*“ → „PURCHASE COMPLETE · -20 gold · Guild registration fee · COIN: 50 → 30 gold“; registriert, Plakette obj.guild_plate. Korrektur „A Cat Gone Bad at the Verge is still LISTED“; die Erzählung ließ den Schreiber den Auftrag trotzdem eintragen („wrote the contract line beneath Alaric's name“).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t5.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler trug den Katzenauftrag beim Bezahlen als angenommen ein; die Engine hielt ihn richtig auf LISTED (Korrektur an den Erzähler), t7 holte der Erzähler das selbst zurück („you've not taken it yet“), t8 Annahme per HUD."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Der Frau zunicken und zum Ostrand (Wegrand) hinausgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: Weg zum bekannten Wegrand als Szenenschritt in der Halle geplant",
+   "npc_return": {
+    "who": "npc.scarred_woman",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "Reparierter Plan (erster Plan nahm die Plakette aus einem Erzählerzitat) → go {scene: „the east verge“} → „MOVES — to the east verge, within Adventurers' Guild hall, Glassmere: he stays at Adventurers' Guild hall …“; der bekannte Ort loc.glassmere.verge („public roadside verge outside Glassmere“, besucht) wurde nicht gewählt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Reisewunsch „head out to the east verge“ als Szenenschritt innerhalb der Gildenhalle geplant statt go loc.glassmere.verge; er blieb in der Halle. Der Erzähler hielt ihn mit dem Schreiber auf („Hold on … you've not taken it yet“), was der Spieler als Grund las. Nicht vom Produkt verursacht; der Weg über „Wege & Ziele“ war offen."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Den Katzenauftrag per Knopf annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD quest:quest.a_cat_gone_bad_at_the_verge → „ACCEPTS — A Cat Gone Bad at the Verge at the Guild desk; the clerk logs it and hands him its contract slip“ (1 Kill); Schreiber npc.glassmere_clerk angelegt. Erzählung wiederholte die Zahlung („the coins crossed the counter“), nichts gebucht.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.a_cat_gone_bad_at_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Über „Wege & Ziele“ zum Wegrand reisen (nicht gesendet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Testspieler drückte „Aktion senden“ nie; Runnergrenze MAX_LOOKS",
+   "npc_return": null,
+   "watch": [],
+   "quality": null,
+   "evidence": "Fünf Blicke ohne Senden: tab-travel, dann viermal travel:go:loc.glassmere.verge:. Ab dem ersten Klick stand der Ort [selected], „your HUD choice: Reise: public roadside verge outside Glassmere“ und „action-send — Aktion senden“ in der Steuerliste; die Kopfzeile sagt „A control that sends (e.g. action-send …) plays the turn; a tab or a selection alone shows you the screen again first.“ Runnergrenze „4 HUD looks in one turn without playing it“.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "tab-travel",
+     "travel:go:loc.glassmere.verge:",
+     "travel:go:loc.glassmere.verge:",
+     "travel:go:loc.glassmere.verge:",
+     "travel:go:loc.glassmere.verge:"
+    ],
+    "looks": 5,
+    "outcome": "harness",
+    "issue": "Sendesteuerung „action-send — Aktion senden“ war ab Blick 2 vorhanden und offen; keine Ablehnung, keine Sperre"
+   },
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": true,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Lauf endete an der Blickgrenze des Runners (Klasse 6) nach vier gleichen Reiseklicks ohne „Aktion senden“ (Klasse 4, Hauptanteil). Kein Produktanteil: Auswahl gesetzt und sichtbar, Sendesteuerung gelistet; Bildschirm screens/turn-009-problem.png."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why „turn 9: 4 HUD looks in one turn without playing it“}: Runnergrenze, „Aktion senden“ war vorhanden. 9 Züge (2 Erschaffung, 6 gesendete Eingaben t3–t8, t9 nicht gesendet). Integrität OK, safeContinuations 0, keine Toasts, Seiten- oder Serverfehler.",
+ "notes": [
+  "Verlauf: Halle (t3), Brett (t4), Annahme ohne Mitgliedschaft richtig abgelehnt mit Karte (t5), Gebühr per Knopf + Worte (t6), Weg zum Wegrand als Szenenschritt in der Halle (t7, Planer), Annahme per HUD (t8), Reise per HUD gewählt und nie gesendet (t9).",
+  "Geld: 50 − 20 = 30 = Endstand.",
+  "Keine Klasse-1-Befunde. Klasse 2: t7 (Weg verloren). Klasse 3: t6 Auftrag vorzeitig erzählt. Ende Klasse 4 + 6: Sendesteuerung war vorhanden."
+ ],
+ "candidate_changes": {
+  "SURR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "BOARD-03-Nachtrag": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "SHOWN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-20": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "RCPT-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-19": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "FORD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "BOARD-03": {
+   "applied": false,
+   "turns": [
+    8,
+    9
+   ],
+   "effect": "Annahme t8 über den Knopf der Brettkarte von heute (richtig). Danach blieb auf der Karte „Annehmen“ auch für den angenommenen Katzenauftrag gelistet (bekannt aus N4-R-42008); der Spieler klickte ihn nicht.",
+   "harm": "keiner"
+  },
+  "DESK-03": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "ADDR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "BOARD-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-18": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "CLAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "DUN-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "YEAR-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-15": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-16": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "TAKE-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "DESK-02": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "HUD-17": {
+   "applied": false,
+   "turns": [
+    9
+   ],
+   "effect": "Kein wortloser Blick vor gefülltem Feld: das Feld war leer, die Auswahl gesetzt, „Aktion senden“ gelistet.",
+   "harm": "keiner"
+  },
+  "KIND-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "CMD-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "COVER-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "BACK-01": {
+   "applied": false,
+   "turns": [],
+   "effect": "Keine Lage (Lauf endete t9 vor dem ersten Weg aus der Halle).",
+   "harm": "keiner"
+  },
+  "REG-01": {
+   "applied": true,
+   "turns": [
+    5,
+    6
+   ],
+   "effect": "Annahme ohne Mitgliedschaft t5 → Registrierungskarte dec.pay.t5.1 mit Gebühr; t6 Knopf + „aye do it … pay the 20 gold fee“ → 20 Gold genau einmal.",
+   "harm": "keiner"
+  },
+  "summary": "Von N8 bis N5 hatte keine Änderung eine Lage (Lauf endete t9 in der Gildenhalle). Früher: REG-01 (t5/t6) richtig. Kein Schaden durch eine Änderung, keine Wiederkehr einer behobenen Ursache."
+ },
+ "checks": {
+  "gold_ledger": "50 − 20 Gebühr (t6) = 30 = Endstand; einmal gebucht. Erzählte zweite Zahlung t8 („the coins crossed the counter“) nicht gebucht (richtig).",
+  "registration": "D1 eingehalten: t5 Annahme ohne Mitgliedschaft → CANNOT ACCEPT YET mit Gebühr und Karte dec.pay.t5.1; t6 Knopf + Worte → registriert, 20 Gold einmal, Rang Novice, Power Rank F; Auftrag blieb richtig LISTED bis zur Annahme t8.",
+  "end_t9": "Ende durch die Blickgrenze des Runners (run.json end {kind ui, why „turn 9: 4 HUD looks in one turn without playing it“}). Sendesteuerung vorhanden: nach dem ersten Reiseklick listete der Bildschirm „action-clear — Entfernen“, „action-mode=… (now hud_roleplay)“ und „action-send — Aktion senden“, der Ort stand [selected] und „your HUD choice: Reise: public roadside verge outside Glassmere“ (player.jsonl Zeilen 10–13; screens/turn-009-problem.png). Der Testspieler wählte viermal dieselbe Reise statt zu senden. Kein Produktanteil, keine Ablehnung.",
+  "travel": "t3 Halle (Ziel); t7 Wegrand als Szenenschritt in der Halle (Wunsch verloren, Planer); t9 Reise per HUD gewählt, nie gesendet.",
+  "npc_reuse": "Gast npc.scarred_woman t4–t7 (t7 angesprochen, dieselbe ID). Schreiber erst t8 als npc.glassmere_clerk angelegt (vorher nur Erzählung).",
+  "false_refusals": "Keine. Richtig abgelehnt: t5 (nicht registriert).",
+  "n7_comparison": "Derselbe Seed auf N7 (P3-R-43002) kam weit über die Anmeldung hinaus (Linse, Rivale). Hier anderes Brett (Katze, Wölfe, Tusker, Grotten, Heron Ford); keine der N7-Ursachen erreichbar. Anmeldung wie auf N7 und N8-T3 sauber.",
+  "known_causes": "Keine bekannte offene Ursache aufgetreten. Bekanntes Runnermuster: Blickgrenze nach wiederholter Auswahl ohne Senden (wie N3-M-42007, N4-R-42008, N6-R-42008)."
+ },
+ "d4_recovery": {
+  "applicable": false,
+  "contract": null,
+  "placed_at": null,
+  "found_at": null,
+  "found_elsewhere": null,
+  "found_elsewhere_note": "Kein Bergungsauftrag angenommen.",
+  "find_how": null,
+  "credible": null,
+  "mere_mention": null,
+  "bound": null,
+  "rejected_by": null,
+  "taken_in_play": null,
+  "lost_again": null,
+  "turn_in": null,
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": null,
+  "reach_blocked": null
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": "nicht anwendbar (Teillauf, 6 Eingaben)",
+  "note": "Teillauf mit 6 gesendeten Eingaben (t3–t8); t9 nicht gesendet."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 2,
+  "turns_mixed": 1,
+  "turns_text": 4,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über t3–t9 (run.json turns[].via; t9 nicht gesendet). HUD: t8 (Annehmen), t9 (Reise, fünf Blicke ohne Senden). Gemischt: t6 (Bezahlen + Worte). Keine falsche HUD-Ablehnung. Harness: t9 Runnergrenze."
+ },
+ "abort_split": {
+  "summary": "Ende t9 durch die Blickgrenze des Runners nach fünf nicht gesendeten Blicken (tab-travel, viermal travel:go:loc.glassmere.verge:). Ursachen: Spielweise (Hauptanteil, Klasse 4), Runnergrenze (Klasse 6, Auslöser); davor t7 Planer (Klasse 2: Weg als Szenenschritt).",
+  "counts": "Gleiche Auswahl in t9: 4× travel:go:loc.glassmere.verge:, dazu 1× tab-travel. Kein Senden, keine Ablehnung.",
+  "visible": "Ja: ab Blick 2 stand die Reise [selected] und „your HUD choice: Reise: public roadside verge outside Glassmere“; „action-send — Aktion senden“ war in der Steuerliste (player.jsonl Zeilen 10–13; screens/turn-009-problem.png).",
+  "rule_check": "Regelgerecht: eine Auswahl allein sendet nicht; die Kopfzeile des Bildschirms sagt das („a tab or a selection alone shows you the screen again first“).",
+  "way_out": "Ja: „Aktion senden“ (action-send) oder Worte „head out to the verge“; beides offen.",
+  "runner_class6": "Kein Bedienfehler des Runners (alle Schritte ok). Runneranteil: MAX_LOOKS beendete eine fortsetzbare Kampagne; der Bildschirm nach einem Auswahlklick zeigt keinen eigenen Hinweis „not sent“.",
+  "play_style_class4": "Hauptanteil: viermal derselbe Auswahlklick bei gelisteter Sendesteuerung; gegen user_v3 („You hardly ever repeat the same words“).",
+  "product_class1": "Keiner.",
+  "model_class2": "t7 Weg zum bekannten Wegrand als Szenenschritt in der Halle (Planer); Erzähler t6 trug den Auftrag vorzeitig ein (Klasse 3).",
+  "register_check": "Kein Registereintrag betroffen; Muster wie N3-M-42007/N4-R-42008/N6-R-42008 (Runnerstopp an der Blickgrenze).",
+  "product_abort": false
+ },
+ "profile_fidelity": {
+  "inputs": 6,
+  "prose": 5,
+  "commands": 0,
+  "hud_share": 0.167,
+  "hud_buttons": 1,
+  "hud_with_text": 0,
+  "chars_median": 47.0,
+  "chars_p75": 51.0,
+  "chars_p90": 60.6,
+  "words_median": 11.0,
+  "sentences_mean": 1.4,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.0,
+  "planner_acts_mean_prose": 1,
+  "runner_hud": {
+   "turns": 7,
+   "hud_only": 2,
+   "mixed": 1,
+   "text": 4,
+   "share": 0.429
+  },
+  "source": "profil/scripts/fidelity.py auf runs/ für P3-R-43002-N8-T2, übernommen aus eval/FIDELITY_P3_ALL.json (runs.\"P3-R-43002-N8-T2\"); nicht neu ausgeführt",
+  "comment": "Sehr kurzer Lauf (6 gesendete Eingaben). Prosa nahe am menschlichen Pool (Median 47 gegen 43,5 Zeichen, 11 gegen 9 Wörter, 1,4 Sätze gegen 1,55); Stil passt (Kleinschreibung, Sternchen 1,0, keine Apostrophe). Bedienung: komponierte HUD-Aktionen 0,167 gegen 0,621; mit Runner-Schritten 3/7 Züge mit HUD (0,429). Kein Profilbruch: längste Eingabe t5 mit 67 Zeichen. Bedienmuster am Ende (viermal dieselbe Auswahl ohne Senden) widerspricht user_v3 („You hardly ever repeat the same …“)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 9: 4 HUD looks in one turn without playing it",
+   "class": "transport",
+   "runner_stop": true,
+   "class_note": "Runnerstopp an der Blickgrenze (run_live.mjs MAX_LOOKS = 4, Ende nach dem fünften ungesendeten Blick), Klasse 6 als Auslöser, Hauptanteil Spielweise (Klasse 4). „Aktion senden“ war vorhanden und offen. Kein product_block, Integrität OK (0 Faltfehler, 0 Validierungsprobleme), safeContinuations 0, keine Toasts, Seiten- oder Serverfehler, Schutz unverändert, secretHits 0. product_abort false. Kurz: 6 Eingaben."
+  },
+  "inputs_played": 6,
+  "quests": {
+   "accepted": 1,
+   "completed": 0,
+   "failed_or_open": 1,
+   "detail": "A Cat Gone Bad at the Verge (t8 angenommen, offen)."
+  },
+  "hunts": {
+   "attempted": 0,
+   "completed": 0,
+   "detail": "Keine."
+  },
+  "fights": {
+   "count": 0,
+   "won": 0,
+   "fled": 0,
+   "lost": 0,
+   "detail": "Keine."
+  },
+  "npc_continuity": {
+   "established": 2,
+   "returns": 1,
+   "reused": 1,
+   "duplicates": 0,
+   "memory_gaps": 0,
+   "detail": "Gast npc.scarred_woman (t4, t7 dieselbe ID); Schreiber npc.glassmere_clerk (t8)."
+  },
+  "places": {
+   "distinct_visited": 1,
+   "returns_to_known_place": 0,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle Glassmere (Start am Wegrand vor der Stadt)."
+  },
+  "quality_halves": {
+   "first": 4.33,
+   "second": null,
+   "split": "nicht geteilt (6 Eingaben)"
+  },
+  "playability_late": "Nicht anwendbar (Teillauf).",
+  "continuable": {
+   "verdict": "yes",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 1 09:25, Gildenhalle Glassmere, Gold 30, registriert, Katzenauftrag aktiv."
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 0,
+   "combat_entries_ok": 0,
+   "hud_share": 0.429,
+   "fights_started": 0,
+   "inputs_to_first_blow": {},
+   "note": "Kein Kampf erreicht.",
+   "verdict": "Nicht beurteilbar."
+  },
+  "arrivals": {
+   "goal": 1,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 1,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 1
+  },
+  "payments": {
+   "count": 1,
+   "amount_ok": 1,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t6 Gebühr 20 (Karte gezeigt, Knopf + Worte), einmal."
+  },
+  "restrictive_or_generous": "Genau: D1 t5/t6 richtig, Auftrag blieb bis zur Annahme LISTED, erzählte Zahlung t8 nicht gebucht. Zu restriktiv nichts; Wunschverlust t7 kam vom Planer."
+ }
+}

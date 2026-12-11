@@ -48,6 +48,40 @@ const releaseWords = {
     give:/\b(?:hand|give(?!\s+(?:up|in|me|us)\b)|pass|gebe|übergebe)\b/i,
     drop:/\b(?:throw|toss|drop|lay|place|put|werfen|werfe|lege)\b/i,
 };
+// Nutzertest P3 SURR-01 (P3-W-43001 #22): the planner may quote his words across the asterisks of an action
+// ("*i hold up my hands and drop the sword* i dont have sixty" quoted as "i hold up my hands and drop the sword i dont
+// have sixty"), as agency.js reads every other command: the quote is his message's own words of that place, asterisks
+// and runs of spaces aside; a quote found nowhere or twice stays as the planner wrote it (and is refused as before)
+export function literalQuote(text,quote) {
+    if (typeof text!=='string' || typeof quote!=='string' || !quote.trim() || text.includes(quote)) return quote;
+    let plain='';
+    const at=[];
+    for (let i=0;i<text.length;i++) {
+        const space=text[i]==='*' || /\s/.test(text[i]);
+        if (space && (!plain || plain.endsWith(' '))) continue;
+        plain+=space ? ' ' : text[i];
+        at.push(i);
+    }
+    const q=quote.replace(/\*/g,' ').replace(/\s+/g,' ').trim(), start=plain.indexOf(q);
+    if (start<0 || plain.indexOf(q,start+1)>=0) return quote;
+    return text.slice(at[start],at[start+q.length-1]+1);
+}
+
+// Nutzertest P3 SURR-01 (P3-W-43001 #24: "i surrender *i say and offer him all sixty five gold for my life*" planned as
+// give → "An offer or condition cannot release property", three refusals at 3 HP, then death): words that offer or
+// set a condition ("offer him …", "… if you let me go") or name no handing over are an offer, as the HUD's „Angebot“
+// makes one: nothing leaves him before the other side accepts. Words that withhold ("won't", "would", "pretend to",
+// a negation before them) are still refused by checkTerms
+export function offeredTerms(lines,text) {
+    if (!Array.isArray(lines) || typeof text!=='string') return lines;
+    return lines.map(line=>{
+        if (!line || !['give','drop'].includes(line.mode) || !hasWords(text,line.quote)) return line;
+        const q=line.quote, before=text.slice(0,text.indexOf(q));
+        if (noCommit.test(q) || /\b(?:not|never|might|would|won't|don't|wouldn't)\s*$/i.test(before)) return line;
+        return !releaseWords[line.mode].test(q) || /\b(?:if|offer|promise)\b/i.test(q) ? {...line,mode:'offer'} : line;
+    });
+}
+
 const additionalPrice=quote=>/\b(?:another|additional|more|extra|weitere|zusätzlich)\b/i.test(quote);
 const currencyWords = /\b(?:all|remaining|rest|whole|alles|gesamte[sn]?)\b[^.!?]{0,35}\b(?:silver|copper|gold|money|coin[s]?|silber|geld|kupfer)\b/i;
 

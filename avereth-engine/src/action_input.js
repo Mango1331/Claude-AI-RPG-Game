@@ -1,6 +1,6 @@
 import { compactCampaign } from './v4/campaign_start.js';
 import { lineBand, projectedStep } from './party_line.js';
-import {negotiators,checkTerms,counterConsentError,identifiesRecipient} from './v4/surrender.js';
+import {negotiators,checkTerms,counterConsentError,identifiesRecipient,literalQuote,offeredTerms} from './v4/surrender.js';
 // Host-owned typed choices. These are inputs to the existing Engine, never events or model authority.
 import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
@@ -793,6 +793,18 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     return {ok:true,bound:bound.map(c=>c.seq),commands:clone(commands)};
 }
 
+// Nutzertest P3 SURR-01 (P3-W-43001 #22/#24: „Coin amount is not established.“, „An offer or condition cannot release
+// property.“ in English, without a way out, at 3 HP): the reason of a refused surrender in his language, with the easy fix
+const OFFER_HUD='oder wähle es im HUD unter „Angebot“ und sende erneut';
+const TERMS_SAID={
+    'Invalid or unavailable amount, item or handover.':`Kapitulation nicht ausgeführt: diesen Betrag oder Gegenstand hat er so nicht. Nenne, was er wirklich bei sich hat, ${OFFER_HUD}.`,
+    'Each material term needs its own literal evidence.':`Kapitulation nicht ausgeführt: jeder angebotene Betrag und Gegenstand braucht seine eigenen Worte in deinem Text. Nenne ihn dort, ${OFFER_HUD}.`,
+    'An offer or condition cannot release property.':`Kapitulation nicht ausgeführt: deine Worte halten die Übergabe zurück (verneint, „would“, „won't“). Biete es ausdrücklich an („i offer him …“), ${OFFER_HUD}.`,
+    'Coin amount is not established.':`Kapitulation nicht ausgeführt: der Goldbetrag steht nicht in deinen Worten. Nenne ihn mit „gold“ („65 gold“, „all my gold“), ${OFFER_HUD}.`,
+    'Item or quantity is not established by the quoted words.':`Kapitulation nicht ausgeführt: Gegenstand oder Menge stehen nicht in deinen Worten. Nenne ihn beim Namen und mit der Menge, ${OFFER_HUD}.`,
+    'The explicit coin release is missing from this offer.':`Kapitulation nicht ausgeführt: dein Text übergibt Gold, das in der geplanten Kapitulation fehlt. Sende ihn erneut, ${OFFER_HUD}.`,
+};
+
 // A typed and a spoken step share the very same phase validator. Never execute the legal
 // half of an unhandled negotiation (especially an otherwise legal HUD retreat).
 export function plannedNegotiation(commands,input,hud,state,content,text) {
@@ -800,7 +812,11 @@ export function plannedNegotiation(commands,input,hud,state,content,text) {
     if (!commands.some(isNegotiation)) return null;
     const steps=[];
     const selected=input?.selection.kind==='phase'?input.selection.steps:[input?.selection];
-    for (const c of [...commands].sort((a,b)=>a.seq-b.seq)) {
+    for (const planned of [...commands].sort((a,b)=>a.seq-b.seq)) {
+        // Nutzertest P3 SURR-01: his words as they stand in the message (asterisks aside), and offering words make an offer
+        const c={...planned,quote:literalQuote(text,planned.quote)};
+        if (c.type==='surrender' && Array.isArray(c.terms))
+            c.terms=offeredTerms(c.terms.map(t=>t && typeof t==='object' ? {...t,quote:literalQuote(text,t.quote)} : t),text);
         const id='plan-'+c.seq;
         const bound=hud?.bound?.indexOf(c.seq) ?? -1;
         if (bound>=0) {
@@ -818,7 +834,7 @@ export function plannedNegotiation(commands,input,hud,state,content,text) {
             return refusal('Die verneinte Handlung wurde nicht ausgeführt.');
         if (c.type==='surrender') {
             const error=checkTerms(state,content,c.terms,{text});
-            if (error) return refusal(error);
+            if (error) return refusal(TERMS_SAID[error] || error);
             if (c.terms.some(t=>t.mode==='give') && !identifiesRecipient(state,c.target,text))
                 return refusal('Die direkte Übergabe braucht einen eindeutig bezeichneten Empfänger.');
             steps.push({id,kind:c.type,target:c.target ?? null,terms:c.terms,...state.encounter?.line && /\b(?:we|all of us|our party|both of us|together)\b/i.test(c.quote)?{group:true}:{}});

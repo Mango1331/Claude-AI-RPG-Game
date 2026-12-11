@@ -438,22 +438,24 @@
 
 ### WELT-31 · Gesehene, nicht bekämpfte Anwesende fehlen nach Rückzug und Rückkehr (RETURN-01)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** –
-- **Offener Rest:** Ursache laut Bericht: `living.js` `witnessedOccupants` braucht `left.standing`, `arrival.js` schreibt es nicht.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441 (N9-01); umgesetzt nur im Experimentstand, keine Produktübernahme.) · **Forschung:** –
+- **Besitzstand:** Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-01 `8a34bd0b`: Der Abschied von einem Ort schreibt für eine gesehene, nicht bekämpfte lebende Kreatur `left.standing: true` (`arrival.js`, `living.js` returnStone); `witnessedOccupants` stellt sie bei seiner Rückkehr wieder in die Szene. Identität, Lebenspunkte und Zustand bleiben, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Tests `nutzertest_n9_return` (rot auf N8, grün).
+- **Offener Rest:** Natürliche Bewährung steht aus (persönlicher Usertest).
 - **Beobachtung:** Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-R-43002-N8-T1 #37–#41 – eine gesehene, nicht bekämpfte Bossgegnerin fehlte nach Rückzug und Rückkehr in der Szene; der Auftrag war nicht abschließbar (blockierend, einmal).
-- **Siehe:** [ENT-432](#ent-432)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-432](#ent-432), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="welt-32"></a>
 
 ### WELT-32 · Ortskontinuität: bekannte Orte, Zimmer und Höfe entstehen als neue Orte (Ortsdrift)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** –
-- **Offener Rest:** Ansatz laut Änderungsindex: Ortsangabe im Erzählerprompt.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441 (N9-03, nur echte Rückkehrprobleme); keine Geografie- oder Namensarchitektur.) · **Forschung:** –
+- **Besitzstand:** Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-03 `52a13458`: Ein bekannter Ort in der Engine-Schreibweise „Name, Siedlung“ (N4-M-42009 #4: zweite Gildenhalle) und der Teil vor dem Komma eines bekannten Ortsnamens – auch des eigenen Standorts (N4-M-42009 #10: neuer Ort im Mühlhof) – sind dieser Ort (`place_book.js` resolvePlaceRef). Wahrzeichen, generische Köpfe, andere Siedlung und „außerhalb von“ bleiben neue Orte.
+- **Offener Rest:** Elternwahl erzählter Orte (P3-M-43003-N8 #25 Steinbruchweg als Stadtort, N4-M-42009 #15 Heilerhütte unter dem Mühlhof) und die Wiederverwendungsquote (N8 11/20) nicht neu gemessen; harmlose Abweichungen hinnehmbar (ENT-432, ENT-409).
 - **Beobachtung:** Nutzertest 11.12.2026: Rückkehr zu einem bekannten Ort mit derselben Identität auf N8 nur 11 von 20 (Personen 115 von 118). Beispiele: N4-M-42009 #15/#18 Heilerhütte „in Alderwatch“ unter dem Mühlhof, #77 Schankraum als neuer Stadtort statt des Gasthauses; N2-M-42003 #13/#23 und N2-R-42002 #60/#63 nahe Orte auf Reichsebene (+60 min); N6-R-42010-T1 Ortsdrift ohne Schritt, gebucht am wirklichen Ort. Klasse 2; die Reibung nimmt mit der Kampagnenlänge zu.
 - **Leitplanke:** Keine neue Identitätsarchitektur (ENT-432), keine Mikrogeografie (ENT-409); harmlose Ungenauigkeiten sind hinnehmbar.
-- **Siehe:** [ENT-432](#ent-432), [ENT-423](#ent-423), [ENT-409](#ent-409), [WELT-09](#welt-09)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-432](#ent-432), [ENT-423](#ent-423), [ENT-409](#ent-409), [WELT-09](#welt-09), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 ## NPC – NPC-Gedächtnis und Beziehungen
 
@@ -1027,32 +1029,34 @@
 
 ### KAMPF-21 · Kampfbalance auf niedrigen Stufen: Gruppen gegen Helden der Stufe 2–4
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Offene Nutzerentscheidung aus dem Nutzertest (nicht Teil von D1–D7); kein Implementierungsauftrag.) · **Forschung:** E
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** abgelehnt – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-437 (E3 A): bisherige Schwierigkeit beibehalten; keine Absenkung der Gegnerstärke und keine Neubalance allein aufgrund der LLM-Läufe. Tatsächliche Kampf- und Fluchtfehler bleiben korrigierbar.) · **Forschung:** E
 - **Offener Rest:** Frage: Sollen Gruppen auf niedrigen Stufen deutlicher gewarnt, schwächer oder seltener sein, oder bleibt es beim Risiko des Spielers?
 - **Beobachtung:** Nutzertest 11.12.2026: fünf Tode in Phase 2 und 3 (Mage dreimal, Rogue und Warrior je einmal), alle auf Stufe 2–4, meist gegen Gruppen. N3-M-42006 #37 und N3-R-42005-T1 #24 (Gruppen mehrerer schnellerer Gegner; Novizenbrett mit Gruppenjagden Stufe 4–7); P3-W-43001 auf N7 (produktbedingt, SURR-01, in N8 behoben); P3-M-43003-N8 #34 (weitergekämpft bei 16/90 HP gegen einen unverletzten Goblin-Speerträger); P3-M-43003-N8-T3 #38 (Stufe 2 allein gegen vier Wölfe nach Warnung). Flucht wurde in jedem Kampfbild angeboten; Schaden und Initiative waren regelgerecht.
 - **Leitplanke:** Keine Balanceänderung ohne Nutzerentscheidung.
-- **Siehe:** [KAMPF-11](#kampf-11), [PROG-01](#prog-01), [QUEST-05](#quest-05)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [KAMPF-11](#kampf-11), [PROG-01](#prog-01), [QUEST-05](#quest-05), [ENT-437](#ent-437)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md)
 
 <a name="kampf-22"></a>
 
 ### KAMPF-22 · Schleichen und Überfall: wann ein gelungenes Schleichen einen Hinterhalt ergibt
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Grundregel beim Nutzer; kein Implementierungsauftrag.) · **Forschung:** G
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** G
 - **Offener Rest:** Frage: Wann ergibt ein gelungenes Schleichen einen Überfall?
 - **Beobachtung:** Nutzertest 11.12.2026: gelungenes Schleichen ohne Überfall, weil der Extraktor das Ziel als aufmerksam („aware“) bucht (N2-R-42002 #14/#48, N3-R-42005 #18–#20; Klasse 2, nicht geändert). Geltende Regel des Kanonentwurfs: kein Hinterhalt ohne gebuchte Unaufmerksamkeit.
-- **Siehe:** [KAMPF-08](#kampf-08), [KAMPF-12](#kampf-12), [KAMPF-16](#kampf-16), [KAMPF-09](#kampf-09)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
+- **Siehe:** [KAMPF-08](#kampf-08), [KAMPF-12](#kampf-12), [KAMPF-16](#kampf-16), [KAMPF-09](#kampf-09), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="kampf-23"></a>
 
 ### KAMPF-23 · Kampfbeginn und Kampfmeldungen: HUD-Annäherung im ersten Kampfzug, „no movement was declared“, falsche „killed none“-Korrekturen
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** –
-- **Offener Rest:** HUD-Annäherung: `approachInstead` ohne `state.encounter`. Kampfmeldung bei ENGAGED richtigstellen. `combat_truth`: eine Lockerung wurde nicht übernommen, weil sie den Schutz gegen erfundene Tötungen schwächt.
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441 (N9-02, nur die HUD-Annäherung); Kampfmeldungen bewusst zurückgestellt.) · **Forschung:** –
+- **Besitzstand:** Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (empfohlener Stand N9 `62ab7868`): N9-02 `71251a0c`: „Näher gehen“ mit Kampffertigkeit beim ersten Kampfbeginn – ein vom Spieler gewählter Schritt wird auch in der Eröffnungsrunde ausgeführt, in der `state.encounter` noch fehlt (`combat.js` approachInstead prüft den aufgelösten Kampf statt des Zustands); der Angriff folgt nur in Reichweite, keine ungewählte Bewegung, Reichweite, Ressourcen und Initiative unverändert. HUD-Matrix im isolierten Browser einschließlich P3-W-43001-N8 #79 grün.
+- **Offener Rest:** Irreführende Kampfmeldungen („no movement was declared“ bei „wrench free“, falsche „killed none“-Korrekturen) bewusst zurückgestellt (ENT-441).
 - **Beobachtung:** Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-W-43001-N8 #79 „Näher gehen → Heavy Slash“ im ersten Kampfzug, der Schritt fiel weg, falscher Grund, eine Zusatzeingabe. P3-R-43002-N8-T3 #20 und #42: „wrench free“ als Rückzug mit der Meldung „no movement was declared“, obwohl ENGAGED angezeigt wird. Falsche „killed none“-Korrekturen ohne Buchungsfolge: P3-M-43003-N8-T1 #51, P3-R-43002-N8-T3 #30/#31, früher N6-R-42010-T1 und N6-R-42010.
-- **Siehe:** [ENT-421](#ent-421), [ENT-433](#ent-433)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-421](#ent-421), [ENT-433](#ent-433), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 ## MON – Monster und Beute
 
@@ -1622,44 +1626,47 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Auftrag „Designvereinfachungen, nutzerorientierter OpenRouter-Naturtest und experimentelle Weiterentwicklung“, 10.12.2026; D4) (ENT-431 (D4, Variante C mit Nutzerpräzisierung); umgesetzt nur im Experimentstand, keine Produktübernahme. Zuvor Reviewer-Vorschlag aus dem Mechanik-Naturtest.) · **Forschung:** D
 - **Besitzstand:** Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278` (D4 `74c12d66`/`7d7046c7`, N2-06 in N2 `65d26460`, empfohlener Stand N8 `b7dc9559`): Story-Funde eines Quest-Ankers ohne Suchgebietsprüfung; Bindeweg `held` (`recovery.js`); `object.new` mit `for_quest` bindet die reservierte Identität statt einer Kopie; REACH fällt aus dem vollen Ziel eines Bergungsauftrags; sein eigener TAKE eines Behälters, in dem die Antwort den Gegenstand zeigt, zählt als Zugriff (N2-06).
-- **Offener Rest:** Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); Übergabe am Schalter (QUEST-16), gekaufter Gegenstand (QUEST-17), Bindung eines aufgehobenen Gegenstands (QUEST-18).
+- **Offener Rest:** Übernahme in einen regulären Stand (nicht beschlossen; A0 `851f6278` unverändert); Übergabe am Schalter (QUEST-16), gekaufter Gegenstand (QUEST-17), Bindung eines aufgehobenen Gegenstands (QUEST-18). Seit N9-04 (ENT-442, `670d8bfb`) bieten neue Gildenbretter keine Bergungsaufträge an; Mechanik, Code und Tests bleiben, bestehende Aufträge unverändert. Wiederaufnahme auf Grundlage von D4, E2 und E6.
 - **Beobachtung:** Mechanik-Naturtest: häufigste wiederkehrende Blockade (`reserved_quest_object`): 15 Befunde auf K8–K15 in M3-R-32061, M3-R-32061-T1 und M4-G-31012, dazu M1-G-31012, M3-M-32045 und M3-M-32051. Der Fund liegt in einem Nachbarort (Hütte, Hof, Lichtung) oder ist eine Kopie; die Abgabe scheitert mit „has not been found“. Einmal wurde die Kopie als Besitz gebucht (M4-G-31012 #8). Fortschreibung 11.12.2026: Durch ENT-431 (D4) entschieden und im Experimentstand umgesetzt. Nutzertest: Fund anderswo gebunden (N3-W-42004 #78/#79), Funde am Verlustort ohne REACH abgegeben (N4-M-42009, P3-R-43002-N8-T3 #74–#77, 60 Gold einmal); keine bloße Erwähnung als Fund, keine Kopie, keine doppelte Auszahlung.
 - **Leitplanke:** Keine neue Mikrogeografie ohne Nutzerentscheidung (ENT-409).
-- **Siehe:** [QUEST-01](#quest-01), [ENT-409](#ent-409), [ENT-431](#ent-431), [ENT-119](#ent-119), [QUEST-16](#quest-16), [QUEST-17](#quest-17), [QUEST-18](#quest-18)
-- **Belege:** [Mechanik-Naturtest, Abschlussbericht](../recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md) · [Mechanik-Naturtest, Änderungsindex (Nicht umgesetzt)](../recherche/AVERETH_MECHANIK_NATURTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md)
+- **Siehe:** [QUEST-01](#quest-01), [ENT-409](#ent-409), [ENT-431](#ent-431), [ENT-119](#ent-119), [QUEST-16](#quest-16), [QUEST-17](#quest-17), [QUEST-18](#quest-18), [ENT-442](#ent-442)
+- **Belege:** [Mechanik-Naturtest, Abschlussbericht](../recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md) · [Mechanik-Naturtest, Änderungsindex (Nicht umgesetzt)](../recherche/AVERETH_MECHANIK_NATURTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="quest-16"></a>
 
 ### QUEST-16 · Übergabe des Auftragsgegenstands an den Schreiber am Schalter (GIVE-DESK)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Offene Nutzerentscheidung aus dem Nutzertest: Variante A, B oder C; kein Implementierungsauftrag.) · **Forschung:** D
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-436 (E2 A); beschlossen, nicht implementiert.) · **Forschung:** D
 - **Offener Rest:** Varianten: (A) Die Übergabe an den Schreiber am Schalter ist die Abgabe. (B) Die Engine bucht sie nicht als Geschenk und nennt den Weg zur Abgabe. (C) Die Abgabe zählt auch einen Gegenstand, den der Schreiber von ihm erhalten hat.
 - **Beobachtung:** Nutzertest 11.12.2026: „*i hand it over*“ wurde zum Geschenk an den Schreiber; danach war die Abgabe „not in his hands“ und der Auftrag praktisch unerfüllbar (P3-R-43002 #23/#24 und P3-M-43003 #32 auf N7; früher M3-R-32061-T1 #12). D4 (ENT-431) lässt die Frage ausdrücklich offen.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Keine doppelte Abgabe oder Auszahlung; der Auftragsgegenstand bleibt eindeutig (ENT-431).
-- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15), [QUEST-08](#quest-08), [ENT-379](#ent-379)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15), [QUEST-08](#quest-08), [ENT-379](#ent-379), [ENT-436](#ent-436)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="quest-17"></a>
 
 ### QUEST-17 · Gekaufter Bergungsgegenstand (Rückkauf beim Hehler) als Fund über Besitz
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Offene Nutzerentscheidung aus D4; kein Implementierungsauftrag.) · **Forschung:** D
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-440 (E6 B); beschlossen, nicht implementiert.) · **Forschung:** D
 - **Offener Rest:** Frage: Bindet ein gekaufter Gegenstand mit dem Namen des Auftragsgegenstands über Besitz an den Auftrag?
 - **Beobachtung:** Nutzertest 11.12.2026: D4 bindet nur Funde, nie Gekauftes (Schutzfall „gekauftes Siegel“ in `tests/v4/d4_recovery.test.js`). Ein natürlicher Fall ist im Bericht nicht verzeichnet.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Nie Schein, nie doppelt, keine Kopie (ENT-431).
-- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15), [QUEST-16](#quest-16)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md)
+- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15), [QUEST-16](#quest-16), [ENT-440](#ent-440)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="quest-18"></a>
 
 ### QUEST-18 · Bindung eines aufgehobenen Auftragsgegenstands (Variante von N2-06)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** D
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** D
 - **Offener Rest:** Ursache laut Bericht: Die Firewall verwarf den Extraktorbericht als `pc_inventory`; `foundInTake` verlangt `for_quest`, der Bericht trug `anchor`; `namesThing` verlangt das Wort im Namen.
 - **Beobachtung:** Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-R-43002-N8-T1 #49 – ein Kompass wurde aufgehoben, aber nicht an den Auftrag gebunden; der Auftrag war nicht abgebbar. Der Kernfall N2-06 (Fund in einem selbst genommenen Bündel, N1-G-41004-T1 #9) ist im Experimentstand behoben. Mit dem Kartenverfall (HANDEL-17) eine der zwei wiederkehrenden Fehlerfamilien auf N8.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Bloße Erwähnung ist kein Fund; keine Kopie (ENT-431).
-- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-431](#ent-431), [QUEST-15](#quest-15), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 ## HANDEL – Handel und Zahlungen
 
@@ -1814,63 +1821,69 @@
 
 ### HANDEL-12 · Bedingte Formulierungen im Handel machen ein klares Geschäft unverbindlich (COND-01/FIN-UNV)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Offene Nutzerentscheidung aus dem Nutzertest: Darf der eingefrorene Finanzleser für diesen Fall geändert werden? Kein Implementierungsauftrag.) · **Forschung:** –
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-435 (E1 C); beschlossen, nicht implementiert.) · **Forschung:** –
 - **Offener Rest:** Vorschlag COND-01: Eine Bedingung, die nur sein eigenes Ja ist („if you say yes“, „if you agree“), ist mit seiner Zustimmung erfüllt (`CONDITIONAL_IF` in `finance_evidence.js`). Rot/Grün am Original N6-R-42010-T1 #41→#42; Schutzfälle („if the appraiser says yes“, „if the hides are dry“, „if you can bring the claws“) bleiben offen. Nicht übernommen, weil der Schutztest „N9 B: the finance reader is frozen“ rot wird. Entwurf, Test und Fixture im Archiv unter `auswertung/proposals/COND-01/`.
 - **Beobachtung:** Nutzertest 11.12.2026: „if you've it“, „if the walker wants a bed“, „ten if you eat less“ machten ein klares Geschäft unverbindlich. Auf N8 viermal (P3-W-43001-N8 #22, P3-R-43002-N8-T1 #61, P3-M-43003-N8-T1 #48, P3-M-43003-N8-T3 #21), davor N6-R-42010-T1 #41/#42 und N2-W-42001-T1 #36/#37 („if you can stand up at the table“: Abendessen für 5 Gold abgelehnt). Folge: je eine Zusatzeingabe, einmal 5 Gold mehr bezahlt, keine Fehlbuchung.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Der Finanzleser bleibt eingefroren (ENT-425; nach D3 neuer SHA-Stand); eine Änderung nur mit Nutzerentscheidung. Echte Bedingungen Dritter oder einer Sache bleiben offen; keine Wortliste.
-- **Siehe:** [ENT-425](#ent-425), [ENT-430](#ent-430)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Siehe:** [ENT-425](#ent-425), [ENT-430](#ent-430), [ENT-435](#ent-435)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="handel-13"></a>
 
 ### HANDEL-13 · Stückwaren: Stückpreis ohne Vorratsgrenze statt Vorrat 1
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Grundregel des Handels (ENT-360), beim Nutzer; kein Implementierungsauftrag.) · **Forschung:** –
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-438 (E4 B); beschlossen, nicht implementiert.) · **Forschung:** –
 - **Offener Rest:** Variante: qty 1 ohne verknüpftes Objekt ist ein Stückpreis ohne Vorratsgrenze.
 - **Beobachtung:** Nutzertest 11.12.2026: Der Extraktor las „rope by the fathom 1“ als Vorrat 1 („only 1 of rope is on offer“, N1-T-41004 #7). Nicht geändert.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Gemeinsame Handelsgrenze und Vorrat (ENT-360) bleiben ohne Nutzerentscheidung unverändert.
-- **Siehe:** [ENT-360](#ent-360), [HANDEL-05](#handel-05), [ENT-430](#ent-430)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md)
+- **Siehe:** [ENT-360](#ent-360), [HANDEL-05](#handel-05), [ENT-430](#ent-430), [ENT-438](#ent-438)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="handel-14"></a>
 
 ### HANDEL-14 · Listenpreis gewöhnlicher F-Ausrüstung ersetzt den erzählten Preis
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Wirtschaftsregel beim Nutzer: Bleibt diese Engine-Preisbindung neben D2? Kein Implementierungsauftrag.) · **Forschung:** E
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) (ENT-439 (E5 B); beschlossen, nicht implementiert.) · **Forschung:** E
 - **Offener Rest:** Frage: Bleibt der Enginepreis gewöhnlicher F-Ausrüstung bindend, wenn der Händler einen anderen Preis nennt?
 - **Beobachtung:** Nutzertest 11.12.2026: Beil 6 → 80 und Neubau-Dolch 3 → 80 (N1-T-41004 #5/#10), Messer und Beil 80 (N1-TX-41004-T1 #6). Kanonentwurf §5: Standardwaren behalten Engineprofil und Enginepreis.
-- **Siehe:** [ENT-429](#ent-429), [HANDEL-04](#handel-04), [HANDEL-09](#handel-09)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md)
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
+- **Siehe:** [ENT-429](#ent-429), [HANDEL-04](#handel-04), [HANDEL-09](#handel-09), [ENT-439](#ent-439)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="handel-15"></a>
 
 ### HANDEL-15 · Anzahlungen auf Bestellungen
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Neuer Mechanismus, nicht in D3; beim Nutzer; kein Implementierungsauftrag.) · **Forschung:** –
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** –
 - **Offener Rest:** Frage: Soll eine Anzahlung auf eine Bestellung buchbar sein?
 - **Beobachtung:** Mechanik-Naturtest: Anzahlungsbestellung nicht buchbar (M2-F-31019 t11–t13). Nutzertest 11.12.2026: bewusst nicht in D3 (ENT-430) aufgenommen.
-- **Siehe:** [ENT-430](#ent-430)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Mechanik-Naturtest, Abschlussbericht](../recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md)
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
+- **Siehe:** [ENT-430](#ent-430), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Mechanik-Naturtest, Abschlussbericht](../recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="handel-16"></a>
 
 ### HANDEL-16 · Handelsbuchung: Lohn neben einem Verkauf (WAGE-01) und Annahme eines schon bezahlten Angebots (OFFER-PAID)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** –
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** –
 - **Offener Rest:** WAGE-01: `coinRefusal` vergleicht die Beträge nicht. OFFER-PAID: `offer.accept` ohne Prüfung „schon bezahlt“.
 - **Beobachtung:** Nutzertest 11.12.2026 (nach dem Einfrieren von N8): P3-R-43002-N8-T3 #51 – 5 Gold Lohn neben einem Verkauf über 2 Gold an denselben Geber still als „schon gebucht“ verworfen, 5 Gold verloren. P3-R-43002-N8-T1 #59 – Annahme eines schon bezahlten Angebots mit der Ausgabe „CANNOT BUY null“; falsche Ablehnung, Zustand richtig.
-- **Siehe:** [ENT-430](#ent-430), [HANDEL-17](#handel-17)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
+- **Siehe:** [ENT-430](#ent-430), [HANDEL-17](#handel-17), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 <a name="handel-17"></a>
 
 ### HANDEL-17 · Verfall von Zahlungs- und Quittungskarten bei Bestätigung mit Worten
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude, Nutzertest 11.12.2026) (Produktfehler für eine nächste Runde, ohne neue Grundregel behebbar; kein Implementierungsauftrag.) · **Forschung:** –
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** –
 - **Offener Rest:** Karten verfallen, wenn der Spieler mit Worten statt über die Karte bestätigt; die Quittungskarte zeigt keinen Betrag.
 - **Beobachtung:** Nutzertest 11.12.2026: P3-W-43001-N8 #22–#24 (Tempel, 1 Gold) und #43–#46 (Huldas, 8 Gold) nicht gebucht, Ziele jeweils aufgegeben. Früher: Registrierungskarte durch einen Messschritt des Erzählers verfallen (N3-M-42007 #4–#6); Restrisiko nach RCPT-01: Verfall der Karte mit der nächsten Handlung. Mit der Bindung aufgehobener Auftragsgegenstände (QUEST-18) eine der zwei wiederkehrenden Fehlerfamilien auf N8.
-- **Siehe:** [ENT-425](#ent-425), [ENT-428](#ent-428), [ENT-430](#ent-430), [HANDEL-16](#handel-16)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md)
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
+- **Siehe:** [ENT-425](#ent-425), [ENT-428](#ent-428), [ENT-430](#ent-430), [HANDEL-16](#handel-16), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 ## PLAN – Planner, Validierung und Spielerhoheit
 
@@ -2312,12 +2325,13 @@
 
 ### UI-30 · HUD-Grundregeln nach D6: Nebenaktion plus getippter Angriff, Gesten bei einer HUD-Kapitulation, Einladung und Angriff in einer Nachricht
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Reviewer (Claude, Nutzertest 11.12.2026) (Neue Grundregeln beim Nutzer; kein Implementierungsauftrag.) · **Forschung:** A
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) (ENT-441: nicht Teil der Abschlusskorrektur N9.) · **Forschung:** A
 - **Offener Rest:** Fragen: (1) HUD-Nebenaktion als Hauptauswahl plus getippter Angriff automatisch kombinieren (D6-Variante V3, nicht umgesetzt)? (2) Gesten bei einer HUD-Kapitulation („I drop my knife“) als Rollenspiel statt Gegenleistung? (3) Einladung und Angriff in einer Nachricht trotz „eine Art je Nachricht“?
 - **Beobachtung:** Nutzertest 11.12.2026: Die Kapitulation mit fallengelassener Waffe bleibt im Experimentstand eine erklärte Ablehnung (D6-Restrisiko). Einladung und Angriff in einer Nachricht: N2-M-42003 #51, unverändert.
+- **Bedingung:** Umsetzung bewusst zurückgestellt (Auftrag N9, 11.12.2026): nicht Voraussetzung für den persönlichen Usertest auf N9; Aufnahme erst nach dem Usertest und der Nutzerentscheidung.
 - **Leitplanke:** Bei echtem Widerspruch entscheidet die Engine nicht selbst (ENT-433).
-- **Siehe:** [ENT-433](#ent-433), [UI-29](#ui-29), [KAMPF-07](#kampf-07), [KAMPF-01](#kampf-01)
-- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md)
+- **Siehe:** [ENT-433](#ent-433), [UI-29](#ui-29), [KAMPF-07](#kampf-07), [KAMPF-01](#kampf-01), [ENT-441](#ent-441)
+- **Belege:** [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
 
 ## TECH – Technik und Performance
 
@@ -6672,3 +6686,76 @@
 - **Inhalt/Grund:** D7 Variante B: Künftig wird zwischen der Eignung für einen persönlichen Entwicklungsspieltest und der abschließenden Produkt- bzw. späteren Beta-Abnahme unterschieden. Die Zielwerte nach §13.10.2 (≥ 95 % unmittelbarer Erfolg, ≥ 99 % Wiederherstellung, keine wiederkehrenden längeren Blockaden, keine geschützten Fehlbuchungen, ≥ 90 % NPC-Wiederverwendung, vollständige technische Integrität) bleiben langfristige Qualitätsziele, sind aber nicht mehr sämtlich Voraussetzung für einen persönlichen Entwicklungsspieltest. Vorläufige Kriterien dafür: ≥ 85 % unmittelbar erfolgreiche legitime Handlungen; Wiederherstellungsquote gemessen, ohne starre Grenze; mindestens eine freie Langkampagne je Klasse auf demselben Abschlussprodukt; keine wiederkehrenden schwerwiegenden Blockaden; keine produktbedingten Kampagnenabbrüche; keine relevanten geschützten Fehlbuchungen in der abschließenden natürlichen Stichprobe; alle messbaren technischen Speicher- und Revisionsprüfungen bestanden; harmlose NPC-Dubletten und Erzählfehler tolerierbar, solange sie die Spielbarkeit nicht wesentlich beeinträchtigen. Die 85 % allein sind kein ausreichender Nachweis. Umsetzung: nur Bewertungsverfahren (Raster `RUBRIC.md`, Aggregation `nu_aggregate.py`) und Abschlussurteil mit getrennten Stufen, keine Produktänderung. Natürliches Ergebnis auf N8: sechs von acht Kriterien erfüllt, Langkampagne Mage mit Einschränkung (64 Eingaben), Blockaden weitgehend; danach für einen persönlichen Entwicklungsspieltest geeignet, mit bekannten Fehlern (Einschätzung, keine Freigabe; die Entscheidung liegt beim Nutzer). Die Produktziele sind nicht erreicht (89,2 % sofort, 57,5 % Wiederherstellung). Keine Produktübernahme: A0 `851f6278` bleibt der reguläre Stand; empfohlener Experimentstand N8 `b7dc9559`.
 - **Siehe:** [ENT-427](#ent-427), [ENT-415](#ent-415), [ENT-411](#ent-411), [ENT-428](#ent-428), [ENT-429](#ent-429), [ENT-430](#ent-430), [ENT-431](#ent-431), [ENT-432](#ent-432), [ENT-433](#ent-433)
 - **Belege:** [Nutzerentscheidungen D1–D7](../recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Nutzertest, Abschlussbericht](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [Nutzertest, Änderungsindex](../recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv Nutzertest](../testrun_10b/openrouter-20261211-nutzertest/README.md) · [Nutzertest, Testspielerprofil](../recherche/AVERETH_NUTZERTEST_SPIELERPROFIL.md)
+
+<a name="ent-435"></a>
+
+### ENT-435 · Finanzleser für gezielte Vereinfachungen freigegeben (E1 C)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E1 Variante C: Der Finanzleser darf gezielt vereinfacht werden. Echte offene Bedingungen sind von bereits erfüllten Bedingungen und bloßen sprachlichen Wendungen zu unterscheiden; D3 (direkte klare Geschäfte, Karte bei echter Unklarheit) wird umgesetzt. Keine Pflicht, den alten Stand des Finanzlesers technisch festzuhalten. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.
+- **Siehe:** [ENT-430](#ent-430), [ENT-441](#ent-441), [HANDEL-12](#handel-12)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-436"></a>
+
+### ENT-436 · Übergabe des Questgegenstands an den Gildenschreiber ist Abgabe (E2 A)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E2 Variante A: Eine eindeutige Übergabe des zugehörigen aktiven Questgegenstands an den zuständigen Gildenschreiber gilt als Abgabe, sofern nicht ausdrücklich anders beabsichtigt. Normale mechanische Abgabe- und Auszahlungsprüfung und Einmaligkeit bleiben. Grundlage einer späteren Wiederaufnahme der Bergungsaufträge (ENT-442). Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.
+- **Siehe:** [ENT-431](#ent-431), [ENT-441](#ent-441), [ENT-442](#ent-442), [QUEST-16](#quest-16)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-437"></a>
+
+### ENT-437 · Kampfbalance beibehalten (E3 A)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E3 Variante A: Die bisherige Schwierigkeit bleibt; keine Absenkung der Gegnerstärke und keine neue Balanceüberarbeitung allein aufgrund der LLM-Läufe. Tatsächliche Kampf- und Fluchtfehler bleiben korrigierbar. Umsetzungsstand: erfüllt, indem nichts geändert wird; N9 ändert keine Balance.
+- **Siehe:** [ENT-441](#ent-441), [KAMPF-21](#kampf-21)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-438"></a>
+
+### ENT-438 · Gewöhnliche Stückwaren ausreichend verfügbar (E4 B)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E4 Variante B: Gewöhnliche Stückwaren ohne ausdrückliche Mengenbeschränkung gelten als ausreichend verfügbar. Einzelstücke und ausdrücklich begrenzter Vorrat bleiben begrenzt. Wegen geringer praktischer Relevanz kein eigenes Warenwirtschaftssystem und nur eine kleine Änderung. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.
+- **Siehe:** [ENT-430](#ent-430), [ENT-441](#ent-441), [HANDEL-13](#handel-13)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-439"></a>
+
+### ENT-439 · Listenpreis gewöhnlicher Ausrüstung ist Orientierung (E5 B)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E5 Variante B: Der Listenpreis ist Orientierung und ersetzt einen glaubwürdigen konkreten Händlerpreis nicht zwingend. D2 und der Schutz des akzeptierten Preises gelten; keine allgemeine Ökonomie-Neubalance. Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.
+- **Siehe:** [ENT-429](#ent-429), [ENT-441](#ent-441), [HANDEL-14](#handel-14)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-440"></a>
+
+### ENT-440 · Kauf des tatsächlichen Questgegenstands erlaubt (E6 B)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerentscheidung nach GPT-Gegenreview)
+- **Inhalt/Grund:** E6 Variante B: Der tatsächliche zugehörige Questgegenstand darf rechtmäßig gekauft oder zurückgekauft werden; nicht irgendein ähnlich benannter Gegenstand. Eindeutige Questidentität, tatsächlicher Besitz und einmalige Abgabe und Auszahlung bleiben. Grundlage einer späteren Wiederaufnahme der Bergungsaufträge (ENT-442). Umsetzungsstand: beschlossen, nicht implementiert; Umsetzung bewusst zurückgestellt (ENT-441, Auftrag N9): nicht Voraussetzung für den persönlichen Usertest.
+- **Siehe:** [ENT-431](#ent-431), [ENT-441](#ent-441), [ENT-442](#ent-442), [QUEST-17](#quest-17)
+- **Belege:** [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md)
+
+<a name="ent-441"></a>
+
+### ENT-441 · Abschlusskorrektur N9: Priorisierung vor dem persönlichen Usertest
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerauftrag; im Experiment umgesetzt bis `62ab7868`)
+- **Inhalt/Grund:** Verbindlicher Umfang: N9-01 RETURN-01 (WELT-31), N9-02 HUD-Annäherung vor einem aktiven Kampf (KAMPF-23, nur dieser Teil), N9-03 Wiederverwendung bekannter Orte (WELT-32, ohne neue Geografie- oder Namensarchitektur), N9-04 Bergungsaufträge vorübergehend pausieren (ENT-442). Bewusst zurückgestellt: Finanzleser/COND-01 (ENT-435), Zahlungsformulierungen und Kartenverfall (HANDEL-17), WAGE-01 und OFFER-PAID (HANDEL-16), Stückwaren (ENT-438) und Anzahlungen (HANDEL-15), Listenpreise (ENT-439), Bindung aufgehobener Auftragsgegenstände (QUEST-18), GIVE-DESK (ENT-436), Kauf von Questgegenständen (ENT-440), kleine Besitzdubletten, rein erzählerische Kampfmeldungen, Kampfbalance (ENT-437), Schleichen/Überfall (KAMPF-22), HUD-Grundregeln (UI-30), Spielerprofil v4 und Runneroptimierungen. E1–E6 bleiben dokumentiert, ihre Umsetzung ist keine Voraussetzung für den persönlichen Usertest. Ziel: stabile spielbare Grundlage, keine weitere Optimierungsschleife. Umsetzung auf dem Experimentbranch (`8a34bd0b`–`62ab7868`), keine Produktübernahme, keine Versionsanhebung, keine Installation.
+- **Siehe:** [ENT-434](#ent-434), [ENT-435](#ent-435), [ENT-436](#ent-436), [ENT-437](#ent-437), [ENT-438](#ent-438), [ENT-439](#ent-439), [ENT-440](#ent-440), [ENT-442](#ent-442), [WELT-31](#welt-31), [WELT-32](#welt-32), [KAMPF-23](#kampf-23)
+- **Belege:** [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md)
+
+<a name="ent-442"></a>
+
+### ENT-442 · Bergungsaufträge auf neuen Gildenbrettern vorübergehend pausiert (N9-04)
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) · **Gültigkeit:** gilt · **Seit:** 11.12.2026 (Nutzerauftrag; im Experiment umgesetzt in `670d8bfb`)
+- **Inhalt/Grund:** Neue Gildenbretter bieten keine gewöhnlichen Bergungsaufträge (RECOVER) mehr an; der variable Platz bietet nur „reach“ (Prompt, Form und Prüfung), eine Bergungsantwort gibt ihren Platz der Ersatzjagd. Ein Schalter in `content/rules.json` (`guild.board.variable.families.recover.paused`), ausgewertet in `guild.js` offeredFamilies; alle Generierungspfade (Brettprofil, Brettprompt, Prüfung beim Buchen) lesen ihn. Produktcode, Mechanik und Tests bleiben (die Mechaniktests bieten die Bergung ausdrücklich an); keine Migration oder Löschung bestehender Aufträge; Loot, Gegenstände, Truhen, Handel und andere Auftragsarten unverändert. Umsetzungsstand: implementiert im Experiment (`670d8bfb`), nicht im regulären Stand A0.
+- **Wiederaufnahme nur:** Nach einer Überarbeitung auf Grundlage von D4 (ENT-431), E2 (ENT-436) und E6 (ENT-440): `paused` entfernen.
+- **Siehe:** [ENT-431](#ent-431), [ENT-436](#ent-436), [ENT-440](#ent-440), [ENT-441](#ent-441), [QUEST-15](#quest-15)
+- **Belege:** [N9 Abschlusskorrektur](../recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md) · [Nutzertest, GPT-Gegenreview und E1–E6 (§17)](../recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md)

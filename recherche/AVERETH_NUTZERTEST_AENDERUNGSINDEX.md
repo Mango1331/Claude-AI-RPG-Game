@@ -79,6 +79,7 @@ Dokumentierte Zahlen je Commit (wo ein Commit keine nennt: nicht ermittelt):
 | N6 | `adb2d3ca` 05:08 | RCPT-01, HUD-19, FORD-01, BOARD-03 | 3, +30/−5 | `nutzertest_mill_road` 89 | N4-M-42009 | – |
 | N7 | `d676a605` 06:18 | BOARD-03-Nachtrag, SHOWN-01, HUD-20 | 2, +31/−2 | `nutzertest_board_expired` 30, `nutzertest_cobbler` 69 | N6-R-42008 | – |
 | N8 | `b7dc9559` 06:39 | SURR-01 | 2, +53/−3 (`action_input.js` 19/3, `v4/surrender.js` 34) | `nutzertest_ford_toll` 62 neu | P3-W-43001 | – |
+| N9 | `62ab7868` (`8a34bd0b`–`670d8bfb`) | N9-01 RETURN-01, N9-02 HUD-Annäherung, N9-03 Ortswiederverwendung, N9-04 Bergung pausiert | 6, +52/−9 (`v4/guild.js` 26, `v4/place_book.js` 17, `combat.js` 7, `v4/arrival.js` 6, `v4/living.js` 3, `content/rules.json` 2) | 4 neu (`nutzertest_n9_return`, `nutzertest_n9_approach`, `nutzertest_n9_places`, `n9_recover_paused`); 14 Bergungstestdateien nur Inhaltsschalter (`offeringRecover`); HUD-Matrix-Werkzeug | P3-R-43002-N8-T1, P3-W-43001-N8 | +117/−2 (N9-01-RETURN 19) / +132/−4 (martin-251#16, heron-250#115, sage-248 ×5) |
 
 Zeilen je Eintrag sind nicht getrennt erfasst. Die Tabelle nennt die Zeilen je Commit; die Produkttabelle nennt die Dateien je Eintrag, soweit das Register sie benennt.
 
@@ -657,3 +658,14 @@ N8 `b7dc9559` blieb während Phase 3 eingefroren. Die folgenden Befunde stammen 
 - **Bedeutung:** Der Vertrag wird praktisch unerfüllbar; in beiden N7-Läufen blieb die Bergung unbezahlt. Auf N8 keine Lage: P3-R-43002-N8-T3 #77 gab die Urkundenkiste über den Schreibtischschritt ab (60 Gold); in P3-R-43002-N8-T1 wurde keine Abgabe versucht.
 - **Varianten für den Nutzer:** (A) Die Übergabe des Vertragsgegenstands an den Schreiber am Schalter ist die Abgabe. (B) Die Engine bucht sie nicht als Geschenk (der Besitz bleibt bei ihm) und nennt den Weg zur Abgabe. (C) Die Abgabe zählt auch einen Gegenstand, den der Schreiber von ihm erhalten hat.
 - **Status:** offene Nutzerentscheidung; nicht in N8, weil Phase 3 auf dem eingefrorenen Kandidaten lief.
+
+## Abschlusskorrektur N9 (11.12.2026, nach GPT-Gegenreview und E1–E6)
+
+Bericht: [AVERETH_N9_ABSCHLUSSKORREKTUR.md](AVERETH_N9_ABSCHLUSSKORREKTUR.md). Priorisierung ENT-441, Bergungspause ENT-442, E1–E6 als ENT-435–440 (beschlossen; Umsetzung bis auf E3 bewusst zurückgestellt).
+
+- **N9-01 RETURN-01** `8a34bd0b` (WELT-31): Der Abschied schreibt `left.standing` für gesehene, nicht bekämpfte lebende Kreaturen; sie stehen bei seiner Rückkehr wieder da (P3-R-43002-N8-T1 #37–#41).
+- **N9-02 HUD-Annäherung** `71251a0c` (KAMPF-23, Teil): Der gewählte Schritt gilt auch in der Eröffnungsrunde ohne `state.encounter` (P3-W-43001-N8 #79). Werkzeugkorrektur der HUD-Matrix `b6b7e053` (veralteter „Tauschen“-Schritt seit HUD-01).
+- **N9-03 Ortswiederverwendung** `52a13458` (WELT-32, Teil): „Name, Siedlung“ und der Teil vor dem Komma eines bekannten Ortsnamens sind dieser Ort (N4-M-42009 #4, #10).
+- **N9-04 Bergung pausiert** `670d8bfb` (ENT-442, QUEST-15): Neue Bretter bieten nur reach im variablen Platz an; Schalter `guild.board.variable.families.recover.paused`; bestehende Aufträge, Mechanik und Tests bleiben.
+- **Abnahme auf `62ab7868`:** Release 4662/4662 (Batch 0 offen, Modern 0 offen), Tools 274/274, ST isoliert 72/72, HUD-Matrix im Browser 97/98 (nur die Swipe-Gegenprobe im langen Lauf; als Einzelfall auf N8 und N9 grün).
+

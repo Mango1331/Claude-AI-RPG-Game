@@ -8,7 +8,9 @@
 //   - scripted: fixed steps from the guide (reproducible comparison runs; the selftest).
 // Mechanikrunde N10 B (ENT-426): the screen also lists the HUD's controls with their keys (hud.mjs), and a decision may
 // name HUD steps ("hud") instead of or with its message; the driver performs them in the page (driver.mjs act).
-import { clip } from './lib.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { clip, LIVE } from './lib.mjs';
 import { hudText, parseStep, HUD_HOWTO } from './hud.mjs';
 
 export const DECISION_KEYS = ['message', 'hud', 'milestone', 'intent', 'stop', 'stop_reason', 'observations'];
@@ -173,6 +175,61 @@ export function playerSystemPrompt(guide, { username, persona }) {
     ].filter((x) => x !== '').join('\n');
 }
 
+// ------------------------------------------------------------------------------------------- the user-oriented player
+// Nutzertest 11.12.2026 (§4): a guide with "profile" plays as the user plays (player_profiles/<id>.json: his style, his
+// habits, how he takes setbacks, neutral examples from his own tests). The player knows only the screen, the public
+// commands, his own play and the profile: none of the conventions above (PLAYER_MECHANICS, the gear and shopping goals,
+// the guide's focus) reach his prompt, nothing of the engine's weaknesses, and no fee, price, place or quest solution
+// the screen has not shown. The HUD is his to use or not (no quota). The first words stay those of every test player,
+// so the meter and the queue know his calls ("You are a test player of \"Avereth\"").
+export const PLAYER_PROFILES = path.join(LIVE, 'player_profiles');
+
+/** A player profile by id (player_profiles/<id>.json) or path, checked. */
+export function loadPlayerProfile(ref, dir = PLAYER_PROFILES) {
+    const file = fs.existsSync(ref) && fs.statSync(ref).isFile() ? ref : path.join(dir, `${ref}.json`);
+    if (!fs.existsSync(file)) throw new Error(`no player profile "${ref}"`);
+    const p = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const errors = [];
+    if (!p.id) errors.push('id missing');
+    for (const k of ['style', 'habits', 'setbacks']) if (!Array.isArray(p[k]) || !p[k].length || p[k].some((x) => typeof x !== 'string')) errors.push(`${k} must be a list of sentences`);
+    if (!Array.isArray(p.examples) || p.examples.some((x) => !x.situation || typeof x.message !== 'string')) errors.push('examples must be {situation, message}');
+    if (errors.length) throw new Error(`player profile ${ref}: ${errors.join('; ')}`);
+    return { ...p, file: path.resolve(file), maxChars: Number.isInteger(p.maxChars) ? p.maxChars : 220 };
+}
+
+const PROFILE_NEXT = 'NEXT: your next input. Answer with the JSON object: your typed words only in "message", the controls you press only in "hud".';
+
+export function profileSystemPrompt(guide, profile, { username, persona }) {
+    const ms = guide.milestones.map((m, i) => `${i + 1}. ${m.id}: ${m.goal}`).join('\n');
+    const ex = profile.examples.map((x) => `- ${x.situation} → ${x.message ? x.message : '(no words)'}${x.note ? ` [${x.note}]` : ''}`).join('\n');
+    return [
+        `You are a test player of "Avereth", a text RPG played in SillyTavern: a human player at the keyboard. You are ${username}, the player character, never the narrator.`,
+        'WHAT YOU KNOW: only what the screen shows you (the narrator, the System answers, the HUD, the notices), the game commands below, and what you yourself saw earlier in this game. Nothing else: no prices, fees, places, people, quest solutions or enemies before the screen shows them.',
+        '',
+        'HOW YOU WRITE:',
+        ...profile.style.map((x) => `- ${x}`),
+        '',
+        'HOW YOU PLAY:',
+        ...profile.habits.map((x) => `- ${x}`),
+        '',
+        'WHEN SOMETHING GOES WRONG:',
+        ...profile.setbacks.map((x) => `- ${x}`),
+        '',
+        profile.commands || '',
+        '',
+        `EXAMPLES OF YOUR INPUTS (situation → what you typed; <...> stands for what the screen showed you at that moment; never copy a word the screen has not shown):\n${ex}`,
+        '',
+        `THIS GAME: ${guide.brief}`,
+        `STAGES (in this order): \n${ms}`,
+        persona ? `\nYOUR CHARACTER THIS GAME: ${persona}` : '',
+        '',
+        `Stop only when the game cannot go on, the same failure ${guide.limits.sameFailure} times in a row leaves you nothing sensible to do, or ${username} is dead. When the last stage is done, stop with stop_reason "done".`,
+        '',
+        'Your whole answer is one JSON object; only "message" is typed into the game, "hud" lists the controls you press (keys exactly as the screen lists them). intent: a few words; observations: anything odd you noticed, one short sentence, "" if nothing.',
+        `{"message":"*i look for a smith*","milestone":"${guide.exampleMilestone || guide.milestones.at(-1).id}","intent":"sell loot","stop":false,"stop_reason":null,"observations":""}`,
+    ].filter((x) => x !== '').join('\n');
+}
+
 /** His notes: the last turns in short, the earlier ones only as the milestones they worked on and when. */
 export function notesText(notes, { recent = 6 } = {}) {
     if (!notes.length) return '(none yet)';
@@ -186,12 +243,12 @@ export function notesText(notes, { recent = 6 } = {}) {
     return earlier + notes.slice(-recent).map((n) => `${n.turn}. you wrote: ${JSON.stringify(clip(n.message, 160))} — ${n.milestone || '?'}: ${clip(n.intent || '', 120)}${n.observations ? ` — noted: ${clip(n.observations, 160)}` : ''}`).join('\n');
 }
 
-export function playerTurnPrompt(view, notes, { turn, maxTurns, recent = 6, shoppingReminder = null, milestoneReminder = null } = {}) {
-    return `TURN ${turn} of at most ${maxTurns}.\n\nYOUR NOTES SO FAR:\n${notesText(notes, { recent })}\n\nTHE SCREEN NOW (the newest at the bottom):\n\n${screenText(view)}\n\n${shoppingReminder ? `${shoppingReminder}\n\n` : ''}${milestoneReminder ? `${milestoneReminder}\n\n` : ''}${NEXT_DECISION}`;
+export function playerTurnPrompt(view, notes, { turn, maxTurns, recent = 6, shoppingReminder = null, milestoneReminder = null, next = NEXT_DECISION } = {}) {
+    return `TURN ${turn} of at most ${maxTurns}.\n\nYOUR NOTES SO FAR:\n${notesText(notes, { recent })}\n\nTHE SCREEN NOW (the newest at the bottom):\n\n${screenText(view)}\n\n${shoppingReminder ? `${shoppingReminder}\n\n` : ''}${milestoneReminder ? `${milestoneReminder}\n\n` : ''}${next}`;
 }
 
 /** The smallest prompt: the newest messages and the HUD, the milestone at hand, the last notes (after a reasoning loop). */
-function shortTurnPrompt(view, notes, { turn, maxTurns, milestone, minimal = false, shoppingReminder = null, milestoneReminder = null }) {
+function shortTurnPrompt(view, notes, { turn, maxTurns, milestone, minimal = false, shoppingReminder = null, milestoneReminder = null, next = NEXT_DECISION }) {
     const newest = { ...view, messages: view.messages.slice(minimal ? -1 : -2) };
     return [
         `TURN ${turn} of at most ${maxTurns}. Answer at once with the JSON object: no deliberation.`,
@@ -200,7 +257,7 @@ function shortTurnPrompt(view, notes, { turn, maxTurns, milestone, minimal = fal
         `THE SCREEN NOW:\n\n${screenText(newest, { maxChars: minimal ? 1500 : 3000, hudChars: minimal ? 1200 : 2500 })}`,
         shoppingReminder,
         milestoneReminder,
-        NEXT_DECISION,
+        next,
     ].filter(Boolean).join('\n\n');
 }
 
@@ -213,8 +270,12 @@ export const LONG_MESSAGE = 600; // characters: a player's turn, not a paragraph
  */
 export function llmPlayer({ guide, username, persona, url, model, key, temperature = 0.8, maxTokens = 3000, body = null, extraBody = null, timeoutMs = 180000, record = () => {}, fetchImpl = fetch, hud = true }) {
     const notes = [];
-    const system = playerSystemPrompt(guide, { username, persona });
-    const shoppingReminder = gearPreparation(guide)?.reminder || null;
+    // Nutzertest §4: the user-oriented player (guide.profile); without it the comparison and stress player as before
+    const profile = guide.profile ? loadPlayerProfile(guide.profile) : null;
+    const system = profile ? profileSystemPrompt(guide, profile, { username, persona }) : playerSystemPrompt(guide, { username, persona });
+    const shoppingReminder = profile ? null : gearPreparation(guide)?.reminder || null;
+    const next = profile ? PROFILE_NEXT : NEXT_DECISION;
+    const longMessage = profile ? profile.maxChars : LONG_MESSAGE;
     const endpoint = `${String(url).replace(/\/+$/, '')}/chat/completions`;
     const steer = { ...(body || {}), ...(extraBody || {}) };
     async function call(messages, temp) {
@@ -249,7 +310,7 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
     }
     return {
         name: 'llm',
-        describe: () => ({ type: 'llm', model, endpoint: new URL(endpoint).host, temperature, maxTokens, persona, reasoning: steer, hud }),
+        describe: () => ({ type: 'llm', model, endpoint: new URL(endpoint).host, temperature, maxTokens, persona, reasoning: steer, hud, ...(profile ? { profile: profile.id } : {}) }),
         notes,
         async decide(view, { turn, maxTurns, milestone: confirmedMilestone = null }) {
             const classStage = confirmedMilestone === 'class_accepted' && guide.openRun?.targetLevel;
@@ -258,7 +319,7 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
             // the milestone he last said he works on (his own note), else the first: for the shorter prompts
             const at = guide.milestones.find((x) => x.id === (classStage ? confirmedMilestone : notes.at(-1)?.milestone)) || guide.milestones[0];
             const milestone = at ? `${at.id}: ${at.goal}` : null;
-            const full = [{ role: 'system', content: system }, { role: 'user', content: playerTurnPrompt(view, notes, { turn, maxTurns, shoppingReminder, milestoneReminder }) }];
+            const full = [{ role: 'system', content: system }, { role: 'user', content: playerTurnPrompt(view, notes, { turn, maxTurns, shoppingReminder, milestoneReminder, next }) }];
             let messages = full;
             let strategy = 'full';
             let temp = temperature;
@@ -271,7 +332,7 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
                 const exhausted = r.ok && r.finish === 'length' && !String(r.content || '').trim();
                 let parsed = r.ok && !exhausted ? parseDecision(r.content) : { ok: false, error: r.ok ? 'the reasoning used the whole token budget and left no answer (finish_reason length)' : r.error };
                 // a story instead of a player's turn: once, asked for the turn only
-                const long = parsed.ok && !parsed.decision.stop && !/^\s*#/.test(parsed.decision.message) && parsed.decision.message.length > LONG_MESSAGE;
+                const long = parsed.ok && !parsed.decision.stop && !/^\s*#/.test(parsed.decision.message) && parsed.decision.message.length > longMessage;
                 const cause = exhausted ? 'reasoning_exhausted' : !r.ok ? (r.completion === 'unknown' ? 'remote_unknown' : 'provider_rejected') : !parsed.ok ? 'invalid_json' : long ? 'long_message' : null;
                 record({ turn, attempt, strategy, ms: r.ms, ok: r.ok, status:r.status, completion:r.completion, model: r.model, finish: r.finish, usage: r.usage, prompt_chars: messages.reduce((a, m) => a + m.content.length, 0), answer: r.content ?? null, reasoning_chars: r.reasoning ? r.reasoning.length : 0, cause, error: parsed.ok ? null : parsed.error, decision: parsed.ok ? parsed.decision : null });
                 if (cause) causes.push(cause);
@@ -281,14 +342,14 @@ export function llmPlayer({ guide, username, persona, url, model, key, temperatu
                 }
                 if (long) {
                     strategy = 'shorten';
-                    messages = [...full, { role: 'assistant', content: r.content }, { role: 'user', content: `Your message is ${parsed.decision.message.length} characters of story, not a player's turn. Write only what ${username} does or says now, usually one short sentence, and answer with the JSON object again.` }];
+                    messages = [...full, { role: 'assistant', content: r.content }, { role: 'user', content: profile ? `Your message is ${parsed.decision.message.length} characters. You type short: one thing, usually under 15 words. Answer with the JSON object again.` : `Your message is ${parsed.decision.message.length} characters of story, not a player's turn. Write only what ${username} does or says now, usually one short sentence, and answer with the JSON object again.` }];
                     continue;
                 }
                 if (exhausted) {
                     // a smaller prompt and a cooler temperature, then the smallest one
                     strategy = attempt === 0 ? 'short' : 'minimal';
                     temp = Math.min(temperature, attempt === 0 ? 0.4 : 0.2);
-                    messages = [{ role: 'system', content: system }, { role: 'user', content: shortTurnPrompt(view, notes, { turn, maxTurns, milestone, minimal: strategy === 'minimal', shoppingReminder, milestoneReminder }) }];
+                    messages = [{ role: 'system', content: system }, { role: 'user', content: shortTurnPrompt(view, notes, { turn, maxTurns, milestone, minimal: strategy === 'minimal', shoppingReminder, milestoneReminder, next }) }];
                     continue;
                 }
                 if (!r.ok) {

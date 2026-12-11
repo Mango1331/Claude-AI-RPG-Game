@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
+import { paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
 import { sceneStep, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -246,9 +246,9 @@ const present = (s, id) => typeof id === 'string' && s.scene.present.includes(id
  * his purpose names, else all of them – with seller, amount, place and turn; "#pay <id>" (or its HUD button) buys them
  * through bookPurchase, which checks offer, prices, coin and claims again (native_pay.js). No exact match: no card.
  */
-function purchaseCard(s, content, c, ctx, emit, ev) {
-    if (ev.state !== 'verified' || ev.gold !== c.amount_gold || !['unclear', 'will', 'outgoing'].includes(ev.act) || !c.for
-        || !Number.isInteger(c.amount_gold) || c.amount_gold <= 0 || !present(s, c.to)) return null;
+/** The open, firm lines of this seller's offers here whose prices make exactly his amount: those his purpose names, else all. */
+function exactPicks(s, c) {
+    if (!c.for || !Number.isInteger(c.amount_gold) || c.amount_gold <= 0 || !present(s, c.to)) return null;
     const rows = Object.values(s.offers || {}).filter((o) => o.status === 'open' && !o.canon && !o.bid && !o.gate && o.seller === c.to && o.at === s.scene.at && !offerAvailability(s, o))
         .flatMap((o) => o.lines.filter((l) => selectableLine(o, l) && Number.isInteger(l.price_gold)).map((l) => {
             const units = Number(l.qty) || 1;
@@ -257,7 +257,11 @@ function purchaseCard(s, content, c, ctx, emit, ev) {
         }).filter(Boolean));
     const named = rows.filter((r) => paymentFor(c, [{ what: r.what }]));
     const sum = (list) => list.reduce((n, r) => n + r.gold, 0);
-    const picks = [named, rows].find((list) => list.length && sum(list) === c.amount_gold);
+    return [named, rows].find((list) => list.length && sum(list) === c.amount_gold) || null;
+}
+function purchaseCard(s, content, c, ctx, emit, ev) {
+    if (ev.state !== 'verified' || ev.gold !== c.amount_gold || !['unclear', 'will', 'outgoing'].includes(ev.act)) return null;
+    const picks = exactPicks(s, c);
     if (!picks) return null;
     const mine = (s.decisions || []).filter((d) => d.kind === 'payment' && d.state === 'needs_confirmation' && d.seller === c.to);
     for (const old of mine) emit({ t: 'decision.closed', d: { id: old.id, status: 'replaced' } });
@@ -2230,6 +2234,17 @@ const HANDLERS = {
             }
             if (!present(s, c.to)) return { status: 'refused', reason: 'nobody to pay', line: 'CANNOT BUY — the seller is not here; nothing was paid.' };
             if (!c.for) return { status: 'clarify', reason: 'purchase purpose missing', line: 'NOT PAID — which offered goods or service is this payment for? Nothing changes hands.' };
+            // Nutzertest D3 (ENT-430, variant B; K14-R #68 "Ten gold all told — the small room at six, supper at four. I count
+            // out ten gold and pay the barman": a confirmation card, and with D3's plain pay a CLARIFY "his words choose none of
+            // them"): his clear payment of exactly the amount the open lines of this seller's offer here make (the lines his
+            // purpose names, else all of them) chooses those lines and buys them now; bookPurchase checks offer, prices, coin
+            // and claims as always. Lines of several offers, or no exact sum: as before
+            // A count his purpose names must be the count the lines sell ("3 gold for two fish stews" against one stew at three
+            // buys nothing: GPT-P34-02 counter-case)
+            const exact = ev.state === 'verified' && ev.gold === c.amount_gold ? exactPicks(s, c) : null;
+            const counted = (picks) => { const n = leadingCount(c.for).count; return !n || (picks.length === 1 ? !wantedUnits(c.for, [{ what: picks[0].what, qty: picks[0].units }]) : picks.reduce((a, p) => a + p.units, 0) === n); };
+            if (exact && new Set(exact.map((p) => p.offer)).size === 1 && counted(exact))
+                return HANDLERS['offer.accept'](s, content, { ...c, type: 'offer.accept', offer: exact[0].offer, lines: exact.map((p) => p.line), qty: null, quote: [c.quote, c.for, env(ctx).text].filter(Boolean).join(' ') }, ctx, emit);
             // Build .142: the coin his own words hand over for it is his limit; an amount they do not carry is none
             const proven = ev.state === 'verified' && ev.gold === c.amount_gold && (['outgoing', 'will'].includes(ev.act) || plainPay) && c.money?.quote;
             // Arch-P5 fix (GPT-P34-02): qty stays open; the buy reads the count his purpose names ("for two fish stews")

@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466.",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft).",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen).",
  "rules": [],
  "causes": {
@@ -20,7 +20,11 @@
   "T3-area": "T3 (ENT-421, Paket 6): „I charge the last few paces“ ist jetzt sein erklärter Schritt. Cleave braucht aber auch nach dem Schritt ein Ziel ENGAGED (die Sau steht auf MEDIUM): Der Zug wird wie ein ausdrücklich erklärtes „Schritt + Cleave“ in HUD und Freitext abgelehnt (not_executed mit derselben Begründung), nichts gebucht. Bisher wurde dieselbe Ablehnung als Ergebnis des Zugs gebucht. Die N5-B-Annäherung deckt die Reichweite eines Einzelziels, nicht die eines Flächenangriffs (Restbefund im Umsetzungsbericht).",
   "MECH02-T1": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): Ein Flächenangriff um ihn (Cleave, Arcane Burst), dessen Ziel nach der erklärten Bewegung außer Reichweite steht, wird mit der Reichweitenmeldung eines Einzelangriffs abgelehnt (T1: Band des Ziels, Reichweite, „no movement was declared with it (step closer first)“) statt „Cleave needs a valid target ENGAGED with Alaric after the declared movement“. Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
   "MECH02-open": "GPT-MECH-02 (Mechanik-Naturtest 10.12.2026): N5 B gilt auch für einen Flächenangriff um ihn (Cleave, Arcane Burst). Erklärter Schritt näher + Flächenangriff, dessen Ziel nach dem Schritt noch außer Reichweite steht: vor einem Kampf an ein aufmerksames, bedrohliches Tier öffnet der Kampf ohne Hinterhalt mit seinem Schritt als Zug (das Tier handelt in Initiativreihenfolge; reicht der Angriff dann, wird er gemacht), an ein unaufmerksames oder harmloses ist der Schritt eine Szenenbewegung; im Kampf ist der Schritt sein Zug und der Angriff wird nicht gemacht und kostet nichts. Bisher wurde der ganze Zug abgelehnt („needs a valid target ENGAGED … after the declared movement“), weil die Flächenablehnung keine Reichweitenmeldung war.",
-  "MECH01-board": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettzeilen einer Weltjagd nennen ihre Zählregel (guild.js huntRuleText: „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“), bevor er den Vertrag annimmt; bisher nur das HUD nach der Annahme. Nur der Text der Brettlesung (outcome.actions, engine_lines) ändert sich; Verträge, Populationen, Zählung, Buchungen und Welt bleiben gleich."
+  "MECH01-board": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettzeilen einer Weltjagd nennen ihre Zählregel (guild.js huntRuleText: „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“), bevor er den Vertrag annimmt; bisher nur das HUD nach der Annahme. Nur der Text der Brettlesung (outcome.actions, engine_lines) ändert sich; Verträge, Populationen, Zählung, Buchungen und Welt bleiben gleich.",
+  "D1-card": "Nutzertest D1 (ENT-428, Variante C): Wo die Anmeldung in dieser Nachricht offen bleibt (er bittet ohne Zahlung um die Anmeldung, seine Zustimmung zur Gebühr ist unklar oder ein Auftrag wartet auf die Mitgliedschaft), bindet eine Registrierungskarte (Zahlungskarte, Route registration) genau die kanonische Gebühr an dieser Halle; erst sein #pay meldet ihn an. Eine Antwort, die die Anmeldung erzählt, öffnet das kanonische Angebot offer.registration (mechanisch verfügbar), bucht aber nichts. Keine Münze, keine Mitgliedschaft ohne seine Zustimmung; Mitgliedschaft, einmalige Gebühr, Guthaben und Plakette bleiben geschützt.",
+  "D2-price": "Nutzertest D2 (ENT-429, Variante B): Händler dürfen Angebote und Preise ändern; geschützt ist nur der Preis eines bereits angenommenen Kaufs. Eine Preisänderung desselben Verkäufers in derselben Begegnung wird gebucht (offer.closed repriced, neues Angebot), solange er nicht angenommen hat; vorher „PRICE STANDS“.",
+  "D3-price": "Nutzertest D3 (ENT-430, Variante B): Ein vom Extraktor gemeldeter Preis gilt, wenn die eigenen Worte der Meldung (said) ihn in der Antwort nennen (finance_evidence.reportedPrice): ganze Sätze der Rede, vollständige Goldsummen oder eine nackte Zahl am Satzende; Spannen, Stückpreise für mehrere, andere Münzen und Geld für andere Waren binden nicht, Gebote prüfen den Sprecher. Vorher „no sum the reply carries“ bzw. „a price the reply does not name“ und PRICE OPEN. Angelegt wird nur das Angebot bzw. Gebot; gekauft oder verkauft wird erst mit seiner Zustimmung.",
+  "D3-lot": "Nutzertest D3 (ENT-430): Der Verkauf, den die Antwort für eine Partie zu einem Gesamtpreis erzählt, ist eine Verkaufskarte für die ganze Partie (items, ein Gesamtpreis); vorher je Gegenstand eine Karte mit demselben Gesamtpreis (zweimal #pay hätte doppelt verkauft). Eigens bepreiste Verkaufsschritte bleiben eigene Karten (b18-rogue#196 unverändert)."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1044,10 +1048,10 @@
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones <realm.valedorn_crown> by:reply | MOVE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones the sedgy flat where the seep spreads over flat stones | TIME 60 travel"
   },
   "b16-rogue-sale#80": {
-   "fingerprint": "sha256:4fc28190ba1889f761ee988daea68ac97fd6e90f5b08b17332ed1251f2eb0b5e",
+   "fingerprint": "sha256:1e097431788e7b4610bb2691ed23ce65512401b2927bf0be2500a92e96613063",
    "category": "protocol",
    "cause": "N9",
-   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge."
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge. Nutzertest D3: Pelze und Fänge, von der Antwort zusammen für 17 gold an den Schreiber verkauft erzählt, sind eine Verkaufskarte für die Partie (items) statt zwei Karten zu je 17; sie verfällt wie bisher mit seinem Ortswechsel (SALE CARD LAPSED), kein #pay, keine Münze."
   },
   "b18-rogue#196": {
    "fingerprint": "sha256:a76cb9670ca98b7fb792aba5cfc1638950825fe98c66eb86548495f99eca79ec",
@@ -1266,10 +1270,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-mage#5": {
-   "fingerprint": "sha256:82ba20279d57bccc92f34904adf156fb82688533b2dd528f4b8a7aa1bc2ffc2f",
+   "fingerprint": "sha256:5cc4e811355837302ce88ded07ba136530906ce0b862b7a99f94b7978c00f886",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). Nutzertest D1: zusätzlich zur bisherigen Abnahme bindet der Anmeldeschritt ohne Zahlung eine Registrierungskarte über die kanonischen 20 gold; nichts gebucht."
   },
   "b17-mage#71": {
    "fingerprint": "sha256:3bb5e9831aaacac399eda35c97bf88fddcadb54f22983d73ca314aa98818a669",
@@ -1344,10 +1348,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b18-mage#7": {
-   "fingerprint": "sha256:fcffd10849290fa0d93297c4719e71f1d6c132af7ad0a4c44c7edea6d4f2e7b4",
+   "fingerprint": "sha256:94357656833248f16370964453541b1c7bf1bbad25bf01e61989fd436e88d5cd",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). Nutzertest D1: zusätzlich bindet „I'd like to register with the Guild“ ohne Zahlung eine Registrierungskarte über 20 gold; nichts gebucht."
   },
   "b18-rogue#5": {
    "fingerprint": "sha256:2f7aaf9496390b4bc100a013d8bc1ac984aa7981146904628e97641f9a958a4d",
@@ -1356,10 +1360,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b18-warrior#5": {
-   "fingerprint": "sha256:6c542c7be86d23c4593d5724f472d2208b523ce44ee629e2b2111d399d878ace",
+   "fingerprint": "sha256:aafc2b40648b9090c87bd6d940294c6f9df3009fbd258df5e3565b012f91291d",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). Nutzertest D1: zusätzlich bindet der Anmeldeschritt nach der Ankunft ohne Zahlung eine Registrierungskarte über 20 gold; nichts gebucht."
   },
   "b18-warrior#191": {
    "fingerprint": "sha256:c1ba3fdbf60b4f67450a4174bc2987b6d6d2c4068409e14c9d9907a7cd387106",
@@ -1392,10 +1396,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b19-warrior#7": {
-   "fingerprint": "sha256:a3f6c491a9afb6ad8814e40a3f6e316baac7717f1f8eb89f1c32c0c79a204c8f",
+   "fingerprint": "sha256:9e795dcb82d63a6a49f72332111aa139c184168a7d8c02f5a43cb584b33897c1",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). Nutzertest D1: „register with the clerk for 20 gold“ liefert der Planer als Anmeldung ohne Zahlungsschritt; zusätzlich zur bisherigen Abnahme eine Registrierungskarte über 20 gold, nichts gebucht (wie zuvor nicht direkt angemeldet)."
   },
   "b19-warrior#171": {
    "fingerprint": "sha256:a11b42f4f1854b2eb625695545e1519568248bb917e8a81d2fd87936a5c68748",
@@ -1408,6 +1412,120 @@
    "category": "protocol",
    "cause": "MECH01-board",
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+  },
+  "b16-rogue-sale#7": {
+   "fingerprint": "sha256:8137a2d37464e5ddb95229e85ca7e7d6a38e6c7041837ae543e164ec8604ea48",
+   "category": "semantic",
+   "cause": "D1-card",
+   "reason": "„I ask the clerk to register me … and take the … contract“: Anmeldung ohne Zahlung, der Auftrag wartet auf die Mitgliedschaft → Registrierungskarte über 20 gold (kanonisch), Auftrag „CANNOT ACCEPT YET“ mit Gebührenhinweis. Nichts gebucht."
+  },
+  "b17-rogue#7": {
+   "fingerprint": "sha256:c51d3fbd76367f12165a44fe99505232fcd34a16bbcb09977cf09fe7b70bb6bc",
+   "category": "mechanical",
+   "cause": "D1-card",
+   "reason": "„I take the Garden Serpent contract slip … I'll take this one“ ohne Mitgliedschaft: das kanonische Angebot offer.registration wird geöffnet und die Registrierungskarte gebunden; Auftrag nicht angenommen, keine Münze."
+  },
+  "b17-rogue#8": {
+   "fingerprint": "sha256:0bf79b779d312de3abd2df7f812b96e9ad1f96d871ab2b786f74aeee631878cf",
+   "category": "mechanical",
+   "cause": "D1-card",
+   "reason": "Antwort auf #7: die erzählte Anmeldung öffnet offer.registration (mechanisch verfügbar); keine Buchung."
+  },
+  "b17-warrior#7": {
+   "fingerprint": "sha256:bdf86c763a97f6fcdcb44c91add7273aa777d9fc064efe724ccb647e22879624",
+   "category": "semantic",
+   "cause": "D1-card",
+   "reason": "„ask to register with the Guild as a new adventurer“: Anmeldung ohne Zahlung → Registrierungskarte über die kanonischen 20 gold; nichts gebucht."
+  },
+  "b18-rogue#7": {
+   "fingerprint": "sha256:16827c7508e5f2abba6316c483c204c75bec2b0b513ba5e059480cf649fba164",
+   "category": "mechanical",
+   "cause": "D1-card",
+   "reason": "„I'd like to take the Orchard Prowler contract … Can you register it for me?“ ohne Mitgliedschaft: offer.registration geöffnet, Registrierungskarte, Auftrag „CANNOT ACCEPT YET“; keine Münze."
+  },
+  "b18-rogue#8": {
+   "fingerprint": "sha256:f3fd476ca0edc58491e3ba253a9cf18c3082f3b658f1a96684fa69a5f139a436",
+   "category": "mechanical",
+   "cause": "D1-card",
+   "reason": "Antwort auf #7: offer.registration geöffnet; keine Buchung."
+  },
+  "b18-rogue#9": {
+   "fingerprint": "sha256:1e4a839ba0bbd0623bd2ddfb86cb24d9a7a1db25e9fe61b2815ab7e2203942aa",
+   "category": "protocol",
+   "cause": "D1-card",
+   "reason": "„Yes, I'll register — here's the 20 gold.“: Anmeldung und Gebühr wie bisher genau einmal gebucht; die Registrierungskarte dieser Nachricht wird mit der Anmeldung geschlossen (accepted). Welt gleich."
+  },
+  "b19-mage#9": {
+   "fingerprint": "sha256:da939cfbfaaf5f6c415daa41550801074a30029be3f1b60d7ac9b387aa64a1d6",
+   "category": "semantic",
+   "cause": "D1-card",
+   "reason": "„I'd like to register as an adventurer“: Anmeldung ohne Zahlung → Registrierungskarte 20 gold; nichts gebucht."
+  },
+  "b19-rogue#9": {
+   "fingerprint": "sha256:82b92fa8f6123df809cb1b8eb52a1c739e5a562230b8c75b10991bb6d1284b9e",
+   "category": "semantic",
+   "cause": "D1-card",
+   "reason": "„I register with the Guild and give my name“: ohne Zahlung → Registrierungskarte 20 gold; nichts gebucht."
+  },
+  "b16-rogue-sale#78": {
+   "fingerprint": "sha256:7478077bf175a0731caf2a5e44d97c7c5a3e30c6799cfbdfcbd953c68987837a",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "Antwort „17 gold for everything.“ / „17 gold, four pelts, nine fangs.“: das Gebot 17 für die Partie (Pelze und Fänge) wird angelegt, vorher „no sum the reply carries“; verkauft wird erst mit seiner Zustimmung."
+  },
+  "b17-rogue#26": {
+   "fingerprint": "sha256:5d2cbe65fa42929ce8080a52f592e12d070296d818ff52a2e169ae81af55082b",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„Eighteen for the pair, cash now.“: Gebot 18 für Haut und Fang angelegt; vorher PRICE OPEN."
+  },
+  "b17-warrior#22": {
+   "fingerprint": "sha256:b04dc94d13c67f03a999462245bb6bcb10631b8b101762bf7e9c3e83818c9370",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„This one's fine work — Valedorn steel, hammered double at the chest. … 140 gold.“: die Brustplatte zu 140 ist jetzt eine feste Angebotszeile; das „Superior's eighteen“ des Schwerts bleibt offen (PRICE OPEN nur noch dafür)."
+  },
+  "b18-rogue#200": {
+   "fingerprint": "sha256:a4bd6575356c2a94d0311c09152bad91803b84e5f6dfa3d595c187159e9dcd45",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„Thirty for the pair if you want both“: Zeile Messer und Wams zusammen zu 30 gold fest angelegt; vorher PRICE OPEN."
+  },
+  "b18-rogue#266": {
+   "fingerprint": "sha256:2de95a61fb0f272a380355afc6a7edc95a486283a30c97a1da7509dd52660ecb",
+   "category": "mechanical",
+   "cause": "D2-price",
+   "reason": "Harlow: „56 gold?“ … „80 gold, lad.“ Er hatte die Lederrüstung nicht angenommen (lehnte ab): der neue Preis 80 gilt (offer.t264.9 repriced, offer.t266.10); vorher „PRICE STANDS 56“."
+  },
+  "b18-warrior#166": {
+   "fingerprint": "sha256:d8943328194c5709603bc64b8ca413eba24d967b5db3a22ff83a09ec0a461a86",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„Eighty-five the lot, same as I told you.“: Gebot 85 für die ganze Partie angelegt; vorher „no sum the reply carries“. Nichts verkauft."
+  },
+  "b18-warrior#260": {
+   "fingerprint": "sha256:1de9137a5f3cd29ba8ff992fa5791af7c6108ff141eac8a479db57f438047299",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„6 gold.“ für das Zimmer: Zeile „room for the night“ 6 gold fest angelegt; vorher PRICE OPEN. (Die erzählte Übergabe bucht nichts.)"
+  },
+  "b19-mage#132": {
+   "fingerprint": "sha256:b2b07c6ee517f253d820d258f9a6655bec2b386806b05098eb54b6d0765b06ad",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "Wundversorgung mit Tamponade zu 12 gold mit „If“: Zeile angelegt, aber unverified (NOT A BINDING OFFER, offene Bedingung); vorher PRICE OPEN."
+  },
+  "b19-warrior#112": {
+   "fingerprint": "sha256:ce4cd3ea1575b671d0125a915e61611b509fcd6f9282da32d8a5d9311ea899f2",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„… I folded myself, finer edge … Fourteen. Buckler's eight.“: Langschwert 14 und Buckler 8 als feste Zeilen (nackte Zahl am Satzende ohne Münzwort im Satz); vorher PRICE OPEN."
+  },
+  "b19-warrior#332": {
+   "fingerprint": "sha256:933c949cd182345d9a2ff723708e6182ee4456f22e74c9a061d53b4402743565",
+   "category": "mechanical",
+   "cause": "D3-price",
+   "reason": "„Add honey or dripping, four.“: Zeile Porridge mit Honig zu 4 gold fest; die Variante mit Ale bleibt offen."
   }
  },
  "engine": "4.3.0-c.6.6.287"

@@ -147,6 +147,22 @@ test('D3 M3-M-32059-T1 #76/#77: the sale the reply tells for the lot is one card
     reloaded(g);
 });
 
+// replay b18-rogue #196 (found in the replay review of D3: plates 138 gold, claws 15 gold, the claws' card lost to the
+// plates' lot): a sale step the reply prices on its own keeps its own card; one told with the same total joins the lot
+test('D3 protection: sale steps the reply prices apart stay apart (two cards, own prices); the same told total is one lot', async () => {
+    for (const [prices, cards] of [[[20, 5], [[20, [PARTS[0].id]], [5, [PARTS[1].id]]]], [[25, 25], [[25, [PARTS[0].id, PARTS[1].id]]]]]) {
+        const g = await shop();
+        const buyer = idOf(g, 'Wenna');
+        const words = 'I sell her the shed skin and the five fangs.';
+        await say(g, words, { type: 'sell', object: PARTS[0].id, qty: null, to: buyer, min_gold: null, price_evidence: null, quote: words },
+            { type: 'sell', object: PARTS[1].id, qty: null, to: buyer, min_gold: null, price_evidence: null, quote: words });
+        await g.reply('She took the skin and the fangs and counted out coin.', { expected: { 1: { sold: true, price_gold: prices[0] }, 2: { sold: true, price_gold: prices[1] } } });
+        const open = g.state().decisions.filter((d) => d.kind === 'payment' && d.route === 'sale' && d.state === 'needs_confirmation');
+        assert.deepEqual(open.map((d) => [d.amount_gold, (d.items || [{ object: d.object }]).map((x) => x.object)]), cards, String(prices));
+        reloaded(g);
+    }
+});
+
 test('D3 protection: a lot card sells nothing once part of the lot is gone; a lot bid in silver or per piece is no gold total', async () => {
     const g = await shop();
     const buyer = idOf(g, 'Wenna');

@@ -5123,7 +5123,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const m = saleUnits(s, object, Number.isInteger(qty) && qty > 0 ? qty : null);
             if (!m.error) items.push({ object, units: m.units, what: what || o.name });
         };
-        for (const x of s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn && x.seller === buyer && x !== dec && String(x.seq) !== String(k))) addItem(x.object, x.qty, x.what);
+        // a sale step the reply prices on its own (b18-rogue #196: plates 138 gold, claws 15 gold) is its own card; one told
+        // with the same total, or with none, belongs to this lot (b16-rogue-sale #80: pelts and fangs, 17 gold for everything)
+        const ownPrice = (x) => { const o = expected?.[String(x.seq)]; return o?.sold === true && Number.isInteger(o.price_gold) && o.price_gold !== price; };
+        for (const x of s.decisions.filter((x) => x.kind === 'sale' && x.turn === s.turn && x.seller === buyer && x !== dec && String(x.seq) !== String(k) && !ownPrice(x))) addItem(x.object, x.qty, x.what);
         for (const x of events.filter((x) => x.t === 'delta.rejected' && x.d.rule === 'pc_inventory' && x.d.item?.type === 'object.move' && idOf(x.d.item.to) === buyer))
             addItem(objectRef(x.d.item.object)?.id ?? x.d.item.object, x.d.item.qty);
         const id = `dec.pay.t${s.turn}.s${k}`;

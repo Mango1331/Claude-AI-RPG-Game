@@ -174,10 +174,10 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the manual counter“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the manual counter, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor."
   },
   "quill-244#86": {
-   "entry": "d318c2bba0edc950214f6d92983e97ad753ffe280eedc3d914133922c4311210",
+   "entry": "1627959d1b724137b2d3bd6f372e892c1459883d186e3fc5522ec7829facf420",
    "fields": {
-    "output": "cd09e0d15c1da789761c73b481129c2d296f6982df27e7fe90dcff52a5fb31d8",
-    "world": "c21345b3af9ea7444676195ab06899a25ce79a8a31bd4cad0c9b00505f14281b",
+    "output": "6bb88cc7b608b14e5b11918c0c61a294dadc499c561fe5179db0c560fca1e961",
+    "world": "a5cb3470833209dcb57cb631095347d52120ea62a1fdd58e6e94d1d74cdeb7b6",
     "prompts": [
      [
       "extract",
@@ -186,7 +186,7 @@
     ]
    },
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Nutzertest D2 (ENT-429, Variante B): Der Schreiber nennt das Mend-Handbuch in derselben Begegnung zu 15 statt 10 gold (Steady Hand 18); Alaric hatte nichts angenommen. Der neue Preis gilt (offer.t80.5 repriced, offer.t86.7 mit Mend 15), vorher „PRICE STANDS — 10 gold“. Geprüft gegen K18 be606453 (Audit beider Stände): nur diese Änderung; Prompts gleich."
   },
   "rook-250#11": {
    "entry": "a21857db5b469fe04dcb8d35bfffef420bececf1eda26d1819c8de59d518012a",
@@ -296,6 +296,36 @@
    },
    "cause": "LOC-01",
    "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Alaric gibt Ossen zwanzig Kupfer (\"I give Ossen twenty copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich."
+  },
+  "rowan-244#76": {
+   "entry": "4c32022f0c0721b8a1d27926d10e259140798e92f2bae68c6bdf7a9c4758d0a4",
+   "fields": {
+    "output": "5cadd598608c436227e8bed36e41b29d27aae8df8b89dbd95bbc3c8ac64da24e",
+    "world": "63ea84d679329639f940b72c0aa90d0b8ad88b1be854f3f90c57504a185cbd18",
+    "prompts": [
+     [
+      "extract",
+      "d5de64d82b03a41d2115b161f166965215c19f1c444f08b2a64578cb6b72a705"
+     ]
+    ]
+   },
+   "cause": "D3-price",
+   "reason": "Nutzertest D3 (ENT-430, Variante B): Das Gebot des Knochenhändlers „4 gold.“ für einen Knochen trägt die Antwort in den eigenen Worten der Meldung (said „4 gold.“); das Gebot wird angelegt (offer.t76.4, bid, firm), vorher „4 gold is no sum the reply carries (no_action_anchor)“ und PRICE OPEN. Nichts verkauft. Geprüft gegen K18 und den Stand vor D3 (7d7046c7)."
+  },
+  "s-232#118": {
+   "entry": "6ba5fe31b2f2760328e4f5e9d39aecffe821ffe27909dd3fd99ed07c760023d2",
+   "fields": {
+    "output": "05f9aaf9f8ee1198e1f1b7fb7608639f481403b9d650dc16f34b699fc9e450f7",
+    "world": "7f54c7d11ff4336e4b6bf088f3ec71664eed841e20ee02c8db4bf2e21dad9cd9",
+    "prompts": [
+     [
+      "extract",
+      "b88261121564750b8a11cdaefb37021ca4f8c6bf9b910738cde8b865fc63a347"
+     ]
+    ]
+   },
+   "cause": "D3-price",
+   "reason": "Nutzertest D3 (ENT-430): „Reedflat fangs run 3 gold a tooth, two if they're cracked“ für einen Fang: Stückpreis bei einem Stück ist der Gesamtpreis; das Gebot wird angelegt, ist wegen „if“ aber nicht bindend (NOT A BINDING BID). Vorher „3 gold is no sum the reply carries (pricing_unknown)“. Nichts verkauft. Geprüft gegen K18 und 7d7046c7."
   }
  }
 }

@@ -179,20 +179,39 @@ test('N9 B M-59 #72: a non-acting command (#audit) keeps the card open', async (
 });
 
 // ------------------------------------------------------------------------------------------------ K14-R #68: the purchase card
+// Nutzertest D3 (ENT-430, variant B): his plain "I count out twelve gold and pay the barman" is his will to pay; 12 gold
+// for lines of which only 10 gold are firm (the bath has no binding price) is a purchase up to his limit of 12, whose total
+// the seller names (the buy rule), not "NOT PAID — no hand-over". No card, nothing booked in this message
 test('N9 B K14-R #68 original: 12 gold for room, supper and the conditional bath: no card (the firm lines cost 10), nothing booked', async () => {
     const r = await replayTurn(E, 'K14-R', 68);
     assert.deepEqual(r.errors, []);
     assert.deepEqual(openCards(r.after), []);
     assert.deepEqual(coins(all(r)), []);
-    assert.match(actions(r), /^1\. NOT PAID — the big room, supper and the bath: .*no payment card was made/);
+    assert.match(actions(r), /^1\. BUYS — the big room, supper and the bath if the price is at most 12 gold: the seller may name ONE total/);
     const offer = r.before.offers['offer.t134.5'];
     assert.equal(offer.lines.find((l) => /bath/.test(l.what)).terms, 'conditional', 'the bath line has no binding price');
 });
 
-const TEN = '"Ten gold all told, then — the small room at six, supper at four." I count out ten gold and pay the barman before sitting down.';
+// Nutzertest D3: the card is for words that carry the amount without his will to pay ("I reach for my purse"); his plain
+// "I count out ten gold and pay the barman" for exactly the open lines buys them at once (test below)
+const TEN = '"Ten gold all told, then — the small room at six, supper at four." I reach for my purse before sitting down.';
 const TEN_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.mitre_key_barman', amount_gold: 10, for: 'the small room and supper',
-    money: { quote: 'I count out ten gold' }, recipient_quote: 'the barman', quote: 'I count out ten gold and pay the barman before sitting down' }] }) }];
+    money: { quote: 'Ten gold all told' }, recipient_quote: 'the barman', quote: 'Ten gold all told, then — the small room at six, supper at four.' }] }) }];
 const tenGold = () => replayTurn(E, 'K14-R', 68, { reply: false, text: TEN, answers: TEN_PLAN });
+
+const TEN_PAID = '"Ten gold all told, then — the small room at six, supper at four." I count out ten gold and pay the barman before sitting down.';
+const TEN_PAID_PLAN = [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: 'npc.mitre_key_barman', amount_gold: 10, for: 'the small room and supper',
+    money: { quote: 'I count out ten gold' }, recipient_quote: 'the barman', quote: 'I count out ten gold and pay the barman before sitting down' }] }) }];
+
+test('Nutzertest D3 K14-R #68: his clear payment of exactly the open lines (6 + 4 = 10 gold) buys them now, once; no card', async () => {
+    const r = await replayTurn(E, 'K14-R', 68, { reply: false, text: TEN_PAID, answers: TEN_PAID_PLAN });
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(openCards(r.after), []);
+    assert.deepEqual(coins(r.events), [-10]);
+    assert.deepEqual(r.events.filter((e) => e.t === 'service.granted').map((e) => [e.d.service, e.d.line]), [['lodging', 'l1'], ['meal', 'l2']]);
+    assert.match(actions(r), /^1\. ACCEPTS the offer — small room .*hot supper.* for 10 gold; he pays the barman\./);
+    assert.equal(gold(r.after), gold(r.before) - 10);
+});
 
 test('N9 B K14-R #68 counter-check: the open offer\'s own lines for exactly the named 10 gold make a purchase card; nothing paid before #pay', async () => {
     const r = await tenGold();
@@ -289,19 +308,25 @@ test('N9 B: every card route lapses with a change of place (arrival.js), as the 
 });
 
 // ------------------------------------------------------------------------------------------------ the frozen finance reader
+// Nutzertest D3 (ENT-430, decision of 10.12.2026) is that decision: reportedPrice and the payee rule of payArgument. The
+// reader stays frozen at that state; a further change needs a decision of its own again
 test('N9 B: the finance reader is frozen (src/v4/finance_evidence.js unchanged; a change needs a decision of its own)', () => {
     const text = fs.readFileSync(path.join(root, 'src/v4/finance_evidence.js'), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), '5016f46359a3cd7d9ab43fce4036a6db281b7077f707389c99b2742fe31c0c60');
+    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), 'e33ae3550dce8610903cb4e28f5d50783fdceac2eee27744786b70396f786326');
 });
 
 test('N9 B batch b16-rogue-sale #80: sale cards of a reply that then takes him elsewhere lapse in it and are told as lapsed, never offered for #pay', async () => {
     const id = 'b16-rogue-sale#80';
     const c = (await replayRun(E, loadRun('b16-rogue-sale'), { only: new Set([id]) })).cases[id];
-    const opened = c.events.filter((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale').map((e) => e.d.decision.id);
-    assert.equal(opened.length, 2);
-    for (const card of opened) assert.ok(c.events.some((e) => e.t === 'decision.closed' && e.d.id === card && e.d.status === 'expired'), card);
+    // Nutzertest D3 (ENT-430): the pelts and the fangs the reply sells to the clerk for 17 gold are one lot, one card
+    // (before: two cards of 17 gold each, for one told price)
+    const opened = c.events.filter((e) => e.t === 'decision.opened' && e.d.decision.route === 'sale').map((e) => e.d.decision);
+    assert.equal(opened.length, 1);
+    assert.deepEqual(opened[0].items.map((x) => [x.object, x.units]), [['obj.loot.otterhound.pelt.f', 4], ['obj.loot.otterhound.fang.f', 9]]);
+    assert.equal(opened[0].amount_gold, 17);
+    for (const card of opened.map((d) => d.id)) assert.ok(c.events.some((e) => e.t === 'decision.closed' && e.d.id === card && e.d.status === 'expired'), card);
     const lines = c.system.filter((l) => /SALE CARD/.test(l));
-    assert.equal(lines.length, 2);
+    assert.equal(lines.length, 1);
     for (const l of lines) assert.match(l, /^SALE CARD LAPSED — .* was not sold: he is no longer where it was made\. Nothing changed hands\.$/);
     assert.ok(!c.system.some((l) => /#pay/.test(l)));
     assert.ok(!c.events.some((e) => e.t === 'coin.changed'));

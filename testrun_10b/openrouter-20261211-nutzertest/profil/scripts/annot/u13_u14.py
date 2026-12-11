@@ -1,0 +1,23 @@
+A = {
+('User13',5):  ("Charaktererstellung abgeschlossen; er steht am Straßenrand vor der Stadt.", 'travel', [], 1, 'S', 'W', ''),
+('User13',7):  ("Ankunft an der Gildenhalle; Tresen, Aushänge und Abenteurer im Raum.", 'guild', ['talk'], 1, 'S', 'W', ''),
+('User13',9):  ("Schreiberin erklärt den Messstein und nennt die Gebühr 'whenever you're ready'.", 'guild', ['trade'], 1, 'S', 'W', ''),
+('User13',11): ("Registriert; Schreiberin sagt, am Brett hänge gerade wohl nichts.", 'guild', [], 1, 'S', 'W', ''),
+('User13',13): ("Brett mit fünf Aufträgen sichtbar; die Schreiberin beobachtet ihn.", 'quest', [], 1, 'S', 'W', ''),
+('User13',15): ("Auftrag angenommen; Schreiberin gibt Weg und eine Warnung für Magier in engen Tunneln mit.", 'travel', [], 1, 'S', 'W', 'Nicken = Bestätigung'),
+('User13',17): ("Unterwegs stellen sich drei bewaffnete Wegelagerer in den Weg und verlangen 'Wegzoll'.", 'combat', ['talk'], 3, 'S', 'W', 'HUD Angriff+Zurückweichen mit eigener Rede'),
+('User13',19): ("Kampf: er blutet, ein Gegner steht direkt bei ihm und verlangt jetzt den ganzen Beutel, zwei weitere kommen.", 'combat', ['talk','trade'], 2, 'R', 'U', 'Kapitulation + Münzwurf; NOT TAKEN. Vorher gelöschter HUD-Free-Versuch mit identischem Text (REVIEW #22)'),
+('User13',21): ("Anführer verlangt Beutel und Stab als 'Preis fürs Weitergehen' (Warnung: Kapitulation nicht verarbeitet).", 'combat', ['talk','trade'], 1, 'R', 'END', 'NOT TAKEN; Test endet hier'),
+
+('User14',5):  ("Charaktererstellung abgeschlossen; er steht am Straßenrand vor der Stadt.", 'travel', [], 1, 'S', 'W', ''),
+('User14',7):  ("Ankunft in der Gildenhalle; die Schreiberin fragt 'Registration, board, or business?'.", 'guild', ['talk'], 1, 'S', 'W', 'reine Rede ohne Sternchen'),
+('User14',9):  ("Schreiberin nennt Gebühr und Ablauf.", 'guild', ['trade'], 1, 'S', 'W', ''),
+('User14',11): ("Registriert; Schreiberin erklärt, welche Seite des Bretts für seinen Rang offen ist.", 'guild', [], 1, 'S', 'W', ''),
+('User14',13): ("Brett mit fünf Novizenaufträgen sichtbar.", 'quest', [], 1, 'S', 'W', ''),
+('User14',15): ("Nach der Annahme bietet ein Abenteurer an, den Auftrag zu zweit mit halbem Lohn zu machen.", 'talk', [], 2, 'S', 'W', 'nimmt an + fragt nach Klasse'),
+('User14',17): ("Eine zweite Abenteurerin fragt skeptisch, was er als Magier wirklich kann.", 'talk', [], 1, 'S', 'W', 'Antwort mit Rollen-/Taktikvorschlag'),
+('User14',19): ("Der Partner drängt zum Aufbruch.", 'travel', ['talk'], 1, 'S', 'W', ''),
+('User14',21): ("Vor dem Dungeon: Partner erklärt die Marschordnung und wartet auf sein Wort.", 'travel', ['talk'], 1, 'S', 'W', ''),
+('User14',23): ("Zwei Skelette im Vorraum, der Partner spannt den Bogen.", 'combat', ['talk'], 2, 'S', 'W', 'Zielansage an Partner + Angriff'),
+('User14',25): ("Kampf: ein Skelett direkt vor ihm holt aus, der Partner ruft 'cast'.", 'combat', [], 1, 'S', 'END', ''),
+}

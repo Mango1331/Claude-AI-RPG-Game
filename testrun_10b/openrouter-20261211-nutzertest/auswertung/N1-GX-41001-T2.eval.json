@@ -1,0 +1,620 @@
+{
+ "run": {
+  "id": "N1-GX-41001-T2",
+  "order": "Nutzertest 11.12.2026, Bewertung eines Laufs (eval/N_EVAL_BRIEF.md, Maßstab D1–D7); Vergleichslauf des alten LLM-Testspielers (laut Auftrag z-ai/glm-5.3-flash), Neustart des in HALT_REVIEW.md beschriebenen Laufs N1-GX-41001",
+  "guide": "nu_s_guild_old (Stichprobe Gilde: Registrierung, Auftrag, Jagd; maxTurns 14)",
+  "class": "Mage",
+  "persona": "Mage: friendly with a dry humour, curious about magic and about the people he works with.",
+  "seed": 41001,
+  "city": "Alderwatch",
+  "commit": "a4f346c6",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/N1-GX-41001-T2/20261211-010250Z-nu_s_guild_old",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "Regulär: Leitfadengrenze von 14 Eingaben erreicht. Gespeicherter Zustand integer (0 fold errors, 0 validation problems), keine Toasts, Seiten- oder Serverfehler, 0 safe continuations. Am Ende registriert (Novice/F), Stufe 2 mit 5 unverteilten Punkten, Auftrag „Fangs at the Mill Ford“ 0/1 trotz vier erlegter Nattern, Gold 30.",
+  "last_turn": 14,
+  "inputs_rated": 12,
+  "basis": "digest.md/digest.json, run.json (turns[].via, steps, looks, end), player.jsonl (Bildschirme und Entscheidungen), chat.jsonl (Plan, Kampfzeilen, Korrekturen), screens/final.png; Produktcode a4f346c6 nur gelesen (src/v4/population.js:24–31 habitatOf, src/v4/domain.js:588 umlandOf, src/v4/guild.js:382 huntWhyNot, src/engine.js:116, src/v4/commands.js:2854 otherStep, src/display.js LEVEL UP). Profilmessung mit python3 -I -B profil/scripts/fidelity.py (nur lesend). Nichts nachgespielt."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I shoulder my staff and walk through the city gate toward the Adventurers Guild, looking for the notice board once inside.",
+   "intent": "Durch das Tor zur Abenteurergilde und dort das Brett suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:narrator_reasoning_leak"
+   ],
+   "quality": 2,
+   "evidence": "Plan go loc.alderwatch.guild_hall + board.read → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", 09:00 → 09:15; 5 Aufträge angelegt (darunter \"Fangs at the Mill Ford\", Stufe 1, 35 Gold). Die sichtbare Prosa beginnt entartet: \"Arrive at hall, read board, atmosphere.Arrive at hall, degenerate dialogue presence interwoven, presence interwoven, presence interwoven, presence interq\" und endet mit Denktext: \"Wait — did I get the engine's names right? … the engine says a listed contract stays available when an NPC takes the paper copy. … Verify names\". Die Schürzenfrau nimmt den Eberzettel, die Engine führt ihn weiter. Der Spieler zitierte das: \"Boar contract (level 3) was snatched by an NPC, but stays selectable on the board\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Entartete Erzählerausgabe mit Wiederholschleife am Anfang und sichtbarem Denktext am Ende („Wait — did I get the engine's names right?“). Dazu nimmt eine Nebenfigur einen Brettauftrag, den die Engine weiter anbietet. Buchungen richtig, aber Spielerlebnis und Immersion deutlich beschädigt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "input": "I'll let the woman take the boars — that's level 3 work and I'm still fresh. I take the 'Fangs at the Mill Ford' slip from the board and bring it to the clerk to accept the contract.",
+   "intent": "Den Stufe-1-Auftrag „Fangs at the Mill Ford“ am Tresen annehmen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "nicht registriert: Annahme vor der Mitgliedschaft richtig abgelehnt, mit Registrierungskarte und erstmals genannter Gebühr (D1)",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Engine: \"CANNOT ACCEPT YET — \\\"Fangs at the Mill Ford\\\": contracts are taken by Guild members and he is not registered yet. The Guild's registration fee is 20 gold, one-time …\"; Spieler sah \"ACTION NOT POSSIBLE … quest.accept: not a Guild member\" und die Registrierungskarte (20 Gold, \"#pay dec.pay.t4.1\"). Schreiber: \"Twenty gold, one time. … Twenty gold and a yes, and the millwright's job is yours.\" Gebühr hier zum ersten Mal sichtbar, nichts gebucht. Die Prosa lässt den Schreiber den Eberzettel der Schürzenfrau abstempeln, das HUD bietet ihn weiter an. Zusätzlich entstand ein Story-Gegenstand „Guild registration card“ (obj.t8.guild_registration_card, ✎ Take), der wie die Entscheidungskarte heißt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.fangs_at_the_mill_ford"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Der Brettknopf „Annehmen“ ging mit dem Text ab (Auswahl und Text gemeinsam); abgelehnt nach dem Zustand, mit klarer Meldung und Karte."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Erzählung gibt den Eberauftrag an die Schürzenfrau (abgestempelt), die Engine bietet ihn weiter an. Der vom Extraktor angelegte Gegenstand „Guild registration card“ hat denselben Namen wie die Registrierungskarte im HUD. Ohne Buchungsfolge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "input": "Twenty gold and a yes — I'll register.",
+   "intent": "Registrieren und die genannte Gebühr von 20 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gildenschreiber (npc.clerk_ink_cuff, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repaired) guild.register + offer.accept offer.registration agreed_gold 20 (\"Twenty gold\") → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; … Power Rank: F\" → \"transaction.completed {offer.registration, gold 20, seller guild} · coin pc -20 · offer.closed accepted · guild.registered · object.created obj.guild_plate\"; Gold 50 → 30. Gebühr seit t4 sichtbar, also kein Metawissen. Klare Zustimmung → direkt (D1).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„Bezahlen…“ öffnet nur die Rückfrage und sendet nichts; er bestätigte nicht. Gesendet wurde nur der Text ohne „#pay“. Die Zahlung kam nach D1 aus seinen Worten und wurde genau einmal gebucht; die Karte schloss danach."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "input": "\"Yes — I'll take Fangs at the Mill Ford.\"",
+   "intent": "Den Natternauftrag nach der Registrierung annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gildenschreiber (npc.clerk_ink_cuff)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan quest.accept quest.fangs_at_the_mill_ford → \"ACCEPTS … Contract memory: 1 kill — counts: grown adder kind, level 1+, killed in his fights anywhere in Alderwatch countryside; the notice's adders at the grassy banks of the Mill Ford is only where they were seen, not a condition.\" → \"quest.status listed → active\", Zettel obj.slip.fangs_at_the_mill_ford. Einmal angenommen. Der Schreiber nennt Mill Ford, Flussweg und \"Hendra the millwright\" (npc.hendra angelegt).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "input": "I take the registration card and the stamped slip, thank the clerk, and head out the south gate to follow the river road to Mill Ford, where I'll look for Hendra the millwright.",
+   "intent": "Karte und Zettel nehmen, durch das Südtor nach Mill Ford und Hendra suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "travel_double_booked + settlement_in_wilderness: das gebuchte GO zu den Wiesenufern (+60) wurde durch eine vom Extraktor neu angelegte Siedlung \"Mill Ford\" unter dem Wildnisort ergänzt, mit einem zweiten Umzug und noch einmal +60 (09:15 → 11:15 für erzählte anderthalb Meilen). Ziel, Karte und Hendra erreicht; Zeit und Ortsart falsch gebucht und nicht mehr korrigiert.",
+   "npc_return": {
+    "who": "Hendra (npc.hendra, angelegt t6)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "Plan take obj.t8.guild_registration_card + go loc.alderwatch.umland.the_grassy_banks_of_the_mill_ford → \"moved → …the_grassy_banks_of_the_mill_ford · time +60 (travel)\". Danach aus der Extraktion: \"place+ loc.alderwatch.umland.the_grassy_banks_of_the_mill_ford.mill_ford (settlement, parent loc.alderwatch.umland.the_grassy_banks_of_the_mill_ford) · moved → …mill_ford · time +60 (travel)\". Zeit 09:15 → 11:15, erzählt \"The mile and a half goes by at an easy walk.\" HUD danach: \"Location: Mill Ford, Valedorn Crown\". Hendra wiederverwendet. Spielerbeobachtung: \"Quest counts adder kills anywhere in the countryside toward 1, not just at the ford.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Die Engine nahm vom Extraktor eine Siedlung „Mill Ford“ unter einem Wildnisort an und buchte für den Schritt hinein eine zweite volle Reise (+60), also 2 h für anderthalb Meilen. Auslöser ist der Extraktor (kind settlement). Die Ablage als Siedlung ist die Wurzel der falschen Jagdzählung ab t10."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "input": "\"Hired blade, ma'am — the Guild sent me for the adders. The clerk said you could point me at where they've been basking.\"",
+   "intent": "Hendra nach den Sonnplätzen der Nattern fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hendra (npc.hendra)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK\"; richtig, reines Gespräch. Hendra nennt den flachen grauen Stein, das Seggenufer, die große Natter im Schilf und den Wildpfad an der Erle; als Fakten gespeichert. Zeit 11:15 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "input": "\"Much obliged. I'll start with the basking stone — and if the big one shows itself in the reeds, it'll wish it hadn't.\" I take the game trail past the alder and head up toward the flat grey stone on the slope, ready to cast at the adders.",
+   "intent": "Bedanken und über den Wildpfad zum Sonnstein, angriffsbereit",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hendra (npc.hendra)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict",
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {\"scene\":\"the flat grey stone on the slope\"} → \"MOVES — to the flat grey stone on the slope, within Mill Ford: he stays at Mill Ford\". Drei Nattern angelegt (mon.addermillford_1–3, \"habitat\":null). HUD vor t10: \"Location: Mill Ford, Valedorn Crown\" / \"Hunt: Fangs at the Mill Ford: none here counts; not: adder (not in Alderwatch countryside), adder (not in Alderwatch countryside)\". Spielerbeobachtung: \"HUD hunt line says adders here count as 'not in Alderwatch countryside' — may conflict with the quest counter\". Der Planer hatte die Wiesenufer in PLACES; ihn trifft kein Vorwurf.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "input": "I open combat and cast Arcane Bolt at Adder A, the alert one with its head raised.",
+   "intent": "Kampf eröffnen und Arcane Bolt auf Natter A wirken",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_region_settlement: der Extraktor legte in t7 \"Mill Ford\" als settlement unter den Wildnisort the_grassy_banks_of_the_mill_ford an. habitatOf (src/v4/population.js:24–31) bricht an einer Siedlung ab und gibt umlandOf(Siedlung) zurück, für Mill Ford also null (domain.js:588); huntWhyNot (src/v4/guild.js:382) meldet deshalb \"not in Alderwatch countryside\", obwohl der Ort in loc.alderwatch.umland liegt und der Auftrag ausdrücklich \"anywhere in Alderwatch countryside\" zählt.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict",
+    "new_place_area",
+    "d6_hud_conflict:ok"
+   ],
+   "quality": 3,
+   "evidence": "Auswahl und Text gemeinsam geplant (\"Arcane Bolt → Adder A · 10 MP · … Auswahl und Text gemeinsam geplant\"), kein Widerspruch. Plan use_skill mage.arcane_bolt → mon.addermillford_1 → \"encounter.started enc.t10\"; die Nattern handeln zuerst (Ini 11 gegen 7), HP 80 → 55; Arcane Bolt tötet Natter A (\"entity.status dead\"). Danach HUD weiter \"Hunt: … none here counts; not: adder (not in Alderwatch countryside)\" und Auftrag 0/1.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)",
+     "aim:mon.addermillford_1",
+     "action:skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Erlegte Natter zählt nicht für den Auftrag: habitatOf bricht an der (falsch angelegten) Siedlung Mill Ford ab und liefert deren fehlendes Umland, huntWhyNot meldet „not in Alderwatch countryside“. Dabei liegt der Ort im Umland von Alderwatch, und der Auftrag zählt „anywhere in Alderwatch countryside“."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "input": "I cast Arcane Bolt at Adder B.",
+   "intent": "Arcane Bolt auf Natter B",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_region_settlement: der Extraktor legte in t7 \"Mill Ford\" als settlement unter den Wildnisort the_grassy_banks_of_the_mill_ford an. habitatOf (src/v4/population.js:24–31) bricht an einer Siedlung ab und gibt umlandOf(Siedlung) zurück, für Mill Ford also null (domain.js:588); huntWhyNot (src/v4/guild.js:382) meldet deshalb \"not in Alderwatch countryside\", obwohl der Ort in loc.alderwatch.umland liegt und der Auftrag ausdrücklich \"anywhere in Alderwatch countryside\" zählt.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill mage.arcane_bolt → mon.addermillford_2 (\"Arcane Bolt → Adder B · MP 62 - 10 = 52\") → Natter B tot, HP 55 → 49. Spielerbeobachtung: \"Kills on A and B defeated cleanly; no quest counter confirmation visible yet\". Zählung weiter 0/1.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.addermillford_2",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Erster Look [action:sidestep, select-skill:mage.arcane_bolt, action-send] mit „action-send“, das ohne Ziel nicht auf dem Bildschirm stand (\"\\\"action-send\\\" is no control on the screen (use only the keys listed); nothing was sent\"); Testspielerfehler, nichts gesendet. Der zweite Anlauf mit Ziel und Senden ging regulär ab."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Gleiche Ursache wie t10: die zweite erlegte Natter zählt nicht („not in Alderwatch countryside“)."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "input": "I cast Arcane Bolt at the last adder, Adder C.",
+   "intent": "Arcane Bolt auf die letzte Natter C",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hunt_region_settlement: der Extraktor legte in t7 \"Mill Ford\" als settlement unter den Wildnisort the_grassy_banks_of_the_mill_ford an. habitatOf (src/v4/population.js:24–31) bricht an einer Siedlung ab und gibt umlandOf(Siedlung) zurück, für Mill Ford also null (domain.js:588); huntWhyNot (src/v4/guild.js:382) meldet deshalb \"not in Alderwatch countryside\", obwohl der Ort in loc.alderwatch.umland liegt und der Auftrag ausdrücklich \"anywhere in Alderwatch countryside\" zählt.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill → mon.addermillford_3 → tot; \"encounter.ended\", \"xp.changed … 180\", \"level.up {level 2, free_points 5}\", Beute 3 Häute, 5 Zähne, 1 Giftsack. Extraktor-Zeile \"REJECTED quest.ready:quest_count\". Korrektur: \"\\\"Fangs at the Mill Ford\\\" is still IN PROGRESS: the engine counts 0 of 1 adders [not counted: adder: not in Alderwatch countryside; …] defeated.\" Spieler sah \"LEVEL UP → Level 2 (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2\". Spielerbeobachtung: \"HUD quest counter shows 0/1 despite three defeated adders\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Gleiche Ursache wie t10: auch die dritte Natter zählt nicht. Der Auftrag bleibt 0/1, obwohl der Kampf gewonnen und richtig gebucht ist."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "input": "I spend my level-up points: #assign INT 3 WIL 2 — then, keeping my staff ready, I wade carefully into the thick sedge past the basking stone to look for Hendra's big adder.",
+   "intent": "Die 5 freien Punkte mit #assign INT 3 WIL 2 verteilen, dann in der Segge nach der großen Natter suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "hash_command_in_prose_ignored + narrator_contradiction: # Befehle laufen nur, wenn die ganze Nachricht ein Befehl ist (src/engine.js:116, intent.kind 'command'). Der Planer plante nur go {scene} + search und keinen other-Schritt, also griff auch der NOT-DONE-Hinweis aus otherStep (commands.js:2854ff) nicht. Das eingebettete \"#assign INT 3 WIL 2\" verfiel stillschweigend; der Erzähler behauptete die Verteilung (\"The stat points settle quietly\").",
+   "npc_return": null,
+   "watch": [
+    "new_issue:hash_command_in_prose_ignored"
+   ],
+   "quality": 2,
+   "evidence": "Plan [go {\"scene\":\"the thick sedge past the basking stone\"}, activity search] → \"MOVES … within Mill Ford\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 41) → SUCCESS\"; +20 min, große Natter mon.bigadderpool (ENGAGED, unaware). Kein Ereignis zu Attributen, keine Engine-Zeile zum #assign. Prosa: \"The stat points settle quietly — no sound, no flash, just a mind that seems to catch the light a little quicker\". HUD danach weiter \"5 freie Attributpunkte\"; Spielerbeobachtung: \"Status bar still shows 5 free points after my #assign INT 3 WIL 2 — will re-check whether the assignment took.\" Der Befehl stammt wörtlich aus der sichtbaren LEVEL-UP-Zeile (t12), also kein Metawissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Ein #assign innerhalb einer längeren Eingabe wird ohne Meldung verworfen, obwohl die Engine selbst „spend them with #assign …“ anzeigt. Der Erzähler erzählte die Verteilung als geschehen; nur die Statusleiste verrät, dass nichts gebucht wurde."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "input": "I cast Arcane Bolt at Adder D, the big one sliding along the pool's bank.",
+   "intent": "Arcane Bolt auf die große Natter D",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "hunt_region_settlement: der Extraktor legte in t7 \"Mill Ford\" als settlement unter den Wildnisort the_grassy_banks_of_the_mill_ford an. habitatOf (src/v4/population.js:24–31) bricht an einer Siedlung ab und gibt umlandOf(Siedlung) zurück, für Mill Ford also null (domain.js:588); huntWhyNot (src/v4/guild.js:382) meldet deshalb \"not in Alderwatch countryside\", obwohl der Ort in loc.alderwatch.umland liegt und der Auftrag ausdrücklich \"anywhere in Alderwatch countryside\" zählt.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill mage.arcane_bolt → mon.bigadderpool → \"COMBAT START — AMBUSH\", \"CRIT ×1.5 → Adder D HP 24 - 40 → 0 DEFEATED\", \"xp.changed … 75\". Danach erneut \"REJECTED quest.ready:quest_count\" und die Korrektur \"\\\"Fangs at the Mill Ford\\\" is still IN PROGRESS: the engine counts 0 of 1 adders [not counted: adder: not in Alderwatch countryside; …]\". Laufende (maxTurns 14) mit vier erlegten Nattern und Auftrag 0/1.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Gleiche Ursache wie t10: auch die vierte Natter (Auftragsziel aus Hendras Hinweis) zählt nicht. Der Auftrag ist auf diesem Ort nicht erfüllbar."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    10,
+    11,
+    12
+   ],
+   "cause": "hunt_region_settlement: drei erlegte Nattern bei Mill Ford zählen nicht (\"not in Alderwatch countryside\"), weil habitatOf an der vom Extraktor in t7 angelegten Siedlung Mill Ford abbricht und deren fehlendes Umland liefert; t14 dieselbe Ursache nach Unterbrechung durch t13",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Abbruch: Der Lauf endete regulär an der Leitfadengrenze. Der Auftrag war ab t7 auf diesem Ort faktisch nicht erfüllbar; das Spiel lief weiter, blieb aber im Ziel blockiert (siehe blockades).",
+ "notes": [
+  "Kernbefund (Klasse 1, Kette t10→t11→t12, dazu t14): Vier erlegte Nattern zählten nicht für „Fangs at the Mill Ford“ („not in Alderwatch countryside“), obwohl der Auftrag „anywhere in Alderwatch countryside“ zählt und der Ort dort liegt. Wurzel: In t7 legte der Extraktor „Mill Ford“ als Siedlung unter dem Wildnisort an (mit zweiter Reise +60). habitatOf (population.js) bricht an Siedlungen ab und liefert deren Umland, hier null; huntWhyNot (guild.js:382) lehnt ab. Das HUD zeigte den Widerspruch schon vor dem Kampf; der Spieler bemerkte ihn und kämpfte weiter.",
+  "Klasse 1 (t13): Das eingebettete „#assign INT 3 WIL 2“ wurde stillschweigend verworfen (# Befehle nur als ganze Nachricht), obwohl die LEVEL-UP-Zeile genau diesen Befehl vorschlägt. Der Erzähler erzählte die Verteilung als geschehen; die Statusleiste blieb bei 5 freien Punkten, der Spieler bemerkte es.",
+  "D1 bestanden: Annahme vor der Mitgliedschaft (t4) richtig abgelehnt, mit Karte und erstmals genannter Gebühr. Die klare Zustimmung „Twenty gold and a yes — I'll register.“ (t5) registrierte direkt, mit einer Abbuchung (50 → 30); „Bezahlen…“ öffnete nur die Rückfrage. Der Auftrag wurde in t6 einmal angenommen. Kein Metawissen; Gebühr, Hendra, Mill Ford und #assign waren vorher sichtbar.",
+  "HUD-Kampf gut: In t10 und t11 gingen Ziel und Arcane Bolt mit Text ab („Auswahl und Text gemeinsam geplant“), ohne D6-Konflikt. Kampfeinstieg in t10 und t14 im selben Zug (t14 als Überfall mit Krit). Ein ungültiger Look in t11 („action-send“ ohne Ziel) war ein Testspielerfehler mit klarer Meldung.",
+  "Erzählerqualität schwach: In t3 war die Prosa entartet (Wiederholschleife) und zeigte Denktext („Wait — did I get the engine's names right?“). In t3/t4 nahm die Schürzenfrau den Eberauftrag, den die Engine weiter anbietet; ein Story-Gegenstand hieß wie die Registrierungskarte. Sonst stimmige Szenen bei Hendra und an der Furt. Lange, großgeschriebene Eingaben des alten Spielers sind kein Profilbruch, siehe profile_fidelity."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 4,
+  "turns_text": 8,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 12 bewerteten Eingaben (t3–t14) nach run.json turns[].via. Gemischt: t4 (Brettknopf „Annehmen“ + Text, vor der Registrierung richtig abgelehnt), t5 (pay:dec.pay.t4.1 öffnet nur die Rückfrage, die Worte zahlten), t10 (Ziel + Arcane Bolt + Text; „Kampf beginnen“ war schon offen und wurde nicht geklickt) und t11 (Ziel + Senden). Kampfzüge mit HUD: t10, t11; t12 und t14 per Text. harness 1 = t11: der erste Look enthielt „action-send“, das ohne Ziel nicht auf dem Bildschirm stand; nichts gesendet. Keine Fehlablehnung durch das HUD, kein D6-Konflikt. „looks“ nach run.json turns[].looks: nur t11 hatte einen gesonderten Look. fidelity.py zählt hud_with_text 2 (nur t10/t11 als komponierte Aktionen)."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Kurzer Leitfaden nu_s_guild_old (maxTurns 14) mit 12 bewerteten Eingaben; Eingabe 41 wird nicht erreicht."
+ },
+ "blockades": [
+  {
+   "cause": "hunt_region_settlement (Jagdzählung an einer im Umland angelegten Siedlung, siehe chains)",
+   "turns": [
+    10,
+    11,
+    12,
+    14
+   ],
+   "note": "Gleiche Ursache in 4 Zügen (≥3): der Auftrag war auf diesem Ort nicht erfüllbar."
+  }
+ ],
+ "profile_fidelity": {
+  "value": null,
+  "note": "alter Spieler – Vergleich, kein Profilmaßstab",
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-TX-41004-T1 N1-GX-41001-T2 (nur lesend, Ausgabe nach stdout); nur zur Einordnung gemessen, nicht als Profilmaßstab gewertet",
+  "run": {
+   "inputs": 12,
+   "prose": 12,
+   "commands": 0,
+   "hud_share": 0.167,
+   "hud_buttons": 0,
+   "hud_with_text": 2,
+   "chars_median": 101.5,
+   "chars_p75": 173.2,
+   "chars_p90": 181.5,
+   "words_median": 19.0,
+   "sentences_mean": 1.33,
+   "asterisk_share": 0.0,
+   "quoted_share": 0.25,
+   "starts_lower_share": 0.0,
+   "i_lower_share": 0.0,
+   "apostrophe_used_per_msg": 1.0,
+   "apostrophe_dropped_per_msg": 0.0,
+   "planner_acts_mean_prose": 1.25,
+   "runner_hud": {
+    "turns": 12,
+    "hud_only": 0,
+    "mixed": 4,
+    "text": 8,
+    "share": 0.333
+   }
+  },
+  "reference_old_llm_pooled": {
+   "chars_median": 139.0,
+   "chars_p90": 229.0,
+   "words_median": 26.0,
+   "sentences_mean": 1.54,
+   "hud_share": 0.101,
+   "asterisk_share": 0.0,
+   "quoted_share": 0.279,
+   "starts_lower_share": 0.0,
+   "i_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.96,
+   "apostrophe_dropped_per_msg": 0.0,
+   "planner_acts_mean_prose": 1.3
+  },
+  "reference_profil": {
+   "chars_median": 55.0,
+   "chars_p90": 113.6,
+   "words_median": 11.0,
+   "sentences_mean": 1.57,
+   "hud_share": 0.341,
+   "asterisk_share": 0.899,
+   "quoted_share": 0.004,
+   "starts_lower_share": 0.924,
+   "i_lower_share": 0.982,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  }
+ },
+ "profile_fidelity_note": "alter Spieler – Vergleich, kein Profilmaßstab"
+}

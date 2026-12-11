@@ -1,0 +1,30 @@
+{
+ "id": "nu_s_guild_old",
+ "title": "Nutzertest Stichprobe Gilde (bisheriger LLM-Spieler, Vergleich)",
+ "openRun": {
+  "minTurns": 14
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "You have just arrived in a city as a new adventurer. Get yourself into the adventurers guild and get a first job, then set out for it. Play naturally as an ordinary RPG player: react to what actually happens on screen, improvise, and leave outcomes to the game. If something you try is refused, read why and choose a sensible alternative instead of repeating it.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Create your character: the class named under YOUR CHARACTER, in the ordinary creation menu, with two starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Play on over the remaining inputs (about 12 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 14,
+  "maxMinutes": 60,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: blunt and practical, likes clear jobs and a fair fight, friendly to people who are friendly to him.",
+  "Mage: friendly with a dry humour, curious about magic and about the people he works with.",
+  "Rogue: quiet and quick, careful with his coin, likes to slip past trouble when he can."
+ ]
+}

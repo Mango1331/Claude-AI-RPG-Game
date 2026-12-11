@@ -1,0 +1,924 @@
+{
+ "run": "N1-B-41003",
+ "run_dir": "runs/N1-B-41003/20261211-004506Z-nu_s_recover",
+ "guide": "nu_s_recover (Warrior, Seed 41003, Commit a4f346c6)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde aufsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; board generated on arrival (quest.created ×5, incl. quest.the_storm_wardens_copper_weathervane); \"entity+ npc.clerk_ashbridge_guild\"; prose \"Inside, the hall opened up: a long counter, a notice board along the left wall\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Zum Schalter gehen, sich vorstellen und um die Registrierung bitten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"2. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay. Registration card dec.pay.t4.2\"; screen \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.2\"; clerk \"Registration's twenty gold, one time\"; offer.created offer.registration (canon); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "D1 richtig: Gebühr war vor dieser Nachricht nicht genannt, daher Karte statt Direktanmeldung; Gebühr wurde nicht vorausgesetzt."
+  },
+  {
+   "turn": 5,
+   "intent": "Der genannten Gebühr zustimmen und 20 Gold für die Registrierung zahlen (HUD: Zahlungskarte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD \"pay:dec.pay.t4.2\" (opens the card only); plan guild.register + offer.accept offer.registration agreed_gold 20 → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; screen \"PURCHASE COMPLETE · -20 gold · Guild registration fee\" / \"COIN: 50 → 30 gold\"; guild.registered, obj.guild_plate; the card is gone from the HUD afterwards; one \"coin pc -20\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schlüssel öffnet nur die Zahlungskarte (sendet nicht); den Zug spielten die getippten Worte (D1-Direktzahlung), keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Zum Brett gehen, Novizenaufträge lesen und nach einem Such-/Bergungsauftrag sehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"READS the Novice board\"; board.shown 5 listings; card \"The Storm-Warden's Copper Weathervane ... Novice · quest level 1 · reward: 45 gold · RECOVER Copper weathervane (lost at: Old roadside shrine post on the verge; found anywhere, it counts); REACH Old roadside shrine post on the verge (not needed for the full goal)\"; prose \"Forty-five gold for a walk into the scrub with his eyes open.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Wetterfahnen-Auftrag vom Brett nehmen und beim Schreiber annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD \"quest:quest.the_storm_wardens_copper_weathervane\" + words → \"ACCEPTS — \\\"The Storm-Warden's Copper Weathervane\\\" at the Guild desk ... (RECOVER Copper weathervane (lost at: Old roadside shrine post on the verge; found anywhere, it counts); REACH Old roadside shrine post on the verge (not needed for the full goal)) ... Payout (45 gold)\"; quest.status listed → active; obj.slip created; clerk \"Bring it back here and the desk pays out. Forty-five gold\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_storm_wardens_copper_weathervane"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Sich bedanken und Richtung Westtor aufbrechen (zum Auftragsort)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {new: \"the west gate\"} → \"GOES — to the west gate, a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it.\"; prose \"An hour, the clerk had said, and the walk gave it ... a shrine post at last coming into sight\"; \"moved → loc.ashbridge.verge.old_roadside_shrine_post_on_the_verge\", \"time +15 (travel)\" (09:20 → 09:35); place filed t3 as \"loc.ashbridge.verge.old_roadside_shrine_post_on_the_verge (site, parent loc.ashbridge.verge)\", the verge itself \"< Ashbridge\"; quest.progressed \"REACH Old roadside shrine post on the verge\" done. Next input searches the scrub there (arrival recognisable).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählte Wegzeit „an hour“ (auch Schreiberin t7) gegen gebuchte +15 min: der Schreinpfosten hängt am Straßenrand, den das Produkt als Stadtort führt (domain.js: verge = site, parent Stadt). Die Erzählung trug ihn über das genannte Tor hinaus bis zum Auftragsort; harmlos und im Sinn des Spielers (Ziel nach Worten nur Richtung)."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Dem Tierpfad ins Gestrüpp folgen und den Boden nach der Wetterfahne absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"SEARCHES the copper weathervane ... SEARCH CHECK (PER 5 vs 6): 45.45% (d100 36) → SUCCESS — he finds Copper weathervane (obj.q.the_storm_wardens_copper_weathervane.a2), the thing of the contract ... (taking it is his own decision)\"; object.created holder {loc: loc.ashbridge.verge.old_roadside_shrine_post_on_the_verge}, source how \"anchor\", anchor.bound; prose \"the thing the contract named was this thing, plainly.\"; +15 min.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "D4: Fund am Ort, den der Vertrag nennt (lost at = found at = Schreinpfosten), über die eigene Engine-Suche; glaubwürdiger Fund im Zustand (Ankeridentität), keine bloße Erwähnung, kein automatisches Nehmen."
+  },
+  {
+   "turn": 10,
+   "intent": "Wetterfahne aufheben und damit zur Gilde zurückkehren (Abgabe)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"1. TAKES — Copper weathervane along. / 2. GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked) / 3. TURNS IN — \\\"The Storm-Warden's Copper Weathervane\\\": ... pays 45 gold. Wallet 75 gold. He hands over Copper weathervane; the Guild takes it for its client.\"; object.moved → pc, proof.checked ok (v2_full), object.consumed by guild, \"coin pc 45\" once; extractor's repeat \"REJECTED coin.gift:guild_payout\" + correction \"no other payment by the Guild was booked.\"; quest completed tier full; gold 30 → 75; screen \"GUILD PAYOUT · +45 gold\". Look before: \"\\\"✎ Take\\\" is no control on the screen (use only the keys listed); nothing was sent\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Das Bodenfeld zeigte „✎ Take“, der Testspieler bekam es aber nicht als Schlüssel angeboten; sein Look ging nicht ab (Harness), er tippte das Aufheben. Kein Produktfehler."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "note": "D4-Abgabe genau einmal: Gegenstand einmal verbraucht, +45 einmal, Doppelmeldung des Extraktors abgewiesen; REACH war erfüllt und ohnehin „not needed for the full goal“, keine Ortsblockade. Die Abgabe plante der Planer aus „now back to the guild“ (nicht ausdrücklich gewählt, aber erkennbarer Zweck, vom Spieler nicht beanstandet)."
+  },
+  {
+   "turn": 11,
+   "intent": "#assign str 3 vit 2 (Stufenpunkte verteilen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 9\" / \"VIT +2 -> 8\" / \"Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; stat.assigned STR 3, VIT 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Den Auftrag gegen die verwilderten Hunde vom Brett nehmen und annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD \"quest:quest.cull_the_feral_dogs_at_the_verge\" + words → \"ACCEPTS — \\\"Cull the Feral Dogs at the Verge\\\" ... 3 kills — counts: grown dog kind, level 1+, killed in his fights anywhere in Ashbridge countryside; the notice's feral dogs at public roadside verge outside Ashbridge is only where they were seen, not a condition.\"; quest.status listed → active; clerk \"But dogs wander. Might be they've moved on to a henhouse by now\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_feral_dogs_at_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Den Zettel nehmen und durchs Westtor zum Straßenrand aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"1. NOTHING TO DO — he holds Guild contract slip: Cull the Feral Dogs at the Verge already. / 2. GOES — to public roadside verge outside Ashbridge\"; \"moved → loc.ashbridge.verge · time +15 (travel)\" (10:05 → 10:20); prose dog tracks, hen feathers, empty henhouse run; thread.set \"The dog pack fed on the verge hens and moved off west along the stream\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   },
+   "note": "Das überflüssige „take the slip“ (Zettel schon im Besitz) wurde harmlos als NOTHING TO DO beantwortet."
+  },
+  {
+   "turn": 14,
+   "intent": "Den Spuren am Bach nach Westen folgen, geduckt, nach dem Rudel Ausschau halten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "novice_enemy_level:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 26) → SUCCESS — reveal a concrete discovery\"; \"place+ loc.ashbridge.boggy_stretch_with_a_fallen_willow_damming_the_stream_into_a_brown_pool (site, parent loc.ashbridge)\", moved there, +15 travel +15 narration (10:20 → 10:50); 3 dogs (L3, L3, L2) at LONG, unaware; HUD \"Hunt: Cull the Feral Dogs at the Verge: counts here — feral dog, feral dog, feral dog\"; prose \"A mile out, the stream slackened into a boggy stretch\" / \"They had theHenry's shade of the willow\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter „Wege & Ziele“ geöffnet (Ansicht); den Zug spielten die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false,
+    "note": "Plan nur Suche ohne Weg; die Bewegung zur Fundstelle buchte die Übernahme (moved, +15 travel), der Wunsch ging nicht verloren"
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Neuer Ort eine Meile draußen als Stadtort abgelegt (parent loc.ashbridge statt Umland); ohne Wirkung: die Hunde zählen („counts here“, später 3/3), Reisezeiten plausibel. Prosa-Glitch „theHenry's shade“."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Auf den schlafenden Hund zugehen und zuschlagen, sobald er ihn erreicht (HUD: Näher gehen + Basic Attack + Ziel + Senden)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: Hund A auf LONG; ein Schritt erreicht nur MEDIUM, Basic Attack braucht ENGAGED. Annäherung gebucht, Angriff korrekt nicht ausgeführt und mit Lösung erklärt (2 Bänder fehlen), nichts verbraucht",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block",
+    "new_issue:hud_hint_overpromises_step_attack"
+   ],
+   "quality": 3,
+   "evidence": "held look 0 (aim + Basic Attack): \"HUD-Auswahl nicht sendbar: Feral Dog A is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen. (oder „Entfernen“: nur der Text wird gesendet)\"; looks 1–2 were text-only drafts (\"*i charge the sleeping dog ...*\") held with the same status because the draft was still selected; sent: \"APPROACH — the grown and rough-coated, one with half an: LONG → MEDIUM. No fight started. ATTACK NOT MADE — Feral Dog A was at LONG; his step brings him to MEDIUM; Basic Attack reaches ENGAGED at most (2 more bands to close: another step closer or a sprint first). Nothing spent, nothing rolled.\" Plan read \"close on\" as move closer (sprint:false).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.feraldogspack_1",
+     "action-send"
+    ],
+    "looks": 3,
+    "outcome": "refused_correct",
+    "issue": "Look 0 zu Recht gehalten, aber der Hinweis verspricht an LONG „Schritt und Angriff gehen dann zusammen“ (ein Schritt reicht nur bis MEDIUM); Looks 1–2: reine Textentwürfe durch die noch markierte Auswahl blockiert („Entfernen“ genannt, vom Runner nicht genutzt); außerhalb des Kampfs kein Sprint-Steuerelement"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2,
+    "note": "Annäherung korrekt gebucht; Kampfbeginn (Hinterhalt) erst t17"
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "HUD-Hinweis überverspricht: an LONG „Näher gehen zusätzlich wählen: Schritt und Angriff gehen dann zusammen“, tatsächlich nur Annäherung (action_composer.js reachHint prüft nur die Gültigkeit der Phase, nicht die Reichweite nach dem Schritt). Dazu blockierte die gehaltene Auswahl zwei Textentwürfe; Zeilenlabel mit abgeschnittener Beschreibung („the grown and rough-coated, one with half an“)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Weiter auf die schlafende Hündin zugehen und zuschlagen, sobald er sie erreicht (HUD wie t15)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: Hund A auf MEDIUM; Schritt bis SHORT, Angriff korrekt nicht ausgeführt (1 Band fehlt), nichts verbraucht",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"APPROACH — the grown and rough-coated, one with half an: MEDIUM → SHORT. No fight started. ATTACK NOT MADE — Feral Dog A was at MEDIUM; his step brings him to SHORT; Basic Attack reaches ENGAGED at most (1 more band to close: another step closer or a sprint first). Nothing spent, nothing rolled.\"; prose \"She was a stride away ... there he stood over her with the longsword still angled down at his side\" / \"The swing was his to make.\"; HUD \"Feral Dog A · SHORT\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.feraldogspack_1",
+     "action:skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Schritt gesendet, Angriff korrekt außer Reichweite"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler verkürzt den Abstand („stood over her“, „one short swing“), die Engine bucht SHORT; der nächste Look des Spielers (Angriff ohne Schritt) wurde deshalb gehalten."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Den letzten Schritt machen und auf den schlafenden Hund einschlagen (HUD: Nebenaktion Näher gehen + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "held look 0: \"Feral Dog A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\" (here correct); sent minor=move:closer + Basic Attack → \"COMBAT START — AMBUSH ... Alaric (moves SHORT → ENGAGED): Basic Attack (AMBUSH opening) → Feral Dog A · STA 100 - 5 = 95 / 36 damage AMBUSH CRIT ×1.5 → Feral Dog A HP 32 - 36 → 0 DEFEATED\"; \"Feral Dog B: sprints closer (whole turn: LONG → MEDIUM → SHORT)\"; prose \"His sword was buried to the blood in the neck of the dead one.\"; player note \"engine still offers attacks though narrator says my sword is stuck in the dead dog\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Look 0 (Angriff ohne Schritt an SHORT) zu Recht gehalten, Hinweis hier zutreffend"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "Kampfbeginn als Hinterhalt im 3. Versuch ab LONG (t15–t17)"
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler lässt das Schwert im toten Hund stecken, das HUD bietet weiter Angriffe an (vom Spieler bemerkt); ohne Buchungsfolge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Hart nach dem nächsten Hund schlagen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: Hund B auf SHORT, kein Schritt erklärt; korrekt abgelehnt mit Lösung, nichts verbraucht, keine Runde verloren. Erzähler ließ die Hunde „two strides closer“ kommen (Positionen abgewiesen) und endet mit „The swing rose.“",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill (skill null) → mon.feraldogspack_2 → \"Alaric: not possible — Feral Dog B is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) (nothing spent, nothing rolled)\"; \"REJECTED position:world_rule\" ×2; prose \"The nearest ... pulled two strides closer across the mud\" / \"The swing rose.\"; input \"*die dogs are fast, i take a hard swing at the nearest one*\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Nicht-englisches Wort im Spielertext („die dogs are fast“, deutscher Artikel): Profilbruch des Testspielers. Produktergebnis normal bewertet (korrekte Ablehnung)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Hineinsteigen und den großen Hund mit Heavy Slash treffen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"Alaric: moves closer (Feral Dog B SHORT → ENGAGED) / Alaric: Heavy Slash → Feral Dog B · STA 95 - 7 = 88 / 36 damage → Feral Dog B HP 32 - 36 → 0 DEFEATED / Feral Dog C (moves SHORT → ENGAGED): Bite → Alaric / 3 damage → Alaric HP 85 - 3 = 82\"; prose \"it got its teeth into his leg below the skirt of the armor ... Warmth ran down inside his boot.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Ein Biss für 3 HP wird als tiefe, blutende Beinwunde erzählt und trägt bis t24 („limp“, „ill get the leg seen to“); harmlos."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Den letzten Hund im Blick behalten und mit Heavy Slash erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"Alaric: Heavy Slash → Feral Dog C · STA 88 - 7 = 81 / 34 damage → Feral Dog C HP 28 - 34 → 0 DEFEATED\"; \"COMBAT END — Feral Dog A defeated, Feral Dog B defeated, Feral Dog C defeated · +480 XP\"; \"LOOT ACQUIRED: F-Rank Feral Dog Pelt ×3 / F-Rank Feral Dog Fang ×9\"; \"QUEST READY FOR TURN-IN — Cull the Feral Dogs at the Verge\"; HUD \"3/3 defeated\"; prose \"found its way into his pouch without his hands doing any of the work\" / \"the sleeper with her skull caved by the willow\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Automatische Beute wird als „ohne seine Hände“ erzählt; „skull caved by the willow“ widerspricht dem Halsstich aus t17. Zählung und READY stimmen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "#assign str 3 vit 2 (Stufenpunkte verteilen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 12\" / \"VIT +2 -> 10\" / \"Free Stat Points left: 0\"; stat.assigned STR 3, VIT 2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Nichts weiter nehmen und den Spuren zurück zur Straße folgen (HUD: Reiter Wege)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to public roadside verge outside Ashbridge\" → \"moved → loc.ashbridge.verge · time +15 (travel)\" (10:50 → 11:05); prose \"He took nothing from the bodies.\" although pelts ×3 and fangs ×9 were booked at t20; \"The henhouse run stood where he'd first found it\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur Reiter geöffnet (Ansicht); den Zug spielten die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "„He took nothing from the bodies“ widerspricht der in t20 gebuchten Beute (Felle, Fänge im Inventar); ohne Buchungsfolge."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 23,
+   "intent": "Zurück in die Stadt zur Gildenhalle und den Hundeauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.clerk_ashbridge_guild",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"1. GOES — to Adventurers' Guild hall, Ashbridge ... (booked) / 2. TURNS IN — \\\"Cull the Feral Dogs at the Verge\\\": ... pays 35 gold. Wallet 110 gold. The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his.\"; proof.checked ok (engine_count); \"coin pc 35\" once; gold 75 → 110; +115 XP, level 4; clerk \"Then that's closed. Paid in full.\"; prose \"The half hour on the verge went slowly\" (booked +15, 11:05 → 11:20).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählte halbe Stunde gegen gebuchte +15 min; Zeile „It held still for the cutting, mostly.“ ohne klaren Sprecher."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Münzen einstecken, der Schreiberin danken und hinausgehen, um das Bein versorgen zu lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:left_open_correction_for_go"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — out into Ashbridge\" → \"moved → loc.ashbridge · time +15 (travel)\" (11:20 → 11:35); prose \"Two streets of walking put the Guild hall behind him\"; correction \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" (extraction missing [\"1\"]) although the exit was booked.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Interne Korrekturzeile behauptet „treats it as not done“ für einen go-Schritt, den die Engine gebucht hat (scene.moved → loc.ashbridge): runtime.js Z. 1531 nimmt go-Schlüssel nicht aus leftOpen heraus (Z. 1535–1538 tun es nur für „missing“). Für den Spieler unsichtbar, Lauf endet hier; ohne Buchungsfolge."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "D4 (t6–t10): Der Bergungsauftrag nannte „lost at: Old roadside shrine post on the verge; found anywhere, it counts“ und REACH „not needed for the full goal“. Gefunden wurde die Wetterfahne genau dort (t9, eigene Engine-Suche, Anker obj.q.…a2 gebunden, glaubwürdig, nicht nur erwähnt), in t10 per TAKE genommen und abgegeben: Gegenstand einmal verbraucht, +45 genau einmal, die Doppelmeldung des Extraktors (coin.gift guild_payout) abgewiesen, keine REACH-/Ortsblockade. Der D4-Kernfall „Fund an anderem Ort“ kam in diesem Lauf nicht vor.",
+  "D1 (t4–t5) sauber: Karte bei noch unbekannter Gebühr, danach direkte Anmeldung bei klarer Zustimmung („aye lets do it … pay the 20 gold“), obwohl der HUD-Schlüssel pay: die Karte geöffnet hatte; −20 genau einmal.",
+  "Zweiter Auftrag und Kampf (t12–t23): Annahme, Spurensuche, 3 Hunde (L2–3) korrekt gezählt (3/3, READY), Abgabe +35 genau einmal ohne Trophäen. Reibung beim Kampfeinstieg: von LONG drei Eingaben bis zum ersten Hieb (t15–t17) und eine weitere Ablehnung an SHORT (t18). Alle Ablehnungen sind korrekt und erklärt, nichts verbraucht. Der HUD-Hinweis an LONG verspricht jedoch „Schritt und Angriff gehen dann zusammen“, eine gehaltene Auswahl blockierte zwei Textentwürfe, und der Erzähler verkürzt Abstände („stood over her“). Flächenangriff kam nicht vor (Heavy Slash + Guard).",
+  "Erzählqualität gut und zusammenhängend: dieselbe Schreiberin (npc.clerk_ashbridge_guild) bei allen drei Besuchen mit Erinnerung. Kleinere Widersprüche ohne Buchungsfolge: Schwert steckt fest (t17), Beute „ohne Hände“ und Schädel „caved by the willow“ (t20), „took nothing from the bodies“ (t22), 3-HP-Biss als tiefe Wunde, Wegzeiten erzählt 1 h bzw. ½ h gegen gebuchte +15 min; Glitch „theHenry's“.",
+  "Technik: Integrität OK, 0 Faltfehler, keine Extraktor-Notfälle, 0 falsche Ablehnungen, 0 Fehlbuchungen. Produktbefunde: HUD-Hinweis an LONG (t15) und eine interne Korrektur „treats it as not done“ für einen gebuchten go-Schritt (t24). Ortsablage: Straßenrand, Schreinpfosten und Sumpfstelle gelten als Stadtorte, mit Wirkung nur auf die Wegzeit."
+ ],
+ "d4_recovery": {
+  "contract": "quest.the_storm_wardens_copper_weathervane",
+  "placed_at": "loc.ashbridge.verge.old_roadside_shrine_post_on_the_verge (lost at)",
+  "found_at": "loc.ashbridge.verge.old_roadside_shrine_post_on_the_verge (t9, 20 Schritte im Gestrüpp)",
+  "found_elsewhere": false,
+  "find_how": "Engine-Suche (SEARCH CHECK SUCCESS), Ankeridentität obj.q.the_storm_wardens_copper_weathervane.a2 gebunden; keine Extraktormeldung nötig",
+  "credible": true,
+  "taken_in_play": "t10 TAKE (object.moved → pc)",
+  "turn_in": "t10, Gildenhalle, proof.checked ok (v2_full), result full",
+  "payout_once": true,
+  "double_report_rejected": "REJECTED coin.gift:guild_payout (t10)",
+  "copy_created": false,
+  "reach_blocked": false,
+  "reach_state": "REACH in t8 erfüllt, als „not needed for the full goal“ markiert"
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs": 22,
+  "note": "Kurzlauf (24 Züge, 22 Eingaben): keine Eingabe ab Nr. 41. Zur Orientierung die zweite Hälfte der Eingaben (t14–t24): 8/11 legitim, 8/8 sofort, 3 korrekte Ablehnungen (Reichweite), 0 falsche Ablehnungen, 0 Fehlbuchungen, keine Weltdrift über kleine Erzählwidersprüche hinaus."
+ },
+ "blockades": [
+  {
+   "cause": "melee_out_of_reach (Abstandsbänder: je Eingabe ein Band, Nahkampf nur ENGAGED)",
+   "turns": [
+    15,
+    16,
+    18
+   ],
+   "length": 3,
+   "product_fault": "Ablehnungen korrekt und erklärt; Produktanteil nur der zu weit gehende HUD-Hinweis an LONG (t15) und die Textsperre durch die gehaltene Auswahl",
+   "effect": "zwei zusätzliche Eingaben bis Kampfbeginn, ein abgelehnter Hieb (keine Runde, kein Verbrauch)",
+   "resolved": "t17 (Hinterhalt, Hund A), t19 (Hund B)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 8,
+  "turns_text": 14,
+  "combat_turns_hud": 3,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über 22 Eingaben (t3–t24) nach run.json turns[].via. Gemischt: t5 (pay:-Karte geöffnet, Worte zahlten), t7/t12 (Brett „Annehmen“), t14/t22 (nur Reiter Wege), t15–t17 (Kampfeinstieg). Harness: t10 „✎ Take“ (im Bodenfeld sichtbar, aber nicht als Schlüssel angeboten). Gehaltene Auswahlen: t15 Look 0 (LONG, Hinweis überverspricht) und Looks 1–2 (Textentwürfe durch die noch markierte Auswahl blockiert, „Entfernen“ angeboten, nicht genutzt), t17 Look 0 (SHORT, Hinweis zutreffend). Kampf t18–t20 rein per Text. Die Brettkarte im Chat zeigte nach der Annahme weiter „Annehmen“ für die Wetterfahne (veraltet, nicht benutzt). Außerhalb des Kampfs bot das HUD kein Sprint-Steuerelement, obwohl die Ablehnung „or a sprint first“ nennt."
+ },
+ "profile_fidelity": {
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-B-41003 (nur lesend, Ausgabe nach stdout)",
+  "run": {
+   "inputs": 22,
+   "prose": 20,
+   "commands": 2,
+   "hud_share": 0.227,
+   "hud_buttons": 0,
+   "hud_with_text": 5,
+   "chars_median": 71.5,
+   "chars_p75": 85.5,
+   "chars_p90": 100.2,
+   "words_median": 15.0,
+   "sentences_mean": 1.5,
+   "asterisk_share": 1.0,
+   "quoted_share": 0.0,
+   "starts_lower_share": 1.0,
+   "i_lower_share": 1.0,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.25,
+   "planner_acts_mean_prose": 1.2
+  },
+  "reference_profil": {
+   "chars_median": 55.0,
+   "chars_p90": 113.6,
+   "hud_share": 0.341,
+   "asterisk_share": 0.899,
+   "starts_lower_share": 0.924,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  },
+  "old_llm_pooled": {
+   "chars_median": 139.0,
+   "asterisk_share": 0.0,
+   "starts_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.96
+  },
+  "note": "Nahe am menschlichen Profil (Kleinschreibung, Sternchen, kurze Nachrichten, keine Apostrophe), weit vom alten LLM-Spieler; etwas länger und mehr Planerhandlungen je Prosaeingabe als das Profil, HUD-Anteil niedriger. Abweichung zu run.json: dort 8 gemischte Züge, der Messer zählt 5 mit HUD-Steuerelement (Reiter-Klicks zählen dort nicht). Einziger Profilbruch: „die“ (t18)."
+ }
+}

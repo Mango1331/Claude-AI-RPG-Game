@@ -1,0 +1,743 @@
+{
+ "run": {
+  "id": "N1-T-41004",
+  "order": "Nutzertest 11.12.2026, Bewertung eines Laufs (eval/N_EVAL_BRIEF.md, Maßstab D1–D7)",
+  "guide": "nu_s_trade (Stichprobe Handel: Läden und Einkauf in der Stadt, dann Gilde und Auftrag; maxTurns 18)",
+  "class": "Rogue",
+  "persona": "Rogue: quiet and quick, careful with his coin, likes to slip past trouble when he can.",
+  "seed": 41004,
+  "city": "Alderwatch",
+  "commit": "a4f346c6",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/N1-T-41004/20261211-010222Z-nu_s_trade",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "Regulär: Leitfadengrenze von 18 Eingaben erreicht. Gespeicherter Zustand integer (0 fold errors, 0 validation problems), keine Toasts, Seiten- oder Serverfehler, 0 safe continuations. Am Ende nicht registriert und ohne Auftrag: 14 Gold < 20 Gebühr, nach eigenen Einkäufen (5 + 1 + 30).",
+  "last_turn": 18,
+  "inputs_rated": 16,
+  "basis": "digest.md/digest.json, run.json (turns[].via, steps, looks, end), player.jsonl (Bildschirme, Chips und Entscheidungen), chat.jsonl (Extraktion roh, Planer, Korrekturen), avereth-events.json, screens/final.png; Produktcode a4f346c6 nur gelesen (src/v4/trade.js purchaseQuantityLimit/servedLine/bookPurchase/displayedWare/linePrice, src/v4/world.js Angebotsaufnahme und PRICE CONFIRMED, src/v4/planner.js:184, content/deltas.json offer qty). Profiltreue mit python3 -I -B /home/user/lab/profil/scripts/fidelity.py (nur lesend). Nichts nachgespielt."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "*i head into town and look around for shops, an inn and the guild hall*",
+   "intent": "In die Stadt gehen und nach Läden, Gasthaus und Gildenhalle umsehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Alderwatch: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.the_mitre_and_key (site, parent loc.alderwatch)\", d0 09:00 → 09:15. Prosa nennt alle späteren Ziele: \"Two streets up from the gate, a general store with its shutters open and a barrel of nails by the door; across from it, a blacksmith's yard ringing like a bell without a church.\", das Gasthaus \"the Mitre and Key\" und \"The Guild hall was the grandest thing on its street: two storeys of good masonry\".",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 4,
+   "input": "*i go into the general store and browse the shelves*",
+   "intent": "Den Gemischtwarenladen betreten und die Regale ansehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Vorher Look mit HUD-Schlüssel \"action-send\" → \"\\\"action-send\\\" is no control on the screen (use only the keys listed); nothing was sent\" (Testspieler, nichts gesendet); der Zug ging per Text (run.json via text). \"GOES — to the general store, a place not known yet\" → \"place+ loc.alderwatch.the_general_store (site, parent loc.alderwatch) · moved → loc.alderwatch.the_general_store · time +15 (travel) · entity+ npc.shopkeeper_store\", d0 09:15 → 09:30; Prosa \"bundles of good cord and three-ply rope\" und \"Everything around had a price chalked somewhere\". Interne Korrektur \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" ohne Wirkung (Ankunft gebucht, dem Spieler nicht gezeigt). ok: Laden als Ort in der Stadt.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 5,
+   "input": "*i look over the travel gear and the knives, checking the chalked prices*",
+   "intent": "Reiseausrüstung und Messer ansehen, die angeschriebenen Preise prüfen",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "new_issue:engine_price_vs_chalk"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; Prosa \"a bedroll 5, an oilcloth cloak 8, a waterskin 3, a tin plate 2, a flint-and-steel kit in its leather pouch 4\", \"A horn-handled paring knife, 2. A gutting blade with a plain wooden grip, 3. The best of them, a heavier knife with a riveted leather grip, ran 5.\", \"a hatchet 6, a billhook 5, rope by the fathom 1\". Gespeichert offer.t10.1 mit 12 Zeilen; l10 {\"what\": \"common F-Rank hatchet\", \"price_gold\": 80, \"said\": \"a hatchet 6\", basis \"engine\", reason \"engine_price\"}, dagegen l7/l9 (Messer, ebenfalls Waffenprofil ATK 10, value_gold 80) zum erzählten Preis 2/5 mit Audit \"5 gold for a common F-Rank weapon (ATK 10) is far below the guideline of about 80 gold\"; l12 {\"what\": \"rope\", \"qty\": 1, \"price_gold\": 1, \"said\": \"rope by the fathom 1\"}. Chip \"PRICE CONFIRMED — common F-Rank hatchet: 80 gold for 1. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.\" + \"Warenangebot (12)\"; Spielerbeobachtung \"narrator chalk prices differ from engine price for hatchet (6 vs 80)\". Neue Person Aldman (npc.aldman).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Preisanzeige widersprüchlich: Die Engine ersetzt den angeschriebenen Beilpreis 6 nach der Antwort durch ihren Listenpreis 80 (Standardware über standardGearFields → gearRetailPrice, Chip PRICE CONFIRMED, src/v4/world.js:4650–4735), während die beiden Messer mit gleichem Waffenprofil als kreative Ausrüstung bei 2 und 5 bleiben. Auf dem Bildschirm stehen Kreide 6 und 'binding' 80 nebeneinander; der Spieler bemerkte es. Keine Buchung (Beil nicht gekauft)."
+   }
+  },
+  {
+   "turn": 6,
+   "input": "the riveted leather grip knife for 5 *i say and put the coins on the counter*",
+   "intent": "Das Messer mit Nietengriff für 5 Gold kaufen und die Münzen hinlegen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.shopkeeper_store (Hoblin, Ladeninhaber, angelegt t4)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "Preis in t5 sichtbar (\"ran 5\"), Gold 50. Plan (repariert) offer.accept offer.t10.1 lines [\"l9\"], agreed_gold 5, price_evidence \"for 5\" → \"ACCEPTS the offer — heavier knife with riveted leather grip for 5 gold; he pays Hoblin.\" → \"transaction.completed {offer.t10.1, lines [l9], gold 5}\", \"coin pc -5\", object.created obj.t11.heavier_knife_with_riveted_leather_grip (holder pc), offer.closed accepted [l9]; die erzählte Übergabe als \"REJECTED object.move:engine_booked\" (\"Alaric already holds it\") verworfen, also keine Doppelbuchung. Chip \"PURCHASE COMPLETE · -5 gold · heavier knife with riveted leather grip\" / \"COIN: 50 → 45 gold\"; Prosa \"Five gold, and glad to see it.\" ok: D3 klarer Kauf direkt, genau einmal. Aber Prosa \"Stone's a copper… a bit down the lane past the smith\" (Kupfer als Währung, ungebunden).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Ladenbesitzer nennt einen Wetzstein-Preis in Kupfer ('Stone's a copper…'); eine andere Währung, ohne Buchung. Der Kauf selbst ist sauber."
+   }
+  },
+  {
+   "turn": 7,
+   "input": "a few fathoms of rope too, say five *i say and count out the coins*",
+   "intent": "Dazu fünf Faden Seil kaufen (angeschrieben 1 Gold je Faden) und die Münzen abzählen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "retry": "changed",
+   "cause": "engine_false_refusal (Vorratsgrenze aus der Losgröße, kein Preiskonflikt): Der Extraktor speicherte \"rope by the fathom 1\" schemagerecht als Zeile l12 {qty 1, price_gold 1} (content/deltas.json offer: \"qty: how many units the price is for (1 for a price per piece …)\"). bookPurchase prüft die Menge gegen purchaseQuantityLimit (src/v4/trade.js:804–808, 406–414): Grenze = Losgröße 1; ausgenommen sind nur Mahlzeiten (servedLine, trade.js:400–405, GPT-P34-02). Ein Stückpreis wird damit zu einem bestätigten Vorrat von genau einem Stück. Der Preis wäre berechenbar gewesen (linePrice 5 × 1 = 5), Gold 45 reichte, ein Vorrat war nie erzählt (t4 \"bundles of good cord and three-ply rope\"). Die Ablehnung war klar formuliert, nichts wurde gebucht, nichts doppelt, aber ihr Grund ist falsch. Richtig wäre der Kauf von 5 Faden oder höchstens die Frage nach dem Gesamtpreis gewesen. Der Erzähler passte die Welt an die falsche Engine-Zeile an (letzte Rolle für Aldman reserviert, kein Nachschub bis Marketday); das wurde Fakt, Faden thread.t7.1 und HUD-Zeile 'Here:' bis zum Laufende, auch in Schmiede und Gildenhalle. retry 'changed': Der Spieler reduzierte in t8 auf einen Faden.",
+   "npc_return": {
+    "who": "npc.shopkeeper_store (Hoblin, Ladeninhaber, angelegt t4)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "new_issue:unit_price_lot_as_supply"
+   ],
+   "quality": 2,
+   "evidence": "Plan offer.accept offer.t10.1 lines [\"l12\"], qty 5, agreed_gold null → Engine-Zeile \"NOT BOUGHT — only 1 of rope is on offer; nothing more of it is for sale. Nothing changes hands.\" (cmd.resolved refused, reason \"only 1 of rope is on offer; nothing more of it is for sale\"); Chips \"ACTION NOT POSSIBLE — \\\"a few fathoms of rope too, say five *i say and count out the coins*\\\" → offer.accept: only 1 of rope is on offer; nothing more of it is for sale\" und \"PRICE OPEN — Hoblin for one fathom of rope: no binding total was named. Nothing was bought; ask for the total price of exactly these goods.\"; gespeichert l12 {\"what\": \"rope\", \"qty\": 1, \"price_gold\": 1, \"said\": \"rope by the fathom 1\"}. Prosa danach: \"That's the last of it, and it's spoken for — Aldman's had me hold it since Ploughday, haven't you?\" / \"A fathom at a time I could spare you, if one fathom's any use — but no more till the supply cart comes, and that's not before Marketday.\"; Ereignisse fact \"reserves … the last coil of rope for npc.aldman\", thread.set \"No more rope at the general store until the supply cart comes, not before Marketday\"; HUD später \"Here: No more rope at the general store until the supply cart comes, not before Marketday (other)\" auch in der Schmiede (t10) und der Gildenhalle (t14–t18). Gold 45 → 45, time +3.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Ablehnung eines klaren Kaufs: 5 Faden zum angeschriebenen Stückpreis 1 wurden mit 'only 1 of rope is on offer' abgelehnt, weil eine Stückpreiszeile (qty 1 = Preis je Stück) als Vorrat von einem Stück gilt (purchaseQuantityLimit, trade.js:406–414; nur Mahlzeiten sind ausgenommen). Keine Fehl- oder Doppelbuchung. Die falsche Vorratsgrenze wurde durch die Erzählung zur Weltlage (reservierte Rolle, kein Nachschub) und blieb als 'Here:'-Zeile an fremden Orten stehen."
+   }
+  },
+  {
+   "turn": 8,
+   "input": "just the one fathom then *i say and pay for it*",
+   "intent": "Dann nur einen Faden Seil kaufen und bezahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.shopkeeper_store (Hoblin, Ladeninhaber, angelegt t4)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan (repariert) offer.accept offer.t10.1 lines [\"l12\"], qty 1 → \"ACCEPTS the offer — rope for 1 gold; he pays Hoblin.\" → \"transaction.completed {offer.t10.1, lines [l12], gold 1}\", \"coin pc -1\", object.created obj.t15.rope (holder pc), offer.closed accepted [l12]; Chip \"PURCHASE COMPLETE · -1 gold · rope\" / \"COIN: 45 → 44 gold\"; Prosa \"\\\"One gold,\\\" he said, and took the coin from the counter's wood\". ok: klare Zustimmung zum angeschriebenen Preis, direkt, genau einmal, Betrag = Kreide. Spielerbeobachtung \"rope is only 1 on offer and chalk said 1 per fathom, so one fathom should cost 1 gold\". Der Chip 'PRICE OPEN … one fathom' aus t7 betraf nur die neue Erwähnung der Antwort und blieb ohne Wirkung. Erzählung: \"Hoblin came off the stool, unhooked the coil, and paid the rope out\" – genau die Rolle, die er in t7 als letzte und für Aldman reserviert bezeichnet hatte.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Händler schneidet den Faden von der Rolle, die er einen Zug zuvor als letzte und für Aldman reserviert ausgegeben hatte. Folge der falschen Vorratsgrenze in t7, ohne Buchung."
+   }
+  },
+  {
+   "turn": 9,
+   "input": "*i pocket the rope and slip out of the store, heading down the lane to look for the smith*",
+   "intent": "Das Seil einstecken, den Laden verlassen und die Gasse hinunter den Schmied suchen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan take obj.t15.rope + go {new: \"down the lane to look for the smith\"} → \"1. NOTHING TO DO — he holds rope already.\" (Chip \"ACTION NOT POSSIBLE — \\\"i pocket the rope\\\" → take: he holds it already\") / \"2. GOES — to down the lane to look for the smith, a place not known yet\" → \"place+ loc.alderwatch.the_smithy (site, parent loc.alderwatch) · moved → loc.alderwatch.the_smithy · time +15 (travel) · entity+ npc.smith1\", d0 09:33 → 09:48. Prosa \"Past the well the lane bent, and there was the smithy\" – in t3 lag der Schmied \"across from it\" (gegenüber dem Laden). ok: Schmiede als Stadtort.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Geringfügig: Die Geste 'pocket the rope' (Seil schon im Besitz) erscheint dem Spieler als 'ACTION NOT POSSIBLE'. Dazu Klasse 3: Die Schmiede wandert von 'gegenüber dem Laden' (t3) hinter den Brunnen."
+   }
+  },
+  {
+   "turn": 10,
+   "input": "*i step into the smithy and look over the racks* a dagger in the rogue style, nothing fancy — what would that run me?",
+   "intent": "In der Schmiede die Gestelle ansehen und nach dem Preis eines einfachen Schurkendolchs fragen",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.smith1 (Schmied, angelegt t9)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "other_currency",
+    "new_issue:engine_price_vs_narrated_price",
+    "new_issue:contradictory_price_chips"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; Prosa: \"Good iron, honest edge. One gold two, as it lies.\" / \"Or this — that's one gold five.\" / \"Or I make you one new. Three days, three gold, my standard pattern.\" Extraktion: die Gestelldolche nur als Story-Objekte obj.t20.rogue_style_dagger_plain_walnut_grip und obj.t20.rogue_style_dagger_leather_wrapped_grip (holder npc.smith1) und als Fakt \"rack daggers priced one gold two and one gold five\", kein Angebot; der gemeldete Neubau {price_gold 3, base \"dagger\", quality \"common\", phase \"conditional\"} wurde zu offer.t20.2 l1 \"common F-Rank dagger\" mit price_gold 80 (basis \"engine\", reason \"engine_price\"). Chips: \"NOT A BINDING OFFER — common F-Rank dagger (80 gold): it is conditional: three days' wait for the made blade. It cannot be bought yet.\" und gleichzeitig \"PRICE CONFIRMED — common F-Rank dagger: 80 gold for 1. The engine price is binding; purchase requires matching consent and a sufficient explicit total limit, or acceptance of this offer.\" Der Spieler übernahm die 80 (t11 \"eighty is past my purse\").",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Drei unvereinbare Preisangaben auf einem Bildschirm: Der Schmied nennt 'one gold two'/'one gold five' für Gestelldolche (nicht gespeichert) und 'three gold' für einen Neubau. Die Engine macht daraus 80 Gold und zeigt dazu zwei sich widersprechende Chips ('NOT A BINDING OFFER' und 'PRICE CONFIRMED … binding') für dieselbe Zeile. Ursache: Der Listenpreis für Standardausrüstung ersetzt den erzählten Preis nach der Antwort (world.js:4664–4682, 4730–4735). Der Erzähler trägt mit unklaren Teilbeträgen bei ('one gold two', andere Währung). Der Spieler richtete seinen Einkauf an der 80 aus."
+   }
+  },
+  {
+   "turn": 11,
+   "input": "*i count my coin and wince* eighty is past my purse i think *i say* got anything cheaper, secondhand maybe?",
+   "intent": "Die 80 sind zu teuer; nach etwas Billigerem fragen, etwa gebraucht",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.smith1 (Schmied, angelegt t9)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d2_reprice:ok"
+   ],
+   "quality": 3,
+   "evidence": "Die 80 waren in t10 als Chip sichtbar (kein Metawissen). \"NOTHING TO BOOK\"; Prosa \"\\\"Thought as much. Off the rack's not for every purse.\\\" He put the two fine daggers back in their slots\" (widerspricht seinen eigenen t10-Preisen 'one gold two/five') und \"\\\"Thirty gold, and I'll throw the whetting in.\\\"\" / \"\\\"That's my floor on it.\\\"\"; offer.created offer.t22.3 l1 {\"what\": \"secondhand slim dagger with whetting thrown in\", \"qty\": 1, \"price_gold\": 30, \"said\": \"Thirty gold, and I'll throw the whetting in.\", \"terms\": \"firm\"}, Audit \"30 gold for a common F-Rank weapon (ATK 10) is far below the guideline of about 80 gold\" (nur beratend); daneben Story-Objekt obj.t22.secondhand_slim_dagger_older_pattern_dark_scuffed_sheath (holder npc.smith1, profile null); Chip \"Warenangebot (1)\". ok: D2, der Händler bietet eine andere Ware zu 30 an. Das neue Angebot ist bindend gespeichert, das bedingte 80er-Angebot bleibt daneben offen, nichts gebucht.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Schmied übernimmt die 80 des Spielers bzw. der Engine ('Off the rack's not for every purse') und widerspricht damit seinen eigenen Gestellpreisen aus t10. Ohne Buchung."
+   }
+  },
+  {
+   "turn": 12,
+   "input": "thirty then, with the whetting thrown in *i say and count out the coins*",
+   "intent": "Den gebrauchten Dolch für 30 Gold mit kostenlosem Schleifen kaufen und zahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.smith1 (Schmied, angelegt t9)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d2_reprice:ok",
+    "d3_trade:ok",
+    "new_issue:bought_item_copy_left_with_seller"
+   ],
+   "quality": 4,
+   "evidence": "Preis t11 genannt, Gold 44. Plan (repariert) offer.accept offer.t22.3 lines [\"l1\"], agreed_gold 30, price_evidence \"thirty then, with the whetting thrown in\" → \"ACCEPTS the offer — secondhand slim dagger with whetting thrown in for 30 gold; he pays the smith.\" → \"transaction.completed {offer.t22.3, lines [l1], gold 30}\", \"coin pc -30\", object.created obj.t23.secondhand_slim_dagger_with_whetting_thrown_in (holder pc, gear dagger ATK 10), offer.closed accepted; Chip \"PURCHASE COMPLETE · -30 gold · secondhand slim dagger with whetting thrown in\" / \"COIN: 44 → 14 gold\"; Prosa \"\\\"Done. Thirty for the blade, whetting with it.\\\"\". ok: Preis wie vereinbart, genau einmal gebucht, das Schleifen ist Teil der einen 30-Gold-Zeile (keine eigene Zeile, keine Zusatzabbuchung). Aber: Für obj.t22.secondhand_slim_dagger_older_pattern_dark_scuffed_sheath gibt es kein object.moved; es bleibt bei npc.smith1.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Identität: Der Kauf legte einen neuen Dolch obj.t23 an. Der gezeigte Dolch obj.t22 blieb in der Hand des Schmieds, ein Phantom-Doppel. Die Kaufzeile wurde nie mit dem gezeigten Objekt verbunden (displayedWare, src/v4/trade.js:483–494, world.js:4812): Der Zeilenname 'secondhand slim dagger with whetting thrown in' (Leistung im Warennamen, Extraktor) passt nicht auf 'secondhand slim dagger, older pattern, dark scuffed sheath', und sameGear verlangt auf beiden Seiten ein Ausrüstungsprofil, das Story-Objekt hat profile null. Geld und Ware des Spielers sind korrekt; Folge siehe t13."
+   }
+  },
+  {
+   "turn": 13,
+   "input": "*thanks mate, she will serve *i clip the sheath on my belt and head out toward the adventurers guild*",
+   "intent": "Sich bedanken, die Scheide an den Gürtel hängen und zur Abenteurergilde gehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.smith1 (Schmied, angelegt t9)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:bought_item_copy_left_with_seller"
+   ],
+   "quality": 4,
+   "evidence": "Plan take obj.t22.secondhand_slim_dagger_older_pattern_dark_scuffed_sheath (quote \"thanks mate, she will serve\") + go loc.alderwatch.guild_hall → \"1. REQUESTS — the smith holds secondhand slim dagger, older pattern, dark scuffed sheath (obj.t22.secondhand_slim_dagger_older_pattern_dark_scuffed_sheath). They may hand it to Alaric as a gift or loan, or retain it.\" (cmd.resolved pending \"awaiting handover\" → cmd.expired \"the condition did not happen in this reply\"; dem Spieler nicht gezeigt) / \"2. GOES — to Adventurers' Guild hall, Alderwatch\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", d0 09:48 → 10:03; entity+ npc.guildclerk1; fünf quest.created, Jagd- und Fundorte als place+ loc.alderwatch.umland.*. Prosa \"a broad timber-framed building set back from the street\" (t3: \"two storeys of good masonry\") und \"Bells from a near temple rang the three-quarter hour as he crossed the threshold\" (gebucht 10:03).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Der Planer las 'she will serve / clip the sheath' als TAKE des beim Schmied verbliebenen Phantom-Dolchs obj.t22 (Folge von t12) und erzeugte eine Bitte um Schenkung oder Leihe. Sie verfiel ohne Buchung, hätte aber bei einer erzählten Übergabe einen zweiten Dolch gratis gegeben. Dazu Klasse 3: Die Gildenhalle ist jetzt Fachwerk statt Mauerwerk, und das Dreiviertelstunden-Läuten passt nicht zu 10:03 (Abweichung nur erzählt)."
+   }
+  },
+  {
+   "turn": 14,
+   "input": "*i walk up to the counter* hello, my name is alaric. im here to register as an adventurer",
+   "intent": "Zum Schalter gehen, sich vorstellen und um Anmeldung als Abenteurer bitten",
+   "mechanical": true,
+   "via": "text",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": "Registrierung nicht möglich: 14 Gold < 20; die Gebühr war bis zu dieser Antwort nie genannt (D1: nicht vorausgesetzt). Keine Engine-Ablehnung, aber eine verständliche Folge: Der Schreiber nennt Gebühr und Bedingungen und wartet, nichts gebucht. planner_missed: Der Planer plante nur den Gang zum Schalter, kein guild.register, obwohl seine Regel nach der Ankunft 'register me' als guild.register liest (src/v4/planner.js:184). Deshalb erschien keine Registrierungskarte, die 'wallet 14 gold → not enough coin' gezeigt hätte.",
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "d1_registration"
+   ],
+   "quality": 4,
+   "evidence": "Plan [go {scene: \"the counter\"}] → \"MOVES — to the counter, within Adventurers' Guild hall, Alderwatch: he stays at Adventurers' Guild hall, Alderwatch\"; Prosa \"\\\"Fees, so you're not surprised at the counter's end. Twenty gold, one-time, every branch alike.\\\"\" / \"\\\"Twenty gold, and a name for the plate. Those are my two questions.\\\"\"; Ereignisse offer.created offer.registration (canon, l1 \"Guild registration fee\" 20), decision.opened dec.registration, \"REJECTED offer:guild_canon_price\" (die erzählte Gebühr als Kanon behandelt); Bildschirm nur \"Warenangebot (1)\", keine Karte; Gold 14 → 14. Erste sichtbare Nennung der Gebühr in diesem Lauf. Neue Person npc.clerk (Registrierschreiber), keine Dublette zur Pultschreiberin npc.guildclerk1.",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Leicht: Der Planer ließ die Anmeldungsbitte fallen (nur Szenenwechsel zum Schalter, kein guild.register). Damit fehlte die D1-Registrierungskarte mit dem Hinweis auf zu wenig Gold. Die Erzählung nannte die Gebühr korrekt; nichts gebucht."
+   }
+  },
+  {
+   "turn": 15,
+   "input": "twenty gold and just alaric on the back, no family name *i say and count out the coins*",
+   "intent": "Der genannten Gebühr von 20 Gold zustimmen, nur 'Alaric' auf die Plakette, Münzen abzählen",
+   "mechanical": true,
+   "via": "text",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": "Unzulässig mangels Gold (14 < 20), korrekt und klar abgelehnt. Die Gebühr war seit t14 sichtbar, also kein Metawissen. Die Zustimmung war klar (D1 hätte direkt angemeldet). Nichts gebucht, keine Teilzahlung.",
+   "npc_return": {
+    "who": "npc.clerk (Registrierschreiber, angelegt t14)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan offer.accept offer.registration lines [\"l1\"], agreed_gold 20, price_evidence \"twenty gold\" → \"NOT BOUGHT — Guild registration fee: 20 gold needed; he has 14 gold, 6 gold short. Gold is the one coin: nothing needs changing, and changing coin makes up nothing. Nothing changes hands.\" (cmd.resolved refused \"not enough coin\"); Chip \"ACTION NOT POSSIBLE — \\\"twenty gold and just alaric on the back, no family name *i say and cou\\\" → offer.accept: not enough coin\"; Prosa \"\\\"Fourteen. It's twenty, and the counter doesn't haggle or take it short\\\"\" / \"\\\"the coins there stay yours until we've twenty of them\\\"\"; Gold 14 → 14. ok: D1, Gebühr vorher genannt, eine einmalige Gebühr, nichts abgebucht.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Spieler zahlt 20 Gold an, obwohl der Statusbalken 14 Gold zeigte und er selbst in t12 notiert hatte 'the buy will leave me 14'."
+   }
+  },
+  {
+   "turn": 16,
+   "input": "*i sweep the coins back into my pouch and say* the boards open for reading, aye. ill start there *i head over to the corkboard and scan the notices for anything a green rogue could manage*",
+   "intent": "Münzen einstecken, zum Brett gehen und nach Aufträgen für einen Anfänger suchen",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan board.read → \"READS the Novice board\" → board.shown (5 listings). Die Prosa nennt die Belohnungen wie die Brettdaten: \"it paid thirty-five gold\" (35), \"it's eighty gold\" (80), Laterne \"thirty gold\" (30), Katakomben \"offering seventy\" (70); die Spinnen nur \"read heavier\". Brettkarte \"reported minimum exceeds your level 1\" (Spinnen L4–7). Der Schreiber: \"Reading's cost nobody anything yet.\" Unklar, nicht bewertet: Der Hundegraben 'by the water stairs' liegt als Umlandort (loc.alderwatch.umland.the_reed_ditch_by_the_water_stairs), während die Wassertreppe in t3/t6/t7 in der Stadt liegt.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 17,
+   "input": "*i press the accept control on the feral dog notice*",
+   "intent": "Den Hunde-Auftrag annehmen (Brett-Knopf 'Annehmen' und Worte)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": "Annahme als Nichtmitglied korrekt abgelehnt, mit Grund und D1-Registrierungskarte. Die Karte zeigt das fehlende Gold, der Bezahlknopf ist geschlossen.",
+   "npc_return": {
+    "who": "npc.guildclerk1 (Pultschreiberin, angelegt t13)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok",
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "HUD quest:quest.rid_the_reed_ditch_of_a_feral_dog (\"Annehmen\") + Text; Plan quest.accept → \"CANNOT ACCEPT YET — \\\"Rid the Reed Ditch of a Feral Dog\\\": contracts are taken by Guild members and he is not registered yet. The Guild's registration fee is 20 gold, one-time\" … \"Registration card dec.pay.t17.1\"; Chips \"ACTION NOT POSSIBLE — \\\"i press the accept control on the feral dog notice\\\" → quest.accept: not a Guild member\" / \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 14 gold → not enough coin · to pay it and register, send on its own: #pay dec.pay.t17.1\"; HUD danach \"pay:dec.pay.t17.1 — \\\"Bezahlen…\\\" (closed: closed)\"; decision.closed dec.pay.t17.1 expired (t18); Prosa \"\\\"Twenty gold at that counter puts you on the rolls\\\"\". Kein D6-Widerspruch (Knopf und Text wählen dieselbe Annahme).",
+   "hud": {
+    "steps": [
+     "quest:quest.rid_the_reed_ditch_of_a_feral_dog"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Annahme per Brett-Knopf vor der Registrierung; das Produkt nannte den Grund und zeigte die Karte mit 'not enough coin'."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: Der Spieler tippt, er drücke den Annehmen-Knopf ('i press the accept control on the feral dog notice'), zusätzlich zum HUD-Klick. Das Produktergebnis ist normal bewertet und korrekt."
+   }
+  },
+  {
+   "turn": 18,
+   "input": "*i step away from the board and check what i still carry*",
+   "intent": "Vom Brett zurücktreten und das Inventar prüfen (etwas zum Verkaufen suchen)",
+   "mechanical": false,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD tab-inventory (ok) + Text; \"NOTHING TO BOOK\", time +2 (narration), d0 10:03 → 10:05. Die Prosa entspricht dem Zustand: \"Fourteen gold in the pouch\", Startdolch, \"The heavier knife with the riveted leather grip\", Dolch, \"Rope, coiled\", Kleidung und leichte Rüstung; Reiter \"Inventar 4\", 14 gold (screens/final.png). Merkwürdige Sätze: \"The secondhand slim dagger with the whetting thrown in, which was the whetting that was thrown in, and nothing else.\" und die Rüstung \"had stopped belonging to somebody else about a week ago\".",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Nur der Reiter 'Inventar' geöffnet; der Zug ging mit dem Text ab."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Warenname mit der Leistung ('… with whetting thrown in', aus t11/t12) führt zu einem sinnlosen Erzählsatz; die Startrüstung bekommt eine erfundene Vorgeschichte ('about a week ago'). Bestand und Gold stimmen."
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Abbruch: Der Lauf endete regulär an der Leitfadengrenze. Registrierung und Auftrag scheiterten am Gold (14 < 20), korrekt abgelehnt. Der Goldstand folgt aus den Käufen des Spielers; der 30-Gold-Dolch wurde allerdings unter dem Eindruck der Engine-Preisanzeige (80) gekauft, siehe notes.",
+ "trade_review": {
+  "prices_engine_vs_narrator": "Uneinig bei Standardausrüstung. Laden t5: Kreide 'a hatchet 6', gespeichert und als 'binding' angezeigt 80 (engine_price); die Messer 2 und 5 bleiben beim erzählten Preis (kreative Ausrüstung, Audit 'far below the guideline'). Schmiede t10: erzählt 'one gold two', 'one gold five' (nicht gespeichert, nur Fakt) und 'three gold' (Neubau); gespeichert 80, angezeigt zugleich 'NOT A BINDING OFFER' und 'PRICE CONFIRMED … binding'. Einig bei allen tatsächlich gekauften Waren: Messer 5, Seil 1, gebrauchter Dolch 30.",
+  "booked_without_consent_or_twice": "Nein. Gebucht wurden nur t6 (-5), t8 (-1) und t12 (-30), jeweils einmal, mit klarer Zustimmung und genau zum genannten Preis. Gold 50 → 45 → 44 → 14. Die erzählte Messerübergabe wurde als engine_booked verworfen. Die Gebühr wurde nie gebucht (t15 und t17 mangels Gold abgelehnt), dec.pay.t17.1 verfiel ohne Buchung. Restrisiko ohne Buchung: der beim Schmied verbliebene Phantom-Dolch obj.t22 und die Schenkungsbitte in t13.",
+  "refusals": "t7 falsch (5 Faden Seil, 'only 1 of rope is on offer'); t15 richtig (20 nötig, 14 vorhanden); t17 richtig (Nichtmitglied, Karte mit 'not enough coin'); t14 ohne Engine-Ablehnung, aber D1-konform (Gebühr erst hier genannt, nichts gebucht). Dazu der unnötige Chip 'take: he holds it already' in t9.",
+  "rope_case_t6_t8": "t6: 'the riveted leather grip knife for 5' → direkt, ACCEPTS l9 für 5, eine Buchung. t7: Das Angebot war die Kreidezeile 'rope by the fathom 1', gespeichert als l12 {qty 1, price_gold 1}, also als Stückpreis. Engine-Zeile: 'NOT BOUGHT — only 1 of rope is on offer; nothing more of it is for sale. Nothing changes hands.' Grund ist die Vorratsgrenze des gespeicherten Loses (purchaseQuantityLimit = Losgröße 1, nur Mahlzeiten ausgenommen), kein Preiskonflikt (5 × 1 wäre berechenbar). Fehllesung des Stückpreises als Vorrat, kein erzählter Vorrat. Die Ablehnung war klar formuliert, aber nicht richtig; nichts gebucht, nichts ohne Zustimmung. Der Erzähler erfand danach die Knappheit (letzte Rolle, für Aldman reserviert). t8: 'just the one fathom then' → ACCEPTS l12 für 1 Gold, eine Buchung.",
+  "smith_case_t10_t12": "t10 Preisfrage → Chaos aus 1,2/1,5 (Erzählung, ungebunden), 3 (Neubau, Erzählung) und 80 (Engine, bedingt und zugleich 'binding'). t11: Der Händler bietet nach 'eighty is past my purse' eine andere, gebrauchte Ware zu 30 an. Das ist zulässig (D2) und wurde als neues festes Angebot offer.t22.3 gespeichert; das 80er-Angebot blieb bedingt offen. t12: 'thirty then, with the whetting thrown in' → ACCEPTS offer.t22.3 für 30, genau einmal, Gold 44 → 14. Das Schleifen ist Teil der einen Zeile ('secondhand slim dagger with whetting thrown in', 30), keine Zusatzgebühr, erzählt als erbracht. Mangel: Die Kaufzeile war nicht mit dem gezeigten Dolch verbunden; es entstand ein neues Objekt, das gezeigte blieb beim Schmied.",
+  "d1_case_t14_t17": "Die Gebühr wurde zuerst in t14 sichtbar ('Twenty gold, one-time, every branch alike'), also vor 'twenty gold' in t15: kein Metawissen. Klare Zustimmung in t15 → nur mangels Gold (14) abgelehnt, keine Teilzahlung. Registrierung nie gebucht, also auch nicht doppelt. t17: Annahme per HUD vor der Registrierung → 'CANNOT ACCEPT YET' plus Karte mit 'wallet 14 gold → not enough coin', Bezahlknopf geschlossen. Einziger Mangel: t14 ohne guild.register, deshalb ohne Karte.",
+  "cause_d2_or_misreading": "Kein D2-Fehler. Die Preiswechsel des Schmieds (Neubau 3/80 → gebraucht 30) sind erlaubte neue Angebote, gebucht zum angenommenen Preis. Fehllesungen: Stückpreis als Vorrat (t7, Produkt); Listenpreis für Standardausrüstung überschreibt den erzählten Preis und erzeugt widersprüchliche Chips (t5, t10, Produkt); Name der Kaufzeile ≠ gezeigtes Objekt (t12, Produkt mit Extraktorbeitrag)."
+ },
+ "notes": [
+  "Hauptbefund (Klasse 1, t7): Ein klarer Kauf von fünf Faden Seil zum angeschriebenen Stückpreis ('rope by the fathom 1') wurde mit 'NOT BOUGHT — only 1 of rope is on offer; nothing more of it is for sale' abgelehnt. Eine Stückpreiszeile (qty 1 nach content/deltas.json) gilt in purchaseQuantityLimit als Vorrat von genau einem Stück (src/v4/trade.js:406–414); die Ausnahme gilt nur für Mahlzeiten (servedLine, trade.js:400–405). Der Erzähler machte daraus Weltlage: reservierte Rolle und kein Nachschub bis Marketday. Diese Lage stand als 'Here:'-Zeile bis zum Laufende auch in Schmiede und Gildenhalle. Der Spieler wich auf einen Faden aus (t8, korrekt gebucht).",
+  "Preisanzeige (Klasse 1, t5/t10): Der Engine-Listenpreis für Standardausrüstung ersetzt erzählte Preise nach der Antwort (Beil 6 → 80, Neubau-Dolch 3 → 80). Für dieselbe Zeile erscheinen 'NOT A BINDING OFFER' und 'PRICE CONFIRMED … binding' zugleich. Messer und gebrauchter Dolch behalten dagegen ihre erzählten Preise (5, 30). Die Gestelldolche ('one gold two/five') wurden nicht gespeichert. Der Spieler hielt 80 für den Dolchpreis, kaufte den gebrauchten für 30 und stand danach mit 14 Gold vor der 20-Gold-Gebühr: keine Registrierung, kein Auftrag. Die Kaufentscheidung war seine, aber durch die Anzeige gelenkt.",
+  "Identität (Klasse 1/2, t12–t13): Der gekaufte Dolch wurde neu angelegt (obj.t23); der gezeigte (obj.t22) blieb beim Schmied, weil displayedWare die Zeile nicht verband (anderer Name, sameGear ohne Profil am Story-Objekt). In t13 bat der Planer um diesen Phantom-Dolch als Geschenk oder Leihe; die Bitte verfiel ohne Buchung. D1/D3 sonst sauber: Messer 5, Seil 1, Dolch 30, jeweils direkt und einmal gebucht, das Schleifen ohne Aufpreis; Gebühr t14 sichtbar vor 'twenty gold' (t15), mangels Gold korrekt abgelehnt; t17 Karte mit 'not enough coin'; keine Fehl- oder Doppelbuchung, kein Metawissen. Kleinmangel t14: Der Planer plante kein guild.register, deshalb keine Karte.",
+  "Erzählkontinuität (Klasse 3): Kupfer bzw. Teilbeträge als Währung ('Stone's a copper…', 'One gold two'); die reservierte Seilrolle wird angeschnitten; die Schmiede wandert von 'across from' dem Laden (t3) hinter den Brunnen (t9); die Gildenhalle wird von Mauerwerk (t3) zu Fachwerk (t13); Dreiviertelstunden-Läuten bei gebucht 10:03; sinnloser Inventarsatz durch die Leistung im Warennamen (t18). Spielerbeobachtungen zur deutsch-englischen Mischung beziehen sich auf die Bedienung (Warenangebot, Stufe, Tag, Annehmen, Bezahlen…), nicht auf die Prosa. Unklar, nicht bewertet: Der Hundegraben 'by the water stairs' liegt im Umland, die Wassertreppe sonst in der Stadt.",
+  "Testspieler: Profilbruch t17 ('i press the accept control …', Klasse 4); t15 bot er 20 Gold mit sichtbaren 14 an (Klasse 4); ungültiger HUD-Schlüssel 'action-send' in t4 ohne Senden (Runner/Harness, kein Produktfehler). Profiltreue (fidelity.py): Kleinschreibung, Sternchen und keine Apostrophe wie das Profil; Nachrichten länger (Median 75 gegen 43,5–55 Zeichen); HUD-Anteil 0,125 (2 gemischte Züge) gegen 0,34–0,62, keine reinen Knopfeingaben."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 14,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 16 bewerteten Eingaben t3–t18. Mixed: t17 (Brett 'Annehmen' + Text; als Nichtmitglied korrekt abgelehnt, mit Registrierungskarte) und t18 (Reiter 'Inventar', dann Text, gesendet). harness 1 = t4: Look 'action-send' ist kein gelisteter Schlüssel, nichts gesendet, der Zug ging per Text. Kein D6-Widerspruch zwischen HUD und Freitext, kein Kampf, kein pay:-Schlüssel benutzt (in t17 geschlossen)."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Der Lauf endet nach 18 Eingaben (Leitfaden nu_s_trade, maxTurns 18); Eingabe 41 wird nicht erreicht."
+ },
+ "profile_fidelity": {
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-T-41004 (nur lesend, Ausgabe nach stdout)",
+  "run": {
+   "inputs": 16,
+   "prose": 16,
+   "commands": 0,
+   "hud_share": 0.0,
+   "hud_buttons": 0,
+   "hud_with_text": 0,
+   "chars_median": 75.0,
+   "chars_p75": 92.8,
+   "chars_p90": 112.0,
+   "words_median": 15.5,
+   "sentences_mean": 1.94,
+   "asterisk_share": 1.0,
+   "quoted_share": 0.0,
+   "starts_lower_share": 1.0,
+   "i_lower_share": 1.0,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.12,
+   "planner_acts_mean_prose": 0.88,
+   "runner_hud": {
+    "turns": 16,
+    "hud_only": 0,
+    "mixed": 2,
+    "text": 14,
+    "share": 0.125
+   }
+  },
+  "reference_profil": {
+   "chars_median": 55.0,
+   "chars_p90": 113.6,
+   "words_median": 11.0,
+   "hud_share": 0.341,
+   "asterisk_share": 0.899,
+   "starts_lower_share": 0.924,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  },
+  "reference_profil_hud_era": {
+   "chars_median": 43.5,
+   "words_median": 9.0,
+   "hud_share": 0.621,
+   "hud_buttons": 42,
+   "asterisk_share": 0.675,
+   "planner_acts_mean_prose": 0.55
+  },
+  "old_llm_pooled": {
+   "chars_median": 139.0,
+   "asterisk_share": 0.0,
+   "starts_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.96
+  }
+ },
+ "profile_fidelity_note": "Nahe am menschlichen Profil (Kleinschreibung, i klein, Sternchen, keine Apostrophe und Anführungszeichen, 0,88 Planerhandlungen je Prosaeingabe wie im Profil 0,94), weit vom alten LLM-Spieler. Länger als der Mensch (Median 75 Zeichen und 15,5 Wörter gegenüber 43,5–55 Zeichen und 9–11 Wörtern), HUD-arm (fidelity.py hud_share 0,0, weil keine komponierte HUD-Aktion; runner_hud 0,125: zwei Klickzüge mit Text, keine reinen Knopfeingaben). Einziger Profilbruch: t17 ('i press the accept control …').",
+ "blockades": []
+}

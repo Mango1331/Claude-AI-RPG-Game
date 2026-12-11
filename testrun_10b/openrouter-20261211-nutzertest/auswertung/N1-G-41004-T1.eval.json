@@ -1,0 +1,560 @@
+{
+ "run": "N1-G-41004-T1",
+ "run_dir": "runs/N1-G-41004-T1/20261211-010308Z-nu_s_guild",
+ "candidate": "N1 (avereth-engine a4f346c6, Build 4.3.0-c.6.6.287)",
+ "guide": "nu_s_guild (Warrior, Seed 41004, maxTurns 14)",
+ "rerun_of": "N1-G-41004 (Abbruch t13 durch Transportfehler, HALT_REVIEW.md); gleicher Seed, anderes Spiel",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde in Ashbridge aufsuchen (dazu den Reiter „Wege & Ziele“ geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.ashbridge.guild_hall → \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; Prosa \"The Guild hall stood where the main street bent toward the river ... a great corkboard thick with pinned notices, five of them fresh, dated today\"; Brett beim Betreten erzeugt (quest.created ×5), Jagd-/Bergungsorte im Umland (\"place+ loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge (wilderness, parent loc.ashbridge.umland)\", \"place+ loc.ashbridge.umland.boundary_stone_on_the_old_quarry_track (site, parent loc.ashbridge.umland)\"). ok: neue Orte im Umland, nicht als Stadtorte. Ankunft erkennbar (nächste Eingabe am Schalter). Gilde und Ashbridge sind Startbildschirmwissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet; der Weg lief über die Worte (Spielerbeobachtung \"no travel control visible in draft, only tabs\")"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und zur Gildenregistrierung melden (Gebühr im Lauf noch nicht genannt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: die Gebühr war im Lauf noch nicht genannt und wurde nicht vorausgesetzt. Registrierungskarte dec.pay.t4.1, Gebühr 20 Gold auf dem Bildschirm und vom Schreiber genannt, keine Anmeldung ohne Zustimmung.",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_ashbridge, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... Let the clerk name the fee and explain; stop there: he has not agreed to pay. Registration card dec.pay.t4.1\"; Bildschirm \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.1\"; Schreiber \"It's twenty gold, one time, and then you're in for life ... So. Twenty gold, your name in the book\"; offer.created offer.registration (price_gold 20), decision.opened dec.registration und dec.pay.t4.1 (needs_confirmation); Gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Nicken und die genannte Registrierungsgebühr von 20 Gold zahlen (dazu die Zahlungskarte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: klare Zustimmung zur in t4 sichtbar genannten Gebühr meldet direkt an, genau einmal gebucht, offene Karte dec.pay.t4.1 als accepted geschlossen (keine Doppelbuchung möglich).",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_ashbridge, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok",
+    "other_currency",
+    "new_issue:narrator_meta_words"
+   ],
+   "quality": 4,
+   "evidence": "Plan offer.accept {offer.registration, lines [l1], agreed_gold 20, price_evidence total \"i nod and pay the 20 gold\"} → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; Bildschirm \"UNDERSTOOD — \\\"i nod and pay the 20 gold\\\" → offer.accept (booked)\" / \"PURCHASE COMPLETE · -20 gold · Guild registration fee\" / \"COIN: 50 → 30 gold\"; transaction.completed {gold 20} · coin.changed -20 · guild.registered {rank Novice, power_rank F} · obj.guild_plate · decision.closed dec.registration accepted · decision.closed dec.pay.t4.1 accepted (je genau ein Ereignis); Statusleiste danach \"Gilde Novice\". Gebühr zuerst sichtbar in t4 (Karte und Schreiber): kein Metawissen. Prosa \"The PULSE — while the chisel was still ringing, a boy in a leather apron came in\" und \"a copper a parcel, anywhere in the city\" (Faden thread.t5.1, bis t14 in der HUD-Zeile \"Leads\" sichtbar).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schlüssel öffnet nur die Zahlungskarte (sendet nicht); gesendet wurde nur der Text (chat.jsonl Nachricht 10 ohne #pay und ohne action_input); gebucht über D1 aus den Worten, Karte danach accepted, keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Harmlose Erzählfehler ohne Buchung: der Erzähler schreibt das interne Wort \"The PULSE —\" in die Prosa, und der Laufbursche nennt \"a copper a parcel\" (andere Währung; als Faden gespeichert und bis Laufende in der HUD-Zeile \"Leads\" sichtbar)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Das Angebot des Laufburschen ablehnen und am Gildenbrett die fünf Aushänge lesen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "errand boy (npc.boycarter, angelegt t5)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok",
+    "new_issue:shop_lines_doubled"
+   ],
+   "quality": 4,
+   "evidence": "Plan board.read (Novice) → \"READS the Novice board\"; board.shown 5 listings; Brettkarte: Wölfe \"reported individuals L4–7 ... reported minimum exceeds your level 1\", Keiler ebenso, Mossback \"quest level 5\", Katze \"quest level 1 · reward: 30 gold\", Rechnungsbuch \"RECOVER Agent's tally ledger (lost at: Boundary stone on the old quarry track; found anywhere, it counts); REACH Boundary stone on the old quarry track (not needed for the full goal)\"; Prosa \"The boy pulled his thumbs from his apron and drifted off toward the stalls, no offense taken\" (dieselbe Entität). ok: Stufenwarnungen sichtbar; \"five notices\" seit t3 sichtbar. Erzähler: \"peeled the Mossback slip off the board with a crisp tug of wax. \\\"Ours,\\\" ... Four papers remained.\" trotz Engine-Zeile \"do not claim, withdraw or retroactively remove any of them during this first display\"; kein quest.status, Mossback bleibt am Brett (HUD \"quest:quest.clear_mossback_warrens_level_1 — Annehmen\" noch in t11). Panel zeigt die fünf Fibeln zweimal (\"SHOP — Guild: Primer of Strike · 1 for 80 gold ...\" vor und nach dem Brett; Spielerbildschirm \"Warenangebot (10)\") bei nur einem offer.created mit fünf Zeilen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler lässt die Jägerin den Mossback-Zettel vom Brett nehmen (\"Four papers remained\"), obwohl die Engine-Zeile das für die erste Anzeige untersagt; nichts gebucht, der Auftrag bleibt am Brett. Nebenbei Anzeige: die fünf Fibel-Angebote stehen doppelt im Panel (\"Warenangebot (10)\"), ohne Wirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Katzen- und den Rechnungsbuch-Auftrag annehmen (zwei Brettknöpfe plus Worte \"take both slips\")",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; beide Aufträge genau einmal angenommen (seq 1 an die HUD-Auswahl gebunden, seq 2 aus den Worten).",
+   "npc_return": {
+    "who": "guild clerk (npc.clerk_ashbridge, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "d6_hud_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "run.json Schritte quest:quest.cull_one_feline_predator_at_the_old_quarry_track_east_of_ashbridge und quest:quest.the_quarry_agents_ledger_at_the_boundary_stone (beide ok); action_input selection {kind quest.accept, quest quest.cull_one_feline_predator_at_the_old_quarry_track_east_of_ashbridge}, Label \"Annehmen: Cull one feline predator at the old quarry track east of Ashbridge\"; Plan seq 1 quest.accept Katze (\"the cat cull and the ledger job look right for me\"), seq 2 quest.accept Rechnungsbuch (\"take both slips\"), hud_binding {decision use, seqs [1]}; Bildschirm zweimal \"UNDERSTOOD — ... → quest.accept (booked)\"; quest.status listed → active je einmal (step 1 und 2), je ein Zettel (obj.slip.cull_one_feline..., obj.slip.the_quarry_agents_ledger...); Prosa \"\\\"Both at once.\\\" The clerk took the slips back a moment, stamped each ... He handed both papers over\". ok D6: Auswahl und Worte gleichgerichtet, zusätzliche Annahme aus den Worten ohne Rückfrage. \"cat cull\"/\"ledger job\" nach dem Brett t6, kein Metawissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_feline_predator_at_the_old_quarry_track_east_of_ashbridge",
+     "quest:quest.the_quarry_agents_ledger_at_the_boundary_stone"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Der gesendete Entwurf enthält nur eine Auswahl (den ersten Knopf, Katze); der zweite Brettknopf steht nicht im action_input. Der Rechnungsbuch-Auftrag kam aus den Worten; Ergebnis richtig, keine Doppelannahme."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Mit beiden Zetteln durchs Osttor hinaus auf den alten Steinbruchweg gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; echte Reise: Ortswechsel Gildenhalle → loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge mit +60 Reisezeit, kein Szenenrahmen \"within Adventurers' Guild hall\" (der Klasse-2-Fehler des Abbruchlaufs N1-G-41004 t8 trat nicht wieder auf). Der Erzähler führt ihn bis an den Grenzstein, der in der Welt ein eigener Ort (site) neben dem Weg ist; die Extraktormeldung REACH wurde deshalb abgewiesen (für das volle Ziel nicht nötig).",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction:ok",
+    "new_issue:landmark_site_outside_track"
+   ],
+   "quality": 4,
+   "evidence": "Plan go loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge → \"GOES — to the old quarry track east of Ashbridge: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge · time +60 (travel)\", d0 09:15 → 10:15; Schreiber, Laufbursche und Jägerin bleiben in der Halle (entity.updated ... at loc.ashbridge.guild_hall); Prosa \"The east gate gave onto the cart road ... the hour went by on the plain business of walking ... The boundary stone stood where the notice had promised: a waist-high block set where the track bent around a rise ... a cloth bundle, string-tied, sitting in its shadow.\"; Extraktor object.new \"cloth bundle\" (holder here, for_quest null) → obj.t16.cloth_bundle am Weg; \"REJECTED quest.progress:quest_goal\" (REACH: \"he has not arrived at Boundary stone on the old quarry track since he took the contract\"). Statusleiste danach \"the old quarry track east of Ashbridge · Day 1, 10:15\". ok go_frame: kein Hallenrahmen wie im Abbruchlauf.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Ort nur erzählt: die Prosa lässt ihn am Grenzstein ankommen, gebucht ist (richtig, wie gewählt) der Steinbruchweg; der Grenzstein ist ein eigener Ort neben dem Weg (site unter loc.ashbridge.umland, nicht unter dem Weg). Folgen nur die abgewiesene REACH-Meldung (für das volle Ziel nicht nötig) und die verwirrende OVERREACH-Meldung in t9."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Das Stoffbündel am Grenzstein aufnehmen und nachsehen (laut Spieler: das Rechnungsbuch holen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "d4_find_blocked_pc_inventory (Produkt): glaubwürdiger Fund, kein bloßes Erwähnen. Er nahm das Bündel selbst (TAKE, object.moved → pc), die Prosa zeigt darin Verrin Hales Rechnungsbuch, und der Extraktor meldete es (object.new \"agent's tally ledger\", holder pc, for_quest des aktiven Bergungsvertrags, dazu RECOVER done und quest.ready). Die Firewall (src/v4/firewall.js, case object.new: isPc(holder) && !auth.take && !auth.gather) verwarf die Meldung als pc_inventory, weil ein TAKE eines schon bestehenden Objekts keine take-Berechtigung setzt (auth.take nur beim TAKE eines neuen Dings, src/v4/commands.js ~Z. 1959–1961; der Pfad für bestehende Objekte bucht nur object.moved). Damit erreichte die Meldung den D4-Bindeweg (src/v4/world.js taggedThing/bindReported) nie; der Besitzweg heldEvents griff nicht, weil das genommene Objekt \"cloth bundle\" heißt. Folge: \"Agent's tally ledger has not been found\", der Auftrag bleibt bis Laufende offen. Inhalt eines eben genommenen Behälters deckt D4 nicht ab.",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery",
+    "new_issue:d4_container_content_rejected"
+   ],
+   "quality": 2,
+   "evidence": "Plan take obj.t16.cloth_bundle → \"TAKES — cloth bundle along.\" → object.moved obj.t16.cloth_bundle → pc; Prosa \"Inside, wrapped around a thick board cover, was a tally ledger ... Verrin Hale, agent, Ashbridge cart-road quarries — reckoning book, spring half ... the ledger sat solid and real in his hand\"; Extraktor object.new {name \"agent's tally ledger\", holder pc, for_quest quest.the_quarry_agents_ledger_at_the_boundary_stone} → \"REJECTED object.new:pc_inventory\" (\"a newly introduced object enters Alaric's inventory only from his TAKE/GATHER\"), quest.progress RECOVER → \"Agent's tally ledger has not been found\", REACH und quest.ready ebenfalls abgewiesen; place.reported Grenzstein alaric_here → overreach.noted; Bildschirm \"OVERREACH — the reply decided for Alaric what he had not decided (the reply took Alaric to Boundary stone on the old quarry track without a step of his); it was not applied · swipe to retell\"; Panel \"ENGINE REFUSED 4 reported changes (pc_inventory, quest_goal)\". HUD danach bis t14 \"RECOVER Agent's tally ledger (lost at: ...; found anywhere, it counts): open\". Ankeridentität obj.q.the_quarry_agents_ledger_at_the_boundary_stone.a2 nie angelegt. Nächste Eingabe \"*i put the ledger away ...*\" (Spieler hält den Fund für gelungen).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-inventory"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur Reiter; das Bodenfeld \"On the ground · cloth bundle · ✎ Take\" stand auf dem Bildschirm, aber nicht als Schlüssel in der Liste (wie N1-B-41003 t10, Harness); der erste Spielerentwurf war kein JSON (\"... [✎ Take]\"), der Runner fragte neu, das Nehmen ging über die Worte"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "D4 verfehlt (Produkt): ein glaubwürdiger, vom Extraktor mit for_quest gemeldeter Fund des Bergungsgegenstands wurde verworfen. Er nahm das Bündel selbst, die Prosa zeigt darin Verrin Hales Rechnungsbuch; die Firewall wies \"agent's tally ledger\" als pc_inventory ab, weil der TAKE eines bestehenden Objekts keine take-Berechtigung setzt, so dass der D4-Bindeweg nie lief. Der Auftrag blieb bis Laufende \"RECOVER … open\"; der Spieler hielt ihn für erledigt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Das Rechnungsbuch wegstecken, das Schwert ziehen und am Stein vorbei nach Osten gehen, die Ginsterbüsche im Blick (Katzenjagd)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Halt unterwegs durch die Katze, wie die Engine-Zeile vorsieht (\"unless the story shows something stop him on the way\"). \"i put the ledger away\" bucht nichts (im Zustand liegt nur das Bündel, kein Rechnungsbuch-Objekt).",
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go {new: \"east along the quarry track past the stone\"} → \"GOES — to east along the quarry track past the stone, a place not known yet\"; Bildschirm \"UNDERSTOOD — \\\"head east past the stone\\\" → go (booked: place not known yet)\" / \"ACTIVE SCENE — Feline Predator A · HP 30/30 · LONG · partial cover\"; Extraktor halt \"stopped in the cutting by the feline predator lying in the gorse above the track\" → \"time +7 (travel)\", 10:15 → 10:22, Ort bleibt der Steinbruchweg; entity+ mon.creaturefeline_predator_track (level 1, rank F, max_hp 30), scene.position LONG, aware; HUD \"Hunt: Cull one feline predator ...: counts here — feline predator\"; Prosa \"Thirty paces of broken stone between them, uphill.\" ok: L1-Gegner für einen L1-Novizen. Ziel des Weges (die Katze am Ostende, Hinweis des Schreibers t7) erkennbar erreicht.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Die Katze ansprechen, stehen bleiben, Schild heben und sich bereitmachen (kein Angriff gewählt; laut player.jsonl wollte er \"start the fight\")",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; weder Worte (\"get ready\") noch HUD wählten einen Angriff, Plan leer, nichts gebucht – richtig. Der Spieler erwartete, „Kampf beginnen“ erst öffnen zu müssen (Beobachtung \"combat-start is a folded section, so the screen will likely come back before attacks\").",
+   "npc_return": null,
+   "watch": [
+    "new_issue:unowned_shield"
+   ],
+   "quality": 4,
+   "evidence": "Plan [] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked.\"; scene.position LONG (cover none); Prosa \"It did not charge and it did not withdraw ... Thirty paces of rock and broken slope between them, and the cat in no hurry at all.\"; HUD bot \"open:combat-start — Kampf beginnen\", \"action:skill:warrior.basic_attack\", \"action:move:closer\", \"aim:mon.creaturefeline_predator_track — Feline Predator A · LONG\" (nicht benutzt). Ausrüstung laut Erschaffung \"Starter Longsword [F] (ATK 10), Starter Heavy Armor [F] (DEF 6, MDEF 2)\", die Prosa gibt ihm dennoch \"The shield came up off his shoulder and settled on his arm\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler übernimmt das vom Spieler genannte Schild (\"The shield came up off his shoulder\"), obwohl der Krieger keines besitzt (Starterausrüstung Langschwert und schwere Rüstung); auch t13/t14 erzählen den Schild. Keine Buchung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Den Kampfabschnitt im HUD öffnen und den Angriff vorbereiten (getippt \"i open the combat section\"; kein Angriff gewählt)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Produktmisserfolg; der HUD-Schritt open:combat-start lief ins Leere (Abschnitt schon offen, nicht geklickt), keine Aktion ausgewählt, \"ready my attack\" wählt keinen Angriff → richtig nichts gebucht, keine Runde verbraucht. Zweite Eingabe ohne Kampfbeginn, Ursache auf Spielerseite.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 3,
+   "evidence": "run.json Schritt {\"step\": \"open:combat-start\", \"ok\": true, \"note\": \"already open: not clicked\"}, kein action_input in chat.jsonl Nachricht 24; Plan [] → \"NOTHING TO BOOK\"; Extraktor-Absicht der Katze verworfen (\"REJECTED intent:attack_commitment\", Korrektur \"has not committed an attack ... no attack or damage was booked\"); Prosa \"The longsword came clear of the scabbard\" (schon in t10 gezogen) ... \"the thing at the top of them coiling by fractions, choosing its moment\"; player.jsonl intent \"start the fight\", Beobachtung \"combat-start is a folded section i need to open first\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Abschnitt „Kampf beginnen“ war bereits offen, der Schritt bewirkte nichts; ohne gewählte Aktion ging nur der Text ab"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: Der Testspieler tippt die Bedienung als Rollenspieltext (\"*i open the combat section and ready my attack*\") und wählt weder im HUD noch in Worten einen Angriff. Produktergebnis normal: nichts gebucht, keine Runde verbraucht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Den Hang hinauf auf die Katze zugehen und im Herankommen zuschlagen (HUD „Näher gehen“ → Basic Attack plus Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Kampfbeginn im selben Zug, Annäherung und Basic Attack gebucht, Treffer 19 (erster Angriffsversuch; t11/t12 gingen ohne Angriffswahl voraus, daher extra_turns 0). Ein erster HUD-Entwurf (Ziel + Basic Attack an LONG ohne Bewegung) wurde vor dem Senden mit Erklärung gehalten, der Spieler ergänzte „Näher gehen“. Der Hinweis \"Schritt und Angriff gehen dann zusammen\" verspricht an LONG zu viel (ein Schritt reicht bis MEDIUM; das Label danach sagt richtig \"nur die Annäherung: der Angriff bleibt danach außer Reichweite\"); dass der Schlag traf, lag am Sprint der Katze (LONG → SHORT) vor seinem Zug.",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "d6_hud_conflict:ok",
+    "hud_block:ok",
+    "new_issue:hud_hint_overpromises_step_attack"
+   ],
+   "quality": 4,
+   "evidence": "Look 0: hud [aim:mon.creaturefeline_predator_track, action:skill:warrior.basic_attack] mit Text \"*i brace and take a step up the slope toward it, shield up*\" → \"the game did not send your turn: HUD-Auswahl nicht sendbar: Feline Predator A is at LONG; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen. (oder „Entfernen“: nur der Text wird gesendet)\"; gesendet: selection phase [move closer, attack warrior.basic_attack → mon.creaturefeline_predator_track], Label \"Näher gehen → Basic Attack → Feline Predator A · nur die Annäherung: der Angriff bleibt danach außer Reichweite · vor ihm am Zug möglich: Feline Predator A\"; Plan move closer (\"i step up the slope toward it\") + use_skill warrior.basic_attack (\"swing as i come in\"), hud_binding {decision use, seqs [1, 2]}; Panel \"COMBAT START ... Feline Predator A: sprints closer (whole turn: LONG → MEDIUM → SHORT) — closing distance / Alaric: moves closer (Feline Predator A SHORT → ENGAGED) / Alaric: Basic Attack → Feline Predator A · STA 100 - 5 = 95 / 19 damage → Feline Predator A HP 30 - 19 = 11 / — Round 2 — / Feline Predator A: Claw/Bite → Alaric / 3 damage → Alaric HP 85 - 3 = 82\"; encounter.started enc.t13; Prosa \"drove it in under the thing's shoulder ... Steel went deep\" (Krallentreffer vor dem Stich erzählt, Engine umgekehrt). ok charge_words: \"step up ... as i come in\" als ein Schritt plus Angriff gelesen, kein Sprint und keine Charge-Fähigkeit.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Look 0 (Angriff an LONG ohne Bewegung) zu Recht vor dem Senden gehalten, mit Lösung; der Hinweis überverspricht (\"Schritt und Angriff gehen dann zusammen\"); zweiter Anlauf in derselben Eingabe gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "HUD-Hinweis überverspricht (wie N1-B-41003 t15): an LONG \"„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen\", tatsächlich reicht ein Schritt nur bis MEDIUM (das Auswahl-Label sagt es danach richtig). Hier ohne Wirkung, weil die Katze zuerst auf SHORT heransprang und der Schlag traf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Die verwundete Katze mit Heavy Slash erledigen (HUD-Auswahl und Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "selection {kind attack, skill warrior.heavy_slash, target mon.creaturefeline_predator_track}, Label \"Heavy Slash → Feline Predator A · 7 STA\"; Plan use_skill warrior.heavy_slash, hud_binding {decision use, seqs [1]}; Panel \"Alaric: Heavy Slash → Feline Predator A · STA 95 - 7 = 88 / 28 damage → Feline Predator A HP 11 - 28 → 0 DEFEATED ... COMBAT END — Feline Predator A defeated · +60 XP → XP 60/100 / LOOT ACQUIRED: F-Rank Feline Predator Pelt ×1 / Claw ×1 / Fang ×2\"; object.marked Zettel \"READY — the Guild seal shows the contract fulfilled\"; Chip \"Abgabebereit: Cull one feline predator at the old quarry track east of Ashbridge\" (final.png); HUD \"1/1 defeated\"; Prosa \"Steel caught it high in the chest ... One hind leg kicked against the stone, twice, and stilled.\" ok: Zählregel (\"killed in his fights anywhere in Ashbridge countryside\") und Erzählung stimmen. Rechnungsbuch-Auftrag weiter offen (erneut \"REJECTED quest.progress:quest_goal\" für REACH).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Regulärer Abschluss \"done\" bei maxTurns 14 (run.json end {kind done}); Integrität OK, 0 Faltfehler, 0 Validierungsprobleme, keine Seiten-/Serverfehler, keine Transportfortsetzungen. Kein Produktabbruch.",
+ "notes": [
+  "Leitfaden bis zum Kampf durchgespielt: Weg zur Gilde (t3), Registrierung (t4/t5), Brett (t6), zwei Aufträge (t7), echte Reise zum Steinbruchweg (t8), Bündel genommen (t9), Katze gefunden (t10) und getötet (t13/t14) mit READY, Beute und 60 XP. Abgabe nicht mehr im Lauf (maxTurns 14). Der Klasse-2-Fehler des Abbruchlaufs (t8 Stadtweg als Szene in der Halle) trat nicht auf: t8 buchte Ortswechsel und +60 Reisezeit.",
+  "D1 bestanden: t4 \"im here to register\" ohne bekannte Gebühr ergab Karte dec.pay.t4.1 und Nennung der 20 Gold; t5 \"*i nod and pay the 20 gold*\" nach sichtbarer Gebühr meldete direkt an, genau einmal 20 Gold (50 → 30), die Karte schloss als accepted; der pay:-Schlüssel öffnete nur die Karte. t7: beide Zettel genau einmal angenommen (Katze über die HUD-Bindung, Rechnungsbuch aus den Worten; der zweite Brettknopf stand nicht im gesendeten Entwurf). Kein Metawissen im ganzen Lauf.",
+  "Hauptbefund D4 (Klasse 1, t9): Er nahm das Bündel am Grenzstein, die Prosa zeigt darin Verrin Hales Rechnungsbuch, der Extraktor meldete \"agent's tally ledger\" mit for_quest; die Firewall verwarf es als pc_inventory (TAKE eines bestehenden Objekts setzt keine take-Berechtigung), D4 band nichts. Der Auftrag blieb \"RECOVER … open\", der Spieler steckte \"the ledger\" weg und hielt ihn für erledigt; die einzige sichtbare Rückmeldung war eine OVERREACH-Zeile über den Grenzstein.",
+  "Kampf: t11/t12 ohne Angriffswahl (Spielerseite; t12 Profilbruch \"i open the combat section\", HUD-Abschnitt war schon offen), das Produkt buchte richtig nichts. t13 „Näher gehen“ + Basic Attack + Worte: Kampfbeginn im selben Zug, Treffer 19; t14 Heavy Slash 28 tötet, Chip \"Abgabebereit\". Der gehaltene Look in t13 nannte als Lösung \"Schritt und Angriff gehen dann zusammen\" (überverspricht an LONG, Klasse 1 wie N1-B-41003 t15, hier folgenlos). Keine falsche Ablehnung, keine Fehlbuchung.",
+  "Kleinere Punkte: Grenzstein als eigener Ort neben dem Weg (Erzählung t8 Ankunft am Stein, REACH-Abweisungen t8/t9/t14, OVERREACH in t9); \"The PULSE —\" und \"a copper a parcel\" (t5); Jägerin nimmt den Mossback-Zettel ab, ungebucht (t6); Fibel-Angebote doppelt (\"Warenangebot (10)\", t6); Schild ohne Besitz (t11–t14); \"✎ Take\" am Boden nicht als Schlüssel angeboten (Harness, t9); deutsche HUD-Beschriftungen bei englischem Spiel (Spielerbeobachtungen t1, t14). Positiv: Kampfprosa deckt die Zahlen, gleiche Entitäten für Schreiber und Laufburschen, klare Reise- und Haltbuchung."
+ ],
+ "d4_recovery": {
+  "contract": "quest.the_quarry_agents_ledger_at_the_boundary_stone",
+  "placed_at": "loc.ashbridge.umland.boundary_stone_on_the_old_quarry_track (lost at; Anker a2 reserviert obj.q.the_quarry_agents_ledger_at_the_boundary_stone.a2 \"Agent's tally ledger\")",
+  "found_at": "gebucht loc.ashbridge.umland.the_old_quarry_track_east_of_ashbridge (Bündel obj.t16.cloth_bundle, t8); erzählt im Schatten des Grenzsteins",
+  "found_elsewhere": true,
+  "find_how": "Story-Fund: t8 Extraktor object.new \"cloth bundle\" (for_quest null, holder here); t9 sein TAKE des Bündels (object.moved → pc), Prosa enthüllt das Rechnungsbuch, Extraktor object.new \"agent's tally ledger\" holder pc mit for_quest",
+  "credible": true,
+  "mere_mention": false,
+  "bound": false,
+  "rejected_by": "Firewall pc_inventory (\"a newly introduced object enters Alaric's inventory only from his TAKE/GATHER\"; TAKE eines bestehenden Objekts setzt kein auth.take) → quest_goal \"Agent's tally ledger has not been found\"",
+  "taken_in_play": "t9 nur das Bündel; ein Rechnungsbuch-Objekt entstand nie",
+  "turn_in": "nicht erreicht (Lauf endet t14 am Steinbruchweg)",
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": false,
+  "reach_state": "REACH nie gebucht (Grenzstein eigener Ort, Extraktor-REACH t8/t9/t14 abgewiesen), laut Vertrag \"not needed for the full goal\"; offen blieb der Vertrag allein wegen des nicht gebundenen Gegenstands"
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": null,
+  "note": "Kurzer Leitfaden nu_s_guild (maxTurns 14), 12 gewöhnliche Eingaben; keine Eingaben ab Nr. 41."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 7,
+  "turns_text": 5,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 12 bewerteten Eingaben (t3–t14). Gemischt: t3 (tab-travel), t5 (pay:dec.pay.t4.1, öffnet nur die Karte; gebucht über die Worte), t7 (zwei Brettknöpfe; nur der erste im gesendeten Entwurf, der zweite Auftrag kam aus den Worten), t9 (tab-inventory), t12 (open:combat-start, schon offen, nicht geklickt; keine Aktion), t13 (Näher gehen + Basic Attack nach einem zu Recht gehaltenen Look mit überversprechendem Hinweis), t14 (Heavy Slash). Text: t4, t6, t8, t10, t11. Keine Fehlablehnung. Harness-Beobachtungen ohne ungültigen Schlüssel: das Bodenfeld \"✎ Take\" (t9) wurde dem Spieler nicht als Schlüssel angeboten; Erschaffungs-Looks t1/t2 mit ungültigen Schlüsseln (außerhalb der Wertung). Das Brett im Chat zeigt die angenommenen Aufträge weiter mit \"Annehmen\" (unbenutzt)."
+ },
+ "profile_fidelity": {
+  "inputs": 12,
+  "prose": 12,
+  "commands": 0,
+  "hud_share": 0.25,
+  "hud_buttons": 0,
+  "hud_with_text": 3,
+  "chars_median": 65.0,
+  "chars_p75": 77.2,
+  "chars_p90": 89.7,
+  "words_median": 14.0,
+  "sentences_mean": 1.33,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.25,
+  "planner_acts_mean_prose": 0.83,
+  "runner_hud": {
+   "turns": 12,
+   "hud_only": 0,
+   "mixed": 7,
+   "text": 5,
+   "share": 0.583
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-G-41004-T1 (lokal, nur lesend)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära (profil_hud_era): Nachrichten länger (Median 65 gegen 43.5 Zeichen, p90 89.7 gegen 98), durchgehend kleingeschrieben und mit Sternchen (1.0 gegen 0.875/0.675), keine Apostrophe; komponierte HUD-Aktionen 0.25 gegen 0.621 und keine reinen Knopfeingaben (0 gegen 42); mit den Runner-Klicks (Reiter, Karte, Brett) 0.583 gemischte Züge. Profilbruch nur in t12 (getippte Bedienung)."
+ }
+}

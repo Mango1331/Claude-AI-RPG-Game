@@ -1,0 +1,717 @@
+{
+ "run": {
+  "id": "N1-TX-41004-T1",
+  "order": "Nutzertest 11.12.2026, Bewertung eines Laufs (eval/N_EVAL_BRIEF.md, Maßstab D1–D7); Vergleichslauf des alten LLM-Testspielers (laut Auftrag z-ai/glm-5.3-flash), Neustart des in HALT_REVIEW.md beschriebenen Laufs N1-TX-41004",
+  "guide": "nu_s_trade_old (Stichprobe Handel: Läden, dann Gilde und Auftrag; maxTurns 18)",
+  "class": "Rogue",
+  "persona": "Rogue: quiet and quick, careful with his coin, likes to slip past trouble when he can.",
+  "seed": 41004,
+  "city": "Alderwatch",
+  "commit": "a4f346c6",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/N1-TX-41004-T1/20261211-005647Z-nu_s_trade_old",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "Regulär: Leitfadengrenze von 18 Eingaben erreicht. Gespeicherter Zustand integer (0 fold errors, 0 validation problems), keine Toasts, Seiten- oder Serverfehler, 0 safe continuations. Am Ende registriert (Novice/F), Wolfsauftrag aktiv 0/1, Gold 24.",
+  "last_turn": 18,
+  "inputs_rated": 16,
+  "basis": "digest.md/digest.json, run.json (turns[].via, steps, end), player.jsonl (Bildschirme und Entscheidungen), chat.jsonl (Plan, a0, Extraktion), chat-completions.jsonl (Planerbegründung t18), server.log (Validatorfehler t6), screens/final.png; Produktcode a4f346c6 nur gelesen (src/v4/trade.js:108/139, src/v4/planner.js:788, src/v4/commands.js:2409, src/v4/runtime.js, content/commands.json rules[12]). Profilmessung mit python3 -I -B profil/scripts/fidelity.py (nur lesend). Nichts nachgespielt."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "I walk through the gate into Alderwatch and head for the market street to see what the shops have.",
+   "intent": "Durch das Tor nach Alderwatch und zur Marktstraße, um die Läden anzusehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch + go {\"new\":\"the market street\"} → \"moved → loc.alderwatch · time +15 (travel) · place+ loc.alderwatch.market_street_of_alderwatch (district, parent loc.alderwatch) · moved → loc.alderwatch.market_street_of_alderwatch · time +15 (travel)\", d0 09:00 → 09:30. Neuer Ort richtig als Stadtviertel von Alderwatch abgelegt. Prosa \"The market street opened wider than the lanes feeding it\" mit Läden und \"A buyer of monster parts had a folding table set out by the fountain\" (npc.buyer_monster_parts angelegt). Zwei REJECTED person.new ohne Wirkung.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "input": "I step up to the buyer's table and ask what monster parts he's buying and at what prices.",
+   "intent": "Den Aufkäufer nach Ankaufswaren und Preisen fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Aufkäufer (npc.buyer_monster_parts, angelegt t3)",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; richtig, reine Frage. Aufkäufer nennt Preise (\"tusks at 4 gold a matched pair, hides 6 gold\", \"Claws and fangs 1 gold the dozen\"), als fact.asserted p=pays gespeichert, kein Angebot und keine Buchung, kein Geschenk. Ein Fakt verstümmelt (\"6 gold for unhides\"), ohne Wirkung. Gold 50 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "input": "I tell him I've got nothing yet and mean to go out and get something, then head over to the general store to see what goods and prices it has.",
+   "intent": "Dem Aufkäufer antworten, dann zum Gemischtwarenladen und Waren/Preise ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Aufkäufer (npc.buyer_monster_parts)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:narrator_prompt_leak"
+   ],
+   "quality": 3,
+   "evidence": "Plan go {\"new\":\"the general store\"} → \"place+ loc.alderwatch.general_store_of_alderwatch (site, parent loc.alderwatch) · moved → … · time +15 (travel)\", 09:30 → 09:45; offer.created offer.t10.1 mit 9 Zeilen (u. a. \"Flint and tinder kit for 2 gold\", \"Road rations, day's worth for 4 gold\"). Die sichtbare Erzählung beginnt mit Anweisungstext: \"Narrate Alaric telling the buyer he has nothing yet and means to go out and get something.The buyer's response should be short, gruff but not unkind. … Shop stock is engine-cad. engine-cad... shop stock listed line by line\". Messer und Beil stehen in der Prosa günstig, die Engine bestätigt sie zum Listenpreis (\"common F-Rank knife for 80 gold\", so auch in der Rückfrage t6).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler gab den Anfang seiner Arbeitsanweisungen als Prosa aus (\"Narrate Alaric telling the buyer … Shop stock is engine-cad.\"), für den Spieler sichtbar. Dazu nennt die Prosa für Messer und Beil andere Preise als die Engine (80 Gold). Ohne Buchungswirkung; gekauft wurden andere Zeilen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "input": "\"I'll take a flint and tinder kit and a day's road rations — that's 6 gold, right?\" I count out the coins.",
+   "intent": "Zunderkasten und Tagesration für zusammen 6 Gold kaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "trade_tag_question_blocks_accept: der erste Plan offer.accept offer.t10.1 [l3,l5] agreed_gold 6 (price_evidence \"that's 6 gold, right?\") wurde vom Validator verworfen (\"a price or availability question does not accept an offer; clarify instead of substituting an offer\", src/v4/trade.js:139 acceptanceWhy; c.paid wird auf dem Planer-Weg nie gesetzt, also zählt auch das nachfolgende \"I count out the coins.\" nicht). Die Reparatur stützte die Annahme auf \"I count out the coins.\"; wordsChoose (trade.js:108) fand darin keine Warennamen, die Engine fragte nach allen 9 Positionen. Keine Karte.",
+   "npc_return": {
+    "who": "Ladeninhaberin (npc.storekeeper_alderwatch, angelegt t5)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade"
+   ],
+   "quality": 1,
+   "evidence": "System-Antwort statt Erzählung: \"[SYSTEM // CLARIFY] the storekeeper's offer lists 9 positions (Coil of hemp rope, 50 ft for 8 gold; … Flint and tinder kit for 2 gold; … Road rations, day's worth for 4 gold; …); his words choose none of them. Which does he take? Nothing was bought and nothing changes hands. Nothing was booked; name it and send the message again.\" Der Spieler hatte beide Waren genannt, den richtigen Gesamtpreis (2 + 4 = 6) und die Zahlung (\"I count out the coins.\"). Plan (repaired) [[offer.accept … agreed_gold 6, quote \"I'll take a flint and tinder kit and a day's road rations — that's 6 gold, right?\"],[offer.accept … quote \"I count out the coins.\"]]. Gold 50 unverändert, nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "D3 verletzt: Ein klares Geschäft (Waren genannt, Gesamtpreis richtig, Zahlung erzählt) ging weder direkt durch noch über eine Karte. Die Rückfrage-Endung „right?“ machte die Annahme nach trade.js:139 zur bloßen Preisfrage, obwohl die Zahlung im selben Satz folgt. Die Reparatur verlor die Warennamen, und die Rückfrage behauptete wahrheitswidrig „his words choose none of them“. Geld blieb geschützt."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "input": "\"I'll take the flint and tinder kit and a day's road rations — 6 gold in total.\" I count out the coins.",
+   "intent": "Kauf aus t6 wiederholen: Zunderkasten und Tagesration für 6 Gold",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Ladeninhaberin (npc.storekeeper_alderwatch)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan offer.accept offer.t10.1 [l3,l5] agreed_gold 6 (\"6 gold in total\") → \"ACCEPTS the offer — Flint and tinder kit, Road rations, day's worth for 6 gold; he pays the storekeeper.\" → \"transaction.completed {offer.t10.1, lines [l3,l5], gold 6} · coin pc -6 · object.created ×2 · offer.closed accepted\"; Gold 50 → 44, genau eine Buchung (in t6 war nichts gebucht und keine Karte offen, also kein Doppelbuchungsrisiko). Erzählung \"two, four, six\" passt. Die Milchmagd ruft danach eine \"Beast Guild\" aus (nicht in der Lore, siehe t8).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "input": "I step out of the general store and head to the Beast Guild to ask about the east wood work the milk-maid mentioned.",
+   "intent": "Zur von der Milchmagd erwähnten Bestiengilde und nach der Arbeit im Ostwald fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped: eine Zeile verworfen (REJECTED quest.detail:schema), Anzeige \"Weltübernahme unvollständig\" ohne sichtbaren Verlust; Ort, Person und Zeit gebucht, t9 sauber",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {\"new\":\"the Beast Guild\"} → \"place+ loc.alderwatch.beast_guild_hall_alderwatch (site, parent loc.alderwatch) · moved → … · time +15 (travel)\", 09:45 → 10:00; npc.clerk angelegt. Extraktion dropped 1 (\"REJECTED quest.detail:schema\"). Spielerbeobachtung danach: \"World takeover incomplete on the last turn; HUD says the Beast Guild contract will only be posted this afternoon at the earliest.\" Der Schreiber verspricht einen Auftrag \"Come back this afternoon\" und nennt die Registrierung \"at the Adventurers' Guild, not here\". Eine \"Beast Guild\" kommt in der Weltlore nicht vor; sie wurde in t7 vom Erzähler eingeführt und hier als Ort angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler erfand mit der „Beast Guild“ eine zweite Gilde samt Halle und angekündigtem Auftrag, die es im Kanon nicht gibt. Der Spieler folgte der Spur einen Zug lang. Ohne Buchungsfolge außer dem neuen Ort; die echte Gilde wurde vom Schreiber selbst richtig benannt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "input": "\"Where do I find the Adventurers' Guild?\" I ask, then once he points me the way, I head over there to ask about registering.",
+   "intent": "Nach dem Weg zur Abenteurergilde fragen und dorthin gehen, um sich nach der Registrierung zu erkundigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Bestiengilde (npc.clerk, angelegt t8)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch.guild_hall → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", 10:00 → 10:15. Der Schreiber der Bestiengilde (npc.clerk, gleiche ID) weist den Weg. Die Registratorin nennt die Gebühr zum ersten Mal: \"Registration, if that's why you're here — twenty gold, one time\". Keine Buchung, keine Voraussetzung: D1-konform (Gebühr genannt, auf Zustimmung gewartet). Brett mit 5 Aufträgen angelegt (quest.created ×5).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "input": "\"Alaric, out of the low market quarter — I'll take it.\" I count out twenty gold for the registration.",
+   "intent": "Registrieren und die genannte Gebühr von 20 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Registratorin (npc.registrar_ald_guild, angelegt t9)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repaired) guild.register + pay 20 (\"twenty gold\") → \"REGISTERS — he asks to be registered and pays the fee at once\" / \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; … Power Rank: F\" → \"offer.created offer.registration … transaction.completed {gold 20, seller guild} · coin pc -20 · offer.closed accepted · guild.registered {rank Novice, power_rank F} · object.created obj.guild_plate\"; Gold 44 → 24, eine Buchung. Gebühr seit t9 sichtbar (\"twenty gold, one time\"): kein Metawissen. Klare Zustimmung zur genannten Gebühr → direkt, wie D1 verlangt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "input": "I read the five novice notices on the board to see what contracts are posted and what they pay.",
+   "intent": "Die fünf Novizenaushänge lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Registratorin (npc.registrar_ald_guild)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "Plan board.read Novice → \"board.shown\" mit 5 Aushängen, darunter \"Cull one wolf at the public roadside verge outside Alderwatch\" (Stufe 1, 30 Gold). Erzählung: \"a wolf troubling the roadside verge, two silver — the clerk's hand had written thirty gold\". Die Katalogkarte zeigt 30 Gold.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler nennt für den Wolfsauftrag zuerst „two silver“ (fremde Währung) und verbessert sich im selben Satz auf dreißig Gold. Karte und Buchung blieben bei 30 Gold."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "input": "I take the wolf verge contract from the board — one level 1 wolf for 30 gold sounds like honest starter work.",
+   "intent": "Den Wolfsauftrag annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Registratorin (npc.registrar_ald_guild)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan quest.accept quest.cull_one_wolf_at_the_public_roadside_verge_outside_alderwatch → \"ACCEPTS … Contract memory: 1 kill — counts: grown wolf kind, level 1+, killed in his fights anywhere in Alderwatch countryside\" → \"quest.status listed → active · object.created obj.slip…\". Per Text angenommen, obwohl der Knopf „Annehmen“ sichtbar war (alter Spieler, kein Profilbruch gewertet).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "input": "I take the signed wolf slip and head out of the Guild to the roadside verge outside the city, keeping an eye out for the offal carts where a wolf might come for scraps.",
+   "intent": "Mit dem Auftragszettel zum Straßenrand vor der Stadt und nach Abfallkarren und Wolf Ausschau halten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_open_action_correction"
+   ],
+   "quality": 4,
+   "evidence": "Plan go loc.alderwatch.verge → \"moved → loc.alderwatch.verge · time +15 (travel)\", 10:15 → 10:30; thread.t12.1 (Spuren am Schafpferch). Die Prosa erzählt ungebuchtes Warten (\"He waited. … the sun climbed\"), ohne Zeitbuchung. Danach Korrektur: \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" Das GO war aber gebucht. Die Korrektur ging in den nächsten Erzählerkontext.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Bekannte Produktkleinigkeit: Für einen gebuchten GO-Schritt entsteht die Korrektur „Your last reply left open what happened to: action 1; the engine treats it as not done.“ (runtime.js applyExtraction filtert GO-Schlüssel nicht). Hier ohne sichtbare Spielwirkung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "input": "I move to the drystone wall by the sheep pasture and settle down out of sight to watch the fence, hoping the wolf comes back to check on the sheep.",
+   "intent": "Zur Trockenmauer am Schafpferch gehen, sich verstecken und auf den Wolf warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "one_kind_per_message: der Plan [go mark thread.t12.1, stealth, activity wait] wurde wegen des Schleichschritts auf den v3-Pfad gelegt; GO und WAIT verwarf die Engine mit \"NOT TAKEN — not taken (the prototype resolves one kind of action per message)\". Nur der Schleichwurf lief (\"CHECK — Stealth: automatic success\"). Der Erzähler begründete das Nicht-Gehen frei (\"thought better of the crossing\") und erzählte langes Warten bei 0 gebuchten Minuten.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Spieler sah: \"CHECK — Stealth: automatic success (nobody present to notice)\" / \"NOT TAKEN — not taken (the prototype resolves one kind of action per message): \\\"I move to the drystone wall by the sheep pasture\\\"\" / \"NOT TAKEN — … \\\"hoping the wolf comes back to check on the sheep\\\"\". Ereignisse nur \"scene.concealed {ids [pc]}\", Zeit 10:30 → 10:30. Prosa: \"Alaric thought better of the crossing\" und \"The waiting went long. A kestrel worked the wind over the pasture; a cart went by\". t15 wartete er im Gebüsch statt an der Mauer.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "block",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Eine gewöhnliche Dreifachhandlung (hingehen, verstecken, warten) wurde auf eine Handlungsart verkürzt; zwei legitime Schritte fielen mit einer Prototyp-Meldung weg. Der Erzähler überdeckte das mit einer erfundenen Entscheidung der Figur und mit ungebuchter Wartezeit."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 15,
+   "input": "I wait on through the midday hours in the bramble shade, watching both the offal-slick and the pasture fence.",
+   "intent": "Über Mittag im Brombeerschatten weiter warten und Abfallstelle und Zaun beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan activity wait → \"WAITS … (at most 120 minutes …)\" → 10:30 → 12:30. Wolf mon.wolf_verge (Stufe 1, habitat loc.alderwatch.umland) erscheint, SHORT, suspicious; vier Krähen. HUD danach: \"Hunt: Cull one wolf …: counts here — wolf\". Spielerbeobachtung: \"Combat hasn't started yet — wolf is suspicious but not attacking; the prototype resolves only one action type per message.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "input": "I ease my dagger out silent and slow, staying flat in the brambles, and wait to see if the wind settles and the wolf goes back to its business.",
+   "intent": "Den Dolch ziehen, versteckt bleiben und abwarten, ob der Wolf sich beruhigt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan activity wait → \"WAITS to see if the wind settles …\" → \"time +30 (activity)\", 12:30 → 13:00; \"scene.left mon.wolf_verge\". Der Wolf zieht nach Norden in die Hecke ab. Das Dolchziehen ist reine Erzählung, keine Buchung nötig. Spielerbeobachtung: \"Wolf left north into the hedgerow without fighting; contract still 0/1.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "input": "I follow the wolf's trail into the hedgerow shadow on the north side, moving quiet, tracking where it went.",
+   "intent": "Der Wolfsspur leise nach Norden folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {\"new\":\"the hedgerow shadow on the north side\"} (stealth) + activity search → \"SEARCH CHECK (PER 6 vs 6): 50% (d100 1) → SUCCESS\"; \"place+ loc.alderwatch.umland.the_westapple_orchards_in_the_alderwatch_countryside.old_quarry_fallow_beyond_the_verge (site, parent …westapple_orchards…) · moved → … · time +60 (travel)\", Zeit 13:00 → 14:10. Der Wolf schläft dort (MEDIUM, partial cover). HUD: \"Location: Valedorn Crown — old quarry fallow beyond the verge\" / \"Known population: boar · L4–7\" / \"Hunt: … counts here — wolf\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Der Extraktor legte den neuen Ort („old quarry fallow beyond the verge“) unter die Westapple-Obstgärten, den Ort des Eberauftrags (Stufe 4–7), statt unter den Straßenrand bzw. das Umland. Das HUD zeigt deshalb fremde Population, und Alderwatch fehlt in der Ortsangabe. Der Wolf zählte weiter („counts here“); +60 Minuten für eine Heckenverfolgung sind großzügig, aber erzählt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "input": "I creep the last few paces soft and slow, and strike for the sleeping wolf's throat with my dagger.",
+   "intent": "Sich an den schlafenden Wolf heranschleichen und ihm den Dolch in die Kehle stoßen (Überfall)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "planner_rule_attack_elsewhere: der Story-Planer gab {\"commands\":[]} zurück, Begründung \"Combat commands handled elsewhere—no commands? The rules say \\\"Attacks, sneaking and # commands are handled elsewhere: no command.\\\" So empty.\" (content/commands.json rules[12]). Der Vorleser hatte den Angriff erkannt (a0 {\"route\":\"v3\",\"kind\":\"attack\",\"skill\":\"rogue.basic_attack\",\"target\":\"mon.wolf_verge\"}), das Ergebnis lief aber über v4 (mapped \"v4\") → NOTHING TO BOOK. Kein Kampf, keine Meldung an den Spieler.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "Engine an den Erzähler: \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\". Die Prosa schließt mit \"The blade was falling.\", der Extraktor setzt den Wolf auf ENGAGED/suspicious. Kein encounter.started, HP und XP unverändert, Zeit 14:10. Laufende (maxTurns 18) mit Auftrag 0/1 und schwebendem Hieb.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Nur der eingeklappte Abschnitt „Kampf beginnen“ wurde geöffnet, keine Aktion und kein Ziel gewählt; gesendet wurde der Text. Ein Hinweis, dass ohne Aktion kein Kampf beginnt, fehlte; die Engine verwarf den Angriff stillschweigend."
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": null
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Eine klare Angriffshandlung auf ein bekanntes Ziel fand keinen Kampfeinstieg. Der Story-Planer befolgte die Promptregel „Attacks, sneaking and # commands are handled elsewhere: no command.“, obwohl derselbe Prompt use_skill anbietet. Der erkannte Angriff (a0) wurde verworfen, und der Spieler bekam weder Kampf noch Erklärung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Abbruch: Der Lauf endete regulär an der Leitfadengrenze. Der Überfall in t18 blieb ohne Kampf, weil die Eingaben endeten; ob ein zweiter Versuch den Kampf geöffnet hätte, ist offen.",
+ "trade_review": {
+  "prices_engine_vs_narrator": "Einig bei den gekauften Waren: Zunderkasten 2 + Tagesration 4 = 6, gebucht 6. Uneinig bei Standardausrüstung: Messer und Beil stehen in der Prosa von t5 günstig, gespeichert und in der Rückfrage t6 als „common F-Rank knife for 80 gold“ bzw. „hand-axe for 80 gold“. Ankaufspreise des Aufkäufers (t4) nur als Fakten, kein Angebot.",
+  "booked_without_consent_or_twice": "Nein. Gebucht wurden nur t7 (-6, Kauf) und t10 (-20, Gebühr), jeweils einmal und genau zum zugestimmten Betrag. Gold 50 → 44 → 24. In t6 wurde nichts gebucht und keine Karte geöffnet, deshalb gab es nach der Wiederholung in t7 kein Doppelbuchungsrisiko.",
+  "refusals": "t6 falsch (klarer Kauf mit genannten Waren und richtigem Gesamtpreis als „his words choose none of them“ zurückgefragt). Sonst keine Handelsablehnung.",
+  "cause_d2_or_misreading": "Kein D2-Fall: Die Ladeninhaberin änderte keinen Preis. Fehllesung durch Produktregel und Reparatur: trade.js:139 wertet eine Annahme mit Rückfrage-Endung („that's 6 gold, right?“) als Preisfrage, solange c.paid fehlt, und c.paid wird auf dem Planer-Weg nie gesetzt; „I count out the coins.“ im selben Satz half deshalb nicht. Die Reparatur wich auf das Zahlungszitat aus, das keine Warennamen enthält (wordsChoose). Ergebnis: Rückfrage statt Direktkauf oder Karte, entgegen D3."
+ },
+ "notes": [
+  "Kernbefund Handel (Klasse 1, t6): Der klare Kauf „I'll take a flint and tinder kit and a day's road rations — that's 6 gold, right?“ mit erzählter Zahlung wurde weder gebucht noch als Karte angeboten. Die Engine fragte nach allen 9 Positionen und behauptete, seine Worte wählten keine. Die Wiederholung ohne Fragezeichen (t7) buchte genau einmal 6 Gold. Geld blieb geschützt, D3 („klar direkt, unklar Karte“) wurde verfehlt.",
+  "Kernbefund Kampf (Klasse 1, t18): Der Überfall auf den schlafenden Wolf ergab NOTHING TO BOOK, weil der Story-Planer der Promptregel „Attacks, sneaking and # commands are handled elsewhere: no command.“ folgte; der erkannte Angriff (a0 attack/rogue.basic_attack) wurde verworfen. Kein Kampf, keine Erklärung, der Spieler sah nur Prosa bis „The blade was falling.“ Dazu t14: Gehen und Warten fielen mit „NOT TAKEN … one kind of action per message“ weg, der Erzähler überdeckte das.",
+  "D1 bestanden: Die Gebühr wurde erst in t9 genannt („twenty gold, one time“). Die klare Zustimmung in t10 registrierte direkt, mit einer Abbuchung von 20 Gold, Plakette und Rang Novice/F. Kein Metawissen im ganzen Lauf; alle Preise, Namen und Orte waren vorher sichtbar.",
+  "Erzähler und Extraktor: Anweisungstext in der Prosa (t5), erfundene „Beast Guild“ mit Auftragsversprechen (t7/t8; der Spieler folgte einen Zug lang), „two silver“ statt 30 Gold (t11), ein neuer Ort unter dem falschen Elternort (t17: Westapple-Obstgärten, HUD zeigt Eber L4–7). Extraktion in t8 unvollständig ohne sichtbaren Verlust. Die Korrektur „action 1 … not done“ entstand für ein gebuchtes GO (t13).",
+  "Spielqualität sonst gut: stimmige Markt-, Gilden- und Pirschszenen, Zeitbuchungen passend (Warten +120, Suche mit 50 % gelungen), Wolf wiederverwendet. Der alte Spieler schrieb lange, großgeschriebene Sätze mit wörtlicher Rede und nutzte das HUD kaum (1 gemischter Zug); dies ist kein Profilbruch, siehe profile_fidelity."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 1,
+  "turns_text": 15,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 16 bewerteten Eingaben (t3–t18) nach run.json turns[].via. Einziger gemischter Zug: t18 „open:combat-start“ öffnete nur den eingeklappten Abschnitt „Kampf beginnen“, ohne Aktion, Ziel und Senden; gesendet und gewertet wurde der Text. fidelity.py zählt deshalb hud_with_text 0. Als Kampfzug mit HUD gezählt: t18 (nur Abschnitt geöffnet, Kampfeinstieg scheiterte am Planer, nicht am HUD). „looks“ nach run.json turns[].looks (keiner). Keine HUD-Ablehnung, kein ungültiger Schlüssel. Die sichtbaren Knöpfe „Annehmen“ (t12) und die Zahlungsfelder wurden nicht benutzt."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Kurzer Leitfaden nu_s_trade_old (maxTurns 18) mit 16 bewerteten Eingaben; Eingabe 41 wird nicht erreicht."
+ },
+ "blockades": [],
+ "profile_fidelity": {
+  "value": null,
+  "note": "alter Spieler – Vergleich, kein Profilmaßstab",
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-TX-41004-T1 N1-GX-41001-T2 (nur lesend, Ausgabe nach stdout); nur zur Einordnung gemessen, nicht als Profilmaßstab gewertet",
+  "run": {
+   "inputs": 16,
+   "prose": 16,
+   "commands": 0,
+   "hud_share": 0.0,
+   "hud_buttons": 0,
+   "hud_with_text": 0,
+   "chars_median": 108.0,
+   "chars_p75": 128.5,
+   "chars_p90": 145.0,
+   "words_median": 22.0,
+   "sentences_mean": 1.25,
+   "asterisk_share": 0.0,
+   "quoted_share": 0.25,
+   "starts_lower_share": 0.0,
+   "i_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.69,
+   "apostrophe_dropped_per_msg": 0.0,
+   "planner_acts_mean_prose": 1.19,
+   "runner_hud": {
+    "turns": 16,
+    "hud_only": 0,
+    "mixed": 1,
+    "text": 15,
+    "share": 0.062
+   }
+  },
+  "reference_old_llm_pooled": {
+   "chars_median": 139.0,
+   "chars_p90": 229.0,
+   "words_median": 26.0,
+   "sentences_mean": 1.54,
+   "hud_share": 0.101,
+   "asterisk_share": 0.0,
+   "quoted_share": 0.279,
+   "starts_lower_share": 0.0,
+   "i_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.96,
+   "apostrophe_dropped_per_msg": 0.0,
+   "planner_acts_mean_prose": 1.3
+  },
+  "reference_profil": {
+   "chars_median": 55.0,
+   "chars_p90": 113.6,
+   "words_median": 11.0,
+   "sentences_mean": 1.57,
+   "hud_share": 0.341,
+   "asterisk_share": 0.899,
+   "quoted_share": 0.004,
+   "starts_lower_share": 0.924,
+   "i_lower_share": 0.982,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  }
+ },
+ "profile_fidelity_note": "alter Spieler – Vergleich, kein Profilmaßstab"
+}

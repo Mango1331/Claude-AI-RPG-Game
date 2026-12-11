@@ -1,0 +1,680 @@
+{
+ "run": {
+  "id": "N1-T-41003",
+  "order": "Nutzertest 11.12.2026, Bewertung eines Laufs (eval/N_EVAL_BRIEF.md, Maßstab D1–D7)",
+  "guide": "nu_s_trade (Stichprobe Handel: Läden und Einkauf in der Stadt, dann Gilde und Auftrag; maxTurns 18)",
+  "class": "Mage",
+  "persona": "Mage: friendly with a dry humour, curious about magic and about the people he works with.",
+  "seed": 41003,
+  "city": "Glassmere",
+  "commit": "a4f346c6",
+  "build": "4.3.0-c.6.6.287",
+  "run_dir": "runs/N1-T-41003/20261211-004446Z-nu_s_trade",
+  "end": {
+   "kind": "done",
+   "why": null
+  },
+  "end_class": "Regulär: Leitfadengrenze von 18 Eingaben erreicht. Gespeicherter Zustand integer (0 fold errors, 0 validation problems), keine Toasts, Seiten- oder Serverfehler, 0 safe continuations.",
+  "last_turn": 18,
+  "inputs_rated": 16,
+  "basis": "digest.md/digest.json, run.json (turns[].via, steps, looks, end), player.jsonl (Bildschirme und Entscheidungen), chat.jsonl (ir/plan/events), avereth-events.json; Produktcode a4f346c6 nur gelesen (src/v4/trade.js pickLines/acceptanceWhy, src/v4/planner.js priceConflictNote, src/v4/runtime.js Planreparatur, src/v4/world.js NOT BOUGHT). Nichts nachgespielt."
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "input": "*i look around and head towards the city to find the shops*",
+   "intent": "Sich umsehen und in die Stadt gehen, um die Läden zu finden",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Glassmere: he arrives there unless the story shows something stop him on the way\" → \"moved → loc.glassmere · time +15 (travel)\", d0 09:00 → 09:15; Prosa nennt den Laden, die Apotheke (\"An apothecary hung a green bottle as its sign two doors down\") und den Wegweiser \"GUILD HALL\" – Quelle der späteren Ziele. Interne Korrektur \"Your last reply left open what happened to: action 1\" ohne Wirkung (Ankunft gebucht, dem Spieler nicht gezeigt).",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 4,
+   "input": "*i walk into the general store and have a look at what they sell*",
+   "intent": "Den Gemischtwarenladen betreten und das Sortiment ansehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the general store, a place not known yet\" → \"place+ loc.glassmere.general_store (site, parent loc.glassmere) · moved → loc.glassmere.general_store · time +15 (travel)\", d0 09:15 → 09:30; entity+ npc.shopkeeper_woman. Preisliste der Prosa (\"Rations, travel pack of five — 3 gold\", \"Waterskin, waxed leather — 2 gold\", \"Flint and steel kit — 1 gold\", \"Torch, pine-pitch, bundle of three — 1 gold\" …) vollständig als offer.t8.1 mit 8 festen Zeilen übernommen (Chip \"Warenangebot (8)\"). ok: Laden als Ort in der Stadt.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 5,
+   "input": "just the rations, a waterskin, the flint kit and a bundle of torches *i say and pay 7 gold*",
+   "intent": "Rationen, Wasserschlauch, Feuerstein-Set und Fackelbündel kaufen und 7 Gold zahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.shopkeeper_woman (Ladeninhaberin, angelegt t4)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Preise in t4 sichtbar, 3+2+1+1 = 7, Gold 50. Plan offer.accept offer.t8.1 lines [l2,l3,l5,l6], agreed_gold 7 → \"ACCEPTS the offer — Rations, travel pack of five, Waterskin, waxed leather, Flint and steel kit, Torch, pine-pitch, bundle of three for 7 gold; he pays the shopkeeper.\" → \"transaction.completed {offer.t8.1, lines [l2,l3,l5,l6], gold 7}\", vier object.created beim PC, offer.closed accepted; Chip \"PURCHASE COMPLETE · -7 gold … COIN: 50 → 43 gold\"; Prosa \"Seven gold it is\". ok: D3 natürliche Zustimmung, mehrere Waren in einem Kauf, genau einmal gebucht, Erzählung = Buchung.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 6,
+   "input": "*i thank her and step back out onto the street, heading for the apothecary*",
+   "intent": "Sich bedanken, den Laden verlassen und zur Apotheke gehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.shopkeeper_woman (Ladeninhaberin, angelegt t4)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan go exit + go {new: the apothecary} → \"moved → loc.glassmere · time +15 (travel) · place+ loc.glassmere.apothecary_of_glassmere (site, parent loc.glassmere) · moved → loc.glassmere.apothecary_of_glassmere · time +15 (travel)\", d0 09:30 → 10:00, obwohl die Prosa die Apotheke \"Two doors along\" setzt; entity+ npc.apothecary_old (\"a narrow man, older\"). Der Extraktor nahm \"If it's a cough, it's two gold\" als bedingtes Angebot offer.t12.2; Chip an den Spieler \"NOT A BINDING OFFER — cough remedy (2 gold): it is conditional: only if what he is after is a cough. It cannot be bought yet.\"; Spielerbeobachtung danach: \"the engine returned a stray NOT A BINDING OFFER for a cough remedy\".",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Geringfügig: (a) ungefragter Ablehnungs-Chip für ein bloß bedingt erwähntes Angebot (Hustenmittel), vom Spieler als Störung bemerkt; (b) zwei Stadtwege à 15 min (Straße, dann Apotheke) = 30 min für 'two doors along'. Ohne Folgen für Geld oder Besitz."
+   }
+  },
+  {
+   "turn": 7,
+   "input": "*i lean on the counter* im after something useful for a new mage. potions maybe, anything that restores mana. what do you have and at what price",
+   "intent": "An der Theke nach Mana-Tränken und ihren Preisen fragen",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.apothecary_old (Apotheker, angelegt t6)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; Prosa: \"Small draft, a swallow. … Two gold.\" / \"Full draught. … Six gold, and I don't haggle on it\" / \"Concentrate, for emergencies. … Four gold\" / \"How many were you thinking of?\" → offer.created offer.t14.3 {l1 small draft 2, l2 full draught 6, l3 concentrate 4; alle terms firm}; Chip \"Warenangebot (3)\"; Gold 43 → 43. ok: Preisfrage weder als Kauf noch als Zahlung gelesen.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 8,
+   "input": "the small draft twice and the full draught *i say and pay 10 gold*",
+   "intent": "Zweimal den kleinen Trank (je 2) und einmal den großen (6) kaufen und 10 Gold zahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "retry": "changed",
+   "cause": "engine_false_refusal (Produkt, mit Planerkodierung): Der Planer kodierte 'the small draft twice' als doppelte Zeilen-ID [\"l1\",\"l1\",\"l2\"] mit agreed_gold 10. pickLines (src/v4/trade.js:229, Filter über includes) zählt l1 nur einmal → 2+6 = 8 ≠ 10 → 'agreed price 10 gold differs from this offer's 8 gold'; die Reparatur ließ agreed_gold fallen, der Konflikt blieb (consentClarify, runtime.js:323). priceConflictNote (src/v4/planner.js:591–595) nennt alle Zeilen des Angebots statt der gewählten → 'standing offer is 8 gold for' alle drei Tränke. Zwei Einheiten einer Zeile neben einer anderen sind in einem offer.accept nicht ausdrückbar (qty gilt nur für eine Zeile). Kein Händler-Preiswechsel (D2): Der Apotheker blieb bei 2/6/4. retry 'changed' wurde durch die falsche Karte veranlasst (t9 nimmt das vermeintliche 8-Gold-Angebot für drei andere Waren an).",
+   "npc_return": {
+    "who": "npc.apothecary_old (Apotheker, angelegt t6)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "new_issue:price_note_wrong_total_and_goods"
+   ],
+   "quality": 1,
+   "evidence": "Legitim: Preise t7 genannt, \"How many were you thinking of?\", 2×2+6 = 10, Gold 43. Plan offer.accept offer.t14.3 lines [\"l1\",\"l1\",\"l2\"], agreed_gold 10, price_evidence \"i say and pay 10 gold\"; Reparatur ohne agreed_gold; Systemantwort statt Erzählung: \"[SYSTEM // CLARIFY] apothecary's standing offer is 8 gold for small draft mana potion, a swallow, full draught mana potion, mana concentrate, for emergencies; you named 10 gold. Nothing changed hands. Accept the standing offer at its price, have it corrected, \" (Rest \"or deal with someone else?\" auf dem Bildschirm abgeschnitten); gespeichert offer.t14.3 l1 2, l2 6, l3 4 (alle drei = 12, seine Wahl = 10); Gold 43 → 43. Spielerbeobachtung: \"the system bundled the standing offer at 8 gold even though the three vials were priced at 2, 6 and 4\".",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Produktfehler: Eine richtige Zahlung (10 Gold für 2× klein + 1× groß) wurde als Preiskonflikt abgelehnt, und die Rückfrage nannte dem Spieler ein falsches Angebot (8 Gold für alle drei Tränke; tatsächlich 12). Ursache: pickLines entdoppelt die doppelte Zeilen-ID (Menge 2 geht verloren), priceConflictNote listet alle Angebotszeilen statt der gewählten. Fehllesung durch Engine/Planer, kein D2-Preiswechsel."
+   }
+  },
+  {
+   "turn": 9,
+   "input": "*i blink at the mixup* fine, your standing offer then. the small draft, the full draught and the concentrate for 8 gold *i say and pay 8 gold*",
+   "intent": "Das vom System genannte 'standing offer' annehmen: kleiner und großer Trank plus Konzentrat für 8 Gold, 8 Gold zahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": "Korrekte Ablehnung als Folge der falschen t8-Rückfrage: Der Händler nannte nie 8 für die drei Waren (gespeichert 2+6+4 = 12); die Grenze von 8 Gold wurde gehalten, nichts gebucht. Begründung des Chips irreführend: 'NOT BOUGHT … the seller's price was not recorded (a price the reply does not name)', obwohl die Antwort 'Twelve gold' nennt. Die Entscheidung dec.t8.1 prüfte nur das neue, als unverified verworfene 12-Gold-Paket der Antwort (world.js:4526 refusedOffer), nicht das offene offer.t14.3; richtig wäre 'above his limit of 8 gold' gewesen. Rechenfehler des Erzählers 'Eight gets you the draught and the concentrate' (6+4 = 10) zu Recht nicht gebunden (PRICE OPEN).",
+   "npc_return": {
+    "who": "npc.apothecary_old (Apotheker, angelegt t6)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok",
+    "new_issue:not_bought_reason_misleading"
+   ],
+   "quality": 2,
+   "evidence": "Plan pay {to npc.apothecary_old, amount_gold 8, for \"the small draft, the full draught and the concentrate\"} → \"BUYS — the small draft, the full draught and the concentrate if the price is at most 8 gold … above the limit he declines\" (decision dec.t8.1 max_gold 8); Prosa \"\\\"Twelve gold,\\\" he said. \\\"Two and six and four. I told you I don't haggle on the draught, and I meant it — the three together come to twelve.\\\"\" / \"He didn't reach for the coin\"; Chips \"PRICE OPEN — the apothecary for full draught mana potion plus mana concentrate, small draft mana potion plus mana concentrate: no binding total was named\" / \"NOT A BINDING OFFER — … (12 gold): the report does not say that this offer binds now\" / \"NOT BOUGHT — the small draft, the full draught and the concentrate: the seller's price was not recorded (a price the reply does not name)\"; decision.closed dec.t8.1 expired; Gold 43 → 43. ok: Grenze gehalten, keine Mehrbelastung. Erzählung und Engine waren sich über 12 einig; kein D2-Preiswechsel.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Leicht, Folgefehler von t8: Der Spieler nahm das von der Engine erfundene 8-Gold-Angebot an. Die Ablehnung selbst ist richtig, ihre Begründung ('price was not recorded') aber falsch, weil das offene Angebot offer.t14.3 (12) bei der Entscheidung nicht geprüft wurde."
+   }
+  },
+  {
+   "turn": 10,
+   "input": "fine, twelve it is. all three *i say and pay 12 gold*",
+   "intent": "Alle drei Tränke zum Gesamtpreis 12 Gold kaufen und zahlen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.apothecary_old (Apotheker, angelegt t6)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan (repariert) offer.accept offer.t14.3 lines [l1,l2,l3], agreed_gold 12, price_evidence \"pay 12 gold\" → \"ACCEPTS the offer — small draft mana potion, a swallow, full draught mana potion, mana concentrate, for emergencies for 12 gold; he pays the apothecary.\" → \"transaction.completed {offer.t14.3, lines [l1,l2,l3], gold 12}\", drei object.created, offer.closed accepted; Chip \"PURCHASE COMPLETE · -12 gold … COIN: 43 → 31 gold\"; Prosa \"Twelve for all three. Done.\" / \"The coin purse sat lighter by twelve.\" ok: einmal gebucht, Betrag = Händlerpreis seit t7, die abgelaufene 8-Gold-Entscheidung buchte nichts nach. Der ursprüngliche Wunsch (2× klein + groß für 10) blieb unerfüllt: anderer Warenkorb als in t8.",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 11,
+   "input": "*i tuck the bundle away and head out, looking for the adventurers guild*",
+   "intent": "Die Tränke einpacken und zur Abenteurergilde gehen",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 10:00 → 10:15; entity+ npc.glassmere_guild_clerk; Brett bei Ankunft mit 5 quest.created, Jagd- und Hüttenorte als place+ loc.glassmere.umland.* (parent loc.glassmere.umland); Prosa \"The board waited ten steps away.\"",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Nur der Reiter 'Wege & Ziele' geöffnet; der Zug ging mit dem Text ab."
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 12,
+   "input": "*i walk over to the board and scan the fresh notices for something a new mage can handle*",
+   "intent": "Am Brett die Aushänge nach einem Auftrag für einen Novizen durchsehen",
+   "mechanical": false,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"READS the Novice board\" → board.shown (5 listings), place.updated known reported; Prosa fasst die fünf Aufträge mit richtigen Belohnungen zusammen (60/80/50/30/45 gold = Brettdaten) und nennt die Gebühr: \"the Guild, he'd gathered on his way in, took its twenty gold for registration before any contract went active in his name\". Aber: \"The apothecary's name was on it — the same shop he'd walked out of not an hour past. She'd left a copper alembic\" (der Apotheker aus t6–t10 ist ein Mann, npc.apothecary_old; schon die Brettbeschreibung sagt \"The apothecary left her coppe…\").",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Apotheker wechselt das Geschlecht (t6 'a narrow man' → 'she'), schon im Auftragstext des Bretts und dann in der Erzählung. Keine mechanische Wirkung."
+   }
+  },
+  {
+   "turn": 13,
+   "input": "*i press accept on the alembic job, then walk to the counter* ill take the alembic job. also the registration, thats 20 gold right? *i ask and pay it*",
+   "intent": "Den Alembik-Auftrag annehmen (Brett-Knopf 'Annehmen' und Worte), zum Schalter gehen, nach der Gebühr fragen ('thats 20 gold right?') und zahlen",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": false,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "retry": "same",
+   "cause": "d1_card (D1-konform): Die Frage zur Gebühr ergibt die Registrierungskarte, keine Buchung bei unklarer Zustimmung. quest.accept als Nichtmitglied korrekt abgelehnt, mit Grund. legit bezieht sich auf den Registrierungsteil (Gebühr t12 genannt, 31 Gold, in der Halle); die vorangestellte Annahme war unzulässig.",
+   "npc_return": {
+    "who": "npc.glassmere_guild_clerk (Schreiberin, angelegt t11)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok",
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "HUD quest:quest.fetch_the_alembic_from_the_apothecarys_gathering_hut (\"Annehmen\") + Text; Plan quest.accept / guild.register / pay 20 → cmd.resolved quest.accept \"refused\" (\"not a Guild member\"), guild.register und pay \"pending\" (\"fee\"); Engine-Zeile \"CANNOT ACCEPT YET — … contracts are taken by Guild members and he is not registered yet. The Guild's registration fee is 20 gold, one-time … Registration card dec.pay.t12.1\"; Chips \"ACTION NOT POSSIBLE — \\\"i press accept on the alembic job, then walk to the counter\\\" → quest.accept: not a Guild member\" / \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 31 gold → 11 gold · to pay it and register, send on its own: #pay dec.pay.t12.1\"; Prosa \"Registration's twenty gold, one payment … Twenty gold, and then the alembic contract goes active in your name\"; Gold 31 → 31. ok: D1, die Frage ergibt eine Karte; die Gebühr war vorher sichtbar (t12).",
+   "hud": {
+    "steps": [
+     "quest:quest.fetch_the_alembic_from_the_apothecarys_gathering_hut"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Annahme per Brett-Knopf vor der Registrierung; das Produkt nannte den Grund und bot die Karte an."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_shown"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: Der Spieler tippt, er habe einen Knopf gedrückt ('i press accept on the alembic job'), und verkettet Annahme, Gang zum Schalter, Gebührenfrage und Zahlung. Das Produktergebnis ist normal bewertet (korrekt)."
+   }
+  },
+  {
+   "turn": 14,
+   "input": "aye thats fair *i count out twenty gold and slide it over the counter*",
+   "intent": "Der Gebühr zustimmen und 20 Gold über den Schalter schieben (Registrierung)",
+   "mechanical": true,
+   "via": "mixed",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.glassmere_guild_clerk (Schreiberin, angelegt t11)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD pay:dec.pay.t12.1 (\"Bezahlen…\", öffnet nur die Karte) + Worte; Plan pay {to npc.glassmere_guild_clerk, amount_gold 20, money \"twenty gold\"} → cmd.resolved \"resolved\"; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F … he receives his Guild plate. Paid: 20 gold.\" → transaction.completed {offer.registration, gold 20}, guild.registered {rank Novice, power_rank F}, object.created obj.guild_plate, decision.closed dec.registration / dec.pay.t12.1 accepted; Chip \"PURCHASE COMPLETE · -20 gold · Guild registration fee · COIN: 31 → 11 gold\". ok: D1, klare Zustimmung zur genannten Gebühr → direkt; eine Zahlung, Karte geschlossen, keine Doppelbuchung.",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t12.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Der pay:-Schlüssel öffnet nur die Karte; gebucht haben die getippten Worte (D1/D3 klare Zahlung). Karte danach als accepted geschlossen."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "card_confirmed"
+   },
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 15,
+   "input": "aye, stamp it please *i slide the guild plate into my pocket*",
+   "intent": "Den Alembik-Auftrag jetzt als Mitglied annehmen lassen, Plakette einstecken",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.glassmere_guild_clerk (Schreiberin, angelegt t11)",
+    "reused": true
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan quest.accept → \"ACCEPTS — \\\"Fetch the Alembic from the Apothecary's Gathering Hut\\\" at the Guild desk … RECOVER Copper Alembic (lost at: Apothecary's Gathering Hut; found anywhere, it counts); REACH Apothecary's Gathering Hut (not needed for the full goal)\" → quest.status listed → active, object.created obj.slip.fetch_the_alembic_…; Prosa \"Active in your name as of now. … pays you the forty-five\" (= 45 gold) und Weg \"out past the east pastures … off the sheep track that runs along the stream\". Aber \"She sells out of the shop by the gate\" (die Apotheke liegt laut t3/t6 'two doors down' vom Laden an der Hauptstraße, Apotheker männlich).",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Die Schreiberin verlegt die Apotheke 'by the gate' und macht den Apotheker weiter zu 'her'. Widerspricht t3/t6, ohne Buchung."
+   }
+  },
+  {
+   "turn": 16,
+   "input": "*i head out the east gate and follow the sheep track along the stream toward the gathering hut*",
+   "intent": "Durch das Osttor dem Schafpfad am Bach entlang zur Sammelhütte gehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan (repariert) go loc.glassmere.umland.apothecarys_gathering_hut (Ort seit t11 vom Brett, t12 'reported') → \"GOES — to Apothecary's Gathering Hut\" → \"moved → loc.glassmere.umland.apothecarys_gathering_hut · time +60 (travel)\", d0 10:15 → 11:15 (passt zu 'two miles or so'); quest.objective o2 met, Zettel \"PARTIAL TIER REACHED\"; Prosa endet am Hof \"The yard was his to cross when he chose.\"; den Schäfer verwarf das Produkt als Szenenfarbe (ambient). Weg in t15 von der Schreiberin genannt, kein Metawissen.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null
+  },
+  {
+   "turn": 17,
+   "input": "*i lift the hook off the latch and head inside, looking for the alembic*",
+   "intent": "Den Haken lösen, die Hütte betreten und nach dem Alembik suchen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the gathering hut, within Apothecary's Gathering Hut\" / \"SEARCHES the alembic … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 36) → SUCCESS — he finds Copper Alembic (obj.q.fetch_the_alembic_from_the_apothecarys_gathering_hut.a2) … (taking it is his own decision)\" → object.created (holder: die Hütte), anchor.bound how search; Prosa \"He lifted it out from among the baskets\" → \"REJECTED object.move:pc_inventory\", overreach.noted, Chip \"OVERREACH — the reply decided for Alaric what he had not decided … it was not applied · swipe to retell\"; doppelter Satz \"A shelf of stoppered jars along one side held roots and flowers gone papery, and a wide shelf of jars along one side held roots and flowers gone papery\"; \"two winters' worth of dust\" neben \"Rain had got in two days ago\"; time +10. ok: eine Identität des Auftragsgegenstands, die erzählte Mitnahme nicht gebucht.",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler lässt den Helden den Alembik eigenmächtig aufnehmen (die Engine verwirft das und meldet es); dazu ein doppelter Satz und Staub 'zweier Winter' nach einem Sturm vor zwei Tagen. Keine mechanische Wirkung."
+   }
+  },
+  {
+   "turn": 18,
+   "input": "*i press take on the copper alembic and tuck it under my arm, then head back down the sheep track toward town* there it is",
+   "intent": "Den Alembik nehmen, unter den Arm klemmen und den Schafpfad zurück in die Stadt gehen",
+   "mechanical": true,
+   "via": "text",
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "retry": null,
+   "cause": null,
+   "npc_return": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   },
+   "watch": [
+    "d4_recovery:ok",
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "Vorher Look \"✎ Take\" → \"no such control on the screen\", nichts gesendet (Testspieler), Zug dann per Text (run.json via text). Plan take obj.q.…a2 + go loc.glassmere → \"TAKES — Copper Alembic along.\" / \"GOES — to Glassmere\" → \"object.moved … to {entity: pc}\", \"moved → loc.glassmere · time +60 (travel)\", d0 11:25 → 12:25, Prosa \"a little before half past noon\"; Zettel \"READY — the Guild seal shows the contract fulfilled\". Prosa: \"the apothecary's shop by the gate fronting it with its shutter half out, a hand-painted mortar and pestle over the door\" (t6: grüne Flasche, zwei Türen vom Laden) und \"another man's, or woman's, distilling gear\"; das PULSE-Motiv (Lichtfleck im Bach) wurde thread.t17.1, die Ankunft blieb ungestört.",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: Der Spieler tippt 'i press take on the copper alembic' (Knopfdruck als Text) und verkettet Nehmen und Rückweg. Das Produktergebnis ist korrekt (TAKE, Ankunft, READY). Nebenbei Klasse 3: Apotheke 'by the gate' mit Mörserschild."
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Kein Abbruch: Der Lauf endete regulär an der Leitfadengrenze. Der Handelsfehler t8 kostete zwei zusätzliche Eingaben (t9, t10), blockierte das Spiel aber nicht.",
+ "trade_review": {
+  "prices_engine_vs_narrator": "Einig. Laden t4/t5: 3/2/1/1 und 7 gebucht = erzählt. Apotheke t7: 2/6/4 fest gespeichert (offer.t14.3); in t9 nennt der Erzähler dieselben 12 ('Two and six and four'), in t10 sind 12 gebucht und erzählt. Abweichung einzig in der Systemrückfrage t8 ('standing offer is 8 gold' für alle drei), einer Fehllesung der Engine. Der Rechenfehler des Erzählers in t9 ('Eight gets you the draught and the concentrate', richtig 10) blieb ungebunden.",
+  "booked_without_consent_or_twice": "Nein. Gebucht wurden nur t5 (-7), t10 (-12) und t14 (-20, Gebühr), jeweils einmal und genau zum zugestimmten Betrag. Die 8-Gold-Entscheidung dec.t8.1 verfiel ohne Buchung; die Registrierungskarte wurde mit der Wortzahlung geschlossen (keine zweite Abbuchung). Gold 50 → 43 → 31 → 11.",
+  "refusals": "t8 falsch (legitime 10-Gold-Wahl, Preise genannt, Gold reichte); t9 richtig (8 < Händlerpreis 12, Grenze gehalten, aber mit irreführender Begründung); t13 richtig (Annahme vor Mitgliedschaft; die Gebührenfrage ergab D1-konform eine Karte).",
+  "cause_d2_or_misreading": "Fehllesung durch Engine und Planer, kein D2-Preiswechsel: Der Apotheker änderte seinen Preis nie. Der Planer kodierte 'twice' als doppelte Zeilen-ID, pickLines entdoppelte sie (8 statt 10), priceConflictNote nannte alle Zeilen. Der scheinbare Wechsel 8 → 12, den der Spieler erlebte, stammt allein aus der falschen Rückfrage.",
+  "player_mixup_note": "'*i blink at the mixup*' (t9) bezieht sich auf diese falsche Rückfrage. Der Spieler bemerkte sie ('the system bundled the standing offer at 8 gold even though the three vials were priced at 2, 6 and 4'), folgte ihr aber und kaufte am Ende einen anderen Warenkorb (je 1× klein, groß, Konzentrat für 12) als gewollt (2× klein + 1× groß für 10)."
+ },
+ "notes": [
+  "Hauptbefund (Klasse 1, t8): Eine richtige Kaufwahl ('the small draft twice and the full draught … pay 10 gold' = 2×2+6) wurde als Preiskonflikt abgelehnt, und die Rückfrage nannte ein falsches Angebot (8 Gold für alle drei Tränke). Ursache sind die Entdoppelung doppelter Zeilen-IDs in pickLines (src/v4/trade.js:229) und priceConflictNote, das alle Angebotszeilen statt der gewählten nennt (src/v4/planner.js:591–595); Mengen >1 neben anderen Zeilen sind in einem offer.accept nicht ausdrückbar. Folge: t9 korrekt abgelehnt, aber mit falscher Begründung ('price was not recorded'); t10 Kauf aller drei Tränke für 12, also ein anderer Warenkorb. Keine Fehl- oder Doppelbuchung, kein D2-Fall.",
+  "D1/D3 sauber: Laden t5 (vier Waren, 7 Gold, eine Buchung), Apotheke t10 (12 Gold, eine Buchung), Grenze t9 gehalten. Gilde: 'thats 20 gold right?' (t13) ergab D1-konform die Registrierungskarte, 'aye thats fair *i count out twenty gold*' (t14) meldete direkt an (31 → 11, eine Zahlung, Karte geschlossen). Die Annahme vor der Mitgliedschaft wurde t13 korrekt abgelehnt, in t15 angenommen. Die Gebühr war ab t12 sichtbar: kein Metawissen.",
+  "Auftrag und Reise: Hütte +60 min, Engine-Suche t17 fand den Ankergegenstand (eine Identität); die vom Erzähler eigenmächtig erzählte Mitnahme wurde als OVERREACH verworfen. TAKE in t18 → READY, Rückweg +60 min passend zur Erzählung ('a little before half past noon'). Ortsbereiche korrekt (Läden in der Stadt, Hütte im Umland).",
+  "Erzählkontinuität (Klasse 3): Der Apotheker (t6 'a narrow man') wird ab dem Brett t12 zu 'she'; seine Apotheke steht ab t15/t18 'by the gate' mit Mörserschild statt mit grüner Flasche zwei Türen vom Laden (t3/t6). Dazu ein doppelter Satz und widersprüchliche Staubangabe in t17. Geringfügige Produktpunkte: ungefragter Chip 'NOT A BINDING OFFER — cough remedy' (t6, vom Spieler als 'stray' bemerkt), 30 min für 'two doors along' (t6), abgeschnittene CLARIFY-Zeile (t8), abgeschnittener Brett-Titel '…outside Glassmere, where t', gemischte deutsch-englische Bedienung (Spielerbeobachtung t4/t5).",
+  "Testspieler: Profilbrüche t13 ('i press accept …') und t18 ('i press take …'), beide Klasse 4. Ungültige HUD-Schlüssel ohne Senden in t2 (Erschaffung, 'action-mode=hud_free') und t18 ('✎ Take'). Unklar und nicht bewertet: Das gekaufte Konzentrat trägt use 'tool' ohne Wiederherstellungsprofil, und kleiner wie großer Trank haben dasselbe 25-MP-Profil (Preisprüfung: '2 gold … far below the guideline of about 20 gold'); im Lauf nicht benutzt."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 3,
+  "turns_text": 13,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 16 bewerteten Eingaben t3–t18. Mixed: t11 (Reiter 'Wege & Ziele', dann Text, gesendet), t13 (Brett 'Annehmen' + Text; die Annahme wurde vor der Registrierung korrekt abgelehnt, mit Karte), t14 (pay:dec.pay.t12.1 öffnet nur die Karte, die Worte zahlten; Karte als accepted geschlossen). harness 1 = t18: Look '✎ Take' ist kein gelisteter Schlüssel, nichts gesendet, der Zug ging per Text (via text). In der Erschaffung (t2) gab es außerdem einen ungültigen Look 'action-mode=hud_free'. Kein D6-Widerspruch zwischen HUD und Freitext, kein Kampf."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Der Lauf endet nach 18 Eingaben (Leitfaden nu_s_trade, maxTurns 18); Eingabe 41 wird nicht erreicht."
+ },
+ "profile_fidelity": null,
+ "profile_fidelity_note": "profil/scripts/fidelity.py fehlt im Labor (/home/user/lab/nutzertest/profil ist leer); nicht gemessen. Bewertet sind nur die Profilbrüche je Eingabe (t13, t18).",
+ "blockades": []
+}

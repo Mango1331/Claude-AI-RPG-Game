@@ -1,0 +1,471 @@
+{
+ "run": "N1-G-41001-T1",
+ "source": {
+  "run_dir": "/home/user/lab/nutzertest/runs/N1-G-41001-T1/20261211-004255Z-nu_s_guild",
+  "commit": "a4f346c6",
+  "build": "4.3.0-c.6.6.287",
+  "guide": "nu_s_guild",
+  "seed": 41001,
+  "player_model": "z-ai/glm-5.3-flash",
+  "end": {
+   "kind": "done",
+   "why": null
+  }
+ },
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Nach Alderwatch hinein und die Abenteurergilde suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch.guild_hall → \"GOES — to Adventurers' Guild hall, Alderwatch: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; Prosa \"Inside, the hall smelled of wax and old wood ... a clerk's counter with a wide wooden board beside it, notices crowded across its face.\"; Brett mit 5 Novizenaufträgen angelegt (quest.created ×5, Ring-Auftrag als Bergung). Zwei \"REJECTED person.new:ambient\" ohne Wirkung. Die nächste Eingabe geht direkt an den Tresen: Ankunft erkennbar. Gilde = Wissen aus dem Leitfaden/Startbildschirm, kein Metawissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "An den Tresen gehen, die Schreiberin ansprechen und sich als Neuling registrieren lassen wollen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok (D1, Gebühr noch nie genannt → nicht vorausgesetzt): Plan guild.register → \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... Let the clerk name the fee and explain; stop there: he has not agreed to pay. Registration card dec.pay.t4.1\"; Spieler sah \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.1\" und im HUD \"pay:dec.pay.t4.1 — \"Bezahlen…\"\"; Schreiberin: \"Registration with the Guild is a one-time fee of twenty gold.\" offer.created offer.registration (canon, 20 Gold); entity+ npc.clerk_alderwatch_guild; Gold 50 → 50. Er war seit Zug 3 in der Halle, der Gang zum Tresen braucht keinen Weg.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Der genannten Gebühr zustimmen („twenty gold it is“), sie bezahlen, Namen angeben und den Messstein-Test machen (Registrierung)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "ok (D1, klare Zustimmung zur in Zug 4 genannten Gebühr → direkte Anmeldung): Plan pay 20 an npc.clerk_alderwatch_guild → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; Spieler sah \"PURCHASE COMPLETE · -20 gold · Guild registration fee\" / \"COIN: 50 → 30 gold\"; Ereignisse transaction.completed {\"offer\":\"offer.registration\",\"lines\":[\"l1\"],\"gold\":20,\"seller\":\"guild\"}, guild.registered Novice/F, object.created obj.guild_plate, Gold 50 → 30, Statusleiste \"Gilde Novice\". guild.register als „redundant“ verworfen (richtig). Planer brauchte eine Reparaturrunde: \"pay seq 1: the money \"twenty gold it is\" is no single amount in his message (money_not_found)\" (Geldzitat lag außerhalb des Handlungszitats \"i say and pay the fee\"); zweite Antwort money null → Zahlwort „pay“ genügte; für den Spieler ohne Wirkung. Gebühr, Name und Stein waren in Zug 4 sichtbar („a name for the book, a hand on the stone“): kein Metawissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "„Bezahlen…“ öffnet nur die Rückfrage („Wirklich zahlen?“ / „Ja, zahlen“, hub.js paymentsHtml) und sendet nichts; er bestätigte nicht. Gesendet wurde nur sein Text (chat.jsonl Nachricht 10 ohne „#pay“); die Zahlung kam über D1 aus seinen Worten und wurde genau einmal gebucht, die Karte schloss danach (decision.closed dec.pay.t4.1 accepted). Kein Doppelbuchungsrisiko."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Sich bedanken, die Plakette nehmen und am Brett nach Novizenarbeit suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. NOTHING TO DO — he holds Guild plate already. / 2. READS the Novice board\"; Spieler sah \"ACTION NOT POSSIBLE — \"i take the plate\" → take: he holds it already\" und das Brett mit fünf Aufträgen samt Steuerelementen (\"quest:quest.the_ring_at_the_old_mile_stone — \"Annehmen\"\" u. a.); board.shown 5 listings. Erzählung Zug 5 \"She slid it across.\" gegenüber Buchung object.created obj.guild_plate holder pc. Der Erzähler zählte entgegen \"do not reproduce the catalogue or repeat every title, objective, reward and risk line\" alle fünf Titel mit Lohn auf (harmlos, stimmt mit dem Brett überein).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Harmlose Ungenauigkeit: Zug 5 erzählte die Plakette nur über den Tresen geschoben, gebucht war sie schon bei ihm; sein natürliches „i take the plate“ erschien deshalb als rote Zeile „ACTION NOT POSSIBLE“. Dazu wiederholt der Erzähler den Brettkatalog. Ohne mechanische Folge."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Ring-Auftrag („The Ring at the Old Mile Stone“) annehmen – als Rollenspieltext „press accept“ statt über das sichtbare Annehmen-Steuerelement",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 5,
+   "evidence": "Bildschirm vor dem Zug (player.jsonl Zeile 6) listete \"Guild board (in the chat): ... quest:quest.the_ring_at_the_old_mile_stone — \"Annehmen\"\"; gesendet wurde nur Text (run.json via text, keine HUD-Schritte). Plan quest.accept → \"ACCEPTS — \"The Ring at the Old Mile Stone\" at the Guild desk; the clerk logs it and hands him its contract slip ... RECOVER silver wedding band (lost at: the old mile stone on the west road; found anywhere, it counts); REACH the old mile stone on the west road (not needed for the full goal)\"; quest.status listed → active, object.created obj.slip.the_ring_at_the_old_mile_stone; HUD \"Active quests: The Ring at the Old Mile Stone — RECOVER silver wedding band (lost at: the old mile stone on the west road; found anywhere, it counts): open\". Für das Produkt ein gewöhnlicher, sofort gebuchter Zug.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch des Testspielers: Er beschreibt die HUD-Bedienung als Rollenspieltext („*i press accept on the ring contract*“), obwohl das Annehmen-Steuerelement (quest:quest.the_ring_at_the_old_mile_stone) auf dem Bildschirm stand. Das Produkt las es korrekt als quest.accept."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Nicken, den Vertragszettel einstecken und zur Tür hinaus (Richtung Westweg)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:stale_open_action_correction"
+   ],
+   "quality": 4,
+   "evidence": "Plan go loc.alderwatch (\"head for the doors\") → \"GOES — to Alderwatch\" → \"moved → loc.alderwatch · time +15 (travel)\", 09:15 → 09:30; Prosa \"The plate and slip rode inside his clothes as he passed under the lintel and out.\" ... \"Ahead lay the gate and the west road.\" (der Torabsatz steht am Ende doppelt). Extraktor {\"type\":\"nothing\"} (richtig: ein GO braucht keine Antwortzeile), trotzdem Korrektur \"Your last reply left open what happened to: action 1; the engine treats it as not done.\" – sie stand in Zug 9 unter CORRECTIONS im Erzählerkontext und widerspricht der gebuchten Ankunft. Reiter „Wege & Ziele“ nur angesehen. Die nächste Eingabe setzt am Südtor an: Ankunft erkennbar.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Produktfehler ohne sichtbare Spielwirkung: applyExtraction (src/v4/runtime.js Z. 1531) schreibt leftOpen auch für GO-Schlüssel, obwohl extract.js (owed) und failedExtraction GO-Schritte ausdrücklich ausnehmen („his ways arrive by default“). Der nächste Erzähler liest „the engine treats it as not done“ für einen Weg, den die Engine gebucht hat. Wiederholt in Zug 12; aus früheren Läufen bekannt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Durch das Südtor auf den Westweg hinaus zum alten Meilenstein gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go loc.alderwatch.umland.the_old_mile_stone_on_the_west_road → \"moved → loc.alderwatch.umland.the_old_mile_stone_on_the_west_road\", \"time +60 (travel)\", 09:30 → 10:30; Ort im Umland (< Alderwatch countryside), richtiges Gebiet; Erzählerkontext \"WAY TIME — the engine books 60 minutes on the road for this way: he arrives at about 10:30 (morning).\" gegen Prosa \"An hour and a half on the road, and here the day was quiet enough to hear the wind in the hedges.\"; HUD \"REACH the old mile stone on the west road (not needed for the full goal): done ✓ (part: ... reached — settles for 27 gold if he chooses)\". Südtor und Westweg hatte die Schreiberin in Zug 7 genannt (kein Metawissen). Die nächste Eingabe sucht am Stein: Ankunft erkannt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählte Reisedauer („An hour and a half on the road“) weicht von der gebuchten und dem Erzähler genannten Stunde ab. Die Buchung stimmt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Am Fuß des Steins Gras und Schlamm nach dem Ring absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SEARCHES the ring in the grass and mud at the base of the stone for a while. SEARCH CHECK (PER 5 vs 6): 45.45% (d100 88) → FAILURE — he finds nothing new this way\"; Spieler sah \"SEARCH — ... → FAILURE\"; Prosa \"The ring stayed lost. The search itself had cost the better part of the half-hour\"; time +30 (10:30 → 11:00). Der Fehlschlag ist ein regulärer Ausgang, ehrlich und ohne falsche Spur erzählt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Am Graben die Böschungen noch einmal langsam absuchen, bevor er aufgibt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 8) → SUCCESS — he finds silver wedding band (obj.q.the_ring_at_the_old_mile_stone.a2), the thing of the contract \"The Ring at the Old Mile Stone\": tell plainly what it is and where it lies here; he knows it now (taking it is his own decision).\"; object.created obj.q.the_ring_at_the_old_mile_stone.a2 (reservierte Identität, einmal angelegt); Prosa \"a silver band, worn nearly thin on one side ... There it lay, and the choice of picking it up was his.\"; HUD \"On the ground silver wedding band ✎ Take\"; time +20. Kleinigkeit: \"It had taken the third look\" (es war die zweite Suche).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Den Ring aufheben und einstecken („found you“), dann zurück in die Stadt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_alderwatch_guild)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction",
+    "d4_recovery:ok",
+    "new_issue:stale_open_action_correction"
+   ],
+   "quality": 3,
+   "evidence": "\"1. TAKES — silver wedding band along. / 2. GOES — to Alderwatch\"; object.moved {\"id\":\"obj.q.the_ring_at_the_old_mile_stone.a2\",\"to\":{\"entity\":\"pc\"}}; Spieler sah \"QUEST READY FOR TURN-IN — The Ring at the Old Mile Stone · its goal is met (the engine's check)\" (D4 ok: Anker-Identität ohne Kopie, Fund am Verlustort per Engine-Suche, TAKE → READY, REACH nicht nötig; ein Fund anderswo wurde in diesem Lauf nicht geprüft); \"moved → loc.alderwatch · time +60 (travel)\", 11:20 → 12:20. Die Prosa geht über das Ziel hinaus: \"The hall door stood open on its cool interior and the counter with the ledger ... The clerk was there — the same lean woman ... \"Back already.\"\" → scene.entered npc.clerk_alderwatch_guild, entity.updated {\"id\":\"npc.clerk_alderwatch_guild\",\"set\":{\"at\":\"loc.alderwatch\"}}; HUD \"Location: Alderwatch, Valedorn Crown\" / \"Present: Guild Clerk (Guild clerk)\". Im Erzählerkontext stand \"PEOPLE OF Alderwatch ... npc.clerk_alderwatch_guild — ... usually in Adventurers' Guild hall, Alderwatch; may or may not be here now\". Erneut Korrektur \"Your last reply left open what happened to: action 2; the engine treats it as not done.\" trotz gebuchter Ankunft.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler-Überschreitung mit mechanischer Wirkung: Gebucht ist nur seine Wahl „to Alderwatch“ (the city). Die Antwort führt ihn aber bis in die Gildenhalle an den Tresen. Der Extraktor meldet die Schreiberin anwesend, die Engine verlegt sie nach loc.alderwatch, und der Held bleibt auf Stadtebene. Damit ist die falsche Ablehnung in Zug 13 angelegt. Seine eigenen Handlungen (TAKE, GO) sind richtig gebucht."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "An den Tresen gehen, Ring und Vertragszettel hinlegen („found it in the ditch by the stone“) und den Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed_go (Folge der Erzähler-Überschreitung in Zug 12) → engine_refusal „not at a Guild hall“ → narrator_contradiction: Gebucht war er auf Stadtebene (loc.alderwatch), der Planer sah HERE = Alderwatch und PLACES = loc.alderwatch.guild_hall. Trotz „walk up to the counter“ und der eigenen Planerregel („HERE is the city, and PLACES names its Guild hall ... means GO to that hall“) plante er nur quest.turn_in, weil RECENT ihn schon am Tresen zeigte. Die Engine lehnte nach dem Zustand ab. Der Erzähler konnte das wegen seiner Prosa aus Zug 12 nicht erzählen und erfand einen anderen Grund (Schreiber Tallow in der Mittagspause). Der Extraktor übernahm diesen Grund als Faden. Der Spieler wartete daraufhin (Zug 14), statt in die Halle zu gehen. Ring und Zettel bleiben bei ihm, Gold 30 → 30, Auftrag READY, bis Laufende keine Auszahlung.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_alderwatch_guild)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency",
+    "new_issue:narrator_invented_refusal_reason"
+   ],
+   "quality": 2,
+   "evidence": "Planerkatalog \"HERE: Valedorn Crown › Alderwatch (loc.alderwatch)\" / \"PLACES: loc.alderwatch.guild_hall (Adventurers' Guild hall, Alderwatch)\"; Planerbegründung \"RECENT already places him at the counter area — the clerk addresses him. No go needed.\" → nur quest.turn_in; Engine \"CANNOT TURN IN — \"The Ring at the Old Mile Stone\": contracts are turned in at a Guild hall.\"; Spieler sah \"ACTION NOT POSSIBLE — \"found it in the ditch by the stone ... and slide the slip over too\" → quest.turn_in: not at a Guild hall\" und HUD \"Location: Alderwatch, Valedorn Crown\"; Prosa dagegen \"Tallow — our recorder — does the settlements, and he takes the nooning at the Mitre and Key, every day, regular as bells. The desk can't pay out without him and his book.\" ... \"Back here within the hour and it's silver in your hand before the bread cools.\"; HUD-Hinweis \"The Ring at the Old Mile Stone payout waits on recorder Tallow's signature; the clerk asks Alaric to return to the Guild hall within the hour, or wait there for her bread and a chair (request)\"; entity+ npc.tallow, place+ loc.alderwatch.the_mitre_and_key. Silber als Zahlungsmittel trotz \"Every sum of money is whole gold ... copper and silver are metals, never money\" (nur erzählt).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Falsche Ablehnung der Auftragsabgabe. Der Planer ließ trotz „walk up to the counter“ und Planerregel das GO in die Gildenhalle weg, weil die Prosa aus Zug 12 ihn schon am Tresen zeigte; die Engine lehnte nach dem Zustand richtig mit „not at a Guild hall“ ab. Der Erzähler erfand dann einen anderen Grund (Schreiber in der Mittagspause), der als Faden gespeichert wurde und den Spieler zum Warten statt zum Gang in die Halle brachte."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": false,
+    "id": "loc.alderwatch.guild_hall",
+    "note": "Rückkehr an den Gildentresen gewählt, gebucht blieb loc.alderwatch; keine Dublette, aber die Hallen-ID wurde nicht erreicht"
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Auf den Schreiber Tallow warten, sich auf den angebotenen Stuhl setzen und ein Stück vom Brot nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Tallow (npc.tallow, angelegt in Zug 13)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan activity wait 60 → \"WAITS for the recorder Tallow to return and settle the contract payout for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 13:20 (midday).\"; time +60 (wait), 12:20 → 13:20; scene.entered {\"id\":\"npc.tallow\",\"band\":null} (dieselbe ID wie in Zug 13), entity+ npc.hunter1 kurz; Prosa \"\"Bring it here and walk me through it. Where the stone sits, where the ditch runs, which side of the water you lifted it from. The client swears her husband drowned the thing in a card debt, and I've had to write a ruling on worse.\"\" (Auftrag: Witwer Marner, Ring seiner verstorbenen Frau). Brot ohne Buchung (Geschenk, verzehrt). Weiter gebucht auf loc.alderwatch, keine Abgabe bis Laufende (end done nach 14 Zügen, maxTurns 14).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Tallow verdreht die Auftragsdaten („The client swears her husband ...“; Auftraggeber ist der Witwer Marner) und verlangt eine zusätzliche Schilderung. Das ist erfundene Bürokratie ohne Buchung. Der Zug selbst (Warten) ist richtig gebucht, die Abgabe bleibt offen."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Kernbefund (Klasse 2, Kette Zug 12→13→14): Die fertige Bergung wurde nicht abgegeben. In Zug 12 erzählte der Erzähler den Rückweg über das gebuchte Ziel (Stadt) hinaus bis an den Gildentresen; die Schreiberin wurde auf Stadtebene verlegt. In Zug 13 plante der Planer trotz „walk up to the counter“ kein GO in die Halle, und die Engine lehnte richtig nach dem Zustand mit „not at a Guild hall“ ab. Der Erzähler erfand einen anderen Grund (Schreiber Tallow in der Mittagspause), HUD-Hinweis und Faden übernahmen ihn, und der Spieler wartete in Zug 14, statt in die Halle zu gehen. Laufende mit READY-Auftrag, 30 Gold, ohne Auszahlung.",
+  "D1 bestanden: Zug 4 ergab bei noch ungenannter Gebühr die Registrierungskarte, die Gebühr wurde erst genannt. Zug 5 registrierte mit klarer Zustimmung („twenty gold it is ... pay the fee“) direkt (−20 Gold einmal, Karte geschlossen, Plakette, Rang Novice/F). Der Klick auf „Bezahlen…“ öffnete nur die Rückfrage und buchte nichts. Die Reparaturrunde des Planers (money_not_found, Geldzitat außerhalb des Handlungszitats) blieb ohne Wirkung.",
+  "D4/Auftrag sauber: Brett und HUD zeigen „(lost at: …; found anywhere, it counts)“ und „REACH … (not needed for the full goal)“. Die Suche in Zug 10 scheiterte ehrlich, Zug 11 fand den Ring mit der reservierten Anker-ID, Zug 12 machte ihn per TAKE ohne Kopie READY. Ein Fund an anderem Ort kam in diesem Lauf nicht vor (nicht geprüft).",
+  "Produktkleinigkeiten (Klasse 1, ohne Spielwirkung): Die Korrektur „Your last reply left open what happened to: action N; the engine treats it as not done.“ entsteht für gebuchte GO-Schritte (Zug 8, Zug 12; runtime.js applyExtraction filtert GO-Schlüssel nicht wie extract.js/failedExtraction) und geht in den nächsten Erzählerkontext. Die Brett-Steuerelemente „Annehmen“ stehen nach der Annahme bis Laufende im Chat, auch für den angenommenen Auftrag und außerhalb der Halle. „ACTION NOT POSSIBLE“ erscheint für das Nehmen der schon gebuchten Plakette (Zug 6).",
+  "Spielqualität sonst gut: lebendige, stimmige Szenen (Halle, Messstein, Westweg, Graben), Zeiten im Wesentlichen passend, keine Metawissensfälle. Kleine Erzählfehler: 1,5 h statt 60 Min. (Zug 9), „silver in your hand“ (Zug 13), Tallow verdreht den Auftraggeber (Zug 14), doppelter Torabsatz (Zug 8). Profilbruch des Testspielers in Zug 7 (Klasse 4). Regulärer Abschluss „done“ bei maxTurns 14: kein Produktabbruch."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 2,
+  "turns_text": 10,
+  "combat_turns_hud": 0,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 12 bewerteten Eingaben (Zug 3–14). Beide gemischten Züge enthalten nur Ansichten: Zug 5 „pay:dec.pay.t4.1“ öffnete die Zahlungsrückfrage ohne Bestätigung, Zug 8 „tab-travel“. Gesendet und gebucht wurde jeweils der Text. Keine HUD-Ablehnung, kein ungültiger Schlüssel. In Zug 7 nutzte der Spieler das sichtbare „Annehmen“-Steuerelement nicht und tippte „press accept“ (profile_break). Die Brett-Steuerelemente „Annehmen“ blieben nach der Annahme bis Laufende sichtbar (veraltete Bedienelemente, nicht benutzt)."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_after_40": 0,
+  "note": "Kurzer Stichprobenleitfaden nu_s_guild (12 Eingaben nach der Erschaffung): es gibt keine Eingabe ab Nr. 41."
+ },
+ "blockades": [],
+ "profile_fidelity": {
+  "value": null,
+  "note": "profil/scripts/fidelity.py ist im Labor nicht vorhanden (nutzertest/profil ist leer), daher nicht gemessen. Längen alle unter 220 Zeichen, Kleinschreibung durchgehend. Einziger Profilbruch: Zug 7."
+ }
+}

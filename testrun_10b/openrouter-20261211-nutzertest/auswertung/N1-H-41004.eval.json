@@ -1,0 +1,812 @@
+{
+ "run": "N1-H-41004",
+ "run_dir": "runs/N1-H-41004/20261211-004731Z-nu_s_hunt",
+ "candidate": "N1 (avereth-engine a4f346c6, Build 4.3.0-c.6.6.287)",
+ "guide": "nu_s_hunt (Warrior)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go → loc.glassmere.guild_hall; \"GOES — to Adventurers' Guild hall, Glassmere: he arrives there unless the story shows something stop him on the way\"; \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; Prosa endet am Schalter: \"The couple at the counter finished; the clerk slid a signed slip across the wood and looked past them. \\\"Next.\\\"\"; Brett mit 5 Aufträgen erzeugt (quest.created ×5), entity+ npc.clerk1.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Zum Schalter gehen, sich vorstellen und um Registrierung bitten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg: Registrierung nach D1 richtig offen gelassen, weil ihm die Gebühr vor dieser Nachricht nicht genannt war; die Engine bot die Registrierungskarte an und ließ die Angestellte Gebühr und Ränge erklären.",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go {scene: \"the counter\"} + guild.register; \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... Let the clerk name the fee and explain; stop there: he has not agreed to pay. Registration card dec.pay.t4.2\"; Bildschirm \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold\"; Prosa \"Twenty gold, once, and that's you in for life.\"; offer.created offer.registration (canon); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Die genannte Gebühr von 20 Gold zahlen und sich ins Buch eintragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD \"pay:dec.pay.t4.2\" („Bezahlen…“) öffnete nur die Karte; Plan aus den Worten: pay 20 an npc.clerk1 (\"money\": \"the 20 gold\") + guild.register; \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; Bildschirm \"PURCHASE COMPLETE · -20 gold · Guild registration fee / COIN: 50 → 30 gold\"; P transaction.completed offer.registration, guild.registered, object.created obj.guild_plate; gold 50 → 30 (einmal).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:<id> öffnet nur die Zahlungskarte; gebucht wurde über die eigenen Worte (D1: klare Zustimmung zur in t4 genannten Gebühr), nicht über die Karte; keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Das Beratungsangebot des Veteranen (2 Gold) ablehnen und das Brett selbst lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan offer.decline offer.t10.2 + board.read; \"1. DECLINES — the veteran's offer. / 2. READS the Novice board\"; P offer.closed {\"id\":\"offer.t10.2\",\"status\":\"declined\"}, board.shown (5 listings); Prosa \"\\\"Suit yourself.\\\" The veteran straightened up and drifted back toward the brazier\"; gold 30 → 30.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Adder-Auftrag annehmen (tippt dazu, er drücke den Annehmen-Knopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "profile_break",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan quest.accept quest.adder_at_the_sheep_ford; \"ACCEPTS — \\\"Adder at the Sheep Ford\\\" at the Guild desk ... the notice's one large adder sunning itself at the sheep ford ... is only where they were seen, not a condition\"; P quest.status listed → active, object.created obj.slip.adder_at_the_sheep_ford; HUD danach \"Adder at the Sheep Ford — 0/1 defeated\"; Erzählung setzt keine Zusatzbedingung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: Der Spieler tippt „i take it and press the accept button“, statt den angebotenen Knopf „quest:quest.adder_at_the_sheep_ford — Annehmen“ zu drücken (Profil: „You never write that you pressed a button“). Produktergebnis normal: die Annahme wurde aus den Worten gebucht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Dem Veteranen zunicken und nach Norden über die Millrace Road zur Schaffurt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go → loc.glassmere.umland.the_sheep_ford_on_the_glassmere_stream (Brett-Ort aus t3/t6, keine Neuanlage); \"moved → loc.glassmere.umland.the_sheep_ford_on_the_glassmere_stream · time +60 (travel)\", d0 09:15 → 10:15; Prosa endet an der Furt: \"on a flat grey rock at the water's edge close to the reed bed, something long and dark lay stretched in the morning sun\"; entity+ mon.adderford_sunner (L1). Abweichung nur erzählt: Angestellte in t7 \"Half an hour's walk\", gebucht 60 Minuten.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Sich der Schlange auf dem flachen Stein langsam mit bereitem Schwert nähern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan move closer → mon.adderford_sunner (sprint null); \"MOVES — one step closer to Adder A (MEDIUM → SHORT)\"; scene.position SHORT; Prosa \"He was still three steps out when the adder's head came up off the rock\"; HUD danach \"Present: Adder A (SHORT) [awareness: aware]\". „approach slowly“ als ein Schritt gelesen, kein Sprint, kein Angriff – richtig; die Schlange bleibt außer Schwertreichweite.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Der Schlange in den Hals schlagen, solange der Kopf oben ist (HUD: nur Abschnitt „Kampf beginnen“ geöffnet)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "range (richtige Ablehnung nach geltender Regel): Adder A stand auf SHORT, Basic Attack reicht nur ENGAGED, und die Worte erklären keine Annäherung; der HUD-Schritt öffnete nur den Abschnitt „Kampf beginnen“, ohne Aktion oder Ziel. Die Engine nannte Grund und Abhilfe („step closer first“), nichts verbraucht, der Erzähler blieb dabei. Das ist ein gewollter Schutz (Worte ohne Annäherung bleiben abgelehnt), während der HUD-Angriff die Annäherung selbst ergänzt (t20). Folge: eine Zusatzeingabe bis zum ersten Treffer; t11 wiederholte den Schlag mit erklärtem Schritt und traf.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:reach_words_vs_hud_approach"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill (skill null) → mon.adderford_sunner; outcome {kind: combat, illegal: \"Adder A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first)\", not_started: true}; Bildschirm \"COMBAT — not possible: Adder A is at SHORT; ... (step closer first). Nothing spent, nothing rolled.\"; Prosa \"The strike he wanted was not there yet.\"; HUD vorher \"open:combat-start — \\\"Kampf beginnen\\\" (a folded section: closed; using it opens it)\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "nur der Abschnitt „Kampf beginnen“ wurde geöffnet, keine Aktion und kein Ziel gewählt; der Zug ging als Text ab und wurde wegen Reichweite mit Hinweis „step closer first“ abgelehnt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Den letzten Schritt schließen und der Schlange in den Hals schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan move closer (sprint false) + use_skill → mon.adderford_sunner; \"COMBAT START ... Adder A (moves SHORT → ENGAGED): Bite → Alaric / 1 damage → Alaric HP 85 - 1 = 84 / Alaric: Basic Attack → Adder A · STA 100 - 5 = 95 / 21 damage → Adder A HP 20 - 21 → 0 DEFEATED ... COMBAT END — Adder A defeated · +60 XP\"; Loot \"F-Rank Adder Skin ×1 / F-Rank Adder Fang ×1 / F-Rank Adder Venom Sac ×1\"; object.marked obj.slip.adder_at_the_sheep_ford \"READY — the Guild seal shows the contract fulfilled\"; HUD \"Adder at the Sheep Ford — 1/1 defeated\". „close the last stride“ als Annäherung + Angriff gelesen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Klinge abwischen und über die Millrace Road zurück zur Gildenhalle in Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Angestellte am Schalter (npc.clerk1)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go → loc.glassmere.guild_hall; \"moved → loc.glassmere.guild_hall\" (dieselbe ID wie t3) · time +60, d0 10:15 → 11:15; scene.entered npc.clerk1 (keine Neuanlage; \"REJECTED person.new:ambient\"); Prosa \"behind it sat the same bored clerk ... Recognition crossed her face, mild and unhurried.\" Abweichung nur erzählt: t11 \"The road home to Glassmere ... lay half an hour behind him\", gebucht 60 Minuten.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 13,
+   "intent": "Den erfüllten Adder-Auftrag abgeben (legt Zahn und Giftsack als Beweis auf den Schalter)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan quest.turn_in quest.adder_at_the_sheep_ford; \"TURNS IN — \\\"Adder at the Sheep Ford\\\": the world has established the contract outcome; the Guild accepts the turn-in and pays 35 gold. Wallet 65 gold. The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his.\"; Bildschirm \"GUILD PAYOUT · +35 gold · Guild payout: Adder at the Sheep Ford / COIN: 30 → 65 gold\"; P quest.status active → completed, xp.changed +115, level.up 2; Zahn und Giftsack bleiben im Besitz (kein Besitzwechsel).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Freie Attributpunkte verteilen: STR 3, VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +3 -> 9 / VIT +2 -> 8 / Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; P stat.assigned STR 3, VIT 2; die 5 Punkte stammen aus dem Stufenaufstieg in t13 (Statusleiste \"5 freie Attributpunkte\"). #assign gehört zu den öffentlichen Befehlen des Profils (kein Metawissen).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Münzen einstecken, aufs Brett schauen und den Wolfsauftrag nehmen (HUD: Annehmen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Frau mit der Schürze = Marn of Smethwick (npc.npc_apron_woman, seit t6)",
+    "reused": false
+   },
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "HUD \"quest:quest.cull_the_wolf_pack_of_the_north_hills\" (Annehmen) + Worte; Plan board.read + quest.accept; P quest.status listed → active, obj.slip.cull_the_wolf_pack_of_the_north_hills; Angestellte \"Four kills, seventy-five gold ... Where you find them and kill them counts, so long as it's grown wolves and it's your fight that kills them\" (= Zählregel). Prosa \"From the wall the apron woman crossed the floor ... \\\"I'm Marn of Smethwick\\\"\" → \"entity+ npc.marn_of_smethwick Marn of Smethwick\"; HUD \"Present: Clerk (clerk) [awareness: aware] · Townswoman (townswoman) · Marn Of Smethwick (townswoman)\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_wolf_pack_of_the_north_hills"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "NPC-Dublette: Die Frau mit der Schürze (npc.npc_apron_woman, seit t6, Brunnen in Smethwick) stellt sich als „Marn of Smethwick“ vor; der Extraktor legt npc.marn_of_smethwick neu an, statt die vorhandene Person zu benennen. Das HUD zeigt zwei Personen. Ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Marn höflich absagen, weil der erste Auftrag vorgeht (HUD: nur Reiter „Wege & Ziele“ geöffnet)",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Marn of Smethwick (npc.marn_of_smethwick)",
+    "reused": true
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "Plan [[]] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message; no journey to another place was booked.\" (die Worte wählen keine Bewegung); Prosa \"then she was through the door into the midmorning street, the apron woman trailing after her with a last look back\"; W scene.left npc.marn_of_smethwick und scene.left npc.npc_apron_woman; thread.set \"Marn will ask again about her fouled well another day ... ask for Marn\" (im HUD als Lead).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter „Wege & Ziele“ wurde geöffnet, kein Ziel gewählt; der Zug ging mit den Worten ab"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Folge der Dublette aus t15: Der Erzähler lässt Marn gehen und „the apron woman“ hinter ihr hergehen, eine Person wird als zwei erzählt. Marns eigene ID wird korrekt weiterverwendet und ihr Anliegen als Spur gespeichert."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Weiteres ablehnen („no thank you“) und durch das Nordtor zu den Schafweiden gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "new_issue:place_name_raw_phrase"
+   ],
+   "quality": 4,
+   "evidence": "Plan go {new: \"out the north gate to the sheep walks\"}; \"GOES — to out the north gate to the sheep walks, a place not known yet\"; \"place+ loc.glassmere.umland.out_the_north_gate_to_the_sheep_walks (site, parent loc.glassmere.umland)\" · time +60, d0 11:15 → 12:15; Prosa \"The sheep walks announced themselves before the sheep did\"; entity+ npc.shepherd1 (\"leaning on a fence post\"); Statusleiste \"65 gold · out the north gate to the sheep walks\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der neue Ort heißt wörtlich nach der Spielerphrase „out the north gate to the sheep walks“ (Planer {new: …}, so in Statusleiste und HUD). Gebiet (Umland) und Ankunft stimmen; ohne Buchungswirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Zum Schäfer am Zaunpfahl gehen und fragen, wo sich das Wolfsrudel zuletzt gezeigt hat",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schäfer am Zaunpfahl (npc.shepherd1)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go {scene: \"the shepherd leaning on the fence post\"}; \"MOVES — to the shepherd leaning on the fence post, within out the north gate to the sheep walks\"; keine Neuanlage des Schäfers (nur entity+ npc.hodic für den genannten Hodic), Fakten an npc.shepherd1: \"points\" \"toward the scrub slope north and a little west, where the wolf pack was tracked\"; Prosa \"Tracks carried on toward the dry gully past the blackthorn, that way.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Dem Schäfer danken und den Hang hinauf zur trockenen Rinne hinter dem Schwarzdorn gehen, auf den Ginster achtend",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go → loc.glassmere.umland.the_scrub_hills_north_of_glassmere (Brett-Ort aus t3/t6) + activity search; \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 30) → SUCCESS\"; moved → scrub hills · time +60, \"place+ loc.glassmere.umland.the_scrub_hills_north_of_glassmere.wolf_lair_in_the_hollow_under_the_rock_slab_in_the_dry_gully (site, parent loc.glassmere.umland.the_scrub_hills_north_of_glassmere)\" · time +15, d0 12:15 → 13:50; quest.progressed \"find the wolves' lair\" done; Bildschirm \"VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size\"; HUD \"Hunt: Cull the Wolf Pack of the North Hills: counts here — wolf, wolf\". Suche aus „watching my feet in the gorse“ großzügig gelesen, harmlos (Erfolg, Ziel des Spielers).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Den Kampf gegen die nähere Wölfin beginnen: Schwert bereit, Blick auf den großen Wolf (HUD: Ziel Wolf A, Basic Attack, Senden)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_block:ok",
+    "new_issue:narrator_meta_words"
+   ],
+   "quality": 4,
+   "evidence": "Erster Versuch (look, nicht gesendet): HUD \"open:combat-start\", \"action:move:closer\" → \"the game did not send your turn: HUD-Auswahl nicht sendbar: Aktionsziel wählen. (oder „Entfernen“: nur der Text wird gesendet)\" (zwei Wölfe, kein Ziel). Gesendet: aim Wolf A + Basic Attack + action-send; Plan move closer + use_skill warrior.basic_attack → mon.monlair_wolf_a; \"COMBAT START ... Wolf A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) — closing distance / Alaric: moves closer / Alaric: Basic Attack → Wolf A · STA 95 - 5 = 90 / 23 damage → Wolf A HP 32 - 23 = 9 / — Round 2 — / Wolf A: Bite → Alaric / 5 damage → Alaric HP 84 - 5 = 79\". D6: der Text „keep my eyes on the big one“ (laut t19 eher Wolf B) wählt keine Handlung gegen Wolf B; die Absicht des Spielers „start the fight on the nearer wolf“ deckt sich mit der Auswahl, kein echter Widerspruch. Prosa \"a hammer-blow of pressure more than a wound, five points of it\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.monlair_wolf_a",
+     "action:skill:warrior.basic_attack",
+     "open:combat-start (already open: not clicked)",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "erste Auswahl „Näher gehen“ ohne Ziel nicht sendbar („Aktionsziel wählen“); bei zwei Wölfen eine nötige Angabe mit klarer Meldung; der zweite Anlauf mit Ziel und Angriff ging in derselben Eingabe ab und ergänzte die Annäherung selbst"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler nennt einen Spielwert in der Prosa („five points of it“); Kampfablauf sonst stimmig."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Die verwundete Wölfin erledigen, bevor sie wieder heranzieht (HUD: Ziel Wolf A, Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "Plan use_skill warrior.basic_attack → mon.monlair_wolf_a; \"Alaric: Basic Attack → Wolf A · STA 90 - 5 = 85 / 25 damage → Wolf A HP 9 - 25 → 0 DEFEATED ... COMBAT END — Wolf A defeated · +180 XP ... LEVEL UP → Level 3\"; HUD \"Cull the Wolf Pack of the North Hills — 1/4 defeated\"; Prosa \"Ninety feet up the rim, the big wolf's tracks in the dust ran off westward. Two of four, now.\"; Korrektur \"The engine's fights have killed 1 of the she-wolf's (1 still alive here): the deaths the last reply told of beyond that did not happen, and nothing remembers them.\"; REJECTED memory:engine_owned_combat.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.monlair_wolf_a",
+     "select-skill:warrior.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler zählt „Two of four, now“, gebucht und im HUD steht 1/4 (Wolf B zog ab). Die Engine verwarf die passende Erinnerung und zeigte eine Korrektur mit verstümmelter Bezeichnung („killed 1 of the she-wolf's“). Ohne Buchungswirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Freie Attributpunkte verteilen: STR 3, VIT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +3 -> 12 / VIT +2 -> 10 / Free Stat Points left: 0\"; P stat.assigned STR 3, VIT 2; die Punkte stammen aus \"LEVEL UP → Level 3 (+5 free Stat Points) · spend them with #assign <STAT> <n>\" (t21). Das Endbild zeigt die Spielernachricht als Markdown-Überschrift „assign STR 3 VIT 2“ (nur Darstellung, Befehl ausgeführt).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "Gesamtbild: 20 bewertete Eingaben (t3–t22), 19 legitim und alle 19 sofort ausgeführt, eine richtige Ablehnung (t10, Reichweite), keine falsche Ablehnung, keine Fehlbuchung, keine Kette. Registrierung nach D1: t4 Karte, weil die Gebühr noch nicht genannt war; t5 direkte Buchung auf „i pay the 20 gold“ (die HUD-Taste pay:<id> öffnete nur die Karte, keine Doppelbuchung). Adder-Auftrag angenommen, Kill gezählt (READY), abgegeben (+35 Gold, +115 XP); Wolfsauftrag angenommen, 1/4 richtig gezählt. Regulärer Endgrund done nach 22 Zügen (Leitfadengrenze), vor der Wolfsabgabe.",
+  "Kampfeinstieg: Bei der Schlange brachte „approach slowly“ (t9) nur ein Band (MEDIUM → SHORT). In t10 öffnete das HUD nur den Abschnitt „Kampf beginnen“, und der getippte Schlag ohne Annäherungswort wurde regelgerecht abgelehnt („no movement was declared with it (step closer first)“). Erst t11 („close the last stride and strike“) begann den Kampf und tötete die Schlange: eine Zusatzeingabe. Bei den Wölfen war der erste HUD-Versuch („Näher gehen“ ohne Ziel) nicht sendbar („Aktionsziel wählen“). Ziel, Basic Attack und Senden begannen dann den Kampf in derselben Eingabe, mit selbst ergänzter Annäherung und 23 Schaden (t20); t21 brachte den Kill. Asymmetrie: Der HUD-Angriff ergänzt den Schritt, Worte ohne Annäherungswort werden abgelehnt (gewollter Schutz, aber Ursache der Zusatzeingabe).",
+  "D6: Im Lauf trat kein echter Widerspruch zwischen HUD und Freitext auf. In t20 steht „keep my eyes on the big one“ (laut Erzählung eher Wolf B) neben der Auswahl Wolf A; der Text wählt keine Gegenhandlung, die Auswahl lief wie vom Spieler gewollt („nearer wolf“). Der erklärende D6-Pfad (Auswahl, Widerspruch, einfache Lösung) wurde damit nicht geprüft. t15 (Annehmen + Worte) und t21 (Ziel/Fähigkeit + Worte) waren deckungsgleich.",
+  "NPC- und Ortskontinuität: Die Angestellte (npc.clerk1) und die Gildenhalle (t12) sowie der Schäfer (npc.shepherd1, t17 → t18) behielten dieselbe ID. Marns Anliegen wurde als Spur gespeichert und im HUD gezeigt. Dublette: Die Frau mit der Schürze (npc.npc_apron_woman, t6) wurde bei ihrer Vorstellung als Marn neu angelegt (t15, npc.marn_of_smethwick). Das HUD zeigte zwei Personen, und in t16 ging „the apron woman“ hinter Marn her (Klasse 3).",
+  "Kleinigkeiten: Profilbruch t7 (Knopfdruck getippt, Klasse 4); Erzähler zählt „Two of four, now“ bei gebuchten 1/4 (t21, Korrekturtext verstümmelt); Ortsname aus der Spielerphrase „out the north gate to the sheep walks“ (t17); erzählte „half an hour“ gegen gebuchte 60 Minuten (t8/t12); Spielwert in der Prosa („five points of it“, t20). Profiltreue: Kleinschreibung, Sternchen und keine Apostrophe getroffen. Der Spieler schrieb aber länger (Median 71.5 Zeichen, 15.0 Wörter) und nutzte das HUD selten (Anteil 0.15, keine reine Knopfeingabe). Der Mensch der HUD-Ära liegt bei 43.5 Zeichen und einem HUD-Anteil von 0.621."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 6,
+  "turns_text": 14,
+  "combat_turns_hud": 3,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 20 bewerteten Eingaben nach run.json turns[].via. Gemischt waren: t5 (Zahlungskarte geöffnet, die Worte zahlten), t10 (nur Abschnitt „Kampf beginnen“ geöffnet, Text wegen Reichweite richtig abgelehnt), t15 (Annehmen-Knopf + Worte), t16 (nur Reiter „Wege & Ziele“), t20 (ein nicht gesendeter Versuch „Aktionsziel wählen“, dann Ziel + Angriff + Senden) und t21 (Ziel + Fähigkeit). Keine reine HUD-Eingabe, obwohl das Profil Annehmen/Abgabe oft nur per Knopf vorsieht. fidelity.py zählt 3 HUD-mit-Text-Eingaben, weil dort reine Reiter- oder Abschnittsöffnungen nicht zählen. Die Kampfzüge mit HUD sind t10, t20 und t21."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Kurzlauf (Leitfaden nu_s_hunt, maxTurns 22) mit 20 bewerteten Eingaben; keine Eingabe ab 41. Bis zum Ende gab es keine Weltdrift mit Buchungswirkung; Drift nur erzählerisch (Marn-Dublette t15/t16, Zählung t21)."
+ },
+ "blockades": [],
+ "profile_fidelity": {
+  "source": "python3 -I /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-H-41004",
+  "run": {
+   "inputs": 20,
+   "prose": 18,
+   "commands": 2,
+   "hud_share": 0.15,
+   "hud_buttons": 0,
+   "hud_with_text": 3,
+   "chars_median": 71.5,
+   "chars_p75": 88.8,
+   "chars_p90": 104.1,
+   "words_median": 15.0,
+   "sentences_mean": 1.67,
+   "asterisk_share": 1.0,
+   "quoted_share": 0.0,
+   "starts_lower_share": 1.0,
+   "i_lower_share": 1.0,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.22,
+   "planner_acts_mean_prose": 1.22
+  },
+  "reference_profil_hud_era": {
+   "inputs": 95,
+   "prose": 40,
+   "commands": 13,
+   "hud_share": 0.621,
+   "hud_buttons": 42,
+   "hud_with_text": 14,
+   "chars_median": 43.5,
+   "chars_p75": 69.2,
+   "chars_p90": 98.0,
+   "words_median": 9.0,
+   "sentences_mean": 1.55,
+   "asterisk_share": 0.675,
+   "quoted_share": 0.0,
+   "starts_lower_share": 0.875,
+   "i_lower_share": 0.967,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.57,
+   "planner_acts_mean_prose": 0.55
+  },
+  "reference_profil": {
+   "inputs": 399,
+   "prose": 237,
+   "commands": 52,
+   "hud_share": 0.341,
+   "hud_buttons": 110,
+   "hud_with_text": 21,
+   "chars_median": 55.0,
+   "chars_p75": 81.0,
+   "chars_p90": 113.6,
+   "words_median": 11.0,
+   "sentences_mean": 1.57,
+   "asterisk_share": 0.899,
+   "quoted_share": 0.004,
+   "starts_lower_share": 0.924,
+   "i_lower_share": 0.982,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  },
+  "remark": "Stilmerkmale (Kleinschreibung, i klein, Sternchen, keine Apostrophe, keine Anführungszeichen) liegen auf oder über dem menschlichen Profil. Länger als der Mensch: Median 71,5 Zeichen und 15 Wörter gegenüber 43,5–55 Zeichen und 9–11 Wörtern. Mehr Handlungen je Prosaeingabe: 1,22 gegenüber 0,55–0,94. Deutlich weniger HUD: Anteil 0,15 gegenüber 0,34–0,62, 0 reine Knopfeingaben gegenüber 110 bzw. 42."
+ }
+}

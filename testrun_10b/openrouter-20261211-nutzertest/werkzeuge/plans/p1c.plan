@@ -1,0 +1,5 @@
+# Phase 1 Fortsetzung nach Halt 1 (Transport, eval/HALT_REVIEW.md): offene Läufe und Neustart des abgebrochenen
+nu_s_recover 41001 Glassmere N1-B-41001 0.09
+nu_s_hunt 41003 Ashbridge N1-H-41003 0.085
+nu_s_trade 41004 Alderwatch N1-T-41004 0.08
+nu_s_guild 41004 Ashbridge N1-G-41004-T1 0.07

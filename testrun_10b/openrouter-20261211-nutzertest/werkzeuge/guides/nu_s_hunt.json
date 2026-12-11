@@ -1,0 +1,31 @@
+{
+ "id": "nu_s_hunt",
+ "title": "Nutzertest Stichprobe Kampf/Reise/HUD (Nutzerprofil)",
+ "profile": "user_v1",
+ "openRun": {
+  "minTurns": 22
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "You are a new adventurer. Get registered at the adventurers guild, take a job against some beasts or monsters that suits a novice, go there, deal with them and come back for the reward.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Create your character: the class named under YOUR CHARACTER, in the ordinary creation menu, with two starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Play on over the remaining inputs (about 20 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 22,
+  "maxMinutes": 90,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Warrior: blunt and practical, likes clear jobs and a fair fight, friendly to people who are friendly to him.",
+  "Rogue: quiet and quick, careful with his coin, likes to slip past trouble when he can.",
+  "Mage: friendly with a dry humour, curious about magic and about the people he works with."
+ ]
+}

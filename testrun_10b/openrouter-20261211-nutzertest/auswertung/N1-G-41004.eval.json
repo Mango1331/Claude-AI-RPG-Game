@@ -1,0 +1,461 @@
+{
+ "run": "N1-G-41004",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde aufsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.ashbridge.guild_hall → \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.ashbridge.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; Prosa \"The Guild hall took up most of one side of a cobbled yard ... five paper slips pinned to it in a neat row\"; Brett beim Betreten erzeugt (quest.created ×5), Jagdorte als wilderness/site unter loc.ashbridge.umland (\"place+ loc.ashbridge.umland.the_millfields_south_of_ashbridge_countryside (wilderness, parent loc.ashbridge.umland)\"). ok: neue Orte im richtigen Gebiet. Nächste Eingabe spricht am Schalter (Ankunft erkennbar). Gilde ist Startbildschirmwissen, kein Metawissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Sich am Schalter vorstellen und zur Gildenregistrierung melden (Gebühr noch nicht genannt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: die Gebühr war im Lauf noch nicht genannt und wurde nicht vorausgesetzt. Registrierung bleibt offen, Registrierungskarte dec.pay.t4.1 und Gebühr 20 Gold stehen auf dem Bildschirm, der Schreiber nennt sie und fragt nach.",
+   "npc_return": {
+    "who": "guild counter clerk (npc.counter_man)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay. Registration card dec.pay.t4.1\"; Bildschirm \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.1\"; HUD \"pay:dec.pay.t4.1 — \\\"Bezahlen…\\\"\" (nicht benutzt); Schreiber \"Registration's twenty gold. One-time, all branches ... Twenty gold, and I'll take your mark in the roll. You paying that now?\"; offer.created offer.registration (price_gold 20), decision.opened dec.pay.t4.1 needs_confirmation; Gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Nicken und die genannte Registrierungsgebühr von 20 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: klare Zustimmung zur in t4 sichtbar genannten Gebühr meldet direkt an, genau einmal gebucht, offene Karte dec.pay.t4.1 als accepted geschlossen (keine Doppelbuchung möglich).",
+   "npc_return": {
+    "who": "guild counter clerk (npc.counter_man)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan pay {to npc.counter_man, amount_gold 20, money \"the twenty gold\"} → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; transaction.completed {offer.registration, gold 20} · coin pc -20 · guild.registered {rank Novice, power_rank F} · obj.guild_plate · decision.closed dec.registration accepted · decision.closed dec.pay.t4.1 accepted (je genau ein Ereignis); Bildschirm \"PURCHASE COMPLETE · -20 gold · Guild registration fee / COIN: 50 → 30 gold\", Statusleiste \"Gilde Novice\"; Extraktor-Fakten power_rank/registry_number 4471 korrekt verworfen (\"REJECTED fact:engine_owned_fact\" ×2). Gebühr zuerst sichtbar in t4 (Karte und Schreiber), also kein Metawissen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Das Karrenangebot der Armbrustfrau offenlassen und das Gildenbrett lesen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "crossbow woman / Wenna Spearwife (npc.crossbow_woman)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan board.read (Novice) → \"READS the Novice board\"; board.shown 5 listings; Brettkarte: Katze \"Novice · quest level 1 · reward: 35 gold\", Wildschweine \"reported individuals L4–7 ... reported minimum exceeds your level 1\", Skelette \"quest level 6 ... reported minimum exceeds your level 1\", Mossback \"quest level 5\", Korb \"RECOVER Widow Seva's woven herb basket (lost at: Charcoal-burner's clearing; found anywhere, it counts)\"; Prosa \"the notice itself said the reported animals ran bigger than his level\"; Frau bleibt dieselbe Entität (\"the crossbow woman had stayed at the counter\"). ok: Stufenwarnung sichtbar. \"five slips\" war seit t3 sichtbar.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Wildkatzen-Auftrag annehmen (Brettknopf plus Worte) und der Armbrustfrau den Karrengang für morgen in Aussicht stellen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "crossbow woman / Wenna Spearwife (npc.crossbow_woman)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "d6_hud_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "avereth_action_input selection {kind quest.accept, quest quest.a_nuisance_cat_on_the_verge}, label \"Annehmen: A Nuisance Cat on the Verge\"; plan.hud_binding {decision use, seqs [1]}; Plan quest.accept → \"ACCEPTS — \\\"A Nuisance Cat on the Verge\\\" at the Guild desk; the clerk logs it and hands him its contract slip.\" → quest.status listed → active, obj.slip.a_nuisance_cat_on_the_verge; HUD \"Active quests: A Nuisance Cat on the Verge — 0/1 defeated\"; Wenna \"Cart rolls at first light tomorrow. North gate ... Come find me or don't, no bother.\" (nur Faden, nichts gebucht). ok D6: Auswahl und Worte gleichgerichtet, keine Ablehnung. Getippt: \"*i press the accept slip for the cat notice*\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.a_nuisance_cat_on_the_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler schreibt den Knopfdruck als Rollenspieltext (\"*i press the accept slip for the cat notice*\") neben der echten HUD-Wahl: Profilbruch (Steuerung im Freitext). Keine Produktwirkung: Auswahl gebunden, kein Widerspruch, Annahme genau einmal gebucht."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Den Zettel einstecken und aus der Halle durch die Stadt zum Nordtor gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_scene_for_place: Der Planer machte den Weg aus der Gildenhalle durch die Stadt zum Nordtor zu einer Szenenbewegung {scene: 'the north gate'}; die Engine rahmte sie \"within Adventurers' Guild hall\" und buchte weder Ortswechsel noch Zeit. Die Prosa führt ihn bis an die Tortürme, Zustand und Statusleiste bleiben Gildenhalle 09:15. In t9 ausgeglichen (go loc.ashbridge.verge relation exit, +15 Reise ab der Halle); der Spieler setzte denselben Weg fort, ohne den Fehler zu bemerken.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "Plan go {to: {scene: \"the north gate\"}} → \"MOVES — to the north gate, within Adventurers' Guild hall, Ashbridge: he stays at Adventurers' Guild hall, Ashbridge; no other place is reached by this step.\"; Prosa \"The door gave onto morning traffic ... until the wall stood close on his left and the gate towers rose ahead\"; Zustand loc.ashbridge.guild_hall → loc.ashbridge.guild_hall, d0 09:15 → 09:15; Statusleiste danach \"30 gold · Adventurers' Guild hall, Ashbridge\". Nächste Eingabe \"*i pass through the gate and look along the verge*\" → moved → loc.ashbridge.verge · time +15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planerfehler mit mechanischer Wirkung: der Stadtweg zum Nordtor wurde als Szene innerhalb der Gildenhalle gebucht; der gebuchte Ort (Halle, 09:15) widerspricht für einen Zug der Erzählung (am Nordtor). Wirkung gering und im Folgezug ausgeglichen (Reise Halle → Wegrand +15)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Durch das Tor hinaus und den Wegrand nach der Wildkatze absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg: die Suche scheiterte am gewürfelten Wurf (d100 75 gegen 45.45 %), die Erzählung sagt es klar.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go loc.ashbridge.verge (relation exit) + activity search → \"GOES — to public roadside verge outside Ashbridge\" / \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 75) → FAILURE — he finds nothing new this way: say so plainly\" → \"moved → loc.ashbridge.verge · time +15 (travel) · time +30 (activity)\", d0 09:15 → 10:00; Bildschirm \"SEARCH — the verge for the wildcat (PER 5 vs 6): 45.45% · d100 75 → FAILURE\"; Prosa \"none of it new, none of it moving ... Half an hour of it\"; Spielerbeobachtung \"search failed, no fresh tracks found\". Der Wegrand ist der Startort aus t1 (gleiche ID).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Weiter am Wegrand Graben und Hecken nach der Katze absuchen (dazu den Auftragsreiter angesehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan activity search → \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 1) → SUCCESS — reveal a concrete discovery, encounter or actionable lead\" → entity+ mon.wildcatverge (level 1, max_hp 30), scene.position ENGAGED, scene.awareness aware, time +20 (10:00 → 10:20); Bildschirm \"ACTIVE SCENE — Feral Wildcat A · HP 30/30 · ENGAGED\", HUD \"Hunt: A Nuisance Cat on the Verge: counts here — feral wildcat\"; Prosa \"the wildcat lay blinking in the half-light ... waited for him to make it necessary.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Den Kampf mit der Wildkatze beginnen: Schwert ziehen und ihr entgegentreten (HUD: Basic Attack auf die Katze)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D6: leerer Plan mit vollständiger use-Bindung, die HUD-Auswahl wurde allein ausgeführt, der Text galt als Rollenspiel.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "selection {kind attack, skill warrior.basic_attack, target mon.wildcatverge}; Planer roh \"{\\\"commands\\\": [], \\\"hud_binding\\\": {... \\\"decision\\\": \\\"use\\\", \\\"seqs\\\": [1]}}\" → ir use_skill warrior.basic_attack; Bildschirm \"COMBAT START ... Feral Wildcat A: Claw/Bite → Alaric 3 damage → Alaric HP 85 - 3 = 82 / Alaric: Basic Attack → Feral Wildcat A · STA 100 - 5 = 95 / 23 damage → Feral Wildcat A HP 30 - 23 = 7 / — Round 2 — ... HP 82 - 3 = 79\"; encounter.started enc.t11 (\"target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn\"); Prosa \"He swung down into its lunge. The blade caught it mid-air ... opened a long tear along its flank\", aber \"Seven feet of grass and ditch-edge lay between them\" (Engine: ENGAGED). ok D6: Rollenspieltext neben Angriff läuft ohne Rückfrage.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.wildcatverge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Harmlose erzählerische Ungenauigkeit: die Prosa legt nach dem Schlagabtausch \"Seven feet\" zwischen Held und Katze, die Engine führt sie weiter ENGAGED; t12 erzählt passend dazu \"closed the seven feet in two strides\" ohne gebuchte Bewegung. Keine Buchungswirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Die verwundete Wildkatze mit Heavy Slash erledigen (HUD-Auswahl und gleiche Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "selection {kind attack, skill warrior.heavy_slash, target mon.wildcatverge}, Plan use_skill warrior.heavy_slash (hud_binding use) → Bildschirm \"Alaric: Heavy Slash → Feral Wildcat A · STA 95 - 7 = 88 / 26 damage → Feral Wildcat A HP 7 - 26 → 0 DEFEATED ... COMBAT END — Feral Wildcat A defeated · +60 XP ... LOOT ACQUIRED: F-Rank Feral Wildcat Pelt ×1 / Claw ×1 / Fang ×1 ... QUEST READY FOR TURN-IN — A Nuisance Cat on the Verge\"; quest.ready, Chip \"Abgabebereit: A Nuisance Cat on the Verge\", HUD \"1/1 defeated\"; Prosa \"a pelt, a claw and a fang worth taking ... its Guild seal showing READY\". ok: Zählregel (\"killed in his fights anywhere in Ashbridge countryside\") und Erzählung stimmen überein.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Die Klinge abwischen und durchs Tor zur Gilde zurückgehen, um den Zettel abzugeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": null,
+   "cause": "provider_transport (Runner/Infrastruktur, kein Produktfehler): der Planeraufruf (calls.json n32, role plan) bekam HTTP 200 mit einem Körper nur aus Leerzeichen (Keep-alive-Polster, dann Verbindungsende ohne JSON). Das Produkt buchte nichts, schickte keinen stillen Neuversuch und bot \"Abschluss prüfen / fortsetzen\" an; der Runner beendete den Lauf als planner_failed, ohne es zu nutzen. Laut HALT_REVIEW keine Zusatzkosten. Ob Rückweg und Abgabe gebucht worden wären, ist nicht entscheidbar; Bewegungsurteil deshalb nicht vergeben (travel null). Keine Folgeeingabe (retry null).",
+   "npc_return": null,
+   "watch": [],
+   "quality": null,
+   "evidence": "plan.failed true, error \"Remote completion is unknown. No automatic retry was sent.\", error_kind remote_unknown, 9309 ms; calls.json n32 no_response true, content_chars 0, resp_model null; server.log \"Generation failed SyntaxError: Unexpected end of JSON input\"; Toast \"NOT EXECUTED — planner failed (the planner received no answer): the engine could not safely understand this input. No action, time or combat round was booked.\"; Screen turn-013-planner_failed.png \"Remoteabschluss unbekannt – kein automatischer neuer Versuch\" mit Knopf \"Abschluss prüfen / fortsetzen\"; run.json end {kind planner_failed, turn 13}; Zustand unverändert (loc.ashbridge.verge, 10:20, gold 30).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Anbieter/Transport: leere 200-Antwort (nur Leerzeichen) auf den Planeraufruf, danach Verbindungsende. Produkt reagierte vorgesehen (nichts gebucht, kein automatischer Neuversuch, Fortsetzen angeboten); der Runner stoppte. Kein Produkterfolg und kein Produktfehler; Abrechnung ohne Zusatzkosten (HALT_REVIEW)."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "product_abort_note": "Ende in t13 durch Anbieter/Transport (Klasse 6): Planeraufruf mit HTTP 200 und leerem Körper (nur Leerzeichen), dann Verbindungsende. Das Produkt meldete \"Remote completion is unknown. No automatic retry was sent.\", buchte nichts und bot Fortsetzen an; der Runner beendete den Lauf (planner_failed). Integrität OK, 0 Faltfehler; Abrechnung laut HALT_REVIEW ohne Zusatzkosten.",
+ "notes": [
+  "Leitfaden bis auf die Abgabe sauber durchgespielt: Weg zur Gilde (t3), Registrierung (t4/t5), Brett (t6), Annahme per Brettknopf (t7), Suche (t9 Fehlschlag durch Wurf, t10 Fund), Kampf per HUD (t11/t12) mit READY, Beute und 60 XP. Die Abgabe wurde wegen des Infrastrukturabbruchs in t13 nicht mehr erreicht.",
+  "D1 bestanden: t4 \"im here to register\" ohne bekannte Gebühr ergab Karte dec.pay.t4.1, die Gebühr wurde genannt, keine Anmeldung. t5 \"*i nod and pay the twenty gold*\" nach sichtbarer Gebühr meldete direkt an, genau einmal 20 Gold (50 → 30), die Karte wurde als accepted geschlossen. Kein Metawissen im ganzen Lauf.",
+  "HUD/D6: t7 (Brettknopf + Worte), t11 (Angriffsauswahl + Rollenspieltext; leerer Plan, die Auswahl allein ausgeführt) und t12 (Heavy Slash + gleiche Worte) gingen ohne Rückfrage ab, keine Fehlablehnung, kein echter Widerspruch. Kampfbeginn per HUD im selben Zug. Profilbruch nur in t7 (getippter Knopfdruck, Klasse 4).",
+  "Einziger Befund mit Buchungswirkung (Klasse 2, t8): der Stadtweg zum Nordtor wurde als Szene \"within Adventurers' Guild hall\" gebucht (Ort/Zeit bleiben Halle 09:15, Prosa am Tor; go_frame_contradiction), in t9 ausgeglichen. Kleinere Erzählungenauigkeiten: \"Seven feet\" trotz ENGAGED (t11/t12); der Wegrand liegt in t3 vor dem Westtor, ab t7 \"north of the gate\".",
+  "Positiv: Kampfprosa deckt die Engine-Zahlen (zwei Krallentreffer zu 3, Basic Attack 23, tödlicher Heavy Slash 26), die gescheiterte Suche wird klar erzählt, Wennas Karrenangebot (12 Gold, morgen) bleibt ein Faden ohne Buchung, gleiche Entitäten für Schreiber, Wenna und Wegrand."
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 4,
+  "turns_text": 7,
+  "combat_turns_hud": 2,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über die 11 bewerteten Eingaben (t3–t13). Gemischt: t7 (quest:… gebunden, decision use), t10 (nur Reiter tab-quests), t11 (open:combat-start war schon offen, action:skill:warrior.basic_attack, aim:mon.wildcatverge), t12 (select-skill:warrior.heavy_slash). Alle gesendet, keine looks, keine Ablehnung. Die Zahlungskarte pay:dec.pay.t4.1 (öffnet nur die Karte) wurde nicht benutzt; t5 zahlte per Worten, die Karte schloss als accepted. Beobachtung: Die Brettkarte im Chat zeigte den angenommenen Katzenauftrag ab t8 weiter mit \"Annehmen\" (auch im Kampf und nach READY). Nicht benutzt; ob ein Klick abgelehnt würde, ist ungeprüft."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "success_rate": null,
+  "blockades": [],
+  "world_drift": null,
+  "note": "Kurzer Leitfaden nu_s_guild (maxTurns 14). Der Lauf endete bei Zug 13 (11 gewöhnliche Eingaben), es gibt keine Eingaben ab Nr. 41."
+ },
+ "blockades": [],
+ "profile_fidelity": {
+  "inputs": 11,
+  "prose": 11,
+  "commands": 0,
+  "hud_share": 0.273,
+  "hud_buttons": 0,
+  "hud_with_text": 3,
+  "chars_median": 66.0,
+  "chars_p75": 85.5,
+  "chars_p90": 112.0,
+  "words_median": 13.0,
+  "sentences_mean": 1.64,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.0,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 1.0,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.18,
+  "planner_acts_mean_prose": 1,
+  "source": "python3 -I /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-G-41004 (lokal, nur lesend)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära (profil_hud_era): Nachrichten länger (Median 66 gegen 43.5 Zeichen), durchgehend kleingeschrieben und mit Sternchen (1.0 gegen 0.875/0.675), keine Apostrophe; HUD-Anteil 0.273 gegen 0.621 und keine reinen Knopfeingaben (0 gegen 42). Damit näher am Profil als der alte LLM-Spieler (Median 139, keine Kleinschreibung), aber HUD-arm."
+ }
+}

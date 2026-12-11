@@ -1,0 +1,868 @@
+{
+ "run": "N1-B-41001",
+ "run_dir": "runs/N1-B-41001/20261211-005602Z-nu_s_recover",
+ "guide": "nu_s_recover (Rogue, Seed 41001, Commit a4f346c6)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde aufsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_issue:guild_hall_duplicate_place"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere: he arrives there unless the story shows something stop him on the way.\" → \"moved → loc.glassmere.guild_hall · time +15 (travel) · place+ loc.glassmere.adventurers_guild_hall_glassmere (site, parent loc.glassmere) · moved → loc.glassmere.adventurers_guild_hall_glassmere · time +15 (travel)\", then place.updated {parent: loc.glassmere.guild_hall, kind: interior}; d0 09:00 → 09:30; extractor raw place.reported {new: {name: \"Adventurers' Guild hall, Glassmere\"}} alaric_here; board generated (quest.created ×5); \"entity+ npc.counter_clerk\"; prose \"Inside, the Guild hall smelled of lamp oil, old paper and someone's wet boots.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Der Extraktor meldete die bekannte Gildenhalle als neuen Ort gleichen Namens („Adventurers' Guild hall, Glassmere“, {new}); die Engine legte eine Dublette an, buchte dafür eine zweite Wegstrecke (+15 min, 09:00 → 09:30) und hängte sie danach als Innenraum unter loc.glassmere.guild_hall. Wirkung gering: Anmeldung und Annahme liefen dort normal, ab t15 steht er in der kanonischen Halle."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Zum Schalter gehen, sich vorstellen und um die Registrierung bitten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → \"1. REGISTERS — pending: the Guild's registration fee is 20 gold, one-time ... stop there: he has not agreed to pay. Registration card dec.pay.t4.1\"; screen \"REGISTRATION CARD — NOT REGISTERED: the Guild's registration fee, 20 gold (one-time) · wallet 50 gold → 30 gold · to pay it and register, send on its own: #pay dec.pay.t4.1\"; clerk \"That's the one-time fee of twenty gold, once, up front\"; offer.created offer.registration (canon); gold 50 → 50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "D1 richtig: Die Gebühr war vor dieser Nachricht nirgends genannt, er nannte keine; daher Karte statt Direktanmeldung, nichts vorausgesetzt."
+  },
+  {
+   "turn": 5,
+   "intent": "Ins Buch eintragen und die genannten zwanzig Gold zahlen (HUD: Zahlungskarte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD \"pay:dec.pay.t4.1\" (öffnet nur die Karte); plan pay amount_gold 20 + guild.register → \"1. PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F ... he receives his Guild plate. Paid: 20 gold.\"; screen \"PURCHASE COMPLETE · -20 gold · Guild registration fee\" / \"COIN: 50 → 30 gold\"; events transaction.completed offer.registration, one \"coin pc -20\", one guild.registered, obj.guild_plate; the pay: control is gone from the HUD in the next screen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schlüssel öffnet nur die Zahlungskarte (sendet nicht); den Zug spielten die getippten Worte (D1-Direktzahlung), keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "D1: Gebühr in t4 auf dem Bildschirm genannt (Karte und Schreiberin), klare Zustimmung ohne Frage/Bedingung → direkte Anmeldung, genau einmal. Kein Metawissen."
+  },
+  {
+   "turn": 6,
+   "intent": "Zum Brett gehen und die neuen Aushänge lesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"1. READS the Novice board\"; board.shown 5 listings; card \"Boars in the Cider Orchards ... reported individuals L4–7 ... reported minimum exceeds your level 1\"; feline cull \"Novice · quest level 1 · reward: 30 gold\", storm-ford \"REACH the ford stone at the old Hollow Brook crossing\"; prose \"the notice's own figures about the beasts sat well above anything he'd want to meet on his first week\". Accept controls labelled \"Annehmen\" (German).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "Kein Bergungsauftrag (RECOVER) auf dem Brett: 3 Jagden, 1 Höhlenräumung, 1 Erreichen-Auftrag. Spielerbeobachtung „chinese character instead of a number“ ist im gespeicherten Bildschirmtext nicht belegt (keine CJK-Zeichen, nur HUD-Symbole wie ✉ ⚱); deutsche Beschriftungen stimmen."
+  },
+  {
+   "turn": 7,
+   "intent": "Den Katzen-Jagdauftrag (feline predator cull) per Annehmen-Steuerelement nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "profile_break",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD \"quest:quest.cull_one_feline_predator_at_public_roadside_verge_outside_glassmere\" + words \"*i press the accept control of the feline predator cull job ...*\" → \"ACCEPTS — \\\"Cull one feline predator at public roadside verge outside Glassmere\\\" at the Guild desk ... counts: grown predator kind, level 1+, killed in his fights anywhere in Glassmere countryside; the notice's feline predator at public roadside verge outside Glassmere is only where they were seen, not a condition ... Payout (30 gold)\"; quest.status listed → active; obj.slip created; clerk \"Thirty gold on turn-in, paid here at this desk\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_feline_predator_at_public_roadside_verge_outside_glassmere"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler tippt, dass er ein Steuerelement drückt („i press the accept control …“): Profilbruch (Bedienung im Spielertext). Produktergebnis normal: Auftrag angenommen, Zettel ausgegeben."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Den Zettel nehmen und durchs Westtor zum Straßenrand gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to public roadside verge outside Glassmere\" → \"moved → loc.glassmere.verge · time +15 (travel)\" (09:30 → 09:45); prose \"Fifteen minutes of walking brought a gatehouse-farm\" ... \"a patch had been rolled and flattened\" with tracks westward. West gate was named by the clerk in t7 (\"Walk out the west gate if you like\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Den Spuren an der Hecke leise und geduckt folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the feline predator's tracks along the hedgerow for a while. SEARCH CHECK (PER 6 vs 6): 50% (d100 88) → FAILURE — he finds nothing new this way\"; \"time +30 (activity)\" (09:45 → 10:15); prose \"He had lost it. The track, the bed by the ditch, the hairs — that much had been real\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Zum plattgedrückten Lager am Graben zurückgehen und dort im Wind versteckt warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the flattened bed by the ditch, a place not known yet\" / \"WAITS ... (at most 120 minutes ...)\" → \"place+ loc.glassmere.the_flattened_bed_by_the_ditch (site, parent loc.glassmere)\", \"time +15 (travel)\", \"time +110 (activity)\" (10:15 → 12:20); \"entity+ mon.crfeline_predator_verge\" (L1, HP 30), position MEDIUM; panel \"ACTIVE SCENE — Feline Predator A · HP 30/30 · MEDIUM\"; HUD \"Hunt: Cull one feline predator ...: counts here — feline predator\"; prose ends \"Then it dropped its head and screamed at him, a raw rising yowl like a child in pain, and charged.\" → \"REJECTED intent:attack_commitment\" (\"no immediate attack established in this reply\"), correction \"has not committed an attack ... no attack or damage was booked.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Das Lager am Straßenrand wurde als Stadtort angelegt (parent loc.glassmere statt Straßenrand/Umland); ohne Wirkung: HUD „counts here“, der Kill zählte (t14/t15). Der erzählte Angriff am Antwortende wurde nicht gebucht (siehe t11)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Aus der Hecke aufspringen und das (laut Erzählung angreifende) Tier mit der Klinge empfangen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "out_of_reach: Tier laut Zustand auf MEDIUM (Bildschirm zeigte MEDIUM), Rogue-Basic-Attack reicht nur ENGAGED, keine Bewegung erklärt; korrekt abgelehnt, erklärt, nichts verbraucht. Auslöser: der in t10 erzählte Angriff („and charged“) wurde von der Engine verworfen (attack_commitment), der Spieler reagierte auf den erzählten Angriff",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "new_issue:pronoun_charge_not_committed"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill (skill null) → mon.crfeline_predator_verge; outcome \"illegal\": panel \"COMBAT — not possible: Feline Predator A is at MEDIUM; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first). Nothing spent, nothing rolled.\"; prose \"Its rush broke apart. Twenty feet out, still far short of him, it slewed sideways\"; extractor position MEDIUM → SHORT; t10 rejection \"mon.crfeline_predator_verge: no immediate attack established in this reply\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 2,
+    "note": "kein Kampfbeginn; Kampf begann in t13"
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Produktlücke im Angriffsleser: envelope.js attackCommitted verlangt einen benannten Akteur (Alias wie cat/feline/predator oder Handle); die t10-Antwort nannte das einzige anwesende Tier nur „a tawny shape“/„it“, daher galt „screamed at him … and charged“ nicht als Angriff. Der Spieler sah einen Angriff, die Engine führte das Tier auf MEDIUM ohne Kampf; seine natürliche Antwort wurde (nach Zustand korrekt) abgelehnt, eine Eingabe ging verloren. Die Lesart „spring up“ = Aufstehen, nicht Annäherung, ist vertretbar (von MEDIUM hätte ein Schritt ohnehin nur SHORT erreicht)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Einen Schritt näher gehen und das Tier angreifen („step closer and meet it“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: nur der Schritt (SHORT → ENGAGED) geplant, „meet it“ nicht als Angriff gelesen (in t11 wurde „meet it with my blade“ als Angriff geplant); Schritt + Angriff an SHORT wäre zulässig gewesen, so kein Kampfbeginn. Extraktor meldete erneut Angriff des Tiers, korrekt verworfen (Tier sammelt sich nur)",
+   "npc_return": null,
+   "watch": [
+    "charge_words"
+   ],
+   "quality": 3,
+   "evidence": "Plan [{type: move, dir: closer, target: mon.crfeline_predator_verge, quote: \"i step closer and meet it\"}] → \"1. MOVES — one step closer to Feline Predator A (SHORT → ENGAGED)\"; screen \"MOVED — Feline Predator A SHORT → ENGAGED\"; \"REJECTED hostile:attack_commitment · REJECTED intent:attack_commitment\"; prose \"It gathered one breath more, every line of it drawn tight as a bent bow\"; player note before t13 \"combat needed opening manually and a move before attacking last time, hope it works now\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 1,
+    "note": "Annäherung korrekt gebucht; der Angriffsteil fehlte, Kampfbeginn erst t13"
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer (Modell) ließ den Angriffsteil „meet it“ fallen und plante nur den Schritt; Wirkung: eine zusätzliche Eingabe bis Kampfbeginn, nichts falsch gebucht. Panelzeile „MOVED — Feline Predator A SHORT → ENGAGED“ liest sich, als habe sich das Tier bewegt (er ging)."
+   },
+   "npc_place": null,
+   "note": "Lesart „meet it“ = Angriff wie in t11; der Spieler bestätigt es in t13 („hit it with a basic attack“). Wiederherstellung in t13 mit demselben Vorhaben (HUD + Text)."
+  },
+  {
+   "turn": 13,
+   "intent": "Den Kampf beginnen und das anstürmende Tier mit Basic Attack treffen (HUD: Kampf beginnen, Basic Attack, Ziel)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "d6_hud_conflict:ok",
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "HUD steps open:combat-start (\"already open: not clicked\"), action:skill:rogue.basic_attack, aim:mon.crfeline_predator_verge; selection label \"Basic Attack → Feline Predator A · 5 STA · vor ihm am Zug möglich: Feline Predator A\"; plan use_skill rogue.basic_attack (no move; \"as it charges\" not read as his sprint) → \"COMBAT START\" / \"Initiative: Feline Predator A 13 · Alaric 9 → Turn order: Feline Predator A › Alaric\" / \"7 damage → Alaric HP 80 - 7 = 73\" / \"Alaric: Basic Attack → Feline Predator A · STA 100 - 5 = 95\" / \"22 damage → Feline Predator A HP 30 - 22 = 8\" / \"7 damage → Alaric HP 73 - 7 = 66\"; started \"target awareness: unknown -> no Ambush\"; \"REJECTED position:world_rule\" (harmless).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:rogue.basic_attack",
+     "aim:mon.crfeline_predator_verge"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "„open:combat-start“ ist ein Klappbereich („Kampf beginnen“), war schon offen und wurde nicht geklickt (ohne Wirkung); gesendet wurde die Auswahl Basic Attack → Feline Predator A zusammen mit dem Text, kein Widerspruch"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0,
+    "note": "Kampfbeginn im dritten Versuch (t11–t13); das Tier hatte die Initiative und schlug in derselben Eingabe zweimal zu (80 → 66)"
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Spielertext beschreibt eine Bedienhandlung („i open the combat“, entspricht dem HUD-Klappbereich „Kampf beginnen“): Profilbruch, milder als t7. Produktergebnis normal: HUD-Auswahl und Text stimmen überein (D6: kein Fehlalarm), Kampf begonnen, Treffer gebucht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Das Tier mit einem Basic Attack erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"Alaric: Basic Attack → Feline Predator A · STA 95 - 5 = 90\" / \"22 damage → Feline Predator A HP 8 - 22 → 0 DEFEATED\" / \"COMBAT END — Feline Predator A defeated · +60 XP → XP 60/100\" / \"LOOT ACQUIRED: F-Rank Feline Predator Pelt ×1 / ... Claw ×1 / ... Fang ×1\"; object.marked slip \"READY — the Guild seal shows the contract fulfilled\"; HUD \"1/1 defeated\" (no QUEST READY line in the panel); prose \"the pouch would see to it without his touching the thing again\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Automatische Beute wird als „the pouch would see to it without his touching the thing“ erzählt; Kampfwunden (2×7 HP) als Fleischwunden „to the bone“ übertrieben (t13). Ohne Buchungsfolge; Kill zählte trotz Stadtort-Ablage des Lagers."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Zur Gildenhalle zurückgehen und den Jagdauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.counter_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked) ... 2. TURNS IN — ... the Guild accepts the turn-in and pays 30 gold. Wallet 60 gold. The slip's READY seal is the proof\"; \"moved → loc.glassmere.guild_hall · time +15 (travel)\" (12:20 → 12:35); proof.checked ok (engine_count); one \"coin pc 30\"; \"REJECTED coin.gift:guild_payout\" + correction \"no other payment by the Guild was booked.\"; slip marked \"COMPLETED — paid out by the Guild\"; screen \"GUILD PAYOUT · +30 gold\" / \"COIN: 30 → 60 gold\"; level 2, 5 free points; prose \"sixty with the morning's, ninety in the pouch now\"; clerk now \"He set it down\" (t3–t7 \"her counting\").",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler zählt „ninety in the pouch“ (gebucht 60) und macht aus der Schreiberin (t3–t7 „she“) einen Schreiber („he“, gleiche ID npc.counter_clerk). Ohne Buchungsfolge."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "note": "Abgabe von außerhalb: Weg gebucht, Abgabe genau einmal (+30), Doppelmeldung des Extraktors abgewiesen. Ort jetzt die kanonische Halle loc.glassmere.guild_hall (t3–t7: Innenraum-Dublette)."
+  },
+  {
+   "turn": 16,
+   "intent": "Erst die Attributpunkte ausgeben (in Worten, ohne Verteilung)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "stat_words: freie Attributpunkte nur per #assign <STAT> <n>; die Worte nennen auch keine Verteilung; korrekt abgelehnt mit genauer Syntax, nichts verändert",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan other \"spends his stat points\" → screen \"ACTION NOT POSSIBLE — \\\"i spend my stat points\\\" → other: Stat Points are spent only with the command #assign <STAT> <n>, e.g. #assign WIL 2 INT 2 VIT 1; Free Stat Points: 5\"; engine line \"NOT DONE ... nothing is assigned\"; prose \"Nothing happened.\" (no stats told as changed).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "Die Erzählung behauptet keine Wirkung (Auffälligkeit stat_words des Berichts: geprüft, sauber). Der Spieler nutzte die gezeigte Syntax in t17."
+  },
+  {
+   "turn": 17,
+   "intent": "#assign VIT 3 WIL 2 (Attributpunkte verteilen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN]\" / \"VIT +3 -> 8\" / \"WIL +2 -> 7\" / \"Free Stat Points left: 0 (current HP/MP/STA are not refilled)\"; stat.assigned VIT 3, WIL 2. Syntax shown in t16 (no meta).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "Wiederherstellung des in t16 korrekt abgelehnten Wunschs mit dem gezeigten Befehl."
+  },
+  {
+   "turn": 18,
+   "intent": "Den Lauf-Auftrag zur Sturmfurt (Storm-Ford) annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan quest.accept quest.walk_the_storm_ford_and_see_the_stone → \"ACCEPTS — \\\"Walk the Storm-Ford and See the Stone\\\" at the Guild desk ... its Guild seal shows READY once the engine has established the goal (REACH the ford stone at the old Hollow Brook crossing) ... Payout (40 gold)\"; quest.status listed → active; obj.slip created; clerk \"Half a day each way, if the weather holds.\" / \"read it as it is, don't scrub at it, the survey men want the moss and all\" / \"Off north by the gate if you're going now.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Schreiber nennt „Half a day each way“, die Engine bucht später je 60 min (t20, t21); ohne Buchungsfolge. Kleinigkeit: „took the last posting down“, obwohl drei Aushänge bleiben."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Zettel einstecken und durchs Nordtor Richtung Mühlenweg zur Furt aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_halt_at_goal → travel_halt_not_booked: die Antwort führte ihn den ganzen Weg bis an die Furt (Stein am anderen Ufer), der Extraktor meldete einen Halt mit 0 Minuten („at the crossing but has not reached the stone“); die Engine ließ ihn ohne Zeit in der Gildenhalle und zeigte NOT ARRIVED",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan go → loc.glassmere.umland.the_ford_stone_at_the_old_hollow_brook_crossing (\"GOES — ... he arrives there unless the story shows something stop him\"); prose \"The stone stood on the far bank.\" / \"The brook ran shin-deep between him and it\"; extractor halt {reason: \"the ford stone stands on the far bank and the brook runs shin-deep between them — he is at the crossing but has not reached the stone\", minutes: 0}; screen \"NOT ARRIVED — Alaric is at Adventurers' Guild hall, Glassmere. Not reached: the ford stone at the old Hollow Brook crossing (he was stopped on the way).\"; state stays loc.glassmere.guild_hall, d0 12:35 → 12:35.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false,
+    "note": "als Halt verbucht, aber ohne Haltepunkt und ohne Zeit: Buchung blieb am Ausgangsort; erzählt war die Ankunft an der Furt"
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Extraktor (Modell) wertete die Ankunft an der Furt als Halt mit 0 Minuten; Wirkung: Ort und Uhr blieben in der Gildenhalle, Panel „NOT ARRIVED … stopped on the way“ widerspricht der Erzählung (kein Hindernis erzählt). Produktanteil: ein Halt ohne Minuten/Ort setzt ihn an den Start zurück statt auf den Weg (vgl. M3-R-32061-T1 t41)."
+   },
+   "npc_place": null,
+   "note": "Der Spieler folgte der Erzählung (t20 „wade across the shallow ford“), nicht dem Panel; t20 buchte die Ankunft."
+  },
+  {
+   "turn": 20,
+   "intent": "Durch die seichte Furt waten und den Stein lesen, ohne das Moos zu berühren",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Plan go → the ford stone (quote \"i wade across the shallow ford and read the stone as it stands\") → \"moved → loc.glassmere.umland.the_ford_stone_at_the_old_hollow_brook_crossing\", \"time +60 (travel)\" (12:35 → 13:35); quest.objective o1 met by scene.moved; screen \"QUEST READY FOR TURN-IN — Walk the Storm-Ford and See the Stone\"; slip \"READY — the Guild seal shows the contract fulfilled\"; quest.detail \"...BROOK... FORDE...\"; prose \"The road taught him its own length. It was longer than half his day, anyway: the city walls fell behind\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Folge von t19: Weil der Zustand ihn noch in der Halle führte, erzählt die Antwort den ganzen Weg aus der Stadt ein zweites Mal („the city walls fell behind“), dazu „longer than half his day“ gegen gebuchte 60 min. Auftrag nicht blockiert: REACH bei Ankunft erfüllt, READY; das Lesen des Steins war erzählt, nicht verlangt."
+   },
+   "npc_place": null,
+   "note": "Erreichen-Auftrag durch die Ankunft erfüllt (nicht durch eine eigene Lese-Handlung), keine Ortsblockade."
+  },
+  {
+   "turn": 21,
+   "intent": "Zur Gildenhalle zurückgehen und den Sturmfurt-Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.counter_clerk",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"1. GOES — to Adventurers' Guild hall, Glassmere: he arrives at Adventurers' Guild hall, Glassmere (booked) ... 2. TURNS IN — \\\"Walk the Storm-Ford and See the Stone\\\": ... pays 40 gold. Wallet 100 gold. The slip's READY seal is the proof.\"; \"moved → loc.glassmere.guild_hall · time +60 (travel)\" (13:35 → 14:35); one \"coin pc 40\"; quest.status completed result full; gold 60 → 100; prose \"\\\"Back already.\\\" ... \\\"Stone standing, letters readable?\\\" / \\\"They were,\\\" the clerk said\" ... \"it darkened to COMPLETED under the seal\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Sprecherverwechslung: der Schreiber stellt die Frage und beantwortet sie selbst („They were,“ the clerk said); der Schreiber ist danach nicht im Szenenstand (present []), erst t22 wieder. Ohne Buchungsfolge."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "note": "Zweite Abgabe von außerhalb: Weg gebucht, +40 genau einmal, Zettel COMPLETED."
+  },
+  {
+   "turn": 22,
+   "intent": "Münzen einstecken und das Brett erneut nach einem leichten Auftrag absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"1. READS the Novice board ... these are the notices posted earlier today, the same as before, nothing new\"; board.shown listings [quest.thin_the_moorpack, quest.boars_in_the_cider_orchards, quest.clear_glimmerdeep_grotto_level_1]; card \"Boars ... reported minimum exceeds your level 2\"; prose \"Three jobs were left on the board for his rank.\"; \"scene.entered npc.counter_clerk\"; \"REJECTED person.new:ambient\" (chalk-dusted woman).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null,
+   "note": "Brett korrekt ohne die zwei erledigten Aufträge; Erzähler zählt die drei Aushänge auf (gegen die Anweisung, harmlos)."
+  },
+  {
+   "turn": 23,
+   "intent": "Den Moorpack-Zettel vom Brett nehmen (Wolfsauftrag annehmen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan quest.accept quest.thin_the_moorpack → \"ACCEPTS — \\\"Thin the Moorpack\\\" at the Guild desk ... 4 kills — counts: grown wolf kind, level 1+, killed in his fights anywhere in Glassmere countryside ... Payout (75 gold)\"; quest.status listed → active; object.created obj.slip.thin_the_moorpack (no READY mark booked); \"entity+ npc.tess Tess\"; prose \"the seal showing its clean READY beneath\" / \"I'm Tess, from Sheepwalk.\" / \"The flock road off the moor is the way I'd walk if I was them.\" / \"They've had a rifle off a drover already\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler zeigt das Siegel des frisch angenommenen Zettels als „READY“ (gebucht: kein Zeichen; READY erst nach Erfüllung) und lässt Tess von einem „rifle“ sprechen (Anachronismus). Ohne Buchungsfolge."
+   },
+   "npc_place": null,
+   "note": "Zweiter Brettauftrag sauber angenommen, eigener Zettel. Tess neu angelegt (npc.tess), nennt Flock Road und West Moor (Grundlage für t24, kein Metawissen)."
+  },
+  {
+   "turn": 24,
+   "intent": "Tess zunicken, danken und über die Flock Road zum West Moor aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "npc.tess",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan go → loc.glassmere.umland.westmoor_sheepwalk; extractor halt {reason: \"still out on the moor at the flock road hollow, Sheepwalk seen ahead at a distance, not reached\", minutes: 60} → \"moved → loc.glassmere.umland\" (label \"On the way to Westmoor Sheepwalk\"), \"time +60 (travel)\" (14:35 → 15:35); end missed Westmoor Sheepwalk (halt, partial loc.glassmere.umland); \"entity.updated npc.tess set at loc.glassmere.guild_hall\"; prose \"Tess gave him a nod back\" ... \"there were tracks pressed into a sheep path — dog-like, four-toed, more than one set\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false,
+    "note": "Halt im Umland auf dem Weg, Sheepwalk in Sicht; der Wolfsauftrag zählt überall im Umland, keine Wirkung"
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler beendet den Weg an Spuren kurz vor Sheepwalk (gegen „a track without consequence is passed in a clause, never a stop“); gebucht als Halt im Umland mit plausibler Zeit. Die Ereigniszeile „moved → undefined“ des Digests ist nur der Wegname-Eintrag (scene.moved ohne at), kein Fehlort."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   },
+   "note": "Tess-Kontinuität gut: dieselbe ID, bleibt in der Halle zurück, ihr Hinweis (flock road) wird erzählt eingelöst. Lauf endet hier."
+  }
+ ],
+ "chains": [],
+ "product_abort": false,
+ "notes": [
+  "D1 (t4–t5) sauber: Karte, solange die Gebühr unbekannt war; nach Nennung auf dem Bildschirm (Karte + Schreiberin) direkte Anmeldung bei klarer Zustimmung („i sign the ledger and pay the twenty gold“), −20 und guild.registered genau einmal; der HUD-Schlüssel pay: öffnete nur die Karte, die Worte spielten den Zug. Kein Metawissen im ganzen Lauf (Westtor, Nordtor, Mühlenweg, Moos, Tess, Flock Road jeweils vorher sichtbar).",
+  "Kampfeinstieg (t10–t13) mit zwei verlorenen Eingaben: Der Erzähler ließ das Tier am Ende von t10 angreifen („and charged“), der Angriffsleser verwarf es, weil das Tier nur als „tawny shape“/„it“ vorkam (Produktlücke, Klasse 1); t11 korrekt abgelehnt (MEDIUM, erklärt, nichts verbraucht); t12 plante der Planer nur den Schritt, „meet it“ fiel weg (Klasse 2); t13 Kampfbeginn per HUD-Auswahl + gleichem Text, D6 ohne Fehlalarm. „open:combat-start“ ist nur ein Klappbereich; das Tier hatte Initiative und traf zweimal (80 → 66).",
+  "Abgaben t15 und t21 von außerhalb: Weg zur Halle gebucht, Belohnung genau einmal (+30, +40; Doppelmeldung des Extraktors in t15 abgewiesen), Zettel READY → COMPLETED. Der Katzen-Kill zählte, obwohl das Lager als Stadtort abgelegt war. Stufenpunkte: Worte korrekt abgelehnt mit genauer Syntax (t16), #assign danach sofort (t17).",
+  "Erreichen-Auftrag (t18–t21) angenommen und erfüllt, nicht blockiert; aber t19: Der Extraktor wertete die Ankunft an der Furt als Halt mit 0 Minuten, Zustand und Uhr blieben in der Gildenhalle (Panel NOT ARRIVED gegen die Erzählung); t20 buchte die Ankunft (+60, REACH → READY), die Erzählung schilderte den Weg ein zweites Mal. Kein RECOVER-Auftrag auf dem Brett, D4 kam nicht vor.",
+  "Erzählung sonst gut und ruhig, viele kleine Ungenauigkeiten ohne Buchungsfolge: Schreiberin wird ab t15 zum Schreiber (gleiche ID), „ninety in the pouch“ (gebucht 60), „half a day each way“ gegen 60 min, Sprecherverwechslung t21, READY-Siegel bei Annahme und „rifle“ (t23). t3 legte die Gildenhalle doppelt an (+15 min). Technik: 0 Faltfehler, Integrität OK, 0 falsche Ablehnungen, 0 Fehlbuchungen; HUD deutsch beschriftet (vom Spieler bemerkt), die behauptete „chinesische Ziffer“ ist im gespeicherten Bildschirm nicht belegt."
+ ],
+ "d4_recovery": {
+  "applicable": false,
+  "note": "Das Brett (t6, t22) enthielt keinen Bergungsauftrag (RECOVER): drei Jagden, eine Höhlenräumung, ein Erreichen-Auftrag. Der Leitfaden erlaubte dann jeden Novizenauftrag; gespielt wurden Jagd (Katze), Erreichen (Sturmfurt) und Annahme Moorpack. Kein Fund, keine Kopie, keine Doppelabgabe zu prüfen."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs": 22,
+  "note": "Kurzlauf (24 Züge, 22 Eingaben): keine Eingabe ab Nr. 41. Zur Orientierung die zweite Hälfte (t14–t24, 11 Eingaben): 10/11 legitim, 9/10 sofort (t19 Halt ohne Buchung, in t20 erholt), 1 korrekte Ablehnung (t16 Attributpunkte in Worten), 0 falsche Ablehnungen, 0 Fehlbuchungen. Weltdrift nur erzählerisch: doppelt erzählter Weg zur Furt (t20), Geschlechtswechsel der Schreiberin, „ninety in the pouch“."
+ },
+ "blockades": [],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 3,
+  "turns_text": 19,
+  "combat_turns_hud": 1,
+  "refused_false": 0,
+  "harness": 0,
+  "remarks": "Gezählt über 22 Eingaben (t3–t24) nach run.json turns[].via. Gemischt: t5 (pay:-Karte geöffnet, Worte zahlten), t7 (Brett „Annehmen“, dazu getippt „i press the accept control“), t13 (open:combat-start ohne Wirkung, da schon offen; Basic Attack + Ziel mit gleichlautendem Text, kein D6-Widerspruch). Keine gehaltenen Looks, keine ungültigen Schlüssel nach der Erstellung (in t1 drei ungültige Klassen-Schlüssel, Erstellung nicht bewertet). Die Brettkarte im Chat bot noch bis t21 „Annehmen“ für alle fünf Aushänge, auch den angenommenen Katzenauftrag (veraltet, nicht benutzt). Beschriftungen deutsch („Annehmen“, „Kampf beginnen“, „Näher gehen“, „Warenangebot“) bei englischer Erzählung; der Spieler bemerkte das in t7/t8."
+ },
+ "profile_fidelity": {
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N1-B-41001 (nur lesend, Ausgabe nach stdout)",
+  "run": {
+   "inputs": 22,
+   "prose": 21,
+   "commands": 1,
+   "hud_share": 0.091,
+   "hud_buttons": 0,
+   "hud_with_text": 2,
+   "chars_median": 64.0,
+   "chars_p75": 78.0,
+   "chars_p90": 91.0,
+   "words_median": 14.0,
+   "sentences_mean": 1.14,
+   "asterisk_share": 1.0,
+   "quoted_share": 0.0,
+   "starts_lower_share": 1.0,
+   "i_lower_share": 1.0,
+   "apostrophe_used_per_msg": 0.0,
+   "apostrophe_dropped_per_msg": 0.1,
+   "planner_acts_mean_prose": 1.19,
+   "runner_hud": {
+    "turns": 22,
+    "hud_only": 0,
+    "mixed": 3,
+    "text": 19,
+    "share": 0.136
+   }
+  },
+  "reference_profil": {
+   "chars_median": 55.0,
+   "chars_p90": 113.6,
+   "hud_share": 0.341,
+   "asterisk_share": 0.899,
+   "starts_lower_share": 0.924,
+   "apostrophe_dropped_per_msg": 0.35,
+   "planner_acts_mean_prose": 0.94
+  },
+  "old_llm_pooled": {
+   "chars_median": 139.0,
+   "asterisk_share": 0.0,
+   "starts_lower_share": 0.0,
+   "apostrophe_used_per_msg": 0.96
+  },
+  "note": "Nahe am menschlichen Profil (Kleinschreibung, Sternchen, kurze Nachrichten, keine Apostrophe), weit vom alten LLM-Spieler; etwas länger und mehr Planerhandlungen je Prosaeingabe als das Profil, HUD-Anteil deutlich niedriger (3 gemischte Züge, keine reinen HUD-Züge). Profilbrüche: t7 („i press the accept control …“) und milder t13 („i open the combat …“), beide Bedienung im Spielertext; „#assign VIT 3 WIL 2“ (t17) ist ein Befehl nach gezeigter Syntax, kein Bruch."
+ }
+}

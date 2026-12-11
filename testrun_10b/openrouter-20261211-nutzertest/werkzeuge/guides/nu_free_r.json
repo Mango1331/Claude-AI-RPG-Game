@@ -1,0 +1,29 @@
+{
+ "id": "nu_free_r",
+ "title": "Nutzertest freie Kampagne Rogue (Nutzerprofil)",
+ "profile": "user_v2",
+ "openRun": {
+  "minTurns": 82
+ },
+ "shopping": false,
+ "exampleMilestone": "open_run_duration",
+ "brief": "Start a new Level-1 adventurer and play the game the way you like to play it, for about 80 inputs. Nobody tells you what to do: you choose the jobs, places, people, fights and purchases yourself and react to what happens on screen.",
+ "milestones": [
+  {
+   "id": "creation_complete",
+   "goal": "Create your character: the class named under YOUR CHARACTER, in the ordinary creation menu, with two starter skills."
+  },
+  {
+   "id": "open_run_duration",
+   "goal": "Play on over the remaining inputs (about 80 after creation)."
+  }
+ ],
+ "limits": {
+  "maxTurns": 82,
+  "maxMinutes": 300,
+  "sameFailure": 3
+ },
+ "personas": [
+  "Rogue: quiet and quick, careful with his coin, likes to slip past trouble when he can."
+ ]
+}

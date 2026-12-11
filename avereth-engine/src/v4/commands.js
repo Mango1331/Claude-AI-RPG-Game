@@ -3007,12 +3007,16 @@ function roomFirst(s, ordered) {
  * micro-geography): the town is where its hall is. Outside a town, in a Dungeon, in a fight or after a way of his own: as
  * before. The steps after it move one number on.
  */
-const DESK_STEPS = new Set(['quest.turn_in', 'guild.register', 'guild.promote']);
+// Nutzertest N5 DESK-03 (N4-R-42008 #31 "thanks garvin *i take the slip and have a look at the board*" at the clerk's counter:
+// "NO BOARD HERE … he is not in one", the story walked him out of the hall): reading the board is a desk step too
+const DESK_STEPS = new Set(['quest.turn_in', 'guild.register', 'guild.promote', 'board.read']);
 export function deskWay(s, ordered) {
     if (rulesetOf(s) < 2 || s.encounter) return ordered;
     const i = ordered.findIndex((c) => DESK_STEPS.has(c.type));
     if (i < 0) return ordered;
-    const ways = ordered.slice(0, i).filter((c) => ['go', 'journey.continue'].includes(c.type));
+    // Nutzertest N5 DESK-03 (N4-R-42008 #30 "*i wander back to garvins counter …* garvin. the seal for my forty"): a step within
+    // the scene ({scene: …}: he stays at the place) is no way to another place; the desk step goes to the town's hall as without it
+    const ways = ordered.slice(0, i).filter((c) => ['go', 'journey.continue'].includes(c.type) && !(c.type === 'go' && c.to && typeof c.to === 'object' && 'scene' in c.to));
     const elsewhere = (id) => hallOf(s, id) || dungeonOf(s, id) || trueDungeonOf(s, id);
     // Nutzertest N3 (DESK-02, N2-W-42001-T1 #67: "*i … start walking back to ashbridge to turn in the quest*", go to
     // loc.ashbridge and the turn-in: he arrived in the town and "CANNOT TURN IN — contracts are turned in at a Guild hall",

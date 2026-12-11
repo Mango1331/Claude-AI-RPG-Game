@@ -114,6 +114,13 @@ const FUTURE_MODAL = "(?:will|'ll|ll|ill|shall|going to|gonna|plan to|intend to|
 // .185: a deed only weighed ("whether I should", "I might", "thinking about") – a question joined to it by "and" keeps it one
 const HEDGE = /\b(?:if|whether|might|maybe|perhaps|consider\w*|thinking|wonder\w*|should i|not sure|unsure)\b/;
 const PURPOSE = /\b(?:so (?:that )?(?:i|we) (?:can|could|may|might)|in order to|to be able to|(?:i'm|im|i am) here to)\b/;
+// Nutzertest N5 DESK-03 (N4-R-42008 #26 "*i walk up to the counter* morning. im here to register as an adventurer — and ive a
+// wolf kill to turn in for that sheep contract", in the town itself with its Guild clerk: both desk steps dropped as the
+// purpose of a later visit, NOTHING TO BOOK, while the story paid him out): "here" is where he is; where the desk way
+// (commands.js deskWay) reaches the town's hall from here, "I'm here to …" is the desk step now. "so I can …", "in order
+// to …" stay a purpose
+const HERE_TO = /\b(?:i'm|im|i am) here to\b/;
+const DESK_TYPES = new Set(['guild.register', 'quest.turn_in', 'guild.promote', 'board.read']);
 // an inverted auxiliary opens a question ("Could I take …", "did the clerk already log …"), a wh-word with an auxiliary too
 const QUESTION_START = /^(?:(?:could|can|may|might|should|shall|would|will|do|does|did|is|are|am|was|were|have|has)\s+(?:i|we|you|he|she|they|it|the|my|your|his|her|their|this|that)\b|(?:what|where|which|who|why)\s+(?:is|are|was|were|do|does|did|can|could|would|should|will)\b|how (?:much|many|long|far|do|does|can|could|would|should|is|are)\b)/;
 // Patch 9C-1: a wish or a request to be taught is no lesson now ("I'd like to learn a fire spell", "teach me the ward")
@@ -442,7 +449,12 @@ export function guardCommands(message, commands, context = {}, { language = true
         const namedPartner = vocative && context.present?.find(person => (type==='go' || person.id === c.who) &&
             person.names.some(name => normText(name) === normText(vocative[1].trim())));
         const address = vocative && (c.act === 'coordinate' || (namedPartner && (['leave','wait','follow','invite'].includes(c.act) || type==='go' && /,\s*(?:let['’]s|let us|we)\b/i.test(c.quote))));
-        if (otherActor(evidence, context) && !address) { drop(c, 'npc_actor', 'the evidence is what someone else does'); continue; }
+        // Nutzertest N5 ADDR-01 (N4-R-42008 #30 "garvin. the seal for my forty whenever youve a moment": his turn-in at the
+        // clerk's counter dropped as the clerk's own act): a present person's name opening the quote as an address ("Garvin,
+        // …", "Garvin. …", "Garvin! …") is whom he speaks to, not who acts; the rest of the quote decides
+        const called = /^([^,!?".]{1,50})[,.!]\s+(\S.*)$/.exec(evidence);
+        const addressed = !!called && !!context.present?.some((p) => p.names.some((n) => normText(n) === normText(called[1].trim())));
+        if (otherActor(addressed ? called[2] : evidence, context) && !address) { drop(c, 'npc_actor', 'the evidence is what someone else does'); continue; }
         // Build .138 (batch 20 T50: "I'll take that fifty copper now" became pay 50 cp to Tam, booked with enough coin):
         // a payment moves his own coin out, so its evidence must show his will to pay it (pay, give, hand, put, tip,
         // "here are", "take these coins"). Asking for, collecting or taking money owed to him pays nobody.
@@ -452,7 +464,8 @@ export function guardCommands(message, commands, context = {}, { language = true
         // payment is made or invented here.
         if (type === 'pay' && payArgument(message, c, { present: context.present || [] }).act === 'claim') { drop(c, 'not_paying', 'the evidence asks for money owed to him; asking for or taking his own money pays nobody'); continue; }
         const goesToHall = kept.some((k) => k.type === 'go' && (halls.has(idOf(k.to)) || /guild/i.test(String(k.to?.new ?? '')) || context.guildJourney?.(k)));
-        if (GUILD_ACTS.has(type) && PURPOSE.test(text) && !context.inGuildHall && !goesToHall) { drop(c, 'purpose', 'the evidence names the purpose of a later visit to a Guild hall, not an act here'); continue; }
+        const hereNow = DESK_TYPES.has(type) && !!context.deskHall && HERE_TO.test(text) && !PURPOSE.test(text.replace(HERE_TO, ' '));
+        if (GUILD_ACTS.has(type) && PURPOSE.test(text) && !hereNow && !context.inGuildHall && !goesToHall) { drop(c, 'purpose', 'the evidence names the purpose of a later visit to a Guild hall, not an act here'); continue; }
         // QAB-01 (M3-M-32045 #46): his only active contract given up for "Strike that one from my name …", his answer to the
         // clerk's question about a listing the narrator had told; the slip was taken back, no way to undo it
         // (read in the sentences that carry the quote itself: the sentences it merely shares a few words with, here "… his word on

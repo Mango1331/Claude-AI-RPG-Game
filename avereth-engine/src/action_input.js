@@ -371,7 +371,10 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal('Dieser Vertrag ist hier nicht mehr annehmbar');
         // Use the authoritative handler on a private copy: membership, branch, current board and duplicate hunts.
         const result=previewQuestAcceptance(state,content,s.quest);
-        return result.status==='resolved'?{ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true}}:refusal(result.reason || 'Vertrag nicht verfügbar');
+        // Nutzertest N5 BOARD-02 (N4-R-42008 #32: "Annehmen" on the board of the day before, five times "the listing expired" and
+        // no way named, the run ended at the look limit): the refusal names where today's notices are
+        const why=result.reason==='the listing expired' ? "the listing expired: the Guild renews its board every day; today's notices are on the board in the Guild hall (he reads it there, in his own words)" : result.reason;
+        return result.status==='resolved'?{ok:true,mapped:lowerActionSelection(s,state,content),preview:{legal:true}}:refusal(why || 'Vertrag nicht verfügbar');
     }
     const known=actionsOf(state.entities.pc.sheet,content,rulesetOf(state),state);
     let enc=state.encounter, object;
@@ -643,9 +646,16 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     }
     // D6: the planner's own judgement that his words contradict the selection, said as such
     if(binding?.id===input.selection.id && binding.decision==='conflict') {
-        const other=commands.find(c=>c.type!=='other') || null;
+        const own=commands.filter(c=>c.type!=='other');
+        // Nutzertest N5 HUD-18 (N3-W-42004 #17/#18: "Näher gehen → Heavy Slash → Wild Boar F" chosen, "*i close in on the nearest
+        // yearling and swing heavy at its flank*" typed; the planner saw the other target, but its commands only asked back
+        // (#17) or repeated the selection's own steps (#18), and "Dein Text: geplant als clarify" / "… → Wild Boar F" hid the
+        // contradiction): then "Dein Text" shows his own words
+        const expected=hudCommands(input.selection);
+        const mirrors=own.length===expected.length && expected.every(({seq,...f},i)=>own[i].type===f.type && Object.entries(f).every(([k,v])=>canonical(own[i][k]??null)===canonical(v??null)));
+        const other=own.find(c=>c.type!=='clarify') && !mirrors ? own[0] : null;
         return real('HUD und Freitext sind noch nicht eindeutig verbunden (conflict)','dein Text beschreibt etwas anderes als die ausgewählte Aktion (eine andere Handlung, ein anderes Ziel oder eine Verneinung)',
-            {said:other ? saidText(other,names) : input.text ? `„${String(input.text).slice(0,140)}“` : null,fix:[bothHint(input.selection,other,names)].filter(Boolean)});
+            {said:other ? saidText(other,names) : input.text ? `„${String(input.text).trim().slice(0,140)}“` : null,fix:[bothHint(input.selection,other,names)].filter(Boolean)});
     }
     if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))
         return unsure('HUD und Freitext sind noch nicht eindeutig verbunden','die Planung hat deinen Text nicht mit der ausgewählten Aktion verbunden',{fix:['dieselbe Eingabe erneut senden']});

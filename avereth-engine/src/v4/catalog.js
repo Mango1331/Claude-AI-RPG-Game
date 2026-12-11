@@ -722,6 +722,10 @@ export function guardContext(state, content, catalog = buildCatalog(state, conte
         inGuildHall: !!hallOf(state, state.scene.at),
         guildHalls: new Set([catalog.here.id, ...catalog.places.map((p) => p.id)].filter((id) => hallOf(state, id) === id)),
         guildJourney: c => rulesetOf(state) >= 2 && guildJourney(state, c),
+        // Nutzertest N5 DESK-03: the town's Guild hall that a desk step of his reaches from here (commands.js deskWay: in a town
+        // whose hall the world knows, outside a fight, a Dungeon or the hall itself, the step goes there first)
+        deskHall: rulesetOf(state) >= 2 && !state.encounter && !hallOf(state, state.scene.at) && !dungeonOf(state, state.scene.at) && !trueDungeonOf(state, state.scene.at)
+            ? (settlementOf(state, state.scene.at) ? hallOfSettlement(state, settlementOf(state, state.scene.at)) : null) : null,
         // N6 A (Mechanikrunde, ENT-422): Ruleset 2 resolves his use of a thing where it is (commands.js useInPlace)
         useInPlace: rulesetOf(state) >= 2,
         present: catalog.present.map((p) => ({ id: p.id, names: [p.handle, p.label, state.entities[p.id]?.name].filter(Boolean) })),

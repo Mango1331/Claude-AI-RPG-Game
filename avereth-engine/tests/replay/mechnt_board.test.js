@@ -55,6 +55,7 @@ test('BOARD-01 guard: only a nested copy equal to the root binding on a bound co
 test('BOARD-01 guard #80: the card of the day before stays refused as expired, nothing of it is sent', () => {
     const check = validateActionSelection({ id: 'x', kind: 'quest.accept', quest: 'quest.clear_glimmerdeep_grotto_level_1' }, t80.before, E.content);
     assert.equal(check.ok, false);
-    assert.equal(check.reason, 'the listing expired');
+    // ADAPTED N5 BOARD-02: the refusal goes on to name where today's notices are
+    assert.match(check.reason, /^the listing expired: the Guild renews its board every day; today's notices are on the board in the Guild hall/);
     assert.equal(t80.chat[t80.index].extra.avereth_action_input, undefined);
 });

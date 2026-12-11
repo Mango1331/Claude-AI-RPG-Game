@@ -109,14 +109,16 @@ export function planOf(c) {
 /**
  * The HUD steps of a case as the runner names the page's controls (tools/st_live/live/hud.mjs): before a fight the
  * draft's own "Kampf beginnen" buttons and target buttons, in a fight the combat panel's skill and target buttons; the
- * step as the "Nebenaktion" "Näher gehen" put first ("⇄ Tauschen"), the sprint as its button.
+ * step as the "Nebenaktion" "Näher gehen" (the composer puts it first), the sprint as its button.
  */
 export function hudSteps(c) {
     const t = targetOf(c), skill = baseOf(c.cls).skill;
     const pick = c.fight === 'in' ? [`select-skill:${skill}`, `select-target:${t}`] : [`action:skill:${skill}`, `aim:${t}`];
     const aim = c.fight === 'in' ? `select-target:${t}` : `aim:${t}`;
     switch (c.act) {
-    case 'approach': return [...pick, 'minor=move:closer', 'order', 'action-send'];
+    // N9-02: the composer puts "Näher gehen" with an attack first itself (HUD-01, src/action_composer.js minor.onchange);
+    // a further "⇄ Tauschen" turned it back to attack → step and the composer refused the turn
+    case 'approach': return [...pick, 'minor=move:closer', 'action-send'];
     case 'attack': return [...pick, 'action-send'];
     case 'sprint': return ['action:sprint:closer', aim, 'action-send'];
     case 'step': case 'split': return ['action:move:closer', aim, 'action-send'];

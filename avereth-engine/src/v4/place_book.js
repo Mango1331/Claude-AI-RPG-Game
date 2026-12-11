@@ -118,6 +118,23 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
     // catalog any more; named exactly, it is refused with that reason, never made a second place of that name
     const refuted = Object.keys(s.places).filter((id) => s.places[id].known === 'false' && inScope(s, id, from) && label(s.places[id].name) === q);
     if (refuted.length) return { invalid: `${s.places[refuted[0]].name}: the report of it proved false` };
+    // N9-03 (Abschlusskorrektur N9, N4-M-42009 #4/#10): a name and its settlement after a comma is the engine's own way of
+    // writing a place (placeName: "Adventurers' Guild hall, Alderwatch") and the way a reply writes where a place lies
+    // ("Coldford mill yard, a half-hour east of Alderwatch"). A new name whose part before the comma is a known place's
+    // name and whose rest is the name of that place's settlement is that place; a new name that is the part before the comma of a
+    // known place's name is that place – also the place he is at (the reply that names where he stands, never a place
+    // inside it). A name of its own (two significant words or one long one), one such place, never two
+    const comma = (name) => { const i = String(name || '').indexOf(','); return i > 0 ? [label(String(name).slice(0, i)), label(String(name).slice(i + 1))] : null; };
+    const ownName = (k) => { const w = significant(k); return w.length >= 2 || w.join(' ').length >= 8; };
+    const near = from && s.places[from] && knownPlace(s, from) ? [...pool, from] : pool;
+    const mine = comma(n.name);
+    const byComma = (mine && ownName(mine[0]) ? near.filter((id) => {
+        if (label(s.places[id].name) !== mine[0]) return false;
+        // the rest is the settlement's name and nothing else ("…, a half-hour east of Alderwatch" says it lies outside)
+        const town = townOf(s, id);
+        return !!town && town !== id && label(s.places[town].name) === mine[1];
+    }) : []).concat(ownName(q) ? near.filter((id) => comma(s.places[id].name)?.[0] === q) : []);
+    if (new Set(byComma).size === 1) return { existing: byComma[0] };
     // .286 (OPT B3; CM-s286 T139): a new name that is a known place's full name and a locative tail ("Miller's Reach up the
     // road") is that place – its head, never its landmark ("the eel carts behind X" stays new). Only within one class: a new
     // settlement is one of the settlements of the realm he is in (the known one may be filed under another town), any other

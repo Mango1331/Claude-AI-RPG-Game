@@ -1667,8 +1667,11 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
  * every other refusal of a phase stays whole. Only on the planner path. Returns {records} or null.
  */
 function approachInstead(ctx, act, result) {
-    // in a running fight only: before one, the opening decides (src/engine.js approachBeforeFight: who sees him come)
-    if (!ctx.c || !ctx.state?.encounter) return null;
+    // in a fight only: before one, the opening decides (src/engine.js approachBeforeFight: who sees him come). The opening's
+    // trial (encounter 'trial', src/engine.js combatTurn) is before one; the fight that opened this turn is one, also before
+    // the state holds it. N9-02 (P3-W-43001-N8 #79): the HUD's "Näher gehen → Heavy Slash" opened the fight, the wolf acted
+    // first and backed off; on his Turn his step was dropped (no state.encounter yet) with "no movement was declared"
+    if (!ctx.c || !ctx.enc || ctx.enc.id === 'trial') return null;
     const phase = act.phase || null;
     const attack = phase ? phase.find((a) => a.kind === 'attack') : act.kind === 'attack' ? act : null;
     const step = phase ? (phase.length === 2 && phase[0].kind === 'move' && phase[0].dir === 'closer' && phase[1] === attack ? phase[0] : null)

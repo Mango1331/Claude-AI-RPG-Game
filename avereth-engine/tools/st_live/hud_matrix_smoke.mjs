@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineAt } from '../replay/replay.mjs';
 import { replayTurn } from '../replay/naturtest.mjs';
-import { CASES, seedChat, withFightBand, turnsOf, hudSteps, wordsOf, planOf, observe, judge, groupOf, signature } from './hud_matrix_cases.mjs';
+import { CASES, NUTZER_CASES, seedChat, withFightBand, turnsOf, hudSteps, wordsOf, planOf, observe, judge, groupOf, signature } from './hud_matrix_cases.mjs';
 import { hudCommands } from '../../src/action_input.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -97,7 +97,9 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
         await page.setViewportSize({ width: 1280, height: 900 });
         const results = new Map();
         let keep = null;
-        for (const c of CASES) {
+        // the user-test cases (N9-02, P3-W-43001-N8 #79) only on request: the regular smoke stays at the matrix
+        const ALL = only ? [...CASES, ...NUTZER_CASES] : CASES;
+        for (const c of ALL) {
             if (only && !only.test(c.id)) continue;
             const { chat } = seedChat(c);
             withFightBand(chat, foldChat(chat).state, c);
@@ -122,7 +124,7 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
         }
         // the ways of one situation agree (a HUD refused before sending = a free text turn that books nothing)
         const groups = new Map();
-        for (const c of CASES) {
+        for (const c of ALL) {
             if (!results.has(c.id) || (c.act === 'sprint' && c.fight === 'pre')) continue;
             const sig = results.get(c.id).map(({ o }) => (o.sent && o.pc.length + (o.stepped ? 1 : 0) + (o.opened ? 1 : 0) > 0 ? signature(o) : 'nothing')).join(' | ');
             groups.set(groupOf(c), [...(groups.get(groupOf(c)) || []), [c.way, sig]]);

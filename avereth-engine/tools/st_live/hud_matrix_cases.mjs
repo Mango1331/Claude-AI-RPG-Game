@@ -18,7 +18,15 @@ export const BASES = {
     rogue: { pre: ['K14-R', 9], fight: ['K14-R', 11], target: 'mon.npccreatureferal_dog_verge', skill: 'rogue.basic_attack', reach: 'ENGAGED', resource: 'sta' },
     mage: { pre: ['M-59', 16], fight: ['M-59', 23], target: 'mon.cradderverge', fightTarget: 'mon.cbarley_boars_2', skill: 'mage.arcane_bolt', reach: 'MEDIUM', resource: 'mp' },
 };
-export const targetOf = (c) => (c.fight === 'in' ? BASES[c.cls].fightTarget || BASES[c.cls].target : BASES[c.cls].target);
+// N9-02 (Nutzertest P3-W-43001-N8 #79): the wolf at the rail gap, aware of him and minded to back off; the HUD's
+// "Näher gehen → Heavy Slash" opens the fight, the wolf acts first (Initiative) and backs off, his step is his Turn's.
+// Kept apart from the 58 cases of the matrix (its own coverage and counts); played in the browser with
+// AVERETH_HUD_MATRIX_ONLY=n9 (tools/st_live/hud_matrix_smoke.mjs) and in tests/replay/nutzertest_n9_approach.test.js.
+export const NUTZER_BASES = {
+    warrior_n9: { pre: ['tests/replay/fixtures/nutzertest/P3-W-43001-N8.json.gz', 79], target: 'mon.monwolves_trail_pair_2', skill: 'warrior.heavy_slash', reach: 'ENGAGED', resource: 'sta', name: 'the grey wolf at the gap' },
+};
+const baseOf = (cls) => BASES[cls] || NUTZER_BASES[cls];
+export const targetOf = (c) => (c.fight === 'in' ? baseOf(c.cls).fightTarget || baseOf(c.cls).target : baseOf(c.cls).target);
 
 // the table: [class, before/in, band, aware?, act, way]
 const T = [
@@ -50,6 +58,9 @@ const T = [
     ['mage', 'in', 'LONG', true, 'attack', 'hud'], ['mage', 'in', 'LONG', true, 'sprint', 'mixed'],
 ];
 export const CASES = T.map(([cls, fight, band, aware, act, way]) => ({ id: `${cls}-${fight}-${band}-${aware ? 'aware' : 'unaware'}-${act}-${way}`, cls, fight, band, aware, act, way }));
+/** N9-02: the first Turn of a fight his own HUD selection opens, the one he steps toward acting before him (ids start n9-). */
+export const NUTZER_CASES = [['warrior_n9', 'pre', 'SHORT', true, 'approach', 'hud'], ['warrior_n9', 'pre', 'SHORT', true, 'approach', 'free']]
+    .map(([cls, fight, band, aware, act, way]) => ({ id: `n9-${cls}-${fight}-${band}-${aware ? 'aware' : 'unaware'}-${act}-${way}`, cls, fight, band, aware, act, way }));
 // one group per situation: its ways must agree (a HUD refused before sending agrees with a free text refused in its
 // turn); a sprint before a fight is not compared (the HUD offers none there: its step is the "step" case)
 export const groupOf = (c) => `${c.cls}-${c.fight}-${c.band}-${c.aware ? 'aware' : 'unaware'}-${c.act}`;
@@ -58,7 +69,7 @@ export const turnsOf = (c) => (c.act === 'split' ? [{ ...c, act: 'step' }, { ...
 
 /** The start chat of a case: the run's chat to the turn, the case's band and awareness added to its last record. */
 export function seedChat(c) {
-    const b = BASES[c.cls];
+    const b = baseOf(c.cls);
     const [run, turn] = c.fight === 'in' ? b.fight : b.pre;
     const r = loadNaturtest(run);
     const chat = structuredClone(r.messages.slice(0, userIndex(r, turn)));
@@ -81,13 +92,13 @@ export function withFightBand(chat, state, c) {
 
 // his words for the free and the mixed way, and the planner's answer for them (the mock provider's, scripted)
 export function wordsOf(c) {
-    const name = { warrior: 'the lynx', rogue: 'the dog', mage: c.fight === 'in' ? 'the bigger boar' : 'the adder' }[c.cls];
+    const name = baseOf(c.cls).name || { warrior: 'the lynx', rogue: 'the dog', mage: c.fight === 'in' ? 'the bigger boar' : 'the adder' }[c.cls];
     return {
         approach: `I close in on ${name} and strike.`, attack: `I strike at ${name}.`, sprint: `I sprint at ${name}.`, step: `I walk toward ${name}.`, split: `I walk toward ${name}.`,
     }[c.act];
 }
 export function planOf(c) {
-    const t = targetOf(c), skill = BASES[c.cls].skill, quote = wordsOf(c);
+    const t = targetOf(c), skill = baseOf(c.cls).skill, quote = wordsOf(c);
     const move = { type: 'move', dir: 'closer', target: t, quote };
     const hit = { type: 'use_skill', skill, target: t, quote };
     // .282 K9 (plan-c0.4): sprint true only in a fight; before one his running at it is a move (sprint null)
@@ -101,7 +112,7 @@ export function planOf(c) {
  * step as the "Nebenaktion" "Näher gehen" put first ("⇄ Tauschen"), the sprint as its button.
  */
 export function hudSteps(c) {
-    const t = targetOf(c), skill = BASES[c.cls].skill;
+    const t = targetOf(c), skill = baseOf(c.cls).skill;
     const pick = c.fight === 'in' ? [`select-skill:${skill}`, `select-target:${t}`] : [`action:skill:${skill}`, `aim:${t}`];
     const aim = c.fight === 'in' ? `select-target:${t}` : `aim:${t}`;
     switch (c.act) {
@@ -114,7 +125,7 @@ export function hudSteps(c) {
 }
 /** The selection the composer drafts for these steps (the engine test's HUD input; the browser makes its own). */
 export function selectionOf(c, uid = (k) => `m-${k}`) {
-    const t = targetOf(c), skill = BASES[c.cls].skill;
+    const t = targetOf(c), skill = baseOf(c.cls).skill;
     const attack = { id: uid('a'), kind: 'attack', skill, target: t, approach: false };
     switch (c.act) {
     case 'approach': return { id: attack.id, kind: 'phase', steps: [{ kind: 'move', id: uid('s'), dir: 'closer', target: t }, attack] };
@@ -151,8 +162,8 @@ export const signature = (o) => (o.sent ? `${o.opened ? 'opened' : o.fightBefore
 
 /** The rule's expectation for a case (N5 B, the Ambush rules, the sprint of .282 K9): null when it holds, else what failed. */
 export function judge(c, o, t = targetOf(c)) {
-    const reach = bi(BASES[c.cls].reach), b = bi(c.band), [from, to] = o.bands(t);
-    const res = BASES[c.cls].resource;
+    const reach = bi(baseOf(c.cls).reach), b = bi(c.band), [from, to] = o.bands(t);
+    const res = baseOf(c.cls).resource;
     const fail = [];
     const want = (ok, what) => { if (!ok) fail.push(what); };
     const attacked = o.pc.includes('attack');

@@ -367,6 +367,12 @@ export class Driver {
         const look = (note) => ({ ok: true, looked: true, note, steps, ms: Date.now() - t0 });
         const words = typeof d.message === 'string' && d.message.trim() ? d.message : null;
         if (words) await p.fill('#send_textarea', words);
+        // HUD-17 (Nutzertest 11.12.2026, N3-R-42005 turn 30, Rogue, candidate N3): his look sent words with "rest-start"; the rest
+        // button is closed while the input holds text ("Eingabetext zuerst senden oder leeren."), the words stayed in the input.
+        // His next looks had no words, the runner left the old ones there, the button stayed closed and the look limit ended the
+        // run. A person told to clear the input clears it: a look without words leaves the input as empty as his decision
+        else if (await p.evaluate(() => !!document.getElementById('send_textarea')?.value.trim()).catch(() => false))
+            await p.fill('#send_textarea', '').catch(() => {});
         this.hudMark = (this.hudMark || 0);
         let sent = false;
         for (const raw of d.hud || []) {

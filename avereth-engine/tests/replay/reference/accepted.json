@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing).",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt).",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -29,7 +29,8 @@
   "N3-YEAR-01": "Nutzertest N3 YEAR-01 (guild.js habitatWhy): Ein Jagdauftrag auf Erwachsene nennt die gejagte Art im Titel nicht jung (Jungtierwort der Engine unmittelbar vor einem Wort der Art). Ein solcher Aushang wird wie andere abgelehnt, der Ersatz der Antwort füllt den Platz. Natürlicher Anlass: N2-M-42003 „Drive the Yearling Wolves“ mit life_stage adult, zwei getötete Jährlinge zählten 0 von 2.",
   "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67.",
   "N4-BACK-01": "Nutzertest N4 BACK-01 (world.js, D5): Zeigt eine Antwort weniger Tiere einer Art, als hier kürzlich zurückgelassen wurden, sind es welche von ihnen (so verletzt wie sie waren, zuerst eine ganze Gruppe genau dieser Größe, sonst der Reihe nach), statt die Rückkehr als group_unclear abzulehnen. Nie unverletzte Kopien; Tote und lange Zurückgelassene bleiben außen vor. Natürlicher Anlass: N3-W-42004 Zug 23–29 (sechs Eingaben ohne Ziel).",
-  "N9-01-RETURN": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js, living.js): Verlässt Alaric einen Ort, an dem eine gesehene, nicht bekämpfte lebende Kreatur bleibt, schreibt ihr Abschied jetzt left.standing: true (bei einer Sichtung von woanders nicht). witnessedOccupants las das Feld, aber niemand schrieb es; bei seiner Rückkehr stand die Kreatur deshalb mechanisch nicht mehr da. Identität, Lebenspunkte und Zustand unverändert, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Natürlicher Anlass: P3-R-43002-N8-T1 #37–#41."
+  "N9-01-RETURN": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js, living.js): Verlässt Alaric einen Ort, an dem eine gesehene, nicht bekämpfte lebende Kreatur bleibt, schreibt ihr Abschied jetzt left.standing: true (bei einer Sichtung von woanders nicht). witnessedOccupants las das Feld, aber niemand schrieb es; bei seiner Rückkehr stand die Kreatur deshalb mechanisch nicht mehr da. Identität, Lebenspunkte und Zustand unverändert, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Natürlicher Anlass: P3-R-43002-N8-T1 #37–#41.",
+  "N10-02-INIT": "N10-02 (ENT-444): Initiative = floor(AGI + PER × 0,5) statt floor(1,5 × AGI) für Kämpfer mit Kernwerten (Alaric, Menschen, Begleiter), aus den effektiven Werten; Monster mit direkter Initiative, Reihenfolge- und Gleichstandsregeln unverändert. Bei AGI ≠ PER ändern sich gespeicherte Initiativwerte und gegebenenfalls die Reihenfolge, mit ihr Würfelfolge und Kampfverlauf. Geprüft nur in den vier Schnellläufen des Replaytests (Auftrag N10: kein vollständiger Batch-/Modern-Replay)."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1693,6 +1694,18 @@
    "category": "mechanical",
    "cause": "N9-01-RETURN",
    "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.boar_sow_a, mon.boar_sow_b an loc.the_reed_beds_along_the_near_channel trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+  },
+  "b16-rogue-sale#49": {
+   "fingerprint": "sha256:a8d52c79d76c62eb2599323893e5b58a302f7e7a05c156c1913b8bb488be45fc",
+   "category": "mechanical",
+   "cause": "N10-02-INIT",
+   "reason": "Geprüft: Alaric AGI 11, PER 8: Initiative 16 → 15; der Otterhound B (direkte Initiative) handelt nun vor ihm. Er wartet (hold), Alaric tritt näher und trifft mit Razor Cut; geänderte Würfelfolge: Alaric 57 statt 58 HP, Otterhound 21 statt 22 HP, Kampfprotokoll und Ergebnisdatensatz entsprechend. Gleicher Kampf, gleiche Gegner, gleiche Aktionen; keine weitere Ausgabe verändert."
+  },
+  "b16-rogue-sale#59": {
+   "fingerprint": "sha256:38143b364bf6b3e5296034e024009de76e9cff305e81f29a46649cedcdbd2ad2",
+   "category": "mechanical",
+   "cause": "N10-02-INIT",
+   "reason": "Geprüft (2 Felder): Alarics gespeicherte Initiative 21 → 20 im Kampfbeginn und in der Reihenfolgetafel des Ergebnisses; Reihenfolge, Würfel, Verlauf und alle übrigen Ausgaben unverändert."
   }
  },
  "engine": "4.3.0-c.6.6.287"

@@ -13,6 +13,11 @@ import {toJsonLines} from '../extract_adapter.mjs';
 
 const [archive, output] = process.argv.slice(2);
 const {host, runtime, content} = await engineAt(fileURLToPath(new URL('../../',import.meta.url)));
+// ADAPTED N10-02 (ENT-444): the recorded run was played under Initiative floor(1.5 × AGI). Under floor(AGI + PER × 0.5)
+// Alaric (AGI 7, PER 5) ties with the goblin lookouts at 9 instead of leading at 10; the tie takes its pick from the dice, his
+// Flame Lance then rolls 0.94 instead of 0.97 (61 of 63 HP) and the lookout he killed lives. The replay keeps the rule the run
+// was played with; the doorway, presence and recall it tests do not depend on it.
+content.rules.derived.init = {...content.rules.derived.init, agi_factor: 1.5, per_factor: 0};
 const fixture = !archive && JSON.parse(gunzipSync(fs.readFileSync(new URL('../../tests/replay/location/user16.json.gz',import.meta.url))));
 const recorded = fixture || {
     messages: fs.readFileSync(resolve(archive, 'originals/chat.jsonl'), 'utf8').trim().split('\n').slice(1).map(JSON.parse),

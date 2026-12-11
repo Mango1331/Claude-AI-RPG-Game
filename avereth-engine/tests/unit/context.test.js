@@ -48,14 +48,14 @@ test('#system questions switch the block to System-only mode with the matching r
     const c = g.context({ systemQuery: 'Why is my Initiative 9?' });
     assert.match(c.text, /SYSTEM QUERY/);
     assert.doesNotMatch(c.text, /FACT REPORT/);
-    assert.match(c.text, /Initiative = floor\(1\.5 × AGI\)/);
+    assert.match(c.text, /Initiative = floor\(AGI \+ PER × 0\.5\)/); // ADAPTED N10-02 (ENT-444): until 62ab7868 floor(1.5 × AGI)
 });
 
 test('command panels are computed from state (no LLM) and #assign is the only state change', () => {
     const g = new Game(content).ranger();
     let r = runCommands(g.state, content, '#status #bag #skill Power Shot #combat');
     assert.equal(r.panels.length, 4);
-    assert.match(r.panels[0], /Initiative 9 \(floor\(1\.5 × AGI\)\)/);
+    assert.match(r.panels[0], /Initiative 9 \(floor\(AGI \+ PER × 0\.5\)\)/); // ADAPTED N10-02 (ENT-444): the Ranger's AGI 6 PER 6 keep 9
     assert.doesNotMatch(r.panels[0], /Base Hit|Crit/);
     assert.match(r.panels[1], /Standard Arrow ×20[\s\S]*Coin: 50 gold/);
     assert.match(r.panels[2], /16 \+ AGI 6×1\.875 \+ ATK 6 = 33\.25/);

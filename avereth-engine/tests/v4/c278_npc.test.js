@@ -33,13 +33,18 @@ const DORAN = 'npc.doran', BRENNA = 'npc.brenna', SERA = 'npc.sera', TAM = 'npc.
 const PARTY = [DORAN, BRENNA, SERA, TAM];
 const QUEEN = 'mon.glimmerdeep_grotto_c1_l1_e3', GLIMMER = 'quest.clear_glimmerdeep_grotto_level_1';
 const noModel = async () => { throw new Error('C-0 makes no model call'); };
+// ADAPTED N10-02 (ENT-444): the archived fights were played under Initiative floor(1.5 × AGI); under floor(AGI + PER × 0.5)
+// Doran acts before Alaric in M31, the dice fall otherwise and the fight waits for Alaric's turn ("then lets go" declares
+// none) instead of ending in the turn. The fights are played again under the rule they were played with; the history they
+// leave is what C-0 tests.
+const ARCHIVED_RULES = { ...content, rules: { ...content.rules, derived: { ...content.rules.derived, init: { agi_factor: 1.5, per_factor: 0, floor: true } } } };
 
 /** The player record at i played again through the product path from its archived prefix (edit: the prefix's last record). */
 async function replay(i, edit = null) {
     const copy = archived.slice(0, i + 1).map((m) => structuredClone(m));
     if (edit) rec(copy.slice(0, i).findLast((m) => m.extra?.avereth?.events)).events.push(...edit);
     delete copy[i].extra.avereth;
-    await prepareGenerationAsync(copy, content, { type: 'normal', settings: {}, llm: noModel });
+    await prepareGenerationAsync(copy, ARCHIVED_RULES, { type: 'normal', settings: {}, llm: noModel });
     return rec(copy[i]).events;
 }
 const fightOf = (events) => events.find((e) => e.t === 'memory.recorded' && e.d.memory.kind === 'combat')?.d.memory;

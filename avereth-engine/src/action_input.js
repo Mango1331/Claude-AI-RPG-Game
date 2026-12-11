@@ -372,7 +372,9 @@ export function validateActionSelection(selection,state,content,{ordered = false
         // and been paid for; the refusal gave no reason): the refusal says why where the engine knows it
         const because=state.encounter || state.pending_combat?.length ? ' (nicht während eines Kampfes)'
             : q?.kind!=='guild_contract' ? '' : q.status==='completed' ? ' (er hat ihn schon abgegeben und ist bezahlt)'
-            : q.status==='active' ? ' (er gehört ihm schon: Reiter Quests)' : q.status==='failed' ? ' (er ist gescheitert)' : '';
+            : q.status==='active' ? ' (er gehört ihm schon: Reiter Quests)' : q.status==='failed' ? ' (er ist gescheitert)'
+            // N6-R-42008 #59: the notice of a board of an earlier day (status expired), five clicks without a reason
+            : q.status==='expired' ? ' (der Aushang ist abgelaufen: die Gilde erneuert ihr Brett jeden Tag; die Aushänge von heute hängen am Brett in der Gildenhalle, dort liest er sie in eigenen Worten)' : '';
         if(state.encounter || state.pending_combat?.length || !q || q.kind!=='guild_contract' || q.status!=='listed')return refusal(`Dieser Vertrag ist hier nicht mehr annehmbar${because}`);
         // Use the authoritative handler on a private copy: membership, branch, current board and duplicate hunts.
         const result=previewQuestAcceptance(state,content,s.quest);
@@ -723,6 +725,14 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         // the plan leaves empty contradicts nothing; the selection gives it, as in a chosen phase (HUD-06). A different
         // value still does. The bound command itself takes the value (outside a phase the plan's command runs: it runs the
         // chosen skill, never a plain attack in its place)
+        // Nutzertest N7 HUD-20 (N6-R-42008 #27: "Zurückweichen" chosen, "*i step back a few paces, giving her the den*" typed,
+        // the plan's step back named the vixen, the one other being there; refused "Ziel: ausgewählt nichts, dein Text Red Fox
+        // Vixen A", while the same choice without words stepped back from her): a step without a target of the selection
+        // whose plan names the only one it can be from is the selection's step
+        if(fields.type==='move' && fields.target==null && c.type==='move' && c.dir===fields.dir && c.target!=null) {
+            const st=view?.state, others=(st?.scene?.present || []).filter(id=>id!=='pc' && !st?.party?.members?.[id]);
+            if(others.length===1 && others[0]===c.target)c.target=null;
+        }
         const open=Object.entries(fields).filter(([k,v])=>c[k]==null && v!=null && input.selection.kind!=='phase'
             && !(fields.type==='surrender' && k==='target')).map(([k])=>k);
         for(const k of open)c[k]=clone(fields[k]);

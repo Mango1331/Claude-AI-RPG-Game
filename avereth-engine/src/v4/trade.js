@@ -394,6 +394,23 @@ export function purchaseDecisionMatches(d, offer, picks) {
 const physical = (s, o, { seller, at }) => !!o && o.holder?.entity !== 'pc' && !o.laid_by_pc && !(o.for_quests || []).length
     && ((seller && o.holder?.entity === seller) || (at && o.holder?.loc === at));
 /**
+ * Nutzertest N7 SHOWN-01 (N6-R-42008 #56–#58, D3/D4: the engine protects possession, the item counts and is not copied):
+ * the cobbler's reply laid out "tin of dubbin" and offered "tin of dubbin for the boots" without naming the one as the
+ * other (no lines[].object); the purchase made a second tin, and his take of the shown one the next turn a third for free.
+ * A goods line without its object is the one thing the story showed in the same reply as the offer, lying where the offer
+ * is or held by its seller, whose name is the line's or contained in it (or the line's in its own) as whole words: buying
+ * it moves that thing. Anything less (two such things, another reply's thing, a thing of other words) is as before.
+ */
+function shownFor(s, offer, line, units, taken) {
+    if (line.object || line.kind !== 'goods') return null;
+    const words = [line.what, line.appearance].filter((x) => typeof x === 'string' && x.trim()).map((x) => ` ${normText(x)} `);
+    const fits = (o) => { const n = normText(o.name || ''); return n.length >= 3 && words.some((w) => w.includes(` ${n} `) || ` ${n} `.includes(w)); };
+    const linked = new Set(Object.values(s.offers || {}).flatMap((x) => (x.lines || []).map((l) => l.object)).filter(Boolean));
+    const found = Object.values(s.objects || {}).filter((o) => physical(s, o, offer) && !taken.has(o.id) && !linked.has(o.id)
+        && o.source?.how === 'story' && o.source.turn === offer.turn && (o.qty ?? 1) >= units && fits(o));
+    return found.length === 1 ? found[0] : null;
+}
+/**
  * .281 Etappe 5 (ENT-354/360): the units of a lot not yet bought (null when none of it was: the line as offered). The
  * Guild's own stock of manuals is no lot.
  */
@@ -858,9 +875,11 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
     emit({ t: 'transaction.completed', d: { offer: offer.id, lines: picks.map((p) => p.line.id), ...(counted ? { units: picks.map((p) => p.units) } : {}), gold, seller: offer.seller } });
     emit({ t: 'coin.changed', d: { id: 'pc', value: coin - gold, delta: -gold, why: picksText(picks) } });
     if (purse !== null && gold > 0) emit({ t: 'coin.changed', d: { id: offer.seller, value: purse + gold, delta: gold, why: `sold ${picksText(picks)}` } });
+    const story = new Set(shownIds);
     for (const p of picks.filter((x) => x.line.kind === 'goods')) {
         // K2: the thing shown is the thing sold (all of it, or the bought units split off its stack); nothing is created
-        const shown = p.line.object ? s.objects[p.line.object] : null;
+        const shown = p.line.object ? s.objects[p.line.object] : carried.has(p) ? null : shownFor(s, offer, p.line, p.units, story);
+        if (shown) story.add(shown.id);
         if (shown) {
             const part = p.units < (shown.qty ?? 1);
             const split = part ? freeObjectId(s, `${shown.id}_${s.turn}`) : null;

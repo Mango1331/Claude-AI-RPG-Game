@@ -545,7 +545,8 @@ test('.287 GPT-287-03: a hunt at the place of a contract thing finds the beings 
         content.rules.checks.difficulty_scores.moderate = 0.0001; // every search succeeds
         try {
             await say(g, '*I search the hut for ditch serpents*', { type: 'activity', kind: 'search', what: 'the hut for ditch serpents', quote: 'I search the hut for ditch serpents' });
-            assert.match(outcomeOf(g).actions[0], /→ SUCCESS — reveal a concrete discovery, encounter or actionable lead/);
+            // ADAPTED (N10-01, ENT-443): an ordinary hunt, no roll, the hunt's own line
+            assert.match(outcomeOf(g).actions[0], /HUNT — an ordinary hunt, no roll → SUCCESS — he finds ditch serpent here/);
             assert.doesNotMatch(outcomeOf(g).actions[0], /seal/);
             await g.reply('He searches the rubble for serpents.', { expected: { 1: { minutes: 20, done: true } }, deltas: [] });
             assert.ok(!g.state().anchors[q.anchors.a2].bound?.self, 'the seal stays unfound');

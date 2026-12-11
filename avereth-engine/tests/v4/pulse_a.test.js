@@ -411,8 +411,14 @@ test('PULSE A6: the seeking is registered only by what the engine authorized or 
     const scores = content.rules.checks.difficulty_scores, was = scores.moderate;
     const SEARCH = [{ type: 'activity', kind: 'search', what: 'boar tracks', minutes: 30, until: null, quote: 'I look for boar tracks' }];
     try {
-        scores.moderate = 1e9; // every search fails
-        const fail = turn(x, SEARCH);
+        // ADAPTED (N10-01, ENT-443): a hunt for boar in the boars' habitat is no check any more – where every check would
+        // fail it is still his seeking (no roll); a search that rolls and fails stays a search that seeks nothing (the
+        // rule of the A6 title: only what the engine resolved with success)
+        scores.moderate = 1e9; // every check fails
+        const free = turn(x, SEARCH);
+        assert.deepEqual([free.ctx.searchChecks[0].success, free.ctx.searchChecks[0].roll], [true, null]);
+        assert.deepEqual(free.pulse.sought, [{ population: WOOD }]);
+        const fail = turn(x, [{ type: 'activity', kind: 'search', what: 'a loose stone', minutes: 30, until: null, quote: 'I look for a loose stone' }]);
         assert.equal(fail.ctx.searchChecks[0].success, false);
         assert.equal(fail.pulse.sought, undefined);
         assert.notEqual(fail.pulse.reason, 'sought');

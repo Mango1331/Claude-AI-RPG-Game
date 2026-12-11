@@ -78,7 +78,8 @@ test('GPT-287-04: User26 played through on its own state – three searches, thr
     // 4. the second search, M23/M24: ORIGINAL planner answer 31 and ORIGINAL extractor answer 33 – rolled on this chain, the
     // second serpent booked at the verge where he stands; the answer's own ten minutes, nothing on top
     const m24 = await playTurn(m22.chat, F.chat[23], F.chat[24], { plan: [{ purpose: 'plan', content: answer(31) }], extract: [EXTRACT(answer(33))] });
-    assert.match(actions(m24), /SEARCH CHECK .*→ SUCCESS/);
+    // ADAPTED (N10-01, ENT-443): an ordinary hunt is no check; his hunt goes on and reaches the serpent
+    assert.match(actions(m24), /HUNT — an ordinary hunt, no roll → SUCCESS/);
     assert.deepEqual(rejected(m24).filter((r) => /creature|scene_context/.test(r)), []);
     s = state(m24.chat);
     assert.equal(s.clock.minute, state(m22.chat).clock.minute + 10);

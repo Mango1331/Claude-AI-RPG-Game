@@ -1,0 +1,172 @@
+// N10-01 (ENT-443; main: recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md): an ordinary hunt for monsters or animals outside a
+// Dungeon is no check any more (Core #7 Check Gate: no roll for obvious or simple actions). User27 on N9 needed seven PER
+// search rolls for a level-1 wolf hunt and met no wolf despite a success; following tracks it had seen asked for more rolls.
+// Now: he hunts in his hunting ground and finds; the narrator decides the find, a track or the encounter; a hunt that goes on
+// (tracks followed, his earlier hunt there) reaches the animal itself. The engine keeps the animal's identity, values,
+// presence, the fight, the count and the reward. Checks stay for what is truly hidden (secret ways, hidden traps and things),
+// and in a true Dungeon (its foes are the engine's). Played over the full data path on User26's recording (ditch serpents).
+// "until 62ab7868" marks a case red on N9.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { content, playTurn, EXTRACT } from '../helpers/movement_chain.js';
+import { foldChat, rec } from '../../src/host.js';
+import { availableActions } from '../../src/action_input.js';
+import { defeatTally } from '../../src/v4/guild.js';
+import { huntSearch, searchSought, besidesSought } from '../../src/v4/pulse.js';
+import { trueDungeonOf } from '../../src/v4/dungeon.js';
+import { areaChat } from '../helpers/area_model.js';
+import { loadProductContent, ROOT } from '../helpers.js';
+import { Chat4 } from './harness.js';
+import { say, linesOf } from './patch8_lib.js';
+
+const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
+const VERGE = 'loc.ashbridge.verge';
+const CULVERT = 'loc.ashbridge.verge.culvert_where_the_ditch_deepens';
+const HUNT = 'quest.thin_the_ditch_serpents_by_the_verge';
+// the verge before M17: the contract taken, nothing hunted or searched yet; F25: after M24 (serpent A dead, a search done)
+const START = areaChat(F.chat, (c) => foldChat(c), 17).slice(0, 17);
+const F25 = areaChat(F.chat, (c) => foldChat(c), 25).slice(0, 25);
+// START without the drag marks the story had shown at the verge (its open sign thread): no evidence of the serpents yet
+const COLD = structuredClone(START);
+for (const m of COLD) { const r = rec(m); if (r?.events) r.events = r.events.filter((e) => !(e.t === 'thread.set' && e.d?.thread?.id === 'thread.t8.1')); }
+const state = (chat) => foldChat(chat).state;
+const outcome = (t) => rec(t.chat[t.u]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
+const actions = (t) => outcome(t).actions.join('\n');
+const checks = (t) => rec(t.chat[t.u]).events.filter((e) => e.t === 'check.recorded').map((e) => e.d);
+const serpents = (s) => Object.values(s.entities).filter((e) => e.kind === 'creature' && /serpent/.test(e.species || '') && e.status !== 'dead');
+const plan = (...commands) => JSON.stringify({ commands: commands.map((c, i) => ({ seq: i + 1, ...(c.type === 'activity' ? { minutes: null, until: null } : {}), ...c })) });
+const search = (what, quote) => ({ type: 'activity', kind: 'search', what, quote });
+const report = (minutes, deltas = []) => ({ expected: { 1: { minutes, done: true } }, deltas: [...(minutes ? [{ seq: 1, type: 'time', during: 'scene', evidence: 'He searches the bank', minutes }] : []), ...deltas] });
+/** For one test: every moderate check (a search) succeeds or fails. */
+async function scores(moderate, fn) {
+    const was = content.rules.checks.difficulty_scores.moderate;
+    content.rules.checks.difficulty_scores.moderate = moderate;
+    try { return await fn(); } finally { content.rules.checks.difficulty_scores.moderate = was; }
+}
+const NEVER = 1e9;
+const SURE = 0.0001;
+const TRACKS = 'Mud churned at the water\'s edge, a wide wet drag mark leading off along the ditch towards the culvert.';
+const snare = { seq: 1, type: 'feature', feature: 'old wire snare in the reeds', name: 'old wire snare in the reeds', kind: 'hazard', hidden: true, status: null, trigger: 'touch', stat: 'AGI', difficulty: null, harm: null };
+
+test('N10-01 an ordinary hunt search rolls nothing, even where every check would fail: the narrator is told to show the quarry or clear tracks to it, the population is sought (until 62ab7868)', async () => {
+    const t = await scores(NEVER, () => playTurn(COLD, '*i search the verge for ditch serpents*', `He searches the bank. ${TRACKS}`,
+        { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10))] }));
+    const line = actions(t);
+    assert.doesNotMatch(line, /SEARCH CHECK|PER \d+ vs|FAILURE/);
+    assert.match(line, /HUNT — an ordinary hunt, no roll → SUCCESS — he finds ditch serpent here: show the animal itself, or fresh, clear tracks or signs that lead straight to it/);
+    const [c] = checks(t);
+    assert.deepEqual([c.hunt, c.stat, c.roll, c.success, c.search], [true, null, null, true, true], 'one search record, no roll');
+    assert.match(outcome(t).auth?.pulse ? JSON.stringify(outcome(t).auth.pulse.sought || []) : JSON.stringify(rec(t.chat[t.u]).events.filter((e) => e.t === 'outcome.recorded').map((e) => e.d.outcome.auth?.pulse?.sought)), /ditch serpent/, 'he seeks the population');
+    assert.equal(state(t.chat).encounter, null, 'no fight by itself');
+    // the player's panel shows no failed or passed "Probe" for it
+    assert.doesNotMatch(JSON.stringify(t.chat[t.u].extra || {}), /Probe (gelungen|misslungen): ditch serpents/);
+});
+
+test('N10-01 the encounter the narrator establishes for the hunt is taken over: the serpent is present and targetable, no fight starts by itself, and nothing is counted before a kill', async () => {
+    const animal = { seq: 2, type: 'creature.new', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent coiled on the bank', anchor: 'serpent', desc: ['mud-brown, coiled on the bank'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
+    const t = await scores(NEVER, () => playTurn(COLD, '*i search the verge for ditch serpents*', 'He searches the bank. A mud-brown serpent lies coiled on the bank ahead.',
+        { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10, [animal]))] }));
+    const s = state(t.chat);
+    const [b] = serpents(s);
+    assert.ok(b && s.scene.present.includes(b.id), 'the story\'s serpent is there');
+    assert.ok(availableActions(s, content).targets.some((x) => x.id === b.id || x.target === b.id || /Ditch Serpent/.test(x.label)));
+    assert.equal(s.encounter, null);
+    assert.equal(defeatTally(s, content, s.quests[HUNT])[0].done, 0, 'nothing counted before a kill');
+});
+
+test('N10-01 following the visible tracks needs no detection check and brings him to the animal: the engine fixes one serpent, no fight opens (until 62ab7868)', async () => {
+    const t1 = await scores(NEVER, () => playTurn(COLD, '*i search the verge for ditch serpents*', `He searches the bank. ${TRACKS}`,
+        { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10))] }));
+    assert.deepEqual(serpents(state(t1.chat)), []);
+    assert.match(actions(t1), /no roll → SUCCESS — he finds ditch serpent here/);
+    // the player follows the tracks he was shown: words without the kind, as a go that searches (the planner's form)
+    const follow = plan({ type: 'go', to: null, relation: 'search', quote: 'i follow the tracks' });
+    const t2 = await scores(NEVER, () => playTurn(t1.chat, '*i follow the tracks*', 'He follows the drag mark along the ditch.',
+        { plan: [{ purpose: 'plan', content: follow }], extract: [EXTRACT({ expected: { 1: { arrived: true, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', during: 'scene', evidence: 'He follows the drag mark', minutes: 10 }] })] }));
+    const line = actions(t2);
+    assert.doesNotMatch(line, /SEARCH CHECK|PER \d+ vs|FAILURE/);
+    assert.match(line, /no roll/);
+    const s = state(t2.chat);
+    const found = serpents(s);
+    assert.equal(found.length, 1, 'one serpent, the hunt\'s');
+    assert.ok(s.scene.present.includes(found[0].id));
+    assert.equal(s.encounter, null, 'finding it is no attack');
+    assert.equal(s.searches.at(-1).result?.kind, 'contact');
+});
+
+test('N10-01 a hunt that goes on after a successful discovery reaches the animal at once, never one more interchangeable trail (until 62ab7868)', async () => {
+    const t1 = await playTurn(COLD, '*i search the verge for ditch serpent tracks*', `He searches the bank. ${TRACKS}`,
+        { plan: [{ purpose: 'plan', content: plan(search('ditch serpent tracks', 'i search the verge for ditch serpent tracks')) }], extract: [EXTRACT(report(10))] });
+    assert.match(actions(t1), /no roll/);
+    const t2 = await scores(NEVER, () => playTurn(t1.chat, '*i keep looking for ditch serpent tracks*', 'He keeps to the bank.',
+        { plan: [{ purpose: 'plan', content: plan(search('ditch serpent tracks', 'i keep looking for ditch serpent tracks')) }], extract: [EXTRACT(report(10))] }));
+    assert.doesNotMatch(actions(t2), /SEARCHED ALREADY|fresh trail|FAILURE/);
+    assert.match(actions(t2), /the quarry is in sight here/);
+    assert.equal(serpents(state(t2.chat)).length, 1);
+});
+
+test('N10-01 several animals of one hunt: after each kill the hunt goes on without a roll, and the contract counts each serpent once (until 62ab7868 for the rolls)', async () => {
+    // F25: serpent A dead (1 of 3), the archived M24 search done; the hunt goes on
+    let chat = F25;
+    for (const expect of [2, 3]) {
+        const t = await scores(NEVER, () => playTurn(chat, '*i continue looking for more*', 'He keeps searching the bank.',
+            { plan: [{ purpose: 'plan', content: plan(search('more ditch serpents along the ditch', 'i continue looking for more')) }], extract: [EXTRACT(report(10))] }));
+        assert.match(actions(t), /no roll → SUCCESS — the quarry is in sight here/);
+        const [one] = serpents(state(t.chat));
+        assert.ok(one);
+        chat = t.chat;
+        for (let k = 0; k < 12 && state(chat).entities[one.id].status !== 'dead'; k++) {
+            const s = state(chat);
+            const text = `Basic Attack → ${one.id}`;
+            const player = { name: 'You', is_user: true, is_system: false, send_date: '', mes: text, extra: { avereth_action_input: { v: 1, id: `a${chat.length}`, revision: 1, origin: F.chat[19].extra.avereth_action_input?.origin || {}, base_revision: 'x', encounter: s.encounter?.id || null, mode: 'hud_roleplay', selection: { id: `s${chat.length}`, kind: 'attack', skill: 'mage.basic_attack', approach: false, target: one.id }, text, label: text } } };
+            chat = (await playTurn(chat, player, 'Frost and stone; the serpent writhes.', { plan: [], extract: [EXTRACT({ expected: {}, deltas: [] })] })).chat;
+        }
+        const s = state(chat);
+        assert.equal(s.entities[one.id].status, 'dead');
+        assert.equal(defeatTally(s, content, s.quests[HUNT])[0].done, expect, 'counted once');
+    }
+});
+
+test('N10-01 checks stay for what is truly hidden: a search for a hidden trap rolls PER and can fail; a combined search keeps the roll of the hidden thing it names, and the hunt in it is found regardless (until 62ab7868)', async () => {
+    const t0 = await playTurn(F25, '*i look around*', 'Reeds, mud and the culvert; he does not see the old wire snare in the reeds.', { plan: [{ purpose: 'plan', content: JSON.stringify({ commands: [] }) }], extract: [EXTRACT({ expected: {}, deltas: [snare] })] });
+    const wire = Object.values(state(t0.chat).features || {}).find((f) => /snare/.test(f.name));
+    // the trap search: PER roll, a failure finds nothing
+    const trap = await scores(NEVER, () => playTurn(t0.chat, '*i search the reeds for traps*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('the reeds for traps', 'i search the reeds for traps')) }], extract: [EXTRACT(report(10))] }));
+    assert.match(actions(trap), /SEARCH CHECK \(PER \d+ vs \d+\).*→ FAILURE/);
+    assert.equal(state(trap.chat).features[wire.id].hidden, true);
+    // the combined search, its roll failing: the snare stays hidden, the hunt still reaches its serpent
+    const both = await scores(NEVER, () => playTurn(t0.chat, '*i search for the ditch serpents and the old snare*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('the ditch serpents and the old snare', 'i search for the ditch serpents and the old snare')) }], extract: [EXTRACT(report(10))] }));
+    assert.match(actions(both), /SEARCH CHECK for snare \(PER \d+ vs \d+\)/);
+    assert.match(actions(both), /NOT FOUND — snare/);
+    assert.equal(state(both.chat).features[wire.id].hidden, true);
+    const [c] = checks(both);
+    assert.deepEqual([c.hunt, c.success, c.hidden_success, c.stat], [true, true, false, 'PER']);
+    // with the roll passing it finds the snare (the hunt's own line then gives way to the find)
+    const sure = await scores(SURE, () => playTurn(t0.chat, '*i search for the ditch serpents and the old snare*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('the ditch serpents and the old snare', 'i search for the ditch serpents and the old snare')) }], extract: [EXTRACT(report(10))] }));
+    assert.match(actions(sure), /SUCCESS — he finds old wire snare/);
+    // a hunt whose other words name nothing hidden there rolls nothing
+    const s = state(t0.chat);
+    assert.deepEqual(besidesSought(s, content, 'the ditch serpent tracks', CULVERT), [], 'the hunt\'s own tracks are the hunt');
+    assert.deepEqual(searchSought(s, content, 'the tracks', CULVERT).map((x) => x.population), ['loc.ashbridge.umland#ditch serpent'], 'tracks in the habitat of his one hunt');
+    assert.deepEqual(searchSought(s, content, 'the culvert for anything hidden', CULVERT), [], 'a search for hidden things is no hunt');
+});
+
+test('N10-01 a secret passage search still rolls, and a true Dungeon keeps its rule: a search there for its foes rolls PER and brings no foe', async () => {
+    const product = await loadProductContent();
+    const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1022c.json'), 'utf8'));
+    const g = new Chat4(product);
+    g.chat = fx.messages.slice(0, 31).map((m) => structuredClone(m));
+    const ask = g.llm;
+    g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    const s0 = g.state();
+    assert.ok(trueDungeonOf(s0, s0.scene.at), 'in the catacombs');
+    assert.equal(huntSearch(s0, product, s0.scene.at, 'skeletons'), false, 'no hunt inside a true Dungeon');
+    await say(g, '*I search the gallery for skeletons and for any hidden passage*', { type: 'activity', kind: 'search', what: 'skeletons and any hidden passage', quote: 'I search the gallery for skeletons and for any hidden passage' });
+    const lines = linesOf(g);
+    assert.match(lines, /SEARCH CHECK \(PER \d+ vs \d+\)/);
+    assert.doesNotMatch(lines, /no roll/);
+    assert.match(lines, /it brings no foe|FAILURE/);
+});

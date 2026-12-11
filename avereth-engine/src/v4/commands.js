@@ -63,7 +63,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
 import { sceneStep, sceneHandle } from './scene_handles.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
@@ -1142,6 +1142,17 @@ function useInPlace(s, content, o) {
  * .281 Etappe 12 Teil B (D1a): the things of his active contracts v2 that may be found at this place and are not found
  * yet (object anchors whose search area holds it), with the contract that names each: [{id, name, contract}].
  */
+/**
+ * N10-01 (ENT-443): the narrator's line for an ordinary hunt without a result the engine fixed here: what he hunts, found
+ * as a concrete find (the animal or clear tracks straight to it); a hunt that goes on reaches the animal itself. With a
+ * quarry held for his arrival, the engine sets the result there (world.js). Never a forced attack, never a defeat.
+ */
+function huntLine(s, content, focus, place, goesOn, held) {
+    const prey = huntPrey(s, content, focus, place) || 'what he hunts';
+    if (goesOn) return `SUCCESS — his hunt for ${prey} goes on and reaches its quarry now: show the animal itself (or its group) in sight and in reach, a concrete situation he can act on, never another track, sound or teaser; whether it notices him, flees or turns on him follows from the world; what he does next is his choice`;
+    return `SUCCESS — he finds ${prey} here${held ? ' once he is there' : ''}: show the animal itself, or fresh, clear tracks or signs that lead straight to it (following them brings him to it without another search); a concrete find, never an interchangeable hint; what he does next is his choice`;
+}
+
 function searchAnchors(s, place) {
     return anchorsHere(s, place, { audience: 'engine' }).filter((a) => a.kind === 'object' && !a.bound && bindableNow(s, s.anchors[a.id]))
         .map((a) => ({ id: a.id, name: a.name, contract: Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(a.id)) }))
@@ -1878,14 +1889,25 @@ const HANDLERS = {
             const held = there ? [] : null;
             const out = held ? (e) => held.push(e) : emit;
             const focus = String(c.what || c.quote || 'the area');
-            const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
-            const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
-            const check = resumed ? { actor_score: resumed.actor, opposition: resumed.opposition, chance: resumed.chance, roll: resumed.roll, success: true }
-                : resolveCheck(envx.dice, { label: `Search: ${c.what || 'the area'}`, actor, opposition });
             // .287 (GPT-287-03): a hunt (pulse.js huntSearch) is one from its first try: besides the beings it seeks it finds
             // only what its own other words name (besides: a combined search, "the serpents and the old snare"), never the
             // first hidden thing of the place; a hunt that goes on (huntOn) finds none of them, the place being unchanged
-            const besides = envx.c && huntSearch(s, content, place, focus) ? besidesSought(s, content, focus, place) : null;
+            const hunting = !!envx.c && huntSearch(s, content, place, focus);
+            const besides = hunting ? besidesSought(s, content, focus, place) : null;
+            // N10-01 (ENT-443, Core #7 Check Gate): an ordinary hunt outside a true Dungeon is no check – he looks in his
+            // hunting ground and finds what he hunts (the narrator decides the find, a track or the encounter; the engine its
+            // presence, values and fight). Only a hidden thing his hunt also names and that is there to be found (a hidden
+            // feature, way or contract thing: a combined search) keeps its PER roll, and that roll never decides the hunt
+            const alsoHidden = hunting && !huntOn && !awayFrom && besides.length > 0 && (!!searchFinds(s, place, focus, { only: besides })
+                || !!hiddenWayFinds(s, place, besides)?.named || searchAnchors(s, place).some((x) => keyOf(x.name).some((w) => besides.includes(w))));
+            const rolls = !hunting || alsoHidden;
+            const actor = s.entities.pc?.sheet ? effectiveStats(s.entities.pc.sheet, content).PER ?? 5 : 5;
+            const opposition = content.rules.checks?.difficulty_scores?.moderate ?? 6;
+            const check = resumed ? { actor_score: resumed.actor, opposition: resumed.opposition, chance: resumed.chance, roll: resumed.roll, success: true }
+                : rolls ? resolveCheck(envx.dice, { label: `Search: ${alsoHidden ? besides.join(' ') : c.what || 'the area'}`, actor, opposition })
+                : { actor_score: null, opposition: null, chance: null, roll: null, success: true, free: true };
+            // the hunt itself: always found where he hunts (N10-01); any other search by its roll
+            const sought = hunting || check.success;
             // Patch 6: a hidden feature of this place the search finds is found, by the engine (what it is, not a hint)
             const pick = envx.c && check.success && !huntOn && !awayFrom ? searchFinds(s, place, focus, { only: besides }) : null;
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first (a hunt: only that one)
@@ -1915,12 +1937,14 @@ const HANDLERS = {
             const quarry = !anchored && !found && !way && envx.c ? chosenQuarry(s, content, c, ctx, place) : null;
             const stationary = !there && !ctx.env.commands.some((a) => a.type === 'go' || a.type === 'journey.continue')
                 && ctx.env.commands.filter((a) => a.type === 'activity').length === 1;
-            const resultHere = quarry && stationary && check.success
+            const resultHere = quarry && stationary && sought
                 ? (quarry.goal === 'individual' ? findIndividual(s, content, quarry, envx.dice, emit) : quarryTrail(s, quarry, emit)) : null;
             const record = {
-                what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
-                opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
-                claimed: check.success, by: 'engine', seq: c.seq, ...(resumed ? { resumed: resumed.seq } : {}),
+                what: String(c.what || 'search the area').slice(0, 80), stat: rolls ? 'PER' : null, actor: check.actor_score,
+                opposition: check.opposition, chance: check.chance, roll: check.roll, success: sought,
+                claimed: sought, by: 'engine', seq: c.seq, ...(resumed ? { resumed: resumed.seq } : {}),
+                // N10-01: a hunt (no roll); a combined one keeps the roll of the hidden thing it also names (hidden_success)
+                ...(hunting ? { hunt: true, ...(rolls ? { hidden_success: check.success } : {}) } : {}),
                 ...(quarry ? { quarry, ...(resultHere ? { result: resultHere } : {}) } : {}),
                 ...(envx.c ? { search: !awayFrom, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
@@ -1928,15 +1952,18 @@ const HANDLERS = {
             ctx.searchChecks.push(record);
             if (held) ctx.conditionals.push({ seq: c.seq, kind: 'search', condition: 'arrive', at: place, events: held });
             // §5.8: only a search the engine resolved with success seeks a population or a contract's target
-            if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus)) if (!(resultHere && x.population === quarry.population)) pulseSought(ctx, x);
-            const result = anchored
+            if (sought && ctx.pulse) for (const x of searchSought(s, content, focus)) if (!(resultHere && x.population === quarry.population)) pulseSought(ctx, x);
+            // N10-01: a combined search whose hidden thing was not found says so; the hunt in it is found regardless
+            const missed = alsoHidden && !check.success ? `NOT FOUND — ${besides.join(' ')}: nothing hidden of that is found this way (say so plainly). ` : '';
+            const result = missed + (anchored
                 ? `SUCCESS — he finds ${anchored.name} (${anchored.ref}), the thing of the contract "${anchored.contract.title}": tell plainly what it is and where it lies here; he knows it now (taking it is his own decision)`
                 : way
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
                 : resultHere?.kind === 'contact' ? `SUCCESS — the quarry is in sight here: ${sceneHandle(s, content, resultHere.ref)} (${resultHere.ref}), a ${quarry.species}. Its position is fixed; tell where and how he comes upon it; what he does next is his choice`
-                : resultHere ? `SUCCESS — he finds a fresh trail of the ${quarry.species} (${resultHere.ref}) leading on from here: tell plainly what he finds and where it leads; no animal is in reach yet (following it is his own decision)`
+                : resultHere ? `SUCCESS — he finds a fresh trail of the ${quarry.species} (${resultHere.ref}) leading on from here: tell plainly what he finds and where it leads; following it brings him to the animal, without another search (following it is his own decision)`
+                : hunting ? huntLine(s, content, focus, place, huntOn || huntedBefore(s, content, place, focus), !!quarry && !stationary)
                 : check.success
                     // Patch 8.4.1 (live 22.10.2026 05:43, turn 16): in a Living Dungeon a found foe would be the story's, not
                     // the engine's; there the search finds a thing, a way or a lead, never a foe
@@ -1945,10 +1972,12 @@ const HANDLERS = {
                         : 'SUCCESS — reveal a concrete discovery, encounter or actionable lead; a teaser-only answer is not a resolved search')
                     : envx.c
                         ? 'FAILURE — he finds nothing new this way: say so plainly (no false lead, nothing he wrongly believes, no interchangeable hint); what is there stays as it is, and another place, method or tool may still find it'
-                        : 'FAILURE — resolve it concretely as no relevant find, a false lead, danger/complication, or this avenue being exhausted; do not repeat an interchangeable hint';
+                        : 'FAILURE — resolve it concretely as no relevant find, a false lead, danger/complication, or this avenue being exhausted; do not repeat an interchangeable hint');
             const where = there ? ` at ${placeName(s, there)}, once he is there (his way of this message): if the reply does not take him there, he does not search there and finds nothing of it` : '';
-            const rolled = resumed ? `SEARCH CHECK — his successful search of the last turn, which the world never received, taken up (no new roll)` : `SEARCH CHECK (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll})`;
-            return { status: 'authorized', success: check.success, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. ${rolled} → ${result}.` };
+            const rolled = resumed ? `SEARCH CHECK — his successful search of the last turn, which the world never received, taken up (no new roll)`
+                : !rolls ? 'HUNT — an ordinary hunt, no roll'
+                : `SEARCH CHECK${alsoHidden ? ` for ${besides.join(' ')}` : ''} (PER ${check.actor_score} vs ${check.opposition}): ${check.chance}% (d100 ${check.roll})`;
+            return { status: 'authorized', success: sought, cap, line: `SEARCHES ${c.what ? `${c.what} ` : ''}${span}${where}. ${rolled} → ${result}.` };
         }
         return { status: 'authorized', cap, line: `${VERBS[c.kind] || String(c.kind).toUpperCase()} ${c.what ? `${c.what} ` : ''}${span} (at most ${cap} minutes; the story decides how long it takes and what it yields).` };
     },

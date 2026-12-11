@@ -79,8 +79,10 @@ test('C1 as played (U26 M24 → next turn): the find the story claimed and the e
     assert.equal(s.searches.at(-1).success, true);
     const t = await more(base, 10);
     assert.doesNotMatch(actions(t), /SEARCHED ALREADY/);
-    assert.match(actions(t), /SEARCH CHECK .*→ (SUCCESS|FAILURE)/);
-    assert.equal(checks(t).length, 1, 'one roll');
+    // ADAPTED (N10-01, ENT-443): an ordinary hunt outside a true Dungeon is no check – its search record, no roll
+    assert.match(actions(t), /HUNT — an ordinary hunt, no roll → SUCCESS/);
+    assert.equal(checks(t).length, 1, 'one search record');
+    assert.equal(checks(t)[0].roll, null, 'no roll');
     assert.deepEqual([checks(t)[0].search, checks(t)[0].at], [true, CULVERT]);
 });
 
@@ -92,7 +94,8 @@ test('C2 several animals of the population one after another: B found and killed
     const q0 = structuredClone(state(chat).quests[HUNT]);
     assert.deepEqual(defeatTally(state(chat), content, q0).map((x) => [x.done, x.qty]), [[2, 3]], 'A and B count');
     const t = await scores(SURE, () => more(chat, 10, [third], THIRD));
-    assert.match(actions(t), /SEARCH CHECK .*→ SUCCESS/);
+    // ADAPTED (N10-01, ENT-443): an ordinary hunt outside a true Dungeon is no check – its search record, no roll
+    assert.match(actions(t), /HUNT — an ordinary hunt, no roll → SUCCESS/);
     const s = state(t.chat);
     const c = living(s);
     assert.equal(c.length, 1, 'the third serpent is booked');
@@ -113,11 +116,12 @@ test('C2 several animals of the population one after another: B found and killed
 
 test('C1 after a failure the hunt goes on with its time; GPT-287-02: a hunt searched without minutes in the reply takes the engine\'s minimum, so the next goes on; the same search twice in one message is no free roll (until fc7a5c4d: the second without minutes locked the third)', async () => {
     const base = F25;
+    // ADAPTED (N10-01, ENT-443): a hunt cannot fail a roll any more – where every check would fail it still finds
     const t1 = await scores(NEVER, () => more(base, 15));
-    assert.match(actions(t1), /→ FAILURE/);
-    assert.equal(state(t1.chat).clock.minute, state(base).clock.minute + 15, 'the failed search took its time, nothing on top');
+    assert.match(actions(t1), /no roll → SUCCESS/);
+    assert.equal(state(t1.chat).clock.minute, state(base).clock.minute + 15, 'the search took its time, nothing on top');
     const t2 = await scores(NEVER, () => more(t1.chat, 0));
-    assert.match(actions(t2), /→ FAILURE/, 'the hunt goes on after the failure');
+    assert.match(actions(t2), /no roll → SUCCESS/, 'the hunt goes on');
     assert.equal(checks(t2).length, 1);
     // the reply told no minutes: the engine's incidental minimum after the search (rules.time.engine_clock)
     const minimum = content.rules.time.engine_clock.go_min_same_settlement;
@@ -187,8 +191,11 @@ test('C1 a hunt that goes on finds only what it seeks: a hidden snare at the cul
     // the place has changed since M24: the same search is a new one, and fails
     const t1 = await scores(NEVER, () => more(t0.chat, 10));
     assert.doesNotMatch(actions(t1), /SEARCHED ALREADY/);
-    assert.match(actions(t1), /→ FAILURE/);
-    // ten minutes later the hunt goes on and succeeds: it seeks serpents, the snare stays hidden
+    // ADAPTED (N10-01, ENT-443): no roll for the hunt; it finds serpents, never the snare it does not name
+    assert.match(actions(t1), /no roll → SUCCESS/);
+    assert.doesNotMatch(actions(t1), /snare/);
+    assert.equal(state(t1.chat).features[wire.id].hidden, true);
+    // ten minutes later the hunt goes on: it seeks serpents, the snare stays hidden
     const t2 = await scores(SURE, () => more(t1.chat, 10));
     assert.match(actions(t2), /→ SUCCESS/);
     assert.doesNotMatch(actions(t2), /snare/);
@@ -208,7 +215,8 @@ test('GPT-287-03: a hunt is one from its first try – a new search for the serp
     // the place has changed since M24: no earlier search counts, the hunt's first try – and it succeeds
     const t1 = await scores(SURE, () => more(t0.chat, 10));
     assert.doesNotMatch(actions(t1), /SEARCHED ALREADY/);
-    assert.match(actions(t1), /→ SUCCESS — reveal a concrete discovery/);
+    // ADAPTED (N10-01, ENT-443): the hunt's line, no roll
+    assert.match(actions(t1), /HUNT — an ordinary hunt, no roll → SUCCESS/);
     assert.doesNotMatch(actions(t1), /snare/);
     assert.equal(state(t1.chat).features[wire.id].hidden, true);
     assert.equal(checks(t1)[0].found, null);

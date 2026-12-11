@@ -513,7 +513,10 @@ export function playerActionsBlock(outcome, { content = null, talk = false } = {
     // passes or he travels, the story fills the road, never his choices about his own things
     const passing = (outcome.auth?.gos || []).length || (outcome.resolutions || []).some((r) => r.type === 'activity' && r.status !== 'refused');
     if (passing) lines.push('HIS THINGS change only by PLAYER ACTIONS: on the road or in camp he hunts, eats, buys, uses up or leaves nothing he did not choose here.');
-    if (outcome.search_checks?.length) lines.push('SEARCH RESOLUTION is already rolled and binding in PLAYER ACTIONS above. Do not reroll it, replace it with another check, or turn a concrete result into another vague teaser.');
+    if (outcome.search_checks?.length) lines.push(outcome.search_checks.every((k) => k.hunt && !Number.isInteger(k.roll))
+        // N10-01 (ENT-443): an ordinary hunt is no check
+        ? 'HUNT RESOLUTION is binding in PLAYER ACTIONS above: an ordinary hunt, no roll. Do not roll or ask for a check for it, and do not turn its concrete result into another vague teaser.'
+        : 'SEARCH RESOLUTION is already rolled and binding in PLAYER ACTIONS above. Do not reroll it, replace it with another check, or turn a concrete result into another vague teaser.');
     if (!outcome.search_checks?.length) lines.push('ORDINARY WORLD FICTION: resolve non-combat physical/social uncertainty plausibly from established fiction; do not invent rolls. Combat, Stealth and explicit SEARCH are the engine-owned mechanical exceptions.');
     return lines.join('\n');
 }

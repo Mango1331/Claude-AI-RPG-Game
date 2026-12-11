@@ -149,25 +149,26 @@ test('one GO to a hunt habitat tells the narrator its precise arrival condition,
     }
 });
 
-test('a failed hunt finds no animal: the story cannot hand over the quarry the roll did not find', async () => {
+// ADAPTED (N10-01, ENT-443): until N9 this case was "a failed hunt finds no animal" – an ordinary hunt has no roll any more,
+// so it cannot fail. What stays protected: the engine fixes the one quarry (its id, its values), the story's own serpent
+// of the same population is no second one, and finding it opens no fight (no auto-attack, no auto-defeat)
+test('an ordinary hunt rolls nothing: where every check would fail it still finds its quarry, one animal, and no fight opens', async () => {
     const pulse = content.rules.pulse.force;
     content.rules.pulse.force = { open:false };
     try {
         await scores(100000, async () => {
-            // ADAPTED (Arch-P3, area model): the extractor contract names no population on a creature (extract.js drops it;
-            // membership is habitat and species), and no new rejection rule is added for a story delta (spec P3-H): the
-            // K3 case of the population named by place id or by species alias is one case here. The failed roll has no
-            // result, the reply's serpent is not the search's find (no contact, no trail), and no fight opens
             const animal = { ...full.deltas.find(d=>d.type === 'creature.new'), seq:2 };
             delete animal.population;
             const t = await trySearch('the ditch serpent','I search out the ditch serpent',
                 {...clock, deltas:[...clock.deltas,animal]});
             const s = saved(t.chat);
-            assert.equal(row(s).success,false);
+            const check = rec(t.chat[t.u]).events.filter((e) => e.t === 'check.recorded').map((e) => e.d);
+            assert.deepEqual(check.map((c) => [c.hunt, c.stat, c.roll]), [[true, null, null]], 'a hunt record, no roll');
+            assert.equal(row(s).success,true);
             assert.equal(row(s).quarry.population,serpents);
-            assert.equal(row(s).result,undefined);
+            assert.equal(row(s).result?.kind,'contact');
             assert.equal(s.encounter,null);
-            assert.ok(!Object.values(s.entities).some((e) => e.source?.why === 'hunt' && e.created?.turn === s.turn), 'no engine quarry');
+            assert.equal(Object.values(s.entities).filter((e) => e.kind === 'creature' && e.status !== 'dead' && s.scene.present.includes(e.id)).length, 1, 'one serpent');
         });
     } finally { content.rules.pulse.force = pulse; }
 });

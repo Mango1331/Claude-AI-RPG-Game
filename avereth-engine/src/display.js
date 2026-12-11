@@ -218,7 +218,10 @@ function commandLines(o) {
         out.push(sys(`UNDERSTOOD — ${quote}${r.type} (${STATUS_WORD[r.status] || r.status}${r.reason ? `: ${r.reason}` : ''})`));
     }
     // 4.3.0-c.6.6.5: a SEARCH the engine rolled, with its result (live 15.10.2026: the failed hour in the market showed none)
-    for (const k of o.search_checks || []) out.push(sys(`SEARCH — ${String(k.what).replace(/[<>`]/g, '')} (${k.stat} ${k.actor} vs ${k.opposition}): ${k.chance}% · d100 ${k.roll} → ${k.success ? 'SUCCESS' : 'FAILURE'}`));
+    for (const k of o.search_checks || []) out.push(sys(k.hunt && !Number.isInteger(k.roll)
+        // N10-01 (ENT-443): an ordinary hunt is no check
+        ? `HUNT — ${String(k.what).replace(/[<>`]/g, '')} (no roll)`
+        : `SEARCH — ${String(k.what).replace(/[<>`]/g, '')} (${k.stat} ${k.actor} vs ${k.opposition}): ${k.chance}% · d100 ${k.roll} → ${(k.hunt ? k.hidden_success : k.success) ? 'SUCCESS' : 'FAILURE'}`));
     // 4.3.0-c.6.6.6: coin the engine booked this turn, as the loot and the XP are shown (live 18.10.2026: a sale of 280
     // left no trace in the System block); from its coin events only, never from an offer
     for (const k of o.coin || []) {

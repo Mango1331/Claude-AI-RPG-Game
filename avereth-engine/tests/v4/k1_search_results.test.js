@@ -51,7 +51,8 @@ test('K1 search: a free hunt takes its time also when its reply was never applie
     const failed = await turn(first.chat, ...HUNT, []);
     assert.equal(rec(failed.chat[failed.x]).extraction.status, 'failed');
     assert.equal(checks(failed).length, 1);
-    assert.ok(!checks(failed)[0].quarry, 'a hunt without a chosen quarry');
+    // ADAPTED (N10-01, ENT-443): no roll; after his first hunt here the one that goes on has its quarry, the animal itself
+    assert.deepEqual([checks(failed)[0].roll, checks(failed)[0].quarry?.goal], [null, 'individual'], 'a hunt that goes on: its quarry, no roll');
     assert.equal(minutes(failed), MIN, 'the hunt he rolled took its minimum');
     const again = await turn(failed.chat, ...HUNT, [quiet]);
     assert.doesNotMatch(actions(again), /SEARCHED ALREADY/);

@@ -370,12 +370,28 @@ export function focusNames(content, focus, kind, anchor = null) {
     return (anchor?.kinds || []).some((k) => words.has(one(kindWords(k, { species: true }).head)));
 }
 
+/**
+ * N10-01 (ENT-443): the words of a hunt's own evidence – its tracks, trail, spoor, prints or droppings. Following them, or
+ * looking for them, in the habitat of a world hunt he has taken on is that hunt, whether or not the words name the kind.
+ */
+export const TRAIL_WORDS = /\b(?:tracks?|trails?|spoor|footprints?|pawprints?|hoofprints?|prints?|droppings|scat)\b/;
+const trailWord = (w) => TRAIL_WORDS.test(w);
+
 /** What a successful search seeks: a population of the area here its words name, a contract's target kind. */
 export function searchSought(s, content, focus, at = s.scene.at) {
     const out = [];
     if (!normText(focus)) return out;
-    for (const pop of populationsOf(s, habitatOf(s, at))) {
+    const area = habitatOf(s, at);
+    for (const pop of populationsOf(s, area)) {
         if (focusNames(content, focus, pop.species, content.anchors.get(pop.anchor))) out.push({ population: pop.key });
+    }
+    // N10-01 (ENT-443): "I follow the tracks" names no kind: in the habitat of the world hunts he has taken on, it seeks theirs
+    if (!out.length && area && TRAIL_WORDS.test(normText(focus))) {
+        for (const q of Object.values(s.quests || {})) {
+            if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt?.area !== area) continue;
+            const key = populationsOf(s, area).find((p) => p.species === q.hunt.species)?.key;
+            if (key && !out.some((x) => x.population === key)) out.push({ population: key });
+        }
     }
     for (const q of Object.values(s.quests || {})) {
         if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt) continue;
@@ -402,7 +418,29 @@ export function besidesSought(s, content, focus, place) {
         return (s.quests[x.contract]?.objectives || []).filter((o) => KILL.has(o.verb) && o.what).map((o) => ({ kind: o.what, anchor: null }));
     });
     const own = new Set(kinds.flatMap((k) => keyOf(k.kind)));
-    return keyOf(focus).filter((w) => !own.has(w) && !kinds.some((k) => focusNames(content, w, k.kind, k.anchor)));
+    // N10-01: the hunt's own tracks are the hunt, nothing else it looks for
+    return keyOf(focus).filter((w) => !own.has(w) && !trailWord(w) && !kinds.some((k) => focusNames(content, w, k.kind, k.anchor)));
+}
+
+/** N10-01 (ENT-443): what a hunt seeks, in words for the narrator ("grey wolves"), or null. */
+export function huntPrey(s, content, focus, place) {
+    const names = searchSought(s, content, focus, place).flatMap((x) => {
+        if (x.population) { const pop = populationByKey(s, x.population); return pop ? [pop.species] : []; }
+        return (s.quests[x.contract]?.objectives || []).filter((o) => KILL.has(o.verb) && o.what).map((o) => o.what);
+    });
+    return [...new Set(names)].join(' or ') || null;
+}
+
+/**
+ * N10-01 (ENT-443): has he hunted this population (or, without one, what this focus seeks) in this habitat before, with
+ * success? An ordinary hunt no longer rolls; one that goes on reaches its quarry (quarry.js, commands.js).
+ */
+export function huntedBefore(s, content, place, focus, population = null) {
+    const area = habitatOf(s, place);
+    const wanted = population ? [population] : searchSought(s, content, focus, place).map((x) => x.population).filter(Boolean);
+    if (!wanted.length) return false;
+    return (s.searches || []).some((x) => x.success && x.turn < s.turn && (area ? habitatOf(s, x.at) === area : x.at === place)
+        && (wanted.includes(x.quarry?.population) || searchSought(s, content, (x.focus || []).join(' '), x.at).some((y) => wanted.includes(y.population))));
 }
 
 /**

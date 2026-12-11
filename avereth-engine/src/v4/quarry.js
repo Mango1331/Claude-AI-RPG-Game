@@ -11,7 +11,7 @@ import { trueDungeonOf } from './dungeon.js';
 import { defeatTally } from './guild.js';
 import { placeSide } from './movement.js';
 import { habitatOf, lifeStageOf, populationByKey, populationOf, populationsOf } from './population.js';
-import { focusNames } from './pulse.js';
+import { focusNames, huntedBefore, TRAIL_WORDS } from './pulse.js';
 
 const outdoor = (s, content, at) => !!s.places[at] && !trueDungeonOf(s, at) && placeSide(s, content, at) === 'outside';
 const member = (s, e, q) => e?.kind === 'creature' && populationOf(s, e)?.key === q.population && lifeStageOf(e) === q.age;
@@ -63,19 +63,27 @@ export function chosenQuarry(s, content, c, ctx, at) {
         const seen = at === s.scene.at && Object.values(s.entities).some((e) => member(s, e, q) && e.status !== 'dead' && s.scene.present.includes(e.id));
         const trail = Object.values(s.threads || {}).some((t) => t.kind === 'sign' && t.status === 'open' && t.at === at
             && threadCurrent(s, t) && focusNames(content, t.text, pop.species));
-        if (!progress.killed && !seen && !trail) continue;
+        // N10-01 (ENT-443): his earlier successful hunt of it in this habitat is local evidence too
+        const hunted = huntedBefore(s, content, at, '', pop.key);
+        if (!progress.killed && !seen && !trail && !hunted) continue;
         // an elliptical continuation has a referent only directly after the known kill here
         const recent = at === s.scene.at && Object.values(s.entities).some((e) => member(s, e, q) && e.status === 'dead'
             && s.scene.present.includes(e.id) && truth(s, e.id, 'status')[0]?.since?.turn === s.turn - 1);
         const more = direct === 'more' && recent;
         const selection = recent && whole(input) === whole(quote) && whole(quote).replace(/^(?:the\s+)?(?:next\s+)?/, '') === normText(pop.species);
-        if (!more && !focusNames(content, quote, pop.species, content.anchors.get(pop.anchor))) continue;
+        // N10-01 (ENT-443, "more video game"): a hunt that goes on – a trail of it open here, or his earlier hunt of it in this
+        // habitat – reaches the animal itself, never one more interchangeable trail. Its elliptical words ("I keep looking for
+        // more") refer to that hunt: his own clause, no negation, the search's kind that same population
+        const goesOn = trail || hunted;
+        const followOn = goesOn && clause && !/\bnot\b|n't\b/.test(quote) && focusNames(content, c.what || '', pop.species, content.anchors.get(pop.anchor));
+        // N10-01: following the tracks of the one hunt here names it ("I follow the tracks")
+        if (!more && !followOn && !focusNames(content, quote, pop.species, content.anchors.get(pop.anchor)) && !TRAIL_WORDS.test(quote)) continue;
         const namesAnimal = individual(c.what || '', pop.species);
         const aimed = namesAnimal && (selection || more || (!!object && individual(object, pop.species)));
-        if (namesAnimal && !aimed) continue;
+        if (namesAnimal && !aimed && !followOn) continue;
         const subject = kindOf(String(c.what || '').split(/\bof\b/i)[0]).head;
         matches.push({ population: pop.key, area, species: pop.species, anchor: pop.anchor, age: q.age, hunt: hunts[0].id,
-            goal: aimed ? 'individual' : 'evidence', ...(!aimed && subject ? { subject } : {}) });
+            goal: aimed || goesOn ? 'individual' : 'evidence', ...(!aimed && !goesOn && subject ? { subject } : {}) });
     }
     return matches.length === 1 ? matches[0] : null;
 }

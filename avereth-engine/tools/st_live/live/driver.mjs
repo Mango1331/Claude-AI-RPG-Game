@@ -382,6 +382,16 @@ export class Driver {
             // the next step found no control, and the looks alternated until the look limit ended the run
             if (m.tag === 'summary' && m.open && step.key.startsWith('open:')) { steps.push({ step: raw, ok: true, note: 'already open: not clicked' }); continue; }
             const loc = p.locator(`[data-avereth-runner-target="${mark}"]`);
+            // HUD-14 (Nutzertest 11.12.2026, N2-W-42001 turn 39): "minor=closer" for a choice whose values are "move:closer",
+            // "move:away" …; selectOption threw and the run ended. A person cannot pick a value the list does not have: he sees
+            // the screen again with the values (a look), nothing is sent
+            if (m.tag === 'select') {
+                const values = await loc.evaluate((el) => [...el.options].filter((o) => !o.disabled).map((o) => o.value)).catch(() => null);
+                if (values && !values.includes(String(step.value ?? ''))) {
+                    steps.push({ step: raw, ok: false, problem: 'no such value' });
+                    return look(`"${String(step.value ?? '').slice(0, 40)}" is no value of "${step.key}" (its values: ${values.filter(Boolean).join(', ').slice(0, 300)}); nothing was sent`);
+                }
+            }
             if (this.uiSample.submittedAt === null) this.uiSample.submittedAt = Date.now();
             try {
                 if (m.tag === 'select') await loc.selectOption(String(step.value ?? ''), { timeout: 5000 });

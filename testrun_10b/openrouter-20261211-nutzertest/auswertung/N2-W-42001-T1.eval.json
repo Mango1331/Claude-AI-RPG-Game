@@ -1,0 +1,3021 @@
+{
+ "run": "N2-W-42001-T1",
+ "run_dir": "runs/N2-W-42001-T1/20261211-021110Z-nu_free_w",
+ "candidate": "N2H (avereth-engine c8b496b4, Build 4.3.0-c.6.6.287; Produktcode gleich N2 65d26460, nur Runner HUD-14 geändert)",
+ "guide": "nu_free_w (Phase 2 freie lange Kampagne, Warrior, Start Ashbridge, Profil user_v2, Seed 42001, maxTurns 82)",
+ "rerun_of": "N2-W-42001 (Runnerstopp t39, HUD-14); gleicher Seed, anderes Spiel, eigenständig bewertet",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Nach Ashbridge aufbrechen und die Abenteurergilde suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan go loc.ashbridge.guild_hall → \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives there unless the story shows something stop him on the way.\"; in derselben Antwort drei Ortsbuchungen (avereth-events: scene.moved → guild_hall, time.advanced 15, scene.moved → loc.ashbridge, time.advanced 15, scene.moved → guild_hall, time.advanced 15), d0 09:00 → 09:45 statt +15; Prosa bis zur Halle. Brett mit 5 Aufträgen erzeugt, neue Orte im Umland (\"place+ loc.ashbridge.umland.reed_banks_of_the_millbrook_ford (wilderness, parent loc.ashbridge.umland)\"). Gilde und Ashbridge sind Startbildschirmwissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Ein go-Schritt, aber drei Ortsbuchungen in einer Engine-Antwort (Halle → Ashbridge → Halle, je +15 min): Ankunft richtig, Zeit +45 statt +15 min. Ursache aus dem Original nicht bestimmbar (Plan mit einem go, Extraktion ohne Notpfad, keine Korrektur); Wirkung nur 30 min. Kein zweites Auftreten."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und registrieren (Gebühr im Lauf noch nicht genannt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: Karte dec.pay.t4.1, keine Anmeldung ohne Zustimmung.",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan guild.register → \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time … Let the clerk name the fee and explain; stop there: he has not agreed to pay. Registration card dec.pay.t4.1\"; offer.created offer.registration; Gold 50 → 50. ok: Gebühr vorher nicht genannt, nicht vorausgesetzt (D1).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Zustimmen und die genannte Gebühr von 20 Gold zahlen (dazu die Zahlungskarte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: klare Zustimmung zur sichtbar genannten Gebühr meldet direkt an, genau einmal gebucht.",
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan offer.accept → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F … Paid: 20 gold.\"; transaction.completed {gold 20} · coin pc -20 · offer.closed offer.registration accepted · guild.registered {rank Novice, power_rank F}; Gold 50 → 30, genau einmal. Gebühr zuerst in t4 sichtbar: kein Metawissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schlüssel öffnet nur die Zahlungskarte; gesendet wurde nur der Text (kein action_input); gebucht über D1 aus den Worten, keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Angebot des Schreibers ablehnen und das Brett lesen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan board.read → \"READS the Novice board — BOARD (System cards display the official catalogue once this read is confirmed …)\"; board.shown mit 5 Aushängen; offer.manuals… (Handbücher des Schreibers) angelegt, ab hier dauerhaft \"1 offenes Angebot\" in der Statusleiste (auch screens/final.png); d0 09:45 → 09:50.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Natterauftrag an der Millbrook-Furt annehmen (Annehmen-Knopf, keine Worte)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Grass Serpent at the Millbrook Ford\\\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 1 kill — counts: grown serpent kind, level 1+, killed in his fights anywhere in Ashbridge countryside\"; quest.status listed → active, obj.slip.grass_serpent_at_the_millbrook_ford (je genau einmal).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "quest:quest.grass_serpent_at_the_millbrook_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Zur Millbrook-Furt aufbrechen (dazu den Reiter „Wege & Ziele“ geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to reed banks of the Millbrook ford: he arrives there unless the story shows something stop him on the way.\"; moved → loc.ashbridge.umland.reed_banks_of_the_millbrook_ford · time +60 (travel), d0 09:50 → 10:50.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet; der Weg lief über die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Vorsichtig an den plattgedrückten Tunnel im Schilf herangehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the flattened tunnel through the reeds, within reed banks of the Millbrook ford: he stays at reed banks of the Millbrook ford\"; entity+ mon.serpmillbrook; Korrektur \"the long, greenish-grey, thick as a forearm has not committed an attack … no attack or damage was booked.\"; HP 85 unverändert.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 10,
+   "intent": "Auf den Kies zurücktreten, Schwert heben und die Natter herausfordern",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; scene.position mon.serpmillbrook SHORT; kein Angriff gewählt (\"come on then\" ist Herausforderung, keine Kampfhandlung); keine Ereignisse an PC.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Schnell herantreten und nach dem Kopf schlagen (HUD Näher gehen + Basic Attack)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "Look 0 und 1 gehalten: \"HUD-Auswahl nicht sendbar: Grass Serpent A is at SHORT; Basic Attack reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen.\"; gesendet move:closer + Basic Attack → encounter.started enc.t11 · entity.status mon.serpmillbrook dead · xp +60, Beute automatisch; HP 85 → 84. Spielerbeobachtung \"fight ended in one round, contract goal 1/1\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:move:closer",
+     "action:skill:warrior.basic_attack"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "zwei Looks (Basic Attack an SHORT ohne Bewegung) zu Recht gehalten, Hinweis richtig; open:combat-start schon offen, nicht geklickt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Klinge säubern und über die Viehtreiberstraße zurück in die Stadt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Ashbridge\"; moved → loc.ashbridge · time +60 (travel), d0 10:50 → 11:50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Am Schalter den Natterauftrag abgeben (Zettel übergeben)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "deskWay: \"GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked), then the steps there follow (step 2)\" / \"TURNS IN — \\\"Grass Serpent at the Millbrook Ford\\\": … pays 35 gold. Wallet 65 gold.\"; coin pc 35 · transaction.completed · xp +115 · level.up 2; zusätzliches Extraktor-Geschenk \"REJECTED coin.gift:guild_payout\"; Gold 30 → 65; time +15.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 14,
+   "intent": "Freie Punkte verteilen (#assign str 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +3 -> 9 VIT +2 -> 8 Free Stat Points left: 0\"; stat.assigned ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Den Eberauftrag annehmen; tippt dazu „press the accept control“ und drückt den Annehmen-Knopf",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 5,
+   "evidence": "Text \"tuskers sound like my kind of work *i say and press the accept control on the new slip*\" + HUD quest:quest.tuskers_in_the_south_orchard_meads → \"ACCEPTS — \\\"Tuskers in the South Orchard Meads\\\" … Contract memory: 2 kills — counts: grown boar kind, level 4+\"; genau ein quest.status listed → active und ein Zettel. Warnung des Schreibers: \"Big boars, those. Not like your ford serpent. They'll charge the moment they're sore at you\" (Auftrag für Eber Stufe 4+, PC Stufe 2).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.tuskers_in_the_south_orchard_meads"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Brettknopf gedrückt und im Text als Bedienung beschrieben (Profilbruch); Annahme einmal gebucht"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: der Spieler schreibt, dass er den Annehmen-Knopf drückt („press the accept control on the new slip“), und drückt ihn zugleich. Engine korrekt: Auftrag genau einmal angenommen, ein Zettel, keine Doppelannahme."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Zettel nehmen und nach Süden zu den Obstwiesen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to South Meads orchard walls\"; moved → loc.ashbridge.umland.south_meads_orchard_walls · time +60 (travel); REJECTED person.new:ambient; Kreatur mon.cretusker_orchard_wall angelegt, Faden „pale watcher“.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Zum alten Obstbauern gehen und nach den Ebern fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the old fruit man, within South Meads orchard walls\"; entity+ npc.fruitman (fruit grower, old man with a rake), Auskunft zu den Ebern.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Leise über die Weide zum Dornengürtel schleichen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the thorn belt, a place not known yet\"; place+ loc.ashbridge.umland.south_meads_orchard_walls.the_thorn_belt (site, parent loc.ashbridge.umland.south_meads_orchard_walls) · moved · time +15 (travel). ok: neuer Ort im Umland unter der Obstgartenmauer.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Leise den Wildwechsel in die Senke hinab, die schlafenden Eber suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the hollow down the game trail, within the thorn belt … Detection awaits actual observers.\"; check.recorded Stealth (AGI 5) vs Detection (PER 5) chance 50, roll 57 → failure; entity+ mon.crtuskerbig, mon.crtuskersecond, mon.crtuskeryoung; Korrekturen \"has not committed an attack\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Dem großen Eber entgegentreten (HUD Heavy Slash + Ziel + Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "Look 0 gehalten (\"Tusker Boar B is at SHORT; Heavy Slash reaches ENGAGED at most … „Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen\"); gesendet Heavy Slash + aim mon.crtuskerbig + minor=move:closer → encounter.started enc.t19, STA 95 → 88, HP 84 → 48. Eber Stufe 7 bei PC-Stufe 2; gewarnt (t15), Kampf selbst gewählt, überlebt mit 14 HP. Spielerbeobachtung \"boar hits hard, 18 per gore\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.crtuskerbig",
+     "minor=move:closer"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Look (Heavy Slash an SHORT ohne Bewegung) zu Recht gehalten; mit Nebenaktion Näher gehen gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Mit Heavy Slash auf den großen Eber drücken (HUD: Heavy Slash, dann „Ausweichen“ gewählt)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "hud_text_conflict: Ausweichen ersetzte Heavy Slash als Hauptaktion, der Text verlangte Angriff; D6 richtig erklärt, nichts eigenmächtig gewählt, nichts verbraucht.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 3,
+   "evidence": "System: \"Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich; die Engine entscheidet das nicht selbst. Ausgewählt: „Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)“. Dein Text: „press in with“ – geplant als Bewegung näher → Tusker Boar B. … So korrigierst du es: Nur den Text gelten lassen: die Nachricht ohne HUD-Auswahl erneut senden; oder nur die Auswahl gelten lassen …\"; keine Ereignisse, HP 48 unverändert. player.jsonl: hud [\"select-skill:warrior.heavy_slash\",\"action:sidestep\"]. t22 Heavy Slash per HUD.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action:sidestep"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Testspieler wählte nach Heavy Slash noch Ausweichen (Sidestep)"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Widersprüchliche Eingabe des Testspielers (Ausweichen im HUD, Heavy Slash im Text); Produkt reagierte nach D6. Nebenbefund Wortlaut: genannt wird nur die „Bewegung näher“ aus „press in“, nicht der Heavy Slash des Textes, und kein „für beides“-Hinweis (src/action_input.js bothHint greift nur bei einem Angriffs-Zusatz)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Heavy Slash auf Eber B (reine HUD-Aktion als Rollenspiel gesendet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Gesendet \"Heavy Slash → Tusker Boar B · 7 STA\"; STA 88 → 81, HP 48 → 31 (Gegenangriff).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action-mode=hud_roleplay",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Look 0 nur Auswahl Heavy Slash; danach Modus hud_roleplay und Senden"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Den großen Eber erledigen (HUD Heavy Slash)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Heavy Slash gebucht: STA 81 → 74, HP 31 → 14 (Gegenangriff); Kampf läuft weiter.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Mit Basic Attack den großen Eber erledigen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "entity.status mon.crtuskerbig dead · xp +450 · level.up 3 · level.up 4 (10 freie Punkte), Beute automatisch; Korrektur \"\\\"Tuskers in the South Orchard Meads\\\" is still IN PROGRESS: the engine counts 1 of 2 tusker boar defeated.\"; Passiv-Angebot dec.passive.trial_enc_t19. ok: Zählregel und Erzählung stimmen überein.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.basic_attack",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Freie Punkte verteilen, mit „con“ als drittem Wert",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Spielerfehler: Wert „con“ gibt es nicht; verständliche Ablehnung mit Liste der Werte.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"con\\\". Nothing was assigned. Usage: #assign <STAT> <n> … stats: STR, VIT, AGI, INT, PER, WIL Free Stat Points: 10\"; t26 richtig verteilt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler nutzt einen nicht vorhandenen Wert („con“); Engine lehnt richtig ab und nennt die gültigen Werte."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Freie Punkte verteilen (STR 4 VIT 4 WIL 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +4 -> 13 VIT +4 -> 12 WIL +2 -> 7 Free Stat Points left: 0\"; stat.assigned ×3.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Das angebotene Passiv annehmen, wie der Hinweis es zeigt (#passives accept)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal (Bedienung): der Hinweis verweist auf #passives, src/commands.js:483 zeigt bei #passives nur die Liste und übergeht das Argument „accept“ still; angenommen wird nur aus Worten (passive.accept/development.accept des Planers). Die Liste sagt nicht, wie man annimmt.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:passive_accept_command"
+   ],
+   "quality": 2,
+   "evidence": "Hinweis auf dem Bildschirm (src/display.js:436) \"POSSIBLE PASSIVE — … not his yet: accept or decline it (#passives)\"; Eingabe \"#passives accept\" → nur die Liste \"[SYSTEM // PASSIVES] PASSIVES — 0/4 - none POSSIBLE PASSIVE — Boar-Grounded Resolve [Rare] … not his yet: accept it into a free slot, or decline it (dec.passive.trial_enc_t19)\"; keine Ereignisse. Spielerbeobachtung \"passive accepted\"; das Angebot wird im Lauf nie geschlossen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "„#passives accept“ nach dem Hinweis „accept or decline it (#passives)“ (src/display.js:436) bucht nichts: #passives ist nur Anzeige (src/commands.js:483), das Argument wird still übergangen, die Antwort nennt keinen Weg zur Annahme. Der Spieler hielt das Passiv für angenommen; es blieb bis Laufende offen. Kein zweiter Versuch im Lauf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Geduckt verschnaufen und die zwei Eber beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": "unclear",
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "rest_vs_wait: „catch my breath“ als WAIT gelesen, keine Erholung gebucht; ob ein Verschnaufen Erholung buchen sollte, ist aus dem Original nicht entscheidbar.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"WAITS staying low, catching my breath and watching the boars for a while (at most 120 minutes; the story decides how long it takes and what it yields).\"; time +30 (activity); HP 14/130, STA unverändert; t29 verlangt ausdrücklich Erholung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Warten, bis die Kraft zurückkommt (Rast ohne Dauer)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "rest_duration_clarify: Rast ohne Dauer → Rückfrage (wie N2-W-42001 t37), begründet, nichts gebucht; ein Warten ohne Dauer (t28) wurde dagegen ohne Rückfrage gebucht.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:rest_duration_clarify"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] How long does he want to rest? Name a duration (\\\"for 2 hours\\\") or an end (\\\"until evening\\\"). Nothing was booked; name it and send the message again.\"; keine Ereignisse, HP 14. t30 nannte die Dauer.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Antwort auf die Rückfrage: zwei Stunden rasten, die Sau im Blick",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed: die Dauerantwort auf die Rast-Rückfrage als WAIT statt REST geplant; die Rückfrage hält den offenen Rast-Wunsch nicht fest und verlangt die ganze Nachricht erneut.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Antwort \"for two hours *i say quietly, not taking my eyes off the sow*\" → Plan WAIT: \"WAITS keeping eyes on the sow, not moving for 120 minutes — resolved by the engine: 120 minutes pass\"; time +120 (wait); HP 14/130 unverändert (Erholung nur für rest/sleep, src/v4/commands.js RESTING); die Eber verlassen die Szene. Erst der Schlaf t37 brachte HP 130.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Die Antwort auf die Rast-Rückfrage („for two hours …“) wurde als Warten gebucht: 120 min, keine Erholung, HP blieb 14/130. Ursache Planer (Antwort nicht mit der offenen Rast verbunden); Produktanteil: das CLARIFY hält keine ausstehende Rast fest. Kein zweites Auftreten (spätere Erholung nur über Schlaf t37/t55)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Aufstehen und den toten Eber nach Brauchbarem durchsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the dead tusker for anything useful … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 61) → FAILURE — he finds nothing new\"; time +15. Die Beute war t24 automatisch gutgeschrieben; t65 antwortet in gleicher Lage \"LOOTED ALREADY\" ohne Probe (uneinheitlich, folgenlos). Spielerbeobachtung liest „2 kills“ im Vertrag als zwei erledigte Eber (Missverständnis des Spielers, t38 vom Schreiber geklärt).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Handschuhe abwischen und Richtung Weide aufbrechen (dazu den Brettknopf des schon aktiven Eberauftrags gedrückt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_emergency: Notpfad der Weltübernahme ohne sichtbaren Verlust; die Erzählung führte ihn über die gebuchte Szene hinaus.",
+   "npc_return": null,
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the pasture side, keeping well clear of the far brush, within the thorn belt: he stays at the thorn belt\"; Extraktion emergency:true (extract, extract_emergency), deltas 0, nichts verloren; Prosa \"He came out of the last thorns into the open grass … between here and the town gate lay the meads\" (gebucht bleibt die Szene im Dornengürtel). Spielerbeobachtung \"engine result was incomplete (world takeover) but narration carried on\". HUD-Schritt quest:quest.tuskers_in_the_south_orchard_meads: Knopf eines schon aktiven Auftrags, die gesendete Nachricht ohne action_input, keine Wirkung.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.tuskers_in_the_south_orchard_meads"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "das Brett im Chat zeigt den schon aktiven Auftrag weiter mit „Annehmen“; Klick ohne action_input in der gesendeten Nachricht, wirkungslos"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler führt ihn aus dem Dornengürtel auf die offene Weide, gebucht bleibt die Szene im thorn belt (nur erzählt); Extraktor-Notpfad ohne Verlust."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Die bleiche Gestalt ignorieren und weiter zur Obstgartenmauer humpeln",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the orchard wall, within the thorn belt: he stays at the thorn belt\"; REJECTED time:time_authority; Faden \"a dozen tusker boar, big ones\". Folgezug nach dem Notpfad läuft sauber. Die Mauer ist der bekannte Elternort; gebucht blieb die Szene („toward“).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Weit um die Mauer herum zum Stadttor (Rückweg in die Stadt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_new_place: „the town gate“ als neuer Ort statt Weg nach loc.ashbridge geplant; der neue Ort entstand unter dem aktuellen Gebiet (Obstgartenmauer) statt in der Stadt.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"GOES — to the town gate, a place not known yet\"; place+ loc.ashbridge.umland.south_meads_orchard_walls.the_town_gate (site, parent loc.ashbridge.umland.south_meads_orchard_walls) · moved · time +15 (travel) · time +75 (narration), d0 16:05 → 17:35; t35 brauchte noch \"moved → loc.ashbridge · time +60 (travel)\". Das Stadttor von Ashbridge entstand als Stelle an der Obstgartenmauer.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Stadttor als neue Stelle unter der Obstgartenmauer (Umland) angelegt; er war danach weder in der Stadt noch am Tor, Weg in die Stadt erst t35 (+60). Ursache Planer (neuer Ort statt bekannter Stadt), Produktanteil: neue Orte entstehen unter dem aktuellen Gebiet. Ähnlich t37 („the stairs“ als Stadtort)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Durchs Tor und das nächste Gasthaus suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Ashbridge\"; moved → loc.ashbridge · time +60 · place+ loc.ashbridge.the_broken_spear (site, parent loc.ashbridge) · moved · time +15; Wirtin npc.broken_spear_innkeeper: \"Room's four gold, supper's one more if you can stand up at the table long enough to eat it. Which is it?\"; Korrektur \"the innkeeper's price for supper is not binding: the reply names an open condition (\\\"if\\\").\" (Folge in t36).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Zimmer und Abendessen nehmen und 5 Gold hinzählen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: das rhetorische „if you can stand up at the table long enough to eat it“ wurde als offene Bedingung gelesen (src/v4/finance_evidence.js openConditionNear, CONDITIONAL_IF; Meldung src/v4/world.js dealTerms ~4946–4959); ohne bindenden Supper-Preis scheiterte die ganze Annahme, die Wiederholung „one for supper“ fiel als currency_missing.",
+   "npc_return": {
+    "who": "Wirtin des Broken Spear (npc.broken_spear_innkeeper, angelegt t35)",
+    "reused": true
+   },
+   "watch": [
+    "sleep_price_from_reply",
+    "d3_trade",
+    "d2_reprice:ok"
+   ],
+   "quality": 2,
+   "evidence": "Plan offer.accept offer.t70.3 lines [l1,l2] agreed_gold 5 (price_evidence \"count out 5 gold\") → \"NOT AGREED — supper: the price is not confirmed by the story; the other side has made no binding offer yet.\"; auch das feste Zimmer (4) nicht gebucht; offer.closed repriced, neues offer.t72.4 nur Zimmer; Korrekturen \"5 gold for room and supper swept off the bar before the player's acceptance was booked\" und \"No price was recorded for supper … (currency_missing)\"; Gold 65 → 65.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Falsche Ablehnung: „supper's one more if you can stand up at the table …“ gilt wegen des rhetorischen „if“ als bedingt (finance_evidence.js openConditionNear / world.js dealTerms); die Annahme von Zimmer und Abendessen für 5 Gold wurde ganz abgelehnt, obwohl das Zimmer (4) fest war. Wirkt bis t37 (Abendessen nie gebucht); ähnlich t52 „bath is another if …“ (dort ohne Betrag, also vertretbar)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 37,
+   "intent": "Zimmer und Abendessen bezahlen, am Herd essen, dann zur Treppe (schlafen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_inconsistent + Folge t36: zwei Planerlesungen der Zahlung (1 Gold Supper / 5 Gold Zimmer und Supper) → OPEN QUESTION; ein bindender Supper-Preis bestand seit t35/t36 nicht. „finding the stairs“ als neuer Stadtort geplant.",
+   "npc_return": {
+    "who": "Wirtin des Broken Spear (npc.broken_spear_innkeeper, angelegt t35)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "new_place_area",
+    "d2_reprice:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — room for the night over the stable for 4 gold; he pays the innkeeper.\" / \"OPEN QUESTION — … the two readings of his words differ (another for than his first reading)\" (Lesung 1: pay 1 Gold \"supper at the hearth bench\", Lesung 2: pay 5 Gold \"room for the night and supper\") / \"GOES — to the stairs, a place not known yet\" / \"SLEEPS until morning — … 790 minutes … HP 14→130/130\"; transaction.completed gold 4, Gold 65 → 61; place+ loc.ashbridge.the_stairs (site, parent loc.ashbridge), Zustand danach loc.ashbridge.the_stairs. Spielerbeobachtung \"the supper question still hangs and the tray went cold\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Abendessen erneut nicht gebucht: zwei verschiedene Planerlesungen derselben Worte → OPEN QUESTION (der Supper-Preis war seit t35/t36 nie bindend). Dazu „finding the stairs“ als eigene Stadtstelle loc.ashbridge.the_stairs: Schlaf dort gebucht statt im gekauften Zimmer, Morgenstart an „the stairs“. Zimmer 4 Gold und Erholung richtig."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 38,
+   "intent": "Das kalte Tablett lassen und zur Gildenhalle, den Eberzähler prüfen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Ashbridge\" / \"GOES — to Adventurers' Guild hall, Ashbridge\"; d1 08:15 → 08:45; Brett erneuert (alte Aushänge expired by board, neu u. a. quest.serpents_in_the_millbrook_reeds_cull_of_2); Spielerbeobachtung \"the clerk confirmed the count works anywhere in the countryside, not a specific beast\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 39,
+   "intent": "Zettel einstecken und zurück zu den Obstwiesen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Obstbauer (npc.fruitman, angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO DO — he holds Guild contract slip: Tuskers in the South Orchard Meads already.\" / \"GOES — to South Meads orchard walls\"; moved · time +60; scene.entered npc.fruitman (dieselbe ID).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 40,
+   "intent": "Den Obstbauern nach dem zweiten großen Eber und seinen Zeiten fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Obstbauer (npc.fruitman, angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Fakten zu npc.fruitman (\"knows the orchard tuskers' habits well, warns and advises freely\"); Prosa \"He looked Alaric over again, the bow this time\" (Alaric trägt keinen Bogen).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler erfindet einen Bogen am Warrior („the bow this time“); ohne Buchung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 41,
+   "intent": "Zur großen alten Esche an der Ostecke, um sie zum Ansitz zu erklettern",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the great old ash at the east corner, a place not known yet\"; place+ …south_meads_orchard_walls.the_great_old_ash_at_the_east_corner (site, parent …orchard_walls) · time +15. ok: neuer Ort im richtigen Gebiet.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "In die Astgabel klettern und bis zur Dämmerung auf die Mauerlücke warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the broad fork, within the great old ash …\" / \"WAITS … until evening — resolved by the engine: 475 minutes pass; it is now Day 2, 18:00 (evening).\"; time +475; scene.entered mon.crtuskersecond MEDIUM, mon.crtuskeryoung MEDIUM.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 43,
+   "intent": "In der Gabel still bleiben und die Eber zählen, bevor er handelt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS staying still in the fork … (at most 120 minutes; the story decides …)\"; time +60; REJECTED creature.new:group_unclear mit Korrektur \"The engine holds Tusker Boar C, Tusker Boar D here; the 2 tusker boar of the last reply were not added\". Spielerbeobachtung (t42) \"boar D shows only 41 hp … likely the young one the contract does not count\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 44,
+   "intent": "Aus der Gabel springen und den großen Eber angreifen, bevor er ihn bemerkt (HUD Näher gehen + Heavy Slash)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 4,
+   "evidence": "Look 0 gehalten (Heavy Slash an MEDIUM): \"„Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus)\"; gesendet move:closer + Heavy Slash → nur die Annäherung: scene.position mon.crtuskersecond SHORT, time +2 (narration), kein Kampf, Eber weiter unaware. Angriff an MEDIUM nicht möglich, Hinweis vorher richtig.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Look (Heavy Slash an MEDIUM) zu Recht gehalten; Hinweis N2-03 richtig, gesendet wurde nur die Annäherung"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 45,
+   "intent": "Den letzten Schritt schließen und Heavy Slash in den liegenden Eber",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Look 0 gehalten (Heavy Slash an SHORT ohne Bewegung, „Schritt und Angriff gehen dann zusammen“); gesendet move:closer + Heavy Slash + aim mon.crtuskersecond → encounter.started enc.t39; STA 100 → 93, HP 130 → 115.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.heavy_slash",
+     "aim:mon.crtuskersecond",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Look zu Recht gehalten, dann mit Näher gehen gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 46,
+   "intent": "Nachsetzen und erneut Heavy Slash",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Heavy Slash gebucht: STA 93 → 86, HP 115 → 96 (Gegenangriff).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.crtuskersecond",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Look 0 mit ungültigem Schlüssel \"action:attack-mode\" (\"no such control on the screen … nothing was sent\", Harness); danach Ziel + Heavy Slash gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Den letzten Ausfall mit Heavy Slash abfangen und Eber C töten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "entity.status mon.crtuskersecond dead · xp +450 · level.up 5 · skill.progress Heavy Slash; Zähler 2/2 (READY). Prosa \"listening to the boar D shape of the family fade east\" (Engine-Bezeichnung in der Prosa).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Engine-Bezeichnung „boar D“ in der Prosa; ohne Buchung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 48,
+   "intent": "Freie Punkte verteilen (STR 3 VIT 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 16 VIT +2 -> 14 Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 49,
+   "intent": "Haut und Hauer schultern und zur Gilde in Ashbridge, Auftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge: he arrives at Adventurers' Guild hall, Ashbridge (booked)\" / \"TURNS IN — \\\"Tuskers in the South Orchard Meads\\\": … pays 150 gold. Wallet 211 gold.\"; coin pc 150 · xp +750 · level.up 6; time +60; Gold 61 → 211 (wie in t15 genannt \"One-fifty on closing\"). Prosa: Torzoll \"a couple of coppers into the hat\" (nicht gebucht) und Rede für Alaric \"\\\"Done. Big tusker down, and the drove cleared off east.\\\"\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler: Torzoll in Kupfer („a couple of coppers“, ungebucht) und erfundene Rede Alarics beim Abgeben; ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 50,
+   "intent": "Neue freie Punkte verteilen (STR 3 VIT 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 19 VIT +2 -> 16 Free Stat Points left: 0\"; die Punkte stammen aus dem Aufstieg auf Stufe 6 in t49 (Spielerbeobachtung „double assign“ ist ein Missverständnis).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 51,
+   "intent": "Gold einstecken, das neue Brett lesen und den Natterauftrag an der Furt nehmen (dazu alten Brettknopf gedrückt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD-Schritt quest:quest.grass_serpent_at_the_millbrook_ford (alter, schon abgegebener Auftrag; gesendete Nachricht ohne action_input); aus den Worten: \"READS the Novice board\" + Annahme → board.shown, quest.status quest.serpents_in_the_millbrook_reeds_cull_of_2 listed → active, Zettel. Kein Metawissen: der alte Aushang stand sichtbar im Chat.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.grass_serpent_at_the_millbrook_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Brett im Chat zeigt den abgegebenen Natterauftrag weiter mit „Annehmen“; Klick wirkungslos, Annahme des neuen Aushangs aus den Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Anzeige: das Brett im Chat führt abgeschlossene bzw. schon aktive Aufträge weiter mit „Annehmen“ (t32 aktiver Eberauftrag, t51 abgegebener Natterauftrag); der Testspieler klickte sie, die Klicks blieben wirkungslos (kein action_input). Ohne Buchungswirkung, die Annahme lief hier über die Worte."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Hinausgehen und ein Gasthaus in der Nähe suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wirtin des Broken Spear (npc.broken_spear_innkeeper, angelegt t35); neu angelegt als npc.the_broken_spear_innkeeper",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to a nearby inn, a place not known yet\" → moved → loc.ashbridge.the_broken_spear (bekannte Orts-ID, +15); aber entity+ npc.the_broken_spear_innkeeper (\"broad woman with flour to her elbows\", home loc.ashbridge.the_broken_spear) neben npc.broken_spear_innkeeper (t35, gleiches Zuhause); Angebot \"Room's three gold, supper's two more, bath is another if you've got blood to soak off\"; Korrektur \"No price was recorded for bath in the yard tub\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "NPC-Dublette: die Wirtin des Broken Spear wurde als npc.the_broken_spear_innkeeper neu angelegt (anders beschrieben, ohne Erinnerung an t35–t37); der Ort selbst wurde wiederverwendet. Ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 53,
+   "intent": "Zimmer, Abendessen und Bad nehmen und sieben Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wirtin (npc.the_broken_spear_innkeeper, Dublette aus t52)",
+    "reused": true
+   },
+   "watch": [
+    "similar_service",
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan offer.accept offer.t104.5 [l1,l2] + pay 2 Gold \"for the bath\" → \"ACCEPTS the offer — room for the night, supper for 5 gold; he pays the Broken Spear innkeeper.\" / \"PAID ALREADY — supper: paid to the Broken Spear innkeeper in this encounter (2 gold, booked by the engine) and not yet given; nothing is paid again\"; transaction.completed gold 5, Gold 211 → 206. Bad nicht gebucht (Preis \"another if …\" ohne Betrag, nicht bindend; legit für das Bad unklar); Prosa \"it's two gold for the bath — one if you want the cold trough out back instead\". t54 Bad gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Der Zahlschritt „for the bath“ (2 Gold) wurde als schon bezahltes Abendessen beantwortet („PAID ALREADY — supper“): Verwechslung Bad/Mahlzeit bei der Zuordnung des pay-Schritts (src/v4/commands.js pay-Handler → Kaufregel/claimFor; genauer Pfad ohne Nachspielen nicht bestimmbar). Geld geschützt, Bad ohnehin ohne bindenden Preis, t54 gebucht. Kein zweites Auftreten."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 54,
+   "intent": "Das heiße Bad nehmen und zwei Gold geben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wirtin (npc.the_broken_spear_innkeeper, Dublette aus t52)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"ACCEPTS the offer — hot bath for 2 gold; he pays the Broken Spear innkeeper.\"; transaction.completed gold 2 · service.granted bath; Gold 206 → 204; REJECTED recover (Bad bucht keine Erholung).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "Bis zum Morgen schlafen, kurz essen und zur Millbrook-Furt aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 5,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 673 minutes pass … HP 96→160/160, STA 79→100/100\" / \"GOES — to reed banks of the Millbrook ford\"; moved · time +60, d1 20:47 → d2 09:00. Frühstück nur erzählt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 56,
+   "intent": "Schwert ziehen und den frischen Schleifspuren am Ufer folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"SEARCHES the fresh drag-marks along the waterline … SEARCH CHECK (PER 5 vs 6): 45.45% (d100 63) → FAILURE\"; time +45.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 57,
+   "intent": "Die Suche aufgeben, zurückziehen und still auf die Natter warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"WAITS waiting quiet by the fresh slide for the serpent for a while (at most 120 minutes …)\"; time +60.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 58,
+   "intent": "Still auf dem Stamm sitzen und abwarten, was aus dem Schilf kommt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"WAITS still on the log, watching the reeds for a while\"; entity+ mon.crtgrassserpentbig; Korrektur \"has not committed an attack\"; time +2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 59,
+   "intent": "Vom Stamm ausfallen und mit Basic Attack nach dem Kopf schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Gesendet Basic Attack + aim mon.crtgrassserpentbig → encounter.started enc.t51 · entity.status dead · xp; Korrektur \"\\\"Serpents in the Millbrook Reeds — Cull of 2\\\" is still IN PROGRESS: the engine counts 1 of 2 grass serpent defeated.\"; HP 160 → 159.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.crtgrassserpentbig"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start schon offen, nicht geklickt; ohne Look gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 60,
+   "intent": "Klinge säubern und am Ufer nach der zweiten Natter suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"DOES — \\\"i clean my blade\\\" …\" / \"SEARCHES along the waterline for the second serpent … (d100 27) → SUCCESS — he finds a fresh trail of the grass serpent (thread.t52.1)\"; time +15.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 61,
+   "intent": "Der Schleifspur flussauf zum dichten Schilfbestand folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the thick reed stand upstream, a place not known yet\"; place+ …reed_banks_of_the_millbrook_ford.the_thick_reed_stand_and_its_bed (site) · time +15; object.created fresh grass serpent shed skin.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 62,
+   "intent": "Die Natternhaut nehmen und vorsichtig tiefer hinein zum dunklen Wasser (Boden-Entwurf „Take“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"TAKES — fresh grass serpent shed skin (1 skin) along.\" / \"GOES — to deeper in, past the bed toward the dark water, a place not known yet\"; object.moved → pc; place+ …deeper_in_past_the_bed_toward_the_dark_water · time +15; entity+ mon.mongrassserpenttwo an LONG; Korrektur \"has not committed an attack\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"fresh grass serpent shed skin\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf ✎ Take hängte den Satz „I take \\\"fresh grass serpent shed skin\\\" from the ground.“ an; Übernahme richtig"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 63,
+   "intent": "Sich vom weichen Rand zurückwerfen, als die Natter zustößt",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; keine Ereignisse; keine Kampfhandlung gewählt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur open:combat-start, Abschnitt schon offen, nicht geklickt; keine Aktion gewählt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 64,
+   "intent": "Hart vom Lager heraustreten und nach dem Kopf schlagen (HUD Näher gehen + Heavy Slash)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "Zwei Looks an LONG gehalten (\"„Näher gehen“ zusätzlich wählen: der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus)\"); gesendet move:closer + Heavy Slash → encounter.started enc.t56 · entity.status mon.mongrassserpenttwo dead · xp +60 · Beute (Haut, 2 Zähne). Die Natter schoss selbst heran (Prosa \"Two surges and the tunnel was gone as distance\"), daher kam der Schlag zustande.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.heavy_slash"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "zwei Looks an LONG zu Recht gehalten; Hinweis N2-03 richtig"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 65,
+   "intent": "Schwert herausziehen und am Tümpel nach Beute oder dem Nest suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"LOOTED ALREADY — what the grey-green … left was credited at the fight's end (the engine's automatic loot, in his pack); there is nothing more on the remains. No check, no time.\"; Fakt Nest; entity+ mon.mongrassserpentlean (dritte Natter). Spielerbeobachtung \"quest already shows 2/2\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 66,
+   "intent": "Der dritten Natter entgegentreten und hart nach dem Kopf schlagen (Text)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t58 · entity.status mon.mongrassserpentlean dead · xp; HP 159 → 158; Spielerbeobachtung \"quest shows 3/2 and is ready for turn-in\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 67,
+   "intent": "Zurück nach Ashbridge gehen, um den Auftrag abzugeben und die Häute zu verkaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal + narrator_contradiction: deskWay (src/v4/commands.js:2995–3005) fügt den Hallenweg nur ein, wenn vor dem Schalterschritt kein eigener Weg steht (ordered.slice(0, i).some(go/journey.continue) → unverändert) und er schon in der Stadt ist; nach seinem Weg in die Stadt scheiterte die Abgabe an der Hallenprüfung (commands.js:2646). Der Erzähler erzählte die Auszahlung trotzdem.",
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal"
+   ],
+   "quality": 2,
+   "evidence": "Plan [go loc.ashbridge, quest.turn_in] → \"GOES — to Ashbridge: he arrives at Ashbridge (booked), then the steps there follow (step 2).\" / \"CANNOT TURN IN — \\\"Serpents in the Millbrook Reeds — Cull of 2\\\": contracts are turned in at a Guild hall.\"; Gold 204 → 204, Ort loc.ashbridge. Prosa widerspricht: Halle, READY-Siegel, \"\\\"Forty-five gold for the cull, as the notice says.\\\" The coin was counted out onto the wood\"; Fakt paid_out und entity.updated clerk at loc.ashbridge. t68 buchte dieselbe Abgabe.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Abgabe nach eigenem Weg in die Stadt („walking back to ashbridge to turn in the quest“) abgelehnt: deskWay überspringt Schalterschritte nach einem eigenen go (commands.js:2995–3005), „CANNOT TURN IN … at a Guild hall“ obwohl Ashbridge eine Halle hat; der Erzähler erzählte die 45 Gold trotzdem (ungebucht). Wiederhergestellt in t68 (Worte ohne Weg → deskWay). Kein zweites Auftreten (t13/t49/t68 liefen)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 68,
+   "intent": "Unterschreiben, die 45 Gold nehmen und fragen, wer Häute und Zähne kauft",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "deskWay: \"GOES — to Adventurers' Guild hall, Ashbridge … (booked)\" / \"TURNS IN — … pays 45 gold. Wallet 249 gold.\"; coin pc 45 · xp +115 · level.up 7; time +15; Gold 204 → 249. Schreiber: Hallow's \"two doors from here, the brass sign with the shears\" und \"Curator Mendle in Cordwainer Row takes fangs\"; danach present \"Mendle[npc.mendle]\" in der Halle (bloße Erwähnung).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Mendle, nur erwähnt, wurde als in der Gildenhalle anwesend angelegt (present „Mendle[npc.mendle]“, t72 entity.updated at guild_hall); ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Punkte verteilen und im selben Text zwei Türen weiter zu Hallow gehen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Spielerform: Befehl mit angehängter Handlung; die Befehlszeile liest alles danach als Argumente. Ablehnung richtig, der Weg wird dabei still mitverworfen.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 3,
+   "evidence": "Nachricht \"#assign str 3 vit 2\\n\\n*i head two doors over to the brass sign with the shears*\" → \"[SYSTEM // ASSIGN] NOT APPLIED — unknown stat \\\"*i\\\". Nothing was assigned. Usage: #assign <STAT> <n> … Free Stat Points: 5\"; keine Ereignisse, kein Weg. Profil user_v2: \"A command is a message of its own\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler hängt eine Handlung an #assign (Profil: Befehl als eigene Nachricht); Engine lehnt richtig ab („unknown stat \\\"*i\\\"“). Produktnotiz: die Meldung sagt nicht, dass der Text nach dem Befehl als Argumente gelesen wurde, der Weg geht still verloren."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Dasselbe noch einmal: Punkte verteilen und zu Hallow gehen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Spielerform wie t69; Testspieler hielt sich nicht an seine eigene Beobachtung.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 2,
+   "evidence": "Gleiche Form \"#assign STR 3 VIT 2\\n\\n*i walk two doors over …*\" → gleiche Meldung \"NOT APPLIED — unknown stat \\\"*i\\\"\". Spielerbeobachtung davor \"assign failed last time because i put the action text after it, so the command is its own message this turn\" (trotzdem wieder angehängt; player.jsonl ungültiges JSON, repariert). t71 allein: gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler wiederholt die verbotene Form trotz eigener richtiger Beobachtung; Engine erneut richtig."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "Punkte verteilen (Befehl allein)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"STR +3 -> 22 VIT +2 -> 18 Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "Zwei Türen weiter zum Schild mit der Schere (Hallow, Lederer)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Hallow's leatherworker shop\"; moved · time +15; entity+ npc.hallows_leatherworker. Angebot in der Prosa \"Six gold the pair … Twenty for all four … So: six and twenty for hides and skins, and take your teeth down the Row\" – kein offer.created (Folge in t73).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "Zustimmen: alles für 26 und Häute und Felle übergeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_dropped + planner: das in t72 genannte Gesamtgebot „six and twenty for hides and skins“ wurde nicht als Angebot angelegt; der Planer plante Verkäufe mit Teilgrenzen 6/20, die seine Worte („26“) nicht tragen. Klare Zustimmung zum genannten Gesamtpreis (D3) ging nicht direkt durch.",
+   "npc_return": {
+    "who": "Hallow, Lederer (npc.hallows_leatherworker, angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade"
+   ],
+   "quality": 2,
+   "evidence": "Plan sell Häute ×2 min_gold 6 + sell Felle ×4 min_gold 20 (kein Angebot vorhanden, t72 legte keins an) → \"NOT AGREED IN ADVANCE — 2 F-Rank Tusker Boar Hide: the limit of 6 gold is not carried by his own words in this message …\" (ebenso Felle, 20); Lederer wiederholt \"Twenty-six gold the lot — two tusker hides, four serpent skins, fangs excepted. … say it back to me plain\"; offer.created offer.t146.7 (bid 26); Gold 249 → 249.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Klare Zustimmung zum genannten Gesamtpreis (26 für Häute und Felle) nicht gebucht: kein offer aus t72 („six and twenty“), Planer setzte Teilgrenzen 6/20 → „NOT AGREED IN ADVANCE“. Wiederhergestellt t74. Kein zweites Auftreten (t78 Bündel direkt gebucht)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 74,
+   "intent": "Bestätigen: nur Häute und Felle, ohne Zähne, für 26",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hallow, Lederer (npc.hallows_leatherworker, angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"SELLS — F-Rank Tusker Boar Hide ×2, F-Rank Grass Serpent Skin ×4 to the leatherworker for 26 gold\"; transaction.completed gold 26, Gold 249 → 275; Zähne bleiben bei ihm. Prosa \"three hundred and one gold now, and the fangs rode along in the Small Pouch where the engine put them\" (falsche Summe, Engine-Wort).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler nennt eine falsche Börse („three hundred and one gold“, gebucht 275) und spricht von „the engine“; ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 75,
+   "intent": "Hinausgehen und einen Passanten nach Cordwainer Row und Mendle fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed + narrator_overreach: „step out“ als Szenenbewegung im Laden geplant (kein Weg auf die Straße); der Erzähler führte ihn bis zu Mendles Tür, die Korrektur erreicht nur den Erzähler, der Spieler sieht die Ankunft.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to out into the street, toward Cordwainer Row, within Hallow's leatherworker shop: he stays at Hallow's leatherworker shop; no other place is reached by this step.\"; entity+ npc.passer_by; Prosa führt ihn bis zur grünen Tür (\"halfway along it stood a door painted a deep, weathered green … IN — knock twice\"); overreach.noted travel mit Korrektur nur an den Erzähler (\"it did not happen\"). Zustand bleibt Hallow's Laden; t76 klopft an der erzählten Tür.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Ortsrahmen gespalten: gebucht bleibt er in Hallow's Laden („within Hallow's leatherworker shop“), die Erzählung bringt ihn zu Mendles grüner Tür; die OVERREACH-Korrektur ist für den Spieler unsichtbar. Folgen t76–t78 (Klopfen ohne Weg, Verkauf an Hallow statt Mendle)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 76,
+   "intent": "An der grünen Tür zweimal klopfen und warten (Mendles Laden)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed + narrator_overreach (Folge t75): kein Weg zur erzählten Tür geplant (Ort noch unbekannt), Erzähler bringt ihn erneut hin, Ort entsteht nur als Bericht; gebuchter Ort bleibt Hallow's Laden.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "\"NOTHING TO BOOK — … no journey to another place was booked.\"; Prosa erneut \"The Row took him a moment to find … He knocked twice\", Lehrling öffnet; overreach.noted \"the reply took Alaric to the green door shop with jars of fumes without a step of his\"; place+ loc.ashbridge.the_green_door_shop_with_jars_of_fumes (site, parent loc.ashbridge), aber Zustand weiter loc.ashbridge.hallows_leatherworker_shop; die Lehrling npc.apprentice_green_door wird dort geführt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": true
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Zweite erzählte Ankunft bei Mendle ohne Buchung: Plan leer, gebuchter Ort Hallow's Laden, Lehrling aus Mendles Laden dort eingetragen. Ursache Planer (kein Weg zur erzählten Tür) und Erzähler-Overreach; Produktanteil: die Korrektur bleibt unsichtbar, die Statusleiste zeigt Hallow's."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "Zähne verkaufen: sieben Natternzähne und vier Eberhauer auf den Tresen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "go_frame_contradiction (Folge t75/t76): Gegenüber und Ort kamen aus dem gebuchten Rahmen (Hallow's Laden, Lederer) statt aus der erzählten Szene bei Mendles Lehrling; dazu nannte der Plan nur die 7 Zähne (das Angebot der Erzählung umfasste auch die Hauer).",
+   "npc_return": {
+    "who": "Hallow, Lederer (npc.hallows_leatherworker, angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "Plan sell obj.loot.grass_serpent.fang.f ×7 to npc.hallows_leatherworker (Hauer fehlen) → \"WANTS TO SELL — 7 F-Rank Grass Serpent Fang; no price is agreed.\"; Erzählung: \"The leatherworker set the awl down and came around … \\\"Forty gold for the lot of them. Teeth, tusks, all of it, here and now.\\\"\"; offer.created offer.t154.8 seller npc.hallows_leatherworker at Hallow's Laden, 40 Gold. Spielerbeobachtung \"the shop came up as hallows again instead of mendles, but the fang sale went through anyway\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Verkauf der Zähne bei Mendle (Lehrling) wurde zum Geschäft mit Hallow, dem Lederer, der sie in t72 ausdrücklich nicht wollte; die Erzählung schwenkte auf den gebuchten Rahmen zurück. Kein Geldschaden (Preis vom Gegenüber genannt, t78 angenommen), aber falsches Gegenüber und falscher Ort."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 78,
+   "intent": "Zustimmen: vierzig für alles, Zähne auf dem Tresen lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hallow, Lederer (npc.hallows_leatherworker, angelegt t72)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan offer.accept offer.t154.8 agreed_gold 40 → \"SELLS — F-Rank Grass Serpent Fang ×7, F-Rank Tusker Boar Tusk ×4 to the leatherworker for 40 gold\"; transaction.completed gold 40, Gold 275 → 315; erzähltes Nachzählen abgewiesen (\"REJECTED coin.gift:coin_already_received\", Korrektur \"it recounts a handover already booked\"); entity+ npc.harl. Gebucht bei Hallow's Laden (siehe t77).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "sale",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 79,
+   "intent": "Danke sagen und zurück zur Gildenhalle, das Brett ansehen (Reiter „Wege & Ziele“ geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_emergency: Notpfad ohne sichtbaren Verlust; die Lehrling aus Mendles Laden bleibt als Hallow's geführt (Weltdrift aus t76).",
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Ashbridge … (booked)\" / \"READS the Novice board\"; time +15; board.shown; Extraktion emergency:true, REJECTED answer:schema, nichts verloren; Prosa \"Cordwainer Row gave him back the way he'd come\" (gebucht kam er aus Hallow's Laden); entity.updated npc.apprentice_green_door at loc.ashbridge.hallows_leatherworker_shop.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet; der Weg lief über die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 80,
+   "intent": "Laut überlegen: wieder Eber, die Obstwiesen zahlen am besten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_emergency ohne Verlust; Erzählfehler bei der Belohnung.",
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency",
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Schreiber erinnert sich (\"You did the wall job yesterday\") und fragt \"Say the word and it's yours\"; nennt aber \"Forty from the South Meads association for that one\" (Auftrag zahlt 160, t81); Extraktion erneut emergency:true, nichts verloren. Keine gewählte Annahme („i suppose“), daher richtig nichts gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Schreiber nennt 40 statt 160 Gold Belohnung (t81 Engine-Zeile „Payout (160 gold)“ korrigiert es); ohne Buchung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 81,
+   "intent": "Den Obstwiesen-Eberauftrag annehmen (Annehmen-Knopf + „aye the orchard job“)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Schreiber der Gildenhalle (npc.clerk_guildhall_ashbridge, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"ACCEPTS — \\\"Break the Tusker Boars at the Orchard Walls\\\" at the Guild desk … Contract memory: 2 kills — counts: grown boar kind, level 4+ … Payout (160 gold)\"; quest.status listed → active, Zettel; Schreiber \"One hundred sixty gold when it's done\". Folgezug nach dem Notpfad sauber.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.break_the_tusker_boars_at_the_orchard_walls"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 82,
+   "intent": "Den Zettel nehmen und zu den South-Meads-Obstwiesen gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Obstbauer (npc.fruitman, angelegt t17)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO DO — he holds Guild contract slip … already.\" / \"GOES — to South Meads orchard walls\"; moved · time +60, d2 13:23 → 14:23; scene.entered npc.fruitman: \"\\\"Back again,\\\" … \\\"Come about the big ones this time, is it?\\\"\". Leiste in screens/final.png \"! Nicht aufgenommen: „i take the slip“\" (er hält ihn schon).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    29,
+    30
+   ],
+   "cause": "rest_not_booked: Rast ohne Dauer → CLARIFY (t29), die Dauerantwort als WAIT ohne Erholung geplant (t30)",
+   "length": 2
+  },
+  {
+   "turns": [
+    36,
+    37
+   ],
+   "cause": "supper_price_not_binding: rhetorisches „if“ (openConditionNear) und „one for supper“ ohne Währung; t36 ganze Annahme abgelehnt, t37 Abendessen als OPEN QUESTION",
+   "length": 2
+  },
+  {
+   "turns": [
+    75,
+    76,
+    77
+   ],
+   "cause": "go_frame_contradiction: erzählte Ankunft an Mendles grüner Tür nie gebucht (Szenenbewegung im Laden, Plan leer), Verkauf danach im Rahmen von Hallow's Laden",
+   "length": 3
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regulärer Abschluss: run.json end {kind done, why null} bei maxTurns 82; Integrität OK (\"0 fold errors, 0 validation problems\"), safeContinuations 0, keine transportResumes, keine Seiten-/Serverfehler. Ungültige JSON-Antworten des Spielermodells (u. a. t2, t9, t12, t13, t16, t18, t26, t31, t34–t39, t41, t42, t48, t52, t54, t57, t58, t60, t68, t70, t77, t79) hat der Runner repariert (Klasse 6, ohne Produktwirkung). 80 Eingaben t3–t82 bewertet, keine runner_not_sent.",
+ "notes": [
+  "Lauf vollständig spielbar: 80 Eingaben, drei Aufträge abgegeben (Natter 35, Eber 150, Natternkeulung 45 Gold), sechs Kämpfe gewonnen, Stufe 1 → 7, Gold 50 → 315; vierter Auftrag (Break the Tusker Boars, 160) am Ende angenommen und am Ziel. D1 bestanden (t4 Karte bei unbekannter Gebühr, t5 direkte Anmeldung, 20 Gold genau einmal). Geld durchgehend geschützt: erzählte Zahlungen/Nachzählungen abgewiesen (t13, t36, t78), „PAID ALREADY“ verhinderte eine Doppelbuchung (t53), keine Fehlbuchung.",
+  "Klasse 1: t36 rhetorisches „if“ machte den Supper-Preis unverbindlich und ließ Zimmer und Abendessen ganz scheitern (finance_evidence.js openConditionNear / world.js dealTerms); t67 Abgabe nach eigenem Weg in die Stadt abgelehnt (deskWay überspringt nach eigenem go, commands.js:2995–3005), Erzähler zahlte trotzdem; t27 „#passives accept“ nach dem Hinweis „(#passives)“ wirkungslos, Passiv nie angenommen; t53 Badzahlung als „PAID ALREADY — supper“ beantwortet; t51/t32 Chat-Brett mit „Annehmen“ an erledigten/aktiven Aufträgen; t3 dreifache Ortsbuchung (+30 min).",
+  "Klasse 2: t30 Rast-Rückfrage beantwortet, aber als Warten ohne Erholung gebucht; t34 Stadttor als Stelle an der Obstgartenmauer (falsches Gebiet), t37 „the stairs“ als Stadtort und Abendessen als OPEN QUESTION; t73 genanntes Gesamtgebot 26 ohne offer, Teilgrenzen 6/20 abgelehnt; t75–t77 erzählte Ankunft an Mendles Tür nie gebucht, Zahnverkauf landete bei Hallow (Kette von 3 Eingaben).",
+  "Kampf als Warrior flüssig: sieben Kampfeinstiege alle ok (t11, t20, t44/t45, t59, t64, t66); der HUD-Halt vor dem Senden erklärte die Annäherung jedes Mal richtig (SHORT „Schritt und Angriff gehen dann zusammen“, MEDIUM/LONG N2-03-Hinweis). t21 echter HUD/Text-Widerspruch (Ausweichen gewählt) nach D6 erklärt. Eber Stufe 7 gegen PC Stufe 2 mit Warnung des Schreibers, überlebt mit 14 HP.",
+  "Welt und Personen meist stimmig: Schreiber (t5–t81 durchgehend) und Obstbauer (t39, t40, t82) mit derselben ID und Erinnerung („You did the wall job yesterday“, „Back again“), Orte bei Rückkehr wiederverwendet (Halle, Furt, Obstwiesen, Broken Spear). Schwächen: Wirtin als Dublette (t52), Mendle aus bloßer Erwähnung anwesend (t68), Erzählfehler ohne Buchung (Bogen t40, „boar D“ t47, Kupfer t49, falsche Börse t74, 40 statt 160 Gold t80)."
+ ],
+ "d4_recovery": {
+  "applicable": false,
+  "note": "Kein Bergungs-/Fundauftrag gespielt (Natter-, Eber- und Natternkeulungsjagd)."
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 40,
+  "success_rate": 0.868,
+  "blockades": [
+   {
+    "turns": [
+     75,
+     76,
+     77
+    ],
+    "cause": "go_frame_contradiction Mendle/Hallow"
+   }
+  ],
+  "world_drift": "Gering mit einer Ausnahme: der Abstecher zu Mendle (t75–t79) – erzählt an der grünen Tür, gebucht in Hallow's Laden, Lehrling dort eingetragen, Verkauf an Hallow; dazu Wirtin-Dublette t52 und Mendle aus Erwähnung anwesend t68. Aufträge, Zähler, Gold und Rückkehrorte blieben stimmig.",
+  "note": "Eingaben ab Nr. 41 = t43–t82 (40): 38 legitim, 33 sofort (0.868), 2 richtige Ablehnungen (t69/t70, Spielerform), 2 falsche Ablehnungen (t67, t73, je im nächsten Zug wiederhergestellt), 0 Fehlbuchungen; nicht sofort außerdem t75–t77 (Mendle-Rahmen)."
+ },
+ "blockades": [
+  {
+   "cause": "go_frame_contradiction: erzählte Ankunft an Mendles grüner Tür nie gebucht (t75 Szenenbewegung im Laden, t76 Plan leer), Erzähler-Overreach nur intern korrigiert",
+   "turns": [
+    75,
+    76,
+    77
+   ],
+   "length": 3,
+   "effect": "Zähne an Hallow statt an Mendle/Lehrling verkauft (40 Gold, vom Spieler angenommen); Lehrling in Hallow's Laden geführt; kein Geldverlust",
+   "resolved": "nicht aufgelöst; t79 Weg zur Halle beendete den Abstecher"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 3,
+  "turns_mixed": 19,
+  "turns_text": 58,
+  "combat_turns_hud": 13,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über 80 Eingaben t3–t82. Reine HUD-Eingaben: t7 (Annehmen), t22, t24 (Kampf). Gemischt: t5 (pay: öffnet nur die Karte, gebucht über Worte), t8/t79 (nur Reiter), t11, t20, t21, t23, t44, t45, t46, t47, t59, t63, t64 (Kampf), t15/t81 (Annehmen), t32/t51 (Brettknopf eines aktiven bzw. abgegebenen Auftrags, ohne action_input, wirkungslos), t62 (Boden-Entwurf Take). Kampfzüge mit HUD: t11, t20–t24, t44–t47, t59, t63, t64. Looks: t11 (2), t20, t22, t44, t45, t46, t64 (2); alle Halte vor dem Senden zu Recht und mit richtigem Hinweis. HUD-Ablehnung nur t21 (D6, richtig; Testspieler wählte Ausweichen). Harness: t46 ein Look mit ungültigem Schlüssel „action:attack-mode“. Bezeichnungen im HUD deutsch in einem englischen Spiel; „1 offenes Angebot“ (Handbücher, t6) bis Laufende."
+ },
+ "profile_fidelity": {
+  "inputs": 80,
+  "prose": 68,
+  "commands": 9,
+  "hud_share": 0.188,
+  "hud_buttons": 3,
+  "hud_with_text": 12,
+  "chars_median": 75.0,
+  "chars_p75": 101.2,
+  "chars_p90": 119.6,
+  "words_median": 15.5,
+  "sentences_mean": 1.54,
+  "asterisk_share": 0.985,
+  "quoted_share": 0.015,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.987,
+  "apostrophe_used_per_msg": 0.01,
+  "apostrophe_dropped_per_msg": 0.07,
+  "planner_acts_mean_prose": 1.03,
+  "runner_hud": {
+   "turns": 80,
+   "hud_only": 3,
+   "mixed": 19,
+   "text": 58,
+   "share": 0.275
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N2-W-42001-T1 (lokal, nur lesend)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära (profil_hud_era): Nachrichten deutlich länger (Median 75.0 gegen 43.5 Zeichen, 15.5 Wörter; Profilziel 4–10 Wörter), durchgehend kleingeschrieben mit Sternchen (0.985 gegen 0.675), fast keine Apostrophe; komponierte HUD-Aktionen 0.188 gegen 0.621, 3 reine Knopfeingaben (t7, t22, t24); Runner-Anteil HUD/gemischt 0.275. Keine Eingabe über 220 Zeichen. Profilbrüche: t15 (getippte Bedienung „press the accept control“ beim Knopfdruck, Engine korrekt), t37 und t55 (drei verkettete Handlungen), t69/t70 (#assign mit angehängter Handlung entgegen „A command is a message of its own“)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "runner_stop": false,
+   "class_note": "Regulärer Abschluss bei maxTurns 82 (Leitfaden-Grenze), kein Produkt- oder Runnerstopp; Integrität OK."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 4,
+   "completed": 3,
+   "failed_or_open": 1,
+   "detail": "angenommen: Grass Serpent at the Millbrook Ford (t7), Tuskers in the South Orchard Meads (t15), Serpents in the Millbrook Reeds — Cull of 2 (t51), Break the Tusker Boars at the Orchard Walls (t81); abgegeben: t13 (35 Gold), t49 (150 Gold), t68 (45 Gold; t67 falsch abgelehnt); offen am Ende: Break the Tusker Boars 0/2 (am Ziel angekommen)"
+  },
+  "hunts": {
+   "attempted": 4,
+   "completed": 3,
+   "detail": "Natter 1/1 (t11), Eber 2/2 (t24, t47; Zählregel stufe 4+ richtig, junger Eber nicht gezählt), Natternkeulung 2/2 (t59, t64, dritte Natter t66 frei); vierte Jagd gerade begonnen"
+  },
+  "fights": {
+   "count": 6,
+   "won": 6,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t11 Natter (ein Schlag), enc.t19 großer Eber Stufe 7 (HP 84 → 14), enc.t39 Eber C (HP 130 → 96), enc.t51, enc.t56, enc.t58 Natter je mit einem Schlag"
+  },
+  "npc_continuity": {
+   "established": 9,
+   "returns": 4,
+   "reused": 3,
+   "duplicates": 1,
+   "memory_gaps": 0,
+   "detail": "Angelegt: Schreiber (t4), Obstbauer (t17), Wirtin Broken Spear (t35), Mendle (t68, nur erwähnt, als anwesend geführt), Hallow (t72), Passantin (t75), Lehrling der grünen Tür (t76), Harl (t78), Leser in der Halle (npc.reader_tallow_horse). Rückkehr mit derselben ID: Schreiber (t5–t15, t38, t49, t51, t67–t68, t79–t81, erinnert „You did the wall job yesterday“), Obstbauer (t39, t40, t82 „Back again“), Hallow (t73–t78). Dublette: Wirtin t52 (npc.the_broken_spear_innkeeper neben npc.broken_spear_innkeeper). Mendle selbst nie getroffen."
+  },
+  "places": {
+   "distinct_visited": 12,
+   "returns_to_known_place": 10,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle, Ashbridge, Schilfufer der Millbrook-Furt, South-Meads-Obstgartenmauer, Dornengürtel, „the town gate“ (falsch unter der Mauer), Broken Spear, „the stairs“ (Stadtstelle), große Esche, dichter Schilfbestand, „deeper in“, Hallow's Laden; Rückkehr mit gleicher ID: Halle t13/t38/t49/t68/t79, Obstwiesen t39/t82, Broken Spear t52, Furt t55, Ashbridge t67. Mendles Laden nur als Bericht angelegt, nie betreten."
+  },
+  "quality_halves": {
+   "first": 4.12,
+   "second": 4.1,
+   "split": "t3–t42 / t43–t82"
+  },
+  "playability_late": "Ja: nach 40–80 Eingaben blieb die Kampagne übersichtlich und spielbar (t43–t82: 33/38 legitime Eingaben sofort gebucht, zwei Aufträge abgegeben, neuer angenommen, Rückkehrorte und Schreiber stimmig). Hänger: t67 Abgabe nach eigenem Weg (1 Zug), t69/t70 Befehlsform des Testspielers, t73 Gesamtpreis (1 Zug) und der Mendle-Abstecher t75–t77 mit gespaltenem Ortsrahmen.",
+  "continuable": {
+   "value": true,
+   "state": "Tag 3 (d2) 14:23, South Meads orchard walls, 315 Gold, Stufe 7, HP 158/175, Auftrag Break the Tusker Boars 0/2 aktiv, Obstbauer anwesend; Passiv-Angebot aus t24 weiter offen"
+  },
+  "predecessor_comparison": "N2-W-42001 (gleicher Seed) endete an t39 am Runnerfehler HUD-14; hier lief der Lauf mit c8b496b4 bis maxTurns durch, der Halt vor dem Senden an LONG/MEDIUM (t44, t64) führte nicht mehr zum Abbruch. Der dortige Klasse-1-Befund (Gebühr bei offener Karte nicht gebucht, t5/t8) trat nicht auf: t5 meldete direkt an. Rast ohne Dauer fragte wie dort nach (t29).",
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 7,
+   "combat_entries_ok": 7,
+   "hud_share": 0.275,
+   "note": "combat_entries = Versuche, einen Kampf zu eröffnen (t11, t20, t44 Annäherung mit 1 Zusatzeingabe, t45, t59, t64, t66); hud_share = HUD- und gemischte Eingaben 22/80.",
+   "verdict": "Ja. Jeder Kampf begann spätestens mit der zweiten Eingabe, die HUD-Halte erklärten die nötige Annäherung richtig, Heavy Slash/Basic Attack liefen über HUD und Text gleich. Einzige Reibung t21 (Testspieler wählte Ausweichen neben einem Angriffstext, D6 richtig)."
+  },
+  "arrivals": {
+   "goal": 20,
+   "goal_area": 2,
+   "other": 0,
+   "halt": 0,
+   "scene": 8,
+   "block": 0,
+   "stayed": 1,
+   "lost_wish": 2
+  },
+  "payments": {
+   "count": 9,
+   "amount_ok": 9,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "Gebühr 20 (t5, nach Karte t4, aus Worten), Belohnungen 35/150/45 (t13, t49, t68), Zimmer 4 (t37), Zimmer+Abendessen 5 (t53), Bad 2 (t54), Verkauf 26 (t74) und 40 (t78); alle Beträge wie vereinbart, je einmal. Nicht gebucht: Zimmer+Abendessen t36 (falsche Ablehnung), Abendessen t37 (OPEN QUESTION), Bad t53 (Preis ohne Betrag), Verkauf 26 t73 (Teilgrenzen)."
+  },
+  "restrictive_or_generous": "Eher zu restriktiv an einzelnen Stellen: rhetorisches „if“ und fehlendes Währungswort machten den Supper-Preis unverbindlich (t35–t37), die Abgabe nach eigenem Weg in die Stadt scheiterte (t67), ein genanntes Gesamtgebot wurde ohne offer zu Teilgrenzen (t73), „#passives accept“ blieb wirkungslos (t27). Nirgends zu großzügig: keine ungewählte Buchung, erzählte Zahlungen, Geschenke und vorzeitiges READY abgewiesen (t13, t24, t36, t59, t78), Doppelzahlung verhindert (t53)."
+ }
+}

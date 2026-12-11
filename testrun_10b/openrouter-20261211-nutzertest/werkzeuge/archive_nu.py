@@ -70,13 +70,17 @@ ABORTED = {
     'N1-GX-41001': 'guard halt 1: 402 at turn 3 (comparison player); repeat -T1/-T2',
     'N1-TX-41004': 'guard halt 1: 402 before turn 1 (comparison player); repeat -T1',
     'N1-GX-41001-T1': 'SillyTavern did not start (exit 1) for this instance; 0 turns; repeat -T2',
+    'N2-W-42001': 'runner (HUD-14, class 6, test tool only): at turn 39 the profile player chose the minor value "closer" '
+                  'that the control does not list; the runner ended the run ("the control \"minor\" could not ..."). '
+                  '38 inputs, evaluated (eval/N2-W-42001.eval.json); runner fixed in c8b496b4, repeat -T1 on N2H',
 }
 COMPARISON = lambda rid: re.match(r'N1-[A-Z]X-', rid) is not None  # the old stress/comparison player
 runs(lambda rid: rid.startswith('N1-') and not COMPARISON(rid), 'kampagnen/phase1_nutzerprofil', skip=tuple(ABORTED))
 runs(lambda rid: rid.startswith('N1-') and COMPARISON(rid), 'kampagnen/phase1_vergleichsspieler', skip=tuple(ABORTED))
 runs(lambda rid: rid in ABORTED, 'kampagnen/abgebrochen')
-runs(lambda rid: rid.startswith('N2-'), 'kampagnen/phase2')
-runs(lambda rid: rid.startswith('N3-'), 'kampagnen/phase3')
+# phase 2: wave A on N2/N2H (N2-…), wave B on N3 (N3-…; the prefix names the candidate); phase 3 on the frozen candidate (P3-…)
+runs(lambda rid: rid.startswith(('N2-', 'N3-', 'N4-', 'N5-')), 'kampagnen/phase2', skip=tuple(ABORTED))
+runs(lambda rid: rid.startswith('P3-'), 'kampagnen/phase3', skip=tuple(ABORTED))
 for rid, why in ABORTED.items():
     d = os.path.join(target, 'kampagnen/abgebrochen', rid)
     os.makedirs(d, exist_ok=True)

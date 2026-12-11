@@ -1,0 +1,3097 @@
+{
+ "run": "N2-R-42002",
+ "run_dir": "runs/N2-R-42002/20261211-020127Z-nu_free_r",
+ "candidate": "N2 (avereth-engine 65d26460, Build 4.3.0-c.6.6.287)",
+ "guide": "nu_free_r (Rogue, Start Glassmere, Seed 42002, maxTurns 82, Profil user_v2)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Vom Wegrand in die Stadt zur Abenteurergilde von Glassmere gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; echte Reise in die Gildenhalle (+15). Beim Betreten entstand das Brett mit 5 Aufträgen; der Ort des Schlangenauftrags wurde dabei auf Reichsebene angelegt (realm.caelreth.trout_weir_…), nicht im Umland von Glassmere wie Obstgarten, Weide und Willow Ford.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.glassmere.guild_hall → \"GOES — to Adventurers' Guild hall, Glassmere\" → \"moved → loc.glassmere.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; quest.created ×5; \"place+ realm.caelreth.trout_weir_on_the_stream_below_glassmeres_orchards (wilderness, parent realm.caelreth)\" neben \"place+ loc.glassmere.umland.willow_ford (site, parent loc.glassmere.umland)\"; Schreiberin npc.personcounterwoman angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Brett legt \"Trout Weir on the stream below Glassmere's orchards\" auf Reichsebene statt im Umland von Glassmere an (MECH-04). Ohne Wirkung in diesem Lauf: der Auftrag zählt \"anywhere in Trout Weir\", Reisezeit t8 +60 plausibel."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Zum Schalter gehen und sich als Alaric registrieren lassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: Gebühr im Lauf noch nicht genannt, nicht vorausgesetzt; Registrierungskarte dec.pay.t4.2, die Schreiberin nennt 20 Gold.",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go {scene \"the counter\"} + guild.register → \"MOVES — to the counter, within Adventurers' Guild hall\" / \"REGISTERS — pending: the Guild's registration fee is 20 gold, one-time … stop there: he has not agreed to pay. Registration card dec.pay.t4.2\"; offer.created offer.registration (20 Gold); Gold bleibt 50.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Die genannten 20 Gold zahlen und die Registrierung abschließen (Zahlkarte im HUD geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: klare Zustimmung zur sichtbar genannten Gebühr meldet direkt an, genau einmal 20 Gold, Karte dec.pay.t4.2 und Angebot als accepted geschlossen.",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan pay 20 \"i pay the 20 gold\" → \"PAYS — the Guild registration fee, 20 gold: registered at Guild Rank Novice; the crystal reads his Power Rank: F\"; transaction.completed gold 20, coin pc -20, offer.closed accepted, guild.registered; chat.jsonl Nachricht 10: decision.closed dec.registration und dec.pay.t4.2 (accepted); Bildschirm t6 \"PURCHASE COMPLETE · -20 gold · Guild registration fee / COIN: 50 → 30 gold\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:dec.pay.t4.2 öffnet nur die Zahlkarte; gebucht wurde über die Worte (D1), Karte danach geschlossen, keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 6,
+   "intent": "Karte unterschreiben, Plakette nehmen und das Brett ansehen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"DOES — \\\"i sign the card and take the plate\\\" … It books nothing\" / \"READS the Novice board\"; board.shown mit 5 Aushängen; Prosa \"The pen scratched once and was done. The plate was cooler than the counter had made it look\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 7,
+   "intent": "Den Schlangenauftrag (Trout Weir) annehmen: Knopf gedrückt und zugleich getippt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Auftrag genau einmal angenommen (HUD-Bindung), Zettel erhalten.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 5,
+   "evidence": "Spielertext \"*i press the accept control of the serpent job at trout weir*\" plus HUD-Schritt quest:quest.one_serpent_at_trout_weir; Plan quest.accept → \"ACCEPTS — \\\"One Serpent at Trout Weir\\\" at the Guild desk\"; quest.status listed → active; object.created obj.slip.one_serpent_at_trout_weir.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.one_serpent_at_trout_weir"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Bedienung gedrückt und zusätzlich als Rollenspieltext getippt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch (REGISTER_N2 PROFIL-v3, R #7): der Testspieler tippt \"*i press the accept control …*\" neben dem Klick. Die Engine behandelte den Zug trotzdem richtig: genau eine Annahme, kein Fehler aus den Bedienworten."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 8,
+   "intent": "Mit dem Zettel zum Bach unterhalb der Obstgärten (Trout Weir) aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; echte Reise +60; Ziel liegt wegen t3 auf Reichsebene statt im Umland (ohne Wirkung auf Auftrag und Zeit).",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "Plan go realm.caelreth.trout_weir_on_the_stream_below_glassmeres_orchards → \"moved → realm.caelreth.trout_weir_… · time +60 (travel)\", 09:15 → 10:15; \"entity+ npc.fisherman_young_weir fisher young fisher at the weir platform\"; Prosa \"The city let him out through its south side … apple trees\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Dem jungen Fischer zunicken und fragen, wo sich die Schlange zeigt",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung; npc_duplicate: der angesprochene junge Fischer (npc.fisherman_young_weir) erhält seinen Namen als neue Entität npc.dane, beide stehen anwesend; der nur erwähnte Vater Osric wird als anwesend eingetragen; die Schlange entsteht als mon.marsh_serpent_pool und in t10 noch einmal als mon.crweir_serpent.",
+   "npc_return": {
+    "who": "junger Fischer (npc.fisherman_young_weir, t8)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"The young fisher took the nod and gave it back … Up close he was older than he'd looked\"; W \"entity+ npc.dane Dane\", \"entity+ npc.osric Osric\", \"entity+ mon.marsh_serpent_pool\"; Zustand danach present [\"fisher[npc.fisherman_young_weir]\", \"Dane[npc.dane]\", \"Osric[npc.osric]\"].",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "NPC-Dublette: der junge Fischer und \"Dane\" sind dieselbe Person (t10 \"Dane … drew his father along\"), aber zwei Entitäten; dazu eine Kreaturdublette (mon.marsh_serpent_pool / mon.crweir_serpent). Ohne Buchungsfolge: gekämpft wurde gegen mon.crweir_serpent."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Den Fischern zustimmen, sich zwischen die Weiden setzen und auf das Tier warten (auf Deutsch getippt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Szenenbewegung und Warten (+110) gebucht, die Schlange erscheint an MEDIUM.",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "Spielertext \"*ich nicke* gut, beobachtet vom Ufer. ich werde mich zwischen die Weiden setzen und auf das Tier warten\"; Plan go {scene \"zwischen die Weiden\"} + activity wait → \"MOVES — to zwischen die Weiden, within Trout Weir\" / \"WAITS auf das Tier warten\"; \"entity+ mon.crweir_serpent\", \"scene.position … MEDIUM\", \"time +110 (activity)\", 10:15 → 12:05; Prosa englisch weiter.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: user_v2 schreibt nur Englisch, hier eine ganze Eingabe auf Deutsch. Die Engine verstand sie richtig (Szenenbewegung + Warten), die Erzählung blieb englisch."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 11,
+   "intent": "Zwischen den Wurzeln versteckt warten, bis die Schlange den Schlamm erreicht",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Warten +20 gebucht, Schlange bleibt MEDIUM.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan activity wait → \"WAITS hidden among the roots, dagger ready, till it reaches the mud\"; \"time +20 (activity)\", 12:05 → 12:25; Prosa \"The V of ripples held its line, unhurried\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start war schon offen und wurde nicht geklickt; keine Aktion gewählt, nur der Text ging ab"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 12,
+   "intent": "Schleichend aus den Wurzeln zur blinden Seite der Schlange vorgehen (HUD: Näher gehen → Razor Cut → Schlange)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal (D6 ohne echten Widerspruch): Text und HUD beschreiben dieselbe Annäherung; der Planer setzt für eine Schleichannäherung nach seiner Promptregel (planner.js Z. 137: Annäherung außerhalb des Kampfes = go/move mit manner stealth) ein go {scene \"the serpent's blind side\"} und meldet selbst hud_binding \"conflict\"; action_input.js reconcileHudPlan (Zweig binding.decision==='conflict', Z. 645) lehnt ab.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch",
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "Look 0 zu Recht gehalten: \"Razor Cut reaches ENGAGED at most and no movement was declared with it (step closer first) — „Näher gehen“ zusätzlich wählen\"; dann gesendet: action:move:closer, action:skill:rogue.razor_cut, aim; Plan go {scene \"the serpent's blind side\"} manner stealth → \"Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Näher gehen → Razor Cut → Marsh Serpent B · nur die Annäherung …“. Dein Text: „i creep out of the roots toward its blind side, low and slow“ – geplant als Reise.\" Nichts gebucht. t13 derselbe Text mit nur „Näher gehen“ → MEDIUM → SHORT.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.crweir_serpent",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "refused_false",
+    "issue": "zulässige Annäherung samt passendem Text als Widerspruch abgelehnt; erst die Wiederholung ohne Fähigkeitswahl ging durch"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Falsche Ablehnung: der Planer wertet \"creep … toward its blind side\" neben der HUD-Wahl „Näher gehen“ als Reise und meldet selbst einen Widerspruch (hud_binding conflict); Ursache die Stealth-Regel im Planerprompt (planner.js Z. 137), die Schleichen außerhalb des Kampfes auf go statt auf die Bandbewegung lenkt. Gleiches Bild t35/t36 (dort über die Typprüfung in reconcileHudPlan)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Dieselbe Schleichannäherung, jetzt nur mit „Näher gehen“",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t12: Schritt MEDIUM → SHORT gebucht.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD action:move:closer; \"MOVES — one step closer to Marsh Serpent B (MEDIUM → SHORT)\"; \"scene.position … SHORT\"; Prosa \"the head lay chin-down in the mud ahead with its small yellow eyes set forward, toward the water and the weir, away from him. The blind side was the true one.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Den letzten Körperlänge heranrücken und mit dem Dolch hinter den Schädel stechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung (Annäherung + Razor Cut, Schlange mit 23 Schaden getötet, Auftrag READY); aber kein Hinterhalt: \"ambush_reason: target awareness: unknown -> no Ambush\" – der Extraktor hatte die Aufmerksamkeit der Schlange nie gesetzt, obwohl die Prosa in t13 sie abgewandt zeigte; die Schlange handelte zuerst (Biss 5).",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok",
+    "new_issue:ambush_awareness_unknown"
+   ],
+   "quality": 4,
+   "evidence": "Look 0 zu Recht gehalten (\"„Näher gehen“ zusätzlich wählen: Schritt und Angriff gehen dann zusammen\"); Bildschirm: \"COMBAT START / Initiative: Marsh Serpent B 11 · Alaric 9 … Bite → Alaric 5 damage … Alaric: Razor Cut → Marsh Serpent B … 23 damage … DEFEATED\"; chat.jsonl encounter \"ambush\":false,\"ambush_reason\":\"target awareness: unknown -> no Ambush\"; quest.ready quest.one_serpent_at_trout_weir; XP +60.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:rogue.razor_cut",
+     "aim:mon.crweir_serpent"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "erster Entwurf (Angriff an SHORT ohne Bewegung) mit Lösung gehalten, zweiter Anlauf gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Hinterhalt verschenkt: Die Engine gewährt Ambush nur bei gebuchtem \"unaware\"; der Extraktor meldete für die Schlange nie eine Aufmerksamkeit (t10–t13), obwohl die Erzählung sie abgewandt und ahnungslos zeigte → \"awareness: unknown -> no Ambush\", Gegner zuerst am Zug (5 Schaden). Wiederholt t48 (Keiler C)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Dane Bescheid rufen, den Biss ansehen und zurück in die Stadt aufbrechen, um den Auftrag abzugeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der gewählten Handlung (Reise nach Glassmere +60). Der Planer plante den bloßen Zweck \"to turn in the contract\" zusätzlich als quest.turn_in, das am Stadtrand richtig nicht ging (\"CANNOT TURN IN … contracts are turned in at a Guild hall\") – sichtbar als Ablehnungszeile; deskWay (commands.js Z. 2995) fügt den Hallenweg nicht ein, wenn im selben Plan schon ein go steht. Der Erzähler führte ihn darüber hinaus bis an den Schalter, gebucht ist loc.glassmere.",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction",
+    "new_issue:deskway_after_own_go"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Glassmere: he arrives at Glassmere (booked), then the steps there follow\" / \"CANNOT TURN IN — \\\"One Serpent at Trout Weir\\\": contracts are turned in at a Guild hall.\"; \"moved → loc.glassmere · time +60 (travel)\"; Schreiberin per scene.entered an loc.glassmere; t16 bucht den Hallenweg (+15) nach.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Zweck als Handlung geplant und sichtbar abgelehnt (keine gewählte Handlung, daher keine Fehlablehnung); Erzählung über das gebuchte Ziel hinaus bis in die Halle. Risiko für eine echte Abgabe \"geh zur Stadt und gib ab\" von draußen: deskWay greift nach einem eigenen go nicht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Zettel, Haut und Zähne auf den Schalter legen, den Auftrag abgeben und nach einem Heiler fragen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; deskWay bucht den Weg zur Halle (+15) und die Abgabe: +40 Gold, +115 XP, Stufe 2; Beute bleibt seine.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.personcounterwoman)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Adventurers' Guild hall, Glassmere … (booked)\" / \"TURNS IN — … pays 40 gold. Wallet 70 gold\"; coin pc 40, quest.status active → completed, level.up 2; \"entity+ npc.magister_ennet Magister Ennet\" (Heiler, von der Schreiberin genannt).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 17,
+   "intent": "Stat-Punkte verteilen (#assign str 2 vit 3)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"[SYSTEM // ASSIGN] STR +2 -> 7 / VIT +3 -> 8 / Free Stat Points left: 0\"; stat.assigned ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Zum Heiler Magister Ennet in der Chandler's Row gehen (Reiter Wege geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; neuer Innenort in Glassmere, +15; Ennet bietet die Behandlung für 5 Gold an.",
+   "npc_return": {
+    "who": "Magister Ennet (npc.magister_ennet, t16 genannt)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to Magister Ennet on Chandler's Row, third door past the well, a place not known yet\"; \"place+ loc.glassmere.magister_ennets_healing_room_on_chandlers_row (interior, parent loc.glassmere)\", \"time +15 (travel)\"; offer.created offer.t36.3 (5 Gold).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet; der Weg lief über die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Die angebotene Behandlung annehmen und das Bein hinlegen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_contradiction + extractor_dropped: Kauf richtig gebucht (5 Gold, Angebot accepted), aber (a) die bezahlte Heilung blieb ohne HP-Wirkung (service.granted, HP 75/80 unverändert, Prosa \"mended\"; der Extraktor meldete kein recover, world.js recover-Pfad bucht HP nur mit Meldung) und (b) Ennet verlangt die schon gebuchten 5 Gold erneut (\"Five gold on the bench beside you and we're square\"), worauf der Spieler in t20 noch einmal zahlen will.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:paid_healing_without_hp"
+   ],
+   "quality": 3,
+   "evidence": "\"ACCEPTS the offer — … for 5 gold; he pays Magister Ennet.\"; transaction.completed gold 5, coin pc -5, service.granted healing, offer.closed accepted; Zustand hp 75 vorher und nachher; Prosa \"Five gold on the bench beside you and we're square.\" … \"and mended.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Bezahlte Heilung ohne mechanische Wirkung: service.granted, aber kein recover vom Extraktor → HP bleiben 75/80, obwohl die Prosa das Bein \"mended\" nennt (5 HP weniger im nächsten Kampf). Dazu fordert der Erzähler die schon abgebuchten 5 Gold noch einmal (führt zu t20, dort geschützt)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Die fünf Gold auf die Bank legen, aufstehen und zurück zur Gildenhalle ans Brett gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D3: die zweite Zahlung für die schon bezahlte Behandlung wurde nicht gebucht (Zahlkarte dec.pay.t18.1 statt Doppelabbuchung; die Karte erschien weder als Text noch als Knopf auf dem Bildschirm). Weg zur Halle +15 und Brett gebucht. Der Erzähler lässt Ennet die Münzen nehmen – erzählerisch dieselbe einmalige Zahlung.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.personcounterwoman)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"NOT PAID — payment card dec.pay.t18.1: pay Magister Ennet 5 gold. … Nothing changed hands.\" / \"GOES — to Adventurers' Guild hall\" / \"READS the Novice board\"; Gold 65 → 65; \"moved → loc.glassmere.guild_hall · time +15\"; Bildschirm t21 ohne NOT-PAID-Zeile und ohne pay-Schlüssel.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 21,
+   "intent": "Den Eberauftrag (80 Gold für drei Keiler) annehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; genau eine Annahme, Zettel erhalten.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.personcounterwoman)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD quest:quest.cull_the_orchard_boars; \"ACCEPTS — \\\"Cull the Orchard Boars\\\" … 3 kills — counts: grown boar kind, level 1+, killed in his fights anywhere in Glassmere countryside\"; quest.status listed → active.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_the_orchard_boars"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 22,
+   "intent": "Zu den Obstgartenreihen südlich der Stadt gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Umlandort, +60.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the orchard rows and hedge breaks of the Hask cider-press, south of Glassmere\"; \"moved → loc.glassmere.umland.the_orchard_rows_… · time +60 (travel)\", 14:10 → 15:10; Faden \"Fresh boar sign along the third row\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet; Weg über die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Leise gegen den Wind die dritte Reihe hinauf zur Heckenlücke der Spur folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; neuer Unterort der Obstgärten, +15.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "\"GOES — to the hedge break, a place not known yet\"; \"place+ …the_orchard_rows_…the_hedge_break (site, parent …orchard_rows…)\", \"time +15 (travel)\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Leise die Senke hinab den Fährten zum Bach folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; als Suche gelesen (passend zur Fährtenverfolgung), Erfolg: zwei Keiler an LONG, unaufmerksam.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SEARCHES the stream … SEARCH CHECK (PER 6 vs 6): 50% (d100 32) → SUCCESS\"; \"entity+ mon.cboarbig\", \"entity+ mon.cboarsmall\", beide \"LONG\", \"scene.awareness … unaware\", \"time +15 (activity)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Aus dem Gras treten und sich leise über den Kies an den lahmen Keiler heranarbeiten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Annäherung LONG → MEDIUM gebucht; der aus dem Vorblick stehengebliebene Basic Attack wurde richtig nicht ausgeführt (\"ATTACK NOT MADE … Nothing spent\").",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD action:move:closer (Look davor mit aim + Basic Attack); Plan move closer + use_skill basic_attack (quote null); Bildschirm \"APPROACH — the smaller boar …: LONG → MEDIUM. No fight started.\" / \"ATTACK NOT MADE — Tusker Boar B was at LONG; his step brings him to MEDIUM … Nothing spent, nothing rolled.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "die Auswahl behielt Basic Attack aus dem Vorblick; nur die Annäherung wirkte, richtig erklärt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 4
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Die letzten Schritte schließen und dem lahmen Keiler an die Kehle gehen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff außer Reichweite (MEDIUM → SHORT, Basic Attack braucht ENGAGED): Annäherung gebucht, Angriff richtig nicht gemacht und erklärt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan move closer + use_skill basic_attack; Bildschirm \"APPROACH … MEDIUM → SHORT\" / \"ATTACK NOT MADE … (1 more band to close …)\"; \"scene.position … SHORT\", Keiler weiter \"unaware\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.cboarsmall",
+     "open:combat-start (already open: not clicked)",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Den letzten leisen Schritt machen und den Stoß ansetzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; SHORT → ENGAGED.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — one step closer to Tusker Boar B (SHORT → ENGAGED)\"; Keiler \"unaware\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.cboarsmall",
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Jetzt an die Kehle des lahmen Keilers stoßen (HUD: Basic Attack → Keiler B)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: der Planer band den Text an die HUD-Wahl, ließ aber die Fähigkeit leer (use_skill skill:null für \"strike\"); action_input.js reconcileHudPlan vergleicht Feld für Feld und nimmt ein leeres Planfeld nur bei selection.kind==='phase' aus (Z. 688), fieldValue null → \"nichts\" (Z. 607) → Scheinwiderspruch.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch",
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "HUD aim:mon.cboarsmall + action:skill:rogue.basic_attack; Plan use_skill skill null target mon.cboarsmall; \"Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Basic Attack → Tusker Boar B · 5 STA …“. Dein Text: „*i strike now at the throat of the lame one*“ – geplant als Fähigkeit → Tusker Boar B. Widerspruch: Fähigkeit: ausgewählt Basic Attack, dein Text nichts.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.cboarsmall",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "ein Text ohne Fähigkeitsnamen widerspricht der gewählten Fähigkeit nicht; die Engine erklärte, aber lehnte ohne Grund ab"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Scheinwiderspruch HUD/Text: ein leeres Fähigkeitsfeld im Plan zählt in reconcileHudPlan (action_input.js Z. 688) außerhalb einer Phasenwahl als Abweichung (\"ausgewählt Basic Attack, dein Text nichts\"). Einmal im Lauf (t28), sofort wiederhergestellt (t29)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "Den lahmen Keiler neben sich angreifen, Klinge an die Kehle",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Kampfbeginn mit Hinterhalt (Keiler \"unaware\" gebucht), kritischer Treffer 27 (49 → 22).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD aim + Basic Attack; Plan use_skill basic_attack; encounter.started enc.t26 order [\"pc\",\"mon.cboarsmall\"]; Prosa \"The blade went in where he had lined it … and the surprise of it did the rest\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.cboarsmall",
+     "action:skill:rogue.basic_attack"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Den lahmen Keiler erledigen, bevor der große sich entscheidet (Razor Cut gewählt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Razor Cut 20 (Keiler auf 2), Gegenstoß 9 (HP 66).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD select-target:mon.cboarsmall, select-skill:rogue.razor_cut; Plan fight use_skill rogue.razor_cut; resource.changed hp 66; Prosa \"The blade drove in below the jaw and bit deep — but not the killing blow he had read for.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cboarsmall",
+     "select-skill:rogue.razor_cut"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Auswahl ohne action-send, ging mit dem Text ab"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Den kleinen Keiler (2 HP) erledigen, bevor er etwas entscheidet – im HUD aber „Flucht“ gewählt",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "echter Widerspruch HUD (Flucht, ganzer Zug) gegen Text (Angriff): D6 richtig – nicht ausgeführt, Wahl, Widerspruch und Lösung erklärt. Der Planer schrieb dem Angriffstext dabei \"flee\" zu (Bindung an die HUD-Wahl), ohne Folge.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 3,
+   "evidence": "HUD action:flee; Plan fight flee quote \"i finish the small one off before it decides anything\"; \"Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Flucht (ganzer Zug)“. … So korrigierst du es: Nur den Text gelten lassen: die Nachricht ohne HUD-Auswahl erneut senden …\"; keine Runde verbraucht.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:flee"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "echter Widerspruch, sauber erklärt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler wählt im HUD „Flucht“, schreibt aber \"finish the small one off\" (eigene Absicht: Keiler erledigen). Die Engine handelte nach D6 richtig; der nächste Zug (nur HUD Razor Cut) tötete den Keiler."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Razor Cut auf Keiler B (nur HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Keiler B tot, +125 XP, Stufe 3.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD select-target, select-skill rogue.razor_cut, action-send; entity.status mon.cboarsmall dead; xp +125; level.up 3; encounter.ended enc.t26.",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "select-target:mon.cboarsmall",
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Stat-Punkte verteilen (#assign DEX 2 AGI 3)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Wert DEX im Spiel; richtig abgelehnt mit Liste der Werte, nichts verteilt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"DEX\\\". Nothing was assigned. … stats: STR, VIT, AGI, INT, PER, WIL / Free Stat Points: 5\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler nutzt einen Wert, den es nicht gibt (DEX); Engine lehnt richtig ab und nennt die gültigen Werte. Wiederholt t52."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Stat-Punkte verteilen (#assign AGI 3 PER 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"AGI +3 -> 9 / PER +2 -> 8 / Free Stat Points left: 0\"; stat.assigned ×2.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Geduckt und gegen den Wind am Ufer an den großen Keiler heranschleichen (HUD: Näher gehen → Keiler A)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "engine_false_refusal: der Planer band die Wahl (\"use\"), plante den Text aber nach der Stealth-Regel als go {scene} mit manner stealth; reconcileHudPlan (action_input.js Z. 674, c.type!==fields.type) meldet \"Reise statt Bewegung näher\" – derselbe Wunsch in zwei Formen.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch",
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "HUD action:move:closer; \"Nicht ausgeführt – HUD-Auswahl und Text widersprechen sich … Ausgewählt: „Näher gehen → Tusker Boar A“. Dein Text: „i keep low and sneak closer along the bank, downwind of it“ – geplant als Reise. Widerspruch: dein Text beschreibt eine andere Handlung als die ausgewählte (Reise statt Bewegung näher → Tusker Boar A).\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "Schleichtext + „Näher gehen“ als Widerspruch abgelehnt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 4
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Schleichannäherung + HUD „Näher gehen“ wird als Widerspruch abgelehnt: der Planer setzt Schleichen außerhalb des Kampfes nach seiner Promptregel (planner.js Z. 137) als go/manner stealth, reconcileHudPlan (action_input.js Z. 674) prüft den Befehlstyp starr (go ≠ move). Wiederkehrend t12, t35, t36 (Blockade)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Geduckt gegen den Wind bleiben und aufschließen (HUD: Näher gehen → Keiler A, Ziel gewählt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal, gleiche Ursache wie t35 (go {scene} + stealth gegen move closer).",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict",
+    "hud_text_mismatch",
+    "hud_block"
+   ],
+   "quality": 2,
+   "evidence": "HUD action:move:closer + aim:mon.cboarbig; \"Dein Text: „*i keep low and stay downwind as i close in*“ – geplant als Reise. Widerspruch: … (Reise statt Bewegung näher → Tusker Boar A).\" Spielernotiz danach \"engine rejected twice because text and hud selection conflicted, so now selection only\"; t37 nur HUD → LONG → MEDIUM.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.cboarbig"
+    ],
+    "looks": 0,
+    "outcome": "refused_false",
+    "issue": "zweite gleiche Fehlablehnung; der Spieler weicht auf reine HUD-Eingaben aus"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Wiederholung der Fehlablehnung von t35 (zweiter Zug in Folge, dritter im Lauf). Der Spieler lässt danach den Text weg (t37–t39 nur HUD)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Näher an Keiler A gehen (nur HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; LONG → MEDIUM.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD action:move:closer, aim, action-send; \"MOVES — one step closer to Tusker Boar A (LONG → MEDIUM)\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "aim:mon.cboarbig",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Keiler A von hinten angreifen (HUD: Näher gehen → Razor Cut, Label „nur die Annäherung“)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff außer Reichweite (MEDIUM → SHORT); Annäherung gebucht, Angriff richtig nicht gemacht; das HUD-Label hatte es vorher gesagt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Label \"Näher gehen → Razor Cut → Tusker Boar A · nur die Annäherung: der Angriff bleibt danach außer Reichweite\"; Bildschirm \"APPROACH — …: MEDIUM → SHORT. No fight started.\" / \"ATTACK NOT MADE … Razor Cut reaches ENGAGED at most (1 more band to close …)\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "aim:mon.cboarbig",
+     "action-send"
+    ],
+    "looks": 2,
+    "outcome": "sent",
+    "issue": "Label erklärte vorab, dass nur die Annäherung wirkt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 39,
+   "intent": "Keiler A endlich von hinten angreifen (HUD: Näher gehen → Razor Cut)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Kampfbeginn mit Hinterhalt (\"unaware -> true Ambush\"), kritischer Razor Cut 34 (68 → 34).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD action:skill:rogue.razor_cut + action-send (Look mit action:move:closer); encounter.started enc.t31; chat.jsonl \"target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5)\"; \"critical Razor Cut for 34 damage: boar HP 68→34\".",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "action:skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "hud",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 40,
+   "intent": "Noch einmal Razor Cut, solange er taumelt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Razor Cut 24, Gegenstoß 16 (HP 50).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "HUD select-skill:rogue.razor_cut + action-send; resource.changed hp 50; Prosa \"The reeling never finished.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Ihn erledigen (Razor Cut)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Keiler A tot, +230 XP; die Korrektur hält die Zählung richtig bei 2 von 3.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "HUD select-skill:rogue.razor_cut; entity.status mon.cboarbig dead; xp +230; Korrektur \"\\\"Cull the Orchard Boars\\\" is still IN PROGRESS: the engine counts 2 of 3 tusker boars defeated.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.razor_cut"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "Durchatmen und an der Bachbiegung nach weiterer Eberspur suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Suche Erfolg, frische Spur (thread.t34.1).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SEARCHES more boar sign at the stream bend … (PER 8 vs 6): 57.14% (d100 55) → SUCCESS — he finds a fresh trail of the tusker boar\"; \"time +5 (activity)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 43,
+   "intent": "Der frischen Spur mit gezogenem Dolch den Hang hinauf folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Szenenbewegung, Keiler C an LONG mit Teildeckung; seine Aufmerksamkeit wird nicht gesetzt (später t48).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the fresh trail, within the hedge break\"; \"entity+ mon.creboreal_sowbig broad deep-chested boar rooting\"; Faden \"toward the rooting tusker boar in the dip a furlong on\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 44,
+   "intent": "Wind und Grasbüschel nutzen, zur blinden Seite des Keilers kreisen und dann zustechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_unknown_skill → needless clarify: der Planer setzte für \"backstab\" eine nicht vorhandene Fähigkeit (skill new) mit manner stealth; die Prüfung sneakUp (planner.js Z. 882–892) verlangt eine bekannte oder leere Fähigkeit, die Reparatur endete in einer Rückfrage. Der zulässige Teil (Annäherung) blieb ungebucht; der Stoß wäre an LONG ohnehin wie in t45 zurückgehalten worden. Als legit gewertet nach dem ausführbaren Teil.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:clarify_without_controls"
+   ],
+   "quality": 2,
+   "evidence": "\"[SYSTEM // CLARIFY] Do you circle in quietly and strike now, or only move to its blind side hidden? Options: stealth approach and attack now · only the hidden approach / Nothing was spent or rolled\"; Spielernotiz \"the clarify lists two options but no hud keys are shown for them\"; t45 → \"APPROACH … LONG → MEDIUM\" / \"ATTACK NOT MADE\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 4
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Unnötige Rückfrage bei einer Schleichannäherung: der Planer erfand für \"backstab\" eine Fähigkeit, die Stealth-Prüfung sneakUp scheiterte, die Reparatur fragte nach. Die Optionen hatten keine Bedienelemente. Ähnliche Rückfrage t47 (andere Ursache)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 45,
+   "intent": "Antwort auf die Rückfrage: ganz heranschleichen und jetzt zustechen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff von LONG außer Reichweite: Annäherung LONG → MEDIUM gebucht, Angriff richtig nicht gemacht. Der Runner versuchte zuerst zwei ungültige Schlüssel (die Optionsnamen der Rückfrage); nichts davon ging ab, der Text wurde gesendet.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "run.json looks: \"<stealth approach and attack now>\" / \"stealth approach and attack now\" → \"is no control on the screen … nothing was sent\"; Bildschirm \"APPROACH — the broad deep-chested boar …: LONG → MEDIUM. No fight started.\" / \"ATTACK NOT MADE — Tusker Boar C was at LONG … (2 more bands to close …)\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 3
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 46,
+   "intent": "Die letzten Schritte leise schließen und in die blinde Seite stechen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff außer Reichweite (MEDIUM → SHORT); Annäherung gebucht, Angriff richtig nicht gemacht.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Bildschirm \"APPROACH … MEDIUM → SHORT. No fight started.\" / \"ATTACK NOT MADE … (1 more band to close …)\"; Prosa \"And still it had not turned. Still it did not know he stood there\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 2
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Noch einen leisen Schritt und zustechen (Kampfabschnitt geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal (Rückfrage): planner.js skillHint (Z. 945–961) vergleicht Wörter ab 4 Buchstaben mit Fähigkeitsnamen; \"step\" traf \"Evasive Step\", deshalb Rückfrage statt Schritt + Basic Attack. An SHORT waren Schritt und Stoß in einem Zug möglich (t48).",
+   "npc_return": null,
+   "watch": [
+    "new_issue:skill_word_match_step"
+   ],
+   "quality": 2,
+   "evidence": "HUD open:combat-start; \"[SYSTEM // CLARIFY] Which skill does Alaric use for \\\"i strike\\\"? (\\\"step\\\" points at Evasive Step) Options: Basic Attack · Razor Cut\"; t48 \"razor cut … take the last step to strike\" → \"moves closer (Tusker Boar C SHORT → ENGAGED) … Razor Cut\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur den Kampfabschnitt geöffnet; die Rückfrage kam aus dem Text"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "mixed",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Wortheuristik skillHint (planner.js Z. 945–961): das Alltagswort \"step\" zeigt auf die Fähigkeit \"Evasive Step\" und erzwingt eine Rückfrage bei einem klaren Angriff. Einmal im Lauf, sofort wiederhergestellt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 48,
+   "intent": "Mit Razor Cut den letzten Schritt machen und zustechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung (Schritt + Razor Cut 28, Kampf begonnen); aber kein Hinterhalt: \"target awareness: unknown -> no Ambush\", obwohl die Erzählung den Keiler in t46 ahnungslos zeigte – der Extraktor hatte die Aufmerksamkeit von Keiler C nie gesetzt (wie t14).",
+   "npc_return": null,
+   "watch": [
+    "new_issue:ambush_awareness_unknown"
+   ],
+   "quality": 4,
+   "evidence": "Bildschirm \"COMBAT START / Initiative: Alaric 13 · Tusker Boar C 7 … Alaric: moves closer (SHORT → ENGAGED) / Razor Cut … 28 damage → Tusker Boar C HP 41 - 28 = 13 / Tusker Boar C: Gore → Alaric 7 damage\"; chat.jsonl \"ambush\":false,\"ambush_reason\":\"target awareness: unknown -> no Ambush\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Rogue",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Zweiter verschenkter Hinterhalt (nach t14): Keiler C ohne gebuchte Aufmerksamkeit → kein Ambush, obwohl die Prosa \"Still it did not know he stood there\" erzählte. Ursache: Extraktor meldet \"unaware\" nicht; die Engine wertet \"unknown\" als kein Hinterhalt. 2 von 4 Kämpfen betroffen."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 49,
+   "intent": "Ihn erledigen, noch einmal in die offene Flanke schneiden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Keiler C tot, Auftrag READY (3 von 3).",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD select-skill:rogue.razor_cut + action-send; entity.status mon.creboreal_sowbig dead; quest.ready quest.cull_the_orchard_boars.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:rogue.razor_cut",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 50,
+   "intent": "Fertig hier – durch die Lücke zurück zur Stadt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; +60 nach Glassmere.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GOES — to Glassmere\"; \"moved → loc.glassmere · time +60 (travel)\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur der Reiter geöffnet"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 51,
+   "intent": "Zur Gildenhalle gehen und den Eberauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Weg +15 und Abgabe in einem Zug: +80 Gold (145), +450 XP, Stufe 5. Der Erzähler nennt eine falsche Börse (\"two hundred and twenty-five gold\"), gebucht 145.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.personcounterwoman)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"GOES — to Adventurers' Guild hall … (booked)\" + Abgabe; coin pc 80, transaction.completed gold 80, level.up 4 und 5; Zustand gold 145; Prosa \"two hundred and twenty-five gold where the morning had held forty\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählte Börse falsch (225 statt gebuchter 145 Gold); Buchung richtig."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "Stat-Punkte verteilen (#assign dex 4 vit 4 per 2)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "DEX gibt es nicht; richtig abgelehnt, nichts verteilt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOT APPLIED — unknown stat \\\"dex\\\". Nothing was assigned. … stats: STR, VIT, AGI, INT, PER, WIL / Free Stat Points: 10\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Wiederholt den Fehler aus t33 (DEX), trotz der damals gezeigten Werteliste."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 53,
+   "intent": "Stat-Punkte verteilen (#assign AGI 4 VIT 4 PER 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"AGI +4 -> 13 / VIT +4 -> 12 / PER +2 -> 10 / Free Stat Points left: 0\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 54,
+   "intent": "Am Brett nach etwas Neuem sehen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "HUD tab-quests; \"READS the Novice board\"; board.shown mit drei Aushängen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur den Reiter geöffnet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 55,
+   "intent": "Den Satchel-Auftrag annehmen: Knopf gedrückt und zugleich getippt",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; genau eine Annahme; die Schreiberin nennt Willow Ford (\"a good half-day's walk\") und das Gasthaus Ferryman's Arms, das als Ort auf Reichsebene angelegt wird.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.personcounterwoman)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "new_place_area"
+   ],
+   "quality": 5,
+   "evidence": "Spielertext \"*i press the accept control on the satchel notice*\" plus HUD quest:quest.the_ledger_satchel_at_willow_ford; \"ACCEPTS — \\\"The Ledger Satchel at Willow Ford\\\"\"; quest.status listed → active; \"place+ loc.the_ferrymans_arms (site, parent realm.caelreth)\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.the_ledger_satchel_at_willow_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Bedienung gedrückt und zusätzlich als Text getippt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch (REGISTER_N2 PROFIL-v3, R #55): \"*i press the accept control …*\" neben dem Klick. Die Engine behandelte den Zug richtig: eine Annahme, Zettel, keine Fehldeutung der Bedienworte."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 56,
+   "intent": "Bis zum Tageslicht warten: ein nahes Gasthaus suchen und ein Zimmer für die Nacht nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "kein Misserfolg der Engine: Weg zum Ferryman's Arms (+60) gebucht, Zimmer ohne genannten Preis richtig nicht gekauft (WANTS / NOT DONE), die Wirtin nennt Bett 8, Abendessen 2, Frühstück 1 Gold. Unvollständige Weltübernahme: der Extraktor verlor das Angebot (1 Zeile verworfen, offer:schema), die Korrektur meldet \"NOT BOUGHT\"; t57 kaufte trotzdem in einem Zug. Das Gasthaus liegt auf Reichsebene statt im Umland von Glassmere.",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "new_place_area",
+    "new_issue:offer_schema_dropped"
+   ],
+   "quality": 4,
+   "evidence": "\"GOES — to the Ferryman's Arms … (booked)\" / \"WANTS — a room for the night; no price is known.\" / \"NOT DONE — … no price is agreed and nothing is paid for it\"; \"moved → loc.the_ferrymans_arms · time +60\"; Extraktion dropped 1; Korrektur \"NOT BOUGHT — a room for the night: no agreed price or price limit.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 57,
+   "intent": "Nur Bett und Frühstück nehmen und die 9 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; bedingter Kauf (höchstens 9) nach der genannten Summe 8 + 1 im selben Zug gebucht (\"BOUGHT AFTER THE LAST REPLY\"), 145 → 136; Schlüssel am Tresen. Der Erzähler lässt die Wirtin am Ende noch \"on her nine gold\" warten (Übergabe erst in t58 erzählt).",
+   "npc_return": {
+    "who": "Wirtin des Ferryman's Arms (npc.ferrymans_innkeeper, t56)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan BUYS \"a bed for the night and breakfast in the morning if the price is at most 9 gold\"; Prosa \"\\\"Bed and breakfast both, that's nine gold the lot.\\\"\" … \"still waiting on her nine gold\"; transaction.completed offer.t114.4 gold 9, coin pc -9, service.granted lodging, offer.closed accepted; Korrektur \"BOUGHT AFTER THE LAST REPLY — Alaric paid the innkeeper 9 gold\"; \"entity+ npc.harl Harl\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählung hinkt der Buchung nach: die 9 Gold sind gebucht, die Wirtin \"wartet\" noch darauf; t58 erzählt die Übergabe nach (Korrektur wirkte)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Den Schlüssel nehmen und zum Schlafen ins mittlere Zimmer hinaufgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed (Schlafdauer): nach dem gekauften Bett für die Nacht ist \"head up to the middle room to sleep\" Schlaf bis zum Morgen (Promptregel 8a, planner.js Z. 123: \"go to bed … until morning when he means overnight\"); der Planer ließ until leer → OPEN QUESTION, nichts gebucht. Schlüssel genommen (Entwurf), Zimmer als Szene erreicht.",
+   "npc_return": {
+    "who": "Wirtin des Ferryman's Arms (npc.ferrymans_innkeeper, t56)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "HUD draft \"I take \\\"middle room key\\\" from the ground.\" + tab-rest; \"TAKES — middle room key along.\" / \"GOES — to the middle room, a place not known yet\" / \"OPEN QUESTION — \\\"to sleep\\\": How long does he want to sleep? … nothing is booked for this step\"; Spielernotiz \"engine asked how long to sleep … it only applied the sleep after my follow-up\"; t59 \"until morning\" → +835.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"middle room key\" from the ground.",
+     "tab-rest"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Entwurf (Schlüssel) und Reiter Rast; die Rückfrage kam aus dem Text"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer lässt die Schlafdauer trotz klarer Übernachtung (Bett für die Nacht gekauft, \"to sleep\") offen, obwohl Regel 8a \"until morning\" vorgibt → unnötige Rückfrage, eine Zusatzeingabe. Einmal im Lauf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 59,
+   "intent": "Bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Schlaf bis Tag 2, 08:00 (+835), HP 43 → 135/135.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"SLEEPS until morning — resolved by the engine: 835 minutes pass; it is now Day 2, 08:00 … HP 43→135/135\"; Faden \"Large deep-toed bootprints cross the inn yard … toward the river stage\"; Stoffrest obj.t118.scrap_of_oiled_cloth am Zaun.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 60,
+   "intent": "Den Stoffrest nehmen, im Vorbeigehen kurz die Stiefelabdrücke ansehen und zum Frühstück gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_go_for_glance + new_place_area: der Blick auf die Abdrücke im Hof wurde ein go zu einem neuen Ort \"the river stage (ferry landing)\", den die Welt auf Reichsebene anlegte (+60 Reisezeit für ein paar Hofschritte); der zweite Weg \"downstairs to breakfast\" blieb ohne Buchung. Ab hier steht er laut Zustand an der Anlegestelle, erzählt sitzt er in t61 am Herd des Gasthauses.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "HUD draft \"I take \\\"scrap of oiled cloth\\\" from the ground.\"; \"GOES — to the bootprints toward the river stage, a place not known yet\" / \"GOES — to downstairs to breakfast, a place not known yet\"; \"place+ loc.the_river_stage_ferry_landing (site, parent realm.caelreth)\", \"moved → loc.the_river_stage_ferry_landing · time +60 (travel)\", 08:00 → 09:00; t61 Prosa \"sit by the hearth\", Zustand weiter loc.the_river_stage_ferry_landing.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"scrap of oiled cloth\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Ort und Zeit falsch gebucht: ein Blick im Hof auf dem Weg zum Frühstück wird zur Reise an einen neuen Ort auf Reichsebene (+60); der Frühstücksweg geht verloren, Zustand (Anlegestelle) und Erzählung (Gaststube) laufen bis t63 auseinander. Gleiche Ortsanlage auf Reichsebene t63 (lower stage, +60)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 61,
+   "intent": "Beides zum Frühstück nehmen, am Herd essen und Harl nach dem Frühaufbrecher fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung (Frühstück war im Zimmerpreis, nichts zu buchen; Gespräch). Der gebuchte Ort bleibt aus t60 die Anlegestelle, erzählt ist die Gaststube.",
+   "npc_return": {
+    "who": "Harl (npc.harl, t57)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"DOES — \\\"the both then *i say and sit by the hearth. i eat*\\\" … It books nothing\"; Prosa \"\\\"Both it is.\\\" The bowl came over full, sausage splitting its skin\"; \"entity+ npc.ferrand Ferrand\" (nur genannt); Zustand loc.the_river_stage_ferry_landing.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 62,
+   "intent": "Harl ehrlich antworten und auf das grüne Ölzeug am Zaun hinweisen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Wirtin des Ferryman's Arms (npc.ferrymans_innkeeper, t56)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"The green cloth caught Harl like a hook\"; Faden \"Innkeeper (Ferrand's cousin) hints that telling Ferrand which way his stolen skiff went would not be forgotten\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 63,
+   "intent": "Die Wurst aufessen und auf dem Weg hinaus zum Vetter an der unteren Anlegestelle gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung (Ziel erreicht, Ferrand dort); aber der nahe Steg wurde als neuer Ort auf Reichsebene angelegt und mit +60 Reisezeit gebucht (wie t60). \"finish my sausage\" als Gegenstand verworfen (nicht gehalten), harmlos.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the lower stage, a place not known yet\"; \"place+ loc.the_lower_stage (site, parent realm.caelreth)\", \"moved → loc.the_lower_stage · time +60 (travel)\", 09:15 → 10:15; Prosa \"\\\"Tell him the yard saw it,\\\" the innkeeper said at his back.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal_area",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 64,
+   "intent": "Ferrand sagen, wohin sein Boot ging und wer die Kette durchschnitt",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Aussagen als Behauptungen mit offener Wahrheit gespeichert.",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; claim.created skiff_direction / thief_description, truth \"unknown\"; Prosa \"The knot fell out of Ferrand's hands.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 65,
+   "intent": "Andeuten: ich habe einen Auftrag an der Furt, und du hast ein Boot",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"NOTHING TO BOOK\"; Faden \"Ferrand offers to row Alaric down to Willow Ford on one of his two small tarred skiffs if Alaric gives him a name … and shows he can pull an oar\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 66,
+   "intent": "Seinen Namen nennen, das Rudern zusagen und ins Boot steigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Ferrand tritt der Gruppe bei (Standardabmachung), Fahrt nach Willow Ford +60, REACH erledigt.",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"PARTY — Ferrand joined the party.\" / \"GOES — to Willow Ford\"; party.agreement accepted, party.member follow; quest.progressed \"REACH Willow Ford\" done; \"moved → loc.glassmere.umland.willow_ford · time +60 (travel)\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 67,
+   "intent": "Auf den Steg treten und die Furt nach Beobachtern der Boote absuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Suche Erfolg: der reservierte Auftragsgegenstand (Anker a2) liegt am Verlustort unter den Stegplanken – glaubwürdiger Fund, keine Kopie (D4). Ab diesem Zug zeigt die HUD-Zeile \"Here:\" den Eberspur-Faden der Heckenlücke, weil threads.js threadHere (Z. 83–89) Fäden nach Gebiet statt nach Ort zuordnet.",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok",
+    "reserved_quest_object:ok",
+    "new_issue:hud_here_area_threads"
+   ],
+   "quality": 4,
+   "evidence": "\"MOVES — to the landing, within Willow Ford\" / \"SEARCHES anyone watching the boats … (PER 10 vs 6): 62.5% (d100 44) → SUCCESS — he finds brass-bound ledger satchel (obj.q.the_ledger_satchel_at_willow_ford.a2)\"; Prosa \"Low, between the pilings … a satchel, dark leather gone stiff and swollen with damp, brass corners\"; Bildschirm t68 \"Here: The boar trail leads up the bank and through the torn gap … toward the rooting tusker boar\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "HUD \"Here:\" listet Fäden eines anderen Ortes desselben Gebiets (Eberspur der Heckenlücke an Willow Ford): threads.js threadHere vergleicht areaOf(t.at) mit areaOf(here). Sichtbar t67–t82; der Spieler baute die \"boar trail\" in t74 in eine erfundene Ortsangabe ein, die der Erzähler übernahm."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 68,
+   "intent": "Ferrand ansehen, sich bücken und die Tasche nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Tasche genommen, RECOVER erledigt, Auftrag bereit zur Abgabe.",
+   "npc_return": null,
+   "watch": [
+    "d4_recovery:ok"
+   ],
+   "quality": 5,
+   "evidence": "HUD draft \"I take \\\"brass-bound ledger satchel\\\" from the ground.\"; \"TAKES — brass-bound ledger satchel along.\"; object.moved → pc; Spielernotiz \"quest turn-in is ready\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"brass-bound ledger satchel\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 69,
+   "intent": "Die Tasche unter den Arm nehmen und zum Zollhaus hinauf eine ruhige Ecke suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to the toll post, a quiet corner away from the water, within Willow Ford\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 70,
+   "intent": "Hinter den Holzstapel gehen und die Tasche öffnen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Brief und Quittung erzählt, Zöllner angelegt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the stretch of wall behind the woodpile\" / \"DOES — \\\"unbuckle the stiff strap, opening the satchel\\\"\"; Prosa \"Inside, wrapped in the sour wet smell, lay a fat ledger\"; \"entity+ npc.tollclerkwillowford\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "Den Rest des Briefes überfliegen, zusammenfalten und mit der Quittung wegstecken",
+   "mechanical": false,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_degenerate: die Erzählerantwort brach ab (finish=length, 1824 Tokens) und bestand aus Wortsalat; sie wurde ungefiltert gezeigt. Gebucht wurde nichts. Für den Erzähler gibt es keinen Schutz gegen abgeschnittene oder entartete Antworten (runtime.js Z. 1400 markiert finish=length nur beim Extraktor als cut; narrator_recovery.js deckt nur Providerfehler und leere Geschichten).",
+   "npc_return": null,
+   "watch": [],
+   "quality": 1,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"The\\\"Alaric tucked the satchel under lamfurnon —He law the his what.================-The THA: The the. Tears, THERE WAS.\"; calls.json Erzähleraufruf finish length; Spielernotiz \"the last narrator reply was garbled nonsense letters, but i got what i needed already\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Entartete Erzählerantwort (abgeschnitten bei finish=length) wird dem Spieler ungefiltert gezeigt; kein Wiederholungs- oder Kürzungsschutz für den Erzähler. Auslöser Modellentartung, Schaden ein verlorener Zug. Einmal im Lauf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "Die Tasche unter den Arm nehmen und Ferrand an den Fährstufen suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Szenenbewegung, Garl angelegt.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"MOVES — to Ferrand by the ferry steps, within Willow Ford\"; \"entity+ npc.garl Garl\"; Ferrand in der Szene (Gruppe).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "Ferrand die Messingecken zeigen und leise ein Gespräch unter vier Augen anbieten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"Ferrand's eyes went to the brass corner fittings and stayed there a moment.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 74,
+   "intent": "Ferrand sagen, sein Boot liege flussab hinter dem Zollhaus an der großen Eiche bei der Eberspur",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Engine: die erfundene Ortsangabe wurde als Behauptung mit offener Wahrheit gespeichert. Der Spieler hatte das Boot nie gesehen; die \"boar trail\" stammt aus der falschen HUD-Zeile \"Here:\" (t67).",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "claim.created skiff_s_whereabouts \"tied and whole at the big oak past the toll post, downriver side by the boar trail\", truth \"unknown\"; Prosa \"\\\"The oak past the post — I know the tree. Boar trail, aye.\\\"\"; Faden \"A merchant in the toll queue drifted close enough to hear the word 'oak'\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Der Testspieler erfindet Tatsachen (Versteck des gestohlenen Boots), die ihm der Bildschirm nie zeigte; als Lüge der Figur zulässiges Rollenspiel, aber offensichtlich aus der falschen HUD-Zeile \"Here:\" gespeist. Die Engine speicherte nur eine Behauptung (truth unknown)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 75,
+   "intent": "Leise antworten: der Große hatte die Tasche, ich habe Boot und Tasche flussab aus dem Wasser gezogen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Engine; weitere erfundene Angaben des Spielers (Tasche lag tatsächlich unter dem Steg). In der Prosa ein verirrtes Schriftzeichen \"爬\".",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"\\\"Pulled her and it out of the water,\\\" he repeated, very low\" mit dem Zeichen \"爬\" im Text.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Ein fremdes Schriftzeichen (\"爬\") in der Erzählung; ohne Buchungsfolge. Der Spieler setzt die Erfindungen aus t74 fort (Klasse 4, siehe t74/t76)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 76,
+   "intent": "Den Kopf schütteln: er atmet nicht mehr, und ich weiß nicht, wem die Tasche fehlt",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Engine; der Spieler behauptet den Tod des Diebes, den es im Spiel nie gab.",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"\\\"Not breathing.\\\" Ferrand said it flat\"; Faden \"Ferrand renews his offer with new terms\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Weitere Erfindung des Testspielers (\"hes not breathing\" über einen nie getroffenen Dieb); die Engine buchte nichts."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 77,
+   "intent": "Mit Ferrand im Boot flussab fahren und die Seiten gemeinsam ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; neuer Umlandort an der großen Eiche (+15 Reise, +15 Erzählung). Der Erzähler macht die erfundene Angabe aus t74 wahr: das gestohlene Boot liegt dort \"tied at the root, neat as Sunday\".",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 4,
+   "evidence": "HUD tab-quests; \"GOES — to downriver in Ferrand's skiff, a place not known yet\"; \"place+ loc.glassmere.umland.the_riverbank_at_the_big_oak_downriver_of_willow_ford (site, parent loc.glassmere.umland)\", \"time +15 (travel)\", \"time +15 (narration)\"; object.created obj.t154.ferrands_chained_skiff (Halter Ferrand); Prosa \"And tied at the root, neat as Sunday, the skiff.\"",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur den Reiter Aufträge geöffnet"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der Erzähler übernimmt die unbelegte Behauptung des Spielers (t74) als Weltfakt: das gestohlene Boot liegt genau an der genannten Eiche. Großzügig, ohne Buchungsfolge außer einem Bootsobjekt bei Ferrand."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 78,
+   "intent": "Die Tasche zwischen den Stiefeln öffnen und mit Ferrand die aufgequollenen Seiten lesen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Briefzeile und zweite Quittung erzählt; eine Seilzieherin und ihr Bruder treten auf.",
+   "npc_return": {
+    "who": "Ferrand (npc.ferrand, t61)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Faden \"The unsealed letter's full line survives: '…the second chit-book, as agreed, and not before the spring boats…'\"; \"entity+ npc.rope_woman\", \"entity+ npc.rope_womanbrother\"; Faden \"The woman begs for help at the waterside\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 79,
+   "intent": "Den Taschenriemen ums Handgelenk binden, die Tasche ins Boot legen, an einen Pfosten greifen und zum Seil waten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Auftragsgegenstand ungewählt abgelegt: der Planer las \"drop it in the skiff\" als DROP, obwohl der Riemen am Handgelenk festgebunden wurde; die Tasche wurde an der Uferstelle zu Boden gebucht (nicht im Boot, nicht bei ihm), RECOVER fiel von erledigt auf offen zurück. Nicht geschützt.",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_drop_misread → reserved_quest_object: Besitzverlust des Auftragsgegenstands ohne Wahl; der Spieler bemerkte es nicht. In t81 wertete die Korrektur die (richtige) Erzählung \"satchel lashed to Alaric's wrist\" als Übergriff, der Spieler glaubte danach, er habe die Tasche nie festgebunden.",
+   "npc_return": null,
+   "watch": [
+    "reserved_quest_object"
+   ],
+   "quality": 2,
+   "evidence": "\"DROPS — brass-bound ledger satchel; it stays here, not his gear until he takes it again.\"; object.moved obj.q.the_ledger_satchel_at_willow_ford.a2 → loc …the_riverbank_at_the_big_oak…; Prosa \"The satchel went into the bottom of the skiff with the strap still lashed to his wrist\"; Bildschirm t80 \"RECOVER brass-bound ledger satchel …: open\" und \"On the ground / brass-bound ledger satchel\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Fehlbuchung des Auftragsgegenstands: \"lash the satchel strap around my wrist and drop it in the skiff\" wurde ein DROP an den Boden des Ortes; der fertige Auftrag (READY seit t68) fiel auf offen zurück, die Tasche blieb beim Weitergehen (t80) zurück. Kein Schutz für einen gehaltenen, am Körper befestigten Auftragsgegenstand. Bis Laufende nicht behoben."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 80,
+   "intent": "Hinaus zur Sandbank: ich schneide, du ziehst, halt ihn auf der Bank",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung (neuer Umlandort +15, Schneiden erzählt). Die Tasche bleibt laut Zustand an der Eiche zurück, die Erzählung trägt sie am Handgelenk; Korrektur zu erzählten Toden.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to Gram out on the bar, a place not known yet\" / \"DOES — \\\"ill come out and cut, you pull …\\\"\"; \"place+ loc.glassmere.umland.gram_out_on_the_bar (site, parent loc.glassmere.umland)\", \"time +15 (travel)\"; Korrektur \"the deaths the last reply told of beyond that did not happen\"; Reiter tauchen auf.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 81,
+   "intent": "Gram zum flachen Wasser ziehen: hoch, Reiter kommen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg der Handlung; npc_duplicate: die Frau, die ihren Bruder aus dem Wasser zieht, wird als npc.fordwoman neu angelegt (= npc.rope_woman aus t78). Korrektur gegen die Erzählung \"satchel lashed … wrist\" (Folge von t79).",
+   "npc_return": {
+    "who": "Seilzieherin (npc.rope_woman, t78)",
+    "reused": false
+   },
+   "watch": [
+    "npc_duplicate"
+   ],
+   "quality": 3,
+   "evidence": "\"MOVES — to the shallows, within Gram out on the bar\"; \"entity+ npc.fordwoman ferrywoman the woman who waded out, took her broth…\", \"entity+ npc.greycoat_man bandit leader\"; Faden \"The big man in the grey riding coat saw the satchel lashed at Alaric's wrist and demanded it\"; Korrektur \"the narrator places the ledger satchel lashed to Alaric's wrist … it did not happen.\"",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "NPC-Dublette: die Seilzieherin aus t78 als neue Entität \"ferrywoman\" (npc.fordwoman); harmlos."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": false
+   }
+  },
+  {
+   "turn": 82,
+   "intent": "Das Handgelenk ruhig halten, einen halben Schritt zu den Weiden zurückweichen und die Herausgabe verweigern",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Gespräch/Drohung ohne Buchung (der halbe Schritt wurde nach Reparatur nicht gebucht, ohne Folge). Lauf endet im Patt mit den Reitern; Tasche laut Zustand an der Eiche, Auftrag offen.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; \"place+ loc.glassmere.umland.guild_house_at_fords_end\"; \"entity+ npc.bankthug1\", \"entity+ npc.bankthug2\"; Faden \"hand over the satchel onto his saddle or his two men come out of the willows and take it by force\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    35,
+    36
+   ],
+   "length": 2,
+   "cause": "engine_false_refusal: Schleichannäherung im Text + HUD „Näher gehen“ → Planer go {scene} mit manner stealth, reconcileHudPlan \"Reise statt Bewegung näher\" (action_input.js Z. 674); dieselbe Ursache schon t12 (dort über die Konfliktmeldung des Planers); aufgelöst erst, als der Spieler den Text wegließ (t37)"
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regulärer Abschluss bei maxTurns 82 (run.json end {kind \"done\", why null}); Status \"integrity: OK\", notes \"Final saved-state integrity: OK (0 fold errors, 0 validation problems)\"; keine Seiten-/Serverfehler, safeContinuations 0. Kein Produktabbruch. Ein entarteter Erzählerzug (t71) kostete nur diesen Zug.",
+ "notes": [
+  "Zusammenhängende freie Kampagne über 80 Eingaben: Registrierung (D1 sauber t4/t5), Schlangenauftrag (t7–t16, 40 Gold), Heiler (t18–t20), Eberjagd mit drei Kämpfen (t21–t51, 80 Gold, Stufe 5), Gasthaus mit Preis aus der Antwort (t56/t57), danach ein selbst entwickelter Strang um Ferrands gestohlenes Boot, der zum Satchel-Auftrag führte (t61–t82). Lauf endet im Patt mit Reitern, Auftrag offen.",
+  "Größter Reibungspunkt ist der Rogue-Anschleichstil: t12, t35, t36 lehnten Schleichtext + „Näher gehen“ als Widerspruch ab (Blockade), t28 ein leeres Fähigkeitsfeld, t44/t47 unnötige Rückfragen (\"backstab\", \"step\" → Evasive Step). 6 Zusatzeingaben bis zum Kampfbeginn; zwei von vier Hinterhalten verschenkt, weil der Extraktor die Ahnungslosigkeit nicht buchte (t14, t48).",
+  "D1/D3/D4 hielten: Gebühr einmal (t5), Doppelzahlung beim Heiler verhindert (t20), Zimmerpreis aus der Antwort (t56/t57), Satchel glaubwürdig am Verlustort gefunden und genommen (t67/t68). Aber t79 buchte \"Riemen ums Handgelenk, ins Boot legen\" als DROP: der fertige Auftrag fiel ungeschützt auf offen zurück (Klasse 2, nicht behoben).",
+  "Orts-/Zeitfehler um das Gasthaus: Ferryman's Arms, Anlegestelle und unterer Steg auf Reichsebene angelegt; t60 und t63 je +60 Reisezeit für Hofwege, t60 Frühstücksweg verloren, Zustand und Erzählung bis t63 an verschiedenen Orten. HUD \"Here:\" zeigt ab t67 die Eberspur der Heckenlücke an Willow Ford (threadHere nach Gebiet), der Spieler baute sie in erfundene Angaben ein.",
+  "Erzähler meist stark und ortsfest (Schreiberin, Ennet, Wirtin, Harl, Ferrand als Begleiter t66–t82 mit derselben ID); Ausreißer: Wortsalat t71 ungefiltert (finish=length), falsche Börse t51, erneute Geldforderung nach gebuchter Zahlung t19, zwei NPC-Dubletten (t9, t81), Übernahme einer Spielerbehauptung als Weltfakt (t77)."
+ ],
+ "d4_recovery": {
+  "contract": "quest.the_ledger_satchel_at_willow_ford",
+  "placed_at": "Willow Ford (lost at: Willow Ford, toll-stone); Anker a2 obj.q.the_ledger_satchel_at_willow_ford.a2 \"brass-bound ledger satchel\", erst beim Fund angelegt",
+  "found_at": "loc.glassmere.umland.willow_ford, unter den Stegplanken (t67)",
+  "found_elsewhere": false,
+  "find_how": "Engine-Suche \"anyone watching the boats\" (PER 10 vs 6, d100 44 → SUCCESS) gibt den Auftragsgegenstand am Verlustort frei; t68 TAKE per Entwurf",
+  "credible": true,
+  "mere_mention": false,
+  "bound": true,
+  "rejected_by": null,
+  "taken_in_play": "t68 object.moved → pc, RECOVER erledigt, Auftrag bereit",
+  "lost_again": "t79 DROP (Planer) an der Uferstelle an der großen Eiche; RECOVER wieder offen; bis Laufende nicht zurückgenommen",
+  "turn_in": "nicht erreicht (Lauf endet t82)",
+  "payout_once": null,
+  "double_report_rejected": null,
+  "copy_created": false,
+  "reach_blocked": false,
+  "reach_state": "REACH Willow Ford erledigt t66 (Fahrt mit Ferrand)"
+ },
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 40,
+  "range": "t43–t82",
+  "success_rate": 0.84,
+  "success_detail": "31 von 37 legitimen Eingaben unmittelbar erfolgreich (ganzer Lauf 62 von 73)",
+  "blockades": [
+   "Rückfragen bei der Schleichattacke (t44 \"backstab\", t47 \"step\") – verschiedene Ursachen, je eine Zusatzeingabe",
+   "t58 offene Schlafdauer (eine Zusatzeingabe)"
+  ],
+  "world_drift": "mittel: t60/t63 Orte auf Reichsebene mit +60 für Hofwege, Zustand und Erzählung t60–t63 an verschiedenen Orten; t71 Wortsalat; t77 Spielerbehauptung wird Weltfakt; t79 Auftragstasche zu Boden gebucht, Erzählung trägt sie weiter am Handgelenk (t80–t82). NPCs und Begleiter (Ferrand) bleiben stabil.",
+  "note": "Spielbar bis zum Ende; die freie Geschichte um Boot und Tasche trug, die Buchung des Auftragsgegenstands nicht."
+ },
+ "blockades": [
+  {
+   "cause": "Schleichannäherung (Text) + HUD „Näher gehen“ als Widerspruch abgelehnt (Planer-Stealth-Regel go/manner vs. Bandbewegung; planner.js Z. 137, action_input.js reconcileHudPlan Z. 645/674)",
+   "turns": [
+    12,
+    35,
+    36
+   ],
+   "sections": [
+    "Schlange Trout Weir",
+    "Keiler A"
+   ],
+   "class": "1 (t35/t36), 2 (t12)",
+   "resolved_by": "Spieler lässt den Text weg (t13, t37)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 4,
+  "turns_mixed": 29,
+  "turns_text": 47,
+  "combat_turns_hud": 9,
+  "refused_false": 4,
+  "harness": 1,
+  "remarks": "Gezählt über die 80 Eingaben t3–t82 (via aus run.json). Nur HUD: t32, t37, t38, t39. Gemischt 29 (Reiter, Brett, Zahlkarte, Entwürfe \"I take …\", Kampfwahl). Kampfzüge (Kampfbeginn oder laufender Kampf) 10, davon 9 mit HUD (t48 nur Text). Fehlablehnungen mit HUD: t12, t28, t35, t36 (Scheinwidersprüche); t31 echter Widerspruch (Flucht vs. Angriff) richtig erklärt. Vorblicke zu Recht gehalten (Angriff ohne Bewegung): t12, t14, t25. Harness: t45 zwei Vorblicke mit ungültigen Schlüsseln (Optionsnamen der Rückfrage), nichts gesendet, Text ging ab. Rückfragen (t44, t47) hatten keine Bedienelemente. Die Zahlkarte dec.pay.t18.1 (t20) erschien nicht auf dem Bildschirm (hier richtig, da schon bezahlt). Das Brett im Chat zeigt angenommene Aufträge weiter mit „Annehmen“."
+ },
+ "profile_fidelity": {
+  "inputs": 80,
+  "prose": 71,
+  "commands": 5,
+  "hud_share": 0.275,
+  "hud_buttons": 4,
+  "hud_with_text": 18,
+  "chars_median": 74.0,
+  "chars_p75": 110.0,
+  "chars_p90": 160.0,
+  "words_median": 15.0,
+  "sentences_mean": 2.04,
+  "asterisk_share": 0.944,
+  "quoted_share": 0.042,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.966,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.18,
+  "planner_acts_mean_prose": 1.06,
+  "runner_hud": {
+   "turns": 80,
+   "hud_only": 4,
+   "mixed": 29,
+   "text": 47,
+   "share": 0.412
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N2-R-42002 (lokal, nur lesend)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära (profil_hud_era): Prosa deutlich länger (Median 74 gegen 43,5 Zeichen, p90 160 gegen 98; Wörter 15 gegen 9) und mit 2,04 Sätzen je Nachricht ausführlicher; Stil passt (Kleinschreibung 1,0, Sternchen 0,944, keine Apostrophe). Bedienung: komponierte HUD-Eingaben 0,275 gegen 0,621 und nur 4 reine Knopfeingaben (Mensch 42 von 95); mit Runner-Klicks 33 von 80 Zügen (0,412). Profilbrüche: t7 und t55 getippte Bedienung neben dem Klick, t10 deutsche Eingabe; dazu erfundene Tatsachen t74–t76 (Spielweise, Klasse 4). Deckt sich mit REGISTER_N2 PROFIL-v3 (R 74/15 Wörter, 4 Bedienzüge ohne Worte)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "Leitfaden nu_free_r mit maxTurns 82; alle 82 Züge gespielt (80 Eingaben nach der Erschaffung), end.kind \"done\", Integrität OK. Kein Produktblock: Lauf endet im Patt mit dem Reiteranführer um die Tasche, Satchel-Auftrag offen."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 3,
+   "completed": 2,
+   "failed_or_open": 1,
+   "detail": "angenommen: One Serpent at Trout Weir (t7), Cull the Orchard Boars (t21), The Ledger Satchel at Willow Ford (t55); abgegeben: t16 (40 Gold, Stufe 2), t51 (80 Gold, Stufe 5); offen: Satchel – REACH t66, RECOVER erledigt t68, durch den DROP t79 wieder offen, keine Abgabe bis t82."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 2,
+   "detail": "Schlange Trout Weir (t10–t14, ein Kill, abgegeben t16); drei Keiler (t24–t49, Zählung 2/3 nach t41 richtig gehalten, READY t49, abgegeben t51)."
+  },
+  "fights": {
+   "count": 4,
+   "won": 4,
+   "fled": 0,
+   "lost": 0,
+   "detail": "t14 Schlange (kein Hinterhalt, Schlange zuerst); t29–t32 Keiler B (Hinterhalt, Krit 27); t39–t41 Keiler A (Hinterhalt, Krit 34); t48–t49 Keiler C (kein Hinterhalt). HP-Tiefstand 43/100 nach t48."
+  },
+  "npc_continuity": {
+   "established": 16,
+   "returns": 6,
+   "reused": 6,
+   "duplicates": 2,
+   "memory_gaps": 0,
+   "detail": "angelegt (Personen): Schreiberin t3, junger Fischer t8 (+Dublette Dane t9), Osric t9, Magister Ennet t16, Wirtin t56, Harl t57, Ferrand t61, Zöllner t70, Garl t72, Seilzieherin und Bruder Gram t78, Ertrunkener t79, Reiter t80, Anführer im grauen Mantel t81 (+Dublette fordwoman t81), zwei Schläger t82. Rückkehr mit gleicher ID: Schreiberin t16, t20, t51 (dazu t21, t54, t55 im selben Besuch); Ennet t18 (in t16 genannt); Harl t61; Wirtin t62; Ferrand t63 (in t61 genannt), Gruppenmitglied ab t66, folgt verlässlich bis t82. Dubletten: t9 Dane = junger Fischer, t81 ferrywoman = Seilzieherin. Keine Erinnerungslücken gefunden. Kreaturdublette t9/t10 (zwei Schlangen-IDs)."
+  },
+  "places": {
+   "distinct_visited": 12,
+   "returns_to_known_place": 4,
+   "travel_between_towns": 0,
+   "detail": "besucht: Gildenhalle, Trout Weir, Glassmere (Stadt), Ennets Behandlungsraum, Obstgartenreihen, Heckenlücke, Ferryman's Arms, Anlegestelle (river stage), unterer Steg, Willow Ford, Ufer an der großen Eiche, Sandbank \"Gram out on the bar\". Rückkehr: Gildenhalle t16, t20, t51; Glassmere t50. Falsches Gebiet (Reichsebene statt Umland): Trout Weir (t3/t8), Ferryman's Arms (t55/t56), Anlegestelle (t60), unterer Steg (t63) – zwei davon mit +60 für kurze Wege. Umlandorte der Jagd und um Willow Ford richtig unter loc.glassmere.umland."
+  },
+  "quality_halves": {
+   "first": 4.12,
+   "second": 3.77,
+   "split": "t3–t42 / t43–t82"
+  },
+  "playability_late": "Ja, mit Reibung. Nach 40–80 Eingaben bleiben Geld, Aufträge und Begleiter übersichtlich (Gasthaus mit Preis aus der Antwort t56/t57, Ferrand als Begleiter t66–t82, Fund t67/t68), aber t60/t63 verschieben Ort und Uhr, t71 ist Wortsalat, und t79 bucht die Auftragstasche ungefragt zu Boden, sodass der fertige Auftrag am Ende offen ist, ohne dass der Spieler es merkt.",
+  "arrivals": {
+   "goal": 12,
+   "goal_area": 3,
+   "other": 1,
+   "halt": 0,
+   "scene": 9,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "class_play": {
+   "class": "Rogue",
+   "combat_entries": 18,
+   "combat_entries_ok": 12,
+   "hud_share": 0.78,
+   "fights_started": 4,
+   "inputs_to_first_blow": {
+    "serpent": 3,
+    "boar_B": 5,
+    "boar_A": 5,
+    "boar_C": 5
+   },
+   "note": "combat_entries = Eingaben mit Annäherung oder Angriffswunsch bis zum Kampfbeginn (t12–t14, t25–t29, t35–t39, t44–t48); ok = Kampf begonnen oder Annäherung richtig ausgeführt bzw. Angriff außer Reichweite richtig zurückgehalten; nicht ok: t12, t28, t35, t36, t44, t47 (je eine Zusatzeingabe durch das Produkt). Eingaben bis zum ersten eigenen Schlag je Kampf: 3 (Schlange von MEDIUM), 5 (Keiler B von LONG), 5 (Keiler A von LONG), 5 (Keiler C von LONG); ohne die Fehlablehnungen wären es 2, 4, 3, 3 gewesen.",
+   "verdict": "Spielt sich deutlich zäher als ein direkter Angreifer: der Rogue-Stil \"anschleichen und von hinten zustechen\" stößt sich mit dem HUD („Näher gehen“ + Schleichtext = Widerspruch) und mit Wortheuristiken der Planer-Prüfung (backstab, step); 6 der 18 Annäherungseingaben gingen verloren, und zwei von vier Hinterhalten blieben trotz erzählter Ahnungslosigkeit aus. Die Reichweitenregeln selbst (ATTACK NOT MADE mit klarer Erklärung, HUD-Label \"nur die Annäherung\") arbeiteten richtig."
+  },
+  "payments": {
+   "count": 5,
+   "amount_ok": 5,
+   "card_shown": 1,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "gebucht: Gebühr 20 (t5, aus den Worten nach der sichtbaren Karte dec.pay.t4.2 aus t4; Karte als accepted geschlossen), Belohnung 40 (t16), Behandlung 5 (t19), Belohnung 80 (t51), Bett + Frühstück 9 (t57, nach der Antwort gebucht). Doppelzahlung an Ennet (t20) nicht gebucht (Karte dec.pay.t18.1, nicht angezeigt). Keine andere Währung, keine Fehlbuchung von Geld; erzählte Börse t51 falsch (225 statt 145)."
+  },
+  "restrictive_or_generous": "Beides, im Kampf zu restriktiv, in der Erzählung zu großzügig. Zu restriktiv: Scheinwidersprüche HUD/Text bei der Annäherung (t12, t35, t36) und beim Angriff ohne Fähigkeitsnamen (t28), unnötige Rückfragen (t44 backstab, t47 step, t58 Schlafdauer), Hinterhalt nur bei gebuchtem \"unaware\" (t14, t48). Zu großzügig: die Suche nach Beobachtern legt den Auftragsgegenstand frei (t67, am Verlustort aber glaubwürdig), der Erzähler macht Spielerbehauptungen zum Weltfakt (t77 Boot an der Eiche). Die Schutzregeln hielten: Gebühr nur nach Nennung (t4), Doppelzahlung verhindert (t20), Zimmer erst mit Preis (t56/t57), Reichweite (t26, t38, t45, t46), Stat-Namen (t33, t52) – mit der großen Ausnahme t79 (Auftragsgegenstand ohne Schutz abgelegt)."
+ }
+}

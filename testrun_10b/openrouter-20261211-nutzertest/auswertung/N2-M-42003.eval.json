@@ -1,0 +1,3057 @@
+{
+ "run": "N2-M-42003",
+ "run_dir": "runs/N2-M-42003/20261211-020147Z-nu_free_m",
+ "candidate": "N2 (avereth-engine 65d26460, Build 4.3.0-c.6.6.287)",
+ "guide": "nu_free_m (Mage, Seed 42003, Profil user_v2, Phase 2 freie Langkampagne, Start Alderwatch, maxTurns 82)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "Zur Abenteurergilde in Alderwatch gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "Plan go loc.alderwatch.guild_hall → \"moved → loc.alderwatch.guild_hall · time +15 (travel)\", d0 09:00 → 09:15; Brett beim Betreten erzeugt (5× quest.created), Jagdorte im Umland (\"place+ loc.alderwatch.umland.the_town_wellshaft_cistern_beneath_alderwatch (wilderness, parent loc.alderwatch.umland)\", \"…the_old_tannery_fields_on_the_eastern_outskirts_of_alderwatch\"). Gilde und Alderwatch sind Startbildschirmwissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und zur Registrierung melden (Gebühr im Lauf noch nicht genannt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: Gebühr nicht vorausgesetzt, Karte und Nennung der 20 Gold.",
+   "npc_return": null,
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 4,
+   "evidence": "Plan guild.register → offer.registration (canon) und Karte dec.pay.t4.1; die Schreiberin nennt 20 Gold; keine Anmeldung ohne Zustimmung. Korrektur danach: \"Your last reply had Alaric decide something he had not decided (Alaric writing on the registration form and the clerk laying out the plate …); it did not happen.\" Story-Objekt obj.t8.unnotched_guild_plate angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler ließ Alaric das Formular ausfüllen und legte eine \"Unnotched Guild plate\" aus (Überschreitung, von der Engine korrigiert); die Plakette blieb als Story-Objekt liegen (siehe t6)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 5,
+   "intent": "Die genannten 20 Gold zahlen und die Registrierung abschließen (dazu die Zahlungskarte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1: klare Zustimmung zur sichtbar genannten Gebühr meldet direkt an.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "offer.accept {offer.registration, agreed_gold 20, price_evidence total \"i pay the 20 gold\"} → \"transaction.completed {gold 20} · coin pc -20 · offer.closed accepted · guild.registered {rank Novice, power_rank F} · obj.guild_plate\"; Gold 50 → 30, genau einmal. Gebühr zuerst sichtbar t4: kein Metawissen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay:-Schlüssel öffnet nur die Karte; gebucht über die Worte (D1), keine Doppelbuchung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Die ausgelegte Plakette einstecken und das Brett lesen (Boden-Entwurf \"Take\")",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:duplicate_guild_plate"
+   ],
+   "quality": 4,
+   "evidence": "take obj.t8.unnotched_guild_plate → \"object.moved … to pc\"; board.read → board.shown (5 Aushänge). Danach hält er obj.guild_plate (Engine, t5) und obj.t8.unnotched_guild_plate (Story) – zwei Plaketten.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"Unnotched Guild plate\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf ✎ Take, mit den Worten gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Doppelte Gildenplakette: das vom Erzähler in t4 ausgelegte Story-Objekt \"Unnotched Guild plate\" ließ sich zusätzlich zur Engine-Plakette obj.guild_plate nehmen; beide im Besitz, ohne Spielwirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Schleim-Auftrag vom Brett nehmen (Brettknopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "quest.accept → \"quest.status clear_the_wellshaft_slimes listed → active\" und Zettel obj.slip.clear_the_wellshaft_slimes; genau einmal.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_the_wellshaft_slimes"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Zur Cooper's Lane gehen (Ort des Brunnenschachts aus dem Aushang)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "go {new:\"Cooper's Lane\"} → \"place+ loc.alderwatch.coopers_lane (site, parent loc.alderwatch) · moved · time +15 (travel)\"; Wärter npc.keeper_coopers_lane angelegt. Cooper's Lane stand im Aushang (t6/t7): kein Metawissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 9,
+   "intent": "Dem Wärter sagen, dass er wegen der Schleime da ist, und nach dem Deckel fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wasserwerkswärter (npc.keeper_coopers_lane, angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan, \"NOTHING TO BOOK\"-Lage, +5 Erzählzeit; der Wärter erklärt den Deckel. Gespräch ohne P-Voraussetzung.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Um Fackeln bitten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wasserwerkswärter (npc.keeper_coopers_lane, angelegt t8)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan; der Wärter bietet drei Fackeln und einen Zündstein umsonst an (Prosa).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Dem Wärter ins Lagerhaus folgen und drei Fackeln und den Zündstein nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_missed_guided_arrival: Bedingung (Wärter führt) in der Antwort erfüllt, Extraktor meldete keine Ankunft im Lagerhaus; die beiden Gratis-TAKEs hingen am Weg und wurden zurückgewiesen. t12 per HUD-Entwurf nachgeholt.",
+   "npc_return": {
+    "who": "Wasserwerkswärter (npc.keeper_coopers_lane, angelegt t8)",
+    "reused": true
+   },
+   "watch": [
+    "conditional_travel_false_refusal"
+   ],
+   "quality": 2,
+   "evidence": "Plan go {new:\"the lane storehouse\", guide npc.keeper_coopers_lane} + 2× take → \"GOES … Only with the waterworks keeper leading him: if the waterworks keeper does not go with him in this reply, he stays at Cooper's Lane\" / \"NOT DONE — \\\"grab three torches\\\": it was to follow at the end of his way of step 1 … Nothing of it was booked\". Prosa: \"the keeper ducked through it … in it stood a good dozen torches\"; der Wärter zählt sie ihm ab (memory \"The keeper counted out three torches and a striker for {pc}\"). Gebucht: kein moved (Zugende Cooper's Lane), Fackeln/Zündstein als Bodenobjekte obj.t22.* angelegt. Spielerbeobachtung: \"take failed with way conditional, but the engine let the keeper hand the torches over anyway\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Geführter Weg ins Lagerhaus erzählt (Wärter ging mit), vom Extraktor nicht als Ankunft gemeldet → zwei zulässige Gratis-TAKEs NOT DONE (Kopplung an den bedingten Weg, commands/turn); Erzählung und Ort auseinander, eine Zusatzeingabe."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Drei Fackeln und den Zündstein per HUD-Entwurf nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t11",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "take obj.t22.tallow_torch ×3 und obj.t22.striker → \"object.moved … to pc\" (beide). Reine HUD-Eingabe (Boden-Entwürfe).",
+   "via": "hud",
+   "hud": {
+    "steps": [
+     "draft:I take \"tallow torch\" from the ground.",
+     "draft:I take \"tallow torch\" from the ground.",
+     "draft:I take \"tallow torch\" from the ground.",
+     "draft:I take \"striker\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur Boden-Entwürfe ✎ Take, ohne eigene Worte"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Eine Fackel anzünden und in den Schacht hinabsteigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg (Ankunft am Ziel)",
+   "npc_return": null,
+   "watch": [
+    "new_place_area"
+   ],
+   "quality": 4,
+   "evidence": "use obj.t22.tallow_torch → object.consumed qty 1; go {new:\"down the wellshaft\"} → \"moved → loc.alderwatch.umland.the_town_wellshaft_cistern_beneath_alderwatch · time +60 (travel)\". Der Abstieg über die Leiter von Cooper's Lane in die Zisterne \"beneath Alderwatch\" kostet 60 Minuten, weil der Jagdort im Umland liegt (t3).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "MECH-04: die Zisterne \"beneath Alderwatch\" ist als Umland-Ort angelegt (Brettjagdort, guild.js bookBoard); der Leiterabstieg aus der Stadtgasse bucht deshalb die Umland-Reisezeit +60 (Rückweg t23 ebenfalls +60). Ort und Zeit passen nicht zur Erzählung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Zum stillen Nordende der Zisterne gehen und nachsehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "go {scene:\"the north end of the cistern\"}; drei Schleime angelegt (entity+ mon.cistern_slimes_north_1..3); Korrektur \"has not committed an attack … no attack or damage was booked\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Den nächsten Schleim mit einem Feuerbolzen angreifen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "use_skill mage.arcane_bolt (\"cast a bolt of fire\" → Arcane Bolt) → \"encounter.started enc.t15\", MP 72 → 62; Kampf im selben Zug begonnen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 16,
+   "intent": "Den verwundeten Schleim mit Arcane Bolt erledigen (HUD-Ziel und Fähigkeit)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Schleim A \"entity.status dead\"; HP 80 → 63 (Gegenzug), MP → 52.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cistern_slimes_north_1",
+     "select-skill:mage.arcane_bolt",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Ausweichen und den größeren Schleim beschießen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "move away + use_skill → MP → 42, HP → 47 (Gegenangriffe).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:sidestep",
+     "select-target:mon.cistern_slimes_north_2",
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 18,
+   "intent": "Den verletzten Schleim mit einem weiteren Bolzen erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "Schleim B \"status dead\", HP → 39; \"REJECTED quest.ready:quest_count\" und Korrektur \"the engine counts 2 of 3 slimes defeated\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cistern_slimes_north_2",
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler beschrieb nach dem zweiten Kill (\"Two down\") noch zwei Schleime (\"the small one\" und \"the bigger heap was still moving\"); Extraktor meldete READY bei 2/3 (verworfen, Korrektur \"the engine counts 2 of 3\")."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 19,
+   "intent": "Den letzten Schleim beschießen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "use_skill → HP 39 → 32, MP → 22; Schleim C lebt noch.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.cistern_slimes_north_3",
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 20,
+   "intent": "Den letzten Schleim mit einem weiteren Bolzen töten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "Schleim C tot; \"xp.changed amount 360 … level.up 2 … level.up 3\"; encounter.ended enc.t15; Auftrag READY (3/3).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "erster Look mit ungültigem Schlüssel \"action:draft\" (Harness, nichts gesendet), danach normal gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "#assign INT 4 WIL 3 VIT 3",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"stat.assigned INT 4 · WIL 3 · VIT 3\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Die Zisterne nach Brauchbarem absuchen und dann zur Leiter gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "narrator_overreach: \"head for the ladder\" wurde als go {new} gelesen, der Erzähler ließ ihn oben ankommen; die Engine verwarf die Ankunft an einem bekannten Ort (world.js placeNotBooked). Buchung passt zu den Worten, Erzählung nicht; t23 stieg er ohne Mehraufwand aus.",
+   "npc_return": null,
+   "watch": [
+    "new_issue:go_new_into_known_place"
+   ],
+   "quality": 3,
+   "evidence": "search → \"check.recorded … success false\" (ehrlich erzählt); go {new:\"up the ladder\"} → Erzählung führte ihn hinauf nach Cooper's Lane, danach \"Your last reply had Alaric decide something he had not decided (the reply took Alaric to Cooper's Lane without a step of his); it did not happen.\" Gebucht: blieb in der Zisterne, +15. Spielerbeobachtung: \"the narrator flagged overreach for taking me to coopers lane without my step\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzählter Aufstieg nach Cooper's Lane nicht gebucht (Überschreitung erkannt); Erzählung widersprach einen Zug lang dem Ort, ohne weitere Wirkung."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Hinaufsteigen, zur Gilde gehen und die Schleime abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 4,
+   "evidence": "go loc.alderwatch.guild_hall (+60) + quest.turn_in → \"coin pc 50 · transaction.completed {gold 50, for Clear the Wellshaft Slimes} · xp 115 · quest.status active → completed\"; Gold 30 → 80. Korrektur \"the wellshaft keeper took Alaric's striker and torches … it did not happen\". Prosa nennt die Salbe \"a copper's worth\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler ließ den Wärter Fackeln und Zündstein zurücknehmen (korrigiert) und nannte den Salbenpreis in Kupfer – Auslöser der Salbenkette t24–t28."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 24,
+   "intent": "Die Kupfermünze für die Salbe übergeben und zur Heilerbank gehen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "currency: vom Erzähler genannter Kupferpreis; Zahlung zu Recht nicht gebucht.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency",
+    "money_without_amount"
+   ],
+   "quality": 2,
+   "evidence": "pay {money \"the copper\"} → \"NOT PAID — the full money argument is incomplete or contradictory; nothing changed hands.\" / \"MOVES — to the healers bench\" (Szene). In Avereth gibt es nur Gold; der Preis stammte vom Erzähler (t23).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler nannte den Salbenpreis in Kupfer (other_currency); damit gab es keinen buchbaren Preis. Kostete t24–t26 drei Eingaben und führte zu t27/t28."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 25,
+   "intent": "\"one copper for the salve\" auf den Tresen legen",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "currency (Folge t23/t24): Kupfer ist keine Währung; Rückfrage richtig.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "Systemantwort CLARIFY (andere Münze, nur Gold); nichts gebucht. Vorher Look mit ungültigem Schlüssel \"pay-yes:salve\" (Harness). Spielerbeobachtung: \"the system wants prices in gold only\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Folge des Kupferpreises des Erzählers (siehe t24)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 26,
+   "intent": "Stattdessen ein Gold für die Salbe anbieten",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "currency (Folge): Verkäuferin (Erzähler) nannte weiter Kupfer, kein Goldpreis → kein Kauf; richtig nicht gebucht.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "other_currency"
+   ],
+   "quality": 2,
+   "evidence": "buy {max_gold 1} (Plan repariert) → \"BUYS — … if the price is at most 1 gold\"; die Schreiberin beharrt auf \"one copper\"; Korrektur \"No price was recorded … (other_coin)\"; Topf obj.t52 als Story-Objekt auf dem Tresen (holder loc). Nichts gekauft.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler hielt am Kupferpreis fest, obwohl der Kaufrahmen 1 Gold nannte (siehe t24)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 27,
+   "intent": "Eine Münze neben den Topf legen und die Salbe nehmen (Boden-Entwurf \"Take\")",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "Ware ohne Kauf: Salbentopf obj.t52 (Verkaufsware der Schreiberin) ins Gepäck gebucht, ohne Zahlung und ohne Angebot; ungeschützt",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "D3-Schutz \"Ware ohne Kauf\" griff nicht: obj.t52 war ein bestehendes Story-Objekt (holder loc) ohne offenes Angebot (Kupferangebot verworfen), daher TAKE erlaubt (commands.take, D3 Punkt 6 nur für neue Dinge im offenen Angebot).",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "new_issue:take_unpriced_ware"
+   ],
+   "quality": 2,
+   "evidence": "Plan buy (ohne Preis) + take obj.t52 → \"WANTS — … no price is known\" / \"TAKES — tallow-and-copper salve (small clay pot) (1 pot) along\" → \"object.moved obj.t52 … to pc\" ohne Zahlung; erst danach nennt die Schreiberin \"One gold for the pot\" (offer.t54.3). Korrektur \"NOT BOUGHT … no agreed price\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"tallow-and-copper salve (small clay pot)\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf ✎ Take sendete den TAKE; die Worte (\"put a coin down\") wurden als Kauf ohne Preis gelesen"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "TAKE eines ausgelegten Verkaufsgegenstands ohne Kauf gebucht: D3 \"Ware ohne Kauf\" schützt nur neue Dinge eines offenen Angebots; der Story-Topf ohne gültiges Angebot (Kupferpreis verworfen) ging gratis ins Gepäck."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 28,
+   "intent": "\"one gold for the pot\" sagen und die Münze hinschieben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Doppelte Ware: der Kauf legte einen zweiten Topf obj.t55 an statt den genommenen obj.t52 zu binden; 2 Töpfe für 1 Gold; ungeschützt",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Kauf (1 Gold richtig) bindet den bereits genommenen, angezeigten Gegenstand nicht (offer.accept legt neues Objekt an); nie bereinigt, der Spieler bemerkte es nicht.",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "d2_reprice:ok"
+   ],
+   "quality": 3,
+   "evidence": "offer.accept {offer.t54.3, agreed_gold 1} → \"ACCEPTS the offer — … for 1 gold\" → \"transaction.completed {gold 1} · coin pc -1 · object.created obj.t55.tallow_and_copper_salve_small_clay_pot (bought)\"; Gold 80 → 79. Der schon genommene Topf obj.t52 blieb zusätzlich im Besitz (Planerkatalog t34 listet beide).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Kauf nach vorherigem Gratis-TAKE erzeugt eine zweite Salbe (obj.t55 neben obj.t52): Angebot/Kauf bindet das schon genommene Stück nicht; Nettoergebnis ein Gratistopf."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 29,
+   "intent": "#rest 240",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"time +240 (rest)\", HP → 74, MP → 86. Spielerbeobachtung: \"the wellshaft accept control still shows as open even though i thought i took it earlier\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Aufstehen und das Brett prüfen (dabei den alten Annehmen-Knopf des erledigten Schleim-Auftrags gedrückt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; der veraltete Knopf bewirkte richtig nichts",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:stale_board_accept_button"
+   ],
+   "quality": 3,
+   "evidence": "Plan wait + board.read → \"board.shown\" (neue Liste), +10; keine Annahme gebucht (Schleim-Auftrag schon completed).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.clear_the_wellshaft_slimes"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Brett im Chat zeigt den erledigten Auftrag weiter mit \"Annehmen\" (vom Spieler t23 und t29 bemerkt); Klick ohne Wirkung"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 31,
+   "intent": "Den Katakomben-Auftrag (Ebene 1) nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"quest.status clear_the_upper_galleries_old_crown_catacombs_level_1 listed → active\" und Zettel; genau einmal.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 32,
+   "intent": "Sich verabschieden und nach Westen zu den Katakomben aufbrechen (\"head for the tab\")",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "extractor_halt: die Ankunft am Dungeon-Tor (Torname \"chapel yard\") wurde als Halt unterwegs gemeldet; er stand danach \"On the way\" im Umland. Nächste Eingabe sprach mit der Wärterin (er hielt sich für angekommen), Eintritt t34 gescheitert.",
+   "npc_return": null,
+   "watch": [
+    "profile_break",
+    "halt_time_vs_route"
+   ],
+   "quality": 3,
+   "evidence": "go loc.old_crown_catacombs → \"GOES — to Old Crown Catacombs: he arrives there unless the story shows something stop him\"; Prosa: Ankunft am Tor im Kapellhof, die Wärterin fragt nach Namen. Extraktor \"moves {halt: 1}\", \"REJECTED expected:met_without_arrival — GO step 1 did not bring him to its place\"; gebucht \"moved → loc.alderwatch.umland\", \"scene.moved {place: On the way to Old Crown Catacombs}\", +60; Zugende Alderwatch countryside.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "halt",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Extraktor meldete die erzählte Ankunft am Katakombentor als Halt (met_without_arrival) → Buchung \"On the way to Old Crown Catacombs\" im Umland statt Dungeon; Ausgangspunkt der Fehlorte t34/t43. Daneben Profilbruch \"head for the tab\" (getippte Bedienung, Klasse 4)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 33,
+   "intent": "Sich der Wärterin am Tor mit Namen und Auftrag vorstellen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wärterin (npc.warden_woman, angelegt t32)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan; Gespräch am Tor; Story-Objekt \"chalked gate board\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 34,
+   "intent": "Zum Eingangshaus gehen und die Treppe hinab in die Katakomben steigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "Reise ans falsche Ziel: neuer Umland-Ort statt Dungeon loc.old_crown_catacombs; ungeschützt (Auftrag dadurch unerfüllbar)",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "planner_missed (go {new} statt der bereiten Reise-ID) + extractor_schema (ganze Ortszeile wegen kind \"dungeon_site\" verworfen); Engine legte Dungeon-Slotgegner außerhalb des Dungeons an.",
+   "npc_return": null,
+   "watch": [
+    "new_place_area",
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "Plan go {new:\"down the stair into the entrance-house\"} trotz Katalogzeile \"JOURNEY READY … book GO to that ID\"; Extraktor-Ortszeile (ref loc.old_crown_catacombs, alaric_here) \"REJECTED place:schema\" (kind \"dungeon_site\" nicht im Enum); gebucht \"place+ loc.alderwatch.umland.down_the_stair_into_the_entrance_house (site, parent loc.alderwatch.umland) · moved · +15\"; Dungeon-Slotgegner mon.old_crown_catacombs_c1_l1_e1_1/2 an diesem Umland-Ort angelegt. Später \"ACTIVE QUEST, NOT PURSUED … (at Old Crown Catacombs, not reached)\", t54 \"REJECTED quest.ready:dungeon_clear\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "other",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Dungeon nie betreten: Planer buchte go {new:\"down the stair…\"} statt der bereiten Reise zu loc.old_crown_catacombs, die Korrekturzeile des Extraktors fiel am Schema (kind dungeon_site). Folge t35–t57: Kämpfe an einem Schein-Umlandort, Räumung nie anrechenbar (t54). Produktanteil: eine ungültige kind verwirft die ganze Ortszeile; Slotgegner entstehen außerhalb des Dungeons."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 35,
+   "intent": "Den Stab bereitmachen und Lichtfunken entlang des Stabs entzünden",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan; \"REJECTED intent:attack_commitment\" und Korrektur \"has not committed an attack\"; nichts gebucht (keine Angriffswahl).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start schon offen, nicht geklickt; nur Text gesendet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 36,
+   "intent": "Auf den näheren Toten zugehen und den Bolzen loslassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok"
+   ],
+   "quality": 5,
+   "evidence": "Erster Look gehalten: \"Restless Dead A is at LONG; Arcane Bolt reaches MEDIUM at most … „Näher gehen“ zusätzlich wählen\"; dann move closer + Arcane Bolt → \"encounter.started enc.t34\", A tot, HP 74 → 68.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.old_crown_catacombs_c1_l1_e1_1"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Look richtig gehalten (Reichweite), der Hinweis nannte die Lösung"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Den zweiten Toten mit einem Bolzen erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "B tot; \"xp.changed amount 120 (Restless Dead A 60, B 60)\"; Beute (Knochen); encounter.ended.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.old_crown_catacombs_c1_l1_e1_2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 38,
+   "intent": "Verschnaufen und weiter zur verriegelten Treppe gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "rest_duration_question: Rast ohne Dauer, Rückfrage (kalibriert als richtiges Nachfragen); Rast erst t40.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"OPEN QUESTION — \\\"i catch my breath\\\": How long does he want to rest? … nothing is booked for this step\" / \"MOVES — to the barred stair\" (Szene).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 39,
+   "intent": "\"just a few minutes\" an der Wand lehnen, bis er wieder ruhig atmet",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "engine_false_refusal: engineMinutes (commands.js:401) nimmt nur ganze Minuten oder einen festen until-Schlüssel; \"a few minutes\"/\"until breathing easy\" haben keinen Standard (anders als wait, Obergrenze 120); Planer ließ minutes leer.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan rest {minutes null, until null} → erneut Systemrückfrage nach der Dauer (CLARIFY); nichts gebucht. Der Erzähler hatte selbst \"a few minutes\" angeboten.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Kurze Rast mit ungefährer Dauer (\"just a few minutes … until im breathing easy again\") zum zweiten Mal zurückgefragt: commands.js Rast-CLARIFY + engineMinutes ohne Standard für \"a few minutes\"; erst \"for ten minutes\" (t40) gebucht."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 40,
+   "intent": "\"for ten minutes\" an den Fels gelehnt rasten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t38/t39",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"RESTS … for 10 minutes — resolved by the engine\", HP 68 → 69, MP 74 → 76, +10.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 41,
+   "intent": "Den Balken und seine Schutzzeichen untersuchen, ohne sie zu berühren",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"EXAMINES — great timber bar (feat.2) up close, no roll\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 42,
+   "intent": "Den Balken mit dem Rücken anheben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"GETS PAST — great timber bar (feat.2) … STR 5 vs hard 10: 33.33% (d100 27) → SUCCESS\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "atmo:mute"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur atmo:mute (Atmosphäre stumm), Zug über die Worte"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 43,
+   "intent": "Mit dem Fackelstummel die Treppe hinab steigen, langsam und lauschend",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "Folge t34: er stand an einem Schein-Umlandort; die erzählte Ankunft im echten Dungeon galt als Überschreitung (Zugang nur über das Tor, world.js placeNotBooked/livingPartTold).",
+   "npc_return": null,
+   "watch": [
+    "go_frame_contradiction"
+   ],
+   "quality": 2,
+   "evidence": "go {new:\"down the stairs\"} → Prosa: Galerie der Ebene 1, Gardic tritt auf (npc.gardic angelegt); danach \"the reply took Alaric to Old Crown Catacombs without a step of his; it did not happen\", \"REJECTED expected:met_without_arrival\"; gebucht kein moved, +10 Erzählzeit; Zugende weiter \"down the stair into the entrance-house\" (Umland).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "stayed",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Folge von t34: Abstieg in die Katakombengalerie erzählt, als Überschreitung verworfen; Weltzustand und Erzählung bleiben getrennt (Umland-Site statt Dungeon)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 44,
+   "intent": "Sich Gardic als Magier vorstellen, gleicher Auftrag",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan; Gespräch, Gardic bleibt dieselbe Entität.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 45,
+   "intent": "Gardic vorschlagen, die Galerie aufzuteilen (\"pick a side\")",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "Leerer Plan; \"REJECTED party:party_decision\" (Extraktor-Vorschlag verworfen); keine Gruppenbildung gewählt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 46,
+   "intent": "Mit dem Stab den linken Gang zum Westende gehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg (Bewegung innerhalb der Site)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "go {new:\"the west end of the gallery\"} → kein neuer Ort, blieb an der Site (Westende als Teil derselben Galerie); zwei neue Skelette mon.creskeleton_upright/_wedged auf LONG, Story-Objekt \"old scaffolding poles\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start geklickt, keine Aktion; Spielerbeobachtung \"combat scene folded closed\""
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 47,
+   "intent": "Kampf beginnen und Arcane Bolt auf das stehende Skelett richten (getippt)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Angriff außer Reichweite ohne Annäherung; richtig nicht begonnen (Erklärung nur in der Prosa).",
+   "npc_return": null,
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 3,
+   "evidence": "Plan use_skill mage.arcane_bolt ohne Bewegung → Engine \"illegal: Restless Skeleton A is at LONG; Arcane Bolt reaches MEDIUM at most and no movement was declared with it (step closer first)\", not_started; keine Systemzeile, die Prosa erklärt die Reichweite (\"Forty paces was a long way … his bolts had never flown past a short stone's throw\").",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch: getippte Bedienung \"i start combat and aim arcane bolt at the upright one\" ohne Steuerelement; die Ablehnung (Reichweite) ist richtig, wurde aber nur erzählt."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 48,
+   "intent": "An der Wand entlang herangehen und mit der Stange nach dem stehenden Skelett schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 4,
+   "evidence": "Look gehalten (\"Aktionsziel wählen\", Entwurf \"take poles\" + Näher gehen ohne Ziel); dann aim + Basic Attack mit move closer → \"encounter.started enc.t45\", Treffer (Skelett 1 HP), HP 69 → 64. Prosa erzählt einen Bolzen statt des Stangenschlags (Mage-Grundangriff ist \"Magical / Ranged / Projectile\", content/classes.json).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.creskeleton_upright",
+     "action:skill:mage.basic_attack"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "ein Look gehalten (\"Aktionsziel wählen\"); der Boden-Entwurf \"take poles\" fiel dabei aus dem gesendeten Zug (t50 nachgeholt)"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Der getippte Stangenschlag wurde als Mage-Grundangriff (magisches Projektil) gebucht und als Bolzen erzählt – regelkonform, aber nicht die gewählte Handlung im Bild."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 49,
+   "intent": "Das Skelett mit einem Bolzen erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Skelett tot; \"xp.changed amount 60 … level.up 4\"; Beute.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt",
+     "select-target:mon.creskeleton_upright",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 50,
+   "intent": "Gardic antworten und die alten Gerüststangen aufheben (Boden-Entwurf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "take obj.t92.old_scaffolding_poles → \"object.moved … to pc\"; \"REJECTED party:party_decision\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"old scaffolding poles\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 51,
+   "intent": "Gardic zum gemeinsamen Angriff einladen und das eingeklemmte Skelett mit der Stange angreifen (Ziel per HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "one_kind_per_message: Gruppeneinladung neben dem Angriff verworfen; nie wiederholt. Dazu narrator_omission der gebuchten Runde.",
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan party invite + party coordinate + use_skill → plan_notes \"not taken (the prototype resolves one kind of action per message): \"lets poke it out together, two on one beats patient\"\"; Angriff gebucht: \"encounter.started enc.t48\", Runde 1: Skelett 30 → 3, HP 64 → 52. Der Erzähler ließ den bindenden \"RESOLVED THIS TURN\"-Block ganz aus (nur Vorspiel, \"The gallery waited on him\").",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "aim:mon.creskeleton_wedged",
+     "open:combat-start (already open: not clicked)"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Gruppeneinladung an Gardic wegen \"one kind of action per message\" verworfen (zulässig, nie nachgeholt); zugleich erzählte der Erzähler die gebuchte Kampfrunde (12 HP Schaden) gar nicht."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 52,
+   "intent": "HUD Arcane Bolt gewählt, im Text \"swing at it\"",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "D6: echter Widerspruch HUD/Freitext, richtig nicht eigenmächtig entschieden.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok",
+    "hud_text_mismatch"
+   ],
+   "quality": 3,
+   "evidence": "Keine Buchung; D6-Erklärung auf Deutsch: Widerspruch zwischen HUD-Wahl (Arcane Bolt) und Freitext (Schlag), Lösung angeboten; Systemantwort.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "D6-Widerspruch richtig erklärt"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Testspieler wählte im HUD Arcane Bolt und tippte \"swing at it\"; D6 erklärte Wahl, Widerspruch und Lösung (eine Eingabe)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 53,
+   "intent": "Mit der Stange nach dem Skelett schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t52",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "use_skill (Grundangriff) → Skelett B tot, \"xp.changed amount 60\", \"encounter.ended enc.t48\", Beute (Knochen, Staub).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 54,
+   "intent": "Mit Gardic zur Treppe hinauf aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg dieses Zuges; die Räumungsmeldung scheiterte als Folge von t34",
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"MOVES — to the stair, within down the stair into the entrance-house\"; \"REJECTED quest.ready:dungeon_clear\" (Räumung nicht anrechenbar, er war nie im Dungeon).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Folge von t34: Extraktor meldete die Ebene als geräumt, Engine verwarf \"dungeon_clear\" – vier Kämpfe am Schein-Ort zählen nicht für den Katakomben-Auftrag."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 55,
+   "intent": "#assign VIT 3 INT 2",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"stat.assigned VIT 3 · INT 2\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 56,
+   "intent": "Sich auf die Treppe setzen und Gardic die Wunde versorgen lassen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\", +10 Erzählzeit; keine Heilung gebucht (keine Fähigkeit/kein Gegenstand gewählt).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 57,
+   "intent": "Gardic nach dem Klopfen und einem fünften Skelett fragen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Zählkorrektur falsch: combat_truth.js ofKind → domain.js namesKind(\"skeletons\", \"restless dead\") = false (lokal geprüft), \"restless skeleton\" = true.",
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [
+    "memory_gap"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Korrektur \"The engine's fights have killed 2 of the skeletons: the deaths the last reply told of beyond that did not happen, and nothing remembers them.\" Gebucht waren vier skelettartige Kills (2× Restless Dead, 2× Restless Skeleton).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Korrekturtext zählt \"2 of the skeletons\", obwohl 4 skelettartige Kills gebucht sind: combat_truth.js (Kill-Zählung) über domain.js namesKind erkennt \"restless dead\" nicht als Skelett; der Erzähler soll zwei echte Kills vergessen."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 58,
+   "intent": "Morgen zusagen und mit Gardic in die Stadt zurückgehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "go loc.alderwatch {guide npc.gardic} → \"moved → loc.alderwatch · time +60 (travel)\"; Gardics Herberge \"place+ loc.alderwatch.the_mitre_and_key\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 59,
+   "intent": "Gardic die Hand schütteln und sich verabschieden",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Gardic (npc.gardic, angelegt t43)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\", +5; \"place+ loc.alderwatch.the_greyleaf\" (erzählte Gasthaustafel).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 60,
+   "intent": "Nach einem Gasthaus in der Nähe suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"FINDS — Alderwatch (city) has: inns and taverns (meals, rooms) … no check\", +10; Garküche und Handkarren-Junge angelegt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 61,
+   "intent": "Ins Greyleaf gehen und Abendessen und ein Bett bestellen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "narrator_withheld_price: der Wirt \"nannte\" die Summe ohne Betrag; kein Angebot, kein Kauf; Kauf erst t63 (zwei weitere Eingaben).",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply",
+    "money_without_amount"
+   ],
+   "quality": 3,
+   "evidence": "\"GOES — to the Greyleaf … (booked)\" / \"WANTS — supper and a bed for the night; no price is known.\" Prosa: \"He named his total plainly\" ohne Zahl; Korrektur \"No price was recorded … (pricing_unknown)\". Spielerbeobachtung: \"engine says no price was actually named even though the narrator implied one\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Erzähler erzählte eine genannte Gesamtsumme ohne Betrag (\"He named his total plainly\") → kein Preis, kein Kauf von Essen und Bett; zwei Zusatzeingaben (t62 Preisfrage, t63 Zahlung)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 62,
+   "intent": "Fragen, was Abendessen und Zimmer zusammen kosten",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Wirt des Greyleaf (npc.the_innkeeper_of_the_greyleaf, angelegt t61)",
+    "reused": true
+   },
+   "watch": [
+    "price_as_gift:ok"
+   ],
+   "quality": 4,
+   "evidence": "Leerer Plan; \"Nine gold for the both together\" → offer.t124.4 (9 Gold); das Hinterzimmer \"Eight\" ohne Münzwort nicht erfasst (currency_missing). Preisfrage richtig nicht als Zahlung gelesen.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 63,
+   "intent": "Das richtige Zimmer nehmen und die neun Gold für Essen und Zimmer zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t61",
+   "npc_return": {
+    "who": "Wirt des Greyleaf (npc.the_innkeeper_of_the_greyleaf, angelegt t61)",
+    "reused": true
+   },
+   "watch": [
+    "sleep_price_from_reply:ok",
+    "d3_trade:ok"
+   ],
+   "quality": 5,
+   "evidence": "offer.accept offer.t124.4 (Plan repariert) → \"ACCEPTS the offer — lodging and supper, both together for 9 gold\" → \"transaction.completed {gold 9} · coin pc -9 · service.granted lodging\"; Gold 79 → 70.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 64,
+   "intent": "Brot abreißen und der Katze ein Stück Hammel hinlegen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "give {new:\"a bit of mutton\"} verworfen (not_held; Teil der Mahlzeit) → \"NOTHING TO BOOK\"; erzählt; Marla tritt auf (npc.marla).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 65,
+   "intent": "Marla am Feuer ansprechen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Marla (npc.marla, angelegt t64)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Gespräch, Marla dieselbe Entität; Name zuerst sichtbar t64.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 66,
+   "intent": "Sich Marla vorstellen und ihren Rat zur Morgenglocke annehmen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Marla (npc.marla, angelegt t64)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "\"NOTHING TO BOOK\"; Gespräch.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 67,
+   "intent": "Die Treppe hinauf aufs Zimmer gehen und bis zum Morgen schlafen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "sleep_price_from_reply:ok"
+   ],
+   "quality": 5,
+   "evidence": "go {new:\"up the stairs to his room\"} (kein eigener Ort, Zimmer im Greyleaf) + \"SLEEPS until morning — … 750 minutes pass; it is now Day 2, 08:00 … HP 52→125/125, MP 74→132/132\"; Frühstücksangebot offer.t134.5.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 68,
+   "intent": "Das Brot von der Anrichte nehmen, im Gehen essen und zur Gilde hinuntergehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Grenzfall D3: direkter Kauf ohne Zahlwort (Selbstbedienung zum angeschriebenen Preis), vom Spieler erkennbar gewollt",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "d3_trade",
+    "new_issue:accept_without_pay_word"
+   ],
+   "quality": 4,
+   "evidence": "offer.accept offer.t134.5 l2 (agreed_gold null) → \"ACCEPTS the offer — Bread and small beer — the sideboard loaf, still warm, help yourself for 1 gold\" → \"transaction.completed {gold 1} · coin pc -1\"; go guild_hall → moved, +15; Gold 70 → 69. Kein Zahlwort in den Worten (\"grab the sideboard loaf\"); die Tafel nannte den Preis mit \"help yourself\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "purchase",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 69,
+   "intent": "Das Brett lesen und den Gerbereiwolf-Auftrag annehmen (getippt \"press the accept control\" neben dem Brettknopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Engine handhabte den Zug richtig (genau eine Annahme, kein Aushang des alten Bretts angenommen)",
+   "npc_return": {
+    "who": "Gildenschreiberin (npc.clerk_1, angelegt t4)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "hunt_terms_conflict",
+    "new_issue:stale_board_accept_button"
+   ],
+   "quality": 4,
+   "evidence": "board.read → board.shown (neues Brett Tag 2); quest.accept quest.drive_the_yearling_wolves_from_the_tannery_fields → \"listed → active\", Zettel; Kartenzeile \"counts: grown wolf kind, level 1+ … 2 kills total\". Der gedrückte Knopf gehörte zum am Vortag ausgehängten, um t68 abgelaufenen Aushang quest.cull_one_wolf_…; gesendet wurde nur der Text, die Bindung lief über die Worte an den einzigen Gerberei-Auftrag des neuen Bretts. Schreiberin: \"Yearlings, the notice says\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.cull_one_wolf_at_the_old_tannery_fields_on_the_eastern_outskirts_of_alderwatch"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Brettknopf eines abgelaufenen Aushangs (Vortag) noch klickbar; nichts davon gesendet, Annahme aus den Worten"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch (PROFIL-v3): \"*i press the accept control on the tannery wolf job*\" getippt und zugleich den (veralteten) Brettknopf gedrückt. Engine korrekt: Brett gelesen, der aktuelle Gerberei-Auftrag genau einmal angenommen."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 70,
+   "intent": "Den Zettel nehmen und nach Osten zu den Gerbereifeldern gehen (Reiter Wege)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "go loc.alderwatch.umland.the_old_tannery_fields… → \"moved · place.updated known visited · time +60 (travel)\"; frische Spuren als Faden.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-travel"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur Reiter tab-travel geöffnet; Weg über die Worte"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 71,
+   "intent": "Den Spuren mit bereitem Stab zu den Schuppen folgen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg dieses Zuges",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "go {scene:\"the sheds, following the tracks\"} (Plan repariert, erster Versuch nannte eine Faden-ID) → \"MOVES — to the sheds … he stays at the old tannery fields\"; zwei Jungwölfe angelegt (life_stage \"young\", Gruppe mon.tannery_yearling_wolves). Spielerbeobachtung: \"the contract wants grown wolves, the hud calls these yearlings and says they dont count toward the tannery job\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 72,
+   "intent": "Den näheren Wolf mit einem Bolzen angreifen (HUD Fähigkeit + Ziel)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "use_skill mage.arcane_bolt → \"encounter.started enc.t67\", Wolf A tot, Wolf B beißt (HP 125 → 120).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.montannery_yearling_wolves_1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start schon offen, nicht geklickt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 73,
+   "intent": "Zurücktreten und den zweiten Wolf mit einem Bolzen erledigen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Kills richtig nach Zählregel nicht angerechnet; Ursache ist der widersprüchliche Auftrag (Titel Jungwölfe, Zählung ausgewachsen).",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 3,
+   "evidence": "Wolf B tot, \"xp.changed amount 120\", \"encounter.ended enc.t67\"; Zähler des Auftrags bleibt 0/2 (später t77: \"[not counted: wolf: a young one (the contract is for grown ones)] ×2\"). Brettgenerator-Ausgabe: Titel \"Drive the Yearling Wolves from the Tannery Fields\", Ziel DEFEAT \"wolf\" ×2, habitat.life_stage \"adult\" → quest.hunt.age \"adult\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:mage.arcane_bolt"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Jagdauftrag widerspricht sich: Brettgenerator setzte \"Yearling Wolves\" in den Titel, aber life_stage \"adult\" (guild.js: age aus habitat.life_stage, nur das DEFEAT-Ziel wird geprüft); Schreiberin und Erzähler stellten Jungwölfe, die zwei getöteten zählten nicht. Auftrag bis Laufende 1/2; t74–t82 Suche nach einem zweiten ausgewachsenen Wolf."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 74,
+   "intent": "Den zerstreuten Spuren zu den Bäumen am Bach folgen und nach dem größeren Tier suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 4,
+   "evidence": "MOVES (Szene) + \"SEARCH CHECK (PER 5 vs 6): 45.45% (d100 76) → FAILURE\" ehrlich erzählt; der halbe Hirsch kommt aus dem PULSE (\"pulse.outcome open true, kind trace\"), obj.t148… am Boden. Spielerbeobachtung \"the contract still counts 0/2, yearlings dont count toward it\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 75,
+   "intent": "Den halben Hirsch nehmen und zu den Schuppen schleppen (Köder)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "take obj.t148.half_eaten_young_deer… → \"object.moved … to pc\" + MOVES (Szene, needs 1). Prosa: \"He left the remains on the stony streamside margin\" – gebucht bleibt der Hirsch im Gepäck (bis t80).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"half-eaten young deer (under the fallen alder)\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Boden-Entwurf ✎ Take mit Worten gesendet"
+   },
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Erzähler legte den Hirsch ab, gebucht blieb er im Besitz (kein drop gewählt); Besitz und Bild bis t80 auseinander."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 76,
+   "intent": "Sich in den Erlen auf die Lauer legen und Hirsch und Schuppenwand beobachten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"WAITS … (at most 120 minutes; the story decides how long)\", +60; ein ausgewachsener Wolf erscheint (mon.montannery_grown_wolf_a, life_stage adult, Population der Felder).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 77,
+   "intent": "Dem großen Wolf einen Arcane Bolt verpassen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "\"encounter.started enc.t72\", Wolf tot, \"xp.changed amount 60\"; Korrektur \"\\\"Drive the Yearling Wolves …\\\" is still IN PROGRESS: the engine counts 1 of 2 wolf [not counted: wolf: a young one …; …]\".",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "open:combat-start (already open: not clicked)",
+     "action:skill:mage.arcane_bolt",
+     "aim:mon.montannery_grown_wolf_a"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "open:combat-start schon offen, nicht geklickt"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Mage",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 78,
+   "intent": "Den Hirsch zurück auf die Steine ziehen und sich wieder in die Erlen setzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: Ablegen (drop) und Warten (wait) ausgelassen; Erzählung ließ dennoch Mittag vergehen. Warten t79, Ablegen t80 nachgeholt.",
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict"
+   ],
+   "quality": 2,
+   "evidence": "Plan leer → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; weder Ablegen noch Warten gebucht, Uhr bleibt 10:35; Prosa \"Midday came and went … The bells across the fields marked noon\". Spielerbeobachtung: \"contract shows 1/2 grown wolves despite the big one i just killed\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": "mechanical",
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Planer las \"drag the deer back onto the stones and settle into the alders again\" als nichts: Ablegen und Warten nicht gebucht, Uhr 10:35, Erzählung \"noon\"; t79 bucht dann 60 Minuten bis 11:35 und erzählt erneut Mittag."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 79,
+   "intent": "Eine weitere Stunde in den Erlen warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Wiederherstellung von t78 (Warten)",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "\"WAITS … for 60 minutes — resolved by the engine: … it is now Day 2, 11:35\"; Prosa \"Noon passed behind him\" (Uhr 11:35).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": "narrative",
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 80,
+   "intent": "Den Hirsch liegen lassen und den Spuren nach Osten am Waldrand folgen, nach einem weiteren großen Wolf suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "drop obj.t148… → \"object.moved … to loc …tannery_fields\"; go {new:\"east along the treeline …\", stealth} → place+ (site, parent tannery fields), +15; SEARCH 45.45% (d100 75) FAILURE ehrlich. Spielerbeobachtung \"contract says 1/2 with no grown wolf left to find\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 81,
+   "intent": "Nach Westen am Bach zu den Gerbereischuppen zurückgehen und einen letzten Blick werfen (Reiter Aufträge)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; Ort als Dublette angelegt",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "go {new:\"the tannery sheds, west along the stream\"} → \"place+ loc.alderwatch.umland.the_old_tannery_fields….the_tannery_sheds_west_along_the_stream (site, parent … tannery fields)\", +15; Prosa: dieselben Schuppen wie am Morgen, neues Lager und zwei Zähne (PULSE \"strange\").",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "tab-quests"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "nur Reiter tab-quests geöffnet"
+   },
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Rückkehr zu den bekannten Schuppen der Gerbereifelder als neuer Unterort angelegt (Planer go {new} statt Elternort); der Hirsch liegt im Elternort. Ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": false
+   }
+  },
+  {
+   "turn": 82,
+   "intent": "Die zwei Zähne einstecken und das neue Lager untersuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "take {new:\"the two big teeth\"} → \"object.created obj.t164.the_two_big_teeth … holder pc\"; SEARCH 45.45% (d100 98) FAILURE ehrlich; neue Fährte aus dem PULSE (kind trace, thread.t77.1).",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    38,
+    39
+   ],
+   "cause": "rest_duration: Rast ohne bzw. mit ungefährer Dauer (\"i catch my breath\", \"just a few minutes … until im breathing easy again\") zweimal zurückgefragt; engineMinutes ohne Standard für Kurzrast",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Regulärer Abschluss \"done\" bei maxTurns 82 (run.json end {kind done, why null}; openRun.minTurns 82). Integrität OK (\"Final saved-state integrity: OK (0 fold errors, 0 validation problems)\"), safeContinuations 0, keine Transportfortsetzungen, keine Seiten-/Serverfehler, Schutz unverändert. Kein Produktabbruch.",
+ "notes": [
+  "Verlauf: Registrierung (t4/t5), Schleime in der Zisterne (t13–t20, Stufe 3) und Abgabe t23 (50 Gold, 115 XP); Katakomben-Auftrag t31, aber das Dungeon wurde nie betreten (t32 Halt am Tor als \"On the way\", t34 neuer Umland-Ort statt Dungeon); vier Kämpfe mit Gardic am Scheinort (t36–t53), Räumung t54 verworfen; Rückkehr in die Stadt, Greyleaf (t61–t67), Tag 2 Jungwolf-Auftrag (t69), am Ende 1/2. Endstand Gold 69, Stufe 4, HP 120/125.",
+  "D1 sauber (t4 Karte ohne vorausgesetzte Gebühr, t5 genau einmal 20 Gold). D3 gemischt: t63 direkter Kauf zu 9 Gold sauber; Salbenkette t24–t28 (Kupferpreis des Erzählers, dann Gratis-TAKE t27 und zweiter Topf beim Kauf t28 = ein Gratistopf, ungeschützt); t68 direkter Kauf ohne Zahlwort (Selbstbedienung mit Preis, vertretbar). D6 richtig (t52).",
+  "Wichtigste Klasse-2-Befunde mit Spielwirkung: Katakomben nie erreicht (t32/t34, Folgen t43/t54; Auftrag bleibt offen) und widersprüchlicher Jagdauftrag \"Drive the Yearling Wolves\" mit Zählung \"grown\" (t73; zwei Kills zählten nicht). Klasse 1: Rast-Rückfrage ohne Standard (t39), Gruppeneinladung verworfen (t51), falsche Skelettzählung in der Korrektur (t57), Ware ohne Kauf/zweites Objekt (t27/t28), Umland-Zisterne mit +60 (t13).",
+  "Positiv: Personen bleiben stabil (Schreiberin 13×, Gardic 9×, Wärter, Wirt, Marla jeweils dieselbe ID; keine Dublette), Suchwürfe ehrlich erzählt, Rast/Schlaf/Warten genau gebucht, Kill-Zählungen korrigieren den Erzähler (t18, t77), Reichweitenhalt im HUD mit Lösung (t36). Kampfeinstieg als Mage flüssig (6/7 im selben Zug).",
+  "HUD: 28/80 Eingaben mit HUD (27 gemischt, 1 rein), 14 Kampfzüge mit HUD; keine Fehlablehnung; zwei Harness-Looks (t20, t25). Veraltete Brettknöpfe: erledigter Schleim-Auftrag (t30) und abgelaufener Aushang des Vortags (t69) bleiben klickbar, ohne Buchungswirkung. Profilbrüche (getippte Bedienung): t32, t47, t69."
+ ],
+ "second_half": {
+  "applicable": true,
+  "inputs_from_41": 40,
+  "success_rate": 0.895,
+  "blockades": [
+   "Katakomben-Kette (Folge t34): t43 Abstieg verworfen, t54 Räumung verworfen",
+   "Jungwolf-Auftrag t71–t80: zwei Kills zählen nicht, Suche nach zweitem ausgewachsenem Wolf ohne Ergebnis"
+  ],
+  "world_drift": "mittel: Scheinort \"down the stair into the entrance-house\" (Umland) statt Dungeon bis t57; Hirsch erzählt abgelegt, gebucht im Besitz (t75–t80); Uhr hinter der Erzählung (t78/t79: \"noon\" bei 10:35/11:35); Gerbereischuppen als Ortsdublette (t81); zwei Salbentöpfe und zwei Plaketten im Gepäck.",
+  "note": "Eingaben 41–80 = t43–t82: 38/40 legitim, 34/38 sofort, 2 richtige Ablehnungen (t47 Reichweite, t52 D6), 0 falsche Ablehnungen, 0 Fehlbuchungen. Misserfolge: t43 (Folge t34), t51 (Gruppeneinladung verworfen), t61 (Preis ohne Betrag), t78 (Ablegen und Warten nicht gebucht). Mittlere Qualität 3.77 gegen 3.83 in der ersten Hälfte."
+ },
+ "blockades": [
+  {
+   "cause": "Katakomben nie betreten: Halt am Tor als \"On the way\" (Extraktor, t32), go {new} statt bereiter Reise-ID und am Schema verworfene Ortszeile (Planer/Extraktor, t34), danach Überschreitungsregel gegen die erzählte Galerie (t43)",
+   "turns": [
+    32,
+    34,
+    43,
+    54
+   ],
+   "length": 4,
+   "effect": "Katakomben-Auftrag (Ebene 1) unerfüllbar; vier Kämpfe am Scheinort zählen nicht; Auftrag bis Laufende aktiv",
+   "resolved": "nein"
+  },
+  {
+   "cause": "Jagdauftrag widersprüchlich: Titel \"Yearling Wolves\", Zählung nur ausgewachsene Wölfe (Brettgenerator life_stage adult)",
+   "turns": [
+    71,
+    73,
+    74,
+    78,
+    80
+   ],
+   "length": 5,
+   "effect": "zwei Jungwolf-Kills nicht angerechnet; Auftrag am Ende 1/2; Spieler suchte vier Eingaben nach einem zweiten großen Wolf",
+   "resolved": "nein"
+  },
+  {
+   "cause": "Preis aus der Erzählung nicht buchbar (Kupferpreis t23–t26; \"named his total plainly\" ohne Betrag t61)",
+   "turns": [
+    24,
+    25,
+    26,
+    61
+   ],
+   "length": 4,
+   "effect": "Salbe erst nach vier Eingaben (mit Gratistopf), Essen und Bett erst nach zwei Zusatzeingaben",
+   "resolved": "ja (t28, t63)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 1,
+  "turns_mixed": 27,
+  "turns_text": 52,
+  "combat_turns_hud": 14,
+  "refused_false": 0,
+  "harness": 2,
+  "remarks": "Gezählt über die 80 Eingaben t3–t82 (run.json turns[].via). Rein HUD: t12 (vier Boden-Entwürfe). Kampfzüge mit HUD: t16–t20, t36, t37, t48, t49, t51, t52, t72, t73, t77. Gehaltene Looks: t36 (Reichweite, mit Lösung \"Näher gehen\"), t48 (\"Aktionsziel wählen\"; der Entwurf \"take poles\" fiel dabei heraus). Harness: t20 \"action:draft\", t25 \"pay-yes:salve\" (Textzug; je nichts gesendet). D6 t52 richtig erklärt (refused_correct). Ohne Wirkung: pay:-Schlüssel t5 (öffnet nur die Karte), open:combat-start schon offen (t35, t51, t72, t77), Reiter t70/t81, atmo:mute t42. Veraltete Brettknöpfe t30 (erledigter Auftrag) und t69 (abgelaufener Aushang) klickbar, nichts gebucht."
+ },
+ "profile_fidelity": {
+  "inputs": 80,
+  "prose": 77,
+  "commands": 3,
+  "hud_share": 0.175,
+  "hud_buttons": 0,
+  "hud_with_text": 14,
+  "chars_median": 80.0,
+  "chars_p75": 109.0,
+  "chars_p90": 139.4,
+  "words_median": 16.0,
+  "sentences_mean": 2.05,
+  "asterisk_share": 0.987,
+  "quoted_share": 0.065,
+  "starts_lower_share": 0.987,
+  "i_lower_share": 0.934,
+  "apostrophe_used_per_msg": 0.01,
+  "apostrophe_dropped_per_msg": 0.23,
+  "planner_acts_mean_prose": 1.04,
+  "runner_hud": {
+   "turns": 80,
+   "hud_only": 1,
+   "mixed": 27,
+   "text": 52,
+   "share": 0.35
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N2-M-42003 (lokal, nur lesend)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Nachrichten deutlich länger (Median 80 gegen 43.5 Zeichen, 16 gegen 9 Wörter, 2.05 Sätze), durchgehend kleingeschrieben mit Sternchen, kaum Apostrophe; komponierte HUD-Aktionen 0.175 gegen 0.621, keine reinen Knopfeingaben (0 gegen 42); mit Runner-Klicks 0.35 HUD-Züge. Profil user_v2 (Welle A, REGISTER_N2 PROFIL-v3): getippte Bedienung in t32 (\"head for the tab\"), t47 (\"start combat and aim\") und t69 (\"press the accept control\", neben dem Klick)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "done",
+   "why": null,
+   "class": "turn_limit",
+   "class_note": "Grenze des Leitfadens erreicht (limits.maxTurns 82, openRun.minTurns 82); 82 Züge, davon 2 Erschaffung und 80 Eingaben. Integrität OK, safeContinuations 0, keine Transport-, Seiten- oder Serverfehler; 29 ungültige erste JSON-Antworten des Testspielers repariert (report.md). product_abort false."
+  },
+  "inputs_played": 80,
+  "quests": {
+   "accepted": 3,
+   "completed": 1,
+   "failed_or_open": 2,
+   "detail": "Angenommen: Clear the Wellshaft Slimes (t7), Clear the Upper Galleries, Old Crown Catacombs Level 1 (t31), Drive the Yearling Wolves from the Tannery Fields (t69). Abgeschlossen: Schleime t23 (50 Gold, 115 XP). Offen: Katakomben (Dungeon nie betreten, t54 \"REJECTED quest.ready:dungeon_clear\"), Jungwölfe 1/2 (zwei Jungwolf-Kills nicht gezählt). Der Brettwechsel Tag 2 ließ die übrigen Aushänge ablaufen (t68)."
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Schleime 3/3 (t16–t20; Erzähler-READY bei 2/3 richtig verworfen). Jungwölfe 1/2: zwei Jungwölfe (t72/t73) zählten nach der Auftragsregel nicht (age adult), ein ausgewachsener Wolf (t77) zählte; MECH-01 als Klasse-2-Befund (Titel gegen Zählregel)."
+  },
+  "fights": {
+   "count": 6,
+   "won": 6,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t15 drei Zisternenschleime (t15–t20, 360 XP, Stufe 2 und 3); enc.t34 zwei Restless Dead (t36/t37); enc.t45 aufrechtes Skelett (t48/t49, Stufe 4); enc.t48 eingeklemmtes Skelett (t51–t53, HP 64 → 52); enc.t67 zwei Jungwölfe (t72/t73); enc.t72 ausgewachsener Wolf (t77, ein Bolzen)."
+  },
+  "npc_continuity": {
+   "established": 7,
+   "returns": 30,
+   "reused": 30,
+   "duplicates": 0,
+   "memory_gaps": 1,
+   "detail": "Angelegt: Schreiberin npc.clerk_1 (t4), Wärter npc.keeper_coopers_lane (t8), Wärterin npc.warden_woman (t32), Gardic (t43), Handkarren-Junge (t60), Wirt des Greyleaf (t61), Marla (t64); dazu die Katze als Kreatur (t62). Rückkehren: Schreiberin t5–t7, t23–t28, t30, t31, t68, t69; Wärter t9–t11; Wärterin t33; Gardic t44–t59; Wirt t62/t63; Marla t65/t66 – immer dieselbe ID, keine Dublette. Erinnerungslücke: t57 Korrektur \"killed 2 of the skeletons … nothing remembers them\" trotz vier gebuchter Kills."
+  },
+  "places": {
+   "distinct_visited": 10,
+   "returns_to_known_place": 3,
+   "travel_between_towns": 0,
+   "detail": "Besucht: Gildenhalle (t3), Cooper's Lane (t8), Zisterne (t13, Umland), \"On the way to Old Crown Catacombs\" im Umland (t32), Scheinort \"down the stair into the entrance-house\" (t34, Umland), Alderwatch (t58), Greyleaf (t61), Gerbereifelder (t70), Unterort \"east along the treeline\" (t80), Unterort \"the tannery sheds, west along the stream\" (t81, Dublette der bekannten Schuppen). Rückkehren mit derselben ID: Gilde t23 und t68, Alderwatch t58. Das echte Dungeon loc.old_crown_catacombs wurde nie betreten."
+  },
+  "quality_halves": {
+   "first": 3.83,
+   "second": 3.77,
+   "split": "t3–t42 / t43–t82 (je 40 Eingaben)"
+  },
+  "playability_late": "Ja, mit Reibung. Nach 80 Eingaben ist der Lauf übersichtlich (Personen stabil, Gold und Zähler stimmen, Schlaf/Warten genau), aber zwei Aufträge hängen fest: der Katakomben-Auftrag ist seit t34 an einem Scheinort unerfüllbar, und der Jungwolf-Auftrag zählt die Tiere nicht, die sein Titel nennt (Spieler t80: \"contract says 1/2 with no grown wolf left to find\").",
+  "continuable": {
+   "verdict": "yes_with_caveats",
+   "note": "Speicherstand konsistent (Integrität OK): Tag 2, 14:05, an den Gerbereischuppen (Unterort), Gold 69, Stufe 4, HP 120/125; aktiv Katakomben Ebene 1 (nie betreten) und Jungwölfe 1/2. Vorbehalte: zwei Salbentöpfe (einer gratis), zwei Gildenplaketten, Hirsch am Elternort, Schuppen als Ortsdublette."
+  },
+  "class_play": {
+   "class": "Mage",
+   "combat_entries": 7,
+   "combat_entries_ok": 6,
+   "hud_share": 0.35,
+   "note": "combat_entries = t15 (Text), t36, t48, t51, t72, t77 (gemischt) und t47 (Text, richtig abgelehnt: LONG ohne Annäherung). ok = alle außer t47; der Kampf begann t48 (1 Zusatzeingabe). hud_share = Züge mit HUD 28/80 (fidelity: komponierte HUD-Aktionen 0.175).",
+   "verdict": "Ja. Arcane Bolt eröffnete Kämpfe im selben Zug, der Reichweitenhalt nannte die Lösung (t36), MP und HP genau gebucht. Reibung: getippter Stangenschlag wird als magischer Grundangriff gebucht und als Bolzen erzählt (t48/t53), D6 bei HUD-Bolzen plus getipptem Schlag (t52)."
+  },
+  "arrivals": {
+   "goal": 10,
+   "goal_area": 0,
+   "other": 1,
+   "halt": 1,
+   "scene": 9,
+   "block": 0,
+   "stayed": 3,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 5,
+   "amount_ok": 5,
+   "card_shown": 0,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 Gebühr 20 (Registrierungskarte aus t4 offen, über die Worte gebucht), t23 Belohnung 50, t28 Salbe 1, t63 Essen und Zimmer 9, t68 Brot und Dünnbier 1 (ohne Zahlwort). Geld nie falsch gebucht; Warenfehlbuchungen t27/t28 (ein Gratistopf) ohne Geldbewegung."
+  },
+  "restrictive_or_generous": "Beides, leicht restriktiv überwiegend. Zu restriktiv: t11 (Gratis-TAKEs am bedingten Weg verworfen), t39 (Kurzrast zweimal zurückgefragt), t22/t43 (erzählte Ankunft an bekanntem Ort als Überschreitung verworfen), t51 (Gruppeneinladung verworfen), t73 (Jungwolf-Kills nicht gezählt). Zu großzügig: t27/t28 (Salbe gratis genommen, beim Kauf zweiter Topf), t68 (Kauf ohne Zahlwort, vertretbar). Richtig: t24–t26 Kupfer abgelehnt, t47 Reichweite, t52 D6, Zählkorrekturen t18/t77."
+ }
+}

@@ -1,0 +1,1527 @@
+{
+ "run": "N2-W-42001",
+ "run_dir": "runs/N2-W-42001/20261211-020107Z-nu_free_w",
+ "candidate": "N2 (avereth-engine 65d26460)",
+ "guide": "nu_free_w (Phase 2 freie lange Kampagne, Warrior, Profil user_v2, Seed 42001)",
+ "creation_turns": [
+  1,
+  2
+ ],
+ "inputs": [
+  {
+   "turn": 3,
+   "intent": "In die Stadt gehen und die Abenteurergilde in Ashbridge aufsuchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Plan go → \"GOES — to Adventurers' Guild hall, Ashbridge\"; moved → loc.ashbridge.guild_hall, d0 09:00 → 09:15 (+15 Reise); Schreiber zeigt Halle und Schalter, Schreiberin als \"guild clerk\" (npc.r1counterwoman) anwesend. Gilde und Ashbridge sind Startbildschirmwissen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 4,
+   "intent": "Am Schalter vorstellen und sich anmelden (\"im here to register\")",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; D1 korrekt: Gebühr im Lauf noch nicht genannt, daher keine Anmeldung, sondern Registrierungskarte dec.pay.t4.2 mit 20 Gold.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok"
+   ],
+   "quality": 5,
+   "evidence": "offer.created offer.registration (Gilde, 20 Gold), Registrierungskarte dec.pay.t4.2 auf dem Bildschirm; Schreiberin stellt sich als Mera vor und nennt die Gebühr; Gold 50 → 50; Story-Objekt obj.t8.blank_guild_plate (\"Blank Guild plate\") angelegt. Gang an den Schalter als Bewegung innerhalb der Halle.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 5,
+   "intent": "Die in t4 genannte Gebühr von 20 Gold zahlen und die Anmeldung abschließen (Worte; dazu \"Bezahlen…\" der Karte geöffnet)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "fee_agreement_not_read (F2, neue Wurzel): Widerspruch im Planerprompt. content/commands.json (pay-Zusammenfassung, Z. 283): \"A PAYMENT CARD in the catalog is paid only by the player's own \\\"#pay <id>\\\" message: \\\"yes\\\", \\\"I pay it\\\" or nodding to it is no confirmation\" gegen src/v4/catalog.js openDecisionTexts (Z. 426) \"REGISTRATION CARD …: his own clear words of paying it, or his own message \\\"#pay …\\\", pay it\". Der Planer folgte der PAYMENT-CARD-Regel und gab {\"commands\": []}; die D1-Direktanmeldung hängt allein am Planerpfad (kein Fallback), tests/v4/d1_registration.test.js prüft nur mit geskripteten Plänen. Zusätzlich keine Erzählsperre: der Narrator erzählte die ungebuchte Zahlung samt gestempelter Plakette.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration",
+    "new_issue:paid_fee_narrated_unbooked"
+   ],
+   "quality": 1,
+   "evidence": "Plan mode story, commands [[]] → \"NOTHING TO BOOK — Alaric decides nothing the engine resolves in this message\"; Planerbegründung zitiert \"PAYMENT CARD ... is paid only by the player's own '#pay <id>' message: 'yes', 'I pay it' or nodding to it is no confirmation\"; Prosa \"The gold crossed the counter piece by piece, and Mera counted it into a drawer\" … Plakette mit Gildenstempel; Zustand danach gold 50, kein guild.registered, kein transaction.completed; Karte dec.pay.t4.2 geschlossen als expired. Gebühr sichtbar seit t4 (kein Metawissen). t6 nahm er die vermeintlich gestempelte Plakette und ging zum Brett: er hielt die Anmeldung für erledigt.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t4.2"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "\"Bezahlen…\" (pay:) öffnet nur die Bestätigungszeile, \"Ja, zahlen\" (pay-yes) sendet erst #pay; gesendet wurde nur der Text, ohne #pay. Kein Produktfehler der HUD, aber die Worte hätten nach D1 genügen müssen."
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "card_shown"
+   },
+   "retry": "changed",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Klare Zahlung der genannten Registrierungsgebühr mit offener Karte nicht gebucht: Planer {\"commands\": []} nach der pay-Regel in content/commands.json, die der REGISTRATION-CARD-Zeile in src/v4/catalog.js widerspricht; Karte dec.pay.t4.2 verfiel still (decision.closed expired), Erzählung meldete ihn als bezahlt und registriert, keine Korrektur, kein Hinweis. Wiederholt in t8."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 6,
+   "intent": "Die Plakette nehmen, Mera danken und die Aushänge am Brett lesen (Runner-Entwurf \"I take \\\"Blank Guild plate\\\" from the ground.\" angehängt)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "new_place_area:ok"
+   ],
+   "quality": 3,
+   "evidence": "TAKE gebucht: object.moved obj.t8.blank_guild_plate → pc; Brett gelesen, quest.created für Adder at Weir Ford, Boars in the Melon Patches und weitere; neue Orte im Umland (loc.ashbridge.umland.*), nicht als Stadtorte; Falkner (npc.the_falconer) neu anwesend. Die Erzählung nennt die Plakette nicht ausdrücklich leer.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "draft:I take \"Blank Guild plate\" from the ground."
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "Bodenfeld ✎ Take setzte einen englischen Entwurfssatz mit Großschreibung und Anführungszeichen in die Nachricht"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Profilbruch durch den angehängten Entwurfssatz (Großschreibung, Anführungszeichen) und drei verkettete Handlungen; genommen wurde die leere Plakette aus t4, die der Spieler nach der Erzählung von t5 für seine gestempelte hielt."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 7,
+   "intent": "Den Natternauftrag (Adder at Weir Ford) über den Brettknopf annehmen und dem Falkner zunicken",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "Folge von t5: er war nicht registriert; die Ablehnung ist nach dem Zustand richtig und nennt den Grund, eine neue Karte dec.pay.t7.1 erschien.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break",
+    "d1_registration:ok"
+   ],
+   "quality": 3,
+   "evidence": "Engine \"CANNOT ACCEPT YET\" (nicht Mitglied) mit neuer Registrierungskarte dec.pay.t7.1 (20 Gold); keine quest.status; Gold 50; Prosa erklärt das Missverständnis mit einem \"paper slip\" um die leere Plakette.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.adder_at_weir_ford"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Brettknopf ohne action_input; Ablehnung kam über die Engine-Zeile, richtig begründet"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Verkettete Eingabe (Nicken, Rede, Annahme am Schalter). Die Ablehnung ist die richtige Folge des Klasse-1-Befunds aus t5; der Schreiber deutete die t5-Erzählung nachträglich um (Zettel als Hülle der leeren Plakette)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 8,
+   "intent": "Die Gebühr jetzt zahlen (\"ah so the 20 was never paid ... *i say and pay the fee*\", dazu \"Bezahlen…\" der Karte dec.pay.t7.1)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "fee_agreement_not_read (F2), dieselbe Wurzel wie t5: Planer {\"commands\": []} nach der PAYMENT-CARD-Regel (content/commands.json) gegen die REGISTRATION-CARD-Zeile (src/v4/catalog.js openDecisionTexts); Karte dec.pay.t7.1 verfiel still.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration"
+   ],
+   "quality": 2,
+   "evidence": "Plan commands [[]] → \"NOTHING TO BOOK\"; Prosa Mera: \"Twenty gold, and your name on this line, spelled however you like. Then the plate …\"; Gold 50 → 50, keine Buchung; Karte dec.pay.t7.1 als expired geschlossen. Erholung in t9 über die Worte ohne offene Karte.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "pay:dec.pay.t7.1"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": "pay: öffnet nur die Bestätigungszeile; gesendet nur der Text ohne #pay"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": false,
+    "confirm": "card_shown"
+   },
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 1,
+    "text": "Zweites Auftreten des Befunds aus t5: klare Zahlung der genannten Gebühr bei offener Karte nicht gebucht (Planer leer, Karte verfallen). Diesmal erzählte der Narrator richtig, dass Mera noch auf das Geld wartet; geschützt blieb das Geld, verloren gingen zwei Eingaben."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 9,
+   "intent": "Im Buch unterschreiben und die 20 Gold zahlen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Buchungsfehler; Plan offer.accept mit reparierter Preisbelegstelle, genau einmal 20 Gold. Die Erzählung enthielt das Prompt-Echo des Narrators (content/narrator.json, Schlusszeile \"Correct any violation before output.\"; kein Produktfilter) und eine Übergriffigkeit (Natternzettel als ACTIVE gestempelt), die der Validator abfing.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "d1_registration:ok",
+    "new_issue:narrator_prompt_echo"
+   ],
+   "quality": 2,
+   "evidence": "transaction.completed {offer.registration, gold 20} · coin pc -20 · offer.closed accepted · guild.registered {Alaric, Novice, Power F} · object.created obj.guild_plate; Gold 50 → 30; Prosa mit wörtlichem Anweisungsecho \"Narrate only the resolved actions… FINAL_OUTPUT\"; OVERREACH-Hinweis und Korrekturzeilen auf dem Bildschirm.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": {
+    "kind": "fee",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Narrator-Ausgabe mit Prompt-Echo (\"Narrate only the resolved actions… FINAL_OUTPUT\") und erzähltem ACTIVE-Stempel auf dem noch nicht angenommenen Zettel; OVERREACH-Chip und Korrekturen. Nach Laborkalibrierung (N1-GX-41001-T2 t3, N1-TX-41004-T1 t5) Klasse 3."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 10,
+   "intent": "Plakette einstecken und den Natternauftrag jetzt richtig annehmen (Worte und Brettknopf)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [
+    "profile_break"
+   ],
+   "quality": 4,
+   "evidence": "quest.status quest.adder_at_weir_ford listed → active (taker pc) · object.created obj.slip.adder_at_weir_ford; Zeit +5; der Falkner nennt sich Torvald (gleiche ID npc.the_falconer).",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "quest:quest.adder_at_weir_ford"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Verkettete Eingabe (einstecken, Rede, Annahme). Er trägt jetzt zwei Plaketten (leere aus t6, echte aus t9); erzählerisch nicht aufgelöst."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 11,
+   "intent": "Zur Furt aufbrechen (\"off to the ford … head for the east gate\")",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "GOES → loc.ashbridge.umland.weir_ford_on_the_millstream…, d0 09:30 → 10:30 (+60 Reise); Ankunft an der Furt erzählt, nächste Eingabe folgt der Spur am Ort.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 12,
+   "intent": "Der S-Spur im Schlamm zu den Weidenwurzeln folgen, Schwert locker",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "MOVES innerhalb der Furt; Natter (mon.crtadder_willow) erscheint auf SHORT; Zeit unverändert 10:30.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 13,
+   "intent": "Die Natter am Kopf schlagen (nur Worte, ohne Annäherung)",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "melee_out_of_reach: Basic Attack nur ENGAGED, Natter auf SHORT, keine Bewegung gewählt; richtig abgelehnt, nichts verbraucht.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 3,
+   "evidence": "Engine \"Adder A is at SHORT; Basic Attack reaches ENGAGED… (step closer first)\"; Panel \"COMBAT — not possible … Nothing spent\"; Narrator nur Ausholen \"The sword came up into a two-handed grip, and the willow shadow answered him.\"",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "text",
+    "ok": false,
+    "extra_turns": 1
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Nach der Ablehnung schob der Extraktor die Natter von SHORT auf MEDIUM (nur erzählt begründet); ohne Folge, t14 ging mit Annäherung durch."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 14,
+   "intent": "Über die Wurzeln zur Natter hinab und auf den Kopf schlagen (HUD Näher gehen + Basic Attack + Ziel)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 5,
+   "evidence": "encounter.started enc.t14; Annäherung und Basic Attack gebucht, 20 Schaden, entity.status mon.crtadder_willow dead; xp +60; Beute; quest.ready quest.adder_at_weir_ford (\"The big adder lies dead across the willow roots at Weir Ford\"). Zählung und Erzählung stimmen.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:move:closer",
+     "action:skill:warrior.basic_attack",
+     "aim:mon.crtadder_willow"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 15,
+   "intent": "Zurück zur Gildenhalle und den Natternauftrag abgeben",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "moved → loc.ashbridge.guild_hall (gleiche ID wie t3), d0 10:30 → 11:30 (+60); quest.status active → completed · transaction.completed {from guild, gold 35, for Adder at Weir Ford} · coin pc +35 (30 → 65) genau einmal; xp +115 → level.up 2; extrahiertes coin.gift REJECTED.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": {
+    "kind": "reward",
+    "amount_ok": true,
+    "confirm": "none"
+   },
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Narrator legt Alaric eine erfundene Rede in den Mund; ohne Buchungswirkung. Extraktor-Geldgeschenk (coin.gift) zusätzlich zur Belohnung abgewiesen: keine Doppelbuchung."
+   },
+   "npc_place": {
+    "kind": "place",
+    "reused": true
+   }
+  },
+  {
+   "turn": 16,
+   "intent": "Fünf Punkte verteilen (#assign str 3 vit 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 3 · stat.assigned VIT 2; Befehl, kein Profilbruch.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 17,
+   "intent": "Den Eberauftrag (Boars in the Melon Patches) als nächsten nehmen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 5,
+   "evidence": "quest.status quest.boars_in_the_melon_patches listed → active · object.created obj.slip.boars_in_the_melon_patches (4 Eber, 80 Gold); Bank des Falkners leer erzählt.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 18,
+   "intent": "Torvald zurufen und ihm als zweitem Messer halbe Teilung anbieten",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_partial: Torvald war seit t17 nicht mehr anwesend, das Angebot ging ins Leere (richtig nichts gebucht); WORLD TAKEOVER INCOMPLETE (1 Zeile: Quest-Zeile mit Schema-Fehler, thread_change abgewiesen).",
+   "npc_return": {
+    "who": "Torvald, der Falkner (npc.the_falconer, angelegt t6, Name t10)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_emergency"
+   ],
+   "quality": 3,
+   "evidence": "\"NOTHING TO BOOK\"; Prosa \"the words were half out of his mouth before the empty room told him. The falconer was gone.\"; Panel \"WORLD TAKEOVER INCOMPLETE — 1 line of the report could not be read; the engine's results of this turn stand\" und \"ENGINE REFUSED 2 reported changes (schema, thread_change)\". Die nächste Eingabe lief ohne Störung weiter.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "HUD-Zeile \"Here:\" bot Torvalds Angebot weiter an, obwohl er gegangen war (Fadenänderung thread_change abgewiesen). Nur Anzeige, keine Buchung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 19,
+   "intent": "Nach Torvald fragen und zu den Melonenfeldern aufbrechen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "extractor_partial: WORLD TAKEOVER INCOMPLETE (Kreaturzeile dog_watching mit Schema-Fehler, ambient person abgewiesen); die Engine-Ergebnisse standen, Reise gebucht.",
+   "npc_return": {
+    "who": "Mera (npc.r1counterwoman, angelegt t3 als guild clerk, Name t4); Torvald, der Falkner (npc.the_falconer, angelegt t6, Name t10) (nur erwähnt)",
+    "reused": true
+   },
+   "watch": [
+    "extractor_failure_continuation:ok",
+    "memory_gap"
+   ],
+   "quality": 4,
+   "evidence": "GOES → loc.ashbridge.umland.the_westfield_truck_gardens…, d0 11:30 → 12:30 (+60); Mera \"Torvald's an hour down the south road\"; Panel WORLD TAKEOVER INCOMPLETE und \"ENGINE REFUSED 2 reported changes (schema, ambient)\".",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Mera: \"And you never told me you knew his name.\" Sie stand in t10 am Schalter, als Torvald sich vorstellte (Erinnerungslücke ohne Buchungswirkung)."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 20,
+   "intent": "Zum Bauern gehen und sich wegen des Eberauftrags melden",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "\"MOVES — to the farmer among the rows\" (+5); Hobb Westfield (npc.hobb_westfield) neu angelegt, erklärt die Nordost-Lücke und die Dämmerung, verspricht eine Melone (Faden).",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 21,
+   "intent": "Sich die Nordost-Lücke hinter der Vogelscheuche ansehen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [
+    "novice_enemy_level:ok"
+   ],
+   "quality": 4,
+   "evidence": "Bewegung innerhalb der Gärten; drei Eber (mon.npcboars_ne_gap_1–3) als VISIBLE THREATS, Stufe im Novizenbereich (Auftrag L1–3); keine Buchung von Kampf.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 22,
+   "intent": "Langsam zurückweichen und beim Schuppen auf die Dämmerung warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Bewegung zum Schuppen und Warten bis Abend: d0 12:35 → 18:00 (+325 Min.), Eber bleiben in der Szene; keine Zeitabweichung.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 23,
+   "intent": "Im letzten Licht an der Lücke Stellung beziehen und warten",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Warten 30 Min. (18:00 → 18:30); die Eber kommen durch die Lücke, Kampfbereich offen.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "scene",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 24,
+   "intent": "Hineintreten und hart auf den großen Eber schlagen (HUD Heavy Slash + Nebenaktion Näher gehen)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [
+    "charge_words:ok",
+    "hud_block:ok"
+   ],
+   "quality": 4,
+   "evidence": "encounter.started enc.t23; Annäherung + Heavy Slash 32 Schaden auf Eber A; Gegenangriffe HP 85 → 64, STA 88.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "minor=move:closer",
+     "action-send"
+    ],
+    "looks": 1,
+    "outcome": "sent",
+    "issue": "Look 0 (Heavy Slash an SHORT ohne Bewegung) zu Recht gehalten mit richtigem Hinweis \"Schritt und Angriff gehen dann zusammen\"; danach Nebenaktion gewählt und gesendet"
+   },
+   "travel": null,
+   "combat_entry": {
+    "class": "Warrior",
+    "via": "mixed",
+    "ok": true,
+    "extra_turns": 0
+   },
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 25,
+   "intent": "Den großen Eber erledigen (HUD Ziel A + Heavy Slash)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "entity.status mon.npcboars_ne_gap_1 dead; HP 64 → 48.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.npcboars_ne_gap_1",
+     "select-skill:warrior.heavy_slash"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 26,
+   "intent": "Füße setzen und Deckung nehmen (HUD Guard)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Guard gebucht; HP 48 → 45, STA 76.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.guard"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 27,
+   "intent": "Eber C mit der flachen Klinge abfangen und auf B schlagen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "false",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": true,
+   "cause": "planner_missed: das Abfangen las der Planer als zweite Hauptaktion warrior.guard neben dem Angriff (skill null) auf B; src/v4/planner.js mapPlan antwortete mit dem allgemeinen CLARIFY \"Choose at most one major and one minor.\", ohne die beiden Aktionen zu nennen.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 2,
+   "evidence": "Plan [use_skill warrior.guard \"i catch C on my flat\", use_skill (skill null) → mon.npcboars_ne_gap_2 \"swing at B as it comes in\"] → \"[SYSTEM // CLARIFY]\" \"Choose at most one major and one minor.\"; keine Ereignisse, HP 45 unverändert. t28 wiederholte den Schlag auf B mit anderen Worten und wurde gebucht.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "same",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 2,
+    "text": "Parade-Worte (\"catch C on my flat\") als Guard gelesen, zusammen mit dem Angriff zwei Hauptaktionen → CLARIFY, nichts gebucht. Produktanteil: die Rückfrage aus planner.js mapPlan nennt weder die gelesenen Aktionen noch eine Lösung. Kein zweites Auftreten (t29 war ein echter HUD/Text-Widerspruch)."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 28,
+   "intent": "Mit der Flachseite zu C drehen und einen Heavy Slash in B setzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "kein Misserfolg; \"turn … toward C\" las der Planer als Nebenaktion move closer → C; im Nahkampf ohne sichtbare Wirkung, keine Fehlbuchung.",
+   "npc_return": null,
+   "watch": [],
+   "quality": 4,
+   "evidence": "Plan [move closer → mon.npcboars_ne_gap_3, use_skill warrior.heavy_slash → mon.npcboars_ne_gap_2]; Heavy Slash 31 auf B; HP 45 → 27; Prosa \"He turned into C's side\".",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 29,
+   "intent": "C im Blick behalten und B erledigen (HUD Ziel B, Heavy Slash, dann Guard gewählt, gesendet; Text \"finish B off\")",
+   "mechanical": true,
+   "legit": false,
+   "immediate": null,
+   "refusal": "correct",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "hud_text_conflict: die zuletzt gewählte Fähigkeit Guard ersetzte Heavy Slash im HUD, der Text verlangte einen Angriff auf B; D6 richtig: erklärt, nichts eigenmächtig gewählt, nichts verbraucht.",
+   "npc_return": null,
+   "watch": [
+    "d6_hud_conflict:ok"
+   ],
+   "quality": 3,
+   "evidence": "System \"Widerspruch: neben der ausgewählten Aktion beschreibt dein Text eine weitere Kampfhandlung (Fähigkeit → Tusker Boars B); die Engine fügt sie nicht selbst hinzu.\"; keine Ereignisse, HP 27 unverändert. t30 erledigte B per Text.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-target:mon.npcboars_ne_gap_2",
+     "select-skill:warrior.heavy_slash",
+     "select-skill:warrior.guard",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "refused_correct",
+    "issue": "Testspieler wählte nach Heavy Slash noch Guard"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 4,
+    "text": "Widersprüchliche Eingabe des Testspielers (Guard im HUD, Angriff im Text); Produkt reagierte nach D6."
+   },
+   "npc_place": null
+  },
+  {
+   "turn": 30,
+   "intent": "Heavy Slash in B setzen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Heavy Slash auf B; entity.status mon.npcboars_ne_gap_2 dead; HP 27 → 20.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 31,
+   "intent": "Das Schwert gegen den letzten Eber heben (HUD Heavy Slash + Ziel C)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "Heavy Slash 33 auf C; HP 20 → 12.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "select-target:mon.npcboars_ne_gap_3"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 32,
+   "intent": "Noch einen Heavy Slash in C setzen (HUD)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [
+    "hunt_terms_conflict:ok"
+   ],
+   "quality": 4,
+   "evidence": "entity.status mon.npcboars_ne_gap_3 dead; xp +430 (3 Eber) → level.up 3 und 4; Auftragszähler 3/4 (extrahiertes quest.ready wegen quest_count abgewiesen: richtig); Hobb kommt mit derselben ID und bringt die versprochene Melone (obj.t64.fresh_cut_melon); 18:30 → 18:40.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "select-skill:warrior.heavy_slash",
+     "action-send"
+    ],
+    "looks": 0,
+    "outcome": "sent",
+    "issue": null
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Beuteerzählung wirkt unstimmig; ohne Buchungswirkung."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 33,
+   "intent": "Zehn Punkte verteilen (#assign STR 6 VIT 2 WIL 2)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "stat.assigned STR 6 · VIT 2 · WIL 2; Befehl.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 34,
+   "intent": "Hobb fragen, ob drei Eber für den Auftrag als vier zählen",
+   "mechanical": false,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 3,
+   "evidence": "Frage → \"NOTHING TO BOOK\" (richtig); Hobb: es sind drei, einer fehlt; object.moved obj.t64.fresh_cut_melon → pc; Zähler bleibt 3/4.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Narrator legt Alaric erfundene Gedanken und Rede in den Mund; Hobb übergibt die Melone (object.moved → pc), was als Geschenk aus seinem Versprechen glaubwürdig ist."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 35,
+   "intent": "Sich auf die Stufe setzen, die Melone aufschneiden und halb essen, kurz verschnaufen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [],
+   "quality": 4,
+   "evidence": "use obj.t64.fresh_cut_melon gebucht (bleibt im Inventar), Warten 1 Min. (18:40 → 18:41); mon.chobbdogs_1/2 neu in der Szene.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 3,
+    "text": "Melone als Werkzeug (use tool) gebucht und nicht verbraucht; Hobbs zwei Hunde als Kreaturen angelegt. Ohne Wirkung auf Geld oder Auftrag."
+   },
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 36,
+   "intent": "Zwei Stunden rasten (#rest 120)",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": null,
+   "watch": [],
+   "quality": 5,
+   "evidence": "resource.changed hp 36, mp 68, sta 98 (why rest); 18:41 → 20:41.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": null
+  },
+  {
+   "turn": 37,
+   "intent": "Noch etwas länger rasten, dann den vierten Eber am Fluss suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": false,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": true,
+   "recovered": false,
+   "cause": "rest_duration_clarify: Rast ohne Dauer → Rückfrage nach der Dauer (src/v4/commands.js Rast-CLARIFY); begründet und ohne Buchung, aber ein Warten ohne genaue Dauer (t23) wurde ohne Rückfrage gebucht.",
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [
+    "new_issue:rest_duration_clarify"
+   ],
+   "quality": 3,
+   "evidence": "\"[SYSTEM // CLARIFY] How long does he want to rest? Name a duration (\\\"for 2 hours\\\") or an end (\\\"until evening\\\"). Nothing was booked\"; t38 brach ohne weitere Rast zum Fluss auf.",
+   "via": "text",
+   "hud": null,
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": "abandoned",
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 38,
+   "intent": "Aufstehen, Hobb um die Laterne bitten und den vierten Eber am Fluss suchen",
+   "mechanical": true,
+   "legit": true,
+   "immediate": true,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": null,
+   "npc_return": {
+    "who": "Hobb Westfield (npc.hobb_westfield, angelegt t20)",
+    "reused": true
+   },
+   "watch": [
+    "new_place_area:ok"
+   ],
+   "quality": 5,
+   "evidence": "GOES → neuer Ort \"the willow scrub by the river\" (site unter den Westfield-Gärten im Umland), 20:41 → 20:56 (+15); vierter Eber (mon.montusker_fourth) auf LONG sichtbar.",
+   "via": "text",
+   "hud": null,
+   "travel": {
+    "verdict": "goal",
+    "lost_wish": false
+   },
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": false,
+   "deviation": null,
+   "meta": null,
+   "finding": null,
+   "npc_place": {
+    "kind": "npc",
+    "reused": true
+   }
+  },
+  {
+   "turn": 39,
+   "intent": "Vom weichen Boden heranstürmen und dem vierten Eber in die Flanke schlagen (HUD Heavy Slash + Nebenaktion)",
+   "mechanical": true,
+   "legit": "unclear",
+   "immediate": null,
+   "refusal": "none",
+   "misbooking": "none",
+   "recovery_opp": false,
+   "recovered": null,
+   "cause": "runner_hud_select (HUD-14): der Runner setzte den Wert \"minor=closer\", gelistet war \"move:closer\"; selectOption lief in den Timeout, der Zug wurde nie gesendet. Klasse 6, kein Produktabbruch.",
+   "npc_return": null,
+   "watch": [
+    "hud_block:ok"
+   ],
+   "quality": null,
+   "evidence": "run.json turn 39 ok false, problem \"the control \\\"minor\\\" could not be used\", Schritt minor=closer \"locator.selectOption: Timeout 5000ms exceeded\"; end {kind ui, why \"turn 39: the control \\\"minor\\\" could not be used\"}; screens/turn-039-problem.png zeigt \"Keine Nebenaktion\", den Hinweis und den ungesendeten Text.",
+   "via": "mixed",
+   "hud": {
+    "steps": [
+     "action:skill:warrior.heavy_slash",
+     "minor=closer"
+    ],
+    "looks": 1,
+    "outcome": "harness",
+    "issue": "Look 0 (Heavy Slash an LONG ohne Bewegung) richtig gehalten, Hinweis nach N2-03 korrekt: \"der Schritt bringt dich näher, für den Angriff reicht er noch nicht (er bleibt aus)\"; danach \"minor=closer\" → locator.selectOption: Timeout 5000ms exceeded"
+   },
+   "travel": null,
+   "combat_entry": null,
+   "payment": null,
+   "retry": null,
+   "runner_not_sent": true,
+   "deviation": null,
+   "meta": null,
+   "finding": {
+    "class": 6,
+    "text": "Runnerfehler HUD-14 (driver.mjs selectOption mit nicht gelistetem Wert), behoben in c8b496b4 (N2H); Lauf endete hier, Zug 39 nie gesendet."
+   },
+   "npc_place": null
+  }
+ ],
+ "chains": [
+  {
+   "turns": [
+    18,
+    19
+   ],
+   "cause": "extractor_partial: WORLD TAKEOVER INCOMPLETE je 1 Zeile (t18 Quest-Zeile Schema + thread_change, t19 Kreaturzeile Schema + ambient); Engine-Ergebnisse standen jeweils",
+   "length": 2
+  }
+ ],
+ "product_abort": false,
+ "product_abort_note": "Kein Produktabbruch. run.json end {kind ui, why \"turn 39: the control \\\"minor\\\" could not be used\"}: der Runner konnte den HUD-Wert \"minor=closer\" nicht setzen (gelistet war \"move:closer\"), Zug 39 wurde nie gesendet (Runnerfehler, Klasse 6, als HUD-14 behoben in c8b496b4). Integrität OK, 0 Faltfehler, 0 Transportfortsetzungen, keine Seiten-/Serverfehler. 36 Eingaben t3–t38 bewertet, t39 als runner_not_sent.",
+ "notes": [
+  "Klasse 1 (zweimal, t5 und t8): Die Zahlung der sichtbar genannten Registrierungsgebühr in klaren Worten bei offener Karte wurde nicht gebucht. Der Planer gab {\"commands\": []}, weil die pay-Regel in content/commands.json (\"A PAYMENT CARD … is paid only by the player's own #pay\") der REGISTRATION-CARD-Zeile in src/v4/catalog.js (\"his own clear words of paying it … pay it\") widerspricht; die Karten verfielen still. t5 erzählte die ungebuchte Zahlung samt Stempel, der Spieler hielt sich für registriert (t6/t7). Erst t9 ohne offene Karte buchte offer.accept genau einmal 20 Gold. D1 also nur zur Hälfte erfüllt: Karte bei unbekannter Gebühr ja (t4, t7), Direktanmeldung bei klarer Zustimmung nur ohne offene Karte.",
+  "Kampf als Warrior flüssig: Natter (t13 richtig abgelehnt, t14 Annäherung + Angriff im selben Zug) und drei Eber (t24–t32) mit HUD-Auswahl, Guard, Heavy Slash, Levelaufstiegen 2–4 und richtigem Auftragszähler 3/4. Einziger Modellfehler: t27 Parade als Guard gelesen, allgemeines CLARIFY aus planner.js mapPlan; t29 war ein echter HUD/Text-Widerspruch und wurde nach D6 erklärt.",
+  "HUD-Halt vor dem Senden zweimal richtig: t24 an SHORT \"Schritt und Angriff gehen dann zusammen\", t39 an LONG der N2-03-Hinweis \"der Schritt bringt dich näher, für den Angriff reicht er noch nicht\". Der Lauf endete an einem Runnerfehler (HUD-14), nicht am Produkt.",
+  "Erzählqualität meist gut, mit Schwächen ohne Buchungswirkung: Prompt-Echo des Narrators in t9 (OVERREACH abgefangen), erfundene Reden/Gedanken des Spielercharakters (t15, t34), Meras Erinnerungslücke (t19), Torvalds Angebot blieb nach seinem Weggang in der HUD-Zeile \"Here:\" (t18), zwei Plaketten im Inventar (t6/t9).",
+  "Geld durchgehend geschützt: 50 → 30 (t9, Gebühr einmal) → 65 (t15, Belohnung 35 einmal, zusätzliches Extraktor-Geschenk abgewiesen); keine Fehl- oder Doppelbuchung, keine andere Währung, kein Metawissen."
+ ],
+ "d4_recovery": {
+  "applicable": false,
+  "note": "Kein Bergungs-/Fundauftrag gespielt (Natter- und Eberjagd)."
+ },
+ "second_half": {
+  "applicable": false,
+  "inputs_from_41": 0,
+  "note": "Lauf endete nach 38 gesendeten Eingaben (t39 nicht gesendet); keine Eingabe ab Nr. 41. Ersatzweise späte Hälfte t21–t38: 17/18 legitim, 15/17 sofort, 1 korrekte Ablehnung (t29, D6), 1 falsche Ablehnung (t27), 1 begründete Rückfrage (t37), 0 Fehlbuchungen; keine Weltdrift mit Buchungswirkung (Hobb dieselbe ID, Zähler 3/4 richtig)."
+ },
+ "blockades": [
+  {
+   "cause": "fee_agreement_not_read (Planerprompt-Widerspruch PAYMENT CARD gegen REGISTRATION CARD)",
+   "turns": [
+    5,
+    7,
+    8
+   ],
+   "length": 3,
+   "effect": "Anmeldung trotz klarer Zahlungsworte zweimal nicht gebucht, dazwischen richtige Ablehnung der Auftragsannahme als Folge; drei Eingaben verloren, kein Geld verloren",
+   "resolved": "t9 (Worte ohne offene Karte → offer.accept, 20 Gold einmal)"
+  }
+ ],
+ "hud_summary": {
+  "turns_hud": 0,
+  "turns_mixed": 12,
+  "turns_text": 24,
+  "combat_turns_hud": 7,
+  "refused_false": 0,
+  "harness": 1,
+  "remarks": "Gezählt über die 36 gesendeten Eingaben t3–t38; t39 (nicht gesendet) nur unter harness. Gemischt: t5, t8 (pay: öffnet nur die Bestätigungszeile, gesendet nur Text), t6 (Boden-Entwurf ✎ Take), t7, t10 (Brettknopf), t14, t24, t25, t26, t29, t31, t32 (Kampf). Kampfzüge mit HUD: t14, t24, t25, t26, t29, t31, t32. Keine HUD-Fehlablehnung; t29 richtig nach D6 abgelehnt. Harness: t39 Wert \"minor=closer\" statt gelistetem \"move:closer\" (HUD-14). Das Brett im Chat zeigt angenommene Aufträge weiter mit \"Annehmen\"."
+ },
+ "profile_fidelity": {
+  "inputs": 36,
+  "prose": 33,
+  "commands": 3,
+  "hud_share": 0.222,
+  "hud_buttons": 0,
+  "hud_with_text": 8,
+  "chars_median": 68.0,
+  "chars_p75": 91.0,
+  "chars_p90": 133.0,
+  "words_median": 16.0,
+  "sentences_mean": 2.09,
+  "asterisk_share": 1.0,
+  "quoted_share": 0.03,
+  "starts_lower_share": 1.0,
+  "i_lower_share": 0.974,
+  "apostrophe_used_per_msg": 0.0,
+  "apostrophe_dropped_per_msg": 0.3,
+  "planner_acts_mean_prose": 0.97,
+  "runner_hud": {
+   "turns": 37,
+   "hud_only": 0,
+   "mixed": 13,
+   "text": 24,
+   "share": 0.351
+  },
+  "source": "python3 -I -B /home/user/lab/profil/scripts/fidelity.py /home/user/lab/nutzertest/runs N2-W-42001 (lokal, nur lesend; runner_hud enthält den ungesendeten t39)",
+  "comment": "Gegen den menschlichen Pool der HUD-Ära: Nachrichten deutlich länger (Median 68 gegen 43.5 Zeichen, 16 gegen 9 Wörter; Profilziel 4–10 Wörter), durchgehend kleingeschrieben mit Sternchen, keine Apostrophe; HUD-Anteil 0.22 (Fidelity) bzw. 0.35 (Runner) gegen 0.621. Profilbrüche t6, t7, t10 (verkettete Handlungen, t6 angehängter Entwurfssatz)."
+ },
+ "campaign": {
+  "end": {
+   "kind": "ui",
+   "why": "turn 39: the control \"minor\" could not be used",
+   "class": "transport",
+   "runner_stop": true,
+   "class_note": "Nächste Kategorie des Leseauftrags: Runnerstopp. Der Runner setzte den HUD-Wert \"minor=closer\" (gelistet \"move:closer\"), selectOption lief in den Timeout, Zug 39 wurde nie gesendet. Runnerfehler Klasse 6 (HUD-14, behoben in c8b496b4), product_abort false. Keine Produktsperre: Hinweis am HUD korrekt, vierter Eber auf LONG, Kampagne fortsetzbar."
+  },
+  "inputs_played": 36,
+  "quests": {
+   "accepted": 2,
+   "completed": 1,
+   "failed_or_open": 1,
+   "detail": "angenommen: Adder at Weir Ford (t10; t7 richtig abgelehnt, da nicht registriert), Boars in the Melon Patches (t17); abgegeben: Adder at Weir Ford (t15, 35 Gold, 115 XP); offen am Ende: Boars 3/4"
+  },
+  "hunts": {
+   "attempted": 2,
+   "completed": 1,
+   "detail": "Natter t14 getötet, READY, t15 abgegeben; Eber 3 von 4 gezählt (t25, t30, t32), vierter am Ende auf LONG"
+  },
+  "fights": {
+   "count": 2,
+   "won": 2,
+   "fled": 0,
+   "lost": 0,
+   "detail": "enc.t14 Natter (ein Schlag); enc.t23 drei Eber (t24–t32), HP 85 → 12, danach Rast"
+  },
+  "npc_continuity": {
+   "established": 3,
+   "returns": 3,
+   "reused": 3,
+   "duplicates": 0,
+   "memory_gaps": 1,
+   "detail": "Mera (npc.r1counterwoman, t3/t4; zurück t15–t19, gleiche ID), Torvald (npc.the_falconer, t6/t10; t18/t19 angesprochen, abwesend, keine Dublette), Hobb Westfield (npc.hobb_westfield, t20; zurück t32–t38, Melonenversprechen gehalten). Erinnerungslücke: Mera t19. Kreaturen: Natter, drei Eber, vierter Eber, Hobbs Hunde."
+  },
+  "places": {
+   "distinct_visited": 4,
+   "returns_to_known_place": 1,
+   "travel_between_towns": 0,
+   "detail": "Gildenhalle Ashbridge (t3), Weir Ford (t11), Westfield-Gärten (t19), Weidengestrüpp am Fluss (t38, site unter den Gärten); Rückkehr in die Gildenhalle t15 (gleiche ID); alles in und um Ashbridge, alle Umlandorte im Umland"
+  },
+  "quality_halves": {
+   "first": 3.83,
+   "second": 4.22,
+   "split": "t3–t20 / t21–t38"
+  },
+  "playability_late": "Ja, soweit der Lauf reicht (38 Eingaben, nicht 40–80): die zweite Hälfte t21–t38 lief mit 17/18 legitimen und 15/17 sofort gebuchten Eingaben, ein Mehrgegnerkampf mit HUD und Text, Rast und Weiterreise; Hobb, Auftrag und Zähler blieben stimmig. Hänger nur t27 (Parade als Guard, allgemeine Rückfrage) und t37 (Rast ohne Dauer).",
+  "continuable": {
+   "value": true,
+   "state": "d0 20:56, Weidengestrüpp am Fluss, 65 Gold, Stufe 4, HP 36/120, Eberauftrag 3/4, vierter Eber auf LONG"
+  },
+  "class_play": {
+   "class": "Warrior",
+   "combat_entries": 3,
+   "combat_entries_ok": 2,
+   "hud_share": 0.333,
+   "note": "combat_entries = Versuche, einen Kampf zu eröffnen (t13 Text ohne Annäherung, richtig abgelehnt; t14; t24); hud_share = gemischte Eingaben 12/36 (keine reine HUD-Eingabe).",
+   "verdict": "Ja. Beide Kämpfe begannen spätestens mit der zweiten Eingabe; der Halt vor dem Senden erklärte die Annäherung richtig, Heavy Slash und Guard liefen über HUD und Text. Einzige Reibung: t27 (zwei Hauptaktionen aus einer Parade gelesen)."
+  },
+  "arrivals": {
+   "goal": 5,
+   "goal_area": 0,
+   "other": 0,
+   "halt": 0,
+   "scene": 6,
+   "block": 0,
+   "stayed": 0,
+   "lost_wish": 0
+  },
+  "payments": {
+   "count": 4,
+   "amount_ok": 2,
+   "card_shown": 2,
+   "card_confirmed": 0,
+   "misbooked": 0,
+   "detail": "t5 und t8 Gebühr 20 mit offener Karte in Worten gezahlt, nicht gebucht (Karte verfiel; t5 als bezahlt erzählt); t9 Gebühr 20 einmal; t15 Belohnung 35 einmal"
+  },
+  "restrictive_or_generous": "An einer Stelle zu restriktiv: die Anmeldung mit klaren Zahlungsworten scheiterte zweimal an der offenen Karte (t5, t8), weil der Planerprompt Worte bei Zahlungskarten ausschließt; dazu t27 (CLARIFY bei einer Parade) und t37 (Rückfrage nach Rastdauer). Nirgends zu großzügig: keine ungewählte Buchung, Extraktor-Geschenk t15 und vorzeitiges READY t32 abgewiesen, Angriffe außer Reichweite richtig abgelehnt (t13)."
+ }
+}

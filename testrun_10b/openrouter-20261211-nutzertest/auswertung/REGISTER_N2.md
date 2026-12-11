@@ -162,3 +162,173 @@ natürliche Gegenprobe (Phase 2 auf N2), entfernte Regeln, Risiko.
 - N1-T-41004 #12 (Klasse 1): Kauf legt neues Objekt an, das gezeigte Story-Objekt bleibt beim Schmied (displayedWare
   verbindet ohne Ausrüstungsprofil nicht) – Geld und Ware korrekt, Phantom-Doppel beim Händler.
 - N1-G-41004-T1 #13: HUD-Hinweis an LONG (behoben in N2-03).
+
+# Phase 2 (freie Langkampagnen)
+
+## HUD-14 Auswahlwert ohne Listeneintrag (Klasse 6, nur Runner) – `c8b496b4`, Kandidat N2H
+- Befund: N2-W-42001 Zug 39 (Warrior, N2): Im Blick nach „Kampf beginnen“ wählte der Spieler
+  ["action:skill:warrior.heavy_slash", "minor=closer"]; die Nebenaktion „minor“ hat die Werte „move:closer“, „move:away“ …
+  selectOption warf, der Lauf endete nach 38 Eingaben („the control "minor" could not be used“).
+- Bedeutung: kein Produktfehler; ein Mensch kann keinen nicht gelisteten Wert wählen. Kampagne verloren (Laufabbruch Klasse 6).
+- Lösung: driver.mjs prüft bei einer Auswahl die Werte; ein Wert ohne Listeneintrag ist ein Blick mit den Werten, nichts gesendet.
+- Rot/Grün: tests/live_runner/hud14_select.test.js (rot ohne Änderung; Schutz: gelisteter Wert wird echt gewählt).
+- Produktcode gegenüber N2 `65d26460` unverändert; N2H = N2 + HUD-14. Wiederholung N2-W-42001-T1 auf N2H.
+
+## PROFIL-v3 Spielerprofil nach Welle A (Testspieler, kein Produkt) – `cf466265`
+- Befund (Profiltreue Welle A, user_v2): Prosa-Median 68/74/80 Zeichen (W/R/M), Wörter 15–16 (Mensch 55/11, HUD-Ära 43,5/9);
+  Bedienzüge 13/33/28, davon ohne Worte 0/4/1 (Mensch HUD-Ära 65 von 81 HUD-Eingaben ohne eigene Worte); R #7 und #55
+  „*i press the accept control …*“ neben dem Klick (Klasse 4).
+- Änderung: user_v3 (3–8 Wörter; Bedienung meist ohne Worte; Worte beschreiben nie ein Bedienelement; drei wortlose
+  Bedienbeispiele aus der HUD-Ära; maxChars 160). v1/v2 unverändert.
+- Folge für die Auswertung: Welle A (v2) und Welle B/Phase 3 (v3) werden getrennt berichtet; Unterschiede der Erfolgsquote
+  zwischen N2 und späteren Kandidaten sind nicht allein dem Produkt zuzuschreiben.
+
+## REG-01 Registrierungskarte im Planerkatalog (D1, Klasse 1, Prompt-Widerspruch) – Kandidat N3
+- Befund: N2-W-42001 #5 „*i pay the 20 gold and finish the registration*“ (Gebühr in #4 genannt, Registrierungskarte
+  dec.pay.t4.2 offen; der Spieler drückte zusätzlich „pay:“, das nur die Bestätigung öffnet, und sandte die Worte): Plan
+  {"commands": []}, NOTHING TO BOOK, Karte verfiel, der Erzähler erzählte die Anmeldung samt Plakette (Klasse 1). #8
+  „my mistake *i say and pay the fee*“ ebenso; #9 ohne offene Karte zahlte (offer.accept). Zwei verlorene Eingaben im
+  Kernablauf des Nutzers.
+- Ursache: Begründung des Planers: Die pay-Zusammenfassung des Vokabulars („A PAYMENT CARD in the catalog is paid only by
+  the player's own "#pay <id>" message: "yes", "I pay it" … is no new pay for it“) widerspricht der Kartenzeile
+  („his own clear words of paying it … pay it“); er wählte die strengere Regel. Engine-Seite richtig: pay oder
+  offer.accept bei offener Karte meldet einmal an und schließt die Karte (Replay).
+- Varianten: (a) pay-Zusammenfassung in content/commands.json ändern (wirkt auf alle Regelwerke und Prompts, auch
+  Regelwerk 1), (b) Kartenzeile nennt die Ausnahme und die Planung (nur wenn eine Registrierungskarte offen ist), (c)
+  Engine bucht bei offener Karte jede Zahlungsabsicht selbst (Wortleser, nein). Gewählt (b).
+- Lösung: catalog.js openDecisionTexts: „REGISTRATION CARD …; NOT paid, he is NOT registered. Unlike the other cards,
+  his own clear words of paying this fee now pay it: plan them as pay of the fee (or offer.accept of the registration
+  offer); his own message "#pay <id>" pays it as well. A question, a doubt, a condition or a delay pays nothing“.
+- Gegenprobe (probes/regcard, aufgezeichnete Planeranfragen #5/#8, nur die Zeile getauscht, Modell und Route der Läufe):
+  alt 18 von 20 gezahlt (dazu im Lauf 0 von 2), neu 18 von 18; „*i pay the fee*“ 2/2; Frage, Aufschub, Bedingung 6/6
+  ungezahlt. Kosten 0,03 USD (Gruppe x).
+- Rot/Grün: tests/replay/nutzertest_reg_card.test.js (Fixture N2-W-42001; Tests 1 und 3 rot auf N2, Test 2 Schutz:
+  einmal angemeldet, Karte zu, #pay danach wirkungslos; andere Karten behalten „only #pay“).
+- Risiko: gering; Zeile nur bei offener Registrierungskarte (Regelwerk ≥ 2).
+
+## CLAR-01 Ablehnung zweier Hauptaktionen nennt beide (D6-Sinn, Klasse 2 → Rückmeldung) – Kandidat N3
+- Befund: N2-W-42001 #27 „*i catch C on my flat and swing at B as it comes in*“: Planer Guard + Angriff (beide Haupt);
+  Ablehnung richtig, Zeile nur „Choose at most one major and one minor.“ ohne Namen. #28 fand den Weg.
+- Lösung: planner.js mapPlan nennt beide Aktionen und ihre Art („Guard and Basic Attack are both major actions; one of
+  them this turn (a minor action can go with it).“). Regel unverändert.
+- Rot/Grün: tests/replay/nutzertest_clarify_slots.test.js (Test 1 rot auf N2; Schutz #28).
+- Risiko: keins (nur Text).
+
+## Welle A – Auswertung (Kandidaten N2 65d26460 / N2H c8b496b4, Profil user_v2)
+| Lauf | Eingaben | legit | sofort | Fehlablehnungen | Fehlbuchungen (geschützt) | 2. Hälfte |
+|---|---|---|---|---|---|---|
+| N2-W-42001 (Runner-Abbruch #39, HUD-14) | 38 | 32 | 28 | 3 | 0 (0) | – |
+| N2-W-42001-T1 (N2H) | 80 | 76 | 64 | 4 | 0 (0) | 33/38 = 0,868 |
+| N2-R-42002 | 80 | 73 | 62 | 7 | 1 (0) | 31/37 = 0,838 |
+| N2-M-42003 | 80 | 74 | 63 | 2 | 3 (0) | 34/38 = 0,895 |
+Kein produktbedingter Abbruch; Geld nie falsch gebucht. Wiederkehrende Blockaden: M Katakomben (#32–#54), M Jungwolf-
+Auftrag (#69–#73), R leise Annäherung mit HUD (#12/#35/#36), W Mendle-Umweg (#75–#77, Planer/Erzähler, Klasse 2).
+
+## DUN-01 Halt am eigenen Zugang eines Dungeons (Klasse 2 → Extraktorzeile, wiederkehrende Blockade) – Kandidat N3
+- Befund: N2-M-42003 #32 GO zu den Old Crown Catacombs; die Antwort brachte ihn an das Kirchhoftor, die Tempelwächter
+  fragten Namen und Anliegen. Extraktor: halt „the shut chapelyard gate, wardens demanding his name and business before
+  the stair“ → Engine ließ ihn eine Stunde draußen im Umland „on the way“. #34 „*i make for the entrance-house and start
+  down the stair*“ → go {new} → neue Umlandstätte mit den Dungeonmonstern; die Ortszeile des Extraktors für die
+  Katakomben fiel am Schema (kind "dungeon_site"). Der Katakombenauftrag blieb bis Laufende unerfüllbar (#43, #54).
+- Ursache: Die GO-Zeile des Extraktors nannte den Zugang („the stair beneath the ruined chapel, watched by the temple
+  wardens“), sagte aber nicht, dass Tor, Hof und Wächter dieser Zugang sind; „before the stair“ las er als Halt davor.
+- Varianten: (a) Engine liest den Haltgrund auf Tornamen (Wortabgleich, nein), (b) Extraktorzeile: Ankunft am Zugang
+  ist Ankunft, kein Halt (gewählt), (c) Schema nimmt Ortszeilen bekannter Orte mit fremdem kind an (Folgeschaden, nicht nötig).
+- Lösung: movement.js travelTargetLines (nur Extraktor): „Reaching that access, its gate or yard or its keepers (met,
+  questioned, kept waiting or turned away there), is arriving at <root>, never a halt; a halt is only what stops him
+  before he gets there.“
+- Gegenprobe (probes/gate, aufgezeichnete Extraktoranfrage #32, nur der Satz ergänzt): alt 0 von 4 angekommen, neu 6 von
+  6; Schutz „kehrt auf halbem Weg um“ bleibt Halt (neu 4/4, alt 2/2). Kosten 0,0095 USD (Gruppe x).
+- Rot/Grün: tests/replay/nutzertest_dungeon_gate.test.js (Fixture N2-M-42003; Test 1 rot auf N2; Test 2: ohne Halt am
+  Tor mit der Wächterin, 60 min, #34 geht in loc.old_crown_catacombs.l1_s1 statt in eine erfundene Umlandstätte).
+  Werkzeug: replayTurn nimmt `extracted` (Extraktorantworten statt der aufgezeichneten).
+- Risiko: gering; Erzählerzeilen unverändert.
+
+## YEAR-01 Jagdauftrag „Yearling Wolves“ mit Zählung erwachsener Wölfe (Klasse 2 → Brettprüfung, Blockade) – Kandidat N3
+- Befund: N2-M-42003 Brett Tag 2 (#68): „Drive the Yearling Wolves from the Tannery Fields“, DEFEAT „wolf“ ×2, habitat
+  life_stage "adult". Die Geschichte folgte dem Titel (zwei Jährlinge), die Zählung dem Habitat („counts: grown wolf
+  kind“): zwei Kills zählten 0 von 2 (#72/#73); der Spieler bemerkte den Widerspruch selbst.
+- Ursache: guild.js habitatWhy prüft die Jungtierwörter nur in DEFEAT.what/unit, nicht im Titel.
+- Lösung: Ein Jagdauftrag auf Erwachsene nennt die gejagte Art auch im Titel nicht jung: ein Jungtierwort der Engine
+  (monsters.json) unmittelbar vor einem Wort der gejagten Art („Yearling Wolves“); sonst wird der Aushang wie andere
+  abgelehnt, der Ersatz der Antwort füllt den Platz (kein weiterer Modellaufruf). Gruppenwort („Cull the Reedsnake
+  Brood“, User10-Brett) ist kein Alter – die erste, breitere Fassung (jedes Jungtierwort im Titel) brach genau diesen
+  Kerntest (tests/v4/user09_10_daily.test.js) und wurde verengt. Jagd auf Jungtiere unverändert.
+- Rot/Grün: tests/replay/nutzertest_young_title.test.js (Brett #68 ohne den Jährlingsaushang, „Cull the Quarry Wolf Pack“
+  bleibt, 4 Aushänge, nur ein Brettaufruf; rot auf N2).
+- Risiko: gering (ein Aushang mehr wird neu erzeugt/ersetzt).
+
+## HUD-15 Leise Annäherung im Text neben gewähltem „Näher gehen“ (Klasse 1, wiederkehrende Blockade) – Kandidat N3
+- Befund: N2-R-42002 #35/#36 „Näher gehen → Tusker Boar A“ gewählt, „*i keep low and sneak closer along the bank,
+  downwind of it*“ getippt: zweimal „Reise statt Bewegung näher“; erst #37 ohne Worte ging. (#12 dasselbe mit der Phase
+  Annäherung+Razor Cut; dort meldete der Planer selbst „conflict“ – nicht geändert.)
+- Ursache: Planerregel zur leisen Bewegung schreibt außerhalb des Kampfs go {scene} mit manner; reconcileHudPlan
+  verglich die Typen go/move. Außerdem hätte auch der korrekte Plan move+manner als „unbekanntes Feld“ gegolten.
+- Lösung: action_input.js reconcileHudPlan: außerhalb eines Kampfs ist ein an „Näher gehen“ gebundenes go zu einem Fleck
+  dieser Szene (nur {scene}, ggf. leise) dieser Schritt, leise ausgeführt (commands.js moveStep: eigener Stealth-Wurf);
+  manner stealth/action ist an diesem Schritt kein Zusatz. Ein Weg zu einem anderen Ort bleibt eine andere Handlung.
+- Rot/Grün: tests/replay/nutzertest_hud_text.test.js (Fixture N2-R-42002; #35/#36 rot auf N2; Schutz: go {new} bleibt
+  abgelehnt, ohne Bindung des Planers bindet die Engine nichts).
+
+## HUD-16 Leeres Fähigkeitsfeld neben gewähltem Angriff (Klasse 1) – Kandidat N3
+- Befund: N2-R-42002 #28 „Basic Attack → Tusker Boar B“ gewählt, „*i strike now at the throat of the lame one*“: Plan
+  skill null → „Fähigkeit: ausgewählt Basic Attack, dein Text nichts“.
+- Lösung: reconcileHudPlan: Ein Feld, das der Plan leer lässt, widerspricht nicht; die Auswahl füllt es (wie HUD-06 in
+  Phasen). Ein anderer Wert bleibt Widerspruch (D6).
+- Rot/Grün: dieselbe Testdatei (#28: Überfallangriff Basic Attack auf Boar B; Schutz: Razor Cut getippt bleibt
+  „Fähigkeit: ausgewählt Basic Attack, dein Text Razor Cut“).
+
+## TAKE-01 Nehmen neben dem Kauf derselben Ware (D3 Besitz, Klasse 1, Fehlbuchung) – Kandidat N3
+- Befund: N2-M-42003 #27 Boden-Entwurf „Take“ + „*i put a coin down beside the pot*“: buy (kein Preis: WANTS) und take
+  des ausgestellten Salbentopfs der Schreiberin → Topf gratis im Gepäck; #28 Kauf für 1 Gold legte einen zweiten Topf an.
+- Lösung: commands.js take: Was ein buy oder angenommenes Angebot derselben Nachricht nennt (ID, Name, Kopfnomen), wird
+  nur durch den Kauf seins („NOT TAKEN — … he is buying it in this message“). Der spätere Kauf bindet dann den Topf vom
+  Tresen: ein Topf für ein Gold.
+- Rot/Grün: tests/replay/nutzertest_take_bought.test.js (#27/#28 rot auf N2; Schutz: Kauf von etwas anderem lässt das
+  Nehmen wie bisher).
+
+## DESK-02 Rückweg in die Stadt und Abgabe in einer Nachricht (Klasse 1) – Kandidat N3
+- Befund: N2-W-42001-T1 #67 „*… start walking back to ashbridge to turn in the quest and sell these skins*“: go
+  loc.ashbridge + turn_in → „CANNOT TURN IN — contracts are turned in at a Guild hall“, der Erzähler zahlte 45 Gold
+  (ungebucht); #68 holte es nach.
+- Ursache: deskWay (Nutzertest Phase 1) leitete Schreibtischschritte nur ohne eigenen Weg zur Halle der Stadt.
+- Lösung: Nach seinem eigenen Weg in eine Stadt mit bekannter Gildenhalle (nicht zur Halle, nicht in einen Dungeon) geht
+  der Schreibtischschritt im selben Weg weiter zur Halle (bekannter Ort, gekoppelt, mit Zeit: 60 + 15 min).
+- Rot/Grün: tests/replay/nutzertest_desk_way.test.js (Fixture N2-W-42001-T1; #67 rot auf N2; Schutz: Weg zur Halle
+  selbst ohne zweiten Weg, Weg anderswohin unverändert).
+- Verengung: Die erste Fassung (jeder eigene Weg vor dem Schreibtischschritt) brach den Phase-1-Schutzfall „deskWay …
+  after his own go“ (Weg zum Stand des Quartiermeisters in der Stadt). Gilt jetzt nur nach einem Weg zur Stadt selbst
+  (settlementOf(Ziel) = Ziel); ein Weg zu einem Ort in der Stadt (Stand, Gasthaus) oder anderswohin bleibt wie bisher.
+- Angepasste Bestandstests (Begründung im Test, Markierung ADAPTED N3 DESK-02): tests/replay/area_k_chain.test.js K1-07:
+  b17-mage#199 („head back … to Ashbridge to turn in … at the Guild hall“) zahlt jetzt bei Ankunft in #199 statt erst im
+  Paar #211; Summen 29 Abschlüsse/29 Auszahlungen/3415 Gold/18950 EP (Referenzdatei unverändert, alte Summen weiter geprüft).
+- Korpus (accepted.json, Ursache N3-DESK-02, einzeln geprüft): b17-mage#199 (Protokoll: Zuganzeige), b17-warrior#291
+  („… toward the road and Valedorn to turn in the wolf contract …“), b18-warrior#251 („… head back to Alderwatch to turn
+  in … at the Guild hall“), b18-warrior#279 („… head back toward town to turn in the contract“): jeweils Weg weiter zur
+  Halle und Abgabe bei Ankunft statt Ablehnung.
+
+## Korpusabnahme N3 (Replay)
+- Batch (gegen b7e4dc9a): 2235 Fälle, 257 abweichend, alle 257 mit exakter Ausgabe angenommen. Neu: Ursachen N3-YEAR-01
+  (b17-mage#141 „Cull the Half-starved Yearling Wolf at the Lowfields Crofts“ als Jagd auf Erwachsene abgelehnt, Ersatz
+  füllt den Platz; zuvor nur Brettlesung MECH01-board) und N3-DESK-02 (4 Fälle oben).
+- Modern (gegen b7e4dc9a): 298 Fälle, 0 offen. aa-234#43, flint-243#44, slate-242#44 (Ankunft Mossback Warrens, bereits
+  T4) mit neuem Extraktor-Fingerabdruck durch die DUN-01-Zeile; Ausgabe und Welt gegen c8b496b4 unverändert geprüft.
+- HUD-16 passt den HUD-06-Schutz in tests/replay/mechnt_hud.test.js an (ADAPTED N3 HUD-16): ein außerhalb einer Phase
+  leer gelassenes Fähigkeitsfeld wird von der Auswahl gefüllt; eine andere Fähigkeit bleibt „Der Plan hat Ziel, Fähigkeit
+  oder Gegenstand der Auswahl verändert“.
+
+## Offene Regelfrage aus Welle A (nicht geändert)
+- FIN-UNV (N2-W-42001-T1 #36/#37): „Room's four gold, supper's one more, if you can stand up at the table …“ – die
+  Preisprüfung las „if …“ als offene Bedingung (finance_evidence openConditionNear) → Abendessen „unverified“; „room and
+  supper *count out 5 gold*“ (genau 4 + 1) → „NOT AGREED — supper“, ganzer Kauf abgelehnt. Nach Build .142 §6.2 macht
+  seine Bestätigung einen unbestätigten Preis nie bindend (auch nicht über eine Karte, bookPurchase prüft zuletzt).
+  Frage an den Nutzer: Soll unter D3 („Unklares als Karte“) ein unbestätigter Preis, den der Spieler genau nennt, als
+  Bestätigungskarte kaufbar sein? Bis dahin unverändert.
+
+## Weitere Befunde Welle A (beobachten, nicht geändert)
+- R #71 abgeschnittene Erzählerausgabe (finish=length) ungefiltert gezeigt (Klasse 1, einmal).
+- R #67 ff. HUD „Here:“ zeigt eine Spur der Gegend statt des Ortes (threads.js threadHere nach Gebiet; Klasse 1, Anzeige).
+- R #14/#48 Schleichangriffe ohne Überfall (Extraktor bucht „unaware“ nicht; Klasse 2).
+- M #13/#23, R #60/#63 neue nahe Orte auf Reichsebene mit +60 (Ablage neuer Orte; Klasse 2, wiederkehrend).
+- M #39 Rast ohne Standarddauer fragt (Klasse 1), M #51 Einladung + Angriff (eine Art je Nachricht, Regelfrage),
+  M #57 namesKind „restless dead“ (Klasse 1), W-T1 #27 „#passives accept“ (Klasse 1), #53 Bad/Abendessen verwechselt.

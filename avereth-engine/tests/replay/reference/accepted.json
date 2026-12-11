@@ -2,7 +2,7 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage).",
- "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft).",
+ "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
   "T1": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
@@ -27,7 +27,8 @@
   "D3-lot": "Nutzertest D3 (ENT-430): Der Verkauf, den die Antwort für eine Partie zu einem Gesamtpreis erzählt, ist eine Verkaufskarte für die ganze Partie (items, ein Gesamtpreis); vorher je Gegenstand eine Karte mit demselben Gesamtpreis (zweimal #pay hätte doppelt verkauft). Eigens bepreiste Verkaufsschritte bleiben eigene Karten (b18-rogue#196 unverändert).",
   "D4-desk": "Nutzertest Phase 1 (N1-G-41001-T1 #13, Kandidat N2): Ein Schalterschritt (quest.turn_in, guild.register, guild.promote) in einer Stadt mit bekannter Gildenhalle, außerhalb der Halle, ohne eigenen Weg davor, außerhalb von Kampf und Dungeon, geht als gekoppelter Weg zuerst in die Halle (commands.js deskWay, 15 min wie ein Stadtweg); der Schritt prüft am Schalter wie sonst. Vorher „contracts are turned in at a Guild hall“, und der Erzähler erfand einen geschlossenen Schalter.",
   "N3-YEAR-01": "Nutzertest N3 YEAR-01 (guild.js habitatWhy): Ein Jagdauftrag auf Erwachsene nennt die gejagte Art im Titel nicht jung (Jungtierwort der Engine unmittelbar vor einem Wort der Art). Ein solcher Aushang wird wie andere abgelehnt, der Ersatz der Antwort füllt den Platz. Natürlicher Anlass: N2-M-42003 „Drive the Yearling Wolves“ mit life_stage adult, zwei getötete Jährlinge zählten 0 von 2.",
-  "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67."
+  "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67.",
+  "N4-BACK-01": "Nutzertest N4 BACK-01 (world.js, D5): Zeigt eine Antwort weniger Tiere einer Art, als hier kürzlich zurückgelassen wurden, sind es welche von ihnen (so verletzt wie sie waren, zuerst eine ganze Gruppe genau dieser Größe, sonst der Reihe nach), statt die Rückkehr als group_unclear abzulehnen. Nie unverletzte Kopien; Tote und lange Zurückgelassene bleiben außen vor. Natürlicher Anlass: N3-W-42004 Zug 23–29 (sechs Eingaben ohne Ziel)."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1571,6 +1572,12 @@
    "category": "mechanical",
    "cause": "N3-DESK-02",
    "reason": "„I wash and bind the thigh wound, then walk down to the quarry road and head back toward town to turn in the contract.“ Sein Weg in die Stadt geht weiter zur Gildenhalle (bekannter Ort, gekoppelt, mit Zeit); die Abgabe folgt dort bei Ankunft statt abgelehnt zu werden."
+  },
+  "b18-warrior#392": {
+   "fingerprint": "sha256:9b26b067e148ac0be24f339dc2f413f00947656613de7593d40d8149d166b31e",
+   "category": "mechanical",
+   "cause": "N4-BACK-01",
+   "reason": "„I rest here another two hours … then move quietly toward the rooting sounds beyond the bramble rise.“ Die Antwort zeigt die große Sau und den jüngeren Keiler im Suhlenkessel, je als ein Tier (count 1); beide waren hier zurückgelassen. Bisher zweimal group_unclear und kein Tier da; jetzt sind es genau die beiden ursprünglichen Tiere (mon.monboar_sow_oak_fold, mon.monboar_young_oak_fold), keine Kopie, keine neue Kreatur."
   }
  },
  "engine": "4.3.0-c.6.6.287"

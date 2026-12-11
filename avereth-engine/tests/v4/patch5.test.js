@@ -448,8 +448,12 @@ test('patch 5 (19): the same individuals when clearly meant: the survivors trail
     await say(g, '*I go back into the cave*', { type: 'go', to: cave, quote: 'I go back into the cave' });
     const r = await g.reply('A wolf growls in the dark.', { expected: { 1: { arrived: true, at: cave, with: null } }, deltas: [wolvesNew('wolf', 1, 'MEDIUM', null, 1)] });
     s = g.state();
-    assert.equal(creatures(s).length, 2, 'nothing picked, nothing made');
-    assert.ok(rejectedRules(r).includes('group_unclear'));
+    // ADAPTED (Nutzertest N4 BACK-01, D5): "one of the two" was a question (nothing picked, nothing made); in N3-W-42004 #47 that
+    // refusal left the story's boar out of the world and four attacks on it found no target. Now the one wolf the story shows
+    // is one of the pair, as it was; still nothing is made
+    assert.equal(creatures(s).length, 2, 'nothing made');
+    assert.equal(s.scene.present.filter((id) => pair.includes(id)).length, 1, 'one of the pair is here again');
+    assert.ok(!rejectedRules(r).includes('group_unclear'));
 });
 
 test('patch 5 (20): no pursuit over any distance: a pack left behind on a stretch of road is not who he meets the next day; two groups left in one place are never mixed', async () => {
@@ -464,9 +468,22 @@ test('patch 5 (20): no pursuit over any distance: a pack left behind on a stretc
     await say(g, '*I go back into the cave*', { type: 'go', to: cave, quote: 'I go back into the cave' });
     const r = await g.reply('Two wolves are there.', { expected: { 1: { arrived: true, at: cave, with: null } }, deltas: [wolvesNew('wolves', 2, 'MEDIUM', null, 1)] });
     s = g.state();
-    assert.equal(creatures(s).length, 4, 'neither pack picked, none made');
-    assert.ok(rejectedRules(r).includes('group_unclear'));
+    // ADAPTED (Nutzertest N4 BACK-01, D5): two of the four left here were a question; now they are one whole pack of two (the
+    // packs are not mixed), none is made
+    assert.equal(creatures(s).length, 4, 'none made');
+    const back = s.scene.present.filter((id) => s.entities[id]?.kind === 'creature');
+    assert.equal(back.length, 2);
+    assert.equal(new Set(back.map((id) => s.entities[id].group)).size, 1, 'one pack, not mixed');
+    assert.ok(!rejectedRules(r).includes('group_unclear'));
     // a day later the cave's wolves are no longer "a short while ago"
+    // ADAPTED (N4 BACK-01): the pair is here again now; he leaves them once more before the night, so that what the story
+    // shows the next day is measured against wolves left a day ago, as this section meant
+    await say(g, '*I back out to the road*', { type: 'go', to: 'realm.duskreach', quote: 'I back out to the road' });
+    await g.reply('He backs out onto the road.', { expected: { 1: { arrived: true, at: 'realm.duskreach', with: null } }, deltas: [] });
+    await say(g, '*I go back into the cave*', { type: 'go', to: cave, quote: 'I go back into the cave' });
+    await g.reply('The cave is quiet.', { expected: { 1: { arrived: true, at: cave, with: null } }, deltas: [] });
+    s = g.state();
+    assert.ok(!s.scene.present.some((id) => s.entities[id]?.kind === 'creature'), 'none shown, none here');
     await say(g, '*I sleep in the cave mouth until morning*', { type: 'activity', kind: 'sleep', what: null, minutes: 600, until: null, quote: 'I sleep until morning' });
     await g.reply('He sleeps.', { expected: { 1: { minutes: 600, done: true } }, deltas: [] });
     await say(g, '*I go deeper*');

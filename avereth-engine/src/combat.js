@@ -528,7 +528,9 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
     // Hotfix c.6.6.18: a thrown burst (an offensive item) lands where it is thrown: the one it is thrown at must be seen
     const bandArea = charSkill?.effects?.some(e => e.kind === 'area' && e.shape === 'target_band');
     const burst = charSkill?.effects?.find((e) => e.kind === 'area' && e.shape === 'burst') || null;
-    if (target.current.cover === 'full' && (!charArea || burst || bandArea)) return { illegal: `${target.name} is behind full cover (no line of sight)` };
+    // Nutzertest N4 COVER-01 (N3-M-42007 #15): "behind full cover (no line of sight)" named the obstacle, not the way out; the
+    // test player sent the same bolt four times. The refusal says what ends it (D6 sense: the problem and a simple way)
+    if (target.current.cover === 'full' && (!charArea || burst || bandArea)) return { illegal: `${target.name} is behind full cover (no line of sight): no attack reaches it there until it shows itself or he gets a clear view of it (in his words: around the cover, or wait for it)` };
     // ---- character attack (Skill)
     if (actor.model === 'character') {
         const skill = charSkill;

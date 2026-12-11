@@ -12,7 +12,7 @@
 // killed two deer last spring"), is the world's lore, not a fight of the engine.
 import { normText } from '../util.js';
 import { numbersIn } from '../economy.js';
-import { namesKind } from './domain.js';
+import { kindOf, namesKind } from './domain.js';
 import { clausesOf } from './ownership.js';
 import { sceneHandle } from './scene_handles.js';
 
@@ -59,7 +59,13 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
     const creatures = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.id !== 'pc');
     const fighters = Object.values(s.entities || {}).filter((e) => e.id !== 'pc' && (e.profile || s.encounter?.combatants?.[e.id]));
     const anchor = (e) => content.anchors.get(e.anchor || e.profile?.anchor);
-    const ofKind = (noun) => creatures.filter((e) => namesKind(noun, e.species || e.descriptors?.[0] || '', anchor(e)));
+    // Nutzertest N4 KIND-01 (N2-M-42003 #57): the four skeletal dead of the catacombs, two "restless dead" and two "restless
+    // skeleton", all on the skeleton body plan; the story's "skeletons" counted two and it was told to forget two real kills.
+    // For this check of the story against the engine's deaths a word of the body plan's own (content monsters.json aliases:
+    // skeleton, skeletons, skeletal) names the kind as well. A contract's count stays by namesKind alone ("risen bones are no
+    // restless skeletons", tests/v4 8.3; the deer plan's "goat" made sheep wild-goat targets)
+    const planWord = (noun, e) => { const head = kindOf(noun).head; return !!head && (anchor(e)?.aliases || []).some((w) => kindOf(w).head === head); };
+    const ofKind = (noun) => creatures.filter((e) => namesKind(noun, e.species || e.descriptors?.[0] || '', anchor(e)) || planWord(noun, e));
     const dead = (es) => es.filter((e) => e.status === 'dead');
     const here = (es) => es.filter((e) => s.scene.present.includes(e.id) || e.location === s.scene.location);
     // the labels a fighter goes by in the story: its handle in the scene and its name

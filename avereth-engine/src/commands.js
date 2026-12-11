@@ -42,6 +42,17 @@ const HELP = [
 ];
 
 /** Split "#status #skill Power Shot" into commands (left to right, System #1). */
+// Nutzertest N4 CMD-01 (N2-W-42001-T1 #27): "#passives accept" after "POSSIBLE PASSIVE … accept or decline it (#passives)"
+// showed the list and passed over "accept" in silence; he believed the Passive taken, it stayed open to the end. The list
+// commands only show: an answer word after one says so and names the way (his own words; the planner books
+// development.accept/decline), nothing is booked by the command.
+function onlyShows(command, what, arg) {
+    const m = /^(accept|accepts|take|takes|learn|choose|decline|declines|refuse|reject)\b/i.exec(String(arg || '').trim());
+    if (!m) return '';
+    const no = /^(decline|declines|refuse|reject)$/i.test(m[1]);
+    return `\nNOTHING BOOKED — #${command} only shows them. To ${no ? 'decline' : 'take'} an offered ${what}, say it in his own words (for example "${no ? `I decline the ${what.toLowerCase()}` : `I take the ${what.toLowerCase()}`}").`;
+}
+
 export function splitCommands(text) {
     const out = [];
     const re = /#([a-z]+)([^#]*)/gi;
@@ -477,10 +488,10 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
     for (const { name, arg } of splitCommands(text)) {
         switch (name) {
             case 'status': case 'stats': panels.push(status(s, content)); break;
-            case 'skills': panels.push(skills(s, content)); break;
+            case 'skills': panels.push(skills(s, content) + onlyShows('skills', 'Skill', arg)); break;
             case 'skill': panels.push(arg ? skillDetails(s, content, arg) : skills(s, content)); break;
             case 'class': panels.push(klass(s, content)); break;
-            case 'passives': panels.push(['[SYSTEM // PASSIVES]', ...(rulesetOf(s) >= 2 ? passiveLines(s, content) : ['No dynamic Passives under these rules.'])].join('\n')); break;
+            case 'passives': panels.push(['[SYSTEM // PASSIVES]', ...(rulesetOf(s) >= 2 ? passiveLines(s, content) : ['No dynamic Passives under these rules.'])].join('\n') + onlyShows('passives', 'Passive', arg)); break;
             case 'feats': panels.push(featLines(state, content).join('\n')); break;
             case 'domain': panels.push('[SYSTEM // DOMAIN]\nSTATUS: NOT YET UNLOCKED'); break;
             case 'equipment': panels.push(equipment(s, content)); break;

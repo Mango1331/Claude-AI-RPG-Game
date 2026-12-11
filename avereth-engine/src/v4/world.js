@@ -1149,13 +1149,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Patch 5: none of this kind here, but a group of it he left at this very place a short while ago (nearby): the
         // story showing that kind here again means them, hurt as they were, never unhurt copies; only those beyond them
         // are new. Fewer than they are, or two groups of them: which is the story's to say, nothing is picked
-        const back = kind === 'creature' && !here.length && d.present !== false && d.more !== true && !(s.encounter && hostileRefs.has(normText(d.ref)))
+        let back = kind === 'creature' && !here.length && d.present !== false && d.more !== true && !(s.encounter && hostileRefs.has(normText(d.ref)))
             ? Object.values(s.entities).filter((e) => nearby(e) && anchorOf(e) === d.anchor && normText(e.species || '') === normText(d.species || '')).map((e) => e.id) : [];
-        if (back.length && (count < back.length || new Set(back.map((id) => s.entities[id].group || id)).size > 1)) {
-            reject(d, 'group_unclear', `${count} ${d.species}: ${back.length} of this kind were left here a short while ago; the reply does not say which`);
-            const correction = `${back.map((id) => sceneHandle(s, content, id)).join(', ')} ${back.length > 1 ? 'were' : 'was'} left here a short while ago; the ${count > 1 ? `${count} ` : ''}${d.species} of the last reply ${count > 1 ? 'were' : 'was'} not added: the engine could not tell which of them ${count > 1 ? 'they are' : 'it is'}. If the story shows them again, it shows all of them; if others came, they are others.`;
-            if (!corrections.includes(correction)) corrections.push(correction);
-            return [];
+        // Nutzertest N4 BACK-01 (D5, N3-W-42004 #47): two yearlings had fled him at the orchard; after his search the story
+        // showed one grown boar standing its ground. Fewer than were left here was "the reply does not say which": the boar was
+        // not added, and his four attacks on it found no target ("not a valid target in the active scene"). D5: reuse what
+        // exists, no precautionary refusal for every thinkable model error. Fewer than were left here are among them, hurt as
+        // they were (never unhurt copies): a whole group of just that many first (two groups are not mixed), else in order.
+        // As many or more: all of them, only those beyond them are new (as before)
+        if (back.length > count) {
+            const groups = new Map();
+            for (const id of back) groups.set(s.entities[id].group || id, [...(groups.get(s.entities[id].group || id) || []), id]);
+            back = [...groups.values()].find((ids) => ids.length === count) || back.slice(0, count);
         }
         const pool = own.length ? (d.more === true ? [] : own) : here.length ? (d.more === false ? here : []) : back;
         const again = d.stronger === true && !pool.some((id) => s.entities[id].variation === 'strong') ? [] : pool.slice(0, count);

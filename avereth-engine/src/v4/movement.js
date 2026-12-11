@@ -122,8 +122,12 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
         const root = go.enter?.root;
         const gate = state.dungeons?.[root]?.gate;
         if (!go.to || (narrator && !gate)) continue;
+        // Nutzertest N3 (DUN-01, N2-M-42003 #32): the access is the way's end, not a point short of it. The extractor read
+        // "stopped at the chapelyard gate by its wardens" as a halt before "the stair beneath the ruined chapel" and left him
+        // on the road an hour out; the Catacombs became unreachable for twenty turns. Reaching the access is arriving there
         lines.push(`GO ${go.seq}: ${go.to}.` + (gate && root === go.to
-            ? ` Its access (${gate.text || gate.names?.join(', ')}) is ${root}. Only a crossing reaches an interior section.` : ''));
+            ? ` Its access (${gate.text || gate.names?.join(', ')}) is ${root}. Only a crossing reaches an interior section.`
+                + (narrator ? '' : ` Reaching that access, its gate or yard or its keepers (met, questioned, kept waiting or turned away there), is arriving at ${root}, never a halt; a halt is only what stops him before he gets there.`) : ''));
         if (approachingHere(state) === go.to) lines.push('Continuation from the last stop: account only for the remaining walk.');
         if (!gate || go.section || go.to !== root || root === state.scene.at) continue;
         const group = entryGroup(state, { c: !!(outcome.auth?.c || outcome.c), extra: go.with || [], alone: !!go.solo });

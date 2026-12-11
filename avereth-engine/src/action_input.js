@@ -670,13 +670,26 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
     const steps=input.selection.kind==='phase' ? input.selection.steps : [input.selection];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
+        // Nutzertest N3 (HUD-15, N2-R-42002 #35/#36: "Näher gehen → Tusker Boar A" chosen, "*i keep low and sneak closer
+        // along the bank, downwind of it*" typed, refused twice as "Reise statt Bewegung"): outside a fight the planner's
+        // stealth rule writes a quiet approach as go to a spot of this scene with the manner; bound to the chosen step closer
+        // it is that step, done quietly (the move's own stealth, commands.js moveStep). Any other way stays another action
+        const quiet=(x)=>!x.manner || (x.manner.kind==='stealth' && x.manner.scope==='action');
+        if(fields.type==='move' && !view?.state?.encounter && c.type==='go' && c.to && typeof c.to==='object' && !Array.isArray(c.to)
+            && Object.keys(c.to).length===1 && typeof c.to.scene==='string' && quiet(c)
+            && Object.keys(c).every(k=>['seq','type','to','manner','quote','needs'].includes(k) || emptyValue(c[k]))) {
+            for(const k of Object.keys(c))if(!['seq','quote','needs','manner'].includes(k))delete c[k];
+            Object.assign(c,{type:'move',dir:fields.dir,target:fields.target ?? null});
+        }
         // D6: another kind of action than the chosen one (Ausweichen chosen, an attack typed: M3-W-32063 #17)
         if(c.type!==fields.type)
             return real('Unbekannte Felder in der Auswahlbindung',`dein Text beschreibt eine andere Handlung als die ausgewählte (${stepText(c,names)} statt ${stepText(steps[i] || expected[i],names)})`,
                 {said:saidText(c,names),fix:[bothHint(input.selection,c,names)].filter(Boolean)});
         // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step; HUD-05: so is sprint false. D6: any
         // other field the planner names empty (null, []) changes nothing of the selection and is no reason to refuse
-        const unknown=Object.keys(c).filter(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c)) && !emptyValue(c[k]));
+        // (HUD-15: the quiet manner of a chosen step closer outside a fight is how he takes it, nothing beside it)
+        const unknown=Object.keys(c).filter(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && ordinaryStep(c)) && !emptyValue(c[k])
+            && !(k==='manner' && c.type==='move' && fields.type==='move' && !view?.state?.encounter && quiet(c)));
         if(unknown.length)return real('Unbekannte Felder in der Auswahlbindung',`dein Text ergänzt die Auswahl um etwas, das sie nicht enthält (${unknown.map(k=>FIELD_TEXT[k] || k).join(', ')}: ${unknown.map(k=>fieldValue(k,c[k],names)).join(', ')})`,
             {said:saidText(c,names)});
         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return unsure('Ungültige Bedingung','die Planung hat die Auswahl an eine Bedingung geknüpft, die es in deinem Text nicht gibt',{fix:['dieselbe Eingabe erneut senden']});
@@ -685,6 +698,14 @@ export function reconcileHudPlan(input,commands,binding,view=null) {
         // D6 (M4-G-31015-T1 #15: "Enough — you win. I surrender." with "Kapitulieren", the planner naming the band's leader):
         // a surrender the selection leaves open to all is run as selected (plannedNegotiation takes the selection's step);
         // a person the planner adds to it changes nothing as long as no hand-over needs a recipient
+        // Nutzertest N3 (HUD-16, N2-R-42002 #28: "Basic Attack → Tusker Boar B" chosen, "*i strike now at the throat of the
+        // lame one*" typed, the plan's skill null: refused "Fähigkeit: ausgewählt Basic Attack, dein Text nichts"): a field
+        // the plan leaves empty contradicts nothing; the selection gives it, as in a chosen phase (HUD-06). A different
+        // value still does. The bound command itself takes the value (outside a phase the plan's command runs: it runs the
+        // chosen skill, never a plain attack in its place)
+        const open=Object.entries(fields).filter(([k,v])=>c[k]==null && v!=null && input.selection.kind!=='phase'
+            && !(fields.type==='surrender' && k==='target')).map(([k])=>k);
+        for(const k of open)c[k]=clone(fields[k]);
         const differs=Object.entries(fields).filter(([k,v])=>canonical(c[k]??null)!==canonical(v??null) && !(input.selection.kind==='phase' && c[k]==null)
             && !(fields.type==='surrender' && k==='target' && v==null && !(c.terms || []).some(t=>t.mode==='give')));
         if(differs.length)

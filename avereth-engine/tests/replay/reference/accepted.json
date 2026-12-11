@@ -2,7 +2,7 @@
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
  "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage).",
- "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen).",
+ "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft).",
  "rules": [],
  "causes": {
   "T1": "T1 (ENT-421, Fachplan §12.6): Die Reichweitenmeldung eines Angriffs ohne erklärte Bewegung sagt jetzt, dass keine Bewegung erklärt war, und nennt den nächsten legalen Schritt („step closer first“). Nur der Meldungstext ändert sich; gebucht und bezahlt wird wie zuvor nichts.",
@@ -25,7 +25,9 @@
   "D2-price": "Nutzertest D2 (ENT-429, Variante B): Händler dürfen Angebote und Preise ändern; geschützt ist nur der Preis eines bereits angenommenen Kaufs. Eine Preisänderung desselben Verkäufers in derselben Begegnung wird gebucht (offer.closed repriced, neues Angebot), solange er nicht angenommen hat; vorher „PRICE STANDS“.",
   "D3-price": "Nutzertest D3 (ENT-430, Variante B): Ein vom Extraktor gemeldeter Preis gilt, wenn die eigenen Worte der Meldung (said) ihn in der Antwort nennen (finance_evidence.reportedPrice): ganze Sätze der Rede, vollständige Goldsummen oder eine nackte Zahl am Satzende; Spannen, Stückpreise für mehrere, andere Münzen und Geld für andere Waren binden nicht, Gebote prüfen den Sprecher. Vorher „no sum the reply carries“ bzw. „a price the reply does not name“ und PRICE OPEN. Angelegt wird nur das Angebot bzw. Gebot; gekauft oder verkauft wird erst mit seiner Zustimmung.",
   "D3-lot": "Nutzertest D3 (ENT-430): Der Verkauf, den die Antwort für eine Partie zu einem Gesamtpreis erzählt, ist eine Verkaufskarte für die ganze Partie (items, ein Gesamtpreis); vorher je Gegenstand eine Karte mit demselben Gesamtpreis (zweimal #pay hätte doppelt verkauft). Eigens bepreiste Verkaufsschritte bleiben eigene Karten (b18-rogue#196 unverändert).",
-  "D4-desk": "Nutzertest Phase 1 (N1-G-41001-T1 #13, Kandidat N2): Ein Schalterschritt (quest.turn_in, guild.register, guild.promote) in einer Stadt mit bekannter Gildenhalle, außerhalb der Halle, ohne eigenen Weg davor, außerhalb von Kampf und Dungeon, geht als gekoppelter Weg zuerst in die Halle (commands.js deskWay, 15 min wie ein Stadtweg); der Schritt prüft am Schalter wie sonst. Vorher „contracts are turned in at a Guild hall“, und der Erzähler erfand einen geschlossenen Schalter."
+  "D4-desk": "Nutzertest Phase 1 (N1-G-41001-T1 #13, Kandidat N2): Ein Schalterschritt (quest.turn_in, guild.register, guild.promote) in einer Stadt mit bekannter Gildenhalle, außerhalb der Halle, ohne eigenen Weg davor, außerhalb von Kampf und Dungeon, geht als gekoppelter Weg zuerst in die Halle (commands.js deskWay, 15 min wie ein Stadtweg); der Schritt prüft am Schalter wie sonst. Vorher „contracts are turned in at a Guild hall“, und der Erzähler erfand einen geschlossenen Schalter.",
+  "N3-YEAR-01": "Nutzertest N3 YEAR-01 (guild.js habitatWhy): Ein Jagdauftrag auf Erwachsene nennt die gejagte Art im Titel nicht jung (Jungtierwort der Engine unmittelbar vor einem Wort der Art). Ein solcher Aushang wird wie andere abgelehnt, der Ersatz der Antwort füllt den Platz. Natürlicher Anlass: N2-M-42003 „Drive the Yearling Wolves“ mit life_stage adult, zwei getötete Jährlinge zählten 0 von 2.",
+  "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1283,10 +1285,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-mage#141": {
-   "fingerprint": "sha256:14228177a92ece6da132ccbc8885c9c6f2fcfa83875ec7d4069650c49fd8c48f",
-   "category": "protocol",
-   "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "fingerprint": "sha256:06316c3119063e4a82fec60e3fab53ad179ad54f2a5227140feaff610169f44b",
+   "category": "mechanical",
+   "cause": "N3-YEAR-01",
+   "reason": "Brettlesung (zuvor nur Text, MECH01-board): Der Aushang „Cull the Half-starved Yearling Wolf at the Lowfields Crofts“ (Jagd auf Erwachsene) nennt die Art im Titel jung und wird abgelehnt; der Ersatz der Antwort füllt den Platz (Brett, Ort und Auftrag dieses Aushangs entfallen)."
   },
   "b17-rogue#5": {
    "fingerprint": "sha256:f337c0f8f63b8882397f53b994bff56d5413c78c93b7795d8993eb1d414709d4",
@@ -1545,6 +1547,30 @@
    "category": "mechanical",
    "cause": "D4-desk",
    "reason": "Antwort an den Schreiber, vom Planer als Abgabe gelesen: wie #201, Weg in die Halle, Abgabe am Schalter mit dem Zählgrund abgelehnt."
+  },
+  "b17-mage#199": {
+   "fingerprint": "sha256:8872f098b21a7b5ff08d7cdc0498deebd6af6b71d28a7618733c77bbcaf9c5f4",
+   "category": "protocol",
+   "cause": "N3-DESK-02",
+   "reason": "„… head back along the quarry track to Ashbridge to turn in the completed gnoll cull contract at the Guild hall.“ Die Abgabe ist jetzt bedingt (Weg weiter zur Halle) statt in der Stadt abgelehnt; im Spielerzug ändert sich nur die Zuganzeige (last.outcome), gebucht wird bei Ankunft in der Antwort."
+  },
+  "b17-warrior#291": {
+   "fingerprint": "sha256:e43024c01f42f8bcb213b542350edf1443bb34138c3a2ca4956625a3f287408a",
+   "category": "mechanical",
+   "cause": "N3-DESK-02",
+   "reason": "„I head back down the track toward the road and Valedorn to turn in the wolf contract and sell the pelts.“ Sein Weg in die Stadt geht weiter zur Gildenhalle (bekannter Ort, gekoppelt, mit Zeit); die Abgabe folgt dort bei Ankunft statt abgelehnt zu werden."
+  },
+  "b18-warrior#251": {
+   "fingerprint": "sha256:badbf6dfbc174a3cae5ec3e32d953bc9f60df26e03147c30c50ddeb0af77237a",
+   "category": "mechanical",
+   "cause": "N3-DESK-02",
+   "reason": "„I take the serpent hide and fang and head back to Alderwatch to turn in the Serpent at the Sluice contract at the Guild hall.“ Sein Weg in die Stadt geht weiter zur Gildenhalle (bekannter Ort, gekoppelt, mit Zeit); die Abgabe folgt dort bei Ankunft statt abgelehnt zu werden."
+  },
+  "b18-warrior#279": {
+   "fingerprint": "sha256:1f0ab8e4ac94e398ba1a2491fbbd5ee7af1c57e57379b2ce1d1a9179994a8e4a",
+   "category": "mechanical",
+   "cause": "N3-DESK-02",
+   "reason": "„I wash and bind the thigh wound, then walk down to the quarry road and head back toward town to turn in the contract.“ Sein Weg in die Stadt geht weiter zur Gildenhalle (bekannter Ort, gekoppelt, mit Zeit); die Abgabe folgt dort bei Ankunft statt abgelehnt zu werden."
   }
  },
  "engine": "4.3.0-c.6.6.287"

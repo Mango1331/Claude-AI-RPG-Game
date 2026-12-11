@@ -2002,6 +2002,12 @@ const HANDLERS = {
         const o = objectOf(s, content, c.object);
         if (!o) return { status: 'refused', reason: 'unknown object', line: 'CANNOT TAKE — there is no such thing here.' };
         if (o.holder?.entity === 'pc') return { status: 'refused', reason: 'he holds it already', done: true, line: `NOTHING TO DO — he holds ${o.name} already.` };
+        // Nutzertest N3 (TAKE-01, N2-M-42003 #27/#28, D3: the engine protects possession and double bookings): "*i put a coin
+        // down beside the pot*" with the ground's "Take" became buy of the salve pot (no price known: WANTS) and take of the
+        // clerk's displayed pot, which went into his pack for nothing; his purchase at #28 then made a second pot. A thing a
+        // buy or an accepted offer of this very message names becomes his by that purchase only, never by a take beside it
+        const buying = envx?.c && rulesetOf(s) >= 2 ? (env(ctx).commands || []).find((x) => x !== c && buysThing(s, x, o)) : null;
+        if (buying) return { status: 'refused', reason: 'he is buying it', done: true, line: `NOT TAKEN — ${o.name}: he is buying it in this message; it becomes his by that purchase (as the engine books it), not by taking it as well. Nothing changed hands by the take.` };
         // Prototype C (4.3.0-c.6.6.3): the thing someone here keeps ready for his contract (the crate the chirurgeon set out,
         // the basket on the chandler's counter) is his to take, unless they hold it back for a reason of their own: the
         // story decides, and their hand-over books it. Anything else of theirs stays theirs (live 11.10.2026)
@@ -2924,6 +2930,16 @@ function goesElsewhere(s, x) {
  * or its head noun in that step's own words), when no later step of the message gives, sells, drops, uses or equips it;
  * else null. Reads the plan's own steps, never his words otherwise.
  */
+/** TAKE-01: does step x of his message buy thing o (by its id, its name or its head noun; a buy, or an accepted offer's lines)? */
+function buysThing(s, x, o) {
+    const head = headNoun(o.name);
+    const same = (what) => typeof what === 'string' && (normText(what) === normText(o.name) || (!!head && headNoun(what) === head));
+    if (x.type === 'buy') return x.object === o.id || same(x.what) || same(x.object?.new);
+    if (x.type === 'offer.accept') return (s.offers?.[x.offer]?.lines || []).some((l) => (!Array.isArray(x.lines) || !x.lines.length || x.lines.includes(l.id))
+        && (l.kind || 'goods') === 'goods' && (l.object === o.id || same(l.what)));
+    return false;
+}
+
 function usedInPlace(o, c, commands = []) {
     const later = (commands || []).filter((x) => (x.seq ?? 0) > (c.seq ?? 0));
     const head = headNoun(o.name);
@@ -2993,10 +3009,20 @@ function roomFirst(s, ordered) {
  */
 const DESK_STEPS = new Set(['quest.turn_in', 'guild.register', 'guild.promote']);
 export function deskWay(s, ordered) {
-    if (rulesetOf(s) < 2 || s.encounter || hallOf(s, s.scene.at) || dungeonOf(s, s.scene.at) || trueDungeonOf(s, s.scene.at)) return ordered;
+    if (rulesetOf(s) < 2 || s.encounter) return ordered;
     const i = ordered.findIndex((c) => DESK_STEPS.has(c.type));
-    if (i < 0 || ordered.slice(0, i).some((c) => ['go', 'journey.continue'].includes(c.type))) return ordered;
-    const town = settlementOf(s, s.scene.at);
+    if (i < 0) return ordered;
+    const ways = ordered.slice(0, i).filter((c) => ['go', 'journey.continue'].includes(c.type));
+    const elsewhere = (id) => hallOf(s, id) || dungeonOf(s, id) || trueDungeonOf(s, id);
+    // Nutzertest N3 (DESK-02, N2-W-42001-T1 #67: "*i … start walking back to ashbridge to turn in the quest*", go to
+    // loc.ashbridge and the turn-in: he arrived in the town and "CANNOT TURN IN — contracts are turned in at a Guild hall",
+    // while the story paid him out): after his own way to a town itself whose Guild hall the world knows (D4: the town
+    // is where its hall is), the desk step goes on to that hall in the same way. A way to a place in the town (a stall,
+    // the inn) or anywhere else before it: as before
+    const last = ways.at(-1);
+    if (ways.length && (last.type !== 'go' || typeof last.to !== 'string' || !s.places[last.to] || elsewhere(last.to) || settlementOf(s, last.to) !== last.to)) return ordered;
+    if (!ways.length && elsewhere(s.scene.at)) return ordered;
+    const town = settlementOf(s, ways.length ? last.to : s.scene.at);
     const hall = town && hallOfSettlement(s, town);
     if (!hall) return ordered;
     const desk = ordered[i];

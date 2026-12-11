@@ -72,8 +72,9 @@ export function carryIds(answers, state, original = null) {
  * Replay player turn `turn` of run `id` on engine E (tools/replay/replay.mjs engineAt). With `chat` (a chat of an earlier
  * replay: chain mode) the prefix is that chat instead of the original. Returns {chat, index, before, after, events,
  * replyEvents, action, asked, errors}. answers: planner answers in place of the recorded ones ({purpose, content}); text: his words in place of the recorded ones (with answers that quote them).
+ * extracted: extractor answers of the reply in place of the recorded ones (the answer a corrected extractor prompt asks for).
  */
-export async function replayTurn(E, id, turn, { reply = true, chat = null, answers = null, text = null, carry = false } = {}) {
+export async function replayTurn(E, id, turn, { reply = true, chat = null, answers = null, extracted = null, text = null, carry = false } = {}) {
     const run = loadNaturtest(id);
     const i = userIndex(run, turn);
     const prefix = chat ? chat.slice(0, i) : run.messages.slice(0, i);
@@ -95,7 +96,7 @@ export async function replayTurn(E, id, turn, { reply = true, chat = null, answe
     catch (e) { errors.push(`plan: ${e.message}`); }
     const events = E.host.rec(copy[i])?.events || [];
     let replyEvents = [];
-    const extract = scripted(reply && run.messages[i + 1] && !run.messages[i + 1].is_user ? carryOver(run.answers[i + 1], i + 1) : run.answers[i + 1]);
+    const extract = scripted(extracted || (reply && run.messages[i + 1] && !run.messages[i + 1].is_user ? carryOver(run.answers[i + 1], i + 1) : run.answers[i + 1]));
     if (reply && run.messages[i + 1] && !run.messages[i + 1].is_user) {
         const narr = structuredClone(run.messages[i + 1]);
         delete narr.extra.avereth;

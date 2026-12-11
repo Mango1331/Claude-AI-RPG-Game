@@ -99,5 +99,13 @@ test('HUD-06 guard: a phase plan that names another skill, or an attack choice (
     assert.equal(reconcileHudPlan(input, [move, hit('rogue.piercing_thrust')], binding).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
     assert.equal(reconcileHudPlan(input, [move, { ...hit(null), target: 'mon.other_wolf' }], binding).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
     const attack = { ...input, selection: { ...sel.steps[1] } };
-    assert.equal(reconcileHudPlan(attack, [hit(null)], { id: attack.selection.id, decision: 'use', seqs: [2] }).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert'); // Nutzertest D6: the internal reason is the code, the player reads the explanation
+    // ADAPTED (Nutzertest N3 HUD-16, N2-R-42002 #28): an attack choice (no phase) whose plan leaves the skill empty was
+    // refused, because the plan's own command runs there and would have run without the chosen skill. Now the selection
+    // fills the empty field of the bound command: it runs the chosen skill. A different skill is still refused (above and
+    // tests/replay/nutzertest_hud_text.test.js)
+    const plain = [hit(null)];
+    const r2 = reconcileHudPlan(attack, plain, { id: attack.selection.id, decision: 'use', seqs: [2] });
+    assert.equal(r2.ok, true);
+    assert.equal(plain[0].skill, attack.selection.skill, 'the bound command runs the chosen skill');
+    assert.equal(reconcileHudPlan(attack, [hit('rogue.piercing_thrust')], { id: attack.selection.id, decision: 'use', seqs: [2] }).code, 'Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
 });

@@ -1111,8 +1111,15 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
                     phase.push(single.intent);
                 }
             }
-            if (combatSlot(phase[0],content,state)===combatSlot(phase[1],content,state))
-                return clarify('Choose at most one major and one minor.');
+            // Nutzertest Phase 2 CLAR-01 (N2-W-42001 #27 "catch boar C on the flat of my blade and strike B": Guard and Heavy
+            // Slash, both major, refused as "Choose at most one major and one minor." without naming either): the refusal
+            // names his two actions and their slot, so he can choose
+            if (combatSlot(phase[0],content,state)===combatSlot(phase[1],content,state)) {
+                const slot = combatSlot(phase[0],content,state);
+                const named = phase.map((a) => a.kind==='move' ? (a.dir==='away' ? 'a step back' : 'a step closer') : a.kind==='sidestep' ? 'a sidestep'
+                    : skillOf(content,a.skill,state)?.name || (a.kind==='attack' ? 'an attack' : a.item ? 'the item' : 'a skill'));
+                return clarify(`Choose at most one major and one minor: ${named[0]} and ${named[1]} are both ${slot === 'minor' ? 'minor' : 'major'} actions; one of them this turn (a ${slot === 'minor' ? 'major' : 'minor'} action can go with it).`);
+            }
             const opening=phase[1], step=phase[0];
             if (!ctx.fight && opening.kind==='attack' && state?.scene?.awareness?.[opening.target]==='unaware' && step.kind==='move' && step.dir==='closer' &&
                 (!step.target || step.target===opening.target)) {

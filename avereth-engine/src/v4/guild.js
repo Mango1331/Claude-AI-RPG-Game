@@ -1285,6 +1285,14 @@ function habitatWhy(s, content, need, l) {
     const young = [o.what, o.unit].some((t) => namesYoung(content, String(t || '').trim().split(/\s+/).at(-1) || ''));
     if (h.life_stage === 'young' && !young) return 'habitat.life_stage young needs a DEFEAT objective that names the young of the kind (pups, cubs, yearlings ...)';
     if (h.life_stage !== 'young' && young) return 'habitat.life_stage: a hunt of the young states life_stage "young"';
+    // Nutzertest N3 (YEAR-01, N2-M-42003 #69–#73): "Drive the Yearling Wolves from the Tannery Fields" with DEFEAT "wolf" and
+    // life_stage "adult": the story followed the title (two yearlings), the count the habitat (grown wolves only): his two
+    // kills counted 0 of 2. A hunt of the grown does not call the hunted kind young in its title either: a young word of
+    // the engine's (monsters.json) right before a word of the hunted kind ("Yearling Wolves"); a word for the group
+    // ("the Reedsnake Brood") is no age
+    const title = kindOf(l.title, { species: true }).list, hunted = kindOf(`${h.species} ${o.what} ${o.unit || ''}`, { species: true }).words;
+    if (h.life_stage !== 'young' && title.some((w, i) => hunted.has(title[i + 1]) && namesYoung(content, w)))
+        return 'the title calls the hunted kind young (yearlings, pups, cubs ...): a hunt of the grown does not; a hunt of the young states life_stage "young" and names them in its DEFEAT objective';
     const rank = content.rules.guild.rank_power[need.rank];
     if (!rank || !validEncounterLevels(content, [h.min_level, h.max_level], rank) || l.level < h.min_level || l.level > h.max_level)
         return `habitat level window must be ${new Intl.ListFormat('en', {type:'disjunction', style:'short'}).format((content.monsters.outdoor[rank]?.windows || []).map(x => x.join('-'))).replace(', or ', ' or ')} and contain the quest recommendation`;

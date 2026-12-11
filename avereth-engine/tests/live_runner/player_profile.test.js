@@ -16,23 +16,34 @@ const guide = {
 const view = { messages: [{ text: 'The clerk looks up from the ledger.', user: false }], hud: '', toasts: [] };
 const queuePlayer = /You are a (?:human )?test player of "Avereth"/; // harness wafer-queue.mjs, budget_guard.mjs
 
-// user_v2 (Phase 2 and 3): v1 after the profile fidelity of Phase 1 (eval/fidelity_N1.json), shorter inputs and controls
-// "usually" pressed; everything else is v1's.
-const PROFILES = ['user_v1', 'user_v2'];
+// user_v2 (Phase 2 wave A): v1 after the profile fidelity of Phase 1 (eval/fidelity_N1.json), shorter inputs and controls
+// "usually" pressed; everything else is v1's. user_v3 (Phase 2 wave B, Phase 3): v2 after the fidelity of the first long
+// campaigns (wave A): shorter still, a control mostly without words, words never describe a control, three wordless control
+// examples, length limit 160.
+const PROFILES = ['user_v1', 'user_v2', 'user_v3'];
 
 test('the profile loads and is checked (style, habits, setbacks, examples)', () => {
     for (const id of PROFILES) {
         const p = loadPlayerProfile(id);
         assert.equal(p.id, id);
         assert.ok(p.style.length && p.habits.length && p.setbacks.length && p.examples.length >= 10);
-        assert.equal(p.maxChars, 220);
+        assert.equal(p.maxChars, id === 'user_v3' ? 160 : 220);
         assert.deepEqual(p.provenance.holdout, ['User16', 'User24', 'User26']);
     }
-    const [v1, v2] = PROFILES.map((id) => loadPlayerProfile(id));
+    const [v1, v2, v3] = PROFILES.map((id) => loadPlayerProfile(id));
     assert.deepEqual(v2.examples, v1.examples);
     assert.deepEqual(v2.setbacks, v1.setbacks);
     assert.match(v2.style[0], /usually 4 to 10 words/);
     assert.ok(v2.habits.some((x) => /you usually press it instead of typing it out/.test(x)));
+    // v3: v2's setbacks and commands; its examples are v2's plus three wordless controls, and no note names the control he presses
+    assert.deepEqual(v3.setbacks, v2.setbacks);
+    assert.equal(v3.commands, v2.commands);
+    assert.match(v3.style[0], /usually 3 to 8 words/);
+    assert.ok(v3.habits.some((x) => /most of the time you type nothing with it/.test(x) && /never describe a control/.test(x)));
+    const wordless = v3.examples.filter((x) => !x.message);
+    assert.equal(wordless.length, 4);
+    assert.ok(v3.examples.every((x) => !/accept control/.test(x.note || '')));
+    assert.deepEqual(v3.examples.filter((x) => x.message).map((x) => x.message), v2.examples.filter((x) => x.message).map((x) => x.message));
     const bad = path.join(PLAYER_PROFILES, '..', 'nonexistent_profile.json');
     assert.throws(() => loadPlayerProfile(bad), /no player profile/);
 });

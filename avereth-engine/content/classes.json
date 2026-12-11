@@ -1639,8 +1639,13 @@
         "scaling": [
           {
             "stat": "AGI",
-            "coef": 1.75,
-            "text": "1.75"
+            "coef": 0.75,
+            "text": "0.75"
+          },
+          {
+            "stat": "PER",
+            "coef": 1,
+            "text": "1.00"
           }
         ],
         "uses": "ATK",
@@ -1651,7 +1656,7 @@
       "strikes": 1,
       "effects": [],
       "effect_text": "ignores Partial Cover.",
-      "source_text": "Piercing Thrust [Offensive]\nType: Physical / Melee\nBase Power: 11\nScaling: AGI × 1.75\nUses: ATK\nCost: 9 STA\nRange: ENGAGED\nEffect: ignores Partial Cover."
+      "source_text": "Piercing Thrust [Offensive]\nType: Physical / Melee\nBase Power: 11\nScaling: AGI × 0.75 + PER × 1.00\nUses: ATK\nCost: 9 STA\nRange: ENGAGED\nEffect: ignores Partial Cover."
     },
     {
       "id": "rogue.long_lunge",
@@ -1844,8 +1849,13 @@
         "scaling": [
           {
             "stat": "AGI",
-            "coef": 1.25,
-            "text": "1.25"
+            "coef": 0.5,
+            "text": "0.50"
+          },
+          {
+            "stat": "PER",
+            "coef": 0.75,
+            "text": "0.75"
           }
         ],
         "uses": "ATK",
@@ -1855,7 +1865,7 @@
       "strikes": 1,
       "effects": [],
       "effect_text": "none. The plain shot of an equipped bow: any class can loose it while it holds a bow and carries arrows; it is no learned Skill and teaches no bow technique.",
-      "source_text": "Bow Shot (weapon attack, Patch 9A)\nRank: F\nComplexity: 1\nTags: Precision\nType: Physical / Ranged / Projectile\nBase Power: 4\nScaling: AGI × 1.25\nUses: ATK\nCost: 5 STA\nAmmo: 1 arrow\nRange: MEDIUM\nEffect: none.\nAvailable to any class while a bow is equipped (the bow family's basic attack). It is not a learned Skill: it does not count toward the starter Skills, comes and goes with the bow and grants no former Ranger technique."
+      "source_text": "Bow Shot (weapon attack, Patch 9A)\nRank: F\nComplexity: 1\nTags: Precision\nType: Physical / Ranged / Projectile\nBase Power: 4\nScaling: AGI × 0.50 + PER × 0.75\nUses: ATK\nCost: 5 STA\nAmmo: 1 arrow\nRange: MEDIUM\nEffect: none.\nAvailable to any class while a bow is equipped (the bow family's basic attack). It is not a learned Skill: it does not count toward the starter Skills, comes and goes with the bow and grants no former Ranger technique."
     },
     {
       "id": "weapon.strike",

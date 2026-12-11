@@ -56,8 +56,9 @@ test('every numeric rule constant is stated in the verbatim Core text it came fr
     has('core.2', `Max HP = ${r.derived.max_hp.base} + Level×${r.derived.max_hp.per_level} + VIT×${r.derived.max_hp.per_vit}`);
     has('core.2', `Max MP = INT×${r.derived.max_mp.per_int} + WIL×${r.derived.max_mp.per_wil}`);
     has('core.2', `Max STA = ${r.derived.max_sta_human}`);
-    has('core.2', 'Initiative = floor(1.5 × AGI)');
-    assert.deepEqual(r.derived.init, { agi_factor: 1.5, floor: true });
+    // N10-02 (ENT-444): until N9 floor(1.5 × AGI)
+    has('core.2', 'Initiative = floor(AGI + PER × 0.5)');
+    assert.deepEqual([r.derived.init.agi_factor, r.derived.init.per_factor, r.derived.init.floor], [1, 0.5, true]);
     has('core.2', `Base DEF = floor(VIT/${r.derived.base_def_divisor})`);
     has('core.2', `Base MDEF = floor(WIL/${r.derived.base_mdef_divisor})`);
     has('core.3', `XP_TO_NEXT = Current Level × ${r.progression.xp_to_next_per_level}`);
@@ -76,7 +77,7 @@ test('every numeric rule constant is stated in the verbatim Core text it came fr
     has('core.11', `${r.damage.variance_min.toFixed(2)} to ${r.damage.variance_max.toFixed(2)}`);
     has('core.11', `${r.damage.resistance_factor * 100}%`);
     has('core.24', 'guaranteed Critical Hit (×1.50), for Alaric and for Monsters/NPCs alike');
-    has('core.24', 'Initiative = floor(1.5 × AGI)');
+    has('core.24', 'Initiative = floor(AGI + PER × 0.5)');
     has('core.25', `Base XP = defeated target Level*${r.xp.base_per_level}`);
     has('core.25', 'same x1; +1 x2; +2 x4; +3+ x8; -1 x0.5; -2 or lower x0.25');
     assert.deepEqual(r.xp.rank_gap, { '-2': 0.25, '-1': 0.5, 0: 1, 1: 2, 2: 4, 3: 8 });
@@ -107,12 +108,15 @@ test('skill numbers equal their verbatim source text (no transcription drift)', 
     }
 });
 
-test('Combat V3 content: no Hit or Crit value anywhere, no PER damage scaling, defensive Skills reduce damage', async () => {
+// N10-03 (ENT-445): until N9 "no PER damage scaling" (Combat V3); now PER scales exactly the two aimed attacks the user
+// named, each within its former coefficient (Piercing Thrust AGI 1.75 → 0.75 + PER 1.00, Bow Shot AGI 1.25 → 0.50 + PER 0.75)
+test('Combat V3 content: no Hit or Crit value anywhere, PER scales only Piercing Thrust and Bow Shot (N10-03), defensive Skills reduce damage', async () => {
     const c = await loadContent();
+    const perSkills = [];
     for (const s of c.skills.values()) {
         if (s.attack) {
             assert.equal(s.attack.hit_mod, undefined, s.id);
-            assert.ok(s.attack.scaling.every((t) => t.stat !== 'PER'), `${s.id}: PER never scales damage`);
+            if (s.attack.scaling.some((t) => t.stat === 'PER')) perSkills.push(s.id);
         }
         for (const e of s.effects) {
             assert.notEqual(e.kind, 'incoming_hit_penalty', s.id);
@@ -125,5 +129,10 @@ test('Combat V3 content: no Hit or Crit value anywhere, no PER damage scaling, d
     assert.equal(c.monsters.scaling.hit, undefined);
     for (const k of ['elite', 'boss', 'variation']) assert.equal(c.monsters[k].hit_pp, undefined, k);
     assert.doesNotMatch(c.monsters.fauna_text, /Base Hit|Hit1|Hit ±|\/ Hit \/|\| Hit \|/);
-    for (const r of c.rulesText.values()) assert.doesNotMatch(r.text, /PER\s*[×x*]\s*0\.5|PER\s*\/\s*10|floor\(PER|\+25 percentage points Crit|Base Hit Chance/, r.id);
+    // the old Hit/Crit formulas with PER stay gone; N10-02's Initiative names PER × 0.5 and is no Hit formula
+    for (const r of c.rulesText.values()) assert.doesNotMatch(r.text.replaceAll('floor(AGI + PER × 0.5)', ''), /PER\s*[×x*]\s*0\.5|PER\s*\/\s*10|floor\(PER|\+25 percentage points Crit|Base Hit Chance/, r.id);
+    assert.deepEqual(perSkills.sort(), ['rogue.piercing_thrust', 'weapon.bow_shot']);
+    const terms = (id) => c.skills.get(id).attack.scaling.map((t) => [t.stat, t.coef]);
+    assert.deepEqual(terms('rogue.piercing_thrust'), [['AGI', 0.75], ['PER', 1]]);
+    assert.deepEqual(terms('weapon.bow_shot'), [['AGI', 0.5], ['PER', 0.75]]);
 });

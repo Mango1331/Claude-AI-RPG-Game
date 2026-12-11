@@ -30,7 +30,9 @@
     },
     "max_sta_human": 100,
     "init": {
-      "agi_factor": 1.5,
+      "_src": "N10-02 (ENT-444): Initiative = floor(AGI + PER × 0.5) for core-stat combatants (until N9: floor(1.5 × AGI)); Monsters keep their direct Initiative",
+      "agi_factor": 1,
+      "per_factor": 0.5,
       "floor": true
     },
     "base_def_divisor": 4,
@@ -382,6 +384,10 @@
       "Defense": "VIT",
       "Arcane": "INT",
       "Control": "WIL"
+    },
+    "_attack_scaling_by_tag": "N10-03 (ENT-445): an attack whose leading tag is listed splits its one stat coefficient between these stats (shares of the same budget): a Precision strike is an aimed one, AGI and PER half each",
+    "attack_scaling_by_tag": {
+      "Precision": [["AGI", 0.5], ["PER", 0.5]]
     },
     "effect_stats": {
       "temp_def": [

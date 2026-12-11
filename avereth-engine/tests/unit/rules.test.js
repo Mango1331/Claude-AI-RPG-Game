@@ -1,5 +1,5 @@
 // Core rules executed by the engine: derived values, the damage chain (Core #11 worked examples), Combat V3 (legal
-// attacks connect, no random Crit, true Ambush ×1.5, cover and defensive reductions, Initiative without PER), range
+// attacks connect, no random Crit, true Ambush ×1.5, cover and defensive reductions, Initiative from AGI and half of PER, N10-02), range
 // and ammunition legality, effects, NPC policy, DefeatXP lock and the Level-up loop.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,11 +34,12 @@ function encounter(g, dice, trigger, ids) {
 
 test('derived values for all five Base Classes at Level 1 with their starter kit (Core #2, Content #0/#11)', () => {
     const expected = {
-        // Initiative = floor(1.5 × AGI): the same Level-1 values as AGI + floor(PER/2) except the Duelist (AGI 6, PER 5: 8 -> 9)
+        // N10-02 (ENT-444): Initiative = floor(AGI + PER × 0.5). The same Level-1 values as floor(1.5 × AGI) until N9 wherever
+        // AGI = PER; the legacy Duelist (AGI 6, PER 5) has 8 (was 9)
         warrior: { maxHp: 85, maxMp: 60, maxSta: 100, init: 7, def: 7, mdef: 3, atk: 6, matk: 0 },
         mage: { maxHp: 80, maxMp: 72, maxSta: 100, init: 7, def: 3, mdef: 4, atk: 0, matk: 6 },
         guardian: { maxHp: 85, maxMp: 64, maxSta: 100, init: 7, def: 10, mdef: 5, atk: 5, matk: 0 },
-        duelist: { maxHp: 80, maxMp: 60, maxSta: 100, init: 9, def: 3, mdef: 4, atk: 6, matk: 0 },
+        duelist: { maxHp: 80, maxMp: 60, maxSta: 100, init: 8, def: 3, mdef: 4, atk: 6, matk: 0 },
         ranger: { maxHp: 80, maxMp: 60, maxSta: 100, init: 9, def: 3, mdef: 4, atk: 6, matk: 0 },
     };
     for (const [cls, exp] of Object.entries(expected)) {
@@ -298,11 +299,11 @@ test('Alaric\'s Ambush only against a genuinely unaware target; its Opening Acti
     }
 });
 
-test('Initiative = floor(1.5 × AGI) without PER; ties are resolved once without bias (PER does not break them)', () => {
+test('N10-02 Initiative = floor(AGI + PER × 0.5) for every core-stat combatant; ties are resolved once without bias (PER does not break them)', () => {
     const g = newRanger();
-    assert.equal(deriveCharacter(g.state.entities.pc.sheet, content).init, 9); // AGI 6
+    assert.equal(deriveCharacter(g.state.entities.pc.sheet, content).init, 9); // AGI 6, PER 6
     const sheet = (agi, per) => { const s = humanSheet(content.templates.get('laborer'), { level: 1 }, content); s.stats.AGI = agi; s.stats.PER = per; return s; };
-    for (const [id, agi, per] of [['npc.a', 6, 1], ['npc.b', 6, 20], ['npc.c', 5, 20]]) {
+    for (const [id, agi, per] of [['npc.a', 7, 4], ['npc.b', 5, 8], ['npc.c', 4, 3]]) {
         applyEvent(g.state, { t: 'entity.created', d: { entity: { id, kind: 'npc', name: id, descriptors: [], status: 'alive', location: g.state.scene.location } } });
         applyEvent(g.state, { t: 'entity.sheet_set', d: { id, sheet: sheet(agi, per) } });
         applyEvent(g.state, { t: 'scene.entered', d: { id, band: 'MEDIUM' } });
@@ -310,14 +311,16 @@ test('Initiative = floor(1.5 × AGI) without PER; ties are resolved once without
     const dice = scriptedDice({ pick: ['npc.a', 'pc'] });
     const ctx = encounter(g, dice, { actor: 'npc.a', target: 'pc' }, ['npc.a', 'npc.b', 'npc.c']);
     const init = Object.fromEntries(Object.values(ctx.enc.combatants).map((c) => [c.id, c.fixed.init]));
-    assert.deepEqual(init, { pc: 9, 'npc.a': 9, 'npc.b': 9, 'npc.c': 7 }, 'PER 1 and PER 20 give the same Initiative');
-    // pc, a and b tie at 9: PER 20 (b) gets no priority; the unbiased picks decide (a, then pc), c (7) acts last
+    assert.deepEqual(init, { pc: 9, 'npc.a': 9, 'npc.b': 9, 'npc.c': 5 }, '6+3, 7+2, 5+4, floor(4+1.5)');
+    // pc, a and b tie at 9: the higher PER (b) gets no priority; the unbiased picks decide (a, then pc), c (5) acts last
     assert.deepEqual(ctx.enc.order, ['npc.a', 'pc', 'npc.b', 'npc.c']);
     assert.equal(dice.n, 2, 'three tied: two picks');
     assert.deepEqual(initiativeOrder(ctx.enc, scriptedDice({ pick: ['npc.b', 'pc'] })), ['npc.b', 'pc', 'npc.a', 'npc.c']);
 });
 
-test('PER stays out of combat math (the same fight with PER 1 and PER 20 is identical) and keeps its non-combat checks', () => {
+// N10-02/N10-03 (ENT-444/445): until N9 "PER stays out of combat math". PER now enters a fight only through Initiative and
+// the Skills whose scaling names it (Piercing Thrust, Bow Shot, dynamic precision Skills); an AGI Skill deals the same
+test('PER enters combat only through Initiative and the Skills that name it: the same Quick Shot fight with PER 1 and PER 20 deals the same damage; its non-combat checks stay', () => {
     const fight = (per) => {
         const g = newRanger('Twin Shot + Quick Shot');
         g.state.entities.pc.sheet.stats.PER = per;
@@ -326,7 +329,11 @@ test('PER stays out of combat math (the same fight with PER 1 and PER 20 is iden
         const res = runCombat(ctx, null);
         return { order: ctx.enc.order, init: ctx.enc.combatants.pc.fixed.init, records: res.records.map((r) => (r.strikes || []).map((s) => s.final)) };
     };
-    assert.deepEqual(fight(1), fight(20));
+    // PER 1 and 11: Initiative 6 and 11, both below the wolf's 12 – the same order, so the same dice for the same strikes
+    const low = fight(1), high = fight(11);
+    assert.deepEqual([low.init, high.init], [6, 11], 'AGI 6 + half of PER');
+    assert.deepEqual(low.order, high.order);
+    assert.deepEqual(low.records, high.records, 'Quick Shot (AGI × 1.50) deals the same');
     // Core #8: Detection Score = PER (stealth vs detection, tracking, noticing ambushers) is unchanged
     const g = newRanger();
     applyEvent(g.state, { t: 'entity.created', d: { entity: { id: 'npc.watch', kind: 'npc', name: 'Watch', descriptors: ['watchman'], status: 'alive', location: g.state.scene.location } } });

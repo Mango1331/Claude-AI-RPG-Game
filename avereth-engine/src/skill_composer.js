@@ -119,7 +119,12 @@ export function composeSkill(state, content, { fn, tags, aspects = [], origin, s
         target: spec.attack ? 'enemy' : 'self', cost: { resource, amount: spec.cost }, effects: [],
     };
     if (spec.attack) {
-        def.attack = { base: spec.attack.base, scaling: [{ stat: R.stat_by_tag[primary], coef: spec.attack.coef }], damage_type: fn === 'bolt' || magical ? 'magical' : 'physical' };
+        // N10-03 (ENT-445): a physical attack of a tag that lives by aim (rules composer.attack_scaling_by_tag: Precision)
+        // shares its one coefficient between its stats (AGI and PER); every other attack scales by its tag's stat
+        const damage = fn === 'bolt' || magical ? 'magical' : 'physical';
+        const split = damage === 'physical' ? R.attack_scaling_by_tag?.[primary] : null;
+        const scaling = split ? split.map(([stat, share]) => ({ stat, coef: Math.round(spec.attack.coef * share * 100) / 100 })) : [{ stat: R.stat_by_tag[primary], coef: spec.attack.coef }];
+        def.attack = { base: spec.attack.base, scaling, damage_type: damage };
         def.range = { band: spec.attack.band };
     } else {
         const { kind, ...fields } = spec.effect;

@@ -1,5 +1,5 @@
 // Derived character values (Core #2, #6). Pure functions of a character sheet + content. Combat V3: no Base Hit and
-// no Crit Chance (legal attacks connect; only a true Ambush crits), and PER is not part of Initiative.
+// no Crit Chance (legal attacks connect; only a true Ambush crits). N10-02 (ENT-444): Initiative = floor(AGI + PER × 0.5).
 import { num, normText } from './util.js';
 import { skillOf } from './content.js';
 import { passiveTotals, effectiveStats } from './passives.js';
@@ -71,10 +71,14 @@ export function weaponAttackNamed(sheet, content, ruleset, text) {
     return named || WEAPON_USE[w.weapon.family]?.test(t) ? w.skill : null;
 }
 
-/** Core #24 (V3): Initiative = floor(1.5 × AGI). */
-export function initiativeOf(agi, content) {
+/**
+ * Core #24, N10-02 (ENT-444): Initiative of a core-stat combatant = floor(AGI + PER × 0.5), from his effective stats
+ * (assigned stats and the stats his Passives raise). Until N9 floor(1.5 × AGI): equal where AGI = PER. Direct-stat
+ * Monsters keep the Initiative of their profile.
+ */
+export function initiativeOf(stats, content) {
     const r = content.rules.derived.init;
-    const v = agi * r.agi_factor;
+    const v = (Number(stats?.AGI) || 0) * r.agi_factor + (Number(stats?.PER) || 0) * (r.per_factor || 0);
     return r.floor ? Math.floor(v) : v;
 }
 
@@ -95,7 +99,7 @@ export function deriveCharacter(sheet, content) {
         maxHp: r.max_hp.base + sheet.level * r.max_hp.per_level + s.VIT * r.max_hp.per_vit,
         maxMp: s.INT * r.max_mp.per_int + s.WIL * r.max_mp.per_wil,
         maxSta: r.max_sta_human,
-        init: initiativeOf(s.AGI, content),
+        init: initiativeOf(s, content),
         baseDef: Math.floor(s.VIT / r.base_def_divisor),
         baseMdef: Math.floor(s.WIL / r.base_mdef_divisor),
         atk: 0, matk: 0, gearDef: 0, gearMdef: 0,

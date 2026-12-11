@@ -13,7 +13,8 @@ import { normText, num, roundHalfUp } from './util.js';
 
 const RANKS = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
 const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
-const DAMAGE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'WIL']; // Combat V3: PER never scales damage
+// N10-03 (ENT-445): PER scales a physical attack that lives by aim (until N9 never: Combat V3), within the same budget
+const DAMAGE_STATS = ['STR', 'VIT', 'AGI', 'INT', 'PER', 'WIL'];
 const CATEGORIES = ['Offensive', 'Offensive / Utility', 'Offensive / Defensive', 'Offensive / Multi-Hit', 'Defensive', 'Utility', 'Defensive / Utility'];
 const TOP_KEYS = new Set(['id', 'name', 'description', 'flavor', 'origin', 'rank', 'complexity', 'tags', 'aspects', 'category', 'activation', 'target', 'cost', 'range', 'attack', 'effects']);
 const ATTACK_KEYS = new Set(['base', 'scaling', 'damage_type', 'strikes', 'share', 'ignores_partial_cover']);
@@ -176,6 +177,7 @@ export function skillDefErrors(def, content, state = null) {
             const scaling = Array.isArray(attack.scaling) ? attack.scaling : null;
             if (!scaling || !scaling.length || scaling.length > 2 || scaling.some((t) => !t || Object.keys(t).some((k) => !['stat', 'coef'].includes(k)) || !DAMAGE_STATS.includes(t.stat) || !within(t.coef, [0.05, 3]))) e.push(`attack.scaling: 1-2 of {stat: ${DAMAGE_STATS.join('/')}, coef}`);
             else if (new Set(scaling.map((t) => t.stat)).size !== scaling.length) e.push('attack.scaling: each stat once');
+            else if (scaling.some((t) => t.stat === 'PER') && attack.damage_type !== 'physical') e.push('attack.scaling: PER only for a physical attack');
             if (attack.ignores_partial_cover !== undefined && typeof attack.ignores_partial_cover !== 'boolean') e.push('attack.ignores_partial_cover: true or false');
             const range = def.range;
             if (!range || typeof range !== 'object' || Object.keys(range).some((k) => !['band', 'extra_band'].includes(k)) || !BANDS.includes(range.band) || (range.extra_band !== undefined && typeof range.extra_band !== 'boolean')) e.push(`range: {band: ${BANDS.join('/')}, extra_band?}`);

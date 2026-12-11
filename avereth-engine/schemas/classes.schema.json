@@ -326,9 +326,10 @@
                   "VIT",
                   "AGI",
                   "INT",
+                  "PER",
                   "WIL"
                 ],
-                "description": "Combat V3: PER never scales attack damage (docs/REVIEW_V3.md)"
+                "description": "N10-03 (ENT-445): PER scales only aimed physical attacks (Piercing Thrust, Bow Shot; until N9 never, Combat V3)"
               },
               "coef": {
                 "type": "number"

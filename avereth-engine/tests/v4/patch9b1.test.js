@@ -199,7 +199,8 @@ test('9B-1 (4): an invalid id or definition books nothing; a legacy campaign def
         [{ ...VIPER, cost: { resource: 'sta', amount: 2 } }, /cost 2: 5-10 at Complexity 1/],
         [{ ...VIPER, attack: { ...VIPER.attack, base: 13 } }, /attack\.base 13: at most 12/],
         [{ ...VIPER, attack: { ...VIPER.attack, scaling: [{ stat: 'AGI', coef: 2 }] } }, /stat coefficients 2: at most 1\.9/],
-        [{ ...VIPER, attack: { ...VIPER.attack, scaling: [{ stat: 'PER', coef: 1 }] } }, /attack\.scaling/],
+        // ADAPTED (N10-03, ENT-445): PER scales a physical attack now; a magical one it never scales
+        [{ ...VIPER, attack: { ...VIPER.attack, damage_type: 'magical', scaling: [{ stat: 'PER', coef: 1 }] } }, /attack\.scaling: PER only for a physical attack/],
         [{ ...VIPER, attack: { ...VIPER.attack, strikes: 2 } }, /attack\.share: at most 1\/2/],
         [{ ...VIPER, attack: { ...VIPER.attack, strikes: 2, share: 0.5 } }, /attack\.base 9: at most 6 per strike/],
         [{ ...VIPER, attack: { ...VIPER.attack, damage_type: 'holy' } }, /damage_type/],

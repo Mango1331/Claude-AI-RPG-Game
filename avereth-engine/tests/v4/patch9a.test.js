@@ -163,9 +163,10 @@ test('9A B: #skills and #skill show the Rogue\'s Skills with their real cost, re
     assert.match(all, /Guarded Cut \| Offensive \/ Defensive \| Rank F .* Cost 8 STA/);
     const one = panel(g, '#skill Piercing Thrust');
     assert.match(one, /Range: ENGAGED/);
-    assert.match(one, /Base Power 11 \| Scaling AGI ×1\.75 \| Uses ATK \| physical/);
+    // ADAPTED (N10-03, ENT-445): AGI ×1.75 until N9; the same power where AGI = PER (6 and 6 for the Rogue)
+    assert.match(one, /Base Power 11 \| Scaling AGI ×0\.75 \+ PER ×1\.00 \| Uses ATK \| physical/);
     assert.match(one, /ignores Partial Cover/);
-    assert.match(one, /Current Raw Power: 11 \+ AGI 6×1\.75 \+ ATK 10 = 31\.5/); // .53: Starter Dagger ATK 10
+    assert.match(one, /Current Raw Power: 11 \+ AGI 6×0\.75 \+ PER 6×1\.00 \+ ATK 10 = 31\.5/); // .53: Starter Dagger ATK 10
     assert.match(panel(g, '#skill Guarded Cut'), /Effect: after resolving the attack, gain \+4 temporary DEF/);
     assert.match(panel(g, '#skill Razor Cut'), /Razor Cut is not a Skill Alaric knows/);
 });

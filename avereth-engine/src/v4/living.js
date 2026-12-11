@@ -1196,7 +1196,8 @@ export function returnStone(s, content, o) {
     const from = s.scene.at;
     const events = [];
     for (const who of s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'creature' && s.entities[id].status !== 'dead')) {
-        events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: from, minute: s.clock.minute, turn: s.turn, leg: false } } } });
+        // N9-01: the stone takes him away; the creature stays standing in this room (witnessedOccupants on his return)
+        events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: from, minute: s.clock.minute, turn: s.turn, leg: false, standing: true } } } });
     }
     for (const who of s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id].status !== 'dead')) {
         if (s.entities[who].at !== from) events.push({ t: 'entity.updated', d: { id: who, set: { at: from } } });

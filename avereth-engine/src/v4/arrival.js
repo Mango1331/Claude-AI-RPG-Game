@@ -67,11 +67,13 @@ export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
 export function arrivalEvents(s, content, { to, party = [], from = s.scene.at, journey = null, c = true }) {
     const events = [];
     const returning = s.scene.history?.at(-1) === to && sameSettlement(s, from, to) && !trueDungeonOf(s, to) && !trueDungeonOf(s, from);
-    // whoever does not come along stays at the place he leaves (entity.at); a living creature stays where it was (entity.left)
+    // whoever does not come along stays at the place he leaves (entity.at); a living creature stays where it was (entity.left).
+    // N9-01 (RETURN-01, P3-R-43002-N8-T1 #35–#41): he walked away from it, it did not walk off: standing, so his return to
+    // this room in a true Dungeon brings it back with its identity and HP (living.js witnessedOccupants, world.js arrival)
     for (const who of s.scene.present) {
         const e = s.entities[who];
         if (who === 'pc' || party.includes(who) || e?.status === 'dead') continue;
-        if (e?.kind === 'creature') events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: e.sight_at || from, minute: s.clock.minute, turn: s.turn, leg: to === from } } } });
+        if (e?.kind === 'creature') events.push({ t: 'entity.updated', d: { id: who, set: { left: { at: e.sight_at || from, minute: s.clock.minute, turn: s.turn, leg: to === from, ...(e.sight_at ? {} : { standing: true }) } } } });
         if (e?.kind !== 'npc' || e.at === from) continue;
         events.push({ t: 'entity.updated', d: { id: who, set: { at: from } } });
     }

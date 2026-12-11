@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, inject, hero, GO } from './patch8_lib.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { applyEvent } from '../../src/state.js';
@@ -22,7 +22,8 @@ import { stepFields } from '../../src/v4/movement.js';
 import { playerTurn } from '../../src/engine.js';
 import { lineBand } from '../../src/party_line.js';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const gz = (f) => zlib.gunzipSync(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
 
 // ------------------------------------------------------------------------------------------------ helpers (k4 style)

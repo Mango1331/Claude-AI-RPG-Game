@@ -21,7 +21,7 @@
 // The contract v2 is new mechanics: a Sollnachweis (on an older build the tests say "not in this build").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
@@ -34,7 +34,8 @@ import { habitatOf } from '../../src/v4/population.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const E = await engineAt();
 const T = await import('../../src/v4/contract_terms.js').catch(() => null);
 const OB = await import('../../src/v4/objectives.js').catch(() => null);

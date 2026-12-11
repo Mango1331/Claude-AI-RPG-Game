@@ -18,7 +18,7 @@
 // 3 (a second contract on the thing the Guild took), 4 (the place stays unknown although the contract is his).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO, lastUser } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
@@ -28,7 +28,8 @@ import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const E = await engineAt();
 const T = await import('../../src/v4/contract_terms.js');
 const A = await import('../../src/v4/anchors.js');

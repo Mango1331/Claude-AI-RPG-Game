@@ -9,7 +9,7 @@
 // New mechanics: a Sollnachweis (on an older build the test says "not in this build").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, messageEvents, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
@@ -18,7 +18,8 @@ import * as Validate from '../../src/validate.js';
 import { engineAt } from '../../tools/replay/replay.mjs';
 import * as Pruefer from '../../tools/replay/mechanical_invariants.mjs';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const E = await engineAt();
 const A = await import('../../src/v4/anchors.js').catch(() => null);
 const T = await import('../../src/v4/contract_terms.js').catch(() => null);

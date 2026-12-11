@@ -1344,8 +1344,10 @@ function boardProfile(s, content, need) {
     const delivery = noDelivery ? retainedListings(s, need).filter(l => boardFamily(s, content, l) === 'delivery').length : 2;
     // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, N1): the variable profile keeps one slot of the hunts for a contract
     // v2 of the families of this build (3 hunts + 1 clearance + 1 variable, or 4 hunts + 1 variable)
-    const variable = need.profile === VARIABLE_BOARD_PROFILE ? 1 : 0;
-    return { dungeons, hunt: (content.rules.guild.board?.size ?? 5) - delivery - (dungeons.length ? 1 : 0) - variable, delivery, dungeon: dungeons.length ? 1 : 0, variable, families: variable ? Object.keys(FAMILIES) : [], noDelivery, countOnly: counted(need.profile) };
+    // N9-04: only the families not paused (offeredFamilies); none left, the slot is a hunt
+    const families = need.profile === VARIABLE_BOARD_PROFILE ? offeredFamilies(content) : [];
+    const variable = families.length ? 1 : 0;
+    return { dungeons, hunt: (content.rules.guild.board?.size ?? 5) - delivery - (dungeons.length ? 1 : 0) - variable, delivery, dungeon: dungeons.length ? 1 : 0, variable, families, noDelivery, countOnly: counted(need.profile) };
 }
 
 function boardFamily(s, content, l) {
@@ -1407,6 +1409,15 @@ function retainedListings(s, need) {
 
 // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2, §5.4, §13.1, §13.4; Fachplan E §D2): the variable contract's shape
 const VARIABLE_SHAPE = '{"family": "reach"|"recover", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_gold": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}, {"key": "a2", "kind": "object", "name": "...", "desc": "...", "parent": null, "scope": ["a1"]}], "objectives": [{"id": "o1", "block": "REACH"|"RECOVER", "anchor": "a1"}], "partial": null|{"name": "...", "needs": ["o1"]}} or null';
+// N9-04 (Abschlusskorrektur N9; content rules guild.board.variable.families.<family>.paused): a family paused is not offered on new
+// boards – its prompt, its shape and its check; contracts already listed or taken keep their own rules. Reach alone: its shape
+const REACH_SHAPE = '{"family": "reach", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_gold": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}], "objectives": [{"id": "o1", "block": "REACH", "anchor": "a1"}], "partial": null} or null';
+/** The families of the variable contract new boards offer: those of this build, less the paused ones (N9-04). */
+export function offeredFamilies(content) {
+    const f = content.rules.guild.board?.variable?.families || {};
+    return Object.keys(FAMILIES).filter((fam) => !f[fam]?.paused);
+}
+const variableShape = (content) => (offeredFamilies(content).includes('recover') ? VARIABLE_SHAPE : REACH_SHAPE);
 /** The known places of the branch's land a variable contract's site may be or lie in (no Dungeon, not the land itself). */
 function landPlaces(s, need) {
     const realm = realmOf(s, need.branch);
@@ -1416,6 +1427,15 @@ function landPlaces(s, need) {
 function variableRules(content, need) {
     const f = content.rules.guild.board?.variable?.families || {};
     const band = (fam) => (f[fam]?.payout_factor ? `${f[fam].payout_factor[0]}–${f[fam].payout_factor[1]}` : '1');
+    // N9-04: recover paused – the variable contract is reach alone (no thing, no RECOVER, no partial)
+    if (!offeredFamilies(content).includes('recover')) return [
+        '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of the family reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. What happened and in what state things are is not predetermined and emerges in play. family is "reach"; no other family is offered on this board.',
+        '- Its one anchor names the place, no more: a site {key:"a1", kind:"site", name, parent, desc:null, scope:null}: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. No thing, no creature, no person, no monster.',
+        '- Its objectives: exactly one {id:"o1", block:"REACH", anchor:"a1"}; partial is null. Write no ids of the world, no XP, no partial amount: the engine fixes the amounts at publication.',
+        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_gold follows the hunt payout guidance of its level band × ${band('reach')} (a guideline, no limit).`,
+        '- "fallback_hunt" is one more hunt as the other hunts of this board (one numeric DEFEAT objective, its habitat): the Guild posts it in the variable slot only when the variable contract is not valid. It must not duplicate the other notices\' targets.',
+        '- If no plausible variable contract fits this branch today, write "variable": null; the fallback hunt takes its slot.',
+    ];
     return [
         '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of one of two families. reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. recover: a client\'s own thing lost or left at a named place is to be found there and brought back to the Guild (a survey seal in a collapsed hut, an heirloom at a ruin). What happened and in what state things are is not predetermined and emerges in play.',
         '- Its anchors name what the contract is about, no more: a site {key, kind:"site", name, parent, desc:null, scope:null} is a place: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. A thing {key, kind:"object", name, desc (what it looks like), parent:null, scope:[the key of the site it may be found at]} is the client\'s thing; never where exactly it lies, in what state, or who has it. No creature, no person, no monster, nothing anyone sees before it is found.',
@@ -1499,7 +1519,7 @@ export function boardRequest(s, content, need, repair = null) {
         '- client is who posted the work (a person, a trade, a hamlet); titles differ from the listings already on the board.',
         ...(profile?.countOnly ? ['- Each numbered hunt has EXACTLY ONE DEFEAT objective with integer qty and destination in where, delivery:null. No GO/FIND objectives or additional duties. Engine-recorded kills of that population count; flight and narrative alternatives do not. Task and end state are generated from this objective.'] : profile?.noDelivery ? ['- Only GO/FIND guidance and one DEFEAT objective; delivery:null on these objectives. No delivery, retrieval, repair, escort or service duties.'] : []),
         '',
-        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_gold": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']'}'}. Every field is required; null where a field allows it and does not apply.`,
+        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_gold": 0, ${lean ? '' : '"task": "...", "desired_end_state": "...", '}"objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${variableShape(content)}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']'}'}. Every field is required; null where a field allows it and does not apply.`,
     ].join('\n');
     // review of Patch 7: the known Dungeons near this branch, by their names (the same places on every board); work
     // there is clearance of a part whose Rank this board's work fits (a Novice board: the F-Rank part), one listing

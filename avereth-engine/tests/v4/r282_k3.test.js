@@ -10,7 +10,7 @@
 //       one call; a later board stays as the generator made it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
 import * as Guild from '../../src/v4/guild.js';
@@ -18,7 +18,8 @@ import * as Anchors from '../../src/v4/anchors.js';
 import { generateBoard } from '../../src/v4/runtime.js';
 import { today } from '../../src/v4/domain.js';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const HALL = 'loc.alderwatch.guild_hall';
 const QUIET = { open: false };
 async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }

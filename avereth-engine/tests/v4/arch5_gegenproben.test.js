@@ -28,6 +28,9 @@ import { NOTHING_LINE } from '../../src/v4/extract.js';
 import * as Validate from '../../src/validate.js';
 
 import { content, HALL, QUIET, withForce, BOAR, CLEAR, SEAL, BOARD, J, PERSON, CREATURE, OBJECT, MOVED, OFFER, LINE, ANSWER, newCampaign, only, act, answer, who, gold, all, stepLines, foes, fightOut, whole, registered, listed, huntDone, settled, ACT, SLEEP, openOffer, people } from './chain_lib.js';
+import { offeringRecover } from '../helpers.js';
+// N9-04: recover is paused on new boards; this file's recorded boards hold recover contracts (tests/helpers.js offeringRecover)
+offeringRecover(content);
 
 test('Gegenprobe A – Jagdzyklus: Brett, Annahme, Gebiet, Kampf, gekoppelte Rückkehr mit Abgabe, regenerate ohne Doppelbuchung', async () => {
     await withForce(QUIET, async () => {

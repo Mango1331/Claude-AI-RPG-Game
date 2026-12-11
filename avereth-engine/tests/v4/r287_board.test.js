@@ -27,6 +27,9 @@ import { prepareGenerationAsync, onEditedV4, arrivalBoard, boardFor, generateBoa
 import { boardRequest, parseBoard } from '../../src/v4/guild.js';
 import { today, boardKey } from '../../src/v4/domain.js';
 import { areaChat } from '../helpers/area_model.js';
+import { offeringRecover } from '../helpers.js';
+// N9-04: recover is paused on new boards; this file's recorded boards hold recover contracts (tests/helpers.js offeringRecover)
+offeringRecover(content);
 
 const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user26_286_originals.json.gz', import.meta.url))));
 const U24 = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user24_originals.json.gz', import.meta.url)))).chat.slice(1);

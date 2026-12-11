@@ -11,12 +11,13 @@
 //   Protection: S5 (corpse loot outside a fight), Wren's satchel handed on (r281_resolution), mehrere echte TAKE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, outcomeOf, GO } from './patch8_lib.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const POTION = (name = 'Healing Potion', effect = 'heal') => ({ type: 'object.new', name, kind: 'item', effect, qty: 1, unit: null, holder: 'pc', for_quest: null, in: null, teaches: null });
 const TAKE = (name, qty = null) => ({ type: 'take', object: { new: name }, qty, quote: `I take the ${name}` });
 const USE = (name, qty = null) => ({ type: 'use', object: { new: name }, qty, quote: 'and use it' });

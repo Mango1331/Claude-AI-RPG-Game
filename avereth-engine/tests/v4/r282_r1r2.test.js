@@ -1,7 +1,7 @@
 // .282 GPT-282-R1/R2 (abschließende gezielte Restkorrektur nach dem GPT-Diffreview .282).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { campaign, say, hero, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
@@ -9,7 +9,8 @@ import { applyEvent } from '../../src/state.js';
 import { sideOf } from '../../src/v4/scene_handles.js';
 import { mayOpenFight } from '../../src/v4/envelope.js';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const base = (await campaign(content)).state();
 function after(state, input = 'x') {
     const s = structuredClone(state);

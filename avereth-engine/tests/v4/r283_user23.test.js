@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { loadProductContent } from '../helpers.js';
+import { loadProductContent, offeringRecover } from '../helpers.js';
 import { applyWorld } from './adapted/world.js'; // ADAPTED MOCK (Arch-P4): old-contract answers converted (tools/extract_adapter.mjs)
 import { worldPanel } from '../../src/display.js';
 import { contractReady } from '../../src/v4/guild.js';
@@ -21,7 +21,8 @@ import { boardFor, generateBoard } from '../../src/v4/runtime.js';
 import { campaign, say, inject, GO } from './patch8_lib.js';
 import { rec } from '../../src/host.js';
 
-const content = await loadProductContent();
+// N9-04: recover is paused on new boards; this file tests its mechanics (tests/helpers.js offeringRecover)
+const content = offeringRecover(await loadProductContent());
 const R = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user23_originals.json.gz', import.meta.url)))).records;
 const Q = 'quest.check_the_verge_boundary_stone';
 const at = (k) => structuredClone(R[k].state);

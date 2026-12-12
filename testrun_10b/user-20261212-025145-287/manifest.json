@@ -1,7 +1,7 @@
 {
   "run": "User28",
   "run_id": "user-20261212-025145-287",
-  "status": "laufend – Zwischenstopp Handel",
+  "status": "laufend – Zwischenstopp Handel; Claude-Gegenreview 01+02 ergänzt",
   "snapshot": 1,
   "build": "4.3.0-c.6.6.287",
   "product_reference": "d257bf642af6812064497b2cbf1585dc66d96ca5",
@@ -27,7 +27,7 @@
   "export_records": 88,
   "raw_log_requests": 95,
   "raw_log_responses": 95,
-  "archive_status": "Teilarchiv: Originalfeedback 01+02 byteidentisch auf main; kumulative Chat-/Event-/Log-Originale noch offen",
+  "archive_status": "vollständig: kumulative Chat-/Event-/Log-Originale M0–M156 (Snapshot 02) und Originalfeedback 01+02 auf main; Snapshot-01-Quellen als Präfix enthalten, nicht doppelt archiviert",
   "note": "Alle 88 Exportdatensätze mit Chat abgeglichen. Originalfeedback 01 auf main byteidentisch (Git-Blob 625cae8925f82ea0b0b3894ca1113d3da2ce184b). Weitere Originale via Importpaket, ST-Log UTF-16 zu UTF-8/LF, ein Windows-Benutzerpfad redigiert. Spätere kumulative Chat-/Event-/Logexporte nicht doppelt zählen; neue Feedbackdateien separat sichern, niemals bisheriges Feedback überschreiben.",
   "files": [
     {
@@ -37,7 +37,9 @@
       "source_sha256": "56b63602426374e483c2ff8e521c673e1783e11993f16fdd1794ef8bc4ad34ef",
       "archive_bytes": 1064754,
       "archive_sha256": "56b63602426374e483c2ff8e521c673e1783e11993f16fdd1794ef8bc4ad34ef",
-      "transformation": "byteidentisch"
+      "transformation": "byteidentisch",
+      "archived": false,
+      "contained_in": "nicht separat archiviert: Inhalt als Präfix in originals/chat_02.jsonl enthalten (M0–M96, 48 Nutzereingaben; die Datei 01 selbst ist kein Byte-Präfix, da Export-Container/Metadaten neu geschrieben werden)"
     },
     {
       "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-12@02h51m45s367ms_].json",
@@ -46,7 +48,9 @@
       "source_sha256": "5e1cffbe53af8a41d14158c7785f35f7c9d31158ccc5730adeb1e1ca51939bc6",
       "archive_bytes": 412838,
       "archive_sha256": "5e1cffbe53af8a41d14158c7785f35f7c9d31158ccc5730adeb1e1ca51939bc6",
-      "transformation": "byteidentisch"
+      "transformation": "byteidentisch",
+      "archived": false,
+      "contained_in": "nicht separat archiviert: Inhalt als Präfix in originals/events_02.json enthalten (Datensätze i<=96: 88 Datensätze, 711 Events; die Datei 01 selbst ist kein Byte-Präfix des JSON-Arrays)"
     },
     {
       "source": "Userfeedback Spielgefühl(20261212-040031).txt",
@@ -65,7 +69,9 @@
       "source_sha256": "d1d9810fd163e0bd1cc4dfb36694a5e170e7c18fd8ce322d17a401a4373db352",
       "archive_bytes": 5864770,
       "archive_sha256": "ed51197c85d24c362951bb4721c2f9d3e459e722bf704cf62f80492f412a25b7",
-      "transformation": "UTF-16 mit BOM zu UTF-8/LF, ein Windows-Benutzerpfad redigiert"
+      "transformation": "UTF-16 mit BOM zu UTF-8/LF, ein Windows-Benutzerpfad redigiert",
+      "archived": false,
+      "contained_in": "nicht separat archiviert: Quelle 01 ist Byte-Präfix der kumulativen Quelle 02 (erste 11742766 Bytes, sha256 geprüft); die ersten 5864770 Bytes von originals/st_log_02.txt sind byteidentisch mit dem hier angegebenen archive_sha256"
     }
   ],
   "feedback_snapshots": [
@@ -100,23 +106,48 @@
     "gold": 178,
     "prefix_events_equal": true,
     "chat_text_prefix_equal": true,
-    "archive_status": "Feedback auf main, drei kumulative Originalexporte nur im Chat; späterer Import",
+    "archive_status": "vollständig: drei kumulative Originalexporte M0–M156 auf main (originals/*_02.*), Feedback 01+02 byteidentisch",
     "files": [
       {
         "source": "ST_2026-12-12_02-51-30(1).txt",
         "source_bytes": 20133170,
-        "source_sha256": "e7e6e02c4da2377a1f5ecf860a56fa01089026b7d6f2a41e9ff7362eba3aaa5e"
+        "source_sha256": "e7e6e02c4da2377a1f5ecf860a56fa01089026b7d6f2a41e9ff7362eba3aaa5e",
+        "archive": "originals/st_log_02.txt",
+        "archive_bytes": 10059475,
+        "archive_sha256": "d5109020241a97d4253b0ce23242947e11dedfabccec8a3a559f7390bb1ac44b",
+        "transformation": "UTF-16LE mit BOM zu UTF-8/LF, ein Windows-Benutzerpfad (Zeile 1) redigiert",
+        "archived": true
       },
       {
         "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-12@02h51m45s367ms_] (1).json",
         "source_bytes": 647364,
-        "source_sha256": "1f956d2d75172c2a816ccf10004a34b1385d185bdc0ffa2b26648f03228ce62d"
+        "source_sha256": "1f956d2d75172c2a816ccf10004a34b1385d185bdc0ffa2b26648f03228ce62d",
+        "archive": "originals/events_02.json",
+        "archive_bytes": 647364,
+        "archive_sha256": "1f956d2d75172c2a816ccf10004a34b1385d185bdc0ffa2b26648f03228ce62d",
+        "transformation": "byteidentisch",
+        "archived": true
       },
       {
         "source": "Avereth Engine Test v4 - 2026-12-12@02h51m45s367ms (1).jsonl",
         "source_bytes": 1664214,
-        "source_sha256": "d21ede6637a815129f9ee4cf6b83d3ea09f1dbcbc64a8f171897ade6425d2171"
+        "source_sha256": "d21ede6637a815129f9ee4cf6b83d3ea09f1dbcbc64a8f171897ade6425d2171",
+        "archive": "originals/chat_02.jsonl",
+        "archive_bytes": 1664214,
+        "archive_sha256": "d21ede6637a815129f9ee4cf6b83d3ea09f1dbcbc64a8f171897ade6425d2171",
+        "transformation": "byteidentisch",
+        "archived": true
       }
-    ]
+    ],
+    "st_log_prefix_of_snapshot_01": true
+  },
+  "archive_import": {
+    "date": "2026-12-12",
+    "by": "Claude (Gegenreview-Auftrag)",
+    "verification": "sha256 und Bytezahl der drei angehängten Quelldateien gegen snapshot_02 geprüft (identisch). chat_02.jsonl und events_02.json byteidentisch kopiert. st_log_02.txt aus dem UTF-16LE-Original reproduzierbar: BOM entfernt, CRLF zu LF, einziges Vorkommen des Windows-Benutzernamens in Zeile 1 (Serverpfad) durch [REDACTED] ersetzt; Ergebnis byteidentisch mit archive_sha256. Snapshot 01: ST-Quelle 01 ist Byte-Präfix der Quelle 02; dieselbe Umwandlung der ersten 11742766 Quellbytes ergibt exakt das in files angegebene st_log_01-archive_sha256 (ed51197c…, 5864770 Bytes). Chat/Events 01 per Kennzahlen im kumulativen Export wiedergefunden (97 Nachrichten/48 Eingaben, 88 Datensätze/711 Events bis M96); alle 142 Eventdatensätze gleich den Chat-Events. Suche nach Schlüsseln, Tokens, E-Mail-Adressen und weiteren Benutzerpfaden in allen drei Dateien ohne Treffer.",
+    "redactions": [
+      "originals/st_log_02.txt Zeile 1: C:\\Users\\<Benutzername> -> C:\\Users\\[REDACTED]"
+    ],
+    "not_double_counted": "Kennzahlen nur aus snapshot_02 verwenden; snapshot 1 ist darin enthalten."
   }
 }

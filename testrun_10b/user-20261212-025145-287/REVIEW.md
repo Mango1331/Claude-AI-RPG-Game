@@ -37,3 +37,40 @@ Zusätzlich: alte Startnachricht 5 Silber vs 50 Gold (bereits User27). Keine neu
 
 ## Prüfgrenze
 Statische Prüfung der tatsächlichen Ereignisse/Chat/Log und punktueller Lore-/Kanonvergleich. Keine komplette Produktcodeanalyse, kein Reload, keine Browserreproduktion, keine Modellaufrufe. Keine Abnahme von D7, keine reguläre Übernahme. Chat-/Event-/Log-Originalimport fehlt noch auf main; Prüfsummen und Importanleitung separat. 
+
+---
+
+## Claude-Gegenreview zu Zwischenreview 01 (12.12.2026)
+
+**Unabhängige Gegenprüfung, keine Produktfreigabe, kein Korrekturauftrag, keine Implementierung.** Geprüft gegen die drei vollständigen kumulativen Originalexporte (jetzt archiviert: [chat_02.jsonl](originals/chat_02.jsonl), [events_02.json](originals/events_02.json), [st_log_02.txt](originals/st_log_02.txt); dieser Abschnitt betrachtet M0–M96), das [Originalfeedback 01](originals/feedback.txt) und den Produktcode auf `d257bf64` (statisch gelesen). Keine Modellaufrufe, kein Browser, kein Replay, keine Reload-Probe. Der GPT-Text oben bleibt unverändert.
+
+### Datenbasis
+- Bestätigt: im kumulativen Export bis M96 genau 97 Nachrichten und 48 Nutzereingaben sowie 88 Eventdatensätze (Index ≤ 96) mit 711 Events; alle 142 Datensätze des Exports gleichen den Chat-Events. Gold 50 −20 +30 +60 +36 −120 −8 = 28 bestätigt.
+- Archivlage korrigiert: Chat, Events und ST-Log liegen jetzt auf main (siehe [manifest.json](manifest.json), `archive_import`). Die ST-Quelle 01 ist ein Byte-Präfix der Quelle 02; die von GPT angegebene st_log_01-Prüfsumme (`ed51197c…`) ist aus diesem Präfix exakt reproduzierbar. Snapshot 01 wird deshalb nicht doppelt archiviert und nicht doppelt gezählt.
+
+### Bewertung der GPT-Befunde
+
+| ID | Claude-Urteil | Beleg / Ergänzung | Priorität (Claude) |
+|---|---|---|---|
+| U28-01 | Bestätigt | Der feste Narrator-Prompt enthält wörtlich „Registration is no contract: it costs the standard one-time fee of 20 gold at every branch.“ Der Engineblock von Zug 3 enthält dagegen keine Registrierungszeile (Offer und Decision entstehen erst T4 nach „im here to register“). Der Clerk nennt die Gebühr also aus der Lore, nicht auf Anstoß der Engine. Der Extractor-Fakt „registration_fee twenty gold“ wurde korrekt abgewiesen (`guild_canon`), gebucht wurde genau einmal T4/T5. Kein Defekt. Ob der Clerk wieder zuerst nach dem Anliegen fragen soll, ist eine Stilentscheidung des Nutzers. | niedrig |
+| U28-02 | Bestätigt, Lösungsvorschlag korrigiert | M37 HUD-Text: „Arcane Wave → Band MEDIUM … vor ihm am Zug möglich: Crystal Beetle A, Crystal Beetle B (das gewählte Band bleibt)“. Beide Beetles (INIT 8) ziehen vor Alaric (INIT 7) von MEDIUM nach ENGAGED. `combat.js` `singlePcAction` lehnt mit `BAND_LOST` ab, es werden keine MP verbraucht; T19 ENGAGED trifft beide. Die Narration M38 setzt das sauber um („The power sat ready along the staff, unspent“). Den von GPT als Kandidat genannten Gegner-Anker gibt es bereits: Wählt man nach dem Band einen Gegner, setzt `action_composer.js` (L679–681) `aim:'target'` und löscht das Band. `action_input.js` (L152–155, L456–458) setzt `expected_band` nur bei Bandwahl, und `area_aim.js` richtet die Fläche dann auf das Band des gewählten Gegners zum eigenen Zug. Das trifft nur dieses Band, nicht „einfach alle“, und entspricht dem Nutzerwunsch. Die Lücke liegt in Auffindbarkeit und Wortlaut: „(das gewählte Band bleibt)“ liest sich wie eine Zusicherung, nicht wie eine Warnung. Empfehlung: Hinweis als Warnung formulieren („rücken sie vorher vor, verfällt der Angriff kostenlos; einen Gegner wählen, damit die Welle ihm folgt“). Optional: bei einem Flächenangriff vor Kampfbeginn mit möglichen Vorziehern den Gegner-Anker voreinstellen. ENT-308 (kein Umlenken eines gewählten Bands) bleibt unverändert. | mittel (UX, kein Zustandsfehler) |
+| U28-03 | Bestätigt, Ursache im Code belegt | Die Dungeon-Anweisung an den Extractor (`living.js` L1381, ST-Log: `{"type":"creature","ref":"glimmerdeep_grotto_c1_l1_e2",…,"count":1}`) nennt kein Band. Neue Kreaturen erhalten in `world.js` `band: bandOf(i)` und damit `undefined` (L1173/L1187), während wiederkehrende auf `MEDIUM` fallen (L1174). `delta.js` L459 macht daraus `band:null`. `tacticalHere` (`scene_handles.js` L74) blendet positionslose Wesen aus. Folge: keine ACTIVE-SCENE-Zeile (`display.js` L285–297) und keine HUD-Angriffsziele vor Kampfbeginn. Ein Freitextangriff startet den Kampf (T21 `encounter.started`), danach funktioniert das HUD (T22). Das ist systematisch für jede Engine-Begegnung, deren Extractor-Zeile kein Band nennt; ein zweites Vorkommen ist T60 (junge Wölfe `band:null`, siehe Gegenreview 02). Kleine Korrekturrichtung: neue anwesende Kreaturen ohne Band erhalten denselben Standard wie wiederkehrende, oder die Begegnungsanweisung nennt ein Band. Browserzustand nicht reproduziert. | hoch innerhalb HUD/Kampfeinstieg |
+| U28-04 | Bestätigt | Balance/Design, kein Defekt. Ein Mage-Lauf genügt nicht für eine globale Dichteentscheidung. Der Nutzerwunsch (mehrere Gruppen, Rast- und Trankbedarf) gehört in die nächste Dungeon-Designrunde. | Design-Backlog |
+| U28-05 | Bestätigt | Die `dungeon_foe`-Regel wirkt wie vorgesehen. Für den Spieler entsteht aber ein sichtbarer Widerspruch: Erzählte Brut, die nicht angreifbar ist, wirkt wie ein Fehler. Nicht geprüft wurde, ob der Narrator-Kontext die Begegnungsgröße ausdrücklich begrenzt. Empfehlung: bei der Dungeon-Designrunde entscheiden (geplante Bossbegleiter oder ausdrücklich „keine weiteren Kämpfer“ im Narrator-Kontext), keine freie Erzeugung. | niedrig–mittel |
+| U28-06 | Bestätigt | Zustimmung. Schwellen relativ zu Max-HP (z. B. ab 50 % keine Todesnähe) und MP getrennt erzählen. Nutzerentscheidung zu Schwellen offen. | niedrig–mittel |
+| U28-07 | Bestätigt | UI-Hygiene. Gerüchte archivieren, Weltwissen nicht löschen. | niedrig |
+| U28-08 | Bestätigt | Gemeinsam mit U28-24 („Alles“-Button) als ein Handels-HUD-Paket behandeln. | niedrig |
+| U28-09 | Bestätigt | Darstellungstrennung sinnvoll, Modellkontext unverändert lassen. | niedrig |
+| U28-10 | Bestätigt (nicht vertieft) | Die Shopkeeper-Dublette ist nur an den IDs geprüft, die Identität ist nicht unabhängig geklärt. | niedrig |
+| U28-11 | Bestätigt (nicht vertieft) | Kanon- und Seltenheitsprüfung nicht durch Claude wiederholt. Nutzerentscheidung über Seltenheit und Preisstaffel nötig, bevor etwas geändert wird. | niedrig |
+| U28-12 | Bestätigt | Erzählplausibilität, keine Fehlbuchung. | niedrig |
+| U28-13 | Bestätigt | Zukunftsthema laut Nutzer. | Backlog |
+| U28-14 | Bestätigt | Positiver PULSE-Beleg (T41, `npc_reentries 1`, gleiche ID). Die `regard_evidence`-Ablehnungen sind wiederkehrend; weiter beobachten (siehe Gegenreview 02). | beobachten |
+
+### Ergänzende Befunde Claude (M0–M96)
+- **Kein Hinweis auf Datenverlust oder Fehlbuchung** in M0–M96: Zahlungen, Registrierung, Beute, Verkauf und Unterkunft wurden je einmal gebucht. Die doppelte Extractor-Gutschrift T35 wurde abgewehrt (Bestätigung GPT).
+- **Initiative N10:** T21/T25 Initiative 9 bei AGI 7 / PER 5 = floor(7 + 2,5). Die neue Formel ist im Spiel bestätigt (Bestätigung GPT).
+- **Prioritäten aus diesem Abschnitt:** U28-03 (Kampfeinstieg ohne Band) und U28-02 (Wortlaut/Gegner-Anker) sind die einzigen HUD-Punkte mit wiederholbarer Spielreibung. Beide sind klein und lokal, ohne Architekturänderung.
+
+### Prüfgrenze
+Statische Prüfung von Chat, Events und ST-Log sowie gezielte Codelektüre auf `d257bf64`. Keine Reproduktion im Browser, keine Tests, keine Modellaufrufe. Befunde mit Codeursache sind als solche markiert; alle übrigen bleiben Beobachtungen.

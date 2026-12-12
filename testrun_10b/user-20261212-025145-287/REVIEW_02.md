@@ -29,3 +29,74 @@ T51/M111 und T53/M117 activity.search, hunt:true, stat/actor/opposition/chance/r
 
 ## Nebenbefunde
 M100 Frühstück „whole gold if you want it with sausage“ als Angebot abgelehnt („a price the reply does not name“), Mahlzeiten weiterhin Zukunftsthema, zugleich Beispiel restriktiver Preisleser. M98 Kupfer als Geld erzählt (nicht gebucht). M98 regard_evidence und time_authority abgelehnt trotz Plausibilität; weitere Beobachtung. Rest bis dawn funktioniert (120 HP, 204 MP). Kein Skill Stone aktiviert. NPC-Kontinuität Harsk: gleiche ID, Name und Asterhall factor wiedererkannt; Mechanikname Alaric noch nicht gespeichert. Kein kostenpflichtiger Test, keine Reload-/Browserprobe; statische Ereignis-, Log- und punktuelle Codeprüfung. Technische Ursache des Handelsfehlers auf Ebene der falschen IDs belegt; Implementierungsvorschlag nicht getestet. Originalexporte weiterhin nicht auf main, Nutzer hängt später vollständige Exporte für Claude an; beide Feedbackabschnitte sind byteidentisch gesichert.
+
+---
+
+## Claude-Gegenreview zu Zwischenreview 02 (12.12.2026)
+
+**Unabhängige Gegenprüfung, keine Produktfreigabe, kein Korrekturauftrag, keine Implementierung.** Grundlage sind die kumulativen Originalexporte M0–M156, jetzt archiviert als [chat_02.jsonl](originals/chat_02.jsonl), [events_02.json](originals/events_02.json) und [st_log_02.txt](originals/st_log_02.txt); dieser Abschnitt betrachtet M97–M156. Dazu kommen das [Originalfeedback 02](originals/feedback_02.txt) und der Produktcode auf `d257bf64` (statisch). Der GPT-Text oben bleibt unverändert.
+
+Kennzahlen bestätigt: 157 Nachrichten, 78 Eingaben, 69 `turn.begun`, 142 Eventdatensätze mit 1144 Events (alle gleich den Chat-Events), 163 Requests und 163 Responses im Log, Gold 28 +150 = 178.
+
+### U28-15 – Ursache bestätigt und präzisiert (Hauptbefund)
+GPTs Beschreibung stimmt (M151–M156: alte IDs `obj.loot.wolf.pelt.f`/`.fang.f` in beiden Bid-Zeilen, `delta.rejected` mit Regel `offer`, alle fünf Decisions `expired`, M153 CLARIFY; kein Besitz- oder Goldverlust). Die Prüfung der World-Validierung und des Object-Resolvers ergibt fünf zusammenwirkende Punkte:
+
+1. **World-Prüfung korrekt streng.** `world.js` `bid()` (L4994–4996) löst jede Zeile exakt über `tradeObject` auf (`trade.js` L936–945: `s.objects[id]`, kein Namensabgleich) und verlangt `holder pc`. Die alten Objekte existieren noch, je 1 Stück bei Harsk. Die Ablehnung ist also regelgerecht und der Eigentumsschutz darf bleiben. Kleine Korrektur zu GPT: Eine Funktion `carriedTradeObjects` gibt es nicht; gemeint sind `carriedObjects` (`trade.js` L948) und `tradeObject` (L936).
+2. **Zwei gleichnamige Objekte im Extractor-Katalog.** Der Extractor-Request zu T68 listet unter OBJECTS sowohl `obj.loot.wolf.pelt.f.enc_t61 (F-Rank Wolf Pelt, 2, held by Alaric)` als auch `obj.loot.wolf.pelt.f (F-Rank Wolf Pelt, 1, held by Harsk, buyer, …)`, ebenso die Fangs. Der Anzeigename ist identisch, und der fremde Besitzer ist genau der anwesende Käufer. Das Modell nimmt die kurze ID ohne Suffix, passend zum Muster der Reedcat-IDs, die keinen Suffix haben.
+3. **Die offene Verkaufsentscheidung erreicht den Extractor ohne ID.** `catalog.js` `openDecisionTexts` (L421) gibt nur „sale: 2 × F-Rank Wolf Pelt; no price agreed yet“ aus. Nur der Narrator-Kontext (`context.js` L967, „HIS OPEN TRADE DECISIONS HERE … [obj.loot.wolf.pelt.f.enc_t61] to Harsk [npc.exchange_buyer]“) trägt die exakte, vom HUD gewählte ID. Der Extractor hat damit keinen Anker auf die Auswahl des Spielers, obwohl die Engine sie korrekt kennt (`decision.opened` T68/T69 mit `.enc_t61`).
+4. **Der Reparaturpfad greift nicht.** `extract.js` `lineRepairHint` (L371–398) schlägt Kandidaten nur für IDs vor, die nicht im Katalog stehen. Eine bekannte ID eines anderen Besitzers geht ohne Reparaturversuch direkt in die World-Ablehnung.
+5. **Alles-oder-nichts ohne Korrekturzeile.** Die gültigen Reedcat-Zeilen fallen mit. Anders als bei Preisablehnungen (`world.js` L5014 und L5019 schreiben `corrections`) entsteht bei der Besitzablehnung keine Korrekturzeile. Die Erzählung zeigt ein bindendes Angebot (42 bzw. 45 G), das die Engine nicht kennt. Der Spieler sieht nur „bid abgelehnt (offer)“ und findet keinen Annahmebutton (Nutzerfeedback 02).
+
+**Einordnung:** Der Fehler ist systematisch, nicht zufällig. Er tritt immer dann auf, wenn eine Beuteart schon einmal an denselben anwesenden Käufer verkauft wurde: Die neue Beute erhält einen `.enc_tNN`-Suffix, und die alte ID bleibt beim Käufer sichtbar. Das ist genau die Jagd-Verkauf-Schleife dieses Spielers. Claude bestätigt GPTs Einstufung als wichtigsten Kandidaten für den nächsten gezielten Korrekturpatch (**P1**).
+
+**Korrekturrichtung (Empfehlung, nicht umgesetzt, nicht getestet):**
+- (a) OPEN DECISIONS im Extractor-Katalog mit exakter Objekt-ID und Käufer ausgeben, wie im Narrator-Kontext.
+- (b) Eine Besitzabweichung einer Bid-Zeile in den bestehenden Reparaturpfad aufnehmen: Kandidaten sind nur gleichnamige Objekte im Besitz Alarics, mit einem Retry.
+- (c) Deterministische Zuordnung nur, wenn eine offene Sale-Decision desselben Käufers genau ein PC-Objekt gleichen Namens bzw. Templates nennt. Das deckt sich mit GPTs Vorschlag und braucht keine Namens-Sonderfälle.
+- (d) Bei verbleibender Ablehnung eine Korrekturzeile, damit kein ungedecktes Angebot stehen bleibt.
+
+Eigentumsschutz und Trennung von Annahme und Buchung bleiben unverändert. Mindesttests:
+- zweiter Verkauf derselben Beuteart an denselben Käufer per HUD und per Freitext;
+- echter Fremdbesitz bleibt abgelehnt;
+- gemischtes Lot mit einer falschen Zeile.
+
+**Workaround bis dahin:** Reedcat-Waren ohne Wolfsteile anbieten (GPT). Ein reines Wolfs-Lot an Harsk scheitert sehr wahrscheinlich genauso. Ein anderer Käufer, bei dem keine alten Wolfsteile liegen, ist wahrscheinlich unbetroffen (nicht getestet).
+
+### Weitere Befunde
+
+| ID | Claude-Urteil | Beleg / Ergänzung | Priorität (Claude) |
+|---|---|---|---|
+| U28-16 | Bestätigt | Gesamtlatenz am Tageswechsel, nicht separat profiliert. Der Nutzer toleriert sie vorerst. | mittel–niedrig |
+| U28-17 | Bestätigt, Ursache für die Reedcats abgegrenzt | Die Reedcats betreten die Szene schon vor der Narration (Events der Nutzernachricht M111/M117, `quarry.js` L113, Band MEDIUM). Für das Kampf-HUD sind sie damit gültig, das Nutzerfeedback bestätigt Angriff über das Combat-HUD. Die ACTIVE-SCENE-Zeile (`display.js` `worldPanel`, L285–297) zeigt aber nur Wesen, die im Zustand vor der Antwort noch nicht anwesend waren. Im gesamten Lauf erscheint sie nur bei M134 (T60-Wölfe, über die Extraktion eingetreten), nie bei Beetles, Ooze oder Reedcats. Die Reedcat-Lücke ist also eine Anzeigelücke für von der Engine vorab eingesetzte Kreaturen. Sie ist nicht dieselbe Ursache wie U28-03; die Ursache ist statisch hergeleitet, nicht im Browser reproduziert. Ferrywoman: Zustimmung zu GPT. Kein `scene.left`; ein erzählter Abgang sollte zu `scene.left` führen, bloßes Nichterwähnen nicht. | mittel (Anzeige), niedrig (Ferrywoman) |
+| U28-18 | Bestätigt | Anzeige „Caelreth · Glassmere countryside · …“ würde die Verwirrung beheben; keine Ortsarchitektur nötig. | niedrig |
+| U28-19 | Bestätigt, Beleg ergänzt | Die Planner-Antwort zu T55 liegt im ST-Log. Begründung: „Travel toward Glassmere — go to loc.glassmere. "the sough of Glassmere to the forest there" … destination Glassmere.“ Der Planner-Kontext enthielt weder einen Wald südlich von Glassmere noch das Gerücht, das nur im Narrator-Recall steht. Richtig wäre ein neues Ziel (`go {new:…}`) gewesen. Der Tippfehler „sough“ hat die Richtungsangabe sichtbar verdeckt. Planner-Regel denkbar: „X“ in „south of X / the forest near X“ ist Bezugspunkt, nicht Ziel. Die Karte ist eine eigene Produktentscheidung. | niedrig–mittel |
+| U28-20 | Korrigiert: Quelle jetzt belegt | Der Narrator-Request zu T55 enthält das Gerücht im Engine-Abschnitt „Private recall for Alaric … rumor: Wolves have been thick at the wood's edge south of town …“. Der Chatverlaufsteil desselben Requests enthält es nicht (0 Treffer). Die Erinnerung stammt also aus dem Engine-Gedächtnis (`thread.t42.2`), nicht aus der #Journal-Nachricht im Chat. Damit ist die Frage aus dem Nutzerfeedback beantwortet: echter Memory-Recall, positiv. | positiv |
+| U28-21 | Bestätigt, ergänzt | Zeit: T57 bucht 30 min Aktivität (eine zusätzliche 30-min-Reise wurde korrekt nicht doppelt gebucht), T59/T60 buchen keine Zeit und kein `scene.moved`. Ergänzung Entitäten: T59 erzeugt aus „two howling voices“ zwei abwesende Kreaturen `mon.monsouth_woods_wolf_pack_1/_2` (nie `scene.entered`, ohne Habitat). T60 erzeugt die jungen Wölfe neu (`mon.crewolf_young_two_1/_2`) und dazu `mon.monbig_wolf`. Die Stimmen bleiben als Phantom-Kreaturen im Weltzustand. Der doppelte Präfix entsteht, weil der Extractor ID-artige Refs schreibt („mon.south_woods_wolf_pack 1“, „cre.wolf_young_two 1“). Die jungen Wölfe traten mit `band:null` ein (gleiche Ursache wie U28-03) und wurden erst durch eine Positionszeile auf LONG gesetzt. Kein Kampfblocker. | niedrig–mittel (Zustandshygiene), Präfix niedrig |
+| U28-22 | Bestätigt, Quelle ergänzt | Der Narrator-Request zu T65 enthält das Wolfsgerücht im Block „Private recall for Alaric. He decides whether to speak. Others know only what they witnessed.“ Der Clerk spricht es trotzdem als „you were asking after“ aus. Das ist ein Narrator-Regelverstoß gegen eine vorhandene Wissensgrenze, keine falsche Speicherung. Denkbar: Recall-Einträge mit ihrer Quelle versehen („von Harsk gehört“), damit der Narrator weiß, wer es weiß. | niedrig–mittel |
+| U28-23 | Bestätigt | Die Eingabe „First of its Alaric.“ ist verstümmelt („First of all, it's Alaric“). `knowledge.js` `pcNameSourceCheck` / `pcNameRecipients` erkennt darin keine Vorstellung. Harsk antwortet „Alaric, then.“ Die strenge Regel ist vertretbar. Verbesserung ohne pauschale Lockerung denkbar: Wenn der Angesprochene den Namen aus Alarics eigener Nachricht in direkter Rede bestätigt, gilt das als Beleg. | niedrig |
+| U28-24 | Bestätigt | Zusammen mit U28-08 ein Handels-HUD-Paket. | niedrig |
+| U28-25 | Bestätigt | Einzelner Modellartefakt. Eine billige Ausgabeprüfung auf fremde Schriftzeichen in englischer Narration wäre denkbar. | niedrig |
+
+### Jagdsuche N10.1
+Bestätigt:
+- `check.recorded` T51/T53 (Jagd mit Quarry) und T57 (offene Suche nach Spuren) haben `stat`/`roll` null und Erfolg.
+- Es gibt keinen PER-Wurf im gesamten Lauf. Die einzigen Würfe sind Stealth T23/T24.
+- Zu früher Extractor-Anspruch 2/2 bei T52, `quest_count` verweigert korrekt.
+
+Ergänzung: Der Zweig für Verborgenes (`hidden_success`/`missed`) kam in diesem Lauf natürlich nicht vor und bleibt nur durch Tests belegt. Die Fährtenverfolgung T57–T60 brauchte mehrere Züge; das ist ein Orts- und Spurthema (U28-21), kein Würfelthema.
+
+### Weitere Beobachtungen
+- T44/M98 `time_authority` lehnt 45 min „during scene“ ohne Beleg ab, regelgerecht.
+- T61 Flame Lance kostet 15 statt 16 MP, vermutlich Proficiency 2; nicht separat geprüft.
+
+### Priorisierung Claude (gesamter Lauf bis M156)
+1. **P1 U28-15:** Handels-ID-Anker (a–d oben). Spielblockierend und systematisch.
+2. **P2 U28-03 + U28-21-Band:** Neue Kreaturen ohne Band erhalten einen Standard-Band. Klein, beseitigt den fehlenden Kampfeinstieg im HUD.
+3. **P2 U28-17-Anzeige:** ACTIVE-SCENE-Zeile auch für Kreaturen, die die Engine vor der Narration einsetzt.
+4. **P3 U28-02:** Warnwortlaut beziehungsweise Gegner-Anker sichtbar machen.
+5. **Beobachten/Backlog:** U28-19, U28-22, U28-23, Phantom-Entitäten, Handels-HUD-Paket (U28-08/24), Dungeon-Dichte (U28-04), HP-Erzählton (U28-06).
+
+Fortsetzung desselben Chats ohne Patch ist möglich; nur Wolfsteile an Harsk bleiben blockiert.
+
+### Prüfgrenze
+Statische Prüfung von Chat, Events und ST-Log (inklusive der Planner-, Narrator- und Extractor-Requests zu T55, T65, T68 und T69) sowie gezielte Codelektüre auf `d257bf64`. Keine Tests, keine Browserreproduktion, keine Modellaufrufe, keine Produktänderung. Die Korrekturrichtungen sind Empfehlungen ohne Implementierung.

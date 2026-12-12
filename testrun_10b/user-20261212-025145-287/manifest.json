@@ -1,7 +1,7 @@
 {
   "run": "User28",
   "run_id": "user-20261212-025145-287",
-  "status": "laufend",
+  "status": "laufend – Zwischenstopp Handel",
   "snapshot": 1,
   "build": "4.3.0-c.6.6.287",
   "product_reference": "d257bf642af6812064497b2cbf1585dc66d96ca5",
@@ -27,7 +27,7 @@
   "export_records": 88,
   "raw_log_requests": 95,
   "raw_log_responses": 95,
-  "archive_status": "Teilarchiv: Originalfeedback byteidentisch auf main; Chat/Eventexport/ST-Log noch offen",
+  "archive_status": "Teilarchiv: Originalfeedback 01+02 byteidentisch auf main; kumulative Chat-/Event-/Log-Originale noch offen",
   "note": "Alle 88 Exportdatensätze mit Chat abgeglichen. Originalfeedback 01 auf main byteidentisch (Git-Blob 625cae8925f82ea0b0b3894ca1113d3da2ce184b). Weitere Originale via Importpaket, ST-Log UTF-16 zu UTF-8/LF, ein Windows-Benutzerpfad redigiert. Spätere kumulative Chat-/Event-/Logexporte nicht doppelt zählen; neue Feedbackdateien separat sichern, niemals bisheriges Feedback überschreiben.",
   "files": [
     {
@@ -74,6 +74,49 @@
       "path": "originals/feedback.txt",
       "through": "M96",
       "note": "Originalfeedback 01 vollständig, spätere Feedbackdateien enthalten nur neue Befunde und werden getrennt ergänzt."
+    },
+    {
+      "snapshot": 2,
+      "path": "originals/feedback_02.txt",
+      "through": "M156",
+      "source": "Userfeedback Spielgefühl(20261212-063139).txt",
+      "source_bytes": 3992,
+      "source_sha256": "157dc0b9469fd83ab269e446b2d0ef9958ad8f9b516644cbd65efb8e1a1c3e3a",
+      "git_blob": "75cd17c8eb4baf38739a84ad6511b8e961f90838",
+      "archived": true,
+      "note": "byteidentisch, ausschließlich neue Befunde"
     }
-  ]
+  ],
+  "latest_snapshot": 2,
+  "snapshot_02": {
+    "messages": 157,
+    "user_inputs": 78,
+    "turn_begun": 69,
+    "export_records": 142,
+    "active_events": 1144,
+    "raw_log_requests": 163,
+    "raw_log_responses": 163,
+    "level": 10,
+    "gold": 178,
+    "prefix_events_equal": true,
+    "chat_text_prefix_equal": true,
+    "archive_status": "Feedback auf main, drei kumulative Originalexporte nur im Chat; späterer Import",
+    "files": [
+      {
+        "source": "ST_2026-12-12_02-51-30(1).txt",
+        "source_bytes": 20133170,
+        "source_sha256": "e7e6e02c4da2377a1f5ecf860a56fa01089026b7d6f2a41e9ff7362eba3aaa5e"
+      },
+      {
+        "source": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-12@02h51m45s367ms_] (1).json",
+        "source_bytes": 647364,
+        "source_sha256": "1f956d2d75172c2a816ccf10004a34b1385d185bdc0ffa2b26648f03228ce62d"
+      },
+      {
+        "source": "Avereth Engine Test v4 - 2026-12-12@02h51m45s367ms (1).jsonl",
+        "source_bytes": 1664214,
+        "source_sha256": "d21ede6637a815129f9ee4cf6b83d3ea09f1dbcbc64a8f171897ade6425d2171"
+      }
+    ]
+  }
 }

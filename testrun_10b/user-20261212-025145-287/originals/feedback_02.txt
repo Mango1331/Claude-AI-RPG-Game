@@ -1,0 +1,26 @@
+Quest Generierung bleibt weiterhin harter ausreise was Performance angeht aber ist verkraftbar im Moment solange wir noch am grundsystem arbeiten. 
+
+bei den reedcats wieder nicht in der Aktien Szene angezeigt aber diesmal wenigstens unten die Combat HUD geöffnet und ich konnte es angreifen. die ferrywoman ist in der Szene immer noch aktiv. da sollten wir statt ort vllt auch mehr auf Narrator eingehen weil normalerweise werden alle anwesenten die wichtig sind oder was sagen erwähnt in der Erzählung aber das können wir in vergangenen runs noch gegenprüfen ob ich da was falsches sage
+
+mit ist jetzt erst aufgefallen was ist Caelreth. das ist die Location seit einigen Messages schon ausserhalb von glassmere. kann sein das es erkärt wurde ich lese im Moment nicht jede Narration komplett
+
+"i remember the rumors and start traveling towardsthe sough of Glassmere to the forest there"
+die message wurde falsch verstanden vom Narrator. liegt das an den Rechtschreibfehlern? oder weil meine quest davor einfach Umland Glassmere war ohne Himmelsrichtung? sollten wir da die Map machen? die die großen orte anzeigt und bei draufklicken die unterorte in der Umgebung? das wäre cool aebr keine Ahnung wie aufwendig das ist.
+
+ich habe extra nicht die Wölfe erwähnt um zu schauen ob es sich an den Rumor erinnert. aht es aber ich weiß nicht ob es #Journal message mitgeschickt bekommt und es deswegen weiß.
+
+"dog声音" lustiger fehler. keine Ahnung wie das passiert ist. 
+
+Bei den Orten sollten wir es besser machen zum speichern. der eine ort an dem ich gerade bin heißt "Ort: the big wolf's trail up the western slope" unwichtiger unterort ist egal ob der so gespeichert wird aber die anzeige und dann vllt auch das speichern sollte einfach western slope sein. falls western slope wirkliche unterorte hat gerne dann als getreidefarm on the western slope zum Beispiel speichern. aber diese ganzen jagdspuren als orte zu speichern also States die nicht fixet sind die spuren sind ja bald nicht mehr da im Gegensatz zu einer farm oder hütte. Und für die Darstellung könnte man machen "Ort: western slope - following Trails" dann sind die spuren quasie was man da gemacht hat aber der ort der gespeichert wird soll nur western slope sein oder south Woods usw.
+
+hier hat sich nun der ort nicht geändert nachdem ich von der Sheep carcass weggegangen bin "World — Day 2, 10:55 · Caelreth — the big wolf's trail up the western slope"
+
+nun wird ein überreach angezeigt wo ich aber zufrieden mit der Narration bin. hat aber zumindest nicht das spiel kaputt gemacht und ich konnte weiter kämpfen auch wenn es am falschen ort war. also schon mal besser als in der Vergangenheit
+
+Clerk erwähnt wölfe die ich nie bei ihm nachgefragt habe. Meta wissen oder falsch gespeichertes wissen. 
+
+der Buyer vom loot ist okay vom NPC Kontinuität her. ich weiß nicht was noch gespichert ist neben dem was ich sehe bei "Gemeinsam erlebt" und es ist nicht perfekt aber es scheint ausreichend fürs erste bis wir mal weiterkommen mit der ganzen welt und uns später wieder an Feinheiten setzen. zum Beispiel seine buyer aus der Hauptstadt hat er diesmal nicht erwähnt und ist auch nicht unter gemeinsam erlebt. es passt inhaltlich das es nicht erwähnt wurde aber kann natürlich auch sein das das nicht gespeichert wurde. 
+
+positiv beim handeln das die counter nicht über das maximale erlauben. ein kleines ding das QoL für user besser macht. ich finde diesmal nicht den annahme button für den handel. beim letzen mal hat das aber geklappt weiß nicht ob der dieses mal nicht generiert ist oder ob ich einfach blöd bin gerades. es zeigt aber "bid abgelehnt (offer)" an falls das was damit zu tun hat. und es sollte einen button geben der bei mengen auch "alles" anbietet falls ich etwas 10 mal habe und das dann nicht so einzeln hochklicken muss. 
+
+Der handels fehler scheint es gerade tatsächlich zu sehr zu beeinflussen ich mache zwischenstop für zwischenreview

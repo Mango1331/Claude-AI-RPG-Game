@@ -198,6 +198,9 @@
 /* User05: one current tactical surface, with the ordinary ST textarea/send lifecycle. */
 .avereth-action-controls { padding: .4em; min-width: 0; }
 .avereth-action-buttons, #avereth-action-targets, #avereth-action-chip, #avereth-action-send-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin: .35em 0; }
+/* U28-02: an area attack's two ways to aim, named in the row; the hint below them on a line of its own */
+#avereth-action-targets .avereth-aim-group { font-size: .86em; }
+#avereth-action-targets #avereth-aim-hint { flex-basis: 100%; margin: 0; }
 #avereth-phase-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.4em; }
 .avereth-action-controls [hidden] { display: none !important; }
 .avereth-action-controls button, :is(.avereth-combat-hud,.custom-avereth-combat-hud) button { white-space: normal; overflow-wrap: anywhere; }

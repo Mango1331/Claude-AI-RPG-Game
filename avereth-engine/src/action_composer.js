@@ -330,6 +330,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         retryButton.textContent=typeof v==='object' && v.retryLabel || 'Abschluss prüfen / fortsetzen';
         controls.querySelector('#avereth-action-send').disabled=generating || !!blocked();
     }
+    // U28-02: the line under the aims of an area attack: what a fixed band and a foe as anchor do, and, when foes may act
+    // before him, that a fixed band can lose them (the attack is then not made this turn and costs nothing)
+    function aimHint(d){
+        const name=id=>actionLabel(state(),content(),id),a=d?.area;
+        if(a?.ahead.length && a.aim==='band')return `Achtung: ${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. Das Band ${a.band} bleibt fest: wer es vorher verlässt, wird nicht getroffen; steht dort niemand mehr, entfällt der Angriff in diesem Zug (ohne Kosten). Einen Gegner als Anker wählen, damit die Fläche ihm folgt.`;
+        if(a?.ahead.length && a.aim==='target')return `${a.ahead.map(name).join(', ')} ${a.ahead.length>1?'können':'kann'} vor ihm handeln. Die Fläche folgt ${name(a.target)} in das Band, in dem er bei seinem Zug steht, und trifft alle dort.`;
+        return 'Festes Band: trifft, wer bei seinem Zug in diesem Band steht. Gegner als Anker: die Fläche folgt dem Gegner in sein Band.';
+    }
     function refresh(){
         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
         // .280 (FV2): a draft kept across an instruction within the agreed lead takes the world after it as its base, once
@@ -404,6 +412,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(a?.area){
             const choices=bands({id:'preview',kind:a.kind,skill:a.skill,approach:false});
             aims=choices.map(b=>`<button type="button" data-avereth-band="${b.band}" aria-pressed="${choice.band===b.band}">${b.band}${b.at && b.at!==b.band?' → '+b.at:''} · ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}</button>`).join('');
+            // U28-02 (User28 T18: Arcane Wave on MEDIUM, both beetles sprinted to ENGAGED before his turn and the wave was
+            // lost): the two ways to aim an area attack side by side, named: a fixed band, or a foe the area follows to the
+            // band it stands in on his turn (the existing aim 'target', .281 GPT-280-05; the fight rules are unchanged)
+            const anchors=[...new Set(choices.flatMap(b=>b.targets))].map(id=>targets.find(t=>t.id===id)).filter(t=>t?.hostile);
+            if(choices.length)aims=`<span class="av-dim avereth-aim-group">Festes Band:</span>${aims}`
+                +(anchors.length?`<span class="av-dim avereth-aim-group">Gegner als Anker:</span>${anchors.map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.aim==='target' && choice.target===t.id}">${escape(t.label)}${t.band?' · '+escape(t.band):''}</button>`).join('')}`:'')
+                +`<div class="av-note av-dim" id="avereth-aim-hint">${escape(aimHint(draft()))}</div>`;
         } else if(!activePanel && (a?.needsTarget || projected.tactical || choice.openFight)){
             aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}</button>`).join('');
         }
@@ -541,8 +556,10 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();
         }
         // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
-        if(check.preview?.ahead?.length)label+=' · vor ihm am Zug möglich: '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (das gewählte Band bleibt)':'');
-        drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});refresh();
+        // U28-02: a fixed band is no promise that the foes stay in it; a chosen foe is followed (aimHint says it in full)
+        if(check.preview?.ahead?.length)label+=' · vor ihm am Zug möglich: '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (festes Band)':main.aim==='target'?' (folgt dem Ziel)':'');
+        const area=a.area && main.band?{aim:main.aim,band:main.band,target:main.target,ahead:check.preview?.ahead || []}:undefined;
+        drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow(),...(area?{area}:{})});refresh();
     }
     // the mode chosen for a fight or a board draft is the default of the next such draft; a pane's typed draft (F5,
     // always "Text ist nur Rollenspiel" at first) and travel keep it unchanged (review of .275)

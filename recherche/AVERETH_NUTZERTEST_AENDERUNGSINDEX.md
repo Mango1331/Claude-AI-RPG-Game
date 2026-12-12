@@ -81,6 +81,7 @@ Dokumentierte Zahlen je Commit (wo ein Commit keine nennt: nicht ermittelt):
 | N8 | `b7dc9559` 06:39 | SURR-01 | 2, +53/−3 (`action_input.js` 19/3, `v4/surrender.js` 34) | `nutzertest_ford_toll` 62 neu | P3-W-43001 | – |
 | N9 | `62ab7868` (`8a34bd0b`–`670d8bfb`) | N9-01 RETURN-01, N9-02 HUD-Annäherung, N9-03 Ortswiederverwendung, N9-04 Bergung pausiert | 6, +52/−9 (`v4/guild.js` 26, `v4/place_book.js` 17, `combat.js` 7, `v4/arrival.js` 6, `v4/living.js` 3, `content/rules.json` 2) | 4 neu (`nutzertest_n9_return`, `nutzertest_n9_approach`, `nutzertest_n9_places`, `n9_recover_paused`); 14 Bergungstestdateien nur Inhaltsschalter (`offeringRecover`); HUD-Matrix-Werkzeug | P3-R-43002-N8-T1, P3-W-43001-N8 | +117/−2 (N9-01-RETURN 19) / +132/−4 (martin-251#16, heron-250#115, sage-248 ×5) |
 | N10 | `ad27c757` (`7d692727`, `fe8ee839`) | N10-01 Jagdsuche ohne Probe, N10-02 Initiative, N10-03 PER-Skalierung | 16 (`v4/commands.js`, `v4/pulse.js`, `v4/quarry.js`, `context.js`, `display.js`, `ui/model/turn_changes.js`, `derived.js`, `skills.js`, `skill_composer.js`, `commands.js`, `engine.js`, `combat.js` Kommentar, `content/rules.json`, `content/rules_text.json`, `content/classes.json`, `schemas/classes.schema.json`) | 2 neu (`n10_hunt_search` 7, `n10_per` 10); 13 angepasst (`ADAPTED N10-0x`); HUD-Matrix-Werkzeug | Nutzertest 27 (N9, Wolfsjagd) | +2 Schnelllauffälle (N10-02-INIT); voller Batch/Modern nicht gelaufen |
+| N10.1 | `d257bf64` | Suche ohne Würfel, PER-Probe nur für Verborgenes (ENT-446) | 10, +93/−79 (`v4/commands.js`, `v4/pulse.js`, `v4/quarry.js`, `v4/recovery.js`, `v4/camp.js`, `v4/world.js`, `state.js`, `context.js`, `display.js`, `ui/model/turn_changes.js`) | 1 neu (`n10_1_search` 5); 9 angepasst (`ADAPTED N10.1`) | Nutzerentscheidung N10.1 | keine; Replays mit gewöhnlichen Suchen zeigen künftig „no roll“ (nicht gelaufen) |
 
 Zeilen je Eintrag sind nicht getrennt erfasst. Die Tabelle nennt die Zeilen je Commit; die Produkttabelle nennt die Dateien je Eintrag, soweit das Register sie benennt.
 
@@ -678,3 +679,12 @@ Bericht: [AVERETH_N10_JAGDSUCHE_UND_PER.md](AVERETH_N10_JAGDSUCHE_UND_PER.md). E
 - **N10-02 Initiative** `fe8ee839` (ENT-444, KAMPF-09): floor(AGI + PER × 0,5) aus den effektiven Werten; Monster mit direkter Initiative unverändert; Startklassen unverändert.
 - **N10-03 PER-Skalierung** `fe8ee839` (ENT-445): Piercing Thrust AGI × 0,75 + PER × 1,00, Bow Shot AGI × 0,50 + PER × 0,75; dynamische Fertigkeiten mit PER nur physisch, im selben Budget.
 - **Abnahme:** gezielt laut Auftrag; neue Tests 17/17, Regression 2224/2224 in 210 Dateien nach drei begründeten Anpassungen, betroffene Replays grün mit 2 angenommenen Schnelllauffällen, ST isoliert 57/57 (HUD-Matrix-Teilmenge 31/31, Initiative im HUD gleich Engine). Voller Release-, Batch- und Modern-Lauf bewusst nicht ausgeführt.
+
+## N10.1 Suchmechanik (12.12.2026, Nutzerentscheidung)
+
+Bericht: [AVERETH_N10_JAGDSUCHE_UND_PER.md §9](AVERETH_N10_JAGDSUCHE_UND_PER.md#9-n101-abschließende-vereinfachung-der-suchmechanik-ent-446). Entscheidung ENT-446.
+
+- **Suche ohne Würfel** `d257bf64` (ENT-446, WELT-09): Eine Suche würfelt nur, wenn sie ein von der Engine verborgenes Ding finden würde (verborgenes Merkmal, verborgener Weg, Auftragsding, verstecktes Lagerdepot); sonst ist sie frei und Sache des Erzählers. `success` = die Suche, `hidden_success`/`missed` = der Wurf auf das Verborgene (für D4, K1 und Lager als Fehlschlag gewertet).
+- **Entfernt:** allgemeine PER-Pflicht, Jagdbeschränkung der Würfelfreiheit, `TRAIL_WORDS` mit `searchSought`-Erweiterung und `besidesSought`-Filter, Dungeon-Suchprobe, FAILURE-Zeile gewöhnlicher Suchen, K1-Wiederaufnahme freier Suchen.
+- **Geblieben:** Wiederholungssperre (patch6 (32)), `searchGoesOn`/`huntOwed`, Fundbegrenzung der Jagd, `awayFrom`, Engine-Beute und -Hoheit, Schleichen/Wache/Hindernisse, N10-Initiative und PER-Schaden.
+- **Abnahme:** neue Tests 5/5 (rot auf `ad27c757`), Such-Regression 1741/1741 in 153 Dateien; Release-Suite, umfassende Replays, ST und Modellaufrufe bewusst nicht ausgeführt.

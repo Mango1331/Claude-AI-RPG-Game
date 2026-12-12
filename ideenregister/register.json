@@ -3158,7 +3158,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403). Restkorrektur GPT-286-01 in bcfd7a58: gemeinsame Schwellenprüfung für Ankunft und D1, keine vorzeitige Rast hinter bereits versperrtem Zugang; gewöhnliche lokale Ein-Zug-Rast bleibt. Abschließender GPT-Gegenreview: GO für User26. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-01 `7d692727` gewöhnliche Jagdsuche ohne PER-Probe, sichtbare Spuren ohne Probe, fortgesetzte Jagd erreicht das Tier (ENT-443).",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403). Restkorrektur GPT-286-01 in bcfd7a58: gemeinsame Schwellenprüfung für Ankunft und D1, keine vorzeitige Rast hinter bereits versperrtem Zugang; gewöhnliche lokale Ein-Zug-Rast bleibt. Abschließender GPT-Gegenreview: GO für User26. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-01 `7d692727` gewöhnliche Jagdsuche ohne PER-Probe, sichtbare Spuren ohne Probe, fortgesetzte Jagd erreicht das Tier (ENT-443). N10.1 `d257bf64`: Suche ohne Würfel, PER-Probe nur für verborgene Dinge (ENT-446).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3179,7 +3179,8 @@
     "ENT-405",
     "ENT-407",
     "ENT-408",
-    "ENT-443"
+    "ENT-443",
+    "ENT-446"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -26585,7 +26586,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag .287, GPT-Gegenreview GPT-U26-06 statt Claude-Vorschlag S2, 07.12.2026; GPT-Restreview GPT-287-02/03)",
    "gueltig": "gilt",
-   "grund": "Dieselbe Suche am unveränderten Ort würfelt erneut, wenn sie lebende Wesen sucht (eine Population des Orts oder darüber, die die vorhandene Artlesung searchSought im Wortlaut erkennt, oder ein Vertragsziel) und seither Spielzeit vergangen ist; nie in einem wahren Dungeon. Eine Jagdsuche findet ab dem ersten Versuch nur, was sie sucht: kein verborgenes Merkmal, keine Falle, keinen verborgenen Weg und kein Vertragsding, das ihre übrigen Worte nicht nennen; eine kombinierte Suche findet, was sie daneben nennt (GPT-287-03). Eine ausgeführte Jagdsuche kostet Zeit: ohne gemeldete Minuten das bestehende Mindestmaß (15 min, im Zeitlimit), nichts zusätzlich bei korrekter Zeit, nichts für eine nicht ausgeführte Suche (GPT-287-02). Eine Wiederholung nach vergangener Zeit findet keines davon. Ein behaupteter, nicht gebuchter Fund verbraucht die Jagd nicht. Statische Suchen (Merkmale, Fallen, Wege), Suchen ohne Population und Wiederholungen ohne Zeit bleiben gesperrt. Verworfen: alle anwesenden Wesen in die Ortssignatur. Keine Wortliste, kein Habitatverbrauch. Umgesetzt in .287 (0f3ef322; GPT-287-02/03 in b4abc8ab). Seit N10 (ENT-443, nur Experiment): eine gewöhnliche Jagd außerhalb von Dungeons würfelt nicht mehr; Fundbegrenzung und Zeitkosten bleiben.",
+   "grund": "Dieselbe Suche am unveränderten Ort würfelt erneut, wenn sie lebende Wesen sucht (eine Population des Orts oder darüber, die die vorhandene Artlesung searchSought im Wortlaut erkennt, oder ein Vertragsziel) und seither Spielzeit vergangen ist; nie in einem wahren Dungeon. Eine Jagdsuche findet ab dem ersten Versuch nur, was sie sucht: kein verborgenes Merkmal, keine Falle, keinen verborgenen Weg und kein Vertragsding, das ihre übrigen Worte nicht nennen; eine kombinierte Suche findet, was sie daneben nennt (GPT-287-03). Eine ausgeführte Jagdsuche kostet Zeit: ohne gemeldete Minuten das bestehende Mindestmaß (15 min, im Zeitlimit), nichts zusätzlich bei korrekter Zeit, nichts für eine nicht ausgeführte Suche (GPT-287-02). Eine Wiederholung nach vergangener Zeit findet keines davon. Ein behaupteter, nicht gebuchter Fund verbraucht die Jagd nicht. Statische Suchen (Merkmale, Fallen, Wege), Suchen ohne Population und Wiederholungen ohne Zeit bleiben gesperrt. Verworfen: alle anwesenden Wesen in die Ortssignatur. Keine Wortliste, kein Habitatverbrauch. Umgesetzt in .287 (0f3ef322; GPT-287-02/03 in b4abc8ab). Seit N10 (ENT-443, nur Experiment): eine gewöhnliche Jagd außerhalb von Dungeons würfelt nicht mehr; Fundbegrenzung und Zeitkosten bleiben. Seit N10.1 (ENT-446, nur Experiment): keine Suche würfelt mehr, außer für ein verborgenes Ding; Wiederholungssperre, Fundbegrenzung und Zeitkosten bleiben.",
    "aliase": [],
    "kennungen": [],
    "seit": "07.12.2026 (.287)",
@@ -26593,7 +26594,8 @@
    "siehe": [
     "WELT-09",
     "ENT-403",
-    "ENT-443"
+    "ENT-443",
+    "ENT-446"
    ],
    "belege": [
     [
@@ -27753,7 +27755,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026)",
    "gueltig": "gilt",
-   "grund": "Nutzertest 27 (N9): eine Wolfsjagd der Stufe 1 brauchte sieben PER-Suchwürfe und ergab trotz Erfolg keine Begegnung; das Verfolgen der Spuren verlangte weitere Entdeckungswürfe. Entscheidung: Eine gewöhnliche Jagd auf Monster oder Tiere außerhalb von Dungeons würfelt nicht. Der Erzähler zeigt Fund, Spur oder Begegnung; sichtbare Spuren werden ohne Probe verfolgt; eine ausdrücklich fortgesetzte Jagd führt rasch zu einer konkreten spielbaren Situation (mehr Videospiel, weniger Jagdsimulation). Kein neues Spuren-, Fortschritts-, Spawn- oder Würfelsystem. Die Engine behält Identitäten und Werte, Anwesenheit, Kampfbeginn und -auflösung, Auftragsfortschritt, XP, Beute und Belohnungen; Jagdziel, Art, Level, Lebensstadium und Anrechnung bleiben. Kein Auto-Sieg, kein erzwungener Angriff, keine garantiert sichere Begegnung. Proben bleiben für wirklich Verborgenes (Geheimgänge, Fallen, versteckte Gegenstände, unsichere Gefahrenerkennung, Schleichen, Wache); eine kombinierte Suche (Jagd plus ausdrücklich genanntes Verborgenes) würfelt nur für das Verborgene und blockiert die Jagd nicht. In einem wahren Dungeon (Living Dungeon) bleibt die Suche eine Probe. Konsistent mit dem Check Gate (core.7: automatische Auflösung ohne echte Unsicherheit). Ersetzt die Würfelpflicht von ENT-408 für die gewöhnliche Jagd; ENT-408s Fundbegrenzung (nur das Gesuchte) und Zeitkosten bleiben. Umsetzungsstand: implementiert im Experiment (`7d692727`), nicht im regulären Stand A0.",
+   "grund": "Nutzertest 27 (N9): eine Wolfsjagd der Stufe 1 brauchte sieben PER-Suchwürfe und ergab trotz Erfolg keine Begegnung; das Verfolgen der Spuren verlangte weitere Entdeckungswürfe. Entscheidung: Eine gewöhnliche Jagd auf Monster oder Tiere außerhalb von Dungeons würfelt nicht. Der Erzähler zeigt Fund, Spur oder Begegnung; sichtbare Spuren werden ohne Probe verfolgt; eine ausdrücklich fortgesetzte Jagd führt rasch zu einer konkreten spielbaren Situation (mehr Videospiel, weniger Jagdsimulation). Kein neues Spuren-, Fortschritts-, Spawn- oder Würfelsystem. Die Engine behält Identitäten und Werte, Anwesenheit, Kampfbeginn und -auflösung, Auftragsfortschritt, XP, Beute und Belohnungen; Jagdziel, Art, Level, Lebensstadium und Anrechnung bleiben. Kein Auto-Sieg, kein erzwungener Angriff, keine garantiert sichere Begegnung. Proben bleiben für wirklich Verborgenes (Geheimgänge, Fallen, versteckte Gegenstände, unsichere Gefahrenerkennung, Schleichen, Wache); eine kombinierte Suche (Jagd plus ausdrücklich genanntes Verborgenes) würfelt nur für das Verborgene und blockiert die Jagd nicht. In einem wahren Dungeon (Living Dungeon) bleibt die Suche eine Probe. Konsistent mit dem Check Gate (core.7: automatische Auflösung ohne echte Unsicherheit). Ersetzt die Würfelpflicht von ENT-408 für die gewöhnliche Jagd; ENT-408s Fundbegrenzung (nur das Gesuchte) und Zeitkosten bleiben. Umsetzungsstand: implementiert im Experiment (`7d692727`), nicht im regulären Stand A0. Seit N10.1 (ENT-446): Würfelfreiheit gilt für jede gewöhnliche Suche, nicht nur für die Jagd; die Spurwortliste ist entfernt; in wahren Dungeons würfelt eine Suche ohne Verborgenes ebenfalls nicht (sie bringt keinen Gegner).",
    "aliase": [],
    "kennungen": [],
    "seit": "11.12.2026 (Nutzerauftrag N10; im Experiment umgesetzt in `7d692727`)",
@@ -27762,7 +27764,8 @@
     "ENT-408",
     "WELT-09",
     "ENT-444",
-    "ENT-445"
+    "ENT-445",
+    "ENT-446"
    ],
    "belege": [
     [
@@ -27813,6 +27816,30 @@
     [
      "N10 Jagdsuche und PER",
      "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-446",
+   "titel": "Suche ohne Würfel; PER-Probe nur für die gezielte Entdeckung wirklich verborgener Dinge (N10.1)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – N10.1: Abschließende Vereinfachung der Suchmechanik“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Die Unterscheidung zwischen gewöhnlicher Suche und Jagdsuche wird vereinfacht: Eine Suche hat standardmäßig keine mechanische Würfelprobe. Gewöhnliche Suchen, Jagden, Erkundung und Fährtenverfolgung gehören dem Erzähler, unabhängig von bekannten Populationen, aktiven Aufträgen und konkreten Suchformulierungen; keine Schlüsselwortliste erkennt gewöhnliche Jagden. Eine PER-Probe gibt es nur, wenn die Suche ein von der Engine verborgenes Ding finden würde (hiddenAtStake): ein verborgenes Merkmal des Orts (versteckte Beute, Schatz, Falle), einen verborgenen Weg (Geheimgang) oder das Ding eines Auftrags (am Ort seines Suchgebiets oder ausdrücklich gesucht anderswo). Der Wurf entscheidet nur dieses Ding; die Suche selbst gelingt immer (success = die Suche, hidden_success = der Wurf). Ein misslungener Wurf zählt weiterhin als gescheiterte Suche für den Auftragsschutz (Nutzertest D4, ENT-431). Weggefallen: die allgemeine PER-Pflicht jeder Suche (Patch 6, Kanon „Search mit PER“), die Beschränkung der Würfelfreiheit auf Jagden (ENT-443), die Spurwortliste TRAIL_WORDS samt ihrer Erweiterung von searchSought und ihrem Filter in besidesSought (N10), die Probe für Suchen in wahren Dungeons (ENT-443; eine Suche dort bringt weiterhin keinen Gegner) und die FAILURE-Zeile gewöhnlicher Suchen. Geblieben: die Wiederholungssperre derselben Suche am unveränderten Ort (Patch 6 (32): kein zweiter Fund, keine zweite Beute), die fortgesetzte Jagd nach vergangener Zeit (searchGoesOn) und ihre Mindestzeit (huntOwed), die Fundbegrenzung einer Jagd auf das, was sie nennt (ENT-408), die Engine-Beute der Jagd (chosenQuarry/findIndividual), Engine-Hoheit über Gegnerwerte und -identitäten, Dungeonpopulationen, Kampf, Besitz, Auftragsfortschritt und Belohnungen; Schleichen, Wache und Hindernisproben unverändert; N10-Initiative und PER-Schaden unverändert. Kein neues Suchsubsystem, kein Fortschrittszähler, kein Ersatzwurf. Bekanntes Restrisiko: Weil nur noch gewürfelt wird, wenn etwas Verborgenes da ist, verrät eine sichtbare Probe dem Spieler, dass es hier etwas zu finden gibt. Ersetzt ENT-443s Beschränkung auf die Jagd und die Würfelpflicht aus ENT-408/Patch 6 für die gewöhnliche Suche. Umsetzungsstand: implementiert im Experiment (`d257bf64`), nicht im regulären Stand A0.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerauftrag N10.1; im Experiment umgesetzt in `d257bf64`)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-443",
+    "ENT-408",
+    "ENT-431",
+    "WELT-09"
+   ],
+   "belege": [
+    [
+     "N10 Jagdsuche und PER, §9 N10.1",
+     "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md#9-n101-abschließende-vereinfachung-der-suchmechanik-ent-446"
     ]
    ]
   }

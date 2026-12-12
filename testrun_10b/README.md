@@ -1,5 +1,7 @@
 # Avereth – aktuelle Testbasis
 
+**User28 .287 / N10.1 – laufender persönlicher Test:** [Zwischenreview 01, Feedback und Quellenmanifest](user-20261212-025145-287/README.md), Glassmere/Mage, Seed 60954234, Referenz `d257bf64`, 48 Eingaben bis M96. Wolfjagd und Dungeonabschluss gelungen, HUD-Zielband und Ooze-HUD als relevante Beobachtungen; Originalimport noch offen. Derselbe Spielstand wird fortgeführt, keine Produktfreigabe. Die folgenden älteren Einträge sind historisch.
+
 **User26 .286 – erster vorgelegter Verlauf:** [Originale, GPT-Review und Claude-Gegenreview](user-20261207-020724-286/README.md), Ashbridge/Mage, Seed 4140012654. Gildenbrett vor Lesen falsch leer; erfolgreiche Suche M24 verliert erzählte Kreatur. Originale vollständig archiviert, [Claude-Gegenreview](user-20261207-020724-286/CLAUDE_GEGENREVIEW.md) mit Ursachen und Korrekturplan (07.12.2026); keine neue Freigabe. GPT empfiehlt Korrektur vor weiterem persönlichen Neustart. Korrektur [.287](../recherche/AVERETH_287_USER26_KORREKTUREN_ABNAHME.md) mit GPT-Restkorrekturen (§17, Produkt `b4abc8ab`) technisch abgenommen, GPT-Restreview ausstehend.
 
 **Nächster persönlicher Test: User26 auf .286 (`bcfd7a58`).** GPT-GO; [Installation](../recherche/AVERETH_286_REISEKONSOLIDIERUNG_ABNAHME.md#15-abschließender-gpt-gegenreview-und-vorbereitung-user26-06122026). Neue Kampagne mit bestehender Karte; tatsächlicher lokaler Commit und Testbeginn noch nicht belegt. Kein Runordner ohne Originale anlegen.

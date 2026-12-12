@@ -285,7 +285,11 @@ export function worldPanel(state, content, reply = {}) {
         const revealed = (reply.state.scene?.present || []).filter((id) => {
             const e = reply.state.entities?.[id];
             if (!e || !tactical.has(id)) return false;
-            return !before.has(id) || (e.kind === 'creature' && !state.entities?.[id]?.profile);
+            // U28-17 (User28 T51/T53): a creature the engine set into the scene with his message, before the narration
+            // (the quarry his hunt found), is revealed by this narration as well; its presence began this turn
+            // (scene.since), so a later turn does not announce it again
+            const staged = e.kind === 'creature' && state.scene?.since?.[id] === state.turn;
+            return !before.has(id) || staged || (e.kind === 'creature' && !state.entities?.[id]?.profile);
         });
         for (const id of revealed) {
             const e = reply.state.entities[id];

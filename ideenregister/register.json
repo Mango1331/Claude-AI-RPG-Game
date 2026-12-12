@@ -27842,6 +27842,30 @@
      "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md#9-n101-abschließende-vereinfachung-der-suchmechanik-ent-446"
     ]
    ]
+  },
+  {
+   "id": "ENT-447",
+   "titel": "User28: fünf gezielte Korrekturen – Handels-ID-Zuordnung über offene Verkäufe, Standardband MEDIUM, ACTIVE SCENE vorab eingesetzter Kreaturen, Band/Gegner-Anker im HUD, Mengenwahl im Handel (U28-15/03/17/02/08/24)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – Gezielte User28-Korrekturen“, 12.12.2026)",
+   "gueltig": "gilt",
+   "grund": "U28-15: Der Extraktor sieht offene Verkaufsentscheidungen mit Menge, exakter Objekt-ID und Käufer (dieselbe Katalogzeile sieht der Planer). Eine Gebotszeile wird nur dann auf die tatsächlich ausgewählte Ware umgelegt, wenn genau eine offene Verkaufsentscheidung desselben Käufers am selben Ort mit derselben Stückzahl und demselben Beutestapel sie belegt und Alaric die Ware hält; keine Zuordnung allein anhand gleicher Namen, keine zusätzlichen Modell-Reparaturaufrufe. Bleibt eine Ablehnung, wird sie verständlich gemeldet (System, Korrektur, HUD-Notiz). Besitzschutz, Preisprüfung und Zustimmung bleiben vollständig. U28-03: Eine neue, tatsächlich anwesende und gesehene Kreatur ohne Distanz steht auf MEDIUM; ausdrückliche Distanzen haben Vorrang; abwesende, nur gehörte oder jenseits einer Schwelle gesichtete Kreaturen werden keine Kampfziele. U28-17: ACTIVE SCENE nennt auch Kreaturen, die die Engine in diesem Zug vor der Narration eingesetzt hat, ohne Wiederankündigung in späteren Zügen. U28-02: Die bestehende Wahl zwischen festem Band und Gegner-Anker wird im HUD nebeneinander, beschriftet und mit Warnung gezeigt, wenn Gegner vorher handeln können; keine Änderung an Kampfmechanik oder Initiative. U28-08/24: Einzelstücke ohne Mengenwahl per Knopf, Mengenfeld je Warenzeile auch bei langen Namen, „Alles“ bei Stapeln, Bestandsgrenze bleibt. Umsetzungsstand: implementiert im Experiment (`61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca`, `b9cde171`; Replay-Annahme `e8f4cf8c`), nicht im regulären Stand A0; unabhängiger GPT-Gegenreview offen.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "12.12.2026 (Nutzerauftrag nach User28; im Experiment umgesetzt bis `e8f4cf8c`)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-308",
+    "ENT-360",
+    "ENT-189",
+    "ENT-430"
+   ],
+   "belege": [
+    [
+     "User28 – gezielte Korrekturen: Umsetzung und Abnahme",
+     "testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md"
+    ]
+   ]
   }
  ]
 }

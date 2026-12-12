@@ -1,13 +1,13 @@
 # Avereth Engine – aktueller Projektstand
 
-**12.12.2026 · User28, Zwischenstand 02; gezieltes Korrekturpaket beauftragt.** Der persönliche Entwicklungsspieltest auf N10.1 ist am Handel unterbrochen. Beide GPT-/Claude-Zwischenreviews und die kumulativen Originale liegen auf main. Der Nutzer hat fünf gezielte Korrekturen freigegeben, keinen Architekturumbau und keine allgemeine Produktfreigabe.
+**12.12.2026 · User28, Zwischenstand 02; gezieltes Korrekturpaket im Experiment umgesetzt, GPT-Gegenreview offen.** Der persönliche Entwicklungsspieltest auf N10.1 ist am Handel unterbrochen. Beide GPT-/Claude-Zwischenreviews und die kumulativen Originale liegen auf main. Der Nutzer hat fünf gezielte Korrekturen freigegeben, keinen Architekturumbau und keine allgemeine Produktfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand bei dieser Dokumentationspflege |
 |---|---|
-| Dokumentation und Originale | `main`, vor diesem Pflegecommit `430ea267` |
-| Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, beobachteter HEAD [`26b01f10`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/26b01f106d57ba407d82c586eb0f01a3ebcdd0a4); laufender Auftrag, keine Abschlussabnahme |
+| Dokumentation und Originale | `main`, vor diesem Pflegecommit `b62e1307` |
+| Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, HEAD [`e8f4cf8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e8f4cf8c319db1d9e04684b99497808b8bd0f57b) (User28-Korrekturen, Implementiererbericht); keine Abschlussabnahme |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
 | Reguläre Entwicklungslinie (A0) | `experiment/211-openrouter-helper-single-runner` auf [`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c), Produkt `b4abc8ab`, technisch abgenommen; keine allgemeine oder Beta-Freigabe |
 | Experimentversion auf N10.1 | Engine `4.3.0-c.6.6.287`, Planner `plan-c0.8-exp-arch4`, Extractor `extract-6.0-exp-arch4` (Code bestätigt); genaue Narrator-Revision bei dieser Prüfung nicht verifiziert |
@@ -20,7 +20,7 @@ HEADs und Vertragsrevisionen vor neuer Arbeit live prüfen. Gleiche Engineversio
 
 [ENT-409–417 und Kanon](02_DESIGN_KANON.md#neue-architekturrichtung--mechanik-und-weltgedächtnis) bestimmen die Richtung: Engine = Mechanik, Schutzfolgen, dauerhafter Event-/Fold-Zustand und Weltgedächtnis; Narrator = freie gewöhnliche Szenen und Details. Keine mechanische Micro-Geografie; wiederbesuchbare Orte, NPC-Identitäten und relevante Weltfolgen bleiben. UI ergänzt Freitext. Die Zielarchitektur ist im Experiment implementiert und mehrfach überarbeitet; sie ist noch **nicht** als regulärer Produktstand übernommen. [Fachplan §13/14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) · [Kanonentwurf](recherche/AVERETH_ARCHITEKTUR_KANONENTWURF.md) (kein Ersatz des verbindlichen Kanons).
 
-Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßgeblich: N1–N10/T1–T9 (ENT-418–427; N7 ursprüngliche Claude-Variante, T10 entfällt), D1–D7 (ENT-428–434; D7 Bewertungsmaßstab), E1–E6 und Priorisierung (ENT-435–441), Bergungspause (ENT-442), Jagd/PER (ENT-443–446). E3: keine Balanceänderung. Gewöhnliche Suche und Spurverfolgung ohne Würfel, PER nur für wirklich Verborgenes; Initiative floor(AGI + PER × 0,5), gezielte physische Fertigkeiten im bisherigen Budget mit PER. Keine Save-Migration vor Beta.
+Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßgeblich: N1–N10/T1–T9 (ENT-418–427; N7 ursprüngliche Claude-Variante, T10 entfällt), D1–D7 (ENT-428–434; D7 Bewertungsmaßstab), E1–E6 und Priorisierung (ENT-435–441), Bergungspause (ENT-442), Jagd/PER (ENT-443–446), User28-Korrekturen (ENT-447). E3: keine Balanceänderung. Gewöhnliche Suche und Spurverfolgung ohne Würfel, PER nur für wirklich Verborgenes; Initiative floor(AGI + PER × 0,5), gezielte physische Fertigkeiten im bisherigen Budget mit PER. Keine Save-Migration vor Beta.
 
 <a id="stand"></a>
 
@@ -32,14 +32,14 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 ## Nächste Schritte
 
-**Beauftragt: gezielte User28-Korrekturen auf dem Experimentbranch.** 
+**Gezielte User28-Korrekturen auf dem Experimentbranch – umgesetzt, Gegenreview offen.** 
 - U28-15: exakte Verkaufsentscheidungen und eindeutige ID-Zuordnung (Käufer, Identität, Menge); Eigentum, Preis und Zustimmung schützen; verständliche Ablehnung; keine zusätzlichen Modell-Reparaturaufrufe.
 - U28-03: Standard MEDIUM für tatsächlich anwesende neue Kreaturen ohne Band, explizite Distanz bleibt vorrangig; keine Phantom-Kampfziele.
 - U28-17: Active-Scene-Anzeige auch für vor der Narration eingesetzte Kreaturen, keine redundante Wiederankündigung.
 - U28-02: bestehende Band-/Gegner-Anker-Auswahl verständlicher machen, keine neue Kampfmechanik.
 - U28-08/24: Einzelstücke direkt, verständliche Mengenwahl, Alles-Button bei Stapeln, Bestandsgrenze erhalten.
 
-**Remote-Zwischenstand:** U28-15 ist in [`61bd3dc0`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/61bd3dc0c4bae3767769cc58fa9cbbd55ae6818e) gepusht; Commitbericht nennt 6 Rotfälle auf N10.1, 8/8 Zieltests und 323/323 betroffene Regressionen. Implementiererangaben, noch kein unabhängiger Diffreview. Bei dieser Pflege beobachteter Experiment-HEAD: `26b01f10`. Weitere Zwischenstände vor Review live prüfen; keine Aussage über ungepushte Arbeit.
+**Umsetzungsstand:** Die fünf Korrekturen sind in `61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca` und `b9cde171` gepusht, die Replay-Annahme der Schnellläufe in `e8f4cf8c`. Laut [Implementiererbericht](testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md) sind die Zieltests rot auf N10.1 und grün nach der Änderung. Betroffene Profile sind grün, darunter `test:core` 3975/3975 und `test:ui` 293/293. Die isolierte ST-Prüfung ergab `trade_hud` 46/46, `hud_matrix` 98/98 und `campaign_current` 72/72. Die vollständigen Batch- und Modern-Korpora bleiben offen; die 117 im Batch geänderten Datensätze stammen nur aus U28-03 und U28-15. Ein unabhängiger Diffreview steht noch aus.
 
 Nach Abschluss: Claudes Bericht und Diff, gezielte Abnahme und unabhängiger GPT-Gegenreview. Erst dann entscheidet der Nutzer über Fortsetzung desselben User28-Spielstands oder neue Kampagne. Keine Installation oder Migration beauftragt; keine Providerkosten, keine Versionsanhebung oder Produktübernahme.
 

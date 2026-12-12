@@ -1,0 +1,15 @@
+Beim 2. Inn konnte ich nun mit NUR nach zi8mmer fragen kaufen aber die Preise haben nicht übereingestimmt von HUD und Narrator.
+
+Wenn wir das Party Bandbreiten System auch Bei normalen kämpfen nutzen ist das auch besser für nur "näher gehen" dann muss mann kein Ziel auswählen sondern kann einfach die bandbreite wählen 
+
+Und einen kompletten HUD overhaul wäre auch mal gut einfach viele kleine Optimierungen die nicht dringend sind aber es einfac besser machen. von der karte zu den Buttons zu passive akzeptieren zu den Combat turns schöner beim auswählen machen auch  mit 2 Aktionen usw. da weiß ich nicht wie es perfekt wäre aber da kann man einfach mal claude drüber laufen lassen als "UI Designer" statt Entwickler und verschiedene dinge konzepieren und ich probiere die dann oder so ähnlich.
+
+Hier bei den Goblins wieder das selbe Bandbreiten Problem beide goblins sind short also sollte ich mit nähergehen bei beiden auf engaged kommen und cleve machen und beide treffen.
+
+was sind die Formeln von Stamina und MP? weil Stamina sollte für balancing auf jedenfall schneller regenerieren.
+
+auch sollte sprint ausserhalb von Combat machbar sein um 2 Bandbreiten näher zu gehenS
+
+Warrens als Warrior fühlt sich mehr balanced an als als Mage. auch super cool das wenn es geklappt hat ich nur überlebt habe wegen der passiven
+
+beim Physiker das stabilisieren sollte mir HP zurückgeben. nicht full life aber vllt 30 Prozent oder so

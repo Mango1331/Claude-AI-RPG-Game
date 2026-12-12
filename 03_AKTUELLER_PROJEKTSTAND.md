@@ -1,12 +1,12 @@
 # Avereth Engine – aktueller Projektstand
 
-**12.12.2026 · User29 läuft, Zwischenstand 01 archiviert.** Die User28-Korrekturen auf `e8f4cf8c` sind statisch gegengeprüft; neuer persönlicher Test. Inn-Zimmerzahlung als Softlock gemeldet, Nutzer setzt ohne Übernachtung fort. Keine neue Implementierung oder reguläre Produktfreigabe.
+**12.12.2026 · User29, Zwischenstand 02 archiviert.** User28-Korrekturen auf `e8f4cf8c` statisch gegengeprüft; neuer persönlicher Test: Inn-Wechsel erfolgreich, Mossback Warrens abgeschlossen, bezahlte Behandlung ohne HP-Zuwachs. Keine neue Implementierung oder reguläre Produktfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand bei dieser Dokumentationspflege |
 |---|---|
-| Dokumentation und Originale | `main`, vor diesem Pflegecommit `31fb88f2` |
+| Dokumentation und Originale | `main`, vor diesem Pflegecommit `0604fab8` |
 | Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, HEAD [`e8f4cf8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e8f4cf8c319db1d9e04684b99497808b8bd0f57b) (User28-Korrekturen, gezielte Abnahme laut Implementiererbericht und statischer GPT-Gegenreview); keine reguläre Gesamtabnahme |
 | Laufender persönlicher Run | [User29](testrun_10b/user-20261212-092111-287/README.md) auf Referenz `e8f4cf8c`, tatsächlicher Installations-SHA nicht belegt |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
@@ -27,7 +27,7 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 ## Letzter belegter persönlicher Usertest
 
-[User29, Zwischenstand 01](testrun_10b/user-20261212-092111-287/REVIEW.md), Ashbridge/Warrior, 39 Eingaben, 31 turn.begun, 484 Events, Level 5, 149 Gold, zwei Questabschlüsse. Inn: falsche Unverbindlichkeit durch Stallungsbedingung; später firm-Zimmerangebot, abschließender Kaufversuch nicht im Export. Nutzer setzt denselben Run fort. Weitere Punkte: relative Szenendistanzen und NPC-Kampfhilfe ohne Party (Design), passive Auswahl (QoL), widersprüchliche Erinnerung an Woodcutter-Zahlung. Keine neue Patchfreigabe.
+[User29, Zwischenstand 02](testrun_10b/user-20261212-092111-287/REVIEW_02.md), Ashbridge/Warrior, 76 Eingaben, 65 turn.begun, 1028 Events, Level 8, 242 Gold, drei Questabschlüsse. Inn-Blockade durch anderes Inn umgangen; neuer Kauf korrekt 10 Gold. Relative Kampfdistanzen erneut auffällig, schnellere STA-Regeneration, Sprint vor Kampf, HUD-Konzept gewünscht. Passive rettet PC beim Chief (2 HP); bezahlte Physicker-Behandlung ohne HP-Zuwachs. U29-05/13 gezielte Patchkandidaten, U29-02/12 taktisches Konzept; keine neue Patchfreigabe.
 
 **Voriger Run:**
 
@@ -46,7 +46,7 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 **Umsetzungsstand:** Die fünf Korrekturen sind in `61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca` und `b9cde171` gepusht, die Replay-Annahme der Schnellläufe in `e8f4cf8c`. Laut [Implementiererbericht](testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md) sind die Zieltests rot auf N10.1 und grün nach der Änderung. Betroffene Profile sind grün, darunter `test:core` 3975/3975 und `test:ui` 293/293. Die isolierte ST-Prüfung ergab `trade_hud` 46/46, `hud_matrix` 98/98 und `campaign_current` 72/72. Die vollständigen Batch- und Modern-Korpora bleiben offen; die 117 im Batch geänderten Datensätze stammen nur aus U28-03 und U28-15. Der unabhängige GPT-Diffreview ist abgeschlossen: alle fünf Korrekturen angenommen, U28-02 mit kleiner HUD-Textanmerkung. Keine selbst ausgeführten Node-/Browser- oder Modelltests im GPT-Review.
 
-**Jetzt:** User29 natürlich fortsetzen; [Review und Originale](testrun_10b/user-20261212-092111-287/README.md) liegen auf main. U28-02-R1 ([HUD-Vormerkung](testrun_10b/user-20261212-092111-287/PATCH_VORMERKUNG.md)) bleibt für nächsten Patch ausgewählt. Neue User29-Befunde erst nach Nutzerentscheidung umsetzen. Kein neuer Build während des Runs.
+**Jetzt:** User29-Zwischenstand 02 [Review und Originale](testrun_10b/user-20261212-092111-287/README.md) liegt auf main. Run nicht ausdrücklich abgeschlossen. U28-02-R1 ([HUD-Vormerkung](testrun_10b/user-20261212-092111-287/PATCH_VORMERKUNG.md)) bleibt ausgewählt. Neue User29-Befunde erst nach Nutzerentscheidung umsetzen; keine Buildänderung während des Runs.
 
 **Beobachten / später:** Szenenabgänge (Ferrywoman), dauerhafte Ortsidentität vs. vergängliche Tätigkeit/Spur, Phantom-Entitäten, NPC-Wissen und Namen, Dungeon-Dichte, HP-Erzählton, Skill-Stone-Angebote, Questbrett-Latenz. Kein Auftrag hierzu. Finanzleser, GIVE-DESK, Stückwaren, Listenpreise, Kartenverfall und übrige ENT-441-Restpunkte bleiben zurückgestellt; Bergungsaufträge auf neuen Brettern pausiert (ENT-442). Vor einer regulären Übernahme stehen passende technische Gesamtabnahme einschließlich voller Replays und ausdrückliche natürliche Abnahme/Nutzerannahme aus.
 

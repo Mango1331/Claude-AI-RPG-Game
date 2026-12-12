@@ -1,7 +1,7 @@
 {
   "run": "User29",
   "snapshot": 1,
-  "latest_snapshot": 1,
+  "latest_snapshot": 2,
   "status": "ongoing",
   "chat_start": "2026-12-12@09h21m11s853ms",
   "reference_commit": "e8f4cf8c319db1d9e04684b99497808b8bd0f57b",
@@ -132,5 +132,157 @@
         "git_blob": "ad164aa94889a77619de3e28e935cb1a3d4a47bb"
       }
     ]
+  },
+  "snapshot_02": {
+    "snapshot": 2,
+    "messages": [
+      0,
+      152
+    ],
+    "new_messages": [
+      79,
+      152
+    ],
+    "user_inputs": 76,
+    "new_user_inputs": 37,
+    "turns_begun": 65,
+    "new_turns_begun": 34,
+    "event_records": 133,
+    "new_event_records": 69,
+    "events": 1028,
+    "new_events": 544,
+    "requests": 138,
+    "responses": 138,
+    "finish_stop": 138,
+    "new_requests": 68,
+    "chat_text_prefix_equal": true,
+    "event_prefix_equal": true,
+    "chat_export_event_records_equal": 133,
+    "originals": [
+      {
+        "path": "originals/chat_02.jsonl",
+        "original_name": "Avereth Engine Test v4 - 2026-12-12@09h21m11s853ms (1).jsonl",
+        "bytes": 1639591,
+        "sha256": "72df2a69c245ba2ddd33675f0e1a10edb1ae4a0afd5137c5d4a357a6fe5c851d",
+        "git_blob": "9a5da150432c4c9929904f1e8f7d73c753d0dcc9",
+        "transform": "none"
+      },
+      {
+        "path": "originals/events_02.json",
+        "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-12@09h21m11s853ms_] (1).json",
+        "bytes": 729623,
+        "sha256": "42fc64d09972f8f09919277b942cd6c41d696286d083b3abe375f223d869ea58",
+        "git_blob": "a35edb167a1b80c2f9faf7ec5fc4f5fe8b44ab84",
+        "transform": "none"
+      },
+      {
+        "path": "originals/feedback_02.txt",
+        "original_name": "Userfeedback Spielgefühl(20261212-215129).txt",
+        "bytes": 1464,
+        "sha256": "ed2c4998704adc26b7208e21b0052cceaf106233cf2888d42426529c03b912a3",
+        "git_blob": "4e3a5d69b13ee830013198d5730d1d2a3b53640b",
+        "transform": "none"
+      }
+    ],
+    "st_log": {
+      "original_name": "ST_2026-12-12_09-07-12(1).txt",
+      "original_bytes": 16532724,
+      "original_sha256": "7ea549ca2bd3b50c68e59d9a1117de385947b39fdc8e64e2b323beacfc40f490",
+      "transform": "UTF-16LE BOM to UTF-8 without BOM, CRLF to LF, one local username in Windows path replaced by [REDACTED]; split on line boundaries, no further change",
+      "normalized_bytes": 8249878,
+      "normalized_sha256": "74a20578aa614b4ae135516a57645c1c19723be99a1d851ba74d6742e8016ad7",
+      "normalized_git_blob": "ecafe2f81f52505a73342eeeb5f1bcadb7a2a001",
+      "prefix": {
+        "snapshot": 1,
+        "lines": [
+          1,
+          26201
+        ],
+        "bytes": 4128715,
+        "sha256": "1e19f246cddb4f4690cda6f8182599eca13a74195128fc058c2a32d5dd256151",
+        "parts": [
+          "originals/st_log_01/part-01.txt",
+          "originals/st_log_01/part-02.txt",
+          "originals/st_log_01/part-03.txt",
+          "originals/st_log_01/part-04.txt",
+          "originals/st_log_01/part-05.txt",
+          "originals/st_log_01/part-06.txt",
+          "originals/st_log_01/part-07.txt"
+        ],
+        "source_byte_prefix_verified": true
+      },
+      "suffix_parts": [
+        {
+          "path": "originals/st_log_02/part-01.txt",
+          "lines": [
+            26202,
+            30201
+          ],
+          "bytes": 658917,
+          "sha256": "dcc1fc8165f4c1943d07fc7f9c37a42454af80774ea96b4ef5cbd66668722163",
+          "git_blob": "f40b0a6a7de61a6da0761b9b73fb95ef0db62f55"
+        },
+        {
+          "path": "originals/st_log_02/part-02.txt",
+          "lines": [
+            30202,
+            34201
+          ],
+          "bytes": 619501,
+          "sha256": "efd21fea43e04ee509ef075c90aca31e271b1565b4e83bfc133fe74bc8c9178e",
+          "git_blob": "9299dd97212f3084fc183b48c18cdf48ca44b9f1"
+        },
+        {
+          "path": "originals/st_log_02/part-03.txt",
+          "lines": [
+            34202,
+            38201
+          ],
+          "bytes": 615414,
+          "sha256": "ba3a30f4d4969c5a6820ba290a1dbb6077f606403db86692d6c7101172716886",
+          "git_blob": "629b2d75b29973802263ac01bb15193ab5f533ef"
+        },
+        {
+          "path": "originals/st_log_02/part-04.txt",
+          "lines": [
+            38202,
+            42201
+          ],
+          "bytes": 616870,
+          "sha256": "f01f6d8bb542901b30cc55b7b1f0bdc03fe2032d45561944c5d6340614072b63",
+          "git_blob": "4768167c6b9752e5f306684a79b92ea17990a731"
+        },
+        {
+          "path": "originals/st_log_02/part-05.txt",
+          "lines": [
+            42202,
+            46201
+          ],
+          "bytes": 606814,
+          "sha256": "6548596926f524e8e628235bc40c64a6af0c428d9ee00a1906ffdba9d95006d8",
+          "git_blob": "e83e9d7865a6529426d6b0346f4f1ae28b8a635b"
+        },
+        {
+          "path": "originals/st_log_02/part-06.txt",
+          "lines": [
+            46202,
+            50201
+          ],
+          "bytes": 619752,
+          "sha256": "60790287d29c3c7e79a313152a99a80842a291d23d469753d905fda70e22c1f2",
+          "git_blob": "457aa3bd1a5dbc32949c15ce8d55b17179883d27"
+        },
+        {
+          "path": "originals/st_log_02/part-07.txt",
+          "lines": [
+            50202,
+            52521
+          ],
+          "bytes": 383895,
+          "sha256": "84ea3d2f7c6b7889977d0ae81a9dda96b75f46d4c3d7dcc3e4020952c6bc90e7",
+          "git_blob": "881e0c9e9442910d1c3cdfc68db9a124f01bb366"
+        }
+      ]
+    }
   }
 }

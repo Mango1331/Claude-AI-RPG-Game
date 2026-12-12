@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**User29 – laufender persönlicher Entwicklungsspieltest:** [Zwischenstand 01](user-20261212-092111-287/README.md), Ashbridge/Warrior, Seed 3952488414, Referenz `e8f4cf8c`, 39 Eingaben bis M78, Level 5, zwei Questabschlüsse, 149 Gold. Inn-Zimmerzahlung als Softlock gemeldet, Nutzer spielt ohne Übernachtung weiter. Originale, Manifest und GPT-Review 01 archiviert; U28-02-R1 im Runordner vorgemerkt. Keine neue Patchfreigabe.
+**User29 – laufender persönlicher Entwicklungsspieltest:** [Zwischenstand 02](user-20261212-092111-287/README.md), Ashbridge/Warrior, Seed 3952488414, Referenz `e8f4cf8c`, 76 Eingaben bis M152, Level 8, drei Questabschlüsse, 242 Gold. Zimmer im zweiten Inn erfolgreich gekauft; Mossback Warrens Level 1 geschafft, Passive rettet PC mit 2 HP; bezahlte Behandlung ohne HP-Zuwachs. Originale, Manifest, GPT-Reviews 01/02 archiviert; U28-02-R1 vorgemerkt. Keine neue Patchfreigabe.
 
 **User28 .287 / N10.1 – beendeter persönlicher Verlauf:** [Originale und Reviews](user-20261212-025145-287/README.md), Glassmere/Mage, Seed 60954234, `d257bf64`, 78 Eingaben bis M156, Level 10, drei Questabschlüsse. Am Handel unterbrochen; Nutzer entscheidet sich nach Umsetzung und GPT-Gegenreview der fünf Korrekturen für eine neue Kampagne. [Umsetzungsbericht](user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md). Keine reguläre Produktfreigabe.
 

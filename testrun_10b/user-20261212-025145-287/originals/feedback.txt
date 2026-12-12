@@ -1,0 +1,31 @@
+irgendwas wurde geändert bei den Registrierungen. früher haben sie immer falls sie mich in der Gilde überhaupt direkt angesprochen haben gefrage wofür ich hier bin. jetzt fragen sie direkt nach Registrierung und das es 20 Gold kostet. lore trigger ist vllt anders oder so. das macht dann auch sinn warum die claude testet das immer so anders hatten mit der Registrierung und zahlungs fehler
+
+positive Erinnerung bei Ankunft am tor des dungeon von etwas das vor der wolf quest erwähnt wurde. "They come in numbers."
+
+Zielauswahl nach Bandbreite statt Gegnern funktioniert nicht mit lower initiative. da müssen wir uns was überlegen, da es ja auch sein kann das sich nicht alle annähern oder manche 2 sprinten und andere nur 1 und dann kann man ja nicht einfach alle hitten. 
+
+im dnugeon part 2 of Level 1 ist etwas das nicht als active Szene oben angezeigt wurde. ich habe das erste mal unter anwesend dann als ziel markieren genutzt aber habe nun keine Buttons für angriffe gefunden und kein Combat TAB oder HUD gehabt. das ist nich intuitive oder nicht ganz ausgebaut fertig. mit Freitext angrefien hat dann geklappt also nicht schwerwiegend nur unschön.
+
+Dungeons sehen immer noch ziemlich leer aus. da hatten wir mal überlegt mehrere gruppen an Gegnern zu machen statt leere räume damit man zwar immer noch alleine durchkommt aber wahrscheinlich rasten oder Ressourcen tränke braucht für mana und hp
+
+im boss raum wurden neue Kreaturen abgelehnt und ich weiß nicht warum laut geschichte hätte es meiner Meinung nach gepasst könnte mit den strengeren dungeon regeln zusammenhängen aber ich weiß es nicht
+
+Die Reaktionen zu weniger HP sollten wir anpassen. auch videospielmäßig wo es quasie bei 50 proozent für kämpfer nicht kritisch ist weil immer nach jeder quest kommen Kommentare dazu wie ich fast tot bin usw.
+
+cool das *i note that store* sich den weg zu dem Shop dann unter wege und ziele speichert sehr positiv. so kann ich auch manuell ein wenig beeinflussen wenn ich bestimmte dinge haben will. Bei gerüchten dagegen sollten wir vllt Ziele wieder auch schneller verwerfen statt immer anzeigen da es den tab ein wenig voll macht. 
+
+handels tab sollten wir anpassen. alles das nur 1x vorhanden ist als button mit hinzufügen für Angebot nachfragen. die box mit Count auswählen nur bei mehreren des gleichen Gegenstandes. und auch die Count boxen entweder näher an die gegenstände drann was aber nicht wirklich geht wenn die übereinander bleiben sollen wegen namenslänge der gegenstände oder zeilen abgrenzen damit man einfacher sieht welche box wo dazu gehört und man als Nutzer nicht so einfach verutscht und das falsche auswählt
+
+kann man bei spielen mit HUD das für den spieler auch schöner machen? also beim handel zum Beispiel der extra satz mit "The goods stay mine until I accept." ist für den Narrator wichtig aber können wir den übergeben ohne für den spieler so hinzuschreiben? wenn nicht gerne sonst auch wie bei Combat in die zeile drunter kleiner geschrieben und nicht beim Hauptteil dabei. ist nicht schlimm nur ne schönheitssache
+
+viele der HUD Nachrichten sind weniger natürlich deswegen vielleicht auch allgemein einfach mal ob man das trennen kann. einmal einen erzählerischen satz und dann den knappen mechanischen satz für die engine extra oder nur im Hintergrund. im schlimsmten fall kann man es ja auch in der selben farbe wie den Hintergrund in kleinerer Schrift machen das der user nur das erzählerische sieht aber der Narrator alles. da muss man einfach mal schauen was für technische Möglichkeiten man hat ohne das es sich verschlechtert von der Performance her.
+
+beim skillstone shop wirkt der Welt HUD unter "Here" falsch aber keine Ahnung ob das so gewollt ist. nach betreten des Shops wird mir dessen Angebot nicht angezeigt und unter handel nur was ich verkaufen kann.
+
+Skillstone shop is auch suspekt für mich da ich dachte wir haben die im Canon als selten eingestuft und das "common" hin und wieder vorkommen kann aber eher Auktionen als in nem store und das rare schon schätze sind und über rare schon für noble Familien als schätze angesehen werden und nur die talentiertesten youngstars der Familie die bekommen. vielleicht habe ich das aber aucch falsch in Erinnerung. aber deswegen ist es in der Gilde auch mit Trainer da skillstone ja "cheat" quasie ist etwas zu lernen was sonst nen Trainer und viel zeit brauchen würde. Preise scheinen auch niedrig für die
+
+"Nobody in this city has nine hundred gold and the temperament both, it seems." ist auch ein merkwürdiger satz da ich als F rank einen tag für 160 Gold gebraucht habe. und es ja eine große Stadt ist oder? also nur knapp unter der Hauptstadt? vllt müßen wir Canon oder worldlore nochmal ein wenig bearbeiten.
+
+im Inn Essen und trinken mit Zahlen ist glaube ich noch ein Problem aber da wir eh noch nicht mit Hunger und durst arbeiten ist das was für die Zukunft erstmal wenn der rest läuft.
+
+ERSTES MAL das PULSE ein Event mit einem alten bekannten gemacht hat. sehr cool mal schauen ob das ein einmal ding ist oder wirklich funktioniert. 

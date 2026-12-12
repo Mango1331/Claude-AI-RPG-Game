@@ -8,17 +8,42 @@ function element(tag, text) {
     if (text != null) el.textContent = text;
     return el;
 }
-function numberField(parent, id, title, maximum, step = 1) {
-    const label = element('label', title);
-    const input = element('input');
-    input.type = 'number'; input.min = '0'; input.max = String(maximum); input.step = String(step);
-    input.value = '0'; input.dataset.row = id; input.dataset.avQty = id; input.disabled = maximum <= 0;
-    input.setAttribute('aria-label', 'Menge: ' + title);
-    label.append(input); parent.append(label);
+// U28-08/24 (User28 T34–T69): every good its own row, the name first (it may wrap however long it is) and its control at
+// the end of the same row, so the control is never read as the neighbour's. A single piece is added with one button, no
+// quantity; a stack has its quantity (at most what may be chosen: his stock, or the offer's units) and "Alles"
+function numberField(parent, id, title, maximum, step = 1, meta = '') {
+    const row = element('div'), name = element('span', title), controls = element('span');
+    row.className = 'avereth-qty-row'; name.className = 'avereth-qty-name'; controls.className = 'avereth-qty-controls';
+    row.append(name);
+    if (meta) { const m = element('span', meta); m.className = 'avereth-qty-meta av-dim'; row.append(m); }
+    const full = title + (meta ? ' · ' + meta : '');
+    if (maximum === 1 && step === 1) {
+        const add = element('button', 'Hinzufügen');
+        add.type = 'button'; add.dataset.single = id; add.dataset.avAdd = id; add.disabled = maximum <= 0;
+        add.setAttribute('aria-pressed', 'false'); add.setAttribute('aria-label', 'Hinzufügen: ' + full);
+        add.addEventListener('click', () => {
+            const on = add.getAttribute('aria-pressed') !== 'true';
+            add.setAttribute('aria-pressed', String(on)); add.textContent = on ? '✓ Hinzugefügt' : 'Hinzufügen';
+            add.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        controls.append(add);
+    } else {
+        const input = element('input');
+        input.type = 'number'; input.min = '0'; input.max = String(maximum); input.step = String(step);
+        input.value = '0'; input.dataset.row = id; input.dataset.avQty = id; input.disabled = maximum <= 0;
+        input.setAttribute('aria-label', 'Menge: ' + full);
+        const all = element('button', 'Alles');
+        all.type = 'button'; all.dataset.avAll = id; all.disabled = maximum <= 0;
+        all.setAttribute('aria-label', 'Alles: ' + full + ' (' + maximum + ')');
+        all.addEventListener('click', () => { input.value = String(maximum - (maximum % step)); input.dispatchEvent(new Event('input', { bubbles: true })); });
+        controls.append(input, all);
+    }
+    row.append(controls); parent.append(row);
 }
 function quantities(parent) {
     return [...parent.querySelectorAll('input[data-row]')].filter(el => !el.disabled && el.value !== '0' && el.value !== '')
-        .map(el => ({id:el.dataset.row, units:el.valueAsNumber}));
+        .map(el => ({id:el.dataset.row, units:el.valueAsNumber}))
+        .concat([...parent.querySelectorAll('button[data-single][aria-pressed="true"]')].filter(el => !el.disabled).map(el => ({id:el.dataset.single, units:1})));
 }
 function button(text, click) {
     const b = element('button', text); b.type = 'button'; b.addEventListener('click', click); return b;
@@ -74,7 +99,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         confirm.disabled = !result.ok || empty;
         free.hidden = c.kind !== 'trade.accept';
         free.disabled = confirm.disabled;
-        output.textContent = empty ? 'Mengen zum Anbieten auswählen.' : result.ok ? result.label : result.reason;
+        output.textContent = empty ? 'Ware zum Anbieten hinzufügen oder ihre Menge wählen.' : result.ok ? result.label : result.reason;
         if (!offer()) confirm.textContent = source.value === 'catalog' ? 'Sortiment erfragen' : 'Gebot erfragen';
         else {
             const verb = offer().bid ? 'Verkaufen' : 'Kaufen';
@@ -92,7 +117,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (source.value === 'inventory') {
             for (const item of saleStock(s,content)) {
                 const qty = heldUnits(s,item.id);
-                numberField(rows,item.id,item.name + ' · Bestand ' + qty,qty);
+                numberField(rows,item.id,item.name,qty,1,'Bestand ' + qty);
             }
         } else if (o) {
             const cards = !o.bid && offerCard(s,content,o);

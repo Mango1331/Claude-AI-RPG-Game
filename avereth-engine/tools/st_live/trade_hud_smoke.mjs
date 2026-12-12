@@ -24,6 +24,11 @@ export async function tradeHudSmoke(args) {
 async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks) {
     const timings=[];
     const panel=page.locator('#avereth-trade'),source=panel.getByRole('combobox',{name:'Waren und Gebote'});
+    // ADAPTED U28-08/24: a single piece is added with its own button (data-single), a stack keeps its quantity field
+    const pick=async(id,n)=>{const one=panel.locator('button[data-single="'+id+'"]');
+        if(await one.count()){if(n>0 && await one.getAttribute('aria-pressed')!=='true')await one.click();}
+        else await panel.locator('[data-row="'+id+'"]').fill(String(n));};
+    const rowOf=id=>panel.locator('[data-row="'+id+'"], button[data-single="'+id+'"]');
     const seed=async(length=f.chat.length, campaign=f.chat)=>{
         const chat=areaChat(campaign.slice(0,length),(c)=>foldChat(c)),m=chat.at(-1);
         if(campaign===f.chat && length===f.chat.length) m.extra.avereth.events.push({t:'offer.created',d:{offer:{id:fixed,status:'open',seller,at:'loc.alderwatch.alderwatch_market_district',lines:[
@@ -64,8 +69,8 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     await seed();
     const hired=await world();
     await source.selectOption(service);
-    checks.serviceRow=await panel.locator('[data-row="guide"]').count()===1;
-    await panel.locator('[data-row="guide"]').fill('1');
+    checks.serviceRow=await rowOf('guide').count()===1;
+    await pick('guide',1);
     const guided=await turn(panel.getByRole('button',{name:'Kaufen · 5 gold',exact:true}),true);
     checks.serviceOnce=guided.roles.join(',')==='narrator,extract' && guided.s.coin===hired.coin-5
         && guided.s.events.filter(e=>e.t==='transaction.completed').length===1
@@ -74,13 +79,16 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     await seed();
     const start=await world(),n=calls.length;
     await source.selectOption(fixed);
-    await panel.locator('[data-row="ration"]').fill('2');await panel.locator('[data-row="bandage"]').fill('3');
+    await pick('ration',2);await pick('bandage',3);
     checks.preview21=(await panel.locator('output').innerText()).includes('21 gold');
     checks.previewFree=JSON.stringify(await world())===JSON.stringify(start) && calls.length===n;
     await page.setViewportSize({width:390,height:844});
     const first=panel.locator('[data-row="ration"]');
+    // ADAPTED U28-08/24: Tab goes from the quantity to its own "Alles", then to the next good's quantity
     await first.focus();await page.keyboard.press('Tab');
-    checks.narrowAndKeyboard=await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+2 && document.activeElement.dataset.row==='bandage');
+    const own=await page.evaluate(()=>document.activeElement.dataset.avAll);
+    await page.keyboard.press('Tab');
+    checks.narrowAndKeyboard=own==='ration' && await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+2 && document.activeElement.dataset.row==='bandage');
     // D2 (UI masterplan §6.3, build .272): the quantity fields wear the one Bronze/Gold design. The requirement of .207 is
     // legible digits (its first draft showed 1.38:1, its white on #171717 17.93:1): the WCAG contrast of the digits
     // against the field, laid over white and over black (the worst a translucent field can show), is at least 7:1 (AAA).
@@ -158,8 +166,8 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
     await page.locator('#rank263-clarification').evaluate(el=>el.remove());
     await seed();await source.selectOption('inventory');
     const lot=start.offers[bid].lines;
-    await panel.locator('[data-row="'+lot[0].object+'"]').fill('2');
-    await panel.locator('[data-row="'+lot[2].object+'"]').fill('1');
+    await pick(lot[0].object,2);
+    await pick(lot[2].object,1);
     await page.fill('#send_textarea','Who buys Skill Stones nearby?');
     const asked=await turn(panel.getByRole('button',{name:'Gebot erfragen',exact:true}));
     checks.quoteOnly=asked.roles.join(',')==='plan,narrator,extract' && asked.s.coin===120
@@ -174,7 +182,7 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
         && [asked,bought,sold,guided].every(t=>t.s.errors.length===0 && t.s.applied==='applied');
     const afterTrade=calls.length;
     await seed(13);
-    const primers=panel.locator('input[data-row]');
+    const primers=panel.locator('input[data-row], button[data-single]');
     checks.guildSameView=await primers.count()===5 && (await source.inputValue()).includes('manuals')
         && (await panel.innerText()).includes('Primer of Strike') && (await panel.innerText()).includes('1 for 80 gold');
     await seed(27);
@@ -190,8 +198,8 @@ async function tradeHudChecks({page,calls,worldTimings,idle,onReload,out},checks
         await seed(73,original);
         await source.selectOption('offer.t72.3');
         const old = await world();
-        await panel.locator('[data-row="l1"]').fill('1');
-        await panel.locator('[data-row="l2"]').fill('1');
+        await pick('l1',1);
+        await pick('l2',1);
         const inn = await turn(panel.getByRole('button',{name:'Kaufen · 5 gold',exact:true}),true);
         checks.user15Inn = inn.roles.join(',') === 'narrator,extract' && inn.s.coin === old.coin-5
             && inn.s.events.filter(e => e.t === 'transaction.completed').length === 1

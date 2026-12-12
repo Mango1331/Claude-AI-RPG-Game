@@ -141,11 +141,12 @@ test('HUD-07 trade (M3-R-32049-T1 turn 39): the trade tab\'s partner, offer, qua
         const shown = (await t.scan()).filter((a) => a.where === 'trade');
         // until K5: none of these was listed (the tab's screen text showed "Kaufen · bowl of barley soup", "Verhandeln")
         assert.deepEqual(shown.map((a) => a.key).filter((k) => !k.startsWith('open:')),
-            ['trade-party', 'trade-offer', 'qty:l1', 'trade-confirm', 'trade-ask', 'trade-draft', 'trade-roleplay']);
+            // ADAPTED U28-08/24: the one bowl he can take is a single piece, added with its own button (no quantity)
+            ['trade-party', 'trade-offer', 'add:l1', 'trade-confirm', 'trade-ask', 'trade-draft', 'trade-roleplay']);
         assert.deepEqual(shown.find((a) => a.key === 'trade-offer').options.map((o) => o.value), ['offer.t72.9', 'inventory', 'catalog']);
-        assert.match(shown.find((a) => a.key === 'qty:l1').label, /^Menge: .*barley soup/);
+        assert.match(shown.find((a) => a.key === 'add:l1').label, /^Hinzufügen: .*barley soup/);
         assert.equal(shown.find((a) => a.key === 'trade-confirm').closed, 'Bei der gewünschten Ware eine Menge eintragen.');
-        assert.equal(await t.use('qty:l1=1'), 'ok');
+        assert.equal(await t.use('add:l1'), 'ok');
         const confirm = (await t.scan()).find((a) => a.key === 'trade-confirm');
         assert.ok(confirm.closed && /gold/i.test(confirm.closed), `no purchase past an empty purse, with its reason: ${JSON.stringify(confirm)}`);
         assert.equal(await t.use('trade-confirm'), 'closed');

@@ -218,6 +218,13 @@
 }
 .avereth-quantity-list input[type="number"]:focus-visible { outline: 2px solid #ffd665; outline-offset: 1px; }
 .avereth-quantity-list input[type="number"]:disabled { opacity: .6; }
+/* U28-08/24: one row per good, its name first (wrapping), its control at the end of the same row */
+.avereth-quantity-list .avereth-qty-row { display: flex; align-items: center; gap: .4em; padding: .15em 0; border-bottom: 1px solid rgba(204, 166, 98, .22); }
+.avereth-quantity-list .avereth-qty-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.avereth-quantity-list .avereth-qty-meta { flex-shrink: 0; font-size: .86em; white-space: nowrap; }
+.avereth-quantity-list .avereth-qty-controls { display: flex; align-items: center; gap: .3em; flex-shrink: 0; }
+.avereth-quantity-list .avereth-qty-controls button { white-space: nowrap; }
+.avereth-quantity-list .avereth-qty-controls button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fff; font-weight: bold; }
 .avereth-trade-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .45em; }
 .avereth-shop [hidden] { display: none !important; }
 

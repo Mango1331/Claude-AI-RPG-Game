@@ -419,7 +419,9 @@ test('PULSE A6: the seeking is registered only by what the engine authorized or 
         assert.deepEqual([free.ctx.searchChecks[0].success, free.ctx.searchChecks[0].roll], [true, null]);
         assert.deepEqual(free.pulse.sought, [{ population: WOOD }]);
         const fail = turn(x, [{ type: 'activity', kind: 'search', what: 'a loose stone', minutes: 30, until: null, quote: 'I look for a loose stone' }]);
-        assert.equal(fail.ctx.searchChecks[0].success, false);
+        // ADAPTED N10.1 (ENT-446): with nothing hidden at stake no search rolls (until ad27c757 this one rolled and failed); it
+        // names no population, so it still seeks nothing
+        assert.deepEqual([fail.ctx.searchChecks[0].success, fail.ctx.searchChecks[0].roll], [true, null]);
         assert.equal(fail.pulse.sought, undefined);
         assert.notEqual(fail.pulse.reason, 'sought');
         scores.moderate = 0.0001; // every search succeeds

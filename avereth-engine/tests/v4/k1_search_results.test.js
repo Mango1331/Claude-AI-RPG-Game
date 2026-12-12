@@ -45,6 +45,13 @@ const SURE = 0.0001;
 const NEVER = 1e9;
 const HUNT = ['i continue looking for more', 'more ditch serpents along the ditch'];
 const AREA = ['I search the area', 'the area'];
+// N10.1 (ENT-446): an ordinary search rolls nothing; only something truly hidden at stake is rolled for. A hidden stone the
+// story establishes at the culvert, for the K1 cases of a rolled search
+const STONE = { seq: 1, type: 'feature', feature: 'loose stone in the culvert wall', name: 'loose stone in the culvert wall', kind: 'obstacle', hidden: true, status: null, trigger: null, stat: null, difficulty: null, harm: null };
+const stone = () => playTurn(base, 'I look at the culvert', 'He looked at the culvert; the water gurgles past the old stones.', {
+    plan: [PLAN([{ seq: 1, type: 'activity', kind: 'look', what: 'the culvert', quote: 'I look at the culvert' }])],
+    extract: [EXTRACT({ expected: { 1: { minutes: 0, done: true } }, deltas: [STONE] })],
+});
 
 test('K1 search: a free hunt takes its time also when its reply was never applied, and goes on later', () => scores(NEVER, async () => {
     const first = await turn(base, ...HUNT, [quiet]);
@@ -60,24 +67,39 @@ test('K1 search: a free hunt takes its time also when its reply was never applie
     saved(again.chat);
 }));
 
-test('K1 search: a successful search whose reply was never applied is taken up by the very next same search, without a new roll', () => scores(SURE, async () => {
+// ADAPTED N10.1 (ENT-446): an ordinary search of "the area" rolls nothing any more, so there is no roll to take up: the
+// next same search after a reply the world never received is simply done again, free; once received it is done
+test('K1 search: an ordinary search whose reply was never applied is simply done again by the very next same search, no roll either time', () => scores(SURE, async () => {
     const failed = await turn(base, ...AREA, []);
     assert.equal(rec(failed.chat[failed.x]).extraction.status, 'failed');
-    const [roll] = checks(failed);
-    assert.equal(roll.success, true);
-    const resumed = await turn(failed.chat, ...AREA, [quiet]);
-    assert.doesNotMatch(actions(resumed), /SEARCHED ALREADY/);
-    assert.doesNotMatch(actions(resumed), /d100/, 'no new roll');
-    assert.match(actions(resumed), /SUCCESS/);
-    assert.equal(checks(resumed).length, 1);
-    assert.equal(checks(resumed)[0].roll, roll.roll, 'the same roll, taken up');
-    assert.equal(checks(resumed)[0].resumed, roll.seq);
+    const [first] = checks(failed);
+    assert.deepEqual([first.success, first.roll, first.stat], [true, null, null], 'an ordinary search, no roll');
+    const again = await turn(failed.chat, ...AREA, [quiet]);
+    assert.doesNotMatch(actions(again), /SEARCHED ALREADY/);
+    assert.doesNotMatch(actions(again), /d100/, 'no roll');
+    assert.match(actions(again), /SEARCH — an ordinary search, no roll → OPEN/);
+    assert.equal(checks(again).length, 1);
     // once the world received it, the search is done like any other, and says what it was
-    const done = await turn(resumed.chat, ...AREA, [quiet]);
+    const done = await turn(again.chat, ...AREA, [quiet]);
     assert.match(actions(done), /SEARCHED ALREADY/);
     assert.doesNotMatch(actions(done), /found what there was to find/);
     assert.equal(checks(done).length, 0);
     saved(done.chat);
+}));
+
+// ADAPTED N10.1 (ENT-446): a rolled search is one for something hidden at stake (the stone); its success books the find
+// even when the reply fails, so the next same search says what it found – no new roll, nothing found twice
+test('K1 search: a rolled search for something hidden books its find also when its reply was never applied; the same search again rolls nothing', () => scores(SURE, async () => {
+    const at = await stone();
+    const failed = await turn(at.chat, ...AREA, []);
+    assert.equal(rec(failed.chat[failed.x]).extraction.status, 'failed');
+    const [roll] = checks(failed);
+    assert.deepEqual([roll.stat, roll.success, roll.hidden_success, roll.found], ['PER', true, true, 'feat.1']);
+    const next = await turn(failed.chat, ...AREA, [quiet]);
+    assert.match(actions(next), /SEARCHED ALREADY[^\n]*found loose stone in the culvert wall/);
+    assert.doesNotMatch(actions(next), /d100/, 'no new roll');
+    assert.equal(checks(next).length, 0);
+    saved(next.chat);
 }));
 
 test('K1 search: an applied success, a failure or a later different step leave no open roll and claim no find', () => scores(SURE, async () => {
@@ -86,14 +108,17 @@ test('K1 search: an applied success, a failure or a later different step leave n
     assert.match(actions(repeat), /SEARCHED ALREADY/);
     assert.doesNotMatch(actions(repeat), /found what there was to find/);
     assert.equal(checks(repeat).length, 0);
-    // a failed extraction, then another action first: the roll is not kept for later
+    // a failed extraction, then another action first: the search is not kept open for later
     const failed = await turn(base, ...AREA, []);
     const between = await playTurn(failed.chat, 'I wait a moment', 'He waited.', { plan: [PLAN([])], extract: [EXTRACT({ expected: {}, deltas: [] })] });
     const later = await turn(between.chat, ...AREA, [quiet]);
     assert.match(actions(later), /SEARCHED ALREADY/);
     assert.equal(checks(later).length, 0);
+    // ADAPTED N10.1 (ENT-446): a failed roll needs something hidden at stake (the stone); it is never rolled again for free
     await scores(NEVER, async () => {
-        const miss = await turn(base, ...AREA, []);
+        const at = await stone();
+        const miss = await turn(at.chat, ...AREA, []);
+        assert.deepEqual([checks(miss)[0].stat, checks(miss)[0].hidden_success], ['PER', false]);
         const next = await turn(miss.chat, ...AREA, [quiet]);
         assert.match(actions(next), /SEARCHED ALREADY[^\n]*found nothing/);
         assert.equal(checks(next).length, 0, 'a failed roll is never rolled again for free');

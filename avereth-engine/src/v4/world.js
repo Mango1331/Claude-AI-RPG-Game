@@ -4192,7 +4192,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (loc !== s.scene.at) return false;
         if (loc === separateDestination) return d.holder === loc;
         if (!campAt()) return camp.far && loc === camp.origin && atObserver(s.places[loc], d.name, prose);
-        if (camp.hidden && outcome.search_checks?.some(r => r.success && r.at === loc) && uncoveredSupply(d, prose)) return true;
+        // N10.1 (ENT-446): not after his roll for what is hidden there missed
+        if (camp.hidden && outcome.search_checks?.some(r => r.success && r.hidden_success !== false && r.at === loc) && uncoveredSupply(d, prose)) return true;
         return camp.free && !s.places[loc].camp_stock && campInspection(s, 'inspect the camp')?.free
             && visibleSupply(content, d, prose, vacantSite(state, camp))
             && !Object.values(s.objects).some(o => o.holder?.loc === loc && sameGoods(o.name, d.name));

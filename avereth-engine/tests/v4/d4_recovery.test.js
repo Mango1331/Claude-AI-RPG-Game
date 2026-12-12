@@ -199,7 +199,8 @@ test('D4 protection: a thing merely like it, a bought one, a failed search of hi
             await say(g, `*I search ${w} for the seal*`, { type: 'activity', kind: 'search', what: `${w} for the seal`, quote: `I search ${w} for the seal` });
             const st = g.state();
             const miss = (st.searches || []).filter((x) => x.turn === st.turn);
-            if (miss.length && !miss.some((x) => x.success)) {
+            // ADAPTED N10.1 (ENT-446): the search itself always succeeds; its roll for the contract's thing is what misses
+            if (miss.length && !miss.some((x) => x.success && !x.missed)) {
                 failed = await g.reply('He finds the seal under the bench.', { expected: { 1: { minutes: 20, done: true } }, deltas: [OBJ('brass survey seal', 'here', { for_quest: q.id })] });
                 break;
             }

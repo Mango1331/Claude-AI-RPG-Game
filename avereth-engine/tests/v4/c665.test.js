@@ -257,8 +257,12 @@ test('c.6.6.5 settlements 16: a real search for something hidden is still a SEAR
     const r = await say(g, '*i search the alleys for a hidden cellar door*', { type: 'activity', kind: 'search', what: 'a hidden cellar door', minutes: null, until: null, quote: 'i search the alleys for a hidden cellar door' });
     const check = r.events.find((e) => e.t === 'check.recorded');
     assert.ok(check);
+    // ADAPTED N10.1 (ENT-446): no hidden way or thing of the engine is there, so his search for one is an ordinary search: no
+    // roll; it is still a SEARCH in the System block, and the narrator may not invent the secret door (OPEN … never invent one)
+    assert.deepEqual([check.d.stat, check.d.roll, check.d.success], [null, null, true]);
+    assert.match(String(rec(g.chat.at(-1)).events.find((e) => e.t === 'outcome.recorded')?.d.outcome?.actions || ''), /SEARCH — an ordinary search, no roll → OPEN[^\n]*secret ways are the engine's alone: never invent one/);
     const x = await g.reply('He tries door after door.', { expected: { 1: { minutes: 30, done: true } }, deltas: [] });
-    assert.match(x.record.panel, new RegExp(`SEARCH — a hidden cellar door \\(PER \\d+ vs \\d+\\): [\\d.]+% · d100 ${check.d.roll} → ${check.d.success ? 'SUCCESS' : 'FAILURE'}`));
+    assert.match(x.record.panel, /SEARCH — a hidden cellar door \(no roll\)/);
 });
 
 test('c.6.6.5 settlements 17: a passer-by he attacks in the crowded market becomes a person and the target; an area attack meets the people closest; inside the shop nobody is made up', async () => {

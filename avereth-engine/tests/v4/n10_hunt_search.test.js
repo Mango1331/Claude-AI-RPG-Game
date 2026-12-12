@@ -77,24 +77,29 @@ test('N10-01 the encounter the narrator establishes for the hunt is taken over: 
     assert.equal(defeatTally(s, content, s.quests[HUNT])[0].done, 0, 'nothing counted before a kill');
 });
 
-test('N10-01 following the visible tracks needs no detection check and brings him to the animal: the engine fixes one serpent, no fight opens (until 62ab7868)', async () => {
+// ADAPTED N10.1 (ENT-446): following tracks without naming the kind is no engine hunt any more (the N10 keyword list for
+// tracks is gone): no roll, and the narrator decides where they lead; the serpent the story shows there is the engine's
+// creature from then on (identity, values, presence), one serpent, no fight by itself
+test('N10-01 following the visible tracks needs no detection check: the narrator tells where they lead, the serpent it shows there is taken over as one creature, no fight opens (until 62ab7868)', async () => {
     const t1 = await scores(NEVER, () => playTurn(COLD, '*i search the verge for ditch serpents*', `He searches the bank. ${TRACKS}`,
         { plan: [{ purpose: 'plan', content: plan(search('ditch serpents', 'i search the verge for ditch serpents')) }], extract: [EXTRACT(report(10))] }));
     assert.deepEqual(serpents(state(t1.chat)), []);
     assert.match(actions(t1), /no roll → SUCCESS — he finds ditch serpent here/);
     // the player follows the tracks he was shown: words without the kind, as a go that searches (the planner's form)
     const follow = plan({ type: 'go', to: null, relation: 'search', quote: 'i follow the tracks' });
-    const t2 = await scores(NEVER, () => playTurn(t1.chat, '*i follow the tracks*', 'He follows the drag mark along the ditch.',
-        { plan: [{ purpose: 'plan', content: follow }], extract: [EXTRACT({ expected: { 1: { arrived: true, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', during: 'scene', evidence: 'He follows the drag mark', minutes: 10 }] })] }));
+    const animal = { seq: 1, type: 'creature.new', ref: 'mon.ditch_serpent_new', species: 'ditch serpent', across: 'a mud-brown serpent at the end of the drag mark', anchor: 'serpent', desc: ['mud-brown, at the end of the drag mark'], count: 1, present: true, band: 'MEDIUM', stronger: false, threat: null, life_stage: 'adult', scene: VERGE };
+    const t2 = await scores(NEVER, () => playTurn(t1.chat, '*i follow the tracks*', 'He follows the drag mark along the ditch; at its end a mud-brown serpent lies in the mud.',
+        { plan: [{ purpose: 'plan', content: follow }], extract: [EXTRACT({ expected: { 1: { arrived: true, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', during: 'scene', evidence: 'He follows the drag mark', minutes: 10 }, animal] })] }));
     const line = actions(t2);
     assert.doesNotMatch(line, /SEARCH CHECK|PER \d+ vs|FAILURE/);
     assert.match(line, /no roll/);
+    assert.deepEqual(checks(t2).map((c) => c.roll ?? null), checks(t2).map(() => null), 'no die anywhere');
     const s = state(t2.chat);
     const found = serpents(s);
-    assert.equal(found.length, 1, 'one serpent, the hunt\'s');
+    assert.equal(found.length, 1, 'one serpent, the one the story showed');
     assert.ok(s.scene.present.includes(found[0].id));
+    assert.ok(found[0].profile?.max_hp > 0 && found[0].habitat === 'loc.ashbridge.umland', 'the engine\'s creature of the area, with its values');
     assert.equal(s.encounter, null, 'finding it is no attack');
-    assert.equal(s.searches.at(-1).result?.kind, 'contact');
 });
 
 test('N10-01 a hunt that goes on after a successful discovery reaches the animal at once, never one more interchangeable trail (until 62ab7868)', async () => {
@@ -135,7 +140,9 @@ test('N10-01 checks stay for what is truly hidden: a search for a hidden trap ro
     const wire = Object.values(state(t0.chat).features || {}).find((f) => /snare/.test(f.name));
     // the trap search: PER roll, a failure finds nothing
     const trap = await scores(NEVER, () => playTurn(t0.chat, '*i search the reeds for traps*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('the reeds for traps', 'i search the reeds for traps')) }], extract: [EXTRACT(report(10))] }));
-    assert.match(actions(trap), /SEARCH CHECK \(PER \d+ vs \d+\).*→ FAILURE/);
+    // ADAPTED N10.1 (ENT-446): the roll is named for what is hidden here, its failure is NOT FOUND
+    assert.match(actions(trap), /SEARCH CHECK for what is hidden here \(PER \d+ vs \d+\).*→ NOT FOUND — nothing hidden is found this way/);
+    assert.deepEqual([checks(trap)[0].stat, checks(trap)[0].hidden_success], ['PER', false]);
     assert.equal(state(trap.chat).features[wire.id].hidden, true);
     // the combined search, its roll failing: the snare stays hidden, the hunt still reaches its serpent
     const both = await scores(NEVER, () => playTurn(t0.chat, '*i search for the ditch serpents and the old snare*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('the ditch serpents and the old snare', 'i search for the ditch serpents and the old snare')) }], extract: [EXTRACT(report(10))] }));
@@ -149,24 +156,51 @@ test('N10-01 checks stay for what is truly hidden: a search for a hidden trap ro
     assert.match(actions(sure), /SUCCESS — he finds old wire snare/);
     // a hunt whose other words name nothing hidden there rolls nothing
     const s = state(t0.chat);
-    assert.deepEqual(besidesSought(s, content, 'the ditch serpent tracks', CULVERT), [], 'the hunt\'s own tracks are the hunt');
-    assert.deepEqual(searchSought(s, content, 'the tracks', CULVERT).map((x) => x.population), ['loc.ashbridge.umland#ditch serpent'], 'tracks in the habitat of his one hunt');
+    // ADAPTED N10.1 (ENT-446): no keyword list filters "tracks" out of a hunt's other words; they name nothing hidden there,
+    // so the hunt rolls nothing all the same (hiddenAtStake)
+    assert.deepEqual(besidesSought(s, content, 'the ditch serpent tracks', CULVERT), ['tracks'], 'a word besides the kind, naming nothing hidden');
+    const tracks = await scores(NEVER, () => playTurn(t0.chat, '*i search for ditch serpent tracks*', 'He searches the reeds.', { plan: [{ purpose: 'plan', content: plan(search('ditch serpent tracks', 'i search for ditch serpent tracks')) }], extract: [EXTRACT(report(10))] }));
+    assert.doesNotMatch(actions(tracks), /SEARCH CHECK|PER \d+ vs|NOT FOUND/);
+    assert.equal(state(tracks.chat).features[wire.id].hidden, true, 'a hunt finds no hidden thing it does not name');
+    // ADAPTED N10.1 (ENT-446): no keyword list makes bare "tracks" a hunt any more; they are the narrator's
+    assert.deepEqual(searchSought(s, content, 'the tracks', CULVERT), [], 'bare tracks are no engine hunt');
     assert.deepEqual(searchSought(s, content, 'the culvert for anything hidden', CULVERT), [], 'a search for hidden things is no hunt');
 });
 
-test('N10-01 a secret passage search still rolls, and a true Dungeon keeps its rule: a search there for its foes rolls PER and brings no foe', async () => {
+// ADAPTED N10.1 (ENT-446): in a true Dungeon a search for its foes is no roll either, and brings no foe (the LEVEL line, the
+// engine's population); a search for a secret passage rolls PER only where a hidden way truly is (until then: no roll)
+async function catacombs(hidden = false) {
     const product = await loadProductContent();
     const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1022c.json'), 'utf8'));
     const g = new Chat4(product);
     g.chat = fx.messages.slice(0, 31).map((m) => structuredClone(m));
     const ask = g.llm;
     g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    const at = g.state().scene.at;
+    if (hidden) {
+        const m = g.chat.findLast((x) => x.extra?.avereth?.events);
+        m.extra.avereth.events.splice(-1, 0, { t: 'link.set', d: { link: { id: 'link.n101', a: at, b: 'loc.old_crown_catacombs.old_crown_catacombs_level_1_burial_gallery', name: 'loose slab behind the bier', both: true, hidden: true, feature: null, dir: null, found: null, how: 'seen', by: 'reply' } } });
+    }
+    return { g, product, at };
+}
+test('N10-01 a secret passage search still rolls, and a true Dungeon keeps its rule: a search there for its foes rolls nothing and brings no foe', async () => {
+    const { g, product, at } = await catacombs();
     const s0 = g.state();
-    assert.ok(trueDungeonOf(s0, s0.scene.at), 'in the catacombs');
-    assert.equal(huntSearch(s0, product, s0.scene.at, 'skeletons'), false, 'no hunt inside a true Dungeon');
+    assert.ok(trueDungeonOf(s0, at), 'in the catacombs');
+    assert.equal(huntSearch(s0, product, at, 'skeletons'), false, 'no hunt inside a true Dungeon');
+    const foes = Object.values(s0.entities).filter((e) => e.kind === 'creature').length;
     await say(g, '*I search the gallery for skeletons and for any hidden passage*', { type: 'activity', kind: 'search', what: 'skeletons and any hidden passage', quote: 'I search the gallery for skeletons and for any hidden passage' });
     const lines = linesOf(g);
-    assert.match(lines, /SEARCH CHECK \(PER \d+ vs \d+\)/);
-    assert.doesNotMatch(lines, /no roll/);
-    assert.match(lines, /it brings no foe|FAILURE/);
+    assert.doesNotMatch(lines, /SEARCH CHECK|PER \d+ vs/, 'nothing hidden here: no roll');
+    assert.match(lines, /SEARCH — an ordinary search, no roll → OPEN[^\n]*it brings no foe/);
+    assert.equal(Object.values(g.state().entities).filter((e) => e.kind === 'creature').length, foes, 'the search adds no foe');
+    // a true hidden way there: the search for it rolls PER (the hidden thing at stake)
+    for (const [score, found] of [[NEVER, false], [SURE, true]]) {
+        const h = await catacombs(true);
+        assert.ok(h.g.state().links['link.n101']?.hidden, 'the hidden way is there');
+        await scores(score, () => say(h.g, '*I search the chamber for a hidden passage*', { type: 'activity', kind: 'search', what: 'a hidden passage', quote: 'I search the chamber for a hidden passage' }));
+        const l = linesOf(h.g);
+        assert.match(l, /SEARCH CHECK for what is hidden here \(PER \d+ vs [\d.e+]+\)/);
+        assert.match(l, found ? /SUCCESS — he finds loose slab behind the bier/ : /NOT FOUND — nothing hidden is found this way/);
+    }
 });

@@ -8,6 +8,9 @@ import { wareOnSale } from './trade.js';
 const CAMP = /\b(?:camp|campsite|encampment)\b/i;
 const LOOK = /\b(?:look(?:ing)? (?:around|over|at)|inspect|examine|survey|check|search|what (?:lies|is|can I see))\b/i;
 const UNCERTAIN = /\b(?:hidden|concealed|secret|buried|underneath|under|stash|cache|compartment|track|trail|signs of)\b/i;
+// N10.1 (ENT-446): of these, the words of something hidden there (a stash, a cache) – its search stays a PER check; tracks
+// and signs are the narrator's
+const STASH = /\b(?:hidden|concealed|secret|buried|underneath|under|stash|cache|compartment)\b/i;
 const REMOTE = /\b(?:from (?:here|afar|a distance|the (?:ridge|rise|hill))|through (?:my |the )?(?:glass|telescope)|without (?:moving|approaching)|distant|faraway|horizon)\b/i;
 const BARRED = /\b(?:guarded|occupied|locked|barred|blocked|impassable|cliff|chasm|across the river|miles away|distant|horizon)\b/i;
 const OUTSIDE = /\b(?:above|overlooking|outside|towards?|beyond|across from|road to|path to|view of|approach to|distant|horizon)\b/i;
@@ -43,7 +46,7 @@ export function campInspection(s, text) {
     const far = REMOTE.test(text) || (!view && OUTSIDE.test(place.name)) || !!view && (!near || closed || people.length > 0 || !/\b(?:around|inspect|examine|survey|search|approach|enter|walk to)\b/i.test(text));
     return {origin:place.id, name:view ? normText(view.groups.camp) : place.name, approach:!!view && !far,
         at:!view && !far ? place.id : null, far, free:!far && !closed && !people.length && (!view || VACANT.test(details)),
-        hidden:UNCERTAIN.test(text)};
+        hidden:UNCERTAIN.test(text), stash:STASH.test(text)};
 }
 
 export function campObjects(s, at) {

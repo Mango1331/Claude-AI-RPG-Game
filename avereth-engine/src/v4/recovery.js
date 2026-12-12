@@ -51,10 +51,14 @@ export function namesThing(name, a, tied = false) {
     return tied || want.length < 2 || want.some((w) => w !== head && said.includes(w));
 }
 
-/** A search of his this turn failed and none succeeded: the engine told the story he finds nothing new that way. */
+/**
+ * A search of his this turn failed and none succeeded: the engine told the story he finds nothing new that way. N10.1
+ * (ENT-446): an ordinary search is no roll and succeeds as a search; its roll for what is hidden there missed (.missed) is
+ * the failure here – the contract's thing at stake stays unfound by the story too (Nutzertest D4, ENT-431).
+ */
 export function searchFailedNow(s) {
     const tried = (s.searches || []).filter((x) => x.turn === s.turn);
-    return tried.length > 0 && !tried.some((x) => x.success);
+    return tried.length > 0 && !tried.some((x) => x.success && !x.missed);
 }
 
 /**

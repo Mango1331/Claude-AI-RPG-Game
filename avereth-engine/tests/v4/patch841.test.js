@@ -93,7 +93,9 @@ test('8.4.1 dungeon 1 (live #31, turn 16): a search\'s SUCCESS in the Living Dun
     const g = live(31);
     await say(g, fx.messages[31].mes, ...planned(31));
     const lines = linesOf(g);
-    assert.match(lines, /SEARCH CHECK \(PER 5 vs 6\): 45\.45% \(d100 25\) → SUCCESS — reveal a concrete discovery or an actionable lead \(a thing, a hidden mark, tracks or a sound that lead on into the level\); it brings no foe: the foes of this level come only as the engine adds them/);
+    // ADAPTED N10.1 (ENT-446): nothing hidden at stake in the gallery, so the search is no roll; its line still asks for a find or
+    // a lead and never a foe
+    assert.match(lines, /SEARCH — an ordinary search, no roll → OPEN — tell a concrete discovery or an actionable lead of what is there to be found \(a thing in plain view, a mark, tracks or a sound that lead on into the level\); it brings no foe: the foes of this level come only as the engine adds them/);
     assert.doesNotMatch(lines, /encounter or actionable lead/);
     assert.match(String(rec(g.chat.at(-1)).events.find((e) => e.t === 'outcome.recorded')?.d.outcome?.actions || ''), /SEARCH/);
 });

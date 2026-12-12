@@ -101,7 +101,9 @@ test('Hidden and mixed searches still roll. Success and failure leave the visibl
         const text='I inspect the camp and search under the peat for a hidden cache.';
         const r=player(s,text);
         assert.equal(r.outcome.search_checks.length,1);
-        found.add(r.outcome.search_checks[0].success);
+        // ADAPTED N10.1 (ENT-446): the search itself always succeeds; the roll for the hidden stash is hidden_success
+        assert.equal(r.outcome.search_checks[0].stat,'PER');
+        found.add(r.outcome.search_checks[0].hidden_success);
         assert.equal(r.outcome.auth.gather,false);
         assert.equal(r.outcome.auth.roam,false);
         assert.deepEqual(local(r.state),local(s));

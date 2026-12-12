@@ -134,8 +134,11 @@ test('patch 6 (4): a failed search is no success: nothing found, the plate stays
         const { g } = await tower([feature('pressure plate under the dust', 'hazard', { hidden: true, trigger: 'touch', stat: 'AGI' })]);
         await say(g, '*I search the floor for traps*', { type: 'activity', kind: 'search', what: 'the floor for traps', minutes: null, until: null, quote: 'I search the floor for traps' });
         const o = outcome(g);
-        assert.match(o.actions.join('\n'), /FAILURE — he finds nothing new this way: say so plainly \(no false lead, nothing he wrongly believes/);
-        assert.equal(checksOf(lastRec(g))[0].success, false);
+        // ADAPTED N10.1 (ENT-446): the roll is that of the hidden plate at stake; it fails, so nothing hidden is found (said
+        // plainly); the rest of the search is the story's (until ad27c757 "FAILURE — he finds nothing new this way", success false)
+        assert.match(o.actions.join('\n'), /SEARCH CHECK for what is hidden here \(PER \d+ vs \d+\).*NOT FOUND — nothing hidden is found this way \(say so plainly; what is hidden here stays hidden/);
+        assert.match(o.actions.join('\n'), /never invent one/);
+        assert.deepEqual([checksOf(lastRec(g))[0].success, checksOf(lastRec(g))[0].hidden_success], [true, false]);
         const r = await g.reply('He finds a pressure plate after all.', { expected: { 1: { minutes: 20, done: true } }, deltas: [feature('pressure plate under the dust', 'hazard', { hidden: false })] });
         assert.ok(rejectedRules(r).includes('engine_owned'));
         assert.equal(featNamed(g.state(), /pressure/).hidden, true);

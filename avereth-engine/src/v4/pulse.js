@@ -370,28 +370,12 @@ export function focusNames(content, focus, kind, anchor = null) {
     return (anchor?.kinds || []).some((k) => words.has(one(kindWords(k, { species: true }).head)));
 }
 
-/**
- * N10-01 (ENT-443): the words of a hunt's own evidence – its tracks, trail, spoor, prints or droppings. Following them, or
- * looking for them, in the habitat of a world hunt he has taken on is that hunt, whether or not the words name the kind.
- */
-export const TRAIL_WORDS = /\b(?:tracks?|trails?|spoor|footprints?|pawprints?|hoofprints?|prints?|droppings|scat)\b/;
-const trailWord = (w) => TRAIL_WORDS.test(w);
-
 /** What a successful search seeks: a population of the area here its words name, a contract's target kind. */
 export function searchSought(s, content, focus, at = s.scene.at) {
     const out = [];
     if (!normText(focus)) return out;
-    const area = habitatOf(s, at);
-    for (const pop of populationsOf(s, area)) {
+    for (const pop of populationsOf(s, habitatOf(s, at))) {
         if (focusNames(content, focus, pop.species, content.anchors.get(pop.anchor))) out.push({ population: pop.key });
-    }
-    // N10-01 (ENT-443): "I follow the tracks" names no kind: in the habitat of the world hunts he has taken on, it seeks theirs
-    if (!out.length && area && TRAIL_WORDS.test(normText(focus))) {
-        for (const q of Object.values(s.quests || {})) {
-            if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt?.area !== area) continue;
-            const key = populationsOf(s, area).find((p) => p.species === q.hunt.species)?.key;
-            if (key && !out.some((x) => x.population === key)) out.push({ population: key });
-        }
     }
     for (const q of Object.values(s.quests || {})) {
         if (q.status !== 'active' || (q.taker || 'pc') !== 'pc' || q.hunt) continue;
@@ -418,8 +402,7 @@ export function besidesSought(s, content, focus, place) {
         return (s.quests[x.contract]?.objectives || []).filter((o) => KILL.has(o.verb) && o.what).map((o) => ({ kind: o.what, anchor: null }));
     });
     const own = new Set(kinds.flatMap((k) => keyOf(k.kind)));
-    // N10-01: the hunt's own tracks are the hunt, nothing else it looks for
-    return keyOf(focus).filter((w) => !own.has(w) && !trailWord(w) && !kinds.some((k) => focusNames(content, w, k.kind, k.anchor)));
+    return keyOf(focus).filter((w) => !own.has(w) && !kinds.some((k) => focusNames(content, w, k.kind, k.anchor)));
 }
 
 /** N10-01 (ENT-443): what a hunt seeks, in words for the narrator ("grey wolves"), or null. */

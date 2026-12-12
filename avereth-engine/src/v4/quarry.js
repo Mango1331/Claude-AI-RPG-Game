@@ -11,7 +11,7 @@ import { trueDungeonOf } from './dungeon.js';
 import { defeatTally } from './guild.js';
 import { placeSide } from './movement.js';
 import { habitatOf, lifeStageOf, populationByKey, populationOf, populationsOf } from './population.js';
-import { focusNames, huntedBefore, TRAIL_WORDS } from './pulse.js';
+import { focusNames, huntedBefore } from './pulse.js';
 
 const outdoor = (s, content, at) => !!s.places[at] && !trueDungeonOf(s, at) && placeSide(s, content, at) === 'outside';
 const member = (s, e, q) => e?.kind === 'creature' && populationOf(s, e)?.key === q.population && lifeStageOf(e) === q.age;
@@ -76,8 +76,7 @@ export function chosenQuarry(s, content, c, ctx, at) {
         // more") refer to that hunt: his own clause, no negation, the search's kind that same population
         const goesOn = trail || hunted;
         const followOn = goesOn && clause && !/\bnot\b|n't\b/.test(quote) && focusNames(content, c.what || '', pop.species, content.anchors.get(pop.anchor));
-        // N10-01: following the tracks of the one hunt here names it ("I follow the tracks")
-        if (!more && !followOn && !focusNames(content, quote, pop.species, content.anchors.get(pop.anchor)) && !TRAIL_WORDS.test(quote)) continue;
+        if (!more && !followOn && !focusNames(content, quote, pop.species, content.anchors.get(pop.anchor))) continue;
         const namesAnimal = individual(c.what || '', pop.species);
         const aimed = namesAnimal && (selection || more || (!!object && individual(object, pop.species)));
         if (namesAnimal && !aimed && !followOn) continue;

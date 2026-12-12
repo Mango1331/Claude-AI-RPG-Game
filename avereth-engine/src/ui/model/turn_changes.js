@@ -174,9 +174,9 @@ export function turnChanges(before, after, player, answer, content) {
     // checks with a consequence: plain text, the dice as a detail
     for (const e of events.filter((x) => x.t === 'check.recorded')) {
         const c = e.d, f = c.feature ? after.features?.[c.feature] : null;
-        // N10-01 (ENT-443): an ordinary hunt rolls nothing; a combined one shows the roll of the hidden thing it also named
-        if (c.hunt && !Number.isInteger(c.roll)) continue;
-        const ok = c.hunt ? !!c.hidden_success : c.success;
+        // N10.1 (ENT-446): an ordinary search or hunt rolls nothing; a roll is that of the hidden thing at stake (hidden_success)
+        if (c.stat === null && !Number.isInteger(c.roll)) continue;
+        const ok = c.hidden_success ?? c.success;
         const text = c.aim === 'react' && f ? `${c.success ? 'Falle ausgewichen' : 'Falle ausgelöst'}: ${f.name}` : `Probe ${ok ? 'gelungen' : 'misslungen'}: ${String(c.what || '').replace(/^Hidden /, '')}`;
         add('check', ok ? 'good' : 'bad', text);
         // a stealth record carries its score as actor_score (no stat, no actor)

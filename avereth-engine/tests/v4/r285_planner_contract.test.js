@@ -268,7 +268,8 @@ test('P6 a step per relation: the engine reads the relation the planner chose be
     for (const to of [{ scene: 'the tracks in the ground' }, HABITAT]) {
         const f = await step(denChat, '*i follow the tracks in the ground*', go('i follow the tracks in the ground', to, 'search'));
         assert.deepEqual([f.local, f.gos], [[], []], JSON.stringify(to));
-        assert.match(f.line, /^1\. SEARCHES .*SEARCH CHECK/);
+        // ADAPTED N10.1 (ENT-446): following tracks is an ordinary search, no roll
+        assert.match(f.line, /^1\. SEARCHES .*SEARCH — an ordinary search, no roll/);
     }
     // continue: his stored way; where he has none, nothing to depart on (the journey that stopped short: movement_chain).
     // Review of E3: to null, the way that names no destination of its own (a to of his own is his way there, B6)

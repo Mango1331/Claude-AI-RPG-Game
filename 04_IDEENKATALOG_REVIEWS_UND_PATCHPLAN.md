@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-11:** 202 Einträge (41 umgesetzt, 67 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 442 Entscheidungen.
+**Stand 2026-12-11:** 202 Einträge (41 umgesetzt, 67 teilweise, 93 nicht umgesetzt, 1 ungeklärt) · 445 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -705,6 +705,9 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-440](ideenregister/REGISTER.md#ent-440) | Kauf des tatsächlichen Questgegenstands erlaubt (E6 B) | festgelegt | Nutzer (Nutzerentscheidungen E1–E6 nach dem GPT-Gegenreview, 11.12.2026) | gilt |
 | [ENT-441](ideenregister/REGISTER.md#ent-441) | Abschlusskorrektur N9: Priorisierung vor dem persönlichen Usertest | festgelegt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | gilt |
 | [ENT-442](ideenregister/REGISTER.md#ent-442) | Bergungsaufträge auf neuen Gildenbrettern vorübergehend pausiert (N9-04) | festgelegt | Nutzer (Auftrag „Gezielter Abschlusskorrekturpatch N9 vor persönlichem Usertest“, 11.12.2026) | gilt |
+| [ENT-443](ideenregister/REGISTER.md#ent-443) | Gewöhnliche Jagdsuche ohne PER-Probe; sichtbare Spuren ohne Probe verfolgen, fortgesetzte Jagd erreicht das Tier (N10-01) | festgelegt | Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026) | gilt |
+| [ENT-444](ideenregister/REGISTER.md#ent-444) | Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten (N10-02) | festgelegt | Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026) | gilt |
+| [ENT-445](ideenregister/REGISTER.md#ent-445) | PER skaliert präzise und Fernkampfangriffe: Piercing Thrust, Bow Shot und dynamische Fertigkeiten im selben Budget (N10-03) | festgelegt | Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026) | gilt |
 
 ## Historische Quellen
 

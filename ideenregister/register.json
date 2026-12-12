@@ -3158,7 +3158,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403). Restkorrektur GPT-286-01 in bcfd7a58: gemeinsame Schwellenprüfung für Ankunft und D1, keine vorzeitige Rast hinter bereits versperrtem Zugang; gewöhnliche lokale Ein-Zug-Rast bleibt. Abschließender GPT-Gegenreview: GO für User26.",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO OR282-B03/C05: eine lokale Reichweite (movement.js localReach) für Planner (LOCAL REACH), Erzähler (LOCAL APPROACH) und Weltübernahme: ein Ort der Siedlung oder ein Standpunkt hier; darüber hinaus eine Reise. (Produkt 825860c6; unabhängiger GPT-Gegenreview §15 bestätigt, OR282-Restabschluss §17 auf 8e94fc35) .285 (fcb0343e): einheitliche Reise-, Orts- und Szenenbuchung nach Fachplan 3.1 (E0–E4a). .286 (851cb84a): offene Bewegungsautorität mit verbindlichen Ausnahmen (ENT-402) und Kontinuitätsregeln ohne Schalter (ENT-403). Restkorrektur GPT-286-01 in bcfd7a58: gemeinsame Schwellenprüfung für Ankunft und D1, keine vorzeitige Rast hinter bereits versperrtem Zugang; gewöhnliche lokale Ein-Zug-Rast bleibt. Abschließender GPT-Gegenreview: GO für User26. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-01 `7d692727` gewöhnliche Jagdsuche ohne PER-Probe, sichtbare Spuren ohne Probe, fortgesetzte Jagd erreicht das Tier (ENT-443).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3178,7 +3178,8 @@
     "ENT-404",
     "ENT-405",
     "ENT-407",
-    "ENT-408"
+    "ENT-408",
+    "ENT-443"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6588,7 +6589,7 @@
     "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
     "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S1–S4 für den Korrekturpatch entschieden (ENT-369–372).; S1/S2 mit GPT-282-01/02 in .282 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend); S3/S4 erhalten"
    },
-   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert. .282 (K9 a737bef2, Gegenreview f8044bb9; Produkt c31c7847): Sprint als Ganzzug aus zwei legalen Bandschritten für Alaric (Befehl, HUD), Begleiter und Gegner auf Gruppenlinie und im relativen Solokampf, ohne Teilbuchung, Flucht oder Angriff; ein Gegner, den ein Schritt nicht in Reichweite bringt, sprintet heran; taktische Akteure (Charakterbogen, humanoider Körperbau, sapient – Goblin Chief) dürfen einen gefährlicheren Fernangreifer verfolgen, nie Pflicht; Tiere nehmen den Erreichbaren; Schutzbefehle und erklärte Ziele gehen vor; Sprint auf Fliehende ist die Verfolgung mit Wurf.",
+   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert. .282 (K9 a737bef2, Gegenreview f8044bb9; Produkt c31c7847): Sprint als Ganzzug aus zwei legalen Bandschritten für Alaric (Befehl, HUD), Begleiter und Gegner auf Gruppenlinie und im relativen Solokampf, ohne Teilbuchung, Flucht oder Angriff; ein Gegner, den ein Schritt nicht in Reichweite bringt, sprintet heran; taktische Akteure (Charakterbogen, humanoider Körperbau, sapient – Goblin Chief) dürfen einen gefährlicheren Fernangreifer verfolgen, nie Pflicht; Tiere nehmen den Erreichbaren; Schutzbefehle und erklärte Ziele gehen vor; Sprint auf Fliehende ist die Verfolgung mit Wurf. Nur Experimentstand `experiment/287-architecture-simplification`, nicht im regulären Stand A0 `851f6278`: N10-02 `fe8ee839` Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten, Monster mit direkter Initiative unverändert (ENT-444).",
    "rest": "",
    "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
@@ -6612,7 +6613,8 @@
     "ENT-371",
     "ENT-372",
     "ENT-381",
-    "ENT-382"
+    "ENT-382",
+    "ENT-444"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -26583,14 +26585,15 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (Auftrag .287, GPT-Gegenreview GPT-U26-06 statt Claude-Vorschlag S2, 07.12.2026; GPT-Restreview GPT-287-02/03)",
    "gueltig": "gilt",
-   "grund": "Dieselbe Suche am unveränderten Ort würfelt erneut, wenn sie lebende Wesen sucht (eine Population des Orts oder darüber, die die vorhandene Artlesung searchSought im Wortlaut erkennt, oder ein Vertragsziel) und seither Spielzeit vergangen ist; nie in einem wahren Dungeon. Eine Jagdsuche findet ab dem ersten Versuch nur, was sie sucht: kein verborgenes Merkmal, keine Falle, keinen verborgenen Weg und kein Vertragsding, das ihre übrigen Worte nicht nennen; eine kombinierte Suche findet, was sie daneben nennt (GPT-287-03). Eine ausgeführte Jagdsuche kostet Zeit: ohne gemeldete Minuten das bestehende Mindestmaß (15 min, im Zeitlimit), nichts zusätzlich bei korrekter Zeit, nichts für eine nicht ausgeführte Suche (GPT-287-02). Eine Wiederholung nach vergangener Zeit findet keines davon. Ein behaupteter, nicht gebuchter Fund verbraucht die Jagd nicht. Statische Suchen (Merkmale, Fallen, Wege), Suchen ohne Population und Wiederholungen ohne Zeit bleiben gesperrt. Verworfen: alle anwesenden Wesen in die Ortssignatur. Keine Wortliste, kein Habitatverbrauch. Umgesetzt in .287 (0f3ef322; GPT-287-02/03 in b4abc8ab).",
+   "grund": "Dieselbe Suche am unveränderten Ort würfelt erneut, wenn sie lebende Wesen sucht (eine Population des Orts oder darüber, die die vorhandene Artlesung searchSought im Wortlaut erkennt, oder ein Vertragsziel) und seither Spielzeit vergangen ist; nie in einem wahren Dungeon. Eine Jagdsuche findet ab dem ersten Versuch nur, was sie sucht: kein verborgenes Merkmal, keine Falle, keinen verborgenen Weg und kein Vertragsding, das ihre übrigen Worte nicht nennen; eine kombinierte Suche findet, was sie daneben nennt (GPT-287-03). Eine ausgeführte Jagdsuche kostet Zeit: ohne gemeldete Minuten das bestehende Mindestmaß (15 min, im Zeitlimit), nichts zusätzlich bei korrekter Zeit, nichts für eine nicht ausgeführte Suche (GPT-287-02). Eine Wiederholung nach vergangener Zeit findet keines davon. Ein behaupteter, nicht gebuchter Fund verbraucht die Jagd nicht. Statische Suchen (Merkmale, Fallen, Wege), Suchen ohne Population und Wiederholungen ohne Zeit bleiben gesperrt. Verworfen: alle anwesenden Wesen in die Ortssignatur. Keine Wortliste, kein Habitatverbrauch. Umgesetzt in .287 (0f3ef322; GPT-287-02/03 in b4abc8ab). Seit N10 (ENT-443, nur Experiment): eine gewöhnliche Jagd außerhalb von Dungeons würfelt nicht mehr; Fundbegrenzung und Zeitkosten bleiben.",
    "aliase": [],
    "kennungen": [],
    "seit": "07.12.2026 (.287)",
    "reaktivierung": "",
    "siehe": [
     "WELT-09",
-    "ENT-403"
+    "ENT-403",
+    "ENT-443"
    ],
    "belege": [
     [
@@ -27741,6 +27744,75 @@
     [
      "Nutzertest, GPT-Gegenreview und E1–E6 (§17)",
      "recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-443",
+   "titel": "Gewöhnliche Jagdsuche ohne PER-Probe; sichtbare Spuren ohne Probe verfolgen, fortgesetzte Jagd erreicht das Tier (N10-01)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Nutzertest 27 (N9): eine Wolfsjagd der Stufe 1 brauchte sieben PER-Suchwürfe und ergab trotz Erfolg keine Begegnung; das Verfolgen der Spuren verlangte weitere Entdeckungswürfe. Entscheidung: Eine gewöhnliche Jagd auf Monster oder Tiere außerhalb von Dungeons würfelt nicht. Der Erzähler zeigt Fund, Spur oder Begegnung; sichtbare Spuren werden ohne Probe verfolgt; eine ausdrücklich fortgesetzte Jagd führt rasch zu einer konkreten spielbaren Situation (mehr Videospiel, weniger Jagdsimulation). Kein neues Spuren-, Fortschritts-, Spawn- oder Würfelsystem. Die Engine behält Identitäten und Werte, Anwesenheit, Kampfbeginn und -auflösung, Auftragsfortschritt, XP, Beute und Belohnungen; Jagdziel, Art, Level, Lebensstadium und Anrechnung bleiben. Kein Auto-Sieg, kein erzwungener Angriff, keine garantiert sichere Begegnung. Proben bleiben für wirklich Verborgenes (Geheimgänge, Fallen, versteckte Gegenstände, unsichere Gefahrenerkennung, Schleichen, Wache); eine kombinierte Suche (Jagd plus ausdrücklich genanntes Verborgenes) würfelt nur für das Verborgene und blockiert die Jagd nicht. In einem wahren Dungeon (Living Dungeon) bleibt die Suche eine Probe. Konsistent mit dem Check Gate (core.7: automatische Auflösung ohne echte Unsicherheit). Ersetzt die Würfelpflicht von ENT-408 für die gewöhnliche Jagd; ENT-408s Fundbegrenzung (nur das Gesuchte) und Zeitkosten bleiben. Umsetzungsstand: implementiert im Experiment (`7d692727`), nicht im regulären Stand A0.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "11.12.2026 (Nutzerauftrag N10; im Experiment umgesetzt in `7d692727`)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-408",
+    "WELT-09",
+    "ENT-444",
+    "ENT-445"
+   ],
+   "belege": [
+    [
+     "N10 Jagdsuche und PER",
+     "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-444",
+   "titel": "Initiative = floor(AGI + PER × 0,5) für Kämpfer mit Kernwerten (N10-02)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Bisher floor(1,5 × AGI). Gilt für Alaric, menschliche NPCs und Begleiter aus den effektiven Werten einschließlich passiver Boni, in Einzel- und Gruppenkämpfen, im HUD (#status, Charakter) und in den gespeicherten Encounterwerten. Monster mit direkter Initiative bleiben unverändert; Reihenfolge- und Gleichstandsregeln unverändert. Bei AGI = PER gleich der alten Formel: die drei Startklassen behalten 7 (Warrior, Mage) bzw. 9 (Rogue). Eine Formel (`derived.js` initiativeOf, Faktoren in `content/rules.json` derived.init). Umsetzungsstand: implementiert im Experiment (`fe8ee839`), nicht im regulären Stand A0.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "11.12.2026 (Nutzerauftrag N10; im Experiment umgesetzt in `fe8ee839`)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-09",
+    "ENT-116",
+    "ENT-445"
+   ],
+   "belege": [
+    [
+     "N10 Jagdsuche und PER",
+     "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-445",
+   "titel": "PER skaliert präzise und Fernkampfangriffe: Piercing Thrust, Bow Shot und dynamische Fertigkeiten im selben Budget (N10-03)",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Auftrag „Avereth – N10: Vereinfachung der Jagdsuche und Aufwertung von PER“ nach Nutzertest 27, 11.12.2026)",
+   "gueltig": "gilt",
+   "grund": "Piercing Thrust AGI × 1,75 → AGI × 0,75 + PER × 1,00; Bow Shot AGI × 1,25 → AGI × 0,50 + PER × 0,75 (gleiche Koeffizientensumme, bei AGI = PER gleiche Stärke); alles andere an beiden Fertigkeiten unverändert. Basisangriffe der drei Klassen, schnelle Nahkampf-, schwere und offensive Magieangriffe bleiben ohne PER. Dynamische Fertigkeiten dürfen PER als Skalierungsattribut eines physischen Angriffs nutzen (Bogen- und physische Fernangriffe, gezielte Stöße, Schwachstellenangriffe); der Validator lehnt PER an magischen Angriffen ab, die Gesamtkoeffizienten-Budgets bleiben (PER ist kein Bonus obendrauf); der Composer teilt den Koeffizienten eines Präzisionsschlags auf AGI und PER, die Entwicklung behält das Verhältnis. Nicht jede Rogue- oder Präzisionsfertigkeit nutzt PER; keine Klassifikationslogik; keine Überarbeitung der historischen Fünfklassen-Fertigkeiten. Damit gilt die Aussage „PER fließt nicht in Schadensformeln ein“ nicht mehr. Umsetzungsstand: implementiert im Experiment (`fe8ee839`), nicht im regulären Stand A0.",
+   "aliase": [],
+   "kennungen": [],
+   "seit": "11.12.2026 (Nutzerauftrag N10; im Experiment umgesetzt in `fe8ee839`)",
+   "reaktivierung": "",
+   "siehe": [
+    "ENT-444",
+    "ENT-443"
+   ],
+   "belege": [
+    [
+     "N10 Jagdsuche und PER",
+     "recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md"
     ]
    ]
   }

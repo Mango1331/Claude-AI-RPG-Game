@@ -1,6 +1,13 @@
 # Avereth Engine – aktueller Projektstand
 
-**11.12.2026 · Abschlusskorrektur N9 vor dem persönlichen Usertest (Experiment, ohne Modellkosten): empfohlener Stand `62ab7868` auf `experiment/287-architecture-simplification`. Als Nächstes folgen der unabhängige GPT-Gegenreview und danach die Nutzerentscheidung; keine Freigabe, keine Installation.** Umfang nach ENT-441:
+**12.12.2026 · N10: Jagdsuche vereinfacht und PER aufgewertet (Experiment, ohne Modellkosten): empfohlener Stand `ad27c757` auf `experiment/287-architecture-simplification` (N9 `62ab7868` + N10-01–03). Als Nächstes folgt der GPT-Review, danach spielt der Nutzer erneut; keine Freigabe, keine Installation.** Nach Nutzertest 27:
+- gewöhnliche Jagd außerhalb von Dungeons ohne PER-Probe, sichtbare Spuren ohne Probe, fortgesetzte Jagd erreicht das Tier (ENT-443);
+- Initiative = floor(AGI + PER × 0,5) (ENT-444);
+- PER skaliert Piercing Thrust (AGI × 0,75 + PER × 1,00), Bow Shot (AGI × 0,50 + PER × 0,75) und gezielte dynamische Fertigkeiten im selben Budget (ENT-445).
+
+Gezielte Abnahme laut Auftrag (kein voller Release-, Batch- oder Modern-Lauf): neue Tests 17/17 (14 rot auf N9), Kampf-/Initiative-/Fertigkeitsregression 2224 Fälle in 210 Dateien grün nach drei begründeten Anpassungen, 28 betroffene Replaydateien und die Werkzeugtests mit Kampfbezug grün (2 Schnelllauffälle geprüft angenommen), ST isoliert 57/57 (HUD-Matrix-Teilmenge 31/31, Initiative im HUD gleich Engine). [Bericht N10](recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md)
+
+Davor: **11.12.2026 · Abschlusskorrektur N9 vor dem persönlichen Usertest (Experiment, ohne Modellkosten): empfohlener Stand `62ab7868` auf `experiment/287-architecture-simplification`. Als Nächstes folgen der unabhängige GPT-Gegenreview und danach die Nutzerentscheidung; keine Freigabe, keine Installation.** Umfang nach ENT-441:
 - RETURN-01: zurückgelassene Gegner stehen bei seiner Rückkehr wieder da;
 - HUD-Annäherung beim ersten Kampfbeginn;
 - Wiederverwendung bekannter Orte in der Komma-Form;
@@ -43,6 +50,7 @@ Remote-Abgleich (10.12.2026): main Naturtest-Abschluss `6318f677`, GPT-/Nutzerfe
 | Mechanik-Naturtest (Experiment) | OpenRouter GLM-Flash über `wafer/us`, 2,861 von 3,00 USD (Ledger 2,860810). Phase 1 auf `a989a370`: 175 Eingaben in 7 Startlagen × 2 Seeds. Phase 2: 41 Experimente X-01–X-41 mit GPT-MECH-01–05, Kandidaten K1 `b2336ed7` bis K17 `3eb7dc23` und K18 `be606453` (nur Runner). Phase 3: 17 Kampagnen-IDs, 951 Eingaben, sieben Kampagnen mit 78–80 Eingaben, 0 produktbedingte Abbrüche. Phase 4: Gegenproben auf K8–K15 und K17/K18. Sofort erfolgreich 70,6 % → 81,3 % → 85,1 % (Endstand), wiederhergestellt 29,8–38,9 %, geschützte Fehlbuchungen 3,5 → 1,4 → 1,1 je 100 legitime Eingaben. Abnahme K17: Release 4536/4536, Batch 0 nicht angenommen, Modern 0 offen, Tools 263/263 (K18 265/265), UI 287/287, ST isoliert 72/72, Revisionsprobe 2940/2940 über 56 Läufe. **NO-GO** für den persönlichen Test (Empfehlung). [Abschlussbericht](recherche/AVERETH_MECHANIK_NATURTEST_UND_OPTIMIERUNG.md) · [Änderungsindex](recherche/AVERETH_MECHANIK_NATURTEST_AENDERUNGSINDEX.md) · [Archiv](testrun_10b/openrouter-20261210-mechanik-naturtest/README.md) |
 | Nutzertest mit Designvereinfachungen (Experiment) | OpenRouter GLM-Flash über `wafer/us`, 2,7717 von 3,00 USD. D1–D6 umgesetzt (D7 ist ein Bewertungsverfahren ohne Produktänderung); Testspielerprofil `user_v1` bis `user_v3` aus den persönlichen Usertests, alter Testspieler zum Vergleich. Phase 1 auf N1 `a4f346c6`; Phase 2 in vier Wellen mit N2 `65d26460` bis N7 `d676a605`; Phase 3 auf dem eingefrorenen N8 `b7dc9559` (N7 + SURR-01). 43 Läufe mit Spielstand und 4 Gegenproben, 1378 bewertete Eingaben. N8: sofort erfolgreich 89,2 % (Langkampagnen 90,7 %), Erfolg spätestens mit der nächsten Eingabe 93,9 %, wiederhergestellt 57,5 % (alte Definition), NPC-Wiederverwendung 97,5 %, 0 Produktabbrüche, 3 kleine Besitzfehler, kein Gold falsch bewegt. Abnahme N8: Release 4647/4647, Batch 0 nicht angenommen, Modern 0 offen, ST isoliert 72/72, Revisionsprobe 3059/3059 über 42 Läufe. D7-Kriterien (§10.2) erfüllt mit Einschränkung, Produktziele (§10.3) nicht erreicht. [Abschlussbericht](recherche/AVERETH_NUTZERTEST_UND_SPIELERPROFIL.md) · [D1–D7](recherche/AVERETH_NUTZERTEST_D1_D7_ENTSCHEIDUNGEN.md) · [Testspielerprofil](recherche/AVERETH_NUTZERTEST_SPIELERPROFIL.md) · [Änderungsindex](recherche/AVERETH_NUTZERTEST_AENDERUNGSINDEX.md) · [Archiv](testrun_10b/openrouter-20261211-nutzertest/README.md) |
 | Abschlusskorrektur N9 (Experiment) | N8 `b7dc9559` + N9-01–N9-04 (`8a34bd0b`–`670d8bfb`) + Replay-Abnahme = **`62ab7868`**. Engine unverändert `4.3.0-c.6.6.287`. Release 4662/4662, Batch 2235 Fälle (19 neu angenommen, 0 offen), Modern 298 (7 neu angenommen, 0 offen), Tools 274/274, ST isoliert 72/72, HUD-Matrix 97/98. Kein Modellaufruf. [Bericht](recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md) |
+| N10 Jagdsuche und PER (Experiment) | N9 `62ab7868` + N10-01 `7d692727` + N10-02/03 `fe8ee839` + Abnahme = **`ad27c757`**. Engine unverändert `4.3.0-c.6.6.287`. Gezielt: neue Tests 17/17, Regression 2224/2224 (210 Dateien, nach Anpassung), Replaydateien und Werkzeugtests mit Kampfbezug grün, 2 Schnelllauffälle angenommen; voller Batch/Modern laut Auftrag nicht gelaufen. ST isoliert 57/57 (HUD-Matrix-Teilmenge 31/31, Initiative im HUD gleich Engine). Kein Modellaufruf. [Bericht](recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md) |
 | main | Dokumentation, Projektverwaltung und Originalarchive, kein Produktcode |
 
 <a id="stand"></a>
@@ -57,6 +65,9 @@ Remote-Abgleich (10.12.2026): main Naturtest-Abschluss `6318f677`, GPT-/Nutzerfe
 
 ## Nächste Schritte
 
+0. **N10 Jagdsuche und PER (12.12.2026):** [Bericht](recherche/AVERETH_N10_JAGDSUCHE_UND_PER.md). Empfohlener Stand `ad27c757`.
+   - Es folgt der GPT-Review, danach spielt der Nutzer erneut.
+   - Vor einer regulären Übernahme: voller Batch- und Modern-Replay mit Prüfung der Initiative- und PER-Abweichungen (laut Auftrag nicht gelaufen).
 0. **Abschlusskorrektur N9 (11.12.2026):** [Bericht](recherche/AVERETH_N9_ABSCHLUSSKORREKTUR.md). Empfohlener Stand `62ab7868`.
    - Es folgt der unabhängige GPT-Gegenreview, danach entscheidet der Nutzer über den persönlichen Usertest.
    - Bewusst zurückgestellt (ENT-441): Finanzleser (E1), GIVE-DESK (E2), Stückwaren (E4), Listenpreise (E5), Kauf von Questgegenständen (E6), Kartenverfall, WAGE-01/OFFER-PAID, Bindung aufgehobener Auftragsgegenstände, Anzahlungen, Kampfmeldungen, Schleichen/Überfall, HUD-Grundregeln, Spielerprofil v4.

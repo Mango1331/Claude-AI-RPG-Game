@@ -157,7 +157,9 @@ test('classes: a changed booking is a mechanical state difference; a changed rec
 
 test('rules: a reasoned rule accepts only protocol and diagnostic differences, never a change of the world', async () => {
     const result = await quickRuns(), runs = runsByLabel(), engine = await E();
-    const id = 'b19-mage#20', label = 'b19-mage';
+    // ADAPTED U28-03 (12.12.2026): the example must be a record the current engine replays unchanged; b19-mage#20 now
+    // carries the accepted band of its scene.entered (U28-03-BAND), b19-mage#22 (a reply: awareness and position) does not
+    const id = 'b19-mage#22', label = 'b19-mage';
     const base = SUB.runs[label].cases[id];
     // record fields: a rule over corrections accepts a changed wording
     const worded = structuredClone(result); worded.runs[label].cases[id].corrections = ['other words'];

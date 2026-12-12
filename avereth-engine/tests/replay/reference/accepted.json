@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt).",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen.",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -30,7 +30,10 @@
   "N3-DESK-02": "Nutzertest N3 DESK-02 (commands.js deskWay): Nach seinem eigenen Weg in eine Stadt selbst, deren Gildenhalle die Welt kennt, geht der Schreibtischschritt (Abgabe, Registrierung, Beförderung) im selben Weg weiter zur Halle und wird bei Ankunft gebucht. Bisher: „CANNOT TURN IN — contracts are turned in at a Guild hall“ in der Stadt. Natürlicher Anlass: N2-W-42001-T1 #67.",
   "N4-BACK-01": "Nutzertest N4 BACK-01 (world.js, D5): Zeigt eine Antwort weniger Tiere einer Art, als hier kürzlich zurückgelassen wurden, sind es welche von ihnen (so verletzt wie sie waren, zuerst eine ganze Gruppe genau dieser Größe, sonst der Reihe nach), statt die Rückkehr als group_unclear abzulehnen. Nie unverletzte Kopien; Tote und lange Zurückgelassene bleiben außen vor. Natürlicher Anlass: N3-W-42004 Zug 23–29 (sechs Eingaben ohne Ziel).",
   "N9-01-RETURN": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js, living.js): Verlässt Alaric einen Ort, an dem eine gesehene, nicht bekämpfte lebende Kreatur bleibt, schreibt ihr Abschied jetzt left.standing: true (bei einer Sichtung von woanders nicht). witnessedOccupants las das Feld, aber niemand schrieb es; bei seiner Rückkehr stand die Kreatur deshalb mechanisch nicht mehr da. Identität, Lebenspunkte und Zustand unverändert, keine Wiederbelebung, keine Kopie; Tote, Geflohene und Entfernte bleiben außen vor. Natürlicher Anlass: P3-R-43002-N8-T1 #37–#41.",
-  "N10-02-INIT": "N10-02 (ENT-444): Initiative = floor(AGI + PER × 0,5) statt floor(1,5 × AGI) für Kämpfer mit Kernwerten (Alaric, Menschen, Begleiter), aus den effektiven Werten; Monster mit direkter Initiative, Reihenfolge- und Gleichstandsregeln unverändert. Bei AGI ≠ PER ändern sich gespeicherte Initiativwerte und gegebenenfalls die Reihenfolge, mit ihr Würfelfolge und Kampfverlauf. Geprüft nur in den vier Schnellläufen des Replaytests (Auftrag N10: kein vollständiger Batch-/Modern-Replay)."
+  "N10-02-INIT": "N10-02 (ENT-444): Initiative = floor(AGI + PER × 0,5) statt floor(1,5 × AGI) für Kämpfer mit Kernwerten (Alaric, Menschen, Begleiter), aus den effektiven Werten; Monster mit direkter Initiative, Reihenfolge- und Gleichstandsregeln unverändert. Bei AGI ≠ PER ändern sich gespeicherte Initiativwerte und gegebenenfalls die Reihenfolge, mit ihr Würfelfolge und Kampfverlauf. Geprüft nur in den vier Schnellläufen des Replaytests (Auftrag N10: kein vollständiger Batch-/Modern-Replay).",
+  "U28-03-BAND": "U28-03 (User28, ENT-447): Eine neue, tatsächlich anwesende und gesehene Kreatur ohne genannte Entfernung tritt im Szenenereignis mit dem Standardband MEDIUM ein statt ohne Band. Eine ausdrücklich genannte Entfernung (Positionszeile oder Band der Antwort) hat Vorrang; abwesende, nur gehörte oder jenseits einer Schwelle gesichtete Kreaturen erhalten kein Band. In allen Fällen der Schnellläufe folgt im selben Datensatz eine Positionszeile, die gewinnt: Nur das Ereignis ändert sich, nicht der Endzustand.",
+  "U28-15-BID": "U28-15 (User28, ENT-447): Bleibt ein Gebot nach der Zuordnung über offene Verkaufsentscheidungen abgelehnt (Ware gehört Alaric nicht oder Menge zu groß), meldet die Engine das verständlich als Korrektur- und Systemzeile („BID NOT RECORDED …; Nothing was sold …“). Die Ablehnung selbst, Besitzschutz, Preisprüfung und Zustimmung bleiben unverändert.",
+  "N10.1-SEARCH": "N10.1 (ENT-446): Eine gewöhnliche Suche würfelt nicht mehr; nur Verborgenes (Verstecke, Fallen, geheime Wege) bleibt der Engine mit Wurf vorbehalten. Der Prüfdatensatz trägt keinen Wurf, die Handlungszeile meldet OPEN, der Zufallszähler rückt nicht vor."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -664,10 +667,10 @@
    "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the second gravel bar“"
   },
   "b16-rogue-sale#30": {
-   "fingerprint": "sha256:6d630f8198b7250a781204114ed777b94144c9316661223437d9678189e23a0e",
+   "fingerprint": "sha256:957d8fee4c611246dd7a557bb4fe92842b168c16478f558af1513853da008565",
    "category": "mechanical",
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_second_gravel_bar <loc.glassmere> by:reply | MOVE loc.glassmere.the_second_gravel_bar the second gravel bar | TIME 15 travel"
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_second_gravel_bar <loc.glassmere> by:reply | MOVE loc.glassmere.the_second_gravel_bar the second gravel bar | TIME 15 travel | U28-03 (12.12.2026): Fingerabdruck erneuert. Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.otterhound_second_bar: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
   },
   "b17-mage#87": {
    "fingerprint": "sha256:3be709223c5af6c94c31a59ef6c29a45d9e24d5d1e568cd62cf53e6031cf6a3d",
@@ -934,10 +937,10 @@
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: TIME 15 narration | PLACE loc.tall_reed_weirs <realm.duskreach> by:reply | MOVE loc.tall_reed_weirs tall-reed weirs | TIME 45 travel"
   },
   "b19-mage#66": {
-   "fingerprint": "sha256:0ee2496ce23b9816b1fa820cc5b2e8471ea6e58aaed2d268a0e59d0a747673d5",
+   "fingerprint": "sha256:9690a2116a447c89706c21301bb4c3d8572693d342e5ff67622e5e498bd5653e",
    "category": "mechanical",
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: TIME 25 narration | PLACE loc.farthest_weir <realm.duskreach> by:reply | MOVE loc.farthest_weir farthest weir | TIME 35 travel"
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: TIME 25 narration | PLACE loc.farthest_weir <realm.duskreach> by:reply | MOVE loc.farthest_weir farthest weir | TIME 35 travel | U28-03 (12.12.2026): Fingerabdruck erneuert. Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.cotterhoundgrey: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
   },
   "b19-mage#84": {
    "fingerprint": "sha256:6a94a16b8196182f211a083f19d0a8ea8459b00c6af08b0db87194ff59a98ca2",
@@ -946,10 +949,10 @@
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: MOVE loc.otterhound_den_at_the_old_drain_bank otterhound den at the old drain bank | TIME 60 travel"
   },
   "b19-mage#88": {
-   "fingerprint": "sha256:75584832f94d3b3bc0640b4994ec0ebda4dcbbf3710f02a14daad120e4dc4713",
+   "fingerprint": "sha256:a289fb2d01390961edfd5d94b56c34ff9f0d88723162cb4616f06308eb45bb84",
    "category": "mechanical",
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.otterhound_den_entrance_at_the_old_drain_bank <realm.duskreach> by:reply | MOVE loc.otterhound_den_entrance_at_the_old_drain_bank otterhound den entrance at the old drain bank | TIME 60 travel"
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.otterhound_den_entrance_at_the_old_drain_bank <realm.duskreach> by:reply | MOVE loc.otterhound_den_entrance_at_the_old_drain_bank otterhound den entrance at the old drain bank | TIME 60 travel | U28-03 (12.12.2026): Fingerabdruck erneuert. Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.creaturegrey_muzzled_otterhound: scene.entered band null → MEDIUM, dann scene.position ENGAGED; mon.creaturedeeper_otterhound: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
   },
   "b19-mage#103": {
    "fingerprint": "sha256:930daf3add8895dfd251ab03e789616b715fc4597d64b77ce710187fd055f82e",
@@ -1706,6 +1709,126 @@
    "category": "mechanical",
    "cause": "N10-02-INIT",
    "reason": "Geprüft (2 Felder): Alarics gespeicherte Initiative 21 → 20 im Kampfbeginn und in der Reihenfolgetafel des Ergebnisses; Reihenfolge, Würfel, Verlauf und alle übrigen Ausgaben unverändert."
+  },
+  "b16-rogue-sale#16": {
+   "fingerprint": "sha256:3f1e107c39e8bd4450538cd24ad1b3efac0abbb4306ba6f7c34b4233c5a99a91",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.sprout: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b16-rogue-sale#44": {
+   "fingerprint": "sha256:5a33b211c50e253bc7a551c742da02dcf332487bdc381abd00bfd9e920fa36f3",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_willows: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b16-rogue-sale#58": {
+   "fingerprint": "sha256:775a2761ade72ca1ed0b49195b07f7224466dece870f31a85f4aa4682bde0c51",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_island: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.monotterhound_crossing: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b18-mage#12": {
+   "fingerprint": "sha256:6e3dbf631acf3c3b9c3d51e02de1a89e94bac8e2ef09d1c27e014224597021d1",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.adderquarry_track: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b18-mage#16": {
+   "fingerprint": "sha256:3198e888b83d7f9967a4a75726619071c6212b234a0e0674d324c8e2d9c31409",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.addergrey_adder: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b18-mage#32": {
+   "fingerprint": "sha256:8d199ec91a9370b9e4c49d1fed66066a65032241ad702fc9e832a24ea665f693",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.pike1: scene.entered band null → MEDIUM, dann scene.position ENGAGED im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b18-mage#40": {
+   "fingerprint": "sha256:91c114718e8e6bded041bb281eabfc31aeb981b726b8bd877e7d0a3b1aa9301a",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monpike2: scene.entered band null → MEDIUM, dann scene.position ENGAGED im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#20": {
+   "fingerprint": "sha256:5ebb1351af298b504ce853560f3b81450e00c81c5bce3ac4f569c3fdf55a9787",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.wolfquarry_gaunt: scene.entered band null → MEDIUM, dann scene.position LONG im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#30": {
+   "fingerprint": "sha256:ea32c9859ba6e386fab2a228060076f39b4b02ce27d5f8c52f7616522e3c12f9",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.wolfquarrysecond: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#54": {
+   "fingerprint": "sha256:e0e8ecc9f19eeacc69a1942a7bc409e25f9423c9cae2e6f4be5ecde45dbc727a",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.otterhound_pool: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#72": {
+   "fingerprint": "sha256:2ed00b814f778a49c5ca645ade17aa6cccccb1ea1eac78ee008caad5adf3a27b",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monottersleekdark: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#118": {
+   "fingerprint": "sha256:4d7f350202d76b45f056a36b86735e6e3d7bfe9fd9eec240b75e471968401aa6",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.creatureotterhound_scarred_brute: scene.entered band null → MEDIUM, dann scene.position LONG im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-mage#184": {
+   "fingerprint": "sha256:f77b6d9ca253be61eff4297e0099c9755c4390f14c81058d523e96ffd98a4762",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.cotterhoundweir1: scene.entered band null → MEDIUM, dann scene.position SHORT; mon.cotterhoundweir2: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-rogue#20": {
+   "fingerprint": "sha256:05b81b5191fb1d157d98c28f422e08efe2ee9af993e8335edf93ade9bd6da1e9",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.grey_lynx: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-rogue#56": {
+   "fingerprint": "sha256:8b948c7647e95e53f743e40e740fb33907a29032d8e24d6c5db87881eada2b7f",
+   "category": "protocol",
+   "cause": "U28-03-BAND",
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.herontrio_1: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_2: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_3: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+  },
+  "b19-rogue#44": {
+   "fingerprint": "sha256:24510a486af290f429ac739d87aedb56a6c1e0b10c0e6529578a98ceeeb31114",
+   "category": "protocol",
+   "cause": "U28-15-BID",
+   "reason": "Geprüft: Harrows Gebot (2 gold) nennt Starter Light Armor [obj.t41.starter_light_armor]; die Rüstung liegt seit Zug 20 in Harrows Schmiede (holder loc.ashbridge.harrows_forge, laid_by_pc), Alaric hält sie nicht. Die Ablehnung (delta.rejected offer) war schon vorher da und bleibt; neu sind nur die Korrektur- und die Systemzeile „BID NOT RECORDED – … is not his. Nothing was sold …“. Keine Buchung, kein Geld, Ereignisse unverändert."
+  },
+  "b18-mage#29": {
+   "fingerprint": "sha256:8ead77a7852ab7870053a7af5429ab6ccea615d5f9747291354288dd29e0b651",
+   "category": "mechanical",
+   "cause": "N10.1-SEARCH",
+   "reason": "Geprüft: SEARCHES the reed line for any sign of mire pike – vorher SEARCH CHECK (PER 7 vs 6, d100 13, Erfolg), jetzt gewöhnliche Suche ohne Wurf (OPEN); check.recorded ohne stat/roll, ohne rng_to; Handlungszeile entsprechend. Keine weitere Ausgabe verändert. Nachgetragen in der User28-Korrekturrunde (12.12.2026): N10.1 hatte die Schnellläufe nicht nachgespielt."
+  },
+  "b19-mage#61": {
+   "fingerprint": "sha256:aaac9f8f6cc622c6cc0860b60d82f0d9c5f5663ff32c4d4c314daf984d09997c",
+   "category": "mechanical",
+   "cause": "N10.1-SEARCH",
+   "reason": "Geprüft: SEARCHES the next otterhound – vorher SEARCH CHECK (PER 7 vs 6, d100 75, Fehlschlag), jetzt gewöhnliche Suche ohne Wurf (OPEN, Erfolg); check.recorded ohne stat/roll, ohne rng_to; Handlungszeile entsprechend. Keine weitere Ausgabe verändert. Nachgetragen in der User28-Korrekturrunde (12.12.2026): N10.1 hatte die Schnellläufe nicht nachgespielt."
+  },
+  "b19-mage#71": {
+   "fingerprint": "sha256:656239beaa18313c003d8785730425073e023fabe6cbc380a1ac6179db99d068",
+   "category": "mechanical",
+   "cause": "N10.1-SEARCH",
+   "reason": "Geprüft: SEARCHES the third otterhound at tall-reed weirs – vorher SEARCH CHECK (d100 36, Erfolg), jetzt gewöhnliche Suche ohne Wurf (OPEN); dadurch entfällt rng_to 9 an cmd.resolved; Handlungszeile entsprechend. Keine weitere Ausgabe verändert. Nachgetragen in der User28-Korrekturrunde (12.12.2026): N10.1 hatte die Schnellläufe nicht nachgespielt."
+  },
+  "b19-mage#75": {
+   "fingerprint": "sha256:1bd5616993866623f31c6bf4833c5dbf4c7b4f6fad7ece5b9b17e8bac0102f67",
+   "category": "mechanical",
+   "cause": "N10.1-SEARCH",
+   "reason": "Geprüft: SEARCHES the hummock edge and shallows – vorher SEARCH CHECK (PER 7 vs 6, d100 85, Fehlschlag), jetzt gewöhnliche Suche ohne Wurf (OPEN); check.recorded ohne stat/roll, ohne rng_to; Handlungszeile entsprechend. Keine weitere Ausgabe verändert. Nachgetragen in der User28-Korrekturrunde (12.12.2026): N10.1 hatte die Schnellläufe nicht nachgespielt."
   }
  },
  "engine": "4.3.0-c.6.6.287"

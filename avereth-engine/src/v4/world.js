@@ -1171,6 +1171,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // trench at MEDIUM): bands gives each individual's own distance, in order (one per individual, else all at band)
         const spread = kind === 'creature' && Array.isArray(d.bands) && d.bands.length === count && count > 1
             && d.bands.every((b) => ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'].includes(b)) ? d.bands : null;
+        // U28-03 (User28 T20, the quartz ooze): a new creature the reply shows here gave no distance (no band, no position
+        // line yet) and stood in the scene without one, so no attack, area or step could reach it. Like one returning here
+        // (below) and like the fight's own default, it stands at MEDIUM; a told band or a position line of this reply
+        // still sets its distance. Never for one not here, one only heard (unseen) or one sighted across a threshold
+        const unplaced = kind === 'creature' && d.present !== false && d.unseen !== true && !sightAt ? 'MEDIUM' : undefined;
         const bandOf = (i) => spread?.[i - 1] || d.band || undefined;
         again.forEach((id, k) => { if (!s.scene.present.includes(id)) emit({ t: 'scene.entered', d: { id, band: bandOf(k + 1) || 'MEDIUM' } }); });
         for (let i = again.length + 1; i <= count; i++) {
@@ -1185,7 +1190,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             for (let n = count + 1; kind === 'creature' && n < count + 64 && (entries.some((x) => normText(x.ref) === normText(ref)) || (numbered ? takenRef(ref) : absentRef(ref))); n++) ref = `${d.ref} ${n}`;
             entries.push(kind === 'npc'
                 ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined, ...(d.newcomer ? { newcomer: true } : {}) }
-                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: bandOf(i) });
+                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: bandOf(i) || unplaced });
         }
         const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
         if (joins) grant('envelope.fight'); // introduced by this reply: an ambush or a reinforcement is the world's move

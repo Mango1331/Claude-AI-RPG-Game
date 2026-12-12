@@ -1,6 +1,8 @@
 # Avereth – aktuelle Testbasis
 
-**User28 .287 / N10.1 – laufender persönlicher Test:** [Zwischenreviews 01/02 mit Claude-Gegenreview, Feedback und Quellenmanifest](user-20261212-025145-287/README.md), Glassmere/Mage, Seed 60954234, Referenz `d257bf64`, 78 Eingaben bis M156, Level 10, drei Questabschlüsse. Jagd ohne Würfel bestätigt; Zwischenstopp wegen Handelsblocker (alte Beute-IDs). Originalfeedback 01/02 und kumulative Chat-/Event-/Log-Originale archiviert; Claude-Gegenreview bestätigt U28-15 als systematischen P1-Kandidaten (Extractor-Katalog ohne Decision-ID, zwei gleichnamige Objekte). Run unterbrochen; die fünf beauftragten Korrekturen sind im Experiment umgesetzt (Endstand `e8f4cf8c`, [Umsetzungsbericht](user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md)); GPT-Gegenreview offen. Fortsetzung oder Neustart erst nach Review und Nutzerentscheidung; keine Produktfreigabe. Die folgenden älteren Einträge sind historisch.
+**User29 – neuer persönlicher Entwicklungsspieltest angekündigt:** [Vorbereitungsordner](user29-vorbereitung/README.md), vorgesehen `e8f4cf8c`. Noch keine Originale oder nachgewiesene lokale Installation. HUD-Restpunkt U28-02-R1 für den nächsten Patch vorgemerkt. 
+
+**User28 .287 / N10.1 – beendeter persönlicher Verlauf:** [Originale und Reviews](user-20261212-025145-287/README.md), Glassmere/Mage, Seed 60954234, `d257bf64`, 78 Eingaben bis M156, Level 10, drei Questabschlüsse. Am Handel unterbrochen; Nutzer entscheidet sich nach Umsetzung und GPT-Gegenreview der fünf Korrekturen für eine neue Kampagne. [Umsetzungsbericht](user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md). Keine reguläre Produktfreigabe.
 
 | Quelle | Rolle |
 |---|---|

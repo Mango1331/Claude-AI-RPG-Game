@@ -1,13 +1,14 @@
 # Avereth Engine – aktueller Projektstand
 
-**12.12.2026 · User28, Zwischenstand 02; gezieltes Korrekturpaket im Experiment umgesetzt, GPT-Gegenreview offen.** Der persönliche Entwicklungsspieltest auf N10.1 ist am Handel unterbrochen. Beide GPT-/Claude-Zwischenreviews und die kumulativen Originale liegen auf main. Der Nutzer hat fünf gezielte Korrekturen freigegeben, keinen Architekturumbau und keine allgemeine Produktfreigabe.
+**12.12.2026 · User29 vorbereitet; Nutzer startet eine neue Kampagne.** Die fünf User28-Korrekturen auf `e8f4cf8c` sind statisch unabhängig gegengeprüft und angenommen; GPT-GO für persönlichen Entwicklungsspieltest. Ein kleiner HUD-Restpunkt ist für den nächsten Patch vorgemerkt. Keine reguläre Produktfreigabe.
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand bei dieser Dokumentationspflege |
 |---|---|
-| Dokumentation und Originale | `main`, vor diesem Pflegecommit `b62e1307` |
-| Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, HEAD [`e8f4cf8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e8f4cf8c319db1d9e04684b99497808b8bd0f57b) (User28-Korrekturen, Implementiererbericht); keine Abschlussabnahme |
+| Dokumentation und Originale | `main`, vor diesem Pflegecommit `dcc035d2` |
+| Aktiver experimenteller Arbeitsbranch | `experiment/287-architecture-simplification`, HEAD [`e8f4cf8c`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/e8f4cf8c319db1d9e04684b99497808b8bd0f57b) (User28-Korrekturen, gezielte Abnahme laut Implementiererbericht und statischer GPT-Gegenreview); keine reguläre Gesamtabnahme |
+| Vorgesehener neuer persönlicher Run | User29 auf `e8f4cf8c`; [Vorbereitungsordner](testrun_10b/user29-vorbereitung/README.md), tatsächliche Installation und Originale noch nicht belegt |
 | Persönliche Spielreferenz User28 | N10.1 [`d257bf64`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d257bf642af6812064497b2cbf1585dc66d96ca5); tatsächlicher lokaler Installations-SHA nicht belegt |
 | Reguläre Entwicklungslinie (A0) | `experiment/211-openrouter-helper-single-runner` auf [`851f6278`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/851f6278268222d7be73aa454c069f900884486c), Produkt `b4abc8ab`, technisch abgenommen; keine allgemeine oder Beta-Freigabe |
 | Experimentversion auf N10.1 | Engine `4.3.0-c.6.6.287`, Planner `plan-c0.8-exp-arch4`, Extractor `extract-6.0-exp-arch4` (Code bestätigt); genaue Narrator-Revision bei dieser Prüfung nicht verifiziert |
@@ -24,7 +25,7 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 <a id="stand"></a>
 
-## Letzter persönlicher Usertest
+## Letzter belegter persönlicher Usertest
 
 [User28, Glassmere/Mage](testrun_10b/user-20261212-025145-287/README.md), Seed 60954234, GLM-5.3-Flash low, ST 1.19.1, Lorebook-v0.15-Inhalte im Log belegt. M0–M156, 78 Eingaben, 69 turn.begun, 1144 Events, Level 10, sieben Kämpfe, drei Questabschlüsse, 178 Gold. Suche ohne Würfel und korrekte Questzählung natürlich beobachtet. Beide Handelsversuche mit alten Wolfsbeute-IDs abgelehnt, keine Geld-/Besitzfehlbuchung. Originale, Feedback und Reviews vollständig archiviert; GPT-Gegenprüfung der Claude-Reviews in der Zusammenarbeit angenommen mit Präzisierungen. Keine Browser-/Reload-Reproduktion in diesem Review.
 
@@ -32,16 +33,16 @@ Die späteren Entscheidungen sind im [Register](ideenregister/REGISTER.md) maßg
 
 ## Nächste Schritte
 
-**Gezielte User28-Korrekturen auf dem Experimentbranch – umgesetzt, Gegenreview offen.** 
+**Gezielte User28-Korrekturen auf dem Experimentbranch – umgesetzt und statisch gegengeprüft.** 
 - U28-15: exakte Verkaufsentscheidungen und eindeutige ID-Zuordnung (Käufer, Identität, Menge); Eigentum, Preis und Zustimmung schützen; verständliche Ablehnung; keine zusätzlichen Modell-Reparaturaufrufe.
 - U28-03: Standard MEDIUM für tatsächlich anwesende neue Kreaturen ohne Band, explizite Distanz bleibt vorrangig; keine Phantom-Kampfziele.
 - U28-17: Active-Scene-Anzeige auch für vor der Narration eingesetzte Kreaturen, keine redundante Wiederankündigung.
 - U28-02: bestehende Band-/Gegner-Anker-Auswahl verständlicher machen, keine neue Kampfmechanik.
 - U28-08/24: Einzelstücke direkt, verständliche Mengenwahl, Alles-Button bei Stapeln, Bestandsgrenze erhalten.
 
-**Umsetzungsstand:** Die fünf Korrekturen sind in `61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca` und `b9cde171` gepusht, die Replay-Annahme der Schnellläufe in `e8f4cf8c`. Laut [Implementiererbericht](testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md) sind die Zieltests rot auf N10.1 und grün nach der Änderung. Betroffene Profile sind grün, darunter `test:core` 3975/3975 und `test:ui` 293/293. Die isolierte ST-Prüfung ergab `trade_hud` 46/46, `hud_matrix` 98/98 und `campaign_current` 72/72. Die vollständigen Batch- und Modern-Korpora bleiben offen; die 117 im Batch geänderten Datensätze stammen nur aus U28-03 und U28-15. Ein unabhängiger Diffreview steht noch aus.
+**Umsetzungsstand:** Die fünf Korrekturen sind in `61bd3dc0`, `052de44b`, `26b01f10`, `1537d5ca` und `b9cde171` gepusht, die Replay-Annahme der Schnellläufe in `e8f4cf8c`. Laut [Implementiererbericht](testrun_10b/user-20261212-025145-287/UMSETZUNG_KORREKTUREN.md) sind die Zieltests rot auf N10.1 und grün nach der Änderung. Betroffene Profile sind grün, darunter `test:core` 3975/3975 und `test:ui` 293/293. Die isolierte ST-Prüfung ergab `trade_hud` 46/46, `hud_matrix` 98/98 und `campaign_current` 72/72. Die vollständigen Batch- und Modern-Korpora bleiben offen; die 117 im Batch geänderten Datensätze stammen nur aus U28-03 und U28-15. Der unabhängige GPT-Diffreview ist abgeschlossen: alle fünf Korrekturen angenommen, U28-02 mit kleiner HUD-Textanmerkung. Keine selbst ausgeführten Node-/Browser- oder Modelltests im GPT-Review.
 
-Nach Abschluss: Claudes Bericht und Diff, gezielte Abnahme und unabhängiger GPT-Gegenreview. Erst dann entscheidet der Nutzer über Fortsetzung desselben User28-Spielstands oder neue Kampagne. Keine Installation oder Migration beauftragt; keine Providerkosten, keine Versionsanhebung oder Produktübernahme.
+**Jetzt:** Der Nutzer beginnt User29 als neue Kampagne. [Runvorbereitung und vorgemerkter HUD-Restpunkt](testrun_10b/user29-vorbereitung/README.md): U28-02-R1, nur Hinweistext zur festen Bandauswahl beim nächsten Patch präzisieren; keine Änderung der Kampfmechanik. Neue Originale abwarten, keine weitere Korrekturrunde vor dem Spieltest. Keine Migration, keine Versionsanhebung oder Produktübernahme.
 
 **Beobachten / später:** Szenenabgänge (Ferrywoman), dauerhafte Ortsidentität vs. vergängliche Tätigkeit/Spur, Phantom-Entitäten, NPC-Wissen und Namen, Dungeon-Dichte, HP-Erzählton, Skill-Stone-Angebote, Questbrett-Latenz. Kein Auftrag hierzu. Finanzleser, GIVE-DESK, Stückwaren, Listenpreise, Kartenverfall und übrige ENT-441-Restpunkte bleiben zurückgestellt; Bergungsaufträge auf neuen Brettern pausiert (ENT-442). Vor einer regulären Übernahme stehen passende technische Gesamtabnahme einschließlich voller Replays und ausdrückliche natürliche Abnahme/Nutzerannahme aus.
 

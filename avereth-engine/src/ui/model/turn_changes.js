@@ -227,6 +227,11 @@ export function turnChanges(before, after, player, answer, content) {
         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
         // .279 (K2.1): a share like 60:40 is a discussion, never booked as another share
         else if (t === 'party' && rule === 'party_share') add('note', 'warn', 'Partyabsprache: Anteil wie 60:40 ist nicht buchbar – nichts vereinbart, das Gespräch bleibt offen');
+        // User28 U28-15: a bid the engine did not record is said in plain words (before only "bid abgelehnt (offer)")
+        else if (t === 'bid' && rule === 'offer') {
+            const why = /is not his/.test(e.d.reason || '') ? ' (es nannte Ware, die Alaric nicht gehört)' : /held quantity/.test(e.d.reason || '') ? ' (mehr Stück, als Alaric hat)' : '';
+            add('note', 'warn', `Gebot nicht übernommen${why} – nichts verkauft, Ware und Gold unverändert; erneut nach einem Gebot fragen`);
+        }
         // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
         // coin); a payment, purchase or sale not done is told from its own step above
         // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap

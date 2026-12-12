@@ -412,13 +412,14 @@ function objectEntry(state, content, o) {
 }
 
 /** The open decisions at this place, as the catalog and the engine block name them. */
-export function openDecisionTexts(state) {
+export function openDecisionTexts(state, content = null) {
     // Patch 9C-2c: an offered Passive is no decision of a place: the catalog lists it as POSSIBLE PASSIVE
     // 9C completion: nor an offered Skill (POSSIBLE SKILL)
     return (state.decisions || []).filter((d) => d.kind !== 'passive' && d.kind !== 'skill' && d.kind !== 'class' && (!d.at || d.at === state.scene.at)).map((d) => {
         if (d.kind === 'registration') return `registration: the Guild's fee ${d.price_gold} gold is due (${d.offer}); he has not paid yet`;
         if (d.kind === 'purchase') return `purchase: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.max_gold !== null && d.max_gold !== undefined ? ` (at most ${d.max_gold} gold)` : d.any_price ? ' (any price)' : ''}; ${d.priced ? 'priced, not agreed' : 'no price known yet'}`;
-        if (d.kind === 'sale') return `sale: ${d.qty > 1 ? `${d.qty} × ` : ''}${d.what}${d.min_gold ? ` (at least ${d.min_gold} gold)` : ''}; no price agreed yet`;
+        // User28 U28-15 (T68/T69): a bid on his goods names them by these ids; the units and the buyer he chose with them
+        if (d.kind === 'sale') return `sale: ${Number.isInteger(d.qty) ? `${d.qty} × ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${d.seller}${content && state.entities[d.seller] ? ` [${sceneHandle(state, content, d.seller)}]` : ''}` : ''}${d.min_gold ? ` (at least ${d.min_gold} gold)` : ''}; no price agreed yet`;
         // Build .144 (S1): a payment card carries its id; only the player's own message "#pay <id>" pays it, no command
         // Mechanikrunde N9 B (ENT-425): a purchase, sale or receipt card is confirmed the same way and by nothing else
         if (d.kind === 'payment' && d.state === 'needs_confirmation' && d.route === 'offer') return `PURCHASE CARD ${d.id}: buy ${d.what} from ${d.seller} for ${d.amount_gold} gold; NOT paid – only the player's own message "#pay ${d.id}" pays it; no command pays or confirms it`;
@@ -608,7 +609,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
         marks: c && rulesetOf(state) >= 2 ? marksOf(state, content, at).slice(0, 6).map((t) => ({ id: t.id, text: t.text.length > 90 ? `${t.text.slice(0, 89)}…` : t.text, at: t.recall_at || t.at })) : [],
         // Patch 8: the level of a Living Dungeon he is on; the extractor also the encounter the engine placed (src/v4/living.js)
         dungeon: c ? livingLines(state, { extractor: hiddenFeatures }) : [],
-        open: openDecisionTexts(state),
+        open: openDecisionTexts(state, content),
         // .185 (Z1.2): what the engine booked here that stays paid (a bed for the night), for the planner and the extractor
         paid: c ? paidHereTexts(state, content) : [],
         // Patch 9C-2c: the developments offered to him (not his yet) and the Passives he holds (src/v4/passive_growth.js);

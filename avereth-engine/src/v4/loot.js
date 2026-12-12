@@ -36,6 +36,17 @@ export function speciesName(e, anchor) {
     const words = (own.replace(/[^A-Za-z' -]/g, ' ').trim() ? own : kind).replace(/[^A-Za-z' -]/g, ' ').trim().split(/\s+/);
     return titled(words.slice(-3).join(' '));
 }
+/**
+ * User28 U28-15: the loot stack a world object descends from, by the ids lootEvents gives (below): a stack of one kind
+ * is obj.loot.<kind>; while another holder has that id, a new one is obj.loot.<kind>.<its encounter>. The wolf pelts of
+ * a second fight (obj.loot.wolf.pelt.f.enc_t61) are of the stack of the first (obj.loot.wolf.pelt.f), whoever holds
+ * which. Null for anything that is no such loot stack (a thing of the story is never one, whatever its name).
+ */
+export function lootStackOf(o) {
+    if (o?.source?.how !== 'loot' || typeof o.id !== 'string' || !o.id.startsWith('obj.loot.') || o.stack !== true) return null;
+    const suffix = o.source.encounter ? `.${slug(String(o.source.encounter).replace(/\./g, '_'))}` : null;
+    return suffix && o.id.endsWith(suffix) ? o.id.slice(0, -suffix.length) : o.id;
+}
 const valueOf = (base, rank, factor) => Math.max(1, Math.round((base || 1) * factor ** Math.max(0, ORDER.indexOf(rank))));
 /**
  * Patch 7.1 / .281 Etappe 6: a looted piece of gear keeps the values it was fought with: its profile through the one

@@ -1,0 +1,9 @@
+die frühe Erwähnung der 20 Gold haben wieder zu einem abgelehnten fakt geführt bei der Registrierung aber nichts was den run unterbricht
+
+sollte meine Entfernung zum woodcutter nicht auf short gehen wenn ich mich dem boar von Long auf medium annäher und der cutter davor medium war? die bandweite nimmt mich als 0 und sollte dann engaged als 0 short als 1 medium als 2 und Long asl 3 sehen oder? so hatten wir es wegen Party kämpfen auf jedenfall aber wir haben das nicht auf kämpfe übernommen wo andere da sind aber nicht in meiner Party. also ich nehme an in jeder begegnun sollte es so funktionieren wenn die bänder getrackt werden.
+
+können NPC im kampf helfen ohne in der Party zu sein? also jetzt mal loot und XP Aufteilung ignroiert einfach angriffe und schaden machen und erleiden
+
+Passive akzeptieren sollte ein Button oder ein engine befehl sein statt ein Narrator turn. oder ist das aus gründen so?
+
+Im Inn sind die Handel teile immer am wenigsten ausgereift nichts schlimmes aber bisschen nervig. da kommen auch die am meisten Ablehnungen da es oft so viele unterschiedliche dinge anbietet und es fast nie alles erkennt. hier hat es nur Bath erkannt als hinzufügen für Kauf. wie immer wenn Dinner dazu angeboten wird wird alles ein wenig schwierig

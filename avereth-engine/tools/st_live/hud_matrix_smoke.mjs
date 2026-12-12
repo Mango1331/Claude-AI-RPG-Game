@@ -19,6 +19,7 @@ import { engineAt } from '../replay/replay.mjs';
 import { replayTurn } from '../replay/naturtest.mjs';
 import { CASES, NUTZER_CASES, seedChat, withFightBand, turnsOf, hudSteps, wordsOf, planOf, observe, judge, groupOf, signature } from './hud_matrix_cases.mjs';
 import { hudCommands } from '../../src/action_input.js';
+import { deriveCharacter } from '../../src/derived.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const EXTRACT = '{"scene":"here","expected":{},"deltas":[]}';
@@ -216,6 +217,37 @@ export async function hudMatrixSmoke({ page, idle, calls, out, getDriver, setDri
             await getDriver().reload(); setDriver(); await idle();
             const again = await chatNow();
             checks.n9ReloadedOnce = gold(again) === gold(paid) && (foldChat(again).errors || []).length === 0 && !(await keys()).some((k) => k.startsWith('pay'));
+        }
+
+        // ---- N10-02 (ENT-444) through the HUD: a Rogue with AGI 8 and PER 4 (Initiative 10; floor(1.5 × AGI) gave 12): his
+        // "Charakter" pane shows the Initiative the engine derives, before the fight and in it, and his fight is fought with it
+        if (!only || only.test('n10')) {
+            const c = CASES.find((x) => x.cls === 'rogue' && x.fight === 'pre' && x.band === 'ENGAGED' && x.act === 'attack' && x.way === 'hud');
+            const { chat } = seedChat(c);
+            withFightBand(chat, foldChat(chat).state, c);
+            const sheet = foldChat(chat).state.entities.pc.sheet;
+            chat.findLast((m) => m.extra?.avereth?.events).extra.avereth.events.push({ t: 'entity.updated', d: { id: 'pc', set: { sheet: { ...sheet, stats: { ...sheet.stats, AGI: 8, PER: 4 } } } } });
+            const f0 = foldChat(chat);
+            const want = deriveCharacter(f0.state.entities.pc.sheet, E.content).init;
+            await seed(chat);
+            const paneInit = async () => {
+                const open = await page.evaluate(() => !!document.getElementById('avereth-sheet')?.open);
+                if (!open) await page.locator('#avereth-tab-sheet').click();
+                await page.waitForTimeout(300);
+                const t = await page.evaluate(() => document.getElementById('avereth-sheet')?.innerText || '');
+                return Number(/Initiative (\d+)/.exec(t)?.[1] ?? NaN);
+            };
+            const shownBefore = await paneInit();
+            const turns = [];
+            for (const sub of turnsOf(c)) { const o = await play(c, sub); turns.push(o); if (!o.sent) break; }
+            const fought = foldChat(await chatNow());
+            const enc = fought.state.encounter;
+            const shownIn = await paneInit();
+            const fixed = enc?.combatants?.pc?.fixed?.init ?? fought.state.last?.outcome?.board?.order?.find((x) => x.id === 'pc')?.init ?? null;
+            notes.n10 = { case: c.id, foldErrors: (f0.errors || []).length, stats: { AGI: 8, PER: 4 }, want, shownBefore, shownIn, encounterInit: fixed, order: enc?.order || null,
+                turns: turns.map((o) => ({ sent: o.sent, pc: o.pc, opened: o.opened, purposes: o.purposes })) };
+            checks.n10InitiativeShown = (f0.errors || []).length === 0 && want === 10 && shownBefore === want;
+            checks.n10FightUsesShownInitiative = turns.length > 0 && turns.every((o) => o.sent) && fixed === want && shownIn === want;
         }
     } catch (error) {
         checks.error = false;

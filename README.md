@@ -2,7 +2,7 @@
 
 **Aktueller Einstieg:** [Projektstand und nächste Entscheidung](03_AKTUELLER_PROJEKTSTAND.md). Die [Startnachricht für einen neuen GPT-Chat](#einstieg-eines-neuen-gpt-chats) steht unten zum Kopieren bereit. Den tatsächlichen Arbeitsstand immer anhand der Remote-HEADs bestätigen.
 
-**Aktuelle Phase (08.12.2026):** Neue Architekturphilosophie und [§13 Fachplan](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#13--abschlussfassung-des-architekturfachplans) mit [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen. Engine = Mechanik und Weltgedächtnis; Narrator = freie Szenen und Details. Keine gewöhnliche Micro-Geografie. Einheitswährung Gold und kreative Handelsangebote im Fachplan beschlossen; keine Implementierung freigegeben. Reguläre .287 `851f6278` technisch abgenommen, keine ausdrücklich belegte persönliche Spielfreigabe. K0–K3/B3 abgeschlossene Experimente. Letzter persönlicher Run: [User26 .286](testrun_10b/user-20261207-020724-286/README.md).
+**Aktuelle Phase:** experimentelle Architekturvereinfachung, persönlicher User28-Entwicklungstest und gezieltes Korrekturpaket. Maßgeblich ist [03](03_AKTUELLER_PROJEKTSTAND.md); Originale und Reviews: [User28](testrun_10b/user-20261212-025145-287/README.md). Reguläre Produktübernahme und Beta sind nicht freigegeben.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
@@ -15,7 +15,7 @@
 | Ideen, Umsetzungs- und Entscheidungsstand, spätere Features | [Ideen- und Entscheidungsregister](ideenregister/REGISTER.md) (Quelle `ideenregister/register.json`) · [04 · Übersicht](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [07 · Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) |
 | Historische Originale ohne aktuelle Funktion | [archiv/](archiv/ursprung_v1/README.md) (Ursprungspakete v1.23/v1.24, frühe Chatexporte, Verweise auf entfernte Altbestände) |
 
-**Aufbau von `main`:** `01`–`07` im Wurzelverzeichnis sind die aktive Arbeitsgrundlage. Dazu kommen `ideenregister/` (Register), `recherche/` (Forschung, Reviews, Abnahmen), `testrun_10b/` (Originale der Spieltests), `patch_plans_10b/` (Fachplanarchiv mit Verweisen auf ältere und abgeschlossene neuere Pläne; Originalpfade erhalten), `archiv/` und `tools/maintenance/` (Branchbereinigung, Import der Helfer-ZIPs). Der Produktcode liegt nur auf dem Entwicklungsbranch.
+**Aufbau von `main`:** `01`–`07` im Wurzelverzeichnis sind die aktive Arbeitsgrundlage. Dazu kommen `ideenregister/` (Register), `recherche/` (Forschung, Reviews, Abnahmen), `testrun_10b/` (Originale der Spieltests), `patch_plans_10b/` (Fachplanarchiv mit Verweisen auf ältere und abgeschlossene neuere Pläne; Originalpfade erhalten), `archiv/` und `tools/maintenance/` (Branchbereinigung, Import der Helfer-ZIPs). Produktcode liegt auf den Entwicklungs- und Experimentbranches, nicht auf main.
 
 ## Einstieg eines neuen GPT-Chats
 
@@ -48,7 +48,7 @@ Keine allgemeine Neuinventur von Kanon, Ideen, Altberichten oder Code.
 
 4. Unsere Zusammenarbeit und Arbeitsregeln
 
-Avereth ist ein frei spielbares Progression-Fantasy-RPG als SillyTavern-Erweiterung. Für die beschlossene neue Entwicklungsrichtung lies zuerst 02_DESIGN_KANON.md, Abschnitt „Neue Architekturrichtung – Mechanik und Weltgedächtnis“ (ENT-409/410). Die Engine besitzt Rechenmechanik, geschützte Folgen und dauerhaften Event-/Fold-Zustand; der Narrator gestaltet gewöhnliche Szenen und Details frei. Die Engine speichert wiederbesuchbare Orte, etablierte NPCs und relevante Weltfolgen und ruft sie bei Bedarf wieder ab. Gewöhnliche lokale Standpunkte brauchen keine eigene mechanische Orts-ID. Die technische Umsetzung ist noch zu planen, nicht mit dem vorhandenen .287-Code gleichzusetzen. UI ergänzt freie Texteingaben, ersetzt sie nicht.
+Avereth ist ein frei spielbares Progression-Fantasy-RPG als SillyTavern-Erweiterung. Für die beschlossene neue Entwicklungsrichtung lies zuerst 02_DESIGN_KANON.md, Abschnitt „Neue Architekturrichtung – Mechanik und Weltgedächtnis“ (ENT-409/410). Die Engine besitzt Rechenmechanik, geschützte Folgen und dauerhaften Event-/Fold-Zustand; der Narrator gestaltet gewöhnliche Szenen und Details frei. Die Engine speichert wiederbesuchbare Orte, etablierte NPCs und relevante Weltfolgen und ruft sie bei Bedarf wieder ab. Gewöhnliche lokale Standpunkte brauchen keine eigene mechanische Orts-ID. Die Zielarchitektur ist im Experimentbranch umgesetzt und wird natürlich erprobt, aber nicht mit der regulären .287-Linie gleichgesetzt. Prüfe den tatsächlichen Arbeits- und Abnahmestand in 03. UI ergänzt freie Texteingaben, ersetzt sie nicht.
 
 Ich entscheide über Spielgefühl, Prioritäten, Kanon, Budget und Freigaben. Du bist mein unabhängiger GPT-Fach-, Code- und Run-Gegenprüfer und Diskussionspartner für Spielgestaltung und Architektur. Claude und Codex übernehmen ausdrücklich beauftragte Analysen, Fachpläne, Implementierungen und technische Gegenprüfungen. Widerspreche ihren Aussagen bei Gegenbelegen; unterscheide eigene statische Prüfung, selbst ausgeführte Tests und nur berichtete Ergebnisse.
 

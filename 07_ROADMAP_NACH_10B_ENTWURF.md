@@ -4,16 +4,16 @@
 
 | Richtung | Entscheidung erst nach / Restvorrat |
 |---|---|
-| **Aktueller Schwerpunkt: neue Architektur und Weltgedächtnis** | ENT-409–417; §13 und [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen, Implementierung gesondert freigeben. Dauerhafte Orte/NPCs, keine gewöhnliche Micro-Geografie, robuste Fortsetzung. |
-| Größerer Weltbestand | Schlankes hybrides Gerüst im Umbau; großer Atlas, Namensindex und Welterweiterung nach Architekturabnahme. WELT-13/23/25/28, NPC-02. Kein Contentauftrag. |
-| Vereinfachte Wirtschaft | Einheitswährung Gold und gemeinsame HUD-/Freitext-Angebote für Standardwaren, kreative Waren und Dienste beschlossen (§13.2.3, ENT-417); keine Neubalance, keine Lagerwirtschaft. Gegenangebotsschutz und institutionelle Gebühren bleiben. Keine Implementierung freigegeben. |
-| Spielkontinuität | Letzter persönlicher Test User26 archiviert; E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
+| **Aktueller Schwerpunkt: neue Architektur und Weltgedächtnis** | ENT-409–417; §13 und [Nutzerfreigabe §14](recherche/AVERETH_ARCHITEKTUR_VEREINFACHUNG_UND_NARRATIONSUEBERNAHME.md#14--nutzerentscheidungen-zur-abschlussfassung) beschlossen und experimentell umgesetzt. Dauerhafte Orte/NPCs, keine gewöhnliche Micro-Geografie, robuste Fortsetzung. Weiterentwicklung nur nach konkreter Beauftragung. |
+| Größerer Weltbestand | Schlankes hybrides Gerüst im Experiment; großer Atlas, Namensindex und Welterweiterung nach Architekturabnahme. WELT-13/23/25/28, NPC-02. Kein Contentauftrag. |
+| Vereinfachte Wirtschaft | Einheitswährung Gold und gemeinsame HUD-/Freitext-Angebote für Standardwaren, kreative Waren und Dienste beschlossen (§13.2.3, ENT-417); keine Neubalance, keine Lagerwirtschaft. Gegenangebotsschutz und institutionelle Gebühren bleiben. Im Experiment erprobt, weiterführende E1/E2/E4–E6 zurückgestellt (ENT-441). |
+| Spielkontinuität | Persönlicher User28-Test siehe [03](03_AKTUELLER_PROJEKTSTAND.md). Szenenabgänge, dauerhafte Ortsidentität statt vergänglicher Spuren und Phantom-Entitäten als Beobachtungen, keine neuen Aufträge. E4b bleibt gesperrt. Frühere Reiseentscheidungen ENT-402–408 dokumentieren .287, technische Umsetzung für neue Richtung nicht bindend. |
 | E-Spielgefühl und Wirtschaft | Natürliche Spieltests und E-Erfahrung; E2 obere F-Dungeons, E-Kalibrierung, Klassen/Ausrüstung/Wirtschaft. PROG-01/02, HANDEL-*. [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md). |
 | D–S | E-Erfahrung, gesonderte Rangfreigabe, qualitative Rang- und Fähigkeitsentwicklung (Forschung J). D+ nicht freigegeben. |
 | Abenteuerfamilien und Entdeckungen | Ankerkern/D1a Besitzstand; D1b–D3, Schutz/Rettung, Lieferung/Eskorte und weitere G-/I-Pakete nur gesondert. QUEST-*, WELT-*, PLAN-*. |
 | Weltleben, NPC und Party | B1/B2 und C-0 bis beauftragte C-3-Anteile im Produkt; B Paket 3, C-3 Schritt 3.4/C-4 nach tatsächlichen Befunden. NPC-*, PARTY-*, WELT-*. |
 | Performance/Langzeit | F5a/F5b und F12-1 umgesetzt; F12/F6, Provider-/Prompt-/Hostmessung und Extractor-Latenz nur bei belegtem Nutzen. TECH-*. |
-| UI / audiovisuelle Atmosphäre | E0–E10 und IMM umgesetzt; manuelle Medienprüfung noch offen. Weitere UI-Ideen nur nach Nutzenentscheidung. UI-*, UI-I1–I8. |
+| UI / audiovisuelle Atmosphäre | E0–E10 und IMM umgesetzt; manuelle Medienprüfung noch offen. Weitere UI-Ideen nur nach Nutzenentscheidung; Dungeon-Dichte, Skill-Stone-Angebote und NPC-Feinheiten getrennt bewerten. UI-*, UI-I1–I8. |
 
 ## Forschungsvorrat A–G (30.11.2026)
 

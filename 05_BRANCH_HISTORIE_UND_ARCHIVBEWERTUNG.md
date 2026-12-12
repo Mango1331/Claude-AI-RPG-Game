@@ -1,21 +1,22 @@
 # Avereth – Branch- und Archivstrategie
 
-**Historische Branchbereinigung abgeschlossen am 02.12.2026; Rollenabgleich 06.12.2026.** Der damalige lokale Nutzerlauf löschte sieben historische Remote-Branches nach Sicherung und legte zehn Tags an. GPT verifizierte die damaligen drei Branches und zehn Tag-Ziele. Der anfängliche HTTP-403-Hinderungsgrund war damit erledigt. [Originalprotokoll](recherche/konsolidierung_20261202/branch_cleanup.json) · [Bericht §3](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md#3-branches).
+**Historische Branchbereinigung abgeschlossen am 02.12.2026; Rollenabgleich 12.12.2026.** Der damalige lokale Nutzerlauf löschte sieben historische Remote-Branches nach Sicherung und legte zehn Tags an. GPT verifizierte die damaligen drei Branches und zehn Tag-Ziele. Der anfängliche HTTP-403-Hinderungsgrund war damit erledigt. [Originalprotokoll](recherche/konsolidierung_20261202/branch_cleanup.json) · [Bericht §3](recherche/AVERETH_REPOSITORY_KONSOLIDIERUNG_UND_TESTSTRATEGIE.md#3-branches).
 
 ## Drei dauerhafte Branches
 
 | Branch | Zweck |
 |---|---|
 | **`main`** | Dokumentation, Projektverwaltung, Originalarchiv (Testläufe, Forschung, Reviews) |
-| **`experiment/211-openrouter-helper-single-runner`** | einziger fortlaufender Entwicklungs- und Testbranch; Implementierungen direkt hier |
+| **`experiment/211-openrouter-helper-single-runner`** | reguläre fortlaufende Entwicklungs- und Testlinie (A0); derzeit nicht der Architekturarbeitsbranch |
 | **`experiment/211-scene-continuity`** | eingefrorene historische Referenz [`c2ddc780`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d); nicht bewegen |
 
 ## Weitere vorhandene Referenzbranches
 
-Keine neuen aktiven Entwicklungsbranches. Die nach der Bereinigung ausdrücklich beauftragten Reiseexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
+Der ausdrücklich beauftragte Architekturbranch ist derzeit aktiv. Die früheren Reise-/Vergleichsexperimente sind beendet; ihre Originale und Commitreferenzen bleiben erhalten.
 
 | Branch | Rolle |
 |---|---|
+| `experiment/287-architecture-simplification` | aktiver experimenteller Entwicklungs-/Testbranch; Folgekorrekturen hier, keine automatische Übernahme in A0 |
 | `experiment/285c-open-arrival` | historischer C-Pilot `a22d03a5`; nicht weiterentwickeln |
 | `experiment/abc2-reise` | ABC2/OPT, letzter Experimentcommit `337acff1`; nicht als Produktdownload verwenden |
 | `experiment/287-codex-step-bound-world-effects` | B3 `e4215721`, abgeschlossener Vergleich, nicht weiterentwickeln ohne Auftrag |
@@ -59,7 +60,7 @@ Es überschreibt keinen Tag. Es löscht erst, wenn alle Tags remote verifiziert 
 ## Grundsätze
 
 - Vor jeder Branchlöschung ein eindeutiger, remote verifizierter Archiv-Tag `archive/heads/<branch>`; bestehende Tags nie überschreiben; keine Löschung eines inzwischen veränderten Branches.
-- Keine Umschreibung der Git-Historie, keine Force-Pushes von Produkt- oder Dokumentationsständen, keine dauerhaften neuen Entwicklungsbranches. Eine riskante Alternative nur in einem lokalen Worktree oder als temporärer Commit-/Tag-Snapshot.
+- Keine Umschreibung der Git-Historie, keine Force-Pushes von Produkt- oder Dokumentationsständen, keine neuen dauerhaften Entwicklungsbranches ohne ausdrückliche Entscheidung. Eine riskante Alternative nur in einem lokalen Worktree oder als temporärer Commit-/Tag-Snapshot.
 - Keine Test-Originale, binären Archive, Forschungsberichte oder Produktcommits löschen. Aus dem aktiven Dateibaum entfernte Bestände bleiben über unveränderliche Commits erreichbar: Engine-Dokumente, historische Tests und Abnahmelisten am Commit `920d1d7b`, die alte V3-Engine-Kopie von `main` am Commit `d5707a88`.
 - Aktuelle HEADs stehen als Snapshot im [Projektstand](03_AKTUELLER_PROJEKTSTAND.md) und werden vor neuer Arbeit live geprüft.
 

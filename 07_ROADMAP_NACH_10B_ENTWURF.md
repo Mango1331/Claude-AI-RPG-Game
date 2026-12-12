@@ -15,6 +15,8 @@
 | Performance/Langzeit | F5a/F5b und F12-1 umgesetzt; F12/F6, Provider-/Prompt-/Hostmessung und Extractor-Latenz nur bei belegtem Nutzen. TECH-*. |
 | UI / audiovisuelle Atmosphäre | E0–E10 und IMM umgesetzt; manuelle Medienprüfung noch offen. Weitere UI-Ideen nur nach Nutzenentscheidung; Dungeon-Dichte, Skill-Stone-Angebote und NPC-Feinheiten getrennt bewerten. UI-*, UI-I1–I8. |
 
+**Langfristiges Endgoal (unverbindlich):** [Eigenständiges animiertes 2D-RPG](08_ENDGOAL.md). Keine aktuelle Aufgabe oder Architekturvorgabe.
+
 ## Forschungsvorrat A–G (30.11.2026)
 
 Historischer Anker, erweitert um H–J. Die früheren Forschungsstartpakete sind abgeschlossen bzw. historische Vorschläge, **keine aktuell laufenden Aufträge**. [Forschungs-/Fachplanquellen](recherche/README.md#fachquellen-für-spätere-aufträge) mit Status im Register.

@@ -19,7 +19,7 @@ import { formatGold } from '../economy.js';
 import { cardSnapshot } from './domain.js';
 import { applyEvent } from '../state.js';
 import { clone, slug } from '../util.js';
-import { bookPurchase, bookSale, pricePositions, picksText } from './trade.js';
+import { bookPurchase, bookSale, pricePositions, picksText, treatmentText } from './trade.js';
 import { REGISTRATION_OFFER, registerEvents } from './guild.js';
 import { hallOf, membership } from './domain.js';
 
@@ -82,6 +82,7 @@ export function nativePay(s, content, text) {
         const groups = new Map();
         for (const p of d.picks || []) groups.set(p.offer, [...(groups.get(p.offer) || []), p]);
         let total = 0;
+        const care = [];
         for (const [offerId, picks] of groups) {
             const o = w.offers?.[offerId];
             if (!o || o.status !== 'open') return no(`the offer of ${name} is no longer open.`);
@@ -92,9 +93,11 @@ export function nativePay(s, content, text) {
             if (r?.error) return no(r.error === 'not enough coin' ? `${formatGold(d.amount_gold)} needed, he has ${coin} gold.` : `${picksText(sel.picks)}: ${r.error}.`);
             out.forEach((e) => add(mark(e)));
             total += sel.gold;
+            // User29 P11: a treatment the engine gave with this purchase, or holds
+            care.push(...[...(r.treated || []), ...(r.held || [])].map((x) => treatmentText(w, x)));
         }
         if (total !== d.amount_gold) return no(`the offer lines of card ${id} no longer cost ${formatGold(d.amount_gold)}.`);
-        return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name} for ${what} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.` };
+        return { events, paid: true, line: `PAID — ${formatGold(d.amount_gold)} to ${name} for ${what} (card ${id}). Wallet ${coin} gold → ${w.entities.pc.sheet.gold} gold.${care.length ? ' ' + care.join(' ') : ''}` };
     }
     // Nutzertest D1 (ENT-428): the Guild's fee at its hall, once; the same booking as his words (commands.js offer.accept)
     if (d.route === 'registration') {

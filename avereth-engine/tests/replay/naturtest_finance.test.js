@@ -309,10 +309,13 @@ test('N9 B: every card route lapses with a change of place (arrival.js), as the 
 
 // ------------------------------------------------------------------------------------------------ the frozen finance reader
 // Nutzertest D3 (ENT-430, decision of 10.12.2026) is that decision: reportedPrice and the payee rule of payArgument. The
-// reader stays frozen at that state; a further change needs a decision of its own again
+// reader stays frozen at that state; a further change needs a decision of its own again.
+// User29 P07/P10 (Fachplan §6 P07/P10, decisions of the User29 Verbesserungspatch; GPT-FP03, §15 W1) is the next one: a
+// condition binds its own clause (ownStatement, "if you pay now" met by the purchase) and a bare number of a price speech
+// takes its coin from the same speaker's passage before (passageCoin). Frozen again at that state
 test('N9 B: the finance reader is frozen (src/v4/finance_evidence.js unchanged; a change needs a decision of its own)', () => {
     const text = fs.readFileSync(path.join(root, 'src/v4/finance_evidence.js'), 'utf8').replace(/\r\n/g, '\n');
-    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), 'e33ae3550dce8610903cb4e28f5d50783fdceac2eee27744786b70396f786326');
+    assert.equal(crypto.createHash('sha256').update(text).digest('hex'), '8655578b34a01615b47e44a8b6f953b183d222e55db10a39a6fa966794e57b74');
 });
 
 test('N9 B batch b16-rogue-sale #80: sale cards of a reply that then takes him elsewhere lapse in it and are told as lapsed, never offered for #pay', async () => {

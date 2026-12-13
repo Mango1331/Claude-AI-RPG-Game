@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen.",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen. | User29-Verbesserungspatch AP2 (13.12.2026): U29-P11 (4 neue Fälle, 2 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP3-Stand b3f22a7a geprüft. P07/P10/P08/P09/P13/P12 ändern keinen Batch-Fall.",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -34,7 +34,8 @@
   "U28-03-BAND": "U28-03 (User28, ENT-447): Eine neue, tatsächlich anwesende und gesehene Kreatur ohne genannte Entfernung tritt im Szenenereignis mit dem Standardband MEDIUM ein statt ohne Band. Eine ausdrücklich genannte Entfernung (Positionszeile oder Band der Antwort) hat Vorrang; abwesende, nur gehörte oder jenseits einer Schwelle gesichtete Kreaturen erhalten kein Band. In allen Fällen der Schnellläufe folgt im selben Datensatz eine Positionszeile, die gewinnt: Nur das Ereignis ändert sich, nicht der Endzustand.",
   "U28-15-BID": "U28-15 (User28, ENT-447): Bleibt ein Gebot nach der Zuordnung über offene Verkaufsentscheidungen abgelehnt (Ware gehört Alaric nicht oder Menge zu groß), meldet die Engine das verständlich als Korrektur- und Systemzeile („BID NOT RECORDED …; Nothing was sold …“). Die Ablehnung selbst, Besitzschutz, Preisprüfung und Zustimmung bleiben unverändert.",
   "N10.1-SEARCH": "N10.1 (ENT-446): Eine gewöhnliche Suche würfelt nicht mehr; nur Verborgenes (Verstecke, Fallen, geheime Wege) bleibt der Engine mit Wurf vorbehalten. Der Prüfdatensatz trägt keinen Wurf, die Handlungszeile meldet OPEN, der Zufallszähler rückt nicht vor.",
-  "U29-P14P15": "User29 P14/P15 (E4, Fachplan §6): Rast und Schlaf geben 50 % statt 25 % der STA-Höchstwerte je Stunde; gebuchte Reiseminuten geben neu 10 % STA je Stunde mit eigenem Bruchteilsübertrag (travel_sta_fraction) neben der unveränderten Reise-MP. Der Datensatz bekommt ein zusätzliches resource.changed STA (why travel) bzw. einen höheren STA-Wert der Rast samt Handlungstext; sonst nichts."
+  "U29-P14P15": "User29 P14/P15 (E4, Fachplan §6): Rast und Schlaf geben 50 % statt 25 % der STA-Höchstwerte je Stunde; gebuchte Reiseminuten geben neu 10 % STA je Stunde mit eigenem Bruchteilsübertrag (travel_sta_fraction) neben der unveränderten Reise-MP. Der Datensatz bekommt ein zusätzliches resource.changed STA (why travel) bzw. einen höheren STA-Wert der Rast samt Handlungstext; sonst nichts.",
+  "U29-P11": "User29 P11 (E3, Fachplan §6 P11, GPT-FP04, §16.4): eine bezahlte Behandlung bucht die Engine selbst: jede Heileinheit bekommt eine eigene id und ihren Patienten (service.granted), eine sofort zu erbringende heilt im Kaufzug floor(MaxHP × 30 %) (service.fulfilled, resource.changed hp, Zeile TREATED), sonst bleibt sie gehaltener Anspruch. Heilung gilt nicht mehr als bezahlte Leistung für eine vom Extraktor gewählte recover-Zeile (Ablehnungstext der Regel recover entsprechend)."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -1058,10 +1059,10 @@
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones <realm.valedorn_crown> by:reply | MOVE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones the sedgy flat where the seep spreads over flat stones | TIME 60 travel"
   },
   "b16-rogue-sale#80": {
-   "fingerprint": "sha256:aeda5b617e2dff3977e144bed1678ccc5d671c6992ba24b5d28eb3fae81cf645",
+   "fingerprint": "sha256:fbb9c26e5c0928ea3b0199ca010c78e162f90041bab8f051f86b53b416a803ae",
    "category": "protocol",
    "cause": "N9",
-   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge. Nutzertest D3: Pelze und Fänge, von der Antwort zusammen für 17 gold an den Schreiber verkauft erzählt, sind eine Verkaufskarte für die Partie (items) statt zwei Karten zu je 17; sie verfällt wie bisher mit seinem Ortswechsel (SALE CARD LAPSED), kein #pay, keine Münze. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 69 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge. Nutzertest D3: Pelze und Fänge, von der Antwort zusammen für 17 gold an den Schreiber verkauft erzählt, sind eine Verkaufskarte für die Partie (items) statt zwei Karten zu je 17; sie verfällt wie bisher mit seinem Ortswechsel (SALE CARD LAPSED), kein #pay, keine Münze. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 69 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich. | U29-P11 (13.12.2026): Fingerabdruck erneuert, geprüft gegen den AP3-Stand b3f22a7a: nur der Ablehnungstext der Regel recover geändert."
   },
   "b18-rogue#196": {
    "fingerprint": "sha256:a76cb9670ca98b7fb792aba5cfc1638950825fe98c66eb86548495f99eca79ec",
@@ -2168,10 +2169,10 @@
    "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
   },
   "b17-warrior#270": {
-   "fingerprint": "sha256:d9355b1be0dd64b3261f253721448672b80e3615174b3a148ca349286e5270b1",
+   "fingerprint": "sha256:0c63e0c9c538e2204b6433ee69a914925fae4d6789cb4502b693754a6d6b612f",
    "category": "mechanical",
    "cause": "U29-P14P15",
-   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000). | U29-P11 (13.12.2026): Fingerabdruck erneuert, geprüft gegen den AP3-Stand b3f22a7a: nur der Ablehnungstext der Regel recover geändert."
   },
   "b17-warrior#272": {
    "fingerprint": "sha256:06088f88905b57fef3006b9289adb9ebcd02da023a52126a031c9206a0f7cc1e",
@@ -2814,6 +2815,30 @@
    "category": "mechanical",
    "cause": "U29-P14P15",
    "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b17-mage#179": {
+   "fingerprint": "sha256:45b0fc21dfb729e118ec02959d0f61e81a6cf58b3cb7fd5d9a4f3b4b240fc72f",
+   "category": "mechanical",
+   "cause": "U29-P11",
+   "reason": "User29 P11 (13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: der HUD-Kauf \"stitching and bandaging of the wound, salve included\" beim Gehilfen des Wundarztes bucht jetzt die Behandlung (service.granted mit id/patient pc, service.fulfilled, resource.changed hp); sonst gleich."
+  },
+  "b19-mage#135": {
+   "fingerprint": "sha256:d26ca782c51d52ca53426bbcbf8493ee6577b10ee227e7a56327e0235cfa1161",
+   "category": "mechanical",
+   "cause": "U29-P11",
+   "reason": "User29 P11 (13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: der Kauf \"stitching, cleaning and dressing …\" bei Mira bucht jetzt die Behandlung (service.granted mit id/patient pc, service.fulfilled, resource.changed hp); sonst gleich."
+  },
+  "b18-rogue#286": {
+   "fingerprint": "sha256:fabaa99d1e11e3e233930ace6d02495e210a078872a6ab684927025ec7f495fb",
+   "category": "protocol",
+   "cause": "U29-P11",
+   "reason": "User29 P11 (13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: nur der Ablehnungstext der Regel recover (Heilung zählt nicht mehr als bezahlte Leistung für Modell-HP); sonst gleich."
+  },
+  "b18-warrior#110": {
+   "fingerprint": "sha256:a83f33dcdaf4886e30a5cc5240d5f5cd7c350ba652e2dd03ba4f48d73d661027",
+   "category": "protocol",
+   "cause": "U29-P11",
+   "reason": "User29 P11 (13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: nur der Ablehnungstext der Regel recover; sonst gleich."
   }
  },
  "engine": "4.3.0-c.6.6.287"

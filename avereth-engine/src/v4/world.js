@@ -1,5 +1,5 @@
 import { formatGold } from '../economy.js';
-import { recordWork, vestQuest } from '../party_rewards.js';
+import { recordWork, vestQuest, custodyPickups } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
 import { encounterHumanLevel } from '../npcgen.js';
@@ -64,7 +64,6 @@ import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '.
 import { sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, witnessedOccupants, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf, instanceOf } from './living.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 // the one narration check a P path reads (a paid treatment of a party member, case recover)
-import { narratedEvent } from './narration_evidence.js';
 import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
@@ -2500,24 +2499,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             case 'recover': {
                 const who = idOf(d.who) || 'pc';
+                // User29 P11 (Fachplan §6 P11 point 5): a paid treatment is the engine's (trade.js giveTreatment), booked in
+                // the purchase or when he redeems it; a recover line beside one of this turn (bought or given now) is no
+                // second healing, and a treatment is never given by the story (no model-chosen HP)
+                const treatedNow = (s.services || []).some((x) => x.service === 'healing' && x.patient === who
+                    && (x.turn === s.turn || x.given_turn === s.turn));
+                if (treatedNow) { reject(d, 'engine_recovery', 'the engine books a paid treatment itself; the story gives no HP beside it'); break; }
                 if(s.party?.members?.[who]) {
-                    const paid=s.services?.find(v=>v.patient===who && v.service==='healing' && v.turn===s.turn &&
-                        v.at===s.scene.at && v.id && !v.fulfilled);
-                    const name=normText(s.entities[who].name);
-                    const action=prose.split(/[.!?\n]/).find(line=>{
-                        const target=normText(line).match(/\b(?:treats?|treated|heals?|healed|bandages?|bandaged|dresses|dressed|binds) (.+)/)?.[1];
-                        return (target===name || target?.startsWith(name+' ') || target?.startsWith(name+"'s")) &&
-                            narratedEvent(prose,line.trim(),{minWords:2}).ok;
-                    });
-                    if (!paid || !action || !s.scene.present.includes(who) || s.encounter) {
-                        reject(d,'party_recovery','Only booked personal recovery changes a party profile.');break;
-                    }
-                    const r=v3({recover:[{who,...d.hp?{hp:d.hp}:{},...d.sta?{sta:d.sta}:{},why:'paid treatment '+paid.id}]},d);
-                    if (r.events.some(e=>e.t==='resource.changed')) emit({t:'service.fulfilled',d:{id:paid.id,patient:who}});
-                    break;
+                    reject(d,'party_recovery','Only booked personal recovery changes a party profile.');break;
                 }
-                const serviced = (s.services || []).some((x) => x.turn === s.turn && !x.patient && ['lodging', 'healing', 'meal'].includes(x.service));
-                if (who === 'pc' && !auth.rest && !serviced) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging or healing he paid for'); break; }
+                const serviced = (s.services || []).some((x) => x.turn === s.turn && !x.patient && ['lodging', 'meal'].includes(x.service));
+                if (who === 'pc' && !auth.rest && !serviced) { reject(d, 'recover', 'Alaric recovers only while resting or sleeping, or with lodging he paid for; a paid treatment is booked by the engine'); break; }
                 // Prototype C: his natural recovery for the rest or sleep is the engine's, booked with the turn
                 if (who === 'pc' && auth.c && auth.recovered) { reject(d, 'engine_recovery', 'the engine already booked his recovery for the rest or sleep'); break; }
                 const amounts = {};
@@ -3103,6 +3095,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         system.push(rest ? `SERVICE GIVEN IN PART — ${x.what} (${entityLabel(s, x.by)}): ${rest.given} of ${rest.units} given now (${x.how}); the rest is still owed.`
             : `SERVICE GIVEN — ${x.what} (${entityLabel(s, x.by)}): paid before, given now (${x.how}); nothing of it is owed any more.`);
     }
+    // User29 P12 (F7): a share the Guild holds for a companion is collected by them at any Guild hall where they stand in
+    // his scene at the end of the turn (party_rewards.js custodyPickups): exactly the held amount, once, by its claim id
+    for (const x of custodyPickups(s, emit, !!hallOf(s, s.scene.at)))
+        system.push(`GUILD CUSTODY COLLECTED — ${entityLabel(s, x.who)} collects the held share (${formatGold(x.gold)}) of ${s.quests?.[x.source]?.title || x.source} at the Guild; nothing of it is owed by Alaric or changes his coin.`);
     if (cPath) for (const x of tradeContradictions(s, { before: state, deltas: answer?.deltas, positions: tradePositions(), idOf })) {
         system.push(`PURCHASE AS BOOKED — the reply told ${x.told}; booked: ${x.booked}. The booking stands; swipe to retell.`);
         moves.trade_contradiction = (moves.trade_contradiction || 0) + 1;
@@ -4565,7 +4561,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const pick = match && !why ? pickLines(match.o, match.lines.map(l => l.id), dec.qty ?? null) : null;
                 if (pick) why = pick.error || (pick.clarify ? 'the quantity or goods need clarification' : null);
                 if (pick && !why) {
-                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, gold: pick.gold, content, consent: dec,
+                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, gold: pick.gold, content, consent: dec, treatNow: false,
                         objectId: name => uniqueObjectId(s, tag, name) }).error || null;
                     if (why === 'not enough coin') why = shortfallText(pick.gold, s.entities.pc.sheet.gold);
                     if (!why) {
@@ -4883,7 +4879,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if ((!dec.any_price && !Number.isInteger(dec.max_gold)) || (Number.isInteger(dec.max_gold) && price > dec.max_gold)) { system.push(`NOT BOUGHT — ${what}: ${price} gold is above his limit of ${dec.max_gold} gold`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'too_expensive' } }); continue; }
             if (coin < price) { system.push(`NOT BOUGHT — ${what}: ${shortfallText(price, coin)}`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'no_coin' } }); continue; }
             grant('player.buy');
-            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, gold: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec });
+            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, gold: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec, treatNow: false });
             if (booked.error) {
                 system.push(`NOT BOUGHT — ${booked.error === 'not enough coin' ? `${what}: ${shortfallText(price, s.entities.pc.sheet.gold)}` : booked.error}`);
                 if (booked.clarify && !corrections.includes(`NOT BOUGHT — ${booked.error}.`)) corrections.push(`NOT BOUGHT — ${booked.error}.`);

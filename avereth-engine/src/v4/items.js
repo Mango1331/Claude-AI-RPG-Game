@@ -220,8 +220,10 @@ export function equipmentComparison(state, content, p) {
 }
 
 /** Player-visible confirmed offers. A price is for the stated lot; comparisons use the actual equipped snapshot. */
-export function offerCard(state, content, offer) {
-    const seller = offer.canon ? 'Guild' : state.entities[offer.seller]?.name || 'merchant';
+export function offerCard(state, content, offer, { seller: shown = null } = {}) {
+    // User29 P13: the player's panels name the seller as Alaric knows them (scene_handles.sellerHandle); the narrator's
+    // line keeps the record's name
+    const seller = offer.canon ? 'Guild' : shown ?? (state.entities[offer.seller]?.name || 'merchant');
     const clean = text => String(text).replace(/[<>`\n\r]/g, ' ');
     return offer.lines.map(l => {
         const p = l.profile;

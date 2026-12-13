@@ -11,7 +11,7 @@ import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, currentFacts, entityLabel, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
 import { formatGold } from '../economy.js';
-import { settleQuest } from '../party_rewards.js';
+import { settleQuest, openOf } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf, isArea, habitatOf, populationsOf, populationFor, popKey } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
@@ -1063,12 +1063,15 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
  */
 export function settlementSplit(s, content, q, r) {
     const label = (id) => (id === 'guild' ? 'the Guild' : entityLabel(s, id));
-    const shared = (r.transfers || []).map((t) => `${label(t.to)} ${formatGold(t.gold)}`);
-    const unpaid = Object.values(s.party?.claims || {}).filter((a) => a.source === q.id && a.paid < a.amount);
-    if (!shared.length && !unpaid.length) return ` Wallet ${formatGold(s.entities.pc.sheet.gold)}.`;
+    // User29 P12: a share the Guild keeps for an absent companion is shown as held for them, not as a payment to the Guild
+    const claimOf = (t) => s.party?.claims?.[t.claim];
+    const shared = (r.transfers || []).filter((t) => !t.custody).map((t) => `${label(t.to)} ${formatGold(t.gold)}`);
+    const held = (r.transfers || []).filter((t) => t.custody && t.to === 'guild').map((t) => `${label(claimOf(t)?.who || 'guild')} ${formatGold(t.gold)}`);
+    const unpaid = Object.values(s.party?.claims || {}).filter((a) => a.source === q.id && openOf(a) > 0);
+    if (!shared.length && !held.length && !unpaid.length) return ` Wallet ${formatGold(s.entities.pc.sheet.gold)}.`;
     const net = r.pay - (r.transfers || []).reduce((sum, t) => sum + t.gold, 0);
     const retained = net < 0 ? `Alaric contributes ${formatGold(-net)} from his own funds` : `Alaric retains ${formatGold(net)} from the payout`;
-    return ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${formatGold(s.entities.pc.sheet.gold)}. ${unpaid.length ? 'Outstanding: ' + unpaid.map((a) => label(a.who) + ' ' + formatGold(a.amount - a.paid) + (s.entities[a.who]?.status === 'dead' ? ' (payment blocked: deceased)' : '')).join(', ') + '.' : 'No outstanding shares.'}`;
+    return ` Paid now: ${shared.join(', ') || 'no transfers'}.${held.length ? ` Held by the Guild for: ${held.join(', ')} (kept from the payout, collected at any Guild hall; not owed by Alaric).` : ''} ${retained}; wallet ${formatGold(s.entities.pc.sheet.gold)}. ${unpaid.length ? 'Outstanding: ' + unpaid.map((a) => label(a.who) + ' ' + formatGold(openOf(a)) + (s.entities[a.who]?.status === 'dead' ? ' (payment blocked: deceased)' : '')).join(', ') + '.' : 'No outstanding shares.'}`;
 }
 
 /**

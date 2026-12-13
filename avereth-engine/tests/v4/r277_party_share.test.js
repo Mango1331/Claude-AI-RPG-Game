@@ -9,7 +9,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { applyEvent } from '../../src/state.js';
 import { completeContract } from '../../src/v4/guild.js';
-import { recordWork, settleQuest, feeAgreement } from '../../src/party_rewards.js';
+import { recordWork, settleQuest, feeAgreement, heldOf, openOf } from '../../src/party_rewards.js';
 
 const content = await loadProductContent();
 const chat = gunzipSync(fs.readFileSync(new URL('./fixtures/user21_276.jsonl.gz', import.meta.url))).toString().split('\n').slice(1).map((l) => JSON.parse(l));
@@ -59,17 +59,24 @@ test('E2: an agreement about goods alone keeps the ordinary coin share', () => {
     assert.equal(r.kept, 10);
 });
 
-test('absent, dead and departed partners: the share stays owed, never paid out of turn, never twice', () => {
+// User29 P12 (E6, Fachplan §6 P12): until P12 an absent partner's share stayed Alaric's debt (he held it). Since P12 the
+// Guild keeps it at the turn-in and holds it for them (custody): never paid out of turn, never twice, no debt of his; a
+// dead partner's share stays as it was (blocked)
+test('absent, dead and departed partners: the share is never paid out of turn, never twice; the Guild holds an absent living partner\'s share', () => {
     const absent = turnIn((s) => { s.scene.present = s.scene.present.filter((id) => id !== DORAN); });
     assert.equal(absent.owed(DORAN), 10);
     assert.equal(absent.paid(DORAN), 0);
-    assert.equal(absent.kept, 20, 'Alaric holds the open share');
+    assert.equal(heldOf(absent.s.party.claims[`${Q}/${DORAN}`]), 10, 'held by the Guild');
+    assert.equal(openOf(absent.s.party.claims[`${Q}/${DORAN}`]), 0, 'no debt of his');
+    assert.equal(absent.kept, 10, 'Alaric keeps his own share; the open one the Guild holds');
     const dead = turnIn((s) => { s.entities[DORAN].status = 'dead'; });
     assert.equal(dead.owed(DORAN), 10);
     assert.equal(dead.paid(DORAN), 0);
+    assert.equal(heldOf(dead.s.party.claims[`${Q}/${DORAN}`]), 0, 'no custody for the dead');
     const left = turnIn((s) => { s.party.members[DORAN].mode = 'left'; s.scene.present = s.scene.present.filter((id) => id !== DORAN); });
     assert.equal(left.owed(DORAN), 10);
     assert.equal(left.paid(DORAN), 0);
+    assert.equal(heldOf(left.s.party.claims[`${Q}/${DORAN}`]), 10);
 });
 
 test('recordWork: one entry per worker, partners without pay of their own among the standard workers', () => {

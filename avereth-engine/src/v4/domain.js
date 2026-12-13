@@ -117,7 +117,10 @@ function soldUnder(state, d) {
  * Arch-Paket 2 (GPT-P1-03): a paid service that may still be owed after its encounter (trade.js paidServices): sold
  * under an offer line and not booked as given, none of those with rules of their own (a bed, a meal, a treatment).
  */
-export const lastingClaim = (x) => !!x?.offer && !!x.line && !x.fulfilled && !['meal', 'lodging', 'healing'].includes(x.service);
+export const lastingClaim = (x) => !!x?.offer && !!x.line && !x.fulfilled && !['meal', 'lodging'].includes(x.service)
+    // User29 P11 (Fachplan §6 P11, GPT-FP04): a paid treatment with its own unit id and patient (trade.js bookPurchase) is
+    // held until the engine gives it (service.fulfilled); one without them (an older history) keeps its encounter only
+    && (x.service !== 'healing' || (!!x.id && !!x.patient));
 
 export function emptyDomains() {
     return { places: {}, objects: {}, offers: {}, guild: { membership: null, boards: {} }, decisions: [], services: [], intents: {}, features: {}, links: {} };
@@ -286,6 +289,8 @@ export function applyDomainEvent(state, e) {
                 service.given = (service.given ?? 0) + d.units;
                 if (service.given >= (service.units ?? 1)) service.fulfilled = true;
             } else service.fulfilled=true;
+            // User29 P11: the turn a unit-named treatment was given (world.js recover: no model-chosen HP beside it)
+            if (typeof d.id === 'string') service.given_turn = state.turn;
             break;
         }
         case 'service.granted': {

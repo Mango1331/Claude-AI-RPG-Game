@@ -183,6 +183,52 @@ const RANGE_BEFORE = new RegExp(String.raw`(?:\b${NUMBER_WORD}\s+(?:or|to)\s+|\d
 const CONTINUES = /^\s*,?\s*(?:and|plus|with|then)\s+(?:(?:the|some|a|an|his|her|my|your|that|this|those|these|few|couple|another|more)\s+)*(?:gold|silver|copper|coins?|coppers|silvers|golds|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|more)\b/i;
 
 /**
+ * User29 P10 (Fachplan §6, GPT-FP03): the coin of a bare price number from a connected price speech of the same speaker.
+ * Only when all hold: the number stands in a speech passage, alone in its clause and followed by no count of things
+ * ("two rooms"); its sentence refers back to a price ("on top of that", "besides", "extra", "more", "as well", "too");
+ * one of the two passages before it in the same paragraph names exactly one whole gold sum; no other coin, no other
+ * speaker (the speech tags around the passages name one and the same speaker, at least once) and no paragraph break
+ * lies between. Returns the range of that coin word, or null.
+ */
+const REFERS_BACK = /\b(?:on\s+top(?:\s+of\s+(?:that|it|this))?|besides|extra|more|as\s+well|too)\b/i;
+const AFTER_BARE = /^\s*(?:$|[,.;:!?—–"”’)]|on\s+top\b|more\b|extra\b|besides\b|as\s+well\b|too\b|for\s+(?:it|that|this|the|a|an|your|his|her)\b)/i;
+function speakerOf(p) {
+    const tag = SPEECH_TAG;
+    const after = String(p.after || '').match(new RegExp(String.raw`^\s*,?\s*(?:(?:the|a|an)\s+)?([a-z'-]+)\s+(?:then\s+)?${tag}\b|^\s*,?\s*${tag}\s+(?:(?:the|a|an)\s+)?([a-z'-]+)`, 'i'));
+    const before = String(p.before || '').match(new RegExp(String.raw`(?:^|\s)(?:(?:the|a|an)\s+)?([a-z'-]+)\s+${tag}\s*[:,]?\s*$`, 'i'));
+    const who = after?.[1] || after?.[2] || before?.[1] || null;
+    return who ? who.toLowerCase() : null;
+}
+function passageCoin(raw, q, numbers) {
+    if (numbers.length !== 1) return null;
+    const passages = speechPassages(raw);
+    const i = passages.findIndex((p) => p.start <= q.start && p.end >= q.end);
+    if (i < 1) return null;
+    const clause = clauseOf(raw, q.start, q.end);
+    if (numberRuns(raw.slice(clause.start, clause.end)).length !== 1) return null;
+    const number = [...raw.slice(q.start, q.end).matchAll(BARE_NUMBER)][0];
+    if (!number || !AFTER_BARE.test(raw.slice(q.start + number.index + number[0].length, clause.end))) return null;
+    const sentence = sentenceOf(raw, q.start, q.end);
+    if (!REFERS_BACK.test(raw.slice(q.end, sentence.end)) && !REFERS_BACK.test(raw.slice(q.start, q.end))) return null;
+    for (let k = i - 1; k >= Math.max(0, i - 2); k--) {
+        const g = passages[k];
+        const between = raw.slice(g.start, q.start);
+        if (/\n\s*\n/.test(between)) return null;
+        const words = raw.slice(g.start, g.end);
+        const kinds = kindsIn(words);
+        if (!kinds.size) continue;
+        if (kinds.size !== 1 || !kinds.has('gold') || kindsIn(between).size !== 1) return null;
+        const sums = goldEvidence(words).sums || [];
+        if (sums.length !== 1 || !Number.isSafeInteger(sums[0].gold) || sums[0].fraction) return null;
+        const who = passages.slice(k, i + 1).map(speakerOf).filter(Boolean);
+        if (!who.length || new Set(who).size !== 1) return null;
+        const c = [...words.toLowerCase().matchAll(/\bgolds?\b/g)][0];
+        return { start: g.start + c.index, end: g.start + c.index + c[0].length };
+    }
+    return null;
+}
+
+/**
  * The complete money group a claim quotes. A bare number ("two") is gold when its sentence (or the `scope` of its offer)
  * names gold and no other coin ("I have three gold—I'll give two"): the coin is inherited, never the number.
  */
@@ -233,7 +279,13 @@ export function moneyLiteral(source, quote, { within = null, scope = null } = {}
         const zone = around && around.start <= q.start && q.end <= around.end
             ? around : sentence;
         const kinds = kindsIn(raw.slice(zone.start, zone.end));
-        if (!kinds.has('gold')) return result(EVIDENCE.MISSING, { reason: 'currency_missing', source: { ranges: [range] } });
+        if (!kinds.has('gold')) {
+            // User29 P10 (GPT-FP03): the gold of the same speaker's price speech just before ("Eight gold," she said. …
+            // "Dinner's two on top of that"), never the number itself, never a sum
+            const from = kinds.size ? null : passageCoin(raw, q, numbers);
+            if (!from) return result(EVIDENCE.MISSING, { reason: 'currency_missing', source: { ranges: [range] } });
+            return result(EVIDENCE.VERIFIED, { gold: numbers[0], reason: 'currency_from_passage', source: { ranges: [range, from], money: [range] }, calculation: { basis: 'literal', amounts: [numbers[0]] } });
+        }
         if (kinds.size !== 1) return result(EVIDENCE.INCOMPLETE, { reason: 'other_coin', source: { ranges: [range] } });
         const c = [...raw.slice(zone.start, zone.end).toLowerCase().matchAll(/\bgolds?\b/g)][0];
         // Build .281 (ENT-359): a fraction with the bare number ("two and a half", "three quarters") is read with the
@@ -386,12 +438,43 @@ export function reportedPrice(source, reported, { within = null, said = null, un
 const PAST = String.raw`(?:[a-z]+ed|was|were|had|did|caught|saw|came|went|took|gave|said|paid|made|got|left|found|told|knew|brought|sold|bought|held|kept|set|put|ran|sat|stood|began|spoke|met|heard|felt|lay|led|meant|rose|fell|threw|wore|won|wrote|drew|grew|struck|swung|broke|chose|drove|ate|drank|hung|shook|spent|sent|built|lost|thought|caught)`;
 const SUBJECT = String.raw`(?:the|he|she|they|it|i|we|my|his|her|our|their)`;
 const OPEN_CONDITION = new RegExp(String.raw`\b(?:unless|pending|provided(?:\s+that)?|providing|assuming|subject\s+to|as\s+soon\s+as|depending\s+on|(?:once|after)\s+(?:${SUBJECT}|you)\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|when\s+${SUBJECT}\b(?!\s+(?:[a-z'-]+\s+)?${PAST}\b)|only\s+(?:if|for|when|once)\b|approv(?:e|es|al|ing)\b)\b`, 'i');
-const CONDITIONAL_IF = /\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b)/i;
+// User29 P07 (GPT-FP03): "if you pay now / up front / in advance / today" is met by the purchase itself, no reservation
+// of the offer; only these words, alone in their condition ("if you pay the toll first", "… now and the master agrees" stay)
+const CONDITIONAL_IF = /\bif\b(?!\s+anyone\s+(?:wants?|chooses?|prefers?)\b|\s+you(?:\s+(?:want|like|choose|prefer|accept|would\s+rather)|['’]d\s+rather|['’]re\s+(?:wanting|leaving|selling|eating|up\s+for))\b|\s+you\s+pay\s+(?:now|up\s?front|in\s+advance|today)\b(?!\s+(?:and|or|but)\b))/i;
 const PRICE_TIMING = /^(?:\s+for\s+[^,;"”]+?)?\s+(?:tomorrow|the next day)\s*[,"”]?\s*$/i;
 const TRADE_RETURN = /^(?:tomorrow,?\s+)?(?:you (?:must|have to|need to)\s+)?(?:bring\s+(.+?)(?=\s+(?:back|again|tomorrow)\b)|(?:come back|return)(?:\s+(?:tomorrow|later))?\s+with\s+([^"”]+))/i;
 function tradeReturn(text, goods) {
     const mention = text.match(TRADE_RETURN)?.slice(1).find(Boolean);
     return mention && (/^(?:it|them)\b/i.test(mention) || goods.some(name => goodsMentioned(mention, [name])));
+}
+
+// User29 P07 (GPT-FP03): a clause of the sentence that names a price or a ware's worth of its own ("stabling's nothing to
+// you unless you've a horse") holds its condition for itself; a clause that is only a condition ("…, if the master
+// approves", "…, but only once the steward signs") still holds the whole sentence
+const OWN_PRICE = new RegExp(String.raw`\b(?:nothing|free|${NUMBER_WORD})\b|\b(?:gold|silver|copper|coins?)\b`, 'i');
+const CONDITION_FIRST = /^\s*(?:(?:but|and|though|only)\s+)*(?:if|unless|once|when|whenever|provided|providing|as\s+long\s+as|assuming|pending|subject\s+to|as\s+soon\s+as|after|depending\s+on)\b/i;
+function otherClauses(raw, a, own) {
+    const out = [];
+    let at = a.start;
+    for (const m of raw.slice(a.start, a.end).matchAll(/[,;:—–()]/g)) {
+        const e = a.start + m.index;
+        if (e > at) out.push({ start: at, end: e });
+        at = e + 1;
+    }
+    if (at < a.end) out.push({ start: at, end: a.end });
+    return out.filter((c) => c.end <= own.start || c.start >= own.end);
+}
+/** The statement of the price with the clauses of other wares (their own price or worth and their own condition) blanked. */
+function ownStatement(raw, a, start, end) {
+    const own = clauseOf(raw, start, end);
+    let text = raw.slice(a.start, a.end);
+    for (const c of otherClauses(raw, a, own)) {
+        const words = raw.slice(c.start, c.end);
+        if (CONDITION_FIRST.test(words) || !OWN_PRICE.test(words)) continue;
+        if (!(OPEN_CONDITION.test(words) || CONDITIONAL_IF.test(words))) continue;
+        text = text.slice(0, c.start - a.start) + ' '.repeat(c.end - c.start) + text.slice(c.end - a.start);
+    }
+    return text;
 }
 
 export function openConditionNear(source, start, end, within = null) {
@@ -401,14 +484,16 @@ export function openConditionNear(source, start, end, within = null) {
     // lot. The appraiser has to approve first." – but not "Core, two silver tonight or … when they come down")
     const following = a.end < raw.length ? sentenceOf(raw, Math.min(raw.length, a.end + 1)) : null;
     const next = following && !kindsIn(raw.slice(following.start, following.end)).size ? following : null;
-    const statement = raw.slice(a.start, a.end).split(/\bbecause\b/i)[0];
+    const statement = ownStatement(raw, a, start, end).split(/\bbecause\b/i)[0];
     const quoted = within ? raw.slice(Math.max(within.start,a.start),Math.min(within.end,a.end)) : statement;
     const nextWords = raw.slice(within?.end ?? end,a.end).trimStart().replace(/^,\s*/, '');
     const conditional = quoted.match(CONDITIONAL_IF) || (/^if\s/i.test(nextWords) ? nextWords.match(CONDITIONAL_IF) : null);
     const direct = statement.match(OPEN_CONDITION) || conditional || raw.slice(end, a.end).match(PRICE_TIMING);
     if (direct) return direct[0];
     const goods = within?.goods || [];
-    const tail = raw.slice(end, a.end).match(/^[^,;"”]*[,;]\s*([^"”]+)/)?.[1];
+    // User29 P07 (GPT-FP03): a return asked for binds this price only in the clause right after it ("…, come back with
+    // them tomorrow"), never in the clause of another ware further on ("…, come back with the hide, and the tusks …")
+    const tail = raw.slice(end, a.end).match(/^[^,;"”]*[,;]\s*((?:tomorrow,\s*)?[^,;"”]+)/)?.[1];
     if (goods.length && tail && tradeReturn(tail, goods)) return tail.trim();
     if (!next) return null;
     const follow = raw.slice(next.start, next.end);

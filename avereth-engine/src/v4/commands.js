@@ -61,7 +61,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
+import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
 import { sceneStep, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
@@ -2356,7 +2356,17 @@ const HANDLERS = {
         return paymentProposal(s, content, c, ctx, emit, ev);
     },
     buy(s, content, c, ctx, emit) {
+        const redeemedLine = (s, x, r) => r.treated ? `${treatmentText(s, r.treated)} It was paid already (${x.line.what}): nothing is paid again and no coin changes hands.`
+            : `PAID ALREADY — ${claimText(s, x, who(s, x.by))}; nothing is paid again and no coin changes hands. ${treatmentText(s, r.held)}`;
         if (ctx.auth.c && unitOnly(c, 'max_gold', content, ctx, c.qty || 1)) return unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
+        // User29 P11 (Fachplan §6 P11 point 3, §16.4): a treatment he paid for and is still owed is given when his words
+        // ask for it, the provider and the patient here: the engine books it as in the purchase (no new payment, no model);
+        // before any open offer of the same service: that is no new purchase while it is owed (claimAgainWhy)
+        const care = heldTreatmentFor(s, c.from, c.what);
+        if (care && !askedAnew(`${c.what}. ${c.quote || ''}`, care.line.what)) {
+            const r = redeemTreatment(s, content, care, emit);
+            return { status: 'resolved', done: true, reason: r.treated ? 'paid treatment given' : 'paid already', line: redeemedLine(s, care, r) };
+        }
         // .281 Etappe 5 (S4): the one assignment of a purchase to an open offer (tradeTarget), as the grouping reads it
         const match = tradeTarget(s, content, c);
         if (match?.several) return { status: 'clarify', reason: 'which offer?', line: 'CLARIFY — several sellers or offers match; select the seller and offer before buying.' };
@@ -2365,6 +2375,12 @@ const HANDLERS = {
         // Paket 1D (Fachplan §13.2.3, ENT-417): a service he paid this seller for and is still owed is his claim (trade.js
         // paidServices); buying or paying it again books nothing. A different service buys anew. Arch-Paket 2 (GPT-P1-03):
         // the claim lasts past the encounter; the same service again is bought only when his words ask for another
+        // User29 P11: where no open offer is meant, words of a treatment redeem the one held treatment of a provider here
+        const loose = heldTreatmentFor(s, c.from, c.what, { loose: true });
+        if (loose && !askedAnew(`${c.what}. ${c.quote || ''}`, loose.line.what)) {
+            const r = redeemTreatment(s, content, loose, emit);
+            return { status: 'resolved', done: true, reason: r.treated ? 'paid treatment given' : 'paid already', line: redeemedLine(s, loose, r) };
+        }
         const claim = claimFor(s, c.from, c.what);
         if (claim && !askedAnew(`${c.what}. ${c.quote || ''}`, claim.line.what)) return { status: 'resolved', done: true, reason: 'paid already', line: `PAID ALREADY — ${claimText(s, claim, who(s, c.from))}; nothing is paid again and no coin changes hands. What he is owed is the service itself; a new one is bought when he asks for another.` };
         // Build .142 (§4.1, §6.3): his limit authorises a purchase in advance only as far as his own words carry it.
@@ -2537,7 +2553,9 @@ const HANDLERS = {
         for (const d of s.decisions.filter((x) => x.offer === o.id || (reg && x.kind === 'registration') || purchaseDecisionMatches(x, o, pick.picks))) emit({ t: 'decision.closed', d: { id: d.id, status: 'accepted' } });
         if (o.gate) return { status: 'resolved', line: `PAYS — the entry fee of ${placeName(s, o.gate)}, ${formatGold(price)}: he may pass the gate (until he comes out again).` };
         if (reg) return { status: 'resolved', line: `PAYS — the Guild registration fee, ${price} gold: registered at Guild Rank ${content.rules.guild.ranks[0]}; the crystal reads his Power Rank: ${power} (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Paid: ${formatGold(price)}. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it.` };
-        return { status: 'resolved', line: `ACCEPTS the offer — ${picksText(pick.picks)} for ${formatGold(price)}; he pays ${who(s, o.seller)}.` };
+        // User29 P11: a treatment the engine gave with the purchase, or holds, is told as the engine booked it
+        const care = [...(booked.treated || []), ...(booked.held || [])].map((x) => treatmentText(s, x));
+        return { status: 'resolved', line: `ACCEPTS the offer — ${picksText(pick.picks)} for ${formatGold(price)}; he pays ${who(s, o.seller)}.${care.length ? ' ' + care.join(' ') : ''}` };
     },
     // Patch 9C-2c (src/v4/passive_growth.js): his answer to a development the engine offers him (a POSSIBLE PASSIVE);
     // 9C completion: the older names of development.accept/decline, for a Passive (an offered Skill's id goes there too)
@@ -2691,7 +2709,8 @@ const HANDLERS = {
             const shares = ready.ok && s.party ? (() => {
                 const t = clone(s);
                 const dry = completeContract(t, content, t.quests[q.id], (e) => applyEvent(t, e), { step: c.seq, c: cc, partial });
-                const paid = (dry.transfers || []).map((x) => `${who(s, x.to)} ${formatGold(x.gold)}`);
+                // User29 P12: a share kept for an absent companion is told as held by the Guild, not as paid to it
+                const paid = (dry.transfers || []).map((x) => x.custody ? `${who(s, t.party?.claims?.[x.claim]?.who || 'guild')} ${formatGold(x.gold)} (held by the Guild for them)` : `${who(s, x.to)} ${formatGold(x.gold)}`);
                 return dry.ok && paid.length ? ` From it the engine pays the shares at once on his arrival: ${paid.join(', ')}; Alaric keeps ${formatGold(dry.pay - dry.transfers.reduce((n, x) => n + x.gold, 0))}. Nobody splits the coin by hand afterwards.` : '';
             })() : '';
             ctx.conditionals.push({ seq: c.seq, kind: 'turn_in', quest: q.id, condition: 'arrive_guild_hall', hall: go.guild_candidate ? null : go.to, ...(go.guild_candidate ? { guild_candidate: true, go_seq: go.seq } : {}), ...(partial ? { partial: true } : {}) });

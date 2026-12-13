@@ -14,7 +14,7 @@ import { deriveCharacter } from './derived.js';
 import { formatGold } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
 import { damagePreview, combatTargets, targetLabel } from './combat.js';
-import { sceneHandle, tacticalHere, sideOf } from './v4/scene_handles.js';
+import { sceneHandle, tacticalHere, sideOf, sellerHandle } from './v4/scene_handles.js';
 import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
 import { skillOf } from './content.js';
@@ -351,7 +351,7 @@ export function worldPanel(state, content, reply = {}) {
     if (!market.encounter && (!reply.events?.length || reply.events.some(e => ['offer.created', 'scene.moved', 'scene.entered', 'scene.left'].includes(e.t)))) {
         for (const offer of Object.values(market.offers || {}).filter(o => o.status === 'open' && !o.bid && !o.gate
             && !offerAvailability(market, o)).slice(-6)) {
-            lines.push(...offerCard(market, content, offer).map(sys));
+            lines.push(...offerCard(market, content, offer, { seller: sellerHandle(market, content, offer.seller) }).map(sys));
         }
     }
     return lines.join('\n');

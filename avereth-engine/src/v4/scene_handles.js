@@ -59,6 +59,14 @@ export function sceneHandle(state, content, id, { c = null } = {}) {
     return `${info.base} ${LETTERS[idx] || idx + 1}`;
 }
 
+/**
+ * User29 P13: a seller in the player's trade panels as Alaric knows them: the name he knows, else the scene's handle of
+ * the person ("Innkeeper", "Innkeeper B"); with no record of the person no name at all ("unknown seller").
+ */
+export function sellerHandle(state, content, id) {
+    return state.entities?.[id] ? sceneHandle(state, content, id) : 'unknown seller';
+}
+
 export function sceneHandles(state, content, ids = state.scene?.present || []) {
     return Object.fromEntries(ids.filter((id) => id !== 'pc' && state.entities?.[id]).map((id) => [id, sceneHandle(state, content, id)]));
 }

@@ -262,6 +262,8 @@ export const STATE_REGIONS = {
         }
         for (const [id, r] of Object.entries(state.party?.claims || {}))
             if (!isInt(r.amount) || !isInt(r.paid) || r.paid < 0 || r.paid > r.amount) p.push(`party claim ${id}: paid ${r.paid} of ${r.amount} gold`);
+            // User29 P12: what the Guild holds for them is part of the claim, never more than its unpaid rest
+            else if (r.custody && (!isInt(r.custody.amount) || r.custody.amount <= 0 || r.paid + r.custody.amount > r.amount)) p.push(`party claim ${id}: ${r.custody.amount} gold held beside ${r.paid} paid of ${r.amount}`);
     },
     // S6: a fighter's band is one of the bands; on a fight's line (.279 K4) every fighter has a whole position within its
     // edges and every position belongs to a person or creature of the world (present bystanders stand on it too)

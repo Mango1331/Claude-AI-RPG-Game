@@ -73,6 +73,15 @@ export function settledShares(s, { who = null, within = 3 } = {}) {
         .map((r) => ({ who: r.who, source: r.source, title: s.quests?.[r.source]?.title || r.source, paid: r.paid }));
 }
 
+/**
+ * User29 P12 (Fachplan §6 P12, E6/F7; GPT-FP05; §16.2): the part of a claim the Guild holds for an absent companion
+ * (custody) and what is still owed by Alaric: the effective open rest = amount − paid − held, never negative. A held part
+ * is no debt of his: payClaim, every reader of open claims and the reconciliation read the open rest; only its pickup
+ * (custodyPickups) turns exactly the held amount into paid.
+ */
+export const heldOf = (r) => (Number.isSafeInteger(r?.custody?.amount) && r.custody.amount > 0 ? r.custody.amount : 0);
+export const openOf = (r) => Math.max(0, (r?.amount || 0) - (r?.paid || 0) - heldOf(r));
+
 export function questEntitlement(rows) {
     return Math.max(0,...rows.map(r=>r.entitlement ?? r.amount),rows.reduce((n,r)=>n+r.paid,0));
 }
@@ -88,7 +97,7 @@ export function claim(s, emit, agreement, source, amount, {amend=false}={}) {
         const total=amend ? Math.max(amount,prior.reduce((n,row)=>n+row.paid,0)) : Math.max(amount,questEntitlement(prior));
         const vested=total-prior.slice(1).reduce((n,r)=>n+r.paid,0);
         for (const row of prior) {
-            const due=row.id===id ? vested : row.paid;
+            const due=row.id===id ? Math.max(vested,row.paid+heldOf(row)) : row.paid+heldOf(row);
             const combined=row.id===id && prior.length>1;
             if (row.amount!==due || combined && row.entitlement!==total)
                 emit({t:'party.claim',d:{...row,amount:due,...combined?{entitlement:total}:{},agreement:agreement.id,previous:row.revision}});
@@ -101,11 +110,11 @@ export function claim(s, emit, agreement, source, amount, {amend=false}={}) {
 }
 
 export function payClaim(s, emit, row, gold) {
-    if (!row || row.revision !== s.party?.claims[row.id]?.revision || !Number.isSafeInteger(gold) || gold <= 0 || gold > row.amount - row.paid ||
+    if (!row || row.revision !== s.party?.claims[row.id]?.revision || !Number.isSafeInteger(gold) || gold <= 0 || gold > openOf(row) ||
         !s.scene.present.includes(row.who) || s.entities[row.who]?.status === 'dead' ||
         !s.entities[row.who]?.sheet || s.entities.pc.sheet.gold < gold) return false;
     const same=s.quests[row.source] ? Object.values(s.party.claims).filter(r=>r.source===row.source && r.who===row.who) : [];
-    if (same.length && same.reduce((n,r)=>n+r.paid,gold)>questEntitlement(same)) return false;
+    if (same.length && same.reduce((n,r)=>n+r.paid+heldOf(r),gold)>questEntitlement(same)) return false;
     const why = row.agreement ? 'Party agreement ' + row.agreement : 'Shared quest reward '+row.source;
     for (const [id,delta] of [['pc',-gold],[row.who,gold]])
         emit({t:'coin.changed',d:{id,value:s.entities[id].sheet.gold + delta,delta,why}});
@@ -152,10 +161,50 @@ export function settleQuest(s, emit, q, pool = q.payout_gold || 0) {
             agreement:null,amount:shares[who],paid:0,previous:0}});
     }
     const workers=new Set(Object.values(s.party?.claims || {}).filter(r=>r.source===q.id).map(r=>r.who));
+    let direct=0;
     for (const who of workers) {
         const row=Object.values(s.party.claims).find(r=>r.who===who && r.source===q.id);
         // Also reconcile an older vested fee when its owner has already left.
         const due=row.agreement ? claim(s,emit,s.party.agreements[row.agreement],q.id,row.amount) : row;
-        payClaim(s,emit,due,due.amount-due.paid);
+        if (payClaim(s,emit,due,openOf(due))) direct+=openOf(due);
     }
+    // User29 P12 (E6): the Guild keeps the open share of every absent, living companion with a profile and holds it for
+    // them (pickup at any Guild hall, custodyPickups): booked after the reconciliation, from the payout Alaric just got
+    // (its gross record stays), at most what the payout covers beyond the shares paid directly now; a rest it does not
+    // cover (a fixed fee above the payout) stays his debt under the existing rule. Nothing twice, no coin made.
+    let cover=Math.max(0,(pool || 0)-direct);
+    for (const who of workers) {
+        const row=Object.values(s.party.claims).find(r=>r.who===who && r.source===q.id);
+        const open=openOf(row);
+        if (!open || s.scene.present.includes(who) || s.entities[who]?.status==='dead' || !s.entities[who]?.sheet) continue;
+        const gold=Math.min(open,cover,s.entities.pc.sheet.gold);
+        if (gold<=0) continue;
+        cover-=gold;
+        const why='Guild custody: '+(q.title || q.id);
+        emit({t:'coin.changed',d:{id:'pc',value:s.entities.pc.sheet.gold-gold,delta:-gold,why}});
+        emit({t:'transaction.completed',d:{from:'pc',to:'guild',gold,for:why,at:s.scene.at,claim:row.id,custody:true}});
+        emit({t:'party.claim',d:{...row,custody:{amount:heldOf(row)+gold,by:q.source?.branch || null,since:{turn:s.turn,minute:s.clock?.minute ?? 0}},previous:row.revision}});
+    }
+}
+
+/**
+ * User29 P12 (F7): a companion the Guild holds a share for collects it at any Guild hall where they stand in Alaric's
+ * scene: exactly the held amount turns into paid, by the claim's own id, once (the engine knows presence only from his
+ * scene: the next shared visit of a hall). Another person of the same name collects nothing: only the claim's own id.
+ * @returns {{who: string, gold: number, source: string}[]}
+ */
+export function custodyPickups(s, emit, inHall) {
+    const out=[];
+    if (!inHall) return out;
+    for (const row of Object.values(s.party?.claims || {})) {
+        const gold=heldOf(row);
+        if (!gold || !s.scene.present.includes(row.who) || s.entities[row.who]?.status==='dead' || !s.entities[row.who]?.sheet) continue;
+        const why='Guild custody: '+(s.quests?.[row.source]?.title || row.source);
+        emit({t:'coin.changed',d:{id:row.who,value:s.entities[row.who].sheet.gold+gold,delta:gold,why}});
+        emit({t:'transaction.completed',d:{from:'guild',to:row.who,gold,for:why,at:s.scene.at,claim:row.id,custody:true}});
+        const { custody: _held, ...rest } = row;
+        emit({t:'party.claim',d:{...rest,paid:row.paid+gold,previous:row.revision}});
+        out.push({who:row.who,gold,source:row.source});
+    }
+    return out;
 }

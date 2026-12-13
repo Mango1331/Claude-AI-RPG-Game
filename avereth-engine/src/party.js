@@ -1,6 +1,6 @@
 import { allyAssets, decisionOf } from './v4/surrender.js';
 import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
-import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee } from './party_rewards.js';
+import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee, heldOf, openOf } from './party_rewards.js';
 import { deriveCharacter, fullMana } from './derived.js';
 import { hash32, normText } from './util.js';
 import { regardTurn, ownConcern } from './knowledge.js';
@@ -608,7 +608,9 @@ export function partySummary(s) {
     for (const a of agreementsOf(s).filter(a=>a.phase==='open' || (s.party.members[a.who]?.mode!=='left' && s.party.members[a.who]?.agreement===a.id)))
         lines.push(a.id+' · '+a.phase+' · '+a.proposer+' / '+a.who+' · '+a.terms.text+
             (a.installmentOn?' · '+a.terms.installment+' gold on account of '+questFee(s.quests[a.terms.quest],a.terms)+' gold total':''));
-    for (const r of claimsOf(s).filter(r=>r.amount>r.paid)) lines.push(r.id+' · '+(r.amount-r.paid)+' gold owed to '+r.who);
+    // User29 P12: a share the Guild holds for them is no debt of Alaric's (party_rewards.js openOf)
+    for (const r of claimsOf(s).filter(r=>openOf(r)>0)) lines.push(r.id+' · '+openOf(r)+' gold owed to '+r.who);
+    for (const r of claimsOf(s).filter(r=>heldOf(r)>0)) lines.push(r.id+' · '+heldOf(r)+' gold held by the Guild for '+r.who+' (not owed by Alaric; collected at a Guild hall)');
     return lines;
 }
 
@@ -653,7 +655,7 @@ export function partyView(s,content,compact=false,who=null) {
     }
     if (!compact) {
         for (const a of agreementsOf(s).filter(a=>!who || a.who===who)) lines.push(a.phase+' · '+(s.entities[a.who]?.name || a.who)+' · '+a.terms.text);
-        for (const r of claimsOf(s).filter(r=>!who || r.who===who)) lines.push(r.id+' · '+r.paid+'/'+r.amount+' gold paid'+(r.paid<r.amount?' · #party pay '+r.id+' <gold>':'')+
+        for (const r of claimsOf(s).filter(r=>!who || r.who===who)) lines.push(r.id+' · '+r.paid+'/'+r.amount+' gold paid'+(heldOf(r)?' · '+heldOf(r)+' gold held by the Guild':'')+(openOf(r)>0?' · #party pay '+r.id+' <gold>':'')+
             (s.entities[r.who]?.status==='dead'?' · payment blocked':''));
     }
     return lines.filter(Boolean);

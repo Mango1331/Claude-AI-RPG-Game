@@ -606,6 +606,40 @@
    },
    "reason": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js): Geprüft im Audit gegen N8 b7dc9559: einzige Abweichung ist entity.updated left von mon.crgeese_shallows an loc.alderwatch.old_bridge mit zusätzlich standing: true (at, minute, turn, leg unverändert); die zurückgelassenen Gänse stehen bei seiner Rückkehr wieder da. Dadurch ändern sich Ausgabe, Welt und der Extraktorprompt dieses Falls.",
    "cause": "N9-01-RETURN"
+  },
+  "hearth-243#57": {
+   "entry": "2d85d5f51462361f20b339e0108bc8f1952baf646968a87b4a3574a1bef4245b",
+   "fields": {
+    "output": "52f29cf1137c74d65eb8fefe4c0ad4a7d8c085919e74a318b6cd395d60960860",
+    "world": "05992ee022fa2886ac2d585d510c7f3e9540c13a30b4a53803eb21adb3ff598c",
+    "prompts": [
+     [
+      "plan",
+      "83c39fe7af9e08e7d5353e2a18be39deb30c464c88c5b3423eac3718401ef3fe"
+     ],
+     [
+      "narrator",
+      "12cf7e793a16220c982b1b91101bc75dc7b91cb30db52b44e5709d6c9493b44a"
+     ]
+    ]
+   },
+   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: Alaric gibt den Katakomben-Auftrag (90 gold) ohne Ossen ab; die Gilde behält Ossens offenen Anteil (45) ein und verwahrt ihn (coin.changed −45, transaction.completed pc→guild custody, party.claim custody 45) statt ihn als Schuld Alarics offen zu lassen; Abrechnungszeile \"Held by the Guild for: Ossen 45 gold … No outstanding shares\". Sonst gleich (zuvor nur durch eine Promptregel angenommen).",
+   "cause": "U29-P12"
+  },
+  "hearth-243#58": {
+   "entry": "784ed7081333fe5e51e5b82495aad348514c684511a7f4b7555a3044d7dd6b4b",
+   "fields": {
+    "output": "de021f348b984002033454901a4a0b5d1a45016829a15d5e247598bedf05ae6e",
+    "world": "213d1acc093c4093ce12d215456b99d1a7803bcc4c93e21785a710d39d88a221",
+    "prompts": [
+     [
+      "extract",
+      "bc861cc1c8e77078df2d4bddb0dda2ffaf9c151af6469155d555314f454d770c"
+     ]
+    ]
+   },
+   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: dieselbe Abgabe ohne Ossen auf dem Weg der Antwort (Ankunft in der Halle): Ossens Anteil 45 von der Gilde verwahrt statt offen; sonst gleich (zuvor nur durch eine Promptregel angenommen).",
+   "cause": "U29-P12"
   }
  }
 }

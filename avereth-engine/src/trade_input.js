@@ -4,6 +4,7 @@ import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, o
     tradeTermsWhy, purchaseQuantityLimit, paidWorkLine } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
 import { traderHere } from './v4/planner.js';
+import { knownPlace } from './v4/place_book.js';
 
 export function tradePartners(s) {
     if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
@@ -43,6 +44,21 @@ export function offerRows(s, o) {
     const lot = !!o?.bid && !o.lines.every(l => Number.isSafeInteger(l.price_gold));
     return { lot, rows: !o || lot ? [] : o.lines.filter(l => selectableLine(o, l))
         .map(line => ({ line, max: o.bid ? Math.min(line.qty, heldUnits(s, line.object)) : purchaseQuantityLimit(s, o, line) })) };
+}
+
+/** User29 P08: an offer with something to choose now (a selectable line, or a lot bid taken whole), by offerRows alone. */
+export function choosableOffer(s, o) {
+    const r = offerRows(s, o);
+    return r.lot || r.rows.length > 0;
+}
+
+/**
+ * User29 P09: the open offers he heard at another known place (or whose seller is not here), as information only: no
+ * gate, no Guild stock, no bid; the place known to him (place_book.knownPlace). Nothing here can be bought.
+ */
+export function remoteOffers(s) {
+    return Object.values(s.offers || {}).filter(o => o.status === 'open' && !o.gate && !o.canon && !o.bid && o.at
+        && ['another offer location', 'the seller is not here'].includes(offerLocationWhy(s, o)) && knownPlace(s, o.at));
 }
 
 export function localOffers(s, party) {

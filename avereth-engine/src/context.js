@@ -1,4 +1,5 @@
 import { partySummary } from './party.js';
+import { heldOf, openOf } from './party_rewards.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
 import { occasionLines } from './v4/hint_slot.js';
@@ -1181,7 +1182,7 @@ export function buildContext(state, content, opts = {}) {
     const lastReward=state.credits?.findLast(c=>c.quest && c.at===state.scene.at && state.turn-c.turn<=3 && c.turn<state.turn);
     if (lastReward) {
         const claims=Object.values(state.party?.claims || {}).filter(a=>a.source===lastReward.quest);
-        const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatGold(a.paid)} paid to date${a.amount>a.paid?', '+formatGold(a.amount-a.paid)+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
+        const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatGold(a.paid)} paid to date${heldOf(a)?', '+formatGold(heldOf(a))+' held by the Guild for them (not owed by Alaric)':''}${openOf(a)>0?', '+formatGold(openOf(a))+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
         add('settled_reward',`RECENT GUILD SETTLEMENT: ${lastReward.for}, ${formatGold(lastReward.gold)} already received.${history.length?' '+history.join(' · '):''}`,0);
     }
     if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${anyLabel(state, content, p.by)}${p.service === 'lodging' ? '' : ' (the service itself is still owed)'}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);

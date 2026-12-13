@@ -3,7 +3,7 @@ import { applyEvent } from '../state.js';
 import { truth, sharedHistory, historyText, regardLines, ownConcern, anyLabel } from '../knowledge.js';
 import { Dice } from '../rng.js';
 import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk, invitationSituation, sameInvitationSituation } from '../party.js';
-import { payClaim, vestOnLeave } from '../party_rewards.js';
+import { payClaim, vestOnLeave, openOf } from '../party_rewards.js';
 import { contractReady } from './guild.js';
 import {canFight, lineBand} from '../party_line.js';
 import { sceneHandle, tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
@@ -108,7 +108,7 @@ export function partyControls(s, content = null) {
             : {act:'wait',ref:id,label:'Hier warten · '+name});
     }
     for (const row of Object.values(s.party?.claims || {})) {
-        const due = row.amount - row.paid;
+        const due = openOf(row);
         if (due > 0 && available(s, row.who) && s.entities.pc.sheet.gold >= due)
             actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' gold · '+(s.quests[row.source]?.title || row.source)});
     }
@@ -135,7 +135,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         const row = payment && s.party?.claims?.[payment[1]];
         if (!row || !payClaim(s, emit, row, Number(payment[2])))
             return result('Select an outstanding claim and an affordable amount in gold for its present recipient.');
-        return result((s.entities[row.who].name || row.who)+' received '+payment[2]+' gold. Outstanding: '+(row.amount-row.paid-Number(payment[2]))+' gold.');
+        return result((s.entities[row.who].name || row.who)+' received '+payment[2]+' gold. Outstanding: '+(openOf(row)-Number(payment[2]))+' gold.');
     }
     const active=membersOf(s).filter(m=>m.mode!=='left');
     const memberEvent=(who,mode,extra={})=>{

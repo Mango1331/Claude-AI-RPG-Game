@@ -1,4 +1,5 @@
-import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft } from './trade_input.js';
+import { offerRows, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft, choosableOffer, remoteOffers } from './trade_input.js';
+import { sellerHandle } from './v4/scene_handles.js';
 import { offerLocationWhy, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
 import { personLabel } from './v4/catalog.js';
@@ -72,9 +73,12 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     party.id = 'avereth-trade-party'; source.id = 'avereth-trade-offer'; output.id = 'avereth-trade-why';
     confirm.id = 'avereth-trade-confirm'; ask.id = 'avereth-trade-ask'; free.id = 'avereth-trade-draft'; companion.id = 'avereth-trade-roleplay';
     confirm.setAttribute('aria-describedby','avereth-trade-why'); free.setAttribute('aria-describedby','avereth-trade-why');
-    buttons.append(confirm,ask,free,companionLabel); trade.append(title,party,source,purse,rows,output,buttons); parent.append(trade);
+    // User29 P09: the open offers heard elsewhere, information only (no control buys from here)
+    const elsewhere = element('details'), elsewhereTitle = element('summary'), elsewhereList = element('div');
+    elsewhere.id = 'avereth-trade-elsewhere'; elsewhere.append(elsewhereTitle, elsewhereList); elsewhere.hidden = true;
+    buttons.append(confirm,ask,free,companionLabel); trade.append(title,party,source,purse,rows,output,buttons,elsewhere); parent.append(trade);
 
-    let s, content, stamp, offers = [], selectedLot = false;
+    let s, content, stamp, offers = [], selectedLot = false, picked = false;
     const offer = () => offers.find(o => o.id === source.value);
     function choice(renegotiate) {
         const o = offer();
@@ -120,7 +124,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
                 numberField(rows,item.id,item.name,qty,1,'Bestand ' + qty);
             }
         } else if (o) {
-            const cards = !o.bid && offerCard(s,content,o);
+            const cards = !o.bid && offerCard(s,content,o,{seller:sellerHandle(s,content,o.seller)});
             for (const [i,l] of o.lines.entries()) {
                 const label = o.bid ? l.what + ' ×' + l.qty + (Number.isInteger(l.price_gold) ? ' · ' + l.price_gold + ' gold' : '') : cards[i];
                 const row = choosable.rows.find(r => r.line === l);
@@ -132,17 +136,33 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         }
         updatePrice();
     }
-    function drawSources() {
-        offers = localOffers(s,party.value);
+    // User29 P08: what can be chosen now comes first and is the default (the newest of it, else a bid, else his own
+    // inventory); an offer with nothing to choose now stays in the list, last and marked as information. A choice he made
+    // himself stays while it is still in the list (keep)
+    function drawSources(keep = false) {
+        const prev = source.value;
+        const all = localOffers(s,party.value);
+        const open = all.filter(o => choosableOffer(s,o)), info = all.filter(o => !choosableOffer(s,o));
+        offers = [...open, ...info];
         source.replaceChildren();
         for (const o of offers) {
-            const label = (o.bid ? 'Gebot' : 'Kaufen') + ' · ' + o.lines.map(l=>l.what).join(', ');
+            const label = (o.bid ? 'Gebot' : 'Kaufen') + ' · ' + o.lines.map(l=>l.what).join(', ') + (info.includes(o) ? ' · nur Auskunft: nichts davon ist jetzt kaufbar' : '');
             source.add(new Option(label,o.id));
         }
         source.add(new Option('Verkaufen · eigenes Inventar','inventory'));
         source.add(new Option('Sortiment erfragen','catalog'));
-        source.value = offers.find(o=>o.bid)?.id || offers[0]?.id || 'inventory';
+        const newest = open.reduce((a, o) => (!a || (o.turn ?? 0) >= (a.turn ?? 0) ? o : a), null);
+        if (keep && picked && [...source.options].some(x => x.value === prev)) source.value = prev;
+        else { picked = false; source.value = newest?.id || offers.find(o=>o.bid)?.id || 'inventory'; }
         drawRows();
+    }
+    function drawElsewhere() {
+        const far = remoteOffers(s);
+        elsewhere.hidden = !far.length;
+        elsewhereTitle.textContent = 'Offene Angebote anderswo (' + far.length + ')';
+        elsewhereList.replaceChildren(...far.map(o => element('div', sellerHandle(s,content,o.seller) + ' · ' + (s.places?.[o.at]?.name || 'ein anderer Ort') + ' · '
+            + o.lines.map(l => l.what + (Number.isInteger(l.price_gold) ? ' ' + (l.qty > 1 ? l.qty + ' für ' : '') + l.price_gold + ' gold' : '') + ((l.terms ?? 'firm') !== 'firm' ? ' (nicht verbindlich)' : '')).join(', ')
+            + ' · früheres Angebot, kann sich geändert haben')));
     }
     function draw(trading = trade.open) {
         const now = revision();
@@ -154,18 +174,20 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
             for (const id of tradePartnerOrder(s)) party.add(new Option(personLabel(s,content,id),id));
             if ([...party.options].some(o=>o.value===prev)) party.value = prev;
             purse.textContent = 'Guthaben ' + s.entities.pc.sheet.gold + ' gold';
-            drawSources();
+            drawSources(true); drawElsewhere();
         }
     }
     trade.ontoggle = () => { if (trade.open && !trade.hidden) draw(true); };
-    party.onchange = drawSources; source.onchange = drawRows; rows.oninput = updatePrice;
+    party.onchange = () => { picked = false; drawSources(); }; source.onchange = () => { picked = true; drawRows(); }; rows.oninput = updatePrice;
     return function refresh(state, data) {
         content = data; s = state;
         const partners = tradePartners(s);
         trade.hidden = !partners.length;
         if (trade.hidden) trade.open = false;
-        const count = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o)).length;
-        title.textContent = count ? 'Handel · ' + count + (count === 1 ? ' Angebot' : ' Angebote') : 'Handel';
+        // User29 P08: the title counts what can be chosen now; offers with nothing to choose are "Auskünfte"
+        const here = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o));
+        const count = here.filter(o => choosableOffer(s,o)).length, info = here.length - count;
+        title.textContent = 'Handel' + (count ? ' · ' + count + (count === 1 ? ' Angebot' : ' Angebote') : '') + (info ? (count ? ' + ' : ' · ') + info + (info === 1 ? ' Auskunft' : ' Auskünfte') : '');
         if (trade.open && stamp !== revision()) draw();
     };
 }

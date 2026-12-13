@@ -1,5 +1,5 @@
 import { partySummary } from '../party.js';
-import { settledShares } from '../party_rewards.js';
+import { settledShares, openOf } from '../party_rewards.js';
 import { offerAvailability, paidHere, leftText, purchaseQuantityLimit } from './trade.js';
 import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
 import { privateQuestsOf, questVisible } from '../content.js';
@@ -437,7 +437,7 @@ export function openDecisionTexts(state, content = null) {
 
 /** .185 (Z1.2; Rogue T40–T42: nobody knew the room was paid; the innkeeper asked for it four times, the planner bought it again). */
 export function paidHereTexts(state, content) {
-    return paidHere(state).map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; ${p.service === 'lodging' ? 'not owed, quoted or charged again' : `the service itself is still owed to him${p.units > 1 ? ` (${p.given} of ${p.units} given)` : ''}; not quoted or charged again, a new one only when he asks for another`}`);
+    return paidHere(state).map((p) => `${p.what || 'a bed here'}${p.gold !== null ? `, ${p.gold} gold` : ''} to ${sceneHandle(state, content, p.by) || p.by} (${p.by}): paid, booked by the engine; ${p.service === 'lodging' ? 'not owed, quoted or charged again' : `the service itself is still owed to him${p.units > 1 ? ` (${p.given} of ${p.units} given)` : ''}; not quoted or charged again, a new one only when he asks for another${p.service === 'healing' ? '; a paid treatment he asks to be given now is a buy with its words: the engine gives it, without coin' : ''}`}`);
 }
 
 const TRAVEL_WORDS = /\b(?:escort|journey|travel|road|cart|wagon|caravan|ship|boat|ferry|ride|guide|lead|depart|leave|deliver|destination|route|waystation)\b/i;
@@ -574,7 +574,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     for (const x of settledShares(state).filter((x) => state.scene.present.includes(x.who)))
         party.push(`Already settled: ${x.who}'s share of ${x.title} (${x.paid} gold) was paid by the engine at its turn-in; nothing of it is due. A payment to them now is a new, separate payment of his own.`);
     for (const row of Object.values(state.party?.claims || {})) {
-        if (row.paid < row.amount && state.scene.present.includes(row.who))
+        if (openOf(row) > 0 && state.scene.present.includes(row.who))
             party.push('For an actual payment toward '+(state.quests[row.source]?.title || row.source)+
                 ' use party act=pay, who='+row.who+', claim='+row.id+', amount in gold, money as the literal coin words (string). A general pay card does not settle this debt.');
     }

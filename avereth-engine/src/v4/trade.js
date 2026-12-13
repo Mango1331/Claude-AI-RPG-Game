@@ -19,6 +19,7 @@ import { trainingOfferWhy, usedLessons, lessonKey } from './growth.js';
 import { numbersIn, numberRuns, formatGold } from '../economy.js';
 import { commercialAnchor } from './finance_evidence.js';
 import { socialSince } from '../knowledge.js';
+import { deriveCharacter } from '../derived.js';
 
 const flat = text => normText(text || '').replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (text, part) => !!flat(part) && ` ${flat(text)} `.includes(` ${flat(part)} `);
@@ -631,7 +632,9 @@ export function paidServices(s, seller) {
     const owed = (x) => (lastingClaim(x) || (x.service === 'healing' && x.offer && x.line && !x.fulfilled && current(x)) || stay(x))
         && (x.service !== 'training' || !given.has(lessonKey(x)));
     return (s.services || []).filter((x) => x.by === seller && owed(x))
-        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x), ...(x.units > 1 ? { units: x.units, given: x.given ?? 0 } : {}) }))
+        .map((x) => ({ by: seller, service: x.service, offer: x.offer, line: offerLine(s.offers?.[x.offer], x.line), turn: x.turn ?? null, earlier: !current(x), ...(x.units > 1 ? { units: x.units, given: x.given ?? 0 } : {}),
+            // User29 P11: a held treatment is redeemed by its own unit id and patient (redeemTreatment)
+            ...(x.service === 'healing' && x.id && x.patient ? { id: x.id, patient: x.patient } : {}) }))
         .filter((x) => x.line);
 }
 
@@ -709,7 +712,8 @@ export function paidHere(s) {
  * @returns {{offer: string, line: string, by: string, what: string, how: string, units?: number}[]}
  */
 export function claimsGiven(before, s, events) {
-    const owed = (before.services || []).filter((x) => x.by && lastingClaim(x) && x.service !== 'training')
+    // User29 P11 (GPT-FP04): a held treatment is never given by a reply's story; only the engine gives it (redeemTreatment)
+    const owed = (before.services || []).filter((x) => x.by && lastingClaim(x) && x.service !== 'training' && x.service !== 'healing')
         .map((x) => ({ x, what: offerLine(before.offers?.[x.offer], x.line)?.what, left: (x.units ?? 1) - (x.given ?? 0) }))
         .filter((c) => c.what && c.left > 0 && s.services?.some((y) => y.offer === c.x.offer && y.line === c.x.line && !y.fulfilled));
     if (!owed.length) return [];
@@ -814,7 +818,7 @@ export function tradeContradictions(s, { before, deltas, positions, idOf = (x) =
     return out.filter((x) => { const k = `${x.seller}|${x.told}`; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
-export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null }) {
+export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = null, consent = null, treatNow = true }) {
     const live = s.offers[offer.id];
     const unavailable = offerAvailability(s, live);
     if (unavailable) return { error: unavailable };
@@ -902,24 +906,122 @@ export function bookPurchase(s, emit, { offer, picks, gold, objectId, content = 
         const id = freeObjectId(s, objectId(p.line.what));
         emit({ t: 'object.created', d: { object: { id, name: p.line.what, ...(p.line.appearance ? {appearance:p.line.appearance} : {}), kind: 'item', stack: p.units > 1, qty: p.units, unit: null, ...traits, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s.turn, how: 'bought', from: offer.seller } } } });
     }
+    const treated = [], held = [], ids = new Set();
     for (const p of picks.filter((x) => x.line.kind === 'service' && x.line.service !== 'guild_registration')) {
         // Each bought training line is a separate commitment, even in the same transaction and minute.
-        const namedPatients=p.line.service==='healing' && s.party ? Object.keys(s.party.members).filter(who=>{
-            const name=normText(s.entities[who]?.name || '');
-            return name && s.scene.present.includes(who) && (' '+normText(p.line.what)+' ').includes(' for '+name+' ');
-        }):[];
-        const patient=namedPatients.length===1 ? namedPatients[0]:null;
-        const id = p.line.service === 'training' || patient ? `svc:${s.turn}:${s.clock.minute}:${offer.seller}:${offer.id}:${p.line.id}` : null;
+        // User29 P11 (Fachplan §6 P11, GPT-FP04): so is every bought treatment: its own unit id and its patient (the one
+        // party member here the line names, else Alaric; none where it names another person here)
+        const patient = p.line.service === 'healing' ? treatmentPatient(s, p.line) : null;
+        const base = `svc:${s.turn}:${s.clock.minute}:${offer.seller}:${offer.id}:${p.line.id}`;
+        let id = p.line.service === 'training' || patient ? base : null;
+        for (let n = 2; id && (ids.has(id) || (s.services || []).some((x) => x.id === id)); n++) id = `${base}:${n}`;
+        if (id) ids.add(id);
         // GPT-P2-03 (review of Paket 2): the engine knows the offer and position it sold; the claim names them itself
         // (domain.js service.granted), never reconstructed from the seller and the words of the service
         // Arch-P5 fix (GPT-P34-05): a lasting claim of several pieces names them (claimsGiven gives them one by one)
-        const pieces = p.units > 1 && lastingClaim({ offer: offer.id, line: p.line.id, service: p.line.service || 'other' }) && p.line.service !== 'training' ? { units: p.units } : {};
+        const pieces = p.units > 1 && lastingClaim({ ...(id ? { id } : {}), ...(patient ? { patient } : {}), offer: offer.id, line: p.line.id, service: p.line.service || 'other' }) && p.line.service !== 'training' ? { units: p.units } : {};
         emit({ t: 'service.granted', d: { ...(id ? { id } : {}), ...(patient?{patient}:{}), service: p.line.service || 'other', what: p.line.what, by: offer.seller, at: s.scene.at, turn: s.turn, offer: offer.id, line: p.line.id, ...pieces } });
+        if (!patient) continue;
+        // E3: given now only where it is a treatment to be given now, by a provider here, to a patient here who is hurt;
+        // anything else is a held claim, given when his own words ask for it (redeemTreatment)
+        // (treatNow false: a purchase booked after the reply, which told no treatment: held, given when he asks for it)
+        const later = treatNow ? deferredTreatment(p.line) : 'it was bought after the reply, which told no treatment';
+        const r = later ? { held: later } : giveTreatment(s, content, { id, patient, by: offer.seller, units: pieces.units ?? 1, done: treated }, emit);
+        if (r.treated) treated.push(r.treated);
+        else held.push({ who: patient, what: p.line.what, by: offer.seller, why: r.held });
     }
     // .281 Etappe 5 (B5, S4; ENT-354): a position closes when nothing of it is left on offer; the other positions, and
     // the rest of a lot, stay open. The offer closes with its last open position (one event, as before .281).
     closeLines(s, emit, offer.id, picks.filter((p, i) => supply[i] - p.units <= 0).map((p) => p.line.id), 'accepted');
-    return { picks, gold };
+    return { picks, gold, ...(treated.length ? { treated } : {}), ...(held.length ? { held } : {}) };
+}
+
+// ------------------------------------------------------------------------------------------------ User29 P11
+// Fachplan §6 P11 (E3), GPT-FP04, §16.4: a paid treatment heals its patient once by floor(MaxHP × treatment_pct %), never
+// above the maximum, booked by the engine (service.fulfilled by its unit id and patient, then resource.changed) in the
+// turn it is given: in the purchase where it is a treatment to be given now, else when his own words redeem the held
+// claim. Never from a reply's story, never twice for one unit, never at full HP, never more than one per patient a turn.
+
+/** The patient a treatment line is for: the one party member here it names, else Alaric; null where it names another person here. */
+export function treatmentPatient(s, line) {
+    const text = ' ' + normText(line?.what || '') + ' ';
+    const named = (who) => { const name = normText(s.entities?.[who]?.name || ''); return !!name && text.includes(' for ' + name + ' '); };
+    const party = s.party ? Object.keys(s.party.members || {}).filter((who) => s.scene?.present?.includes(who) && named(who)) : [];
+    if (party.length === 1) return party[0];
+    if (party.length > 1) return null;
+    const others = (s.scene?.present || []).filter((who) => who !== 'pc' && named(who));
+    return others.length ? null : 'pc';
+}
+
+// A later look at the wound that comes with the treatment ("and a follow-up look tomorrow") is part of what he bought,
+// not a postponement of the treatment itself; it is left out before the line is read for one
+const FOLLOW_UP = /\b(?:(?:a|another)\s+)?(?:follow[- ]?up(?:\s+(?:look|visit|check))?|look\s+at\s+(?:it|the\s+wound|the\s+stitch\w*|him|you)|check(?:-?up)?(?:\s+on\s+(?:it|him|you|the\s+wound))?|(?:change|fresh|new)\s+(?:of\s+)?(?:the\s+)?(?:dressings?|bandages?|linen))\b[^,.;!?"”]{0,40}?\b(?:tomorrow|later|in\s+the\s+morning|in\s+(?:a|two|three|a\s+few)\s+days?|next\s+(?:week|day))\b(?:\s+if\s+[^,.;!?"”]*)?/g;
+const DEFERRED = /\b(?:tomorrow|tonight|in the morning|this evening|next (?:week|day)|later|when (?:you|he) (?:come|comes|get|gets) back|when (?:you|he) returns?|come back|reserv\w*|appointment|in advance|not now|not yet|after (?:supper|dinner|noon|dark)|at (?:dawn|noon|dusk|first light))\b/;
+
+/** Why a bought treatment line is not one to be given now (a time, a reservation, a condition), or null. */
+export function deferredTreatment(line) {
+    if (line?.condition) return 'it was offered on a condition';
+    for (const text of [line?.what, line?.said]) {
+        const rest = normText(String(text || '')).replace(FOLLOW_UP, ' ');
+        const m = rest.match(DEFERRED);
+        if (m) return `it was offered for later ("${m[0]}")`;
+    }
+    return null;
+}
+
+/**
+ * The engine gives one unit of a paid treatment now, or says why it is held. Provider and patient here, the patient
+ * alive and hurt, no other treatment of this patient this turn (done: those given in this step).
+ */
+export function giveTreatment(s, content, { id, patient, by, units = 1, done = [] }, emit) {
+    const person = s.entities?.[patient];
+    if (!content || !id || !person?.sheet) return { held: 'the engine cannot give it here' };
+    if (!(s.scene?.present || []).includes(by)) return { held: `${s.entities?.[by]?.name || by} is not here` };
+    if (!(s.scene?.present || []).includes(patient)) return { held: `${person.name || patient} is not here` };
+    if (person.status === 'dead') return { held: `${person.name || patient} is dead` };
+    if (done.some((x) => x.who === patient) || (s.services || []).some((x) => x.service === 'healing' && x.patient === patient && x.given_turn === s.turn))
+        return { held: `${person.name || patient} was already treated this turn` };
+    const max = deriveCharacter(person.sheet, content).maxHp;
+    const now = Number(person.sheet.hp ?? 0);
+    if (now >= max) return { held: `${patient === 'pc' ? 'Alaric' : person.name || patient} is at full HP` };
+    const pct = content.rules?.recovery?.treatment_pct ?? 30;
+    const gain = Math.min(Math.floor(max * pct / 100), max - now);
+    emit({ t: 'service.fulfilled', d: { id, patient, ...(units > 1 ? { units: 1 } : {}) } });
+    emit({ t: 'resource.changed', d: { id: patient, resource: 'hp', value: now + gain, why: `paid treatment by ${s.entities?.[by]?.name || by}` } });
+    return { treated: { who: patient, by, gain, hp: now + gain, max, service: id } };
+}
+
+/** The line the narrator and the planner read of a treatment the engine gave or holds. */
+export function treatmentText(s, x) {
+    const name = (id) => id === 'pc' ? 'Alaric' : s.entities?.[id]?.name || id;
+    return x.gain ? `TREATED — engine: ${name(x.who)} +${x.gain} HP (HP ${x.hp}/${x.max}; paid treatment by ${name(x.by)}). Tell the treatment as done; it heals nothing more.`
+        : `TREATMENT HELD — ${x.what}: paid, not given now (${x.why}); nothing healed. It stays his claim; it is given when he asks ${name(x.by)} for it with ${name(x.who)} there.`;
+}
+
+const TREAT_WORDS = /\b(?:treat\w*|heal\w*|stitch\w*|sew\w*|wounds?|dress\w*|bandag\w*|patch\w*|follow[- ]?up|tend\w*|physick\w*|surgeon|leech\w*|clean\w* (?:it|the wound|my wound)|what i paid for|already paid)\b/;
+
+/**
+ * The held treatment his words ask for: the claim of this provider these words name (claimFor), or the one held
+ * treatment of a provider here when his words speak of a treatment and name no other service.
+ */
+const GOODS_WORDS = /\b(?:potions?|draughts?|tonics?|elixirs?|vials?|flasks?|phials?|bottles?|jars?|pots?)\b/;
+export function heldTreatmentFor(s, seller, what, { loose = false } = {}) {
+    const direct = claimFor(s, seller, what);
+    if (direct) return direct.service === 'healing' && direct.id ? direct : null;
+    // loose (only where no open offer is meant): his words speak of a treatment, never of a ware ("a healing potion")
+    const words = normText(what || '');
+    if (!loose || !TREAT_WORDS.test(words) || GOODS_WORDS.test(words)) return null;
+    const by = seller ? [seller] : (s.scene?.present || []).filter((id) => id !== 'pc');
+    const held = by.flatMap((id) => paidServices(s, id)).filter((x) => x.service === 'healing' && x.id);
+    // units of one purchased line are alike: the oldest is given first; claims of different lines or providers are a question
+    return new Set(held.map((x) => `${x.by}|${x.offer}|${x.line.id}`)).size === 1 ? held[0] : null;
+}
+
+/** His words redeem a held treatment (Fachplan §6 P11 point 3): the engine gives it as in a purchase, or says why not. */
+export function redeemTreatment(s, content, claim, emit) {
+    const units = claim.units ?? 1;
+    const r = giveTreatment(s, content, { id: claim.id, patient: claim.patient, by: claim.by, units }, emit);
+    return r.treated ? { treated: r.treated } : { held: { who: claim.patient, what: claim.line.what, by: claim.by, why: r.held } };
 }
 
 // Equipped dynamic gear is catalogued as item.obj.<id>. It is still the same physical object,

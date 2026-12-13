@@ -94,18 +94,20 @@ test('C03: a turn-in on arrival names the shares the engine pays; the next turn 
     assert.equal(coin(t271.state), coin(s271) - 35);
 });
 
-test('C03 protection: the direct turn-in keeps its line; an absent member\'s share stays outstanding and is no settled share', () => {
+// User29 P12 (E6): until P12 an absent member's share stayed outstanding as Alaric's debt; since P12 the Guild keeps it at
+// the turn-in and holds it for them (collected at a Guild hall): still no settled share, and no payment of his is asked
+test('C03 protection: the direct turn-in keeps its line; an absent member\'s share is held by the Guild, no settled share and no debt of his', () => {
     const desk = atArea('c269'); desk.scene.at = 'loc.glassmere.guild_hall';
     const direct = player(desk, 269, 'I turn in the wolf contract.', [{ seq: 1, type: 'quest.turn_in', quest: 'quest.thin_the_downs_wolves', quote: 'I turn in the wolf contract.' }]);
     assert.match(lines(direct), /pays 70 gold\. Paid now: Corren 35 gold\. Alaric retains 35 gold from the payout; wallet 109 gold\. No outstanding shares\./);
     const alone = atArea('c270'); alone.scene.present = alone.scene.present.filter((x) => x !== 'npc.corren');
     const raw = structuredClone(R.c270.raw); for (const d of raw.deltas) if (d.type === 'arrive') d.with = [];
     const w = applyWorld(alone, content, raw, { msg: 270, prose: R.c270.mes });
-    assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. .* Outstanding: Corren 35 gold/);
+    assert.match(w.system.find((x) => x.startsWith('TURNED IN')), /Paid now: no transfers\. Held by the Guild for: Corren 35 gold \(kept from the payout, collected at any Guild hall; not owed by Alaric\)\. .* No outstanding shares\./);
     const back = structuredClone(w.state); back.scene.present.push('npc.corren'); back.turn += 1;
     const cat = catalogOf(back);
     assert.doesNotMatch(cat, /Already settled/);
-    assert.match(cat, /For an actual payment toward Thin the Downs Wolves use party act=pay, who=npc\.corren/);
+    assert.doesNotMatch(cat, /party act=pay, who=npc\.corren/);
 });
 
 test('A01/B01: his own canonical registration fee is paid once from his words; a question, a foreign quote or a wrong amount pays nothing', () => {

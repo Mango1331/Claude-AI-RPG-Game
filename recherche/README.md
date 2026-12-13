@@ -6,7 +6,7 @@ Wegweiser zu Berichten, nicht zweite Statusdatei. Aktuelle Arbeiten und Freigabe
 
 | Etappe | Quellen |
 |---|---|
-| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung und interne Abnahme](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 zurückgestellt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
+| User29-Verbesserungspatch .288 (Experiment), 13.12.2026 | [Umsetzung, interne Abnahme, GPT-Review und Restkorrekturen](AVERETH_USER29_VERBESSERUNGSPATCH_UMSETZUNG_UND_ABNAHME.md) · [Fachplan P01–P35 (P03 zurückgestellt)](AVERETH_USER29_VERBESSERUNGSPATCH_FACHPLAN.md) · [User29-Originale und Reviews](../testrun_10b/user-20261212-092111-287/README.md) |
 | User28, N10.1, 12.12.2026 | [Originale und GPT-/Claude-Reviews](../testrun_10b/user-20261212-025145-287/README.md) |
 | N10/N10.1, Suche und PER | [Umsetzung und gezielte Abnahme](AVERETH_N10_JAGDSUCHE_UND_PER.md) |
 | N9, Abschlusskorrektur | [Bericht](AVERETH_N9_ABSCHLUSSKORREKTUR.md) |

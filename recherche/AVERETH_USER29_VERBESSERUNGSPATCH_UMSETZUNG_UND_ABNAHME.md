@@ -401,3 +401,107 @@ Remote geprüft: main `de56d72741a5918afe87243f888d1ad9c248632e`, Experiment `a9
 Nur GPT-U29-01–03 gezielt korrigieren, mit wenigen betroffenen Rot-/Grün- und Schutztests; P17 ist der wichtigste. Keine erneute volle historische Replay-Untersuchung, keine automatische Release-Wiederholung, keine zweite umfassende Korrekturrunde. Bei mechanischem P17/P04-Diff betroffene Replays und bei P27 den passenden UI-/HUD-Test gezielt prüfen. Den Abschlussbericht mit den Korrekturcommits und verbleibenden Grenzen ergänzen, dann kurze Diffprüfung. P33 und die genannten Modellgrenzen bewusst beobachten. Alte offene Replay-Abweichungen sind unverändert kein Grund für eine allgemeine reguläre Produktfreigabe. Für einen persönlichen Experimenttest nach Nutzerentscheidung neuen Spielstand mit vollständiger aktualisierter Engine inkl. content/names und Narratorkarte .288 verwenden; Lorebook v0.15 bleibt. Keine Save-Migration oder Aussage einer unabhängigen Freigabe alter Chats.
 
 **Keine Produktänderung durch diesen Review.** Kein weiterer Auftrag ausgeführt, keine Freigabe eines persönlichen Spiels oder regulären Produktstands.
+
+## 14. Restkorrekturen GPT-U29-01 bis 03 – 13.12.2026
+
+Umgesetzt sind nur die drei Korrekturpunkte aus §13.2. Die übrigen 34 Patchpunkte und die Nutzerentscheidungen bleiben unverändert. P33 und die Beobachtungspunkte aus §13.3 wurden nicht bearbeitet. Es gab keine neue Fachplanung und keinen Architekturumbau. Version und Verträge sind unverändert (Engine `4.3.0-c.6.6.288`, Narratorkarte `.288`, `extract-6.1-exp-u29`): Die Korrekturen ändern weder Prompt noch Vertrag.
+
+| | Commit |
+|---|---|
+| Ausgangsstand | `a95b8ca0` |
+| Korrekturen | [`a4274641`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/a4274641cf237beeb6bddd2138c766fb69489767) auf `experiment/287-architecture-simplification` |
+
+### 14.1 Änderungen
+
+**GPT-U29-01 – P17 (`src/v4/world.js`)**
+- *Neuanlage bei belegter Neueinführung* (`newBearer`): Die Person gilt als neuer Namensvetter (`namesake_of`) eines nur vom Hörensagen bekannten NPC, wenn alle vier Belege zusammenkommen:
+  - eine eigene Referenz der Zeile (`ownRef`: nicht die bekannte ID, keine andere bekannte ID, nicht bloß der Name);
+  - eine Arbeit, die der bekannten widerspricht (`roleConflict`);
+  - die Antwort zeigt die Person mit diesem Namen und dieser Arbeit;
+  - keine Wiedererkennung („Tam again“, „the same Tam“, `returning`).
+- Original #152: Der Physicker-Gehilfe „Tam (Physicker's Boy)“ wird jetzt **angelegt**, neben dem abwesenden Holzfäller `npc.tam`. Dieser bleibt unberührt, nichts wird zusammengeführt.
+- Ohne einen der Belege bleibt die Identität offen (`identity_ambiguous`). Das gilt zum Beispiel ohne eigenen Ref, ohne den Jungen in der Antwort oder bei derselben Arbeit. Bei derselben Arbeit gilt die bestehende Regel „erstes Treffen mit gehörtem Merkmal“. Es gibt keine pauschale Regel „anderer Ort oder Beruf = neuer NPC“.
+- *Rückkehrbeleg* (`recognition`): `returning` zählt nur noch als Wiedererkennung, wenn das Zitat:
+  - in der Antwort steht und mindestens drei Wörter hat;
+  - und entweder ein Wort der Wiederkehr oder Gleichheit trägt (again, came/was back, recognised, same …) oder ein bekanntes Merkmal der Person (ihre Arbeit).
+  Ein beliebiges Zitat wie „he said to the boy“ ist kein Beleg mehr.
+- *Anwesender Namensvetter*: Eine anwesende Person bleibt sie selbst, außer die Antwort führt erkennbar eine neue Trägerin des Namens ein. Dafür müssen zusammenkommen:
+  - eine eigene Referenz der Zeile, nicht die ID der Anwesenden;
+  - eine widersprechende Arbeit;
+  - eine Einführung im Text („named Tam“, „Tam turned out to be a …“).
+  Dann gilt die Zeile als Namensvetter. Mit ihrer ID, derselben Arbeit oder ohne Einführung bleibt sie die Anwesende.
+- Unverändert (wie GPT empfohlen): die bisherigen Rückkehrpfade, auch der kalibrierte Rückfall auf ID oder ganzen Namen bei persönlich Bekannten. Ebenso P18.
+
+**GPT-U29-02 – P27 (`src/action_text.js`)**
+- Der natürliche Satz nennt beim Angriff mit Annäherung das eigene Bewegungsziel `move_target` getrennt vom Angriffsanker:
+  - anderes Ziel: „I close in on Goblin Lookout A and try Cleave on Goblin Lookout B.“;
+  - `null`: „I close in and try Cleave on …“;
+  - Band: „… on the MEDIUM band where Goblin Lookout B stands.“
+- Eine alte Auswahl ohne das Feld behält den bisherigen Satz.
+- Einordnung: Der HUD-Composer sendet Schritt und Angriff als Phase; deren Sätze nannten die Schritte schon getrennt. Betroffen waren Auswahlen der Form `attack` + `approach` + `move_target`, die als Format zulässig sind und von der Prüfung angenommen werden.
+
+**GPT-U29-03 – P04 (`src/v4/scene_handles.js sceneSprint`)**
+- Ein Sprint ohne Ziel bewegt sich nur unter den sichtbaren taktischen Gegnern, in beiden Schritten und in der Endbedingung.
+- Ein verdeckter oder voll gedeckter Gegner wird nicht mitbewegt und beendet den Sprint nicht. Er erscheint auch nicht in der Vorschau oder in den Buchungen.
+- Der Schritt aus P01 und die Distanzarchitektur sind unverändert.
+
+### 14.2 Tests
+
+Rot/Grün: Jeder neue Zielfall ist am Stand `a95b8ca0` rot und nach der Korrektur grün.
+
+| Datei | Inhalt | Ergebnis |
+|---|---|---|
+| `tests/v4/user29_ap4_identity.test.js` | Original #152 legt den Jungen an (mit und ohne ID). Gegenproben: ohne eigenen Ref, ohne Jungen in der Antwort, gleiche Arbeit, Wiedererkennung. `returning`: Wiedererkennung, bekanntes Merkmal, beliebiges Zitat, Zitat nicht in der Antwort. Anwesender Namensvetter mit drei Schutzfällen. Erstes Treffen des Hörensagen-Tam. Diagnose | 7/7 |
+| `tests/v4/user29_ap5_hud.test.js` | GPT-U29-02: anderes Ziel, `null`, gleiches Ziel, Altauswahl, Band je drei Varianten, HUD-Phase | 10/10 |
+| `tests/v4/user29_ap1_movement.test.js` | GPT-U29-03: sichtbar LONG neben verdeckt ENGAGED; sichtbar neben voll gedeckt (näher und weg); Vorschau und Buchung ohne Verdeckte. Schutz: sichtbares Feld wie bisher, sichtbarer ENGAGED-Gegner beendet weiter, nur Verdeckte = kein Sprint | 8/8 |
+| `npm run test:core` | Regression des Personen- und Bewegungspfads | 4100/4100 |
+| `npm run test:ui` | HUD/Composer | 299/299 |
+
+Core, UI, Replay und `hud_matrix` liefen vor einer letzten Einengung der Wiedererkennungswörter: „back“ zählt nur noch als „came/was back“, nicht als Ort („at his back“). Diese Änderung betrifft nur `returning` und damit nur P17-Zeilen; die Korpora enthalten kein solches Feld. Danach liefen die betroffenen Dateien gezielt: `user29_ap4_identity`, `r282_k5`, `user29_ap5_hud`, `user29_ap1_movement`, `ui/u28_area_anchor`, zusammen 39/39.
+
+Ein Altschutzfall schlug im ersten Durchlauf an: `r282_k5` E9-02. Ein Ref, der nur den Namen wiederholt („Dole Merrow“), darf nach Arch-P3/4 keinen zweiten Menschen anlegen. `ownRef` schließt bloße Namen jetzt aus, danach ist der Fall grün.
+
+**Replay** (gezielt wegen möglicher mechanischer P17/P04-Wirkung; keine historische Neuuntersuchung)
+- Batch: 0 von 2235 Fällen gegenüber `a95b8ca0` verändert.
+- Modern: 0 mechanische Abweichungen und 0 Promptänderungen gegenüber `a95b8ca0`; Stand wie zuvor (19 offen plus `vale-242#34`).
+- Keine neue oder geänderte Annahme in `accepted.json` / `modern_accepted.json`.
+
+**ST**: isolierter Modus `hud_matrix` **98/98**, danach `smoke:st:clean`. Die anderen ST-Modi sind von den Änderungen nicht berührt und liefen nicht erneut.
+
+Die vollständige Release-Suite lief ohne sachlichen Anlass nicht erneut: Batch und Modern sind unverändert, Core und UI grün.
+
+### 14.3 Verbleibende Grenzen
+
+- P17 bleibt evidenzgebunden. Ohne eigenen Ref der Zeile, ohne widersprechende Arbeit oder ohne die Person im Text bleibt ein Namensvetter offen (`identity_ambiguous`), statt eine Person zu raten. Ob der Extraktor `distinct_from`, `returning` und eigene Refs natürlich setzt, ist weiter ungeprüft.
+- Der kalibrierte Rückfall bei persönlich Bekannten (ID oder ganzer Name ohne gesonderten Beleg) bleibt bewusst erhalten.
+- P27 betrifft den Satz, nicht die Ausführung: Die typisierte Auswahl bleibt die Autorität.
+- P33 und die Beobachtungspunkte aus §13.3 sind unverändert offen und im nächsten Test zu beobachten.
+
+### 14.4 Status
+
+Implementiert und intern technisch geprüft. Eine kurze GPT-Diffprüfung der Korrekturen steht aus (§14.5). Keine Spielfreigabe, kein Merge.
+
+### 14.5 Kurze GPT-Diffprüfung (Vorlage)
+
+Diff: `a95b8ca0..a4274641`, drei Quelldateien, drei Testdateien. Bitte prüfen:
+1. P17 `newBearer`: Genügen die vier Belege zusammen und sind sie eng genug? Es soll keine pauschale Regel nach Ort oder Beruf entstehen.
+2. P17 `recognition`: Ist die Wortliste der Wiedererkennung angemessen? Ist das bekannte Merkmal (Arbeit) als Rückkehrbeleg vertretbar?
+3. P17 anwesender Namensvetter: drei Belege zusammen; die eigene ID und dieselbe Arbeit halten die Anwesende. `ownRef` schließt bloße Namen aus (E9-02).
+4. P27: Altauswahl ohne `move_target` unverändert; `null` nennt niemanden.
+5. P04: Sichtbarkeitskreis nur in `sceneSprint`; Zielsprint unverändert.
+
+### 14.6 Vorbereitung des nächsten persönlichen Usertests
+
+Nur nach ausdrücklicher Nutzerentscheidung. Hier nichts installiert.
+
+- **Build:** `experiment/287-architecture-simplification` am Commit `a4274641`, Engine `4.3.0-c.6.6.288`, vollständig einschließlich `content/names/npc_names.json`. Die Installations-SHA beim Test festhalten.
+- **Narratorkarte:** Die Kartenbeschreibung durch `content/narrator/Avereth_Narrator_Contract_v4.txt` (Revision `.288`) ersetzen. Die bisherige Karte mit `.282` wird als veraltet gemeldet.
+- **Lorebook:** v0.15, unverändert.
+- **Spielstand:** neuer Spielstand empfohlen. Keine Save-Migration; alte Chats sind nicht unabhängig freigegeben.
+- **Gezielt beobachten:**
+  - P17: Namensvetter, Wiederkehr, neue Namen; `#audit` zeigt `identity_ambiguous`.
+  - P04/P01: Sprint und Schritt vor dem Kampf, auch mit verdeckten Gegnern.
+  - P27: natürliche HUD-Sätze bei Schritt plus Flächenangriff.
+  - P33: Bossbelohnung, ob ein echter Zusatzfund verloren geht.
+  - Außerdem P05, P06, P11, P12, P14–P16/P30, P29 und P31 wie in §12.
+- **Nach dem Test:** Chat-Export und ST-Log wie bei User29 archivieren, ohne persönliche Profildaten.

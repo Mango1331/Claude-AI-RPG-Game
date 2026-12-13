@@ -1,6 +1,8 @@
 # User30 – Alderwatch / Mage – laufender persönlicher Architektur-Usertest
 
-**Aktuell: [Zwischenstand 02](snapshot_02/REVIEW.md)** · 13.12.2026, M0–144, 72 Eingaben, 65 mechanische Züge, 134 Eventrecords / 1259 Events, 145 Modellaufrufe, Level 10, 433 Gold, vier Abschlüsse, acht Siege, Tag 2 16:07 Mill Ford. Neu: fünf Turns, ein gespeicherter Swipe, Garrick, erneut Goblin-Vertrag, Gruppen-/Anwesenheitsdiskrepanz. Kein neuer Korrekturauftrag, keine Architekturfreigabe. [Manifest 02](snapshot_02/manifest.json) · [Originale 02](snapshot_02/originals/). Kumulative Exporte nicht doppelt zählen; ST-Suffix an die 13 Teile von Snapshot 01 anhängen.
+**Aktuell: [Zwischenstand 03](snapshot_03/REVIEW.md)** · 13.12.2026, M0–198, 99 Eingaben, 91 gebuchte Turns, 185 Records / 1742 Events, 208 Modellaufrufe, Level 11, 558 Gold, sechs Abschlüsse, 13 Siege, Tag 3 09:15 Hart & Hide. Handel (37/39/42 Gold) noch nicht stabil; Goblinauftrag trotz Gruppen-/Identitätsbruch abgeschlossen. Nutzer sieht Handel und Level15-Evolution als letzte wesentliche Freigabepunkte, keine Freigabe erteilt. [Manifest 03](snapshot_03/manifest.json) · [Originale 03](snapshot_03/originals/). ST-Suffix nach Snapshot 01 und 02; keine Doppelzählung.
+
+**Historischer [Zwischenstand 02](snapshot_02/REVIEW.md)** · 13.12.2026, M0–144, 72 Eingaben, 65 mechanische Züge, 134 Eventrecords / 1259 Events, 145 Modellaufrufe, Level 10, 433 Gold, vier Abschlüsse, acht Siege, Tag 2 16:07 Mill Ford. Neu: fünf Turns, ein gespeicherter Swipe, Garrick, erneut Goblin-Vertrag, Gruppen-/Anwesenheitsdiskrepanz. Kein neuer Korrekturauftrag, keine Architekturfreigabe. [Manifest 02](snapshot_02/manifest.json) · [Originale 02](snapshot_02/originals/). Kumulative Exporte nicht doppelt zählen; ST-Suffix an die 13 Teile von Snapshot 01 anhängen.
 
 ## Zwischenstand 01 (historischer Snapshot)
 

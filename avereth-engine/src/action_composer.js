@@ -270,6 +270,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         return sendSystem(text);
     }
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
+    const isPassiveOffer=id=>(state()?.decisions||[]).some(x=>x.id===id && x.kind==='passive');
     const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
         const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
     // his own words with one person named (E10 "Ansprechen…", E8 a teacher's lesson): put into the input, never sent
@@ -300,8 +301,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             take:id=>systemAction('#take '+id,{type:'take',object:id}),
             drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
-            accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
-            decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
+            // User29 P16 (E5): an offered Passive is answered by the System command itself (the same path as typing it); a
+            // Skill or the class choice stays a typed turn
+            accept:(offer,replace)=>isPassiveOffer(offer)?sendSystem(`#passives accept ${offer}${replace?` replace ${replace}`:''}`)
+                :proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
+            decline:offer=>isPassiveOffer(offer)?sendSystem(`#passives decline ${offer}`)
+                :proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
             // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
             abandonGoal:id=>sendSystem('#abandon '+id),

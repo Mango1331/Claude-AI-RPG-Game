@@ -82,9 +82,15 @@ export function initiativeOf(stats, content) {
     return r.floor ? Math.floor(v) : v;
 }
 
-/** Drop fractional travel credit when another recovery fills the pool. */
-export function fullMana(sheet, resource, value, maxMp) {
-    return resource === 'mp' && sheet.travel_mp_fraction && value >= maxMp ? {full:true} : {};
+/**
+ * Drop fractional travel credit when another recovery fills the pool. User29 P15: STA has its own travel credit
+ * (travel_sta_fraction) beside MP's; `maxSta` is the STA maximum (callers that change one pool may pass its own maximum
+ * for both).
+ */
+export function fullMana(sheet, resource, value, maxMp, maxSta = null) {
+    if (resource === 'mp') return sheet.travel_mp_fraction && value >= maxMp ? {full:true} : {};
+    if (resource === 'sta') return sheet.travel_sta_fraction && maxSta != null && value >= maxSta ? {full:true} : {};
+    return {};
 }
 
 /**

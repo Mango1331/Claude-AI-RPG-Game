@@ -424,7 +424,7 @@ export function recoveryEvents(s, content, minutes, why, id = 'pc') {
         const now = Number(sheet[r] ?? 0);
         const gain = Math.min(Math.floor((max[r] * pct[r] * minutes) / 6000), Math.max(0, max[r] - now));
         if (gain > 0) {
-            events.push({ t: 'resource.changed', d: { id, resource: r, value: now + gain, ...fullMana(sheet,r,now+gain,max.mp), why } });
+            events.push({ t: 'resource.changed', d: { id, resource: r, value: now + gain, ...fullMana(sheet,r,now+gain,max.mp,max.sta), why } });
             parts.push(`${r.toUpperCase()} ${now}→${now + gain}/${max[r]}`);
         }
     }
@@ -1088,7 +1088,7 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
             done.push(x);
         }
         const R = rp.resource.toUpperCase();
-        emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${rp.amount} ${R})` } });
+        emit({ t: 'resource.changed', d: { id: 'pc', resource: rp.resource, value: current[rp.resource], ...fullMana(sheet,rp.resource,current[rp.resource],max.mp,max.sta), why: `${o.name} (${done.length > 1 ? `${done.length} × ` : ''}${rp.amount} ${R})` } });
         const left = (o.qty ?? 1) - done.length;
         if (o.template) emit({ t: 'item.changed', d: { id: 'pc', item: o.template, qty: -done.length, why: 'used' } });
         else emit({ t: 'object.consumed', d: { id: o.id, by: 'pc', ...(left > 0 ? { qty: done.length } : {}) } });

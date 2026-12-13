@@ -1,7 +1,7 @@
 {
  "format": "avereth-replay-accepted-2",
  "reference_sha": "b7e4dc9aa6bda76d23182ee8861adeb8329d24c9",
- "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen.",
+ "note": "Reviewed differences of the current patch against reference/batch.json.gz. cases: {\"<run>#<i>\": {\"fingerprint\": \"sha256:…\", \"category\": \"mechanical|semantic|protocol\", \"reason\": \"…\"}}; rules: [{\"events\": [\"<event type>\"], \"fields\": [\"<record field>\"], \"reason\": \"…\"}] accept only protocol and diagnostic differences. After the review: --rebase writes the next reference and this list starts empty again. Die Liste der Korrekturrunde 1 (7 Fälle gegen 720e7466) liegt in arch5/k1_accepted.json, die von Paket 5 (1.348 Fälle gegen b4abc8ab) am Commit 720e7466. Nutzertest D1–D6 (11.12.2026, Designvereinfachungen ENT-428–433): Ursachen D1-card, D2-price, D3-price, D3-lot (24 Fälle, je am echten Vorzustand und am Antworttext geprüft). Nutzertest Phase 1 (11.12.2026): Ursache D4-desk (3 Fälle b17-mage). Abschlusskorrektur N9 (11.12.2026): Ursache N9-01-RETURN (19 Fälle, je Ereignis geprüft: nur left.standing). | N10 (Jagdsuche und PER, ENT-443–445): N10-02-INIT (2 Fälle der Schnellläufe, einzeln geprüft; der vollständige Korpus wurde laut Auftrag nicht nachgespielt). | User28-Korrekturen (12.12.2026, ENT-447): U28-03-BAND (18 Fälle, davon 3 bereits angenommene mit erneuertem Fingerabdruck: b16-rogue-sale#30, b19-mage#66, b19-mage#88), U28-15-BID (1 Fall) und nachgetragen N10.1-SEARCH (4 Fälle); alle einzeln gegen den Ausgangsstand d257bf64 geprüft. Der vollständige Batch- und Modern-Korpus wurde wie seit N10 nicht angenommen. | User29-Verbesserungspatch AP3 (13.12.2026): U29-P14P15 (164 neue Fälle, 24 bereits angenommene mit erneuertem Fingerabdruck), je Fall gegen den AP0-Stand e8f4cf8c geprüft: nur STA-Ereignisse und STA-Text. 30 weitere betroffene Fälle waren am AP0-Stand bereits offen und bleiben offen.",
  "round": "Mechanikrunde (Fachplan Naturtest-Mechanikverbesserungen §12.6, ENT-418–427) auf K14 11d7ab1b: geprüfte Abweichungen je Paket; der Ursachentext steht einmal unter causes, jeder Fall mit Fingerabdruck, Kategorie, Ursache und Begründung. Mechanik-Naturtest (10.12.2026, GPT-MECH-02): Ursachen MECH02-T1 und MECH02-open. GPT-MECH-01: Ursache MECH01-board (25 Brettlesungen). | Nutzertest N3 (Phase 2, Befunde der Welle A): YEAR-01, DESK-02 (Fälle einzeln geprüft). | Nutzertest N4 (Phase 2, Befunde der Welle B): BACK-01 (1 Fall b18-warrior, einzeln geprüft).",
  "rules": [],
  "causes": {
@@ -33,7 +33,8 @@
   "N10-02-INIT": "N10-02 (ENT-444): Initiative = floor(AGI + PER × 0,5) statt floor(1,5 × AGI) für Kämpfer mit Kernwerten (Alaric, Menschen, Begleiter), aus den effektiven Werten; Monster mit direkter Initiative, Reihenfolge- und Gleichstandsregeln unverändert. Bei AGI ≠ PER ändern sich gespeicherte Initiativwerte und gegebenenfalls die Reihenfolge, mit ihr Würfelfolge und Kampfverlauf. Geprüft nur in den vier Schnellläufen des Replaytests (Auftrag N10: kein vollständiger Batch-/Modern-Replay).",
   "U28-03-BAND": "U28-03 (User28, ENT-447): Eine neue, tatsächlich anwesende und gesehene Kreatur ohne genannte Entfernung tritt im Szenenereignis mit dem Standardband MEDIUM ein statt ohne Band. Eine ausdrücklich genannte Entfernung (Positionszeile oder Band der Antwort) hat Vorrang; abwesende, nur gehörte oder jenseits einer Schwelle gesichtete Kreaturen erhalten kein Band. In allen Fällen der Schnellläufe folgt im selben Datensatz eine Positionszeile, die gewinnt: Nur das Ereignis ändert sich, nicht der Endzustand.",
   "U28-15-BID": "U28-15 (User28, ENT-447): Bleibt ein Gebot nach der Zuordnung über offene Verkaufsentscheidungen abgelehnt (Ware gehört Alaric nicht oder Menge zu groß), meldet die Engine das verständlich als Korrektur- und Systemzeile („BID NOT RECORDED …; Nothing was sold …“). Die Ablehnung selbst, Besitzschutz, Preisprüfung und Zustimmung bleiben unverändert.",
-  "N10.1-SEARCH": "N10.1 (ENT-446): Eine gewöhnliche Suche würfelt nicht mehr; nur Verborgenes (Verstecke, Fallen, geheime Wege) bleibt der Engine mit Wurf vorbehalten. Der Prüfdatensatz trägt keinen Wurf, die Handlungszeile meldet OPEN, der Zufallszähler rückt nicht vor."
+  "N10.1-SEARCH": "N10.1 (ENT-446): Eine gewöhnliche Suche würfelt nicht mehr; nur Verborgenes (Verstecke, Fallen, geheime Wege) bleibt der Engine mit Wurf vorbehalten. Der Prüfdatensatz trägt keinen Wurf, die Handlungszeile meldet OPEN, der Zufallszähler rückt nicht vor.",
+  "U29-P14P15": "User29 P14/P15 (E4, Fachplan §6): Rast und Schlaf geben 50 % statt 25 % der STA-Höchstwerte je Stunde; gebuchte Reiseminuten geben neu 10 % STA je Stunde mit eigenem Bruchteilsübertrag (travel_sta_fraction) neben der unveränderten Reise-MP. Der Datensatz bekommt ein zusätzliches resource.changed STA (why travel) bzw. einen höheren STA-Wert der Rast samt Handlungstext; sonst nichts."
  },
  "cases": {
   "b16-rogue-sale#17": {
@@ -667,10 +668,10 @@
    "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the second gravel bar“"
   },
   "b16-rogue-sale#30": {
-   "fingerprint": "sha256:957d8fee4c611246dd7a557bb4fe92842b168c16478f558af1513853da008565",
+   "fingerprint": "sha256:46072ce18bdc3607de4c6b090ca1c1e51c5bcea914d6503dd485496bb53c0245",
    "category": "mechanical",
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_second_gravel_bar <loc.glassmere> by:reply | MOVE loc.glassmere.the_second_gravel_bar the second gravel bar | TIME 15 travel | U28-03 (12.12.2026): Fingerabdruck erneuert. Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.otterhound_second_bar: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: PLACE loc.glassmere.the_second_gravel_bar <loc.glassmere> by:reply | MOVE loc.glassmere.the_second_gravel_bar the second gravel bar | TIME 15 travel | U28-03 (12.12.2026): Fingerabdruck erneuert. Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.otterhound_second_bar: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 97 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b17-mage#87": {
    "fingerprint": "sha256:3be709223c5af6c94c31a59ef6c29a45d9e24d5d1e568cd62cf53e6031cf6a3d",
@@ -979,10 +980,10 @@
    "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „a smith or weapons merchant in Ashbridge“"
   },
   "b19-rogue#46": {
-   "fingerprint": "sha256:af1f4fbfa954af44203afc31e2ec1ce74fcedfb620ae775f77257896bf21d662",
+   "fingerprint": "sha256:f709a5f4786af048e4c18f60973a005683a83a4ffd761ea119b2dcd499dca5da",
    "category": "mechanical",
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423) (Paket 4). Fall: MOVE loc.ashbridge.iron_scale Iron Scale | TIME 15 travel — bekannter Ort Iron Scale über den Namensabgleich wiederverwendet."
+   "reason": "N7 A (ENT-423) (Paket 4). Fall: MOVE loc.ashbridge.iron_scale Iron Scale | TIME 15 travel — bekannter Ort Iron Scale über den Namensabgleich wiederverwendet. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 87 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b19-warrior#45": {
    "fingerprint": "sha256:b6c688d257f73d41b16fbb8e73786a2be9e4433035e83ff9971544abd630c5c2",
@@ -1045,10 +1046,10 @@
    "reason": "N7 A (ENT-423, Fachplan §12.6) (Paket 4). Fall: GO zu „the clothier in the market square“"
   },
   "b19-warrior#374": {
-   "fingerprint": "sha256:a1a00126c2cf028920c7278d099ad5675e82dbb830dfcdcd16d03e4b1d88a6af",
+   "fingerprint": "sha256:bf7c62909f984bfd594aae51abf7a3dc9e270f30b7a21168d5031b6f402cfc87",
    "category": "mechanical",
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: REJ engine_owned_fact | PLACE loc.the_seeps_source_under_the_leaning_thorn_tree <realm.valedorn_crown> by:reply | MOVE loc.the_seeps_source_under_the_leaning_thorn_tree the seep's source under the leaning thorn tree | TIME 60 travel"
+   "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: REJ engine_owned_fact | PLACE loc.the_seeps_source_under_the_leaning_thorn_tree <realm.valedorn_crown> by:reply | MOVE loc.the_seeps_source_under_the_leaning_thorn_tree the seep's source under the leaning thorn tree | TIME 60 travel | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 100 (travel); alle übrigen Ereignisse gleich."
   },
   "b19-warrior#376": {
    "fingerprint": "sha256:fcfa6055997058dc1e413a5aa2fe9ffb2a36faf0aa58d394a0dc50b866ce1d6f",
@@ -1057,10 +1058,10 @@
    "reason": "T4 (ENT-424, N8 A) (Paket 4). Fall: PLACE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones <realm.valedorn_crown> by:reply | MOVE loc.the_sedgy_flat_where_the_seep_spreads_over_flat_stones the sedgy flat where the seep spreads over flat stones | TIME 60 travel"
   },
   "b16-rogue-sale#80": {
-   "fingerprint": "sha256:1e097431788e7b4610bb2691ed23ce65512401b2927bf0be2500a92e96613063",
+   "fingerprint": "sha256:aeda5b617e2dff3977e144bed1678ccc5d671c6992ba24b5d28eb3fae81cf645",
    "category": "protocol",
    "cause": "N9",
-   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge. Nutzertest D3: Pelze und Fänge, von der Antwort zusammen für 17 gold an den Schreiber verkauft erzählt, sind eine Verkaufskarte für die Partie (items) statt zwei Karten zu je 17; sie verfällt wie bisher mit seinem Ortswechsel (SALE CARD LAPSED), kein #pay, keine Münze."
+   "reason": "N9 B (ENT-425) Verkaufskarte statt sale_evidence (Paket 5). Fall: Verkauf der 4 Otterhundfelle und 9 Zähne an den Gildenschreiber (je Zeile 17 gemeldet, der Planner gab beiden Zeilen seine Untergrenze 17); er geht in derselben Antwort zur Ferryman's Rest: beide Verkaufskarten verfallen dort und werden als SALE CARD LAPSED gemeldet, nichts verkauft (wie bisher, statt sale_evidence). Bekannte Grenze: zwei Zeilen mit demselben gemeldeten Preis werden zwei Karten; der Spieler sieht beide Beträge. Nutzertest D3: Pelze und Fänge, von der Antwort zusammen für 17 gold an den Schreiber verkauft erzählt, sind eine Verkaufskarte für die Partie (items) statt zwei Karten zu je 17; sie verfällt wie bisher mit seinem Ortswechsel (SALE CARD LAPSED), kein #pay, keine Münze. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 69 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b18-rogue#196": {
    "fingerprint": "sha256:a76cb9670ca98b7fb792aba5cfc1638950825fe98c66eb86548495f99eca79ec",
@@ -1345,16 +1346,16 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b17-warrior#261": {
-   "fingerprint": "sha256:5d45e7ed1c722deb2fd4ff4b1e1dc213a45dd80bc6f4575e210b8a071810a3c3",
+   "fingerprint": "sha256:762de03d569a45177fb2b108cfc48c470d11e2eb6d32fabd6a4e556398d1d3b6",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b17-warrior#295": {
-   "fingerprint": "sha256:3bad0f11d016683319e7fdfca37f51ad8bf82516fd5816babaf3d82a89a167b5",
+   "fingerprint": "sha256:d33c3287a04cf8a1a3e7541a8fb2b64b5c64ce458d46e609e4e026029c994a65",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 62 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b18-mage#7": {
    "fingerprint": "sha256:94357656833248f16370964453541b1c7bf1bbad25bf01e61989fd436e88d5cd",
@@ -1381,10 +1382,10 @@
    "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
   },
   "b18-warrior#325": {
-   "fingerprint": "sha256:66a1030dd8334c10a8d8242710f8814345d51435ef0ade5a66fa4dfb42b1dd30",
+   "fingerprint": "sha256:9781df3d37b46ccbcd436247ffd6f83dca858ad4b5ae3068719402304ced9edf",
    "category": "protocol",
    "cause": "MECH01-board",
-   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett)."
+   "reason": "Nur Text der Brettlesung (GPT-MECH-01, Zählregel je Jagd auf dem Brett). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 48 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b19-mage#13": {
    "fingerprint": "sha256:9eb54fc5123c9bcb3ca35cbc76a5fd690de848428c52708aa99819f261702a5a",
@@ -1513,10 +1514,10 @@
    "reason": "„Eighty-five the lot, same as I told you.“: Gebot 85 für die ganze Partie angelegt; vorher „no sum the reply carries“. Nichts verkauft."
   },
   "b18-warrior#260": {
-   "fingerprint": "sha256:1de9137a5f3cd29ba8ff992fa5791af7c6108ff141eac8a479db57f438047299",
+   "fingerprint": "sha256:6f7620f99a0c2067e2edccdc0ba9004c0d15cbf7b01438e0bb52db3cd42f77ce",
    "category": "mechanical",
    "cause": "D3-price",
-   "reason": "„6 gold.“ für das Zimmer: Zeile „room for the night“ 6 gold fest angelegt; vorher PRICE OPEN. (Die erzählte Übergabe bucht nichts.)"
+   "reason": "„6 gold.“ für das Zimmer: Zeile „room for the night“ 6 gold fest angelegt; vorher PRICE OPEN. (Die erzählte Übergabe bucht nichts.) | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 86 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b19-mage#132": {
    "fingerprint": "sha256:b2b07c6ee517f253d820d258f9a6655bec2b386806b05098eb54b6d0765b06ad",
@@ -1525,10 +1526,10 @@
    "reason": "Wundversorgung mit Tamponade zu 12 gold mit „If“: Zeile angelegt, aber unverified (NOT A BINDING OFFER, offene Bedingung); vorher PRICE OPEN."
   },
   "b19-warrior#112": {
-   "fingerprint": "sha256:ce4cd3ea1575b671d0125a915e61611b509fcd6f9282da32d8a5d9311ea899f2",
+   "fingerprint": "sha256:4799c16848f6a2bc60de13dbc929bec8545f7b8d4331c798c27294a38231d0de",
    "category": "mechanical",
    "cause": "D3-price",
-   "reason": "„… I folded myself, finer edge … Fourteen. Buckler's eight.“: Langschwert 14 und Buckler 8 als feste Zeilen (nackte Zahl am Satzende ohne Münzwort im Satz); vorher PRICE OPEN."
+   "reason": "„… I folded myself, finer edge … Fourteen. Buckler's eight.“: Langschwert 14 und Buckler 8 als feste Zeilen (nackte Zahl am Satzende ohne Münzwort im Satz); vorher PRICE OPEN. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b19-warrior#332": {
    "fingerprint": "sha256:933c949cd182345d9a2ff723708e6182ee4456f22e74c9a061d53b4402743565",
@@ -1603,52 +1604,52 @@
    "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monquarry_gnoll_limping, mon.monquarry_gnoll_watcher an realm.duskreach.old_quarry_cut_on_the_quarry_track_east_of_ashbridge trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
   },
   "b17-rogue#91": {
-   "fingerprint": "sha256:327045e3c6f517d333b921b23393d2eb63de89fd9cf20e6e7ec5a3283f35fe7a",
+   "fingerprint": "sha256:3f6f5caedcc80c47364d122f5d96faac93f7dbff947f3854350dee3b79b10529",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 100 (travel); alle übrigen Ereignisse gleich."
   },
   "b17-rogue#92": {
-   "fingerprint": "sha256:b48e2ba168dfb8c62bcaa7086ded634b9bbe9b5871135bdf830dc083fb60dd6b",
+   "fingerprint": "sha256:4ac847120ef9ac093ae7ab653e5bc907428087d4160a035ff0a17a6c62e53fec",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.crecamp_dog an loc.the_fishers_camp trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 100 (travel); alle übrigen Ereignisse gleich."
   },
   "b17-warrior#226": {
-   "fingerprint": "sha256:eeccef6be58f6f20c68a949f31c1c5a59b74011f270f28830905f94886a0588d",
+   "fingerprint": "sha256:434077ad8adf3b771868db9b97b06821d00cbd3b1f014692d07e623c4311d451",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.creaturecamp_dog an loc.charcoal_burners_camps trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.creaturecamp_dog an loc.charcoal_burners_camps trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 92 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b17-warrior#238": {
-   "fingerprint": "sha256:507769bbc4eac6cfe263f2d7a2fb0781effe2a2b83a16d415e38ec53f4e10471",
+   "fingerprint": "sha256:77f8f06ee2cc18913b59770222c7492d28f0d2f0c08da630db30db691e6a89fb",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar2 an loc.bramble_gap_on_the_east_side trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar2 an loc.bramble_gap_on_the_east_side trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 75 (travel); alle übrigen Ereignisse gleich."
   },
   "b18-rogue#84": {
-   "fingerprint": "sha256:f947303e439af4a8f98187b092e13c96a2ab08a60711e9274157670bdef57929",
+   "fingerprint": "sha256:5abfd5fe9dbdece03e5c11a9481b69e683e513949a8137ee080bac768c0e6819",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monturtle4 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.monturtle4 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 37 (travel, Bruchteil 2000); alle übrigen Ereignisse gleich."
   },
   "b18-rogue#212": {
-   "fingerprint": "sha256:68cd3de1992f91357d1eab9442d2bce747354f85454763868518bbc8c6a8f62d",
+   "fingerprint": "sha256:3aa23ad6bbe2582551e2074bfd8a668c7a669f68c5fe66c7f150c8c5e379375e",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monturtleinlet, mon.monturtlewake an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monturtleinlet, mon.monturtlewake an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 14 (travel); alle übrigen Ereignisse gleich."
   },
   "b18-rogue#308": {
-   "fingerprint": "sha256:cc0093424163ff4e1bacc861482672a098b06b9ffe2b0dd0128860a91760044a",
+   "fingerprint": "sha256:2c07c5115b54b3f28103e34f802f78070c6b702acb741c55ae91dd218f691c25",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.creaturemoorhen1, mon.monturtle4_2 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.creaturemoorhen1, mon.monturtle4_2 an realm.valedorn_crown.the_millpond_at_gristbeck_upstream_of_the_millrace_gates trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 56 (travel); alle übrigen Ereignisse gleich."
   },
   "b18-rogue#390": {
-   "fingerprint": "sha256:ec787bc30e66be96c30c64130d90381e2d37b24dbbc322fe501c3c952b66f823",
+   "fingerprint": "sha256:1dd83ac7d7b2671b6d53d90ed5b2147fb259dd5fe1153092735ac9587d7f27f4",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.turtle_cut an loc.the_cut_below_the_gravel_margin trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.turtle_cut an loc.the_cut_below_the_gravel_margin trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 48 (travel); alle übrigen Ereignisse gleich."
   },
   "b18-warrior#114": {
    "fingerprint": "sha256:c8b4de14b1ed10f89738d42b25d858b5ff8e9789cc83ad835e3b923c390f99b3",
@@ -1663,16 +1664,16 @@
    "reason": "Einzige Abweichung (geprüft, 9 Ereignisse): entity.updated left von mon.creaturebig_sow, mon.creaturesounder_1, mon.creaturesounder_2, mon.creaturesounder_3, mon.creaturesounder_4, mon.creaturesounder_5, mon.creaturesounder_6, mon.creaturesounder_7, mon.creaturesounder_8 an loc.boar_wallow_hollow trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
   },
   "b18-warrior#220": {
-   "fingerprint": "sha256:df1e078f9a12b04a46fa43342f95eed52ad522327694a33d4b27f1036c4e161f",
+   "fingerprint": "sha256:b2d5f9b0734a4313c59d04a32108211b639012158fd6ad09605e649e4d754ec4",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 8 Ereignisse): entity.updated left von mon.creaturesounder_1, mon.creaturesounder_2, mon.creaturesounder_3, mon.creaturesounder_4, mon.creaturesounder_5, mon.creaturesounder_6, mon.creaturesounder_7, mon.creaturesounder_8 an loc.boar_bed_at_the_quarry_edge trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 8 Ereignisse): entity.updated left von mon.creaturesounder_1, mon.creaturesounder_2, mon.creaturesounder_3, mon.creaturesounder_4, mon.creaturesounder_5, mon.creaturesounder_6, mon.creaturesounder_7, mon.creaturesounder_8 an loc.boar_bed_at_the_quarry_edge trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 96 (travel, Bruchteil 4000); alle übrigen Ereignisse gleich."
   },
   "b18-warrior#386": {
-   "fingerprint": "sha256:197df0cd2e47b36836e2ab651f5029d73a639c73a5d486909cc3ce8a9bac9baf",
+   "fingerprint": "sha256:ef82fa848e87514f73f29711a11efcfa179aa5c1c60ce2dfb3b86041b6e0e529",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monboar_sow_oak_fold, mon.monboar_young_oak_fold an loc.bramble_rise_above_the_oak_fold trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.monboar_sow_oak_fold, mon.monboar_young_oak_fold an loc.bramble_rise_above_the_oak_fold trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 31 (travel, Bruchteil 3000); alle übrigen Ereignisse gleich."
   },
   "b19-warrior#22": {
    "fingerprint": "sha256:5a1a7a229e8747da5bd796178036fcef0547ab6c452fe8a976c62b55ee993106",
@@ -1687,16 +1688,16 @@
    "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.harrier an loc.the_moss_grown_plank_walk_beside_the_sluice trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
   },
   "b19-warrior#108": {
-   "fingerprint": "sha256:a0a1d72b6063da2501b6ca01d5a861fda9bfa20c4a64974e692fd5c07338ae61",
+   "fingerprint": "sha256:48fddb03407ae27e700502fe7517514829a31088e1bcf64a2decdcd4b061bd10",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar_bedded_windfall an loc.the_third_wall_and_windfall_apples trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 1 Ereignis): entity.updated left von mon.boar_bedded_windfall an loc.the_third_wall_and_windfall_apples trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 90 (travel); alle übrigen Ereignisse gleich."
   },
   "b19-warrior#240": {
-   "fingerprint": "sha256:7392447562dbb9cd0a597db78101d90228c2bf07f18ac4f6ee0276274d3b5c21",
+   "fingerprint": "sha256:b67b9e020ead557e70892332b340c70b1bf5fefe0b71deda71f31b444f218e8d",
    "category": "mechanical",
    "cause": "N9-01-RETURN",
-   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.boar_sow_a, mon.boar_sow_b an loc.the_reed_beds_along_the_near_channel trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01)."
+   "reason": "Einzige Abweichung (geprüft, 2 Ereignisse): entity.updated left von mon.boar_sow_a, mon.boar_sow_b an loc.the_reed_beds_along_the_near_channel trägt zusätzlich standing: true; at, minute, turn, leg und alle übrigen Ausgaben unverändert. Beabsichtigt: die zurückgelassenen Tiere stehen bei seiner Rückkehr wieder da (N9-01). | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 82 (travel); alle übrigen Ereignisse gleich."
   },
   "b16-rogue-sale#49": {
    "fingerprint": "sha256:a8d52c79d76c62eb2599323893e5b58a302f7e7a05c156c1913b8bb488be45fc",
@@ -1717,16 +1718,16 @@
    "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.sprout: scene.entered band null → MEDIUM, dann scene.position SHORT im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
   },
   "b16-rogue-sale#44": {
-   "fingerprint": "sha256:5a33b211c50e253bc7a551c742da02dcf332487bdc381abd00bfd9e920fa36f3",
+   "fingerprint": "sha256:c73b2d2d559610f08bf5da8aeea4888ffdc22aecbed5ccd181e89cced4065386",
    "category": "protocol",
    "cause": "U28-03-BAND",
-   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_willows: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_willows: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 93 (travel, Bruchteil 2000); alle übrigen Ereignisse gleich."
   },
   "b16-rogue-sale#58": {
-   "fingerprint": "sha256:775a2761ade72ca1ed0b49195b07f7224466dece870f31a85f4aa4682bde0c51",
+   "fingerprint": "sha256:7df4ef41a1264d428efde7388e26097b71153c6944b4f0f56540f444bd5912cf",
    "category": "protocol",
    "cause": "U28-03-BAND",
-   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_island: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.monotterhound_crossing: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.monotterhound_island: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.monotterhound_crossing: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 92 (travel); alle übrigen Ereignisse gleich."
   },
   "b18-mage#12": {
    "fingerprint": "sha256:6e3dbf631acf3c3b9c3d51e02de1a89e94bac8e2ef09d1c27e014224597021d1",
@@ -1795,10 +1796,10 @@
    "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.grey_lynx: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
   },
   "b19-rogue#56": {
-   "fingerprint": "sha256:8b948c7647e95e53f743e40e740fb33907a29032d8e24d6c5db87881eada2b7f",
+   "fingerprint": "sha256:6b50111dcf4224156d1c6f059b64985d3001a7e46f12c8b5b58c74ae1af7c005",
    "category": "protocol",
    "cause": "U28-03-BAND",
-   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.herontrio_1: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_2: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_3: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert."
+   "reason": "Geprüft (Engine gegen Ausgangsstand d257bf64): einzige Änderung des Datensatzes – mon.herontrio_1: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_2: scene.entered band null → MEDIUM, dann scene.position MEDIUM; mon.herontrio_3: scene.entered band null → MEDIUM, dann scene.position MEDIUM im selben Datensatz; die ausdrückliche Position gewinnt, Endzustand, Kampf und alle übrigen Ausgaben unverändert. | U29-P14P15 (13.12.2026): Fingerabdruck erneuert. Geprüft gegen den AP0-Stand e8f4cf8c: einzige Änderung des Datensatzes pc STA → 95 (travel); alle übrigen Ereignisse gleich."
   },
   "b19-rogue#44": {
    "fingerprint": "sha256:24510a486af290f429ac739d87aedb56a6c1e0b10c0e6529578a98ceeeb31114",
@@ -1829,6 +1830,990 @@
    "category": "mechanical",
    "cause": "N10.1-SEARCH",
    "reason": "Geprüft: SEARCHES the hummock edge and shallows – vorher SEARCH CHECK (PER 7 vs 6, d100 85, Fehlschlag), jetzt gewöhnliche Suche ohne Wurf (OPEN); check.recorded ohne stat/roll, ohne rng_to; Handlungszeile entsprechend. Keine weitere Ausgabe verändert. Nachgetragen in der User28-Korrekturrunde (12.12.2026): N10.1 hatte die Schnellläufe nicht nachgespielt."
+  },
+  "b16-rogue-sale#21": {
+   "fingerprint": "sha256:f31ac059a69b164f901d6d06a725aa621650894d8d9f327094290a626027713f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b16-rogue-sale#22": {
+   "fingerprint": "sha256:2f227884a49245601438db095ae142f58edb41798b86710d7dbffffe3b7484a7",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b16-rogue-sale#28": {
+   "fingerprint": "sha256:53b17de7af6df32cbe21169506b425962744ac7f23659b6e4baec285954f2e30",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 97 (travel, Bruchteil 3000)."
+  },
+  "b16-rogue-sale#56": {
+   "fingerprint": "sha256:e3bb91dbc94577ee66962eb4c188af9eec9343ed6ec3effea91b5ad2854181fe",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 76 (travel, Bruchteil 4000)."
+  },
+  "b16-rogue-sale#57": {
+   "fingerprint": "sha256:a4e6fdd807337c355be4b08cc1c83e14e3047558e643b29fa0c5191d87d771d6",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (rest); vorher pc STA → 87 (rest)."
+  },
+  "b16-rogue-sale#67": {
+   "fingerprint": "sha256:ad254381ee8cbbde4c993e04bb685ff9b0a16e5d83f4852faaaab0ca0b324dc8",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 77 (travel)."
+  },
+  "b16-rogue-sale#68": {
+   "fingerprint": "sha256:d3ceef8b83b93869d7cfa1746c1a2ca234a388e01801824fb6ea16810ab59ae1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 77 (travel)."
+  },
+  "b16-rogue-sale#79": {
+   "fingerprint": "sha256:38291fd5fec0f9234b6056e56619c2c01486afe94315a25e052b57f185e85bb3",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 69 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#21": {
+   "fingerprint": "sha256:afe76b280b8a5454a0b782b559ce72feb026dda744c486ee033ae2380acc9010",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#22": {
+   "fingerprint": "sha256:216c8d1e4becd19e48b1f307d1540dc5e58cb30b4db70e63f5fdee6bd51d4486",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#34": {
+   "fingerprint": "sha256:1ac49c581e90faae9dcd0ef6122fac16cee8f4504231e65415855197b6ba3bfd",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#68": {
+   "fingerprint": "sha256:21122313f5b840550ae78947a68ecca36d621274a647968d5cfa14dd88f46533",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 46 (travel, Bruchteil 5000)."
+  },
+  "b17-rogue#72": {
+   "fingerprint": "sha256:a5e6c62543293b711c5e59f222d760478c70f7fed8db521fb1a08032df7429af",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 43 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#102": {
+   "fingerprint": "sha256:089c43526954dcc9ada95448eaaa514d3567f3051a576779fa742dc20d808e1f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#115": {
+   "fingerprint": "sha256:ba9b781d9c77bd5a1176e94050a63c715d801d14897a3937f72c7bd1ae171696",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#116": {
+   "fingerprint": "sha256:fe11afc30228ce3c62d788555ceafa57de4715dc82a234a48ef5040e4a0bb141",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#122": {
+   "fingerprint": "sha256:211fab0b05d4ed60ae2cb7c43a58e4634e632384d5e1a2ded402c9846a79c59d",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b17-rogue#130": {
+   "fingerprint": "sha256:163260c23b302c9a1c4689fd97c9580849672ad6c42b57839fe60de1969c9f9d",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 87 (travel)."
+  },
+  "b17-rogue#156": {
+   "fingerprint": "sha256:0364ec63f4ddd70e6e0941f0a2322227ea5b10d35d0b3dca7fba2bd06f4277ed",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 58 (travel); pc STA → 68 (travel)."
+  },
+  "b17-rogue#162": {
+   "fingerprint": "sha256:d17eb2cd9ad73aecba037ca9d54a54203dc821b347346ab7afb0c8b3577c272e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 50 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#170": {
+   "fingerprint": "sha256:30e2a69c69b13ed1da625874b2fe0305d70f789de33fad4ecc2085cc2586d1cd",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 50 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#192": {
+   "fingerprint": "sha256:37cdc1664bc7e0b6576d44ba5d5ceea05600008c522561443dfc3bbf4b0ada99",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 88 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#218": {
+   "fingerprint": "sha256:b2d8a0af4833202f203bd729d54294e1db0ae32dd7501fd3520d3faf86f40130",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 58 (travel, Bruchteil 3000); pc STA → 68 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#221": {
+   "fingerprint": "sha256:662b03c98dc30812cb9154c3331ab1ddb536ff3880b23a64a5117bbfa9b7c12e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 58 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#222": {
+   "fingerprint": "sha256:7c346b06a9fb35b7bff39d54ef3f00e4fd6fabbac92b81781cbabed2e45b36d9",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 58 (travel, Bruchteil 3000)."
+  },
+  "b17-rogue#228": {
+   "fingerprint": "sha256:0bd59a5754865063f41038b782fa999f43539ac57810f1d1d436b0fdf52ec202",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 61 (travel)."
+  },
+  "b17-rogue#230": {
+   "fingerprint": "sha256:93659d26dc3ec27fd8fd512e0f6858d9819d73a83c917339308fff9635f3192a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 66 (travel)."
+  },
+  "b17-rogue#236": {
+   "fingerprint": "sha256:47c988e151c0eb52ed5cce7d91a361bd95ae8a0d1dc2cefd648c2c222169fbef",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 61 (travel, Bruchteil 5000)."
+  },
+  "b17-rogue#246": {
+   "fingerprint": "sha256:36c552f364c679753acb65873915ad0cce6bb4c0bc7fd2b2b7b90edced51da93",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel)."
+  },
+  "b17-rogue#271": {
+   "fingerprint": "sha256:99aea85b6ee6ccf3e9196366f8bd638e442a5369b1f2505f4951a3dccd3ae531",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 80 (travel)."
+  },
+  "b17-rogue#272": {
+   "fingerprint": "sha256:00ecd5a48b768aeb0e7b4ba81725ff5a4be046d2f385f1ad2e5f22a7cd892612",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 80 (travel)."
+  },
+  "b17-rogue#276": {
+   "fingerprint": "sha256:3a41f6709c8592e9d4b9161d4bc6f99d90f21f9361c8549c3b68ef7accc4c324",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 80 (travel)."
+  },
+  "b17-rogue#280": {
+   "fingerprint": "sha256:db0ef292d6ef60deef433b3a6bd8335577a654d502b7d7a680000edf2874c9ec",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 75 (travel, Bruchteil 5000)."
+  },
+  "b17-warrior#62": {
+   "fingerprint": "sha256:1d65408eee3f4f931b456fd99449ef032fd3d0719b11163ccf2bac8afdfb07b8",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 93 (travel, Bruchteil 2000)."
+  },
+  "b17-warrior#64": {
+   "fingerprint": "sha256:c3711de031a753c804040d36b934e13568d491df455f0bd06108b5441523e8d4",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel); pc STA → 72 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#113": {
+   "fingerprint": "sha256:75b4aa4b48b6187859f845615cca5d8fcf85e2c0c24b769ae9652a1698551284",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#114": {
+   "fingerprint": "sha256:e2a468df000534693ef74d89a2a967119941e103700d2cb6b5e1a623c6f2d140",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#118": {
+   "fingerprint": "sha256:ca524f8afbc16e7c12d61c6ad8ab1c4f0f023e86c96a756c840c5b502cd89828",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#123": {
+   "fingerprint": "sha256:6098fe6eb0e41ce73794ee7b035b07163ae7d0bbe78fe38a56e932597f5d7ecc",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#124": {
+   "fingerprint": "sha256:590a896f76f4578b2f4f5da90d5ac767b7a1a2b5fa46b30fec3dcf2ddc0306ce",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#142": {
+   "fingerprint": "sha256:d0e1f3d5202520d475fecf638f8bcdd6caa9c01bfe3090b4fe1ade2c8e620bb2",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#145": {
+   "fingerprint": "sha256:95b27ac234d6ddcedeaa8ebd01c15b713b04f33b0c5f66903c02b26ba0314611",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#146": {
+   "fingerprint": "sha256:d148d5e26ace422483111b87668d4ba4a186e787b0baafa73c937d7efc9f2140",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#150": {
+   "fingerprint": "sha256:b52da6f51004a211e247deb3c73a5be1908f2c7861e128a549701876137bf7d0",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#158": {
+   "fingerprint": "sha256:f86406ddc459062656017fdc3f6368dc66d444eefc7b8050ef883a3d0cd0f964",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 85 (travel)."
+  },
+  "b17-warrior#176": {
+   "fingerprint": "sha256:b5d0c280327b0184a0cfcf0819d9daee8bd5a1caf10e06fa84ebf5f061221c26",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 75 (travel)."
+  },
+  "b17-warrior#184": {
+   "fingerprint": "sha256:00c90d4c7b332470d406e780a20afd7730378e4c09ab7d066c07697ae0298e24",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel)."
+  },
+  "b17-warrior#213": {
+   "fingerprint": "sha256:b9c28d7e4cc402f273e0ddbc52c00830b87fb9722fa19024658d666540695740",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b17-warrior#214": {
+   "fingerprint": "sha256:14216c06df4eb025182a8f86a8591d04bbc287dbeba51ea80d4c75d5fd5f236a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b17-warrior#222": {
+   "fingerprint": "sha256:732ada9896bd95054121517fddac222e6093b2e3802759cebc4ebce52748b06e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 87 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#227": {
+   "fingerprint": "sha256:61b1cacbef2150299520d55bc784bf7cbb6f8db6292c68bdd117495e6ed53b93",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b17-warrior#228": {
+   "fingerprint": "sha256:fcead9d0e371ccf4bdce5e3fc3b36b45d2f480a4309675617b8d9e3d84cb048f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b17-warrior#253": {
+   "fingerprint": "sha256:f05c1faae4ab038ebdaef5c39125481109f5223fdfbd9a79c59d6be1bbbc9667",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#254": {
+   "fingerprint": "sha256:52141b1d882826cae681330570f50f4946e4a2d695f819916ea70bab0be63f05",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#258": {
+   "fingerprint": "sha256:13096cbe3b62c9a893efbacf0429ed96951a146b1eb2ddc2c6044a89b3544581",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#262": {
+   "fingerprint": "sha256:8eca0d230e6042db7fa6e5a08d927551dad303c5b2f5b6698388d09871785b92",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#270": {
+   "fingerprint": "sha256:d9355b1be0dd64b3261f253721448672b80e3615174b3a148ca349286e5270b1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#272": {
+   "fingerprint": "sha256:06088f88905b57fef3006b9289adb9ebcd02da023a52126a031c9206a0f7cc1e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b17-warrior#292": {
+   "fingerprint": "sha256:00d89e7e770f5c81dd292e33762f0e4dd741dea31d1844e4a1c700bc769fe20c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel)."
+  },
+  "b17-warrior#293": {
+   "fingerprint": "sha256:c3db59c4e8c5982a1526c5c5239f6f1ade96cfe63934c5bc2d31067109837749",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#294": {
+   "fingerprint": "sha256:fa67f2a40692b861acd3a977fb74fd5db6e3f92d7ed47720403ec2d15b3a4275",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#296": {
+   "fingerprint": "sha256:0f637a465cf355466f802dcfe099c6d550c9cddf28601b807dcf2eedeb96b3fb",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#300": {
+   "fingerprint": "sha256:a86744724385cefe06ab67f1478cbc495a91bc0b00b78d85ff624dd5c8d2b6b3",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b17-warrior#304": {
+   "fingerprint": "sha256:bddf765159534a6498474130946c52ef091bf50e202b6660fd0fab151ab2593a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel)."
+  },
+  "b17-warrior#335": {
+   "fingerprint": "sha256:98b04f7382b4f4c8d20267713f6f64db7f4c9cc9dd30e12ad715c8831a60523c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 65 (travel)."
+  },
+  "b17-warrior#336": {
+   "fingerprint": "sha256:524be7c9298e22efce43f013c085ad30c339bccc22756c40defbd0ded40efe92",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 65 (travel)."
+  },
+  "b18-rogue#25": {
+   "fingerprint": "sha256:ee23c16e3c484cb6eb6098d5a40fac7701d04043b9d0752a0fe5489e9bf0a9ec",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b18-rogue#26": {
+   "fingerprint": "sha256:c16608954df3e0226c57b6f9f375f5c4d223772661cc4a7b82704b87aeaea6fb",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b18-rogue#36": {
+   "fingerprint": "sha256:27750034f4493fd896001aa066c281533480918777d65b01feace8af90f9535f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 93 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#40": {
+   "fingerprint": "sha256:063f2bd5233194aeefb72917813492250da9bfc73a8e3447f4f71abdc1fbff0a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b18-rogue#86": {
+   "fingerprint": "sha256:1f34733cb0ef392cada02f485a87f9a8acbf668b29390df17626fdf6058536d1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 36 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#120": {
+   "fingerprint": "sha256:3e1159925c44eed03f46b0ad36f4e26b1b5d0e9459cf892114aee3113c925481",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-rogue#127": {
+   "fingerprint": "sha256:444f64ffa7d445e7a46a50260e5a986548412981a94e176349885a33a80be7d4",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-rogue#128": {
+   "fingerprint": "sha256:64e8e47c3aeefa2581434087ea89ad435e1108a9740dd20a346db200f06afdad",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-rogue#129": {
+   "fingerprint": "sha256:f7e366d3dba7c37683d859ca7980333c3755d2420ff0defb8d7d9b1987efef21",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-rogue#130": {
+   "fingerprint": "sha256:c071ba8def4a8a966235d5e953a39fa8e926be4d192c77a68576922c72ca7213",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-rogue#161": {
+   "fingerprint": "sha256:a1827ee4f333e47d1bf5c0ebd64d3331ae808412a6e9758f3d5fe55720099ca0",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 46 (travel)."
+  },
+  "b18-rogue#162": {
+   "fingerprint": "sha256:4274aee57c4ce2cee54cb2ea40dadd0ae55d3afcaae7026f6de8328202448ca1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 46 (travel)."
+  },
+  "b18-rogue#170": {
+   "fingerprint": "sha256:76d1255b5dfea8a0e09bfa0f943aa674687535f19e39db139a63be743748ee2c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 46 (travel)."
+  },
+  "b18-rogue#185": {
+   "fingerprint": "sha256:bc1919b4a5d1c2762c2a09abd6bf88b2cf6186a0e54aedfa7a74695b8e5dc729",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 30 (travel)."
+  },
+  "b18-rogue#186": {
+   "fingerprint": "sha256:07c2e68c084eaf3a7723429494221be5669a17eb93c17c16fa32df55855c0da6",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 30 (travel)."
+  },
+  "b18-rogue#190": {
+   "fingerprint": "sha256:48a6f4820d45d3cbc76a621431ca7b7692d8913e6097abdc5e217a05b2682072",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 22 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#198": {
+   "fingerprint": "sha256:6f4c1336bc14a7dcc2b108b34b5e6715684affffb4bc12e5e6c3c967d712f204",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 22 (travel, Bruchteil 3000); pc STA → 25 (travel)."
+  },
+  "b18-rogue#215": {
+   "fingerprint": "sha256:e0a0392ff94cbe2ec72b78ad73c022a473319a2c19bbfdc59fbfdc35bacff928",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (rest); vorher pc STA → 54 (rest)."
+  },
+  "b18-rogue#255": {
+   "fingerprint": "sha256:ccdd0995dcdebca776122fd8ec07cbeefec5b8e46145130ea5e69815aa7e3346",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 35 (travel)."
+  },
+  "b18-rogue#256": {
+   "fingerprint": "sha256:81de96732656da2e0dbdbd0d9ba2fdc9cbc92d70fa03f26d4edbbd124757275f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 35 (travel)."
+  },
+  "b18-rogue#267": {
+   "fingerprint": "sha256:5c7cef37b996b794cf3958a7d575d274f9803bdba4ccd0386954415d25312c33",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 27 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#268": {
+   "fingerprint": "sha256:1cb352695c7dac69a749a8f0702539e14c2f4bfc5e4a5fb05916b8269da74a54",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 27 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#269": {
+   "fingerprint": "sha256:8d1c7a3213b0c7a13c9d2c42d6c3122ca8354dcc17d0305016b942dcf4d5dda7",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 27 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#270": {
+   "fingerprint": "sha256:2b968c2dea0b9e64cc56165f0844f7e396fd379f75afcc7e9a0cd1fb9eedd8fc",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 27 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#285": {
+   "fingerprint": "sha256:26c84c90a0254a0b18e5dd2b6d95deb05a3772d9d94d24449837e7c5b4e2507c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 22 (travel)."
+  },
+  "b18-rogue#287": {
+   "fingerprint": "sha256:8c3a71399c4aa0b6a7a7a54af61b095f64512c3304c9903962cd4a790d002abe",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (rest); vorher pc STA → 62 (rest)."
+  },
+  "b18-rogue#312": {
+   "fingerprint": "sha256:bfc7520b0d40bc9a5b42f6fab9bb1641ccf681f7538d6b65e221378df8e3f7ba",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 48 (travel)."
+  },
+  "b18-rogue#316": {
+   "fingerprint": "sha256:9530791bf91d2338469e0a34376bb14cbccdb0a7ccf4d0144e50b57c692abbed",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 40 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#320": {
+   "fingerprint": "sha256:5c0737643f20f289944fb0f9a30ea76fb923080bba92afbe32503f041e8784a1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 40 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#328": {
+   "fingerprint": "sha256:0ecfa5884fdee65a5f381a0077db24f5af68587abc7d7f8300cf5b9c29e61b46",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 40 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#358": {
+   "fingerprint": "sha256:8e70b2fda5699456f0dd3cca2ebc6a9421bfc5b1584feb12e6aa5eb756f3be28",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 40 (travel, Bruchteil 3000)."
+  },
+  "b18-rogue#382": {
+   "fingerprint": "sha256:1615d90b453685b290435e0f3a4964feaad2273cf5f188755d258535a5eb1844",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 48 (travel)."
+  },
+  "b18-rogue#394": {
+   "fingerprint": "sha256:1670abf02540e7811f8c51882f70b360015603c521ad5531300631218f9e9046",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 40 (travel)."
+  },
+  "b18-warrior#28": {
+   "fingerprint": "sha256:0fc6be7cd26caee0a20e72f2149225d43bc1fd346a5181c0c90b38ffe5a599d8",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b18-warrior#32": {
+   "fingerprint": "sha256:1b814172c0b7812daf0599512ae94667d257d455a16c97c677d23baff976cdb6",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b18-warrior#59": {
+   "fingerprint": "sha256:347a4575cbe66f5b9e6b053d86e53158c11ca8dde652b79de1eaecf29e5f36b2",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 97 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#60": {
+   "fingerprint": "sha256:0ff42268a385c3f6d57d926b5459d7b45c6c47ba416c8a2a301e504b9a2c7626",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 97 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#157": {
+   "fingerprint": "sha256:9515e334f8daa10cc0287f6175ceb3faef81dc29c3f09e56928dd0ad26d3bb22",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-warrior#158": {
+   "fingerprint": "sha256:331e0ab23342ff63fd6073e08dd1cdb3a7151b653be672771591f24160907903",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-warrior#164": {
+   "fingerprint": "sha256:fa9a8e5d7b9b13b60884ae485455e4333ecd55f2e512a9cf299956eb9189dd7f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#170": {
+   "fingerprint": "sha256:11e1b4886efcd6527a960bfa315fd4fc51196650b5f0f5e45b0cd12ceceef60b",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#179": {
+   "fingerprint": "sha256:5490c29c01f9e09f87750cae2517765b2fe31da9264202572597fba3afc0860f",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b18-warrior#222": {
+   "fingerprint": "sha256:5079142e451c9f43837d8efebfb4e25d5cf064b705d61a432919a65c9c69cebc",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 98 (travel)."
+  },
+  "b18-warrior#226": {
+   "fingerprint": "sha256:6b1cc9276d9cdf3f3b24105486e6bb9fdfcc887c28b4aff9c897f1edbf7b9262",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#230": {
+   "fingerprint": "sha256:6ca5c6a629096032216fdbf735deaa577049fb1ca0300dbedc9f7a125def4e9d",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#235": {
+   "fingerprint": "sha256:ecbcc590f9843c9b3938b080ee3141e20ea25faba4c7b877bf9733a81202a413",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#236": {
+   "fingerprint": "sha256:966e1cb07f12c34b3f2f57c2e486f531f1f4d53b4ebfcedff92f76cf96e37e19",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#240": {
+   "fingerprint": "sha256:b9e50dc974c24ea9c1f88c89aa940a2155d5cb405af2b81afa5376c63ffc1f1e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 98 (travel)."
+  },
+  "b18-warrior#246": {
+   "fingerprint": "sha256:e8cb588213f95a0499409b7a6e5fd25d0e09f59ccbe492d1e51e5e0d8868f9cc",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 98 (travel)."
+  },
+  "b18-warrior#252": {
+   "fingerprint": "sha256:7743a49395492bc4cc1c4784f4f25854dcc7b69d4444f01f66e069c16db76e62",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 94 (travel)."
+  },
+  "b18-warrior#253": {
+   "fingerprint": "sha256:01c0d1057dd822d74a5199a003ccc76d4627180394cac2173e654745f8104724",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 86 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#254": {
+   "fingerprint": "sha256:19a628130928e97a1e98bdbe59813c3b16cdcaac8c9e5b8a95bed6d99548340b",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 86 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#256": {
+   "fingerprint": "sha256:d4a2fec96b3542b06553357cf696b4c9a1007d1b742defd9194e2356b0005ab5",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 86 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#280": {
+   "fingerprint": "sha256:8299e6e60edc00206e541b762dac6b5c95e4e2f23d332025e39a16bb055dd017",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel)."
+  },
+  "b18-warrior#282": {
+   "fingerprint": "sha256:fb4ba930280eb49050868f2a064d10e2aeabb9678967d1cda2a518119ed7960d",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 82 (travel)."
+  },
+  "b18-warrior#313": {
+   "fingerprint": "sha256:db708c05692a5be94163461feda79089b7f8baa4126a7ff444a74414ef5aa2f5",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 56 (travel)."
+  },
+  "b18-warrior#314": {
+   "fingerprint": "sha256:3d1002709d5e171d307983f40fe8ba0713dd20cdabae55f5dcecf01cd4a410a2",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 56 (travel)."
+  },
+  "b18-warrior#315": {
+   "fingerprint": "sha256:6cfd0fc1693a0dfa1f1bcaf18d13d5380f3a6ef77b3f9b00d73125dc1567d7fd",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 48 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#316": {
+   "fingerprint": "sha256:067d1e1c32bb2e2210d9029fb24e7774271ab9d6f565db00f195aadfa870bc11",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 48 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#326": {
+   "fingerprint": "sha256:427729b267f799812158ba3424ff7cc08513183d3cc916b37f8c77f6c88b738c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 48 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#332": {
+   "fingerprint": "sha256:e0d673025ac3616cac68352e8cdd264e87a74496fdf454cb280627ca0f6c89cb",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 56 (travel)."
+  },
+  "b18-warrior#360": {
+   "fingerprint": "sha256:d8c74227009b260ad9f8ddc5c00c9ed49ef47a04253deb8a1da90b2101e9ee8c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 39 (travel, Bruchteil 3000)."
+  },
+  "b18-warrior#389": {
+   "fingerprint": "sha256:55e8ee207dd3c5bb06da28e451a745f98ade88b4057bbfcae2a258cae6090e38",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (rest); vorher pc STA → 74 (rest)."
+  },
+  "b19-rogue#31": {
+   "fingerprint": "sha256:63ba71b189a9e3bef3b95e401f078d493b8890dbe99e182548fdd43b1b9473d8",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b19-rogue#32": {
+   "fingerprint": "sha256:93013021d0d8d6ed4156d03365bec79cbd4fce69a4effc9c849a315f1b45e246",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 95 (travel)."
+  },
+  "b19-rogue#38": {
+   "fingerprint": "sha256:b451e8be5b7ab3890c02dfe1bbc0195ad335331a744764e5761293f795edcbd4",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 87 (travel, Bruchteil 3000)."
+  },
+  "b19-rogue#51": {
+   "fingerprint": "sha256:edc69f55f11ced029fad452cb4cca167e6c086305e67e8e4787885af308d65b6",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 87 (travel, Bruchteil 3000)."
+  },
+  "b19-rogue#52": {
+   "fingerprint": "sha256:721a2afd8f642ff80579ef94f6cc9fdc1ebb6b51671363c44675fadd4515d3ce",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 87 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#38": {
+   "fingerprint": "sha256:9a1836ed2f068e1d807b5d527a2ef24774ef52b2c236ee79385286a191ca80b0",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b19-warrior#46": {
+   "fingerprint": "sha256:78805c4f269e2325e0e6959f415ca246ac067f18ca53a4030733b2e1a74eabed",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 97 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#48": {
+   "fingerprint": "sha256:aa3b5c6782f7978937aca9d94f214643f948addc47478e1e4e2f1a6bd800690c",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b19-warrior#52": {
+   "fingerprint": "sha256:5e9fa5c492b851cdad18c21981aede487c6329f495be3689ba9b07cb69458dd6",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b19-warrior#74": {
+   "fingerprint": "sha256:e5d5303210b02e311c239269e7861275873c58cfe4a433666fac663f0b3e29ae",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 80 (travel)."
+  },
+  "b19-warrior#75": {
+   "fingerprint": "sha256:23b46430437f6808d8a8f1b6f8a59e841ca9d76c3f85e8cdd99fe2da002863cf",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 72 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#76": {
+   "fingerprint": "sha256:b029252d42d2a266f814a366693d1bedb9cd605d62f6fb0a7a2c974f742f1265",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 72 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#116": {
+   "fingerprint": "sha256:3dfa1ff6efc2df267baa462354bdb408e2df5c0ce1c0b0bc2a31ee857390d16a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b19-warrior#134": {
+   "fingerprint": "sha256:d26aeb580a0a203e247012caf417fdc47792b708ce29bdf02b1fe4edc62c17df",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 72 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#153": {
+   "fingerprint": "sha256:b6a43f56f0fd6ebb5119b6a95a5a4d9947042d6d4399cd68019a38f7a778f9cd",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 51 (travel)."
+  },
+  "b19-warrior#154": {
+   "fingerprint": "sha256:e23aa8b6cd8b7503dc73570d30a314ebd194188e43b7a7ec98d8df6d61b84760",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 51 (travel)."
+  },
+  "b19-warrior#156": {
+   "fingerprint": "sha256:08f3e7438c5059ceccb28e51034d295904a4ebd022c07b29f57275aaad0c1f6e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 43 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#157": {
+   "fingerprint": "sha256:8907210dc2ea1b945f5791e9cb92f1e53de47d7c18f1a6eaa341ff116a784643",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 51 (travel)."
+  },
+  "b19-warrior#158": {
+   "fingerprint": "sha256:7c491ea079f914a0fa3d0a1db6e8b0556c565dfc84d65d13e66f0b9e836482b1",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 51 (travel)."
+  },
+  "b19-warrior#162": {
+   "fingerprint": "sha256:d612b40cc391d8092314959fb6d06c74b79a25c13562a675e8dab10bc8bbe44e",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 43 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#196": {
+   "fingerprint": "sha256:58cbd6fcb39550b287388618170d6313f2ab884696c87dcf671559f391e9439a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 86 (travel, Bruchteil 4000)."
+  },
+  "b19-warrior#200": {
+   "fingerprint": "sha256:8b9ae6032a2a1719c80227288a6630655848711f9ba32aede7040e0b0f3864ec",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 90 (travel)."
+  },
+  "b19-warrior#230": {
+   "fingerprint": "sha256:a3e028522a10f69bee5f49afe4c7bc8db91c06b82dfdb87551a8c4ac0752fb76",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 86 (travel)."
+  },
+  "b19-warrior#243": {
+   "fingerprint": "sha256:ef93263ac4afd1a57dc1aaf2bf9c6e20269e42438cc6d928229eba4e8d89e6a0",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 74 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#244": {
+   "fingerprint": "sha256:9dd859a6dc659a40d157c9569d5064c809ce4f55729bcae0c42e668ad92112b7",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 74 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#309": {
+   "fingerprint": "sha256:8946e5e018ffed36972669cbe6a234b5a734a60cc23f68c2c2e4842364b2ff40",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel)."
+  },
+  "b19-warrior#310": {
+   "fingerprint": "sha256:97608ae70cb298680362e22cbf73d0e22978ba502a5a11fd85dfc5631d38011a",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 70 (travel)."
+  },
+  "b19-warrior#319": {
+   "fingerprint": "sha256:1ef41ffe1ef291e7c6dc49d8ebfa3fe98c021ec4cbc940141050069642b4853d",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#320": {
+   "fingerprint": "sha256:b6e125b7f3f5f1138e8e132fb12a521cd96854da6e16dcaa948035d8b1e17943",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#327": {
+   "fingerprint": "sha256:9c4c8e25d6aad707d1f7a493fe30db7580a7c1377569f82cf4b02e368b1ad6d0",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#328": {
+   "fingerprint": "sha256:598201e7d04c1142eeddc9aa6d7fd110d283a0aa84f67b6b2208f13481137386",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 62 (travel, Bruchteil 3000)."
+  },
+  "b19-warrior#370": {
+   "fingerprint": "sha256:259e0e20e54a4ea3cfe750fa51df62bee367fdd357e36e51d266591f4596b648",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b19-warrior#372": {
+   "fingerprint": "sha256:20748932f0e9c94c0612526b004d0fc5103f5f85fc5fb29ec4a118cf842e6488",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 100 (travel)."
+  },
+  "b19-warrior#399": {
+   "fingerprint": "sha256:dc10172df55b293951805e4e41f911e716d9615540f52df88cf5b5e925ff2242",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
+  },
+  "b19-warrior#400": {
+   "fingerprint": "sha256:c3cf048cb44cb317276cbead005c91fb17301f1bad1021fb52f2f211ef7e99f7",
+   "category": "mechanical",
+   "cause": "U29-P14P15",
+   "reason": "U29-P14P15 (13.12.2026). Geprüft gegen den AP0-Stand e8f4cf8c (alle Ereignisse ohne STA-Ereignisse und STA-Text gleich): pc STA → 78 (travel)."
   }
  },
  "engine": "4.3.0-c.6.6.287"

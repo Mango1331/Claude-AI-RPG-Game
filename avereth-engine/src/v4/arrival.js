@@ -18,17 +18,28 @@ export function locationOf(s, id) {
     return settlementOf(s, id) || s.places[id]?.realm || s.scene.location;
 }
 
+// User29 P15 (E4): MP 5 %/h and STA 10 %/h of booked travel time, each with its own carried fraction
+const TRAVEL = { mp: ['travel_mp_pct', 'travel_mp_fraction', 'maxMp'], sta: ['travel_sta_pct', 'travel_sta_fraction', 'maxSta'] };
+
+/** A pool recovered on the road for `minutes` of travel (rules.recovery.travel_<pool>_pct), or null. */
+export function travelRegenEvent(s, content, minutes, id, resource = 'mp') {
+    const sheet = s.entities[id]?.sheet;
+    const [rate, credit, maxKey] = TRAVEL[resource] || [];
+    const pct = rate && content.rules.recovery[rate];
+    if (!sheet || !pct || !Number.isSafeInteger(minutes) || minutes <= 0) return null;
+    const max = deriveCharacter(sheet,content)[maxKey];
+    const now = Number(sheet[resource] ?? 0);
+    const before = sheet[credit] || 0;
+    const total = before + max * pct * minutes;
+    const value = Math.min(max, Math.max(now, now + Math.floor(total / 6000)));
+    const fraction = value >= max ? 0 : total % 6000;
+    if (value === now && fraction === before) return null;
+    return {t:'resource.changed', d:{id,resource,value,why:'travel',fraction}};
+}
+
 /** Mana recovered on the road for `minutes` of travel (rules.recovery.travel_mp_pct), or null. */
 export function travelManaEvent(s, content, minutes, id) {
-    const sheet = s.entities[id]?.sheet;
-    if (!sheet || !Number.isSafeInteger(minutes) || minutes <= 0) return null;
-    const max = deriveCharacter(sheet,content).maxMp;
-    const before = sheet.travel_mp_fraction || 0;
-    const total = before + max * content.rules.recovery.travel_mp_pct * minutes;
-    const value = Math.min(max, sheet.mp + Math.floor(total / 6000));
-    const fraction = value >= max ? 0 : total % 6000;
-    if (value === sheet.mp && fraction === before) return null;
-    return {t:'resource.changed', d:{id,resource:'mp',value,why:'travel',fraction}};
+    return travelRegenEvent(s, content, minutes, id, 'mp');
 }
 
 /**
@@ -49,11 +60,11 @@ export function arrivalFloor(s, content, from, to) {
     return local ? t.go_min_same_settlement : t.go_min_elsewhere;
 }
 
-/** The time of a way's travel (time.advanced why travel) with the travellers' mana on the road. */
+/** The time of a way's travel (time.advanced why travel) with the travellers' mana and stamina on the road. */
 export function travelTimeEvents(s, content, minutes, travellers = ['pc']) {
     if (!(minutes > 0)) return [];
     return [{ t: 'time.advanced', d: { minutes, why: 'travel', travellers } },
-        ...travellers.map((who) => travelManaEvent(s, content, minutes, who)).filter(Boolean)];
+        ...travellers.flatMap((who) => [travelManaEvent(s, content, minutes, who), travelRegenEvent(s, content, minutes, who, 'sta')]).filter(Boolean)];
 }
 
 /**

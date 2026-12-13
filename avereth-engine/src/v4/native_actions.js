@@ -5,6 +5,7 @@ import { groundAccess } from './features.js';
 import { restoreOf, useOf } from './items.js';
 import { traderHere } from './planner.js';
 import { tacticalHere } from './scene_handles.js';
+import { passiveOffers } from './passive_growth.js';
 
 /**
  * F2 / GPR5 (UI masterplan E7): the pure administration a click does at once, without narration, planner or world
@@ -14,7 +15,30 @@ import { tacticalHere } from './scene_handles.js';
  * person's consent or a story (a hand-over, a keeper's thing, a shut container, a tool, a stone) is refused here and
  * stays a typed turn or free text. #rest keeps its PULSE and time rules.
  */
-const ADMIN = new Set(['equip', 'unequip', 'take', 'drop', 'use']);
+const ADMIN = new Set(['equip', 'unequip', 'take', 'drop', 'use', 'passives']);
+
+/**
+ * User29 P16 (E5): "#passives accept <offer> [replace <Passive>]" and "#passives decline <offer>" answer an offered
+ * Passive at once, through the very handlers the story uses (passive.accept / passive.decline): no planner, narrator,
+ * extraction, time or PULSE. The offer is named by its id, its exact name or its number in #passives; with exactly one
+ * Passive offered the name may be left out. Only a Passive offer: a Skill or the class choice keeps its own way.
+ * Returns {command} | {refuse} | null (no answer word: the list command shows it).
+ */
+export function passiveAnswer(state, arg) {
+    const m = /^(accept|decline)(?:\s+(.+?))?(?:\s+replace\s+(.+))?$/i.exec(String(arg || '').trim());
+    if (!m) return null;
+    const accept = m[1].toLowerCase() === 'accept';
+    const offers = passiveOffers(state);
+    const ref = (m[2] || '').trim();
+    const list = offers.map((d, i) => `${i + 1}. ${d.passive.name} (${d.id})`).join('; ');
+    if (!offers.length) return { refuse: `No Passive is offered to him now. Nothing changes.` };
+    const offer = !ref ? (offers.length === 1 ? offers[0] : null)
+        : /^\d{1,2}$/.test(ref) ? offers[Number(ref) - 1] || null
+        : offers.find((d) => d.id === ref) || (offers.filter((d) => normText(d.passive.name) === normText(ref)).length === 1 ? offers.find((d) => normText(d.passive.name) === normText(ref)) : null);
+    if (!offer) return { refuse: `${ref ? `No offered Passive "${ref.slice(0, 40)}".` : 'Which Passive?'} Name one: ${list}. Nothing changes.` };
+    if (!accept && m[3]) return { refuse: 'Decline names only the offer: #passives decline <offer>. Nothing changes.' };
+    return { command: accept ? { type: 'passive.accept', offer: offer.id, replace: m[3]?.trim() || null } : { type: 'passive.decline', offer: offer.id } };
+}
 const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
 const ofQty = (qty) => (qty ? { qty } : {});
 
@@ -54,21 +78,28 @@ export function takeBlocked(state, o) {
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
-    const input = /^#(equip|unequip|take|drop|use|rest)\b([^#]*)$/i.exec(text.trim());
+    const input = /^#(equip|unequip|take|drop|use|rest|passives)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
     const arg = input[2].trim();
-    const panel = lines => ({events:[],command:{panels:[`[SYSTEM // ${name.toUpperCase()}]\n${lines}`],llm:null}});
+    // User29 P16: #passives without an answer word is the list command (src/commands.js)
+    const answer = name === 'passives' ? passiveAnswer(state, arg) : null;
+    if (name === 'passives' && !answer) return null;
+    const title = name === 'passives' ? 'PASSIVE' : name.toUpperCase();
+    const panel = lines => ({events:[],command:{panels:[`[SYSTEM // ${title}]\n${lines}`],llm:null}});
     if (state.encounter || state.pending_combat?.length)
         return panel('Finish the current encounter before using this command.');
     // a dead PC: the campaign has ended, as on the V3 route of a dead PC (engine.js); nothing is resolved here either
     if (state.entities.pc?.status === 'dead')
         return panel('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
     // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
-    if (ADMIN.has(name) && adminBlocked(state))
+    if (ADMIN.has(name) && name !== 'passives' && adminBlocked(state))
         return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
     let action;
-    if (name === 'equip') {
+    if (name === 'passives') {
+        if (answer.refuse) return panel(answer.refuse);
+        action = answer.command;
+    } else if (name === 'equip') {
         const held = carriedObjects(state, content);
         const item = held.find(o => o.id === arg) || held.filter(o => arg && normText(o.name) === normText(arg));
         const object = Array.isArray(item) ? (item.length === 1 ? item[0].id : null) : item.id;

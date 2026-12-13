@@ -279,7 +279,7 @@ function selfRestore(s, content, act, emit) {
         emit({ t: 'resource.changed', d: { id: 'pc', resource: res, value: pools[res], why: skill.name } });
     }
     const r = restoration(content, skill, known.prof, rulesetOf(s), who(pools), amount);
-    emit({ t: 'resource.changed', d: { id: 'pc', resource: r.resource, value: r.after, ...fullMana(sheet,r.resource,r.after,r.max), why: skill.name } });
+    emit({ t: 'resource.changed', d: { id: 'pc', resource: r.resource, value: r.after, ...fullMana(sheet,r.resource,r.after,r.max,r.max), why: skill.name } });
     const text = `Alaric uses ${skill.name} on himself: ${amount ? `${res.toUpperCase()} -${amount}, ` : ''}${r.resource.toUpperCase()} +${r.after - r.before} (${r.before} -> ${r.after}/${r.max}). The engine booked it; narrate exactly this, nothing more.`;
     return { kind: 'note', text, notice: `${skill.name}: ${r.resource.toUpperCase()} +${r.after - r.before} (${r.before} -> ${r.after}/${r.max})` };
 }
@@ -1015,12 +1015,12 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
     for (const id of Object.keys(enc.combatants)) if (id !== 'pc' && s.scene.awareness[id] !== 'aware') emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
     // mirror the PC's resources and every sheet-bearer's ammunition into the sheet (the snapshot stays authoritative for NPCs)
     const pcC = enc.combatants.pc;
-    for (const r of ['hp', 'mp', 'sta']) if (pcC.current[r] !== s.entities.pc.sheet[r]) emit({ t: 'resource.changed', d: { id: 'pc', resource: r, value: pcC.current[r], ...fullMana(s.entities.pc.sheet,r,pcC.current[r],pcC.fixed.max_mp) } });
+    for (const r of ['hp', 'mp', 'sta']) if (pcC.current[r] !== s.entities.pc.sheet[r]) emit({ t: 'resource.changed', d: { id: 'pc', resource: r, value: pcC.current[r], ...fullMana(s.entities.pc.sheet,r,pcC.current[r],pcC.fixed.max_mp,pcC.fixed.max_sta) } });
     if (enc.line) for (const c of Object.values(enc.combatants)) {
         const sheet=s.entities[c.id]?.sheet;
         if(c.id==='pc' || !sheet) continue;
         for(const resource of ['hp','mp','sta']) if(c.current[resource]!==sheet[resource])
-            emit({t:'resource.changed',d:{id:c.id,resource,value:c.current[resource],...fullMana(sheet,resource,c.current[resource],c.fixed.max_mp)}});
+            emit({t:'resource.changed',d:{id:c.id,resource,value:c.current[resource],...fullMana(sheet,resource,c.current[resource],c.fixed.max_mp,c.fixed.max_sta)}});
     }
     // .281 Etappe 5 (B6, ENT-362): each arrow shot is used up once, in the form its archer carries it (sheet or object)
     for (const r of records) if (r.ammo && s.entities[r.actor]?.sheet) ammoSpent(s, content, r.actor, r.ammo.item, r.ammo.used, r.skill_name).forEach(emit);
@@ -1061,7 +1061,7 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
         for (const c of Object.values(enc.combatants)) {
             if (c.id === 'pc' || s.entities[c.id].status === 'dead') continue;
             const e = s.entities[c.id];
-            if (e.sheet) for (const r of ['hp', 'mp', 'sta']) { if (c.current[r] !== undefined && c.current[r] !== e.sheet[r]) emit({ t: 'resource.changed', d: { id: c.id, resource: r, value: c.current[r], ...fullMana(e.sheet,r,c.current[r],c.fixed.max_mp) } }); }
+            if (e.sheet) for (const r of ['hp', 'mp', 'sta']) { if (c.current[r] !== undefined && c.current[r] !== e.sheet[r]) emit({ t: 'resource.changed', d: { id: c.id, resource: r, value: c.current[r], ...fullMana(e.sheet,r,c.current[r],c.fixed.max_mp,c.fixed.max_sta) } }); }
             else if (e.profile && c.current.hp !== e.profile.hp) emit({ t: 'entity.updated', d: { id: c.id, set: { profile: { ...e.profile, hp: c.current.hp } } } });
             // Prototype C (4.3.0-c.6.6): when Alaric got away, the foes he left behind are out of his scene too
             const companion=enc.line && !!enc.participation[c.id];

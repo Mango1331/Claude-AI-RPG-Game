@@ -50,6 +50,9 @@ function onlyShows(command, what, arg) {
     const m = /^(accept|accepts|take|takes|learn|choose|decline|declines|refuse|reject)\b/i.exec(String(arg || '').trim());
     if (!m) return '';
     const no = /^(decline|declines|refuse|reject)$/i.test(m[1]);
+    // User29 P16 (E5): outside a fight "#passives accept|decline <offer>" answers an offered Passive (src/v4/native_actions.js);
+    // what reaches the list here is a fight, an older rule set or another word
+    if (command === 'passives') return `\nNOTHING BOOKED — this list only shows them. Outside a fight, answer an offered Passive with #passives accept <offer> (add "replace <Passive>" when all slots are held) or #passives decline <offer>; or say it in his own words.`;
     return `\nNOTHING BOOKED — #${command} only shows them. To ${no ? 'decline' : 'take'} an offered ${what}, say it in his own words (for example "${no ? `I decline the ${what.toLowerCase()}` : `I take the ${what.toLowerCase()}`}").`;
 }
 

@@ -16,22 +16,25 @@ const RUN = 'tests/replay/fixtures/nutzertest/N2-W-42001-T1.json.gz';
 const E = await engineAt(root);
 const { runCommands } = await import(pathToFileURL(root + 'src/commands.js'));
 
-test('CMD-01 N2-W-42001-T1 #27: "#passives accept" shows the list and says that nothing was booked and how he takes it', async () => {
+// User29 P16 (E5, Fachplan §6 P16): "#passives accept" is now the answer itself, outside a fight, through the story's
+// handler (src/v4/native_actions.js): with the one Passive offered, #27 books Boar-Grounded Resolve as he meant it, with
+// no model call, no time and no PULSE. The list without an answer word and the list in a fight keep "NOTHING BOOKED".
+test('CMD-01 / U29 P16 N2-W-42001-T1 #27: "#passives accept" with the one offered Passive books it at once, no time, no PULSE', async () => {
     const t = await replayTurn(E, RUN, 27, { reply: false });
     assert.deepEqual(t.errors, []);
-    assert.deepEqual(t.events, [], 'the command books nothing');
+    assert.deepEqual(t.events.map((e) => e.t), ['turn.begun', 'cmd.interpreted', 'passive.defined', 'passive.gained', 'growth.decided', 'decision.closed', 'cmd.resolved', 'outcome.recorded']);
     const panel = E.host.rec(t.chat[t.index]).command.panels.join('\n');
-    assert.match(panel, /POSSIBLE PASSIVE — Boar-Grounded Resolve/);
-    assert.match(panel, /NOTHING BOOKED — #passives only shows them\. To take an offered Passive, say it in his own words/);
-    assert.deepEqual(t.after.pending?.decisions ?? null, t.before.pending?.decisions ?? null, 'the offer stays as it was');
+    assert.match(panel, /^\[SYSTEM \/\/ PASSIVE\]\n1\. NEW PASSIVE — Boar-Grounded Resolve \(Rare\)/);
+    assert.equal(t.after.clock.minute, t.before.clock.minute);
+    assert.deepEqual(t.after.decisions.filter((d) => d.kind === 'passive'), []);
 });
 
-test('CMD-01 guard: the list commands without an answer word are unchanged; "decline" names the way to decline', async () => {
+test('CMD-01 guard: the list commands without an answer word are unchanged; an answer word the list cannot take names the way', async () => {
     const t = await replayTurn(E, RUN, 27, { reply: false });
     const plain = runCommands(t.before, E.content, '#passives');
     assert.doesNotMatch(plain.panels.join('\n'), /NOTHING BOOKED/);
     const no = runCommands(t.before, E.content, '#passives decline');
-    assert.match(no.panels.join('\n'), /To decline an offered Passive, say it in his own words/);
+    assert.match(no.panels.join('\n'), /NOTHING BOOKED — this list only shows them\. Outside a fight, answer an offered Passive with #passives accept <offer>.+#passives decline <offer>/);
     assert.deepEqual(no.events, []);
     assert.doesNotMatch(runCommands(t.before, E.content, '#skills').panels.join('\n'), /NOTHING BOOKED/);
     assert.match(runCommands(t.before, E.content, '#skills accept').panels.join('\n'), /#skills only shows them/);

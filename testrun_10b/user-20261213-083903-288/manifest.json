@@ -1,7 +1,7 @@
 {
   "run": "User30",
   "snapshot": 1,
-  "latest_snapshot": 1,
+  "latest_snapshot": 2,
   "status": "ongoing",
   "chat_start": "2026-12-13@08h39m03s645ms",
   "reference_commit": "a4274641cf237beeb6bddd2138c766fb69489767",
@@ -199,5 +199,6 @@
         "sha256": "dc20979d10e876d2f40bee875dfd23a3eb99a21cdfe5118d6ec18582e5b60b8a"
       }
     ]
-  }
+  },
+  "latest_manifest": "snapshot_02/manifest.json"
 }

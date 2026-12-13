@@ -1,4 +1,8 @@
-# User30 – Alderwatch / Mage – Zwischenstand 01
+# User30 – Alderwatch / Mage – laufender persönlicher Architektur-Usertest
+
+**Aktuell: [Zwischenstand 02](snapshot_02/REVIEW.md)** · 13.12.2026, M0–144, 72 Eingaben, 65 mechanische Züge, 134 Eventrecords / 1259 Events, 145 Modellaufrufe, Level 10, 433 Gold, vier Abschlüsse, acht Siege, Tag 2 16:07 Mill Ford. Neu: fünf Turns, ein gespeicherter Swipe, Garrick, erneut Goblin-Vertrag, Gruppen-/Anwesenheitsdiskrepanz. Kein neuer Korrekturauftrag, keine Architekturfreigabe. [Manifest 02](snapshot_02/manifest.json) · [Originale 02](snapshot_02/originals/). Kumulative Exporte nicht doppelt zählen; ST-Suffix an die 13 Teile von Snapshot 01 anhängen.
+
+## Zwischenstand 01 (historischer Snapshot)
 
 Persönlicher Architektur-Usertest nach .288-Restabnahme, bewusst mechaniklastiges zügiges Spiel. Neue Kampagne nach kurzem abgebrochenem Glassmere-Vorlauf, der nicht zu diesem Archiv zählt. Seed 2666876678, Engine und tatsächlicher Narrator-Vertrag 4.3.0-c.6.6.288, Planner plan-c0.8-exp-arch4, Extractor extract-6.1-exp-u29, ST 1.19.1 / 82b64a45c, GLM-5.3-Flash low. Vorgesehene Referenz a4274641cf237beeb6bddd2138c766fb69489767, lokale SHA nicht nachgewiesen. Mage: Flame Lance + Arcane Wave.
 

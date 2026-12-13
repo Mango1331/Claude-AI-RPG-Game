@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**User30 – laufender persönlicher Architektur-Usertest .288:** [Zwischenstand 01](user-20261213-083903-288/README.md), Alderwatch/Mage, Seed 2666876678, Referenz `a4274641`, 67 Eingaben bis M134, Level 10, acht Siege, vier abgeschlossene Quests, 433 Gold. Bewusst mechaniklastig, Ziel Level 15/E. Originale, Manifest, GPT-Review gesichert; keine neue Patch- oder Architekturfreigabe. PULSE erfolgreich, Population-Gruppenwort beobachten, HUD-Weglabels in Designplanung.
+**User30 – laufender persönlicher Architektur-Usertest .288:** [Zwischenstand 02](user-20261213-083903-288/snapshot_02/REVIEW.md), Alderwatch/Mage, Seed 2666876678, Referenz `a4274641`, 72 Eingaben bis M144, Level 10, acht Siege, vier Abschlüsse, 433 Gold. Ziel Level 15/E. Neue kumulative Originale und GPT-Review gesichert; Jagdgruppe 4/1 und Müller-Anwesenheit bestätigt, Garricks E-Rang nicht mechanisch gebucht; Questwiederholung für spätere Welterweiterung. Keine neue Patch- oder Architekturfreigabe.
 
 **User29 – früherer persönlicher Entwicklungsspieltest:** [Zwischenstand 02](user-20261212-092111-287/README.md), Ashbridge/Warrior, Seed 3952488414, Referenz `e8f4cf8c`, 76 Eingaben bis M152, Level 8, drei Questabschlüsse, 242 Gold. Zimmer im zweiten Inn erfolgreich gekauft; Mossback Warrens Level 1 geschafft, Passive rettet PC mit 2 HP; bezahlte Behandlung ohne HP-Zuwachs. Originale, Manifest, GPT-Reviews 01/02 archiviert; U28-02-R1 vorgemerkt. Keine neue Patchfreigabe.
 

@@ -1,0 +1,126 @@
+{
+  "run": "User30",
+  "snapshot": 2,
+  "previous_snapshot": 1,
+  "status": "ongoing",
+  "reference_commit": "a4274641cf237beeb6bddd2138c766fb69489767",
+  "installed_commit": null,
+  "engine": "4.3.0-c.6.6.288",
+  "planner": "plan-c0.8-exp-arch4",
+  "extractor": "extract-6.1-exp-u29",
+  "narrator": "4.3.0-c.6.6.288",
+  "seed": 2666876678,
+  "model": "zai-org/GLM-5.3-Flash",
+  "reasoning_effort": "low",
+  "st_version": "1.19.1",
+  "st_commit": "82b64a45c",
+  "messages": [
+    0,
+    144
+  ],
+  "new_messages": [
+    135,
+    144
+  ],
+  "user_inputs": 72,
+  "turns_begun": 65,
+  "event_records": 134,
+  "events": 1259,
+  "chat_export_event_records_equal": 134,
+  "new_user_inputs": 5,
+  "new_turns": 5,
+  "new_records": 10,
+  "new_events": 68,
+  "requests": 145,
+  "responses": 145,
+  "finish_stop": 145,
+  "request_types": {
+    "narrator": 62,
+    "extractor": 62,
+    "planner": 19,
+    "board": 2
+  },
+  "new_request_types": {
+    "narrator": 6,
+    "extractor": 6,
+    "planner": 3,
+    "board": 0
+  },
+  "swipe": {
+    "message": 144,
+    "variants": 2,
+    "selected": 1
+  },
+  "prefix": {
+    "events_01_reconstructed_sha256": "6037bcff41c2203eda6642b1c61fcc91bf316fffe9ac7724e446843f3715782c",
+    "chat_prefix_byte_identical": false,
+    "st_normalized_prefix_bytes": 8184893,
+    "st_normalized_prefix_sha256": "2be7da2eeb4642c26a332f08248945d05d44f425c9f21c64cd68b8b286cea34e"
+  },
+  "originals": [
+    {
+      "path": "originals/chat.jsonl",
+      "original_name": "Avereth Engine Test v4 - 2026-12-13@08h39m03s645ms (1).jsonl",
+      "bytes": 1753625,
+      "sha256": "1900ac9775ac7984fbda173673c0210c582d8d281a33d20c80a8d96310a5bb01",
+      "git_blob": "caa505a61e45ed3924f4fb422deafbe2375ec161",
+      "transform": "none"
+    },
+    {
+      "path": "originals/events.json",
+      "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-12-13@08h39m03s645ms_] (1).json",
+      "bytes": 756795,
+      "sha256": "fe356ca9624cc294ac5de91d67035cddab5a3bf184d1b9fdb9f39bc759b6bbbe",
+      "git_blob": "b1167987759417812514a5e61d125abb20478eb9",
+      "transform": "none"
+    },
+    {
+      "path": "originals/feedback.txt",
+      "original_name": "Userfeedback Spielgefühl(20261213-195918).txt",
+      "bytes": 419,
+      "sha256": "6a4d10c08924236363ef801c2a95ee2e305ae741edfdde601860f11d853b08a5",
+      "git_blob": "26834b949fddaae12aad9d78746ffff3a0942993",
+      "transform": "none"
+    }
+  ],
+  "st_log": {
+    "original_name": "ST_2026-12-13_08-38-23(1).txt",
+    "original_bytes": 18391394,
+    "original_sha256": "c2871c8b348442d4488593da93c242bfad9669441f5a157d40547962b5a0250e",
+    "transform": "UTF-16LE BOM to UTF-8 without BOM, CRLF to LF, one local Windows username replaced by [REDACTED]; exact prefix in snapshot 01; concatenate its 13 parts, then these three parts without added separators",
+    "normalized_bytes": 9184760,
+    "normalized_sha256": "49c5d95b955b00732cb0578f4a2b0b94e15472c45e8e52b7e72d2c108428b428",
+    "parts": [
+      {
+        "path": "originals/st_log_02/part-01.txt",
+        "lines": [
+          50040,
+          52039
+        ],
+        "bytes": 352052,
+        "git_blob": "88f54598d4c1ff1703ab3f5af7d44ae4f48cb027",
+        "sha256": "8ee5a40043af071be99542c582aea8f41691daef14448b8b1bd18037601b2f57"
+      },
+      {
+        "path": "originals/st_log_02/part-02.txt",
+        "lines": [
+          52040,
+          54039
+        ],
+        "bytes": 345661,
+        "git_blob": "ff26a8e01e066172b1bc31eeae60c872c1730ad7",
+        "sha256": "8624391e5f7ffab2871965f10ce4a55f6398d121aa78b5bf9d715eee6afc6105"
+      },
+      {
+        "path": "originals/st_log_02/part-03.txt",
+        "lines": [
+          54040,
+          55836
+        ],
+        "bytes": 302154,
+        "git_blob": "b259b3b3bbb23388bf03bb5ab8d384dc775ec746",
+        "sha256": "280d9d84d743b1d7690f826d7cbb63b8b520fc9f2447a2177f976fdbfff8e2dc"
+      }
+    ]
+  }
+}

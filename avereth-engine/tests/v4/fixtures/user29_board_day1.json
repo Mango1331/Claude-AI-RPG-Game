@@ -1,0 +1,161 @@
+{
+ "listings": [
+  {
+   "title": "Adder by the Mill Ford",
+   "client": "Grisel, miller at the Ashbridge mill",
+   "rank": "Novice",
+   "level": 1,
+   "qtype": "minor",
+   "payout_gold": 35,
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "a large grass adder",
+     "qty": 1,
+     "unit": "beast",
+     "where": "the reed banks by the mill ford, below Ashbridge's mill",
+     "delivery": null
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "grass adder",
+    "anchor": "serpent",
+    "min_level": 1,
+    "max_level": 3,
+    "life_stage": "adult",
+    "place": "the reed banks by the mill ford"
+   }
+  },
+  {
+   "title": "Wolves at the Sheep Walks",
+   "client": "Hamlet of Netherfold, via its headman",
+   "rank": "Novice",
+   "level": 3,
+   "qtype": "standard",
+   "payout_gold": 70,
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "timber wolves",
+     "qty": 3,
+     "unit": "wolves",
+     "where": "the grazing downs along the Sheep Walks, west of Ashbridge",
+     "delivery": null
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "timber wolf",
+    "anchor": "wolf",
+    "min_level": 1,
+    "max_level": 7,
+    "life_stage": "adult",
+    "place": "the grazing downs along the Sheep Walks"
+   }
+  },
+  {
+   "title": "The Old Boar of Quarry Wood",
+   "client": "Quarry track woodcutters' camp",
+   "rank": "Novice",
+   "level": 5,
+   "qtype": "dangerous",
+   "payout_gold": 150,
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "an old tusked boar",
+     "qty": 1,
+     "unit": "beast",
+     "where": "Quarry Wood, along the old quarry track east of Ashbridge",
+     "delivery": null
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "tusked boar",
+    "anchor": "boar",
+    "min_level": 4,
+    "max_level": 7,
+    "life_stage": "adult",
+    "place": "Quarry Wood"
+   }
+  },
+  {
+   "title": "Clear Mossback Warrens, Level 1",
+   "client": "Adventurers' Guild of Ashbridge",
+   "rank": "Novice",
+   "level": 1,
+   "qtype": "standard",
+   "payout_gold": 60,
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "the goblin scouts and warriors holding the upper tunnels",
+     "qty": null,
+     "unit": null,
+     "where": "Mossback Warrens, level 1",
+     "delivery": null
+    }
+   ],
+   "proof": [],
+   "habitat": null
+  }
+ ],
+ "variable": {
+  "family": "reach",
+  "title": "Look in on the Charcoal-Burner's Hut",
+  "client": "Bren the charcoal-burner, before he returns upcountry",
+  "rank": "Novice",
+  "level": 2,
+  "qtype": "minor",
+  "payout_gold": 45,
+  "task": "Bren left his charcoal-burner's hut in Quarry Wood before the last storms and has not been back since. He wants someone to go there and see it with their own eyes, and come back and tell him what state it is in.",
+  "desired_end_state": "The charcoal-burner's hut in Quarry Wood has been visited and Bren has been told what was found there.",
+  "anchors": [
+   {
+    "key": "a1",
+    "kind": "site",
+    "name": "Charcoal-burner's hut",
+    "parent": "loc.ashbridge.umland",
+    "desc": null,
+    "scope": null
+   }
+  ],
+  "objectives": [
+   {
+    "id": "o1",
+    "block": "REACH",
+    "anchor": "a1"
+   }
+  ],
+  "partial": null
+ },
+ "fallback_hunt": {
+  "title": "Webbed Shafts of the Old Quarry",
+  "client": "Ashbridge masons' guild",
+  "rank": "Novice",
+  "level": 2,
+  "qtype": "standard",
+  "payout_gold": 55,
+  "objectives": [
+   {
+    "verb": "DEFEAT",
+    "what": "giant web-building spiders",
+    "qty": 2,
+    "unit": "spiders",
+    "where": "the disused workings of the old quarry, east of Ashbridge",
+    "delivery": null
+   }
+  ],
+  "proof": [],
+  "habitat": {
+   "species": "giant web-building spider",
+   "anchor": "arthropod",
+   "min_level": 1,
+   "max_level": 3,
+   "life_stage": "adult",
+   "place": "the disused workings of the old quarry"
+  }
+ }
+}

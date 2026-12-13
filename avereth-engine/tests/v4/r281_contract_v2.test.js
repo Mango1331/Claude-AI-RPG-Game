@@ -111,7 +111,7 @@ function whole(g, label) {
 // ------------------------------------------------------------------------------------------------ 1. the board
 test('T01 (ENT-117, O1-B): the variable slot holds a valid contract v2 of the same answer; else its fallback hunt; else a board of four; one call; the switch chooses only a new board\'s profile', async () => {
     const { T: terms } = built();
-    assert.equal(Guild.BOARD_VERSION, 'board-5.8'); // .282 K3 (S14): the start board asks for its intro hunt; .287 A3: a counted board without task and end state
+    assert.equal(Guild.BOARD_VERSION, 'board-5.9'); // .282 K3 (S14): the start board asks for its intro hunt; .287 A3: a counted board without task and end state User29 P31/P32: board-5.9 (recently completed work, shortened habitat copy).
     const g = await member(board(SEAL));
     const pre = g.state();
     await readBoard(g);

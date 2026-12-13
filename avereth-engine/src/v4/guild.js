@@ -17,7 +17,7 @@ import { lifeStageOf, isArea, habitatOf, populationsOf, populationFor, popKey } 
 import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile, pieceReturn } from './items.js';
-import { placeLabel } from './place_book.js';
+import { placeLabel, placeWords } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, listedToday, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies, OUTCOME_NOTE, progressKey, umlandOf, lineage, kindOf, familyOf, sameFamily } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict, recoverableWhy } from './contract_terms.js';
 import { goalState, perfBase, fullTiers } from './objectives.js';
@@ -42,7 +42,7 @@ export const PLATE_ID = 'obj.guild_plate';
 // <name>, <role>, <exact place> instead of Fenwick, the toll clerk, Quarry Gate Toll Station, Gretha at Thornhollow and
 // the Receiving Shed; the form words (task, desired_end_state, delivery:{v:1,mode:"give",…}, "<role> at <place>",
 // "deposit at") and every rule are unchanged.
-export const BOARD_VERSION = 'board-5.8'; // .287 A3: a counted board is not asked for task and end state; A2: habitat copies dropped
+export const BOARD_VERSION = 'board-5.9'; // User29 P31: recently completed work of the branch in the prompt; P32: a shortened habitat copy dropped (board-5.8: .287 A3/A2)
 export const HUNT_BOARD_PROFILE = 'hunt_clear'; // cached historical board answers
 export const COUNT_BOARD_PROFILE = 'count_hunt_clear';
 export { VARIABLE_BOARD_PROFILE };
@@ -1544,6 +1544,8 @@ export function boardRequest(s, content, need, repair = null) {
         // .281 D1a (board-5.6): the known places of this land a site of the variable contract may be or lie in
         ...(profile?.variable ? [`PLACES OF THIS LAND (a site of the variable contract is one of these by its exact name, or a new site whose parent is one of these ids): ${landPlaces(s, need).map((p) => `${p.id}: ${p.name}`).join(' · ') || 'none known yet; parent null puts a new site in the land itself'}`] : []),
         `RANK: ${need.rank} · DAY ${need.day}`,
+        // User29 P31 (U29 day 2): what this branch's contracts brought to an end lately, so a new notice is told from a repeat
+        ...recentlyCompletedLine(s, content, need),
         `ON THE BOARD ALREADY: ${need.have.length ? need.have.join(' | ') : 'nothing'}`,
         repair ? [
             'The quotas apply to the whole board. Keep these notices fixed: ' + JSON.stringify(repair.retained),
@@ -1551,6 +1553,34 @@ export function boardRequest(s, content, need, repair = null) {
         ].join('\n') : profile?.variable ? `WRITE: ${need.missing - 1} new listing${need.missing > 2 ? 's' : ''}, the variable contract and the fallback hunt.` : `WRITE: ${need.missing} new listing${need.missing > 1 ? 's' : ''}.`,
     ].join('\n');
     return { system, user, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
+}
+
+/** User29 P31: how many days back and how many contracts the board prompt names as recently completed. */
+export const RECENT_DONE_DAYS = 3;
+export const RECENT_DONE_MAX = 5;
+/**
+ * User29 P31: "RECENTLY COMPLETED HERE (last 3 days): <title> — <kind> at <place>; …", the newest first, at most five, of
+ * this branch's own contracts; no line when there are none. Information for variety only: nothing is barred, no pay
+ * or composition changes, a repeat stays allowed where the world gives a reason.
+ */
+export function recentlyCompleted(s, content, need) {
+    const now = s?.clock?.minute ?? 0;
+    const since = now - RECENT_DONE_DAYS * 1440;
+    const doneAt = (q) => (q.history || []).filter((h) => h.status === 'completed').at(-1)?.minute ?? null;
+    return contracts(s).filter((q) => q.status === 'completed' && (q.source?.branch || settlementOf(s, q.source?.board)) === need.branch)
+        .map((q) => ({ q, at: doneAt(q) })).filter((x) => x.at !== null && x.at >= since)
+        .sort((a, b) => b.at - a.at).slice(0, RECENT_DONE_MAX)
+        .map(({ q }) => {
+            const first = (q.objectives || [])[0] || {};
+            const where = q.hunt?.at && s.places[q.hunt.at] ? placeName(s, q.hunt.at) : q.clear?.dungeon && s.places[q.clear.dungeon] ? `${placeName(s, q.clear.dungeon)}, level ${q.clear.floor}`
+                : (q.objectives || []).map((o) => o.where).find(Boolean) || (q.family ? first.what : null) || null;
+            const kind = q.hunt ? `hunt of ${q.hunt.species || first.what || 'beasts'}` : q.clear ? 'clearance' : q.family ? `${q.family} contract` : String(first.verb || 'work').toLowerCase();
+            return `${q.title} — ${kind}${where ? ` at ${where}` : ''}`;
+        });
+}
+function recentlyCompletedLine(s, content, need) {
+    const done = s ? recentlyCompleted(s, content, need) : [];
+    return done.length ? [`RECENTLY COMPLETED HERE (last ${RECENT_DONE_DAYS} days): ${done.join('; ')}. Prefer variety; repeat one only when the world gives a reason (a new individual, a returning population).`] : [];
 }
 
 /** The danger Ranks whose level band meets a board Rank's quest levels (a Novice board: F). */
@@ -1614,7 +1644,19 @@ function noCullWhy(s, content, need, at, l, text) {
 }
 
 /** A listing's missing nullable fields as null (the generator may leave them out), in place. */
-function normalizeListing(l, lean = false) {
+/**
+ * User29 P32 (GPT-FP08): the hunting site repeated in a habitat cut short at its comma ("Quarry Wood" for "Quarry Wood,
+ * along the old quarry track east of Ashbridge"): the same site, not another. Only a leading piece that ends where the
+ * full site has a comma and keeps a word of a place; anything else (another site, a later piece) is no copy.
+ */
+function shortenedSite(a, b) {
+    if (typeof a !== 'string' || typeof b !== 'string') return false;
+    const [short, full] = a.trim().length <= b.trim().length ? [a.trim(), b.trim()] : [b.trim(), a.trim()];
+    if (!short || short.length === full.length) return false;
+    return full.toLowerCase().startsWith(short.toLowerCase()) && /^\s*,/.test(full.slice(short.length)) && placeWords(short).length > 0;
+}
+
+function normalizeListing(l, lean = false, pruned = null, path = '$.listings[?]') {
     if (!l || typeof l !== 'object') return;
     // a listing without its board text is still a listing: the board then shows the desired end state (as before 4.1.2)
     if (l.task === undefined) l.task = null;
@@ -1632,6 +1674,8 @@ function normalizeListing(l, lean = false) {
         // the schema check: another site, another species id or any other field still refuses the listing
         const same = (a, b) => typeof a === 'string' && typeof b === 'string' && !!a.trim() && normText(a) === normText(b);
         for (const k of ['place', 'where']) if (hunts.length === 1 && same(h[k], hunts[0].where)) delete h[k];
+            // User29 P32: the site's copy cut short at its comma goes as well, noted with its path (board.pruned)
+            else if (hunts.length === 1 && shortenedSite(h[k], hunts[0].where)) { pruned?.push(`board.pruned: ${path}.habitat.${k} "${String(h[k]).slice(0, 80)}" (the hunt's site, shortened)`); delete h[k]; }
         if ('species_id' in h && (h.species_id === null || same(h.species_id, h.anchor) || same(h.species_id, h.species))) delete h.species_id;
     }
     for (const o of Array.isArray(l.objectives) ? l.objectives : []) if (o && typeof o === 'object' && o.delivery === undefined) o.delivery = null;
@@ -1645,9 +1689,10 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
     // same answer beside the listings; the listings keep their schema
     const { variable: slotAnswer, fallback_hunt: fallbackAnswer, ...board } = value;
     const lean = leanBoard(s, need);
-    for (const l of Array.isArray(board.listings) ? board.listings : []) normalizeListing(l, lean);
+    const pruned = [];
+    (Array.isArray(board.listings) ? board.listings : []).forEach((l, i) => normalizeListing(l, lean, pruned, `$.listings[${i}]`));
     const errors = validate(board, listingSchema(content));
-    if (errors.length) return { listings: null, errors: errors.slice(0, 8) };
+    if (errors.length) return { listings: null, errors: errors.slice(0, 8), ...(pruned.length ? { notes: pruned } : {}) };
     for (const l of board.listings) for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
     const [lo, hi] = content.rules.guild.rank_levels[need.rank];
     const ok = [];
@@ -1729,7 +1774,7 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
         else {
             refused.push({ title: v?.title || 'variable', why: r.why, slot: 'variable' });
             const fb = fallbackAnswer && typeof fallbackAnswer === 'object' && !Array.isArray(fallbackAnswer) ? structuredClone(fallbackAnswer) : null;
-            if (fb) normalizeListing(fb, lean);
+            if (fb) normalizeListing(fb, lean, pruned, "$.fallback_hunt");
             const fbErrors = fb ? validate({ listings: [fb] }, listingSchema(content)) : ['no fallback hunt offered'];
             if (fb && !fbErrors.length) for (const o of fb.objectives) if (o.delivery === null) delete o.delivery;
             const fbWhy = fbErrors.length ? fbErrors.slice(0, 3).join('; ') : boardFamily(s, content, fb) !== 'hunt' ? 'the fallback is a hunt' : check(fb).why;
@@ -1743,7 +1788,7 @@ export function parseBoard(answer, content, need, s = null, { intro = false } = 
     // takes the place of that site's hunt, or an open hunt place of a short board; no model call. Later boards unchanged.
     // Only where the caller asks for it (runtime.js generateBoard: after the board's own replacements, the fallback hunt
     // and the existing bounded repair, never before them)
-    const notes = [];
+    const notes = [...pruned];
     if (intro && s && startBoard(s, need) && profile && !(slot ? [...listings, slot] : listings).some((l) => introHunt(s, content, l))) {
         // the hunts the board's listings may hold (a fallback hunt in the variable slot is the slot's, not theirs)
         const quotaHunts = (quota?.hunt ?? profile.hunt) - (slot && !isV2(slot) ? 1 : 0);

@@ -379,7 +379,7 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert."
   },
   "heron-250#115": {
-   "entry": "90a37100598584d64034ef530f7c16703df699e9202d44f542cb135575d5e695",
+   "entry": "3433b77dd9c75ba76641d211b95d2d3820c6a0b6a90756d4904b4275be297fad",
    "fields": {
     "output": "2a89e40bfc2e64ddbbce9d754a693771d4bab7cf19007e38843d69f541350435",
     "world": "fafe52ac8a2db8206370e3423379f50c411564caf6eb5c32d51114ab8d3c6c89",
@@ -390,7 +390,7 @@
      ],
      [
       "board",
-      "b2c196941dcec64dc04afb6539e08bba87d642ab38ba48945b57cbfc5c72f579"
+      "796235ac88e9153e1cc5111d0db68989773355d486512c3aad26992cb8228272"
      ],
      [
       "narrator",
@@ -398,7 +398,7 @@
      ]
     ]
    },
-   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich; Ausgabe und Welt gegenüber der bisherigen Annahme unverändert. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich; Ausgabe und Welt gegenüber der bisherigen Annahme unverändert. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "MECH01-board"
   },
   "vale-242#24": {
@@ -504,7 +504,7 @@
    "reason": "Nutzertest Phase 1 (N1-T-41004 #10, Kandidat N2): Eine Zeile, die noch nicht bindend ist (hier „superior F-Rank staff (260 gold)“ mit offener Bedingung „when the“), behält nur ihren Hinweis „NOT A BINDING OFFER“ mit dem Engine-Preis; das zusätzliche „PRICE CONFIRMED … The engine price is binding“ für dieselbe Zeile entfällt. Sonst gleich (die drei festen Zeilen behalten ihr PRICE CONFIRMED, Welt unverändert); der geänderte Extraktor-Prompt folgt aus der kürzeren Hinweisliste. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "sage-248#97": {
-   "entry": "01802ad080753872119de9999d2e75ad275e1ac4a732f0270a3314be99c580c6",
+   "entry": "070c3172fc647dda7ce7b06f8beb3f26894b411ea38458a4d0107283ce780353",
    "fields": {
     "prompts": [
      [
@@ -513,7 +513,7 @@
      ],
      [
       "board",
-      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+      "db177e078f5185032e21f5cc2381f067cea86a84823fa2f1ced8edf4e81a2ed3"
      ],
      [
       "narrator",
@@ -521,11 +521,11 @@
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#99": {
-   "entry": "91e0e6379f285e1549857e61fadbcd2d67626c0c39c81e08d343d7a5820d217c",
+   "entry": "8738e8775badb298877fe7e5cf29c7d79af9eb2dce46f92cd8ddcee7a347e723",
    "fields": {
     "prompts": [
      [
@@ -534,7 +534,7 @@
      ],
      [
       "board",
-      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+      "db177e078f5185032e21f5cc2381f067cea86a84823fa2f1ced8edf4e81a2ed3"
      ],
      [
       "narrator",
@@ -542,11 +542,11 @@
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#101": {
-   "entry": "5b91605463d64e16f2b505df3d756aa9ff3f726f564bdbaa82c100a736b89c8c",
+   "entry": "5c2c94ede569775765826c4f0ba364216d5c541e8cdef40fbf04eea7eeee65d2",
    "fields": {
     "prompts": [
      [
@@ -555,7 +555,7 @@
      ],
      [
       "board",
-      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+      "db177e078f5185032e21f5cc2381f067cea86a84823fa2f1ced8edf4e81a2ed3"
      ],
      [
       "narrator",
@@ -563,11 +563,11 @@
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#105": {
-   "entry": "efa962c376387d3beaeefc7fbb2d422004305969c78bb8a793245dc6b553f132",
+   "entry": "c118c05efb4080bc9430a8e85e62228ee00585d4cf1be913636b161cac93f2ac",
    "fields": {
     "prompts": [
      [
@@ -576,7 +576,7 @@
      ],
      [
       "board",
-      "32a7ac8a98cb196830b4aa1254cfa73b6f7c244987a5fe297900d0c263af045b"
+      "db177e078f5185032e21f5cc2381f067cea86a84823fa2f1ced8edf4e81a2ed3"
      ],
      [
       "narrator",
@@ -584,11 +584,11 @@
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#109": {
-   "entry": "af22f7648971935b6d8acc93a03929b8cc1ddf054bba435aab624b15cf8f777f",
+   "entry": "f9a21079de8b1ef3882905efb2a575e038e2fc29bd2c873c6e71c121433779d9",
    "fields": {
     "prompts": [
      [
@@ -597,7 +597,7 @@
      ],
      [
       "board",
-      "b2c196941dcec64dc04afb6539e08bba87d642ab38ba48945b57cbfc5c72f579"
+      "796235ac88e9153e1cc5111d0db68989773355d486512c3aad26992cb8228272"
      ],
      [
       "forge",
@@ -613,7 +613,7 @@
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert.",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef. | U29-AP1 (P04, 13.12.2026): nur der Planerprompt geändert (Regelwerk-2-Story-Prompt: sprint auch vor einem Kampf mit Gegnern hier, SPRINT_SCENE); Ausgabe und Welt unverändert, Eintrag und Planer-Fingerabdruck erneuert. | U29-AP1b (P06, 13.12.2026): nur der Fingerabdruck des Planer-Prompts erneuert – die Party-Zeile des Regelwerks 2 nennt den Akt help (planner.js PARTY_HELP); Ausgabe, Welt und übrige Prompts unverändert. | U29-AP6 (P31, 13.12.2026): der Brettprompt nennt die kürzlich erledigten Aufträge des Zweigs („RECENTLY COMPLETED HERE (last 3 days)“, höchstens fünf, Vielfalt ohne Sperre; BOARD_VERSION board-5.9). Geprüft: mit unterdrückter Zeile (RECENT_DONE_MAX 0) sind alle Prompt-Fingerabdrücke gleich AP5 440f3354; Ausgabe und Welt dieses Falls unverändert gegenüber AP5, nur der Fingerabdruck von board ist neu.",
    "cause": "N9-04-board-prompt"
   },
   "martin-251#16": {

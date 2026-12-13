@@ -505,3 +505,17 @@ Nur nach ausdrücklicher Nutzerentscheidung. Hier nichts installiert.
   - P33: Bossbelohnung, ob ein echter Zusatzfund verloren geht.
   - Außerdem P05, P06, P11, P12, P14–P16/P30, P29 und P31 wie in §12.
 - **Nach dem Test:** Chat-Export und ST-Log wie bei User29 archivieren, ohne persönliche Profildaten.
+
+
+### 14.7 Abschließender unabhängiger GPT-Diffreview – 13.12.2026
+
+**Alle drei Restkorrekturen angenommen. GO-Empfehlung für den persönlichen Architektur-Usertest auf `a4274641cf237beeb6bddd2138c766fb69489767`.** Der User29-Patch ist damit unabhängig statisch gegengeprüft; keine weitere Korrekturschleife empfohlen. Die tatsächliche Spieltest- und spätere Architekturfreigabe bleibt beim Nutzer.
+
+- Remote: main `c20f936807d2c635a30464a7cb3331976497b2a7`, Experiment `a4274641cf237beeb6bddd2138c766fb69489767`. Geprüft wurde der tatsächliche Korrekturcommit gegen `a95b8ca0`: drei Quelldateien, drei Testdateien und Build-Dokumentation; keine Änderungen an Replay-Annahmedateien, Vertrag oder sonstiger Mechanik.
+- P17: Original #152 legt den Jungen mit eigenem ref und widersprechender Arbeit als Namensvetter an; Holzfäller unverändert. `ownRef` schließt bekannte IDs und bloße Namen aus. Schutzfälle für fehlende Referenz, fehlenden Personenbeleg, gleiche Arbeit, Wiederkehr und anwesenden Namensvetter vorhanden. `recognition` prüft tatsächliches Zitat und Wiedererkennungswörter bzw. bekanntes Merkmal; „at his back“ ist kein bloßer back-Treffer mehr. Das ist eine pragmatische Evidenzheuristik, keine semantisch eindeutige Identitätsauflösung: Name und Rollenwort müssen nicht syntaktisch verbunden sein, und Wörter wie again/same können auch anderen Sachverhalten gelten. Keine weitere vorsorgliche Regex-/Identitätsrunde; natürliche Fehlzuordnungen beobachten. Bestehende kalibrierte Rückkehrpfade bewusst erhalten.
+- P27: `Object.hasOwn(s,'move_target')` unterscheidet fehlendes Feld von explizitem null; abweichendes Bewegungsziel und Angriffsanker werden getrennt genannt. Gleicher Anker/Legacy und HUD-Phase geschützt. Keine mechanische Änderung.
+- P04: ein gemeinsamer sichtbarer Zielkreis `seen` für beide Schritte, Abbruch und daraus folgende Bandänderungen; verborgene und voll gedeckte Gegner blockieren oder verändern den Sprint nicht. Tests prüfen Vorschau, Buchung, Rückzug, sichtbaren ENGAGED-Gegner und ausschließlich verborgene Gegner. Bestehende Schrittmechanik P01 unverändert.
+- Testangaben aus §14.2: Core 4100/4100, UI 299/299, Batch 0/2235 Änderungen, Modern unverändert, isoliert ST hud_matrix 98/98. Letzte P17-Wortlistenpräzisierung danach gezielt 39/39. GPT hat die Diffs und Testassertionen statisch geprüft, keine eigenen Testläufe ausgeführt. Vollständige Release-Suite nicht nochmals nötig; bestehende offene Replays bleiben ausdrücklich offen.
+- Nächste Etappe nach [Roadmap](../07_ROADMAP_NACH_10B_ENTWURF.md): persönlicher Architektur-Usertest, parallel getrennte UI-Designforschung und Fachplanung der gemeinsamen Kampfgeometrie; noch keine Produktimplementierung dieser beiden Vorhaben. Engine und Narratorkarte .288, Namensdatei mitinstallieren, Lorebook v0.15 unverändert, neue Kampagne. P33 und natürliche Modellgrenzen beobachten. Keine automatische allgemeine Produktübernahme oder Save-Migration.
+
+Keine Produktänderung durch diesen Review.

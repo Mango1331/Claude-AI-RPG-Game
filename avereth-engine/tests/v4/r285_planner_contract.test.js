@@ -25,7 +25,7 @@ import { playTurn, observe, archivedReport, proseOf, PLAN, EXTRACT, assertAK1, a
 import { foldChat, rec } from '../../src/host.js';
 import { buildCatalog } from '../../src/v4/catalog.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { PLANNER_VERSION, RELATION_RULE, MECH_RULES, ELSEWHERE_RULE, PLAN_ELSEWHERE_RULE, planContext, plannerSystem, plannerUser, parsePlan, withContentSkills } from '../../src/v4/planner.js';
+import { PLANNER_VERSION, RELATION_RULE, MECH_RULES, ELSEWHERE_RULE, PLAN_ELSEWHERE_RULE, SPRINT_FIGHT_ONLY, SPRINT_SCENE, planContext, plannerSystem, plannerUser, parsePlan, withContentSkills } from '../../src/v4/planner.js';
 import { interpreterRequest, interpreterSchema, interpreterSystem, parseInterpretation } from '../../src/v4/interpret.js';
 import { strictProblems } from '../../src/v4/schema.js';
 import { reconcileHudPlan } from '../../src/action_input.js';
@@ -110,8 +110,10 @@ test('P1 the prompt: one relation rule where travel_frame stood; the go lists re
     // fight's; Ruleset 1 (plan-c0.5) unchanged
     // Nutzertest N2-09: the vocabulary's rule "Attacks, sneaking and # commands are handled elsewhere" says in the story
     // prompts of Ruleset 2 what it means there (271 characters more; tests/v4/n2_attack_rule.test.js), none in a fight's
-    const T6 = 146, N2_09 = 271;
-    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6 + N2_09, 50941 + 469 + 26 + T6 + N2_09, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
+    // User29 P04 (Fachplan §6 P04): the move line's sprint in the story prompts of Ruleset 2 also before a fight (src/v4/
+    // planner.js SPRINT_SCENE, 29 characters more); a fight's prompts and Ruleset 1 unchanged
+    const T6 = 146, N2_09 = 271, U29_P04 = 29;
+    for (const [n, max] of sizes.map((n, i) => [n, [51504 + 469 + 26 + T6 + N2_09 + U29_P04, 50941 + 469 + 26 + T6 + N2_09 + U29_P04, 21344 + 26, 20948 + 26][i]])) assert.ok(n <= max, `${n} > ${max}`);
 });
 
 test('P2 the catalog: MARKS names the shown sign the rule refers to; LOCAL REACH, CURRENT HABITAT and the gate hint are gone (they were there until plan-c0.6)', () => {
@@ -352,15 +354,20 @@ test('P9 Ruleset 1 keeps the planner prompt of plan-c0.5 (review of E3, round 2)
         const was = was0.filter((l) => !n2(l)), is = is0.filter((l) => !n2(l));
         // Mechanikrunde N6 A (ENT-422): Ruleset 2's use line (content/commands.json plan_summary) adds his use of a thing
         // where it is; Ruleset 1 keeps the use line of plan-c0.5
-        assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', '- use {object, qty}', 'travel_frame']), '1', '7b', '7d'], JSON.stringify({ fight, privateQuests }));
+        // User29 P04: Ruleset 2's story prompt names a sprint before a fight in the move line (SPRINT_SCENE); a fight's and
+        // Ruleset 1 keep it
+        assert.deepEqual(was.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, within}', '- use {object, qty}', 'travel_frame']), '1', '7b', '7d', ...(fight ? [] : ['- move {dir, target, sprint}'])], JSON.stringify({ fight, privateQuests }));
         // Arch-Paket 4 (§13.6): Ruleset 2's story prompt adds the unlisted rule after the relation rule (UNLISTED_RULE)
-        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', '- use {object, qty}', 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : [''])]);
+        assert.deepEqual(is.map((l) => l.split(/[:.] /)[0]), [...(fight ? [] : ['- go {to, relation, mark, after, guide, alone}', '- use {object, qty}', 'go.relation', 'Unlisted targets']), '1', '7b', '7d', ...(fight ? [] : ['- move {dir, target, sprint}', ''])]);
         if (!fight) assert.equal(is[1], `${was[1]} Something here that is not his, used only where it is (touched, drunk from, held a moment, a rope pulled), is use with its id too: it stays there and does not become his; take only to take it along.`);
         // rule 1 without the way to 7d; 7b with go.to {scene} for an approach here; 7d with "whenever she is ready" among the
         // cases of no movement, never a go with after
-        assert.match(was[was.length - 3], /a plan or a condition for later \("if it moves, I'll …", "next time …"\), a memory/);
-        assert.match(was[was.length - 2], /^7b\. Within this scene go\.to = \{"scene":"visible focus or standpoint"\} for an actual approach\. Observation alone needs no go\. For a journey or crossing, go\.to is the destination/);
-        assert.match(was[was.length - 1], /following someone to a place he names \("I follow her to the hall" is go there\)\. No movement: a question \("Shall we go ask him now\?"\), a proposal ending in a question mark, "whenever she is ready", "later", a wish or a plan, someone else's offer or agreement alone\./);
+        const moveLine = (l) => l.startsWith('- move {dir, target, sprint}');
+        if (!fight) assert.equal(is.find(moveLine), was.find(moveLine).replace(SPRINT_FIGHT_ONLY, SPRINT_SCENE));
+        const ruled = was.filter((l) => !moveLine(l));
+        assert.match(ruled[ruled.length - 3], /a plan or a condition for later \("if it moves, I'll …", "next time …"\), a memory/);
+        assert.match(ruled[ruled.length - 2], /^7b\. Within this scene go\.to = \{"scene":"visible focus or standpoint"\} for an actual approach\. Observation alone needs no go\. For a journey or crossing, go\.to is the destination/);
+        assert.match(ruled[ruled.length - 1], /following someone to a place he names \("I follow her to the hall" is go there\)\. No movement: a question \("Shall we go ask him now\?"\), a proposal ending in a question mark, "whenever she is ready", "later", a wish or a plan, someone else's offer or agreement alone\./);
         assert.doesNotMatch(before, /go\.relation|go with after|MARKS id he goes to|a go that waits for something/);
         if (fight) continue;
         // the go line of Runtime V4-A (P1) and the travel_frame instruction where the relation rule stands

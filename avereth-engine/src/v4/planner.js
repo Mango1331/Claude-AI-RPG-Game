@@ -347,6 +347,9 @@ export const UNLISTED_RULE = 'Unlisted targets: a person, creature, thing or pla
 // whose fight reader took attacks) stood in the planner's story prompt beside "Actions with skills", and the planner read
 // "I creep the last few paces … and strike for the sleeping wolf's throat" as nothing to book. In the planner's story
 // prompt of Ruleset 2 it says what it means there; the vocabulary, the interpreter and Ruleset 1 (plan-c0.5) keep it.
+// User29 P04 (Fachplan §6 P04): the move line's sprint in the story prompt of Ruleset 2
+export const SPRINT_FIGHT_ONLY = 'sprint: true only in a fight when he runs as fast as he can, two bands as his whole turn ("I sprint away", "I dash at the archer"), else null';
+export const SPRINT_SCENE = 'sprint: true when he runs as fast as he can, two bands as his whole turn ("I sprint away", "I dash at the archer"), in a fight or toward or away from foes here, else null';
 export const ELSEWHERE_RULE = 'Attacks, sneaking and # commands are handled elsewhere: no command.';
 export const PLAN_ELSEWHERE_RULE = '# commands (#assign, #skills, #quests and the like) are handled elsewhere: no command for them. Attacks and sneaking are actions with skills (below), also outside a fight: an attack he makes now on a creature or person is use_skill, also right after he sneaks up; readying a weapon or spell, a threat or an attack for later is no command.';
 
@@ -361,7 +364,10 @@ export function plannerSystem(vocab, { fight = false, privateQuests = true, rule
     const base = contract ? MECH_RULES : MECH_RULES_C05;
     const rules = privateQuests ? base : base.split('\n').filter(r => !r.startsWith('Private jobs:')).join('\n').replace('except actually supplying requested private-job information', 'except actually supplying requested information');
     const help = privateQuests ? '' : 'FREE HELP: NPC requests, promises and paid work are ordinary world interactions. Do not create or accept private quests, attach job ids, or invent work/arrival/payment. Concrete actions use normal commands; conversation and agreement alone require no command.';
-    const mech = [rules, help, '', 'Commands for that:', MECH_COMMANDS, '', MECH_EXAMPLES].join('\n');
+    // User29 P04: in the story prompt of Ruleset 2 a sprint before a fight is his too (two scene steps, src/v4/commands.js
+    // moveStep); a fight's prompt and Ruleset 1 (plan-c0.5) keep the move line as it was
+    const commands = contract && !fight ? MECH_COMMANDS.replace(SPRINT_FIGHT_ONLY, SPRINT_SCENE) : MECH_COMMANDS;
+    const mech = [rules, help, '', 'Commands for that:', commands, '', MECH_EXAMPLES].join('\n');
     if (fight) {
         const story = vocabularyText({ commands: vocab.commands.filter((c) => FIGHT_STORY_TYPES.has(c.type)) }, { plan: contract });
         return [PLANNER_ROLE, '', mech, '', FIGHT_RULES, '', 'Story commands (the same list):', story, '', 'Answer with {"commands": [...]}; an empty list when the message contains no action of his.', '', PLAIN_FORMAT].join('\n');
@@ -1099,6 +1105,9 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             if (actions.some(c=>c.needs!=null) || commands.some(c=>!actions.includes(c) && c.type!=='other' && !sneak.includes(c)))
                 return clarify('Separate conditional or additional actions from the combat phase.');
             const phase=[];
+            // User29 P04 (Fachplan §6 P04): before a fight too a sprint with an attack is not taken; his step is the one step
+            // of the approach (N5 B), and he is told so
+            const sprintNotes = !ctx.fight ? actions.filter(c=>c.type==='move' && c.sprint===true).map(c=>`sprint not taken (Sprint ist die ganze Handlung; Annäherung plus Angriff ist ein Schritt): "${String(c.quote ?? '').replace(/[<>`]/g, '').slice(0, 80)}"`) : [];
             for (const command of actions) {
                 // .282 K9 (S2): with another action a sprint is his ordinary step (rule of the command list)
                 if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target});
@@ -1124,10 +1133,10 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
             if (!ctx.fight && opening.kind==='attack' && state?.scene?.awareness?.[opening.target]==='unaware' && step.kind==='move' && step.dir==='closer' &&
                 (!step.target || step.target===opening.target)) {
                 // The existing concealed approach can put the one opening strike in reach.
-                return {route:'v3',intent:{...opening,move:'closer',move_target:step.target ?? null},notes:[]};
+                return {route:'v3',intent:{...opening,move:'closer',move_target:step.target ?? null,...(sprintNotes.length?{plan_notes:sprintNotes}:{})},notes:sprintNotes};
             }
             const lead=phase.find(a=>a.kind==='attack') || phase.find(a=>combatSlot(a,content,state)==='major');
-            return {route:'v3',intent:{...lead,phase},notes:[]};
+            return {route:'v3',intent:{...lead,phase,...(sprintNotes.length?{plan_notes:sprintNotes}:{})},notes:sprintNotes};
         }
     }
     const story = (commands || []).filter((c) => !MECH_TYPES.includes(c.type));
@@ -1234,6 +1243,9 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
     if (main?.type === 'stealth' && fight) { notTaken(main, 'hiding is not possible during a fight'); }
     const move = moves[0] || null;
     for (const c of moves.slice(1)) notTaken(c, 'not taken this turn (one move per turn)');
+    // User29 P04 (Fachplan §6 P04): before a fight a sprint is his whole action; with an attack his step is the ordinary
+    // one step of the approach (N5 B, ENT-421), never two bands and a strike
+    if (!fight && move?.sprint === true && main) notTaken(move, 'sprint not taken (Sprint ist die ganze Handlung; Annäherung plus Angriff ist ein Schritt)');
     if (wait && (main || move)) { notTaken(wait, 'not taken this turn (one main action per turn)'); wait = null; }
     // a step the engine does not take with the main action: visible in a fight, story fiction outside one
     const leaveMove = (why) => { if (!move) return; if (fight) notTaken(move, why); else free.push(`move: ${said(move)}`); };

@@ -123,9 +123,22 @@ test('S2 kiting probe (solo, three rounds): the mage strikes and steps back each
 });
 
 // ------------------------------------------------------------------------------------------------ S1: the choice
-async function rerun(i, edit = null) {
+/**
+ * User29 P05 (Fachplan §6 P05, F3): a companion without a formation now starts on Alaric's side of the line at the band
+ * the scene gives (Dole SHORT: x −1); until AP1 every companion started on the foes' side (+band). These tests are about
+ * the foes' choice of target and their sprint (K3, .282 K9), not about the start: their fight starts keep Dole where he
+ * stood then by his explicit formation front (x +1, one step toward the foes), the very place he had.
+ */
+function front(copy, i, who = 'npc.dole') {
+    const m = foldChat(copy, i).state.party.members[who];
+    const k = copy.findLastIndex((x, j) => j < i && x.extra?.avereth?.events);
+    copy[k].extra.avereth.events.push({ t: 'party.member', d: { ...structuredClone(m), formation: 'front', previous: m.revision } });
+    if (copy[i].extra.avereth_action_input) copy[i].extra.avereth_action_input.base_revision = actionPrefix(copy, i);
+}
+async function rerun(i, edit = null, { start = false } = {}) {
     const copy = user22.slice(0, i + 1).map((m) => structuredClone(m));
     delete copy[i].extra.avereth;
+    if (start) front(copy, i);
     if (edit) {
         const at = copy.findLastIndex((m, k) => k < i && m.extra?.avereth?.events?.some((e) => /^encounter\.(started|updated)$/.test(e.t)));
         const e = copy[at].extra.avereth.events.findLast((x) => /^encounter\.(started|updated)$/.test(x.t));
@@ -139,7 +152,7 @@ async function rerun(i, edit = null) {
 const turnOf = (enc, actor, round) => enc.log.filter((r) => r.actor === actor && r.round === round);
 
 test('S1 Goblin Chief (User22 M43): hurt most by the mage\'s lance from range, he sprints after the mage although Dole is in reach; Dole sprints after him', async () => {
-    const enc = await rerun(43);
+    const enc = await rerun(43, null, { start: true });
     const r2 = turnOf(enc, CHIEF, 2);
     assert.deepEqual(r2.map((r) => [r.kind, r.dir]), [['sprint', 'closer']], 'until .282 (.279 K3): he struck Dole');
     assert.equal(enc.line.x[CHIEF], enc.line.x.pc, 'two steps: ENGAGED with Alaric');

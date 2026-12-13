@@ -138,6 +138,38 @@ export function sceneStep(state, { move = null, moveTarget = null } = {}) {
 }
 
 /**
+ * User29 P04 (Fachplan §6 P04, GPT-FP01): his sprint before a fight, two of his scene steps (sceneStep/approachedBy, the
+ * P01 rule: the one he names, else the visible foes here) as one whole action, never an attack with it. Only with a
+ * tactical foe here (tacticalHere, friendly false); a named one must be one of them and in sight (not concealed, not in
+ * full cover: the visibility of uniqueAreaAim): a name never makes a target. At most two bands, never past ENGAGED: when
+ * the first step already reaches (the named one, or without a name the nearest foe, ENGAGED), the first step alone; away
+ * two steps back as far as LONG. No legal step: nothing. A sprint is not quiet: those he runs at who were not aware of
+ * him are (aware). Nothing here books; the caller emits.
+ * @returns {{moved: {id: string, from: string, to: string}[], steps: number, aware: string[], note?: string} | {none: string}}
+ */
+export function sceneSprint(state, { dir = null, target = null } = {}) {
+    if (dir !== 'closer' && dir !== 'away') return { none: 'no direction' };
+    const visible = (id) => !(state.scene?.concealed || []).includes(id) && state.scene?.positions?.[id]?.cover !== 'full';
+    const foes = tacticalHere(state, { friendly: false });
+    if (target != null && !(foes.includes(target) && visible(target))) return { none: 'no tactical target: running is told, nothing is booked' };
+    if (!foes.some(visible)) return { none: 'no tactical target: running is told, nothing is booked' };
+    const band = (st, id) => st.scene.positions?.[id]?.band;
+    const reached = (st) => dir === 'closer' && (target != null ? band(st, target) === 'ENGAGED' : foes.some((id) => band(st, id) === 'ENGAGED'));
+    if (reached(state)) return { none: target != null ? 'he already stands ENGAGED with them' : 'a foe already stands ENGAGED with him' };
+    const first = approachedBy(state, { move: dir, moveTarget: target });
+    if (!first.length) return { none: 'no legal step' };
+    const at = { ...state, scene: { ...state.scene, positions: { ...state.scene.positions } } };
+    for (const x of first) at.scene.positions[x.id] = { ...(at.scene.positions[x.id] || {}), band: x.to };
+    const second = reached(at) ? [] : approachedBy(at, { move: dir, moveTarget: target });
+    for (const x of second) at.scene.positions[x.id] = { ...(at.scene.positions[x.id] || {}), band: x.to };
+    const ids = [...new Set([...first, ...second].map((x) => x.id))];
+    const moved = ids.map((id) => ({ id, from: state.scene.positions[id].band, to: at.scene.positions[id].band })).filter((x) => x.from !== x.to);
+    const aware = dir === 'closer' ? (target != null ? [target] : moved.map((x) => x.id).filter((id) => foes.includes(id) && visible(id)))
+        .filter((id) => state.scene.awareness?.[id] !== 'aware') : [];
+    return { moved, steps: second.length ? 2 : 1, aware, ...(second.length ? {} : { note: dir === 'closer' ? 'one step already reaches' : 'only one step back is left (LONG)' }) };
+}
+
+/**
  * Prototype C (4.3.0-c.6.6.6, live 18.10.2026: Feral Hounds B, C and D stood ENGAGED with Alaric, the fight held only
  * Hound A, and his Arcane Burst struck A alone): ENGAGED is how near someone is to him, not whether they fight. An area
  * attack centred on him catches everyone present ENGAGED with him after the one-band step he declares with it (see

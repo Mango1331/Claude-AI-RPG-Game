@@ -62,7 +62,7 @@ import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { PRICE_QUESTION, paidWorkLine, claimFor, claimText, heldTreatmentFor, redeemTreatment, treatmentText, askedAnew, wantedUnits, leadingCount, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines, wordsChoose, offerAvailability, purchaseQuantityLimit } from './trade.js';
-import { sceneStep, sceneHandle } from './scene_handles.js';
+import { sceneStep, sceneSprint, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, searchGoesOn, huntSearch, besidesSought, aheadReserved, huntPrey, huntedBefore } from './pulse.js';
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
@@ -2941,6 +2941,8 @@ export const COMMAND_TYPES = Object.keys(HANDLERS);
  * tells the step and how they answer it.
  */
 function moveStep(s, content, c, ctx, emit, envx) {
+    // User29 P04: his sprint before a fight (no fight runs or begins: those keep the fight's sprint, src/combat.js)
+    if (c.sprint === true && !s.encounter && !(s.pending_combat || []).length) return sceneSprintStep(s, content, c, ctx, emit);
     // T3 / N5 B (Mechanikrunde): the scene's step (sceneStep: one he names without a band stands at MEDIUM)
     const moved = c.target === null || typeof c.target === 'string' ? sceneStep(s, { move: c.dir, moveTarget: c.target }) : [];
     if (!moved.length) return { status: 'resolved', line: `MOVES — ${c.dir === 'away' ? 'back' : 'closer'}: nobody here is nearer or farther for it; tell the step as it happens.` };
@@ -2953,6 +2955,28 @@ function moveStep(s, content, c, ctx, emit, envx) {
         ctx.extra.push('LOCAL STEALTH — the existing one-band step and its Detection result are booked. Do not replace it with hiding in place, another movement or a guaranteed Ambush. Detection alone is not an attack.');
     }
     return { status: 'resolved', line: `MOVES — one step ${c.dir === 'away' ? 'back from' : 'closer to'} ${moved.map((x) => `${label(x.id)} (${x.from} → ${x.to})`).join(', ')}: the engine's distances now; tell the step and how they answer it, and put no one nearer or farther than this.` };
+}
+
+/**
+ * User29 P04 (Fachplan §6 P04): his sprint before a fight: two scene steps as his whole action (sceneSprint), booked
+ * before the story as any step is (scene.position); those he runs at become aware of him (scene.awareness). It opens no
+ * fight; one who answers with an attack opens it as ever, from the bands after the sprint. No tactical foe or no legal
+ * step: nothing is booked and the story tells the running.
+ */
+function sceneSprintStep(s, content, c, ctx, emit) {
+    const r = sceneSprint(s, { dir: c.dir, target: typeof c.target === 'string' ? c.target : null });
+    if (r.none) {
+        // the player's note (engine lines): why nothing was booked
+        ctx.engineLines?.push(r.none.startsWith('no tactical target') ? 'SPRINT — Kein taktisches Ziel: Laufen wird erzählt, nichts gebucht' : `SPRINT — nicht gebucht: ${r.none}`);
+        return { status: 'resolved', line: `SPRINT — not booked: ${r.none}; tell him running as it happens, and put no one nearer or farther for it.` };
+    }
+    for (const x of r.moved) emit({ t: 'scene.position', d: { id: x.id, band: x.to, cover: 'none' } });
+    for (const id of r.aware) emit({ t: 'scene.awareness', d: { id, level: 'aware' } });
+    const label = (id) => sceneHandle(s, content, id);
+    const now = r.moved.map((x) => `${label(x.id)} ${x.from} → ${x.to}`).join(' · ');
+    ctx.engineLines?.push(`SPRINT — ${now}${r.note === 'one step already reaches' ? ' (Ein Schritt reicht bereits)' : r.note ? ' (nur ein Schritt zurück möglich: LONG)' : ''}`);
+    return { status: 'resolved',
+        line: `SPRINT — resolved: he runs ${c.dir === 'away' ? 'back' : 'in'} as fast as he can, his whole action (no attack with it): ${r.moved.map((x) => `${label(x.id)} now ${x.to}`).join(', ')}${r.note ? ` (${r.note})` : ''}. It is not quiet: ${r.aware.length ? `${r.aware.map(label).join(', ')} ${r.aware.length > 1 ? 'are' : 'is'} aware of him now` : 'whoever he runs at sees him come'}. Tell the run and how they answer it; put no one nearer or farther than this.` };
 }
 
 // Patch 6: his attempt on an obstacle or hazard of this place (src/v4/features.js): the engine's check, before the story

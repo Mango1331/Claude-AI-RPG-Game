@@ -9,6 +9,7 @@ import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
 import { foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { actionPrefix } from '../../src/action_input.js';
 import { turnPanel } from '../../src/display.js';
 import { travelOptions } from '../../src/v4/travel_options.js';
 import { sheetModel } from '../../src/ui/model/panes.js';
@@ -26,6 +27,13 @@ test('UI-09 User21 M37: the fight\'s card names Alaric\'s own progress and Level
     const c = structuredClone(chat.slice(0, 38));
     const original = c[37].extra.avereth;
     delete c[37].extra.avereth; // the boss fight is played again by the engine (typed action, no model)
+    // User29 P05 (Fachplan §6 P05, F3): a companion without a formation now starts on Alaric's side of the line at the band
+    // the scene gives; until AP1 all four started on the Queen's side (+band), where the archived fight was booked. This
+    // test is about the fight's card, not its start: the four keep that place by their explicit formation front (x +1)
+    const k = c.findLastIndex((m, j) => j < 37 && m.extra?.avereth?.events);
+    for (const m of Object.values(foldChat(c, 37).state.party.members))
+        c[k].extra.avereth.events.push({ t: 'party.member', d: { ...structuredClone(m), formation: 'front', previous: m.revision } });
+    if (c[37].extra.avereth_action_input) c[37].extra.avereth_action_input.base_revision = actionPrefix(c, 37);
     const r = await prepareGenerationAsync(c, content, { type: 'normal', llm: async (req) => { throw new Error(`no model: ${req.purpose}`); } });
     assert.equal(r.action, 'context');
     assert.deepEqual(c[37].extra.avereth.events.map((e) => e.t), original.events.map((e) => e.t), 'the same fight is booked');

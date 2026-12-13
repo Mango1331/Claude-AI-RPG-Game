@@ -20,10 +20,23 @@ const content = await loadProductContent();
 const chat = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
 const CHIEF = 'mon.mossback_warrens_c1_l1_e3', DOLE = 'npc.dole', B = 'mon.mossback_warrens_c1_l1_e1_2';
 
+/**
+ * User29 P05 (Fachplan §6 P05, F3): a companion without a formation now starts on Alaric's side of the line at the band
+ * the scene gives (Dole SHORT: x −1); until AP1 every companion started on the foes' side (+band). These tests are about
+ * the foes' choice of target and their sprint (K3, .282 K9), not about the start: their fight starts keep Dole where he
+ * stood then by his explicit formation front (x +1, one step toward the foes), the very place he had.
+ */
+function front(copy, i, who = 'npc.dole') {
+    const m = foldChat(copy, i).state.party.members[who];
+    const k = copy.findLastIndex((x, j) => j < i && x.extra?.avereth?.events);
+    copy[k].extra.avereth.events.push({ t: 'party.member', d: { ...structuredClone(m), formation: 'front', previous: m.revision } });
+    if (copy[i].extra.avereth_action_input) copy[i].extra.avereth_action_input.base_revision = actionPrefix(copy, i);
+}
 /** Re-run the User22 HUD turn chat[i] through the product (no model call); edit(enc) changes the fight it starts from. */
-async function rerun(i, edit = null) {
+async function rerun(i, edit = null, { start = false } = {}) {
     const copy = chat.slice(0, i + 1).map((m) => structuredClone(m));
     delete copy[i].extra.avereth;
+    if (start) front(copy, i);
     if (edit) {
         const at = copy.findLastIndex((m, k) => k < i && m.extra?.avereth?.events?.some((e) => /^encounter\.(started|updated)$/.test(e.t)));
         const e = copy[at].extra.avereth.events.findLast((x) => /^encounter\.(started|updated)$/.test(x.t));
@@ -40,7 +53,7 @@ const struck = (records) => records.flatMap((r) => (r.strikes || []).map((k) => 
 
 // ------------------------------------------------------------------------------------------- the User22 fights
 test('K3 User22 Kampf 3 (M43): the Chief never walks a step a round after the mage without ever striking; .282: hurt most by the lance, he sprints after him (S1/S2)', async () => {
-    const enc = await rerun(43);
+    const enc = await rerun(43, null, { start: true });
     const r2 = turnOf(enc, CHIEF, 2);
     // until .278: "move closer 1 → 0", no attack, every round; .279–.281: he struck Dole beside him; .282 K9 (S1, GPT-282-02):
     // a tactically minded goblin may keep after the mage whose lance hurt him most (46 against Dole's 20), and his sprint
@@ -59,7 +72,7 @@ test('K3 User22 Kampf 3 (M45, from the original fight): round 3 the same: Alaric
 });
 
 test('K3 User22 Kampf 1 (M25): Goblin B, hurt more by the mage\'s wave than by Dole, reaches the mage in round 2 (no walk "through" Dole a step a round)', async () => {
-    const enc = await rerun(25);
+    const enc = await rerun(25, null, { start: true });
     // until .278: "move closer 1 → 0", no attack; .279–.281: he struck Dole; .282 K9 (S1/S2): the wave did 23, Dole 18
     const r2 = turnOf(enc, B, 2);
     assert.deepEqual(r2.map((r) => [r.kind, r.dir]), [['sprint', 'closer']]);

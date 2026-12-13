@@ -43,6 +43,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
       <div id="avereth-negotiation-status" role="status"></div><fieldset id="avereth-surrender-terms" hidden><legend>Angebot</legend></fieldset>
       <label id="avereth-mobility-label" hidden>Bewegungsrichtung <select id="avereth-mobility-dir"><option value="away">Zurück</option><option value="closer">Näher</option></select></label>
       <div id="avereth-phase-controls" hidden><select id="avereth-minor" aria-label="Nebenaktion"></select>
+        <label id="avereth-move-target-label" hidden>Bewegungsziel <select id="avereth-move-target" aria-label="Bewegungsziel"></select></label>
         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
       <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
       <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><button id="avereth-action-send" type="button">Aktion senden</button></div>
@@ -65,9 +66,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function compose(s) {
         const m=minorChoices().find(a=>a.key===minor.value);
         if (s.kind==='negotiation_answer' || !m || combatSlot(s,content(),state())!=='major') return s;
+        // User29 P02 (GPT-FP01): with an area attack his step has its own aim (choice.moveTarget, none: the P01 rule),
+        // never the foe or band the area is aimed at; with any other attack the step goes to the one he attacks
+        const area=options.find(a=>a.key===choice.action)?.anyArea;
         const step={kind:m.kind,id:uid(),...(m.skill?{skill:m.skill}:{}),
-            ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:m.dir==='closer'?s.target || choice.target:null} : {})};
-        if (m.dir==='closer' && !step.target) return null;
+            ...(m.kind==='move' || m.skill ? {dir:m.dir || 'away',target:m.dir==='closer'?(area && m.kind==='move'?choice.moveTarget || null:s.target || choice.target):null} : {})};
+        if (m.dir==='closer' && !step.target && !(area && m.kind==='move')) return null;
         return {id:s.id,kind:'phase',steps:choice.minorFirst?[step,s]:[s,step]};
     }
     function bands(s) {
@@ -410,6 +414,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         minor.replaceChildren(new Option('Keine Nebenaktion',''));
         if (allowMinor) for (const m of minorChoices()) minor.add(new Option(m.kind==='sidestep'?'Ausweichen · Distanzschutz':m.label,m.key));
         minor.value=[...minor.options].some(o=>o.value===prior)?prior:'';
+        // User29 P02: the step's own aim beside the area's anchor and band (three choices, each visible)
+        const moveBox=controls.querySelector('#avereth-move-target-label'),moveSel=controls.querySelector('#avereth-move-target');
+        const stepCloser=minorChoices().find(m=>m.key===minor.value)?.kind==='move' && minorChoices().find(m=>m.key===minor.value)?.dir==='closer';
+        moveBox.hidden=!(a?.anyArea && stepCloser);
+        if(!moveBox.hidden){
+            moveSel.replaceChildren(new Option('(alle sichtbaren Gegner)',''),...targets.filter(t=>t.hostile).map(t=>new Option(t.label+(t.band?' · '+t.band:''),t.id)));
+            moveSel.value=[...moveSel.options].some(o=>o.value===(choice.moveTarget || ''))?(choice.moveTarget || ''):'';
+        }
         order.hidden=!minor.value;
         if (!minor.value) choice.minorFirst=false;
         order.setAttribute('aria-pressed',String(!!choice.minorFirst));
@@ -426,6 +438,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
                 +`<div class="av-note av-dim" id="avereth-aim-hint">${escape(aimHint(draft()))}</div>`;
         } else if(!activePanel && (a?.needsTarget || projected.tactical || choice.openFight)){
             aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}</button>`).join('');
+            // User29 P01: a step or sprint needs no target; the first choice is the step among all visible foes
+            if(a?.optionalTarget && !a.needsTarget)aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(alle sichtbaren Gegner)</button>`+aims;
+            else if(a?.optionalTarget && a.needsTarget)aims=`<span class="av-dim avereth-aim-group">Richtung wählen: Gegner links oder rechts</span>`+aims;
+        } else if(activePanel && a?.optionalTarget && !a.needsTarget){
+            // in a fight the foes are chosen in the combat panel; the step among all of them is chosen here
+            aims=`<button type="button" data-avereth-aim="" aria-pressed="${!choice.target}">(alle sichtbaren Gegner)</button>`;
         }
         controls.querySelector('#avereth-action-targets').innerHTML=aims;
         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
@@ -534,7 +552,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             // Mechanik-Naturtest HUD-10 (M3-W-32047-T1 #11, #22: "Aktionsziel wählen." in a fight with one foe left, one more
             // look each): the one foe there is is the target of an action against a foe; with several he chooses
             if(!choice.target){const foes=targets.filter(t=>t.hostile);if(foes.length===1)choice.target=foes[0].id;}
-            if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
+            if(!choice.target)return explain(a.optionalTarget?'Richtung wählen: Gegner links oder rechts (ein Ziel wählen).':'Aktionsziel wählen.');selection.target=choice.target;}
+        // User29 P01: a target he chose for his step or sprint is kept; without one the step goes among all visible foes
+        else if(a.optionalTarget && choice.target)selection.target=choice.target;
         const main=selection;
         selection=compose(main);
         if (!selection) return explain('Ziel für die Annäherung wählen.');
@@ -548,6 +568,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'ohne Gegenleistung');
         }
         if(a.kind==='skill' && main.dir)label+=main.dir==='away'?' · zurück':' · näher';
+        // User29 P01/P04: the bands the step or sprint changes now (the engine's own functions; no promise for after the
+        // others' turns)
+        if(check.preview?.steps?.length)label+=' · '+check.preview.steps.map(x=>`${actionLabel(state(),content(),x.id)} ${x.from} → ${x.to}`).join(', ');
         if(selection.kind==='phase') {
             const m=minorChoices().find(o=>o.key===minor.value);
             const second=m.label+(m.dir==='closer' && !main.target?' → '+actionLabel(state(),content(),choice.target):'');
@@ -580,6 +603,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // HUD-01: a side action that steps closer goes before the attack unless he turns the order (⇄ Tauschen)
     minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;else if(minorChoices().find(m=>m.key===minor.value)?.dir==='closer' && options.find(a=>a.key===choice.action)?.kind==='attack')choice.minorFirst=true;selectChoice();};
     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
+    controls.querySelector('#avereth-move-target').onchange=e=>{choice.moveTarget=e.target.value || null;selectChoice();};
     controls.querySelector('#avereth-action-clear').onclick=()=>{drafts.delete(key());clearControls();refresh();};
     // .279 (K4.2): asking is his turn: the drafted action is set aside first, said in the button and the note; only a
     // request that can be sent sets it aside (typed text or a closed input keep both as they are)

@@ -14,6 +14,7 @@ import { loadProductContent } from '../helpers.js';
 import { foldChat, rec, turnBlock } from '../../src/host.js';
 import { loadRun } from '../../tools/replay/replay.mjs';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { actionPrefix } from '../../src/action_input.js';
 import { applyEvent } from '../../src/state.js';
 import { turnContext } from '../../src/engine.js';
 import { runCommands } from '../../src/commands.js';
@@ -43,6 +44,8 @@ const ARCHIVED_RULES = { ...content, rules: { ...content.rules, derived: { ...co
 async function replay(i, edit = null) {
     const copy = archived.slice(0, i + 1).map((m) => structuredClone(m));
     if (edit) rec(copy.slice(0, i).findLast((m) => m.extra?.avereth?.events)).events.push(...edit);
+    // the HUD selection was made on the archived prefix: it is made on the changed one (otherwise refused as stale)
+    if (edit && copy[i].extra.avereth_action_input) copy[i].extra.avereth_action_input.base_revision = actionPrefix(copy, i);
     delete copy[i].extra.avereth;
     await prepareGenerationAsync(copy, ARCHIVED_RULES, { type: 'normal', settings: {}, llm: noModel });
     return rec(copy[i]).events;
@@ -50,8 +53,14 @@ async function replay(i, edit = null) {
 const fightOf = (events) => events.find((e) => e.t === 'memory.recorded' && e.d.memory.kind === 'combat')?.d.memory;
 const records = {};
 const chat = archived.map((m) => structuredClone(m));
+// User29 P05 (Fachplan §6 P05, F3): a companion without a formation now starts on Alaric's side of the line at the band the
+// scene gives (all four SHORT before M25: x −1); until AP1 every companion started on the foes' side (+band), and the archived
+// M25 fight ended in the turn from there. C-0 tests the history a fight leaves, not its start: M25 is played again with the
+// four in their explicit formation front (x +1, one step toward the foes), the very place they had. M31 and M37 end in the
+// turn under either start.
+const fronted = (i) => Object.values(foldChat(archived, i).state.party.members).map((m) => ({ t: 'party.member', d: { ...structuredClone(m), formation: 'front', previous: m.revision } }));
 for (const i of [25, 31, 37]) {
-    const m = fightOf(await replay(i));
+    const m = fightOf(await replay(i, i === 25 ? fronted(i) : null));
     records[i] = m?.fight;
     const own = rec(chat[i]).events.find((e) => e.t === 'memory.recorded' && e.d.memory.id === m?.id);
     if (own && m?.fight) own.d.memory.fight = m.fight;

@@ -62,7 +62,7 @@ export const CASES = T.map(([cls, fight, band, aware, act, way]) => ({ id: `${cl
 export const NUTZER_CASES = [['warrior_n9', 'pre', 'SHORT', true, 'approach', 'hud'], ['warrior_n9', 'pre', 'SHORT', true, 'approach', 'free']]
     .map(([cls, fight, band, aware, act, way]) => ({ id: `n9-${cls}-${fight}-${band}-${aware ? 'aware' : 'unaware'}-${act}-${way}`, cls, fight, band, aware, act, way }));
 // one group per situation: its ways must agree (a HUD refused before sending agrees with a free text refused in its
-// turn); a sprint before a fight is not compared (the HUD offers none there: its step is the "step" case)
+// turn); User29 P04: a sprint before a fight is compared too (the HUD offers it with a foe here, as words name it)
 export const groupOf = (c) => `${c.cls}-${c.fight}-${c.band}-${c.aware ? 'aware' : 'unaware'}-${c.act}`;
 /** The turns of a case: one, or for "split" the step and then the attack alone as the next turn (from one band nearer). */
 export const turnsOf = (c) => (c.act === 'split' ? [{ ...c, act: 'step' }, { ...c, act: 'attack', band: BANDS[bi(c.band) - 1] }] : [c]);
@@ -101,8 +101,8 @@ export function planOf(c) {
     const t = targetOf(c), skill = baseOf(c.cls).skill, quote = wordsOf(c);
     const move = { type: 'move', dir: 'closer', target: t, quote };
     const hit = { type: 'use_skill', skill, target: t, quote };
-    // .282 K9 (plan-c0.4): sprint true only in a fight; before one his running at it is a move (sprint null)
-    const cmds = { approach: [move, hit], attack: [hit], sprint: [{ ...move, sprint: c.fight === 'in' ? true : null }], step: [move], split: [move] }[c.act];
+    // .282 K9 (plan-c0.4): sprint true in a fight; User29 P04 (story prompt of Ruleset 2): before one too, with a foe here
+    const cmds = { approach: [move, hit], attack: [hit], sprint: [{ ...move, sprint: true }], step: [move], split: [move] }[c.act];
     return { commands: cmds.map((x, i) => ({ seq: i + 1, ...x })) };
 }
 
@@ -171,17 +171,20 @@ export function judge(c, o, t = targetOf(c)) {
     const attacked = o.pc.includes('attack');
     const nothing = () => { want(!o.pc.length, 'no record of his'); want(from === to, 'nobody moved'); want(o.spent(res) === 0, 'nothing spent'); want(!o.opened && o.fightAfter === o.fightBefore, 'no fight started or ended'); };
     if (!o.sent) {
-        // the HUD refuses before sending only what the rule refuses: an attack out of reach without a step, a sprint
-        // before a fight (none there: the HUD's step is "Näher gehen")
-        want(c.way !== 'free' && ((c.act === 'attack' && b > reach) || (c.act === 'sprint' && c.fight === 'pre')), `nothing was sent although the rule allows the action (${o.reason || 'no reason'})`);
+        // the HUD refuses before sending only what the rule refuses: an attack out of reach without a step
+        want(c.way !== 'free' && c.act === 'attack' && b > reach, `nothing was sent although the rule allows the action (${o.reason || 'no reason'})`);
         return fail.length ? fail : null;
     }
     if (c.fight === 'pre') {
         switch (c.act) {
-        case 'step': case 'split': case 'sprint':
-            // a step closer before a fight is the scene's step; a sprint is a fight's action (.282 K9: sprint true only in
-            // a fight), so his running at it before one is that step
+        case 'step': case 'split':
+            // a step closer before a fight is the scene's step
             want(!o.opened && !o.fightAfter, 'no fight'); want(to === BANDS[b - 1], `one band nearer (${c.band} → ${BANDS[b - 1]}), was ${to}`);
+            want(!attacked && o.spent(res) === 0, 'no attack, nothing spent'); break;
+        case 'sprint':
+            // User29 P04 (Fachplan §6 P04): before a fight a sprint is two of the scene's steps as his whole action (one
+            // where one reaches); nothing starts, no attack, nothing spent
+            want(!o.opened && !o.fightAfter, 'no fight'); want(to === BANDS[Math.max(0, b - 2)], `two bands nearer (${c.band} → ${BANDS[Math.max(0, b - 2)]}), was ${to}`);
             want(!attacked && o.spent(res) === 0, 'no attack, nothing spent'); break;
         case 'approach':
             if (!c.aware && b - 1 > reach) {

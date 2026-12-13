@@ -4,13 +4,30 @@ const bandSteps = b => bands.includes(b) ? bands.indexOf(b) : 2;
 
 export function startLine(s,enc,members) {
     const line = {lo:-3,hi:3,x:{pc:0}};
-    for (const id of new Set([...s.scene.present,...Object.keys(enc.combatants)])) {
-        if (id==='pc') continue;
-        const band = s.scene.positions[id]?.band;
-        const back = members.find(m=>m.who===id)?.formation==='rear';
-        line.x[id] = (back ? -1 : 1)*bandSteps(band);
-    }
+    const ids = [...new Set([...s.scene.present,...Object.keys(enc.combatants)])].filter(id=>id!=='pc');
+    const member = id => members.find(m=>m.who===id);
+    // everyone else on the far side at the band the scene gives them (as before)
+    for (const id of ids) if (!member(id)) line.x[id] = bandSteps(s.scene.positions[id]?.band);
+    const foes = ids.filter(id=>!member(id) && enc.combatants[id]?.side==='hostile').map(id=>line.x[id]);
+    for (const id of ids) if (member(id)) line.x[id] = memberX(0, s.scene.positions[id]?.band, member(id).formation, foes, line);
     return line;
+}
+/**
+ * User29 P05 (Fachplan §6 P05, §10 F3, GPT-FP01): where a companion stands on the line, from Alaric's x. Only the
+ * formation and the band the scene gives him, never words of a story: rear behind Alaric as before (−band); front one
+ * step toward the foes, at most to the nearest foe; without a formation beside Alaric where he has no band or ENGAGED,
+ * else on Alaric's side at that very distance (SHORT −1, MEDIUM −2, LONG −3: SHORT stays SHORT). With foes on both sides
+ * "his side" is the side away from the nearest foe; within the line's bounds (lo, hi), the nearest x there of that side.
+ */
+export function memberX(pcX, band, formation, foeXs, {lo=-3,hi=3}={}) {
+    const near = foeXs.length ? foeXs.reduce((a,b)=>Math.abs(b-pcX)<Math.abs(a-pcX) ? b : a) : null;
+    const toward = near==null || near===pcX ? 1 : Math.sign(near-pcX);
+    let x;
+    if (formation==='rear') x = pcX - toward*bandSteps(band);
+    else if (formation==='front') x = near!=null && near===pcX ? pcX : pcX + toward;
+    else if (!bands.includes(band) || band==='ENGAGED') x = pcX;
+    else x = pcX - toward*bands.indexOf(band);
+    return Math.max(lo, Math.min(hi, x));
 }
 
 const samePair = ([x,y],a,b) => (x===a && y===b) || (x===b && y===a);

@@ -86,7 +86,6 @@ test('HUD matrix: 58 cases, each meets the rule (N5 B, Ambush, sprint, reach); t
 test('HUD matrix: the ways of one situation agree (a HUD refused before sending = a free text turn that books nothing)', () => {
     const groups = new Map();
     for (const c of CASES) {
-        if (c.act === 'sprint' && c.fight === 'pre') continue; // no sprint in the HUD before a fight: its step is the "step" case
         const turns = results.get(c.id);
         const sig = turns.map(({ o }) => (o.sent && o.pc.length + (o.stepped ? 1 : 0) + (o.opened ? 1 : 0) > 0 ? signature(o) : 'nothing')).join(' | ');
         groups.set(groupOf(c), [...(groups.get(groupOf(c)) || []), [c.way, sig]]);

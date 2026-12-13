@@ -1,5 +1,5 @@
 import { fighters } from './party.js';
-import { startLine, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
+import { startLine, memberX, canFight, protectedPair, renewedTerms, lineTarget, lineBand, projectBands, projectedStep, stepLine } from './party_line.js';
 // Combat engine: Core #10-#12 (legality, damage, range), #13 (effects), #21 (ammo), #23-#28 (gate, turns, ambush,
 // XP, START/ACTIVE/END loops). Combat V3 (docs/REVIEW_V3.md): a legal attack connects — no Hit roll, no random
 // Crit; PER enters only Initiative and the Skills whose scaling names it (N10-02/03); only a true Ambush Opening Action crits (×1.5, every strike, PC and creatures alike).
@@ -239,7 +239,10 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
     if (enc.log?.length) c.current.joined_log = enc.log.length;
     if (enc.line) {
         const line=enc.line;
-        line.x[id] ??= line.x.pc + bandIndex(pos.band);
+        // User29 P05: a companion who joins stands by the start rule from Alaric's x as it is now, within the line's bounds
+        const member = side === 'ally' ? fighters(state).find(m => m.who === id) : null;
+        const foes = Object.keys(line.x).filter(k => k !== 'pc' && k !== id && enc.combatants[k]?.side === 'hostile' && alive(enc.combatants[k])).map(k => line.x[k]);
+        line.x[id] ??= member ? memberX(line.x.pc, pos.band, member.formation, foes, line) : line.x.pc + bandIndex(pos.band);
         line.lo=Math.min(line.lo,line.x[id]); line.hi=Math.max(line.hi,line.x[id]);
         projectBands(enc);
         if (side === 'ally' && fighters(state).some(m => m.who === id)) {

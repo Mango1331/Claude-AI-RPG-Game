@@ -25,7 +25,15 @@ const NEGATED = /\b(?:no|not|none|never|nobody|neither|nor|without|failed to|alm
 // destroyed": livetest 21.10.2026, read as a gallery killed while the engine had the skeleton dead)
 const NOT_AFTER_PLACE = '(?<!\\b(?:in|at|on|into|inside|within|near|beneath|under|across|through|from)\\s)';
 // "four beetles were killed", "all of the wolves lay dead", "the beetles died"
-const COUNTED_DEAD = new RegExp(`${NOT_AFTER_PLACE}\\b(${COUNT})\\s+(?:of\\s+(?:the|them|those)\\s+)?${NOUN}\\s+(?:were|was|are|is|lay|lie|had been|have been|has been|got|now|all)?\\s*${DEATH}\\b`);
+// User29 P22 (#34: "the young Guild man felled the boar" read as the Guild man's death): without an auxiliary the
+// phrase before a transitive death verb is its doer when an object follows ("felled the boar", "killed him", "slew
+// Oak"); the victim only in the passive (an auxiliary: "were killed the same night", "was felled by the boar"), with an
+// intransitive word (died, dead) or with the verb closing the clause. The auxiliary is group 3
+const AUX = '(?:were|was|are|is|lay|lie|had been|have been|has been|got|now|all)';
+const COUNTED_DEAD = new RegExp(`${NOT_AFTER_PLACE}\\b(${COUNT})\\s+(?:of\\s+(?:the|them|those)\\s+)?${NOUN}\\s+(${AUX}\\s*)?${DEATH}\\b`, 'g');
+const INTRANSITIVE = /^(?:died|dead)$/;
+// an object right after the verb: an article, a pronoun, a possessive, a number
+const OBJECT_AFTER = new RegExp(`^\\s+(?:the|a|an|his|her|hers|their|its|it|him|them|this|that|these|those|my|your|our|another|both|every|each|\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|twenty|a dozen)\\b`);
 // "killed four beetles", "slew all the wolves", "four dead beetles"
 const KILLED_COUNT = new RegExp(`\\b${DEATH}\\s+(${COUNT})\\s+(?:of\\s+(?:the|them|those)\\s+)?(?:the\\s+)?${NOUN}(?=[,.;!]|\\s+(?:and|with|in|at|on|before|after|while|but|that|who|which)\\b|$)`);
 const DEAD_COUNT = new RegExp(`${NOT_AFTER_PLACE}\\b(${COUNT})\\s+dead\\s+${NOUN}(?=[,.;!]|\\s|$)`);
@@ -70,6 +78,18 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
     const here = (es) => es.filter((e) => s.scene.present.includes(e.id) || e.location === s.scene.location);
     // the labels a fighter goes by in the story: its handle in the scene and its name
     const labels = (e) => [e.name, s.scene.present.includes(e.id) ? sceneHandle(s, content, e.id) : null].filter(Boolean).map(normText).filter((x) => x.length > 2);
+    // P22: a known name right after the verb is its object too ("felled oak"); the names are the world's, no list of words
+    const names = [...new Set(['alaric', ...Object.values(s.entities || {}).flatMap((e) => [e.name, e.known_name]).filter(Boolean).map(normText).filter((x) => x.length > 2)])];
+    const objectFollows = (rest) => OBJECT_AFTER.test(rest) || names.some((n) => new RegExp(`^\\s+${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(rest));
+    /** the first count of the dead of a kind the clause states as a death (P22: not as the doer of one) */
+    const countedDead = (c) => {
+        for (const m of c.matchAll(COUNTED_DEAD)) {
+            const verb = c.slice(m.index, m.index + m[0].length).match(new RegExp(`${DEATH}$`))?.[0] || '';
+            if (!m[3] && !INTRANSITIVE.test(verb) && objectFollows(c.slice(m.index + m[0].length))) continue;
+            return m;
+        }
+        return null;
+    };
     return (clause) => {
         const c = normText(clause);
         if (!SAID.test(c) && !/\b(?:once|ago|ancient|historical|yesterday|previously)\b/.test(c)) {
@@ -124,13 +144,16 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
             if (!l) continue;
             const i = c.indexOf(l);
             const after = c.slice(i + l.length);
-            if (at(i) && new RegExp(`^\\s+(?:(?:was|is|lay|lies|had been|has been|now)\\s+)?${DEATH}\\b`).test(after)) {
+            const aux = new RegExp(`^\\s+(?:was|is|lay|lies|had been|has been|now)\\s+${DEATH}\\b`).test(after);
+            const bare = new RegExp(`^\\s+(${DEATH})\\b`).exec(after);
+            // P22: "Oak felled the boar" is Oak's deed, never his death
+            if (at(i) && (aux || (bare && (INTRANSITIVE.test(bare[1]) || !objectFollows(after.slice(bare[0].length)))))) {
                 const who = e.name || sceneHandle(s, content, e.id);
                 return { why: `${who} is alive in the engine's state`, correction: `${who} is alive, as the engine has it: the death the last reply told of did not happen.` };
             }
         }
         // a count of the dead of a kind
-        const m = COUNTED_THEM.exec(c) || COUNTED_DEAD.exec(c) || KILLED_COUNT.exec(c) || DEAD_COUNT.exec(c);
+        const m = COUNTED_THEM.exec(c) || countedDead(c) || KILLED_COUNT.exec(c) || DEAD_COUNT.exec(c);
         if (!m || !at(m.index) || NEGATED.test(c.slice(Math.max(0, m.index - 12), m.index + m[0].length))) return null;
         // .279 (User22 M36, K5.1): a reflexive pronoun closing the phrase is no part of it ("cut down the staggered
         // survivor himself" is a survivor, never a kind called "survivor himself")

@@ -51,41 +51,51 @@
     "extract_emergency"
    ],
    "reason": "User29 P33 (AP7, Fachplan §6 P33, GPT-FP08, §16.3; 13.12.2026): das Objektvokabular (content/deltas.json, Typ object) hat das optionale Feld same_as (die ID einer Engine-Gabe dieses Zuges, wenn die Zeile genau diese erneut erzählt) und einen Satz dazu in der summary; Züge mit einem Kampfende, das Beute oder eine besondere Belohnung als Objekte anlegte, nennen zusätzlich ENGINE GRANTED THIS TURN mit IDs und Halter (src/v4/runtime.js extractionRequest, loot.js engineGrants). Nur der Extractorprompt ändert sich; geprüft gegen df3c341f: Ausgabe und Welt aller 298 Fälle unverändert (die 11 exakten Einträge mit erneuertem Fingerabdruck stehen einzeln unter cases). Die Versionsnummer des Extraktorvertrags springt gebündelt mit P17/P19 in AP4."
+  },
+  {
+   "prompts": [
+    "narrator",
+    "plan",
+    "plan_repair",
+    "extract",
+    "extract_emergency"
+   ],
+   "reason": "User29 AP4 (Fachplan §6 P17–P21, §16.1; 13.12.2026): der Erzählerkontext nennt (nur Planpaket 2, außerhalb der Erschaffung) die Zeile NEW NAMES mit je fünf Namen pro Kategorie aus content/names/npc_names.json (P18), die private Erinnerung nennt die Quelle („Private recall; the source says where Alaric learned this …“, Auftragsnotizen mit „engine status: X; Guild record“, P21), und die Karte eines Namensvetters sagt „another person of the name: not …“ (P17). Der Extraktorvertrag (content/deltas.json, Version delta-2.1-exp-u29) hat in der Personenzeile die optionalen Felder returning und distinct_from und den Satz dazu (P17) und eine geschärfte gone-Regel (P19). Geprüft gegen den AP7-Stand 718f94ef mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse aller 298 Fälle gleich (ms/version normalisiert); 105 Fälle ändern den narrator-, 128 den extract-, 2 den extract_emergency-Fingerabdruck. Die Regel nennt plan und plan_repair mit, weil diese Fälle schon den nach N6 A angenommenen Planerprompt geändert haben (eine Regel deckt einen Fall nur ganz); für plan, plan_repair, extract und extract_emergency nimmt sie nichts an, was die früheren Regeln nicht schon annehmen. Die exakten Einträge mit erneuertem Fingerabdruck stehen einzeln unter cases."
   }
  ],
  "cases": {
   "moss-242#76": {
-   "entry": "cd0bbde34798c312c1c3fcc421c578db3f9607dd852f5e0650e43f92c6d792d6",
+   "entry": "991175e4f2234bcbd71435285517741f166bf523651b0b496c71d0d16c2c1005",
    "fields": {
     "output": "892a3a60ecf5cb2cfe0a38691cc11ce5f0d295834bb851d1414d5cee8fd19bfd",
     "world": "eaf061061d26b026e646b7d0038fbf19ac31efe85734fa543ba30b9976a9a8ab",
     "prompts": [
      [
       "extract",
-      "38c490bec8477ec68382f8ff060a0df216d3c4fefdd77f2882db1c4cd3efae2c"
+      "46ee0ebda41a1f0ed9f179fc3042352de560e4727da810a87be21f3c2048880a"
      ]
     ]
    },
    "cause": "T2",
-   "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Mechanikrunde Paket 2, T2 (ENT-421, §12.6): Am Kampfende (#75, Alaric tot) hat die Engine Snapping Turtle A auf ENGAGED gebucht; die Positionszeile des Extraktors (SHORT) widerspricht diesem gebuchten Band desselben Zuges und wird zum Snap „booked“, das Band bleibt ENGAGED. Ausgabe und Welt ändern sich nur darin; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "aa-234#43": {
-   "entry": "ef7a01e1735c56c0e036929b0dc63d82f08318762f50641e34d1a3b8afd6fe1d",
+   "entry": "30740f6b14ecafe4ebfae5ce60fed60811f6685a36b53a42c166278aaf775d8b",
    "fields": {
     "output": "9f50e964d24c09bca43eb6a6800a19e923aaae87e26a6a1b1e5756227b126b43",
     "world": "d5581b6e54eeaffeed4609c8628049bd68d6836feab541fcecd059ed6d9749b3",
     "prompts": [
      [
       "extract",
-      "8036a2771e74388d649d596672a362573cc1f44982fa0a14e0b5d199bcde6185"
+      "a0cc7217e64de108a42e53b29d8d20f72ea2b55a440cce0afae488860f252aff"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "ak-235#72": {
-   "entry": "5c16e8d6c4c3b5d395d7e27285d756e235d604a1180a2946b8dfd5ced1140d98",
+   "entry": "31934b1588ebefdca7162c7d199d1f2d5e9fdd14a813b29376387763cec0aa94",
    "fields": {
     "output": "bf342b8e4f648f2f1f0ee87c6abb163b5a7bdfe78668043c6c2f0c0461324469",
     "world": "38cbf23297a3df11cc2f17284025053f6cf46b3dde49a85bc5816e595bfc46fc",
@@ -96,15 +106,15 @@
      ],
      [
       "narrator",
-      "e7ffcebc47e41ba3379c28a856f587c5e78729ed67d209cfcd1ee4b674f87432"
+      "5ea7f7b766295405434b23ad12adb1e2310c84150566a4bba1de3e1e81e57884"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "birch-247#77": {
-   "entry": "ef2fa1b1c2a538a483edff5231696dfa9869a42bc35261879e345fdef0c76335",
+   "entry": "a9066e1729217704960cf44c0dd5d045950e20008ebb3d86a913e743ad295506",
    "fields": {
     "output": "d20c876fc71a5d826d9a566f28a1d591310c3fa3a04369fee4cd40eed17f798a",
     "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0",
@@ -115,30 +125,30 @@
      ],
      [
       "narrator",
-      "3d6f9ba041d066a5e50349b11eca0651f1d164df90bf95fd2c808230bd8f37a5"
+      "b5081365faaefa895e52672a8189fed74561b5238b89dc23024c7920e9b5cc09"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "flint-243#44": {
-   "entry": "cb6ecbd6497edc843d560f30895bff1bf790868808a555ebd92db2dd3ceddb81",
+   "entry": "4f6628090b5096ffb2036fc82073391225a31a72e789c42d73274b7456777d02",
    "fields": {
     "output": "ebc0d11f961c5ac1983a0be8d20e3b94a33bf559f00201e6ae9c27b6d29859bf",
     "world": "720f902c52ebcab77faf50f3528ce375ad051a6f3237b843fb0bc1881240487f",
     "prompts": [
      [
       "extract",
-      "1cac0f2f1286e89d3e288c6b5c44e5bd220635ee28f4b794180dc1ba95751738"
+      "dd1b944cab4f59fee77b15fc2ade426952d3dd4c8d0bd0a21859d8e8e9a93eb5"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft im ersten Abschnitt der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft im ersten Abschnitt der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "hazel-248#21": {
-   "entry": "37a60eaf5308d8ceae514ac1a2e159ffabf630d61f89da333acb204ed0dfc277",
+   "entry": "2dd71718cdae3a31db575325a989e01fbcd13ec1c1a270b3198a34c7fd7e2ad6",
    "fields": {
     "output": "95986ba42dadabd31d4986bf60feea8b4e20d5918cc2c00c064f4efb2a27f9cf",
     "world": "5638a3b3c039639354784a093d9c3a6344437cc2c58fcd0410e71b8826cacdf7",
@@ -149,15 +159,15 @@
      ],
      [
       "narrator",
-      "cd68fd8c92a28a4efb4d57df555cd7ae46daa7c395ca7c688a4bb077cf85e67f"
+      "7d7425653640f0981e731198cbe7eca38b89bae76fc647c0ffd2d9ce499c9ce4"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the ruined chapel west of Alderwatch“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the ruined chapel west of Alderwatch, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the ruined chapel west of Alderwatch“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the ruined chapel west of Alderwatch, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "hearth-243#77": {
-   "entry": "df457d8c19a6c52e6e2669f7ee5656743c96f343a18860b9983c800cf7178612",
+   "entry": "1737d74a206e691be5e4d51c0d4652da82450d93de39b7b684f5cabbb3ea2ac1",
    "fields": {
     "output": "09beceaa2940ec64b6d6df26b3420560e140ea51016260ce63c900250743c2a9",
     "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0",
@@ -172,15 +182,15 @@
      ],
      [
       "narrator",
-      "3d6f9ba041d066a5e50349b11eca0651f1d164df90bf95fd2c808230bd8f37a5"
+      "b5081365faaefa895e52672a8189fed74561b5238b89dc23024c7920e9b5cc09"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Planerreparatur ebenso (plan_repair). Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan und plan_repair; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Planerreparatur ebenso (plan_repair). Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan und plan_repair; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "juniper-249#77": {
-   "entry": "aa70461e79c1a404dddf2af467a87b2636390ab1971abacf0cbe9fd89d046866",
+   "entry": "39b6533a23600ee54431089d2af570a30591f3c98e5f90422d1e639b32ecf635",
    "fields": {
     "output": "db9a186c778499eeac16589f7046450a14e260aeba64de7a4c33bbdbaaa1001c",
     "world": "50cdcd7dfff7a0f62e56fcccd4f8820aa948bb026f0b2168b6a03047a6fb0d69",
@@ -191,15 +201,15 @@
      ],
      [
       "narrator",
-      "3d6f9ba041d066a5e50349b11eca0651f1d164df90bf95fd2c808230bd8f37a5"
+      "b5081365faaefa895e52672a8189fed74561b5238b89dc23024c7920e9b5cc09"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "linden-246#77": {
-   "entry": "5cb1e3ace722ca6ecf5825d25ffb6959638425755457e164fe6f0cf0938df381",
+   "entry": "2c58310b2a0ae2c8a53b81e545887e4da27dfb3a222b4aaf5935240d223f3bbe",
    "fields": {
     "output": "7bfe99017f8017e1034e9e1412feeaf836268c12e83a473598a3f416547e28b1",
     "world": "4a9bc3ca94c843c3e8c1c075a67c5d71d957ed9625c529a5fda1ac1b7535c0f0",
@@ -210,15 +220,15 @@
      ],
      [
       "narrator",
-      "3d6f9ba041d066a5e50349b11eca0651f1d164df90bf95fd2c808230bd8f37a5"
+      "b5081365faaefa895e52672a8189fed74561b5238b89dc23024c7920e9b5cc09"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „upstairs“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find upstairs, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "martin-251#7": {
-   "entry": "bce0c42423d9599aef2c1a842d657fd720d62b65779327afc7aec68f6b448795",
+   "entry": "a472053e9c03caa5be9cd08b5fb9a1c34d645fb456c58a8947240c1b166fdf76",
    "fields": {
     "output": "aea0a75e0e36a119d5ad0a3d7f3421404701ec2d69caf130d38b1921ffbb2f6e",
     "world": "5a2c541bf16d5ad97d3ada4ac2fddcf8e6804385313c39a0f3a6259a58f0b10e",
@@ -229,12 +239,12 @@
      ],
      [
       "narrator",
-      "d191d536c14889938229e8c19fee8f717c4758f8faccebeb0957751688fef462"
+      "80d6c2f7fbfb1a70bcd557fffc6003666eea73470ca941014ff522e134ddf119"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the town's market“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the town's market, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the town's market“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the town's market, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "martin-251#11": {
    "entry": "d1040efbde4997451afd95070e906e611097abf0a2861734b24177b608ea13c9",
@@ -256,7 +266,7 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
   },
   "quill-244#85": {
-   "entry": "a273cd57c8117931371065cbc342b92cd5245e60ac30276b2d41e60d32fe07a7",
+   "entry": "d05239185f00e882ec614484903258f72126c3f2f5858a080c4a209d0ebbc7e9",
    "fields": {
     "output": "14733b8261b17c5df6f5f9f689c19c7cd442c434ece0e9a6a72d7b39cda3693a",
     "world": "ea0ed2b7e37c29cce42ff0bc11ad23a6f8d5afb375261ac616fc87e5d602cde2",
@@ -267,30 +277,30 @@
      ],
      [
       "narrator",
-      "5c95743dbfc83814ce091b4f2978b85512ea67c6357d577398a3effc0c2d9be0"
+      "674b2b3981ea5323f8462d947aa9ae933b3b445fbdf042f72d9dbe0a1d2e85b0"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the manual counter“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the manual counter, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the manual counter“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the manual counter, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "quill-244#86": {
-   "entry": "26ba0bddb5954fea04d62ad3a8647beec6f7aaa1dce04ec07112bdfe3924f72d",
+   "entry": "5dd78baaa4784c7d8ed1f3fdb6a07e8c2cb9bbdabc984a7d911af9b9e1770814",
    "fields": {
     "output": "6bb88cc7b608b14e5b11918c0c61a294dadc499c561fe5179db0c560fca1e961",
     "world": "a5cb3470833209dcb57cb631095347d52120ea62a1fdd58e6e94d1d74cdeb7b6",
     "prompts": [
      [
       "extract",
-      "e9170069978255f7a70fb110c4e5b50c88fdfa8dfeec994baa0d5e817c604dea"
+      "885da2ef678667282a9722c17e2299fd1334f7cf909bcd00dc468e63952a7776"
      ]
     ]
    },
    "cause": "N7-default",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Nutzertest D2 (ENT-429, Variante B): Der Schreiber nennt das Mend-Handbuch in derselben Begegnung zu 15 statt 10 gold (Steady Hand 18); Alaric hatte nichts angenommen. Der neue Preis gilt (offer.t80.5 repriced, offer.t86.7 mit Mend 15), vorher „PRICE STANDS — 10 gold“. Geprüft gegen K18 be606453 (Audit beider Stände): nur diese Änderung; Prompts gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): „I walk back to the Adventurers' Guild hall and go directly to the manual counter.“ GO 1 kommt wie zuvor in der Gildenhalle an (15 Minuten). GO 2 „the manual counter“ ist ein neues Ziel; die Antwort meldet dafür weder Ort noch Halt. Die Engine legt „the manual counter“ als gewöhnlichen Ort im Gebiet des Startorts an (Alderwatch, Fachplan §12.6 „im Gebiet des Startorts“), bucht die Standardankunft und 15 Minuten; der Schreiber steht dort mit ihm, sein Angebot gilt dort. Bekannte Grenze von N7 A (Umsetzungsbericht): ein Teil eines Gebäudes wird ein Nachbarort in der Siedlung mit eigener Lokalzeit. Prompts nur wie bei quill-244#85 (Narrator GO-Zeile, Planer T6). Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Nutzertest D2 (ENT-429, Variante B): Der Schreiber nennt das Mend-Handbuch in derselben Begegnung zu 15 statt 10 gold (Steady Hand 18); Alaric hatte nichts angenommen. Der neue Preis gilt (offer.t80.5 repriced, offer.t86.7 mit Mend 15), vorher „PRICE STANDS — 10 gold“. Geprüft gegen K18 be606453 (Audit beider Stände): nur diese Änderung; Prompts gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "rook-250#11": {
-   "entry": "bc987cf94a3d053f825193d42d939beba1be46c7112be48e3dfca13a0f3360b3",
+   "entry": "2ea6461982b55921dcb12a7c0ac00e1ce161bf7af5860998c9c7c13f46928af6",
    "fields": {
     "output": "89ec4c1a83f446fcfaf4c0699d34e8fbacab2bd55ae11dca5d5ad9797a8b32ab",
     "world": "3eca619218b06ef99a10a20cc4aab4f7b296cbe06b9f3109725266287dd129e0",
@@ -301,12 +311,12 @@
      ],
      [
       "narrator",
-      "f49f9e4edd328119dd4982d72d1f9246d4f7625125b40dc0fe7fa02a357038f0"
+      "1dcfc5d67b013849903d6468cd2927ae9ce630c1fe55863af45c1aeabb522710"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the old bridge“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the old bridge, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "s-232#113": {
    "entry": "626d12a0150ef47342578e5844922dc515fb0a56ed03f96fafa0b74471828763",
@@ -328,22 +338,22 @@
    "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market district“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market district, here in Ashbridge“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
   },
   "slate-242#44": {
-   "entry": "446649d7ca836465d232440b2bd77c4942442ccd9e404aed600d949c2f91ddae",
+   "entry": "56ccdade9d8d454c0f7c143d3e45aab388d4a10c19ea929c6b2fbaa06b313531",
    "fields": {
     "output": "01cf1af53dde1c014038f00cd1290e3f0cc84fe51f84e5bc1926b6eda937435e",
     "world": "84b49796fa0af6686feaa3aaa6d309122e21b2440b4e639c81232c765e3e153d",
     "prompts": [
      [
       "extract",
-      "32c4d5d083b58b7e96b7cf2fe82bdcfc63b2e36b417792a5af734361c9e5c646"
+      "d977a58f8cb661937f5c8c326eebdd31f71a67e573ab047ec52084c4f85b9227"
      ]
     ]
    },
    "cause": "T4",
-   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "T4 (ENT-424, N8 A, Mechanikrunde Paket 4): Ankunft am Eingang der Mossback Warrens. Er steht im Wildgebiet „east fold below the moss-grown hill“ (direkt im Reich Duskreach); der Dungeon Mossback Warrens ist ein Ort direkt im Reich, nicht in diesem Gebiet. Der Weg ist daher nicht lokal: die bestehende 60-Minuten-Pauschale statt 15 (Fachplan §1.4: „… → Dungeon“). Die Erzählung hatte ihn schon an der Tür; die Welt kennt diese Nähe nicht (Befund für die Reisebewertung, keine Datenänderung). Sonst gleiche Ereignisse; Prompts unverändert. Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Ausgabe und Welt dieses Falls unverändert; nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). Mechanik-Naturtest BAND-01: neuer Fingerabdruck nur des Extractorprompts (Zeile RANGE BANDS NOW, extractorCatalog); Ausgabe und Welt unverändert (geprüft). Nutzertest N3 DUN-01 (src/v4/movement.js travelTargetLines): neuer Fingerabdruck nur des Extractorprompts; die GO-Zeile zum Zugang eines Dungeons nennt nur für den Extractor zusätzlich, dass das Erreichen des Zugangs (Tor, Hof, Wächter) Ankunft ist und kein Halt. Ausgabe und Welt unverändert (geprüft gegen c8b496b4, Ereignisse gleich bis auf die Laufzeit ms). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "vale-242#19": {
-   "entry": "a0a3275cabf159e94267ad49a9089c5fa8a609b54d8204d4409ca1cfa298ba37",
+   "entry": "69ed0bba8b1ceba5ecf61f6d7c7802ac9195929a2aa8b4559b5df0043a3b2054",
    "fields": {
     "output": "5850b8c0978c44f53e089cda435c1f80d077998685b5797c44f4c13806e9157c",
     "world": "7fc5fcb9c8f0edff33a2fee6ae4c0518e9e26c288f9369fce0b7b43cb1c0610e",
@@ -354,15 +364,15 @@
      ],
      [
       "narrator",
-      "8be3f89775b61c70e113d848e1b729af9071d172bea0d1a1c8333875e708b918"
+      "c59a8272dd7a752f4628acc4d776dc7ab1c60f6977fd8e7e2fc798754ab94971"
      ]
     ]
    },
    "cause": "N7-GO",
-   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände)."
+   "reason": "N7 A (ENT-423, Mechanikrunde Paket 4): Das autorisierte GO zu „the market square“ trägt in der Handlungszeile die Standardankunft der Engine („a place not known yet: he arrives there unless the story shows something stop him on the way; where the story has him arrive at a place, that place is it“) statt „to find the market square, here in Alderwatch“. Narratorprompt und Ausgabe ändern sich nur in dieser Zeile, der Planerprompt um den T6-Satz; die Welt nur im aufgezeichneten Ergebnis (last.outcome). Die Antwort nennt den Ort selbst bzw. bleibt ohne Ortswechsel wie zuvor. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "heron-250#115": {
-   "entry": "599e223e8acc5e5162cf64356d58f1e6c2f975d5e4278e5793d47fa995b4ff2d",
+   "entry": "671bb76bf88bdb59109e2b22295464034e5bf0d01d422afaf302e0daffdaf0bf",
    "fields": {
     "output": "2a89e40bfc2e64ddbbce9d754a693771d4bab7cf19007e38843d69f541350435",
     "world": "fafe52ac8a2db8206370e3423379f50c411564caf6eb5c32d51114ab8d3c6c89",
@@ -377,70 +387,70 @@
      ],
      [
       "narrator",
-      "d182312891e51738c27c26cd7d127222634081883ce149b2561a0ebe93c4b2cc"
+      "f8ac6cdbfc67a71b5b7f6149319225253f7343537ef85a5bc8c843c7bf262ab6"
      ]
     ]
    },
-   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich; Ausgabe und Welt gegenüber der bisherigen Annahme unverändert.",
+   "reason": "GPT-MECH-01 (Mechanik-Naturtest 10.12.2026): Die Brettlesung nennt je Weltjagd ihre Zählregel (guild.js huntRuleText, „counts: grown <Art> kind, level N+, killed in his fights anywhere in <Gebiet>“) in den Brettzeilen und der Handlungszeile. Ausgabe und Welt ändern sich nur im gespeicherten Ergebnis dieser Brettlesung (state.last.outcome); Verträge, Populationen, Buchungen und Zählung bleiben gleich. Narrator- und Planerprompt ändern sich mit. Nutzertest N2-09 (11.12.2026): der Story-Prompt des Planers (Regelwerk 2) sagt die Vokabelregel „Attacks, sneaking and # commands are handled elsewhere“ als „# commands … handled elsewhere; an attack he makes now … is use_skill …“ (+271 Zeichen, tests/v4/n2_attack_rule.test.js); gegen den Stand davor ändert sich in diesem Fall nur der Fingerabdruck plan; Erzähler, Ausgabe und Welt gleich (geprüft mit dem Erzählerkontext beider Stände). | Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich; Ausgabe und Welt gegenüber der bisherigen Annahme unverändert. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "MECH01-board"
   },
   "vale-242#24": {
-   "entry": "c3d2dd03cd05dae09104edac0b8f4f4f7cc9925c238eba0372201fe5e9b0e54b",
+   "entry": "c5190bd6289fc619f1cde972794a2049d4d0adab3dc9dc07b41d73444f679fc1",
    "fields": {
     "prompts": [
      [
       "extract",
-      "0c9238afe632bb584a16af7a78ad37a67af6fdbcec69dacb2157d1d8bc1d2c05"
+      "07e10d239942490b12d65d95bdfd14ab72d5f5f53a82276013b8a95daa9c8f15"
      ]
     ]
    },
    "known_error": true,
    "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "vale-242#34": {
-   "entry": "93b3f75847dac596fc37d0675b56d315fe8692a341eae9301f61323b128ff5a3",
+   "entry": "cdf25dc1f1c1f3532e25444f26309d58caf6a58b5ce041da6e7023d23aa384b2",
    "fields": {
     "prompts": [
      [
       "extract",
-      "a526716e621acb55276d1e4b798da265fbfd8b91c53ed68f49e1ba48afc124d1"
+      "2553d4f13bb62c5b16f8ab7dba535aa527a76940a58d49179c89102cec09ef91"
      ]
     ]
    },
    "known_error": true,
    "cause": "P1-HAN-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft)."
+   "reason": "Mechanik-Naturtest 10.12.2026, P1-HAN-01 V2: der Extractor-Vertrag (src/v4/extract.js, Satz zu phase eines Angebots) nennt „conditional“ nur, wenn etwas anderes als Alarics eigene Wahl, Annahme oder Zahlung zuerst geschehen muss („if you want it“, „paid now“ und der Leistungsumfang sind firm; +150 Zeichen). Alle 3 als conditional gespeicherten Angebotszeilen des Naturtestkorpus waren Fehlklassifikationen (M1-C-31006 #8, K14-R #134, M-51-T1 #126). Bekannter Fehlerfall: Ausgabe und Welt unverändert, nur der Extractor-Fingerabdruck ist neu. Mechanik-Naturtest B-02: neuer Fingerabdruck nur des Extractorprompts (Satz zu individual_rank in content/deltas.json, Kreaturzeile); Ausgabe und Welt unverändert (geprüft). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "hearth-243#64": {
-   "entry": "9893708a34fee78d94c1fd6ec9d9463492215dc080c834ca5ef348503be78a49",
+   "entry": "c889803dcd4a1c8991b1366a18e5e5a20f0b1b07bcc59e6783c85170f7589443",
    "fields": {
     "output": "0740a5857c198c634234d019e4b6285cbfe4b3ae8be312ad1933554484371122",
     "world": "fa7490ca11742c93f7361174a82a5b62d7403bbc7790e55b83adaab2e7882ed6",
     "prompts": [
      [
       "extract",
-      "54c2ed6eb4367c956392032dfc3c91232a1d3b57a1b3be39cd231fee8bc28dbb"
+      "e1e37e76c72a24f510c34a21f63eb92780c98c5d2adf7737d9d68a55f788f35f"
      ]
     ]
    },
    "cause": "LOC-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Ossen sitzt in der Alehouse am Markt; Alaric bezahlt ihn (\"I pay Ossen the remaining twenty-five copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Ossen sitzt in der Alehouse am Markt; Alaric bezahlt ihn (\"I pay Ossen the remaining twenty-five copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "rowan-244#62": {
-   "entry": "d068dfbeeab80461a13389470f12d99e30fe46e95860ed8ae8e96198450ef4f2",
+   "entry": "f55a892c2b93d8c3d02e6af9a64b4a0241e0d95af169f926c309b9d1719d065e",
    "fields": {
     "output": "960dd80c35f6ab5613acef22c55833ac1bb91b2b4c7f77ab9fe828112a2f38b6",
     "world": "f0e1075aae2c5876ff7c190c81598943d76a0e35a2e34fcf4d05f80aa3bbd2d8",
     "prompts": [
      [
       "extract",
-      "308ad7cc62e6a82a1f3ebef5afd008e15b79afb72191995fcf0b348c814f5aee"
+      "450f5cd6a8721da7a40e2b162cece6c50aabcb471c07cc4e2c2f7186344c81a4"
      ]
     ]
    },
    "cause": "LOC-01",
-   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Alaric gibt Ossen zwanzig Kupfer (\"I give Ossen twenty copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Mechanik-Naturtest 10.12.2026, LOC-01 (M3-M-32051 #6: die Antwort führte Alaric aus der Gildenhalle auf den Wegrand, einen Ort derselben Stadt; die Ortszeile rastete stumm auf die Halle ein, Erzählung und Zustand blieben vier Eingaben getrennt): eine eingerastete Ortszeile zu einem Ort außerhalb des Ortes, an dem er steht, auch in derselben Siedlung, ist ein Überreach-Hinweis (overreach.noted travel, Systemzeile NOT APPLIED, Korrektur für den nächsten Erzählerzug), wie schon für einen Ort einer anderen Siedlung. Hier: Alaric gibt Ossen zwanzig Kupfer (\"I give Ossen twenty copper\"), die Antwort lässt ihn vom Marktplatz in die Alehouse gehen. Einzige Änderung des Falls: das Ereignis overreach.noted; keine Buchung, kein anderer Ort, Gold und Zustand sonst gleich. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "rowan-244#76": {
    "entry": "4c32022f0c0721b8a1d27926d10e259140798e92f2bae68c6bdf7a9c4758d0a4",
@@ -458,36 +468,36 @@
    "reason": "Nutzertest D3 (ENT-430, Variante B): Das Gebot des Knochenhändlers „4 gold.“ für einen Knochen trägt die Antwort in den eigenen Worten der Meldung (said „4 gold.“); das Gebot wird angelegt (offer.t76.4, bid, firm), vorher „4 gold is no sum the reply carries (no_action_anchor)“ und PRICE OPEN. Nichts verkauft. Geprüft gegen K18 und den Stand vor D3 (7d7046c7)."
   },
   "s-232#118": {
-   "entry": "f66aadcada965281814bf845904d505c36303abbc69504b641b47e720209bfd1",
+   "entry": "759a7f49152cf4c6d8d650dd11b3acd1e5136a1226f6f74af0167dc295264df4",
    "fields": {
     "output": "05f9aaf9f8ee1198e1f1b7fb7608639f481403b9d650dc16f34b699fc9e450f7",
     "world": "7f54c7d11ff4336e4b6bf088f3ec71664eed841e20ee02c8db4bf2e21dad9cd9",
     "prompts": [
      [
       "extract",
-      "28e37718b9c204ffe3334b2480d09453bb54941c2e8b131ea4746746b3a7c0e9"
+      "608c359353d198114fe2ae574b0689831a9c65f7d297f486317b964a9c077589"
      ]
     ]
    },
    "cause": "D3-price",
-   "reason": "Nutzertest D3 (ENT-430): „Reedflat fangs run 3 gold a tooth, two if they're cracked“ für einen Fang: Stückpreis bei einem Stück ist der Gesamtpreis; das Gebot wird angelegt, ist wegen „if“ aber nicht bindend (NOT A BINDING BID). Vorher „3 gold is no sum the reply carries (pricing_unknown)“. Nichts verkauft. Geprüft gegen K18 und 7d7046c7. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Nutzertest D3 (ENT-430): „Reedflat fangs run 3 gold a tooth, two if they're cracked“ für einen Fang: Stückpreis bei einem Stück ist der Gesamtpreis; das Gebot wird angelegt, ist wegen „if“ aber nicht bindend (NOT A BINDING BID). Vorher „3 gold is no sum the reply carries (pricing_unknown)“. Nichts verkauft. Geprüft gegen K18 und 7d7046c7. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "oriole-251#74": {
-   "entry": "60e0376be59bbe004340358f813d1f2a37f51c0a413a034eeb4310dd0883433b",
+   "entry": "146f5b86de8706c294f8b12fb89147f80fead12e810c183f591fec69a6123773",
    "fields": {
     "output": "5b2c73d10f54f7d5898dab2b135bb3f663151df9fc7413ea89b691ec010c3e98",
     "prompts": [
      [
       "extract",
-      "f515cf203d4ef7ece79874457bdfb6e1fef747386d6054f72c6a49f713aca5ed"
+      "e98696c2a5f14c43f203e0c732efba80bbc34ef57ed0705438114dc84a756c1d"
      ]
     ]
    },
    "cause": "N2-price-notice",
-   "reason": "Nutzertest Phase 1 (N1-T-41004 #10, Kandidat N2): Eine Zeile, die noch nicht bindend ist (hier „superior F-Rank staff (260 gold)“ mit offener Bedingung „when the“), behält nur ihren Hinweis „NOT A BINDING OFFER“ mit dem Engine-Preis; das zusätzliche „PRICE CONFIRMED … The engine price is binding“ für dieselbe Zeile entfällt. Sonst gleich (die drei festen Zeilen behalten ihr PRICE CONFIRMED, Welt unverändert); der geänderte Extraktor-Prompt folgt aus der kürzeren Hinweisliste. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu."
+   "reason": "Nutzertest Phase 1 (N1-T-41004 #10, Kandidat N2): Eine Zeile, die noch nicht bindend ist (hier „superior F-Rank staff (260 gold)“ mit offener Bedingung „when the“), behält nur ihren Hinweis „NOT A BINDING OFFER“ mit dem Engine-Preis; das zusätzliche „PRICE CONFIRMED … The engine price is binding“ für dieselbe Zeile entfällt. Sonst gleich (die drei festen Zeilen behalten ihr PRICE CONFIRMED, Welt unverändert); der geänderte Extraktor-Prompt folgt aus der kürzeren Hinweisliste. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef."
   },
   "sage-248#97": {
-   "entry": "d62997fb65e2305e37b9e20f4298f9428687e74874db7b34bcaf71e178ef4c2e",
+   "entry": "4e25d61f3631bbc075a05233e76d3bf3644b7d6f2a8831cb0e7fdcbb54f73b1c",
    "fields": {
     "prompts": [
      [
@@ -500,15 +510,15 @@
      ],
      [
       "narrator",
-      "b6c4670b944c60727580f9654670ac4443b137fa3e1c445c4f8e13bb6d20a593"
+      "67a25e82138c3791489d5a17f5bdd073c480fe139548a5877172349993972c0e"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#99": {
-   "entry": "1d7183639470a76b12aa6128e068d3ea97c537e8a05c6c6f6b39dda7e9b794ad",
+   "entry": "92673c9a462e2e2332cf9c5dad3b4a62ee4e3e000220bf18dd653551b153a546",
    "fields": {
     "prompts": [
      [
@@ -521,15 +531,15 @@
      ],
      [
       "narrator",
-      "d7027ee169ce9b9a748d450a11e6d086f01bd78677a0b76028196efea0cac475"
+      "8a62e90c09d10f84ce341a668bd6580959e7d5315ec336db57a6541a62c838e6"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#101": {
-   "entry": "3ecf653b0ff26a0256cbf2d22b3aa8c56e471989775e3c8e123d5a3312500426",
+   "entry": "a97a139c6ac1a48d90d5220f85b2e8609230f90c000b456e29f017e07a810df3",
    "fields": {
     "prompts": [
      [
@@ -542,15 +552,15 @@
      ],
      [
       "narrator",
-      "c14cfd62c7278565545c11780ddff845505c784e7736f327ed080d430e4acfe1"
+      "f4cbed6d60cd7a1d092cb04e46bc6cf8e15eabdcd9ec907066b77b5ac92912f0"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#105": {
-   "entry": "0cc4c2a82c9f94691b9f8628db4fec26c417b3f395b2bb656ba7187718b062f6",
+   "entry": "c577811406785fb383570709de4d28ff82700587c67b42e49fd2e8ec35d8bf04",
    "fields": {
     "prompts": [
      [
@@ -563,15 +573,15 @@
      ],
      [
       "narrator",
-      "27550b9173b134dd6e8cd0fe975ab3869dbf92de40308aee32024546a9499bf0"
+      "d6c3b99046fd463a32e8ef915cfec19807241edb362edc35e9f8d2acfaf46d58"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-04-board-prompt"
   },
   "sage-248#109": {
-   "entry": "c4064ff94ee201de40c592c76b3cba994dddfe037f5be51d0e0c7b8c6878b4c8",
+   "entry": "3bbcd92495156ab283299ecae38e1900d0303d5ab98349a656a8bd77089b4aec",
    "fields": {
     "prompts": [
      [
@@ -592,30 +602,30 @@
      ],
      [
       "narrator",
-      "51450a9e1ffa014eb3b5b4446c12a7e6f036bc1cac342a2d779ff89d9d49be9e"
+      "5d87b1c22be33f063eb0e9964a1b0ecdde6ffe36600fe4aef131949af52d04e0"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8).",
+   "reason": "Abschlusskorrektur N9-04 (guild.js offeredFamilies, content/rules.json recover.paused): der variable Platz des Brettprompts nennt nur noch die Familie reach (Regeln, Form, Prüfung); Bergung ist auf neuen Brettern pausiert. Geprüft im Audit gegen N8 b7dc9559: Ausgabe und Welt dieses Falls byte-gleich, nur der Prompt-Fingerabdruck von board ändert sich (die übrigen Prompts wie in N8). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-04-board-prompt"
   },
   "martin-251#16": {
-   "entry": "0c5be9e16374c92a3cff70fb6f94b4e3755159bfd101a8a8da9b6f10b9ac3b93",
+   "entry": "dee0fba52672d8652a1eb8d9c8900263f33ccc506532248169a20a114f537f2e",
    "fields": {
     "output": "c03637ef1db9e7531878bd2e8275816d727419bd0c3df5e179e6e909166ef432",
     "world": "8385cd594da46906473a83dcc57cbbca3d4a5a621074ff791881c8904ad6b597",
     "prompts": [
      [
       "extract",
-      "67cf6008b04a8961d8eee52ee04a1a7b6fc93d95276399bdc25b3b43955df860"
+      "a14748d91daca328b08a3defd416ece6674d276325ded09d88a61a0086160c56"
      ]
     ]
    },
-   "reason": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js): Geprüft im Audit gegen N8 b7dc9559: einzige Abweichung ist entity.updated left von mon.crgeese_shallows an loc.alderwatch.old_bridge mit zusätzlich standing: true (at, minute, turn, leg unverändert); die zurückgelassenen Gänse stehen bei seiner Rückkehr wieder da. Dadurch ändern sich Ausgabe, Welt und der Extraktorprompt dieses Falls. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu.",
+   "reason": "Abschlusskorrektur N9-01 RETURN-01 (arrival.js): Geprüft im Audit gegen N8 b7dc9559: einzige Abweichung ist entity.updated left von mon.crgeese_shallows an loc.alderwatch.old_bridge mit zusätzlich standing: true (at, minute, turn, leg unverändert); die zurückgelassenen Gänse stehen bei seiner Rückkehr wieder da. Dadurch ändern sich Ausgabe, Welt und der Extraktorprompt dieses Falls. | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert. Das Objektvokabular des Extraktors (content/deltas.json, Feld same_as und ein Satz in der summary) ändert jeden extract-Prompt; geprüft gegen den AP2-Stand df3c341f mit AVERETH_REPLAY_AUDIT: Ausgabe, Welt und Ereignisse gleich (ms normalisiert), nur der extract-Fingerabdruck neu. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "N9-01-RETURN"
   },
   "hearth-243#57": {
-   "entry": "2d85d5f51462361f20b339e0108bc8f1952baf646968a87b4a3574a1bef4245b",
+   "entry": "d4a8c0db1d1e46797f73e86a7aa41103e284ae97f8bc8e0cc31e7934e6183bda",
    "fields": {
     "output": "52f29cf1137c74d65eb8fefe4c0ad4a7d8c085919e74a318b6cd395d60960860",
     "world": "05992ee022fa2886ac2d585d510c7f3e9540c13a30b4a53803eb21adb3ff598c",
@@ -626,26 +636,26 @@
      ],
      [
       "narrator",
-      "12cf7e793a16220c982b1b91101bc75dc7b91cb30db52b44e5709d6c9493b44a"
+      "781702f8acb8995ae58ab6f9507c29e510112b7d136ad42a498486d817c38e5b"
      ]
     ]
    },
-   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: Alaric gibt den Katakomben-Auftrag (90 gold) ohne Ossen ab; die Gilde behält Ossens offenen Anteil (45) ein und verwahrt ihn (coin.changed −45, transaction.completed pc→guild custody, party.claim custody 45) statt ihn als Schuld Alarics offen zu lassen; Abrechnungszeile \"Held by the Guild for: Ossen 45 gold … No outstanding shares\". Sonst gleich (zuvor nur durch eine Promptregel angenommen).",
+   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: Alaric gibt den Katakomben-Auftrag (90 gold) ohne Ossen ab; die Gilde behält Ossens offenen Anteil (45) ein und verwahrt ihn (coin.changed −45, transaction.completed pc→guild custody, party.claim custody 45) statt ihn als Schuld Alarics offen zu lassen; Abrechnungszeile \"Held by the Guild for: Ossen 45 gold … No outstanding shares\". Sonst gleich (zuvor nur durch eine Promptregel angenommen). | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "U29-P12"
   },
   "hearth-243#58": {
-   "entry": "11ed5f064bee77efb8ad98de16bc90b63f704c87b6f0732bfdb60c50865b8209",
+   "entry": "4064048b92dca17293c8cefb733d68aab509bcbe82e6db15871f9451b7a10597",
    "fields": {
     "output": "de021f348b984002033454901a4a0b5d1a45016829a15d5e247598bedf05ae6e",
     "world": "213d1acc093c4093ce12d215456b99d1a7803bcc4c93e21785a710d39d88a221",
     "prompts": [
      [
       "extract",
-      "3846171784b30b52757abca02ae30f0425c6f587d48de15ff443ce92de687482"
+      "5fa8ef3be566b23aceaf9fd72f8a13d0341f64f5e6522a160a389f87b3f6066d"
      ]
     ]
    },
-   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: dieselbe Abgabe ohne Ossen auf dem Weg der Antwort (Ankunft in der Halle): Ossens Anteil 45 von der Gilde verwahrt statt offen; sonst gleich (zuvor nur durch eine Promptregel angenommen). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert (Objektvokabular des Extraktors, Feld same_as); Ausgabe und Welt gleich.",
+   "reason": "User29 P12 (E6, Fachplan §6 P12; 13.12.2026). Geprüft gegen den AP3-Stand b3f22a7a: dieselbe Abgabe ohne Ossen auf dem Weg der Antwort (Ankunft in der Halle): Ossens Anteil 45 von der Gilde verwahrt statt offen; sonst gleich (zuvor nur durch eine Promptregel angenommen). | U29-P33 (AP7, 13.12.2026): Fingerabdruck erneuert (Objektvokabular des Extraktors, Feld same_as); Ausgabe und Welt gleich. | U29-AP4 (13.12.2026): Fingerabdrücke erneuert (Erzählerkontext NEW NAMES/Erinnerungsquelle, Extraktorvokabular person.returning/distinct_from und gone); Ausgabe und Welt gleich, geprüft im Audit gegen den AP7-Stand 718f94ef.",
    "cause": "U29-P12"
   }
  }

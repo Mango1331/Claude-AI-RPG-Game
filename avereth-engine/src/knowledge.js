@@ -270,7 +270,12 @@ export function pcSaysName(s, input, nameValue, { naming = false, present = null
     // Alaric") is no writing of it (the one polarity reading of this module, negated)
     const written = new RegExp("(?:^|[.!?;*\\n]\\s*)i (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\\b([^.!?;*\\n]*?)(?<![\\p{L}\\p{N}])" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'giu');
     if ([...text.matchAll(written)].some((m) => !negated(m[1]))) return { spoken: true, written: true, quiet: false, told: null, listeners, names };
-    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
+    // User29 P20 (User28 M149 "First of its Alaric." to Harsk): a short spoken introduction with a slip or a clipped
+    // formula ("it's / its / it is / the name's / names Alaric") is one too, at the start of his spoken clause or after a
+    // short opener ("first off", "well", a greeting, the listener's name) – never after any other words, never negated;
+    // who hears it is the same check as for every introduction (pcNameRecipients). Not for the surname (naming)
+    const loose = naming ? '' : "|(it'?s|it is|the name'?s|names)";
+    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me" + loose + ")\\s+" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
     if (!intro.test(text)) return none;
     let told = null, quiet = false;
     // "I tell/say/whisper/reply/answer [someone] [that] …" before his introduction, or the same after his quoted words
@@ -294,12 +299,19 @@ export function pcSaysName(s, input, nameValue, { naming = false, present = null
         if (!match) return false;
         const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
         if (speechTo(lead, false)) return true;
-        const spoken = index % 2 === 0 && lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
+        const spoken = index % 2 === 0 && (match[1]
+            ? lead.split(/,\s*/).every((w) => !w || names.has(w) || LOOSE_LEAD.test(w)) && !negated(clause)
+            : lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w)));
         if (spoken) speechTo(normText(clause.slice(match.index + match[0].length)).replace(/^["',:\s]+|["',:\s]+$/g, ''), true);
         return spoken;
     }));
     return spokenNow ? { spoken: true, written: false, quiet, told, listeners, names } : none;
 }
+
+// P20: the openers before a clipped introduction ("First off, it's Alaric", "well, its Alaric"): a few words of address,
+// greeting or opening, nothing that makes it someone else's line ("he says it's Alaric", "don't tell him it's Alaric")
+const LOOSE_OPENER = "(?:first(?: of| off)?|well|so|right|alright|aye|yes|yeah|sure|fine|look|listen|oh|ah|ok|okay|and|hello|hi|hey|greetings|good (?:morning|day|evening))";
+const LOOSE_LEAD = new RegExp(`^(?:${LOOSE_OPENER}(?:[,\\s]+${LOOSE_OPENER}){0,2})?$`);
 
 // a call to the whole company ("everyone", "all of you", "to them"; engine.js until .280)
 const GROUP_RE = /\b(?:everyone|everybody|all of you|you all|the (?:group|room|crowd|table|company)|(?:to|at|toward|towards) them)\b/i;

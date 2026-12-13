@@ -41,6 +41,12 @@ const orderKey = (e) => [
 export function sceneHandle(state, content, id, { c = null } = {}) {
     if (id === 'pc') return state.entities.pc?.name || 'Alaric';
     const info = baseOf(state, content, id);
+    // User29 P17: a namesake of a known person carries what tells them apart, their work or look ("Tam (Physicker's Boy)")
+    if (info.named && state.entities[id]?.namesake_of) {
+        const e = state.entities[id];
+        const mark = truth(state, id, 'occupation')[0]?.o || lookOf(e);
+        return mark ? `${info.base} (${titleCase(mark)})` : info.base;
+    }
     if (info.named) return info.base;
     const peers = Object.values(state.entities || {}).filter((e) => {
         if (!e || e.id === 'pc' || (e.kind !== 'npc' && e.kind !== 'creature')) return false;

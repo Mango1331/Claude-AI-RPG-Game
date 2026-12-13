@@ -1,4 +1,5 @@
 import { partySummary } from './party.js';
+import { newNamesLine } from './v4/new_names.js';
 import { heldOf, openOf } from './party_rewards.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
@@ -256,7 +257,10 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     // NPC E3 (R10/B1): V4 detail cards keep anchors before the look; compact heads select whole fields below.
     // The V3 card keeps its order (look, voice).
     const fields = v4 && cues ? ['voice', 'manner', 'interest'].filter((k) => cues[k]).map((k) => ({ key: k, value: cues[k] })) : [];
-    const identity = `• ${display} — ${kind}`;
+    // User29 P17: a namesake's card says whom they are not ("not Tam the woodcutter")
+    const namesakeOf = (Array.isArray(e.namesake_of) ? e.namesake_of : []).filter((x) => state.entities[x]);
+    const notThem = namesakeOf.map((x) => { const o = state.entities[x]; const work = truth(state, x, 'occupation')[0]?.o || lookOf(o); return `${o.name || entityLabel(state, x)}${work ? ` the ${work}` : ''}`; });
+    const identity = `• ${display} — ${kind}${notThem.length ? ` (another person of the name: not ${notThem.join(', not ')})` : ''}`;
     const tail = `${look ? `; ${look}` : ''}${!v4 && cues?.voice ? `; voice: ${cues.voice}` : ''}${hp ? `; ${hp}` : ''}${band ? `; ${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : ''}`;
     lines.push(compact ? compactNpcHead(identity, fields, tail, focusWords, absent)
         : `${identity}${fields.map(({ key, value }) => `; ${key}: ${value}`).join('')}${tail}${absent ? '; NOT PRESENT' : ''}`);
@@ -750,8 +754,26 @@ function mergeIdentical(items) {
 }
 
 // Occasion-specific cues compete within the normal context allowance. Keep whole source statements.
+/**
+ * User29 P21 (User28 T65: the clerk spoke of a rumour Alaric had from Harsk): where Alaric has a recalled entry from, by
+ * the fields the record already keeps (report.by, source.kind, the thread's place and time); nothing is invented, an
+ * entry without them says "source not recorded". Where he learned it, not who else knows it.
+ */
+export function recallSource(state, t) {
+    const where = t.at && state.places?.[t.at] ? `at ${placeName(state, t.at)}` : null;
+    const day = (minute) => (Number.isFinite(minute) ? formatClock(minute).split(',')[0] : null);
+    const tail = (minute) => [where, day(minute)].filter(Boolean).join(', ');
+    const said = (text, minute) => (tail(minute) ? `${text} ${tail(minute)}` : text);
+    const by = t.report?.by;
+    if (by && by !== 'pc' && state.entities?.[by]) return said(`heard from ${entityLabel(state, by)}`, t.report.at?.minute ?? t.since?.minute);
+    if (by === 'pc') return said('his own words', t.report.at?.minute ?? t.since?.minute);
+    if (t.source?.kind === 'narration') return ['rumor', 'mystery'].includes(t.kind) ? `${said('heard by Alaric', t.since?.minute)}; teller not recorded` : said('seen by Alaric', t.since?.minute);
+    return 'source not recorded';
+}
+
 function privateRecall(state, outcome, allowance) {
-    const heading = 'Private recall for Alaric. He decides whether to speak. Others know only what they witnessed.';
+    // P21 (GPT-FP07): the source says where Alaric learned it, not what others know
+    const heading = 'Private recall; the source says where Alaric learned this, not what other people know. Others know only from their own established evidence. He decides whether to speak.';
     let remaining = allowance - estimateTokens(heading) - 1;
     if (remaining <= 0) return '';
     const sites = new Set([state.scene.at, ...(outcome?.auth?.gos || []).map(g => g.to)]
@@ -772,7 +794,7 @@ function privateRecall(state, outcome, allowance) {
         });
         if (!sites.has(target) && !(matches.length && threads.some(t => t.recall_at === target))) continue;
         if (target && matches.length) sites.add(target);
-        for (const note of [...matches,...notes]) rows.push({score:3, text:'Reported for '+q.title+(q.kind === 'guild_contract' ? ' (engine status: '+q.status+')' : '')+': '+note});
+        for (const note of [...matches,...notes]) rows.push({score:3, text:'Reported for '+q.title+(q.kind === 'guild_contract' ? ' (engine status: '+q.status+'; Guild record)' : ' (contract record)')+': '+note});
     }
     for (const t of threads) {
         if (!t.recall_at && !t.player_words) continue;
@@ -791,7 +813,7 @@ function privateRecall(state, outcome, allowance) {
         if (t.kind === 'request') score = partyHere && !occasion ? 7 : 4;
         else if (t.kind === 'promise' && t.status === 'open') score = 6;
         else if (occasion) score = 3.5;
-        rows.push({score, text:label+': '+text});
+        rows.push({score, text:label+' ('+recallSource(state, t)+'): '+text});
     }
     const picked = new Set();
     for (const row of rows.sort((a,b) => b.score-a.score)) {
@@ -1152,6 +1174,8 @@ export function buildContext(state, content, opts = {}) {
     // added (where Alaric last witnessed them, their status, bindings, plans and residence)
     const namedCards = absent.map((id) => npcCard(state, content, id, focusWords, { absent: true }) + (people ? witnessedRow(state, id, people.index) : ''));
     if (absent.length) add('named', `${namedHead}\n${namedCards.join('\n')}`, 2, false, { head: namedHead, entries: namedCards, entryIds: absent });
+    // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person, with the priority rule (src/v4/new_names.js)
+    if (plan2 && v4 && state.mode !== 'creation') add('new_names', newNamesLine(state, content), 1);
     add('combat', combatBlock(state, content, opts), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (v4 && !npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {

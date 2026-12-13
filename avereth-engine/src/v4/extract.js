@@ -54,7 +54,9 @@ const REGARD = O({ holder: S(), facet: E(REGARD_FACETS), note: S(), evidence: S(
 const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // Arch-P4 (§13.5): a reported absence, in the reply's words
 const AWAY = O({ where: N(S()) });
-export const EXTRACTOR_VERSION = 'extract-6.0-exp-arch4';
+// User29 AP4 (Fachplan §6 P17, P19, P33): extract-6.1-exp-u29 – person distinct_from and returning (P17), gone also for
+// someone who stays behind while Alaric moves on (P19), object same_as and ENGINE GRANTED THIS TURN (P33, AP7)
+export const EXTRACTOR_VERSION = 'extract-6.1-exp-u29';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 

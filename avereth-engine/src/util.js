@@ -9,7 +9,8 @@ export const ENGINE_VERSION = '4.3.0-c.6.6.287';
 // Build .283 (IMM) changes no model contract: the card's contract revision stays the one of .282. User24 on .283 changes
 // the planner contract (plan-c0.5, planner.js) and the narrator's task lines of the engine context (commands.js tradeWalk,
 // world.js corrections), not the card: its revision stays the one of .282
-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.282';
+// User29 P18 (.288): the card's people rule gains the name rule (no new person by a known person's name; NEW NAMES first)
+export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.288';
 
 export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
 

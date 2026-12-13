@@ -33,7 +33,7 @@ import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart, hear
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { engineGrantGroups, engineGrants, lootStackOf } from './loot.js';
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName, PC_LOOK_FACT } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
@@ -1822,7 +1822,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     let where = null;
                     if (d.at) { const p = place(d.at); where = p.error ? null : p.id; }
                     // .190 place book: the known person of that place by a shorter name stays who he is
-                    const usual = cPath && d.name && where ? usualPersonNamed(s, String(d.name), where) : null;
+                    const usual = cPath && d.name && where && !d.namesake_of ? usualPersonNamed(s, String(d.name), where) : null;
                     if (usual) { refs.set(normText(d.ref), usual); refs.set(normText(d.name), usual); break; }
                     const id = uniqueEntityId(s, d.name || d.role || d.ref);
                     bornHere.add(id);
@@ -1835,11 +1835,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     emit({ t: 'entity.created', d: { entity: { id, kind: 'npc', name: d.name ? String(d.name).slice(0, 60) : null, descriptors, traits, status: 'alive', location: where ? locationOf(s, where) : s.scene.location, ...(home ? { home } : {}), ...(where && where !== s.scene.at ? { at: where, away: { where, since: s.clock.minute } } : {}), template, met: false } } });
                     refs.set(normText(d.ref), id);
                     for (const k of d.aliases || []) refs.set(normText(k), id);
+                    if (d.namesake_of) emit({ t: 'entity.updated', d: { id, set: { namesake_of: d.namesake_of } } });
                     if (d.role) occupation(id, d.role);
                     armedFact(id, d.armed);
                     break;
                 }
                 const made = newEntity(d, 'npc');
+                // User29 P17: a new person of a known person's name (a namesake) keeps whom they are not (scene handle, card)
+                if (d.namesake_of && made?.[0] && s.entities[made[0]]) emit({ t: 'entity.updated', d: { id: made[0], set: { namesake_of: d.namesake_of } } });
                 // a home the line gives a new person (a known place); otherwise their role's place where they were met
                 const id = refs.get(normText(d.ref)) || made?.[0];
                 if (id) for (const k of d.aliases || []) refs.set(normText(k), id);
@@ -3393,10 +3396,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
      */
     function personSteps(d) {
         const base = { seq: d.seq ?? 0 };
-        const id = personIdentity(d);
+        const found = personIdentity(d);
         const away = d.here === false || (!!d.away && d.here !== true);
+        // User29 P17: an open identity is refused (no merge, no new person); its diagnosis is #audit's (rejected lines)
+        if (found?.ambiguous) { reject(d, 'identity_ambiguous', found.ambiguous); return []; }
+        const namesake = found?.namesake?.length ? found.namesake : null;
+        const id = namesake ? null : found;
         if (!id) {
-            return [{ ...base, type: 'person.new', ref: String(d.ref || d.id || d.name || d.role || 'someone'), aliases: [d.id, d.name].filter((x) => typeof x === 'string' && x.trim()),
+            // a namesake: never under the known person's id (the line's id is theirs, not the newcomer's)
+            const own = (k) => (typeof k === 'string' && k.trim() && !(namesake && s.entities[k]) ? k : null);
+            const aliases = [own(d.id), d.name].filter((x) => typeof x === 'string' && x.trim());
+            if (namesake) snap(d, 'namesake', `a new person of the name ${String(d.name || '').slice(0, 40)}, not ${namesake.join(', ')}`);
+            return [{ ...base, type: 'person.new', ref: String(own(d.ref) || own(d.id) || d.name || d.role || 'someone'), aliases,
+                ...(namesake ? { namesake_of: namesake, newcomer: true } : {}),
                 name: d.name ?? null, role: d.role ?? null, desc: d.desc || [], present: !away, at: away ? d.away?.where ?? null : null, home: d.home ?? null,
                 armed: d.armed ?? null, individual_rank: d.individual_rank ?? null, threat: d.threat ?? null, relevant: d.relevant ?? null, unseen: d.unseen ?? null,
                 ...(d.snapped ? { snapped: d.snapped } : {}) }];
@@ -3424,24 +3436,49 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             && [x.id, x.ref].some((k) => typeof k === 'string' && k.trim() && (k === id || refs.get(normText(k)) === id)));
     }
 
-    /** Arch-P4 (§13.5): the known person a person line means, or null (a new person). Never a replacement of anyone. */
+    /**
+     * Arch-P4 (§13.5): the known person a person line means, or null (a new person). Never a replacement of anyone.
+     * User29 P17 (Fachplan §6 P17, §16.1; GPT-FP06): a known person who is NOT here is brought into the scene only with
+     * evidence of her return; the id a line gives and her exact name need the same evidence (before, an exact name or a
+     * known id bound her without any: the physicker's boy "Tam" of #152 became the absent woodcutter npc.tam). Three
+     * outcomes instead of "a namesake when in doubt":
+     *   return     an established reference (returnEvidence): she is that person;
+     *   namesake   an established new person of the name (distinct_from naming every bearer of it, or a reply that
+     *              introduces someone Alaric has met as new, without recognition): {namesake: [ids]}, a new person;
+     *   ambiguous  neither (several bearers, an unclear reference, no evidence either way): {ambiguous: why}, the line is
+     *              refused (identity_ambiguous) – no merge and no new person; missing evidence of a return is no evidence
+     *              of another person.
+     * Identity only: nothing here writes a name, a known_name or any knowledge (the diagnosis is #audit's).
+     */
     function personIdentity(d) {
-        // the id it gives, or a ref of this answer
+        const p17 = cPath && rulesetOf(s) >= 2;
+        const name = typeof d.name === 'string' ? d.name.trim() : '';
+        // a ref this answer already resolved: one resolution for all its lines (§6 P17 4.)
+        for (const k of [d.id, d.ref]) if (typeof k === 'string' && k.trim() && refs.has(normText(k))) return refs.get(normText(k));
+        const distinct = p17 ? distinctOf(d) : { ids: [] };
+        if (distinct.conflict) return { ambiguous: distinct.conflict };
+        // the id it gives, or a ref that is a known id
         for (const k of [d.id, d.ref]) {
-            if (typeof k !== 'string' || !k.trim()) continue;
-            if (refs.has(normText(k))) return refs.get(normText(k));
-            if (s.entities[k]?.kind === 'npc') return k;
+            if (typeof k !== 'string' || !k.trim() || s.entities[k]?.kind !== 'npc') continue;
+            if (!p17) return k;
+            return knownReturn(k, d, name, distinct.ids);
         }
         if (d.snapped) return null;
-        const name = typeof d.name === 'string' ? d.name.trim() : '';
         if (name) {
             // the one person the name means (identity.js resolvePersonRef: the whole name, or the call name or surname of the
             // one person Alaric has met who bears it); the one person here known without a name whose handle holds it
             // Arch-P3/4 fix (§13.5, ENT-323/333): a line that has someone here by a name is no typed return (a known person's
             // return names her id); the equal call name or surname alone never binds a met person elsewhere (a namesake)
-            const met = cPath && rulesetOf(s) >= 2 ? resolvePersonRef(s, name, { returning: false }) : null;
-            if (met?.existing && s.entities[met.existing]?.kind === 'npc') return met.existing;
-            if (met?.ambiguous) return null;
+            const met = p17 ? resolvePersonRef(s, name, { returning: false, distinctFrom: distinct.ids.length ? distinct.ids : null }) : null;
+            if (met?.existing && s.entities[met.existing]?.kind === 'npc') return met.short ? met.existing : knownReturn(met.existing, d, name, distinct.ids);
+            if (met?.new && met.distinct) return { namesake: distinct.ids };
+            if (met?.ambiguous) {
+                const open = met.remaining || met.ambiguous;
+                const here = open.filter((id) => s.scene.present.includes(id));
+                if (here.length === 1) return here[0];
+                if (open.every((id) => introducedAsNew(id, name, d))) return { namesake: open };
+                return { ambiguous: `"${name.slice(0, 40)}" may mean ${open.join(' or ')}: the reply establishes neither a return of one of them nor a new person` };
+            }
             const unnamed = ownNamed(name);
             if (unnamed && !s.entities[unnamed].name) return unnamed;
             if (!cPath) { const id = idOf(name); return id && s.entities[id]?.kind === 'npc' ? id : null; }
@@ -3452,6 +3489,101 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (d.role) return roleBound(d.role, d);
         const id = typeof d.ref === 'string' ? idOf(d.ref) : null;
         return id && id !== 'pc' && s.entities[id]?.kind === 'npc' && !bornHere.has(id) ? id : null;
+    }
+
+    /**
+     * User29 P17 (§6 P17 5.; delta-1.21/ENT-378 semantics): the line's distinct_from as known person ids; an id it names
+     * that is no known person is left out (a snap), and distinct_from naming the very id the line gives is a contradiction
+     * (the line is refused, the last model field does not simply win).
+     */
+    function distinctOf(d) {
+        const raw = (Array.isArray(d.distinct_from) ? d.distinct_from : [d.distinct_from]).filter((x) => typeof x === 'string' && x.trim()).map((x) => x.trim());
+        const ids = raw.filter((x) => s.entities[x]?.kind === 'npc');
+        if (raw.length > ids.length) snap(d, 'distinct_from', `distinct_from names no known person: ${raw.filter((x) => !ids.includes(x)).join(', ').slice(0, 80)}`);
+        if (typeof d.id === 'string' && ids.includes(d.id)) return { ids, conflict: `the line gives ${d.id} and says it is not ${d.id}` };
+        return { ids };
+    }
+
+    /**
+     * User29 P17: the known person X a line names by id or by her whole name. Here (or one of the party with him), or a line
+     * that does not bring her into the scene: X as before. Brought in from elsewhere: X with evidence of her return
+     * (returnEvidence); a new namesake where the reply introduces a new person of a name of someone Alaric has met
+     * (introducedAsNew); X where she is someone Alaric has met in person and the line gives her no other name (the
+     * typed return of a known person by her id or whole name, ENT-323; calibrated against the return cases of the
+     * protective suites and the archived runs, Fachplan §6 P17 Aufwand/Risiko); otherwise – someone known only by
+     * hearsay without a heard feature, or a line that gives her another name – a refused, open identity.
+     */
+    function knownReturn(x, d, name, distinct) {
+        if (distinct.includes(x)) return { namesake: [x] };
+        const e = s.entities[x];
+        if (s.scene.present.includes(x) || d.here !== true) return x;
+        if (returnEvidence(x, d)) return x;
+        if (name && introducedAsNew(x, name, d)) return { namesake: [x] };
+        const otherName = !!name && !!e.name && normText(e.name) !== normText(name) && !expandsName(e.name, name) && !normText(e.name).split(' ').includes(normText(name));
+        // a work word alone proves neither identity nor difference of someone he has met (§6 P17 Grenzen): it decides
+        // only of someone known by hearsay, whose heard work is the feature a first meeting is recognised by
+        const personally = knows(s, x, PC_LOOK_FACT) || e.met !== false;
+        const otherWork = !personally && roleConflict(x, d.role);
+        // the dead stay dead (admitPresence); their name without evidence of a new person is no new person either (§6 P17)
+        const dead = statusOf(s, x) === 'dead';
+        if (personally && !otherName && !dead) return x;
+        const why = dead ? `${x} (${entityLabel(s, x)}) is dead` : otherName ? `the line gives ${x} (${e.name}) the name "${name.slice(0, 40)}"`
+            : otherWork ? `the line's ${String(d.role).slice(0, 40)} is not what is known of ${x} (${entityLabel(s, x)})`
+            : `${x} (${entityLabel(s, x)}) is known to Alaric only by hearsay`;
+        return { ambiguous: `${why}, is elsewhere, and the reply shows neither their return (recognition, his words to them by name, their place, an appointment, a heard feature) nor a new person` };
+    }
+
+    /** User29 P17: the head word of a role ("physicker's boy" → boy, "woodcutter at the camp" → woodcutter). */
+    function roleHead(v) {
+        const w = normText(String(v || '')).replace(/['’]s\b/g, '').replace(/-/g, ' ').split(' ').filter(Boolean);
+        const end = w.findIndex((y) => RELATION_WORDS.has(y));
+        return (end < 0 ? w : w.slice(0, end)).at(-1) || null;
+    }
+    /** User29 P17: the line's work is none of the work known of X (their occupation, their descriptors); no work known: none. */
+    function roleConflict(x, role) {
+        const want = role ? roleHead(role) : null;
+        const e = s.entities[x];
+        const known = [truth(s, x, 'occupation')[0]?.o, ...(e.descriptors || []).filter((v) => !/^[a-z0-9_.]+$/.test(v) || !/[._]/.test(v))].filter(Boolean).map(roleHead).filter(Boolean);
+        return !!want && known.length > 0 && !known.includes(want);
+    }
+
+    /**
+     * User29 P17 (§6 P17 "Belege für eine Wiederkehr"; each suffices): one of his party with him or waiting here; the
+     * reply's recognition (returning: its own words, which must be in the reply); Alaric calls them by the name he knows
+     * them by in his OWN message (never the line's name field: that would prove itself, GPT-FP06); their place (where the
+     * world has them, their home) or an open appointment of theirs at this place; the first meeting of someone known
+     * only by hearsay who bears a feature he heard (their work).
+     */
+    function returnEvidence(x, d) {
+        const e = s.entities[x];
+        const member = s.party?.members?.[x];
+        if (member && member.mode !== 'left' && (member.mode !== 'wait' || member.at === s.scene.at)) return true;
+        if (metAtArrival.has(x)) return true;
+        if (typeof d.returning === 'string' && flatWords(d.returning).split(' ').length >= 3 && ` ${flatWords(prose)} `.includes(` ${flatWords(d.returning)} `)) return true;
+        const input = String(s.last?.input || '');
+        const known = e.known_name == null ? e.name : e.known_name;
+        const said = (w) => !!w && new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(input);
+        if (known && (said(known) || said(known.split(/\s+/)[0]))) return true;
+        const here = hereIds();
+        if ([belongsAt(e), e.home, e.at].some((p) => p && here.includes(p))) return true;
+        if (Object.values(s.threads || {}).some((t) => t && t.status === 'open' && ['plan', 'promise'].includes(t.kind) && Array.isArray(t.who) && t.who.includes(x) && here.includes(t.recall_at))) return true;
+        // someone known only by hearsay, met at last: a feature he heard of them (their work) is the reply's
+        if (!knows(s, x, PC_LOOK_FACT) && e.met === false && d.role && !roleConflict(x, d.role) && roleHead(d.role)) return true;
+        return false;
+    }
+
+    /**
+     * User29 P17 (§6 P17 1.; §16.1): the reply introduces a person of this name as new to Alaric ("a young Guild man named
+     * Tam", "who introduced himself as Tam", "Tam turned out to be a long, stooped man": b18-rogue #366) and shows no recognition, while the known bearer is someone Alaric has met
+     * himself (they saw him). Of someone known only by hearsay a first introduction is no evidence of another person: it
+     * may be that very person, met at last (§16.1).
+     */
+    function introducedAsNew(x, name, d) {
+        if (!knows(s, x, PC_LOOK_FACT) || typeof d.returning === 'string') return false;
+        const n = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const intro = new RegExp(`\\b(?:named|called)\\s+${n}\\b|\\bintroduc\\w*\\s+(?:him|her)self\\s+as\\s+${n}\\b|\\b(?:my|his|her)\\s+name(?:'s|\\s+is|\\s+was)\\s+${n}\\b|\\bname(?:'s|\\s+is)\\s+${n}\\b|\\b${n}\\s+turned\\s+out\\s+to\\s+be\\s+(?:a|an)\\b`, 'i');
+        const again = new RegExp(`\\b${n}\\s+again\\b|\\bthe\\s+same\\s+${n}\\b`, 'i');
+        return intro.test(prose) && !again.test(prose);
     }
 
     /**

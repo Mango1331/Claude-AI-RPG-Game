@@ -93,15 +93,17 @@ test('PERSON_AUFLOESUNG (ENT-323, ENT-333): a name of several makes no one, a qu
     const two = [['npc.dole', 'Dole Merrow', { at: null }], ['npc.dole_brand', 'Dole Brand', { at: null }]];
     // Arch-P3/4 (§13.5, §13.8): (1)-(3) a question (npc_identity refusal), no one made → no question any more: the line binds
     // none of them (no arbitrary choice) and is a new person of its own, nothing refused
+    // User29 P17 (Fachplan §6 P17, GPT-FP06: "Mehrdeutigkeit bei mehreren Namensträgern (identity_ambiguous, keine
+    // Buchung)"): no longer a new person of its own when in doubt – the line is refused, no one is made, no one enters
     // (1) until .280: two Doles he has met, neither here: no one is made, no one enters
     let r = await turn(await world(two), 'Dole walked over.', [P('Dole')]);
-    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, r.fresh, []]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [0, [], ['person:identity_ambiguous']]);
     // (2) until .280: the same for a mention elsewhere
     r = await turn(await world(two), 'He remembered Dole.', [P('Dole', { present: false })], { text: '*I think.*' });
-    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, [], []]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [0, [], ['person:identity_ambiguous']]);
     // (3) until .280: two people of the same whole name, neither here: no one is picked by order (the first entered)
     r = await turn(await world([['npc.tam', 'Tam', { at: null }], ['npc.tam_2', 'Tam', { at: null }]]), 'Tam walked over.', [P('Tam')]);
-    assert.deepEqual([r.fresh.length, r.present, r.refused], [1, r.fresh, []]);
+    assert.deepEqual([r.fresh.length, r.present, r.refused], [0, [], ['person:identity_ambiguous']]);
     // (4) of two, the one here is meant (as the engine reads a name of the present)
     r = await turn(await world([['npc.dole', 'Dole Merrow', { present: true }], ['npc.dole_brand', 'Dole Brand', { at: null }]]), 'Dole nodded.', [P('Dole')]);
     assert.deepEqual([r.fresh, r.present, r.refused], [[], ['npc.dole'], []]);

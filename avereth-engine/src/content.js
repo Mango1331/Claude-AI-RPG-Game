@@ -47,6 +47,8 @@ export function indexContent(pack) {
         // Runtime V4: the interpreter's command vocabulary and the extractor's delta vocabulary (src/v4/)
         commandVocab: pack.commands || null,
         deltaVocab: pack.deltas || null,
+        // User29 P18: the curated pool of ordinary names for new people (content/names/npc_names.json; src/v4/new_names.js)
+        npcNames: pack.npc_names || null,
     };
     const outdoor = Object.entries(c.monsters.outdoor);
     c.outdoorRanks = outdoor.map(([rank]) => rank).join('/');

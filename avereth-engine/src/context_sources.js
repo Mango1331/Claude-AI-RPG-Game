@@ -172,6 +172,9 @@ export const SOURCES = Object.freeze([
     { id: 'settled_reward', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'Ansprüche je Auszahlung', rolle: 'RECENT GUILD SETTLEMENT' },
     { id: 'npc_continuity', klasse: 'K', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 420, entries: 3 }, wachstum: 'bekannte Personen (≤ 3)', situationen: w({ default: 2, talk: 3, combat: 0, system: 0 }), rolle: 'KNOWN PEOPLE' },
     { id: 'named', klasse: 'K', kanal: 'person', stufe: 'card', perspektive: 'erzaehler', kappe: { tokens: 600, entries: 3 }, wachstum: 'genannte Abwesende (≤ 3)', situationen: w({ default: 2, talk: 3 }), rolle: 'NAMED, NOT PRESENT' },
+    // User29 P18 (Fachplan §6 P18): a few unused ordinary names for a new person with the priority rule (src/v4/new_names.js);
+    // a rule line of the new packing only (the old packing stays byte for byte)
+    { id: 'new_names', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest (3 × 5 Namen)', situationen: w({ default: 2, talk: 3, combat: 0, system: 0 }), rolle: 'NEW NAMES (name pool, P18)' },
     { id: 'combat', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 520 }, wachstum: 'Kämpfer', rolle: 'COMBAT state' },
     { id: 'party', klasse: w({ talk: 'S', rest: 'S', default: 'K' }), kanal: 'person', perspektive: 'spieler', kappe: { tokens: 260 }, wachstum: 'Vereinbarungen, Ansprüche', situationen: w({ default: 1, talk: 2, rest: 2 }), rolle: 'PARTY AGREEMENTS' },
     { id: 'branch_register', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 40 }, wachstum: 'fest', rolle: 'local Guild register line' },

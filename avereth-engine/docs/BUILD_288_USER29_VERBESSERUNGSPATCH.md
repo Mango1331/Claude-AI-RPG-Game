@@ -40,6 +40,18 @@ P03 bleibt zurückgestellt.
 
 Für beide gibt es UI-Tests (`tests/ui/u28_area_anchor.test.js`), die ohne die Korrektur rot waren.
 
+## Restkorrekturen nach dem GPT-Review (GPT-U29-01 bis 03)
+
+Ohne Versions- oder Vertragsänderung:
+- **P17 (`world.js`):**
+  - Ein nur vom Hörensagen bekannter Namensträger erhält einen neuen Namensvetter (`newBearer`), wenn alles zusammenkommt: eigener Ref der Zeile, widersprechende Arbeit, die Person mit Namen und Arbeit in der Antwort, keine Wiedererkennung.
+  - Original #152: Der Physicker-Gehilfe Tam wird angelegt, der Holzfäller bleibt unberührt.
+  - `returning` zählt nur als Wiedererkennung mit Wiederkehr- oder Gleichheitswort oder bekanntem Merkmal (`recognition`).
+  - Ein Anwesender bleibt er selbst, außer bei klarer Einführung eines neuen Trägers anderer Arbeit mit eigenem Ref.
+  - Ein Ref, der nur der Name ist, setzt niemanden ab (E9-02).
+- **P27 (`action_text.js`):** Der Angriff mit Annäherung nennt `move_target` getrennt vom Angriffsanker (`null`: niemanden); eine Altauswahl ohne das Feld bleibt wie bisher.
+- **P04 (`scene_handles.js sceneSprint`):** Ein Sprint ohne Ziel bewegt sich und endet nur über sichtbare taktische Gegner; Verdeckte und voll Gedeckte bleiben außen vor, auch in der Vorschau.
+
 ## Was der Spieler sieht (AP5)
 
 - **HUD-Nachricht (P27):** Eine HUD-Aktion ohne eigenen Text schreibt einen natürlichen Satz als Spielernachricht, z. B. „I go for the Goblin Spearman B.“ oder „I ask Harsk what they'd give for my …“. Die Engine-Bezeichnung der Wahl steht für Erzähler und Extraktor in einer eigenen Zeile `HUD SELECTION (the engine's record of his choice, not his words)`. Selbst getippte Texte und alte Chats bleiben unverändert (Merkmal `generated`).

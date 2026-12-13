@@ -21,9 +21,14 @@ function step(s, state, content) {
     const basic = !skill || /(^|\.)basic_attack$/.test(s.skill || '');
     switch (s.kind) {
         case 'attack': {
-            const close = s.approach && s.target ? `close in on ${who(s.target)} and ` : '';
-            const them = close ? 'them' : who(s.target);
-            if (s.aim === 'band' && s.band) return `${close}try ${named || 'an attack'} on the ${s.band} band where ${close ? 'they stand' : `${who(s.target)} stands`}`;
+            // GPT-U29-02: his step goes where its own aim says (User29 P02 move_target; null: no one in particular), told
+            // apart from the attack's anchor; a selection without the field keeps the attacked foe as before
+            const own = s.approach && Object.hasOwn(s, 'move_target');
+            const aim = !s.approach ? null : own ? s.move_target : s.target;
+            const close = !s.approach ? '' : aim ? `close in on ${who(aim)} and ` : own ? 'close in and ' : '';
+            const same = Boolean(aim) && aim === s.target;
+            const them = same ? 'them' : who(s.target);
+            if (s.aim === 'band' && s.band) return `${close}try ${named || 'an attack'} on the ${s.band} band where ${same ? 'they stand' : `${who(s.target)} stands`}`;
             if (s.target == null) return `try ${named || 'an attack'}`;
             return basic ? `${close}go for ${them}` : `${close}try ${named} on ${them}`;
         }

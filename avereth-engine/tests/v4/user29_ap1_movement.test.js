@@ -156,6 +156,38 @@ test('P04 limits: no tactical foe, a hidden or named non-foe, no legal step, a f
     assert.match(validateActionSelection({ id: 'r3', kind: 'sprint', dir: 'closer' }, pending, content).reason, /beginnende Begegnung/);
 });
 
+test('GPT-U29-03: a sprint without a target moves and stops by the visible tactical foes only; a hidden or fully covered one neither moves, nor blocks, nor shows in the preview', () => {
+    // a visible spearman at LONG, the other hidden (concealed) and ENGAGED: the hidden one does not end the sprint
+    const hidden = structuredClone(at109);
+    hidden.scene.positions[SP].band = 'LONG'; hidden.scene.positions[SP2].band = 'ENGAGED';
+    hidden.scene.concealed = [...(hidden.scene.concealed || []), SP2];
+    for (const id of [SP, SP2]) hidden.scene.awareness[id] = 'unaware';
+    const run = sceneSprint(hidden, { dir: 'closer' });
+    assert.deepEqual([run.moved, run.steps, run.aware], [[{ id: SP, from: 'LONG', to: 'SHORT' }], 2, [SP]], 'two steps towards the one he sees');
+    const v = validateActionSelection({ id: 'g3', kind: 'sprint', dir: 'closer' }, hidden, content);
+    assert.ok(v.ok, v.reason);
+    assert.deepEqual(v.preview.steps, [{ id: SP, from: 'LONG', to: 'SHORT' }], 'the preview names no foe he cannot see');
+    const r = book(hidden, { type: 'move', dir: 'closer', target: null, sprint: true }, 'I sprint forward.');
+    assert.ok(!r.events.some((e) => e.d?.id === SP2), 'nothing booked for the hidden one');
+    // a visible one and one in full cover, both at LONG: only the visible one comes nearer, also running away
+    const covered = structuredClone(at109);
+    for (const id of [SP, SP2]) { covered.scene.positions[id].band = 'LONG'; covered.scene.awareness[id] = 'unaware'; }
+    covered.scene.positions[SP2].cover = 'full';
+    assert.deepEqual(sceneSprint(covered, { dir: 'closer' }).moved, [{ id: SP, from: 'LONG', to: 'SHORT' }]);
+    const near = structuredClone(covered);
+    near.scene.positions[SP].band = 'ENGAGED'; near.scene.positions[SP2].band = 'SHORT';
+    assert.deepEqual(sceneSprint(near, { dir: 'away' }).moved, [{ id: SP, from: 'ENGAGED', to: 'MEDIUM' }]);
+    // protection: the visible field as before (both seen: both move, the ENGAGED one ends it)
+    assert.deepEqual(sceneSprint(at109, { dir: 'closer' }).moved, [{ id: SP, from: 'SHORT', to: 'ENGAGED' }, { id: SP2, from: 'MEDIUM', to: 'SHORT' }]);
+    const seenEngaged = structuredClone(at109);
+    seenEngaged.scene.positions[SP2].band = 'ENGAGED';
+    assert.equal(sceneSprint(seenEngaged, { dir: 'closer' }).none, 'a foe already stands ENGAGED with him', 'a visible ENGAGED foe still ends it');
+    // only hidden foes: no sprint (as before)
+    const all = structuredClone(at109);
+    all.scene.concealed = [SP, SP2];
+    assert.ok(sceneSprint(all, { dir: 'closer' }).none?.startsWith('no tactical target'));
+});
+
 test('P04 free text (planner, Ruleset 2): "I sprint at the spearman" before a fight is the scene\'s sprint; with an attack the sprint is not taken (the one step of the approach)', async () => {
     const run = async (text, commands) => {
         const copy = chat.slice(0, 109).map((m) => structuredClone(m));

@@ -157,6 +157,22 @@ test('P27 the templates: his sentence for each kind names only what he chose, as
     for (const t of [n({ kind: 'attack', skill: 'warrior.cleave', target: SP2 }), n({ kind: 'flee' })]) assert.doesNotMatch(t, /\b(?:hits?|struck|kills?|defeats?|bought|sold)\b/i, 'intent, never done');
 });
 
+test('GPT-U29-02: his step\'s own aim (move_target) is told apart from the attack\'s anchor; null is no one in particular; a selection without it as before; a phase names each step', () => {
+    const n = (sel) => naturalText({ id: 'x', ...sel }, at97, content);
+    const A = L, B = 'mon.mossback_warrens_c1_l1_e1_2';
+    const cleave = { kind: 'attack', skill: 'warrior.cleave', target: B, approach: true };
+    assert.equal(n({ ...cleave, move_target: A }), 'I close in on Goblin Lookout A and try Cleave on Goblin Lookout B.', 'another aim: the step goes to A, the attack is on B');
+    assert.equal(n({ ...cleave, move_target: null }), 'I close in and try Cleave on Goblin Lookout B.', 'no aim: no one named for the step');
+    assert.equal(n({ ...cleave, move_target: B }), 'I close in on Goblin Lookout B and try Cleave on them.', 'the same foe: as before');
+    assert.equal(n(cleave), 'I close in on Goblin Lookout B and try Cleave on them.', 'a selection without the field (legacy): the target as before');
+    assert.equal(n({ ...cleave, aim: 'band', band: 'MEDIUM', move_target: A }), 'I close in on Goblin Lookout A and try Cleave on the MEDIUM band where Goblin Lookout B stands.', 'band anchor named on its own');
+    assert.equal(n({ ...cleave, aim: 'band', band: 'MEDIUM', move_target: null }), 'I close in and try Cleave on the MEDIUM band where Goblin Lookout B stands.');
+    assert.equal(n({ ...cleave, aim: 'band', band: 'MEDIUM' }), 'I close in on Goblin Lookout B and try Cleave on the MEDIUM band where they stand.', 'legacy band: as before');
+    assert.equal(n({ kind: 'phase', steps: [{ kind: 'move', dir: 'closer', target: null }, { kind: 'attack', skill: 'warrior.cleave', target: B, aim: 'band', band: 'MEDIUM' }] }),
+        'I move closer, then try Cleave on the MEDIUM band where Goblin Lookout B stands.', 'the HUD phase (step without aim) names each step');
+    for (const sel of [{ ...cleave, move_target: A }, { ...cleave, move_target: null }]) assert.doesNotMatch(n(sel), /\b(?:hits?|struck|kills?|defeats?)\b/i, 'intent, no hit promised');
+});
+
 test('P27 the HUD bid: his natural sentence; the machine context word for word in the HUD line, never as his words; nothing sold without acceptance', async () => {
     const F = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/user28_287_trade.json.gz', import.meta.url))));
     const HARSK = 'npc.exchange_buyer';

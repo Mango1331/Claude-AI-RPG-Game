@@ -152,15 +152,19 @@ export function sceneSprint(state, { dir = null, target = null } = {}) {
     const visible = (id) => !(state.scene?.concealed || []).includes(id) && state.scene?.positions?.[id]?.cover !== 'full';
     const foes = tacticalHere(state, { friendly: false });
     if (target != null && !(foes.includes(target) && visible(target))) return { none: 'no tactical target: running is told, nothing is booked' };
-    if (!foes.some(visible)) return { none: 'no tactical target: running is told, nothing is booked' };
+    // GPT-U29-03: without a name his sprint goes among the tactical foes he sees, in both steps and in when it ends; a
+    // hidden or fully covered one neither moves with it, nor ends it, nor shows in the preview (the step of P01 unchanged)
+    const seen = target != null ? [target] : foes.filter(visible);
+    if (!seen.length) return { none: 'no tactical target: running is told, nothing is booked' };
     const band = (st, id) => st.scene.positions?.[id]?.band;
-    const reached = (st) => dir === 'closer' && (target != null ? band(st, target) === 'ENGAGED' : foes.some((id) => band(st, id) === 'ENGAGED'));
+    const reached = (st) => dir === 'closer' && seen.some((id) => band(st, id) === 'ENGAGED');
     if (reached(state)) return { none: target != null ? 'he already stands ENGAGED with them' : 'a foe already stands ENGAGED with him' };
-    const first = approachedBy(state, { move: dir, moveTarget: target });
+    const stepOf = (st) => seen.flatMap((id) => approachedBy(st, { move: dir, moveTarget: id }));
+    const first = stepOf(state);
     if (!first.length) return { none: 'no legal step' };
     const at = { ...state, scene: { ...state.scene, positions: { ...state.scene.positions } } };
     for (const x of first) at.scene.positions[x.id] = { ...(at.scene.positions[x.id] || {}), band: x.to };
-    const second = reached(at) ? [] : approachedBy(at, { move: dir, moveTarget: target });
+    const second = reached(at) ? [] : stepOf(at);
     for (const x of second) at.scene.positions[x.id] = { ...(at.scene.positions[x.id] || {}), band: x.to };
     const ids = [...new Set([...first, ...second].map((x) => x.id))];
     const moved = ids.map((id) => ({ id, from: state.scene.positions[id].band, to: at.scene.positions[id].band })).filter((x) => x.from !== x.to);

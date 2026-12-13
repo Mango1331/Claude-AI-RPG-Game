@@ -3537,9 +3537,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function knownReturn(x, d, name, distinct) {
         if (distinct.includes(x)) return { namesake: [x] };
         const e = s.entities[x];
+        // GPT-U29-01: one here is not someone the reply plainly introduces as a new bearer of other work (a ref of its own,
+        // not her id; "a young Guild runner named Tam" beside Tam the woodcutter): a namesake, she stays
+        if (s.scene.present.includes(x) && d.here === true && name && ownRef(d, x) && d.id !== x
+            && roleConflict(x, d.role) && introducedAsNew(x, name, d)) return { namesake: [x] };
         if (s.scene.present.includes(x) || d.here !== true) return x;
         if (returnEvidence(x, d)) return x;
         if (name && introducedAsNew(x, name, d)) return { namesake: [x] };
+        if (name && newBearer(x, d, name)) return { namesake: [x] };
         const otherName = !!name && !!e.name && normText(e.name) !== normText(name) && !expandsName(e.name, name) && !normText(e.name).split(' ').includes(normText(name));
         // a work word alone proves neither identity nor difference of someone he has met (§6 P17 Grenzen): it decides
         // only of someone known by hearsay, whose heard work is the feature a first meeting is recognised by
@@ -3569,6 +3574,46 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /**
+     * GPT-U29-01: the line's reference of its own – not X, no other known id, and not merely a name (the line's or X's: a
+     * ref that is the name sets no one apart, E9-02 / Arch-P3/4)
+     */
+    function ownRef(d, x) {
+        const r = typeof d.ref === 'string' ? d.ref.trim() : '';
+        const names = [d.name, s.entities[x]?.name, s.entities[x]?.known_name].filter((v) => typeof v === 'string' && v.trim()).map((v) => flatWords(v));
+        return !!r && r !== x && !s.entities[r] && !names.includes(flatWords(r));
+    }
+    /**
+     * GPT-U29-01: returning as the reply's own words of recognition of X (deltas.json: "Tam again", "the same ferryman"):
+     * in the reply, at least three words, and words that recognise – a word of a return or sameness, or a feature known of
+     * X (their work); any other quote of the reply ("he said to the boy") is no recognition.
+     */
+    function recognition(x, d) {
+        if (typeof d.returning !== 'string') return false;
+        const q = flatWords(d.returning);
+        if (q.split(' ').length < 3 || !` ${flatWords(prose)} `.includes(` ${q} `)) return false;
+        if (/\b(?:again|(?:came|comes|come|is|was|were) back|back again|returned|returning|recogni[sz]\w*|remember\w*|familiar|same|knew|once more)\b/.test(q)) return true;
+        const e = s.entities[x];
+        const known = [truth(s, x, 'occupation')[0]?.o, ...(e.descriptors || []).filter((v) => !/^[a-z0-9_.]+$/.test(v) || !/[._]/.test(v))].filter(Boolean).map(roleHead).filter(Boolean);
+        return q.split(' ').some((w) => known.includes(w));
+    }
+    /**
+     * GPT-U29-01 (User29 #152, Fachplan §16.1): a new person of the name of someone known to Alaric only by hearsay, where
+     * the reply establishes her as another: the line's reference of its own, a work contrary to what is known of X (not a
+     * rule of place or work alone: all of it together), and the reply shows that person by the name and that work ("Tam,"
+     * he said to the boy), with no recognition. Anything less stays an open identity.
+     */
+    function newBearer(x, d, name) {
+        const e = s.entities[x];
+        if (knows(s, x, PC_LOOK_FACT) || e.met !== false || statusOf(s, x) === 'dead') return false;
+        if (typeof d.returning === 'string' && d.returning.trim()) return false;
+        if (!ownRef(d, x) || !roleConflict(x, d.role)) return false;
+        const words = ` ${flatWords(prose)} `;
+        const n = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if (new RegExp(`\\b${n}\\s+again\\b|\\bthe\\s+same\\s+${n}\\b`, 'i').test(prose)) return false;
+        return words.includes(` ${flatWords(name)} `) && words.includes(` ${roleHead(d.role)} `);
+    }
+
+    /**
      * User29 P17 (§6 P17 "Belege für eine Wiederkehr"; each suffices): one of his party with him or waiting here; the
      * reply's recognition (returning: its own words, which must be in the reply); Alaric calls them by the name he knows
      * them by in his OWN message (never the line's name field: that would prove itself, GPT-FP06); their place (where the
@@ -3580,7 +3625,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const member = s.party?.members?.[x];
         if (member && member.mode !== 'left' && (member.mode !== 'wait' || member.at === s.scene.at)) return true;
         if (metAtArrival.has(x)) return true;
-        if (typeof d.returning === 'string' && flatWords(d.returning).split(' ').length >= 3 && ` ${flatWords(prose)} `.includes(` ${flatWords(d.returning)} `)) return true;
+        if (recognition(x, d)) return true;
         const input = String(s.last?.input || '');
         const known = e.known_name == null ? e.name : e.known_name;
         const said = (w) => !!w && new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(input);

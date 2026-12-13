@@ -43,16 +43,30 @@ const metTam = () => {
     return s;
 };
 
-test('P17 original #152: the physicker\'s boy line (with id, without id, without ref) is no return of the absent woodcutter Tam', () => {
+test('P17 original #152 (GPT-U29-01): the physicker\'s boy is a new person beside the absent woodcutter Tam – own ref, contrary work, the reply shows the boy by that name; no merge', () => {
     assert.equal(BEFORE.entities['npc.tam'].met, false, 'precondition: Tam known by hearsay only');
     assert.ok(!BEFORE.scene.present.includes('npc.tam'));
-    for (const line of [ORIGINAL, { ...ORIGINAL, id: null }, { ...ORIGINAL, ref: null }]) {
+    for (const line of [ORIGINAL, { ...ORIGINAL, id: null }]) {
         const r = run(BEFORE, [line]);
-        assert.deepEqual(r.refused, ['identity_ambiguous'], JSON.stringify(line));
-        assert.deepEqual(r.present, ['npc.physicker'], 'no merge: the woodcutter stays where he was');
-        assert.deepEqual(r.fresh, [], 'no new person on a missing return');
-        assert.ok(!r.events.some((e) => e.t === 'scene.entered' || (e.t === 'entity.updated' && e.d.id === 'npc.tam')), 'nothing written to npc.tam');
+        assert.deepEqual(r.refused, [], JSON.stringify(line));
+        assert.equal(r.fresh.length, 1, 'the boy is created');
+        const boy = r.s.entities[r.fresh[0]];
+        assert.deepEqual([boy.name, boy.namesake_of], ['Tam', ['npc.tam']]);
+        assert.deepEqual(r.present.sort(), ['npc.physicker', boy.id].sort(), 'the boy here, the woodcutter not');
+        assert.ok(!r.events.some((e) => (e.t === 'scene.entered' && e.d.id === 'npc.tam') || (e.t === 'entity.updated' && e.d.id === 'npc.tam')), 'nothing written to npc.tam');
+        assert.equal(sceneHandle(r.s, content, boy.id, { c: true }), "Tam (Physicker's Boy)");
     }
+    // without a reference of its own the line only claims the known id: still open (no merge, no new person)
+    const bare = run(BEFORE, [{ ...ORIGINAL, ref: null }]);
+    assert.deepEqual([bare.refused, bare.fresh, bare.present], [['identity_ambiguous'], [], ['npc.physicker']]);
+    // the evidence must be there: a reply that shows no boy, or a work that is not contrary, makes no new person
+    const noBoy = run(BEFORE, [ORIGINAL], 'The physicker held out his palm. "Tam will fetch the lamp," he said.');
+    assert.deepEqual([noBoy.refused, noBoy.fresh], [['identity_ambiguous'], []], 'no boy in the reply: open');
+    const sameWork = run(BEFORE, [{ ...ORIGINAL, role: 'woodcutter' }]);
+    assert.deepEqual(sameWork.fresh, [], 'his heard work: no new person (the first meeting of the hearsay Tam, existing rule)');
+    // a reply that recognises the woodcutter is no new person
+    const again = run(BEFORE, [ORIGINAL], `${PROSE}\nIt was Tam again, the same Tam from the woodcutters' camp.`);
+    assert.deepEqual(again.fresh, []);
 });
 
 test('P17 namesake: distinct_from the woodcutter makes the boy a new person with namesake_of, its handle and card telling them apart', () => {
@@ -82,16 +96,28 @@ test('P17 contradiction: distinct_from naming the very id the line gives refuses
 });
 
 test('P17 returns with evidence: recognition, his own words, a heard feature, the person here; the line\'s name field alone is none', () => {
-    // recognition: the reply's own words (returning)
-    let r = run(BEFORE, [{ ...ORIGINAL, returning: 'he said to the boy' }]);
-    assert.ok(r.present.includes('npc.tam'), 'a quote that is in the reply counts as the typed recognition');
+    // recognition: the reply's own words (returning) – words of recognition that are in the reply (GPT-U29-01: any quote is none)
+    const LIMP = 'Tam again, limping on his bad hip, came in behind the boy.';
+    let r = run(BEFORE, [{ ...ORIGINAL, returning: 'Tam again, limping on his bad hip' }], `${PROSE}\n${LIMP}`);
+    assert.ok(r.present.includes('npc.tam'), 'words of recognition in the reply: his return');
+    assert.deepEqual(r.fresh, []);
+    r = run(BEFORE, [{ ...ORIGINAL, role: null, returning: 'the woodcutter from the camp' }], `${PROSE}\nIt was the woodcutter from the camp.`);
+    assert.ok(r.present.includes('npc.tam'), 'a heard feature of his in the quote: his return');
+    r = run(BEFORE, [{ ...ORIGINAL, returning: 'he said to the boy' }]);
+    assert.ok(!r.present.includes('npc.tam'), 'an arbitrary quote of the reply is no recognition');
+    r = run(BEFORE, [{ ...ORIGINAL, ref: null, returning: 'held the lamp at his back' }], `${PROSE}\nThe boy held the lamp at his back.`);
+    assert.ok(!r.present.includes('npc.tam'), '"back" as a place is no return');
+    r = run(BEFORE, [{ ...ORIGINAL, ref: null, returning: 'Tam was back from the camp' }], `${PROSE}\nTam was back from the camp.`);
+    assert.ok(r.present.includes('npc.tam'), '"was back": his return');
+    r = run(BEFORE, [{ ...ORIGINAL, ref: null, returning: 'he said to the boy' }]);
+    assert.deepEqual([r.refused, r.present], [['identity_ambiguous'], ['npc.physicker']], 'an arbitrary quote is no recognition: open, no merge');
     r = run(BEFORE, [{ ...ORIGINAL, returning: 'Tam again, limping on his bad hip' }]);
-    assert.deepEqual(r.refused, ['identity_ambiguous'], 'a quote not in the reply is no evidence');
+    assert.ok(!r.present.includes('npc.tam'), 'a quote not in the reply is no evidence');
     // calledAs: only Alaric's own message, never the line's name field (GPT-FP06)
     r = run(BEFORE, [ORIGINAL], PROSE, 'I ask Tam how the hip is.');
     assert.ok(r.present.includes('npc.tam'));
-    r = run(BEFORE, [ORIGINAL], PROSE, 'I pay the physicker.');
-    assert.deepEqual(r.refused, ['identity_ambiguous']);
+    r = run(BEFORE, [{ ...ORIGINAL, ref: null }], PROSE, 'I pay the physicker.');
+    assert.deepEqual(r.refused, ['identity_ambiguous'], 'the line\'s name field alone is no return');
     // a first meeting of someone known by hearsay: name and a heard feature (his work)
     r = run(BEFORE, [PERSON({ id: 'npc.tam', name: 'Tam', role: 'woodcutter', desc: ['limping on a stick'] })], 'A limping woodcutter came in. "Tam," he said, by way of a name.');
     assert.ok(r.present.includes('npc.tam'));
@@ -128,6 +154,24 @@ test('P17 returns of someone Alaric has met: a known id or whole name is his typ
     r = run(twoMet, [PERSON({ ref: 'examiner', name: 'Tam', role: 'examiner' })], 'Tam turned out to be a long, stooped man with ink on his cuffs.');
     assert.deepEqual([r.refused, r.fresh.length], [[], 1]);
     assert.deepEqual(r.s.entities[r.fresh[0]].namesake_of.sort(), ['npc.tam', 'npc.tam_miller']);
+    // GPT-U29-01: a clear namesake beside the one here – the reply introduces a new bearer of contrary work, with a ref of
+    // its own: a new person, the one here stays; the one here named by id, or of the same work, stays himself
+    const present = structuredClone(s);
+    applyEvent(present, { t: 'scene.entered', d: { id: 'npc.tam', band: null } });
+    r = run(present, [PERSON({ ref: 'runner', name: 'Tam', role: 'Guild runner' })], 'A young Guild runner named Tam put his head round the door.');
+    assert.deepEqual([r.refused, r.fresh.length], [[], 1]);
+    assert.deepEqual(r.s.entities[r.fresh[0]].namesake_of, ['npc.tam']);
+    assert.ok(r.present.includes('npc.tam'));
+    r = run(present, [PERSON({ id: 'npc.tam', name: 'Tam', role: 'Guild runner' })], 'A young Guild runner named Tam put his head round the door.');
+    assert.deepEqual([r.refused, r.fresh], [[], []], 'the line names him by id: him');
+    r = run(present, [PERSON({ ref: 'woodcutter', name: 'Tam', role: 'woodcutter' })], 'The woodcutter, a man named Tam, nodded.');
+    assert.deepEqual([r.refused, r.fresh], [[], []], 'the same work: the one here');
+    r = run(present, [PERSON({ ref: 'runner', name: 'Tam', role: 'Guild runner' })], 'Tam looked up.');
+    assert.deepEqual(r.fresh, [], 'no introduction of a new bearer: the one here');
+    // a first personal meeting of the one known by hearsay, his heard work: him (as before)
+    r = run(BEFORE, [PERSON({ ref: 'tam', name: 'Tam', role: 'woodcutter' })], 'A limping woodcutter came in. "Tam," he said.');
+    assert.deepEqual([r.refused, r.fresh], [[], []]);
+    assert.ok(r.present.includes('npc.tam'));
     // another name for that id: no silent renaming, an open identity
     r = run(s, [PERSON({ id: 'npc.tam', name: 'Bren' })], 'Bren came in.');
     assert.deepEqual(r.refused, ['identity_ambiguous']);
@@ -150,7 +194,7 @@ test('P17 the dead and several bearers: no presence, no new person without evide
 });
 
 test('P17 diagnosis: a refused identity writes no name knowledge and no knowledge of anyone', () => {
-    const r = run(BEFORE, [ORIGINAL]);
+    const r = run(BEFORE, [{ ...ORIGINAL, ref: null }]);
     assert.deepEqual(r.refused, ['identity_ambiguous']);
     assert.ok(!r.events.some((e) => e.t === 'knowledge.gained' && e.d.who === 'npc.tam'));
     assert.equal(r.s.entities['npc.tam'].known_name, BEFORE.entities['npc.tam'].known_name);
